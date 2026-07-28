@@ -1,0 +1,847 @@
+{
+  "kb_id": "68373f82-ff54-4c06-a6fe-41a7f3eb6470",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-27T15:11:50.070521+00:00",
+  "source": "sme_approved",
+  "oracle_version": "AUTO",
+  "confidence": 0.9,
+  "verified_by_human": true,
+  "expires_at": "2026-10-25T15:11:50.070530+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Transportation Management",
+    "oracle_release": "AUTO",
+    "doc_type": "e2e_flow_seed",
+    "provider": "",
+    "model": "",
+    "source_filename": "",
+    "process_name": "Transportation Management \u2014 End-to-End Flows",
+    "business_context_type": "",
+    "business_context_values": []
+  },
+  "keywords": [
+    "analyze",
+    "appointment",
+    "auto",
+    "availability",
+    "capacity",
+    "change",
+    "costs",
+    "e2e_flow_seed",
+    "fleet",
+    "freight",
+    "generation",
+    "inbound",
+    "invoice",
+    "manage",
+    "management",
+    "matching",
+    "order",
+    "outbound",
+    "payment",
+    "performance",
+    "planning",
+    "rate",
+    "re-plan",
+    "request",
+    "sales",
+    "scheduling",
+    "shipment",
+    "sourcing",
+    "standard",
+    "third-party",
+    "transportation",
+    "transportation management",
+    "with",
+    "workflow"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 10,
+    "requirements_count": 10,
+    "elapsed_seconds": 0,
+    "positive_count": 10,
+    "negative_count": 0,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Transportation Management \u2014 End-to-End Flows",
+    "module": "Transportation Management",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "fr_id": "E2E-1",
+        "description": "Standard Outbound Shipment Planning and Tendering"
+      },
+      {
+        "fr_id": "E2E-2",
+        "description": "Freight Sourcing and Rate Generation for New Lane"
+      },
+      {
+        "fr_id": "E2E-3",
+        "description": "3PL Outbound Shipment Request and Confirmation"
+      },
+      {
+        "fr_id": "E2E-4",
+        "description": "Freight Invoice Matching and Payment"
+      },
+      {
+        "fr_id": "E2E-5",
+        "description": "Change Transportation Order and Re-plan Shipment"
+      },
+      {
+        "fr_id": "E2E-6",
+        "description": "Inbound Sales Order with Third-Party Freight Rate Shopping"
+      },
+      {
+        "fr_id": "E2E-7",
+        "description": "Manage Fleet Capacity and Availability for Planning"
+      },
+      {
+        "fr_id": "E2E-8",
+        "description": "Shipment Appointment Scheduling and Management"
+      },
+      {
+        "fr_id": "E2E-9",
+        "description": "Analyze Transportation Performance and Costs"
+      },
+      {
+        "fr_id": "E2E-10",
+        "description": "Set Up Transportation Workflow and Rules"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "E2E: Standard Outbound Shipment Planning and Tendering",
+      "test_type": "Positive",
+      "flow_type": "e2e",
+      "l2_process": "Capture Transportation Orders, Process Transportation Orders, Plan and Optimize Shipments",
+      "process_name": "Order to Cash",
+      "preconditions": "Sales orders exist and are ready for fulfillment. Carriers and rates are configured in Oracle Transportation Management.",
+      "steps": [
+        {
+          "action": "Navigate to Transportation Management > Transportation Planning > Transportation Orders.",
+          "expected_result": "Transportation Orders page is displayed."
+        },
+        {
+          "action": "Search for and select a sales order line to create a transportation order.",
+          "expected_result": "Selected sales order line is displayed."
+        },
+        {
+          "action": "Click 'Create Transportation Order' from the Actions menu.",
+          "expected_result": "A new transportation order is generated and displayed."
+        },
+        {
+          "action": "Review and confirm the transportation order details (e.g., origin, destination, items).",
+          "expected_result": "Transportation order is in 'Planned' status."
+        },
+        {
+          "action": "Navigate to Transportation Management > Transportation Planning > Shipments.",
+          "expected_result": "Shipments page is displayed."
+        },
+        {
+          "action": "Select the created transportation order and click 'Plan Shipments'.",
+          "expected_result": "Shipment Planning workbench opens, displaying potential shipment options."
+        },
+        {
+          "action": "Review the proposed shipment plan, including carrier, mode, and cost.",
+          "expected_result": "Optimal shipment plan is identified."
+        },
+        {
+          "action": "Select the desired plan and click 'Build Shipment'.",
+          "expected_result": "A shipment is created with a 'Planned' status."
+        },
+        {
+          "action": "From the Shipments page, select the newly created shipment and click 'Tender Shipment'.",
+          "expected_result": "Tendering process initiates, sending the shipment request to the selected carrier."
+        },
+        {
+          "action": "Monitor the shipment status for carrier acceptance.",
+          "expected_result": "Shipment status changes to 'Accepted' upon carrier confirmation."
+        },
+        {
+          "action": "Navigate to Transportation Management > Tracking and Events > Track Shipments.",
+          "expected_result": "Track Shipments page is displayed."
+        },
+        {
+          "action": "Enter the shipment ID and click 'Search'.",
+          "expected_result": "Shipment details and current tracking events are displayed."
+        }
+      ],
+      "expected_result": "A transportation order is created, planned into a shipment, successfully tendered to a carrier, and its tracking status can be monitored.",
+      "integration_touchpoints_used": [
+        "none"
+      ],
+      "l3_processes_covered": [
+        "Capture Transportation Orders",
+        "Process Transportation Orders",
+        "Plan and Optimize Shipments",
+        "Manage Shipment Booking / Tendering",
+        "Manage Tracking and Events"
+      ],
+      "taxonomy_l3": [
+        "Order to Cash > Transportation Management > Manage Shipment Planning and Optimization > Plan and Optimize Shipments",
+        "Lead to Order > Sales > Pursue Leads and Opportunities > Optimize All Automated Lead to Order Campaigns"
+      ],
+      "source": "e2e_flow_seed",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "E2E: Freight Sourcing and Rate Generation for New Lane",
+      "test_type": "Positive",
+      "flow_type": "e2e",
+      "l2_process": "Manage Transportation Master Data, Prepare for Bid, Create Bid",
+      "process_name": "Order to Cash",
+      "preconditions": "New shipping lane or commodity requires new carrier rates. Carrier master data is set up.",
+      "steps": [
+        {
+          "action": "Navigate to Transportation Management > Setup and Maintenance > Manage Transportation Master Data.",
+          "expected_result": "Manage Transportation Master Data page is displayed."
+        },
+        {
+          "action": "Verify or create new location, commodity, or equipment group master data relevant to the new lane.",
+          "expected_result": "All necessary master data elements are present."
+        },
+        {
+          "action": "Navigate to Transportation Management > Transportation Sourcing > Bid Management.",
+          "expected_result": "Bid Management page is displayed."
+        },
+        {
+          "action": "Click 'Create Bid' and select 'Freight Bid'.",
+          "expected_result": "Create Freight Bid wizard starts."
+        },
+        {
+          "action": "Enter bid details such as bid type, effective dates, and select participating carriers.",
+          "expected_result": "Bid header information is captured."
+        },
+        {
+          "action": "Define the bid lanes, commodities, and volumes for which rates are requested.",
+          "expected_result": "Bid line items are specified."
+        },
+        {
+          "action": "Publish the bid to the selected carriers.",
+          "expected_result": "Bid status changes to 'Published' and carriers are notified."
+        },
+        {
+          "action": "Monitor carrier responses and received bids on the Bid Management page.",
+          "expected_result": "Bid responses are visible, and bid status updates as responses are received."
+        },
+        {
+          "action": "After bid closure, select the bid and click 'Analyze Bid'.",
+          "expected_result": "Bid Analysis workbench opens, displaying comparative carrier rates and service levels."
+        },
+        {
+          "action": "Review the bid analysis results and select the preferred carrier(s) for each lane.",
+          "expected_result": "Optimal carrier selection is made based on cost, service, and other factors."
+        },
+        {
+          "action": "Click 'Award Bid' for the selected carrier(s).",
+          "expected_result": "Bid status changes to 'Awarded'."
+        },
+        {
+          "action": "From the Awarded Bid, click 'Generate Rates'.",
+          "expected_result": "New freight rates are generated and stored in the Oracle Transportation Management rate engine."
+        }
+      ],
+      "expected_result": "A new freight bid is successfully executed, analyzed, awarded, and new freight rates are generated and active for future transportation planning.",
+      "integration_touchpoints_used": [
+        "none"
+      ],
+      "l3_processes_covered": [
+        "Manage Transportation Master Data",
+        "Prepare for Bid",
+        "Create Bid",
+        "Execute Bid",
+        "Analyze Bid",
+        "Award Bid",
+        "Generate Rates"
+      ],
+      "taxonomy_l3": [
+        "Order to Cash > Transportation Management > Manage Transportation Network > Manage Transportation Master Data",
+        "Hire to Retire > Applicant Lifecycle > Source and Manage Candidates > Manage Agency Sourcing"
+      ],
+      "source": "e2e_flow_seed",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "E2E: 3PL Outbound Shipment Request and Confirmation",
+      "test_type": "Positive",
+      "flow_type": "e2e",
+      "l2_process": "Capture Transportation Orders, Process Transportation Orders, Plan and Optimize Shipments",
+      "process_name": "Order to Cash",
+      "preconditions": "Sales orders exist. Integration with 3PL WMS is configured. 3PL is set up as a shipping organization.",
+      "steps": [
+        {
+          "action": "Navigate to Transportation Management > Transportation Planning > Transportation Orders.",
+          "expected_result": "Transportation Orders page is displayed."
+        },
+        {
+          "action": "Search for and select a sales order line destined for a 3PL warehouse.",
+          "expected_result": "Selected sales order line is displayed."
+        },
+        {
+          "action": "Click 'Create Transportation Order' from the Actions menu.",
+          "expected_result": "A new transportation order is generated."
+        },
+        {
+          "action": "Review and confirm the transportation order details, ensuring the 3PL warehouse is the origin.",
+          "expected_result": "Transportation order is in 'Planned' status."
+        },
+        {
+          "action": "Navigate to Transportation Management > Transportation Planning > Shipments.",
+          "expected_result": "Shipments page is displayed."
+        },
+        {
+          "action": "Select the transportation order and click 'Plan Shipments'.",
+          "expected_result": "Shipment Planning workbench opens."
+        },
+        {
+          "action": "Build the shipment, assigning it to the 3PL's designated carrier or a carrier managed by the 3PL.",
+          "expected_result": "Shipment is created with a 'Planned' status."
+        },
+        {
+          "action": "From the Shipments page, select the shipment and initiate the 'Export Shipments Information to External Systems' action.",
+          "expected_result": "The '3PL Outbound Shipment Request' integration touchpoint is triggered, sending shipment details to the 3PL WMS."
+        },
+        {
+          "action": "Monitor the shipment status in Oracle for updates from the 3PL.",
+          "expected_result": "Shipment status remains 'Planned' or 'Pending 3PL Confirmation'."
+        },
+        {
+          "action": "Receive the '3PL Shipping Confirmation' inbound integration message.",
+          "expected_result": "Shipment status in Oracle updates to 'Shipped' or 'In Transit', and the sales order fulfillment line status updates."
+        },
+        {
+          "action": "Navigate to Transportation Management > Tracking and Events > Track Shipments.",
+          "expected_result": "Track Shipments page is displayed."
+        },
+        {
+          "action": "Search for the shipment ID to view updated tracking information and events from the 3PL.",
+          "expected_result": "Shipment tracking details reflect the 3PL's confirmation and subsequent movements."
+        }
+      ],
+      "expected_result": "A shipment request is successfully sent to a 3PL, and the 3PL's shipping confirmation updates the shipment and sales order status in Oracle.",
+      "integration_touchpoints_used": [
+        "3PL Outbound Shipment Request",
+        "3PL Shipping Confirmation"
+      ],
+      "l3_processes_covered": [
+        "Capture Transportation Orders",
+        "Process Transportation Orders",
+        "Plan and Optimize Shipments",
+        "Export Shipments Information to Eernal Systems",
+        "Manage Tracking and Events"
+      ],
+      "taxonomy_l3": [
+        "Order to Cash > Transportation Management > Manage Shipment Planning and Optimization > Plan and Optimize Shipments",
+        "Lead to Order > Sales > Pursue Leads and Opportunities > Optimize All Automated Lead to Order Campaigns"
+      ],
+      "source": "e2e_flow_seed",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "E2E: Freight Invoice Matching and Payment",
+      "test_type": "Positive",
+      "flow_type": "e2e",
+      "l2_process": "Manage Transportation Orders, Manage Freight Invoices, Manage Freight Payments",
+      "process_name": "Order to Cash",
+      "preconditions": "Shipments have been completed and tendered. Freight rates are established. Carrier invoices are received.",
+      "steps": [
+        {
+          "action": "Navigate to Transportation Management > Freight Payment > Freight Invoices.",
+          "expected_result": "Freight Invoices page is displayed."
+        },
+        {
+          "action": "Click 'Create Invoice' or process an inbound electronic invoice from a carrier.",
+          "expected_result": "New freight invoice record is initiated or loaded."
+        },
+        {
+          "action": "Enter or verify invoice details, including carrier, invoice number, and amount.",
+          "expected_result": "Invoice header information is captured."
+        },
+        {
+          "action": "Associate the invoice with the corresponding transportation order or shipment.",
+          "expected_result": "Invoice lines are matched against planned or actual shipment costs."
+        },
+        {
+          "action": "Perform freight audit by comparing invoiced amounts against calculated rates and actual shipment data.",
+          "expected_result": "Discrepancies are identified, and the invoice status is 'Pending Approval' or 'Disputed'."
+        },
+        {
+          "action": "Approve the freight invoice after successful audit or dispute resolution.",
+          "expected_result": "Invoice status changes to 'Approved'."
+        },
+        {
+          "action": "Navigate to Payables > Invoices > Invoice Workbench.",
+          "expected_result": "Invoice Workbench is displayed, showing the approved freight invoice."
+        },
+        {
+          "action": "Create a payment for the approved freight invoice.",
+          "expected_result": "Payment record is created in Payables."
+        },
+        {
+          "action": "Process the payment (e.g., generate a check or initiate an electronic funds transfer).",
+          "expected_result": "Payment is disbursed to the carrier."
+        },
+        {
+          "action": "Receive and import the 'Bank Statement Electronic Feed' into Cash Management.",
+          "expected_result": "Bank statement lines are loaded and ready for reconciliation."
+        },
+        {
+          "action": "Navigate to Cash Management > Bank Statements and Reconciliation.",
+          "expected_result": "Bank Statements and Reconciliation page is displayed."
+        },
+        {
+          "action": "Reconcile the payment transaction against the corresponding bank statement line.",
+          "expected_result": "Payment is successfully reconciled, confirming the disbursement."
+        }
+      ],
+      "expected_result": "A freight invoice is received, audited, approved, paid, and the payment is reconciled against the bank statement.",
+      "integration_touchpoints_used": [
+        "Bank Statement Electronic Feed"
+      ],
+      "l3_processes_covered": [
+        "Manage Transportation Orders",
+        "Manage Freight Invoices",
+        "Manage Freight Payments"
+      ],
+      "taxonomy_l3": [
+        "Order to Cash > Transportation Management > Manage Freight Payment and Audit > Manage Freight Payments",
+        "Acquire to Retire > Lease Management > Manage Leased Assets > Manage Lease Payments"
+      ],
+      "source": "e2e_flow_seed",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "E2E: Change Transportation Order and Re-plan Shipment",
+      "test_type": "Positive",
+      "flow_type": "e2e",
+      "l2_process": "Capture Transportation Orders, Change Transportation Orders, Plan and Optimize Shipments",
+      "process_name": "Order to Cash",
+      "preconditions": "A transportation order and a planned shipment exist. A change request (e.g., quantity, destination) is received.",
+      "steps": [
+        {
+          "action": "Navigate to Transportation Management > Transportation Planning > Transportation Orders.",
+          "expected_result": "Transportation Orders page is displayed."
+        },
+        {
+          "action": "Search for and select an existing transportation order that requires modification.",
+          "expected_result": "Selected transportation order details are displayed."
+        },
+        {
+          "action": "Click 'Edit' or 'Change Order' from the Actions menu.",
+          "expected_result": "Transportation order is in editable mode."
+        },
+        {
+          "action": "Modify the transportation order details (e.g., update item quantity, change destination address).",
+          "expected_result": "Changes are applied to the transportation order."
+        },
+        {
+          "action": "Save the changes to the transportation order.",
+          "expected_result": "Transportation order is updated, and its status might revert to 'Planned' or 'Needs Re-planning'."
+        },
+        {
+          "action": "Navigate to Transportation Management > Transportation Planning > Shipments.",
+          "expected_result": "Shipments page is displayed."
+        },
+        {
+          "action": "Search for the shipment associated with the modified transportation order.",
+          "expected_result": "Related shipment is found, potentially with a 'Needs Re-planning' status."
+        },
+        {
+          "action": "Select the shipment and click 'Re-plan Shipments'.",
+          "expected_result": "Shipment Planning workbench opens, reflecting the updated transportation order details."
+        },
+        {
+          "action": "Review the new shipment plan options based on the changes.",
+          "expected_result": "New carrier, mode, or route options are presented."
+        },
+        {
+          "action": "Select the optimal re-planned shipment and click 'Build Shipment'.",
+          "expected_result": "Shipment is updated or a new shipment is created with a 'Planned' status."
+        },
+        {
+          "action": "If the carrier changed or the original tender was accepted, re-tender the shipment to the new or existing carrier.",
+          "expected_result": "Shipment is successfully tendered, and status changes to 'Accepted'."
+        }
+      ],
+      "expected_result": "An existing transportation order is successfully changed, and the associated shipment is re-planned and re-tendered to accommodate the modifications.",
+      "integration_touchpoints_used": [
+        "none"
+      ],
+      "l3_processes_covered": [
+        "Capture Transportation Orders",
+        "Change Transportation Orders",
+        "Plan and Optimize Shipments",
+        "Manage Shipment Booking / Tendering"
+      ],
+      "taxonomy_l3": [
+        "Order to Cash > Transportation Management > Manage Shipment Planning and Optimization > Plan and Optimize Shipments",
+        "Lead to Order > Sales > Pursue Leads and Opportunities > Optimize All Automated Lead to Order Campaigns"
+      ],
+      "source": "e2e_flow_seed",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "E2E: Inbound Sales Order with Third-Party Freight Rate Shopping",
+      "test_type": "Positive",
+      "flow_type": "e2e",
+      "l2_process": "Capture Transportation Orders, Process Transportation Orders, Plan and Optimize Shipments",
+      "process_name": "Order to Cash",
+      "preconditions": "External marketplace/EDI integration is configured. Third-party freight rate shopping service is integrated.",
+      "steps": [
+        {
+          "action": "Receive 'Inbound Sales Order from External Marketplace/EDI' integration message.",
+          "expected_result": "A sales order is automatically created in Oracle Order Management."
+        },
+        {
+          "action": "Navigate to Order Management > Order Management > Orders.",
+          "expected_result": "Orders page is displayed, showing the newly created sales order."
+        },
+        {
+          "action": "Verify the sales order details and ensure it's ready for fulfillment.",
+          "expected_result": "Sales order status is 'Awaiting Shipping' or similar."
+        },
+        {
+          "action": "Navigate to Transportation Management > Transportation Planning > Transportation Orders.",
+          "expected_result": "Transportation Orders page is displayed."
+        },
+        {
+          "action": "The system automatically creates a transportation order from the sales order.",
+          "expected_result": "A new transportation order is generated with 'Planned' status."
+        },
+        {
+          "action": "Navigate to Transportation Management > Transportation Planning > Shipments.",
+          "expected_result": "Shipments page is displayed."
+        },
+        {
+          "action": "Select the transportation order and click 'Plan Shipments'.",
+          "expected_result": "Shipment Planning workbench opens."
+        },
+        {
+          "action": "During the planning process, the 'Third-Party Freight Rate Shopping' integration is triggered.",
+          "expected_result": "External carrier rates are retrieved and displayed as options in the planning workbench."
+        },
+        {
+          "action": "Review the rate shopping results and select the optimal carrier and service level.",
+          "expected_result": "The best freight option is chosen."
+        },
+        {
+          "action": "Build the shipment based on the selected rate.",
+          "expected_result": "Shipment is created with a 'Planned' status."
+        },
+        {
+          "action": "Tender the shipment to the chosen carrier.",
+          "expected_result": "Shipment status changes to 'Accepted' upon carrier confirmation."
+        }
+      ],
+      "expected_result": "An external sales order is received, a transportation order is created, and the shipment is planned using real-time third-party freight rate shopping, then tendered to the selected carrier.",
+      "integration_touchpoints_used": [
+        "Inbound Sales Order from External Marketplace/EDI",
+        "Third-Party Freight Rate Shopping"
+      ],
+      "l3_processes_covered": [
+        "Capture Transportation Orders",
+        "Process Transportation Orders",
+        "Plan and Optimize Shipments",
+        "Manage Shipment Booking / Tendering"
+      ],
+      "taxonomy_l3": [
+        "Order to Cash > Transportation Management > Manage Shipment Planning and Optimization > Plan and Optimize Shipments",
+        "Lead to Order > Sales > Manage Sales Planning and Forecasting > Establish Sales Plan"
+      ],
+      "source": "e2e_flow_seed",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "E2E: Manage Fleet Capacity and Availability for Planning",
+      "test_type": "Positive",
+      "flow_type": "e2e",
+      "l2_process": "Manage Fleet Trucks, Capacity and Availability, Set Up Workflow, Plan and Optimize Shipments",
+      "process_name": "Order to Cash",
+      "preconditions": "Fleet assets (trucks, trailers) are defined. Drivers are assigned.",
+      "steps": [
+        {
+          "action": "Navigate to Transportation Management > Fleet Management > Manage Fleet.",
+          "expected_result": "Manage Fleet page is displayed."
+        },
+        {
+          "action": "Select a truck or trailer and update its capacity details (e.g., weight, volume).",
+          "expected_result": "Fleet asset capacity is accurately recorded."
+        },
+        {
+          "action": "Update the availability status of a fleet asset (e.g., 'In Service', 'Maintenance', 'Out of Service').",
+          "expected_result": "Fleet asset availability reflects its current operational status."
+        },
+        {
+          "action": "Assign drivers to specific trucks or routes, updating their availability.",
+          "expected_result": "Driver assignments and availability are current."
+        },
+        {
+          "action": "Navigate to Transportation Management > Setup and Maintenance > Manage Transportation Network > Set Up Workflow.",
+          "expected_result": "Workflow setup page is displayed."
+        },
+        {
+          "action": "Review or configure workflows that consider fleet capacity and availability during shipment planning.",
+          "expected_result": "Planning workflows are aligned with fleet constraints."
+        },
+        {
+          "action": "Navigate to Transportation Management > Transportation Planning > Shipments.",
+          "expected_result": "Shipments page is displayed."
+        },
+        {
+          "action": "Select a set of transportation orders and click 'Plan Shipments'.",
+          "expected_result": "Shipment Planning workbench opens."
+        },
+        {
+          "action": "Observe how the planning engine considers the updated fleet capacity and availability.",
+          "expected_result": "Proposed shipment plans utilize available fleet assets within their defined capacity and availability constraints."
+        },
+        {
+          "action": "Select a plan that uses internal fleet and build the shipment.",
+          "expected_result": "Shipment is created, assigned to an internal fleet asset, and status is 'Planned'."
+        }
+      ],
+      "expected_result": "Fleet capacity and availability are managed, and the shipment planning engine successfully utilizes this information to optimize internal fleet usage.",
+      "integration_touchpoints_used": [
+        "none"
+      ],
+      "l3_processes_covered": [
+        "Manage Fleet Trucks, Capacity and Availability",
+        "Set Up Workflow",
+        "Plan and Optimize Shipments"
+      ],
+      "taxonomy_l3": [
+        "Order to Cash > Transportation Management > Manage Fleet > Manage Fleet Trucks, Capacity and Availability",
+        "Order to Cash > Materials Management and Logistics > Manage Outbound Materials Management > Plan and Manage Shipments and Loads"
+      ],
+      "source": "e2e_flow_seed",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "E2E: Shipment Appointment Scheduling and Management",
+      "test_type": "Positive",
+      "flow_type": "e2e",
+      "l2_process": "Plan and Optimize Shipments, Manage Shipment Booking / Tendering, Manage Shipment Appointments",
+      "process_name": "Order to Cash",
+      "preconditions": "Shipments are planned and tendered. Dock doors and appointment slots are configured.",
+      "steps": [
+        {
+          "action": "Navigate to Transportation Management > Transportation Planning > Shipments.",
+          "expected_result": "Shipments page is displayed."
+        },
+        {
+          "action": "Select a planned and tendered shipment that requires an appointment.",
+          "expected_result": "Selected shipment details are displayed."
+        },
+        {
+          "action": "Click 'Manage Appointments' from the Actions menu.",
+          "expected_result": "Appointment Scheduling workbench opens."
+        },
+        {
+          "action": "View available dock doors and time slots at the destination facility.",
+          "expected_result": "Calendar or list of available appointment slots is displayed."
+        },
+        {
+          "action": "Select an appropriate date and time slot for the shipment's arrival/departure.",
+          "expected_result": "Appointment slot is chosen."
+        },
+        {
+          "action": "Confirm the appointment booking.",
+          "expected_result": "Shipment appointment is created and confirmed, and the shipment status may update to 'Appointment Scheduled'."
+        },
+        {
+          "action": "Communicate the appointment details to the carrier and destination facility.",
+          "expected_result": "All parties are aware of the scheduled appointment."
+        },
+        {
+          "action": "Navigate to Transportation Management > Tracking and Events > Track Shipments.",
+          "expected_result": "Track Shipments page is displayed."
+        },
+        {
+          "action": "Search for the shipment and monitor its progress towards the scheduled appointment.",
+          "expected_result": "Shipment tracking events are displayed, including arrival at the facility."
+        },
+        {
+          "action": "Upon shipment arrival, update the appointment status to 'Checked In'.",
+          "expected_result": "Appointment status reflects the actual arrival."
+        },
+        {
+          "action": "Upon completion of loading/unloading, update the appointment status to 'Checked Out'.",
+          "expected_result": "Appointment is completed, and the shipment status may update to 'Delivered'."
+        }
+      ],
+      "expected_result": "A shipment appointment is successfully scheduled, managed through check-in/check-out, and its status is tracked.",
+      "integration_touchpoints_used": [
+        "none"
+      ],
+      "l3_processes_covered": [
+        "Plan and Optimize Shipments",
+        "Manage Shipment Booking / Tendering",
+        "Manage Shipment Appointments",
+        "Manage Tracking and Events"
+      ],
+      "taxonomy_l3": [
+        "Order to Cash > Transportation Management > Manage Booking / Tendering > Manage Shipment Booking / Tendering",
+        "Order to Cash > Transportation Management > Manage Booking / Tendering > Manage Shipment Appointments"
+      ],
+      "source": "e2e_flow_seed",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "E2E: Analyze Transportation Performance and Costs",
+      "test_type": "Positive",
+      "flow_type": "e2e",
+      "l2_process": "Manage Transportation Orders, Plan and Optimize Shipments, Manage Freight Invoices",
+      "process_name": "Order to Cash",
+      "preconditions": "Multiple transportation orders, shipments, and freight invoices have been processed and completed.",
+      "steps": [
+        {
+          "action": "Navigate to Transportation Management > Transportation Planning > Transportation Orders.",
+          "expected_result": "Transportation Orders page is displayed."
+        },
+        {
+          "action": "Review a selection of completed transportation orders, noting planned vs. actual dates and costs.",
+          "expected_result": "Operational data from completed orders is observed."
+        },
+        {
+          "action": "Navigate to Transportation Management > Transportation Planning > Shipments.",
+          "expected_result": "Shipments page is displayed."
+        },
+        {
+          "action": "Review a selection of completed shipments, noting carrier performance, transit times, and service levels.",
+          "expected_result": "Operational data from completed shipments is observed."
+        },
+        {
+          "action": "Navigate to Transportation Management > Freight Payment > Freight Invoices.",
+          "expected_result": "Freight Invoices page is displayed."
+        },
+        {
+          "action": "Review a selection of audited and paid freight invoices, noting actual costs per shipment.",
+          "expected_result": "Financial data from completed invoices is observed."
+        },
+        {
+          "action": "Navigate to Transportation Management > Analytics > Transportation Management Dashboard.",
+          "expected_result": "Transportation Management Dashboard is displayed."
+        },
+        {
+          "action": "Review key performance indicators (KPIs) such as on-time delivery percentage, freight cost per mile/unit, and carrier performance.",
+          "expected_result": "High-level aggregated performance metrics are visible."
+        },
+        {
+          "action": "Drill down into specific reports or analyses, such as 'Freight Spend Analysis' or 'Carrier Performance Report'.",
+          "expected_result": "Detailed analytical reports are displayed."
+        },
+        {
+          "action": "Filter and analyze data by carrier, lane, mode, or time period to identify trends and areas for improvement.",
+          "expected_result": "Specific insights into transportation operations and costs are gained."
+        },
+        {
+          "action": "Export the analysis results for further external reporting or decision-making.",
+          "expected_result": "Data is successfully extracted for external use."
+        }
+      ],
+      "expected_result": "Transportation performance and costs are comprehensively analyzed using various reports and dashboards, providing actionable insights for optimization.",
+      "integration_touchpoints_used": [
+        "none"
+      ],
+      "l3_processes_covered": [
+        "Manage Transportation Orders",
+        "Plan and Optimize Shipments",
+        "Manage Freight Invoices",
+        "Analyze Transportation Management"
+      ],
+      "taxonomy_l3": [
+        "Hire to Retire > Talent Lifecycle > Manage Worker Performance > Manage Performance Improvement Plan",
+        "Order to Cash > Order Fulfillment > Analyze Order Fulfillment > Analyze Order Fulfillment Performance"
+      ],
+      "source": "e2e_flow_seed",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "E2E: Set Up Transportation Workflow and Rules",
+      "test_type": "Positive",
+      "flow_type": "e2e",
+      "l2_process": "Manage Transportation Master Data, Set Up Workflow, Manage Transportation Orders",
+      "process_name": "Order to Cash",
+      "preconditions": "Basic transportation master data (locations, carriers) is configured.",
+      "steps": [
+        {
+          "action": "Navigate to Transportation Management > Setup and Maintenance > Manage Transportation Master Data.",
+          "expected_result": "Manage Transportation Master Data page is displayed."
+        },
+        {
+          "action": "Verify or create new transportation zones, service levels, or equipment types that will be used in workflows.",
+          "expected_result": "Relevant master data is up-to-date."
+        },
+        {
+          "action": "Navigate to Transportation Management > Setup and Maintenance > Manage Transportation Network > Set Up Workflow.",
+          "expected_result": "Workflow setup page is displayed."
+        },
+        {
+          "action": "Click 'Create Workflow' and define a new workflow for automatic carrier assignment based on criteria.",
+          "expected_result": "New workflow definition is initiated."
+        },
+        {
+          "action": "Define conditions for the workflow, e.g., 'If Shipment Origin is 'X' AND Destination is 'Y' AND Weight > 'Z'.",
+          "expected_result": "Workflow conditions are specified."
+        },
+        {
+          "action": "Define actions for the workflow, e.g., 'Automatically assign Carrier 'ABC' and Service Level 'Standard''.",
+          "expected_result": "Workflow actions are configured."
+        },
+        {
+          "action": "Activate the newly created workflow.",
+          "expected_result": "Workflow is active and ready to be applied."
+        },
+        {
+          "action": "Navigate to Transportation Management > Transportation Planning > Transportation Orders.",
+          "expected_result": "Transportation Orders page is displayed."
+        },
+        {
+          "action": "Create a new transportation order that meets the conditions defined in the workflow.",
+          "expected_result": "New transportation order is generated."
+        },
+        {
+          "action": "Navigate to Transportation Management > Transportation Planning > Shipments.",
+          "expected_result": "Shipments page is displayed."
+        },
+        {
+          "action": "Select the new transportation order and click 'Plan Shipments'.",
+          "expected_result": "Shipment Planning workbench opens."
+        },
+        {
+          "action": "Observe that the workflow automatically applied the defined carrier and service level during planning.",
+          "expected_result": "The shipment plan reflects the automated carrier assignment from the workflow."
+        },
+        {
+          "action": "Build the shipment based on the workflow-driven plan.",
+          "expected_result": "Shipment is created with the carrier and service level automatically assigned by the workflow."
+        }
+      ],
+      "expected_result": "A transportation workflow is successfully set up and activated, automatically applying predefined rules for carrier assignment during shipment planning.",
+      "integration_touchpoints_used": [
+        "none"
+      ],
+      "l3_processes_covered": [
+        "Manage Transportation Master Data",
+        "Set Up Workflow",
+        "Manage Transportation Orders",
+        "Plan and Optimize Shipments"
+      ],
+      "taxonomy_l3": [
+        "Order to Cash > Transportation Management > Manage Transportation Network > Manage Transportation Master Data",
+        "Plan to Produce > Supply Chain Planning > Manage Order Promising > Manage Order Promising Rules"
+      ],
+      "source": "e2e_flow_seed",
+      "feature_tags": []
+    }
+  ],
+  "review_status": "approved",
+  "duplicates_skipped": 0,
+  "review_notes": "",
+  "reviewed_by": 49,
+  "reviewed_at": "2026-07-27T15:45:45.999179+00:00"
+}

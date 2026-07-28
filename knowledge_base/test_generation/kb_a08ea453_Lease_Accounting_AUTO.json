@@ -1,0 +1,622 @@
+{
+  "kb_id": "a08ea453-4662-445c-a4b9-906a587dc55c",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-28T01:13:07.386926+00:00",
+  "source": "sme_approved",
+  "oracle_version": "AUTO",
+  "confidence": 0.7,
+  "verified_by_human": true,
+  "expires_at": "2026-10-26T01:13:07.386934+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Lease Accounting",
+    "oracle_release": "AUTO",
+    "doc_type": "module_seed",
+    "provider": "",
+    "model": "",
+    "source_filename": "",
+    "process_name": "Lease Accounting \u2014 Coverage Expansion",
+    "business_context_type": "",
+    "business_context_values": []
+  },
+  "keywords": [
+    "accounting",
+    "activation",
+    "amend",
+    "auto",
+    "bicc",
+    "cancellation",
+    "contract",
+    "contracts",
+    "create",
+    "creation",
+    "data",
+    "draft",
+    "encumbrance",
+    "entries",
+    "existing",
+    "extract",
+    "generate",
+    "journal",
+    "lease",
+    "lease accounting",
+    "mass",
+    "method",
+    "module_seed",
+    "operating",
+    "option",
+    "period",
+    "post",
+    "prior",
+    "reject",
+    "renewal",
+    "report",
+    "term",
+    "using",
+    "validate",
+    "verify",
+    "with"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 15,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 7,
+    "negative_count": 2,
+    "boundary_count": 1,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Lease Accounting \u2014 Coverage Expansion",
+    "module": "Lease Accounting",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "fr_id": "LEAS-1",
+        "description": "Create Operating Lease Contract and Generate Lease Asset"
+      },
+      {
+        "fr_id": "LEAS-2",
+        "description": "Add Renewal Option to Existing Lease"
+      },
+      {
+        "fr_id": "LEAS-3",
+        "description": "Amend Lease Term and Verify Schedule Update"
+      },
+      {
+        "fr_id": "LEAS-4",
+        "description": "Mass Activation of Draft Lease Contracts"
+      },
+      {
+        "fr_id": "LEAS-5",
+        "description": "Mass Cancellation of Lease Contracts and Amendments"
+      },
+      {
+        "fr_id": "LEAS-6",
+        "description": "Generate Prior Period Lease Report"
+      },
+      {
+        "fr_id": "LEAS-7",
+        "description": "Extract Lease Data via BICC View Object"
+      },
+      {
+        "fr_id": "LEAS-8",
+        "description": "Post Lease Journal Entries Using Ledger Derivation"
+      },
+      {
+        "fr_id": "LEAS-9",
+        "description": "Validate Encumbrance Accounting Method for Lease Transactions"
+      },
+      {
+        "fr_id": "LEAS-10",
+        "description": "Reject Lease Creation with End Date Earlier Than Start Date"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Create Operating Lease Contract and Generate Lease Asset",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Lease Contract Creation",
+      "process_name": "Lease Accounting",
+      "preconditions": "User has Lease Accounting role; chart of accounts and lease accounting method configured.",
+      "test_data": "Lease ID: L001, Start Date: 2024-01-01, End Date: 2027-12-31, Payment Frequency: Monthly, Payment Amount: 10,000 USD, Asset Category: Equipment",
+      "steps": [
+        {
+          "action": "Navigate to Lease Accounting \u2192 Create Lease Contract.",
+          "expected_result": "Create Lease screen is displayed."
+        },
+        {
+          "action": "Enter lease details as per test data and save.",
+          "expected_result": "Lease contract L001 is saved with status Draft."
+        },
+        {
+          "action": "Activate the lease contract.",
+          "expected_result": "Lease status changes to Active and a lease asset record is created."
+        },
+        {
+          "action": "Open the generated lease asset.",
+          "expected_result": "Asset shows correct start/end dates, amount, and category."
+        }
+      ],
+      "expected_result": "Lease contract is created, activated, and a corresponding lease asset is generated with accurate details.",
+      "business_rules": "A lease asset must be generated upon activation of an operating lease contract.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Analyze Asset Lifecycle Management > Generate Asset Lifecycle Management Intelligence",
+        "Acquire to Retire > Lease Management > Manage Leased Assets > Create Lease"
+      ]
+    },
+    {
+      "tc_name": "Add Renewal Option to Existing Lease",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Lease Options",
+      "process_name": "Lease Accounting",
+      "preconditions": "Active lease contract L001 exists.",
+      "test_data": "Option Type: Renewal, Option Start Date: 2027-12-01, Option End Date: 2030-12-31, Option Payment: 9,500 USD/month",
+      "steps": [
+        {
+          "action": "Open lease contract L001.",
+          "expected_result": "Lease details screen is displayed."
+        },
+        {
+          "action": "Select 'Add Option' and enter renewal option details.",
+          "expected_result": "Option is saved under the lease."
+        },
+        {
+          "action": "View lease options list.",
+          "expected_result": "Renewal option appears with correct dates and payment amount."
+        }
+      ],
+      "expected_result": "Renewal option is successfully added and visible in the lease options list.",
+      "business_rules": "Lease options must be linked to the parent lease and reflect correct financial terms.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Plan Capital Assets > Evaluate Buy, Build, Lease Alternatives",
+        "Acquire to Retire > Lease Management > Manage Leased Assets > Create Lease"
+      ]
+    },
+    {
+      "tc_name": "Amend Lease Term and Verify Schedule Update",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Lease Amendments",
+      "process_name": "Lease Accounting",
+      "preconditions": "Active lease contract L001 with existing payment schedule.",
+      "test_data": "Amendment: Extend End Date to 2029-12-31, Increase Monthly Payment to 11,000 USD",
+      "steps": [
+        {
+          "action": "Open lease contract L001 and choose 'Create Amendment'.",
+          "expected_result": "Amendment entry screen appears."
+        },
+        {
+          "action": "Enter amendment details and submit.",
+          "expected_result": "Amendment is recorded and status becomes Pending Approval."
+        },
+        {
+          "action": "Approve the amendment.",
+          "expected_result": "Amendment status changes to Approved."
+        },
+        {
+          "action": "Review lease payment schedule.",
+          "expected_result": "Schedule reflects new end date and updated payment amount."
+        }
+      ],
+      "expected_result": "Lease amendment is processed and the payment schedule reflects the changes.",
+      "business_rules": "Approved lease amendments must recalculate future lease payments and liability.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Plan Capital Assets > Evaluate Buy, Build, Lease Alternatives",
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Establish Preventive Maintenance Schedule"
+      ]
+    },
+    {
+      "tc_name": "Mass Activation of Draft Lease Contracts",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Mass Activation",
+      "process_name": "Lease Accounting",
+      "preconditions": "Multiple lease contracts (L010, L011, L012) exist in Draft status with complete required fields.",
+      "test_data": "Lease IDs: L010, L011, L012",
+      "steps": [
+        {
+          "action": "Navigate to Lease Accounting \u2192 Mass Actions \u2192 Activate Leases.",
+          "expected_result": "Mass activation screen is displayed."
+        },
+        {
+          "action": "Select leases L010, L011, L012 and execute activation.",
+          "expected_result": "All selected leases change status to Active."
+        },
+        {
+          "action": "Verify each lease asset is created.",
+          "expected_result": "Three lease assets appear with correct details."
+        }
+      ],
+      "expected_result": "All selected draft leases are activated and corresponding assets are generated.",
+      "business_rules": "Mass activation must only succeed when each lease meets activation criteria.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Plan Capital Assets > Evaluate Buy, Build, Lease Alternatives",
+        "Acquire to Retire > Lease Management > Manage Leased Assets > Create Lease"
+      ]
+    },
+    {
+      "tc_name": "Mass Cancellation of Lease Contracts and Amendments",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Mass Cancellation",
+      "process_name": "Lease Accounting",
+      "preconditions": "Leases L020, L021 are Active; each has pending amendments.",
+      "test_data": "Lease IDs: L020, L021",
+      "steps": [
+        {
+          "action": "Navigate to Lease Accounting \u2192 Mass Actions \u2192 Cancel Leases.",
+          "expected_result": "Mass cancellation screen appears."
+        },
+        {
+          "action": "Select leases L020 and L021 and confirm cancellation.",
+          "expected_result": "Leases status changes to Cancelled; related amendments are also cancelled."
+        },
+        {
+          "action": "Run a lease liability report.",
+          "expected_result": "Cancelled leases no longer contribute to liability totals."
+        }
+      ],
+      "expected_result": "Selected leases and their amendments are cancelled and excluded from subsequent reporting.",
+      "business_rules": "Cancellation must cascade to related amendments and remove lease liability impact.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Plan Capital Assets > Evaluate Buy, Build, Lease Alternatives",
+        "Acquire to Retire > Lease Management > Manage Leased Assets > Create Lease"
+      ]
+    },
+    {
+      "tc_name": "Generate Prior Period Lease Report",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Lease Reporting",
+      "process_name": "Lease Accounting",
+      "preconditions": "Lease data exists for fiscal year 2023.",
+      "test_data": "Report Period: FY 2023",
+      "steps": [
+        {
+          "action": "Navigate to Lease Accounting \u2192 Reports \u2192 Lease Liability & ROU Asset Report.",
+          "expected_result": "Report parameter screen is displayed."
+        },
+        {
+          "action": "Select FY 2023 as the reporting period and run the report.",
+          "expected_result": "Report is generated showing lease liabilities and right\u2011of\u2011use assets for 2023."
+        },
+        {
+          "action": "Validate totals against known lease data.",
+          "expected_result": "Report totals match expected values."
+        }
+      ],
+      "expected_result": "Prior period lease report is produced with accurate liability and asset figures.",
+      "business_rules": "Lease reporting must be able to retrieve historical lease balances for any closed period.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Order to Cash > Receivables > Manage Accounts Receivable Balances > Close Receivables Accounting Period",
+        "Record to Report > Financial Control > Manage Revenue > Close Revenue Accounting Period"
+      ]
+    },
+    {
+      "tc_name": "Extract Lease Data via BICC View Object",
+      "test_type": "Integration",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Integration \u2013 BICC Extract",
+      "process_name": "Lease Accounting",
+      "preconditions": "BICC view object for Lease Accounting is configured and enabled.",
+      "test_data": "View Object: LEASE_EXTRACT_VW, Filter: Lease Status = Active",
+      "steps": [
+        {
+          "action": "Execute the BICC view object with the filter.",
+          "expected_result": "Result set returns all active lease records."
+        },
+        {
+          "action": "Compare extracted fields (Lease ID, Start Date, Liability) with source system.",
+          "expected_result": "All fields match source data."
+        }
+      ],
+      "expected_result": "BICC extraction returns accurate lease data consistent with the Lease Accounting module.",
+      "business_rules": "BICC view objects must reflect real\u2011time lease information for downstream consumption.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Plan Capital Assets > Evaluate Buy, Build, Lease Alternatives",
+        "Acquire to Retire > Lease Management > Manage Leased Assets > Create Lease"
+      ]
+    },
+    {
+      "tc_name": "Post Lease Journal Entries Using Ledger Derivation",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Accounting Integration",
+      "process_name": "Lease Accounting",
+      "preconditions": "Ledger Derivation rule for lease transactions is defined in Accounting Hub; lease L030 is active.",
+      "test_data": "Lease ID: L030, Transaction Type: Lease Payment, Amount: 15,000 USD",
+      "steps": [
+        {
+          "action": "Trigger lease payment processing for L030.",
+          "expected_result": "Lease payment transaction is created in Accounting Hub."
+        },
+        {
+          "action": "Run Accounting Hub import with ledger derivation.",
+          "expected_result": "Journal entry is posted to the correct ledger as per derivation rule."
+        },
+        {
+          "action": "Verify journal entry in General Ledger.",
+          "expected_result": "Entry appears with correct ledger, account, and amount."
+        }
+      ],
+      "expected_result": "Lease payment is posted to the appropriate ledger using the defined derivation rule.",
+      "business_rules": "Ledger derivation must route lease transactions to the designated ledger automatically.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Record to Report > Financial Control > Capture Transactions > Post Journal Entries and Update Ledger Balances",
+        "Record to Report > Financial Control > Capture Transactions > Record and Edit Standard Journal Entries"
+      ]
+    },
+    {
+      "tc_name": "Validate Encumbrance Accounting Method for Lease Transactions",
+      "test_type": "Configuration",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Accounting Method",
+      "process_name": "Lease Accounting",
+      "preconditions": "Accounting method set to 'Standard with Encumbrance' for the lease ledger.",
+      "test_data": "Lease ID: L040, Lease Payment Amount: 20,000 USD",
+      "steps": [
+        {
+          "action": "Process lease payment for L040.",
+          "expected_result": "Lease payment transaction is generated."
+        },
+        {
+          "action": "Post transaction to General Ledger.",
+          "expected_result": "Two journal lines are created: one encumbrance line and one expense line."
+        },
+        {
+          "action": "Review encumbrance balance.",
+          "expected_result": "Encumbrance balance reflects the lease payment amount."
+        }
+      ],
+      "expected_result": "Lease transaction creates appropriate encumbrance entries when the accounting method requires it.",
+      "business_rules": "When encumbrance accounting is selected, lease payments must generate encumbrance journal entries.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Order to Cash > Receivables > Bill Customers > Record Accounting for Billing Transactions",
+        "Record to Report > Financial Control > Manage Revenue > Record Accounting for Revenue Transactions"
+      ]
+    },
+    {
+      "tc_name": "Reject Lease Creation with End Date Earlier Than Start Date",
+      "test_type": "Negative",
+      "priority": "High",
+      "risk": "Low",
+      "l2_process": "Lease Contract Creation",
+      "process_name": "Lease Accounting",
+      "preconditions": "User has Lease Accounting role.",
+      "test_data": "Start Date: 2025-01-01, End Date: 2024-12-31",
+      "steps": [
+        {
+          "action": "Attempt to create a new lease contract with the above dates.",
+          "expected_result": "System displays validation error: 'End Date must be after Start Date' and prevents save."
+        }
+      ],
+      "expected_result": "Lease contract creation is blocked and appropriate error message is shown.",
+      "business_rules": "Lease end date must be later than start date.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Plan Capital Assets > Evaluate Buy, Build, Lease Alternatives",
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Contract Maintenance"
+      ]
+    },
+    {
+      "tc_name": "Partial Success on Mass Activation When a Lease Lacks Payment Terms",
+      "test_type": "Negative",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Mass Activation",
+      "process_name": "Lease Accounting",
+      "preconditions": "Leases L050 (complete) and L051 (missing payment frequency) are in Draft status.",
+      "test_data": "Lease IDs: L050, L051",
+      "steps": [
+        {
+          "action": "Execute mass activation for leases L050 and L051.",
+          "expected_result": "Lease L050 activates successfully; Lease L051 fails with error indicating missing payment terms."
+        },
+        {
+          "action": "Review activation log.",
+          "expected_result": "Log shows success for L050 and detailed error for L051."
+        }
+      ],
+      "expected_result": "Mass activation processes valid leases and reports errors for invalid ones without rolling back successful activations.",
+      "business_rules": "Mass actions must continue processing other records when individual records fail validation.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Plan Capital Assets > Evaluate Buy, Build, Lease Alternatives",
+        "Acquire to Retire > Lease Management > Manage Leased Assets > Create Lease"
+      ]
+    },
+    {
+      "tc_name": "Create Lease with Maximum Allowed Term Length",
+      "test_type": "Boundary",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Lease Contract Creation",
+      "process_name": "Lease Accounting",
+      "preconditions": "System parameter for maximum lease term is 99 years.",
+      "test_data": "Start Date: 2024-01-01, End Date: 2122-12-31 (99 years), Payment Frequency: Annual",
+      "steps": [
+        {
+          "action": "Create lease contract with the above dates.",
+          "expected_result": "Lease is saved and activated without error."
+        },
+        {
+          "action": "Verify lease term calculation.",
+          "expected_result": "System shows lease term of 99 years."
+        }
+      ],
+      "expected_result": "Lease with maximum term is accepted and correctly calculated.",
+      "business_rules": "Lease term must not exceed the configured maximum term length.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Lease Management > Manage Leased Assets > Create Lease",
+        "Lead to Order > Sales > Manage Customer Contracts > Create Customer Contract"
+      ]
+    },
+    {
+      "tc_name": "Configure Lease Accounting Rule Mapping for Charge Account",
+      "test_type": "Configuration",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Accounting Rules Management",
+      "process_name": "Lease Accounting",
+      "preconditions": "Accounting rule level and mapping set are available; charge account segment defined.",
+      "test_data": "Rule: If Business Unit = 100 and Department = 500 then Charge Account = 6000\u2011LEASE\u2011CHG",
+      "steps": [
+        {
+          "action": "Navigate to Accounting Rules \u2192 Create Mapping Set.",
+          "expected_result": "Mapping set creation screen appears."
+        },
+        {
+          "action": "Define condition and assign charge account as per test data.",
+          "expected_result": "Mapping set is saved."
+        },
+        {
+          "action": "Create a lease invoice for a requisition with Business Unit 100 and Department 500.",
+          "expected_result": "Invoice automatically uses charge account 6000\u2011LEASE\u2011CHG."
+        }
+      ],
+      "expected_result": "Charge account is automatically assigned based on the configured accounting rule.",
+      "business_rules": "Accounting rule mappings must drive automatic charge account selection for lease\u2011related transactions.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Lead to Order > Sales > Manage Incentive Compensation > Configure Credit and Rollup Rules",
+        "Acquire to Retire > Asset Lifecycle Management > Plan Capital Assets > Evaluate Buy, Build, Lease Alternatives"
+      ]
+    },
+    {
+      "tc_name": "Lease Payment Triggers Automatic Cash Receipt Creation",
+      "test_type": "Integration",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Lease Payment Processing",
+      "process_name": "Lease Accounting",
+      "preconditions": "Cash Management is enabled; lease L060 has an outstanding payment.",
+      "test_data": "Lease Payment Amount: 12,500 USD",
+      "steps": [
+        {
+          "action": "Process lease payment for L060.",
+          "expected_result": "Payment transaction is posted."
+        },
+        {
+          "action": "System automatically creates a cash receipt linked to the lease payment.",
+          "expected_result": "Cash receipt record appears with matching amount and reference to lease L060."
+        },
+        {
+          "action": "Verify receipt posting in Cash Management.",
+          "expected_result": "Receipt is posted and bank balance is updated."
+        }
+      ],
+      "expected_result": "Lease payment processing automatically generates a corresponding cash receipt.",
+      "business_rules": "Lease payments must create cash receipts to reflect cash inflow in the treasury subsystem.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Record to Report > Financial Control > Manage Receipt Accounting > Record Receipt Accounting",
+        "Record to Report > Financial Control > Manage Receipt Accounting > Review Receipt Accounting"
+      ]
+    },
+    {
+      "tc_name": "Reconcile Lease Liability Between Lease Accounting and General Ledger",
+      "test_type": "Reconciliation",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Reconciliation",
+      "process_name": "Lease Accounting",
+      "preconditions": "Month\u2011end close completed; lease liability balance in Lease Accounting is 1,200,000 USD.",
+      "test_data": "GL Account: 2100\u2011LEASE\u2011LIAB, Expected Balance: 1,200,000 USD",
+      "steps": [
+        {
+          "action": "Run Lease Accounting liability balance report.",
+          "expected_result": "Report shows total lease liability of 1,200,000 USD."
+        },
+        {
+          "action": "Run General Ledger trial balance for account 2100\u2011LEASE\u2011LIAB.",
+          "expected_result": "GL balance is displayed."
+        },
+        {
+          "action": "Compare the two balances.",
+          "expected_result": "Both balances match exactly."
+        }
+      ],
+      "expected_result": "Lease liability balances are consistent between Lease Accounting and General Ledger.",
+      "business_rules": "Lease liabilities must be synchronized with the General Ledger for accurate financial reporting.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Plan Capital Assets > Evaluate Buy, Build, Lease Alternatives",
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Report and Reconcile Asset Activities"
+      ]
+    }
+  ],
+  "review_status": "approved",
+  "duplicates_skipped": 0,
+  "review_notes": "",
+  "reviewed_by": 49,
+  "reviewed_at": "2026-07-28T01:51:35.013942+00:00"
+}

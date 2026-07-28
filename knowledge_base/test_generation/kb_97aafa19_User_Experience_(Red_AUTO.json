@@ -1,0 +1,587 @@
+{
+  "kb_id": "97aafa19-a8d0-43e4-bb32-88b343b5f1cd",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-28T02:41:20.454498+00:00",
+  "source": "sme_approved",
+  "oracle_version": "AUTO",
+  "confidence": 0.7,
+  "verified_by_human": true,
+  "expires_at": "2026-10-26T02:41:20.454503+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "User Experience (Redwood)",
+    "oracle_release": "AUTO",
+    "doc_type": "module_seed",
+    "provider": "",
+    "model": "",
+    "source_filename": "",
+    "process_name": "User Experience (Redwood) \u2014 Coverage Expansion",
+    "business_context_type": "",
+    "business_context_values": []
+  },
+  "keywords": [
+    "(keyboard",
+    "(maximum",
+    "accessibility",
+    "across",
+    "after",
+    "appears",
+    "assistance",
+    "attempt",
+    "auto",
+    "capture",
+    "check",
+    "compliance",
+    "component",
+    "consistent",
+    "create",
+    "custom",
+    "data",
+    "deprecated",
+    "device",
+    "feel",
+    "limit",
+    "look",
+    "mobile",
+    "modern",
+    "module_seed",
+    "modules",
+    "navigation",
+    "navigation)",
+    "page",
+    "quarterly",
+    "redwood",
+    "rendering",
+    "responsiveness",
+    "safety",
+    "suggestion",
+    "telemetry",
+    "upgrade",
+    "user experience (redwood)",
+    "using",
+    "validate",
+    "verify"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 17,
+    "requirements_count": 17,
+    "elapsed_seconds": 0,
+    "positive_count": 13,
+    "negative_count": 1,
+    "boundary_count": 1,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "User Experience (Redwood) \u2014 Coverage Expansion",
+    "module": "User Experience (Redwood)",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "fr_id": "USER-1",
+        "description": "Verify modern look and feel rendering"
+      },
+      {
+        "fr_id": "USER-2",
+        "description": "Validate consistent navigation across modules"
+      },
+      {
+        "fr_id": "USER-3",
+        "description": "Check responsiveness on mobile device"
+      },
+      {
+        "fr_id": "USER-4",
+        "description": "Validate accessibility compliance (keyboard navigation)"
+      },
+      {
+        "fr_id": "USER-5",
+        "description": "Telemetry data capture on page load"
+      },
+      {
+        "fr_id": "USER-6",
+        "description": "AI assistance suggestion appears on form entry"
+      },
+      {
+        "fr_id": "USER-7",
+        "description": "Create custom Redwood page using Visual Builder Studio"
+      },
+      {
+        "fr_id": "USER-8",
+        "description": "Attempt to use a deprecated classic component in a Redwood page"
+      },
+      {
+        "fr_id": "USER-9",
+        "description": "Validate component rendering limit (maximum components per page)"
+      },
+      {
+        "fr_id": "USER-10",
+        "description": "Verify upgrade safety after quarterly Redwood update"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Verify modern look and feel rendering",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Low",
+      "l2_process": "UI Appearance",
+      "process_name": "User Experience (Redwood)",
+      "preconditions": "User logged into an Oracle Fusion application with Redwood enabled.",
+      "test_data": "N/A",
+      "steps": [
+        {
+          "action": "Navigate to any Redwood-enabled page (e.g., Benefits module).",
+          "expected_result": "Page displays clean layout, elegant typography, and modern color scheme as described in Redwood design system."
+        }
+      ],
+      "expected_result": "The page conforms to Redwood visual standards without visual artifacts.",
+      "business_rules": "Redwood pages must present a modern look and feel across all modules.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Skills and Knowledge > Manage Super User Network",
+        "Risk and Compliance > Risk and Compliance > Manage Risks and Controls > Manage User Access Certification"
+      ]
+    },
+    {
+      "tc_name": "Validate consistent navigation across modules",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Navigation Consistency",
+      "process_name": "User Experience (Redwood)",
+      "preconditions": "Redwood UI is active for at least two different modules (e.g., Sales and Self\u2011Service Procurement).",
+      "test_data": "N/A",
+      "steps": [
+        {
+          "action": "Open the main navigation menu in the Sales module.",
+          "expected_result": "Menu items follow Redwood navigation pattern."
+        },
+        {
+          "action": "Switch to the Self\u2011Service Procurement module and open its main navigation menu.",
+          "expected_result": "Menu items appear with the same layout, icons, and interaction behavior as in Sales."
+        }
+      ],
+      "expected_result": "Navigation experience is identical in structure and behavior across modules.",
+      "business_rules": "Redwood must provide a unified navigation experience throughout the application.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Skills and Knowledge > Manage Super User Network",
+        "Lead to Order > Sales > Manage Subscriptions > Validate and Approve Subscription"
+      ]
+    },
+    {
+      "tc_name": "Check responsiveness on mobile device",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Responsive Design",
+      "process_name": "User Experience (Redwood)",
+      "preconditions": "Access to a mobile device or emulator with internet connectivity.",
+      "test_data": "N/A",
+      "steps": [
+        {
+          "action": "Open a Redwood page (e.g., Compensation) on the mobile device.",
+          "expected_result": "UI elements reflow appropriately, maintaining readability and usability."
+        }
+      ],
+      "expected_result": "The page adapts to the smaller screen without loss of functionality.",
+      "business_rules": "Redwood UI must be consumer\u2011grade and work across devices without dedicated training.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Skills and Knowledge > Manage Super User Network",
+        "Hire to Retire > Talent Lifecycle > Manage Worker Performance > Performance Check Ins"
+      ]
+    },
+    {
+      "tc_name": "Validate accessibility compliance (keyboard navigation)",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Accessibility",
+      "process_name": "User Experience (Redwood)",
+      "preconditions": "Redwood page loaded in a browser that supports keyboard focus indicators.",
+      "test_data": "N/A",
+      "steps": [
+        {
+          "action": "Press Tab repeatedly to move focus through interactive elements on the page.",
+          "expected_result": "Focus moves in a logical order and is visibly highlighted on each element."
+        }
+      ],
+      "expected_result": "All interactive components are reachable via keyboard and meet basic accessibility standards.",
+      "business_rules": "Redwood incorporates built\u2011in accessibility features.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Skills and Knowledge > Manage Super User Network",
+        "Lead to Order > Sales > Manage Subscriptions > Validate and Approve Subscription"
+      ]
+    },
+    {
+      "tc_name": "Telemetry data capture on page load",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Telemetry",
+      "process_name": "User Experience (Redwood)",
+      "preconditions": "Telemetry logging enabled in the environment.",
+      "test_data": "N/A",
+      "steps": [
+        {
+          "action": "Open a Redwood page and observe the backend telemetry logs.",
+          "expected_result": "A telemetry entry records page load time, user ID, and component identifiers."
+        }
+      ],
+      "expected_result": "Telemetry is generated automatically for the Redwood experience.",
+      "business_rules": "Redwood platform provides built\u2011in telemetry for each experience.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Order to Cash > Materials Management and Logistics > Manage Value-Added Services > Capture Genealogy Data",
+        "Cloud Service Management > Manage Cloud Service > Secure Cloud Applications and Data > Manage Data"
+      ]
+    },
+    {
+      "tc_name": "AI assistance suggestion appears on form entry",
+      "test_type": "Positive",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "AI Assistance",
+      "process_name": "User Experience (Redwood)",
+      "preconditions": "AI assistance feature enabled for the user role.",
+      "test_data": "Partial input in a data entry field (e.g., entering 'John' in an employee name field).",
+      "steps": [
+        {
+          "action": "Begin typing into a Redwood form field.",
+          "expected_result": "AI\u2011driven suggestion dropdown appears offering completions."
+        }
+      ],
+      "expected_result": "User receives context\u2011aware suggestions that reduce data entry effort.",
+      "business_rules": "Redwood integrates AI to boost intuitive interaction.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Skills and Knowledge > Manage Super User Network",
+        "Record to Report > Financial Control > Manage Direct Taxes > Prepare Tax Journal Entry"
+      ]
+    },
+    {
+      "tc_name": "Create custom Redwood page using Visual Builder Studio",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Customization",
+      "process_name": "User Experience (Redwood)",
+      "preconditions": "Access to Visual Builder Studio with appropriate permissions.",
+      "test_data": "Simple form component with two fields (e.g., 'Request Title' and 'Description').",
+      "steps": [
+        {
+          "action": "In Visual Builder Studio, add a new page using Redwood component library and place the simple form.",
+          "expected_result": "Page is saved and deployed without errors."
+        },
+        {
+          "action": "Navigate to the newly created page in the Fusion application.",
+          "expected_result": "Custom page renders using Redwood styling and behaves like native pages."
+        }
+      ],
+      "expected_result": "Custom page is functional and visually consistent with Redwood standards.",
+      "business_rules": "Redwood provides upgrade\u2011safe, enterprise\u2011grade UX components for low\u2011code customization.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Lease Management > Manage Leased Assets > Create Lease",
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Skills and Knowledge > Manage Super User Network"
+      ]
+    },
+    {
+      "tc_name": "Attempt to use a deprecated classic component in a Redwood page",
+      "test_type": "Negative",
+      "priority": "Medium",
+      "risk": "High",
+      "l2_process": "Component Compatibility",
+      "process_name": "User Experience (Redwood)",
+      "preconditions": "Redwood page under development in Visual Builder Studio.",
+      "test_data": "Classic UI component (e.g., legacy table widget).",
+      "steps": [
+        {
+          "action": "Drag the classic component onto a Redwood page canvas.",
+          "expected_result": "System rejects the component and displays an error indicating incompatibility."
+        }
+      ],
+      "expected_result": "Page cannot be saved until only Redwood\u2011compatible components are used.",
+      "business_rules": "Only upgrade\u2011safe Redwood components may be used in Redwood pages.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Skills and Knowledge > Manage Super User Network",
+        "Risk and Compliance > Risk and Compliance > Manage Risks and Controls > Manage User Access Certification"
+      ]
+    },
+    {
+      "tc_name": "Validate component rendering limit (maximum components per page)",
+      "test_type": "Boundary",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Performance/Boundary",
+      "process_name": "User Experience (Redwood)",
+      "preconditions": "Visual Builder Studio open with a new Redwood page.",
+      "test_data": "Add 150 lightweight Redwood components (e.g., buttons).",
+      "steps": [
+        {
+          "action": "Attempt to add components beyond the documented limit (e.g., 120).",
+          "expected_result": "System warns about performance impact or prevents addition."
+        }
+      ],
+      "expected_result": "Page respects documented component count limits to maintain performance.",
+      "business_rules": "Redwood enforces scalability constraints for enterprise\u2011grade pages.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Skills and Knowledge > Manage Super User Network",
+        "Lead to Order > Sales > Manage Subscriptions > Validate and Approve Subscription"
+      ]
+    },
+    {
+      "tc_name": "Verify upgrade safety after quarterly Redwood update",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Upgrade Safety",
+      "process_name": "User Experience (Redwood)",
+      "preconditions": "Custom Redwood page deployed in a test environment; quarterly update applied to the platform.",
+      "test_data": "N/A",
+      "steps": [
+        {
+          "action": "Apply the latest quarterly Redwood update.",
+          "expected_result": "Custom page remains functional and UI appearance unchanged."
+        }
+      ],
+      "expected_result": "Customizations survive platform upgrades without regression.",
+      "business_rules": "Redwood components are upgrade\u2011safe across quarterly releases.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Portfolio > Prioritise and Update OCA Services Roadmap",
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Mandatory Quarterly Release"
+      ]
+    },
+    {
+      "tc_name": "Check error handling when telemetry service is unavailable",
+      "test_type": "Exception",
+      "priority": "Medium",
+      "risk": "High",
+      "l2_process": "Exception Handling",
+      "process_name": "User Experience (Redwood)",
+      "preconditions": "Telemetry backend service stopped.",
+      "test_data": "N/A",
+      "steps": [
+        {
+          "action": "Open a Redwood page while telemetry service is down.",
+          "expected_result": "Page loads normally; telemetry error is logged but does not affect UI."
+        }
+      ],
+      "expected_result": "User experience is unaffected; system degrades gracefully.",
+      "business_rules": "Telemetry failures must not interrupt user interaction.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Establish Service Level Agreements",
+        "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Portfolio > Conduct Feasibility Study for Each New, Changed or Decommissioned Service"
+      ]
+    },
+    {
+      "tc_name": "Validate that Redwood UI reduces training steps for a new user",
+      "test_type": "Positive",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "User Adoption",
+      "process_name": "User Experience (Redwood)",
+      "preconditions": "Two user groups: one using classic UI, another using Redwood UI.",
+      "test_data": "Task list: create a new expense report.",
+      "steps": [
+        {
+          "action": "Observe the number of clicks and help prompts required for each group to complete the task.",
+          "expected_result": "Redwood user completes the task with fewer clicks and no additional training prompts."
+        }
+      ],
+      "expected_result": "Redwood UI demonstrates reduced training effort as claimed.",
+      "business_rules": "Intuitive Redwood design should lower training cost and error rates.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Skills and Knowledge > Manage Training Tools",
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Skills and Knowledge > Manage Training Content"
+      ]
+    },
+    {
+      "tc_name": "Test integration of Redwood page with classic UI navigation",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Integration",
+      "process_name": "User Experience (Redwood)",
+      "preconditions": "Application contains both classic and Redwood pages linked via navigation menu.",
+      "test_data": "N/A",
+      "steps": [
+        {
+          "action": "From a classic page, click a link that opens a Redwood page.",
+          "expected_result": "Navigation occurs smoothly; Redwood page loads without visual break."
+        },
+        {
+          "action": "Return to the classic page using the back button.",
+          "expected_result": "Classic page restores its original state."
+        }
+      ],
+      "expected_result": "Seamless transition between classic and Redwood experiences.",
+      "business_rules": "Redwood adoption must coexist with legacy pages during migration.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Background Checks with Partner Integration",
+        "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Test and Accept Asset"
+      ]
+    },
+    {
+      "tc_name": "Verify that Redwood UI enforces role\u2011based visibility of components",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Security/Authorization",
+      "process_name": "User Experience (Redwood)",
+      "preconditions": "Two user roles: Manager (has access) and Employee (no access).",
+      "test_data": "Redwood page containing a component marked as 'Manager only'.",
+      "steps": [
+        {
+          "action": "Log in as Manager and open the Redwood page.",
+          "expected_result": "Component is visible."
+        },
+        {
+          "action": "Log out and log in as Employee, then open the same page.",
+          "expected_result": "Component is hidden or disabled."
+        }
+      ],
+      "expected_result": "Component visibility respects role\u2011based security.",
+      "business_rules": "Redwood components honor standard Fusion security model.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Skills and Knowledge > Manage Super User Network",
+        "Record to Report > Financial Control > Manage Budgets > Define Budget Components"
+      ]
+    },
+    {
+      "tc_name": "Assess impact of Redwood UI on error rate during data entry",
+      "test_type": "Positive",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Error Reduction",
+      "process_name": "User Experience (Redwood)",
+      "preconditions": "Two groups performing identical data entry tasks on classic vs Redwood UI.",
+      "test_data": "Sample data set with intentional entry errors.",
+      "steps": [
+        {
+          "action": "Record number of validation errors triggered for each group.",
+          "expected_result": "Redwood group shows fewer errors due to intuitive field design and AI suggestions."
+        }
+      ],
+      "expected_result": "Redwood UI contributes to lower error rates as described in the evidence.",
+      "business_rules": "Intuitive interface reduces user errors.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Plan Capital Assets > Assess Risks",
+        "Cloud Service Management > Manage Cloud Service > Secure Cloud Applications and Data > Manage Data"
+      ]
+    },
+    {
+      "tc_name": "Confirm that Redwood UI supports multi\u2011language localization",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Internationalization",
+      "process_name": "User Experience (Redwood)",
+      "preconditions": "Application language set to a non\u2011English locale (e.g., French).",
+      "test_data": "N/A",
+      "steps": [
+        {
+          "action": "Open any Redwood page after changing the language setting.",
+          "expected_result": "All UI text, dates, and number formats adapt to the selected locale."
+        }
+      ],
+      "expected_result": "Redwood pages correctly localize content.",
+      "business_rules": "Redwood platform provides built\u2011in internationalization support.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Skills and Knowledge > Manage Super User Network",
+        "Order to Cash > Materials Management and Logistics > Manage Outbound Materials Management > Process and Confirm Shipments"
+      ]
+    },
+    {
+      "tc_name": "Validate that low\u2011code Visual Builder Studio respects Redwood component versioning",
+      "test_type": "Configuration",
+      "priority": "Low",
+      "risk": "Medium",
+      "l2_process": "Configuration Management",
+      "process_name": "User Experience (Redwood)",
+      "preconditions": "Visual Builder Studio project using a specific Redwood component version.",
+      "test_data": "Component version 1.2.0.",
+      "steps": [
+        {
+          "action": "Upgrade the Redwood library to version 1.3.0 in the studio.",
+          "expected_result": "Existing page updates automatically to the new component version without breaking functionality."
+        }
+      ],
+      "expected_result": "Component versioning is handled transparently, ensuring consistency.",
+      "business_rules": "Redwood components are upgrade\u2011safe and version\u2011managed.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Configuration Updates",
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Skills and Knowledge > Manage Super User Network"
+      ]
+    }
+  ],
+  "review_status": "approved",
+  "duplicates_skipped": 0,
+  "review_notes": "",
+  "reviewed_by": 49,
+  "reviewed_at": "2026-07-28T05:08:32.121159+00:00"
+}

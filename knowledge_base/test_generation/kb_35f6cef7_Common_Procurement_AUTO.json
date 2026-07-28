@@ -1,0 +1,675 @@
+{
+  "kb_id": "35f6cef7-fea3-4e1e-afc7-d58e40ede2e5",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-28T00:35:30.470190+00:00",
+  "source": "sme_approved",
+  "oracle_version": "AUTO",
+  "confidence": 0.9,
+  "verified_by_human": true,
+  "expires_at": "2026-10-26T00:35:30.470195+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Common Procurement",
+    "oracle_release": "AUTO",
+    "doc_type": "module_seed",
+    "provider": "",
+    "model": "",
+    "source_filename": "",
+    "process_name": "Common Procurement \u2014 Coverage Expansion",
+    "business_context_type": "",
+    "business_context_values": []
+  },
+  "keywords": [
+    "agent",
+    "attempt",
+    "attempts",
+    "auto",
+    "basic",
+    "common procurement",
+    "configure",
+    "create",
+    "creation",
+    "enterprise",
+    "favorite",
+    "mandatory",
+    "mark",
+    "measure",
+    "missing",
+    "module_seed",
+    "negotiation",
+    "non\u2011agent",
+    "order",
+    "portal",
+    "privileges",
+    "procurement",
+    "purchase",
+    "receive",
+    "requisition",
+    "structure",
+    "supplier",
+    "unauthorized",
+    "unit",
+    "verify",
+    "with"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 16,
+    "requirements_count": 16,
+    "elapsed_seconds": 0,
+    "positive_count": 8,
+    "negative_count": 5,
+    "boundary_count": 1,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Common Procurement \u2014 Coverage Expansion",
+    "module": "Common Procurement",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "fr_id": "COMM-1",
+        "description": "Create Procurement Agent and Verify Requisition Creation"
+      },
+      {
+        "fr_id": "COMM-2",
+        "description": "Attempt Requisition Creation by Non\u2011Agent User"
+      },
+      {
+        "fr_id": "COMM-3",
+        "description": "Configure Basic Enterprise Structure for Procurement"
+      },
+      {
+        "fr_id": "COMM-4",
+        "description": "Create Unit of Measure with Extreme Conversion Factor"
+      },
+      {
+        "fr_id": "COMM-5",
+        "description": "Mark Purchase Order as Favorite and Access via Favorites Icon"
+      },
+      {
+        "fr_id": "COMM-6",
+        "description": "Attempt to Mark Purchase Order as Favorite without Sufficient Permission"
+      },
+      {
+        "fr_id": "COMM-7",
+        "description": "Configure Supplier Portal Privileges \u2013 View\u2011Only vs Full Access"
+      },
+      {
+        "fr_id": "COMM-8",
+        "description": "Supplier Attempts Unauthorized Purchase Order Creation"
+      },
+      {
+        "fr_id": "COMM-9",
+        "description": "Create RFQ Negotiation and Receive Supplier Quotations"
+      },
+      {
+        "fr_id": "COMM-10",
+        "description": "Create RFQ with Missing Mandatory Fields"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Create Procurement Agent and Verify Requisition Creation",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Procurement Agent Management",
+      "process_name": "Common Procurement",
+      "preconditions": "User exists in Oracle Fusion; admin access to Setup and Maintenance.",
+      "test_data": "Employee ID: 12345, Business Unit: BU01, Role: Procurement Agent",
+      "steps": [
+        {
+          "action": "Navigate to Setup and Maintenance \u2192 Define Common Procurement Configuration \u2192 Create Procurement Agent.",
+          "expected_result": "Form to create procurement agent is displayed."
+        },
+        {
+          "action": "Enter employee ID 12345, select Business Unit BU01, assign Procurement Agent role, and save.",
+          "expected_result": "Procurement agent record is saved successfully."
+        },
+        {
+          "action": "Log in as employee 12345 and navigate to Requisition entry screen.",
+          "expected_result": "Requisition entry screen is accessible."
+        },
+        {
+          "action": "Create a new requisition with required fields (item, quantity, cost center) and submit.",
+          "expected_result": "Requisition is created and appears in My Requisitions list."
+        }
+      ],
+      "expected_result": "Employee assigned as procurement agent can successfully create a requisition.",
+      "business_rules": "Only employees designated as procurement agents for a business unit may create requisitions for that unit.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Source to Pay > Purchasing > Manage Requisitions > Create Requisition",
+        "Source to Pay > Purchasing > Manage Procurement Cards > Verify Procurement Card Transactions"
+      ]
+    },
+    {
+      "tc_name": "Attempt Requisition Creation by Non\u2011Agent User",
+      "test_type": "Negative",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Procurement Agent Management",
+      "process_name": "Common Procurement",
+      "preconditions": "User without Procurement Agent role exists; logged into Fusion.",
+      "test_data": "Employee ID: 67890, Business Unit: BU01",
+      "steps": [
+        {
+          "action": "Log in as employee 67890 and navigate to Requisition entry screen.",
+          "expected_result": "Requisition entry screen is displayed."
+        },
+        {
+          "action": "Attempt to fill required fields and click Submit.",
+          "expected_result": "System displays an authorization error and prevents submission."
+        }
+      ],
+      "expected_result": "User without procurement agent role cannot create a requisition; appropriate error is shown.",
+      "business_rules": "Requisition creation is restricted to authorized procurement agents.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Skills and Knowledge > Manage Super User Network",
+        "Hire to Retire > Applicant Lifecycle > Create and Manage Job Requisitions > Manage Job Requisition Lifecycle"
+      ]
+    },
+    {
+      "tc_name": "Configure Basic Enterprise Structure for Procurement",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Enterprise Structure Configuration",
+      "process_name": "Common Procurement",
+      "preconditions": "Admin access to Setup and Maintenance.",
+      "test_data": "Inventory Org: INV01, Workday Shift: 8\u2011hr, Content Zone: CZ01, Catalog: CAT01, UOM: EA (conversion 1), UOM: KG (conversion 0.001)",
+      "steps": [
+        {
+          "action": "Navigate to Setup and Maintenance \u2192 Configure Basic Enterprise Structure for Procurement.",
+          "expected_result": "Configuration task page is opened."
+        },
+        {
+          "action": "Create inventory organization INV01 and save.",
+          "expected_result": "Inventory organization INV01 is created."
+        },
+        {
+          "action": "Create workday shift pattern (8\u2011hr) and assign to INV01.",
+          "expected_result": "Shift pattern is associated with the organization."
+        },
+        {
+          "action": "Create common content zone CZ01 and catalog CAT01 linked to business unit.",
+          "expected_result": "Content zone and catalog are available for requisitioning."
+        },
+        {
+          "action": "Define units of measure EA and KG with standard conversions.",
+          "expected_result": "Units of measure are saved and usable in requisitions."
+        }
+      ],
+      "expected_result": "All enterprise structure elements are created and available for procurement processes.",
+      "business_rules": "Each procurement business unit must have an associated inventory organization, shift, content zone, and catalog.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Set Up and Configure Asset",
+        "Acquire to Retire > Asset Lifecycle Management > Manage Customer Asset Information > Configure Customer Asset"
+      ]
+    },
+    {
+      "tc_name": "Create Unit of Measure with Extreme Conversion Factor",
+      "test_type": "Boundary",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Enterprise Structure Configuration",
+      "process_name": "Common Procurement",
+      "preconditions": "Enterprise structure task open; user has permission to define UOMs.",
+      "test_data": "UOM: MICRO (conversion factor 0.000001 to base unit)",
+      "steps": [
+        {
+          "action": "Enter new unit of measure name MICRO with conversion factor 0.000001.",
+          "expected_result": "System accepts the conversion factor and saves the UOM."
+        },
+        {
+          "action": "Create a requisition using MICRO as the unit of measure.",
+          "expected_result": "Requisition is saved; quantity calculations reflect the extreme conversion."
+        }
+      ],
+      "expected_result": "System correctly handles very small conversion factors without error.",
+      "business_rules": "Conversion factors must be numeric and within system\u2011defined precision limits.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Risk and Compliance > Risk and Compliance > Manage Risks and Controls > Create and Monitor Application Configuration Controls",
+        "Acquire to Retire > Lease Management > Manage Leased Assets > Create Lease"
+      ]
+    },
+    {
+      "tc_name": "Mark Purchase Order as Favorite and Access via Favorites Icon",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Favorites Management",
+      "process_name": "Common Procurement",
+      "preconditions": "User has an existing purchase order (PO# 450001).",
+      "test_data": "PO Number: 450001",
+      "steps": [
+        {
+          "action": "Open the view page for PO# 450001.",
+          "expected_result": "Purchase order details are displayed."
+        },
+        {
+          "action": "Click the star icon next to the PO title.",
+          "expected_result": "Star becomes highlighted, indicating PO is marked as favorite."
+        },
+        {
+          "action": "Click the Favorites icon in the global header.",
+          "expected_result": "Favorites dialog appears showing PO# 450001 in the list."
+        },
+        {
+          "action": "Select PO# 450001 from the Favorites list.",
+          "expected_result": "System navigates directly to the PO view page."
+        }
+      ],
+      "expected_result": "Purchase order can be marked as favorite and accessed quickly via the Favorites icon.",
+      "business_rules": "Favorites are user\u2011specific and persist across sessions.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Source to Pay > Purchasing > Manage Purchase Orders > Create Purchase Order",
+        "Source to Pay > Purchasing > Manage Purchase Orders > Approve Purchase Order"
+      ]
+    },
+    {
+      "tc_name": "Attempt to Mark Purchase Order as Favorite without Sufficient Permission",
+      "test_type": "Negative",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Favorites Management",
+      "process_name": "Common Procurement",
+      "preconditions": "User has read\u2011only access to purchase orders.",
+      "test_data": "PO Number: 450002",
+      "steps": [
+        {
+          "action": "Open the view page for PO# 450002.",
+          "expected_result": "Purchase order details are displayed."
+        },
+        {
+          "action": "Click the star icon next to the PO title.",
+          "expected_result": "Star remains unhighlighted and a tooltip indicates insufficient privileges."
+        }
+      ],
+      "expected_result": "User without edit permission cannot mark the purchase order as a favorite.",
+      "business_rules": "Only users with appropriate access rights can modify favorites for a purchasing document.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Source to Pay > Purchasing > Manage Purchase Orders > Create Purchase Order",
+        "Source to Pay > Purchasing > Manage Purchase Orders > Approve Purchase Order"
+      ]
+    },
+    {
+      "tc_name": "Configure Supplier Portal Privileges \u2013 View\u2011Only vs Full Access",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Supplier Portal Configuration",
+      "process_name": "Common Procurement",
+      "preconditions": "Admin access to Supplier Portal setup; supplier record exists.",
+      "test_data": "Supplier: ACME Corp, Privilege Set: View\u2011Only, Full Access",
+      "steps": [
+        {
+          "action": "Navigate to Supplier Portal \u2192 Manage Supplier Privileges.",
+          "expected_result": "Supplier privilege management screen is displayed."
+        },
+        {
+          "action": "Select supplier ACME Corp and assign View\u2011Only privilege.",
+          "expected_result": "Privilege is saved; supplier can only view catalogs and orders."
+        },
+        {
+          "action": "Log in as supplier ACME Corp and attempt to create a purchase order.",
+          "expected_result": "System blocks the action and shows an authorization message."
+        },
+        {
+          "action": "Change privilege to Full Access and save.",
+          "expected_result": "Supplier now has permission to create purchase orders."
+        }
+      ],
+      "expected_result": "Supplier portal privileges can be toggled between view\u2011only and full access, affecting supplier capabilities accordingly.",
+      "business_rules": "Supplier privileges control the actions a supplier can perform in the portal.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Set Up and Configure Asset",
+        "Acquire to Retire > Asset Lifecycle Management > Manage Customer Asset Information > Configure Customer Asset"
+      ]
+    },
+    {
+      "tc_name": "Supplier Attempts Unauthorized Purchase Order Creation",
+      "test_type": "Negative",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Supplier Portal Configuration",
+      "process_name": "Common Procurement",
+      "preconditions": "Supplier ACME Corp is assigned View\u2011Only privilege.",
+      "test_data": "Supplier Login: acme_user, Attempted Action: Create PO",
+      "steps": [
+        {
+          "action": "Log in to Supplier Portal as acme_user.",
+          "expected_result": "Supplier dashboard is displayed."
+        },
+        {
+          "action": "Navigate to Create Purchase Order screen and attempt to submit a PO.",
+          "expected_result": "System displays an authorization error and prevents PO creation."
+        }
+      ],
+      "expected_result": "Supplier with view\u2011only privilege cannot create purchase orders; proper error is shown.",
+      "business_rules": "Supplier portal enforces privilege restrictions on transaction creation.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Source to Pay > Purchasing > Manage Purchase Orders > Create Purchase Order",
+        "Source to Pay > Purchasing > Manage Purchase Orders > Approve Purchase Order"
+      ]
+    },
+    {
+      "tc_name": "Create RFQ Negotiation and Receive Supplier Quotations",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Sourcing & Negotiation",
+      "process_name": "Common Procurement",
+      "preconditions": "User with sourcing role logged in; suppliers invited to RFQ exist.",
+      "test_data": "RFQ Title: Laptop Procurement, Quantity: 100, Suppliers: SupplierA, SupplierB, SupplierC",
+      "steps": [
+        {
+          "action": "Navigate to Sourcing \u2192 Create RFQ.",
+          "expected_result": "RFQ creation form is displayed."
+        },
+        {
+          "action": "Enter title, description, quantity, and invite SupplierA, SupplierB, SupplierC.",
+          "expected_result": "RFQ is saved and invitations are sent."
+        },
+        {
+          "action": "Suppliers log in and submit quotations.",
+          "expected_result": "Quotations appear in the RFQ detail screen."
+        },
+        {
+          "action": "Evaluate quotations and award the contract to the selected supplier.",
+          "expected_result": "RFQ status changes to Awarded; purchase order can be generated."
+        }
+      ],
+      "expected_result": "RFQ negotiation flow completes with supplier quotations captured and contract awarded.",
+      "business_rules": "RFQ must include mandatory fields; suppliers must be invited before quotations can be submitted.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Lead to Order > Sales > Manage Seller Negotiations > Create Seller Negotiation",
+        "Source to Pay > Sourcing > Manage Supplier Negotiations > Create Negotiation"
+      ]
+    },
+    {
+      "tc_name": "Create RFQ with Missing Mandatory Fields",
+      "test_type": "Negative",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Sourcing & Negotiation",
+      "process_name": "Common Procurement",
+      "preconditions": "User with sourcing role logged in.",
+      "test_data": "RFQ Title: (blank), Quantity: 0, No suppliers invited",
+      "steps": [
+        {
+          "action": "Navigate to Sourcing \u2192 Create RFQ.",
+          "expected_result": "RFQ creation form is displayed."
+        },
+        {
+          "action": "Leave title blank, set quantity to 0, and do not invite any suppliers.",
+          "expected_result": "System highlights missing mandatory fields and prevents saving."
+        }
+      ],
+      "expected_result": "System validates mandatory fields and blocks RFQ creation with appropriate error messages.",
+      "business_rules": "RFQ creation requires a title, positive quantity, and at least one invited supplier.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Lead to Order > Sales > Manage Seller Negotiations > Create Seller Negotiation",
+        "Source to Pay > Sourcing > Manage Supplier Negotiations > Create Negotiation"
+      ]
+    },
+    {
+      "tc_name": "Draft Procurement Contract Using AI\u2011Powered Word Add\u2011In",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Procurement Contracts",
+      "process_name": "Common Procurement",
+      "preconditions": "User has contract authoring permission; Microsoft Word with AI add\u2011in installed.",
+      "test_data": "Contract Template: Standard Supply Agreement, AI Prompt: \"Generate terms for delivery of 500 units of component X\"",
+      "steps": [
+        {
+          "action": "Open Oracle Procurement Contracts page and click \"Create Contract\".",
+          "expected_result": "Contract creation wizard opens."
+        },
+        {
+          "action": "Select \"Use AI Word Add\u2011In\" option; Word launches with AI assistant.",
+          "expected_result": "AI assistant is active inside Word."
+        },
+        {
+          "action": "Enter prompt and let AI generate contract clauses.",
+          "expected_result": "AI generates draft clauses and inserts them into the document."
+        },
+        {
+          "action": "Save the Word document; return to Fusion and click \"Attach\".",
+          "expected_result": "Draft contract is attached to the contract record and saved."
+        }
+      ],
+      "expected_result": "Contract draft generated by AI is successfully attached and stored in Oracle Procurement.",
+      "business_rules": "AI add\u2011in can be used only by users with contract authoring rights; generated content must be reviewed before finalization.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Contract Maintenance",
+        "Hire to Retire > Employee Lifecycle > Manage Labor Relations > Manage Employment Contracts"
+      ]
+    },
+    {
+      "tc_name": "AI Word Add\u2011In Failure Due to Network Outage",
+      "test_type": "Exception",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Procurement Contracts",
+      "process_name": "Common Procurement",
+      "preconditions": "User initiates AI add\u2011in while network connectivity to AI service is disrupted.",
+      "test_data": "Network status: Offline, Contract Template: Standard Supply Agreement",
+      "steps": [
+        {
+          "action": "Open contract creation wizard and select AI Word Add\u2011In.",
+          "expected_result": "Word launches but displays a connectivity error."
+        },
+        {
+          "action": "Attempt to generate clauses.",
+          "expected_result": "AI service returns error; UI shows message \"AI service unavailable. Please try again later.\""
+        },
+        {
+          "action": "Close the add\u2011in and continue with manual contract drafting.",
+          "expected_result": "User can switch to manual entry without loss of data."
+        }
+      ],
+      "expected_result": "System gracefully handles AI service outage, informs the user, and allows manual contract creation.",
+      "business_rules": "When AI services are unavailable, fallback to manual drafting must be supported.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Skills and Knowledge > Manage Super User Network",
+        "Hire to Retire > Employee Lifecycle > Manage Labor Relations > Manage Employment Contracts"
+      ]
+    },
+    {
+      "tc_name": "Search and Replace Line Item While Editing Purchase Order",
+      "test_type": "Positive",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Purchasing",
+      "process_name": "Common Procurement",
+      "preconditions": "Purchase order PO# 450010 exists and is in editable status.",
+      "test_data": "Search term: \"Old Part\", Replacement: \"New Part\"",
+      "steps": [
+        {
+          "action": "Open PO# 450010 in edit mode.",
+          "expected_result": "Purchase order edit screen is displayed."
+        },
+        {
+          "action": "Click the Search icon and enter \"Old Part\".",
+          "expected_result": "Search results highlight the line item containing \"Old Part\"."
+        },
+        {
+          "action": "Select the line item and click Replace, entering \"New Part\".",
+          "expected_result": "Line item description updates to \"New Part\"."
+        },
+        {
+          "action": "Save the purchase order.",
+          "expected_result": "PO is saved with updated line item."
+        }
+      ],
+      "expected_result": "Search and replace functionality updates the line item correctly within the purchase order.",
+      "business_rules": "Edit actions are permitted only while PO is in editable status.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Source to Pay > Purchasing > Manage Purchase Orders > Create Purchase Order",
+        "Source to Pay > Purchasing > Manage Purchase Orders > Approve Purchase Order"
+      ]
+    },
+    {
+      "tc_name": "Create Purchase Order via REST API and Verify UI Presence",
+      "test_type": "Integration",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Integration",
+      "process_name": "Common Procurement",
+      "preconditions": "REST client configured with valid OAuth token; user has PO creation permission.",
+      "test_data": "POST /procurement/v1/purchaseOrders { \"supplierId\": \"SUP123\", \"lineItems\": [{ \"itemId\": \"ITEM001\", \"quantity\": 10, \"unitPrice\": 25.00 }] }",
+      "steps": [
+        {
+          "action": "Send POST request to create purchase order.",
+          "expected_result": "API returns 201 Created with PO number (e.g., PO# 460001)."
+        },
+        {
+          "action": "Log in to Oracle Fusion UI as the same user and navigate to Purchase Orders list.",
+          "expected_result": "PO# 460001 appears in the list with status \"Pending Approval\"."
+        },
+        {
+          "action": "Open PO# 460001 to verify line item details.",
+          "expected_result": "Line item matches data sent via API."
+        }
+      ],
+      "expected_result": "Purchase order created through REST API is visible and accurate in the UI.",
+      "business_rules": "REST API must be authorized; created PO follows same validation rules as UI\u2011based creation.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Source to Pay > Purchasing > Manage Purchase Orders > Create Purchase Order",
+        "Source to Pay > Purchasing > Manage Purchase Orders > Approve Purchase Order"
+      ]
+    },
+    {
+      "tc_name": "Register New Supplier Using Moody's Trusted Data Feed",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Supplier Management",
+      "process_name": "Common Procurement",
+      "preconditions": "Moody's data service is enabled and accessible; user has supplier creation rights.",
+      "test_data": "Supplier Name: Global Metals Ltd., Moody's Rating: A2",
+      "steps": [
+        {
+          "action": "Navigate to Supplier Management \u2192 Register Supplier.",
+          "expected_result": "Supplier registration form is displayed."
+        },
+        {
+          "action": "Enter supplier name and click \"Fetch Trusted Data\".",
+          "expected_result": "System retrieves Moody's rating (A2) and populates relevant fields."
+        },
+        {
+          "action": "Review and save the supplier record.",
+          "expected_result": "Supplier is created with Moody's rating stored in the record."
+        }
+      ],
+      "expected_result": "Supplier registration successfully incorporates trusted data from Moody's.",
+      "business_rules": "When trusted data source is enabled, supplier records must capture external rating information.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Secure Cloud Applications and Data > Manage Data",
+        "Hire to Retire > Employee Lifecycle > Manage Workforce Records > Share Data Access"
+      ]
+    },
+    {
+      "tc_name": "Attempt Supplier Registration Without Access to Trusted Data Service",
+      "test_type": "Negative",
+      "priority": "Low",
+      "risk": "Medium",
+      "l2_process": "Supplier Management",
+      "process_name": "Common Procurement",
+      "preconditions": "User lacks permission to invoke external data services; Moody's integration is enabled.",
+      "test_data": "Supplier Name: NewCo Ltd.",
+      "steps": [
+        {
+          "action": "Navigate to Supplier Management \u2192 Register Supplier.",
+          "expected_result": "Supplier registration form is displayed."
+        },
+        {
+          "action": "Click \"Fetch Trusted Data\" button.",
+          "expected_result": "System displays an authorization error and disables the button."
+        },
+        {
+          "action": "Attempt to save supplier without trusted data.",
+          "expected_result": "System allows save but flags the record as missing external rating."
+        }
+      ],
+      "expected_result": "User without proper permission cannot retrieve trusted data; supplier can be saved but will lack external rating.",
+      "business_rules": "Access to external trusted data services is controlled by security privileges.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Manage Workforce Records > Share Data Access",
+        "Record to Report > Financial Control > Maintain Accounting Master Data > Maintain Data Access Set Data"
+      ]
+    }
+  ],
+  "review_status": "approved",
+  "duplicates_skipped": 0,
+  "review_notes": "",
+  "reviewed_by": 49,
+  "reviewed_at": "2026-07-28T00:36:41.132635+00:00"
+}

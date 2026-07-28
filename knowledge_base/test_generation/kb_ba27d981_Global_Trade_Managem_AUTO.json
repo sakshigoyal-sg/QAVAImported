@@ -1,0 +1,571 @@
+{
+  "kb_id": "ba27d981-a178-48de-be1b-e19e82908814",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-27T18:08:42.720533+00:00",
+  "source": "sme_approved",
+  "oracle_version": "AUTO",
+  "confidence": 0.9,
+  "verified_by_human": true,
+  "expires_at": "2026-10-25T18:08:42.720539+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Global Trade Management",
+    "oracle_release": "AUTO",
+    "doc_type": "module_seed",
+    "provider": "",
+    "model": "",
+    "source_filename": "",
+    "process_name": "Global Trade Management \u2014 Coverage Expansion",
+    "business_context_type": "",
+    "business_context_values": []
+  },
+  "keywords": [
+    "agent",
+    "analyze",
+    "auto",
+    "class",
+    "data",
+    "deletes",
+    "edit",
+    "enhanced",
+    "enhancements",
+    "export",
+    "filing",
+    "fusion",
+    "global",
+    "global trade management",
+    "improvements",
+    "inline",
+    "intelligence",
+    "items",
+    "mass",
+    "module_seed",
+    "prod",
+    "queue",
+    "reporting",
+    "steel",
+    "studio",
+    "support",
+    "tracking",
+    "trade",
+    "update",
+    "using",
+    "without",
+    "work",
+    "workbench"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 15,
+    "requirements_count": 16,
+    "elapsed_seconds": 0,
+    "positive_count": 13,
+    "negative_count": 2,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Global Trade Management \u2014 Coverage Expansion",
+    "module": "Global Trade Management",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "fr_id": "GLOB-1",
+        "description": "Tracking and Reporting of Steel Content"
+      },
+      {
+        "fr_id": "GLOB-2",
+        "description": "Data Export API Deletes"
+      },
+      {
+        "fr_id": "GLOB-3",
+        "description": "Enhanced Workbench Improvements"
+      },
+      {
+        "fr_id": "GLOB-4",
+        "description": "Global Trade Intelligence"
+      },
+      {
+        "fr_id": "GLOB-5",
+        "description": "Get Items Without Prod Class Code GID"
+      },
+      {
+        "fr_id": "GLOB-6",
+        "description": "Inline Edit and Mass Update for Dates"
+      },
+      {
+        "fr_id": "GLOB-7",
+        "description": "Work Queue Support for Add"
+      },
+      {
+        "fr_id": "GLOB-8",
+        "description": "AES Filing Enhancements"
+      },
+      {
+        "fr_id": "GLOB-9",
+        "description": "Fusion AI Agent Studio Support"
+      },
+      {
+        "fr_id": "GLOB-10",
+        "description": "Analyze SQL Using AI"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Tracking and Reporting of Steel Content",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Customs Management",
+      "process_name": "Global Trade Management",
+      "preconditions": "Customs Management feature is enabled",
+      "test_data": "steel content data",
+      "steps": [
+        {
+          "action": "Navigate to Customs Management",
+          "expected_result": "Customs Management page is displayed"
+        },
+        {
+          "action": "Track and report steel content",
+          "expected_result": "Steel content is tracked and reported correctly"
+        }
+      ],
+      "expected_result": "Steel content is tracked and reported correctly",
+      "business_rules": "Tracking and reporting of steel content is accurate",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Order to Cash > Order Fulfillment > Manage Global Trade > Manage Global Trade Financing",
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Maintain Asset Financial and Reporting Attributes"
+      ]
+    },
+    {
+      "tc_name": "Data Export API Deletes",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Data Export API",
+      "process_name": "Global Trade Management",
+      "preconditions": "Data Export API feature is enabled",
+      "test_data": "data to be exported",
+      "steps": [
+        {
+          "action": "Navigate to Data Export API",
+          "expected_result": "Data Export API page is displayed"
+        },
+        {
+          "action": "Export data with deletes",
+          "expected_result": "Data is exported correctly with deletes"
+        }
+      ],
+      "expected_result": "Data is exported correctly with deletes",
+      "business_rules": "Data export with deletes is accurate",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Order to Cash > Order Fulfillment > Manage Global Trade > Manage Global Trade Financing",
+        "Cloud Service Management > Manage Cloud Service > Secure Cloud Applications and Data > Manage Data"
+      ]
+    },
+    {
+      "tc_name": "Enhanced Workbench Improvements",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Enhanced Workbench",
+      "process_name": "Global Trade Management",
+      "preconditions": "Enhanced Workbench feature is enabled",
+      "test_data": "workbench data",
+      "steps": [
+        {
+          "action": "Navigate to Enhanced Workbench",
+          "expected_result": "Enhanced Workbench page is displayed"
+        },
+        {
+          "action": "Use enhanced workbench features",
+          "expected_result": "Enhanced workbench features work correctly"
+        }
+      ],
+      "expected_result": "Enhanced workbench features work correctly",
+      "business_rules": "Enhanced workbench features are functional",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Order to Cash > Order Fulfillment > Manage Global Trade > Manage Global Trade Financing",
+        "Order to Cash > Order Fulfillment > Manage Global Trade > Manage Global VAT"
+      ]
+    },
+    {
+      "tc_name": "Get Items Without Prod Class Code GID",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Global Trade Management (Base)",
+      "process_name": "Global Trade Management",
+      "preconditions": "Global Trade Management (Base) feature is enabled",
+      "test_data": "items without prod class code GID",
+      "steps": [
+        {
+          "action": "Navigate to Global Trade Management (Base)",
+          "expected_result": "Global Trade Management (Base) page is displayed"
+        },
+        {
+          "action": "Get items without prod class code GID",
+          "expected_result": "Items are retrieved correctly"
+        }
+      ],
+      "expected_result": "Items are retrieved correctly",
+      "business_rules": "Items without prod class code GID are retrieved correctly",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Order to Cash > Order Fulfillment > Manage Global Trade > Manage Global Trade Financing",
+        "Order to Cash > Order Fulfillment > Manage Customers > Manage Receivables Customer Profile Class"
+      ]
+    },
+    {
+      "tc_name": "Inline Edit and Mass Update for Dates",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Global Trade Management (Base)",
+      "process_name": "Global Trade Management",
+      "preconditions": "Global Trade Management (Base) feature is enabled",
+      "test_data": "dates for inline edit and mass update",
+      "steps": [
+        {
+          "action": "Navigate to Global Trade Management (Base)",
+          "expected_result": "Global Trade Management (Base) page is displayed"
+        },
+        {
+          "action": "Inline edit and mass update dates",
+          "expected_result": "Dates are updated correctly"
+        }
+      ],
+      "expected_result": "Dates are updated correctly",
+      "business_rules": "Dates are updated correctly",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Order to Cash > Order Fulfillment > Manage Global Trade > Manage Global Trade Financing",
+        "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Portfolio > Prioritise and Update OCA Services Roadmap"
+      ]
+    },
+    {
+      "tc_name": "Work Queue Support for Add",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Global Trade Management (Base)",
+      "process_name": "Global Trade Management",
+      "preconditions": "Global Trade Management (Base) feature is enabled",
+      "test_data": "work queue data",
+      "steps": [
+        {
+          "action": "Navigate to Global Trade Management (Base)",
+          "expected_result": "Global Trade Management (Base) page is displayed"
+        },
+        {
+          "action": "Use work queue support for add",
+          "expected_result": "Work queue support for add works correctly"
+        }
+      ],
+      "expected_result": "Work queue support for add works correctly",
+      "business_rules": "Work queue support for add is functional",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Order to Cash > Order Fulfillment > Manage Global Trade > Manage Global Trade Financing",
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Maintenance Work Orders"
+      ]
+    },
+    {
+      "tc_name": "AES Filing Enhancements",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Customs Management",
+      "process_name": "Global Trade Management",
+      "preconditions": "Customs Management feature is enabled",
+      "test_data": "AES filing data",
+      "steps": [
+        {
+          "action": "Navigate to Customs Management",
+          "expected_result": "Customs Management page is displayed"
+        },
+        {
+          "action": "Use AES filing enhancements",
+          "expected_result": "AES filing enhancements work correctly"
+        }
+      ],
+      "expected_result": "AES filing enhancements work correctly",
+      "business_rules": "AES filing enhancements are functional",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Order to Cash > Order Fulfillment > Manage Global Trade > Manage Global Trade Financing",
+        "Order to Cash > Order Fulfillment > Manage Global Trade > Manage Global VAT"
+      ]
+    },
+    {
+      "tc_name": "Fusion AI Agent Studio Support",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Fusion AI Agent Studio",
+      "process_name": "Global Trade Management",
+      "preconditions": "Fusion AI Agent Studio feature is enabled",
+      "test_data": "Fusion AI Agent Studio data",
+      "steps": [
+        {
+          "action": "Navigate to Fusion AI Agent Studio",
+          "expected_result": "Fusion AI Agent Studio page is displayed"
+        },
+        {
+          "action": "Use Fusion AI Agent Studio support",
+          "expected_result": "Fusion AI Agent Studio support works correctly"
+        }
+      ],
+      "expected_result": "Fusion AI Agent Studio support works correctly",
+      "business_rules": "Fusion AI Agent Studio support is functional",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Order to Cash > Order Fulfillment > Manage Global Trade > Manage Global Trade Financing",
+        "Order to Cash > Order Fulfillment > Manage Global Trade > Manage Global VAT"
+      ]
+    },
+    {
+      "tc_name": "Analyze SQL Using AI",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Generative AI",
+      "process_name": "Global Trade Management",
+      "preconditions": "Generative AI feature is enabled",
+      "test_data": "SQL data for analysis",
+      "steps": [
+        {
+          "action": "Navigate to Generative AI",
+          "expected_result": "Generative AI page is displayed"
+        },
+        {
+          "action": "Analyze SQL using AI",
+          "expected_result": "SQL is analyzed correctly using AI"
+        }
+      ],
+      "expected_result": "SQL is analyzed correctly using AI",
+      "business_rules": "SQL analysis using AI is accurate",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Order to Cash > Order Fulfillment > Manage Global Trade > Manage Global Trade Financing",
+        "Acquire to Retire > Asset Lifecycle Management > Analyze Asset Lifecycle Management > Analyze Asset Lifecycle Management Performance"
+      ]
+    },
+    {
+      "tc_name": "Product Classification",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Product Classification",
+      "process_name": "Global Trade Management",
+      "preconditions": "Product Classification feature is enabled",
+      "test_data": "product classification data",
+      "steps": [
+        {
+          "action": "Navigate to Product Classification",
+          "expected_result": "Product Classification page is displayed"
+        },
+        {
+          "action": "Use product classification features",
+          "expected_result": "Product classification features work correctly"
+        }
+      ],
+      "expected_result": "Product classification features work correctly",
+      "business_rules": "Product classification features are functional",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Order to Cash > Order Fulfillment > Manage Global Trade > Manage Global Trade Financing",
+        "Order to Cash > Order Fulfillment > Manage Global Trade > Manage Global VAT"
+      ]
+    },
+    {
+      "tc_name": "REST Services",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "REST Services",
+      "process_name": "Global Trade Management",
+      "preconditions": "REST Services feature is enabled",
+      "test_data": "REST services data",
+      "steps": [
+        {
+          "action": "Navigate to REST Services",
+          "expected_result": "REST Services page is displayed"
+        },
+        {
+          "action": "Use REST services features",
+          "expected_result": "REST services features work correctly"
+        }
+      ],
+      "expected_result": "REST services features work correctly",
+      "business_rules": "REST services features are functional",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Order to Cash > Order Fulfillment > Manage Global Trade > Manage Global Trade Financing",
+        "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Portfolio > Identify and Define New/ Changed Services and Solution Architecture to Meet Cloud Strategy"
+      ]
+    },
+    {
+      "tc_name": "Try the New Redwood Experience",
+      "test_type": "Positive",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Redwood UI",
+      "process_name": "Global Trade Management",
+      "preconditions": "Redwood UI feature is enabled",
+      "test_data": "Redwood UI data",
+      "steps": [
+        {
+          "action": "Navigate to Redwood UI",
+          "expected_result": "Redwood UI page is displayed"
+        },
+        {
+          "action": "Try the new Redwood experience",
+          "expected_result": "New Redwood experience works correctly"
+        }
+      ],
+      "expected_result": "New Redwood experience works correctly",
+      "business_rules": "New Redwood experience is functional",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Order to Cash > Order Fulfillment > Manage Global Trade > Manage Global Trade Financing",
+        "Order to Cash > Order Fulfillment > Manage Global Trade > Manage Global VAT"
+      ]
+    },
+    {
+      "tc_name": "Enhancements to Restricted Party Screening",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Restricted Party Screening",
+      "process_name": "Global Trade Management",
+      "preconditions": "Restricted Party Screening feature is enabled",
+      "test_data": "restricted party screening data",
+      "steps": [
+        {
+          "action": "Navigate to Restricted Party Screening",
+          "expected_result": "Restricted Party Screening page is displayed"
+        },
+        {
+          "action": "Use enhancements to restricted party screening",
+          "expected_result": "Enhancements to restricted party screening work correctly"
+        }
+      ],
+      "expected_result": "Enhancements to restricted party screening work correctly",
+      "business_rules": "Enhancements to restricted party screening are functional",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Order to Cash > Order Fulfillment > Manage Global Trade > Manage Global Trade Financing",
+        "Hire to Retire > Rewards Lifecycle - Payroll > Manage On-Cycle Post Payroll Processing > Distribute Third Party Payments"
+      ]
+    },
+    {
+      "tc_name": "Error Handling for Data Export API",
+      "test_type": "Negative",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Data Export API",
+      "process_name": "Global Trade Management",
+      "preconditions": "Data Export API feature is enabled",
+      "test_data": "invalid data for export",
+      "steps": [
+        {
+          "action": "Navigate to Data Export API",
+          "expected_result": "Data Export API page is displayed"
+        },
+        {
+          "action": "Export invalid data",
+          "expected_result": "Error is handled correctly"
+        }
+      ],
+      "expected_result": "Error is handled correctly",
+      "business_rules": "Error handling for data export API is functional",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Order to Cash > Order Fulfillment > Manage Global Trade > Manage Global Trade Financing",
+        "Cloud Service Management > Manage Cloud Service > Secure Cloud Applications and Data > Manage Data"
+      ]
+    },
+    {
+      "tc_name": "Invalid Product Classification",
+      "test_type": "Negative",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Product Classification",
+      "process_name": "Global Trade Management",
+      "preconditions": "Product Classification feature is enabled",
+      "test_data": "invalid product classification data",
+      "steps": [
+        {
+          "action": "Navigate to Product Classification",
+          "expected_result": "Product Classification page is displayed"
+        },
+        {
+          "action": "Use invalid product classification data",
+          "expected_result": "Error is handled correctly"
+        }
+      ],
+      "expected_result": "Error is handled correctly",
+      "business_rules": "Error handling for product classification is functional",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Order to Cash > Order Fulfillment > Manage Global Trade > Manage Global Trade Financing",
+        "Order to Cash > Order Fulfillment > Manage Global Trade > Manage Global VAT"
+      ]
+    }
+  ],
+  "review_status": "approved",
+  "duplicates_skipped": 1,
+  "review_notes": "",
+  "reviewed_by": 49,
+  "reviewed_at": "2026-07-28T00:37:08.550185+00:00"
+}

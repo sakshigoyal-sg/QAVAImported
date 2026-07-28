@@ -1,0 +1,702 @@
+{
+  "kb_id": "6e3218be-8cb5-4b0b-8b2f-664d7b7e7444",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-28T00:26:52.793127+00:00",
+  "source": "sme_approved",
+  "oracle_version": "AUTO",
+  "confidence": 0.9,
+  "verified_by_human": true,
+  "expires_at": "2026-10-26T00:26:52.793132+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Flow Manufacturing",
+    "oracle_release": "AUTO",
+    "doc_type": "module_seed",
+    "provider": "",
+    "model": "",
+    "source_filename": "",
+    "process_name": "Flow Manufacturing \u2014 Coverage Expansion",
+    "business_context_type": "",
+    "business_context_values": []
+  },
+  "keywords": [
+    "auto",
+    "automatic",
+    "back-to-back",
+    "backflush",
+    "child",
+    "component",
+    "create",
+    "creation",
+    "entry",
+    "exception",
+    "failure",
+    "flow",
+    "flow manufacturing",
+    "forward",
+    "generation",
+    "handheld",
+    "kanban",
+    "lots",
+    "missing",
+    "module_seed",
+    "order",
+    "parent",
+    "pull",
+    "sequence",
+    "supply",
+    "track",
+    "tracking",
+    "when",
+    "with",
+    "work"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 18,
+    "requirements_count": 18,
+    "elapsed_seconds": 0,
+    "positive_count": 6,
+    "negative_count": 5,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Flow Manufacturing \u2014 Coverage Expansion",
+    "module": "Flow Manufacturing",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "fr_id": "FLOW-1",
+        "description": "Create Back-to-Back Supply Order with On-Hand Availability"
+      },
+      {
+        "fr_id": "FLOW-2",
+        "description": "Back-to-Back Supply Creation Failure due to Insufficient On\u2011Hand Inventory"
+      },
+      {
+        "fr_id": "FLOW-3",
+        "description": "Forward Flow Supply Order Generation for Contract Manufacturing"
+      },
+      {
+        "fr_id": "FLOW-4",
+        "description": "Forward Flow Failure when Work Method Mismatch"
+      },
+      {
+        "fr_id": "FLOW-5",
+        "description": "Kanban Pull Sequence \u2013 Automatic Replenishment Trigger"
+      },
+      {
+        "fr_id": "FLOW-6",
+        "description": "Kanban Pull Sequence \u2013 No Replenishment When Inventory Above Minimum"
+      },
+      {
+        "fr_id": "FLOW-7",
+        "description": "Backflush Component Entry via Handheld Device"
+      },
+      {
+        "fr_id": "FLOW-8",
+        "description": "Backflush Component Entry Failure \u2013 Invalid Lot Number"
+      },
+      {
+        "fr_id": "FLOW-9",
+        "description": "Track Parent and Child Lots for Multi\u2011Run Batch Production"
+      },
+      {
+        "fr_id": "FLOW-10",
+        "description": "Lot Tracking Exception \u2013 Missing Parent Lot Reference"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Create Back-to-Back Supply Order with On-Hand Availability",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Back-to-Back Supply Creation",
+      "process_name": "Flow Manufacturing",
+      "preconditions": "A sales order for a back\u2011to\u2011back item exists; the fulfillment warehouse has sufficient on\u2011hand inventory; item is marked as back\u2011to\u2011back in the product definition.",
+      "test_data": "Sales Order #SO12345, Item SKU BTB001, Quantity 100, Warehouse WH01 (On\u2011hand 150)",
+      "steps": [
+        {
+          "action": "Navigate to the Back-to-Back Supply Creation screen and select the sales order.",
+          "expected_result": "Sales order details are displayed."
+        },
+        {
+          "action": "Click 'Create Supply' and confirm the on\u2011hand quantity.",
+          "expected_result": "Supply order is generated using on\u2011hand inventory and status = 'Created'."
+        },
+        {
+          "action": "Submit the supply order.",
+          "expected_result": "Supply order is released and inventory on\u2011hand is reduced by 100."
+        }
+      ],
+      "expected_result": "Supply order is successfully created and on\u2011hand inventory is decremented, fulfilling the sales order.",
+      "business_rules": "Back\u2011to\u2011back supply uses available on\u2011hand inventory; inventory must be sufficient before creation.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Source to Pay > Purchasing > Manage Purchase Orders > Create Purchase Order",
+        "Acquire to Retire > Lease Management > Manage Leased Assets > Create Lease"
+      ]
+    },
+    {
+      "tc_name": "Back-to-Back Supply Creation Failure due to Insufficient On\u2011Hand Inventory",
+      "test_type": "Negative",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Back-to-Back Supply Creation",
+      "process_name": "Flow Manufacturing",
+      "preconditions": "Sales order for a back\u2011to\u2011back item exists; fulfillment warehouse on\u2011hand quantity is less than ordered quantity.",
+      "test_data": "Sales Order #SO54321, Item SKU BTB002, Quantity 200, Warehouse WH02 (On\u2011hand 50)",
+      "steps": [
+        {
+          "action": "Open the Back-to-Back Supply Creation screen and select the sales order.",
+          "expected_result": "Sales order details appear."
+        },
+        {
+          "action": "Attempt to create supply order.",
+          "expected_result": "System displays an error indicating insufficient on\u2011hand inventory and prevents supply creation."
+        }
+      ],
+      "expected_result": "Supply order is not created; appropriate error message is shown.",
+      "business_rules": "Supply creation must fail when on\u2011hand inventory is insufficient.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Perform Asset Physical Inventory",
+        "Order to Cash > Order Fulfillment > Manage Fulfilment > Fulfill From Inventory"
+      ]
+    },
+    {
+      "tc_name": "Forward Flow Supply Order Generation for Contract Manufacturing",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Forward Flow \u2013 Contract Manufacturing",
+      "process_name": "Flow Manufacturing",
+      "preconditions": "Supply Planning releases a planned order for a primary product; item attribute marks product as contract\u2011manufactured; work method code indicates process manufacturing.",
+      "test_data": "Planned Order #PO9876, Primary Product SKU PCM001, Quantity 500, Work Method Code 'PROC'.",
+      "steps": [
+        {
+          "action": "Supply Planning sends the planned order to Supply Chain Orchestration (SCO).",
+          "expected_result": "SCO receives the supply request."
+        },
+        {
+          "action": "SCO identifies the request as a contract manufacturing request.",
+          "expected_result": "Request is flagged for contract manufacturing."
+        },
+        {
+          "action": "SCO creates a supply order, supply order line, and supply tracking line.",
+          "expected_result": "Supply order with status 'Created' appears in SCO."
+        }
+      ],
+      "expected_result": "Supply order and related lines are created correctly for the contract manufacturer.",
+      "business_rules": "Contract manufacturing requests are identified by item attribute and work method; supply order must be generated automatically.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Manage Planning Collaboration > Manage Contract Manufacturing Collaboration",
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Contract Maintenance"
+      ]
+    },
+    {
+      "tc_name": "Forward Flow Failure when Work Method Mismatch",
+      "test_type": "Negative",
+      "priority": "Medium",
+      "risk": "High",
+      "l2_process": "Forward Flow \u2013 Contract Manufacturing",
+      "process_name": "Flow Manufacturing",
+      "preconditions": "Planned order is released with a work method code that does not correspond to a process manufacturing method.",
+      "test_data": "Planned Order #PO1122, Primary Product SKU PCM002, Quantity 300, Work Method Code 'DISCRETE'.",
+      "steps": [
+        {
+          "action": "Supply Planning sends the planned order to SCO.",
+          "expected_result": "SCO receives the request."
+        },
+        {
+          "action": "SCO attempts to identify the request as contract manufacturing.",
+          "expected_result": "System logs a warning that work method is not process\u2011manufacturing; supply order is not created."
+        }
+      ],
+      "expected_result": "No supply order is generated; error message indicates work method incompatibility.",
+      "business_rules": "Contract manufacturing forward flow requires a process manufacturing work method.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Manage Planning Collaboration > Manage Contract Manufacturing Collaboration",
+        "Acquire to Retire > Asset Lifecycle Management > Acquire Assets > Determine Method of Asset Acquisition"
+      ]
+    },
+    {
+      "tc_name": "Kanban Pull Sequence \u2013 Automatic Replenishment Trigger",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Kanban Planning",
+      "process_name": "Flow Manufacturing",
+      "preconditions": "Kanban card is configured for a component; minimum inventory threshold is set; current inventory falls below threshold.",
+      "test_data": "Component SKU KAN001, Minimum Qty 50, Current Qty 30, Replenishment Qty 100.",
+      "steps": [
+        {
+          "action": "System monitors inventory levels.",
+          "expected_result": "Inventory falls below minimum."
+        },
+        {
+          "action": "Kanban engine triggers a pull request.",
+          "expected_result": "Replenishment order of 100 units is automatically created."
+        },
+        {
+          "action": "Verify that the replenishment order appears in the pending orders list.",
+          "expected_result": "Order is listed with status 'Pending'."
+        }
+      ],
+      "expected_result": "Automatic replenishment order is generated when inventory drops below the Kanban minimum.",
+      "business_rules": "Kanban pull sequence must generate a replenishment order when inventory < minimum threshold.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Manage Replenishment Planning > Maintain Replenishment Planning Process",
+        "Plan to Produce > Supply Chain Planning > Manage Replenishment Planning > Manage Replenishment Planning Inputs"
+      ]
+    },
+    {
+      "tc_name": "Kanban Pull Sequence \u2013 No Replenishment When Inventory Above Minimum",
+      "test_type": "Negative",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Kanban Planning",
+      "process_name": "Flow Manufacturing",
+      "preconditions": "Kanban card configured; current inventory is above minimum threshold.",
+      "test_data": "Component SKU KAN002, Minimum Qty 40, Current Qty 60.",
+      "steps": [
+        {
+          "action": "System evaluates inventory levels.",
+          "expected_result": "Inventory is above minimum."
+        },
+        {
+          "action": "Check for any generated pull requests.",
+          "expected_result": "No pull request is created."
+        }
+      ],
+      "expected_result": "System does not generate a replenishment order.",
+      "business_rules": "Replenishment is only triggered when inventory falls below the defined minimum.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Order to Cash > Materials Management and Logistics > Manage Inventory Operations > Plan Inventory Replenishment",
+        "Plan to Produce > Supply Chain Planning > Manage Replenishment Planning > Maintain Replenishment Planning Process"
+      ]
+    },
+    {
+      "tc_name": "Backflush Component Entry via Handheld Device",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Backflush Operations",
+      "process_name": "Flow Manufacturing",
+      "preconditions": "Work order is released; handheld device is paired with the production line; component lot/serial numbers are known.",
+      "test_data": "Work Order #WO777, Component SKU BFC001, Lot L001, Quantity 20.",
+      "steps": [
+        {
+          "action": "Scan the lot/serial number on the handheld device.",
+          "expected_result": "Device captures Lot L001."
+        },
+        {
+          "action": "Enter quantity 20 and confirm.",
+          "expected_result": "System records backflush of 20 units for component BFC001."
+        },
+        {
+          "action": "Submit the backflush transaction.",
+          "expected_result": "Component inventory is decremented; work order consumption is updated."
+        }
+      ],
+      "expected_result": "Component consumption is recorded and inventory is adjusted accordingly.",
+      "business_rules": "Backflush must capture lot/serial details and update work order consumption.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Order to Cash > Materials Management and Logistics > Manage Value-Added Services > Put Away Manufacturing Finished Goods",
+        "Plan to Produce > Supply Chain Planning > Manage Planning Collaboration > Manage Contract Manufacturing Collaboration"
+      ]
+    },
+    {
+      "tc_name": "Backflush Component Entry Failure \u2013 Invalid Lot Number",
+      "test_type": "Negative",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Backflush Operations",
+      "process_name": "Flow Manufacturing",
+      "preconditions": "Work order is released; handheld device is active.",
+      "test_data": "Work Order #WO888, Component SKU BFC002, Entered Lot XYZ999 (non\u2011existent).",
+      "steps": [
+        {
+          "action": "Scan or manually enter invalid lot number XYZ999.",
+          "expected_result": "System validates lot number."
+        },
+        {
+          "action": "Attempt to submit backflush.",
+          "expected_result": "System displays error 'Lot not found' and prevents submission."
+        }
+      ],
+      "expected_result": "Backflush transaction is rejected with appropriate error message.",
+      "business_rules": "Lot/serial numbers must exist and be active for backflush.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Order to Cash > Materials Management and Logistics > Manage Value-Added Services > Put Away Manufacturing Finished Goods",
+        "Plan to Produce > Supply Chain Planning > Manage Planning Collaboration > Manage Contract Manufacturing Collaboration"
+      ]
+    },
+    {
+      "tc_name": "Track Parent and Child Lots for Multi\u2011Run Batch Production",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Lot Tracking",
+      "process_name": "Flow Manufacturing",
+      "preconditions": "Batch work order with multiple execution runs is created; parent lot is generated.",
+      "test_data": "Parent Lot P001, Child Lots C001, C002, Execution Run 1 & 2.",
+      "steps": [
+        {
+          "action": "Start first execution run; system creates Child Lot C001 linked to Parent P001.",
+          "expected_result": "Child lot C001 is recorded."
+        },
+        {
+          "action": "Complete first run and start second run; system creates Child Lot C002 linked to Parent P001.",
+          "expected_result": "Child lot C002 is recorded."
+        },
+        {
+          "action": "View lot hierarchy.",
+          "expected_result": "Parent lot displays both child lots with correct relationships."
+        }
+      ],
+      "expected_result": "Parent\u2011child lot relationships are maintained across multiple execution runs.",
+      "business_rules": "Each execution run must generate a child lot linked to the original parent lot.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Plan to Produce > Production > Manage Production > Sequence and Manage Flow Based Production",
+        "Plan to Produce > Production > Execute Production > Execute Flow Based Production"
+      ]
+    },
+    {
+      "tc_name": "Lot Tracking Exception \u2013 Missing Parent Lot Reference",
+      "test_type": "Exception",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Lot Tracking",
+      "process_name": "Flow Manufacturing",
+      "preconditions": "Execution run is started without a valid parent lot reference.",
+      "test_data": "Execution Run without Parent Lot ID.",
+      "steps": [
+        {
+          "action": "Attempt to start execution run.",
+          "expected_result": "System checks for parent lot reference."
+        },
+        {
+          "action": "System detects missing reference.",
+          "expected_result": "Error 'Parent lot not defined' is raised; run cannot start."
+        }
+      ],
+      "expected_result": "Run is blocked and error is logged.",
+      "business_rules": "Every execution run must be associated with a parent lot.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Order to Cash > Materials Management and Logistics > Manage Value-Added Services > Put Away Manufacturing Finished Goods",
+        "Order to Cash > Transportation Management > Track Shipments and Manage Events > Manage Tracking and Events"
+      ]
+    },
+    {
+      "tc_name": "Mixed\u2011Mode Manufacturing \u2013 Discrete and Process Operations in Same Plant",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Mixed\u2011Mode Manufacturing",
+      "process_name": "Flow Manufacturing",
+      "preconditions": "Plant is configured to allow both discrete and process work definitions; work order includes discrete operation followed by process operation.",
+      "test_data": "Work Order #WO999, Operations: Op1 (Discrete), Op2 (Process), Item SKU MIX001.",
+      "steps": [
+        {
+          "action": "Release work order.",
+          "expected_result": "System schedules Op1 as discrete and Op2 as process."
+        },
+        {
+          "action": "Execute Op1.",
+          "expected_result": "Discrete operation completes successfully."
+        },
+        {
+          "action": "Execute Op2.",
+          "expected_result": "Process operation runs using process manufacturing logic."
+        },
+        {
+          "action": "Close work order.",
+          "expected_result": "Work order status = 'Completed' with both operation types recorded."
+        }
+      ],
+      "expected_result": "Work order processes both discrete and process operations without error.",
+      "business_rules": "Plant must support mixed\u2011mode; operations are executed according to their defined method.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Transfer Worker within the Same Legal Entity",
+        "Order to Cash > Materials Management and Logistics > Manage Value-Added Services > Put Away Manufacturing Finished Goods"
+      ]
+    },
+    {
+      "tc_name": "Mixed\u2011Mode Manufacturing Configuration Error \u2013 Missing Process Definition",
+      "test_type": "Configuration",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Mixed\u2011Mode Manufacturing",
+      "process_name": "Flow Manufacturing",
+      "preconditions": "Plant is set for mixed\u2011mode but the process work definition for a required operation is not defined.",
+      "test_data": "Work Order #WO1000, Operation Op2 (Process) without associated process definition.",
+      "steps": [
+        {
+          "action": "Attempt to release work order.",
+          "expected_result": "System validates operation definitions."
+        },
+        {
+          "action": "System detects missing process definition.",
+          "expected_result": "Error 'Process work definition not found' prevents release."
+        }
+      ],
+      "expected_result": "Work order release fails with clear configuration error.",
+      "business_rules": "All process operations must have a valid process work definition before release.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Configuration Updates",
+        "Lead to Order > Sales > Manage Sales Operations > Manage Configuration for Sales Planning & Forecasting"
+      ]
+    },
+    {
+      "tc_name": "Integration Test \u2013 Supply Order Sent from Supply Planning to SCO",
+      "test_type": "Integration",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Supply Chain Orchestration Integration",
+      "process_name": "Flow Manufacturing",
+      "preconditions": "Supply Planning module is active; SCO endpoint is reachable; a planned order exists.",
+      "test_data": "Planned Order #PO2001, Item SKU INT001, Quantity 400.",
+      "steps": [
+        {
+          "action": "Trigger release of planned order from Supply Planning.",
+          "expected_result": "Planned order is transmitted via integration service to SCO."
+        },
+        {
+          "action": "Monitor SCO inbound queue.",
+          "expected_result": "Message is received and parsed without errors."
+        },
+        {
+          "action": "Verify that SCO creates a corresponding supply order.",
+          "expected_result": "Supply order with matching details appears in SCO."
+        }
+      ],
+      "expected_result": "Supply order is correctly created in SCO, confirming end\u2011to\u2011end integration.",
+      "business_rules": "Planned order data must be transferred accurately between modules.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Analyze Supply Chain Planning > Generate Supply Chain Planning Intelligence",
+        "Plan to Produce > Supply Chain Planning > Analyze Supply Chain Planning > Analyze Supply Chain Planning Performance"
+      ]
+    },
+    {
+      "tc_name": "Integration Failure \u2013 SCO Unavailable During Supply Order Creation",
+      "test_type": "Exception",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Supply Chain Orchestration Integration",
+      "process_name": "Flow Manufacturing",
+      "preconditions": "Supply Planning attempts to send a planned order while SCO service is down.",
+      "test_data": "Planned Order #PO3003, Item SKU INT002, Quantity 250.",
+      "steps": [
+        {
+          "action": "Attempt to release planned order.",
+          "expected_result": "Integration layer attempts to call SCO endpoint."
+        },
+        {
+          "action": "SCO endpoint returns timeout/error.",
+          "expected_result": "System logs integration exception and retries according to retry policy."
+        },
+        {
+          "action": "After max retries, system marks order as 'Pending Integration'.",
+          "expected_result": "User is notified of integration failure."
+        }
+      ],
+      "expected_result": "Planned order is not created in SCO; error handling and retry mechanisms are exercised.",
+      "business_rules": "Integration must handle service outages gracefully and provide visibility to users.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Analyze Supply Chain Planning > Generate Supply Chain Planning Intelligence",
+        "Plan to Produce > Supply Chain Planning > Analyze Supply Chain Planning > Analyze Supply Chain Planning Performance"
+      ]
+    },
+    {
+      "tc_name": "Reconciliation \u2013 Verify Inventory Adjustment After Back-to-Back Supply Completion",
+      "test_type": "Reconciliation",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Inventory Reconciliation",
+      "process_name": "Flow Manufacturing",
+      "preconditions": "Back-to-back supply order has been completed; inventory transactions are posted.",
+      "test_data": "Supply Order #SOFT001, Item SKU RECON001, Quantity 120.",
+      "steps": [
+        {
+          "action": "Run Inventory Reconciliation report for Warehouse WH03.",
+          "expected_result": "Report lists inventory balance before and after supply order."
+        },
+        {
+          "action": "Compare on\u2011hand quantity with expected value (initial \u2013 120).",
+          "expected_result": "Values match; no discrepancy detected."
+        }
+      ],
+      "expected_result": "Inventory balances reconcile correctly after supply order execution.",
+      "business_rules": "Supply order completion must correctly adjust on\u2011hand inventory.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Perform Asset Physical Inventory",
+        "Order to Cash > Order Fulfillment > Manage Fulfilment > Fulfill From Inventory"
+      ]
+    },
+    {
+      "tc_name": "Reconciliation Exception \u2013 Negative Inventory Detected After Supply Order",
+      "test_type": "Exception",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Inventory Reconciliation",
+      "process_name": "Flow Manufacturing",
+      "preconditions": "Supply order was processed with a system bug that allowed inventory to go negative.",
+      "test_data": "Supply Order #SOFT002, Item SKU RECON002, Quantity 500 (exceeds available stock).",
+      "steps": [
+        {
+          "action": "Execute inventory reconciliation report.",
+          "expected_result": "Report shows negative on\u2011hand quantity for SKU RECON002."
+        },
+        {
+          "action": "System raises exception 'Negative inventory detected'.",
+          "expected_result": "Alert is generated and corrective workflow is triggered."
+        }
+      ],
+      "expected_result": "Negative inventory is flagged and corrective actions are initiated.",
+      "business_rules": "Inventory must never be negative; reconciliation must detect and report such conditions.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Perform Asset Physical Inventory",
+        "Lead to Order > Sales > Pursue Leads and Opportunities > Optimize All Automated Lead to Order Campaigns"
+      ]
+    },
+    {
+      "tc_name": "Configuration \u2013 Enable Global Work Definitions for Multi\u2011Plant Operations",
+      "test_type": "Configuration",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Global Work Definitions",
+      "process_name": "Flow Manufacturing",
+      "preconditions": "System admin access; multiple plants exist.",
+      "test_data": "Work Definition ID WD100, Shared across Plant A and Plant B.",
+      "steps": [
+        {
+          "action": "Navigate to Global Work Definitions setup page.",
+          "expected_result": "Configuration screen is displayed."
+        },
+        {
+          "action": "Create new work definition WD100 and select 'Make Global'.",
+          "expected_result": "Work definition is saved as global."
+        },
+        {
+          "action": "Assign WD100 to Plant A and Plant B.",
+          "expected_result": "Both plants reference the same work definition."
+        },
+        {
+          "action": "Validate by opening a work order in each plant.",
+          "expected_result": "Work order shows identical operation sequence."
+        }
+      ],
+      "expected_result": "Global work definition is successfully created and usable across plants.",
+      "business_rules": "Global work definitions must be sharable and maintain identical operation logic across assigned plants.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Maintenance Work Orders",
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Configuration Updates"
+      ]
+    },
+    {
+      "tc_name": "Configuration Error \u2013 Duplicate Global Work Definition ID",
+      "test_type": "Negative",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Global Work Definitions",
+      "process_name": "Flow Manufacturing",
+      "preconditions": "A global work definition with ID WD200 already exists.",
+      "test_data": "Attempt to create another global work definition with ID WD200.",
+      "steps": [
+        {
+          "action": "Attempt to save new work definition with duplicate ID.",
+          "expected_result": "System validates uniqueness."
+        },
+        {
+          "action": "System displays error 'Work Definition ID already exists'.",
+          "expected_result": "Creation is blocked."
+        }
+      ],
+      "expected_result": "Duplicate ID is rejected with clear error message.",
+      "business_rules": "Work definition IDs must be unique across the enterprise.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Maintenance Work Orders",
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Configuration Updates"
+      ]
+    }
+  ],
+  "review_status": "approved",
+  "duplicates_skipped": 0,
+  "review_notes": "",
+  "reviewed_by": 49,
+  "reviewed_at": "2026-07-28T00:36:49.852882+00:00"
+}

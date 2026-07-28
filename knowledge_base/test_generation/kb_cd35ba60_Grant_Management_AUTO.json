@@ -1,0 +1,581 @@
+{
+  "kb_id": "cd35ba60-622e-40f1-876f-9dd1ca7be0a1",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-28T02:14:45.166950+00:00",
+  "source": "sme_approved",
+  "oracle_version": "AUTO",
+  "confidence": 0.7,
+  "verified_by_human": true,
+  "expires_at": "2026-10-26T02:14:45.166958+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Grant Management",
+    "oracle_release": "AUTO",
+    "doc_type": "module_seed",
+    "provider": "",
+    "model": "",
+    "source_filename": "",
+    "process_name": "Grant Management \u2014 Coverage Expansion",
+    "business_context_type": "",
+    "business_context_values": []
+  },
+  "keywords": [
+    "access",
+    "administrator",
+    "after",
+    "assign",
+    "auto",
+    "automatic",
+    "award",
+    "budget",
+    "capture",
+    "compliance",
+    "contract",
+    "create",
+    "creation",
+    "default",
+    "details",
+    "edit",
+    "editing",
+    "existing",
+    "financial",
+    "general",
+    "grant management",
+    "grants",
+    "information",
+    "module_seed",
+    "non\u2011assigned",
+    "organization",
+    "personnel",
+    "prevent",
+    "primary",
+    "project",
+    "restriction",
+    "sponsor",
+    "using"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 16,
+    "requirements_count": 16,
+    "elapsed_seconds": 0,
+    "positive_count": 9,
+    "negative_count": 3,
+    "boundary_count": 1,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Grant Management \u2014 Coverage Expansion",
+    "module": "Grant Management",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "fr_id": "GRAN-1",
+        "description": "Create Award as Grants Administrator"
+      },
+      {
+        "fr_id": "GRAN-2",
+        "description": "Automatic Contract Creation on Award Save"
+      },
+      {
+        "fr_id": "GRAN-3",
+        "description": "Add Project to Existing Award"
+      },
+      {
+        "fr_id": "GRAN-4",
+        "description": "Create Award Budget Using Default Financial Plan Type"
+      },
+      {
+        "fr_id": "GRAN-5",
+        "description": "Edit Award General Details"
+      },
+      {
+        "fr_id": "GRAN-6",
+        "description": "Edit Award Financial Information"
+      },
+      {
+        "fr_id": "GRAN-7",
+        "description": "Capture Compliance Information for Award"
+      },
+      {
+        "fr_id": "GRAN-8",
+        "description": "Assign Personnel to Award"
+      },
+      {
+        "fr_id": "GRAN-9",
+        "description": "Prevent Editing Primary Sponsor After Contract Creation"
+      },
+      {
+        "fr_id": "GRAN-10",
+        "description": "Access Restriction for Non\u2011Assigned Organization Awards"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Create Award as Grants Administrator",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Low",
+      "l2_process": "Award Creation",
+      "process_name": "Grant Management",
+      "preconditions": "User assigned Grants Administrator role and has access to the target organization; Project Management functional area enabled.",
+      "test_data": "Award Name: \"AI Research Grant\"; Sponsor: \"National Science Foundation\"; Currency: USD; Start Date: 2024-10-01; End Date: 2027-09-30",
+      "steps": [
+        {
+          "action": "Navigate to Manage Awards work area and click 'Create Award'.",
+          "expected_result": "Create Award page is displayed."
+        },
+        {
+          "action": "Enter award details (name, sponsor, currency, dates) and save.",
+          "expected_result": "Award is saved and appears in the Awards list."
+        }
+      ],
+      "expected_result": "Award is successfully created and visible to the Grants Administrator.",
+      "business_rules": "Grants Administrator can create awards for organizations they are assigned to.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Project to Result > Project Management > Manage Grants > Manage Award Grants Close Process",
+        "Acquire to Retire > Lease Management > Manage Leased Assets > Create Lease"
+      ]
+    },
+    {
+      "tc_name": "Automatic Contract Creation on Award Save",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Award Creation",
+      "process_name": "Grant Management",
+      "preconditions": "User has Contract Administrator role in CRM for the same business unit; award creation form completed.",
+      "test_data": "Award Name: \"Health Innovation Grant\"; Sponsor: \"Department of Health\"; Currency: USD",
+      "steps": [
+        {
+          "action": "Create and save a new award as in TC 1.",
+          "expected_result": "Award is saved."
+        },
+        {
+          "action": "Navigate to Enterprise Contracts work area.",
+          "expected_result": "A contract linked to the award is displayed."
+        }
+      ],
+      "expected_result": "A contract is automatically created in Enterprise Contracts linked to the new award.",
+      "business_rules": "When an award is created, a contract is automatically generated if the user has Contract Administrator role.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Contract Maintenance",
+        "Lead to Order > Sales > Manage Customer Contracts > Manage Customer Contract Policy and Standards"
+      ]
+    },
+    {
+      "tc_name": "Add Project to Existing Award",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Award Projects",
+      "process_name": "Grant Management",
+      "preconditions": "Award \"AI Research Grant\" exists; user has Grants Administrator role.",
+      "test_data": "Project Name: \"Machine Learning Platform\"; Project Type: Research",
+      "steps": [
+        {
+          "action": "Open the award record and select the 'Projects' tab.",
+          "expected_result": "Projects tab is displayed."
+        },
+        {
+          "action": "Click 'Add Project', enter project details, and save.",
+          "expected_result": "Project is linked to the award and appears in the list."
+        }
+      ],
+      "expected_result": "The new project is successfully associated with the award.",
+      "business_rules": "Grants administrators can add one or more projects to an award.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Innovation Project",
+        "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Manage Existing Assignment"
+      ]
+    },
+    {
+      "tc_name": "Create Award Budget Using Default Financial Plan Type",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Award Budgeting",
+      "process_name": "Grant Management",
+      "preconditions": "Financial plan type is configured as default award financial plan type (Evidence 8). Award \"AI Research Grant\" exists.",
+      "test_data": "Budget Period: FY2025; Amount: 500,000 USD",
+      "steps": [
+        {
+          "action": "Open the award and navigate to the 'Financial' tab.",
+          "expected_result": "Financial tab is displayed."
+        },
+        {
+          "action": "Click 'Create Budget', select default financial plan type, enter period and amount, and save.",
+          "expected_result": "Budget record is created and displayed under the award."
+        }
+      ],
+      "expected_result": "Award budget is created using the default financial plan type.",
+      "business_rules": "Default award financial plan type defines approved cost budgets for award projects.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Lead to Order > Sales > Manage Sales Accounts > Create Account Plan",
+        "Plan to Perform > Planning, Budgeting and Forecasting > Create and Distribute Plans and Budgets > Create Financial Plans"
+      ]
+    },
+    {
+      "tc_name": "Edit Award General Details",
+      "test_type": "Positive",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Award Maintenance",
+      "process_name": "Grant Management",
+      "preconditions": "Award \"Health Innovation Grant\" exists; user has Grants Administrator role.",
+      "test_data": "Keywords: \"public health, innovation\"; Assistance Listing Numbers: \"10.1234\"",
+      "steps": [
+        {
+          "action": "Open the award, click 'Edit', select the 'General' tab.",
+          "expected_result": "General tab is editable."
+        },
+        {
+          "action": "Update keywords and assistance listing numbers, then save.",
+          "expected_result": "Changes are saved and reflected in the award details."
+        }
+      ],
+      "expected_result": "Award general information is updated successfully.",
+      "business_rules": "Grants administrators can edit award general details.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Determine Maintenance Requirements",
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Forecast Maintenance Requirements"
+      ]
+    },
+    {
+      "tc_name": "Edit Award Financial Information",
+      "test_type": "Positive",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Award Maintenance",
+      "process_name": "Grant Management",
+      "preconditions": "Award with existing budget exists; user has Grants Administrator role.",
+      "test_data": "Add Funding Source: \"Federal Grant\"; Organization Credit: \"University Research Office\"",
+      "steps": [
+        {
+          "action": "Open the award, click 'Edit', select the 'Financial' tab.",
+          "expected_result": "Financial tab is displayed."
+        },
+        {
+          "action": "Add a new funding source and organization credit, then save.",
+          "expected_result": "Financial information is updated and visible in the award."
+        }
+      ],
+      "expected_result": "Financial details of the award are modified as entered.",
+      "business_rules": "Financial tab allows definition of budget periods, funding sources, and organization credits.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Determine Maintenance Requirements",
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Maintain Asset Financial and Reporting Attributes"
+      ]
+    },
+    {
+      "tc_name": "Capture Compliance Information for Award",
+      "test_type": "Positive",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Compliance",
+      "process_name": "Grant Management",
+      "preconditions": "Award exists; user has Grants Administrator role.",
+      "test_data": "Certification: \"HIPAA\"; Compliance Status: \"Compliant\"",
+      "steps": [
+        {
+          "action": "Open the award, click 'Edit', select the 'Compliance' tab.",
+          "expected_result": "Compliance tab is displayed."
+        },
+        {
+          "action": "Enter certification and status, then save.",
+          "expected_result": "Compliance data is stored with the award."
+        }
+      ],
+      "expected_result": "Compliance information is captured and associated with the award.",
+      "business_rules": "Compliance tab captures sponsor certifications and compliance data.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Manage Customer Asset Information > Manage Customer Asset Meter Information",
+        "Hire to Retire > Employee Lifecycle > Manage Personal Information > Manage Demographic and Disability Information"
+      ]
+    },
+    {
+      "tc_name": "Assign Personnel to Award",
+      "test_type": "Positive",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Personnel Management",
+      "process_name": "Grant Management",
+      "preconditions": "Award exists; internal employee record with department and job exists in HCM; user has Grants Administrator role.",
+      "test_data": "Person: \"Dr. Jane Smith\"; Department: \"Computer Science\"; Job: \"Professor\"",
+      "steps": [
+        {
+          "action": "Open the award, click 'Edit', select the 'Personnel' tab.",
+          "expected_result": "Personnel tab is displayed."
+        },
+        {
+          "action": "Search for the employee, assign to award, and save.",
+          "expected_result": "Personnel is listed under the award with department and job details."
+        }
+      ],
+      "expected_result": "Internal personnel is successfully associated with the award.",
+      "business_rules": "Personnel must have department and job defined in HCM to be assigned to an award.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Assign Asset to Custodian",
+        "Hire to Retire > Employee Lifecycle > Manage Schedules > Manage and Assign Work Patterns"
+      ]
+    },
+    {
+      "tc_name": "Prevent Editing Primary Sponsor After Contract Creation",
+      "test_type": "Negative",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Award Maintenance",
+      "process_name": "Grant Management",
+      "preconditions": "Award with automatically created contract exists; user has Grants Administrator role.",
+      "test_data": "Attempted Change: Primary Sponsor to \"New Sponsor\"",
+      "steps": [
+        {
+          "action": "Open the award, click 'Edit', attempt to modify Primary Sponsor field.",
+          "expected_result": "Primary Sponsor field is disabled or error message displayed."
+        }
+      ],
+      "expected_result": "System prevents modification of Primary Sponsor after contract creation.",
+      "business_rules": "Primary Sponsor and Currency cannot be edited once the award contract is created.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Contract Maintenance",
+        "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Determine Maintenance Requirements"
+      ]
+    },
+    {
+      "tc_name": "Access Restriction for Non\u2011Assigned Organization Awards",
+      "test_type": "Negative",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Security / Data Access",
+      "process_name": "Grant Management",
+      "preconditions": "User assigned Grants Department Administrator role for Organization A only; Award belongs to Organization B.",
+      "test_data": "User attempts to open award in Organization B.",
+      "steps": [
+        {
+          "action": "Navigate to Manage Awards work area and search for award belonging to Organization B.",
+          "expected_result": "Award is not listed or access is denied."
+        }
+      ],
+      "expected_result": "User cannot view or edit awards outside their assigned organization hierarchy.",
+      "business_rules": "Grants Department Administrator can access only awards belonging to organizations assigned to them.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Manage Workforce Records > Share Data Access",
+        "Record to Report > Financial Control > Maintain Accounting Master Data > Maintain Data Access Set Data"
+      ]
+    },
+    {
+      "tc_name": "Hierarchy Scope Enforcement for Grants Department Administrator",
+      "test_type": "Negative",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Security / Data Access",
+      "process_name": "Grant Management",
+      "preconditions": "User assigned starting organization at a mid\u2011level node; awards exist both under that node and in sibling branches.",
+      "test_data": "User attempts to view award in sibling branch.",
+      "steps": [
+        {
+          "action": "Search for award located in a sibling organization branch.",
+          "expected_result": "Award is not displayed."
+        }
+      ],
+      "expected_result": "Only awards within the selected organization node and its descendants are visible.",
+      "business_rules": "Starting organization defines the scope of award access; higher\u2011level selection includes descendant organizations only.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Manage Workforce Records > Share Data Access",
+        "Record to Report > Financial Control > Maintain Accounting Master Data > Maintain Data Access Set Data"
+      ]
+    },
+    {
+      "tc_name": "Validate Start Date Before End Date on Award Creation",
+      "test_type": "Boundary",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Award Validation",
+      "process_name": "Grant Management",
+      "preconditions": "User has Grants Administrator role.",
+      "test_data": "Start Date: 2025-01-01; End Date: 2024-12-31",
+      "steps": [
+        {
+          "action": "Enter start date later than end date on the Create Award form and attempt to save.",
+          "expected_result": "System displays validation error indicating start date must be before end date."
+        }
+      ],
+      "expected_result": "Award creation is blocked until dates are corrected.",
+      "business_rules": "Start date must precede end date for an award.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Add Resources > Manage Employment Start Dates",
+        "Lead to Order > Sales > Manage Seller Negotiations > Award Seller Negotiation"
+      ]
+    },
+    {
+      "tc_name": "Award Creation Without Contract Administrator Role",
+      "test_type": "Exception",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Award Creation",
+      "process_name": "Grant Management",
+      "preconditions": "User has Grants Administrator role but is NOT a Contract Administrator in CRM for the business unit.",
+      "test_data": "Attempt to create award \"Community Grant\".",
+      "steps": [
+        {
+          "action": "Attempt to create a new award.",
+          "expected_result": "System prevents award creation and shows error about missing Contract Administrator role."
+        }
+      ],
+      "expected_result": "Award creation fails with appropriate error message.",
+      "business_rules": "User must have Contract Administrator role in CRM to create an award contract.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Contract Maintenance",
+        "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Manage Role and Approval Delegation"
+      ]
+    },
+    {
+      "tc_name": "Configure Default Award Financial Plan Type",
+      "test_type": "Configuration",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Configuration",
+      "process_name": "Grant Management",
+      "preconditions": "Application Implementation Consultant role assigned; Setup and Maintenance work area accessible.",
+      "test_data": "Financial Plan Type: \"Sponsored Project\"; Set as default award financial plan type = true; Enable budgetary controls = true; Use workflow for status changes = false",
+      "steps": [
+        {
+          "action": "Navigate to Manage Financial Plan Types, edit the Sponsored Project plan.",
+          "expected_result": "Edit page opens."
+        },
+        {
+          "action": "Select the required check boxes and save.",
+          "expected_result": "Financial plan type is saved with the new settings."
+        },
+        {
+          "action": "Create a new award and add a budget.",
+          "expected_result": "Budget uses the configured default financial plan type and enforces budgetary controls."
+        }
+      ],
+      "expected_result": "Financial plan type is correctly configured and applied to subsequent award budgets.",
+      "business_rules": "Setting a financial plan type as default award plan determines budget creation behavior.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Plan Capital Assets > Establish Capital Plan",
+        "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Set Up and Configure Asset"
+      ]
+    },
+    {
+      "tc_name": "Import Awards via CSV File Package",
+      "test_type": "Integration",
+      "priority": "Low",
+      "risk": "Medium",
+      "l2_process": "Integration",
+      "process_name": "Grant Management",
+      "preconditions": "CSV File Packages feature enabled; user has Grants Department Administrator role; CSV file prepared with required columns (Award Name, Sponsor, Currency, Start Date, End Date).",
+      "test_data": "CSV row: \"Eco Grant\",\"EPA\",\"USD\",\"2024-07-01\",\"2026-06-30\"",
+      "steps": [
+        {
+          "action": "Navigate to the CSV File Packages work area, select 'Import Awards' package, upload the CSV file.",
+          "expected_result": "Upload completes without errors."
+        },
+        {
+          "action": "Run the import process.",
+          "expected_result": "Award record is created and appears in the Awards work area."
+        }
+      ],
+      "expected_result": "Award is successfully imported and visible to users with appropriate access.",
+      "business_rules": "CSV import must conform to the required schema; imported awards respect organization hierarchy access rules.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Integration Updates",
+        "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Background Checks with Partner Integration"
+      ]
+    },
+    {
+      "tc_name": "Display Awards Based on Role in Awards Work Area",
+      "test_type": "Positive",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "User Interface",
+      "process_name": "Grant Management",
+      "preconditions": "User assigned both Grants Administrator and Principal Investigator roles; multiple awards exist across business units.",
+      "test_data": "None",
+      "steps": [
+        {
+          "action": "Log in as the user and navigate to the Awards work area.",
+          "expected_result": "List shows awards from all business units where the user is assigned, plus awards where the user is the principal investigator."
+        }
+      ],
+      "expected_result": "Awards displayed match the role\u2011based visibility matrix described in Evidence 7.",
+      "business_rules": "Grants Administrator sees awards within assigned business units; Principal Investigator sees awards where they are PI.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Establish Condition Based Maintenance Requirements",
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Maintenance Work Orders"
+      ]
+    }
+  ],
+  "review_status": "approved",
+  "duplicates_skipped": 0,
+  "review_notes": "",
+  "reviewed_by": 49,
+  "reviewed_at": "2026-07-28T02:33:45.682310+00:00"
+}

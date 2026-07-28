@@ -1,0 +1,516 @@
+{
+  "kb_id": "b05debe4-314c-4b67-8336-3fc21f929631",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-28T02:07:08.056244+00:00",
+  "source": "sme_approved",
+  "oracle_version": "AUTO",
+  "confidence": 0.7,
+  "verified_by_human": true,
+  "expires_at": "2026-10-26T02:07:08.056251+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Sales Force Automation",
+    "oracle_release": "AUTO",
+    "doc_type": "module_seed",
+    "provider": "",
+    "model": "",
+    "source_filename": "",
+    "process_name": "Sales Force Automation \u2014 Coverage Expansion",
+    "business_context_type": "",
+    "business_context_values": []
+  },
+  "keywords": [
+    "account",
+    "action",
+    "address",
+    "advisor",
+    "after",
+    "agent",
+    "auto",
+    "business",
+    "configure",
+    "create",
+    "disable",
+    "edit",
+    "event",
+    "field",
+    "genai",
+    "global",
+    "insights",
+    "integration",
+    "invocation",
+    "linkedin",
+    "mobile",
+    "module_seed",
+    "navigator",
+    "opt\u2011in",
+    "picker",
+    "plan",
+    "provides",
+    "raised",
+    "record",
+    "refresh",
+    "rest",
+    "rest\u2011based",
+    "sales",
+    "sales force automation",
+    "shows",
+    "smart",
+    "subview",
+    "summary",
+    "team",
+    "title"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 12,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 5,
+    "negative_count": 2,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Sales Force Automation \u2014 Coverage Expansion",
+    "module": "Sales Force Automation",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "fr_id": "SALE-1",
+        "description": "AI Account Advisor Provides Insights"
+      },
+      {
+        "fr_id": "SALE-2",
+        "description": "Global Action Shows Agent Team Drawer"
+      },
+      {
+        "fr_id": "SALE-3",
+        "description": "Configure Title Field on Edit Page"
+      },
+      {
+        "fr_id": "SALE-4",
+        "description": "REST\u2011Based Smart Action Event Raised"
+      },
+      {
+        "fr_id": "SALE-5",
+        "description": "Create Record via Mobile Global Action"
+      },
+      {
+        "fr_id": "SALE-6",
+        "description": "AI Agent Invocation via REST Smart Action"
+      },
+      {
+        "fr_id": "SALE-7",
+        "description": "Disable Subview Refresh After Edit"
+      },
+      {
+        "fr_id": "SALE-8",
+        "description": "Account Address Picker on Mobile"
+      },
+      {
+        "fr_id": "SALE-9",
+        "description": "GenAI Business Plan Summary Opt\u2011In Required"
+      },
+      {
+        "fr_id": "SALE-10",
+        "description": "LinkedIn Sales Navigator Integration"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "AI Account Advisor Provides Insights",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Accounts and Contacts",
+      "process_name": "Sales Force Automation",
+      "preconditions": "AI Account Advisor feature is enabled (opt\u2011in completed) and user has Sales Representative role.",
+      "test_data": "Account record with recent activity and priority tags.",
+      "steps": [
+        {
+          "action": "Navigate to the Account record page.",
+          "expected_result": "Account details are displayed."
+        },
+        {
+          "action": "Click the \"AI Account Advisor\" button.",
+          "expected_result": "AI panel opens showing insights on customer priorities and recent changes."
+        },
+        {
+          "action": "Review the insights for relevance.",
+          "expected_result": "Insights match recent activity logged on the account."
+        }
+      ],
+      "expected_result": "AI Account Advisor displays accurate, context\u2011aware insights for the selected account.",
+      "business_rules": "AI insights must be based on the latest account activity and be visible only to users with the feature enabled.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Lead to Order > Sales > Manage Sales Incentive Programs > Manage Sales Force Incentive Programs",
+        "Cloud Service Management > Manage Cloud Service > Administer Cloud Services > Administer Oracle Cloud Account & Services"
+      ]
+    },
+    {
+      "tc_name": "Global Action Shows Agent Team Drawer",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "CX Framework",
+      "process_name": "Sales Force Automation",
+      "preconditions": "Administrator has created a Global Action named \"Show Agent Team\" and assigned it to the Sales Representative role.",
+      "test_data": "No specific record required; any sales screen.",
+      "steps": [
+        {
+          "action": "Open a sales screen (e.g., Opportunity page).",
+          "expected_result": "Screen loads successfully."
+        },
+        {
+          "action": "Select the Global Action \"Show Agent Team\" from the action menu.",
+          "expected_result": "A drawer slides in from the side displaying the Agent Team list."
+        },
+        {
+          "action": "Close the drawer.",
+          "expected_result": "Drawer collapses without error."
+        }
+      ],
+      "expected_result": "The Agent Team drawer appears and functions as configured.",
+      "business_rules": "Global Actions must be visible to users who have the action assigned and must not disrupt the underlying page.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Lead to Order > Sales > Manage Sales Incentive Programs > Manage Sales Force Incentive Programs",
+        "Hire to Retire > Rewards Lifecycle > Plan Compensation Strategy > Analyze Sales Compensation Incentive Plans"
+      ]
+    },
+    {
+      "tc_name": "REST\u2011Based Smart Action Event Raised",
+      "test_type": "Integration",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "CX Framework",
+      "process_name": "Sales Force Automation",
+      "preconditions": "A REST\u2011based Smart Action is defined to trigger on Opportunity close and a test endpoint is listening for POST events.",
+      "test_data": "Opportunity record with status = \"Open\".",
+      "steps": [
+        {
+          "action": "Change the Opportunity status to \"Closed Won\" using the standard UI.",
+          "expected_result": "Status updates successfully."
+        },
+        {
+          "action": "Observe the test endpoint for an incoming POST request.",
+          "expected_result": "POST payload containing Opportunity ID and new status is received."
+        }
+      ],
+      "expected_result": "A REST event is emitted immediately after the status change, containing correct payload.",
+      "business_rules": "Smart actions must fire exactly once per qualifying transaction and include required identifiers.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Lead to Order > Sales > Manage Sales Incentive Programs > Manage Sales Force Incentive Programs",
+        "Hire to Retire > Rewards Lifecycle > Plan Compensation Strategy > Analyze Sales Compensation Incentive Plans"
+      ]
+    },
+    {
+      "tc_name": "Create Record via Mobile Global Action",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "CX Sales Mobile",
+      "process_name": "Sales Force Automation",
+      "preconditions": "Global Action \"Create Contact\" is enabled for mobile and the mobile device is logged in as a Sales Rep.",
+      "test_data": "Contact Name = \"John Doe\", Email = \"john.doe@example.com\".",
+      "steps": [
+        {
+          "action": "Open the Sales Mobile app and navigate to the Contacts list.",
+          "expected_result": "Contacts list is displayed."
+        },
+        {
+          "action": "Tap the Global Action \"Create Contact\".",
+          "expected_result": "A create form appears."
+        },
+        {
+          "action": "Enter the test data and save.",
+          "expected_result": "New contact record is created and appears in the list."
+        }
+      ],
+      "expected_result": "Contact record is successfully created via the mobile Global Action.",
+      "business_rules": "Mobile Global Actions must respect field validation and security permissions.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Lead to Order > Sales > Manage Sales Incentive Programs > Manage Sales Force Incentive Programs",
+        "Order to Cash > Order Fulfillment > Manage Sales Orders > Create Sales Orders"
+      ]
+    },
+    {
+      "tc_name": "AI Agent Invocation via REST Smart Action",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "CX Framework",
+      "process_name": "Sales Force Automation",
+      "preconditions": "AI Agent is deployed, REST Smart Action is configured to invoke the agent on Opportunity edit, and the agent endpoint is reachable.",
+      "test_data": "Opportunity description = \"Need pricing for Q4 renewal\".",
+      "steps": [
+        {
+          "action": "Edit the Opportunity and modify the description field.",
+          "expected_result": "Edit saved successfully."
+        },
+        {
+          "action": "Observe the AI Agent response via the REST callback.",
+          "expected_result": "Agent returns suggested pricing recommendations."
+        }
+      ],
+      "expected_result": "AI Agent is invoked and returns relevant suggestions without error.",
+      "business_rules": "AI Agent must be called only after the record is saved and must return a response within the configured timeout.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Lead to Order > Sales > Manage Sales Incentive Programs > Manage Sales Force Incentive Programs",
+        "Hire to Retire > Rewards Lifecycle > Plan Compensation Strategy > Analyze Sales Compensation Incentive Plans"
+      ]
+    },
+    {
+      "tc_name": "Disable Subview Refresh After Edit",
+      "test_type": "Configuration",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "CX Framework",
+      "process_name": "Sales Force Automation",
+      "preconditions": "Administrator sets the subview refresh flag to false for the Account subview.",
+      "test_data": "Account record with related Contacts subview.",
+      "steps": [
+        {
+          "action": "Edit the Account record and save.",
+          "expected_result": "Account updates successfully."
+        },
+        {
+          "action": "Observe the Contacts subview.",
+          "expected_result": "Subview does not refresh automatically; data remains as before edit."
+        },
+        {
+          "action": "Manually refresh the subview.",
+          "expected_result": "Subview reloads with updated data."
+        }
+      ],
+      "expected_result": "Subview remains static after edit until manually refreshed.",
+      "business_rules": "When refresh is disabled, UI must not trigger automatic subview reloads to avoid performance impact.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Lead to Order > Sales > Manage Sales Incentive Programs > Manage Sales Force Incentive Programs",
+        "Hire to Retire > Rewards Lifecycle > Plan Compensation Strategy > Analyze Sales Compensation Incentive Plans"
+      ]
+    },
+    {
+      "tc_name": "Account Address Picker on Mobile",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "CX Sales Mobile",
+      "process_name": "Sales Force Automation",
+      "preconditions": "Mobile app version includes the Account Address Picker feature and user has address edit permission.",
+      "test_data": "Address = \"123 Main St, Springfield, USA\".",
+      "steps": [
+        {
+          "action": "Open an Account record on the mobile app.",
+          "expected_result": "Account details are displayed."
+        },
+        {
+          "action": "Tap the Address field to invoke the picker.",
+          "expected_result": "Address picker UI appears with search capability."
+        },
+        {
+          "action": "Select the test address and save.",
+          "expected_result": "Address updates on the Account record."
+        }
+      ],
+      "expected_result": "Address picker functions correctly and saves the selected address.",
+      "business_rules": "Address picker must validate format and respect user permissions.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Lead to Order > Sales > Manage Sales Incentive Programs > Manage Sales Force Incentive Programs",
+        "Cloud Service Management > Manage Cloud Service > Administer Cloud Services > Administer Oracle Cloud Account & Services"
+      ]
+    },
+    {
+      "tc_name": "GenAI Business Plan Summary Opt\u2011In Required",
+      "test_type": "Negative",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Accounts and Contacts",
+      "process_name": "Sales Force Automation",
+      "preconditions": "Feature \"Business Plan Summary using GenAI\" is not opted\u2011in for the test user.",
+      "test_data": "Attempt to generate a Business Plan Summary for Account XYZ.",
+      "steps": [
+        {
+          "action": "Navigate to Account XYZ and click \"Generate Business Plan Summary\".",
+          "expected_result": "System displays a warning or disables the button."
+        }
+      ],
+      "expected_result": "User cannot generate the summary and receives an appropriate opt\u2011in notification.",
+      "business_rules": "GenAI features must be inaccessible until the organization completes the opt\u2011in setup.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Lead to Order > Sales > Manage Sales Planning and Forecasting > Establish Sales Plan",
+        "Lead to Order > Sales > Manage Sales Incentive Programs > Manage Sales Force Incentive Programs"
+      ]
+    },
+    {
+      "tc_name": "AI\u2011Powered Word Add\u2011In Author Contract Terms",
+      "test_type": "Integration",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Enterprise Contracts",
+      "process_name": "Sales Force Automation",
+      "preconditions": "Microsoft Word add\u2011in for Contracts is installed and AI service endpoint is reachable.",
+      "test_data": "Contract template with placeholder clause.",
+      "steps": [
+        {
+          "action": "Open the contract in Word and launch the AI add\u2011in.",
+          "expected_result": "Add\u2011in pane appears."
+        },
+        {
+          "action": "Select a clause type and click \"Generate\".",
+          "expected_result": "AI generates clause text and inserts it into the document."
+        },
+        {
+          "action": "Save the contract.",
+          "expected_result": "Contract is saved with the new clause."
+        }
+      ],
+      "expected_result": "AI add\u2011in successfully inserts generated clause into the contract document.",
+      "business_rules": "Generated clauses must be stored as part of the contract version history.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Lead to Order > Sales > Manage Sales Incentive Programs > Manage Sales Force Incentive Programs",
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Contract Maintenance"
+      ]
+    },
+    {
+      "tc_name": "Access Groups Restrict Contract Visibility",
+      "test_type": "Negative",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Enterprise Contracts",
+      "process_name": "Sales Force Automation",
+      "preconditions": "Contract A is assigned to Access Group \"Legal\", and test user belongs to Access Group \"Sales\" only.",
+      "test_data": "Attempt to view Contract A from the Contracts list.",
+      "steps": [
+        {
+          "action": "Log in as the Sales user and navigate to Contracts.",
+          "expected_result": "Contracts list loads."
+        },
+        {
+          "action": "Search for Contract A.",
+          "expected_result": "Contract A is not displayed or access denied message appears."
+        }
+      ],
+      "expected_result": "Sales user cannot see Contract A, confirming access group enforcement.",
+      "business_rules": "Contracts must be visible only to users whose access groups are granted permission.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Lead to Order > Sales > Manage Sales Incentive Programs > Manage Sales Force Incentive Programs",
+        "Lead to Order > Sales > Manage Sales Operations > Manage Sales System/User Access"
+      ]
+    },
+    {
+      "tc_name": "Dirty Data Warning Enabled on Redwood Sales Edit",
+      "test_type": "Exception",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "CX Framework",
+      "process_name": "Sales Force Automation",
+      "preconditions": "Administrator has enabled \"Dirty Data Warnings\" for Redwood Sales edit pages.",
+      "test_data": "Modify a required field but do not save.",
+      "steps": [
+        {
+          "action": "Open a Sales record in edit mode.",
+          "expected_result": "Edit page loads."
+        },
+        {
+          "action": "Change a field value and attempt to navigate away.",
+          "expected_result": "Warning dialog appears indicating unsaved changes."
+        },
+        {
+          "action": "Cancel navigation.",
+          "expected_result": "User remains on the edit page."
+        }
+      ],
+      "expected_result": "Dirty data warning is displayed, preventing accidental loss of changes.",
+      "business_rules": "Unsaved changes must trigger a warning before page navigation or closure.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Lead to Order > Sales > Manage Sales Incentive Programs > Manage Sales Force Incentive Programs",
+        "Cloud Service Management > Manage Cloud Service > Secure Cloud Applications and Data > Manage Data"
+      ]
+    },
+    {
+      "tc_name": "AI Agent for Order Management Integrated with SFA",
+      "test_type": "Integration",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Integration",
+      "process_name": "Sales Force Automation",
+      "preconditions": "AI agent created in Order Management (per Evidence 5) is exposed as a REST service and SFA Global Action is configured to call it.",
+      "test_data": "Question: \"How do I split an order line?\"",
+      "steps": [
+        {
+          "action": "From a Sales Opportunity, invoke the Global Action \"Ask Order Management Agent\".",
+          "expected_result": "Prompt UI appears."
+        },
+        {
+          "action": "Enter the test question and submit.",
+          "expected_result": "REST call is sent to the Order Management AI agent."
+        },
+        {
+          "action": "Receive the answer and display it in the UI.",
+          "expected_result": "Answer text is shown, e.g., steps to split an order line."
+        }
+      ],
+      "expected_result": "SFA successfully calls the Order Management AI agent and presents the correct guidance.",
+      "business_rules": "Cross\u2011module AI agents must be callable via REST and respect security contexts of the invoking user.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Background Checks with Partner Integration",
+        "Lead to Order > Sales > Manage Sales Incentive Programs > Manage Sales Force Incentive Programs"
+      ]
+    }
+  ],
+  "review_status": "approved",
+  "duplicates_skipped": 3,
+  "review_notes": "",
+  "reviewed_by": 49,
+  "reviewed_at": "2026-07-28T02:33:48.465410+00:00"
+}

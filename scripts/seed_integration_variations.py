@@ -112,12 +112,14 @@ def _base_cases_for_module(module: str, limit: int = _MAX_BASE_CASES) -> list:
 
 
 def _generate_variations(module: str, base_cases: list, touchpoint: dict) -> list:
-    import anthropic
+    from core.test_generator import call_ai, create_ai_client, _call_with_provider_fallback
+    from core.enterprise_provider import get_enterprise_providers
 
-    api_key = os.environ.get("ANTHROPIC_API_KEY", "")
-    if not api_key:
-        logger.error("ANTHROPIC_API_KEY not set — cannot seed integration variations")
+    providers = get_enterprise_providers()
+    if not providers:
+        logger.error("No AI provider configured — cannot seed integration variations")
         return []
+    provider, api_key, model = providers[0]
 
     base_block = "\n\n".join(
         f"Base case: {c.get('tc_name', '')}\n"
@@ -135,15 +137,13 @@ Example trigger: {touchpoint.get('example_trigger', '')}
 Draft 1 Integration-type test case variation applying this specific
 touchpoint to the base flow above."""
 
-    client = anthropic.Anthropic(api_key=api_key, timeout=180.0)
     try:
-        response = client.messages.create(
-            model=_MODEL,
-            max_tokens=4000,
-            system=_SYSTEM_PROMPT,
-            messages=[{"role": "user", "content": user_prompt}],
+        client = create_ai_client(provider, api_key)
+        raw = _call_with_provider_fallback(
+            call_ai, client, provider, model, _SYSTEM_PROMPT, user_prompt,
+            max_tokens=4000, allow_tight_tpm=True, call_purpose="integration_variation_seed",
         )
-        raw = response.content[0].text.strip()
+        raw = raw.strip()
         raw = re.sub(r"^```(?:json)?\s*|\s*```$", "", raw)
         cases = json.loads(raw)
         return cases if isinstance(cases, list) else []

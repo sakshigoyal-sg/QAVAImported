@@ -1,0 +1,299 @@
+{
+  "kb_id": "6ee0b898-b7a8-4308-b5bd-609e61c69a58",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-28T01:52:49.906269+00:00",
+  "source": "sme_approved",
+  "oracle_version": "AUTO",
+  "confidence": 0.7,
+  "verified_by_human": true,
+  "expires_at": "2026-10-26T01:52:49.906276+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "B2B Commerce",
+    "oracle_release": "AUTO",
+    "doc_type": "module_seed",
+    "provider": "",
+    "model": "",
+    "source_filename": "",
+    "process_name": "B2B Commerce \u2014 Coverage Expansion",
+    "business_context_type": "",
+    "business_context_values": []
+  },
+  "keywords": [
+    "(kit)",
+    "active",
+    "align",
+    "auto",
+    "b2b commerce",
+    "based",
+    "billing",
+    "change",
+    "company",
+    "configurable",
+    "contact",
+    "dates",
+    "display",
+    "existing",
+    "filter",
+    "from",
+    "keep\u2011it\u2011together",
+    "merge",
+    "method",
+    "module_seed",
+    "multiple",
+    "oracle",
+    "payment",
+    "products",
+    "quotes",
+    "request",
+    "self-service",
+    "subscription",
+    "subscriptions",
+    "upfront",
+    "with"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 6,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 6,
+    "negative_count": 0,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "B2B Commerce \u2014 Coverage Expansion",
+    "module": "B2B Commerce",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "fr_id": "B2B -1",
+        "description": "Align End Dates of Active Subscriptions"
+      },
+      {
+        "fr_id": "B2B -2",
+        "description": "Buy Configurable Subscription via Self-Service"
+      },
+      {
+        "fr_id": "B2B -3",
+        "description": "Buy Keep\u2011It\u2011Together (KIT) Subscription via Self-Service"
+      },
+      {
+        "fr_id": "B2B -4",
+        "description": "Change Contact for Existing Active Subscription"
+      },
+      {
+        "fr_id": "B2B -5",
+        "description": "Change Payment Method for Existing Active Subscription"
+      },
+      {
+        "fr_id": "B2B -6",
+        "description": "Add New Subscription Products with End\u2011Date Alignment"
+      },
+      {
+        "fr_id": "B2B -7",
+        "description": "Merge Multiple Subscriptions"
+      },
+      {
+        "fr_id": "B2B -8",
+        "description": "Add or Request New Billing and Shipping Address During Checkout"
+      },
+      {
+        "fr_id": "B2B -9",
+        "description": "Display Upfront Payment from Oracle CPQ on Checkout"
+      },
+      {
+        "fr_id": "B2B -10",
+        "description": "Filter Quotes Based on Company vs Individual"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Align End Dates of Active Subscriptions",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Low",
+      "l2_process": "Self-Service Subscription Management",
+      "process_name": "B2B Commerce",
+      "preconditions": "User logged into B2B Commerce self\u2011service portal; at least two active subscriptions exist for the same account.",
+      "test_data": "Subscription A end date = 2024\u201112\u201131; Subscription B end date = 2025\u201103\u201131.",
+      "steps": [
+        {
+          "action": "Navigate to the Subscriptions page and select the option to align end dates.",
+          "expected_result": "System presents a dialog showing the current end dates of selected subscriptions."
+        },
+        {
+          "action": "Confirm alignment to the latest end date (2025\u201103\u201131).",
+          "expected_result": "Both subscriptions are updated to end on 2025\u201103\u201131 and a confirmation message is displayed."
+        }
+      ],
+      "expected_result": "All selected active subscriptions now share the same end date, preserving pricing and terms.",
+      "business_rules": "End\u2011date alignment must not truncate any subscription period; the latest end date is used.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Add Resources > Manage Employment Start Dates",
+        "Hire to Retire > Employee Lifecycle > Manage Workforce Records > Manage Seniority Dates"
+      ]
+    },
+    {
+      "tc_name": "Buy Configurable Subscription via Self-Service",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Low",
+      "l2_process": "Self-Service Ordering",
+      "process_name": "B2B Commerce",
+      "preconditions": "User logged into self\u2011service portal; product catalog contains a configurable subscription offering.",
+      "test_data": "Product ID = CONF_SUB_001; Configuration options = {Quantity: 10, Tier: Gold}. Payment method = valid corporate credit card.",
+      "steps": [
+        {
+          "action": "Select the configurable subscription product and specify configuration options.",
+          "expected_result": "Configuration screen reflects chosen options and calculates total price."
+        },
+        {
+          "action": "Proceed to checkout and submit the order.",
+          "expected_result": "Order is created, subscription is activated, and order confirmation is displayed."
+        }
+      ],
+      "expected_result": "A new configurable subscription is successfully created and visible in the user's subscription list.",
+      "business_rules": "All required configuration fields must be provided before order submission.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Lead to Order > Sales > Manage Subscriptions > Create Subscription",
+        "Lead to Order > Sales > Manage Subscriptions > Validate and Approve Subscription"
+      ]
+    },
+    {
+      "tc_name": "Change Contact for Existing Active Subscription",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Self-Service Subscription Management",
+      "process_name": "B2B Commerce",
+      "preconditions": "User logged into self\u2011service portal; an active subscription with contact information exists.",
+      "test_data": "New Contact = {Name: Jane Doe, Email: jane.doe@example.com, Phone: 555\u20111234}.",
+      "steps": [
+        {
+          "action": "Open the subscription details and select 'Change Contact'.",
+          "expected_result": "Contact edit form is displayed with current values populated."
+        },
+        {
+          "action": "Enter new contact information and save.",
+          "expected_result": "Subscription record is updated; a confirmation message appears."
+        }
+      ],
+      "expected_result": "The subscription now reflects the new contact details.",
+      "business_rules": "Contact changes must be saved before the subscription renewal date.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Portfolio > Approve/ Reject Change Request",
+        "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Manage Existing Assignment"
+      ]
+    },
+    {
+      "tc_name": "Change Payment Method for Existing Active Subscription",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Self-Service Subscription Management",
+      "process_name": "B2B Commerce",
+      "preconditions": "User logged into self\u2011service portal; active subscription with existing payment method.",
+      "test_data": "New Payment Method = {CardNumber: 4111\u202f1111\u202f1111\u202f1111, Expiry: 12/27, CVV: 123}.",
+      "steps": [
+        {
+          "action": "Navigate to subscription payment settings and select 'Change Payment Method'.",
+          "expected_result": "Payment entry form appears."
+        },
+        {
+          "action": "Enter new payment details and submit.",
+          "expected_result": "System validates the card, updates the payment method, and shows a success notification."
+        }
+      ],
+      "expected_result": "Future billing cycles for the subscription use the new payment method.",
+      "business_rules": "Payment method must pass validation before being saved.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Acquire Assets > Determine Method of Asset Acquisition",
+        "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Portfolio > Approve/ Reject Change Request"
+      ]
+    },
+    {
+      "tc_name": "Merge Multiple Subscriptions",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Self-Service Subscription Management",
+      "process_name": "B2B Commerce",
+      "preconditions": "User logged into self\u2011service portal; two active subscriptions belonging to the same account exist.",
+      "test_data": "Subscription A ID = SUB_A; Subscription B ID = SUB_B; Merge target = Subscription A.",
+      "steps": [
+        {
+          "action": "Select both subscriptions and choose 'Merge Subscriptions'.",
+          "expected_result": "System displays a merge confirmation screen showing combined line items and the later end date."
+        },
+        {
+          "action": "Confirm merge.",
+          "expected_result": "Subscription B is deactivated; all line items are transferred to Subscription A; a success message appears."
+        }
+      ],
+      "expected_result": "A single consolidated subscription exists with all products from both original subscriptions.",
+      "business_rules": "Only subscriptions belonging to the same account can be merged; the resulting subscription inherits the latest end date.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Lead to Order > Sales > Manage Subscriptions > Create Subscription",
+        "Lead to Order > Sales > Manage Subscriptions > Validate and Approve Subscription"
+      ]
+    },
+    {
+      "tc_name": "Allow Designated IDs for Organization",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Admin Organization Management",
+      "process_name": "B2B Commerce",
+      "preconditions": "Admin user logged into B2B Commerce admin console; organization record exists.",
+      "test_data": "Organization ID = ORG_001; Designated ID = DESIG_ABC123.",
+      "steps": [
+        {
+          "action": "Edit the organization record and enter a designated ID.",
+          "expected_result": "Designated ID field accepts the value and saves without error."
+        },
+        {
+          "action": "Save changes.",
+          "expected_result": "Organization record is updated; designated ID is stored and visible in the UI."
+        }
+      ],
+      "expected_result": "Organization now has a designated ID that can be used for integration or reporting purposes.",
+      "business_rules": "Designated IDs must be unique across organizations.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Talent Lifecycle > Plan Organizational Development Needs > Define Organization Talent Requirements",
+        "Lead to Order > Sales > Manage Trading Community Information > Manage Organization Information"
+      ]
+    }
+  ],
+  "review_status": "approved",
+  "duplicates_skipped": 9,
+  "review_notes": "",
+  "reviewed_by": 49,
+  "reviewed_at": "2026-07-28T02:06:18.218504+00:00"
+}

@@ -1,0 +1,635 @@
+{
+  "kb_id": "da933d6a-52ed-4c0b-a310-63b45bd67e27",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-27T18:07:07.885391+00:00",
+  "source": "sme_approved",
+  "oracle_version": "AUTO",
+  "confidence": 0.9,
+  "verified_by_human": true,
+  "expires_at": "2026-10-25T18:07:07.885397+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Configure to Order",
+    "oracle_release": "AUTO",
+    "doc_type": "module_seed",
+    "provider": "",
+    "model": "",
+    "source_filename": "",
+    "process_name": "Configure to Order \u2014 Coverage Expansion",
+    "business_context_type": "",
+    "business_context_values": []
+  },
+  "keywords": [
+    "account",
+    "auto",
+    "common",
+    "components",
+    "configure to order",
+    "create",
+    "enable",
+    "existing",
+    "features",
+    "implementation",
+    "into",
+    "invalid",
+    "manage",
+    "management",
+    "missing",
+    "module_seed",
+    "opt-in/setup",
+    "options",
+    "order",
+    "privileges",
+    "profile",
+    "project",
+    "redwood",
+    "required",
+    "sales",
+    "sign",
+    "user"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 16,
+    "requirements_count": 16,
+    "elapsed_seconds": 0,
+    "positive_count": 10,
+    "negative_count": 4,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Configure to Order \u2014 Coverage Expansion",
+    "module": "Configure to Order",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "fr_id": "CONF-1",
+        "description": "Create Implementation Project"
+      },
+      {
+        "fr_id": "CONF-2",
+        "description": "Enable Profile Options for Redwood Purchase Orders"
+      },
+      {
+        "fr_id": "CONF-3",
+        "description": "Set Up Common Components"
+      },
+      {
+        "fr_id": "CONF-4",
+        "description": "Sign Into Order Management"
+      },
+      {
+        "fr_id": "CONF-5",
+        "description": "Create New Sales Order"
+      },
+      {
+        "fr_id": "CONF-6",
+        "description": "Manage Existing Sales Order"
+      },
+      {
+        "fr_id": "CONF-7",
+        "description": "Invalid User Account"
+      },
+      {
+        "fr_id": "CONF-8",
+        "description": "Missing Privileges"
+      },
+      {
+        "fr_id": "CONF-9",
+        "description": "Opt-In/Setup Required Features"
+      },
+      {
+        "fr_id": "CONF-10",
+        "description": "Get Privileges for Order Management"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Create Implementation Project",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Setup and Maintenance",
+      "process_name": "Configure to Order",
+      "preconditions": "Access to Setup and Maintenance work area",
+      "test_data": "Implementation project details",
+      "steps": [
+        {
+          "action": "Go to Setup and Maintenance work area",
+          "expected_result": "Setup page is displayed"
+        },
+        {
+          "action": "Click Tasks > Edit Implementation Projects",
+          "expected_result": "Implementation Projects page is displayed"
+        },
+        {
+          "action": "Click Actions > Create",
+          "expected_result": "Create Implementation Project page is displayed"
+        },
+        {
+          "action": "Modify attribute values and click Next",
+          "expected_result": "Select Offerings to Implement page is displayed"
+        },
+        {
+          "action": "Select Order Management and click Next",
+          "expected_result": "Implementation project is created"
+        }
+      ],
+      "expected_result": "Implementation project is successfully created",
+      "business_rules": "Only authorized users can create implementation projects",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Plan to Perform > Planning, Budgeting and Forecasting > Create and Distribute Plans and Budgets > Create Project Portfolio Plans",
+        "Plan to Perform > Planning, Budgeting and Forecasting > Create and Update Financial Forecasts > Create Project Portfolio Forecasts"
+      ]
+    },
+    {
+      "tc_name": "Enable Profile Options for Redwood Purchase Orders",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Profile Management",
+      "process_name": "Configure to Order",
+      "preconditions": "Access to profile management",
+      "test_data": "Profile option details",
+      "steps": [
+        {
+          "action": "Search for profile option",
+          "expected_result": "Profile option is found"
+        },
+        {
+          "action": "Set profile value to Y",
+          "expected_result": "Profile option is enabled"
+        },
+        {
+          "action": "Click Save",
+          "expected_result": "Profile option is saved"
+        }
+      ],
+      "expected_result": "Redwood purchase orders are enabled",
+      "business_rules": "Profile options must be enabled for Redwood purchase orders",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Source to Pay > Purchasing > Manage Purchase Orders > Create Purchase Order",
+        "Source to Pay > Purchasing > Manage Purchase Orders > Approve Purchase Order"
+      ]
+    },
+    {
+      "tc_name": "Set Up Common Components",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Setup and Maintenance",
+      "process_name": "Configure to Order",
+      "preconditions": "Access to Setup and Maintenance work area",
+      "test_data": "Common component details",
+      "steps": [
+        {
+          "action": "Prepare super user for user management and configuration",
+          "expected_result": "Super user is prepared"
+        },
+        {
+          "action": "Prepare IT Security Manager Role",
+          "expected_result": "IT Security Manager Role is prepared"
+        },
+        {
+          "action": "Create setup task list for Order Management offering",
+          "expected_result": "Setup task list is created"
+        }
+      ],
+      "expected_result": "Common components are successfully set up",
+      "business_rules": "Common components must be set up for Order Management",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Set Up and Configure Asset",
+        "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Determine Maintenance Requirements"
+      ]
+    },
+    {
+      "tc_name": "Sign Into Order Management",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Low",
+      "l2_process": "Order Management",
+      "process_name": "Configure to Order",
+      "preconditions": "Access to Order Management URL and valid user account",
+      "test_data": "User account and password",
+      "steps": [
+        {
+          "action": "Navigate to Order Management URL",
+          "expected_result": "Order Management sign in page is displayed"
+        },
+        {
+          "action": "Sign in with valid user account and password",
+          "expected_result": "Order Management page is displayed"
+        }
+      ],
+      "expected_result": "User is successfully signed into Order Management",
+      "business_rules": "Only authorized users can sign into Order Management",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Set Up and Configure Asset",
+        "Acquire to Retire > Asset Lifecycle Management > Manage Customer Asset Information > Configure Customer Asset"
+      ]
+    },
+    {
+      "tc_name": "Create New Sales Order",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Order Management",
+      "process_name": "Configure to Order",
+      "preconditions": "Access to Order Management and valid user account",
+      "test_data": "Sales order details",
+      "steps": [
+        {
+          "action": "Navigate to Order Management page",
+          "expected_result": "Order Management page is displayed"
+        },
+        {
+          "action": "Click Create New Sales Order",
+          "expected_result": "Create Sales Order page is displayed"
+        },
+        {
+          "action": "Enter sales order details and click Save",
+          "expected_result": "Sales order is created"
+        }
+      ],
+      "expected_result": "Sales order is successfully created",
+      "business_rules": "Only authorized users can create sales orders",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Order to Cash > Order Fulfillment > Manage Sales Orders > Create Sales Orders",
+        "Source to Pay > Purchasing > Manage Purchase Orders > Create Purchase Order"
+      ]
+    },
+    {
+      "tc_name": "Manage Existing Sales Order",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Order Management",
+      "process_name": "Configure to Order",
+      "preconditions": "Access to Order Management and valid user account",
+      "test_data": "Existing sales order details",
+      "steps": [
+        {
+          "action": "Navigate to Order Management page",
+          "expected_result": "Order Management page is displayed"
+        },
+        {
+          "action": "Search for existing sales order",
+          "expected_result": "Existing sales order is found"
+        },
+        {
+          "action": "Click Manage Sales Order",
+          "expected_result": "Manage Sales Order page is displayed"
+        },
+        {
+          "action": "Update sales order details and click Save",
+          "expected_result": "Sales order is updated"
+        }
+      ],
+      "expected_result": "Sales order is successfully managed",
+      "business_rules": "Only authorized users can manage sales orders",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Manage Existing Assignment",
+        "Lead to Order > Sales > Manage Sales Planning and Forecasting > Manage Sales Forecast"
+      ]
+    },
+    {
+      "tc_name": "Invalid User Account",
+      "test_type": "Negative",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Order Management",
+      "process_name": "Configure to Order",
+      "preconditions": "Access to Order Management URL and invalid user account",
+      "test_data": "Invalid user account and password",
+      "steps": [
+        {
+          "action": "Navigate to Order Management URL",
+          "expected_result": "Order Management sign in page is displayed"
+        },
+        {
+          "action": "Sign in with invalid user account and password",
+          "expected_result": "Error message is displayed"
+        }
+      ],
+      "expected_result": "User is not signed into Order Management",
+      "business_rules": "Only authorized users can sign into Order Management",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Set Up and Configure Asset",
+        "Acquire to Retire > Asset Lifecycle Management > Manage Customer Asset Information > Configure Customer Asset"
+      ]
+    },
+    {
+      "tc_name": "Missing Privileges",
+      "test_type": "Negative",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Order Management",
+      "process_name": "Configure to Order",
+      "preconditions": "Access to Order Management and user account with missing privileges",
+      "test_data": "User account with missing privileges",
+      "steps": [
+        {
+          "action": "Navigate to Order Management page",
+          "expected_result": "Order Management page is displayed"
+        },
+        {
+          "action": "Attempt to create new sales order",
+          "expected_result": "Error message is displayed"
+        }
+      ],
+      "expected_result": "User cannot create new sales order",
+      "business_rules": "Only authorized users with required privileges can create sales orders",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Set Up and Configure Asset",
+        "Acquire to Retire > Asset Lifecycle Management > Manage Customer Asset Information > Configure Customer Asset"
+      ]
+    },
+    {
+      "tc_name": "Opt-In/Setup Required Features",
+      "test_type": "Configuration",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Order Management",
+      "process_name": "Configure to Order",
+      "preconditions": "Access to Order Management and valid user account",
+      "test_data": "Features requiring opt-in/setup",
+      "steps": [
+        {
+          "action": "Navigate to Order Management page",
+          "expected_result": "Order Management page is displayed"
+        },
+        {
+          "action": "Identify features requiring opt-in/setup",
+          "expected_result": "Features are identified"
+        },
+        {
+          "action": "Opt-in/setup required features",
+          "expected_result": "Features are enabled"
+        }
+      ],
+      "expected_result": "Features are successfully enabled",
+      "business_rules": "Some features require opt-in/setup to be enabled",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Set Up and Configure Asset",
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Complete Required Maintenance"
+      ]
+    },
+    {
+      "tc_name": "Get Privileges for Order Management",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Order Management",
+      "process_name": "Configure to Order",
+      "preconditions": "Access to Order Management and valid user account",
+      "test_data": "Privileges required for Order Management",
+      "steps": [
+        {
+          "action": "Navigate to Order Management page",
+          "expected_result": "Order Management page is displayed"
+        },
+        {
+          "action": "Get privileges required for Order Management",
+          "expected_result": "Privileges are obtained"
+        }
+      ],
+      "expected_result": "Privileges are successfully obtained",
+      "business_rules": "Only authorized users with required privileges can manage sales orders",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Set Up and Configure Asset",
+        "Acquire to Retire > Asset Lifecycle Management > Manage Customer Asset Information > Configure Customer Asset"
+      ]
+    },
+    {
+      "tc_name": "Create Setup Task List",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Setup and Maintenance",
+      "process_name": "Configure to Order",
+      "preconditions": "Access to Setup and Maintenance work area",
+      "test_data": "Setup task list details",
+      "steps": [
+        {
+          "action": "Navigate to Setup and Maintenance work area",
+          "expected_result": "Setup page is displayed"
+        },
+        {
+          "action": "Create setup task list for Order Management offering",
+          "expected_result": "Setup task list is created"
+        }
+      ],
+      "expected_result": "Setup task list is successfully created",
+      "business_rules": "Setup task list must be created for Order Management",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Source to Pay > Purchasing > Manage Purchase Orders > Create Purchase Order",
+        "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Set Up and Configure Asset"
+      ]
+    },
+    {
+      "tc_name": "Prepare Super User",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Setup and Maintenance",
+      "process_name": "Configure to Order",
+      "preconditions": "Access to Setup and Maintenance work area",
+      "test_data": "Super user details",
+      "steps": [
+        {
+          "action": "Navigate to Setup and Maintenance work area",
+          "expected_result": "Setup page is displayed"
+        },
+        {
+          "action": "Prepare super user for user management and configuration",
+          "expected_result": "Super user is prepared"
+        }
+      ],
+      "expected_result": "Super user is successfully prepared",
+      "business_rules": "Super user must be prepared for user management and configuration",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Skills and Knowledge > Manage Super User Network",
+        "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Set Up and Configure Asset"
+      ]
+    },
+    {
+      "tc_name": "Prepare IT Security Manager Role",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Setup and Maintenance",
+      "process_name": "Configure to Order",
+      "preconditions": "Access to Setup and Maintenance work area",
+      "test_data": "IT Security Manager Role details",
+      "steps": [
+        {
+          "action": "Navigate to Setup and Maintenance work area",
+          "expected_result": "Setup page is displayed"
+        },
+        {
+          "action": "Prepare IT Security Manager Role",
+          "expected_result": "IT Security Manager Role is prepared"
+        }
+      ],
+      "expected_result": "IT Security Manager Role is successfully prepared",
+      "business_rules": "IT Security Manager Role must be prepared",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Set Up and Configure Asset",
+        "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Determine Maintenance Requirements"
+      ]
+    },
+    {
+      "tc_name": "Invalid Sales Order Details",
+      "test_type": "Negative",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Order Management",
+      "process_name": "Configure to Order",
+      "preconditions": "Access to Order Management and valid user account",
+      "test_data": "Invalid sales order details",
+      "steps": [
+        {
+          "action": "Navigate to Order Management page",
+          "expected_result": "Order Management page is displayed"
+        },
+        {
+          "action": "Attempt to create new sales order with invalid details",
+          "expected_result": "Error message is displayed"
+        }
+      ],
+      "expected_result": "Sales order is not created",
+      "business_rules": "Only valid sales order details can be used to create a new sales order",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Set Up and Configure Asset",
+        "Acquire to Retire > Asset Lifecycle Management > Manage Customer Asset Information > Configure Customer Asset"
+      ]
+    },
+    {
+      "tc_name": "Missing Sales Order Details",
+      "test_type": "Negative",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Order Management",
+      "process_name": "Configure to Order",
+      "preconditions": "Access to Order Management and valid user account",
+      "test_data": "Missing sales order details",
+      "steps": [
+        {
+          "action": "Navigate to Order Management page",
+          "expected_result": "Order Management page is displayed"
+        },
+        {
+          "action": "Attempt to create new sales order with missing details",
+          "expected_result": "Error message is displayed"
+        }
+      ],
+      "expected_result": "Sales order is not created",
+      "business_rules": "All required sales order details must be provided to create a new sales order",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Set Up and Configure Asset",
+        "Acquire to Retire > Asset Lifecycle Management > Manage Customer Asset Information > Configure Customer Asset"
+      ]
+    },
+    {
+      "tc_name": "Opt-In/Setup Not Required Features",
+      "test_type": "Configuration",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Order Management",
+      "process_name": "Configure to Order",
+      "preconditions": "Access to Order Management and valid user account",
+      "test_data": "Features not requiring opt-in/setup",
+      "steps": [
+        {
+          "action": "Navigate to Order Management page",
+          "expected_result": "Order Management page is displayed"
+        },
+        {
+          "action": "Identify features not requiring opt-in/setup",
+          "expected_result": "Features are identified"
+        },
+        {
+          "action": "Verify features are enabled by default",
+          "expected_result": "Features are enabled"
+        }
+      ],
+      "expected_result": "Features are successfully enabled by default",
+      "business_rules": "Some features do not require opt-in/setup to be enabled",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Set Up and Configure Asset",
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Complete Required Maintenance"
+      ]
+    }
+  ],
+  "review_status": "approved",
+  "duplicates_skipped": 0,
+  "review_notes": "",
+  "reviewed_by": 49,
+  "reviewed_at": "2026-07-28T00:37:23.525537+00:00"
+}

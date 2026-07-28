@@ -1,0 +1,627 @@
+{
+  "kb_id": "1648dd78-c7c0-49b3-9d16-04ad152e997b",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-28T00:32:24.418019+00:00",
+  "source": "sme_approved",
+  "oracle_version": "AUTO",
+  "confidence": 0.9,
+  "verified_by_human": true,
+  "expires_at": "2026-10-26T00:32:24.418026+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Process Manufacturing",
+    "oracle_release": "AUTO",
+    "doc_type": "module_seed",
+    "provider": "",
+    "model": "",
+    "source_filename": "",
+    "process_name": "Process Manufacturing \u2014 Coverage Expansion",
+    "business_context_type": "",
+    "business_context_values": []
+  },
+  "keywords": [
+    "advisor",
+    "auto",
+    "batch",
+    "chain",
+    "complete",
+    "configure",
+    "contract",
+    "co\u2011product",
+    "create",
+    "definition",
+    "enable",
+    "flow:",
+    "generate",
+    "generates",
+    "ingredients",
+    "in\u2011house",
+    "kanban",
+    "manufacturing",
+    "manufacturing:",
+    "material",
+    "mixed\u2011mode",
+    "module_seed",
+    "orchestration",
+    "order",
+    "parameters",
+    "planned",
+    "planning",
+    "plant",
+    "plan\u2011to\u2011produce",
+    "pre\u2011position",
+    "process",
+    "process manufacturing",
+    "production",
+    "replenishment",
+    "shift",
+    "suggests",
+    "supply",
+    "triggers",
+    "verify",
+    "with",
+    "work"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 15,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 10,
+    "negative_count": 1,
+    "boundary_count": 1,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Process Manufacturing \u2014 Coverage Expansion",
+    "module": "Process Manufacturing",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "fr_id": "PROC-1",
+        "description": "Create In\u2011House Manufacturing Plant and Associate Calendar"
+      },
+      {
+        "fr_id": "PROC-2",
+        "description": "Configure Plant Parameters to Enable Work Order Auto\u2011Release"
+      },
+      {
+        "fr_id": "PROC-3",
+        "description": "Create Process Work Definition with Specific Work Method"
+      },
+      {
+        "fr_id": "PROC-4",
+        "description": "Plan\u2011to\u2011Produce Flow: Generate Planned Order and Release to Shop Floor"
+      },
+      {
+        "fr_id": "PROC-5",
+        "description": "Complete Work Order and Verify Finished Goods Inventory Update"
+      },
+      {
+        "fr_id": "PROC-6",
+        "description": "Contract Manufacturing: Pre\u2011Position Ingredients at Supplier Facility"
+      },
+      {
+        "fr_id": "PROC-7",
+        "description": "Supply Chain Orchestration Generates Supply Order for Contract Manufacturing Request"
+      },
+      {
+        "fr_id": "PROC-8",
+        "description": "Mixed\u2011Mode Batch Production with Co\u2011Product and By\u2011Product Generation"
+      },
+      {
+        "fr_id": "PROC-9",
+        "description": "Kanban Planning Triggers Material Replenishment for Process Manufacturing"
+      },
+      {
+        "fr_id": "PROC-10",
+        "description": "AI Advisor Suggests Production Shift Adjustments Based on Workload"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Create In\u2011House Manufacturing Plant and Associate Calendar",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Low",
+      "l2_process": "Plant Setup",
+      "process_name": "Process Manufacturing",
+      "preconditions": "User has Manufacturing Engineer role and access to Setup and Maintenance work area.",
+      "test_data": "Plant Name: PLANT_A, Plant Code: PA01, Calendar: CAL_24X7",
+      "steps": [
+        {
+          "action": "Navigate to Manage Inventory Organization Parameters and create a new inventory organization marked as an In\u2011House Manufacturing Plant.",
+          "expected_result": "Organization is saved with type In\u2011House Manufacturing."
+        },
+        {
+          "action": "Open Manage Plant Parameters task and select CAL_24X7 as the Manufacturing Calendar for PLANT_A.",
+          "expected_result": "Calendar is linked to the plant without validation errors."
+        },
+        {
+          "action": "Save the plant configuration.",
+          "expected_result": "Plant record is persisted and appears in the plant list."
+        }
+      ],
+      "expected_result": "Manufacturing Plant PLANT_A is created and correctly associated with the specified calendar.",
+      "business_rules": "A manufacturing plant must have a calendar assigned before work orders can be scheduled.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Lease Management > Manage Leased Assets > Create Lease",
+        "Cloud Service Management > Optimise Business Adoption of Cloud Services > Evaluate Proposed Cloud Service Updates > Create Proposal in Response to Business event/ Opportunity"
+      ]
+    },
+    {
+      "tc_name": "Configure Plant Parameters to Enable Work Order Auto\u2011Release",
+      "test_type": "Configuration",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Plant Parameters",
+      "process_name": "Process Manufacturing",
+      "preconditions": "Manufacturing Plant PLANT_A exists.",
+      "test_data": "Profile Option: 'AutoReleaseWorkOrders' = Yes",
+      "steps": [
+        {
+          "action": "Navigate to Manage Plant Parameters for PLANT_A.",
+          "expected_result": "Parameter screen is displayed."
+        },
+        {
+          "action": "Set profile option 'AutoReleaseWorkOrders' to Yes and save.",
+          "expected_result": "Option is saved and reflected in the parameter list."
+        },
+        {
+          "action": "Create a test work order for PLANT_A.",
+          "expected_result": "Work order is automatically released upon creation."
+        }
+      ],
+      "expected_result": "Work orders created for PLANT_A are auto\u2011released according to the configured parameter.",
+      "business_rules": "When 'AutoReleaseWorkOrders' is enabled, newly created work orders transition to Released status without manual intervention.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Set Up and Configure Asset",
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Maintenance Work Orders"
+      ]
+    },
+    {
+      "tc_name": "Create Process Work Definition with Specific Work Method",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Low",
+      "l2_process": "Work Definition",
+      "process_name": "Process Manufacturing",
+      "preconditions": "User has access to Global Work Definitions maintenance.",
+      "test_data": "Item: PROD_PROC_01, Work Definition ID: WD1001, Work Method Code: PROC_BATCH",
+      "steps": [
+        {
+          "action": "Open the Global Work Definitions screen and click New.",
+          "expected_result": "New work definition entry form appears."
+        },
+        {
+          "action": "Enter Item PROD_PROC_01, assign Work Definition ID WD1001, and select Work Method PROC_BATCH.",
+          "expected_result": "All mandatory fields accept the values."
+        },
+        {
+          "action": "Save the work definition.",
+          "expected_result": "Work definition is persisted and listed as active."
+        }
+      ],
+      "expected_result": "A process work definition with the specified work method is successfully created.",
+      "business_rules": "Work definitions must include a valid work method code to drive process manufacturing execution.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Acquire Assets > Determine Method of Asset Acquisition",
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Maintenance Work Orders"
+      ]
+    },
+    {
+      "tc_name": "Plan\u2011to\u2011Produce Flow: Generate Planned Order and Release to Shop Floor",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Plan\u2011to\u2011Produce",
+      "process_name": "Process Manufacturing",
+      "preconditions": "Forecast exists for PROD_PROC_01, Manufacturing Plant PLANT_A configured, Work Definition WD1001 active.",
+      "test_data": "Planned Order Qty: 500 units, Release Date: Today",
+      "steps": [
+        {
+          "action": "Run Supply Chain Planning for the forecast period.",
+          "expected_result": "Supply Planning generates a planned order recommendation for PROD_PROC_01."
+        },
+        {
+          "action": "Release the planned order recommendation to Supply Chain Orchestration (SCO).",
+          "expected_result": "SCO receives the supply request and creates a supply order."
+        },
+        {
+          "action": "SCO triggers creation of a work order in Manufacturing for PLANT_A.",
+          "expected_result": "Work order WO\u201150001 is created with status Planned."
+        },
+        {
+          "action": "Release work order WO\u201150001 to the shop floor.",
+          "expected_result": "Work order status changes to Released and appears in the production queue."
+        }
+      ],
+      "expected_result": "Planned order flows through planning, SCO, and results in a released work order ready for execution.",
+      "business_rules": "Plan\u2011to\u2011Produce requires successful hand\u2011off from Supply Chain Planning to SCO before work order creation.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Create and Manage Staffing Schedules > Generate Draft and Planned Schedules",
+        "Order to Cash > Order Fulfillment > Analyze Order Fulfillment > Generate Order Fulfillment Intelligence"
+      ]
+    },
+    {
+      "tc_name": "Complete Work Order and Verify Finished Goods Inventory Update",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Low",
+      "l2_process": "Work Order Execution",
+      "process_name": "Process Manufacturing",
+      "preconditions": "Work order WO\u201150001 is Released and assigned to a shop floor resource.",
+      "test_data": "Completed Quantity: 500 units, Final Operation: OP_FINAL",
+      "steps": [
+        {
+          "action": "At the final operation, report product completion of 500 units.",
+          "expected_result": "System records completion and updates work order status to Completed."
+        },
+        {
+          "action": "System automatically posts the produced quantity to Finished Goods inventory for PROD_PROC_01.",
+          "expected_result": "Inventory on-hand for PROD_PROC_01 increases by 500 units."
+        },
+        {
+          "action": "Close the work order.",
+          "expected_result": "Work order status changes to Closed."
+        }
+      ],
+      "expected_result": "Finished goods inventory reflects the produced quantity and the work order is closed.",
+      "business_rules": "Upon reporting completion at the final operation, inventory is updated before work order closure.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Order to Cash > Materials Management and Logistics > Manage Value-Added Services > Put Away Manufacturing Finished Goods",
+        "Order to Cash > Materials Management and Logistics > Manage Inbound Materials Management > Manage Receipts of Goods into Inventory"
+      ]
+    },
+    {
+      "tc_name": "Contract Manufacturing: Pre\u2011Position Ingredients at Supplier Facility",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Contract Manufacturing",
+      "process_name": "Process Manufacturing",
+      "preconditions": "OEM has contract manufacturer set up, ingredient items defined with contract\u2011manufacturing attribute.",
+      "test_data": "Ingredient: ING_A, Quantity: 1000 kg, Supplier Site: CONTRACT_PLANT_B",
+      "steps": [
+        {
+          "action": "Create a supply order to pre\u2011position ING_A to CONTRACT_PLANT_B.",
+          "expected_result": "Supply order line is created with status Released."
+        },
+        {
+          "action": "Confirm receipt of ING_A at CONTRACT_PLANT_B.",
+          "expected_result": "Inventory at CONTRACT_PLANT_B shows 1000 kg of ING_A."
+        },
+        {
+          "action": "Create a contract manufacturing work order for primary product using the pre\u2011positioned ingredient.",
+          "expected_result": "Work order consumes ING_A from CONTRACT_PLANT_B without additional transfer."
+        }
+      ],
+      "expected_result": "Ingredient is successfully pre\u2011positioned and consumed by the contract manufacturing work order.",
+      "business_rules": "Pre\u2011positioned ingredients must be available at the contract manufacturer before the primary product work order is released.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Manage Planning Collaboration > Manage Contract Manufacturing Collaboration",
+        "Source to Pay > Sourcing > Manage Supplier Contracts > Manage Supplier Contract Policy and Standards"
+      ]
+    },
+    {
+      "tc_name": "Supply Chain Orchestration Generates Supply Order for Contract Manufacturing Request",
+      "test_type": "Integration",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Supply Chain Orchestration",
+      "process_name": "Process Manufacturing",
+      "preconditions": "Supply Planning releases a planned order for a primary product with work method code indicating process manufacturing.",
+      "test_data": "Primary Product: PROD_CON_01, Work Method Code: PROC_CONTRACT",
+      "steps": [
+        {
+          "action": "Supply Planning sends a supply request to SCO containing work definition ID and work method code.",
+          "expected_result": "SCO receives the request and identifies it as a contract manufacturing request."
+        },
+        {
+          "action": "SCO creates a supply order, supply order line, and supply tracking line for PROD_CON_01.",
+          "expected_result": "Supply order is visible in SCO with status Open."
+        },
+        {
+          "action": "Verify that the supply order includes the correct work definition reference.",
+          "expected_result": "Supply order line shows Work Definition ID matching the request."
+        }
+      ],
+      "expected_result": "SCO correctly creates a supply order for the contract manufacturing request, linking it to the appropriate work definition.",
+      "business_rules": "Supply requests with contract\u2011manufacturing attribute trigger supply order creation in SCO.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Manage Planning Collaboration > Manage Contract Manufacturing Collaboration",
+        "Plan to Produce > Supply Chain Planning > Analyze Supply Chain Planning > Generate Supply Chain Planning Intelligence"
+      ]
+    },
+    {
+      "tc_name": "Mixed\u2011Mode Batch Production with Co\u2011Product and By\u2011Product Generation",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Batch Production",
+      "process_name": "Process Manufacturing",
+      "preconditions": "Work definition for batch process includes co\u2011product and by\u2011product specifications.",
+      "test_data": "Batch Size: 2000 L, Co\u2011Product: PROD_CO_01 (Qty 200 L), By\u2011Product: PROD_BY_01 (Qty 50 L)",
+      "steps": [
+        {
+          "action": "Release a work order for the batch process.",
+          "expected_result": "Work order is released and scheduled."
+        },
+        {
+          "action": "Execute the batch operation and report completion.",
+          "expected_result": "System records production of primary product, co\u2011product, and by\u2011product quantities."
+        },
+        {
+          "action": "Check inventory for primary product, co\u2011product, and by\u2011product.",
+          "expected_result": "Inventory reflects 2000 L of primary product, 200 L of co\u2011product, and 50 L of by\u2011product."
+        }
+      ],
+      "expected_result": "Batch production creates the expected quantities of primary product, co\u2011product, and by\u2011product, all posted to inventory.",
+      "business_rules": "Mixed\u2011mode manufacturing must allocate produced quantities to all defined output items.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Background Checks with Partner Integration",
+        "Hire to Retire > Employee Lifecycle > Identify Scheduling Criteria > Create Schedule Generation Profiles"
+      ]
+    },
+    {
+      "tc_name": "Kanban Planning Triggers Material Replenishment for Process Manufacturing",
+      "test_type": "Positive",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Kanban Planning",
+      "process_name": "Process Manufacturing",
+      "preconditions": "Kanban rule defined for ingredient ING_B with minimum stock level 100 kg.",
+      "test_data": "Current stock of ING_B at PLANT_A: 95 kg",
+      "steps": [
+        {
+          "action": "Run Kanban planning process.",
+          "expected_result": "System detects stock below minimum and generates a replenishment request."
+        },
+        {
+          "action": "Review generated Kanban card.",
+          "expected_result": "Kanban card shows quantity to order (e.g., 200 kg) and target delivery date."
+        },
+        {
+          "action": "Approve the Kanban card.",
+          "expected_result": "Supply order is created to replenish ING_B."
+        }
+      ],
+      "expected_result": "Kanban planning creates a replenishment request when inventory falls below the defined threshold.",
+      "business_rules": "Kanban triggers when on\u2011hand quantity is less than the defined minimum level.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Manage Replenishment Planning > Maintain Replenishment Planning Process",
+        "Plan to Produce > Supply Chain Planning > Manage Replenishment Planning > Manage Replenishment Planning Inputs"
+      ]
+    },
+    {
+      "tc_name": "AI Advisor Suggests Production Shift Adjustments Based on Workload",
+      "test_type": "Positive",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "AI Advisor",
+      "process_name": "Process Manufacturing",
+      "preconditions": "AI Agentic App enabled, production shift data loaded for PLANT_A.",
+      "test_data": "Current shift: Shift_1, Workload: 85% capacity",
+      "steps": [
+        {
+          "action": "Open Production Shift Operations Workspace and invoke AI Advisor.",
+          "expected_result": "AI Advisor analyzes workload and presents recommendation."
+        },
+        {
+          "action": "Review suggested shift change (e.g., add extra shift or re\u2011balance workload).",
+          "expected_result": "Recommendation aligns with capacity thresholds."
+        },
+        {
+          "action": "Accept the recommendation.",
+          "expected_result": "System updates shift schedule accordingly."
+        }
+      ],
+      "expected_result": "AI Advisor provides a feasible shift adjustment recommendation that can be applied to balance workload.",
+      "business_rules": "AI Advisor uses real\u2011time production data to suggest operational improvements.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Plan to Produce > Production > Manage Production > Manage Lot Based Production",
+        "Plan to Produce > Production > Manage Production > Optimize and Manage Process Based Production"
+      ]
+    },
+    {
+      "tc_name": "Scan Lot Number for Backflush Component during Work Order Completion",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Lot Tracking",
+      "process_name": "Process Manufacturing",
+      "preconditions": "Work order WO\u201160001 includes backflush component with lot-controlled ingredient ING_C.",
+      "test_data": "Lot Number: LOT12345",
+      "steps": [
+        {
+          "action": "At the backflush operation, scan the lot number LOT12345 using an industrial handheld device.",
+          "expected_result": "System validates the lot and records consumption of ING_C from that lot."
+        },
+        {
+          "action": "Complete the operation and report work order completion.",
+          "expected_result": "Lot balance for LOT12345 is reduced accordingly."
+        }
+      ],
+      "expected_result": "Lot number is successfully captured and component consumption is posted to the correct lot.",
+      "business_rules": "Backflush of lot\u2011controlled components requires scanning of the lot identifier at consumption.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Maintenance Work Orders",
+        "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Manage Work Relationships"
+      ]
+    },
+    {
+      "tc_name": "Specify Preferred Material Grade in Recipe and Verify Selection at Execution",
+      "test_type": "Positive",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Recipe Management",
+      "process_name": "Process Manufacturing",
+      "preconditions": "Recipe for PROD_PROC_02 includes material grade options Grade_A and Grade_B.",
+      "test_data": "Preferred Grade: Grade_A",
+      "steps": [
+        {
+          "action": "Edit the recipe for PROD_PROC_02 and set Preferred Grade to Grade_A.",
+          "expected_result": "Recipe is saved with the preferred grade flag."
+        },
+        {
+          "action": "Release a work order that uses this recipe.",
+          "expected_result": "System selects material of Grade_A for the work order execution."
+        },
+        {
+          "action": "Confirm material consumption report.",
+          "expected_result": "Consumption record shows Grade_A material was used."
+        }
+      ],
+      "expected_result": "Preferred material grade is honored during work order execution.",
+      "business_rules": "When a preferred grade is defined in a recipe, the manufacturing engine must allocate that grade first.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Plan Workforce Deployment > Manage Grades (Grades, Grade Ladders, Grade Rates)",
+        "Hire to Retire > Rewards Lifecycle > Define and Manage Compensation > Grade Step Progression"
+      ]
+    },
+    {
+      "tc_name": "Negative: Attempt to Release Work Order when Plant Calendar is Closed",
+      "test_type": "Negative",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Work Order Scheduling",
+      "process_name": "Process Manufacturing",
+      "preconditions": "Manufacturing Calendar for PLANT_A has a closed day covering today\u2019s date.",
+      "test_data": "Work Order: WO\u201170001",
+      "steps": [
+        {
+          "action": "Attempt to release WO\u201170001 to the shop floor.",
+          "expected_result": "System prevents release and displays error indicating calendar is closed."
+        }
+      ],
+      "expected_result": "Work order remains in Planned status and an appropriate error message is shown.",
+      "business_rules": "Work orders cannot be released on days marked as non\u2011working in the plant\u2019s manufacturing calendar.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Maintenance Work Orders",
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Mandatory Quarterly Release"
+      ]
+    },
+    {
+      "tc_name": "Boundary: Create Work Definition with Maximum Allowed Operations",
+      "test_type": "Boundary",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Work Definition Limits",
+      "process_name": "Process Manufacturing",
+      "preconditions": "System limit for operations per work definition is documented as 99.",
+      "test_data": "Item: PROD_MAX_OP, Operations: 99 sequential steps",
+      "steps": [
+        {
+          "action": "Create a new work definition for PROD_MAX_OP and add 99 operations.",
+          "expected_result": "All operations are accepted without validation errors."
+        },
+        {
+          "action": "Attempt to add a 100th operation.",
+          "expected_result": "System rejects the addition and displays a limit\u2011exceeded error."
+        }
+      ],
+      "expected_result": "System enforces the maximum operation count, allowing 99 but rejecting the 100th.",
+      "business_rules": "A work definition cannot contain more than the system\u2011defined maximum number of operations.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Maintenance Work Orders",
+        "Acquire to Retire > Lease Management > Manage Leased Assets > Create Lease"
+      ]
+    },
+    {
+      "tc_name": "Reconciliation: Verify Inventory Balance after Work Order Closure",
+      "test_type": "Reconciliation",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Inventory Reconciliation",
+      "process_name": "Process Manufacturing",
+      "preconditions": "Work order WO\u201180001 completed producing 300 units of PROD_PROC_03; inventory on\u2011hand before execution was 1,200 units.",
+      "test_data": "Produced Qty: 300, Expected On\u2011Hand after closure: 1,500 units",
+      "steps": [
+        {
+          "action": "Close work order WO\u201180001.",
+          "expected_result": "Work order status changes to Closed."
+        },
+        {
+          "action": "Run inventory balance report for PROD_PROC_03.",
+          "expected_result": "Report shows on\u2011hand quantity of 1,500 units."
+        },
+        {
+          "action": "Compare reported quantity with expected quantity.",
+          "expected_result": "Quantities match; reconciliation passes."
+        }
+      ],
+      "expected_result": "Inventory on\u2011hand reflects the produced quantity and matches the expected balance.",
+      "business_rules": "Closing a work order must post the produced quantity to inventory, ensuring accurate stock levels.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Perform Asset Physical Inventory",
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Maintenance Work Orders"
+      ]
+    }
+  ],
+  "review_status": "approved",
+  "duplicates_skipped": 0,
+  "review_notes": "",
+  "reviewed_by": 49,
+  "reviewed_at": "2026-07-28T00:36:42.421025+00:00"
+}

@@ -1,0 +1,626 @@
+{
+  "kb_id": "832e2cdd-b713-47ba-8226-e6615a0e4ba5",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-28T01:07:41.056077+00:00",
+  "source": "sme_approved",
+  "oracle_version": "AUTO",
+  "confidence": 0.7,
+  "verified_by_human": true,
+  "expires_at": "2026-10-26T01:07:41.056085+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Fixed Assets",
+    "oracle_release": "AUTO",
+    "doc_type": "module_seed",
+    "provider": "",
+    "model": "",
+    "source_filename": "",
+    "process_name": "Fixed Assets \u2014 Coverage Expansion",
+    "business_context_type": "",
+    "business_context_values": []
+  },
+  "keywords": [
+    "(cip)",
+    "addition",
+    "additions",
+    "asset",
+    "assets",
+    "auto",
+    "between",
+    "books",
+    "construction-in-progress",
+    "conversion",
+    "creation",
+    "depreciation",
+    "entries",
+    "exceptions",
+    "fixed assets",
+    "from",
+    "generated",
+    "handling",
+    "invoice",
+    "journal",
+    "manual",
+    "mass",
+    "module_seed",
+    "payables",
+    "posted",
+    "posting",
+    "retirement",
+    "review",
+    "sale",
+    "single",
+    "spreadsheet",
+    "theft",
+    "transaction",
+    "transfer",
+    "upload",
+    "with"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 15,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 12,
+    "negative_count": 2,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Fixed Assets \u2014 Coverage Expansion",
+    "module": "Fixed Assets",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "fr_id": "FIXE-1",
+        "description": "Manual Single Asset Addition"
+      },
+      {
+        "fr_id": "FIXE-2",
+        "description": "Mass Addition via Spreadsheet Upload"
+      },
+      {
+        "fr_id": "FIXE-3",
+        "description": "Asset Creation from Payables Invoice Distribution"
+      },
+      {
+        "fr_id": "FIXE-4",
+        "description": "Construction-in-Progress (CIP) Asset Conversion"
+      },
+      {
+        "fr_id": "FIXE-5",
+        "description": "Posting Additions with Exceptions Handling"
+      },
+      {
+        "fr_id": "FIXE-6",
+        "description": "Review Journal Entries Generated for Asset Addition"
+      },
+      {
+        "fr_id": "FIXE-7",
+        "description": "Run Depreciation for Posted Assets"
+      },
+      {
+        "fr_id": "FIXE-8",
+        "description": "Asset Retirement \u2013 Sale Transaction"
+      },
+      {
+        "fr_id": "FIXE-9",
+        "description": "Asset Retirement \u2013 Theft and Reinstatement"
+      },
+      {
+        "fr_id": "FIXE-10",
+        "description": "Asset Transfer Between Asset Books"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Manual Single Asset Addition",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Low",
+      "l2_process": "Additions",
+      "process_name": "Fixed Assets",
+      "preconditions": "User logged in with Asset Manager role; Asset Book defined and active.",
+      "test_data": "Asset Name: Server01, Asset Category: Computer Equipment, Cost: 4000, Service Date: 2024-01-01, Department: IT",
+      "steps": [
+        {
+          "action": "Navigate to the Add Assets page.",
+          "expected_result": "Add Assets page is displayed."
+        },
+        {
+          "action": "Enter required fields (name, category, cost, service date, department) and save.",
+          "expected_result": "Asset record is created with status Incomplete."
+        },
+        {
+          "action": "Set status to Ready to Post.",
+          "expected_result": "Status changes to Ready to Post."
+        },
+        {
+          "action": "Click Post All.",
+          "expected_result": "Asset is posted and appears in the Assets list."
+        }
+      ],
+      "expected_result": "The new asset is successfully added, posted, and visible in the Assets landing page.",
+      "business_rules": "An asset must have a valid asset book and required fields before it can be posted.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Plan Capital Assets > Forecast Asset Requirements",
+        "Acquire to Retire > Asset Lifecycle Management > Plan Capital Assets > Establish Asset Budget"
+      ]
+    },
+    {
+      "tc_name": "Mass Addition via Spreadsheet Upload",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Additions",
+      "process_name": "Fixed Assets",
+      "preconditions": "Spreadsheet template prepared with required columns; user has Mass Additions privilege.",
+      "test_data": "Spreadsheet rows: [ {Asset Name: 'Printer01', Category: 'Office Equipment', Cost: 1200, Service Date: '2024-02-15'}, {Asset Name: 'Laptop02', Category: 'Computer Equipment', Cost: 2500, Service Date: '2024-02-20'} ]",
+      "steps": [
+        {
+          "action": "Navigate to the Assets landing page and select the Mass Additions option.",
+          "expected_result": "Mass Additions upload screen appears."
+        },
+        {
+          "action": "Upload the prepared spreadsheet and validate.",
+          "expected_result": "All rows are validated with no errors; status shows Ready to Post."
+        },
+        {
+          "action": "Click Post All.",
+          "expected_result": "All assets are posted and appear in the Assets list."
+        }
+      ],
+      "expected_result": "All assets from the spreadsheet are added and posted without errors.",
+      "business_rules": "Mass addition requires all mandatory fields; any validation error prevents posting.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Capitalize Assets",
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Depreciate Assets"
+      ]
+    },
+    {
+      "tc_name": "Asset Creation from Payables Invoice Distribution",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Additions",
+      "process_name": "Fixed Assets",
+      "preconditions": "Invoice with distribution line exists in Oracle Payables; integration enabled.",
+      "test_data": "Invoice Number: INV-1001, Distribution Line: Asset Category 'Computer Equipment', Cost: 4000.",
+      "steps": [
+        {
+          "action": "In Payables, select the invoice distribution line and invoke 'Create Asset' action.",
+          "expected_result": "Create Asset dialog opens with pre\u2011populated data."
+        },
+        {
+          "action": "Confirm asset details and submit.",
+          "expected_result": "Asset is created in a pending status."
+        },
+        {
+          "action": "Navigate to Assets landing page, set status to Ready to Post, and click Post All.",
+          "expected_result": "Asset is posted and visible in the Assets list."
+        }
+      ],
+      "expected_result": "Asset is successfully created from the invoice distribution line and posted.",
+      "business_rules": "Only approved invoice distribution lines can be converted to assets; the asset inherits cost from the distribution line.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Plan Capital Assets > Forecast Asset Requirements",
+        "Acquire to Retire > Asset Lifecycle Management > Plan Capital Assets > Establish Asset Budget"
+      ]
+    },
+    {
+      "tc_name": "Construction-in-Progress (CIP) Asset Conversion",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Additions",
+      "process_name": "Fixed Assets",
+      "preconditions": "CIP asset line exists in Oracle Projects; project is active.",
+      "test_data": "Project ID: PRJ-200, CIP Asset Name: 'New Facility', Cost Accumulated: 150000.",
+      "steps": [
+        {
+          "action": "Navigate to the CIP asset line in Projects and select 'Convert to Fixed Asset'.",
+          "expected_result": "Conversion wizard opens with asset details."
+        },
+        {
+          "action": "Provide required asset book and service date, then confirm.",
+          "expected_result": "CIP asset is converted to a fixed asset with status Ready to Post."
+        },
+        {
+          "action": "Post the asset via the Assets landing page.",
+          "expected_result": "Asset is posted and appears in the Assets list."
+        }
+      ],
+      "expected_result": "CIP asset is correctly converted and posted as a fixed asset.",
+      "business_rules": "CIP assets can be converted only when project is completed or when authorized; required asset book must be specified.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Plan Capital Assets > Forecast Asset Requirements",
+        "Acquire to Retire > Asset Lifecycle Management > Plan Capital Assets > Establish Asset Budget"
+      ]
+    },
+    {
+      "tc_name": "Posting Additions with Exceptions Handling",
+      "test_type": "Negative",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Additions",
+      "process_name": "Fixed Assets",
+      "preconditions": "One or more assets have missing mandatory fields resulting in Incomplete status.",
+      "test_data": "Asset record missing Service Date.",
+      "steps": [
+        {
+          "action": "Attempt to click Post All on the Additions infotile.",
+          "expected_result": "System prevents posting and displays an exception message indicating missing Service Date."
+        },
+        {
+          "action": "Edit the asset to provide the missing Service Date.",
+          "expected_result": "Asset status changes to Ready to Post."
+        },
+        {
+          "action": "Click Post All again.",
+          "expected_result": "Asset is posted successfully."
+        }
+      ],
+      "expected_result": "System blocks posting when exceptions exist and requires correction before posting.",
+      "business_rules": "All mandatory fields must be completed before an asset can be posted.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Capitalize Assets",
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Depreciate Assets"
+      ]
+    },
+    {
+      "tc_name": "Review Journal Entries Generated for Asset Addition",
+      "test_type": "Positive",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Additions",
+      "process_name": "Fixed Assets",
+      "preconditions": "Asset addition has been posted successfully.",
+      "test_data": "Posted Asset: Server01, Cost: 4000, Asset Book: General Ledger.",
+      "steps": [
+        {
+          "action": "Navigate to the 'Review Journal Entries' link from the Notifications icon.",
+          "expected_result": "Journal entry detail page opens."
+        },
+        {
+          "action": "Verify that debit entry to Asset Account equals 4000 and credit entry to Accumulated Depreciation or appropriate expense account.",
+          "expected_result": "Journal entries match the asset cost and accounting rules."
+        }
+      ],
+      "expected_result": "Journal entries reflect the correct accounting for the added asset.",
+      "business_rules": "Asset addition creates a debit to the asset account and a credit to the source account.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Record to Report > Financial Control > Capture Transactions > Record and Edit Standard Journal Entries",
+        "Record to Report > Financial Control > Capture Transactions > Post Journal Entries and Update Ledger Balances"
+      ]
+    },
+    {
+      "tc_name": "Run Depreciation for Posted Assets",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Depreciation",
+      "process_name": "Fixed Assets",
+      "preconditions": "One or more assets are posted with a defined depreciation method and useful life.",
+      "test_data": "Asset: Server01, Cost: 4000, Depreciation Method: Straight\u2011Line, Useful Life: 4 years.",
+      "steps": [
+        {
+          "action": "Navigate to the Depreciation infotile and select 'Run Depreciation'.",
+          "expected_result": "Depreciation batch job starts."
+        },
+        {
+          "action": "Confirm run for the current period.",
+          "expected_result": "Depreciation is calculated and posted."
+        },
+        {
+          "action": "Review depreciation journal entries.",
+          "expected_result": "Depreciation expense of 1000 is posted (4000/4)."
+        }
+      ],
+      "expected_result": "Depreciation is calculated correctly and posted for the period.",
+      "business_rules": "Depreciation amount = Cost / Useful Life for straight\u2011line method; posted each period.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Capitalize Assets",
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Depreciate Assets"
+      ]
+    },
+    {
+      "tc_name": "Asset Retirement \u2013 Sale Transaction",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Retirements",
+      "process_name": "Fixed Assets",
+      "preconditions": "Asset is posted and has accumulated depreciation.",
+      "test_data": "Asset: Server01, Book Value: 3000, Sale Proceeds: 3500.",
+      "steps": [
+        {
+          "action": "Navigate to the Retirements infotile and select 'Create Retirement'.",
+          "expected_result": "Retirement entry screen opens."
+        },
+        {
+          "action": "Enter retirement type 'Sale', sale amount, and set status to Ready to Post.",
+          "expected_result": "Retirement transaction is created."
+        },
+        {
+          "action": "Click Post All.",
+          "expected_result": "Retirement is posted; asset is removed from active list."
+        }
+      ],
+      "expected_result": "Asset is retired via sale, gain/loss is recorded, and asset is no longer active.",
+      "business_rules": "Retirement transaction must capture sale proceeds; gain/loss = Sale Proceeds \u2013 Book Value.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Retire Assets > Initiate Asset Retirement",
+        "Acquire to Retire > Asset Lifecycle Management > Retire Assets > Record Asset Retirement"
+      ]
+    },
+    {
+      "tc_name": "Asset Retirement \u2013 Theft and Reinstatement",
+      "test_type": "Negative / Exception",
+      "priority": "Medium",
+      "risk": "High",
+      "l2_process": "Retirements",
+      "process_name": "Fixed Assets",
+      "preconditions": "Asset is posted and active.",
+      "test_data": "Asset: Laptop02, Theft Date: 2024-05-01.",
+      "steps": [
+        {
+          "action": "Create a retirement transaction with type 'Theft' and post it.",
+          "expected_result": "Asset is retired and removed from active list."
+        },
+        {
+          "action": "Attempt to reinstate the same asset without creating a reversal transaction.",
+          "expected_result": "System displays error: 'Cannot reinstate without reversal'."
+        },
+        {
+          "action": "Create a reversal (reinstatement) transaction referencing the retirement.",
+          "expected_result": "Reinstatement is allowed and asset becomes active again."
+        }
+      ],
+      "expected_result": "System prevents direct reinstatement; a reversal transaction is required to reactivate the asset.",
+      "business_rules": "Retired assets can only be reinstated via a reversal transaction.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Retire Assets > Initiate Asset Retirement",
+        "Acquire to Retire > Asset Lifecycle Management > Retire Assets > Record Asset Retirement"
+      ]
+    },
+    {
+      "tc_name": "Asset Transfer Between Asset Books",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Transfers",
+      "process_name": "Fixed Assets",
+      "preconditions": "Two asset books exist (Book A, Book B); asset resides in Book A.",
+      "test_data": "Asset: Server01, Current Book: Book A, Target Book: Book B.",
+      "steps": [
+        {
+          "action": "Navigate to the Transfers infotile and select 'Create Transfer'.",
+          "expected_result": "Transfer entry screen opens."
+        },
+        {
+          "action": "Select the asset and specify target asset book, then set status to Ready to Post.",
+          "expected_result": "Transfer transaction is created."
+        },
+        {
+          "action": "Click Post All.",
+          "expected_result": "Asset is moved to Book B and appears in the target book's asset list."
+        }
+      ],
+      "expected_result": "Asset is successfully transferred to the target asset book.",
+      "business_rules": "Transfer requires source and target asset books; posting updates the asset's book reference.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Plan Capital Assets > Forecast Asset Requirements",
+        "Acquire to Retire > Asset Lifecycle Management > Plan Capital Assets > Establish Asset Budget"
+      ]
+    },
+    {
+      "tc_name": "Financial Adjustment to Asset Cost",
+      "test_type": "Positive",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Adjustments",
+      "process_name": "Fixed Assets",
+      "preconditions": "Asset is posted with original cost.",
+      "test_data": "Asset: Server01, Original Cost: 4000, Adjustment Amount: +500.",
+      "steps": [
+        {
+          "action": "Navigate to the Adjustments infotile and select 'Create Adjustment'.",
+          "expected_result": "Adjustment entry screen opens."
+        },
+        {
+          "action": "Enter adjustment amount (+500) and set status to Ready to Post.",
+          "expected_result": "Adjustment transaction is created."
+        },
+        {
+          "action": "Click Post All.",
+          "expected_result": "Asset cost is updated to 4500; corresponding journal entry posted."
+        }
+      ],
+      "expected_result": "Asset cost is increased by the adjustment amount and reflected in financials.",
+      "business_rules": "Adjustments modify the asset's carrying amount; must be posted to affect the ledger.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Maintain Asset Financial and Reporting Attributes",
+        "Acquire to Retire > Asset Lifecycle Management > Plan Capital Assets > Forecast Asset Requirements"
+      ]
+    },
+    {
+      "tc_name": "Edit Asset Attributes via Edit Asset UI",
+      "test_type": "Positive",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Asset Maintenance",
+      "process_name": "Fixed Assets",
+      "preconditions": "Asset exists and user has Edit Asset privilege.",
+      "test_data": "Asset: Server01, New Location Flexfield: 'Data Center 2', Attachments: 'server_image.jpg'.",
+      "steps": [
+        {
+          "action": "From Manage Assets page, click the asset name to open the Edit Asset page.",
+          "expected_result": "Edit Asset UI loads with asset details."
+        },
+        {
+          "action": "Update the location flexfield and upload a new image attachment.",
+          "expected_result": "Changes are saved without error."
+        },
+        {
+          "action": "Refresh the asset record.",
+          "expected_result": "Updated values are displayed."
+        }
+      ],
+      "expected_result": "Asset attributes and attachments are successfully updated.",
+      "business_rules": "Only users with appropriate roles can edit asset attributes; changes are persisted immediately.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Maintain Asset Attributes",
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Maintain Asset Financial and Reporting Attributes"
+      ]
+    },
+    {
+      "tc_name": "Role\u2011Based Access Control \u2013 Unauthorized Edit Attempt",
+      "test_type": "Negative",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Security",
+      "process_name": "Fixed Assets",
+      "preconditions": "User logged in with read\u2011only role; asset exists.",
+      "test_data": "Asset: Server01.",
+      "steps": [
+        {
+          "action": "Attempt to open the Edit Asset page for the asset.",
+          "expected_result": "System displays an access\u2011denied message."
+        },
+        {
+          "action": "Verify that the Edit button is not visible.",
+          "expected_result": "Edit controls are hidden for the user."
+        }
+      ],
+      "expected_result": "User without edit privileges cannot modify asset data.",
+      "business_rules": "Edit Asset UI is restricted based on user roles and data security policies.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Capitalize Assets",
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Depreciate Assets"
+      ]
+    },
+    {
+      "tc_name": "Import Assets from External Feeder System via Mass Addition Interface",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Integration",
+      "process_name": "Fixed Assets",
+      "preconditions": "External system provides a CSV file conforming to the mass addition template; interface is enabled.",
+      "test_data": "CSV file containing: Asset ID, Name, Category, Cost, Service Date.",
+      "steps": [
+        {
+          "action": "Place the CSV file in the integration staging area.",
+          "expected_result": "File is detected by the interface."
+        },
+        {
+          "action": "Run the mass addition batch job.",
+          "expected_result": "Batch processes the file and creates asset records with status Ready to Post."
+        },
+        {
+          "action": "Post all newly created assets.",
+          "expected_result": "Assets are posted and visible in the Assets landing page."
+        }
+      ],
+      "expected_result": "Assets from the external feeder system are successfully imported and posted.",
+      "business_rules": "Mass addition interface requires correctly formatted data; any validation errors abort the batch.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Record to Report > Financial Control > Manage Indirect Taxes > External Tax Partner Integration",
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Capitalize Assets"
+      ]
+    },
+    {
+      "tc_name": "Validate Asset Lifecycle Status Counts on Landing Page",
+      "test_type": "Positive",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Dashboard",
+      "process_name": "Fixed Assets",
+      "preconditions": "Multiple assets exist across different transaction types (additions, adjustments, transfers, retirements, depreciation).",
+      "test_data": "Counts: Additions \u2013 3 Ready to Post, Adjustments \u2013 1 Incomplete, Transfers \u2013 0, Retirements \u2013 2 Ready to Post, Depreciation \u2013 1 Pending.",
+      "steps": [
+        {
+          "action": "Navigate to the Assets landing page.",
+          "expected_result": "Infotiles for Additions, Adjustments, Transfers, Retirements, Depreciation are displayed."
+        },
+        {
+          "action": "Verify that each infotile shows the expected count and status.",
+          "expected_result": "Counts match the test data."
+        }
+      ],
+      "expected_result": "Landing page accurately reflects the number of pending transactions per category.",
+      "business_rules": "Infotile counts are derived from transaction statuses in the system.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Analyze Asset Lifecycle Management > Generate Asset Lifecycle Management Intelligence",
+        "Acquire to Retire > Asset Lifecycle Management > Analyze Asset Lifecycle Management > Analyze Asset Lifecycle Management Performance"
+      ]
+    }
+  ],
+  "review_status": "approved",
+  "duplicates_skipped": 0,
+  "review_notes": "",
+  "reviewed_by": 49,
+  "reviewed_at": "2026-07-28T01:51:36.679128+00:00"
+}

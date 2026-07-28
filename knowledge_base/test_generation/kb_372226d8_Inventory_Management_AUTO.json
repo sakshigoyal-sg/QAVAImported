@@ -1,0 +1,552 @@
+{
+  "kb_id": "372226d8-98e3-4986-b0a3-d6fe85f4826f",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-27T18:08:49.847122+00:00",
+  "source": "sme_approved",
+  "oracle_version": "AUTO",
+  "confidence": 0.9,
+  "verified_by_human": true,
+  "expires_at": "2026-10-25T18:08:49.847129+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Inventory Management",
+    "oracle_release": "AUTO",
+    "doc_type": "module_seed",
+    "provider": "",
+    "model": "",
+    "source_filename": "",
+    "process_name": "Inventory Management \u2014 Coverage Expansion",
+    "business_context_type": "",
+    "business_context_values": []
+  },
+  "keywords": [
+    "auto",
+    "completed",
+    "create",
+    "inventory",
+    "inventory management",
+    "item",
+    "lots",
+    "manage",
+    "miscellaneous",
+    "module_seed",
+    "movement",
+    "orders",
+    "pending",
+    "picks",
+    "planning",
+    "quantities",
+    "replenishment",
+    "requests",
+    "reservations",
+    "review",
+    "tasks",
+    "transaction",
+    "transactions",
+    "transfer",
+    "vendor-managed",
+    "view"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 15,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 12,
+    "negative_count": 3,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Inventory Management \u2014 Coverage Expansion",
+    "module": "Inventory Management",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "fr_id": "INVE-1",
+        "description": "View Vendor-Managed Inventory Tasks"
+      },
+      {
+        "fr_id": "INVE-2",
+        "description": "Manage Item Quantities"
+      },
+      {
+        "fr_id": "INVE-3",
+        "description": "Create Miscellaneous Transaction"
+      },
+      {
+        "fr_id": "INVE-4",
+        "description": "Replenishment Planning"
+      },
+      {
+        "fr_id": "INVE-5",
+        "description": "Manage Reservations and Picks"
+      },
+      {
+        "fr_id": "INVE-6",
+        "description": "Manage Movement Requests"
+      },
+      {
+        "fr_id": "INVE-7",
+        "description": "Manage Transfer Orders"
+      },
+      {
+        "fr_id": "INVE-8",
+        "description": "Manage Pending Transactions"
+      },
+      {
+        "fr_id": "INVE-9",
+        "description": "Review Completed Transactions"
+      },
+      {
+        "fr_id": "INVE-10",
+        "description": "Manage Lots"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "View Vendor-Managed Inventory Tasks",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Vendor-Managed Inventory",
+      "process_name": "Inventory Management",
+      "preconditions": "VMI is enabled, supplier is set up",
+      "test_data": "VMI analyst credentials",
+      "steps": [
+        {
+          "action": "Log in to Supply Chain Collaboration work area",
+          "expected_result": "VMI tasks are displayed"
+        },
+        {
+          "action": "View VMI replenishment item status",
+          "expected_result": "Item status is displayed"
+        }
+      ],
+      "expected_result": "VMI tasks are successfully viewed",
+      "business_rules": "VMI tasks are accessible to authorized users",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Perform Asset Physical Inventory",
+        "Hire to Retire > Applicant Lifecycle > Onboard Resources > Complete Crossboarding Tasks"
+      ]
+    },
+    {
+      "tc_name": "Manage Item Quantities",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Inventory Management",
+      "process_name": "Inventory Management",
+      "preconditions": "Item quantities are set up",
+      "test_data": "Item quantities data",
+      "steps": [
+        {
+          "action": "Search for item quantities",
+          "expected_result": "Item quantities are displayed"
+        },
+        {
+          "action": "Edit item quantities",
+          "expected_result": "Item quantities are updated"
+        }
+      ],
+      "expected_result": "Item quantities are successfully managed",
+      "business_rules": "Item quantities are accurately updated",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Order to Cash > Materials Management and Logistics > Manage Inventory Operations > Manage Consigned Inventory from Supplier",
+        "Order to Cash > Materials Management and Logistics > Manage Inventory Operations > Manage Consigned Inventory to Customer"
+      ]
+    },
+    {
+      "tc_name": "Create Miscellaneous Transaction",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Inventory Management",
+      "process_name": "Inventory Management",
+      "preconditions": "Miscellaneous transaction is allowed",
+      "test_data": "Miscellaneous transaction data",
+      "steps": [
+        {
+          "action": "Create miscellaneous transaction",
+          "expected_result": "Transaction is created"
+        },
+        {
+          "action": "Verify transaction details",
+          "expected_result": "Transaction details are accurate"
+        }
+      ],
+      "expected_result": "Miscellaneous transaction is successfully created",
+      "business_rules": "Miscellaneous transactions are accurately recorded",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Risk and Compliance > Risk and Compliance > Manage Risks and Controls > Create and Monitor Transaction Controls",
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Perform Asset Physical Inventory"
+      ]
+    },
+    {
+      "tc_name": "Replenishment Planning",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Replenishment Planning",
+      "process_name": "Inventory Management",
+      "preconditions": "Replenishment planning is set up",
+      "test_data": "Replenishment planning data",
+      "steps": [
+        {
+          "action": "Run replenishment planning",
+          "expected_result": "Replenishment plan is generated"
+        },
+        {
+          "action": "Verify replenishment plan details",
+          "expected_result": "Replenishment plan details are accurate"
+        }
+      ],
+      "expected_result": "Replenishment planning is successfully executed",
+      "business_rules": "Replenishment planning is accurately executed",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Order to Cash > Materials Management and Logistics > Manage Inventory Operations > Plan Inventory Replenishment",
+        "Plan to Produce > Supply Chain Planning > Manage Replenishment Planning > Maintain Replenishment Planning Process"
+      ]
+    },
+    {
+      "tc_name": "Manage Reservations and Picks",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Inventory Management",
+      "process_name": "Inventory Management",
+      "preconditions": "Reservations and picks are set up",
+      "test_data": "Reservations and picks data",
+      "steps": [
+        {
+          "action": "Search for reservations and picks",
+          "expected_result": "Reservations and picks are displayed"
+        },
+        {
+          "action": "Edit reservations and picks",
+          "expected_result": "Reservations and picks are updated"
+        }
+      ],
+      "expected_result": "Reservations and picks are successfully managed",
+      "business_rules": "Reservations and picks are accurately updated",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Order to Cash > Materials Management and Logistics > Manage Inventory Operations > Manage Consigned Inventory from Supplier",
+        "Order to Cash > Materials Management and Logistics > Manage Inventory Operations > Manage Consigned Inventory to Customer"
+      ]
+    },
+    {
+      "tc_name": "Manage Movement Requests",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Inventory Management",
+      "process_name": "Inventory Management",
+      "preconditions": "Movement requests are allowed",
+      "test_data": "Movement requests data",
+      "steps": [
+        {
+          "action": "Create movement request",
+          "expected_result": "Movement request is created"
+        },
+        {
+          "action": "Verify movement request details",
+          "expected_result": "Movement request details are accurate"
+        }
+      ],
+      "expected_result": "Movement request is successfully created",
+      "business_rules": "Movement requests are accurately recorded",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Provide Cloud Service Support > Manage Requests",
+        "Order to Cash > Materials Management and Logistics > Manage Inventory Operations > Manage Consigned Inventory from Supplier"
+      ]
+    },
+    {
+      "tc_name": "Manage Transfer Orders",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Inventory Management",
+      "process_name": "Inventory Management",
+      "preconditions": "Transfer orders are allowed",
+      "test_data": "Transfer orders data",
+      "steps": [
+        {
+          "action": "Create transfer order",
+          "expected_result": "Transfer order is created"
+        },
+        {
+          "action": "Verify transfer order details",
+          "expected_result": "Transfer order details are accurate"
+        }
+      ],
+      "expected_result": "Transfer order is successfully created",
+      "business_rules": "Transfer orders are accurately recorded",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Maintenance Work Orders",
+        "Hire to Retire > Rewards Lifecycle > Manage Benefits Administration > Manage Court Orders"
+      ]
+    },
+    {
+      "tc_name": "Manage Pending Transactions",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Inventory Management",
+      "process_name": "Inventory Management",
+      "preconditions": "Pending transactions are allowed",
+      "test_data": "Pending transactions data",
+      "steps": [
+        {
+          "action": "Search for pending transactions",
+          "expected_result": "Pending transactions are displayed"
+        },
+        {
+          "action": "Edit pending transactions",
+          "expected_result": "Pending transactions are updated"
+        }
+      ],
+      "expected_result": "Pending transactions are successfully managed",
+      "business_rules": "Pending transactions are accurately updated",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Order to Cash > Materials Management and Logistics > Manage Inventory Operations > Manage Inventory Transactions",
+        "Hire to Retire > Employee Lifecycle > Add Resources > Manage Pending Worker"
+      ]
+    },
+    {
+      "tc_name": "Review Completed Transactions",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Inventory Management",
+      "process_name": "Inventory Management",
+      "preconditions": "Completed transactions are available",
+      "test_data": "Completed transactions data",
+      "steps": [
+        {
+          "action": "Search for completed transactions",
+          "expected_result": "Completed transactions are displayed"
+        },
+        {
+          "action": "Verify completed transaction details",
+          "expected_result": "Completed transaction details are accurate"
+        }
+      ],
+      "expected_result": "Completed transactions are successfully reviewed",
+      "business_rules": "Completed transactions are accurately recorded",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Order to Cash > Materials Management and Logistics > Manage Inventory Operations > Manage Inventory Transactions",
+        "Order to Cash > Materials Management and Logistics > Manage Inventory Operations > Review Inventory Balances"
+      ]
+    },
+    {
+      "tc_name": "Manage Lots",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Inventory Management",
+      "process_name": "Inventory Management",
+      "preconditions": "Lots are set up",
+      "test_data": "Lots data",
+      "steps": [
+        {
+          "action": "Search for lots",
+          "expected_result": "Lots are displayed"
+        },
+        {
+          "action": "Edit lots",
+          "expected_result": "Lots are updated"
+        }
+      ],
+      "expected_result": "Lots are successfully managed",
+      "business_rules": "Lots are accurately updated",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Order to Cash > Materials Management and Logistics > Manage Inventory Operations > Manage Consigned Inventory from Supplier",
+        "Order to Cash > Materials Management and Logistics > Manage Inventory Operations > Manage Consigned Inventory to Customer"
+      ]
+    },
+    {
+      "tc_name": "Manage Serial Numbers",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Inventory Management",
+      "process_name": "Inventory Management",
+      "preconditions": "Serial numbers are set up",
+      "test_data": "Serial numbers data",
+      "steps": [
+        {
+          "action": "Search for serial numbers",
+          "expected_result": "Serial numbers are displayed"
+        },
+        {
+          "action": "Edit serial numbers",
+          "expected_result": "Serial numbers are updated"
+        }
+      ],
+      "expected_result": "Serial numbers are successfully managed",
+      "business_rules": "Serial numbers are accurately updated",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Order to Cash > Materials Management and Logistics > Manage Inventory Operations > Manage Consigned Inventory from Supplier",
+        "Order to Cash > Materials Management and Logistics > Manage Inventory Operations > Manage Consigned Inventory to Customer"
+      ]
+    },
+    {
+      "tc_name": "Confirm Pick Slips",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Inventory Management",
+      "process_name": "Inventory Management",
+      "preconditions": "Pick slips are available",
+      "test_data": "Pick slips data",
+      "steps": [
+        {
+          "action": "Search for pick slips",
+          "expected_result": "Pick slips are displayed"
+        },
+        {
+          "action": "Confirm pick slip details",
+          "expected_result": "Pick slip details are accurate"
+        }
+      ],
+      "expected_result": "Pick slips are successfully confirmed",
+      "business_rules": "Pick slips are accurately recorded",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Perform Asset Physical Inventory",
+        "Order to Cash > Order Fulfillment > Manage Fulfilment > Fulfill From Inventory"
+      ]
+    },
+    {
+      "tc_name": "Invalid Item Quantity",
+      "test_type": "Negative",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Inventory Management",
+      "process_name": "Inventory Management",
+      "preconditions": "Invalid item quantity is entered",
+      "test_data": "Invalid item quantity data",
+      "steps": [
+        {
+          "action": "Enter invalid item quantity",
+          "expected_result": "Error message is displayed"
+        }
+      ],
+      "expected_result": "Invalid item quantity is not accepted",
+      "business_rules": "Invalid item quantities are not allowed",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Perform Asset Physical Inventory",
+        "Order to Cash > Order Fulfillment > Manage Fulfilment > Fulfill From Inventory"
+      ]
+    },
+    {
+      "tc_name": "Missing Replenishment Planning Data",
+      "test_type": "Negative",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Replenishment Planning",
+      "process_name": "Inventory Management",
+      "preconditions": "Replenishment planning data is missing",
+      "test_data": "Missing replenishment planning data",
+      "steps": [
+        {
+          "action": "Run replenishment planning with missing data",
+          "expected_result": "Error message is displayed"
+        }
+      ],
+      "expected_result": "Replenishment planning fails with missing data",
+      "business_rules": "Replenishment planning requires complete data",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Order to Cash > Materials Management and Logistics > Manage Inventory Operations > Plan Inventory Replenishment",
+        "Plan to Produce > Supply Chain Planning > Manage Replenishment Planning > Maintain Replenishment Planning Process"
+      ]
+    },
+    {
+      "tc_name": "Invalid Movement Request",
+      "test_type": "Negative",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Inventory Management",
+      "process_name": "Inventory Management",
+      "preconditions": "Invalid movement request is entered",
+      "test_data": "Invalid movement request data",
+      "steps": [
+        {
+          "action": "Enter invalid movement request",
+          "expected_result": "Error message is displayed"
+        }
+      ],
+      "expected_result": "Invalid movement request is not accepted",
+      "business_rules": "Invalid movement requests are not allowed",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Acquire Assets > Initiate Asset Acquisition Request",
+        "Acquire to Retire > Asset Lifecycle Management > Acquire Assets > Approve Asset Acquisition Request"
+      ]
+    }
+  ],
+  "review_status": "approved",
+  "duplicates_skipped": 0,
+  "review_notes": "",
+  "reviewed_by": 49,
+  "reviewed_at": "2026-07-28T00:37:07.717831+00:00"
+}

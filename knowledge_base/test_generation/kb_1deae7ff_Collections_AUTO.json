@@ -1,0 +1,652 @@
+{
+  "kb_id": "1deae7ff-e105-422a-8a3a-4e367e007163",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-28T01:04:50.362819+00:00",
+  "source": "sme_approved",
+  "oracle_version": "AUTO",
+  "confidence": 0.7,
+  "verified_by_human": true,
+  "expires_at": "2026-10-26T01:04:50.362826+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Collections",
+    "oracle_release": "AUTO",
+    "doc_type": "module_seed",
+    "provider": "",
+    "model": "",
+    "source_filename": "",
+    "process_name": "Collections \u2014 Coverage Expansion",
+    "business_context_type": "",
+    "business_context_values": []
+  },
+  "keywords": [
+    "activity",
+    "amount",
+    "apply",
+    "assign",
+    "attempt",
+    "auto",
+    "close",
+    "closed",
+    "collection",
+    "collections",
+    "collector",
+    "configure",
+    "create",
+    "customer",
+    "generate",
+    "high\u2011risk",
+    "letter",
+    "matching",
+    "module_seed",
+    "name",
+    "over\u2011apply",
+    "payment",
+    "rule",
+    "search",
+    "status",
+    "template",
+    "update",
+    "with"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 16,
+    "requirements_count": 16,
+    "elapsed_seconds": 0,
+    "positive_count": 6,
+    "negative_count": 4,
+    "boundary_count": 1,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Collections \u2014 Coverage Expansion",
+    "module": "Collections",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "fr_id": "COLL-1",
+        "description": "Create New Collection Activity"
+      },
+      {
+        "fr_id": "COLL-2",
+        "description": "Assign Collection Activity to Collector"
+      },
+      {
+        "fr_id": "COLL-3",
+        "description": "Update Collection Status to Closed"
+      },
+      {
+        "fr_id": "COLL-4",
+        "description": "Attempt to Close Activity with Unpaid Invoices"
+      },
+      {
+        "fr_id": "COLL-5",
+        "description": "Search Collections by Customer Name"
+      },
+      {
+        "fr_id": "COLL-6",
+        "description": "Search Collections with No Matching Records"
+      },
+      {
+        "fr_id": "COLL-7",
+        "description": "Generate Collection Letter Template"
+      },
+      {
+        "fr_id": "COLL-8",
+        "description": "Apply Payment to Collection Activity"
+      },
+      {
+        "fr_id": "COLL-9",
+        "description": "Over\u2011apply Payment Amount"
+      },
+      {
+        "fr_id": "COLL-10",
+        "description": "Configure Collection Rule for High\u2011Risk Customers"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Create New Collection Activity",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Collection Workbench",
+      "process_name": "Collections",
+      "preconditions": "User logged in with Collections Manager role; customer account exists with open invoices.",
+      "test_data": "Customer ID: CUST001; Invoice IDs: INV1001, INV1002; Collection Reason: Late Payment.",
+      "steps": [
+        {
+          "action": "Navigate to Collections > Workbench.",
+          "expected_result": "Collection Workbench screen displayed."
+        },
+        {
+          "action": "Click 'Create Collection Activity' button.",
+          "expected_result": "New activity form opens."
+        },
+        {
+          "action": "Enter Customer ID CUST001 and select invoices INV1001, INV1002.",
+          "expected_result": "Invoices are listed in the activity."
+        },
+        {
+          "action": "Select collection reason and save.",
+          "expected_result": "Collection activity is created with status 'Open'."
+        }
+      ],
+      "expected_result": "A new collection activity record is persisted and visible in the workbench list.",
+      "business_rules": "A collection activity can be created only for customers with at least one open invoice.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Lease Management > Manage Leased Assets > Create Lease",
+        "Cloud Service Management > Optimise Business Adoption of Cloud Services > Evaluate Proposed Cloud Service Updates > Create Proposal in Response to Business event/ Opportunity"
+      ]
+    },
+    {
+      "tc_name": "Assign Collection Activity to Collector",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Assignment",
+      "process_name": "Collections",
+      "preconditions": "Collection activity exists in 'Open' status; collector user with Collections Agent role exists.",
+      "test_data": "Activity ID: ACT2001; Collector User ID: USERCOL1.",
+      "steps": [
+        {
+          "action": "Open the collection activity ACT2001.",
+          "expected_result": "Activity detail page displayed."
+        },
+        {
+          "action": "Select 'Assign to Collector' and choose USERCOL1.",
+          "expected_result": "Collector field updates to USERCOL1."
+        },
+        {
+          "action": "Save the assignment.",
+          "expected_result": "Activity status changes to 'Assigned' and assignment is recorded."
+        }
+      ],
+      "expected_result": "The activity is assigned to the specified collector and status reflects assignment.",
+      "business_rules": "Only users with Collections Agent role can be assigned as collectors.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Assign Asset to Custodian",
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Track Asset Assignment and Location"
+      ]
+    },
+    {
+      "tc_name": "Update Collection Status to Closed",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Status Management",
+      "process_name": "Collections",
+      "preconditions": "Collection activity is in 'Assigned' status; all related invoices have been marked as paid.",
+      "test_data": "Activity ID: ACT2002; Closure Reason: Payment Received.",
+      "steps": [
+        {
+          "action": "Open activity ACT2002.",
+          "expected_result": "Detail page shown."
+        },
+        {
+          "action": "Click 'Close Activity' and select closure reason.",
+          "expected_result": "Closure dialog appears."
+        },
+        {
+          "action": "Confirm closure.",
+          "expected_result": "Activity status changes to 'Closed' and closure reason is saved."
+        }
+      ],
+      "expected_result": "Activity is successfully closed and no longer appears in open worklists.",
+      "business_rules": "An activity can be closed only when all associated invoices are settled.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Portfolio > Prioritise and Update OCA Services Roadmap",
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Testing > Update Testing Strategy and Procedures to Incorporate Cloud Solution Architecture"
+      ]
+    },
+    {
+      "tc_name": "Attempt to Close Activity with Unpaid Invoices",
+      "test_type": "Negative",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Status Management",
+      "process_name": "Collections",
+      "preconditions": "Collection activity in 'Assigned' status; at least one invoice remains unpaid.",
+      "test_data": "Activity ID: ACT2003.",
+      "steps": [
+        {
+          "action": "Open activity ACT2003.",
+          "expected_result": "Detail page displayed."
+        },
+        {
+          "action": "Click 'Close Activity'.",
+          "expected_result": "System validates invoice status."
+        },
+        {
+          "action": "Attempt to confirm closure.",
+          "expected_result": "Error message displayed: 'Cannot close activity with outstanding invoices'."
+        }
+      ],
+      "expected_result": "Activity remains open and error is shown; no status change occurs.",
+      "business_rules": "Closure is prohibited while any linked invoice is unpaid.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Background Checks with Partner Integration",
+        "Hire to Retire > Employee Lifecycle > Manage Environment, Health and Safety > Close Environment, Health and Safety Incident"
+      ]
+    },
+    {
+      "tc_name": "Search Collections by Customer Name",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Search",
+      "process_name": "Collections",
+      "preconditions": "Multiple collection activities exist for various customers.",
+      "test_data": "Search term: 'Acme Corp'.",
+      "steps": [
+        {
+          "action": "Navigate to Collections > Search.",
+          "expected_result": "Search screen displayed."
+        },
+        {
+          "action": "Enter 'Acme Corp' in Customer Name field and click Search.",
+          "expected_result": "Result list shows only activities linked to Acme Corp."
+        }
+      ],
+      "expected_result": "Search returns correct subset of collection activities.",
+      "business_rules": "Search filters must be applied case\u2011insensitively on customer name.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Manage Customer Asset Information > Define Customer Asset",
+        "Acquire to Retire > Asset Lifecycle Management > Manage Customer Asset Information > Configure Customer Asset"
+      ]
+    },
+    {
+      "tc_name": "Search Collections with No Matching Records",
+      "test_type": "Negative",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Search",
+      "process_name": "Collections",
+      "preconditions": "System contains collection activities, none for customer 'Nonexistent Co'.",
+      "test_data": "Search term: 'Nonexistent Co'.",
+      "steps": [
+        {
+          "action": "Navigate to Collections > Search.",
+          "expected_result": "Search screen displayed."
+        },
+        {
+          "action": "Enter 'Nonexistent Co' and click Search.",
+          "expected_result": "No records message displayed."
+        }
+      ],
+      "expected_result": "User sees a friendly 'No records found' message.",
+      "business_rules": "Search must handle zero\u2011result scenarios gracefully.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Manage Asset Records",
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Maintenance Records"
+      ]
+    },
+    {
+      "tc_name": "Generate Collection Letter Template",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Communication",
+      "process_name": "Collections",
+      "preconditions": "Collection activity in 'Open' status; letter template configured.",
+      "test_data": "Activity ID: ACT2004; Template ID: TPL001.",
+      "steps": [
+        {
+          "action": "Open activity ACT2004.",
+          "expected_result": "Detail page displayed."
+        },
+        {
+          "action": "Select 'Generate Letter' and choose template TPL001.",
+          "expected_result": "Letter preview generated with activity data populated."
+        },
+        {
+          "action": "Click 'Print' or 'Email'.",
+          "expected_result": "Letter is sent/printed successfully."
+        }
+      ],
+      "expected_result": "Letter contains correct customer and invoice details and is delivered as chosen.",
+      "business_rules": "Letter generation must pull current activity data at time of creation.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Analyze Asset Lifecycle Management > Generate Asset Lifecycle Management Intelligence",
+        "Hire to Retire > Applicant Lifecycle > Analyze Recruiting > Generate Recruiting Intelligence"
+      ]
+    },
+    {
+      "tc_name": "Apply Payment to Collection Activity",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Payment Application",
+      "process_name": "Collections",
+      "preconditions": "Open collection activity linked to unpaid invoice; payment receipt exists.",
+      "test_data": "Activity ID: ACT2005; Payment ID: PAY9001; Amount: $1,200.",
+      "steps": [
+        {
+          "action": "Open activity ACT2005.",
+          "expected_result": "Detail page shown."
+        },
+        {
+          "action": "Click 'Apply Payment', select PAY9001, enter amount $1,200.",
+          "expected_result": "Payment amount applied to invoice."
+        },
+        {
+          "action": "Save.",
+          "expected_result": "Invoice status updates to 'Paid' and activity reflects applied payment."
+        }
+      ],
+      "expected_result": "Invoice is marked paid and collection activity reflects the payment.",
+      "business_rules": "Payment amount cannot exceed outstanding invoice balance.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Apply Emergency Maintenance",
+        "Hire to Retire > Applicant Lifecycle > Manage Candidate Experience > Apply for Jobs"
+      ]
+    },
+    {
+      "tc_name": "Over\u2011apply Payment Amount",
+      "test_type": "Negative",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Payment Application",
+      "process_name": "Collections",
+      "preconditions": "Open collection activity with invoice balance $500.",
+      "test_data": "Payment ID: PAY9002; Attempted Amount: $600.",
+      "steps": [
+        {
+          "action": "Open activity.",
+          "expected_result": "Detail page displayed."
+        },
+        {
+          "action": "Attempt to apply payment of $600.",
+          "expected_result": "System validates amount."
+        },
+        {
+          "action": "Confirm.",
+          "expected_result": "Error message: 'Applied amount exceeds invoice balance' and payment is not recorded."
+        }
+      ],
+      "expected_result": "System prevents over\u2011application and shows appropriate error.",
+      "business_rules": "Applied payment must not exceed remaining invoice amount.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Rewards Lifecycle - Payroll > Manage Off-Cycle Payroll > Payment Reissue Request",
+        "Order to Cash > Receivables > Process Customer Payments > Receive Payment Information"
+      ]
+    },
+    {
+      "tc_name": "Configure Collection Rule for High\u2011Risk Customers",
+      "test_type": "Configuration",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Configuration",
+      "process_name": "Collections",
+      "preconditions": "Administrator role logged in; no existing rule for high\u2011risk flag.",
+      "test_data": "Rule Name: 'HighRiskAutoAssign'; Criteria: Customer Risk Score > 80; Action: Auto\u2011assign to Senior Collector.",
+      "steps": [
+        {
+          "action": "Navigate to Collections > Setup > Rules.",
+          "expected_result": "Rules list displayed."
+        },
+        {
+          "action": "Click 'New Rule' and enter rule details.",
+          "expected_result": "Rule form populated."
+        },
+        {
+          "action": "Save the rule.",
+          "expected_result": "Rule appears in list with status 'Active'."
+        }
+      ],
+      "expected_result": "New rule is saved and becomes effective for subsequent activities.",
+      "business_rules": "Rules must be activated to influence collection processing.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Set Up and Configure Asset",
+        "Acquire to Retire > Asset Lifecycle Management > Manage Customer Asset Information > Configure Customer Asset"
+      ]
+    },
+    {
+      "tc_name": "Deactivate Existing Collection Rule",
+      "test_type": "Configuration",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Configuration",
+      "process_name": "Collections",
+      "preconditions": "Rule 'LateInvoiceEscalation' is currently active.",
+      "test_data": "Rule ID: RULE3001.",
+      "steps": [
+        {
+          "action": "Navigate to Collections > Setup > Rules.",
+          "expected_result": "Rules list displayed."
+        },
+        {
+          "action": "Select rule RULE3001 and click 'Deactivate'.",
+          "expected_result": "Confirmation dialog appears."
+        },
+        {
+          "action": "Confirm deactivation.",
+          "expected_result": "Rule status changes to 'Inactive'."
+        }
+      ],
+      "expected_result": "Rule is no longer applied to new collection activities.",
+      "business_rules": "Inactive rules are ignored by the collection engine.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Configuration Updates",
+        "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Manage Existing Assignment"
+      ]
+    },
+    {
+      "tc_name": "Integration: Export Closed Collections to Receivables",
+      "test_type": "Integration",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Integration",
+      "process_name": "Collections",
+      "preconditions": "Closed collection activities exist; integration schedule enabled.",
+      "test_data": "Export batch ID: EXP20230728.",
+      "steps": [
+        {
+          "action": "Trigger export job or wait for scheduled run.",
+          "expected_result": "Export process starts."
+        },
+        {
+          "action": "Verify export file contains closed activity IDs and settlement amounts.",
+          "expected_result": "Export file generated successfully."
+        },
+        {
+          "action": "Import file into Receivables module.",
+          "expected_result": "Receivables records updated with collection settlement data."
+        }
+      ],
+      "expected_result": "Closed collection data is accurately reflected in Receivables.",
+      "business_rules": "Only activities with status 'Closed' are eligible for export.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Integration Updates",
+        "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Background Checks with Partner Integration"
+      ]
+    },
+    {
+      "tc_name": "Integration Failure Handling \u2013 Missing Required Fields",
+      "test_type": "Exception",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Integration",
+      "process_name": "Collections",
+      "preconditions": "Export job runs with a collection activity missing mandatory field (e.g., Collector ID).",
+      "test_data": "Activity ID: ACT2006 (Collector ID null).",
+      "steps": [
+        {
+          "action": "Run export job.",
+          "expected_result": "Job processes activities."
+        },
+        {
+          "action": "Encounter activity with missing Collector ID.",
+          "expected_result": "Job logs error and skips the record."
+        },
+        {
+          "action": "Review job log.",
+          "expected_result": "Error message: 'Collector ID is required for export' displayed."
+        }
+      ],
+      "expected_result": "Job completes with error logged; problematic record is not exported.",
+      "business_rules": "Export must fail gracefully when required data is absent.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Complete Required Maintenance",
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Integration Updates"
+      ]
+    },
+    {
+      "tc_name": "Boundary: Create Collection Activity with Maximum Allowed Invoices",
+      "test_type": "Boundary",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Collection Workbench",
+      "process_name": "Collections",
+      "preconditions": "System limit for invoices per activity is documented as 50.",
+      "test_data": "Customer ID: CUSTMAX; Invoice IDs: INV001\u2011INV050.",
+      "steps": [
+        {
+          "action": "Navigate to Collections > Workbench and create new activity.",
+          "expected_result": "Form opens."
+        },
+        {
+          "action": "Select 50 invoice IDs.",
+          "expected_result": "All invoices are listed."
+        },
+        {
+          "action": "Save activity.",
+          "expected_result": "Activity created successfully."
+        }
+      ],
+      "expected_result": "Activity with 50 invoices is saved without error.",
+      "business_rules": "Maximum of 50 invoices can be linked to a single collection activity.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Lease Management > Manage Leased Assets > Create Lease",
+        "Cloud Service Management > Optimise Business Adoption of Cloud Services > Evaluate Proposed Cloud Service Updates > Create Proposal in Response to Business event/ Opportunity"
+      ]
+    },
+    {
+      "tc_name": "Boundary: Exceed Maximum Invoices per Collection Activity",
+      "test_type": "Negative",
+      "priority": "Medium",
+      "risk": "High",
+      "l2_process": "Collection Workbench",
+      "process_name": "Collections",
+      "preconditions": "System limit for invoices per activity is 50.",
+      "test_data": "Customer ID: CUSTOVER; Invoice IDs: INV001\u2011INV051.",
+      "steps": [
+        {
+          "action": "Create new collection activity and attempt to add 51 invoices.",
+          "expected_result": "System validates count."
+        },
+        {
+          "action": "Attempt to save.",
+          "expected_result": "Error message: 'Maximum of 50 invoices can be associated with a collection activity' displayed."
+        }
+      ],
+      "expected_result": "System prevents saving and informs user of the limit.",
+      "business_rules": "Enforce maximum invoice count per activity.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Order to Cash > Receivables > Manage Collections > Manage Collections Policies",
+        "Order to Cash > Receivables > Manage Collections > Manage Collections Work"
+      ]
+    },
+    {
+      "tc_name": "Reconciliation: Verify Collection Activity Totals Match Invoice Balances",
+      "test_type": "Reconciliation",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Reconciliation",
+      "process_name": "Collections",
+      "preconditions": "Collection activity includes multiple invoices; invoices have known balances.",
+      "test_data": "Activity ID: ACT2007; Invoice balances: $300, $450, $250.",
+      "steps": [
+        {
+          "action": "Open activity ACT2007.",
+          "expected_result": "Detail page shows linked invoices."
+        },
+        {
+          "action": "Run 'Reconcile Totals' function.",
+          "expected_result": "System calculates sum of invoice balances."
+        },
+        {
+          "action": "Compare calculated total ($1,000) with activity total field.",
+          "expected_result": "Values match."
+        }
+      ],
+      "expected_result": "Reconciliation confirms that activity total equals sum of invoice balances.",
+      "business_rules": "Activity total must always equal aggregate of linked invoice amounts.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Order to Cash > Receivables > Manage Collections > Manage Collections Policies",
+        "Order to Cash > Receivables > Manage Collections > Manage Collections Work"
+      ]
+    }
+  ],
+  "review_status": "approved",
+  "duplicates_skipped": 0,
+  "review_notes": "",
+  "reviewed_by": 49,
+  "reviewed_at": "2026-07-28T01:51:37.528345+00:00"
+}

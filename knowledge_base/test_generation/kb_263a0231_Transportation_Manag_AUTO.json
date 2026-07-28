@@ -1,0 +1,300 @@
+{
+  "kb_id": "263a0231-99ac-40f4-948b-2b6a0869d54e",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-27T15:08:48.263004+00:00",
+  "source": "sme_approved",
+  "oracle_version": "AUTO",
+  "confidence": 0.9,
+  "verified_by_human": true,
+  "expires_at": "2026-10-25T15:08:48.263012+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Transportation Management",
+    "oracle_release": "AUTO",
+    "doc_type": "otm_test_case_seed",
+    "provider": "",
+    "model": "",
+    "source_filename": "",
+    "process_name": "Transportation Management \u2014 Manage Fleet",
+    "business_context_type": "",
+    "business_context_values": []
+  },
+  "keywords": [
+    "application",
+    "auto",
+    "blending",
+    "capacity",
+    "constraint",
+    "driver",
+    "fleet",
+    "otm_test_case_seed",
+    "private",
+    "resource",
+    "trailer",
+    "transportation management",
+    "truck",
+    "verify",
+    "with"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 4,
+    "requirements_count": 4,
+    "elapsed_seconds": 0,
+    "positive_count": 0,
+    "negative_count": 0,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Transportation Management \u2014 Manage Fleet",
+    "module": "Transportation Management",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "fr_id": "OTM-MANA-1",
+        "description": "Verify Private Fleet Truck Resource Setup"
+      },
+      {
+        "fr_id": "OTM-MANA-2",
+        "description": "Verify Driver HOS Constraint Application in Planning"
+      },
+      {
+        "fr_id": "OTM-MANA-3",
+        "description": "Verify Fleet Capacity Blending with For-Hire for Optimal Cost"
+      },
+      {
+        "fr_id": "OTM-MANA-4",
+        "description": "Verify Private Fleet Trailer Resource Setup"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Verify Private Fleet Truck Resource Setup",
+      "test_type": "Configuration",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Manage Fleet",
+      "sub_capability": "Private fleet truck/trailer resource setup",
+      "process_name": "Transportation Management",
+      "preconditions": "User has 'Fleet Manager' role or equivalent permissions. Access to OTM Cloud instance with Fleet Management add-on enabled.",
+      "test_data": {
+        "truck_id": "TRK-001",
+        "truck_type": "Tractor",
+        "equipment_group": "Heavy Duty Tractors",
+        "capacity_weight": "45000 LB",
+        "capacity_volume": "3000 CUFT",
+        "home_location": "Chicago Distribution Center",
+        "fleet_owner": "My Company Fleet"
+      },
+      "steps": [
+        {
+          "action": "Navigate to Fleet Management > Power Units.",
+          "expected_result": "Power Units screen is displayed."
+        },
+        {
+          "action": "Click 'New' to create a new Power Unit.",
+          "expected_result": "New Power Unit details screen is displayed."
+        },
+        {
+          "action": "Enter 'TRK-001' for Power Unit ID, select 'Tractor' for Type, 'Heavy Duty Tractors' for Equipment Group.",
+          "expected_result": "Fields are populated."
+        },
+        {
+          "action": "Enter capacity details: '45000' for Weight Capacity (LB), '3000' for Volume Capacity (CUFT).",
+          "expected_result": "Capacity fields are populated."
+        },
+        {
+          "action": "Set Home Location to 'Chicago Distribution Center' and Fleet Owner to 'My Company Fleet'.",
+          "expected_result": "Location and Owner fields are set."
+        },
+        {
+          "action": "Click 'Save'.",
+          "expected_result": "Power Unit 'TRK-001' is successfully created and saved."
+        }
+      ],
+      "expected_result": "A new private fleet truck resource (Power Unit) is successfully configured in OTM with specified details.",
+      "business_rules": "Fleet resources must have unique IDs and defined capacity attributes for planning.",
+      "synthetic_data": true,
+      "oracle_source_reference": "data/otm_capability_map.json",
+      "source": "otm_test_case_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Resource Pools and Schedules",
+        "Lead to Order > Sales > Manage Enterprise Resource Information > Manage Resource Information"
+      ]
+    },
+    {
+      "tc_name": "Verify Driver HOS Constraint Application in Planning",
+      "test_type": "Functional",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Manage Fleet",
+      "sub_capability": "Driver availability and hours-of-service constraints",
+      "process_name": "Transportation Management",
+      "preconditions": "Driver 'DRV-001' is set up with HOS rules (e.g., 11-hour driving limit, 14-hour on-duty limit). A shipment order exists that would exceed driver HOS if not constrained. Fleet Management add-on enabled.",
+      "test_data": {
+        "driver_id": "DRV-001",
+        "driver_hos_profile": "US_DOT_HOS",
+        "shipment_order_id": "SO-HOS-001",
+        "origin_location": "Dallas, TX",
+        "destination_location": "Denver, CO",
+        "estimated_driving_time": "12 hours"
+      },
+      "steps": [
+        {
+          "action": "Navigate to Order Management > Order Release and create Order Release 'SO-HOS-001' from Dallas, TX to Denver, CO, requiring 12 hours of driving.",
+          "expected_result": "Order Release 'SO-HOS-001' is created."
+        },
+        {
+          "action": "Navigate to Shipment Management > Shipment and attempt to manually assign Driver 'DRV-001' to a shipment created from 'SO-HOS-001'.",
+          "expected_result": "System should flag a warning or prevent assignment due to HOS violation."
+        },
+        {
+          "action": "Run a shipment planning process for 'SO-HOS-001' using a private fleet with Driver 'DRV-001' as the only available driver.",
+          "expected_result": "The planning engine should either not assign 'DRV-001' to the shipment, or split the shipment, or suggest a different driver/mode if available, indicating HOS constraints were considered."
+        },
+        {
+          "action": "Review the planning results for 'SO-HOS-001'.",
+          "expected_result": "The planned shipment either does not use DRV-001 for the full route, or a different driver/mode is selected, or the shipment is not planned with DRV-001, confirming HOS constraint application."
+        }
+      ],
+      "expected_result": "OTM planning engine correctly applies driver hours-of-service constraints, preventing the assignment of a driver to a shipment that would violate HOS rules.",
+      "business_rules": "Drivers cannot exceed defined hours-of-service limits within a planning horizon.",
+      "synthetic_data": true,
+      "oracle_source_reference": "data/otm_capability_map.json",
+      "source": "otm_test_case_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Lead to Order > Sales > Manage Sales Operations > Manage Configuration for Sales Planning & Forecasting",
+        "Order to Cash > Transportation Management > Manage Transportation Network > Manage Transportation Master Data"
+      ]
+    },
+    {
+      "tc_name": "Verify Fleet Capacity Blending with For-Hire for Optimal Cost",
+      "test_type": "Functional",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Manage Fleet",
+      "sub_capability": "Fleet capacity vs. for-hire carrier capacity blending in planning",
+      "process_name": "Transportation Management",
+      "preconditions": "Private fleet resources (trucks, drivers) are configured and available. At least one for-hire carrier with defined rates is configured. A set of order releases exists that can be serviced by either fleet or for-hire, with varying costs. Fleet Management add-on enabled.",
+      "test_data": {
+        "order_releases": [
+          "OR-BLEND-001",
+          "OR-BLEND-002",
+          "OR-BLEND-003"
+        ],
+        "fleet_trucks_available": 1,
+        "fleet_cost_per_mile": "$2.00",
+        "for_hire_carrier_A": "Carrier A",
+        "for_hire_rate_A": "$2.50 per mile",
+        "for_hire_carrier_B": "Carrier B",
+        "for_hire_rate_B": "$1.80 per mile",
+        "lane_1": "Chicago, IL -> Indianapolis, IN (180 miles)",
+        "lane_2": "Chicago, IL -> St. Louis, MO (300 miles)"
+      },
+      "steps": [
+        {
+          "action": "Ensure one private fleet truck is available for planning on Lane 1 and Lane 2.",
+          "expected_result": "Fleet truck shows as available in resource manager."
+        },
+        {
+          "action": "Ensure Carrier A (rate $2.50/mile) and Carrier B (rate $1.80/mile) are active with defined rates for Lane 1 and Lane 2.",
+          "expected_result": "Carrier rates are visible and active."
+        },
+        {
+          "action": "Create Order Release 'OR-BLEND-001' for Lane 1 (180 miles).",
+          "expected_result": "Order Release created."
+        },
+        {
+          "action": "Create Order Release 'OR-BLEND-002' for Lane 2 (300 miles).",
+          "expected_result": "Order Release created."
+        },
+        {
+          "action": "Create Order Release 'OR-BLEND-003' for Lane 1 (180 miles).",
+          "expected_result": "Order Release created."
+        },
+        {
+          "action": "Run a multi-stop shipment planning process for all three order releases, configured to consider both private fleet and for-hire carriers, optimizing for cost.",
+          "expected_result": "Planning process completes."
+        },
+        {
+          "action": "Review the generated shipments.",
+          "expected_result": "One shipment (e.g., OR-BLEND-002 on Lane 2) is assigned to the private fleet (cost $2.00/mile * 300 miles = $600). The other shipments (OR-BLEND-001, OR-BLEND-003 on Lane 1) are assigned to Carrier B (cost $1.80/mile * 180 miles = $324 each), as it's cheaper than fleet for that lane and the fleet truck is already utilized or more expensive for that specific combination, demonstrating optimal blending."
+        }
+      ],
+      "expected_result": "OTM planning engine successfully blends private fleet and for-hire carrier capacity, assigning shipments to the most cost-effective option based on availability and rates.",
+      "business_rules": "Planning should prioritize lower-cost options, considering both internal fleet and external carrier rates and capacities.",
+      "synthetic_data": true,
+      "oracle_source_reference": "data/otm_capability_map.json",
+      "source": "otm_test_case_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Order to Cash > Transportation Management > Manage Fleet > Manage Fleet Trucks, Capacity and Availability",
+        "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Background Checks with Partner Integration"
+      ]
+    },
+    {
+      "tc_name": "Verify Private Fleet Trailer Resource Setup",
+      "test_type": "Configuration",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Manage Fleet",
+      "sub_capability": "Private fleet truck/trailer resource setup",
+      "process_name": "Transportation Management",
+      "preconditions": "User has 'Fleet Manager' role or equivalent permissions. Access to OTM Cloud instance with Fleet Management add-on enabled.",
+      "test_data": {
+        "trailer_id": "TRL-001",
+        "trailer_type": "Dry Van",
+        "equipment_group": "53ft Dry Vans",
+        "capacity_weight": "44000 LB",
+        "capacity_volume": "3800 CUFT",
+        "home_location": "Dallas Distribution Center",
+        "fleet_owner": "My Company Fleet"
+      },
+      "steps": [
+        {
+          "action": "Navigate to Fleet Management > Equipment.",
+          "expected_result": "Equipment screen is displayed."
+        },
+        {
+          "action": "Click 'New' to create new Equipment.",
+          "expected_result": "New Equipment details screen is displayed."
+        },
+        {
+          "action": "Enter 'TRL-001' for Equipment ID, select 'Dry Van' for Type, '53ft Dry Vans' for Equipment Group.",
+          "expected_result": "Fields are populated."
+        },
+        {
+          "action": "Enter capacity details: '44000' for Weight Capacity (LB), '3800' for Volume Capacity (CUFT).",
+          "expected_result": "Capacity fields are populated."
+        },
+        {
+          "action": "Set Home Location to 'Dallas Distribution Center' and Fleet Owner to 'My Company Fleet'.",
+          "expected_result": "Location and Owner fields are set."
+        },
+        {
+          "action": "Click 'Save'.",
+          "expected_result": "Equipment 'TRL-001' is successfully created and saved."
+        }
+      ],
+      "expected_result": "A new private fleet trailer resource (Equipment) is successfully configured in OTM with specified details.",
+      "business_rules": "Fleet trailer resources must have unique IDs and defined capacity attributes for planning.",
+      "synthetic_data": true,
+      "oracle_source_reference": "data/otm_capability_map.json",
+      "source": "otm_test_case_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Resource Pools and Schedules",
+        "Lead to Order > Sales > Manage Enterprise Resource Information > Manage Resource Information"
+      ]
+    }
+  ],
+  "review_status": "approved",
+  "duplicates_skipped": 0,
+  "review_notes": "",
+  "reviewed_by": 49,
+  "reviewed_at": "2026-07-27T15:45:57.193489+00:00"
+}

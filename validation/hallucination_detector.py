@@ -20,6 +20,7 @@ _KNOWN_MODULE_FRAGMENTS = {
     "fixed assets", "cash management", "financial", "hcm", "workforce", "payroll",
     "talent", "learning", "absence", "recruiting", "compensation", "benefits",
     "inventory", "order management", "supply chain", "manufacturing", "logistics",
+    "transportation", "freight", "carrier", "fleet", "shipment", "tender",
     "project", "grants", "budgetary", "revenue", "expenses", "tax", "intercompany",
     "treasury", "joint venture", "planning", "consolidation", "reconciliation",
     "sales", "service", "marketing", "oic", "integration", "analytics", "reporting",

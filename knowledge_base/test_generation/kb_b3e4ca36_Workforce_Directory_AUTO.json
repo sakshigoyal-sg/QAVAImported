@@ -1,0 +1,607 @@
+{
+  "kb_id": "b3e4ca36-1364-434b-89ae-1cd9cc32e7b8",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-28T01:47:51.494994+00:00",
+  "source": "sme_approved",
+  "oracle_version": "AUTO",
+  "confidence": 0.7,
+  "verified_by_human": true,
+  "expires_at": "2026-10-26T01:47:51.495000+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Workforce Directory",
+    "oracle_release": "AUTO",
+    "doc_type": "module_seed",
+    "provider": "",
+    "model": "",
+    "source_filename": "",
+    "process_name": "Workforce Directory \u2014 Coverage Expansion",
+    "business_context_type": "",
+    "business_context_values": []
+  },
+  "keywords": [
+    "(boundary",
+    "access",
+    "approval",
+    "assignment",
+    "auto",
+    "compensation",
+    "create",
+    "directory",
+    "effective",
+    "employee",
+    "existing",
+    "hire",
+    "integration",
+    "manager",
+    "missing",
+    "module_seed",
+    "non\u2011hr",
+    "overlapping",
+    "past",
+    "person",
+    "rbac",
+    "record",
+    "required",
+    "specialist",
+    "today",
+    "user",
+    "view",
+    "with",
+    "workflow",
+    "workforce directory"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 15,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 5,
+    "negative_count": 5,
+    "boundary_count": 1,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Workforce Directory \u2014 Coverage Expansion",
+    "module": "Workforce Directory",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "fr_id": "WORK-1",
+        "description": "RBAC Access - HR Specialist Can View Directory"
+      },
+      {
+        "fr_id": "WORK-2",
+        "description": "RBAC Access - Non\u2011HR User Cannot View Directory"
+      },
+      {
+        "fr_id": "WORK-3",
+        "description": "Create Person Record \u2013 Required Fields"
+      },
+      {
+        "fr_id": "WORK-4",
+        "description": "Create Person Record \u2013 Missing Business Unit"
+      },
+      {
+        "fr_id": "WORK-5",
+        "description": "Add Assignment to Existing Employee"
+      },
+      {
+        "fr_id": "WORK-6",
+        "description": "Add Assignment Effective Today (Boundary Date)"
+      },
+      {
+        "fr_id": "WORK-7",
+        "description": "Add Assignment with Overlapping Past Dates"
+      },
+      {
+        "fr_id": "WORK-8",
+        "description": "Hire Workflow \u2013 Manager Approval Approved"
+      },
+      {
+        "fr_id": "WORK-9",
+        "description": "Hire Workflow \u2013 Manager Approval Rejected"
+      },
+      {
+        "fr_id": "WORK-10",
+        "description": "Directory Integration \u2013 Compensation View"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "RBAC Access - HR Specialist Can View Directory",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Low",
+      "l2_process": "Access Control",
+      "process_name": "Workforce Directory",
+      "preconditions": "User assigned the HR Specialist role (ORA_HCM_HR_SPECIALIST) and logged into Fusion HCM.",
+      "test_data": "User credentials for HR Specialist.",
+      "steps": [
+        {
+          "action": "Navigate to Workforce Directory via the HCM navigation menu.",
+          "expected_result": "Directory landing page loads."
+        },
+        {
+          "action": "Attempt to view the list of employee records.",
+          "expected_result": "Employee records are displayed without error."
+        }
+      ],
+      "expected_result": "HR Specialist can successfully view the Workforce Directory.",
+      "business_rules": "Role\u2011based access control permits HR Specialist role to read employee data.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Secure Cloud Applications and Data > Manage Access",
+        "Hire to Retire > Employee Lifecycle > Manage Workforce Records > Share Data Access"
+      ]
+    },
+    {
+      "tc_name": "RBAC Access - Non\u2011HR User Cannot View Directory",
+      "test_type": "Negative",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Access Control",
+      "process_name": "Workforce Directory",
+      "preconditions": "User assigned a generic role without HCM privileges (e.g., ORA_FINANCE_USER).",
+      "test_data": "User credentials for non\u2011HR role.",
+      "steps": [
+        {
+          "action": "Navigate to Workforce Directory.",
+          "expected_result": "Access denied message or redirection to an unauthorized page."
+        }
+      ],
+      "expected_result": "User is prevented from viewing the directory.",
+      "business_rules": "RBAC restricts directory access to authorized HCM roles only.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Risk and Compliance > Risk and Compliance > Manage Risks and Controls > Manage User Access Certification",
+        "Cloud Service Management > Manage Cloud Service > Secure Cloud Applications and Data > Manage Access"
+      ]
+    },
+    {
+      "tc_name": "Create Person Record \u2013 Required Fields",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Low",
+      "l2_process": "Person Management",
+      "process_name": "Workforce Directory",
+      "preconditions": "HR Specialist logged in and has Create Person privilege.",
+      "test_data": {
+        "person_type": "Employee",
+        "first_name": "Alice",
+        "last_name": "Smith",
+        "business_unit": "Sales",
+        "employee_id": "A12345"
+      },
+      "steps": [
+        {
+          "action": "Navigate to Person Management \u2192 Create Person.",
+          "expected_result": "Create Person form appears."
+        },
+        {
+          "action": "Enter required fields (person type, name, business unit, employee ID) and save.",
+          "expected_result": "Record is saved without validation errors."
+        },
+        {
+          "action": "Return to Workforce Directory and search for \"Alice Smith\".",
+          "expected_result": "New record appears in the directory."
+        }
+      ],
+      "expected_result": "Person record is created and visible in the Workforce Directory.",
+      "business_rules": "Business Unit is mandatory for employee\u2011type persons.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Plan to Perform > Planning, Budgeting and Forecasting > Create and Distribute Plans and Budgets > Create Workforce Plans",
+        "Plan to Perform > Planning, Budgeting and Forecasting > Create and Update Financial Forecasts > Create Workforce Forecasts"
+      ]
+    },
+    {
+      "tc_name": "Create Person Record \u2013 Missing Business Unit",
+      "test_type": "Negative",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Person Management",
+      "process_name": "Workforce Directory",
+      "preconditions": "HR Specialist logged in with Create Person privilege.",
+      "test_data": {
+        "person_type": "Employee",
+        "first_name": "Bob",
+        "last_name": "Jones",
+        "business_unit": "",
+        "employee_id": "B98765"
+      },
+      "steps": [
+        {
+          "action": "Navigate to Person Management \u2192 Create Person.",
+          "expected_result": "Create Person form appears."
+        },
+        {
+          "action": "Leave Business Unit blank and attempt to save.",
+          "expected_result": "System displays a validation error indicating Business Unit is required."
+        }
+      ],
+      "expected_result": "Record is not created; appropriate error message is shown.",
+      "business_rules": "Business Unit must be provided for employee\u2011type persons.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Optimise Business Adoption of Cloud Services > Evaluate Proposed Cloud Service Updates > Create Proposal in Response to Business event/ Opportunity",
+        "Plan to Perform > Planning, Budgeting and Forecasting > Create and Distribute Plans and Budgets > Create Workforce Plans"
+      ]
+    },
+    {
+      "tc_name": "Add Assignment to Existing Employee",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Work Relationship",
+      "process_name": "Workforce Directory",
+      "preconditions": "Employee \"John Cruz\" exists in the directory with at least one active assignment.",
+      "test_data": {
+        "employee_name": "John Cruz",
+        "assignment_start_date": "2024-03-25",
+        "assignment_reason": "New Project"
+      },
+      "steps": [
+        {
+          "action": "Search for \"John Cruz\" in Workforce Directory and open the employee record.",
+          "expected_result": "Employee profile page loads."
+        },
+        {
+          "action": "Click Edit \u2192 Add Assignment.",
+          "expected_result": "Add Assignment dialog appears."
+        },
+        {
+          "action": "Enter start date 2024\u201103\u201125 and reason \"New Project\" then save.",
+          "expected_result": "Assignment is added and listed under Work Relationships."
+        }
+      ],
+      "expected_result": "New assignment appears with the correct start date and reason.",
+      "business_rules": "Assignments can be added from a chosen effective date forward.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Manage Separations > Terminate Employee Work Relationship",
+        "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Manage Existing Assignment"
+      ]
+    },
+    {
+      "tc_name": "Add Assignment Effective Today (Boundary Date)",
+      "test_type": "Boundary",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Work Relationship",
+      "process_name": "Workforce Directory",
+      "preconditions": "Employee \"John Cruz\" exists.",
+      "test_data": {
+        "employee_name": "John Cruz",
+        "assignment_start_date": "2024-07-28",
+        "assignment_reason": "Immediate Transfer"
+      },
+      "steps": [
+        {
+          "action": "Open employee record and select Add Assignment.",
+          "expected_result": "Add Assignment screen appears."
+        },
+        {
+          "action": "Enter today's date as the start date and provide a reason, then save.",
+          "expected_result": "Assignment is accepted and becomes active immediately."
+        }
+      ],
+      "expected_result": "Assignment is created with today's date and is active.",
+      "business_rules": "Effective date can be the current date.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Manage Separations > Terminate Employee Work Relationship",
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Track Asset Assignment and Location"
+      ]
+    },
+    {
+      "tc_name": "Add Assignment with Overlapping Past Dates",
+      "test_type": "Negative",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Work Relationship",
+      "process_name": "Workforce Directory",
+      "preconditions": "Employee has an existing assignment that ends on 2024\u201104\u201130.",
+      "test_data": {
+        "employee_name": "John Cruz",
+        "assignment_start_date": "2024-04-15",
+        "assignment_reason": "Overlap Test"
+      },
+      "steps": [
+        {
+          "action": "Attempt to add a new assignment with start date 2024\u201104\u201115.",
+          "expected_result": "System validates date range and shows an error about overlapping assignments."
+        }
+      ],
+      "expected_result": "Assignment is rejected with a clear validation message.",
+      "business_rules": "New assignments cannot overlap existing active assignments.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Manage Separations > Terminate Employee Work Relationship",
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Track Asset Assignment and Location"
+      ]
+    },
+    {
+      "tc_name": "Hire Workflow \u2013 Manager Approval Approved",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Low",
+      "l2_process": "Hiring & Approval",
+      "process_name": "Workforce Directory",
+      "preconditions": "HR Specialist initiates a new hire for \"Carol White\" and the HR Manager is configured as the approver.",
+      "test_data": {
+        "candidate_name": "Carol White",
+        "approver_role": "HR Manager"
+      },
+      "steps": [
+        {
+          "action": "HR Specialist creates a new person record and submits for hire.",
+          "expected_result": "Hire request is routed to HR Manager."
+        },
+        {
+          "action": "HR Manager logs in, reviews the request, and clicks Approve.",
+          "expected_result": "Hire request status changes to Approved."
+        },
+        {
+          "action": "Refresh Workforce Directory and search for \"Carol White\".",
+          "expected_result": "New employee appears in the directory."
+        }
+      ],
+      "expected_result": "Employee is successfully added after manager approval.",
+      "business_rules": "New hires require manager approval before becoming active.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Applicant Lifecycle > Onboard Resources > Complete New Hire Onboarding",
+        "Hire to Retire > Employee Lifecycle > Add Resources > Hire or Rehire an Employee"
+      ]
+    },
+    {
+      "tc_name": "Hire Workflow \u2013 Manager Approval Rejected",
+      "test_type": "Negative",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Hiring & Approval",
+      "process_name": "Workforce Directory",
+      "preconditions": "HR Specialist submits a hire request for \"David Green\".",
+      "test_data": {
+        "candidate_name": "David Green",
+        "approver_role": "HR Manager"
+      },
+      "steps": [
+        {
+          "action": "HR Specialist submits hire request.",
+          "expected_result": "Request is pending manager approval."
+        },
+        {
+          "action": "HR Manager logs in and clicks Reject.",
+          "expected_result": "Request status changes to Rejected."
+        },
+        {
+          "action": "Search Workforce Directory for \"David Green\".",
+          "expected_result": "No record is found."
+        }
+      ],
+      "expected_result": "Employee is not created; directory remains unchanged.",
+      "business_rules": "Rejected hire requests must not create employee records.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Applicant Lifecycle > Onboard Resources > Complete New Hire Onboarding",
+        "Hire to Retire > Employee Lifecycle > Add Resources > Hire or Rehire an Employee"
+      ]
+    },
+    {
+      "tc_name": "Directory Integration \u2013 Compensation View",
+      "test_type": "Integration",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Integration",
+      "process_name": "Workforce Directory",
+      "preconditions": "Employee \"Emily Brown\" with a salary of $80,000 exists in the directory.",
+      "test_data": {
+        "employee_name": "Emily Brown",
+        "expected_salary": "80000"
+      },
+      "steps": [
+        {
+          "action": "From Workforce Directory, click the Compensation tab for \"Emily Brown\".",
+          "expected_result": "Compensation details screen opens."
+        },
+        {
+          "action": "Verify the displayed salary matches $80,000.",
+          "expected_result": "Salary value matches expected amount."
+        }
+      ],
+      "expected_result": "Compensation data is consistent between Directory and Compensation module.",
+      "business_rules": "Employee salary information must be synchronized across modules.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Rewards Lifecycle > Define and Manage Compensation > Manage Workforce Compensation",
+        "Hire to Retire > Rewards Lifecycle > Define and Manage Compensation > Administer Workforce Compensation"
+      ]
+    },
+    {
+      "tc_name": "Business Unit Mandatory Enforcement",
+      "test_type": "Configuration",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Configuration",
+      "process_name": "Workforce Directory",
+      "preconditions": "System configuration sets Business Unit as a required attribute for employee\u2011type persons.",
+      "test_data": {
+        "person_type": "Employee",
+        "business_unit": null
+      },
+      "steps": [
+        {
+          "action": "Attempt to create a new employee record without specifying Business Unit.",
+          "expected_result": "System blocks the save and displays a mandatory field error."
+        }
+      ],
+      "expected_result": "Creation is prevented until Business Unit is provided.",
+      "business_rules": "Business Unit is a required field for employee records.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Record to Report > Financial Control > Maintain Accounting Master Data > Maintain Business Unit Data",
+        "Cloud Service Management > Establish Cloud Service Governance > Generate Cloud Service Strategy > Approve/ Reject Business Case"
+      ]
+    },
+    {
+      "tc_name": "Duplicate Employee ID Handling",
+      "test_type": "Exception",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Exception Handling",
+      "process_name": "Workforce Directory",
+      "preconditions": "Employee with ID \"E56789\" already exists.",
+      "test_data": {
+        "employee_id": "E56789",
+        "first_name": "Frank",
+        "last_name": "Miller"
+      },
+      "steps": [
+        {
+          "action": "Create a new person record using the duplicate employee ID.",
+          "expected_result": "System raises a duplicate\u2011key error and prevents record creation."
+        }
+      ],
+      "expected_result": "Duplicate employee IDs are not allowed; appropriate error is shown.",
+      "business_rules": "Employee ID must be unique across the enterprise.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Add Resources > Hire or Rehire an Employee",
+        "Hire to Retire > Employee Lifecycle > Manage Workforce Records > Use the Worker Directory"
+      ]
+    },
+    {
+      "tc_name": "Search Employee by Name \u2013 Positive Result",
+      "test_type": "Positive",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Search",
+      "process_name": "Workforce Directory",
+      "preconditions": "Employee \"John Cruz\" is present in the directory.",
+      "test_data": {
+        "search_term": "John Cruz"
+      },
+      "steps": [
+        {
+          "action": "Enter \"John Cruz\" in the Workforce Directory search box and execute search.",
+          "expected_result": "Result list includes \"John Cruz\" with correct details."
+        }
+      ],
+      "expected_result": "Search returns the expected employee record.",
+      "business_rules": "Search functionality must retrieve records matching the entered criteria.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Applicant Lifecycle > Manage Candidate Experience > Search Jobs",
+        "Hire to Retire > Employee Lifecycle > Add Resources > Hire or Rehire an Employee"
+      ]
+    },
+    {
+      "tc_name": "Search Employee by Name \u2013 No Match",
+      "test_type": "Negative",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Search",
+      "process_name": "Workforce Directory",
+      "preconditions": "No employee with name \"Zoe Unknown\" exists.",
+      "test_data": {
+        "search_term": "Zoe Unknown"
+      },
+      "steps": [
+        {
+          "action": "Enter \"Zoe Unknown\" in the search box and execute search.",
+          "expected_result": "Result list is empty and a \"No records found\" message is displayed."
+        }
+      ],
+      "expected_result": "Search correctly indicates no matching records.",
+      "business_rules": "Search must handle zero\u2011result scenarios gracefully.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Applicant Lifecycle > Manage Candidate Experience > Search Jobs",
+        "Hire to Retire > Employee Lifecycle > Add Resources > Hire or Rehire an Employee"
+      ]
+    },
+    {
+      "tc_name": "Directory Data Export \u2013 Excel Reconciliation",
+      "test_type": "Reconciliation",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Reconciliation",
+      "process_name": "Workforce Directory",
+      "preconditions": "Several employee records exist in the Workforce Directory.",
+      "test_data": {
+        "export_format": "Excel",
+        "sample_employee": "Laura Patel"
+      },
+      "steps": [
+        {
+          "action": "From the Workforce Directory, select Export \u2192 Excel.",
+          "expected_result": "An Excel file containing the directory data is downloaded."
+        },
+        {
+          "action": "Open the Excel file and locate \"Laura Patel\".",
+          "expected_result": "Employee details in Excel match those shown in the UI."
+        }
+      ],
+      "expected_result": "Exported data is consistent with on\u2011screen directory information.",
+      "business_rules": "Export functionality must preserve data integrity for downstream reporting.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Secure Cloud Applications and Data > Manage Data",
+        "Hire to Retire > Employee Lifecycle > Manage Workforce Records > Share Data Access"
+      ]
+    }
+  ],
+  "review_status": "approved",
+  "duplicates_skipped": 0,
+  "review_notes": "",
+  "reviewed_by": 49,
+  "reviewed_at": "2026-07-28T01:51:21.365500+00:00"
+}

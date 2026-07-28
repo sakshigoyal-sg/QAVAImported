@@ -1,0 +1,565 @@
+{
+  "kb_id": "3190116d-7f78-437b-9dd4-5db106590450",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-28T01:31:33.185920+00:00",
+  "source": "sme_approved",
+  "oracle_version": "AUTO",
+  "confidence": 0.7,
+  "verified_by_human": true,
+  "expires_at": "2026-10-26T01:31:33.185927+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Goal Management",
+    "oracle_release": "AUTO",
+    "doc_type": "module_seed",
+    "provider": "",
+    "model": "",
+    "source_filename": "",
+    "process_name": "Goal Management \u2014 Coverage Expansion",
+    "business_context_type": "",
+    "business_context_values": []
+  },
+  "keywords": [
+    "active",
+    "assign",
+    "assignment",
+    "attempt",
+    "auto",
+    "copy",
+    "delete",
+    "during",
+    "feature",
+    "goal",
+    "goal management",
+    "manager",
+    "mass",
+    "module_seed",
+    "organization",
+    "outcomes",
+    "outside",
+    "permission",
+    "plan",
+    "share",
+    "smart",
+    "target",
+    "updates",
+    "when",
+    "with",
+    "without",
+    "worker"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 15,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 7,
+    "negative_count": 4,
+    "boundary_count": 1,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Goal Management \u2014 Coverage Expansion",
+    "module": "Goal Management",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "fr_id": "GOAL-1",
+        "description": "Assign SMART Goal to Worker via Manager Overview"
+      },
+      {
+        "fr_id": "GOAL-2",
+        "description": "Assign Goal without Manager Permission"
+      },
+      {
+        "fr_id": "GOAL-3",
+        "description": "Share Goal with Organization and Verify Visibility"
+      },
+      {
+        "fr_id": "GOAL-4",
+        "description": "Copy Manager Goal to Worker and Verify Independent Editing"
+      },
+      {
+        "fr_id": "GOAL-5",
+        "description": "Attempt to Delete Goal with Existing Progress"
+      },
+      {
+        "fr_id": "GOAL-6",
+        "description": "Add Target Outcomes When Feature Enabled"
+      },
+      {
+        "fr_id": "GOAL-7",
+        "description": "Add Target Outcomes When Feature Disabled"
+      },
+      {
+        "fr_id": "GOAL-8",
+        "description": "Mass Assignment of Goal Plan Set to Multiple Workers"
+      },
+      {
+        "fr_id": "GOAL-9",
+        "description": "Assign Goal Plan Set Outside Defined Review Period"
+      },
+      {
+        "fr_id": "GOAL-10",
+        "description": "Worker Updates Goal During Active Review Period"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Assign SMART Goal to Worker via Manager Overview",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Goal Assignment",
+      "process_name": "Goal Management",
+      "preconditions": "Manager has security privilege to assign goals; worker exists; review period is active.",
+      "test_data": "Goal Name: \"Increase Sales Q3\", SMART criteria defined, Target Outcome: 10% revenue growth.",
+      "steps": [
+        {
+          "action": "Navigate to My Team > Performance Overview.",
+          "expected_result": "Performance Overview page displayed."
+        },
+        {
+          "action": "Select worker, click Add Goal, enter goal details, and save.",
+          "expected_result": "Goal appears in worker's goal list and is linked to the active review period."
+        }
+      ],
+      "expected_result": "Goal is successfully assigned to the worker and appears in their Goals work area.",
+      "business_rules": "Managers can assign SMART goals to workers within an active review period.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Assign Asset to Custodian",
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Track Asset Assignment and Location"
+      ]
+    },
+    {
+      "tc_name": "Assign Goal without Manager Permission",
+      "test_type": "Negative",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Goal Assignment",
+      "process_name": "Goal Management",
+      "preconditions": "Manager role lacks 'Assign Goals' privilege; worker exists.",
+      "test_data": "Goal Name: \"Improve Customer Satisfaction\".",
+      "steps": [
+        {
+          "action": "Navigate to My Team > Performance Overview and attempt to add a goal.",
+          "expected_result": "Add Goal button is disabled or not visible."
+        },
+        {
+          "action": "Attempt to use a direct URL to the add-goal page.",
+          "expected_result": "Access denied error message displayed."
+        }
+      ],
+      "expected_result": "Goal assignment is prevented and appropriate security message is shown.",
+      "business_rules": "Only users with the appropriate security privilege can assign goals.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Assign Asset to Custodian",
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Track Asset Assignment and Location"
+      ]
+    },
+    {
+      "tc_name": "Share Goal with Organization and Verify Visibility",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Goal Sharing",
+      "process_name": "Goal Management",
+      "preconditions": "Manager has permission to share goals; organization goal library is enabled.",
+      "test_data": "Goal Name: \"Company Wide Safety Initiative\" marked as shareable.",
+      "steps": [
+        {
+          "action": "On manager's Goals page, mark the goal as 'Share with organization' and save.",
+          "expected_result": "Goal is flagged as shared."
+        },
+        {
+          "action": "Log in as a regular worker and navigate to Goals work area.",
+          "expected_result": "Shared goal appears in the organization goals list."
+        }
+      ],
+      "expected_result": "The shared goal is visible to all workers in the organization goals section.",
+      "business_rules": "Shared goals become available to all workers when organization sharing is enabled.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Background Checks with Partner Integration",
+        "Hire to Retire > Employee Lifecycle > Manage Workforce Records > Share Data Access"
+      ]
+    },
+    {
+      "tc_name": "Copy Manager Goal to Worker and Verify Independent Editing",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Goal Copy",
+      "process_name": "Goal Management",
+      "preconditions": "Manager has permission to assign goals; option 'Allow workers to update the goal' is enabled.",
+      "test_data": "Manager Goal: \"Launch New Product\"; Worker: John Doe.",
+      "steps": [
+        {
+          "action": "Manager selects the goal and chooses 'Assign to Worker' for John Doe.",
+          "expected_result": "A copy of the goal is added to John Doe's goal list."
+        },
+        {
+          "action": "John Doe opens the copied goal and edits the Goal Name.",
+          "expected_result": "Edit is saved without affecting the manager's original goal."
+        }
+      ],
+      "expected_result": "Worker receives an independent copy of the goal and can edit allowed fields.",
+      "business_rules": "When a goal is assigned, a copy is created; workers can edit key fields if permitted.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Add Resources > Manage Pending Worker",
+        "Hire to Retire > Employee Lifecycle > Add Resources > Place or Renew Placement of a Contingent Worker"
+      ]
+    },
+    {
+      "tc_name": "Attempt to Delete Goal with Existing Progress",
+      "test_type": "Exception",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Goal Deletion",
+      "process_name": "Goal Management",
+      "preconditions": "Goal assigned to worker; worker has logged progress entries.",
+      "test_data": "Goal ID: 12345.",
+      "steps": [
+        {
+          "action": "Manager selects the goal and clicks Delete.",
+          "expected_result": "System displays warning that goal cannot be deleted because progress exists."
+        },
+        {
+          "action": "Confirm deletion.",
+          "expected_result": "Deletion is blocked and error message is shown."
+        }
+      ],
+      "expected_result": "Goal remains in the system; deletion is prevented due to existing progress.",
+      "business_rules": "Goals with recorded progress cannot be deleted.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Background Checks with Partner Integration",
+        "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Manage Existing Assignment"
+      ]
+    },
+    {
+      "tc_name": "Add Target Outcomes When Feature Enabled",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Target Outcomes",
+      "process_name": "Goal Management",
+      "preconditions": "Profile option 'Enable Target Outcomes' is set to true; manager is creating a goal.",
+      "test_data": "Goal: \"Reduce Defect Rate\"; Target Outcome: \"Defect rate < 2%\".",
+      "steps": [
+        {
+          "action": "Create a new goal and the UI shows 'Add Target Outcome' field.",
+          "expected_result": "Field is visible."
+        },
+        {
+          "action": "Enter target outcome and save.",
+          "expected_result": "Target outcome is stored with the goal."
+        }
+      ],
+      "expected_result": "Target outcome is successfully attached to the goal.",
+      "business_rules": "Target outcomes can be added only when the corresponding profile option is enabled.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Talent Lifecycle > Manage Learning Assignments > Define Target Audience",
+        "Target to Lead > Marketing > Develop Tactical Campaigns > Identify Sales Prospects and Target Products"
+      ]
+    },
+    {
+      "tc_name": "Add Target Outcomes When Feature Disabled",
+      "test_type": "Negative",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Target Outcomes",
+      "process_name": "Goal Management",
+      "preconditions": "Profile option 'Enable Target Outcomes' is set to false; manager attempts to create a goal.",
+      "test_data": "Goal: \"Improve Response Time\".",
+      "steps": [
+        {
+          "action": "Navigate to create a new goal.",
+          "expected_result": "UI does not display 'Add Target Outcome' field."
+        },
+        {
+          "action": "Attempt to manually add a target outcome via URL manipulation.",
+          "expected_result": "System returns validation error or prevents save."
+        }
+      ],
+      "expected_result": "Target outcome cannot be added; goal saves without it.",
+      "business_rules": "When disabled, target outcome functionality is hidden and not persistable.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Talent Lifecycle > Manage Learning Assignments > Define Target Audience",
+        "Target to Lead > Marketing > Develop Tactical Campaigns > Identify Sales Prospects and Target Products"
+      ]
+    },
+    {
+      "tc_name": "Mass Assignment of Goal Plan Set to Multiple Workers",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Mass Assignment",
+      "process_name": "Goal Management",
+      "preconditions": "Goal Plan Set 'Q4 Objectives' exists; manager has mass assignment privilege; workers list prepared.",
+      "test_data": "Goal Plan Set ID: GPSET-001; Workers: [Alice, Bob, Carol].",
+      "steps": [
+        {
+          "action": "Navigate to Goals and Performance Overview, select 'Mass Assignment', choose Goal Plan Set GPSET-001.",
+          "expected_result": "Goal Plan Set is listed for assignment."
+        },
+        {
+          "action": "Select workers Alice, Bob, Carol and submit.",
+          "expected_result": "Goal Plan Set is copied to each worker's goal list."
+        }
+      ],
+      "expected_result": "All selected workers receive the goal plan set within the current review period.",
+      "business_rules": "Goal Plan Sets can be mass assigned to multiple workers via the mass assignment process.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Plan Capital Assets > Establish Capital Plan",
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Track Asset Assignment and Location"
+      ]
+    },
+    {
+      "tc_name": "Assign Goal Plan Set Outside Defined Review Period",
+      "test_type": "Boundary",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Review Period Validation",
+      "process_name": "Goal Management",
+      "preconditions": "Goal Plan Set is configured with Review Period Jan\u2011Mar 2025; current date is Apr\u20112025.",
+      "test_data": "Goal Plan Set ID: GPSET-002.",
+      "steps": [
+        {
+          "action": "Attempt to assign GPSET-002 to a worker via mass assignment.",
+          "expected_result": "System shows warning that the review period is closed."
+        },
+        {
+          "action": "Confirm assignment attempt.",
+          "expected_result": "Assignment is blocked."
+        }
+      ],
+      "expected_result": "Goal Plan Set cannot be assigned because its review period is not active.",
+      "business_rules": "Goal plans can only be assigned within their active review periods.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Lead to Order > Sales > Manage Incentive Compensation > Review and Accept Incentive Plan",
+        "Acquire to Retire > Asset Lifecycle Management > Plan Capital Assets > Establish Capital Plan"
+      ]
+    },
+    {
+      "tc_name": "Worker Updates Goal During Active Review Period",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Goal Editing",
+      "process_name": "Goal Management",
+      "preconditions": "Goal assigned to worker; review period is active; editing of goal fields is allowed.",
+      "test_data": "Goal: \"Increase Customer Retention\"; Updated Success Criteria: \"Retention > 85%\".",
+      "steps": [
+        {
+          "action": "Worker opens the goal and clicks Edit.",
+          "expected_result": "Edit screen appears."
+        },
+        {
+          "action": "Modify Success Criteria and save.",
+          "expected_result": "Changes are saved and reflected in the goal details."
+        }
+      ],
+      "expected_result": "Goal is updated successfully during the active review period.",
+      "business_rules": "Workers can edit allowed fields of their goals while the review period is open.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Establish Cloud Service Governance > Generate Cloud Service Strategy > Review strategies and identify Cloud Enablers",
+        "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Financial Framework > Review Performance against Financial KPIs"
+      ]
+    },
+    {
+      "tc_name": "Worker Attempts to Edit Completed Goal When Editing Disabled",
+      "test_type": "Negative",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Goal Editing",
+      "process_name": "Goal Management",
+      "preconditions": "Goal is marked as Completed; profile option 'Allow Editing of Completed Goals' is set to false.",
+      "test_data": "Goal ID: 98765.",
+      "steps": [
+        {
+          "action": "Worker opens the completed goal and looks for Edit option.",
+          "expected_result": "Edit button is not displayed."
+        },
+        {
+          "action": "Attempt to access edit URL directly.",
+          "expected_result": "System returns an error indicating editing is prohibited."
+        }
+      ],
+      "expected_result": "Worker cannot modify the completed goal; appropriate error is shown.",
+      "business_rules": "Editing of completed goals is controlled by a profile option.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Add Resources > Manage Pending Worker",
+        "Hire to Retire > Employee Lifecycle > Add Resources > Place or Renew Placement of a Contingent Worker"
+      ]
+    },
+    {
+      "tc_name": "Manager Approves Direct Report's Submitted Goal",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Goal Approval",
+      "process_name": "Goal Management",
+      "preconditions": "Direct report has submitted a goal for approval; manager has approval privilege.",
+      "test_data": "Submitted Goal: \"Launch Marketing Campaign\".",
+      "steps": [
+        {
+          "action": "Manager navigates to My Team > Performance Overview, selects the submitted goal.",
+          "expected_result": "Goal details with Approve button are displayed."
+        },
+        {
+          "action": "Click Approve.",
+          "expected_result": "Goal status changes to Approved and notification is sent to the worker."
+        }
+      ],
+      "expected_result": "Goal is approved and status reflects the change.",
+      "business_rules": "Managers can approve goals submitted by their direct reports.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Manage Direct Reports",
+        "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Add or Change Manager"
+      ]
+    },
+    {
+      "tc_name": "Manager Without Approval Privilege Attempts to Approve Goal",
+      "test_type": "Negative",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Goal Approval",
+      "process_name": "Goal Management",
+      "preconditions": "Manager role lacks 'Approve Goals' privilege; direct report has a submitted goal.",
+      "test_data": "Submitted Goal: \"Improve Process Efficiency\".",
+      "steps": [
+        {
+          "action": "Manager opens the submitted goal.",
+          "expected_result": "Approve button is disabled or not visible."
+        },
+        {
+          "action": "Attempt to invoke approval via URL.",
+          "expected_result": "Access denied or error message displayed."
+        }
+      ],
+      "expected_result": "Approval action is prevented and appropriate security message is shown.",
+      "business_rules": "Only users with the approval privilege can change goal status to Approved.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Acquire Assets > Approve Asset Acquisition Request",
+        "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Add or Change Manager"
+      ]
+    },
+    {
+      "tc_name": "Checklist Task Routes to Correct Goals Page",
+      "test_type": "Integration",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Checklist Integration",
+      "process_name": "Goal Management",
+      "preconditions": "Checklist includes a Goal Management task; task performer is a worker.",
+      "test_data": "Checklist Task: \"Complete Goal Setup\".",
+      "steps": [
+        {
+          "action": "Worker opens the pending checklist and clicks the Goal Management task link.",
+          "expected_result": "System navigates to the worker's Goals page (Me > Career and Performance > Goals)."
+        },
+        {
+          "action": "Verify that the Goals page loads without errors.",
+          "expected_result": "Goals page displays correctly."
+        }
+      ],
+      "expected_result": "Task link correctly opens the worker's Goals page.",
+      "business_rules": "Goal Management tasks in checklists must route users to their personal Goals work area.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Establish Cloud Service Governance > Generate Cloud Service Strategy > Define Cloud Strategy and Goals",
+        "Cloud Service Management > Establish Cloud Service Governance > Generate Cloud Service Strategy > Manage KPIs to Reflect New Strategy and Goals"
+      ]
+    },
+    {
+      "tc_name": "Disable Goal Alignment Feature and Verify UI Hide",
+      "test_type": "Configuration",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Profile Options \u2013 Feature Toggle",
+      "process_name": "Goal Management",
+      "preconditions": "Administrator sets profile option 'Enable Goal Alignment' to false.",
+      "test_data": "Profile Option: GOAL_ALIGNMENT = false.",
+      "steps": [
+        {
+          "action": "Log in as a manager and open a goal for editing.",
+          "expected_result": "Alignment section (e.g., 'Align with other goals') is not displayed."
+        },
+        {
+          "action": "Attempt to use any alignment functionality.",
+          "expected_result": "Option is unavailable."
+        }
+      ],
+      "expected_result": "Goal alignment UI components are hidden and cannot be used.",
+      "business_rules": "Goal alignment actions are controlled by a profile option; disabling it removes related UI elements.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Rewards Lifecycle > Manage Stock Plans > Manage Stock Options",
+        "Hire to Retire > Talent Lifecycle > Plan Organizational Development Needs > Manage Model Profile"
+      ]
+    }
+  ],
+  "review_status": "approved",
+  "duplicates_skipped": 0,
+  "review_notes": "",
+  "reviewed_by": 49,
+  "reviewed_at": "2026-07-28T01:51:29.766977+00:00"
+}

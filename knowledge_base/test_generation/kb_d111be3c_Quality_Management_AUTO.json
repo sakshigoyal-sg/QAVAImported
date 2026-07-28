@@ -1,0 +1,634 @@
+{
+  "kb_id": "d111be3c-a95d-43dd-9942-24be526489b0",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-28T00:33:44.267467+00:00",
+  "source": "sme_approved",
+  "oracle_version": "AUTO",
+  "confidence": 0.9,
+  "verified_by_human": true,
+  "expires_at": "2026-10-26T00:33:44.267473+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Quality Management",
+    "oracle_release": "AUTO",
+    "doc_type": "module_seed",
+    "provider": "",
+    "model": "",
+    "source_filename": "",
+    "process_name": "Quality Management \u2014 Coverage Expansion",
+    "business_context_type": "",
+    "business_context_values": []
+  },
+  "keywords": [
+    "access",
+    "ad\u2011hoc",
+    "attempt",
+    "auto",
+    "automatic",
+    "boundary",
+    "characteristic",
+    "corrective",
+    "create",
+    "creating",
+    "creation",
+    "custom",
+    "denied",
+    "infolet",
+    "inspection",
+    "issue",
+    "limits",
+    "link",
+    "module_seed",
+    "non\u2011engineer",
+    "operator",
+    "plan",
+    "production",
+    "quality",
+    "quality management",
+    "receiving",
+    "reflects",
+    "role",
+    "test:",
+    "with",
+    "work\u2011in\u2011process",
+    "zero\u2011range"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 15,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 3,
+    "negative_count": 3,
+    "boundary_count": 2,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Quality Management \u2014 Coverage Expansion",
+    "module": "Quality Management",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "fr_id": "QUAL-1",
+        "description": "Create Receiving Inspection Plan with 100% Inspection"
+      },
+      {
+        "fr_id": "QUAL-2",
+        "description": "Create Work\u2011in\u2011Process Inspection Plan with Sampling (10%)"
+      },
+      {
+        "fr_id": "QUAL-3",
+        "description": "Attempt to Create Inspection Plan Without Target Values"
+      },
+      {
+        "fr_id": "QUAL-4",
+        "description": "Boundary Test: Zero\u2011Range Characteristic Limits"
+      },
+      {
+        "fr_id": "QUAL-5",
+        "description": "Automatic Quality Issue Creation on Out\u2011of\u2011Limits Result"
+      },
+      {
+        "fr_id": "QUAL-6",
+        "description": "Access Denied for Non\u2011Engineer Creating Inspection Plan"
+      },
+      {
+        "fr_id": "QUAL-7",
+        "description": "Create Custom Role with Inspection Characteristic Privileges"
+      },
+      {
+        "fr_id": "QUAL-8",
+        "description": "Link Quality Issue to Corrective Action Updating Change Order"
+      },
+      {
+        "fr_id": "QUAL-9",
+        "description": "Infolet Reflects New Receiving Inspection Failure"
+      },
+      {
+        "fr_id": "QUAL-10",
+        "description": "Ad\u2011hoc Inspection by Production Operator Within Limits"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Create Receiving Inspection Plan with 100% Inspection",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Low",
+      "l2_process": "Inspection Plans",
+      "process_name": "Quality Management",
+      "preconditions": "User logged in with Quality Engineer role; no existing plan with same name.",
+      "test_data": "Plan Name: RECEIVING_PLAN_01; Plan Type: Receiving; Inspection Level: 100%; Characteristic: Weight, Lower Limit=10, Upper Limit=20.",
+      "steps": [
+        {
+          "action": "Navigate to Supply Chain Execution > Quality Management > Inspection Plans.",
+          "expected_result": "Inspection Plans page displayed."
+        },
+        {
+          "action": "Click 'Create' and enter plan details as per test data.",
+          "expected_result": "Plan details entry screen opened."
+        },
+        {
+          "action": "Add inspection characteristic with specified limits.",
+          "expected_result": "Characteristic added to plan."
+        },
+        {
+          "action": "Save the inspection plan.",
+          "expected_result": "Plan saved successfully and appears in the list."
+        }
+      ],
+      "expected_result": "Receiving inspection plan is created with 100% inspection level and the defined characteristic.",
+      "business_rules": "All units must be inspected when inspection level is 100%; characteristics define acceptable value ranges.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Determine Staffing Strategy > Create and Maintain Workload Plans",
+        "Lead to Order > Sales > Manage Sales Accounts > Create Account Plan"
+      ]
+    },
+    {
+      "tc_name": "Create Work\u2011in\u2011Process Inspection Plan with Sampling (10%)",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Inspection Plans",
+      "process_name": "Quality Management",
+      "preconditions": "User has Quality Engineer role; work order exists.",
+      "test_data": "Plan Name: WIP_PLAN_10; Plan Type: Work in Process; Inspection Level: 10% (Sampling); Sampling Type: Random.",
+      "steps": [
+        {
+          "action": "Navigate to Inspection Plans page.",
+          "expected_result": "Page displayed."
+        },
+        {
+          "action": "Create new plan with above details.",
+          "expected_result": "Plan entry screen opened."
+        },
+        {
+          "action": "Define at least one inspection characteristic.",
+          "expected_result": "Characteristic added."
+        },
+        {
+          "action": "Save the plan.",
+          "expected_result": "Plan saved and shows inspection level of 10%."
+        },
+        {
+          "action": "Execute a work order that triggers the plan.",
+          "expected_result": "System selects 10% of units for inspection."
+        }
+      ],
+      "expected_result": "Work\u2011in\u2011Process inspection plan is created and sampling logic selects the correct proportion of units.",
+      "business_rules": "User\u2011defined inspection levels enable selective inspections; sampling must respect defined percentage.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Determine Staffing Strategy > Create and Maintain Workload Plans",
+        "Lead to Order > Sales > Manage Sales Accounts > Create Account Plan"
+      ]
+    },
+    {
+      "tc_name": "Attempt to Create Inspection Plan Without Target Values",
+      "test_type": "Negative",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Inspection Plans",
+      "process_name": "Quality Management",
+      "preconditions": "User has Quality Engineer role.",
+      "test_data": "Plan Name: INVALID_PLAN; Plan Type: Inventory; No target values defined for characteristic.",
+      "steps": [
+        {
+          "action": "Navigate to Inspection Plans and click 'Create'.",
+          "expected_result": "Plan entry screen displayed."
+        },
+        {
+          "action": "Enter plan name and type, add a characteristic but leave target limits blank.",
+          "expected_result": "Characteristic added without limits."
+        },
+        {
+          "action": "Attempt to save the plan.",
+          "expected_result": "System displays validation error requiring target values."
+        }
+      ],
+      "expected_result": "Plan creation is blocked with a validation message indicating missing target limits.",
+      "business_rules": "Inspection characteristics must have defined specification limits before a plan can be saved.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Determine Staffing Strategy > Create and Maintain Workload Plans",
+        "Lead to Order > Sales > Manage Sales Accounts > Create Account Plan"
+      ]
+    },
+    {
+      "tc_name": "Boundary Test: Zero\u2011Range Characteristic Limits",
+      "test_type": "Boundary",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Inspection Characteristics",
+      "process_name": "Quality Management",
+      "preconditions": "User with Quality Engineer role.",
+      "test_data": "Characteristic: Temperature; Lower Limit = 0; Upper Limit = 0.",
+      "steps": [
+        {
+          "action": "Navigate to Inspection Characteristics and click 'Create'.",
+          "expected_result": "Characteristic creation screen opened."
+        },
+        {
+          "action": "Enter name and zero\u2011range limits.",
+          "expected_result": "Values accepted in input fields."
+        },
+        {
+          "action": "Save the characteristic.",
+          "expected_result": "Characteristic saved successfully."
+        },
+        {
+          "action": "Use the characteristic in an inspection plan and record a result of 0.",
+          "expected_result": "Result accepted as within limits."
+        }
+      ],
+      "expected_result": "System allows zero\u2011range limits and treats a matching result as conforming.",
+      "business_rules": "A result equal to both lower and upper limits is considered within specification.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Manage Enterprise Quality > Collect Quality Inspection Results",
+        "Lead to Order > Sales > Analyze Trading Community Information > Analyze Data Quality"
+      ]
+    },
+    {
+      "tc_name": "Automatic Quality Issue Creation on Out\u2011of\u2011Limits Result",
+      "test_type": "Exception",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Quality Issue & Action Management",
+      "process_name": "Quality Management",
+      "preconditions": "Inspection plan with defined limits exists; user has Production Operator role.",
+      "test_data": "Plan: RECEIVING_PLAN_01; Characteristic: Weight (10\u201120); Inspection result entered: 25.",
+      "steps": [
+        {
+          "action": "Navigate to the inspection execution screen for a receiving transaction.",
+          "expected_result": "Inspection entry form displayed."
+        },
+        {
+          "action": "Enter the out\u2011of\u2011limits result (25) and submit.",
+          "expected_result": "Result saved."
+        },
+        {
+          "action": "Observe system response.",
+          "expected_result": "Quality issue automatically created per action rule."
+        }
+      ],
+      "expected_result": "A quality issue record is generated linking to the transaction that failed inspection.",
+      "business_rules": "When inspection results fall outside defined limits, a quality issue is automatically raised.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Plan to Produce > Production > Manage Production Quality > Take Action Based on Quality Results",
+        "Hire to Retire > Employee Lifecycle > Provide Employee Help Desk Support > Capture Issue"
+      ]
+    },
+    {
+      "tc_name": "Access Denied for Non\u2011Engineer Creating Inspection Plan",
+      "test_type": "Negative",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Roles & Privileges",
+      "process_name": "Quality Management",
+      "preconditions": "User assigned only Production Operator role; no Quality Engineer privileges.",
+      "test_data": "Attempt to create any inspection plan.",
+      "steps": [
+        {
+          "action": "Login as Production Operator and navigate to Inspection Plans.",
+          "expected_result": "Inspection Plans page displayed."
+        },
+        {
+          "action": "Click 'Create' button.",
+          "expected_result": "System shows 'Access Denied' or disables the button."
+        }
+      ],
+      "expected_result": "User is prevented from creating an inspection plan due to insufficient privileges.",
+      "business_rules": "Only users with the Quality Engineer role (or equivalent privileges) can create/manage inspection plans.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Manage Enterprise Quality > Collect Quality Inspection Results",
+        "Acquire to Retire > Asset Lifecycle Management > Plan Capital Assets > Establish Capital Plan"
+      ]
+    },
+    {
+      "tc_name": "Create Custom Role with Inspection Characteristic Privileges",
+      "test_type": "Configuration",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Roles & Privileges",
+      "process_name": "Quality Management",
+      "preconditions": "Security Console access with admin rights.",
+      "test_data": "New role: QM_Inspector; Assigned privileges: Create Inspection Characteristic, Manage Inspection Plans.",
+      "steps": [
+        {
+          "action": "Open Security Console and create a new role named QM_Inspector.",
+          "expected_result": "Role created."
+        },
+        {
+          "action": "Assign the required privileges to the role.",
+          "expected_result": "Privileges attached."
+        },
+        {
+          "action": "Assign the role to a test user.",
+          "expected_result": "User now has the role."
+        },
+        {
+          "action": "Login as test user and attempt to create an inspection characteristic.",
+          "expected_result": "Creation succeeds."
+        }
+      ],
+      "expected_result": "Custom role enables the user to create inspection characteristics without error.",
+      "business_rules": "Privileges are granted to roles, not directly to users; role assignment controls task access.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Manage Enterprise Quality > Collect Quality Inspection Results",
+        "Acquire to Retire > Lease Management > Manage Leased Assets > Create Lease"
+      ]
+    },
+    {
+      "tc_name": "Link Quality Issue to Corrective Action Updating Change Order",
+      "test_type": "Integration",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Quality Issue & Action Management",
+      "process_name": "Quality Management",
+      "preconditions": "Quality Analyst role assigned; existing quality issue and related change order.",
+      "test_data": "Quality Issue ID: QI-1001; Corrective Action: CA-2001; Change Order ID: CO-3001.",
+      "steps": [
+        {
+          "action": "Navigate to Quality Issue record QI-1001.",
+          "expected_result": "Issue details displayed."
+        },
+        {
+          "action": "Create a corrective action CA-2001 and link it to the issue.",
+          "expected_result": "Link established."
+        },
+        {
+          "action": "From the corrective action, navigate to linked Change Order CO-3001 and apply status change.",
+          "expected_result": "Change order status updated."
+        }
+      ],
+      "expected_result": "Corrective action is linked to the quality issue and the related change order reflects the updated status.",
+      "business_rules": "Quality issues can be linked to corrective actions that affect change orders, enabling closed\u2011loop quality management.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Plan to Produce > Production > Manage Production Quality > Take Action Based on Quality Results",
+        "Product Lifecycle Management > Product Management > Manage Product Quality > Determine Disposition & Corrective Action"
+      ]
+    },
+    {
+      "tc_name": "Infolet Reflects New Receiving Inspection Failure",
+      "test_type": "Reconciliation",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Reporting & Analytics",
+      "process_name": "Quality Management",
+      "preconditions": "Receiving inspection performed with out\u2011of\u2011limits result; infolet dashboard accessible.",
+      "test_data": "Inspection failure recorded for item XYZ.",
+      "steps": [
+        {
+          "action": "Navigate to Quality Management landing page and locate 'Receiving Inspection Failures' infolet.",
+          "expected_result": "Infolet displayed."
+        },
+        {
+          "action": "Refresh the infolet.",
+          "expected_result": "New failure entry for item XYZ appears."
+        }
+      ],
+      "expected_result": "Infolet shows the newly created inspection failure, confirming data propagation.",
+      "business_rules": "Inspection failures are surfaced in out\u2011of\u2011the\u2011box infolets for quick visibility.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage BI Analytics and Reporting updates",
+        "Plan to Produce > Supply Chain Planning > Manage Enterprise Quality > Collect Quality Inspection Results"
+      ]
+    },
+    {
+      "tc_name": "Ad\u2011hoc Inspection by Production Operator Within Limits",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Inspection Execution",
+      "process_name": "Quality Management",
+      "preconditions": "Production Operator role assigned; inspection characteristic already defined.",
+      "test_data": "Characteristic: Length, Limits 5\u201115; Result entered: 10.",
+      "steps": [
+        {
+          "action": "Login as Production Operator and navigate to Ad\u2011hoc Inspection screen.",
+          "expected_result": "Screen displayed."
+        },
+        {
+          "action": "Select the existing characteristic and enter result 10.",
+          "expected_result": "Result accepted."
+        },
+        {
+          "action": "Submit the inspection.",
+          "expected_result": "Inspection saved with status 'Accepted'."
+        }
+      ],
+      "expected_result": "Inspection result within limits is accepted and no quality issue is generated.",
+      "business_rules": "Ad\u2011hoc inspections evaluate units against defined characteristics; conforming results are accepted.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Manage Enterprise Quality > Collect Quality Inspection Results",
+        "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Transfer Worker within the Same Legal Entity"
+      ]
+    },
+    {
+      "tc_name": "Warehouse Operator Attempts Resource Inspection on Item",
+      "test_type": "Negative",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Inspection Execution",
+      "process_name": "Quality Management",
+      "preconditions": "Warehouse Operator role assigned; resource inspection plan exists.",
+      "test_data": "Attempt to use resource equipment inspection characteristic on a purchased item.",
+      "steps": [
+        {
+          "action": "Login as Warehouse Operator and open the receiving inspection screen.",
+          "expected_result": "Screen displayed."
+        },
+        {
+          "action": "Select a resource\u2011type characteristic and apply it to an item receipt.",
+          "expected_result": "System validates the object type."
+        },
+        {
+          "action": "Attempt to save.",
+          "expected_result": "Validation error: Characteristic not applicable to item."
+        }
+      ],
+      "expected_result": "System prevents applying a resource\u2011specific characteristic to an item, showing an appropriate error.",
+      "business_rules": "Inspection characteristics are scoped to items or resources; mismatched usage is disallowed.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Manage Enterprise Quality > Collect Quality Inspection Results",
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Resource Pools and Schedules"
+      ]
+    },
+    {
+      "tc_name": "Set Receiving Inspection Level to 0% (Skip All)",
+      "test_type": "Boundary",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Inspection Level Configuration",
+      "process_name": "Quality Management",
+      "preconditions": "Quality Engineer role; receiving inspection plan exists.",
+      "test_data": "Inspection Level: 0%; Sampling Type: Skip Lots.",
+      "steps": [
+        {
+          "action": "Edit the receiving inspection plan and change inspection level to 0%.",
+          "expected_result": "Level updated."
+        },
+        {
+          "action": "Process a receipt that would trigger the plan.",
+          "expected_result": "System generates no inspection records."
+        }
+      ],
+      "expected_result": "No inspections are created for the receipt, confirming that 0% level effectively skips inspection.",
+      "business_rules": "User\u2011defined inspection levels allow selective inspection; a 0% level results in no inspections.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Manage Enterprise Quality > Collect Quality Inspection Results",
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Establish Service Level Agreements"
+      ]
+    },
+    {
+      "tc_name": "Duplicate Inspection Plan Name Rejection",
+      "test_type": "Exception",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Inspection Plans",
+      "process_name": "Quality Management",
+      "preconditions": "Quality Engineer role; an existing plan named 'DUP_PLAN' is active.",
+      "test_data": "Attempt to create another plan with name 'DUP_PLAN'.",
+      "steps": [
+        {
+          "action": "Navigate to Inspection Plans and click 'Create'.",
+          "expected_result": "Creation screen opened."
+        },
+        {
+          "action": "Enter plan name 'DUP_PLAN' and required details.",
+          "expected_result": "Data entered."
+        },
+        {
+          "action": "Save the plan.",
+          "expected_result": "System displays duplicate name error."
+        }
+      ],
+      "expected_result": "Creation is blocked with a message indicating the plan name already exists.",
+      "business_rules": "Inspection plan names must be unique within the system.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Manage Enterprise Quality > Collect Quality Inspection Results",
+        "Acquire to Retire > Asset Lifecycle Management > Plan Capital Assets > Establish Capital Plan"
+      ]
+    },
+    {
+      "tc_name": "Skip Lots Inspection Level on Receiving Plan",
+      "test_type": "Configuration",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Inspection Level Configuration",
+      "process_name": "Quality Management",
+      "preconditions": "Quality Engineer role; receiving inspection plan exists.",
+      "test_data": "Inspection Level: 80%; Skip Lots option enabled for specific receipt lines.",
+      "steps": [
+        {
+          "action": "Edit the receiving inspection plan and set inspection level to 80% with 'Skip Lots' enabled.",
+          "expected_result": "Configuration saved."
+        },
+        {
+          "action": "Process multiple receipt lines, marking some as 'Skip'.",
+          "expected_result": "System does not generate inspections for skipped lines."
+        },
+        {
+          "action": "Verify inspections are generated for the remaining 80% of lines.",
+          "expected_result": "Inspections created accordingly."
+        }
+      ],
+      "expected_result": "Skip Lots functionality respects user selection, generating inspections only for non\u2011skipped lines.",
+      "business_rules": "Selective inspection via 'Skip Lots' allows users to exclude specific receipt lines from inspection.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Manage Enterprise Quality > Collect Quality Inspection Results",
+        "Acquire to Retire > Asset Lifecycle Management > Plan Capital Assets > Establish Capital Plan"
+      ]
+    },
+    {
+      "tc_name": "OTBI Report Retrieves Inspection Failures Matching Issues",
+      "test_type": "Integration",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Reporting & Analytics",
+      "process_name": "Quality Management",
+      "preconditions": "At least one inspection failure exists; OTBI access granted.",
+      "test_data": "OTBI report: 'Inspection Failures Summary' filtered by date range covering the failure.",
+      "steps": [
+        {
+          "action": "Open OTBI and run the 'Inspection Failures Summary' report with appropriate filters.",
+          "expected_result": "Report generated."
+        },
+        {
+          "action": "Compare report rows to known quality issue records.",
+          "expected_result": "Data matches the issue IDs and failure details."
+        }
+      ],
+      "expected_result": "OTBI report lists the same inspection failures that appear in the Quality Management module.",
+      "business_rules": "Inspection failure data is exposed to OTBI for ad\u2011hoc reporting.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage BI Analytics and Reporting updates",
+        "Plan to Produce > Supply Chain Planning > Manage Enterprise Quality > Collect Quality Inspection Results"
+      ]
+    }
+  ],
+  "review_status": "approved",
+  "duplicates_skipped": 0,
+  "review_notes": "",
+  "reviewed_by": 49,
+  "reviewed_at": "2026-07-28T00:36:45.969471+00:00"
+}

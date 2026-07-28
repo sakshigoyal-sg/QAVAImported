@@ -1,0 +1,645 @@
+{
+  "kb_id": "97d7b627-1452-4130-a6b9-a4e87204a029",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-28T01:21:25.744694+00:00",
+  "source": "sme_approved",
+  "oracle_version": "AUTO",
+  "confidence": 0.9,
+  "verified_by_human": true,
+  "expires_at": "2026-10-26T01:21:25.744701+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "U.S. Federal Financials",
+    "oracle_release": "AUTO",
+    "doc_type": "module_seed",
+    "provider": "",
+    "model": "",
+    "source_filename": "",
+    "process_name": "U.S. Federal Financials \u2014 Coverage Expansion",
+    "business_context_type": "",
+    "business_context_values": []
+  },
+  "keywords": [
+    "auto",
+    "card",
+    "configure",
+    "create",
+    "customer",
+    "data",
+    "default",
+    "enable",
+    "file",
+    "from",
+    "generate",
+    "generation",
+    "import",
+    "installment",
+    "invoice",
+    "justification",
+    "maximum",
+    "missing",
+    "module_seed",
+    "multiple",
+    "option",
+    "partner",
+    "payment",
+    "prevent",
+    "process",
+    "profile",
+    "program",
+    "receivables",
+    "reconciliation",
+    "reject",
+    "reporting",
+    "size",
+    "supplier",
+    "trading",
+    "treasury",
+    "u.s. federal financials",
+    "verify",
+    "virtual",
+    "with"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 15,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 3,
+    "negative_count": 2,
+    "boundary_count": 2,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "U.S. Federal Financials \u2014 Coverage Expansion",
+    "module": "U.S. Federal Financials",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "fr_id": "U.S.-1",
+        "description": "Create Payment Justification and Verify PAM Inclusion"
+      },
+      {
+        "fr_id": "U.S.-2",
+        "description": "Reject Payment Justification Missing Program Record"
+      },
+      {
+        "fr_id": "U.S.-3",
+        "description": "Create Receivables Invoice Installment via REST API"
+      },
+      {
+        "fr_id": "U.S.-4",
+        "description": "Configure Supplier Default Trading Partner and Validate Inheritance"
+      },
+      {
+        "fr_id": "U.S.-5",
+        "description": "Import Customer Data from SAM with Missing Mandatory Fields"
+      },
+      {
+        "fr_id": "U.S.-6",
+        "description": "Process Maximum Size Treasury Reporting File"
+      },
+      {
+        "fr_id": "U.S.-7",
+        "description": "Virtual Card Reconciliation with Multiple Settlements"
+      },
+      {
+        "fr_id": "U.S.-8",
+        "description": "Generate Treasury Reporting File for Specified Period"
+      },
+      {
+        "fr_id": "U.S.-9",
+        "description": "Prevent Treasury Reporting Generation for Future Period"
+      },
+      {
+        "fr_id": "U.S.-10",
+        "description": "Enable Virtual Card Profile Option and Verify UI Availability"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Create Payment Justification and Verify PAM Inclusion",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Payments",
+      "process_name": "U.S. Federal Financials",
+      "preconditions": "User has Payables role and access to U.S. Federal Treasury Reporting; required program record exists.",
+      "test_data": "Payment amount: 15000 USD; Program Record ID: PRG-001; Justification text: 'Funding for FY2025 project'.",
+      "steps": [
+        {
+          "action": "Navigate to Payments \u2192 Payment Justification page.",
+          "expected_result": "Payment Justification entry screen is displayed."
+        },
+        {
+          "action": "Enter payment details and associate Program Record PRG-001.",
+          "expected_result": "All fields accept input without error."
+        },
+        {
+          "action": "Save the justification.",
+          "expected_result": "Record is saved and appears in the justification list."
+        },
+        {
+          "action": "Run the Payment File generation for PAM.",
+          "expected_result": "Generated PAM file includes the newly created justification."
+        }
+      ],
+      "expected_result": "Payment justification is successfully created and appears in the PAM payment file.",
+      "business_rules": "A payment justification must reference a valid Program Record before inclusion in PAM.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Target to Lead > Marketing > Manage Trade Promotions > Authorize Payments and Create Claims",
+        "Acquire to Retire > Lease Management > Manage Leased Assets > Create Lease"
+      ]
+    },
+    {
+      "tc_name": "Reject Payment Justification Missing Program Record",
+      "test_type": "Negative",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Payments",
+      "process_name": "U.S. Federal Financials",
+      "preconditions": "User has Payables role; no Program Record selected.",
+      "test_data": "Payment amount: 8000 USD; Justification text: 'Missing program'.",
+      "steps": [
+        {
+          "action": "Navigate to Payments \u2192 Payment Justification page.",
+          "expected_result": "Screen opens."
+        },
+        {
+          "action": "Enter payment amount and justification text without selecting a Program Record.",
+          "expected_result": "Input accepted."
+        },
+        {
+          "action": "Attempt to save the justification.",
+          "expected_result": "System displays error: 'Program Record is required' and prevents save."
+        }
+      ],
+      "expected_result": "System prevents creation of payment justification without a Program Record.",
+      "business_rules": "Program Record is mandatory for any payment justification submitted to PAM.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Order to Cash > Receivables > Process Customer Payments > Record Accounting for Customer Payments",
+        "Source to Pay > Payables > Manage Payments > Prepare and Record Payments"
+      ]
+    },
+    {
+      "tc_name": "Create Receivables Invoice Installment via REST API",
+      "test_type": "Integration",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Receivables",
+      "process_name": "U.S. Federal Financials",
+      "preconditions": "REST API endpoint for Receivables is enabled; authentication token is available.",
+      "test_data": "Invoice ID: INV-1001; Installment amount: 2500 USD; Due date: 2026-09-30.",
+      "steps": [
+        {
+          "action": "Send POST request to /fscmRestApi/resources/latest/receivablesInvoices/{InvoiceID}/installments with payload.",
+          "expected_result": "API returns 201 Created with installment reference."
+        },
+        {
+          "action": "Query the invoice in UI to view installments.",
+          "expected_result": "New installment appears with correct amount and due date."
+        }
+      ],
+      "expected_result": "Installment is created via API and visible in the Receivables UI.",
+      "business_rules": "Installments must not exceed the total invoice amount and must have a valid future due date.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Lease Management > Manage Leased Assets > Create Lease",
+        "Cloud Service Management > Optimise Business Adoption of Cloud Services > Evaluate Proposed Cloud Service Updates > Create Proposal in Response to Business event/ Opportunity"
+      ]
+    },
+    {
+      "tc_name": "Configure Supplier Default Trading Partner and Validate Inheritance",
+      "test_type": "Configuration",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Suppliers",
+      "process_name": "U.S. Federal Financials",
+      "preconditions": "Administrator role; access to U.S. Federal Treasury Reporting setup.",
+      "test_data": "Default Trading Partner: TP-USFED; New Supplier Name: 'Acme Federal Supplies'.",
+      "steps": [
+        {
+          "action": "Navigate to Treasury Reporting \u2192 Supplier Default Trading Partner setup.",
+          "expected_result": "Setup screen displayed."
+        },
+        {
+          "action": "Set default trading partner to TP-USFED and save.",
+          "expected_result": "Configuration saved successfully."
+        },
+        {
+          "action": "Create a new supplier record with name 'Acme Federal Supplies' without specifying a trading partner.",
+          "expected_result": "Supplier is created."
+        },
+        {
+          "action": "Open the supplier record and view Trading Partner field.",
+          "expected_result": "Field is populated with TP-USFED automatically."
+        }
+      ],
+      "expected_result": "New supplier inherits the configured default trading partner.",
+      "business_rules": "When a default trading partner is defined, all newly created suppliers inherit it unless overridden.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Set Up and Configure Asset",
+        "Acquire to Retire > Asset Lifecycle Management > Manage Customer Asset Information > Configure Customer Asset"
+      ]
+    },
+    {
+      "tc_name": "Import Customer Data from SAM with Missing Mandatory Fields",
+      "test_type": "Exception",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Customers",
+      "process_name": "U.S. Federal Financials",
+      "preconditions": "System for Award Management (SAM) import utility enabled; user has import privileges.",
+      "test_data": "CSV file with columns: Customer Name, DUNS, SAM Registration ID (missing).",
+      "steps": [
+        {
+          "action": "Navigate to Treasury Reporting \u2192 System for Award Management Import.",
+          "expected_result": "Import screen displayed."
+        },
+        {
+          "action": "Upload the CSV file and start import.",
+          "expected_result": "Import process begins."
+        },
+        {
+          "action": "Review import log.",
+          "expected_result": "Log shows error: 'SAM Registration ID is mandatory for each customer record' and record is rejected."
+        }
+      ],
+      "expected_result": "Import fails for records missing mandatory SAM fields, and error details are logged.",
+      "business_rules": "All customer records imported from SAM must contain a valid SAM Registration ID.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Order to Cash > Order Fulfillment > Manage Customers > Manage Customer Data Uploads",
+        "Order to Cash > Receivables > Manage Collections > Manage Customer Data"
+      ]
+    },
+    {
+      "tc_name": "Process Maximum Size Treasury Reporting File",
+      "test_type": "Boundary",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Treasury Reporting",
+      "process_name": "U.S. Federal Financials",
+      "preconditions": "Interface for Treasury reporting is active; file size limit is 5 MB as per documentation.",
+      "test_data": "Generated Treasury XML file of size 5 MB containing maximum allowed number of transactions.",
+      "steps": [
+        {
+          "action": "Navigate to Treasury Reporting \u2192 File Upload.",
+          "expected_result": "Upload screen appears."
+        },
+        {
+          "action": "Select the 5 MB file and submit.",
+          "expected_result": "System accepts the file and starts processing."
+        },
+        {
+          "action": "Monitor processing status.",
+          "expected_result": "Processing completes with status 'Success'."
+        }
+      ],
+      "expected_result": "Treasury reporting file at the size limit is processed successfully.",
+      "business_rules": "File size must not exceed 5 MB; otherwise the upload is rejected.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Maintain Asset Financial and Reporting Attributes",
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage BI Analytics and Reporting updates"
+      ]
+    },
+    {
+      "tc_name": "Virtual Card Reconciliation with Multiple Settlements",
+      "test_type": "Reconciliation",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Virtual Card",
+      "process_name": "U.S. Federal Financials",
+      "preconditions": "Virtual Card integration enabled; settlements data available for the day.",
+      "test_data": "Virtual Card transactions: 3 payments totalling 12,000 USD; Settlement records: Settlement A 7,000 USD, Settlement B 5,000 USD.",
+      "steps": [
+        {
+          "action": "Navigate to Virtual Card \u2192 Reconciliation page.",
+          "expected_result": "Reconciliation screen displayed."
+        },
+        {
+          "action": "Select the day's transactions and run reconciliation.",
+          "expected_result": "System matches transactions to settlements and shows matched totals."
+        },
+        {
+          "action": "Review reconciliation report.",
+          "expected_result": "Report shows 12,000 USD matched with Settlement A and B, no unmatched amount."
+        }
+      ],
+      "expected_result": "All virtual card transactions are correctly reconciled against multiple settlements.",
+      "business_rules": "Virtual Card transactions must be fully allocated to one or more settlements; total matched amount must equal transaction total.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Background Checks with Partner Integration",
+        "Hire to Retire > Rewards Lifecycle > Manage Employee Benefits Enrollment > Manage Life Events with Employee Enrollment Opportunity"
+      ]
+    },
+    {
+      "tc_name": "Generate Treasury Reporting File for Specified Period",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Treasury Reporting",
+      "process_name": "U.S. Federal Financials",
+      "preconditions": "Period (FY2025 Q2) is closed in General Ledger; user has Treasury Reporting role.",
+      "test_data": "Reporting period: 2025-04-01 to 2025-06-30.",
+      "steps": [
+        {
+          "action": "Navigate to Treasury Reporting \u2192 Generate File.",
+          "expected_result": "Generation screen appears."
+        },
+        {
+          "action": "Enter reporting period dates and submit.",
+          "expected_result": "System validates period and starts file generation."
+        },
+        {
+          "action": "Download generated file.",
+          "expected_result": "File is downloadable and contains records for the specified period."
+        }
+      ],
+      "expected_result": "Treasury reporting file is generated for the selected period with correct data.",
+      "business_rules": "Only closed accounting periods can be used for Treasury reporting file generation.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Maintain Asset Financial and Reporting Attributes",
+        "Acquire to Retire > Asset Lifecycle Management > Analyze Asset Lifecycle Management > Generate Asset Lifecycle Management Intelligence"
+      ]
+    },
+    {
+      "tc_name": "Prevent Treasury Reporting Generation for Future Period",
+      "test_type": "Negative",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Treasury Reporting",
+      "process_name": "U.S. Federal Financials",
+      "preconditions": "User has Treasury Reporting role; future period not yet closed.",
+      "test_data": "Reporting period: 2027-01-01 to 2027-03-31.",
+      "steps": [
+        {
+          "action": "Navigate to Treasury Reporting \u2192 Generate File.",
+          "expected_result": "Screen displayed."
+        },
+        {
+          "action": "Enter future period dates and submit.",
+          "expected_result": "System displays error: 'Selected period is not closed' and aborts generation."
+        }
+      ],
+      "expected_result": "System blocks generation of Treasury reporting files for periods that are not closed.",
+      "business_rules": "Treasury reporting can only be generated for closed accounting periods.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Maintain Asset Financial and Reporting Attributes",
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage BI Analytics and Reporting updates"
+      ]
+    },
+    {
+      "tc_name": "Enable Virtual Card Profile Option and Verify UI Availability",
+      "test_type": "Configuration",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Virtual Card",
+      "process_name": "U.S. Federal Financials",
+      "preconditions": "Administrator role; access to profile options.",
+      "test_data": "Profile option: 'Enable Virtual Card' set to 'Y'.",
+      "steps": [
+        {
+          "action": "Navigate to Profile Options \u2192 Search for 'Enable Virtual Card'.",
+          "expected_result": "Profile option found."
+        },
+        {
+          "action": "Set value to 'Y' and save.",
+          "expected_result": "Profile option saved successfully."
+        },
+        {
+          "action": "Log in as a Payables user.",
+          "expected_result": "User session starts."
+        },
+        {
+          "action": "Navigate to Payables work area.",
+          "expected_result": "Virtual Card tab/menu is now visible."
+        }
+      ],
+      "expected_result": "Virtual Card functionality becomes accessible after enabling the profile option.",
+      "business_rules": "Virtual Card features are hidden unless the corresponding profile option is enabled.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Source to Pay > Purchasing > Manage Procurement Cards > Verify Procurement Card Transactions",
+        "Cloud Service Management > Manage Cloud Service > Administer Cloud Services > Manage Availability"
+      ]
+    },
+    {
+      "tc_name": "Submit TAS Update via REST API",
+      "test_type": "Integration",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Treasury Reporting",
+      "process_name": "U.S. Federal Financials",
+      "preconditions": "REST API for TAS update is enabled; authentication token available.",
+      "test_data": "TAS Record ID: TAS-2025-07; Updated fields: Funding Amount = 50000 USD.",
+      "steps": [
+        {
+          "action": "Send PATCH request to /fscmRestApi/resources/latest/tasUpdates/{RecordID} with payload.",
+          "expected_result": "API returns 200 OK and updated record details."
+        },
+        {
+          "action": "Open TAS Update screen in UI and locate record TAS-2025-07.",
+          "expected_result": "Record shows Funding Amount as 50000 USD."
+        }
+      ],
+      "expected_result": "TAS record is successfully updated via API and reflected in UI.",
+      "business_rules": "TAS updates must be performed by authorized users and follow field validation rules.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Maintain Asset Financial and Reporting Attributes",
+        "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Portfolio > Prioritise and Update OCA Services Roadmap"
+      ]
+    },
+    {
+      "tc_name": "Reject Payment File with Invalid Program Record",
+      "test_type": "Exception",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Payments",
+      "process_name": "U.S. Federal Financials",
+      "preconditions": "Payment file generation process active; program record reference is required.",
+      "test_data": "Payment file containing a transaction referencing Program Record ID 'PRG-999' (non\u2011existent).",
+      "steps": [
+        {
+          "action": "Navigate to Payments \u2192 Generate Payment File.",
+          "expected_result": "Generation screen displayed."
+        },
+        {
+          "action": "Select the prepared file and submit for processing.",
+          "expected_result": "System validates file and detects invalid Program Record."
+        },
+        {
+          "action": "Review validation report.",
+          "expected_result": "Report lists error: 'Program Record PRG-999 not found' and file is rejected."
+        }
+      ],
+      "expected_result": "Payment file containing an invalid Program Record is rejected with appropriate error message.",
+      "business_rules": "All program records referenced in payment files must exist and be active.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Order to Cash > Receivables > Process Customer Payments > Record Accounting for Customer Payments",
+        "Source to Pay > Payables > Manage Payments > Prepare and Record Payments"
+      ]
+    },
+    {
+      "tc_name": "Create Joint Venture Entry for Federal Award",
+      "test_type": "Positive",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Joint Venture Management",
+      "process_name": "U.S. Federal Financials",
+      "preconditions": "User has Joint Venture Management role; award number is approved.",
+      "test_data": "Joint Venture ID: JV-FA-2025; Partner: 'Federal Agency'; Cost Share: 60%; Revenue Share: 40%; Award Number: AW-2025-01.",
+      "steps": [
+        {
+          "action": "Navigate to Joint Venture Management \u2192 Create Joint Venture.",
+          "expected_result": "Create screen displayed."
+        },
+        {
+          "action": "Enter JV details and associate Award Number AW-2025-01.",
+          "expected_result": "All fields accept input."
+        },
+        {
+          "action": "Save the joint venture.",
+          "expected_result": "JV record is created and listed."
+        },
+        {
+          "action": "Run cost distribution report.",
+          "expected_result": "Report shows 60% cost allocated to Federal Agency."
+        }
+      ],
+      "expected_result": "Joint venture is created and cost/revenue distribution aligns with award specifications.",
+      "business_rules": "Joint ventures linked to federal awards must reflect the award's cost and revenue sharing percentages.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Lease Management > Manage Leased Assets > Create Lease",
+        "Cloud Service Management > Optimise Business Adoption of Cloud Services > Evaluate Proposed Cloud Service Updates > Create Proposal in Response to Business event/ Opportunity"
+      ]
+    },
+    {
+      "tc_name": "Create Journal Entry with Maximum Line Items",
+      "test_type": "Boundary",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "General Ledger",
+      "process_name": "U.S. Federal Financials",
+      "preconditions": "User has General Ledger journal entry creation rights.",
+      "test_data": "Journal ID: JE-1000; Number of line items: 1000; Total debit = total credit = 1,000,000 USD.",
+      "steps": [
+        {
+          "action": "Navigate to General Ledger \u2192 Journals \u2192 Create Journal.",
+          "expected_result": "Journal entry screen appears."
+        },
+        {
+          "action": "Add 1000 line items with balanced debit/credit amounts.",
+          "expected_result": "System accepts all line items without performance degradation."
+        },
+        {
+          "action": "Validate and post the journal.",
+          "expected_result": "Journal validates successfully and is posted."
+        }
+      ],
+      "expected_result": "Journal entry with the maximum allowed line items is created, validated, and posted successfully.",
+      "business_rules": "A journal may contain up to 1000 line items; total debits must equal total credits.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Record to Report > Financial Control > Capture Transactions > Post Journal Entries and Update Ledger Balances",
+        "Record to Report > Financial Control > Manage Direct Taxes > Prepare Tax Journal Entry"
+      ]
+    },
+    {
+      "tc_name": "Run Cash Management Reconciliation After Virtual Card Payments",
+      "test_type": "Reconciliation",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Cash Management",
+      "process_name": "U.S. Federal Financials",
+      "preconditions": "Virtual Card payments for the day have been posted; cash bank account is set up.",
+      "test_data": "Virtual Card payments total: 18,000 USD; Bank statement total for same day: 18,000 USD.",
+      "steps": [
+        {
+          "action": "Navigate to Cash Management \u2192 Reconciliation.",
+          "expected_result": "Reconciliation screen displayed."
+        },
+        {
+          "action": "Select the bank account and date range covering the virtual card payments.",
+          "expected_result": "Transactions are loaded."
+        },
+        {
+          "action": "Run automatic reconciliation.",
+          "expected_result": "System matches virtual card payments to bank statement lines with zero variance."
+        },
+        {
+          "action": "Review reconciliation report.",
+          "expected_result": "Report shows 'Reconciled Amount: 18,000 USD' and 'Unreconciled Amount: 0 USD'."
+        }
+      ],
+      "expected_result": "All virtual card payments are reconciled against the bank statement with no outstanding differences.",
+      "business_rules": "Cash management reconciliation must balance virtual card payments with bank statement entries for the same period.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Lease Management > Manage Leased Assets > Manage Lease Payments",
+        "Acquire to Retire > Lease Management > Manage Leased Assets > Process Lease Payments and Accruals"
+      ]
+    }
+  ],
+  "review_status": "approved",
+  "duplicates_skipped": 0,
+  "review_notes": "",
+  "reviewed_by": 49,
+  "reviewed_at": "2026-07-28T01:51:32.621182+00:00"
+}

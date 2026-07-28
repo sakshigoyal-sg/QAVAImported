@@ -1,0 +1,631 @@
+{
+  "kb_id": "1311e428-5507-47c3-98f6-348460822ef3",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-28T01:30:06.283513+00:00",
+  "source": "sme_approved",
+  "oracle_version": "AUTO",
+  "confidence": 0.7,
+  "verified_by_human": true,
+  "expires_at": "2026-10-26T01:30:06.283519+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Global Human Resources",
+    "oracle_release": "AUTO",
+    "doc_type": "module_seed",
+    "provider": "",
+    "model": "",
+    "source_filename": "",
+    "process_name": "Global Human Resources \u2014 Coverage Expansion",
+    "business_context_type": "",
+    "business_context_values": []
+  },
+  "keywords": [
+    "attempt",
+    "auto",
+    "configure",
+    "create",
+    "division",
+    "employee",
+    "enterprise",
+    "entity",
+    "geography",
+    "global human resources",
+    "hire",
+    "hiring",
+    "import",
+    "invalid",
+    "legal",
+    "manager",
+    "mandatory",
+    "module_seed",
+    "payroll",
+    "pending",
+    "person",
+    "position",
+    "profile",
+    "record",
+    "reject",
+    "request",
+    "required",
+    "structures",
+    "terminate",
+    "transfer",
+    "with",
+    "workflow",
+    "workforce"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 17,
+    "requirements_count": 17,
+    "elapsed_seconds": 0,
+    "positive_count": 8,
+    "negative_count": 4,
+    "boundary_count": 1,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Global Human Resources \u2014 Coverage Expansion",
+    "module": "Global Human Resources",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "fr_id": "GLOB-1",
+        "description": "Create Division in Workforce Structures"
+      },
+      {
+        "fr_id": "GLOB-2",
+        "description": "Create Person Record with Mandatory Fields"
+      },
+      {
+        "fr_id": "GLOB-3",
+        "description": "Attempt to Create Person Record Missing Mandatory Position"
+      },
+      {
+        "fr_id": "GLOB-4",
+        "description": "Hire New Employee Workflow with Manager Approval"
+      },
+      {
+        "fr_id": "GLOB-5",
+        "description": "Reject Hiring Request by Manager"
+      },
+      {
+        "fr_id": "GLOB-6",
+        "description": "Transfer Employee to New Position within Same Legal Entity"
+      },
+      {
+        "fr_id": "GLOB-7",
+        "description": "Terminate Employee with Pending Payroll Run"
+      },
+      {
+        "fr_id": "GLOB-8",
+        "description": "Configure Enterprise Profile \u2013 Import Geographies via CSV"
+      },
+      {
+        "fr_id": "GLOB-9",
+        "description": "Attempt Geography Import with Invalid Country Code"
+      },
+      {
+        "fr_id": "GLOB-10",
+        "description": "Create Legal Entity with Required Jurisdiction Data"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Create Division in Workforce Structures",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Low",
+      "l2_process": "Workforce Structures",
+      "process_name": "Global Human Resources",
+      "preconditions": "User logged in with HR Specialist role; access to Setup and Maintenance work area.",
+      "test_data": "Division Name: \"Asia Pacific Division\"; Division Code: \"APD001\"",
+      "steps": [
+        {
+          "action": "Navigate to Workforce Structures \u2192 Divisions and click \u201cCreate\u201d.",
+          "expected_result": "Create Division form is displayed."
+        },
+        {
+          "action": "Enter Division Name and Division Code and save.",
+          "expected_result": "Division is saved and appears in the division list."
+        }
+      ],
+      "expected_result": "New division is successfully created and available for assignment to business units.",
+      "business_rules": "Division Code must be unique across the enterprise.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Plan to Perform > Planning, Budgeting and Forecasting > Create and Distribute Plans and Budgets > Create Workforce Plans",
+        "Plan to Perform > Planning, Budgeting and Forecasting > Create and Update Financial Forecasts > Create Workforce Forecasts"
+      ]
+    },
+    {
+      "tc_name": "Create Person Record with Mandatory Fields",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Low",
+      "l2_process": "Person Records",
+      "process_name": "Global Human Resources",
+      "preconditions": "HR Specialist role; Workforce Structures already contain a valid Position.",
+      "test_data": "First Name: \"John\"; Last Name: \"Doe\"; Person Number: auto\u2011generated; Position: \"Software Engineer\"; Legal Entity: \"US Corp\"",
+      "steps": [
+        {
+          "action": "Navigate to Global Human Resources \u2192 Person Management \u2192 Create Person.",
+          "expected_result": "Create Person form appears."
+        },
+        {
+          "action": "Populate mandatory fields and assign a valid Position, then save.",
+          "expected_result": "Person record is created and appears in Person search."
+        }
+      ],
+      "expected_result": "Person record is created with a unique Person Number and linked to the selected Position.",
+      "business_rules": "All mandatory fields must be provided; Position must belong to an active organization.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Acquire Assets > Record Asset Acquisition",
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Manage Asset Records"
+      ]
+    },
+    {
+      "tc_name": "Attempt to Create Person Record Missing Mandatory Position",
+      "test_type": "Negative",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Person Records",
+      "process_name": "Global Human Resources",
+      "preconditions": "HR Specialist role; valid legal entity selected.",
+      "test_data": "First Name: \"Alice\"; Last Name: \"Smith\"; Legal Entity: \"US Corp\"; Position: (left blank)",
+      "steps": [
+        {
+          "action": "Navigate to Create Person and fill mandatory fields except Position.",
+          "expected_result": "System allows entry of data."
+        },
+        {
+          "action": "Click Save.",
+          "expected_result": "Error message displayed: \u201cPosition is required.\u201d"
+        }
+      ],
+      "expected_result": "Person record is not created; user is prompted to provide a Position.",
+      "business_rules": "Position is a required attribute for a person record.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Acquire Assets > Record Asset Acquisition",
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Manage Asset Records"
+      ]
+    },
+    {
+      "tc_name": "Hire New Employee Workflow with Manager Approval",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Hiring",
+      "process_name": "Global Human Resources",
+      "preconditions": "HR Specialist initiates hire; Manager assigned as approver; hiring request submitted.",
+      "test_data": "Candidate Name: \"Maria Lopez\"; Position: \"Finance Analyst\"; Manager: \"Bob Lee\"; Effective Date: \"2024-09-01\"",
+      "steps": [
+        {
+          "action": "HR Specialist creates a hiring request and submits for approval.",
+          "expected_result": "Hiring request status = \u201cPending Approval\u201d."
+        },
+        {
+          "action": "Manager logs in and reviews pending approvals.",
+          "expected_result": "Hiring request appears in manager\u2019s approval worklist."
+        },
+        {
+          "action": "Manager approves the request.",
+          "expected_result": "Request status changes to \u201cApproved\u201d and employee record is created."
+        }
+      ],
+      "expected_result": "New employee is hired and appears in the workforce with approved status.",
+      "business_rules": "Hiring requests must be approved by the designated manager before employee creation.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Add Resources > Hire or Rehire an Employee",
+        "Hire to Retire > Rewards Lifecycle > Manage Employee Benefits Enrollment > Initiate New Hire Employee Benefits"
+      ]
+    },
+    {
+      "tc_name": "Reject Hiring Request by Manager",
+      "test_type": "Negative",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Hiring",
+      "process_name": "Global Human Resources",
+      "preconditions": "Hiring request pending manager approval.",
+      "test_data": "Hiring Request ID: 12345; Rejection Reason: \"Budget constraint\"",
+      "steps": [
+        {
+          "action": "Manager selects the pending hiring request and clicks \u201cReject\u201d.",
+          "expected_result": "Prompt for rejection reason appears."
+        },
+        {
+          "action": "Enter rejection reason and confirm.",
+          "expected_result": "Request status changes to \u201cRejected\u201d."
+        }
+      ],
+      "expected_result": "Hiring request is not processed; HR Specialist receives notification of rejection.",
+      "business_rules": "Rejected requests must capture a reason for audit purposes.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Portfolio > Approve/ Reject Change Request",
+        "Acquire to Retire > Asset Lifecycle Management > Acquire Assets > Initiate Asset Acquisition Request"
+      ]
+    },
+    {
+      "tc_name": "Transfer Employee to New Position within Same Legal Entity",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Employee Management",
+      "process_name": "Global Human Resources",
+      "preconditions": "Employee exists with active Position; HR Specialist role.",
+      "test_data": "Employee Person Number: 56789; New Position: \"Senior Analyst\"; Effective Date: \"2024-10-01\"",
+      "steps": [
+        {
+          "action": "Navigate to Employee \u2192 Transfer and select employee.",
+          "expected_result": "Transfer screen loads with current assignment."
+        },
+        {
+          "action": "Select new Position and set Effective Date, then save.",
+          "expected_result": "Employee\u2019s assignment is updated; history shows transfer record."
+        }
+      ],
+      "expected_result": "Employee is transferred to the new position effective on the specified date.",
+      "business_rules": "Transfer must not cross legal entity boundaries without additional approval.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Transfer Worker within the Same Legal Entity",
+        "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Transfer Worker to a Different Legal Entity"
+      ]
+    },
+    {
+      "tc_name": "Terminate Employee with Pending Payroll Run",
+      "test_type": "Exception",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Employee Management",
+      "process_name": "Global Human Resources",
+      "preconditions": "Employee active; payroll run scheduled for current pay period.",
+      "test_data": "Employee Person Number: 34567; Termination Date: \"2024-08-15\"",
+      "steps": [
+        {
+          "action": "HR Specialist initiates termination and sets termination date within current payroll period.",
+          "expected_result": "System validates termination date against payroll schedule."
+        },
+        {
+          "action": "Attempt to save termination.",
+          "expected_result": "Error message: \u201cTermination date falls within an open payroll run. Adjust date or close payroll first.\u201d"
+        }
+      ],
+      "expected_result": "Termination is blocked until payroll issues are resolved.",
+      "business_rules": "Termination cannot be processed while payroll for the period is open.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Manage Separations > Terminate Employee Work Relationship",
+        "Hire to Retire > Rewards Lifecycle > Manage Employee Benefits Enrollment > Manage Life Events with Employee Enrollment Opportunity"
+      ]
+    },
+    {
+      "tc_name": "Configure Enterprise Profile \u2013 Import Geographies via CSV",
+      "test_type": "Integration",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Enterprise Profile",
+      "process_name": "Global Human Resources",
+      "preconditions": "Application Implementation Consultant role; Functional Setup Manager access.",
+      "test_data": "CSV file with columns: Geography_Code, Geography_Name, Country; Sample row: \"APAC01,Asia Pacific,China\"",
+      "steps": [
+        {
+          "action": "Navigate to Enterprise Profile \u2192 Geographies and click \u201cImport\u201d.",
+          "expected_result": "File upload dialog appears."
+        },
+        {
+          "action": "Upload the CSV file and submit.",
+          "expected_result": "Geographies are created; import summary shows 1 record processed successfully."
+        }
+      ],
+      "expected_result": "Geography record is added to the system without errors.",
+      "business_rules": "CSV must conform to required column headers and data formats.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Set Up and Configure Asset",
+        "Acquire to Retire > Asset Lifecycle Management > Manage Customer Asset Information > Configure Customer Asset"
+      ]
+    },
+    {
+      "tc_name": "Attempt Geography Import with Invalid Country Code",
+      "test_type": "Negative",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Enterprise Profile",
+      "process_name": "Global Human Resources",
+      "preconditions": "Same as previous test.",
+      "test_data": "CSV row: \"EU01,Europe,XYZ\" (invalid country code)",
+      "steps": [
+        {
+          "action": "Upload CSV with invalid country code.",
+          "expected_result": "System processes file and returns error for the row."
+        },
+        {
+          "action": "Review import error details.",
+          "expected_result": "Error message: \u201cCountry code \u2018XYZ\u2019 is not recognized.\u201d"
+        }
+      ],
+      "expected_result": "No geography record is created; user is informed of the validation error.",
+      "business_rules": "Country codes must match ISO\u20113166 standard.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Background Checks with Partner Integration",
+        "Hire to Retire > Employee Lifecycle > Plan Workforce Deployment > Manage Enterprise Structures"
+      ]
+    },
+    {
+      "tc_name": "Create Legal Entity with Required Jurisdiction Data",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Low",
+      "l2_process": "Legal Structures",
+      "process_name": "Global Human Resources",
+      "preconditions": "Application Implementation Consultant role; access to Legal Structures functional area.",
+      "test_data": "Legal Entity Name: \"EU Holdings Ltd\"; Jurisdiction: \"Germany\"; Tax ID: \"DE123456789\"",
+      "steps": [
+        {
+          "action": "Navigate to Legal Structures \u2192 Legal Entities and click \u201cCreate\u201d.",
+          "expected_result": "Create Legal Entity form appears."
+        },
+        {
+          "action": "Enter required fields and save.",
+          "expected_result": "Legal Entity is saved and listed."
+        }
+      ],
+      "expected_result": "Legal Entity is successfully created with associated jurisdiction information.",
+      "business_rules": "Legal Entity must have a valid jurisdiction and unique tax identifier.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Record to Report > Financial Control > Maintain Accounting Master Data > Maintain Legal Entity Data",
+        "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Transfer Worker within the Same Legal Entity"
+      ]
+    },
+    {
+      "tc_name": "Create Business Unit without Assigning a Parent Organization",
+      "test_type": "Boundary",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Organization Structures",
+      "process_name": "Global Human Resources",
+      "preconditions": "HR Specialist role; Organization Structures functional area accessible.",
+      "test_data": "Business Unit Name: \"Innovation Hub\"; Parent Organization: (none)",
+      "steps": [
+        {
+          "action": "Navigate to Organization Structures \u2192 Business Units and click \u201cCreate\u201d.",
+          "expected_result": "Create Business Unit form appears."
+        },
+        {
+          "action": "Enter Business Unit Name and leave Parent Organization blank, then save.",
+          "expected_result": "System accepts the record and assigns it as a top\u2011level business unit."
+        }
+      ],
+      "expected_result": "Business Unit is created as a root organization.",
+      "business_rules": "Parent Organization is optional; if omitted, the unit becomes top\u2011level.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Optimise Business Adoption of Cloud Services > Evaluate Proposed Cloud Service Updates > Create Proposal in Response to Business event/ Opportunity",
+        "Record to Report > Financial Control > Maintain Accounting Master Data > Maintain Business Unit Data"
+      ]
+    },
+    {
+      "tc_name": "Assign HR Manager Role to User and Verify Access to Person Records",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Security / RBAC",
+      "process_name": "Global Human Resources",
+      "preconditions": "Application Implementation Consultant role; user account \"jdoe\" exists.",
+      "test_data": "User: jdoe; Role: HR Manager (predefined role with Person Management privileges)",
+      "steps": [
+        {
+          "action": "Navigate to Security Console \u2192 Role Assignments, assign HR Manager role to user jdoe.",
+          "expected_result": "Role assignment saved."
+        },
+        {
+          "action": "Log in as jdoe and attempt to access Global Human Resources \u2192 Person Management.",
+          "expected_result": "Access granted; person search screen displayed."
+        }
+      ],
+      "expected_result": "User jdoe can view and edit person records as permitted by the HR Manager role.",
+      "business_rules": "Roles control access to functional areas; HR Manager role includes Person Management privileges.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Project to Result > Project Management > Manage Project Resources > Evaluate and Assign Resources",
+        "Risk and Compliance > Risk and Compliance > Manage Risks and Controls > Manage User Access Certification"
+      ]
+    },
+    {
+      "tc_name": "User Without HR Role Attempts to Access Person Management",
+      "test_type": "Negative",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Security / RBAC",
+      "process_name": "Global Human Resources",
+      "preconditions": "User \"asmith\" has only Employee Self\u2011Service role.",
+      "test_data": "User: asmith; Attempted navigation: Global Human Resources \u2192 Person Management",
+      "steps": [
+        {
+          "action": "Log in as asmith and navigate to Person Management.",
+          "expected_result": "System displays \u201cAccess Denied\u201d message."
+        }
+      ],
+      "expected_result": "User is prevented from accessing Person Management screen.",
+      "business_rules": "Only users with appropriate HR roles may access Person Management.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Risk and Compliance > Risk and Compliance > Manage Risks and Controls > Manage User Access Certification",
+        "Cloud Service Management > Manage Cloud Service > Secure Cloud Applications and Data > Manage Access"
+      ]
+    },
+    {
+      "tc_name": "Employee Self\u2011Service Update Personal Information",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Employee Self\u2011Service",
+      "process_name": "Global Human Resources",
+      "preconditions": "Employee user \"mturner\" logged in; Self\u2011Service enabled.",
+      "test_data": "Phone: \"555\u20111234\"; Emergency Contact: \"Jane Turner\"; Relationship: \"Spouse\"",
+      "steps": [
+        {
+          "action": "Navigate to My Profile \u2192 Personal Information.",
+          "expected_result": "Personal Information form displayed."
+        },
+        {
+          "action": "Edit phone number and emergency contact fields, then save.",
+          "expected_result": "Changes saved; confirmation message displayed."
+        }
+      ],
+      "expected_result": "Employee\u2019s personal information is updated and visible in their profile.",
+      "business_rules": "Employees can edit only allowed personal fields; changes are audited.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Rewards Lifecycle - Payroll > Manage Employee Payroll Data > Maintain Personal Payroll Information",
+        "Acquire to Retire > Asset Lifecycle Management > Manage Customer Asset Information > Manage Customer Asset Meter Information"
+      ]
+    },
+    {
+      "tc_name": "Employee Submits Time\u2011Off Request Exceeding Available Balance",
+      "test_type": "Exception",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Time Off Management",
+      "process_name": "Global Human Resources",
+      "preconditions": "Employee \"lmartin\" has 5 vacation days available.",
+      "test_data": "Requested Days: 8; Time\u2011Off Type: Vacation",
+      "steps": [
+        {
+          "action": "Navigate to My Time \u2192 Request Time Off and enter 8 days.",
+          "expected_result": "System validates balance."
+        },
+        {
+          "action": "Attempt to submit request.",
+          "expected_result": "Error message: \u201cRequested days exceed available balance.\u201d"
+        }
+      ],
+      "expected_result": "Time\u2011off request is not submitted; employee is informed of insufficient balance.",
+      "business_rules": "Requested time\u2011off must not exceed the employee\u2019s available balance.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Manage Time and Labor > Request Time Change",
+        "Acquire to Retire > Asset Lifecycle Management > Acquire Assets > Initiate Asset Acquisition Request"
+      ]
+    },
+    {
+      "tc_name": "Analyze Workforce Deployment \u2013 Verify Headcount by Division Report",
+      "test_type": "Positive",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Workforce Analytics",
+      "process_name": "Global Human Resources",
+      "preconditions": "Several employees assigned to divisions; analytics role assigned.",
+      "test_data": "Report: Headcount by Division; Date Range: Current Fiscal Year",
+      "steps": [
+        {
+          "action": "Navigate to Workforce Deployment \u2192 Analyze \u2192 Headcount by Division.",
+          "expected_result": "Report screen loads."
+        },
+        {
+          "action": "Run report for selected date range.",
+          "expected_result": "Report displays total headcount per division, matching underlying data."
+        }
+      ],
+      "expected_result": "Headcount report accurately reflects employee distribution across divisions.",
+      "business_rules": "Analytics reports aggregate data from active employee assignments.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Manage Absences > Report and Analyze Absence Data",
+        "Hire to Retire > Employee Lifecycle > Analyze Workforce Deployment > Analyze Workforce Modeling Changes"
+      ]
+    },
+    {
+      "tc_name": "Opt\u2011In Workforce Deployment Offering via Functional Setup Manager",
+      "test_type": "Configuration",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Implementation Setup",
+      "process_name": "Global Human Resources",
+      "preconditions": "Application Implementation Consultant role; Functional Setup Manager access.",
+      "test_data": "Offering: Workforce Deployment; Status: Opt\u2011In",
+      "steps": [
+        {
+          "action": "Navigate to Functional Setup Manager \u2192 Manage Offerings.",
+          "expected_result": "List of available offerings displayed."
+        },
+        {
+          "action": "Select Workforce Deployment offering and click \u201cOpt\u2011In\u201d.",
+          "expected_result": "Offering status changes to Opt\u2011In; related functional areas become available."
+        }
+      ],
+      "expected_result": "Workforce Deployment offering is successfully opted in, enabling related configuration tasks.",
+      "business_rules": "Only users with Application Implementation Consultant role can opt\u2011in offerings.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Manage Asset Deployment",
+        "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Add or Change Manager"
+      ]
+    }
+  ],
+  "review_status": "approved",
+  "duplicates_skipped": 0,
+  "review_notes": "",
+  "reviewed_by": 49,
+  "reviewed_at": "2026-07-28T01:51:30.195394+00:00"
+}

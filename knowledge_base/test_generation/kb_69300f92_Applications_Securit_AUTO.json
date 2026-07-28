@@ -1,0 +1,597 @@
+{
+  "kb_id": "69300f92-11d8-4ad3-8d59-25e639afd668",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-28T02:30:56.685736+00:00",
+  "source": "sme_approved",
+  "oracle_version": "AUTO",
+  "confidence": 0.7,
+  "verified_by_human": true,
+  "expires_at": "2026-10-26T02:30:56.685743+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Applications Security",
+    "oracle_release": "AUTO",
+    "doc_type": "module_seed",
+    "provider": "",
+    "model": "",
+    "source_filename": "",
+    "process_name": "Applications Security \u2014 Coverage Expansion",
+    "business_context_type": "",
+    "business_context_values": []
+  },
+  "keywords": [
+    "access",
+    "activity",
+    "applications",
+    "applications security",
+    "assign",
+    "assignment",
+    "auto",
+    "business",
+    "compliance",
+    "create",
+    "current",
+    "displays",
+    "duplicate",
+    "enforces",
+    "financials",
+    "health",
+    "high\u2011risk",
+    "indicator",
+    "intra\u2011role",
+    "manage",
+    "module_seed",
+    "multiple",
+    "panel",
+    "prevent",
+    "process",
+    "read\u2011only",
+    "role",
+    "roles",
+    "role\u2011based",
+    "screens",
+    "security",
+    "segment",
+    "shows",
+    "summary",
+    "transaction",
+    "user",
+    "users",
+    "value",
+    "with"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 16,
+    "requirements_count": 16,
+    "elapsed_seconds": 0,
+    "positive_count": 13,
+    "negative_count": 2,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Applications Security \u2014 Coverage Expansion",
+    "module": "Applications Security",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "fr_id": "APPL-1",
+        "description": "AI Summary Panel Displays Current Risk Overview"
+      },
+      {
+        "fr_id": "APPL-2",
+        "description": "Top 5 Roles with Intra\u2011role Violations Panel Accuracy"
+      },
+      {
+        "fr_id": "APPL-3",
+        "description": "Top 5 Users with Access Violations Panel Ranking"
+      },
+      {
+        "fr_id": "APPL-4",
+        "description": "Transaction Activity Panel Shows High\u2011Risk Users"
+      },
+      {
+        "fr_id": "APPL-5",
+        "description": "Business Process Compliance Health Indicator"
+      },
+      {
+        "fr_id": "APPL-6",
+        "description": "Access to Manage Applications Security Preferences Task"
+      },
+      {
+        "fr_id": "APPL-7",
+        "description": "Create User and Assign Multiple Roles"
+      },
+      {
+        "fr_id": "APPL-8",
+        "description": "Prevent Duplicate Role Assignment to a User"
+      },
+      {
+        "fr_id": "APPL-9",
+        "description": "Role\u2011Based Access to Financials Screens"
+      },
+      {
+        "fr_id": "APPL-10",
+        "description": "Segment Value Security Enforces Read\u2011Only Access"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "AI Summary Panel Displays Current Risk Overview",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Low",
+      "l2_process": "Security Command Center",
+      "process_name": "Applications Security",
+      "preconditions": "Risk Management Cloud is populated with recent risk data; Security Command Center is opened.",
+      "test_data": "Synthetic risk records covering SoD violations, access violations, and high\u2011risk transactions.",
+      "steps": [
+        {
+          "action": "Open Security Command Center and view the Summary panel.",
+          "expected_result": "The panel shows an AI\u2011generated summary that reflects the synthetic risk records."
+        }
+      ],
+      "expected_result": "Summary panel accurately reflects the most pressing access risks based on the supplied data.",
+      "business_rules": "The AI summary must prioritize risks according to severity and frequency.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Financial Framework > Determine Cost Center vs Cost Recovery Strategy (e.g. uplift for capex amortization)",
+        "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Candidate Job Applications"
+      ]
+    },
+    {
+      "tc_name": "Top 5 Roles with Intra\u2011role Violations Panel Accuracy",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Security Command Center",
+      "process_name": "Applications Security",
+      "preconditions": "Risk Management Cloud contains role\u2011level SoD violation counts.",
+      "test_data": "Synthetic roles R1\u2011R5 with violation counts 15, 12, 9, 7, 5.",
+      "steps": [
+        {
+          "action": "Navigate to the \"Top 5 Roles with Intra\u2011role Violations\" panel.",
+          "expected_result": "The panel lists the five roles in descending order of violation count with correct user assignments."
+        }
+      ],
+      "expected_result": "Panel displays the correct ranking and associated users for each role.",
+      "business_rules": "Roles are ranked by the number of inherent SoD violations.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Financial Framework > Determine Cost Center vs Cost Recovery Strategy (e.g. uplift for capex amortization)",
+        "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Candidate Job Applications"
+      ]
+    },
+    {
+      "tc_name": "Top 5 Users with Access Violations Panel Ranking",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Security Command Center",
+      "process_name": "Applications Security",
+      "preconditions": "Access violation data is loaded into Risk Management Cloud.",
+      "test_data": "Synthetic users U1\u2011U5 with violation counts 20, 18, 14, 11, 9.",
+      "steps": [
+        {
+          "action": "Open the \"Top 5 Users with Access Violations\" panel.",
+          "expected_result": "The panel lists users U1\u2011U5 ordered by violation count."
+        }
+      ],
+      "expected_result": "Panel correctly reflects the top five users with the highest access violations.",
+      "business_rules": "User ranking is based on total number of access violations.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Financial Framework > Determine Cost Center vs Cost Recovery Strategy (e.g. uplift for capex amortization)",
+        "Cloud Service Management > Manage Cloud Service > Secure Cloud Applications and Data > Manage Access"
+      ]
+    },
+    {
+      "tc_name": "Transaction Activity Panel Shows High\u2011Risk Users",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Security Command Center",
+      "process_name": "Applications Security",
+      "preconditions": "Transaction risk data is present in the integrated Risk Management Cloud feed.",
+      "test_data": "Synthetic transaction records linking users T1\u2011T10 to high\u2011risk violations.",
+      "steps": [
+        {
+          "action": "View the \"Transaction Activity\" panel.",
+          "expected_result": "The panel displays the top 10 users (T1\u2011T10) with high\u2011risk transaction violations."
+        }
+      ],
+      "expected_result": "Panel correctly lists the ten users with the highest risk transaction scores.",
+      "business_rules": "Only transactions flagged as high\u2011risk are considered for this panel.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Financial Framework > Determine Cost Center vs Cost Recovery Strategy (e.g. uplift for capex amortization)",
+        "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Candidate Job Applications"
+      ]
+    },
+    {
+      "tc_name": "Business Process Compliance Health Indicator",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Low",
+      "l2_process": "Security Command Center",
+      "process_name": "Applications Security",
+      "preconditions": "Compliance data for multiple business processes is available.",
+      "test_data": "Synthetic compliance percentages: ProcA\u202f=\u202f95\u202f%, ProcB\u202f=\u202f80\u202f%, ProcC\u202f=\u202f60\u202f%.",
+      "steps": [
+        {
+          "action": "Open the \"Business Process Compliance\" panel.",
+          "expected_result": "The panel shows an overall compliance health score derived from the synthetic percentages."
+        }
+      ],
+      "expected_result": "Overall compliance health reflects the weighted aggregation of individual process scores.",
+      "business_rules": "Compliance health is calculated from the risk\u2011adjusted scores of each business process.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Establish Cloud Service Governance > Generate Cloud Service Strategy > Approve/ Reject Business Case",
+        "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Financial Framework > Determine Cost Center vs Cost Recovery Strategy (e.g. uplift for capex amortization)"
+      ]
+    },
+    {
+      "tc_name": "Access to Manage Applications Security Preferences Task",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Low",
+      "l2_process": "Security Console",
+      "process_name": "Applications Security",
+      "preconditions": "User has the \"Security Administrator\" role.",
+      "test_data": "N/A",
+      "steps": [
+        {
+          "action": "Navigate: Navigator > My Enterprise > Setup and Maintenance > Users and Security > Manage Applications Security Preferences.",
+          "expected_result": "The task opens the Security Console in a new browser window."
+        }
+      ],
+      "expected_result": "Security Console launches and displays the Applications Security Preferences screen.",
+      "business_rules": "Only users with appropriate admin role can access this task.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Secure Cloud Applications and Data > Manage Access",
+        "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Candidate Job Applications"
+      ]
+    },
+    {
+      "tc_name": "Create User and Assign Multiple Roles",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Low",
+      "l2_process": "User Management",
+      "process_name": "Applications Security",
+      "preconditions": "Security Console is open; role definitions (e.g., IT Security Manager, Buyer) exist.",
+      "test_data": {
+        "username": "CM001",
+        "roles": [
+          "IT Security Manager",
+          "Buyer",
+          "Supplier Administrator"
+        ]
+      },
+      "steps": [
+        {
+          "action": "In the Security Console, select Users > Create User, enter username CM001, and assign the three roles.",
+          "expected_result": "User CM001 is created and the three roles are listed under the user's role assignments."
+        },
+        {
+          "action": "Save the user record.",
+          "expected_result": "Confirmation message indicates successful creation."
+        }
+      ],
+      "expected_result": "User CM001 exists with all assigned roles and can log in.",
+      "business_rules": "A user may be assigned multiple roles; each role grants its associated privileges.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Assign Asset to Custodian",
+        "Acquire to Retire > Lease Management > Manage Leased Assets > Create Lease"
+      ]
+    },
+    {
+      "tc_name": "Prevent Duplicate Role Assignment to a User",
+      "test_type": "Negative",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "User Management",
+      "process_name": "Applications Security",
+      "preconditions": "User \"CM001\" already has the role \"Buyer\" assigned.",
+      "test_data": {
+        "username": "CM001",
+        "role_to_add": "Buyer"
+      },
+      "steps": [
+        {
+          "action": "Attempt to add the role \"Buyer\" again to user CM001.",
+          "expected_result": "The system displays an error message indicating the role is already assigned."
+        }
+      ],
+      "expected_result": "Duplicate role assignment is blocked and appropriate error is shown.",
+      "business_rules": "A role cannot be assigned more than once to the same user.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Track Asset Assignment and Location",
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Skills and Knowledge > Manage Super User Network"
+      ]
+    },
+    {
+      "tc_name": "Role\u2011Based Access to Financials Screens",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Authorization",
+      "process_name": "Applications Security",
+      "preconditions": "User \"CM001\" has the role \"Accounts Payable Manager\"; another user \"CM002\" lacks this role.",
+      "test_data": {
+        "user_with_role": "CM001",
+        "user_without_role": "CM002"
+      },
+      "steps": [
+        {
+          "action": "Log in as CM001 and navigate to the Accounts Payable work area.",
+          "expected_result": "CM001 can access the work area and view/pay invoices."
+        },
+        {
+          "action": "Log out and log in as CM002, then attempt to access the same work area.",
+          "expected_result": "CM002 receives an authorization error and is denied access."
+        }
+      ],
+      "expected_result": "Access is granted only to the user with the appropriate role.",
+      "business_rules": "Roles control visibility and actions within functional work areas.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Secure Cloud Applications and Data > Manage Access",
+        "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Candidate Job Applications"
+      ]
+    },
+    {
+      "tc_name": "Segment Value Security Enforces Read\u2011Only Access",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Segment Value Security",
+      "process_name": "Applications Security",
+      "preconditions": "Segment value security role \"SV_ReadOnly\" is defined with read\u2011only permission for account segment 4000; user \"URO\" is assigned this role.",
+      "test_data": {
+        "user": "URO",
+        "segment": "4000",
+        "access_type": "read"
+      },
+      "steps": [
+        {
+          "action": "Log in as URO and open the General Ledger entry screen for segment 4000.",
+          "expected_result": "URO can view the ledger entries but the Save/Submit button is disabled."
+        }
+      ],
+      "expected_result": "User can view but cannot modify data for the secured segment.",
+      "business_rules": "Read\u2011only segment value security prevents write operations on protected segments.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Secure Cloud Applications and Data > Manage Access",
+        "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Candidate Job Applications"
+      ]
+    },
+    {
+      "tc_name": "Segment Value Security Does Not Restrict Non\u2011Financial Modules",
+      "test_type": "Positive",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Segment Value Security",
+      "process_name": "Applications Security",
+      "preconditions": "Segment value security is enabled for General Ledger only; user \"URO\" has read\u2011only role for segment 4000.",
+      "test_data": {
+        "user": "URO",
+        "module": "Project Management"
+      },
+      "steps": [
+        {
+          "action": "Log in as URO and navigate to the Project Management work area.",
+          "expected_result": "URO can create and edit project records without restriction."
+        }
+      ],
+      "expected_result": "Segment value security does not affect access in non\u2011financial modules.",
+      "business_rules": "Segment value security enforcement is limited to specified financial modules.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Candidate Job Applications",
+        "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Manage Person Identifiers for External Applications"
+      ]
+    },
+    {
+      "tc_name": "Create Job Role Without Over\u2011Provisioning Access",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Job Role Management",
+      "process_name": "Applications Security",
+      "preconditions": "Security Console is open; predefined job role \"Accounts Payable Manager\" exists.",
+      "test_data": {
+        "new_role_name": "AP Analyst",
+        "included_privileges": [
+          "Create Invoice",
+          "Approve Invoice"
+        ]
+      },
+      "steps": [
+        {
+          "action": "Create a new job role \"AP Analyst\" and assign only the listed privileges.",
+          "expected_result": "The role is saved without inheriting unrelated privileges."
+        }
+      ],
+      "expected_result": "Job role contains only the intended privileges, avoiding all\u2011access definitions.",
+      "business_rules": "Roles should be scoped to the specific job function and not include universal access.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Risk and Compliance > Risk and Compliance > Manage Risks and Controls > Create and Monitor Application Access Controls",
+        "Acquire to Retire > Lease Management > Manage Leased Assets > Create Lease"
+      ]
+    },
+    {
+      "tc_name": "Assign Segment Value Security Role to User Group",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Segment Value Security",
+      "process_name": "Applications Security",
+      "preconditions": "Segment value security role \"SV_Asset_ReadWrite\" exists; user group \"AssetTeam\" is defined.",
+      "test_data": {
+        "role": "SV_Asset_ReadWrite",
+        "group": "AssetTeam"
+      },
+      "steps": [
+        {
+          "action": "Assign the role \"SV_Asset_ReadWrite\" to the group \"AssetTeam\".",
+          "expected_result": "All members of AssetTeam inherit the read\u2011write permissions for the asset segment."
+        }
+      ],
+      "expected_result": "Group members can create and modify asset\u2011related financial entries as defined.",
+      "business_rules": "Segment value security roles propagate through group assignments.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Assign Asset to Custodian",
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Skills and Knowledge > Manage Super User Network"
+      ]
+    },
+    {
+      "tc_name": "User Creation Fails When Business Unit Is Missing",
+      "test_type": "Negative",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "User Management",
+      "process_name": "Applications Security",
+      "preconditions": "Security Console is open; user type \"Employee\" requires a Business Unit.",
+      "test_data": {
+        "username": "EMP001",
+        "person_type": "Employee",
+        "business_unit": null
+      },
+      "steps": [
+        {
+          "action": "Attempt to create user EMP001 without specifying a Business Unit.",
+          "expected_result": "The system displays a validation error stating that Business Unit is required for Employee users."
+        }
+      ],
+      "expected_result": "User creation is blocked until a Business Unit is provided.",
+      "business_rules": "Employee users must be associated with a Business Unit as per role\u2011based access control requirements.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Record to Report > Financial Control > Maintain Accounting Master Data > Maintain Business Unit Data",
+        "Cloud Service Management > Establish Cloud Service Governance > Generate Cloud Service Strategy > Approve/ Reject Business Case"
+      ]
+    },
+    {
+      "tc_name": "Security Command Center Receives Real\u2011Time Feed from Risk Management Cloud",
+      "test_type": "Integration",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Integration",
+      "process_name": "Applications Security",
+      "preconditions": "Risk Management Cloud is configured to push risk events; Security Command Center is running.",
+      "test_data": {
+        "risk_event": {
+          "type": "SoDViolation",
+          "role": "RISK_ROLE",
+          "timestamp": "2026-07-27T10:15:00Z"
+        }
+      },
+      "steps": [
+        {
+          "action": "Generate a synthetic SoD violation event in Risk Management Cloud.",
+          "expected_result": "The event is transmitted to Security Command Center within 5 minutes."
+        },
+        {
+          "action": "Refresh the Security Command Center dashboard.",
+          "expected_result": "The new violation appears in the \"Top 5 Roles with Intra\u2011role Violations\" panel."
+        }
+      ],
+      "expected_result": "Real\u2011time integration updates the panels with the latest risk data.",
+      "business_rules": "Security Command Center must ingest risk data feeds to keep risk analytics current.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Financial Framework > Determine Cost Center vs Cost Recovery Strategy (e.g. uplift for capex amortization)",
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Integration Updates"
+      ]
+    },
+    {
+      "tc_name": "Prioritized Actions Panel Generates Correct Remediation Recommendations",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Security Command Center",
+      "process_name": "Applications Security",
+      "preconditions": "Risk data includes a role with multiple SoD violations.",
+      "test_data": {
+        "role": "RISK_ROLE",
+        "violation_count": 12
+      },
+      "steps": [
+        {
+          "action": "Open the \"Prioritized Actions\" panel after the risk data is loaded.",
+          "expected_result": "The panel lists remediation steps such as \"Review role permissions\" and \"Reassign conflicting users\" for RISK_ROLE."
+        }
+      ],
+      "expected_result": "Panel provides actionable recommendations aligned with the identified risk.",
+      "business_rules": "Prioritized actions must map to the highest\u2011risk items identified by the AI engine.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Financial Framework > Determine Cost Center vs Cost Recovery Strategy (e.g. uplift for capex amortization)",
+        "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Candidate Job Applications"
+      ]
+    }
+  ],
+  "review_status": "approved",
+  "duplicates_skipped": 0,
+  "review_notes": "",
+  "reviewed_by": 49,
+  "reviewed_at": "2026-07-28T02:33:39.101510+00:00"
+}

@@ -1,0 +1,578 @@
+{
+  "kb_id": "5e27bc46-b19b-4881-9341-5acc937f9385",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-28T02:03:59.283681+00:00",
+  "source": "sme_approved",
+  "oracle_version": "AUTO",
+  "confidence": 0.7,
+  "verified_by_human": true,
+  "expires_at": "2026-10-26T02:03:59.283687+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Intelligent Advisor",
+    "oracle_release": "AUTO",
+    "doc_type": "module_seed",
+    "provider": "",
+    "model": "",
+    "source_filename": "",
+    "process_name": "Intelligent Advisor \u2014 Coverage Expansion",
+    "business_context_type": "",
+    "business_context_values": []
+  },
+  "keywords": [
+    "arabic",
+    "auto",
+    "conflicting",
+    "create",
+    "creation",
+    "custom",
+    "decision",
+    "deploy",
+    "deployment",
+    "deter",
+    "duplicate",
+    "flag",
+    "inclusion",
+    "input",
+    "intelligent advisor",
+    "invalid",
+    "module_seed",
+    "namespace",
+    "overwrite",
+    "prevent",
+    "project",
+    "property",
+    "reference",
+    "reject",
+    "render",
+    "resolved",
+    "service",
+    "specific",
+    "transcript",
+    "unique",
+    "validate",
+    "with",
+    "within"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 16,
+    "requirements_count": 16,
+    "elapsed_seconds": 0,
+    "positive_count": 7,
+    "negative_count": 4,
+    "boundary_count": 1,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Intelligent Advisor \u2014 Coverage Expansion",
+    "module": "Intelligent Advisor",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "fr_id": "INTE-1",
+        "description": "Render Arabic Hub UI for Arabic Locale"
+      },
+      {
+        "fr_id": "INTE-2",
+        "description": "Add Custom Property to Transcript"
+      },
+      {
+        "fr_id": "INTE-3",
+        "description": "Prevent Duplicate Custom Property on Transcript"
+      },
+      {
+        "fr_id": "INTE-4",
+        "description": "Validate Deter Inclusion Overwrite Flag"
+      },
+      {
+        "fr_id": "INTE-5",
+        "description": "Reject Invalid Deter Inclusion Overwrite Configuration"
+      },
+      {
+        "fr_id": "INTE-6",
+        "description": "Create Project with Unique Namespace"
+      },
+      {
+        "fr_id": "INTE-7",
+        "description": "Reject Project Creation with Invalid Namespace Characters"
+      },
+      {
+        "fr_id": "INTE-8",
+        "description": "Deploy Decision Service within Specific Namespace"
+      },
+      {
+        "fr_id": "INTE-9",
+        "description": "Prevent Deployment to Conflicting Namespace"
+      },
+      {
+        "fr_id": "INTE-10",
+        "description": "Reference Input Resolved in Decision Service Contract"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Render Arabic Hub UI for Arabic Locale",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Low",
+      "l2_process": "User Interface",
+      "process_name": "Intelligent Advisor",
+      "preconditions": "User logged into Fusion CX with language preference set to Arabic.",
+      "test_data": "Language = Arabic (ar_AE)",
+      "steps": [
+        {
+          "action": "Navigate to the Intelligent Advisor hub.",
+          "expected_result": "Hub loads without errors."
+        },
+        {
+          "action": "Verify that all UI labels, menus, and tooltips are displayed in Arabic.",
+          "expected_result": "All textual elements appear in Arabic and are properly aligned."
+        }
+      ],
+      "expected_result": "Arabic Hub UI renders correctly with no missing translations.",
+      "business_rules": "UI must adapt to user language setting; Arabic locale must be fully supported.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Skills and Knowledge > Manage Super User Network",
+        "Risk and Compliance > Risk and Compliance > Manage Risks and Controls > Manage User Access Certification"
+      ]
+    },
+    {
+      "tc_name": "Add Custom Property to Transcript",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Transcripts",
+      "process_name": "Intelligent Advisor",
+      "preconditions": "A transcript record exists for a decision service execution.",
+      "test_data": "Custom Property Name = \"CustomerSegment\", Value = \"Enterprise\"",
+      "steps": [
+        {
+          "action": "Open the transcript details page.",
+          "expected_result": "Transcript details are displayed."
+        },
+        {
+          "action": "Click \"Add Custom Property\" and enter name and value.",
+          "expected_result": "Property is saved without error."
+        },
+        {
+          "action": "Refresh the transcript view.",
+          "expected_result": "Custom property appears in the property list."
+        }
+      ],
+      "expected_result": "Custom property is persisted and visible on the transcript.",
+      "business_rules": "Custom properties can be attached to transcripts for later analysis.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": []
+    },
+    {
+      "tc_name": "Prevent Duplicate Custom Property on Transcript",
+      "test_type": "Negative",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Transcripts",
+      "process_name": "Intelligent Advisor",
+      "preconditions": "Transcript already contains a custom property named \"CustomerSegment\".",
+      "test_data": "Custom Property Name = \"CustomerSegment\", Value = \"SMB\"",
+      "steps": [
+        {
+          "action": "Attempt to add another custom property with the same name.",
+          "expected_result": "System displays an error indicating duplicate property."
+        }
+      ],
+      "expected_result": "Duplicate custom property is rejected with a clear validation message.",
+      "business_rules": "Custom property names must be unique within a transcript.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Lead to Order > Sales > Manage Trading Community Data Quality > Identify Duplicate Trading Community Information",
+        "Lead to Order > Sales > Manage Trading Community Data Quality > Resolve Duplicate Trading Community Information"
+      ]
+    },
+    {
+      "tc_name": "Validate Deter Inclusion Overwrite Flag",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Decision Service Execution",
+      "process_name": "Intelligent Advisor",
+      "preconditions": "Decision service contract configured with \"Deter Inclusion Overwrite\" flag enabled.",
+      "test_data": "Input Data = {\"include\": false}",
+      "steps": [
+        {
+          "action": "Execute the decision service with the given input.",
+          "expected_result": "Service respects the inclusion flag and does not overwrite existing data."
+        },
+        {
+          "action": "Verify output does not contain overwritten values.",
+          "expected_result": "Output matches expected values without inclusion."
+        }
+      ],
+      "expected_result": "Decision service honors the Deter Inclusion Overwrite setting.",
+      "business_rules": "When the flag is set, inclusion logic must not overwrite existing records.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Establish Service Level Agreements",
+        "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Portfolio > Conduct Feasibility Study for Each New, Changed or Decommissioned Service"
+      ]
+    },
+    {
+      "tc_name": "Reject Invalid Deter Inclusion Overwrite Configuration",
+      "test_type": "Negative",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Decision Service Configuration",
+      "process_name": "Intelligent Advisor",
+      "preconditions": "Administrator attempts to disable the flag while a contract requires it.",
+      "test_data": "Flag State = Disabled",
+      "steps": [
+        {
+          "action": "Save the decision service contract with the flag disabled.",
+          "expected_result": "System returns validation error indicating required flag."
+        }
+      ],
+      "expected_result": "Configuration change is blocked with appropriate error message.",
+      "business_rules": "Certain contracts mandate the Deter Inclusion Overwrite flag to be enabled.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Establish Service Level Agreements",
+        "Cloud Service Management > Establish Cloud Service Governance > Generate Cloud Service Strategy > Approve/ Reject Business Case"
+      ]
+    },
+    {
+      "tc_name": "Create Project with Unique Namespace",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Low",
+      "l2_process": "Project Management",
+      "process_name": "Intelligent Advisor",
+      "preconditions": "User has permission to create projects.",
+      "test_data": "Namespace = \"com.company.sales\"",
+      "steps": [
+        {
+          "action": "Navigate to Intelligent Advisor > Projects and click \"New Project\".",
+          "expected_result": "Project creation form appears."
+        },
+        {
+          "action": "Enter project name and the namespace \"com.company.sales\".",
+          "expected_result": "Project is saved and listed under the given namespace."
+        }
+      ],
+      "expected_result": "Project is created successfully with the specified namespace.",
+      "business_rules": "Namespaces must be unique across all projects to avoid collisions.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Plan to Perform > Planning, Budgeting and Forecasting > Create and Distribute Plans and Budgets > Create Project Portfolio Plans",
+        "Plan to Perform > Planning, Budgeting and Forecasting > Create and Update Financial Forecasts > Create Project Portfolio Forecasts"
+      ]
+    },
+    {
+      "tc_name": "Reject Project Creation with Invalid Namespace Characters",
+      "test_type": "Negative",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Project Management",
+      "process_name": "Intelligent Advisor",
+      "preconditions": "User is on the project creation screen.",
+      "test_data": "Namespace = \"com.company!sales\"",
+      "steps": [
+        {
+          "action": "Enter the invalid namespace and attempt to save.",
+          "expected_result": "System displays validation error about illegal characters."
+        }
+      ],
+      "expected_result": "Project creation is prevented and error explains allowed characters.",
+      "business_rules": "Namespaces may contain only alphanumeric characters, dots, and underscores.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Establish Cloud Service Governance > Generate Cloud Service Strategy > Approve/ Reject Business Case",
+        "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Portfolio > Approve/ Reject Change Request"
+      ]
+    },
+    {
+      "tc_name": "Deploy Decision Service within Specific Namespace",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Deployments",
+      "process_name": "Intelligent Advisor",
+      "preconditions": "A decision service project exists under namespace \"com.company.sales\".",
+      "test_data": "Deployment Target Namespace = \"com.company.sales\"",
+      "steps": [
+        {
+          "action": "Select the decision service and choose \"Deploy\".",
+          "expected_result": "Deployment wizard opens."
+        },
+        {
+          "action": "Confirm deployment to the same namespace.",
+          "expected_result": "Deployment succeeds and appears in the deployment list."
+        }
+      ],
+      "expected_result": "Decision service is deployed within the specified namespace without conflict.",
+      "business_rules": "Deployments must respect the project\u2019s namespace to maintain isolation.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Accept Asset Custody and Deploy",
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Establish Service Level Agreements"
+      ]
+    },
+    {
+      "tc_name": "Prevent Deployment to Conflicting Namespace",
+      "test_type": "Negative",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Deployments",
+      "process_name": "Intelligent Advisor",
+      "preconditions": "Another deployment already exists in namespace \"com.company.sales\" with same service name.",
+      "test_data": "Deployment Target Namespace = \"com.company.sales\"",
+      "steps": [
+        {
+          "action": "Attempt to deploy a decision service with identical name to the existing one.",
+          "expected_result": "System returns conflict error indicating name already in use."
+        }
+      ],
+      "expected_result": "Deployment is blocked and user is prompted to rename or change namespace.",
+      "business_rules": "Service names must be unique within a namespace.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Manage Asset Deployment"
+      ]
+    },
+    {
+      "tc_name": "Reference Input Resolved in Decision Service Contract",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Decision Service Contracts",
+      "process_name": "Intelligent Advisor",
+      "preconditions": "Decision service contract defines a reference input \"CustomerProfile\".",
+      "test_data": "Reference Input Value = {\"customerId\": \"C12345\"}",
+      "steps": [
+        {
+          "action": "Execute the decision service with the reference input supplied.",
+          "expected_result": "Service resolves the reference and uses the provided profile data."
+        },
+        {
+          "action": "Validate output contains data derived from the reference input.",
+          "expected_result": "Output reflects the customer profile information."
+        }
+      ],
+      "expected_result": "Reference input is correctly resolved and influences decision outcomes.",
+      "business_rules": "Reference inputs must be supplied at execution time for contracts that require them.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Establish Service Level Agreements",
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Contract Maintenance"
+      ]
+    },
+    {
+      "tc_name": "Error When Required Reference Input Missing",
+      "test_type": "Exception",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Decision Service Execution",
+      "process_name": "Intelligent Advisor",
+      "preconditions": "Decision service contract mandates a reference input \"OrderDetails\".",
+      "test_data": "No reference input provided",
+      "steps": [
+        {
+          "action": "Execute the decision service without supplying the required reference input.",
+          "expected_result": "Service throws an exception indicating missing reference input."
+        }
+      ],
+      "expected_result": "Execution fails with a clear error message about the missing reference input.",
+      "business_rules": "All required reference inputs must be present; missing inputs cause execution failure.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Establish Service Level Agreements",
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Complete Required Maintenance"
+      ]
+    },
+    {
+      "tc_name": "Maximum Length Validation for Custom Property Name",
+      "test_type": "Boundary",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Transcripts",
+      "process_name": "Intelligent Advisor",
+      "preconditions": "User is on the transcript custom property entry screen.",
+      "test_data": "Custom Property Name = 256 characters (exceeds allowed limit of 255)",
+      "steps": [
+        {
+          "action": "Enter the oversized property name and attempt to save.",
+          "expected_result": "System displays validation error about maximum length."
+        }
+      ],
+      "expected_result": "Property name exceeding 255 characters is rejected.",
+      "business_rules": "Custom property names are limited to 255 characters.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": []
+    },
+    {
+      "tc_name": "Enable Arabic UI via User Preference (No Opt\u2011In Required)",
+      "test_type": "Configuration",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Configuration",
+      "process_name": "Intelligent Advisor",
+      "preconditions": "User logged in with default language English.",
+      "test_data": "Preference Change = Language set to Arabic",
+      "steps": [
+        {
+          "action": "Navigate to User Preferences and change language to Arabic.",
+          "expected_result": "Preference is saved."
+        },
+        {
+          "action": "Return to Intelligent Advisor hub.",
+          "expected_result": "Hub UI instantly reflects Arabic language."
+        }
+      ],
+      "expected_result": "Arabic UI is activated without any additional opt\u2011in steps.",
+      "business_rules": "Language preference change should immediately affect UI rendering.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Configuration Updates",
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Skills and Knowledge > Manage Super User Network"
+      ]
+    },
+    {
+      "tc_name": "Integrate Decision Service with External REST Data Source",
+      "test_type": "Integration",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Integration",
+      "process_name": "Intelligent Advisor",
+      "preconditions": "External REST endpoint is available and returns valid JSON.",
+      "test_data": "Endpoint URL = \"https://api.example.com/customer/{customerId}\"",
+      "steps": [
+        {
+          "action": "Configure a reference input in the decision service contract to call the external REST endpoint.",
+          "expected_result": "Reference input mapping is saved."
+        },
+        {
+          "action": "Execute the decision service with a valid customerId.",
+          "expected_result": "Service calls the external endpoint, receives data, and incorporates it into the decision."
+        }
+      ],
+      "expected_result": "Decision service successfully consumes external data and produces expected output.",
+      "business_rules": "Reference inputs may point to external services; failures must be handled gracefully.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Background Checks with Partner Integration",
+        "Plan to Produce > Production > Define Manufacturing Environment > Integrate with Third-Party Systems"
+      ]
+    },
+    {
+      "tc_name": "Reconcile Transcript Data Before and After Custom Property Update",
+      "test_type": "Reconciliation",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Reconciliation",
+      "process_name": "Intelligent Advisor",
+      "preconditions": "Existing transcript with known property values.",
+      "test_data": "Original Property = \"Region\" = \"EMEA\", Updated Property = \"Region\" = \"APAC\"",
+      "steps": [
+        {
+          "action": "Export transcript data to a CSV file.",
+          "expected_result": "CSV contains original property values."
+        },
+        {
+          "action": "Update the custom property value on the transcript.",
+          "expected_result": "Update succeeds."
+        },
+        {
+          "action": "Export transcript again and compare with the first export.",
+          "expected_result": "Difference shows the updated property value."
+        }
+      ],
+      "expected_result": "Changes to custom properties are accurately reflected in transcript exports.",
+      "business_rules": "Audit trails must capture modifications to transcript data.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Report and Reconcile Asset Activities",
+        "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Portfolio > Prioritise and Update OCA Services Roadmap"
+      ]
+    },
+    {
+      "tc_name": "Decision Service Execution Time Within SLA",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Performance",
+      "process_name": "Intelligent Advisor",
+      "preconditions": "Decision service with moderate complexity deployed.",
+      "test_data": "Input Payload = Standard test dataset",
+      "steps": [
+        {
+          "action": "Trigger the decision service execution and start timer.",
+          "expected_result": "Execution begins."
+        },
+        {
+          "action": "Capture completion time.",
+          "expected_result": "Execution finishes."
+        }
+      ],
+      "expected_result": "Execution completes in \u2264 2 seconds (example SLA).",
+      "business_rules": "Decision services must meet performance thresholds for real\u2011time usage.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Request to Resolution > Customer Service > Analyze Customer Service > Analyze Customer Service Performance",
+        "Request to Resolution > Customer Service > Analyze Customer Service > Analyze Field Service Performance"
+      ]
+    }
+  ],
+  "review_status": "approved",
+  "duplicates_skipped": 0,
+  "review_notes": "",
+  "reviewed_by": 49,
+  "reviewed_at": "2026-07-28T02:06:12.824932+00:00"
+}

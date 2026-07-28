@@ -1,0 +1,634 @@
+{
+  "kb_id": "c3d79885-031f-4e47-aa33-6fcc6831bc04",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-28T01:06:16.311316+00:00",
+  "source": "sme_approved",
+  "oracle_version": "AUTO",
+  "confidence": 0.7,
+  "verified_by_human": true,
+  "expires_at": "2026-10-26T01:06:16.311323+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Financial Reporting",
+    "oracle_release": "AUTO",
+    "doc_type": "module_seed",
+    "provider": "",
+    "model": "",
+    "source_filename": "",
+    "process_name": "Financial Reporting \u2014 Coverage Expansion",
+    "business_context_type": "",
+    "business_context_values": []
+  },
+  "keywords": [
+    "access",
+    "account",
+    "auto",
+    "balance",
+    "content",
+    "create",
+    "custom",
+    "details",
+    "drill\u2011down",
+    "export",
+    "financial reporting",
+    "grouping",
+    "identify",
+    "inspector",
+    "invoices",
+    "mismatch",
+    "module_seed",
+    "posted",
+    "predefined",
+    "price\u2011quantity",
+    "report",
+    "schedule",
+    "suspense",
+    "transaction",
+    "validate",
+    "with"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 16,
+    "requirements_count": 16,
+    "elapsed_seconds": 0,
+    "positive_count": 12,
+    "negative_count": 2,
+    "boundary_count": 1,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Financial Reporting \u2014 Coverage Expansion",
+    "module": "Financial Reporting",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "fr_id": "FINA-1",
+        "description": "Access Transaction Details Report"
+      },
+      {
+        "fr_id": "FINA-2",
+        "description": "Validate Report Content \u2013 Transaction Details"
+      },
+      {
+        "fr_id": "FINA-3",
+        "description": "Schedule Transaction Details Report"
+      },
+      {
+        "fr_id": "FINA-4",
+        "description": "Export Transaction Details Report to Excel"
+      },
+      {
+        "fr_id": "FINA-5",
+        "description": "Run Invoices Posted to Suspense Report"
+      },
+      {
+        "fr_id": "FINA-6",
+        "description": "Validate Grouping in Invoices Posted to Suspense Report"
+      },
+      {
+        "fr_id": "FINA-7",
+        "description": "Identify Price\u2011Quantity Mismatch via Suspense Report"
+      },
+      {
+        "fr_id": "FINA-8",
+        "description": "Run Predefined GL Balance Report from Financial Reporting Center"
+      },
+      {
+        "fr_id": "FINA-9",
+        "description": "Create Custom Report with Drill\u2011Down to Journal Entries"
+      },
+      {
+        "fr_id": "FINA-10",
+        "description": "Use Account Inspector to Drill\u2011Down from GL Balance"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Access Transaction Details Report",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Low",
+      "l2_process": "Transaction Details Report",
+      "process_name": "Financial Reporting",
+      "preconditions": "User logged into Oracle Fusion Financials with Financial Specialist role; Reports and Analytics pane available.",
+      "test_data": "N/A",
+      "steps": [
+        {
+          "action": "Navigate to Reports and Analytics \u25ba Shared Folders \u25ba Financials \u25ba Receivables \u25ba Billing.",
+          "expected_result": "The folder containing the Transaction Details Report is displayed."
+        },
+        {
+          "action": "Select the Transaction Details Report and click Run.",
+          "expected_result": "Report launch dialog appears."
+        },
+        {
+          "action": "Enter required parameters (e.g., transaction date range) and click OK.",
+          "expected_result": "Report renders showing header, line, tax, freight, sales credits, revenue accounting, account sets, and transaction flexfield data."
+        }
+      ],
+      "expected_result": "User successfully views the Transaction Details Report with complete transaction information.",
+      "business_rules": "Financial Specialists must be able to retrieve full transaction details for review.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Maintain Asset Financial and Reporting Attributes",
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Report and Reconcile Asset Activities"
+      ]
+    },
+    {
+      "tc_name": "Validate Report Content \u2013 Transaction Details",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Transaction Details Report",
+      "process_name": "Financial Reporting",
+      "preconditions": "Transaction Details Report executed with a known test transaction loaded in the system.",
+      "test_data": "Test transaction ID: TXN12345; expected header fields: Customer, Date, Document Number; expected line fields: Item, Quantity, Price.",
+      "steps": [
+        {
+          "action": "Locate the row for TXN12345 in the report output.",
+          "expected_result": "Row is present."
+        },
+        {
+          "action": "Verify that header columns contain the expected values for Customer, Date, Document Number.",
+          "expected_result": "Values match the test transaction."
+        },
+        {
+          "action": "Verify that line columns include Item, Quantity, Price, Tax, Freight, and Sales Credits.",
+          "expected_result": "All expected line details are displayed correctly."
+        }
+      ],
+      "expected_result": "Report displays accurate and complete information for the test transaction.",
+      "business_rules": "All transaction attributes must be captured in the report for auditability.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Maintain Asset Financial and Reporting Attributes",
+        "Record to Report > Financial Consolidation and Reporting > Consolidate Financial Information > Validate Financial Consolidations"
+      ]
+    },
+    {
+      "tc_name": "Schedule Transaction Details Report",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Transaction Details Report",
+      "process_name": "Financial Reporting",
+      "preconditions": "User has scheduling permission; report accessed as in test case 1.",
+      "test_data": "Schedule: Daily at 02:00 AM; Date range: Last 7 days.",
+      "steps": [
+        {
+          "action": "From the report launch dialog, click the Schedule button.",
+          "expected_result": "Scheduling interface appears."
+        },
+        {
+          "action": "Configure schedule to run daily at 02:00 AM with the specified date range.",
+          "expected_result": "Schedule parameters accepted."
+        },
+        {
+          "action": "Save the schedule.",
+          "expected_result": "Confirmation message indicating schedule created successfully."
+        }
+      ],
+      "expected_result": "Report is scheduled to run automatically according to the defined frequency.",
+      "business_rules": "Financial Specialists can schedule reports for periodic review.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Maintain Asset Financial and Reporting Attributes",
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Report and Reconcile Asset Activities"
+      ]
+    },
+    {
+      "tc_name": "Export Transaction Details Report to Excel",
+      "test_type": "Positive",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Transaction Details Report",
+      "process_name": "Financial Reporting",
+      "preconditions": "Report generated and displayed on screen.",
+      "test_data": "Export format: Excel (XLSX).",
+      "steps": [
+        {
+          "action": "Click the Export button and select Excel.",
+          "expected_result": "File download dialog appears."
+        },
+        {
+          "action": "Save the file and open it in Excel.",
+          "expected_result": "Excel file opens with the same rows and columns as the on\u2011screen report."
+        }
+      ],
+      "expected_result": "Report data is accurately exported to an Excel workbook.",
+      "business_rules": "Users may need to manipulate report data offline.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Maintain Asset Financial and Reporting Attributes",
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Report and Reconcile Asset Activities"
+      ]
+    },
+    {
+      "tc_name": "Run Invoices Posted to Suspense Report",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Low",
+      "l2_process": "Invoices Posted to Suspense Report",
+      "process_name": "Financial Reporting",
+      "preconditions": "User logged in with Financial Manager role; Import AutoInvoice process has been executed.",
+      "test_data": "N/A",
+      "steps": [
+        {
+          "action": "Navigate to Reports and Analytics \u25ba Shared Folders \u25ba Financials \u25ba Receivables \u25ba Accounting.",
+          "expected_result": "Folder containing the Invoices Posted to Suspense Report is displayed."
+        },
+        {
+          "action": "Select the report and click Run.",
+          "expected_result": "Report launch dialog appears."
+        },
+        {
+          "action": "Enter any required parameters (e.g., posting period) and click OK.",
+          "expected_result": "Report renders showing a list of transactions with revenue posted to suspense accounts."
+        }
+      ],
+      "expected_result": "Report lists all relevant suspense\u2011posted invoices.",
+      "business_rules": "Financial Managers must be able to review mismatched revenue postings after AutoInvoice runs.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Maintain Asset Financial and Reporting Attributes",
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Report and Reconcile Asset Activities"
+      ]
+    },
+    {
+      "tc_name": "Validate Grouping in Invoices Posted to Suspense Report",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Invoices Posted to Suspense Report",
+      "process_name": "Financial Reporting",
+      "preconditions": "Report executed with known test data where two invoices belong to different companies and currencies.",
+      "test_data": "Invoice A: Company=US, Currency=USD; Invoice B: Company=EU, Currency=EUR.",
+      "steps": [
+        {
+          "action": "Observe the grouping headers in the report output.",
+          "expected_result": "Invoices are grouped first by Company (US, EU), then by Currency (USD, EUR)."
+        },
+        {
+          "action": "Verify that the revenue amounts are summed correctly within each group.",
+          "expected_result": "Group totals match the sum of individual invoice amounts."
+        }
+      ],
+      "expected_result": "Report correctly groups and totals suspense invoices by company and currency.",
+      "business_rules": "Grouping must reflect accounting flexfield dimensions for accurate analysis.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Maintain Asset Financial and Reporting Attributes",
+        "Record to Report > Financial Consolidation and Reporting > Consolidate Financial Information > Validate Financial Consolidations"
+      ]
+    },
+    {
+      "tc_name": "Identify Price\u2011Quantity Mismatch via Suspense Report",
+      "test_type": "Negative",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Invoices Posted to Suspense Report",
+      "process_name": "Financial Reporting",
+      "preconditions": "Import AutoInvoice process created an invoice where line amount \u2260 Price \u00d7 Quantity.",
+      "test_data": "Invoice ID: INV98765; Expected amount: $500; Posted amount: $450.",
+      "steps": [
+        {
+          "action": "Run the Invoices Posted to Suspense Report for the period containing INV98765.",
+          "expected_result": "INV98765 appears in the report."
+        },
+        {
+          "action": "Check the report columns for the mismatch reason.",
+          "expected_result": "Reason column indicates price\u2011quantity mismatch."
+        }
+      ],
+      "expected_result": "The report flags the invoice as having a price\u2011quantity discrepancy.",
+      "business_rules": "Revenue posted to suspense must be investigated when calculated amounts differ.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Maintain Asset Financial and Reporting Attributes",
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Report and Reconcile Asset Activities"
+      ]
+    },
+    {
+      "tc_name": "Run Predefined GL Balance Report from Financial Reporting Center",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Low",
+      "l2_process": "Financial Reporting Center",
+      "process_name": "Financial Reporting",
+      "preconditions": "User has access to Financial Reporting Center; predefined GL Balance report is available.",
+      "test_data": "Reporting period: FY2024 Q1.",
+      "steps": [
+        {
+          "action": "Open the Financial Reporting Center.",
+          "expected_result": "Center loads with list of predefined reports."
+        },
+        {
+          "action": "Select the GL Balance report and click Run.",
+          "expected_result": "Report launch dialog appears."
+        },
+        {
+          "action": "Enter FY2024 Q1 as the period and click OK.",
+          "expected_result": "Report displays trial\u2011balance style listing of account balances for the selected period."
+        }
+      ],
+      "expected_result": "GL Balance report shows correct account balances for FY2024 Q1.",
+      "business_rules": "Managers need accurate balance snapshots for financial close.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Maintain Asset Financial and Reporting Attributes",
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Report and Reconcile Asset Activities"
+      ]
+    },
+    {
+      "tc_name": "Create Custom Report with Drill\u2011Down to Journal Entries",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Financial Reporting Studio",
+      "process_name": "Financial Reporting",
+      "preconditions": "User has Financial Reporting Studio access; sample data set loaded.",
+      "test_data": "Report definition: Account Summary with drill\u2011down to Journal Lines.",
+      "steps": [
+        {
+          "action": "Launch Financial Reporting Studio and create a new report.",
+          "expected_result": "Report designer opens."
+        },
+        {
+          "action": "Add a summary section showing account balances and define a drill\u2011down link to the Journal Lines view.",
+          "expected_result": "Drill\u2011down relationship configured."
+        },
+        {
+          "action": "Save and run the report.",
+          "expected_result": "Report renders with clickable account rows."
+        },
+        {
+          "action": "Click an account row to drill down.",
+          "expected_result": "Journal line details for the selected account are displayed."
+        }
+      ],
+      "expected_result": "Custom report provides interactive drill\u2011down from summary to source journal entries.",
+      "business_rules": "Self\u2011service reporting must allow users to investigate underlying transactions.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Maintain Asset Financial and Reporting Attributes",
+        "Plan to Perform > Planning, Budgeting and Forecasting > Create and Distribute Plans and Budgets > Create Financial Plans"
+      ]
+    },
+    {
+      "tc_name": "Use Account Inspector to Drill\u2011Down from GL Balance",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Account Inspector",
+      "process_name": "Financial Reporting",
+      "preconditions": "GL Balance report displayed; Account Inspector feature enabled.",
+      "test_data": "Account: 4000 \u2013 Revenue.",
+      "steps": [
+        {
+          "action": "In the GL Balance report, click the Account Inspector icon next to account 4000.",
+          "expected_result": "Account Inspector pane opens."
+        },
+        {
+          "action": "Select the 'Drill to Details' option.",
+          "expected_result": "List of source ledger transactions (e.g., invoices, journal lines) for account 4000 appears."
+        }
+      ],
+      "expected_result": "User can view the underlying transactions that compose the account balance.",
+      "business_rules": "Auditability requires traceability from balances to source documents.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Maintain Asset Financial and Reporting Attributes",
+        "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Financial Framework > Review Performance against Financial KPIs"
+      ]
+    },
+    {
+      "tc_name": "Verify Real\u2011Time Balance Update via Account Monitor",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Low",
+      "l2_process": "Account Monitor",
+      "process_name": "Financial Reporting",
+      "preconditions": "Account Monitor widget displayed on home page; no pending transactions for account 5000.",
+      "test_data": "Post a journal entry of $1,000 to account 5000.",
+      "steps": [
+        {
+          "action": "Create and post a journal entry crediting $1,000 to account 5000.",
+          "expected_result": "Journal entry posts successfully."
+        },
+        {
+          "action": "Observe the Account Monitor widget for account 5000.",
+          "expected_result": "Balance updates within seconds to reflect the new $1,000 credit."
+        }
+      ],
+      "expected_result": "Account Monitor reflects the posted transaction in near real\u2011time.",
+      "business_rules": "Financial users need up\u2011to\u2011date balance visibility for decision making.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Maintain Asset Financial and Reporting Attributes",
+        "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Portfolio > Prioritise and Update OCA Services Roadmap"
+      ]
+    },
+    {
+      "tc_name": "Refresh Financial Report Data in Excel via Smart View",
+      "test_type": "Positive",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Smart View Integration",
+      "process_name": "Financial Reporting",
+      "preconditions": "Smart View add\u2011in installed; user has access to a published financial report.",
+      "test_data": "Report: GL Balance FY2024 Q2.",
+      "steps": [
+        {
+          "action": "Open Excel and use Smart View to connect to the Financial Reporting Center.",
+          "expected_result": "Connection pane appears."
+        },
+        {
+          "action": "Select the GL Balance FY2024 Q2 report and import data.",
+          "expected_result": "Excel sheet populated with report data."
+        },
+        {
+          "action": "Make a change in the source system (e.g., post a new journal) and click Refresh in Smart View.",
+          "expected_result": "Excel data updates to reflect the latest balances."
+        }
+      ],
+      "expected_result": "Excel view stays synchronized with the latest financial data.",
+      "business_rules": "Analysts rely on spreadsheet tools for ad\u2011hoc analysis; data must be current.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Maintain Asset Financial and Reporting Attributes",
+        "Hire to Retire > Employee Lifecycle > Manage Absences > Report and Analyze Absence Data"
+      ]
+    },
+    {
+      "tc_name": "Configure Infolet Threshold and Verify Filtered View",
+      "test_type": "Positive",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Infolets",
+      "process_name": "Financial Reporting",
+      "preconditions": "User has access to General Accounting Infolets page; an infolet showing aging receivables is present.",
+      "test_data": "Threshold: Show only receivables > $10,000.",
+      "steps": [
+        {
+          "action": "Navigate to the General Accounting Infolets page.",
+          "expected_result": "Infolet list displayed."
+        },
+        {
+          "action": "Locate the aging receivables infolet and click the toggle to edit thresholds.",
+          "expected_result": "Threshold edit dialog opens."
+        },
+        {
+          "action": "Set the amount threshold to $10,000 and apply.",
+          "expected_result": "Infolet refreshes showing only rows with amounts greater than $10,000."
+        }
+      ],
+      "expected_result": "Infolet correctly filters data based on the configured threshold.",
+      "business_rules": "Users can customize infolet views to focus on material items.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Maintain Asset Financial and Reporting Attributes",
+        "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Set Up and Configure Asset"
+      ]
+    },
+    {
+      "tc_name": "Access Transaction Details Report without Proper Role",
+      "test_type": "Negative",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Transaction Details Report",
+      "process_name": "Financial Reporting",
+      "preconditions": "User logged in with a role that lacks Financial Specialist privileges.",
+      "test_data": "N/A",
+      "steps": [
+        {
+          "action": "Attempt to navigate to Reports and Analytics \u25ba Shared Folders \u25ba Financials \u25ba Receivables \u25ba Billing.",
+          "expected_result": "Navigation succeeds but the Transaction Details Report is not visible or is disabled."
+        },
+        {
+          "action": "Select the report and click Run.",
+          "expected_result": "System displays an access\u2011denied error message."
+        }
+      ],
+      "expected_result": "User is prevented from running the report due to insufficient permissions.",
+      "business_rules": "Security model restricts report access to authorized roles.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Maintain Asset Financial and Reporting Attributes",
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Report and Reconcile Asset Activities"
+      ]
+    },
+    {
+      "tc_name": "Schedule Report at Maximum Allowed Frequency",
+      "test_type": "Boundary",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Report Scheduling",
+      "process_name": "Financial Reporting",
+      "preconditions": "User has scheduling rights; system limit for frequency is once per hour (as per configuration).",
+      "test_data": "Schedule: Hourly at minute 0.",
+      "steps": [
+        {
+          "action": "Open the schedule dialog for the Transaction Details Report.",
+          "expected_result": "Scheduling interface appears."
+        },
+        {
+          "action": "Set recurrence to every hour (e.g., 00:00, 01:00, \u2026).",
+          "expected_result": "System accepts the schedule without validation errors."
+        },
+        {
+          "action": "Save the schedule.",
+          "expected_result": "Confirmation that the report is scheduled to run hourly."
+        }
+      ],
+      "expected_result": "Report is successfully scheduled at the maximum permissible frequency.",
+      "business_rules": "Scheduling must respect system\u2011defined frequency limits.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Maintain Asset Financial and Reporting Attributes",
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Report and Reconcile Asset Activities"
+      ]
+    },
+    {
+      "tc_name": "Consume BI Publisher Report in KPI Dashboard",
+      "test_type": "Integration",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Integration \u2013 BI Publisher to KPI",
+      "process_name": "Financial Reporting",
+      "preconditions": "Transaction Details Report published via BI Publisher; KPI dashboard configured to consume BI Publisher data source.",
+      "test_data": "Dashboard widget expecting columns: Transaction ID, Revenue Amount.",
+      "steps": [
+        {
+          "action": "Run the Transaction Details Report and publish it as a BI Publisher data set.",
+          "expected_result": "Data set is available for external consumption."
+        },
+        {
+          "action": "Refresh the KPI dashboard widget that references the published data set.",
+          "expected_result": "Widget displays the latest transaction revenue figures from the report."
+        }
+      ],
+      "expected_result": "KPI dashboard correctly reflects data from the BI Publisher report.",
+      "business_rules": "Financial performance dashboards must be able to ingest published reports for real\u2011time metrics.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Maintain Asset Financial and Reporting Attributes",
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Report and Reconcile Asset Activities"
+      ]
+    }
+  ],
+  "review_status": "approved",
+  "duplicates_skipped": 0,
+  "review_notes": "",
+  "reviewed_by": 49,
+  "reviewed_at": "2026-07-28T01:51:37.079910+00:00"
+}

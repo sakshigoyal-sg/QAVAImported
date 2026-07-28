@@ -1,0 +1,574 @@
+{
+  "kb_id": "699bffa4-f9f8-4b75-9d40-fbde53326565",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-28T02:24:20.722875+00:00",
+  "source": "sme_approved",
+  "oracle_version": "AUTO",
+  "confidence": 0.7,
+  "verified_by_human": true,
+  "expires_at": "2026-10-26T02:24:20.722882+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Resource Management",
+    "oracle_release": "AUTO",
+    "doc_type": "module_seed",
+    "provider": "",
+    "model": "",
+    "source_filename": "",
+    "process_name": "Resource Management \u2014 Coverage Expansion",
+    "business_context_type": "",
+    "business_context_values": []
+  },
+  "keywords": [
+    "allocate",
+    "assigned",
+    "associate",
+    "auto",
+    "boundary",
+    "create",
+    "creation",
+    "delete",
+    "deletion",
+    "duplicate",
+    "edit",
+    "efficiency",
+    "equipment",
+    "hours",
+    "instance",
+    "labor",
+    "manufacturing",
+    "module_seed",
+    "name/code",
+    "percentage",
+    "prevent",
+    "reject",
+    "resource",
+    "resource management",
+    "shift",
+    "test:",
+    "unassociated",
+    "usage",
+    "utilization",
+    "with",
+    "without",
+    "work"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 15,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 7,
+    "negative_count": 3,
+    "boundary_count": 1,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Resource Management \u2014 Coverage Expansion",
+    "module": "Resource Management",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "fr_id": "RESO-1",
+        "description": "Create Labor Resource in Manufacturing"
+      },
+      {
+        "fr_id": "RESO-2",
+        "description": "Create Equipment Resource with Usage UOM"
+      },
+      {
+        "fr_id": "RESO-3",
+        "description": "Prevent Duplicate Resource Name/Code"
+      },
+      {
+        "fr_id": "RESO-4",
+        "description": "Reject Resource Creation Without Usage UOM"
+      },
+      {
+        "fr_id": "RESO-5",
+        "description": "Edit Resource Utilization Percentage"
+      },
+      {
+        "fr_id": "RESO-6",
+        "description": "Delete Unassociated Resource"
+      },
+      {
+        "fr_id": "RESO-7",
+        "description": "Prevent Deletion of Resource Assigned to Work Center"
+      },
+      {
+        "fr_id": "RESO-8",
+        "description": "Associate Labor Resource Instance to Work Center"
+      },
+      {
+        "fr_id": "RESO-9",
+        "description": "Allocate Shift Hours to Work Center Resource"
+      },
+      {
+        "fr_id": "RESO-10",
+        "description": "Boundary Test: Utilization and Efficiency at 0%"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Create Labor Resource in Manufacturing",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Low",
+      "l2_process": "Resource Creation",
+      "process_name": "Resource Management",
+      "preconditions": "User has security privilege to access Manage Resources page in Manufacturing functional area.",
+      "test_data": "Resource Name: \"John Doe Labor\", Resource Code: \"LD001\", Type: Labor, Usage UOM: \"Hours\"",
+      "steps": [
+        {
+          "action": "Navigate to Manage Resources page via Navigator > Work Definition > Manage Work Areas (or Setup and Maintenance > Offering: Manufacturing and Supply Chain Materials Management > Functional Area: Manufacturing > Task: Manage Production Resources).",
+          "expected_result": "Manage Resources page is displayed."
+        },
+        {
+          "action": "Click the Add Row icon and enter the test data values.",
+          "expected_result": "Fields accept the entered values without validation errors."
+        },
+        {
+          "action": "Save the new resource.",
+          "expected_result": "Resource is created and appears in the resource list with status Active."
+        }
+      ],
+      "expected_result": "Labor resource is successfully created and can be searched on the Manage Resources page.",
+      "business_rules": "Resource name and code must be unique; usage UOM is mandatory for all resources.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Project to Result > Project Management > Manage Project Resources > Create Resource Demand Forecast",
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Resource Pools and Schedules"
+      ]
+    },
+    {
+      "tc_name": "Create Equipment Resource with Usage UOM",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Low",
+      "l2_process": "Resource Creation",
+      "process_name": "Resource Management",
+      "preconditions": "User has access to Manage Resources page in Manufacturing or Maintenance functional area.",
+      "test_data": "Resource Name: \"CNC Machine A\", Resource Code: \"EQ001\", Type: Equipment, Usage UOM: \"Units\", Default Expenditure Type: \"Equipment Usage\"",
+      "steps": [
+        {
+          "action": "Open Manage Resources page (same navigation as previous case).",
+          "expected_result": "Page loads."
+        },
+        {
+          "action": "Add a new row and fill in the equipment resource details.",
+          "expected_result": "All mandatory fields accept the values."
+        },
+        {
+          "action": "Save the resource.",
+          "expected_result": "Equipment resource is persisted and listed."
+        }
+      ],
+      "expected_result": "Equipment resource is created with the specified usage UOM and expenditure type.",
+      "business_rules": "Equipment resources require a usage UOM and an expenditure type belonging to the Usage expenditure type class.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Project to Result > Project Management > Manage Project Resources > Create Resource Demand Forecast",
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Resource Pools and Schedules"
+      ]
+    },
+    {
+      "tc_name": "Prevent Duplicate Resource Name/Code",
+      "test_type": "Negative",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Resource Validation",
+      "process_name": "Resource Management",
+      "preconditions": "A resource with Name \"John Doe Labor\" and Code \"LD001\" already exists.",
+      "test_data": "Resource Name: \"John Doe Labor\", Resource Code: \"LD001\", Type: Labor, Usage UOM: \"Hours\"",
+      "steps": [
+        {
+          "action": "Attempt to create a new resource with the same name and code.",
+          "expected_result": "System displays a validation error indicating duplicate name/code."
+        }
+      ],
+      "expected_result": "Resource creation is blocked; duplicate entries are not allowed.",
+      "business_rules": "Resource name and code must be unique across all resource records.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Resource Pools and Schedules",
+        "Lead to Order > Sales > Manage Trading Community Data Quality > Identify Duplicate Trading Community Information"
+      ]
+    },
+    {
+      "tc_name": "Reject Resource Creation Without Usage UOM",
+      "test_type": "Negative",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Resource Validation",
+      "process_name": "Resource Management",
+      "preconditions": "User is on Manage Resources page.",
+      "test_data": "Resource Name: \"NoUOM Labor\", Resource Code: \"LD002\", Type: Labor, Usage UOM: (blank)",
+      "steps": [
+        {
+          "action": "Enter the resource details leaving the Usage UOM field empty and attempt to save.",
+          "expected_result": "System shows a mandatory field error for Usage UOM."
+        }
+      ],
+      "expected_result": "Resource is not saved; usage UOM is required.",
+      "business_rules": "Every resource must have a defined usage UOM at creation.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Resource Pools and Schedules",
+        "Cloud Service Management > Establish Cloud Service Governance > Generate Cloud Service Strategy > Approve/ Reject Business Case"
+      ]
+    },
+    {
+      "tc_name": "Edit Resource Utilization Percentage",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Resource Maintenance",
+      "process_name": "Resource Management",
+      "preconditions": "A labor resource \"John Doe Labor\" exists with default Utilization = 100%.",
+      "test_data": "New Utilization: 80%",
+      "steps": [
+        {
+          "action": "Search for the resource on Manage Resources page and open the edit form.",
+          "expected_result": "Edit form displays current resource details."
+        },
+        {
+          "action": "Change Utilization field to 80% and save.",
+          "expected_result": "Resource is updated; Utilization shows 80% in the list."
+        }
+      ],
+      "expected_result": "Utilization percentage is successfully updated and persisted.",
+      "business_rules": "Utilization must be a percentage between 0 and 100.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Project to Result > Project Management > Manage Project Resources > Manage Resource Utilization and Analytics",
+        "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Determine Maintenance Requirements"
+      ]
+    },
+    {
+      "tc_name": "Delete Unassociated Resource",
+      "test_type": "Positive",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Resource Deletion",
+      "process_name": "Resource Management",
+      "preconditions": "A resource \"Temp Equipment\" (code EQ999) exists and is not linked to any work center or work order.",
+      "test_data": "Resource Identifier: EQ999",
+      "steps": [
+        {
+          "action": "Locate the resource on Manage Resources page, select it, and click Delete.",
+          "expected_result": "Confirmation dialog appears."
+        },
+        {
+          "action": "Confirm deletion.",
+          "expected_result": "Resource is removed from the list."
+        }
+      ],
+      "expected_result": "Resource is successfully deleted without impact on other records.",
+      "business_rules": "Resources without active associations can be deleted.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Resource Pools and Schedules",
+        "Lead to Order > Sales > Manage Enterprise Resource Information > Manage Resource Information"
+      ]
+    },
+    {
+      "tc_name": "Prevent Deletion of Resource Assigned to Work Center",
+      "test_type": "Negative",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Resource Deletion",
+      "process_name": "Resource Management",
+      "preconditions": "Resource \"CNC Machine A\" (code EQ001) is allocated to Work Center \"WC01\".",
+      "test_data": "Resource Identifier: EQ001",
+      "steps": [
+        {
+          "action": "Attempt to delete the resource from Manage Resources page.",
+          "expected_result": "System blocks deletion and shows an error indicating active associations."
+        }
+      ],
+      "expected_result": "Deletion is prevented; user must remove the association first.",
+      "business_rules": "Resources linked to work centers cannot be deleted until disassociated.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Resource Pools and Schedules",
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Maintenance Work Orders"
+      ]
+    },
+    {
+      "tc_name": "Associate Labor Resource Instance to Work Center",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Resource Association",
+      "process_name": "Resource Management",
+      "preconditions": "Labor resource \"John Doe Labor\" exists; Work Center \"WC01\" is created.",
+      "test_data": "Resource: LD001, Work Center: WC01, Default Units Available: 1",
+      "steps": [
+        {
+          "action": "Navigate to the Work Center detail page (via Maintenance Management > Work Centers).",
+          "expected_result": "Work Center screen opens."
+        },
+        {
+          "action": "Select 'Add Resource' and choose the labor resource LD001, set Default Units Available to 1, and save.",
+          "expected_result": "Resource instance appears under the Work Center's resource list."
+        }
+      ],
+      "expected_result": "Labor resource instance is successfully associated with the work center.",
+      "business_rules": "A work center can have multiple resource instances; each instance must reference a unique resource.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Resource Pools and Schedules",
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Maintenance Work Orders"
+      ]
+    },
+    {
+      "tc_name": "Allocate Shift Hours to Work Center Resource",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Shift Allocation",
+      "process_name": "Resource Management",
+      "preconditions": "Work Center \"WC01\" has resource \"CNC Machine A\" (EQ001) added.",
+      "test_data": "Shift: Day Shift (08:00-16:00), Units Available: 8, Available 24 Hours: No",
+      "steps": [
+        {
+          "action": "Open the resource line for EQ001 within WC01 and click 'Allocate Shift'.",
+          "expected_result": "Shift allocation dialog appears."
+        },
+        {
+          "action": "Select Day Shift, enter Units Available = 8, set Available 24 Hours = No, and save.",
+          "expected_result": "Shift hours are recorded; resource shows assigned shift details."
+        }
+      ],
+      "expected_result": "Shift hours are allocated and reflected in the resource calendar.",
+      "business_rules": "Resources not marked as 24\u2011hour available must have shift assignments defining their availability.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Resource Pools and Schedules",
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Maintenance Work Orders"
+      ]
+    },
+    {
+      "tc_name": "Boundary Test: Utilization and Efficiency at 0%",
+      "test_type": "Boundary",
+      "priority": "Low",
+      "risk": "Medium",
+      "l2_process": "Resource Performance",
+      "process_name": "Resource Management",
+      "preconditions": "Equipment resource \"CNC Machine A\" exists.",
+      "test_data": "Utilization: 0%, Efficiency: 0%",
+      "steps": [
+        {
+          "action": "Edit the resource and set Utilization to 0% and Efficiency to 0%, then save.",
+          "expected_result": "System accepts the values."
+        },
+        {
+          "action": "Create a work order operation that schedules this resource.",
+          "expected_result": "Scheduled duration is extended according to the 0% settings (i.e., effectively infinite or flagged as error)."
+        }
+      ],
+      "expected_result": "System handles 0% values by extending scheduled duration or raising a warning, confirming boundary handling.",
+      "business_rules": "Utilization and Efficiency percentages default to 100%; values below 100% extend scheduled duration proportionally.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Project to Result > Project Management > Manage Project Resources > Manage Resource Utilization and Analytics",
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Resource Pools and Schedules"
+      ]
+    },
+    {
+      "tc_name": "Validate Usage UOM Belongs to Default Service Duration Class",
+      "test_type": "Configuration",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Configuration Validation",
+      "process_name": "Resource Management",
+      "preconditions": "Profile SCM Common: Default Service Duration Class (RCS_DEFAULT_UOM_) is configured with UOM class \"Hours\".",
+      "test_data": "Resource Usage UOM: \"Hours\" (valid), \"Pieces\" (invalid)",
+      "steps": [
+        {
+          "action": "Create a new labor resource using Usage UOM = \"Hours\" and save.",
+          "expected_result": "Resource is saved successfully."
+        },
+        {
+          "action": "Create another resource using Usage UOM = \"Pieces\" and attempt to save.",
+          "expected_result": "System displays validation error that UOM does not belong to the default service duration class."
+        }
+      ],
+      "expected_result": "Only UOMs belonging to the configured class are accepted.",
+      "business_rules": "Resource usage UOM must be part of the UOM class defined in the profile RCS_DEFAULT_UOM_.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Establish Service Level Agreements",
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Resource Pools and Schedules"
+      ]
+    },
+    {
+      "tc_name": "Import HCM Employees as Project Enterprise Labor Resources",
+      "test_type": "Integration",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Integration \u2013 HCM Import",
+      "process_name": "Resource Management",
+      "preconditions": "HCM contains active employee \"Alice Smith\" with primary assignment; user has privilege to run \"Create resources from employees or contingent workers in HCM\" process.",
+      "test_data": "Employee ID: 12345, Resource Name: \"Alice Smith\"",
+      "steps": [
+        {
+          "action": "Navigate to Project Management > Setup and Maintenance > Task: Maintain Project Enterprise Labor Resources.",
+          "expected_result": "Process launch page appears."
+        },
+        {
+          "action": "Run the \"Create resources from employees or contingent workers in HCM\" process.",
+          "expected_result": "Process completes successfully."
+        },
+        {
+          "action": "Search for resource \"Alice Smith\" on the Search and Evaluate Resources page.",
+          "expected_result": "Resource is listed and available for staffing."
+        }
+      ],
+      "expected_result": "Active HCM employees are imported as project labor resources and appear in the resource search index.",
+      "business_rules": "Only employees with an active primary assignment are imported; the search index must be refreshed after import.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Order to Cash > Materials Management and Logistics > Manage Warehouse Administration > Define Labor Resources and Task Types",
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Resource Pools and Schedules"
+      ]
+    },
+    {
+      "tc_name": "Exclude Inactive HCM Employees from Resource Import",
+      "test_type": "Exception",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Integration \u2013 HCM Import",
+      "process_name": "Resource Management",
+      "preconditions": "HCM contains employee \"Bob Jones\" with no active primary assignment.",
+      "test_data": "Employee ID: 67890, Expected Import Result: Not Imported",
+      "steps": [
+        {
+          "action": "Run the same HCM import process as previous case.",
+          "expected_result": "Process completes."
+        },
+        {
+          "action": "Search for resource \"Bob Jones\" on the Search and Evaluate Resources page.",
+          "expected_result": "Resource is not found."
+        }
+      ],
+      "expected_result": "Inactive HCM employees are not created as project resources.",
+      "business_rules": "Import process removes resource availability for employees lacking an active primary assignment.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Resource Pools and Schedules",
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Integration Updates"
+      ]
+    },
+    {
+      "tc_name": "Cost Calculation Uses Selected Expenditure Type for Nonlabor Resource",
+      "test_type": "Reconciliation",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Costing/Reconciliation",
+      "process_name": "Resource Management",
+      "preconditions": "Nonlabor resource \"Training Room\" created with Expenditure Type = \"Equipment Usage\" (Usage class). Project task consumes 4 units of this resource.",
+      "test_data": "Expenditure Type Rate: $50 per unit, Consumed Units: 4",
+      "steps": [
+        {
+          "action": "Create a project task that requests 4 units of the \"Training Room\" resource.",
+          "expected_result": "Task shows resource consumption of 4 units."
+        },
+        {
+          "action": "Run project cost roll\u2011up or view task cost details.",
+          "expected_result": "Cost displayed = 4 units \u00d7 $50 = $200."
+        }
+      ],
+      "expected_result": "Resource cost is calculated using the selected usage expenditure type rates.",
+      "business_rules": "Nonlabor resources must use an expenditure type belonging to the Usage expenditure type class for cost calculations.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Resource Pools and Schedules",
+        "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Financial Framework > Determine Cost Center vs Cost Recovery Strategy (e.g. uplift for capex amortization)"
+      ]
+    },
+    {
+      "tc_name": "Create Nonlabor Equipment Resource with Capacity Consumption",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Nonlabor Resource Creation",
+      "process_name": "Resource Management",
+      "preconditions": "User has access to Manage Nonlabor Resources task in Setup and Maintenance.",
+      "test_data": "Resource Name: \"Copier 3000\", Expenditure Type: \"Equipment Usage\", Equipment Resource Class: Checked, Capacity: 10 copies per day",
+      "steps": [
+        {
+          "action": "Navigate to Manage Nonlabor Resources page.",
+          "expected_result": "Page loads with list of nonlabor resources."
+        },
+        {
+          "action": "Click Add Row, enter the test data, and save.",
+          "expected_result": "Nonlabor equipment resource is created and listed."
+        },
+        {
+          "action": "Assign the resource to a project task that consumes 5 copies.",
+          "expected_result": "Task shows remaining capacity of 5 copies."
+        }
+      ],
+      "expected_result": "Nonlabor equipment resource is created with capacity tracking and can be allocated to projects.",
+      "business_rules": "When Equipment Resource Class is selected, the resource represents a capacity\u2011consumed asset; expenditure type must be of Usage class.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Project to Result > Project Management > Manage Project Resources > Create Resource Demand Forecast",
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Resource Pools and Schedules"
+      ]
+    }
+  ],
+  "review_status": "approved",
+  "duplicates_skipped": 0,
+  "review_notes": "",
+  "reviewed_by": 49,
+  "reviewed_at": "2026-07-28T02:33:41.253283+00:00"
+}

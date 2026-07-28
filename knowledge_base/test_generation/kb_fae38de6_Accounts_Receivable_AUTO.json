@@ -1,0 +1,582 @@
+{
+  "kb_id": "fae38de6-506a-4641-bcf2-5968e54d5055",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-28T00:58:50.982962+00:00",
+  "source": "sme_approved",
+  "oracle_version": "AUTO",
+  "confidence": 0.7,
+  "verified_by_human": true,
+  "expires_at": "2026-10-26T00:58:50.982974+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Accounts Receivable",
+    "oracle_release": "AUTO",
+    "doc_type": "module_seed",
+    "provider": "",
+    "model": "",
+    "source_filename": "",
+    "process_name": "Accounts Receivable \u2014 Coverage Expansion",
+    "business_context_type": "",
+    "business_context_values": []
+  },
+  "keywords": [
+    "account",
+    "accounts",
+    "accounts receivable",
+    "apply",
+    "auto",
+    "autoaccounting",
+    "class",
+    "confirmation",
+    "create",
+    "creation",
+    "default",
+    "define",
+    "derives",
+    "duplicate",
+    "enable",
+    "immediate",
+    "maximum",
+    "method",
+    "missing",
+    "module_seed",
+    "option",
+    "payment",
+    "prevent",
+    "receipt",
+    "reference",
+    "reject",
+    "remit-to",
+    "require",
+    "required",
+    "revenue",
+    "salesperson",
+    "term",
+    "unconfirmed",
+    "validate",
+    "when",
+    "with"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 15,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 4,
+    "negative_count": 4,
+    "boundary_count": 1,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Accounts Receivable \u2014 Coverage Expansion",
+    "module": "Accounts Receivable",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "fr_id": "ACCO-1",
+        "description": "Create Salesperson with Required Reference Accounts"
+      },
+      {
+        "fr_id": "ACCO-2",
+        "description": "Validate Missing Reference Accounts for No Sales Credit"
+      },
+      {
+        "fr_id": "ACCO-3",
+        "description": "Enable Require Salesperson Option and Verify Default Population"
+      },
+      {
+        "fr_id": "ACCO-4",
+        "description": "Create Immediate Payment Term and Assign to Customer"
+      },
+      {
+        "fr_id": "ACCO-5",
+        "description": "Prevent Duplicate Payment Term Creation"
+      },
+      {
+        "fr_id": "ACCO-6",
+        "description": "Create Payment Term with Maximum Description Length"
+      },
+      {
+        "fr_id": "ACCO-7",
+        "description": "Define Receipt Class and Method and Process Customer Payment"
+      },
+      {
+        "fr_id": "ACCO-8",
+        "description": "Reject Receipt Creation When Remit-to Address Missing"
+      },
+      {
+        "fr_id": "ACCO-9",
+        "description": "Apply Receipt with Unconfirmed Confirmation Step"
+      },
+      {
+        "fr_id": "ACCO-10",
+        "description": "AutoAccounting Derives Default Revenue Account on Invoice Entry"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Create Salesperson with Required Reference Accounts",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Low",
+      "l2_process": "Salesperson Management",
+      "process_name": "Accounts Receivable",
+      "preconditions": "System option Require Salesperson is enabled; user with admin role logged in.",
+      "test_data": "User: synthetic_user1, Revenue GL: 4000, Freight GL: 4010, Receivable GL: 1200",
+      "steps": [
+        {
+          "action": "Navigate to Setup and Maintenance \u2192 Search for task 'Create User' and open the Create User page.",
+          "expected_result": "Create User page is displayed."
+        },
+        {
+          "action": "Enter personal details for synthetic_user1 and select 'Salesperson' role.",
+          "expected_result": "User record is saved with Salesperson flag."
+        },
+        {
+          "action": "Assign resources to synthetic_user1 (e.g., responsibility 'Receivables Manager').",
+          "expected_result": "Resources are linked to the user."
+        },
+        {
+          "action": "Define Receivables Salesperson Reference Accounts: map Revenue GL 4000, Freight GL 4010, Receivable GL 1200 to the salesperson.",
+          "expected_result": "Reference accounts are saved without validation errors."
+        },
+        {
+          "action": "Create a test invoice for a customer without specifying a salesperson.",
+          "expected_result": "Invoice is created and the salesperson field defaults to 'No Sales Credit'."
+        }
+      ],
+      "expected_result": "Salesperson is created successfully and default No Sales Credit is applied on transactions lacking a salesperson.",
+      "business_rules": "When Require Salesperson is enabled, transactions without a defined salesperson must use the No Sales Credit default. No Sales Credit must have revenue, freight, and receivable GL accounts assigned.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Order to Cash > Receivables > Process Customer Payments > Clear Accounts Receivable Transactions",
+        "Order to Cash > Receivables > Manage Accounts Receivable Balances > Archive and Purge Accounts Receivable"
+      ]
+    },
+    {
+      "tc_name": "Validate Missing Reference Accounts for No Sales Credit",
+      "test_type": "Negative",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Salesperson Management",
+      "process_name": "Accounts Receivable",
+      "preconditions": "System option Require Salesperson is enabled; No Sales Credit exists without revenue/freight/receivable GL assignments.",
+      "test_data": "No Sales Credit with only Revenue GL defined.",
+      "steps": [
+        {
+          "action": "Attempt to create a debit memo reversal for a transaction that uses No Sales Credit.",
+          "expected_result": "System displays validation error indicating missing freight and receivable GL reference accounts."
+        }
+      ],
+      "expected_result": "Debit memo reversal is blocked until all required reference accounts are defined for No Sales Credit.",
+      "business_rules": "AutoAccounting depends on salesperson; No Sales Credit must have revenue, freight, and receivable GL reference accounts for debit memo reversal and transaction entry.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Order to Cash > Receivables > Process Customer Payments > Clear Accounts Receivable Transactions",
+        "Order to Cash > Receivables > Manage Accounts Receivable Balances > Archive and Purge Accounts Receivable"
+      ]
+    },
+    {
+      "tc_name": "Enable Require Salesperson Option and Verify Default Population",
+      "test_type": "Configuration",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "System Options",
+      "process_name": "Accounts Receivable",
+      "preconditions": "Administrator logged in; no salesperson assigned to any customer.",
+      "test_data": "System option 'Require salesperson' set to true.",
+      "steps": [
+        {
+          "action": "Navigate to Setup and Maintenance \u2192 Search for task 'Manage System Options' and enable 'Require salesperson'.",
+          "expected_result": "Option is saved and active."
+        },
+        {
+          "action": "Create a new invoice for a customer without selecting a salesperson.",
+          "expected_result": "Invoice line shows salesperson field populated with 'No Sales Credit'."
+        }
+      ],
+      "expected_result": "When Require Salesperson is enabled, all new transactions default to No Sales Credit if no salesperson is specified.",
+      "business_rules": "Require salesperson system option forces default salesperson No Sales Credit on all transactions lacking explicit salesperson.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Order to Cash > Receivables > Process Customer Payments > Clear Accounts Receivable Transactions",
+        "Order to Cash > Receivables > Manage Accounts Receivable Balances > Archive and Purge Accounts Receivable"
+      ]
+    },
+    {
+      "tc_name": "Create Immediate Payment Term and Assign to Customer",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Low",
+      "l2_process": "Payment Terms Setup",
+      "process_name": "Accounts Receivable",
+      "preconditions": "User with setup role logged in.",
+      "test_data": "Payment Term Name: IMMEDIATE, Description: Immediate payment, Days: 0",
+      "steps": [
+        {
+          "action": "Navigate to Setup and Maintenance \u2192 Search for task 'Manage Receivables Payment Terms' and open it.",
+          "expected_result": "Manage Receivables Payment Terms page is displayed."
+        },
+        {
+          "action": "Click the Create (+) icon and enter payment term details (IMMEDIATE, 0 days).",
+          "expected_result": "Payment term is saved successfully."
+        },
+        {
+          "action": "Open a customer profile and assign the newly created IMMEDIATE payment term.",
+          "expected_result": "Customer record shows payment term set to IMMEDIATE."
+        },
+        {
+          "action": "Create an invoice for the customer.",
+          "expected_result": "Invoice displays payment term as Immediate."
+        }
+      ],
+      "expected_result": "Payment term is created and correctly applied to customer invoices.",
+      "business_rules": "Payment terms define the due date calculation for invoices; Immediate term results in zero days credit.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Lead to Order > Sales > Manage Customer Contracts > Create Customer Contract",
+        "Order to Cash > Receivables > Process Customer Payments > Clear Accounts Receivable Transactions"
+      ]
+    },
+    {
+      "tc_name": "Prevent Duplicate Payment Term Creation",
+      "test_type": "Negative",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Payment Terms Setup",
+      "process_name": "Accounts Receivable",
+      "preconditions": "Payment term 'NET30' already exists.",
+      "test_data": "Attempted Payment Term Name: NET30, Description: Duplicate entry",
+      "steps": [
+        {
+          "action": "Navigate to Manage Receivables Payment Terms and click Create (+).",
+          "expected_result": "Create Payment Term form appears."
+        },
+        {
+          "action": "Enter payment term name 'NET30' and save.",
+          "expected_result": "System displays error message indicating payment term name already exists."
+        }
+      ],
+      "expected_result": "System blocks creation of duplicate payment term names.",
+      "business_rules": "Payment term names must be unique within the Receivables setup.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Order to Cash > Receivables > Process Customer Payments > Clear Accounts Receivable Transactions",
+        "Order to Cash > Receivables > Manage Accounts Receivable Balances > Archive and Purge Accounts Receivable"
+      ]
+    },
+    {
+      "tc_name": "Create Payment Term with Maximum Description Length",
+      "test_type": "Boundary",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Payment Terms Setup",
+      "process_name": "Accounts Receivable",
+      "preconditions": "User with setup role logged in.",
+      "test_data": "Payment Term Name: LONGDESC, Description: 255-character string",
+      "steps": [
+        {
+          "action": "Navigate to Manage Receivables Payment Terms and click Create (+).",
+          "expected_result": "Create form displayed."
+        },
+        {
+          "action": "Enter name 'LONGDESC' and a description of exactly 255 characters, then save.",
+          "expected_result": "Payment term is saved without truncation errors."
+        }
+      ],
+      "expected_result": "System accepts maximum allowed description length for payment terms.",
+      "business_rules": "Description field for payment terms has a maximum length constraint (e.g., 255 characters).",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Order to Cash > Receivables > Process Customer Payments > Clear Accounts Receivable Transactions",
+        "Order to Cash > Receivables > Manage Accounts Receivable Balances > Archive and Purge Accounts Receivable"
+      ]
+    },
+    {
+      "tc_name": "Define Receipt Class and Method and Process Customer Payment",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Low",
+      "l2_process": "Receipt Processing",
+      "process_name": "Accounts Receivable",
+      "preconditions": "Receipt class 'Standard' and method 'Electronic' defined; customer with open invoice exists.",
+      "test_data": "Receipt Class: Standard, Method: Electronic, Amount: 1000",
+      "steps": [
+        {
+          "action": "Navigate to Receivables \u2192 Receipts and click Create Receipt.",
+          "expected_result": "Create Receipt page appears."
+        },
+        {
+          "action": "Select receipt class 'Standard' and method 'Electronic', enter amount 1000, and apply to open invoice.",
+          "expected_result": "Receipt is saved; accounting entries posted to revenue and receivable GL accounts as defined by the method."
+        },
+        {
+          "action": "Run the Create Receivables Accounting process.",
+          "expected_result": "Subledger accounting entries are generated for the receipt."
+        }
+      ],
+      "expected_result": "Receipt is processed successfully with correct GL postings according to receipt class and method.",
+      "business_rules": "Receipt classes determine processing steps; receipt methods define accounting for receipt entries and applications.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Manage Customer Asset Information > Define Customer Asset",
+        "Order to Cash > Order Fulfillment > Manage Customers > Define Customer Account"
+      ]
+    },
+    {
+      "tc_name": "Reject Receipt Creation When Remit-to Address Missing",
+      "test_type": "Negative",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Receipt Processing",
+      "process_name": "Accounts Receivable",
+      "preconditions": "Customer site does not have a remit-to address defined.",
+      "test_data": "Receipt Amount: 500, No remit-to address",
+      "steps": [
+        {
+          "action": "Attempt to create a receipt for the customer without selecting a remit-to address.",
+          "expected_result": "System displays validation error stating a remit-to address is required to complete the transaction."
+        }
+      ],
+      "expected_result": "Receipt creation is blocked until a remit-to address is defined for the customer site.",
+      "business_rules": "A remit-to address must be provided for any transaction that creates a receipt; otherwise the transaction cannot be completed.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Order to Cash > Receivables > Process Customer Payments > Clear Accounts Receivable Transactions",
+        "Order to Cash > Receivables > Manage Accounts Receivable Balances > Archive and Purge Accounts Receivable"
+      ]
+    },
+    {
+      "tc_name": "Apply Receipt with Unconfirmed Confirmation Step",
+      "test_type": "Exception",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Receipt Processing",
+      "process_name": "Accounts Receivable",
+      "preconditions": "Receipt class requires confirmation step; receipt created but not confirmed.",
+      "test_data": "Receipt ID: R12345, Amount: 250",
+      "steps": [
+        {
+          "action": "Attempt to apply receipt R12345 to an open invoice without completing the confirmation step.",
+          "expected_result": "System prevents application and shows error: 'Confirmation required before applying receipt.'"
+        }
+      ],
+      "expected_result": "Application of receipt fails until required confirmation step is completed.",
+      "business_rules": "Receipt classes may require confirmation before receipt can be applied to invoices.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Order to Cash > Receivables > Process Customer Payments > Clear Accounts Receivable Transactions",
+        "Order to Cash > Receivables > Manage Accounts Receivable Balances > Archive and Purge Accounts Receivable"
+      ]
+    },
+    {
+      "tc_name": "AutoAccounting Derives Default Revenue Account on Invoice Entry",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Low",
+      "l2_process": "Invoice Accounting",
+      "process_name": "Accounts Receivable",
+      "preconditions": "AutoAccounting rules configured with default revenue GL account 4100.",
+      "test_data": "Invoice Line: Product A, Amount: 1500",
+      "steps": [
+        {
+          "action": "Create a new invoice and enter line for Product A.",
+          "expected_result": "Invoice is saved; AutoAccounting runs and assigns default revenue account 4100 to the line."
+        },
+        {
+          "action": "Open Edit Distributions window for the invoice line.",
+          "expected_result": "Distribution shows revenue account 4100."
+        }
+      ],
+      "expected_result": "Invoice line receives default revenue account from AutoAccounting.",
+      "business_rules": "AutoAccounting derives default revenue accounts after invoice entry; these are interim accounting entries.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Order to Cash > Receivables > Process Customer Payments > Clear Accounts Receivable Transactions",
+        "Order to Cash > Receivables > Manage Accounts Receivable Balances > Archive and Purge Accounts Receivable"
+      ]
+    },
+    {
+      "tc_name": "Attempt to Edit Distributions for Project-Related Invoice",
+      "test_type": "Negative",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Invoice Accounting",
+      "process_name": "Accounts Receivable",
+      "preconditions": "Project-related invoice created (project flag set).",
+      "test_data": "Invoice ID: INVPROJ001",
+      "steps": [
+        {
+          "action": "Open the invoice and select 'Edit Distributions' action.",
+          "expected_result": "System displays message: 'No distribution information is displayed for project-related invoices.'"
+        }
+      ],
+      "expected_result": "User cannot edit distributions for project-related invoices as per system design.",
+      "business_rules": "Project-related invoices do not display distribution information; editing is not allowed.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Order to Cash > Receivables > Process Customer Payments > Clear Accounts Receivable Transactions",
+        "Order to Cash > Receivables > Manage Accounts Receivable Balances > Archive and Purge Accounts Receivable"
+      ]
+    },
+    {
+      "tc_name": "Create Receivables Accounting and Verify Subledger Uses Default Accounts",
+      "test_type": "Integration",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Subledger Accounting Integration",
+      "process_name": "Accounts Receivable",
+      "preconditions": "Invoice with AutoAccounting default accounts posted; receipt class and method defined.",
+      "test_data": "Invoice ID: INV001, Receipt ID: REC001",
+      "steps": [
+        {
+          "action": "Run the 'Create Receivables Accounting' program.",
+          "expected_result": "Program completes successfully."
+        },
+        {
+          "action": "Review generated subledger journal entries.",
+          "expected_result": "Journal lines reflect the same GL accounts derived by AutoAccounting (revenue 4100, receivable 1200, etc.) without modification."
+        }
+      ],
+      "expected_result": "Subledger accounting entries match the default accounts from AutoAccounting.",
+      "business_rules": "Create Receivables Accounting accepts default accounting information from AutoAccounting; predefined data is used unless overridden.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Order to Cash > Receivables > Process Customer Payments > Clear Accounts Receivable Transactions",
+        "Order to Cash > Receivables > Manage Accounts Receivable Balances > Close Receivables Accounting Period"
+      ]
+    },
+    {
+      "tc_name": "Reconcile Subledger to General Ledger After Receipt Posting",
+      "test_type": "Reconciliation",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Reconciliation",
+      "process_name": "Accounts Receivable",
+      "preconditions": "Receipt posted and subledger accounting generated.",
+      "test_data": "Receipt ID: REC002, GL Account: 1200 (Receivable)",
+      "steps": [
+        {
+          "action": "Run the Subledger Accounting to General Ledger transfer process.",
+          "expected_result": "Transfer completes and GL journal entries are created."
+        },
+        {
+          "action": "Run a trial balance report for GL account 1200.",
+          "expected_result": "GL balance reflects the receipt amount posted in subledger."
+        }
+      ],
+      "expected_result": "GL balance matches subledger receipt posting, confirming successful reconciliation.",
+      "business_rules": "Subledger Accounting transfers final accounting to General Ledger; balances must reconcile.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Order to Cash > Receivables > Process Customer Payments > Clear Accounts Receivable Transactions",
+        "Order to Cash > Receivables > Manage Accounts Receivable Balances > Archive and Purge Accounts Receivable"
+      ]
+    },
+    {
+      "tc_name": "Revenue Scheduling Over Multiple Periods",
+      "test_type": "Configuration",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Revenue Recognition",
+      "process_name": "Accounts Receivable",
+      "preconditions": "Revenue scheduling rule defined to recognize revenue over 3 months.",
+      "test_data": "Invoice Amount: 3000, Schedule: 1000 per month for 3 months",
+      "steps": [
+        {
+          "action": "Create invoice with the revenue scheduling rule applied.",
+          "expected_result": "Invoice is saved; revenue not yet recognized."
+        },
+        {
+          "action": "Run Revenue Recognition process for month 1.",
+          "expected_result": "First 1000 recognized; subledger entry posted for month 1."
+        },
+        {
+          "action": "Run Revenue Recognition for month 2 and month 3.",
+          "expected_result": "Remaining 2000 recognized in two equal portions; corresponding subledger entries created."
+        }
+      ],
+      "expected_result": "Revenue is recognized correctly across the defined periods according to the scheduling rule.",
+      "business_rules": "Revenue scheduling rules distribute revenue recognition over multiple GL periods; recognition must occur before distributions can be reviewed.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Order to Cash > Receivables > Process Customer Payments > Clear Accounts Receivable Transactions",
+        "Order to Cash > Receivables > Manage Accounts Receivable Balances > Archive and Purge Accounts Receivable"
+      ]
+    },
+    {
+      "tc_name": "Debit Memo Reversal Failure When No Sales Credit Lacks Required GLs",
+      "test_type": "Exception",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Debit Memo Processing",
+      "process_name": "Accounts Receivable",
+      "preconditions": "No Sales Credit exists without freight and receivable GL reference accounts.",
+      "test_data": "Original Invoice ID: INV100, Debit Memo Amount: 200",
+      "steps": [
+        {
+          "action": "Attempt to create a debit memo reversal for INV100.",
+          "expected_result": "System displays error: 'Required GL reference accounts for No Sales Credit are missing; cannot create debit memo reversal.'"
+        }
+      ],
+      "expected_result": "Debit memo reversal is not created until all required GL reference accounts are defined for No Sales Credit.",
+      "business_rules": "Debit memo reversal requires that No Sales Credit have revenue, freight, and receivable GL reference accounts defined.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Order to Cash > Receivables > Process Customer Payments > Clear Accounts Receivable Transactions",
+        "Order to Cash > Receivables > Manage Accounts Receivable Balances > Archive and Purge Accounts Receivable"
+      ]
+    }
+  ],
+  "review_status": "approved",
+  "duplicates_skipped": 0,
+  "review_notes": "",
+  "reviewed_by": 49,
+  "reviewed_at": "2026-07-28T01:51:39.410415+00:00"
+}

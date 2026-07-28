@@ -1,0 +1,569 @@
+{
+  "kb_id": "7ac4015e-3a89-4e70-88d4-077ce987318a",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-28T02:08:26.734430+00:00",
+  "source": "sme_approved",
+  "oracle_version": "AUTO",
+  "confidence": 0.7,
+  "verified_by_human": true,
+  "expires_at": "2026-10-26T02:08:26.734449+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Sales Performance Management",
+    "oracle_release": "AUTO",
+    "doc_type": "module_seed",
+    "provider": "",
+    "model": "",
+    "source_filename": "",
+    "process_name": "Sales Performance Management \u2014 Coverage Expansion",
+    "business_context_type": "",
+    "business_context_values": []
+  },
+  "keywords": [
+    "100%",
+    "agent",
+    "assign",
+    "assistant",
+    "attempt",
+    "auto",
+    "boundary",
+    "calculate",
+    "compensation",
+    "component",
+    "create",
+    "credits",
+    "dispute",
+    "enable",
+    "incentive",
+    "investigation",
+    "module_seed",
+    "multiplan",
+    "multi\u2011measure",
+    "participants",
+    "plan",
+    "process",
+    "reject",
+    "research",
+    "revenue",
+    "sales",
+    "sales performance management",
+    "specific",
+    "submit",
+    "test:",
+    "using",
+    "validate",
+    "when",
+    "with",
+    "within"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 15,
+    "requirements_count": 16,
+    "elapsed_seconds": 0,
+    "positive_count": 9,
+    "negative_count": 2,
+    "boundary_count": 1,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Sales Performance Management \u2014 Coverage Expansion",
+    "module": "Sales Performance Management",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "fr_id": "SALE-1",
+        "description": "Enable AI Agent for Multiplan Migration (Opt\u2011In)"
+      },
+      {
+        "fr_id": "SALE-2",
+        "description": "Attempt AI Agent for Multiplan Migration without Opt\u2011In"
+      },
+      {
+        "fr_id": "SALE-3",
+        "description": "Assign Sales Credits with 100% Revenue Distribution"
+      },
+      {
+        "fr_id": "SALE-4",
+        "description": "Reject Sales Credits when Revenue Percentages Do Not Sum to 100%"
+      },
+      {
+        "fr_id": "SALE-5",
+        "description": "Boundary Test: 0% and 100% Revenue Allocation"
+      },
+      {
+        "fr_id": "SALE-6",
+        "description": "Use Incentive Compensation Credits Investigation Advisor"
+      },
+      {
+        "fr_id": "SALE-7",
+        "description": "Validate Incentive Dispute Research Assistant Workflow"
+      },
+      {
+        "fr_id": "SALE-8",
+        "description": "Submit Incentive Process Using Process Submitter Assistant"
+      },
+      {
+        "fr_id": "SALE-9",
+        "description": "Calculate Specific Participants Within Pay Group"
+      },
+      {
+        "fr_id": "SALE-10",
+        "description": "Create Multi\u2011Measure Plan Component via Redwood Administration"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Enable AI Agent for Multiplan Migration (Opt\u2011In)",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Incentive Compensation",
+      "process_name": "Sales Performance Management",
+      "preconditions": "System administrator has access to Sales Performance Management; feature flag for \"AI Agent for Multiplan Migration\" is available but not yet enabled.",
+      "test_data": "Feature flag identifier: AI_MULTIPLAN_MIGRATION; opt\u2011in value: true",
+      "steps": [
+        {
+          "action": "Navigate to the feature\u2011management page and enable the \"AI Agent for Multiplan Migration\" flag.",
+          "expected_result": "Flag status changes to Enabled and a confirmation message is displayed."
+        },
+        {
+          "action": "Open the Incentive Compensation work area and launch the AI Agent for Multiplan Migration wizard.",
+          "expected_result": "Wizard opens without error and displays migration options."
+        }
+      ],
+      "expected_result": "AI Agent for Multiplan Migration is available for use and can start a migration process.",
+      "business_rules": "Features requiring opt\u2011in must be enabled before they can be accessed.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Rewards Lifecycle > Plan Compensation Strategy > Analyze Sales Compensation Incentive Plans",
+        "Hire to Retire > Rewards Lifecycle > Plan Compensation Strategy > Analyze Performance Incentive Plans"
+      ]
+    },
+    {
+      "tc_name": "Attempt AI Agent for Multiplan Migration without Opt\u2011In",
+      "test_type": "Negative",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Incentive Compensation",
+      "process_name": "Sales Performance Management",
+      "preconditions": "Feature flag for \"AI Agent for Multiplan Migration\" remains disabled.",
+      "test_data": "None",
+      "steps": [
+        {
+          "action": "Navigate to the Incentive Compensation work area and select the AI Agent for Multiplan Migration option.",
+          "expected_result": "System displays an error or warning indicating the feature is not enabled."
+        }
+      ],
+      "expected_result": "User is prevented from accessing the AI Agent; appropriate error message is shown.",
+      "business_rules": "Opt\u2011in required features must be enabled before use.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Rewards Lifecycle > Plan Compensation Strategy > Analyze Sales Compensation Incentive Plans",
+        "Hire to Retire > Rewards Lifecycle > Plan Compensation Strategy > Analyze Performance Incentive Plans"
+      ]
+    },
+    {
+      "tc_name": "Assign Sales Credits with 100% Revenue Distribution",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Sales Credits",
+      "process_name": "Sales Performance Management",
+      "preconditions": "A sales order with total revenue $100 exists; user has permission to manage sales credits.",
+      "test_data": "Salesperson A \u2013 Revenue %: 60; Salesperson B \u2013 Revenue %: 40",
+      "steps": [
+        {
+          "action": "Open the sales order and launch the \"Manage Sales Credits\" dialog.",
+          "expected_result": "Dialog appears showing list of assigned salespeople."
+        },
+        {
+          "action": "Enter the revenue percentages for each salesperson as per test data and save.",
+          "expected_result": "System accepts the entries and displays a confirmation that 100% of revenue is allocated."
+        }
+      ],
+      "expected_result": "Sales credits are saved; each salesperson receives the correct commission proportion.",
+      "business_rules": "Revenue percentages must total exactly 100% of the order revenue.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Lead to Order > Sales > Pursue Leads and Opportunities > Manage Sales Revenue",
+        "Lead to Order > Sales > Analyze Sales > Analyze Sales Performance"
+      ]
+    },
+    {
+      "tc_name": "Reject Sales Credits when Revenue Percentages Do Not Sum to 100%",
+      "test_type": "Negative",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Sales Credits",
+      "process_name": "Sales Performance Management",
+      "preconditions": "A sales order with total revenue $200 exists; user has permission to manage sales credits.",
+      "test_data": "Salesperson A \u2013 Revenue %: 70; Salesperson B \u2013 Revenue %: 20 (total 90)",
+      "steps": [
+        {
+          "action": "Open the \"Manage Sales Credits\" dialog for the order.",
+          "expected_result": "Dialog opens."
+        },
+        {
+          "action": "Enter the percentages as per test data and attempt to save.",
+          "expected_result": "System displays a validation error stating that total revenue percentage must equal 100%."
+        }
+      ],
+      "expected_result": "Save operation is blocked; error message is shown.",
+      "business_rules": "Total revenue percentage assigned to salespeople must equal 100%.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Lead to Order > Sales > Pursue Leads and Opportunities > Manage Sales Revenue",
+        "Lead to Order > Sales > Analyze Sales > Analyze Sales Performance"
+      ]
+    },
+    {
+      "tc_name": "Boundary Test: 0% and 100% Revenue Allocation",
+      "test_type": "Boundary",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Sales Credits",
+      "process_name": "Sales Performance Management",
+      "preconditions": "A sales order with revenue $150 exists.",
+      "test_data": "Salesperson A \u2013 Revenue %: 0; Salesperson B \u2013 Revenue %: 100",
+      "steps": [
+        {
+          "action": "Open \"Manage Sales Credits\" and input the percentages.",
+          "expected_result": "System accepts the values without validation error."
+        },
+        {
+          "action": "Save the credit assignment.",
+          "expected_result": "Credit record is saved; salesperson B receives full commission, salesperson A receives none."
+        }
+      ],
+      "expected_result": "System correctly handles extreme allocation values.",
+      "business_rules": "Revenue percentages may include 0% as long as total equals 100%.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Lead to Order > Sales > Pursue Leads and Opportunities > Manage Sales Revenue",
+        "Lead to Order > Sales > Analyze Sales > Analyze Sales Performance"
+      ]
+    },
+    {
+      "tc_name": "Use Incentive Compensation Credits Investigation Advisor",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Incentive Compensation",
+      "process_name": "Sales Performance Management",
+      "preconditions": "Incentive Compensation plan is active; user has access to the Credits Investigation Advisor.",
+      "test_data": "Plan ID: PC001; Credit ID: CR123",
+      "steps": [
+        {
+          "action": "Navigate to the Credits Investigation Advisor and enter the Credit ID.",
+          "expected_result": "Advisor displays detailed credit information, including source order and calculation basis."
+        },
+        {
+          "action": "Verify that the displayed data matches the expected credit record.",
+          "expected_result": "All fields (order number, amount, salesperson) are correct."
+        }
+      ],
+      "expected_result": "Advisor provides accurate credit details for investigation.",
+      "business_rules": "Credits Investigation Advisor must retrieve credit data from the underlying compensation engine.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Rewards Lifecycle > Plan Compensation Strategy > Analyze Sales Compensation Incentive Plans",
+        "Hire to Retire > Rewards Lifecycle > Plan Compensation Strategy > Analyze Performance Incentive Plans"
+      ]
+    },
+    {
+      "tc_name": "Validate Incentive Dispute Research Assistant Workflow",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Incentive Compensation",
+      "process_name": "Sales Performance Management",
+      "preconditions": "A disputed incentive payment exists; user has role \"Incentive Dispute Analyst\".",
+      "test_data": "Dispute ID: DS456",
+      "steps": [
+        {
+          "action": "Open the Dispute Research Assistant and input the Dispute ID.",
+          "expected_result": "Assistant loads the dispute case and presents relevant transaction and plan data."
+        },
+        {
+          "action": "Perform recommended actions (e.g., approve, reject) using the assistant.",
+          "expected_result": "System records the action and updates dispute status accordingly."
+        }
+      ],
+      "expected_result": "Dispute is processed correctly via the assistant.",
+      "business_rules": "Dispute Research Assistant must enforce business rules for dispute resolution.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Rewards Lifecycle > Plan Compensation Strategy > Analyze Sales Compensation Incentive Plans",
+        "Hire to Retire > Rewards Lifecycle > Plan Compensation Strategy > Analyze Performance Incentive Plans"
+      ]
+    },
+    {
+      "tc_name": "Submit Incentive Process Using Process Submitter Assistant",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Incentive Compensation",
+      "process_name": "Sales Performance Management",
+      "preconditions": "An incentive calculation batch is ready; user has submitter role.",
+      "test_data": "Batch ID: BN789",
+      "steps": [
+        {
+          "action": "Launch the Incentive Process Submitter Assistant and select the batch.",
+          "expected_result": "Assistant shows batch details and a \"Submit\" button."
+        },
+        {
+          "action": "Click \"Submit\" and confirm.",
+          "expected_result": "Batch status changes to Submitted; system logs submission event."
+        }
+      ],
+      "expected_result": "Incentive process batch is successfully submitted.",
+      "business_rules": "Only authorized users can submit incentive calculation batches.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Rewards Lifecycle > Plan Compensation Strategy > Analyze Sales Compensation Incentive Plans",
+        "Hire to Retire > Rewards Lifecycle > Plan Compensation Strategy > Analyze Performance Incentive Plans"
+      ]
+    },
+    {
+      "tc_name": "Calculate Specific Participants Within Pay Group",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Incentive Compensation",
+      "process_name": "Sales Performance Management",
+      "preconditions": "Pay group \"PG01\" contains multiple participants; compensation plan is active.",
+      "test_data": "Pay Group ID: PG01; Calculation Date: 2024\u201112\u201131",
+      "steps": [
+        {
+          "action": "Access the \"Calculate Specific Participants\" feature and specify the pay group and date.",
+          "expected_result": "System runs calculation for only participants in the selected pay group."
+        },
+        {
+          "action": "Review the calculation results.",
+          "expected_result": "Results show incentives for participants in PG01 only."
+        }
+      ],
+      "expected_result": "Calculation is scoped correctly to the specified pay group.",
+      "business_rules": "Participant calculations can be limited to a pay group.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Rewards Lifecycle > Plan Compensation Strategy > Analyze Sales Compensation Incentive Plans",
+        "Hire to Retire > Rewards Lifecycle > Plan Compensation Strategy > Analyze Performance Incentive Plans"
+      ]
+    },
+    {
+      "tc_name": "Create Multi\u2011Measure Plan Component via Redwood Administration",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Incentive Compensation",
+      "process_name": "Sales Performance Management",
+      "preconditions": "Administrator access to Redwood Administration console; compensation plan exists.",
+      "test_data": "Component Name: MultiMeasure01; Measures: Revenue, Units Sold",
+      "steps": [
+        {
+          "action": "In Redwood Administration, select \"Create Multi\u2011Measure Plan Component\" and enter test data.",
+          "expected_result": "Component is created and appears in the plan component list."
+        },
+        {
+          "action": "Assign the new component to an existing incentive plan.",
+          "expected_result": "Plan shows the new component with both measures available for calculation."
+        }
+      ],
+      "expected_result": "Multi\u2011measure component is successfully created and linked to a plan.",
+      "business_rules": "Redwood Administration must allow definition of components with multiple performance measures.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Rewards Lifecycle > Plan Compensation Strategy > Analyze Sales Compensation Incentive Plans",
+        "Hire to Retire > Rewards Lifecycle > Plan Compensation Strategy > Analyze Performance Incentive Plans"
+      ]
+    },
+    {
+      "tc_name": "Run Enhanced Index Creation and Reindexing via ESS Job",
+      "test_type": "Configuration",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Application Composer",
+      "process_name": "Sales Performance Management",
+      "preconditions": "Administrator has access to Application Composer and ESS (Enterprise Scheduler Service).",
+      "test_data": "ESS Job Name: IDX_REINDEX; Target Object: Incentive_Plan",
+      "steps": [
+        {
+          "action": "Create an ESS job using the \"Enhanced Index Creation and Reindexing\" feature for the target object.",
+          "expected_result": "Job definition is saved without error."
+        },
+        {
+          "action": "Submit the job and monitor execution.",
+          "expected_result": "Job completes successfully; index rebuild logs indicate success."
+        }
+      ],
+      "expected_result": "Indexes are rebuilt as per the job configuration.",
+      "business_rules": "Enhanced index jobs must complete without affecting data integrity.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Lead to Order > Sales > Analyze Sales > Analyze Sales Performance",
+        "Acquire to Retire > Asset Lifecycle Management > Analyze Asset Lifecycle Management > Analyze Asset Lifecycle Management Performance"
+      ]
+    },
+    {
+      "tc_name": "Drill Into Rollup Field to Inspect Components and Values",
+      "test_type": "Positive",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Application Composer",
+      "process_name": "Sales Performance Management",
+      "preconditions": "Custom object with a rollup field exists; user has view access.",
+      "test_data": "Object: Sales_Target; Rollup Field: Total_Sales",
+      "steps": [
+        {
+          "action": "Open the record and click the drill\u2011into icon on the rollup field.",
+          "expected_result": "A dialog appears listing all source records and their contribution values."
+        },
+        {
+          "action": "Verify that the summed values equal the rollup field total.",
+          "expected_result": "Sum matches the displayed rollup total."
+        }
+      ],
+      "expected_result": "User can view detailed rollup composition.",
+      "business_rules": "Rollup inspection must reflect current component values.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Lead to Order > Sales > Analyze Sales > Analyze Sales Performance",
+        "Request to Resolution > Customer Service > Analyze Customer Service > Analyze Field Service Performance"
+      ]
+    },
+    {
+      "tc_name": "Get Plan Insights for Administrator",
+      "test_type": "Integration",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Incentive Compensation",
+      "process_name": "Sales Performance Management",
+      "preconditions": "Administrator role assigned; at least one incentive plan is active.",
+      "test_data": "Plan ID: PLN2024",
+      "steps": [
+        {
+          "action": "Select \"Get Plan Insights\" from the administrator menu and choose the plan.",
+          "expected_result": "Insights dashboard loads showing metrics such as total payout, top performers, and variance."
+        },
+        {
+          "action": "Export the insights to PDF.",
+          "expected_result": "PDF file is generated and contains the displayed metrics."
+        }
+      ],
+      "expected_result": "Administrator receives accurate, exportable plan insights.",
+      "business_rules": "Insights must reflect current plan data and be exportable.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Rewards Lifecycle > Plan Compensation Strategy > Analyze Sales Compensation Incentive Plans",
+        "Hire to Retire > Rewards Lifecycle > Plan Compensation Strategy > Analyze Performance Incentive Plans"
+      ]
+    },
+    {
+      "tc_name": "Retire Old Rule Hierarchies",
+      "test_type": "Configuration",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Incentive Compensation",
+      "process_name": "Sales Performance Management",
+      "preconditions": "One or more legacy rule hierarchies exist; user has administrator privileges.",
+      "test_data": "Rule Hierarchy ID: RH_OLD_01",
+      "steps": [
+        {
+          "action": "Navigate to the Rule Hierarchy management screen and select the old hierarchy.",
+          "expected_result": "Hierarchy details are displayed."
+        },
+        {
+          "action": "Choose the \"Retire\" option and confirm.",
+          "expected_result": "Hierarchy status changes to Retired; it is excluded from future calculations."
+        }
+      ],
+      "expected_result": "Old rule hierarchy is successfully retired and no longer participates in incentive calculations.",
+      "business_rules": "Retired hierarchies must be excluded from active compensation processing.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Rewards Lifecycle > Plan Compensation Strategy > Analyze Sales Compensation Incentive Plans",
+        "Hire to Retire > Rewards Lifecycle > Plan Compensation Strategy > Analyze Performance Incentive Plans"
+      ]
+    },
+    {
+      "tc_name": "Maintain Credit and Rollup Rule Assignments via AI Agent",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Incentive Compensation",
+      "process_name": "Sales Performance Management",
+      "preconditions": "AI Agent feature for credit/rollup maintenance is enabled; relevant credit rules exist.",
+      "test_data": "Credit Rule ID: CRL_05; Rollup Rule ID: RRL_03",
+      "steps": [
+        {
+          "action": "Launch the AI Agent for \"Maintain Credit and Rollup Rule Assignments\".",
+          "expected_result": "Agent presents a list of existing credit and rollup rules."
+        },
+        {
+          "action": "Select a credit rule and modify its assignment using the agent's suggestions.",
+          "expected_result": "Changes are saved and reflected in the rule definition."
+        }
+      ],
+      "expected_result": "AI Agent assists in updating credit and rollup rule assignments successfully.",
+      "business_rules": "AI Agent must respect existing rule dependencies while updating assignments.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Rewards Lifecycle > Plan Compensation Strategy > Analyze Sales Compensation Incentive Plans",
+        "Hire to Retire > Rewards Lifecycle > Plan Compensation Strategy > Analyze Performance Incentive Plans"
+      ]
+    }
+  ],
+  "review_status": "approved",
+  "duplicates_skipped": 1,
+  "review_notes": "",
+  "reviewed_by": 49,
+  "reviewed_at": "2026-07-28T02:33:47.981922+00:00"
+}

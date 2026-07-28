@@ -1,0 +1,656 @@
+{
+  "kb_id": "0a77e656-c5b2-4f86-b4f9-5c4aee2826be",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-28T01:32:51.260325+00:00",
+  "source": "sme_approved",
+  "oracle_version": "AUTO",
+  "confidence": 0.7,
+  "verified_by_human": true,
+  "expires_at": "2026-10-26T01:32:51.260332+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "HCM Common",
+    "oracle_release": "AUTO",
+    "doc_type": "module_seed",
+    "provider": "",
+    "model": "",
+    "source_filename": "",
+    "process_name": "HCM Common \u2014 Coverage Expansion",
+    "business_context_type": "",
+    "business_context_values": []
+  },
+  "keywords": [
+    "account",
+    "action",
+    "assistance",
+    "auto",
+    "configure",
+    "create",
+    "default",
+    "delegations",
+    "employee",
+    "enabled",
+    "field",
+    "flexible",
+    "hcm common",
+    "manage",
+    "management",
+    "module_seed",
+    "quick",
+    "redwood",
+    "report",
+    "roles",
+    "self\u2011service",
+    "team",
+    "user",
+    "validate",
+    "values",
+    "with"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 17,
+    "requirements_count": 18,
+    "elapsed_seconds": 0,
+    "positive_count": 12,
+    "negative_count": 4,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "HCM Common \u2014 Coverage Expansion",
+    "module": "HCM Common",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "fr_id": "HCM -1",
+        "description": "Validate default field values in Redwood application"
+      },
+      {
+        "fr_id": "HCM -2",
+        "description": "Create flexible report in Redwood Dashboard"
+      },
+      {
+        "fr_id": "HCM -3",
+        "description": "Employee Self\u2011Service with AI assistance \u2013 positive flow"
+      },
+      {
+        "fr_id": "HCM -4",
+        "description": "Employee Self\u2011Service with AI assistance \u2013 negative AI suggestion"
+      },
+      {
+        "fr_id": "HCM -5",
+        "description": "Team Management with AI assistance \u2013 add team member"
+      },
+      {
+        "fr_id": "HCM -6",
+        "description": "Team Management with AI assistance \u2013 invalid member addition"
+      },
+      {
+        "fr_id": "HCM -7",
+        "description": "Redwood enabled by default for Payroll processing"
+      },
+      {
+        "fr_id": "HCM -8",
+        "description": "Configure roles and delegations \u2013 create delegation"
+      },
+      {
+        "fr_id": "HCM -9",
+        "description": "Configure roles and delegations \u2013 invalid delegation period"
+      },
+      {
+        "fr_id": "HCM -10",
+        "description": "Manage User Account Quick Action Pages \u2013 customize page"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Validate default field values in Redwood application",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Low",
+      "l2_process": "Field Defaults & Validation",
+      "process_name": "HCM Common",
+      "preconditions": "User has access to a Redwood-enabled HCM application; required feature \"Default and Validate Field Values\" is enabled via opt\u2011in.",
+      "test_data": "Synthetic employee record with missing optional fields (e.g., Department, Job) and values that violate validation rules (e.g., negative salary).",
+      "steps": [
+        {
+          "action": "Navigate to the employee creation page in the Redwood application.",
+          "expected_result": "Page loads with Redwood UI components."
+        },
+        {
+          "action": "Leave optional fields blank and enter an invalid salary value.",
+          "expected_result": "System auto\u2011populates default values for blank fields and displays validation messages for the invalid salary."
+        },
+        {
+          "action": "Correct the salary value and submit the form.",
+          "expected_result": "Record is saved successfully with defaulted values persisted."
+        }
+      ],
+      "expected_result": "Default values are applied and validation errors are prevented; record is created successfully.",
+      "business_rules": "Default values must be applied when fields are empty; validation rules must reject invalid data.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Lead to Order > Sales > Manage Subscriptions > Validate and Approve Subscription",
+        "Plan to Perform > Planning, Budgeting and Forecasting > Create and Distribute Plans and Budgets > Validate and Reconcile Plans"
+      ]
+    },
+    {
+      "tc_name": "Create flexible report in Redwood Dashboard",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Reporting",
+      "process_name": "HCM Common",
+      "preconditions": "User has \"Flexible Reporting in Redwood Dashboards\" feature enabled; user has reporting role permission.",
+      "test_data": "Synthetic report definition selecting Employee Name, Hire Date, and Salary with a filter on Salary > 50000.",
+      "steps": [
+        {
+          "action": "Open Redwood Dashboard and select \"Create New Report\".",
+          "expected_result": "Report wizard appears."
+        },
+        {
+          "action": "Add columns Employee Name, Hire Date, Salary and set filter Salary > 50000.",
+          "expected_result": "Columns and filter are accepted; preview shows matching rows."
+        },
+        {
+          "action": "Save the report as \"High Salary Employees\".",
+          "expected_result": "Report is saved and appears in the user\u2019s report list."
+        }
+      ],
+      "expected_result": "Report is created, saved, and displays correct data according to filter.",
+      "business_rules": "Report must respect column selection and filter criteria.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Maintain Asset Financial and Reporting Attributes",
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Report and Reconcile Asset Activities"
+      ]
+    },
+    {
+      "tc_name": "Employee Self\u2011Service with AI assistance \u2013 positive flow",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Self\u2011Service",
+      "process_name": "HCM Common",
+      "preconditions": "Feature \"Employee Self\u2011Service with AI Assistance\" is opted\u2011in; employee user is logged in.",
+      "test_data": "Synthetic employee requesting address change; AI suggestion to use standard address format.",
+      "steps": [
+        {
+          "action": "Navigate to Self\u2011Service > Personal Information.",
+          "expected_result": "Page loads with AI assistance icon."
+        },
+        {
+          "action": "Enter new address and click the AI assistance button.",
+          "expected_result": "AI suggests corrected address format and highlights any issues."
+        },
+        {
+          "action": "Accept AI suggestion and submit the change.",
+          "expected_result": "Change request is submitted and confirmation message displayed."
+        }
+      ],
+      "expected_result": "AI assistance provides correct suggestion; request is processed successfully.",
+      "business_rules": "AI must suggest valid address format and not block submission when accepted.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Rewards Lifecycle > Manage Employee Benefits Enrollment > Manage Life Events with Employee Enrollment Opportunity",
+        "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Background Checks with Partner Integration"
+      ]
+    },
+    {
+      "tc_name": "Employee Self\u2011Service with AI assistance \u2013 negative AI suggestion",
+      "test_type": "Negative",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Self\u2011Service",
+      "process_name": "HCM Common",
+      "preconditions": "Feature \"Employee Self\u2011Service with AI Assistance\" is enabled; employee user is logged in.",
+      "test_data": "Synthetic employee entering an address with invalid characters (e.g., \"@@@###\").",
+      "steps": [
+        {
+          "action": "Navigate to Self\u2011Service > Personal Information and enter the invalid address.",
+          "expected_result": "Address field accepts input."
+        },
+        {
+          "action": "Click the AI assistance button.",
+          "expected_result": "AI returns an error suggestion indicating invalid characters."
+        },
+        {
+          "action": "Attempt to submit the change without correcting the address.",
+          "expected_result": "System blocks submission and displays validation error."
+        }
+      ],
+      "expected_result": "AI correctly identifies invalid input and system prevents submission.",
+      "business_rules": "AI must detect invalid input and enforce validation rules.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Rewards Lifecycle > Manage Employee Benefits Enrollment > Manage Life Events with Employee Enrollment Opportunity",
+        "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Background Checks with Partner Integration"
+      ]
+    },
+    {
+      "tc_name": "Team Management with AI assistance \u2013 add team member",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Team Management",
+      "process_name": "HCM Common",
+      "preconditions": "Feature \"Team Management with AI Assistance\" is opted\u2011in; manager user has appropriate role.",
+      "test_data": "Synthetic team with existing members; new member employee ID 12345.",
+      "steps": [
+        {
+          "action": "Navigate to Team Management page and select a team.",
+          "expected_result": "Team details are displayed with AI assistance icon."
+        },
+        {
+          "action": "Click \"Add Member\" and enter employee ID 12345.",
+          "expected_result": "AI suggests role based on employee\u2019s profile."
+        },
+        {
+          "action": "Accept suggested role and confirm addition.",
+          "expected_result": "Member is added to the team and confirmation appears."
+        }
+      ],
+      "expected_result": "AI suggests appropriate role; member is added successfully.",
+      "business_rules": "AI must recommend a role consistent with employee\u2019s position.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Background Checks with Partner Integration",
+        "Hire to Retire > Rewards Lifecycle > Manage Employee Benefits Enrollment > Manage Life Events with Employee Enrollment Opportunity"
+      ]
+    },
+    {
+      "tc_name": "Team Management with AI assistance \u2013 invalid member addition",
+      "test_type": "Negative",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Team Management",
+      "process_name": "HCM Common",
+      "preconditions": "Feature \"Team Management with AI Assistance\" is enabled; manager user logged in.",
+      "test_data": "Synthetic employee ID that does not exist in the system.",
+      "steps": [
+        {
+          "action": "Navigate to Team Management and attempt to add a non\u2011existent employee ID.",
+          "expected_result": "AI attempts to validate and returns \"Employee not found\"."
+        },
+        {
+          "action": "Attempt to force the addition.",
+          "expected_result": "System blocks the operation and displays error message."
+        }
+      ],
+      "expected_result": "System prevents addition of invalid employee; AI provides appropriate error.",
+      "business_rules": "System must validate employee existence before adding to a team.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Background Checks with Partner Integration",
+        "Hire to Retire > Rewards Lifecycle > Manage Employee Benefits Enrollment > Manage Life Events with Employee Enrollment Opportunity"
+      ]
+    },
+    {
+      "tc_name": "Redwood enabled by default for Payroll processing",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Payroll",
+      "process_name": "HCM Common",
+      "preconditions": "Feature \"Redwood Enabled by Default for Payroll\" is opted\u2011in; payroll run is scheduled.",
+      "test_data": "Synthetic payroll run for period 2024\u201106 with employee salary data.",
+      "steps": [
+        {
+          "action": "Open Payroll Run page; verify Redwood UI is active by default.",
+          "expected_result": "Redwood components (e.g., modern grid) are displayed."
+        },
+        {
+          "action": "Execute payroll run.",
+          "expected_result": "Run completes without UI errors and results are displayed."
+        }
+      ],
+      "expected_result": "Payroll run executes using Redwood UI without requiring manual enablement.",
+      "business_rules": "Redwood must be the default UI for payroll when feature is enabled.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Manage Absences > Manage Absence Processing",
+        "Hire to Retire > Rewards Lifecycle > Define and Manage Compensation > Transfer Data to HR / Payroll"
+      ]
+    },
+    {
+      "tc_name": "Configure roles and delegations \u2013 create delegation",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Security",
+      "process_name": "HCM Common",
+      "preconditions": "Feature \"Configure Roles and Delegations and Manage User Account Quick Action Pages\" is enabled; admin user logged in.",
+      "test_data": "Synthetic role \"HR_Manager\" and delegate user \"john.doe\".",
+      "steps": [
+        {
+          "action": "Navigate to Applications Security > Roles and Delegations.",
+          "expected_result": "Roles list is displayed."
+        },
+        {
+          "action": "Select role \"HR_Manager\" and click \"Add Delegation\".",
+          "expected_result": "Delegation dialog appears."
+        },
+        {
+          "action": "Enter delegate user \"john.doe\" and set delegation period.",
+          "expected_result": "Delegation is saved and appears in the delegation list."
+        }
+      ],
+      "expected_result": "Delegation is created and visible under the role.",
+      "business_rules": "Delegations must be linked to a role and have a valid time window.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Set Up and Configure Asset",
+        "Acquire to Retire > Asset Lifecycle Management > Manage Customer Asset Information > Configure Customer Asset"
+      ]
+    },
+    {
+      "tc_name": "Configure roles and delegations \u2013 invalid delegation period",
+      "test_type": "Negative",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Security",
+      "process_name": "HCM Common",
+      "preconditions": "Feature enabled; admin user logged in.",
+      "test_data": "Delegation start date after end date.",
+      "steps": [
+        {
+          "action": "Attempt to create a delegation with start date 2024\u201108\u201101 and end date 2024\u201107\u201131.",
+          "expected_result": "System displays validation error \"Start date must be before end date\"."
+        }
+      ],
+      "expected_result": "Delegation is not saved; error message is shown.",
+      "business_rules": "Delegation period must be chronologically valid.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Set Up and Configure Asset",
+        "Acquire to Retire > Asset Lifecycle Management > Manage Customer Asset Information > Configure Customer Asset"
+      ]
+    },
+    {
+      "tc_name": "Manage User Account Quick Action Pages \u2013 customize page",
+      "test_type": "Positive",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "User Experience",
+      "process_name": "HCM Common",
+      "preconditions": "Feature enabled; user with customization rights logged in.",
+      "test_data": "Add quick action \"Submit Timesheet\" to user\u2019s home page.",
+      "steps": [
+        {
+          "action": "Navigate to User Account > Quick Action Pages.",
+          "expected_result": "Customization UI appears."
+        },
+        {
+          "action": "Drag \"Submit Timesheet\" onto the home page layout.",
+          "expected_result": "Icon appears on the page."
+        },
+        {
+          "action": "Save changes.",
+          "expected_result": "Page refreshes showing the new quick action."
+        }
+      ],
+      "expected_result": "Quick action page reflects the added shortcut.",
+      "business_rules": "User must be able to customize quick action pages when feature is enabled.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Skills and Knowledge > Manage Super User Network",
+        "Lead to Order > Sales > Manage Trading Community Information > Manage Customer Account Information"
+      ]
+    },
+    {
+      "tc_name": "Resolve HCM Data Security Access using AI assistance \u2013 access denied scenario",
+      "test_type": "Exception",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Security",
+      "process_name": "HCM Common",
+      "preconditions": "Feature \"Resolve HCM Data Security Access using AI Assistance\" is enabled; user lacks access to a confidential employee record.",
+      "test_data": "User attempts to view employee record with restricted security profile.",
+      "steps": [
+        {
+          "action": "User clicks on the restricted employee record.",
+          "expected_result": "Access denied message appears with AI assistance option."
+        },
+        {
+          "action": "User selects AI assistance to request access.",
+          "expected_result": "AI suggests appropriate role or delegation to obtain access."
+        },
+        {
+          "action": "User approves suggested role change.",
+          "expected_result": "Access is granted and record is displayed."
+        }
+      ],
+      "expected_result": "AI correctly identifies required role and grants access after approval.",
+      "business_rules": "AI must propose a valid security role to resolve access issues.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Manage Workforce Records > Share Data Access",
+        "Record to Report > Financial Control > Maintain Accounting Master Data > Maintain Data Access Set Data"
+      ]
+    },
+    {
+      "tc_name": "Redwood Experience: Alerts Composer \u2013 create alert",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Alerts",
+      "process_name": "HCM Common",
+      "preconditions": "Feature \"Redwood Experience: Alerts Composer\" is enabled; user has alert creation permission.",
+      "test_data": "Alert definition: Trigger when employee salary > 200000, send email to HR manager.",
+      "steps": [
+        {
+          "action": "Navigate to Alerts Composer under Redwood Experience.",
+          "expected_result": "Alert creation wizard appears."
+        },
+        {
+          "action": "Define trigger condition and notification details.",
+          "expected_result": "Wizard accepts inputs and shows preview."
+        },
+        {
+          "action": "Save the alert.",
+          "expected_result": "Alert is listed in the Alerts catalog."
+        }
+      ],
+      "expected_result": "Alert is created and stored; trigger logic is saved.",
+      "business_rules": "Alert must fire only when defined condition is met.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Lease Management > Manage Leased Assets > Create Lease",
+        "Cloud Service Management > Optimise Business Adoption of Cloud Services > Evaluate Proposed Cloud Service Updates > Create Proposal in Response to Business event/ Opportunity"
+      ]
+    },
+    {
+      "tc_name": "External Identifiers in Empupdate Atom Feed \u2013 verify presence",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Integration",
+      "process_name": "HCM Common",
+      "preconditions": "Feature \"External Identifiers in Empupdate Atom Feed\" is enabled; integration endpoint configured.",
+      "test_data": "Synthetic employee update payload containing externalId \"EXT12345\".",
+      "steps": [
+        {
+          "action": "Trigger an employee update via the Empupdate Atom feed.",
+          "expected_result": "Feed is generated."
+        },
+        {
+          "action": "Inspect the Atom entry for the employee.",
+          "expected_result": "External identifier element with value \"EXT12345\" is present."
+        }
+      ],
+      "expected_result": "External identifier is correctly included in the feed.",
+      "business_rules": "External identifiers must be emitted in the Empupdate feed when feature is active.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Manage Person Identifiers for External Applications",
+        "Record to Report > Financial Control > Manage Indirect Taxes > External Tax Partner Integration"
+      ]
+    },
+    {
+      "tc_name": "Nonworkers in Empassignment Atom Feed \u2013 verify inclusion",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Integration",
+      "process_name": "HCM Common",
+      "preconditions": "Feature \"Nonworkers in Empassignment Atom Feed\" is enabled; a nonworker (e.g., contractor) exists.",
+      "test_data": "Synthetic nonworker record with personId \"P99999\".",
+      "steps": [
+        {
+          "action": "Generate Empassignment Atom feed.",
+          "expected_result": "Feed is produced."
+        },
+        {
+          "action": "Search feed for personId \"P99999\".",
+          "expected_result": "Entry for the nonworker appears with appropriate assignment data."
+        }
+      ],
+      "expected_result": "Nonworker records are included in the Empassignment feed.",
+      "business_rules": "Feed must contain both workers and nonworkers when feature is enabled.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Integration Updates",
+        "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Background Checks with Partner Integration"
+      ]
+    },
+    {
+      "tc_name": "Remove Person Information REST support \u2013 verify deprecation",
+      "test_type": "Negative",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Data Loader",
+      "process_name": "HCM Common",
+      "preconditions": "Feature \"Remove Person Information REST Support\" was removed in HCM Data Loader 26C.",
+      "test_data": "Attempt to call REST endpoint /hcm/person/remove with synthetic payload.",
+      "steps": [
+        {
+          "action": "Send HTTP DELETE request to the removed endpoint.",
+          "expected_result": "Service returns 404 Not Found or appropriate error indicating endpoint is unavailable."
+        }
+      ],
+      "expected_result": "API call fails, confirming removal of REST support.",
+      "business_rules": "Deprecated REST endpoints must no longer be accessible.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Lead to Order > Sales > Manage Trading Community Information > Manage Person Information",
+        "Acquire to Retire > Asset Lifecycle Management > Manage Customer Asset Information > Manage Customer Asset Meter Information"
+      ]
+    },
+    {
+      "tc_name": "Business Object Enhancements \u2013 validate new attribute presence",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Data Model",
+      "process_name": "HCM Common",
+      "preconditions": "Feature \"Business Object Enhancements\" is enabled in HCM Data Loader.",
+      "test_data": "Synthetic load file containing new attribute \"EmployeeCategory\" for employee records.",
+      "steps": [
+        {
+          "action": "Run HCM Data Loader with the load file.",
+          "expected_result": "Load process completes without errors."
+        },
+        {
+          "action": "Query the employee business object for the loaded record.",
+          "expected_result": "Attribute \"EmployeeCategory\" is present and holds the loaded value."
+        }
+      ],
+      "expected_result": "New business object attribute is persisted correctly.",
+      "business_rules": "Enhanced business objects must store additional attributes introduced by the feature.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Record to Report > Financial Control > Maintain Accounting Master Data > Maintain Business Unit Data",
+        "Cloud Service Management > Establish Cloud Service Governance > Generate Cloud Service Strategy > Approve/ Reject Business Case"
+      ]
+    },
+    {
+      "tc_name": "AI Agent: Spreadsheet Data Loader Advisor \u2013 suggestion validation",
+      "test_type": "Positive",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Data Loader",
+      "process_name": "HCM Common",
+      "preconditions": "Feature \"AI Agent: Spreadsheet Data Loader Advisor for HSDL\" is enabled; user opens a spreadsheet data loader session.",
+      "test_data": "Spreadsheet with missing mandatory column \"PersonNumber\".",
+      "steps": [
+        {
+          "action": "Open the spreadsheet in the HSDL UI.",
+          "expected_result": "AI Advisor panel appears."
+        },
+        {
+          "action": "AI Advisor detects missing column and suggests adding it.",
+          "expected_result": "Suggestion is displayed with guidance."
+        },
+        {
+          "action": "User accepts suggestion and adds the column.",
+          "expected_result": "Spreadsheet updates and validation passes."
+        }
+      ],
+      "expected_result": "AI Advisor correctly identifies missing mandatory data and guides user to fix it.",
+      "business_rules": "AI assistance must provide actionable recommendations for data load preparation.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Secure Cloud Applications and Data > Manage Data",
+        "Hire to Retire > Employee Lifecycle > Manage Workforce Records > Share Data Access"
+      ]
+    }
+  ],
+  "review_status": "approved",
+  "duplicates_skipped": 1,
+  "review_notes": "",
+  "reviewed_by": 49,
+  "reviewed_at": "2026-07-28T01:51:29.317644+00:00"
+}

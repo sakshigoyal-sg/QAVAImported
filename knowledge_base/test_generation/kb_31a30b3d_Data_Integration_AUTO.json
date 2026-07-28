@@ -1,0 +1,669 @@
+{
+  "kb_id": "31a30b3d-8659-41ab-8226-384716c9bb53",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-28T02:36:47.420272+00:00",
+  "source": "sme_approved",
+  "oracle_version": "AUTO",
+  "confidence": 0.7,
+  "verified_by_human": true,
+  "expires_at": "2026-10-26T02:36:47.420283+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Data Integration",
+    "oracle_release": "AUTO",
+    "doc_type": "module_seed",
+    "provider": "",
+    "model": "",
+    "source_filename": "",
+    "process_name": "Data Integration \u2014 Coverage Expansion",
+    "business_context_type": "",
+    "business_context_values": []
+  },
+  "keywords": [
+    "auto",
+    "boundary",
+    "bulk",
+    "copy",
+    "customers",
+    "data",
+    "data integration",
+    "extract",
+    "file-based",
+    "fusion",
+    "import",
+    "information",
+    "items",
+    "java",
+    "load",
+    "maximum",
+    "modify",
+    "module_seed",
+    "oracle",
+    "orders",
+    "payables",
+    "payment",
+    "product",
+    "remove",
+    "rows",
+    "sales",
+    "test",
+    "trading",
+    "unnecessary",
+    "upload",
+    "using"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 17,
+    "requirements_count": 17,
+    "elapsed_seconds": 0,
+    "positive_count": 6,
+    "negative_count": 4,
+    "boundary_count": 1,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Data Integration \u2014 Coverage Expansion",
+    "module": "Data Integration",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "fr_id": "DATA-1",
+        "description": "Upload Items via Product Information Management Work Area"
+      },
+      {
+        "fr_id": "DATA-2",
+        "description": "Upload Customers via Oracle Trading Community Model"
+      },
+      {
+        "fr_id": "DATA-3",
+        "description": "Upload Sales Orders to Fusion Order Management"
+      },
+      {
+        "fr_id": "DATA-4",
+        "description": "File-Based Import of Payables Payment Requests \u2013 Valid Template"
+      },
+      {
+        "fr_id": "DATA-5",
+        "description": "File-Based Import of Payables Payment Requests \u2013 Missing Required Column"
+      },
+      {
+        "fr_id": "DATA-6",
+        "description": "Bulk Data Load Using Java Utility \u2013 Successful Load"
+      },
+      {
+        "fr_id": "DATA-7",
+        "description": "Bulk Data Load Using Java Utility \u2013 Invalid Authentication"
+      },
+      {
+        "fr_id": "DATA-8",
+        "description": "Extract Copy and Modify \u2013 Worker Extract Filter by Location"
+      },
+      {
+        "fr_id": "DATA-9",
+        "description": "Extract Copy \u2013 Remove Unnecessary Data Group (Positions)"
+      },
+      {
+        "fr_id": "DATA-10",
+        "description": "Boundary Test \u2013 Maximum Rows per File for Item Import"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Upload Items via Product Information Management Work Area",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Item Data Load",
+      "process_name": "Data Integration",
+      "preconditions": "User has role 'Product Information Management Administrator' and access to the work area; source CSV file prepared with required item attributes.",
+      "test_data": "CSV file with 10 valid item records (Item ID, Description, Category, Unit of Measure).",
+      "steps": [
+        {
+          "action": "Navigate to the Product Information Management work area.",
+          "expected_result": "Work area loads successfully."
+        },
+        {
+          "action": "Select 'Import Data' and choose the prepared CSV file.",
+          "expected_result": "File is accepted and validation passes."
+        },
+        {
+          "action": "Submit the import job.",
+          "expected_result": "Import job starts and completes without errors."
+        },
+        {
+          "action": "Run a query on the Item master to verify records.",
+          "expected_result": "All 10 items appear with correct attribute values."
+        }
+      ],
+      "expected_result": "All items from the CSV are created in the Item master.",
+      "business_rules": "Each item must have a unique Item ID and a valid Category reference.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Product Lifecycle Management > Product Management > Administer Product Master Data > Manage Product Data Tools",
+        "Product Lifecycle Management > Product Management > Manage Product Commercialization > Consolidate Product Data"
+      ]
+    },
+    {
+      "tc_name": "Upload Customers via Oracle Trading Community Model",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Customer Data Load",
+      "process_name": "Data Integration",
+      "preconditions": "User assigned to 'Trading Community Administrator' role; CSV file with required customer fields prepared.",
+      "test_data": "CSV containing 5 customer records (Customer Number, Name, Primary Site, Region).",
+      "steps": [
+        {
+          "action": "Open the Trading Community Model work area.",
+          "expected_result": "Interface loads."
+        },
+        {
+          "action": "Choose 'Import Customers' and upload the CSV.",
+          "expected_result": "File passes schema validation."
+        },
+        {
+          "action": "Execute the import process.",
+          "expected_result": "Process completes and displays a success summary."
+        },
+        {
+          "action": "Search for each Customer Number in the system.",
+          "expected_result": "All 5 customers are found with correct site and region data."
+        }
+      ],
+      "expected_result": "Customers are created and linked to their sites and regions.",
+      "business_rules": "Customer Number must be unique; Region must exist in the system.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Lead to Order > Sales > Acquire Trading Community Information > Import Trading Community Information",
+        "Lead to Order > Sales > Acquire Trading Community Information > Purchase Trading Community Information"
+      ]
+    },
+    {
+      "tc_name": "Upload Sales Orders to Fusion Order Management",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Sales Order Data Load",
+      "process_name": "Data Integration",
+      "preconditions": "User has 'Order Management Administrator' role; Sales Order CSV prepared with mandatory fields.",
+      "test_data": "CSV with 3 sales orders (Order Number, Customer, Item, Quantity, Order Date).",
+      "steps": [
+        {
+          "action": "Navigate to Order Management work area.",
+          "expected_result": "Work area opens."
+        },
+        {
+          "action": "Select 'Import Sales Orders' and upload the CSV.",
+          "expected_result": "File validation succeeds."
+        },
+        {
+          "action": "Run the import batch.",
+          "expected_result": "Batch completes with status 'Processed'."
+        },
+        {
+          "action": "Open each Order Number in Order Management.",
+          "expected_result": "Orders display correct line items and quantities."
+        }
+      ],
+      "expected_result": "Sales orders are created and ready for fulfillment.",
+      "business_rules": "Customer must exist; Item must be active; Quantity must be > 0.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Order to Cash > Order Fulfillment > Manage Sales Orders > Create Sales Orders",
+        "Order to Cash > Order Fulfillment > Manage Sales Orders > Process Sales Orders"
+      ]
+    },
+    {
+      "tc_name": "File-Based Import of Payables Payment Requests \u2013 Valid Template",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Payables Payment Request Import",
+      "process_name": "Data Integration",
+      "preconditions": "User has 'Payables Manager' role; predefined XLSM template downloaded and filled.",
+      "test_data": "CSV generated from the template with 2 payment request rows (Supplier, Invoice Number, Amount, Currency).",
+      "steps": [
+        {
+          "action": "Prepare the CSV using the predefined template.",
+          "expected_result": "CSV matches template schema."
+        },
+        {
+          "action": "Navigate to the 'Import Payment Requests' scheduled process.",
+          "expected_result": "Process screen appears."
+        },
+        {
+          "action": "Upload the CSV and submit the process.",
+          "expected_result": "Process runs and shows 'Success' for both rows."
+        },
+        {
+          "action": "Search Payables for the created payment requests.",
+          "expected_result": "Both payment requests are visible with correct details."
+        }
+      ],
+      "expected_result": "Payment requests are created from the imported data.",
+      "business_rules": "Supplier must be active; Amount must be positive; Currency must be supported.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Rewards Lifecycle - Payroll > Manage Off-Cycle Payroll > Payment Reissue Request",
+        "Acquire to Retire > Asset Lifecycle Management > Acquire Assets > Initiate Asset Acquisition Request"
+      ]
+    },
+    {
+      "tc_name": "File-Based Import of Payables Payment Requests \u2013 Missing Required Column",
+      "test_type": "Negative",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Payables Payment Request Import",
+      "process_name": "Data Integration",
+      "preconditions": "User has appropriate role; CSV created without the mandatory 'Amount' column.",
+      "test_data": "CSV with columns Supplier, Invoice Number, Currency only.",
+      "steps": [
+        {
+          "action": "Attempt to upload the incomplete CSV via the Import Payment Requests process.",
+          "expected_result": "System rejects the file and displays a validation error indicating missing required column."
+        }
+      ],
+      "expected_result": "Import fails with a clear error about the missing 'Amount' column.",
+      "business_rules": "All required columns defined in the template must be present.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Rewards Lifecycle - Payroll > Manage Off-Cycle Payroll > Payment Reissue Request",
+        "Acquire to Retire > Asset Lifecycle Management > Acquire Assets > Initiate Asset Acquisition Request"
+      ]
+    },
+    {
+      "tc_name": "Bulk Data Load Using Java Utility \u2013 Successful Load",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Java Bulk Loader Integration",
+      "process_name": "Data Integration",
+      "preconditions": "Java utility compiled; configuration file points to a valid ERP web service endpoint; CSV file with 50 valid finance journal lines prepared.",
+      "test_data": "CSV with fields: Ledger, Account, Debit/Credit, Amount, Description.",
+      "steps": [
+        {
+          "action": "Execute the Java command line tool with the configuration and CSV file.",
+          "expected_result": "Tool connects to ERP web service and uploads all 50 lines."
+        },
+        {
+          "action": "Monitor the tool output for success messages.",
+          "expected_result": "Output shows 'Upload completed successfully' with count 50."
+        },
+        {
+          "action": "Verify in ERP Finance UI that the journal entries exist.",
+          "expected_result": "All 50 journal lines are present and balanced."
+        }
+      ],
+      "expected_result": "Data is loaded via the Java utility without errors.",
+      "business_rules": "Web service authentication must succeed; data must conform to journal line schema.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Secure Cloud Applications and Data > Manage Data",
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Integration Updates"
+      ]
+    },
+    {
+      "tc_name": "Bulk Data Load Using Java Utility \u2013 Invalid Authentication",
+      "test_type": "Negative",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Java Bulk Loader Integration",
+      "process_name": "Data Integration",
+      "preconditions": "Java utility configured with incorrect credentials; CSV file is valid.",
+      "test_data": "Valid CSV as in previous case.",
+      "steps": [
+        {
+          "action": "Run the Java utility with the bad credentials.",
+          "expected_result": "Utility fails to authenticate and aborts with an authentication error."
+        }
+      ],
+      "expected_result": "No data is loaded; error log indicates authentication failure.",
+      "business_rules": "Valid credentials are required for web service access.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Secure Cloud Applications and Data > Manage Data",
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Integration Updates"
+      ]
+    },
+    {
+      "tc_name": "Extract Copy and Modify \u2013 Worker Extract Filter by Location",
+      "test_type": "Positive",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "HCM Data Extract",
+      "process_name": "Data Integration",
+      "preconditions": "User has 'HCM Extract Designer' role; predefined Worker extract is available.",
+      "test_data": "Copy of Worker extract with filter expression 'Location = ''NYC''' applied.",
+      "steps": [
+        {
+          "action": "Create a copy of the predefined Worker extract.",
+          "expected_result": "Copy appears in the extract list."
+        },
+        {
+          "action": "Edit the copy and add filter criteria for Location = NYC.",
+          "expected_result": "Filter is saved without validation errors."
+        },
+        {
+          "action": "Run the extract.",
+          "expected_result": "Extract completes and returns only workers assigned to NYC location."
+        }
+      ],
+      "expected_result": "Extract returns a subset of workers matching the filter.",
+      "business_rules": "Filter expressions must use valid Fast Formula syntax.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Track Asset Assignment and Location",
+        "Cloud Service Management > Manage Cloud Service > Secure Cloud Applications and Data > Manage Data"
+      ]
+    },
+    {
+      "tc_name": "Extract Copy \u2013 Remove Unnecessary Data Group (Positions)",
+      "test_type": "Configuration",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "HCM Data Extract",
+      "process_name": "Data Integration",
+      "preconditions": "User has extract copy privileges; predefined Work Structure extract is available.",
+      "test_data": "Copy of Work Structure extract with Positions data group removed.",
+      "steps": [
+        {
+          "action": "Copy the Work Structure predefined extract.",
+          "expected_result": "Copy is created."
+        },
+        {
+          "action": "Edit the copy and deselect the Positions data group.",
+          "expected_result": "Positions group is removed from the extract definition."
+        },
+        {
+          "action": "Run the extract.",
+          "expected_result": "Extract completes and does not include any position records."
+        }
+      ],
+      "expected_result": "Extract output excludes positions, reducing file size.",
+      "business_rules": "Only selected data groups are included in the extract output.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Secure Cloud Applications and Data > Manage Data",
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Integration Updates"
+      ]
+    },
+    {
+      "tc_name": "Boundary Test \u2013 Maximum Rows per File for Item Import",
+      "test_type": "Boundary",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Item Data Load",
+      "process_name": "Data Integration",
+      "preconditions": "System documentation indicates a maximum of 10,000 rows per import file.",
+      "test_data": "CSV file containing exactly 10,000 valid item rows.",
+      "steps": [
+        {
+          "action": "Upload the 10,000\u2011row CSV via the Item import function.",
+          "expected_result": "File is accepted and processing starts."
+        },
+        {
+          "action": "Monitor the batch job until completion.",
+          "expected_result": "Job finishes with status 'Processed' and no row\u2011level errors."
+        }
+      ],
+      "expected_result": "All 10,000 items are loaded successfully.",
+      "business_rules": "Import file size limit is 10,000 rows.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Test and Accept Asset",
+        "Cloud Service Management > Manage Cloud Service > Secure Cloud Applications and Data > Manage Data"
+      ]
+    },
+    {
+      "tc_name": "Boundary Test \u2013 Exceed Maximum Rows for Item Import",
+      "test_type": "Negative",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Item Data Load",
+      "process_name": "Data Integration",
+      "preconditions": "Same as previous case.",
+      "test_data": "CSV file containing 10,001 item rows.",
+      "steps": [
+        {
+          "action": "Attempt to upload the 10,001\u2011row CSV.",
+          "expected_result": "System rejects the file and displays an error about exceeding the row limit."
+        }
+      ],
+      "expected_result": "Import is blocked; no data is loaded.",
+      "business_rules": "Maximum rows per import file is enforced.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Test and Accept Asset",
+        "Cloud Service Management > Manage Cloud Service > Secure Cloud Applications and Data > Manage Data"
+      ]
+    },
+    {
+      "tc_name": "Exception Handling \u2013 Invalid Data Type in Customer Import",
+      "test_type": "Exception",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Customer Data Load",
+      "process_name": "Data Integration",
+      "preconditions": "Customer import expects numeric Region Code; CSV contains an alphabetic string.",
+      "test_data": "CSV with a customer record where Region Code = 'ABC'.",
+      "steps": [
+        {
+          "action": "Upload the CSV via the Customer import screen.",
+          "expected_result": "Validation fails for the row with a data type mismatch error."
+        },
+        {
+          "action": "Check the import error log.",
+          "expected_result": "Error log lists the specific row and describes the invalid data type."
+        }
+      ],
+      "expected_result": "Import process aborts for the offending row while processing other valid rows.",
+      "business_rules": "Region Code must be numeric as defined in the data model.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Order to Cash > Order Fulfillment > Manage Customers > Manage Customer Data Uploads",
+        "Order to Cash > Receivables > Manage Collections > Manage Customer Data"
+      ]
+    },
+    {
+      "tc_name": "Reconciliation \u2013 Verify Item Data Consistency After Import",
+      "test_type": "Reconciliation",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Item Data Load",
+      "process_name": "Data Integration",
+      "preconditions": "Item import completed successfully; source CSV is retained.",
+      "test_data": "Source CSV with 20 items.",
+      "steps": [
+        {
+          "action": "Run a report that extracts all Item records (Item ID, Description, Category).",
+          "expected_result": "Report returns 20 rows."
+        },
+        {
+          "action": "Compare report output to source CSV.",
+          "expected_result": "All fields match exactly; no missing or extra records."
+        }
+      ],
+      "expected_result": "Data in Fusion matches source data exactly.",
+      "business_rules": "Import must be lossless; no transformation errors.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Secure Cloud Applications and Data > Manage Data",
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Integration Updates"
+      ]
+    },
+    {
+      "tc_name": "Integration \u2013 Load Customer Sites via External Data Integration Service (EDI)",
+      "test_type": "Integration",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Customer Site Integration",
+      "process_name": "Data Integration",
+      "preconditions": "External system configured to send Customer Site XML messages to the Oracle Integration Cloud endpoint; Oracle Fusion has a subscribed integration flow.",
+      "test_data": "Sample XML payload containing a new Customer Site (Site ID, Address, Region).",
+      "steps": [
+        {
+          "action": "Trigger the external system to send the XML payload.",
+          "expected_result": "Payload reaches the Integration Cloud endpoint."
+        },
+        {
+          "action": "Integration flow processes the payload and calls the Customer Site import service.",
+          "expected_result": "Service returns success status."
+        },
+        {
+          "action": "In Fusion, search for the new Customer Site.",
+          "expected_result": "Site appears with correct address and region."
+        }
+      ],
+      "expected_result": "Customer Site is created via the integration flow.",
+      "business_rules": "Payload must conform to the defined XSD; region must exist.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Order to Cash > Order Fulfillment > Manage Customers > Manage Customer Data Uploads",
+        "Order to Cash > Receivables > Manage Collections > Manage Customer Data"
+      ]
+    },
+    {
+      "tc_name": "Integration \u2013 Export Configuration from One Environment and Import into Another",
+      "test_type": "Integration",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Configuration Migration",
+      "process_name": "Data Integration",
+      "preconditions": "Source environment has a custom data load configuration (e.g., a mapping for Item import); Export utility is available.",
+      "test_data": "Exported XML/ZIP file containing the configuration.",
+      "steps": [
+        {
+          "action": "Run the Export utility in the source environment.",
+          "expected_result": "Configuration file is generated."
+        },
+        {
+          "action": "Transfer the file to the target environment.",
+          "expected_result": "File is accessible in the target environment."
+        },
+        {
+          "action": "Run the Import utility in the target environment.",
+          "expected_result": "Import completes and the custom configuration appears in the target system."
+        }
+      ],
+      "expected_result": "Configuration is replicated across environments without manual recreation.",
+      "business_rules": "Exported configuration must be compatible with the target version.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Secure Cloud Applications and Data > Manage Data",
+        "Cloud Service Management > Manage Cloud Service > Manage Environments > Manage Environment Lifecycle"
+      ]
+    },
+    {
+      "tc_name": "Negative \u2013 Attempt to Import Duplicate Sales Order Numbers",
+      "test_type": "Negative",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Sales Order Data Load",
+      "process_name": "Data Integration",
+      "preconditions": "An existing sales order with Order Number 'SO1001' already exists.",
+      "test_data": "CSV containing a new sales order with Order Number 'SO1001'.",
+      "steps": [
+        {
+          "action": "Upload the CSV via the Sales Order import function.",
+          "expected_result": "Import process flags the duplicate order number and rejects the row."
+        },
+        {
+          "action": "Review the error report.",
+          "expected_result": "Error indicates 'Duplicate Order Number' for the affected row."
+        }
+      ],
+      "expected_result": "Duplicate order is not created; existing order remains unchanged.",
+      "business_rules": "Order Number must be unique across the system.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Manage Order Promising > Collect Order Promising Reference and Transaction Data",
+        "Source to Pay > Purchasing > Manage Purchase Orders > Manage Purchase Order Lifecycle Electronic Data Interface (EDI)"
+      ]
+    },
+    {
+      "tc_name": "Exception \u2013 Interface Table Constraint Violation for Payables Payment Request",
+      "test_type": "Exception",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Payables Payment Request Import",
+      "process_name": "Data Integration",
+      "preconditions": "Interface table has a NOT NULL constraint on 'Supplier_ID'. CSV omits this column for one row.",
+      "test_data": "CSV with two rows; second row missing Supplier_ID.",
+      "steps": [
+        {
+          "action": "Load the CSV into the payment request interface table using the Load Interface File process.",
+          "expected_result": "Load succeeds for the first row; second row fails with constraint violation."
+        },
+        {
+          "action": "Run the Import Payment Requests scheduled process.",
+          "expected_result": "Process processes the valid row and logs an error for the invalid row."
+        }
+      ],
+      "expected_result": "Only the valid payment request is created; error details are captured for the failed row.",
+      "business_rules": "All mandatory interface columns must be populated before import.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Rewards Lifecycle - Payroll > Manage Off-Cycle Payroll > Payment Reissue Request",
+        "Source to Pay > Purchasing > Manage Purchase Orders > Manage Purchase Order Lifecycle Electronic Data Interface (EDI)"
+      ]
+    }
+  ],
+  "review_status": "approved",
+  "duplicates_skipped": 0,
+  "review_notes": "",
+  "reviewed_by": 49,
+  "reviewed_at": "2026-07-28T05:08:34.721225+00:00"
+}

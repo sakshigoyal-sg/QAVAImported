@@ -1,0 +1,543 @@
+{
+  "kb_id": "e09a0e35-336e-4614-be31-f8469d377c47",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-28T02:05:31.022686+00:00",
+  "source": "sme_approved",
+  "oracle_version": "AUTO",
+  "confidence": 0.7,
+  "verified_by_human": true,
+  "expires_at": "2026-10-26T02:05:31.022692+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Knowledge Management",
+    "oracle_release": "AUTO",
+    "doc_type": "module_seed",
+    "provider": "",
+    "model": "",
+    "source_filename": "",
+    "process_name": "Knowledge Management \u2014 Coverage Expansion",
+    "business_context_type": "",
+    "business_context_values": []
+  },
+  "keywords": [
+    "agent",
+    "answering",
+    "article",
+    "articles",
+    "attempt",
+    "attribute",
+    "authoring",
+    "auto",
+    "connector",
+    "content",
+    "create",
+    "custom",
+    "dates",
+    "enable",
+    "event",
+    "external",
+    "generate",
+    "import",
+    "index",
+    "knowledge",
+    "knowledge management",
+    "lifecycle",
+    "listen",
+    "lists",
+    "mark",
+    "module_seed",
+    "opt\u2011in",
+    "question",
+    "searchable",
+    "sharepoint",
+    "site",
+    "when",
+    "with"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 13,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 5,
+    "negative_count": 2,
+    "boundary_count": 1,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Knowledge Management \u2014 Coverage Expansion",
+    "module": "Knowledge Management",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "fr_id": "KNOW-1",
+        "description": "Create Knowledge Article with Dates and Numbers"
+      },
+      {
+        "fr_id": "KNOW-2",
+        "description": "Generate Article for Custom Content Type"
+      },
+      {
+        "fr_id": "KNOW-3",
+        "description": "Listen for Article Lifecycle Event on Publish"
+      },
+      {
+        "fr_id": "KNOW-4",
+        "description": "Attempt AI Agent Question Answering Without Opt\u2011In"
+      },
+      {
+        "fr_id": "KNOW-5",
+        "description": "Enable Opt\u2011In for AI Agent Question Answering"
+      },
+      {
+        "fr_id": "KNOW-6",
+        "description": "Mark Content Attribute as Searchable"
+      },
+      {
+        "fr_id": "KNOW-7",
+        "description": "Use Lists When Authoring Articles"
+      },
+      {
+        "fr_id": "KNOW-8",
+        "description": "Attempt to Mark Attribute Searchable Without Permission"
+      },
+      {
+        "fr_id": "KNOW-9",
+        "description": "Import Article via SharePoint Connector"
+      },
+      {
+        "fr_id": "KNOW-10",
+        "description": "Index External Site via Web Crawler Connector"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Create Knowledge Article with Dates and Numbers",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Low",
+      "l2_process": "Authoring",
+      "process_name": "Knowledge Management",
+      "preconditions": "User has Author role and access to Knowledge Management Authoring UI.",
+      "test_data": "Article Title: 'Test Article 001', Publish Date: '2026-08-01', Numeric Field: 12345",
+      "steps": [
+        {
+          "action": "Navigate to Knowledge Authoring screen and click 'New Article'.",
+          "expected_result": "New article form is displayed."
+        },
+        {
+          "action": "Enter title, set publish date, and enter numeric value in the designated field.",
+          "expected_result": "All fields accept the input without validation errors."
+        },
+        {
+          "action": "Save the article.",
+          "expected_result": "Article is saved and appears in the article list with correct date and number displayed."
+        }
+      ],
+      "expected_result": "Article is created successfully with dates and numbers stored correctly.",
+      "business_rules": "Dates and numeric values must be persisted in the article record.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Lease Management > Manage Leased Assets > Create Lease",
+        "Cloud Service Management > Optimise Business Adoption of Cloud Services > Evaluate Proposed Cloud Service Updates > Create Proposal in Response to Business event/ Opportunity"
+      ]
+    },
+    {
+      "tc_name": "Generate Article for Custom Content Type",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Authoring",
+      "process_name": "Knowledge Management",
+      "preconditions": "Custom content type 'FAQ' is defined in the system and AI generation feature is enabled.",
+      "test_data": "Prompt: 'Explain warranty policy', Content Type: 'FAQ'",
+      "steps": [
+        {
+          "action": "Open the 'Generate Articles' wizard and select custom content type 'FAQ'.",
+          "expected_result": "Wizard shows prompt entry field."
+        },
+        {
+          "action": "Enter the prompt and submit.",
+          "expected_result": "AI generates article content and displays preview."
+        },
+        {
+          "action": "Accept the generated content and save.",
+          "expected_result": "New FAQ article is created with generated content."
+        }
+      ],
+      "expected_result": "Article is generated and saved for the specified custom content type.",
+      "business_rules": "AI generation must produce content that conforms to the selected content type schema.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Analyze Asset Lifecycle Management > Generate Asset Lifecycle Management Intelligence",
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Skills and Knowledge > Manage Training Content"
+      ]
+    },
+    {
+      "tc_name": "Listen for Article Lifecycle Event on Publish",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Authoring",
+      "process_name": "Knowledge Management",
+      "preconditions": "Lifecycle event listener is configured to capture 'Publish' events.",
+      "test_data": "Article ID: 1001 (existing draft article)",
+      "steps": [
+        {
+          "action": "Publish the draft article.",
+          "expected_result": "Article status changes to 'Published'."
+        },
+        {
+          "action": "Verify that the lifecycle event listener receives a 'Publish' event.",
+          "expected_result": "Event payload includes article ID 1001 and new status."
+        }
+      ],
+      "expected_result": "Lifecycle event is emitted and captured correctly when an article is published.",
+      "business_rules": "Publish action must trigger a lifecycle event for downstream integrations.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Analyze Asset Lifecycle Management > Generate Asset Lifecycle Management Intelligence",
+        "Acquire to Retire > Asset Lifecycle Management > Analyze Asset Lifecycle Management > Analyze Asset Lifecycle Management Performance"
+      ]
+    },
+    {
+      "tc_name": "Attempt AI Agent Question Answering Without Opt\u2011In",
+      "test_type": "Negative",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Search",
+      "process_name": "Knowledge Management",
+      "preconditions": "AI Agent Question Answering feature is not opted\u2011in in the Knowledge Management setup.",
+      "test_data": "User Query: 'How to reset my password?'",
+      "steps": [
+        {
+          "action": "Navigate to Knowledge Search and enter the query.",
+          "expected_result": "Search UI is displayed."
+        },
+        {
+          "action": "Submit the query.",
+          "expected_result": "AI Agent option is not available; only standard search results are returned."
+        }
+      ],
+      "expected_result": "AI Agent Question Answering is unavailable and the system falls back to regular search.",
+      "business_rules": "AI Agent must be disabled when opt\u2011in is not configured.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Applicant Lifecycle > Manage Candidate Experience > Search Jobs",
+        "Hire to Retire > Employee Lifecycle > Provide Employee Help Desk Support > Manage Help Desk Knowledge"
+      ]
+    },
+    {
+      "tc_name": "Enable Opt\u2011In for AI Agent Question Answering",
+      "test_type": "Configuration",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Search",
+      "process_name": "Knowledge Management",
+      "preconditions": "Administrator access to Knowledge Management setup page.",
+      "test_data": "Opt\u2011In Flag: AI_Agent_QA = true",
+      "steps": [
+        {
+          "action": "Navigate to Knowledge Management setup and locate the AI Agent Question Answering opt\u2011in setting.",
+          "expected_result": "Setting is displayed with current value 'false'."
+        },
+        {
+          "action": "Set the opt\u2011in flag to true and save.",
+          "expected_result": "Configuration is saved without error."
+        },
+        {
+          "action": "Return to Knowledge Search and submit a query.",
+          "expected_result": "AI Agent answer panel appears alongside search results."
+        }
+      ],
+      "expected_result": "AI Agent Question Answering becomes available after opt\u2011in is enabled.",
+      "business_rules": "Feature must be explicitly opted\u2011in before it can be used.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Applicant Lifecycle > Manage Candidate Experience > Search Jobs",
+        "Hire to Retire > Employee Lifecycle > Provide Employee Help Desk Support > Manage Help Desk Knowledge"
+      ]
+    },
+    {
+      "tc_name": "Mark Content Attribute as Searchable",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Authoring",
+      "process_name": "Knowledge Management",
+      "preconditions": "User has permission to edit content attributes.",
+      "test_data": "Attribute: 'Product Model', Marked as searchable: true",
+      "steps": [
+        {
+          "action": "Open an existing article in edit mode.",
+          "expected_result": "Article editor is displayed."
+        },
+        {
+          "action": "Navigate to the 'Attributes' tab and set 'Product Model' as searchable.",
+          "expected_result": "Checkbox is selected."
+        },
+        {
+          "action": "Save the article.",
+          "expected_result": "Article is saved successfully."
+        },
+        {
+          "action": "Perform a search using the 'Product Model' filter.",
+          "expected_result": "The edited article appears in filtered results."
+        }
+      ],
+      "expected_result": "The attribute is searchable and can be used as a filter in Knowledge Search.",
+      "business_rules": "Searchable attributes must be indexed for filter usage.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Skills and Knowledge > Manage Training Content",
+        "Hire to Retire > Employee Lifecycle > Provide Employee Help Desk Support > Manage Help Desk Knowledge"
+      ]
+    },
+    {
+      "tc_name": "Attempt to Mark Attribute Searchable Without Permission",
+      "test_type": "Negative",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Authoring",
+      "process_name": "Knowledge Management",
+      "preconditions": "User has Author role but lacks 'Administer Knowledge User Groups' permission.",
+      "test_data": "Attribute: 'Confidential Tag'",
+      "steps": [
+        {
+          "action": "Open an article in edit mode and try to mark 'Confidential Tag' as searchable.",
+          "expected_result": "Edit screen shows the attribute but the checkbox is disabled."
+        },
+        {
+          "action": "Attempt to save the article.",
+          "expected_result": "System returns an authorization error and does not save changes."
+        }
+      ],
+      "expected_result": "User without proper permission cannot modify searchable attribute settings.",
+      "business_rules": "Only users with appropriate admin rights can change searchable attribute configuration.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Provide Employee Help Desk Support > Manage Help Desk Knowledge",
+        "Request to Resolution > Customer Service > Manage Customer Service > Manage Knowledge Base"
+      ]
+    },
+    {
+      "tc_name": "Import Article via SharePoint Connector",
+      "test_type": "Integration",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Integration",
+      "process_name": "Knowledge Management",
+      "preconditions": "SharePoint Connector is opted\u2011in and configured with valid SharePoint site URL and credentials.",
+      "test_data": "SharePoint Document: 'KM_Article.docx' containing article content.",
+      "steps": [
+        {
+          "action": "Trigger the SharePoint import job for the configured site.",
+          "expected_result": "Connector connects to SharePoint and retrieves the document."
+        },
+        {
+          "action": "Map the document fields to Knowledge article fields and approve import.",
+          "expected_result": "Mapping UI shows successful field mapping."
+        },
+        {
+          "action": "Complete the import process.",
+          "expected_result": "New Knowledge article is created with content from the SharePoint document."
+        }
+      ],
+      "expected_result": "Article is successfully imported from SharePoint and appears in Knowledge Management.",
+      "business_rules": "SharePoint connector must be enabled and properly configured before import can occur.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Integration Updates",
+        "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Background Checks with Partner Integration"
+      ]
+    },
+    {
+      "tc_name": "Index External Site via Web Crawler Connector",
+      "test_type": "Integration",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Integration",
+      "process_name": "Knowledge Management",
+      "preconditions": "Web Crawler Connector is opted\u2011in and URL 'https://example.com/knowledge' is whitelisted.",
+      "test_data": "Crawl Target: https://example.com/knowledge",
+      "steps": [
+        {
+          "action": "Start the web crawler job for the target URL.",
+          "expected_result": "Crawler accesses the site and extracts pages."
+        },
+        {
+          "action": "Allow the crawler to process and index extracted content.",
+          "expected_result": "Content is indexed in Knowledge Search engine."
+        },
+        {
+          "action": "Perform a search for a known phrase from the crawled site.",
+          "expected_result": "Search results include the newly indexed article."
+        }
+      ],
+      "expected_result": "External web content is crawled, indexed, and searchable within Knowledge Management.",
+      "business_rules": "Crawler must respect whitelist and indexing rules defined in the connector setup.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Record to Report > Financial Control > Manage Indirect Taxes > External Tax Partner Integration",
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Integration Updates"
+      ]
+    },
+    {
+      "tc_name": "View Articles with Same Product or Category",
+      "test_type": "Positive",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Authoring",
+      "process_name": "Knowledge Management",
+      "preconditions": "At least two published articles share the same product or category.",
+      "test_data": "Product: 'ProdX', Category: 'FAQ'",
+      "steps": [
+        {
+          "action": "Open one of the articles that is linked to Product 'ProdX'.",
+          "expected_result": "Article details are displayed."
+        },
+        {
+          "action": "Navigate to the 'Related Articles' section.",
+          "expected_result": "List shows other articles with the same product or category."
+        }
+      ],
+      "expected_result": "Related articles with matching product or category are displayed correctly.",
+      "business_rules": "Related article logic must match on product and category attributes.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Background Checks with Partner Integration",
+        "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Transfer Worker within the Same Legal Entity"
+      ]
+    },
+    {
+      "tc_name": "Create Article with Maximum Title Length",
+      "test_type": "Boundary",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Authoring",
+      "process_name": "Knowledge Management",
+      "preconditions": "Maximum title length defined as 255 characters.",
+      "test_data": "Title: 255-character string (e.g., 'A' repeated 255 times)",
+      "steps": [
+        {
+          "action": "Create a new article and enter the maximum length title.",
+          "expected_result": "Title field accepts the full string without truncation."
+        },
+        {
+          "action": "Save the article.",
+          "expected_result": "Article is saved and title is displayed exactly as entered."
+        }
+      ],
+      "expected_result": "System accepts title at the defined maximum length without error.",
+      "business_rules": "Title length must not exceed the configured maximum of 255 characters.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Lease Management > Manage Leased Assets > Create Lease",
+        "Cloud Service Management > Optimise Business Adoption of Cloud Services > Evaluate Proposed Cloud Service Updates > Create Proposal in Response to Business event/ Opportunity"
+      ]
+    },
+    {
+      "tc_name": "Generate Article for Unsupported Custom Content Type",
+      "test_type": "Exception",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Authoring",
+      "process_name": "Knowledge Management",
+      "preconditions": "AI generation feature is enabled but the custom content type 'LegacyDoc' is not registered for generation.",
+      "test_data": "Prompt: 'Explain legacy process', Content Type: 'LegacyDoc'",
+      "steps": [
+        {
+          "action": "Open the 'Generate Articles' wizard and select content type 'LegacyDoc'.",
+          "expected_result": "Wizard shows an error indicating the content type is unsupported."
+        },
+        {
+          "action": "Attempt to submit the prompt.",
+          "expected_result": "System prevents submission and displays a friendly error message."
+        }
+      ],
+      "expected_result": "System gracefully handles unsupported content types with an appropriate error.",
+      "business_rules": "Generation can only be performed for content types that are configured for AI generation.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Analyze Asset Lifecycle Management > Generate Asset Lifecycle Management Intelligence",
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Skills and Knowledge > Manage Training Content"
+      ]
+    },
+    {
+      "tc_name": "Reconcile Article Lifecycle Events with Status Changes",
+      "test_type": "Reconciliation",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Authoring",
+      "process_name": "Knowledge Management",
+      "preconditions": "Lifecycle event logging is enabled and a set of articles have undergone status transitions.",
+      "test_data": "Article IDs: [2001, 2002, 2003] with status changes recorded.",
+      "steps": [
+        {
+          "action": "Extract lifecycle event logs for the selected articles.",
+          "expected_result": "Log entries show events with timestamps and status values."
+        },
+        {
+          "action": "Query the article records for current status.",
+          "expected_result": "Current status matches the latest event in the logs."
+        },
+        {
+          "action": "Compare each log entry with the corresponding status change in the article record.",
+          "expected_result": "All events are consistent with the article's audit trail."
+        }
+      ],
+      "expected_result": "Lifecycle event logs accurately reflect the actual status changes of articles.",
+      "business_rules": "Event logging must be synchronized with article status updates for audit compliance.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Rewards Lifecycle > Manage Employee Benefits Enrollment > Manage Life Events with Employee Enrollment Opportunity",
+        "Record to Report > Financial Control > Manage Revenue > Reconcile Revenue with Billing Information"
+      ]
+    }
+  ],
+  "review_status": "approved",
+  "duplicates_skipped": 2,
+  "review_notes": "",
+  "reviewed_by": 49,
+  "reviewed_at": "2026-07-28T02:06:11.709391+00:00"
+}

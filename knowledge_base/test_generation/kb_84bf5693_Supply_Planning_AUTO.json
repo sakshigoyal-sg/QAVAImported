@@ -1,0 +1,601 @@
+{
+  "kb_id": "84bf5693-ffad-44c6-8d0d-936a76a50b2a",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-28T00:23:35.517870+00:00",
+  "source": "sme_approved",
+  "oracle_version": "AUTO",
+  "confidence": 0.9,
+  "verified_by_human": true,
+  "expires_at": "2026-10-26T00:23:35.517876+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Supply Planning",
+    "oracle_release": "AUTO",
+    "doc_type": "module_seed",
+    "provider": "",
+    "model": "",
+    "source_filename": "",
+    "process_name": "Supply Planning \u2014 Coverage Expansion",
+    "business_context_type": "",
+    "business_context_values": []
+  },
+  "keywords": [
+    "agent",
+    "attempt",
+    "auto",
+    "back\u2011to\u2011back",
+    "consumes",
+    "create",
+    "demand",
+    "early",
+    "edit",
+    "enable",
+    "forecast",
+    "from",
+    "fulfillment",
+    "global",
+    "inventory",
+    "make",
+    "module_seed",
+    "order",
+    "plan",
+    "planning",
+    "promising",
+    "publish",
+    "release",
+    "search",
+    "selects",
+    "supply",
+    "supply planning",
+    "triggers",
+    "type",
+    "validate",
+    "verify",
+    "wildcard",
+    "with",
+    "yields",
+    "zero"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 15,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 5,
+    "negative_count": 3,
+    "boundary_count": 2,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Supply Planning \u2014 Coverage Expansion",
+    "module": "Supply Planning",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "fr_id": "SUPP-1",
+        "description": "Global Order Promising selects Make source when Make\u2011At rule defined"
+      },
+      {
+        "fr_id": "SUPP-2",
+        "description": "Global Order Promising yields no recommendation when supply insufficient before infinite fence"
+      },
+      {
+        "fr_id": "SUPP-3",
+        "description": "Create and run a Demand Plan successfully"
+      },
+      {
+        "fr_id": "SUPP-4",
+        "description": "Attempt to edit Plan Type after plan execution is prohibited"
+      },
+      {
+        "fr_id": "SUPP-5",
+        "description": "Run Supply Plan with zero demand items (boundary condition)"
+      },
+      {
+        "fr_id": "SUPP-6",
+        "description": "Publish Order Forecast and verify data in Supply Collaboration interface tables"
+      },
+      {
+        "fr_id": "SUPP-7",
+        "description": "Enable and validate Wildcard Search feature in Supply Planning UI"
+      },
+      {
+        "fr_id": "SUPP-8",
+        "description": "AI Agent Planning Order Release Assistant provides root\u2011cause for a rejected order"
+      },
+      {
+        "fr_id": "SUPP-9",
+        "description": "Back\u2011to\u2011Back fulfillment early supply triggers notification to Order Management"
+      },
+      {
+        "fr_id": "SUPP-10",
+        "description": "Inventory Planning consumes demand from a single forecast per demand order"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Global Order Promising selects Make source when Make\u2011At rule defined",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Global Order Promising",
+      "process_name": "Supply Planning",
+      "preconditions": "Sourcing rule of type \u201cMake At\u201d defined for the manufacturing organization; item is classified as manufactured; planning time fence configured.",
+      "test_data": "Item: MANU_ITEM_001; Organization: MANU_ORG; Sourcing Rule: Make At; Effective Dates: today\u2011to\u2011future",
+      "steps": [
+        {
+          "action": "Create a new sales order for MANU_ITEM_001",
+          "expected_result": "Sales order is entered without errors"
+        },
+        {
+          "action": "Run Global Order Promising for the sales order",
+          "expected_result": "Promising engine evaluates sourcing rules"
+        },
+        {
+          "action": "Review the recommendation list",
+          "expected_result": "Recommendation includes a \u2018Make\u2019 source from MANU_ORG"
+        }
+      ],
+      "expected_result": "The system recommends manufacturing the item (make source) as the primary fulfillment option.",
+      "business_rules": "If a Make\u2011At sourcing rule exists for a manufactured item, Global Order Promising must recommend make as a source before transfer or on\u2011hand sources.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Manage Supply Planning > Maintain Supply Planning Process",
+        "Plan to Produce > Supply Chain Planning > Manage Supply Planning > Manage Supply Planning Inputs"
+      ]
+    },
+    {
+      "tc_name": "Global Order Promising yields no recommendation when supply insufficient before infinite fence",
+      "test_type": "Negative",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Global Order Promising",
+      "process_name": "Supply Planning",
+      "preconditions": "No on\u2011hand, in\u2011transit, or make supply defined for the item; planning time fence set with finite horizon; infinite time fence enabled.",
+      "test_data": "Item: ITEM_NO_SUPPLY; Organization: ANY_ORG; Demand Quantity: 5",
+      "steps": [
+        {
+          "action": "Create a sales order for ITEM_NO_SUPPLY",
+          "expected_result": "Sales order created"
+        },
+        {
+          "action": "Execute Global Order Promising",
+          "expected_result": "Promising runs and searches for supply"
+        },
+        {
+          "action": "Inspect recommendation output",
+          "expected_result": "No make/transfer/on\u2011hand recommendation is returned"
+        }
+      ],
+      "expected_result": "The system does not generate any supply recommendation, assuming infinite supply beyond the infinite time fence.",
+      "business_rules": "When supply cannot be found within the finite planning horizon, Global Order Promising assumes infinite supply and does not produce recommendations.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Manage Supply Planning > Maintain Supply Planning Process",
+        "Plan to Produce > Supply Chain Planning > Manage Supply Planning > Manage Supply Planning Inputs"
+      ]
+    },
+    {
+      "tc_name": "Create and run a Demand Plan successfully",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Plan Types \u2013 Demand Planning",
+      "process_name": "Supply Planning",
+      "preconditions": "User has access to the Supply Planning work area; demand forecast parameters defined.",
+      "test_data": "Plan Name: DEMAND_PLAN_Q2; Plan Type: Demand Plan; Forecast Horizon: 12 weeks",
+      "steps": [
+        {
+          "action": "Navigate to Supply Planning \u2192 Create Plan",
+          "expected_result": "Create Plan screen displayed"
+        },
+        {
+          "action": "Enter plan name DEMAND_PLAN_Q2 and select Plan Type = Demand Plan",
+          "expected_result": "Plan header saved"
+        },
+        {
+          "action": "Run the plan",
+          "expected_result": "Demand forecasting process completes without errors"
+        },
+        {
+          "action": "View plan results",
+          "expected_result": "Demand forecast values are populated for each item"
+        }
+      ],
+      "expected_result": "A demand plan is created and executed, producing forecast quantities for the selected horizon.",
+      "business_rules": "Demand Plan type is used for collaborative and statistical demand forecasting and must be executable after creation.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Manage Integrated Demand and Supply Planning > Maintain Integrated Demand and Supply Planning Process",
+        "Plan to Produce > Supply Chain Planning > Manage Integrated Demand and Supply Planning > Manage Integrated Demand and Supply Planning Inputs"
+      ]
+    },
+    {
+      "tc_name": "Attempt to edit Plan Type after plan execution is prohibited",
+      "test_type": "Negative",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Plan Types \u2013 Edit Restrictions",
+      "process_name": "Supply Planning",
+      "preconditions": "A plan of type Supply Plan has been executed and saved.",
+      "test_data": "Plan ID: SUPPLY_PLAN_001",
+      "steps": [
+        {
+          "action": "Open the executed plan SUPPLY_PLAN_001",
+          "expected_result": "Plan details displayed"
+        },
+        {
+          "action": "Attempt to change the Plan Type field",
+          "expected_result": "Field is read\u2011only or an error message is shown"
+        }
+      ],
+      "expected_result": "The system prevents modification of the Plan Type after the plan has been run.",
+      "business_rules": "After a plan is run, its Plan Type cannot be edited.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Manage Supply Planning > Maintain Supply Planning Process",
+        "Plan to Produce > Supply Chain Planning > Manage Supply Planning > Manage Supply Planning Inputs"
+      ]
+    },
+    {
+      "tc_name": "Run Supply Plan with zero demand items (boundary condition)",
+      "test_type": "Boundary",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Supply Planning Execution",
+      "process_name": "Supply Planning",
+      "preconditions": "Supply Plan created with a selection that includes items having zero demand.",
+      "test_data": "Plan Name: SUPPLY_ZERO_DEMAND; Items: ITEM_ZERO_DEMAND (demand = 0)",
+      "steps": [
+        {
+          "action": "Execute the Supply Plan SUPPLY_ZERO_DEMAND",
+          "expected_result": "Planning process starts and finishes"
+        },
+        {
+          "action": "Review plan output",
+          "expected_result": "No supply orders are generated for ITEM_ZERO_DEMAND"
+        }
+      ],
+      "expected_result": "The plan runs successfully and produces no supply recommendations for items with zero demand.",
+      "business_rules": "Supply planning should handle items with zero demand without error and generate no orders.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Manage Integrated Demand and Supply Planning > Maintain Integrated Demand and Supply Planning Process",
+        "Plan to Produce > Supply Chain Planning > Manage Integrated Demand and Supply Planning > Manage Integrated Demand and Supply Planning Inputs"
+      ]
+    },
+    {
+      "tc_name": "Publish Order Forecast and verify data in Supply Collaboration interface tables",
+      "test_type": "Integration",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Supply Collaboration",
+      "process_name": "Supply Planning",
+      "preconditions": "Supply plan executed; Publish Order Forecast scheduled process enabled.",
+      "test_data": "Plan ID: SUPPLY_PLAN_002; Organization: SALES_ORG; Item: ITEM_FCST",
+      "steps": [
+        {
+          "action": "Run the Publish Order Forecast scheduled process",
+          "expected_result": "Process completes successfully"
+        },
+        {
+          "action": "Query the Supply Chain Collaboration interface table (SCM_ORDER_FORECAST)",
+          "expected_result": "Record exists with Plan ID SUPPLY_PLAN_002, Organization SALES_ORG, Item ITEM_FCST"
+        }
+      ],
+      "expected_result": "Order forecast data is correctly written to the collaboration interface tables.",
+      "business_rules": "Supply plan data must be published to the Supply Collaboration component for downstream processes.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Source to Pay > Purchasing > Manage Purchase Orders > Manage Purchase Order Lifecycle Electronic Data Interface (EDI)",
+        "Plan to Perform > Planning, Budgeting and Forecasting > Create and Update Financial Forecasts > Manage Actual Data in Forecast"
+      ]
+    },
+    {
+      "tc_name": "Enable and validate Wildcard Search feature in Supply Planning UI",
+      "test_type": "Configuration",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "User Experience \u2013 Search",
+      "process_name": "Supply Planning",
+      "preconditions": "Feature \u201cEnable Wildcard Search\u201d is available in the Supply Planning configuration page.",
+      "test_data": "Search Pattern: *ABC*; Expected Items: ITEM_ABC1, ITEM_ABC2",
+      "steps": [
+        {
+          "action": "Navigate to Supply Planning \u2192 Settings \u2192 Enable Wildcard Search",
+          "expected_result": "Feature toggle set to Enabled"
+        },
+        {
+          "action": "Perform a search using *ABC*",
+          "expected_result": "Search results list includes ITEM_ABC1 and ITEM_ABC2"
+        }
+      ],
+      "expected_result": "Wildcard search returns all items whose identifiers contain the substring \u201cABC\u201d.",
+      "business_rules": "When Wildcard Search is enabled, the UI must accept * as a wildcard and return matching records.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Manage Supply Planning > Maintain Supply Planning Process",
+        "Plan to Produce > Supply Chain Planning > Manage Supply Planning > Manage Supply Planning Inputs"
+      ]
+    },
+    {
+      "tc_name": "AI Agent Planning Order Release Assistant provides root\u2011cause for a rejected order",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "AI Agent \u2013 Planning Advisor",
+      "process_name": "Supply Planning",
+      "preconditions": "AI Agent feature \u201cPlanning Order Release Assistant \u2013 Root Cause Analysis\u201d is opted\u2011in and active.",
+      "test_data": "Planning Order ID: PO_12345 (intentionally set with insufficient capacity)",
+      "steps": [
+        {
+          "action": "Attempt to release planning order PO_12345",
+          "expected_result": "Release fails with a warning"
+        },
+        {
+          "action": "Open the AI Agent root\u2011cause analysis view",
+          "expected_result": "AI Agent displays capacity shortage as the primary cause"
+        }
+      ],
+      "expected_result": "The AI Agent correctly identifies and displays the root cause for the planning order rejection.",
+      "business_rules": "When a planning order cannot be released, the Planning Order Release Assistant must present a root\u2011cause analysis to the planner.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Manage Supply Planning > Maintain Supply Planning Process",
+        "Plan to Produce > Supply Chain Planning > Manage Supply Planning > Manage Supply Planning Inputs"
+      ]
+    },
+    {
+      "tc_name": "Back\u2011to\u2011Back fulfillment early supply triggers notification to Order Management",
+      "test_type": "Exception",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Back\u2011to\u2011Back Fulfillment \u2013 Exception Handling",
+      "process_name": "Supply Planning",
+      "preconditions": "Back\u2011to\u2011Back fulfillment enabled; notification rule configured to alert Order Management on early supply arrival.",
+      "test_data": "Supply Arrival: 2 days earlier than promised; Order ID: SO_9876",
+      "steps": [
+        {
+          "action": "Receive early supply for order SO_9876",
+          "expected_result": "System records early receipt"
+        },
+        {
+          "action": "Check Order Management notifications",
+          "expected_result": "Notification message about early supply is generated and sent"
+        }
+      ],
+      "expected_result": "Order Management receives a notification indicating that supply arrived earlier than expected.",
+      "business_rules": "When early supply is detected in a back\u2011to\u2011back fulfillment flow, a notification must be sent to Order Management.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Order to Cash > Order Fulfillment > Analyze Order Fulfillment > Generate Order Fulfillment Intelligence",
+        "Order to Cash > Order Fulfillment > Analyze Order Fulfillment > Analyze Order Fulfillment Performance"
+      ]
+    },
+    {
+      "tc_name": "Inventory Planning consumes demand from a single forecast per demand order",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Inventory Planning \u2013 Forecast Consumption",
+      "process_name": "Supply Planning",
+      "preconditions": "Demand order linked to a single forecast record; inventory planning process enabled.",
+      "test_data": "Demand Order ID: DO_555; Forecast ID: FCST_01; Quantity: 100",
+      "steps": [
+        {
+          "action": "Run Inventory Planning process",
+          "expected_result": "Process completes"
+        },
+        {
+          "action": "Inspect consumption log for DO_555",
+          "expected_result": "Consumption recorded against FCST_01 only"
+        }
+      ],
+      "expected_result": "The demand order consumes inventory from the associated single forecast record.",
+      "business_rules": "Each demand order must consume from a single forecast as per supply planning rules.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Manage Integrated Demand and Supply Planning > Maintain Integrated Demand and Supply Planning Process",
+        "Plan to Produce > Supply Chain Planning > Manage Integrated Demand and Supply Planning > Manage Integrated Demand and Supply Planning Inputs"
+      ]
+    },
+    {
+      "tc_name": "Sourcing rule with past effective dates is ignored in Global Order Promising",
+      "test_type": "Negative",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Sourcing Rules \u2013 Effective Dates",
+      "process_name": "Supply Planning",
+      "preconditions": "Sourcing rule defined with Start Date = 01\u2011Jan\u20112020, End Date = 31\u2011Dec\u20112020; current date is after End Date.",
+      "test_data": "Item: ITEM_OLD_RULE; Organization: ORG_A",
+      "steps": [
+        {
+          "action": "Create a sales order for ITEM_OLD_RULE",
+          "expected_result": "Sales order created"
+        },
+        {
+          "action": "Run Global Order Promising",
+          "expected_result": "Promising evaluates sourcing rules"
+        },
+        {
+          "action": "Review recommendations",
+          "expected_result": "No recommendation derived from the expired sourcing rule"
+        }
+      ],
+      "expected_result": "The expired sourcing rule is not considered, and no recommendation based on it is generated.",
+      "business_rules": "Sourcing rules are only active within their effective date range; expired rules must be ignored.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Manage Order Promising > Manage Order Promising Rules",
+        "Plan to Produce > Supply Chain Planning > Manage Supply Planning > Maintain Supply Planning Process"
+      ]
+    },
+    {
+      "tc_name": "Create Transfer Order with header\u2011level descriptive flexfields",
+      "test_type": "Positive",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Supply Chain Orchestration \u2013 Transfer Orders",
+      "process_name": "Supply Planning",
+      "preconditions": "Descriptive flexfield (DFF) for Transfer Order header configured and enabled.",
+      "test_data": "Source Org: WH1; Destination Org: WH2; DFF1: \"Urgent\", Value: \"Yes\"",
+      "steps": [
+        {
+          "action": "Navigate to Supply Chain Orchestration \u2192 Create Transfer Order",
+          "expected_result": "Create Transfer Order screen displayed"
+        },
+        {
+          "action": "Enter source, destination, line items, and fill DFF1 with \u201cYes\u201d",
+          "expected_result": "Transfer Order saved with DFF value recorded"
+        },
+        {
+          "action": "Submit the Transfer Order",
+          "expected_result": "Order status changes to Submitted"
+        }
+      ],
+      "expected_result": "Transfer Order is created successfully with the header\u2011level descriptive flexfield populated.",
+      "business_rules": "Header\u2011level descriptive flexfields must be stored and retrievable on Transfer Orders.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Analyze Supply Chain Planning > Generate Supply Chain Planning Intelligence",
+        "Plan to Produce > Supply Chain Planning > Analyze Supply Chain Planning > Analyze Supply Chain Planning Performance"
+      ]
+    },
+    {
+      "tc_name": "Production Scheduling respects optional Item Lead Time constraint when disabled",
+      "test_type": "Boundary",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Production Scheduling \u2013 Lead Time Constraint",
+      "process_name": "Supply Planning",
+      "preconditions": "Production Scheduling feature \u201cConsider Item Lead Time as an Optional Constraint\u201d is disabled; item lead time defined as 5 days.",
+      "test_data": "Item: PROD_ITEM_01; Planned Start Date: 2026\u201108\u201101",
+      "steps": [
+        {
+          "action": "Run Production Scheduling for PROD_ITEM_01",
+          "expected_result": "Scheduling engine runs"
+        },
+        {
+          "action": "Review scheduled start date",
+          "expected_result": "Start date is 2026\u201108\u201101 (lead time not enforced)"
+        }
+      ],
+      "expected_result": "The scheduled start date matches the requested date, confirming that lead time constraint is ignored when optional.",
+      "business_rules": "When the optional lead time constraint is disabled, scheduling must not adjust dates based on item lead time.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Manage Supply Planning > Maintain Supply Planning Process",
+        "Plan to Produce > Supply Chain Planning > Manage Supply Planning > Manage Supply Planning Inputs"
+      ]
+    },
+    {
+      "tc_name": "Add lines to existing Transfer Order via REST API",
+      "test_type": "Integration",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Supply Chain Orchestration \u2013 REST Integration",
+      "process_name": "Supply Planning",
+      "preconditions": "REST resource for adding lines to Transfer Orders is enabled; Transfer Order TO_100 exists.",
+      "test_data": "Transfer Order ID: TO_100; New Line: Item = ITEM_ADD, Quantity = 20",
+      "steps": [
+        {
+          "action": "Invoke POST /transferOrders/TO_100/lines with payload {\"item\":\"ITEM_ADD\",\"quantity\":20}",
+          "expected_result": "API returns 200 OK"
+        },
+        {
+          "action": "Retrieve Transfer Order TO_100 details",
+          "expected_result": "New line appears with correct item and quantity"
+        }
+      ],
+      "expected_result": "The new line is successfully added to the existing Transfer Order via the REST call.",
+      "business_rules": "The REST resource must allow adding lines to an existing Transfer Order and persist the changes.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Analyze Supply Chain Planning > Generate Supply Chain Planning Intelligence",
+        "Plan to Produce > Supply Chain Planning > Analyze Supply Chain Planning > Analyze Supply Chain Planning Performance"
+      ]
+    },
+    {
+      "tc_name": "Reconcile archived supply plan data with execution logs",
+      "test_type": "Reconciliation",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Supply Planning \u2013 Archival Reconciliation",
+      "process_name": "Supply Planning",
+      "preconditions": "Supply Plan executed and archived; execution logs retained for the same plan.",
+      "test_data": "Plan ID: SUPPLY_PLAN_ARCH_01; Archive Table: SUPPLY_PLAN_ARCHIVE; Log Table: SUPPLY_PLAN_EXEC_LOG",
+      "steps": [
+        {
+          "action": "Query archive table for SUPPLY_PLAN_ARCH_01",
+          "expected_result": "Record set retrieved"
+        },
+        {
+          "action": "Query execution log for SUPPLY_PLAN_ARCH_01",
+          "expected_result": "Log entries retrieved"
+        },
+        {
+          "action": "Compare key fields (order quantity, source, dates) between archive and log",
+          "expected_result": "All fields match"
+        }
+      ],
+      "expected_result": "Archived supply plan data matches the execution logs, confirming data integrity.",
+      "business_rules": "Archived supply plan records must be consistent with the execution logs for auditability.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Manage Supply Planning > Maintain Supply Planning Process",
+        "Plan to Produce > Supply Chain Planning > Manage Supply Planning > Manage Supply Planning Inputs"
+      ]
+    }
+  ],
+  "review_status": "approved",
+  "duplicates_skipped": 0,
+  "review_notes": "",
+  "reviewed_by": 49,
+  "reviewed_at": "2026-07-28T00:36:51.362532+00:00"
+}

@@ -1,0 +1,317 @@
+{
+  "kb_id": "3441d9b0-3cbe-4fb3-ab62-be226c23ed5a",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-28T00:19:31.984203+00:00",
+  "source": "sme_approved",
+  "oracle_version": "AUTO",
+  "confidence": 0.9,
+  "verified_by_human": true,
+  "expires_at": "2026-10-26T00:19:31.984210+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Acquire to Retire",
+    "oracle_release": "AUTO",
+    "doc_type": "l3_gap_closure",
+    "provider": "",
+    "model": "",
+    "source_filename": "Acquire to Retire \u2014 Coverage Gap Closure",
+    "process_name": "Acquire to Retire \u2014 Coverage Gap Closure",
+    "business_context_type": "",
+    "business_context_values": []
+  },
+  "keywords": [
+    "acquire to retire",
+    "asset",
+    "auto",
+    "l3_gap_closure",
+    "lifecycle",
+    "maintain",
+    "management"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 5,
+    "requirements_count": 1,
+    "elapsed_seconds": 3.7,
+    "positive_count": 1,
+    "negative_count": 2,
+    "boundary_count": 1,
+    "security_count": 1
+  },
+  "requirements": {
+    "process_name": "Acquire to Retire \u2014 Coverage Gap Closure",
+    "module": "Acquire to Retire",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "id": "GAP-1",
+        "description": "Asset Lifecycle Management > Maintain Assets > Define Maintainable Asset"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Define Maintainable Asset Successfully",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Asset Management setup is complete",
+        "User has necessary permissions"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "Valid username and password",
+          "expected_result": "Login is successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Asset Management",
+          "navigation_path": "Navigator > Asset Management > Asset Management Dashboard",
+          "ui_element": "Asset Management Dashboard",
+          "test_data": "None",
+          "expected_result": "Asset Management Dashboard is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Create a new maintainable asset",
+          "navigation_path": "Navigator > Asset Management > Maintain Assets > Define Maintainable Asset",
+          "ui_element": "Create Asset button",
+          "test_data": "Valid asset details",
+          "expected_result": "Maintainable asset creation page is displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter asset details and save",
+          "navigation_path": "Navigator > Asset Management > Maintain Assets > Define Maintainable Asset",
+          "ui_element": "Asset details fields",
+          "test_data": "Valid asset details",
+          "expected_result": "Asset is created successfully"
+        }
+      ],
+      "expected_final_outcome": "Maintainable asset is defined and saved successfully",
+      "tc_id": "GAP-001-1",
+      "scenario_id": "GAP-1",
+      "requirement_id": "GAP-1",
+      "l2_process": "Asset Lifecycle Management > Maintain Assets > Define Maintainable Asset",
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Define Maintainable Asset"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Define Maintainable Asset with Missing Asset Name",
+      "test_type": "Negative",
+      "priority": "P2",
+      "preconditions": [
+        "Asset Management setup is complete",
+        "User has necessary permissions"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "Valid username and password",
+          "expected_result": "Login is successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Asset Management",
+          "navigation_path": "Navigator > Asset Management > Asset Management Dashboard",
+          "ui_element": "Asset Management Dashboard",
+          "test_data": "None",
+          "expected_result": "Asset Management Dashboard is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Create a new maintainable asset",
+          "navigation_path": "Navigator > Asset Management > Maintain Assets > Define Maintainable Asset",
+          "ui_element": "Create Asset button",
+          "test_data": "None",
+          "expected_result": "Maintainable asset creation page is displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Leave asset name blank and save",
+          "navigation_path": "Navigator > Asset Management > Maintain Assets > Define Maintainable Asset",
+          "ui_element": "Asset details fields",
+          "test_data": "Blank asset name",
+          "expected_result": "Error message 'Asset Name is required' is displayed"
+        }
+      ],
+      "expected_final_outcome": "Error message is displayed for missing asset name",
+      "tc_id": "GAP-001-2",
+      "scenario_id": "GAP-1",
+      "requirement_id": "GAP-1",
+      "l2_process": "Asset Lifecycle Management > Maintain Assets > Define Maintainable Asset",
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Define Maintainable Asset"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Define Duplicate Maintainable Asset",
+      "test_type": "Negative",
+      "priority": "P2",
+      "preconditions": [
+        "Asset Management setup is complete",
+        "User has necessary permissions",
+        "Existing maintainable asset with same details"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "Valid username and password",
+          "expected_result": "Login is successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Asset Management",
+          "navigation_path": "Navigator > Asset Management > Asset Management Dashboard",
+          "ui_element": "Asset Management Dashboard",
+          "test_data": "None",
+          "expected_result": "Asset Management Dashboard is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Create a new maintainable asset with duplicate details",
+          "navigation_path": "Navigator > Asset Management > Maintain Assets > Define Maintainable Asset",
+          "ui_element": "Create Asset button",
+          "test_data": "Duplicate asset details",
+          "expected_result": "Maintainable asset creation page is displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Save the duplicate asset",
+          "navigation_path": "Navigator > Asset Management > Maintain Assets > Define Maintainable Asset",
+          "ui_element": "Asset details fields",
+          "test_data": "Duplicate asset details",
+          "expected_result": "Error message 'Asset already exists' is displayed"
+        }
+      ],
+      "expected_final_outcome": "Error message is displayed for duplicate asset",
+      "tc_id": "GAP-001-3",
+      "scenario_id": "GAP-1",
+      "requirement_id": "GAP-1",
+      "l2_process": "Asset Lifecycle Management > Maintain Assets > Define Maintainable Asset",
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Define Maintainable Asset"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Define Maintainable Asset with Maximum Asset Description Length",
+      "test_type": "Boundary",
+      "priority": "P2",
+      "preconditions": [
+        "Asset Management setup is complete",
+        "User has necessary permissions"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "Valid username and password",
+          "expected_result": "Login is successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Asset Management",
+          "navigation_path": "Navigator > Asset Management > Asset Management Dashboard",
+          "ui_element": "Asset Management Dashboard",
+          "test_data": "None",
+          "expected_result": "Asset Management Dashboard is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Create a new maintainable asset",
+          "navigation_path": "Navigator > Asset Management > Maintain Assets > Define Maintainable Asset",
+          "ui_element": "Create Asset button",
+          "test_data": "None",
+          "expected_result": "Maintainable asset creation page is displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter asset description with maximum allowed length",
+          "navigation_path": "Navigator > Asset Management > Maintain Assets > Define Maintainable Asset",
+          "ui_element": "Asset description field",
+          "test_data": "Asset description with 4000 characters",
+          "expected_result": "Asset description is saved successfully"
+        }
+      ],
+      "expected_final_outcome": "Asset description with maximum length is saved successfully",
+      "tc_id": "GAP-001-4",
+      "scenario_id": "GAP-1",
+      "requirement_id": "GAP-1",
+      "l2_process": "Asset Lifecycle Management > Maintain Assets > Define Maintainable Asset",
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Define Maintainable Asset"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Define Maintainable Asset as Inventory Manager",
+      "test_type": "Security",
+      "priority": "P2",
+      "preconditions": [
+        "Asset Management setup is complete",
+        "User has Inventory Manager role"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud as Inventory Manager",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "Valid username and password for Inventory Manager",
+          "expected_result": "Login is successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Asset Management",
+          "navigation_path": "Navigator > Asset Management > Asset Management Dashboard",
+          "ui_element": "Asset Management Dashboard",
+          "test_data": "None",
+          "expected_result": "Asset Management Dashboard is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Attempt to create a new maintainable asset",
+          "navigation_path": "Navigator > Asset Management > Maintain Assets > Define Maintainable Asset",
+          "ui_element": "Create Asset button",
+          "test_data": "None",
+          "expected_result": "Error message 'You do not have permission to create assets' is displayed"
+        }
+      ],
+      "expected_final_outcome": "Error message is displayed due to insufficient permissions",
+      "tc_id": "GAP-001-5",
+      "scenario_id": "GAP-1",
+      "requirement_id": "GAP-1",
+      "l2_process": "Asset Lifecycle Management > Maintain Assets > Define Maintainable Asset",
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Define Maintainable Asset"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    }
+  ],
+  "review_status": "approved",
+  "duplicates_skipped": 0,
+  "review_notes": "",
+  "reviewed_by": 49,
+  "reviewed_at": "2026-07-28T00:37:21.051148+00:00"
+}

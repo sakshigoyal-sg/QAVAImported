@@ -1,0 +1,610 @@
+{
+  "kb_id": "111dd013-59ac-433d-b0c9-6a9bc989896a",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-28T02:32:21.856734+00:00",
+  "source": "sme_approved",
+  "oracle_version": "AUTO",
+  "confidence": 0.7,
+  "verified_by_human": true,
+  "expires_at": "2026-10-26T02:32:21.856740+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "BI Publisher",
+    "oracle_release": "AUTO",
+    "doc_type": "module_seed",
+    "provider": "",
+    "model": "",
+    "source_filename": "",
+    "process_name": "BI Publisher \u2014 Coverage Expansion",
+    "business_context_type": "",
+    "business_context_values": []
+  },
+  "keywords": [
+    "(100,000",
+    "access",
+    "attempt",
+    "auto",
+    "bi publisher",
+    "catalog",
+    "create",
+    "daily",
+    "drill\u2011down",
+    "enable",
+    "extract",
+    "financial",
+    "from",
+    "generate",
+    "integration",
+    "large\u2011volume",
+    "module_seed",
+    "option",
+    "outbound",
+    "profile",
+    "publisher",
+    "report",
+    "reports",
+    "required",
+    "restricted",
+    "schedule",
+    "security",
+    "validate"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 15,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 10,
+    "negative_count": 2,
+    "boundary_count": 1,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "BI Publisher \u2014 Coverage Expansion",
+    "module": "BI Publisher",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "fr_id": "BI P-1",
+        "description": "Access BI Publisher via Reports and Analytics panel"
+      },
+      {
+        "fr_id": "BI P-2",
+        "description": "Create and run a new financial report in PDF format"
+      },
+      {
+        "fr_id": "BI P-3",
+        "description": "Schedule a daily BI Publisher report to generate XML output"
+      },
+      {
+        "fr_id": "BI P-4",
+        "description": "Generate an HCM Extract and render it with BI Publisher"
+      },
+      {
+        "fr_id": "BI P-5",
+        "description": "Attempt to run a report with unsupported output format"
+      },
+      {
+        "fr_id": "BI P-6",
+        "description": "Drill\u2011down from financial report to underlying journal entries"
+      },
+      {
+        "fr_id": "BI P-7",
+        "description": "Generate a large\u2011volume report (100,000 rows) and verify performance"
+      },
+      {
+        "fr_id": "BI P-8",
+        "description": "Validate catalog security \u2013 restricted user cannot view a report"
+      },
+      {
+        "fr_id": "BI P-9",
+        "description": "Outbound integration \u2013 generate CSV for downstream processing"
+      },
+      {
+        "fr_id": "BI P-10",
+        "description": "Profile option required to enable BI Publisher is missing"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Access BI Publisher via Reports and Analytics panel",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Low",
+      "l2_process": "Report Access",
+      "process_name": "BI Publisher",
+      "preconditions": "User logged into Oracle Financials Cloud with role granting access to Reports and Analytics panel.",
+      "test_data": "N/A",
+      "steps": [
+        {
+          "action": "Navigate to the Reports and Analytics panel tab.",
+          "expected_result": "Panel loads and displays available report objects."
+        },
+        {
+          "action": "Select the Financial Reporting Center link.",
+          "expected_result": "Financial Reporting Center opens with tools such as Financial Reporting Studio."
+        },
+        {
+          "action": "Choose an existing financial report and click Run.",
+          "expected_result": "Report executes and presents results."
+        }
+      ],
+      "expected_result": "User can successfully open and run a financial report from the Reports and Analytics panel.",
+      "business_rules": "Only users with appropriate roles may access the Reports and Analytics panel.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Report and Reconcile Asset Activities",
+        "Cloud Service Management > Manage Cloud Service > Secure Cloud Applications and Data > Manage Access"
+      ]
+    },
+    {
+      "tc_name": "Create and run a new financial report in PDF format",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Report Creation",
+      "process_name": "BI Publisher",
+      "preconditions": "User has permission to use Financial Reporting Studio within the Financial Reporting Center.",
+      "test_data": "Report definition: \"Balance Sheet Q2\" with layout \"Standard PDF Layout\".",
+      "steps": [
+        {
+          "action": "Open Financial Reporting Studio from the Financial Reporting Center.",
+          "expected_result": "Studio interface appears."
+        },
+        {
+          "action": "Create a new report named \"Balance Sheet Q2\" and select the PDF output format.",
+          "expected_result": "Report definition is saved."
+        },
+        {
+          "action": "Run the report.",
+          "expected_result": "Report renders and a PDF file is offered for download."
+        }
+      ],
+      "expected_result": "Report is generated successfully and downloadable as a PDF document.",
+      "business_rules": "PDF output must preserve financial formatting and totals.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Plan to Perform > Planning, Budgeting and Forecasting > Create and Distribute Plans and Budgets > Create Financial Plans",
+        "Plan to Perform > Planning, Budgeting and Forecasting > Create and Update Financial Forecasts > Create Financial Forecasts"
+      ]
+    },
+    {
+      "tc_name": "Schedule a daily BI Publisher report to generate XML output",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Scheduled Reporting",
+      "process_name": "BI Publisher",
+      "preconditions": "Report \"Daily Cash Position\" exists and user has scheduling privileges.",
+      "test_data": "Schedule: Daily at 02:00 AM, Output format: XML, Destination: File Server path \"/reports/daily_cash.xml\".",
+      "steps": [
+        {
+          "action": "Open the report definition for \"Daily Cash Position\".",
+          "expected_result": "Report details are displayed."
+        },
+        {
+          "action": "Configure a schedule with the specified parameters and save.",
+          "expected_result": "Schedule is created and listed."
+        },
+        {
+          "action": "Wait for the scheduled time or trigger the schedule manually.",
+          "expected_result": "Report runs and an XML file is created at the destination."
+        }
+      ],
+      "expected_result": "Scheduled job produces an XML file at the defined location each day.",
+      "business_rules": "Scheduled reports must respect the defined frequency and output format.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Maintain Asset Financial and Reporting Attributes",
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Report and Reconcile Asset Activities"
+      ]
+    },
+    {
+      "tc_name": "Generate an HCM Extract and render it with BI Publisher",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "HCM Extract Integration",
+      "process_name": "BI Publisher",
+      "preconditions": "HCM Extract definition exists; BI Publisher data model is configured to consume the extract.",
+      "test_data": "Extract name: \"Employee Salary Extract\"; BI Publisher template: \"Salary_Report.xdp\"; Output format: PDF.",
+      "steps": [
+        {
+          "action": "Run the HCM Extract without specifying an output format.",
+          "expected_result": "Extract is generated as XML byte array."
+        },
+        {
+          "action": "In BI Publisher, select the \"Salary_Report.xdp\" template and point to the generated XML.",
+          "expected_result": "Template loads with data."
+        },
+        {
+          "action": "Execute the report generation.",
+          "expected_result": "PDF report is produced containing employee salary information."
+        }
+      ],
+      "expected_result": "BI Publisher successfully consumes the HCM Extract XML and produces a formatted PDF report.",
+      "business_rules": "BI Publisher must be able to process extracts generated without a predefined output format.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Background Checks with Partner Integration",
+        "Acquire to Retire > Asset Lifecycle Management > Analyze Asset Lifecycle Management > Generate Asset Lifecycle Management Intelligence"
+      ]
+    },
+    {
+      "tc_name": "Attempt to run a report with unsupported output format",
+      "test_type": "Negative",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Report Output Validation",
+      "process_name": "BI Publisher",
+      "preconditions": "User has access to a report that supports PDF, HTML, Excel, and XML.",
+      "test_data": "Selected output format: \".txt\" (unsupported).",
+      "steps": [
+        {
+          "action": "Open the report definition and select the \".txt\" output option.",
+          "expected_result": "System shows the format as unavailable."
+        },
+        {
+          "action": "Click Run.",
+          "expected_result": "Error message is displayed indicating unsupported format."
+        }
+      ],
+      "expected_result": "System prevents execution and displays a clear error about unsupported output format.",
+      "business_rules": "Only supported formats (HTML, PDF, Excel, XML) may be selected for report generation.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Report and Reconcile Asset Activities",
+        "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Background Checks with Partner Integration"
+      ]
+    },
+    {
+      "tc_name": "Drill\u2011down from financial report to underlying journal entries",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Drill\u2011Down Functionality",
+      "process_name": "BI Publisher",
+      "preconditions": "Financial report \"General Ledger Summary\" is available; user has journal view permission.",
+      "test_data": "Report row: Account \"4000 \u2013 Revenue\" for period \"2023\u201106\".",
+      "steps": [
+        {
+          "action": "Run the \"General Ledger Summary\" report.",
+          "expected_result": "Report displays summary rows."
+        },
+        {
+          "action": "Click the drill\u2011down icon on the selected row.",
+          "expected_result": "Account Inspector opens showing underlying journal entries for that account and period."
+        },
+        {
+          "action": "Verify that the listed journal entries match the selected account and period.",
+          "expected_result": "Correct journal entries are displayed."
+        }
+      ],
+      "expected_result": "Drill\u2011down correctly reveals the detailed journal transactions related to the summary line.",
+      "business_rules": "Drill\u2011down must respect user\u2019s data access rights and display accurate underlying data.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Record to Report > Financial Control > Capture Transactions > Record and Edit Standard Journal Entries",
+        "Record to Report > Financial Control > Capture Transactions > Post Journal Entries and Update Ledger Balances"
+      ]
+    },
+    {
+      "tc_name": "Generate a large\u2011volume report (100,000 rows) and verify performance",
+      "test_type": "Boundary",
+      "priority": "Low",
+      "risk": "Medium",
+      "l2_process": "Boundary/Performance",
+      "process_name": "BI Publisher",
+      "preconditions": "Report \"All Transactions\" is configured to return up to 100,000 rows; system resources are at baseline.",
+      "test_data": "Parameter: Date range covering full fiscal year.",
+      "steps": [
+        {
+          "action": "Run the \"All Transactions\" report with the specified date range.",
+          "expected_result": "Report starts processing."
+        },
+        {
+          "action": "Measure time to first byte and total completion time.",
+          "expected_result": "Report completes within acceptable SLA (e.g., < 30 seconds)."
+        },
+        {
+          "action": "Verify that the output file (Excel) contains exactly 100,000 rows.",
+          "expected_result": "Row count matches expected volume."
+        }
+      ],
+      "expected_result": "Report handles large data set without error and meets performance expectations.",
+      "business_rules": "BI Publisher must gracefully handle high\u2011volume data sets within defined performance thresholds.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Plan to Perform > Reporting and Analysis > Manage Enterprise Performance > Generate Enterprise Performance Intelligence",
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Report and Reconcile Asset Activities"
+      ]
+    },
+    {
+      "tc_name": "Validate catalog security \u2013 restricted user cannot view a report",
+      "test_type": "Negative",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Security / Access Control",
+      "process_name": "BI Publisher",
+      "preconditions": "Report \"Executive Financial Dashboard\" is placed in a catalog folder with access granted only to role \"Finance Manager\".",
+      "test_data": "User: \"john.doe\" with role \"Employee\" (no Finance Manager role).",
+      "steps": [
+        {
+          "action": "Log in as \"john.doe\" and navigate to the Reports and Analytics panel.",
+          "expected_result": "Panel loads."
+        },
+        {
+          "action": "Attempt to locate the \"Executive Financial Dashboard\" report.",
+          "expected_result": "Report is not visible in the catalog."
+        },
+        {
+          "action": "Directly access the report URL (if known).",
+          "expected_result": "Access denied error is displayed."
+        }
+      ],
+      "expected_result": "User without proper catalog permissions cannot view or run the restricted report.",
+      "business_rules": "Catalog folder permissions control visibility of reports to users based on roles.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Risk and Compliance > Risk and Compliance > Manage Risks and Controls > Manage User Access Certification",
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Report and Reconcile Asset Activities"
+      ]
+    },
+    {
+      "tc_name": "Outbound integration \u2013 generate CSV for downstream processing",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Integration",
+      "process_name": "BI Publisher",
+      "preconditions": "Report \"Supplier Payments\" is configured with CSV output; downstream system expects columns: SupplierID, PaymentDate, Amount.",
+      "test_data": "Parameter: PaymentDate = \"2023-07-01\" to \"2023-07-31\".",
+      "steps": [
+        {
+          "action": "Run the \"Supplier Payments\" report with the date range.",
+          "expected_result": "Report executes."
+        },
+        {
+          "action": "Select CSV as the output format and download the file.",
+          "expected_result": "CSV file is generated and downloaded."
+        },
+        {
+          "action": "Open the CSV and verify column headers and data types.",
+          "expected_result": "Headers match expected schema and data is correctly formatted."
+        }
+      ],
+      "expected_result": "CSV file conforms to the required schema and can be consumed by downstream processes.",
+      "business_rules": "BI Publisher must produce integration\u2011ready files in supported formats such as CSV or XML.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Analyze Asset Lifecycle Management > Generate Asset Lifecycle Management Intelligence",
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Integration Updates"
+      ]
+    },
+    {
+      "tc_name": "Profile option required to enable BI Publisher is missing",
+      "test_type": "Exception",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Configuration",
+      "process_name": "BI Publisher",
+      "preconditions": "Profile option \"Enable_BI_Publisher\" is set to \"N\" for the test user.",
+      "test_data": "User: \"alice.smith\".",
+      "steps": [
+        {
+          "action": "Log in as \"alice.smith\" and navigate to the Reports and Analytics panel.",
+          "expected_result": "Panel loads."
+        },
+        {
+          "action": "Attempt to open any BI Publisher report.",
+          "expected_result": "System displays an error indicating BI Publisher is disabled for the user."
+        }
+      ],
+      "expected_result": "Access to BI Publisher functionality is blocked and an appropriate error message is shown.",
+      "business_rules": "BI Publisher functionality is gated by the profile option; it must be set to \"Y\" to enable access.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Complete Required Maintenance",
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Configuration Updates"
+      ]
+    },
+    {
+      "tc_name": "Run an on\u2011demand (unplanned) BI Publisher report",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Ad\u2011hoc Reporting",
+      "process_name": "BI Publisher",
+      "preconditions": "User has permission to run ad\u2011hoc reports; report \"Expense Summary\" exists.",
+      "test_data": "Parameter: ExpenseType = \"Travel\".",
+      "steps": [
+        {
+          "action": "Navigate to the Reports and Analytics panel and select \"Expense Summary\".",
+          "expected_result": "Report definition opens."
+        },
+        {
+          "action": "Enter the parameter value and click Run (no schedule defined).",
+          "expected_result": "Report runs immediately and displays results."
+        }
+      ],
+      "expected_result": "Report is generated on demand without requiring a pre\u2011defined schedule.",
+      "business_rules": "BI Publisher supports both scheduled and unplanned (ad\u2011hoc) report execution.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Maintain Asset Financial and Reporting Attributes",
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Report and Reconcile Asset Activities"
+      ]
+    },
+    {
+      "tc_name": "Export report to Smart View\u2011enabled Excel format",
+      "test_type": "Positive",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Output Formats",
+      "process_name": "BI Publisher",
+      "preconditions": "Report \"Budget vs Actual\" supports Smart View output.",
+      "test_data": "Parameter: FiscalYear = \"2023\".",
+      "steps": [
+        {
+          "action": "Run the \"Budget vs Actual\" report.",
+          "expected_result": "Report renders."
+        },
+        {
+          "action": "Select the Smart View Excel output option.",
+          "expected_result": "Excel file is downloaded with Query Ready metadata."
+        },
+        {
+          "action": "Open the file in Excel and verify Smart View pane is available.",
+          "expected_result": "Smart View pane appears and can refresh data."
+        }
+      ],
+      "expected_result": "Report is exported in a Smart View\u2011compatible Excel format, enabling further analysis.",
+      "business_rules": "Smart View output must include necessary metadata for query\u2011ready functionality.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Report and Reconcile Asset Activities",
+        "Hire to Retire > Employee Lifecycle > Manage Absences > Report and Analyze Absence Data"
+      ]
+    },
+    {
+      "tc_name": "Report fails when referenced data model is missing",
+      "test_type": "Exception",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Exception Handling",
+      "process_name": "BI Publisher",
+      "preconditions": "Report \"Payroll Summary\" is configured to use data model \"Payroll_DM\" which has been deleted.",
+      "test_data": "N/A",
+      "steps": [
+        {
+          "action": "Attempt to run the \"Payroll Summary\" report.",
+          "expected_result": "System attempts to locate the data model."
+        },
+        {
+          "action": "Observe the error handling.",
+          "expected_result": "Error message indicating missing data model is displayed."
+        }
+      ],
+      "expected_result": "System gracefully reports the missing data model and does not produce a partial or corrupt output.",
+      "business_rules": "BI Publisher must validate the existence of referenced data models before execution.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Manage Absences > Report and Analyze Absence Data",
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Report and Reconcile Asset Activities"
+      ]
+    },
+    {
+      "tc_name": "Embed BI Publisher report in a dashboard work area",
+      "test_type": "Positive",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Dashboard Integration",
+      "process_name": "BI Publisher",
+      "preconditions": "Dashboard \"Financial Overview\" exists; BI Publisher report \"Cash Position\" is published to the catalog.",
+      "test_data": "N/A",
+      "steps": [
+        {
+          "action": "Open the \"Financial Overview\" dashboard work area.",
+          "expected_result": "Dashboard loads."
+        },
+        {
+          "action": "Add a new widget and select the BI Publisher report \"Cash Position\".",
+          "expected_result": "Widget displays the report content."
+        },
+        {
+          "action": "Refresh the dashboard.",
+          "expected_result": "Report data updates correctly within the widget."
+        }
+      ],
+      "expected_result": "BI Publisher report is successfully embedded and refreshed inside the dashboard work area.",
+      "business_rules": "BI Publisher reports can be embedded as widgets in dashboards, respecting user access rights.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Report and Reconcile Asset Activities",
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Maintenance Work Orders"
+      ]
+    },
+    {
+      "tc_name": "Validate multi\u2011currency display in report output",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Currency Handling",
+      "process_name": "BI Publisher",
+      "preconditions": "Report \"International Sales\" includes currency fields and user\u2019s locale is set to \"US\".",
+      "test_data": "Parameter: Region = \"EMEA\".",
+      "steps": [
+        {
+          "action": "Run the \"International Sales\" report.",
+          "expected_result": "Report processes."
+        },
+        {
+          "action": "Export the report to PDF.",
+          "expected_result": "PDF file is generated."
+        },
+        {
+          "action": "Inspect the PDF for currency symbols and amounts.",
+          "expected_result": "Amounts are shown with correct currency symbols (e.g., \u20ac for Euro) and conversion rates if applicable."
+        }
+      ],
+      "expected_result": "Report correctly displays amounts in their native currencies according to the data and user locale.",
+      "business_rules": "BI Publisher must preserve original currency information and apply locale formatting where required.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Report and Reconcile Asset Activities",
+        "Hire to Retire > Employee Lifecycle > Manage Absences > Report and Analyze Absence Data"
+      ]
+    }
+  ],
+  "review_status": "approved",
+  "duplicates_skipped": 0,
+  "review_notes": "",
+  "reviewed_by": 49,
+  "reviewed_at": "2026-07-28T02:33:38.102911+00:00"
+}

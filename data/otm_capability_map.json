@@ -1,0 +1,181 @@
+{
+  "_meta": {
+    "description": "Oracle Transportation Management (OTM) Cloud capability map. Anchored to the existing 'Transportation Management' L1 (under Order to Cash) in data/oracle_taxonomy.json — 8 L2 groups, 20 L3 leaves, not re-derived here. This file adds concrete sub-capabilities beneath each L3 leaf, with provenance so downstream consumers (test-case authoring, impact analysis, coverage matrix) know which claims are Oracle-documented vs configuration/integration-dependent vs unverified.",
+    "extension_policy": "Only add sub-capabilities confirmed against Oracle Cloud OTM/SCM documentation (docs.oracle.com/en/cloud/saas/transportation-management/, readiness/scm/) or Oracle OTM Cloud REST API docs. Anything not confirmable against a real source is provenance=UNVERIFIED_FLAG_FOR_SME, never silently asserted as Oracle-standard.",
+    "taxonomy_anchor": "Order to Cash > Transportation Management",
+    "created": "2026-07-27",
+    "provenance_values": ["ORACLE_DOCUMENTATION", "CONFIGURATION_DEPENDENT", "INTEGRATION_DEPENDENT", "OPTIONAL_ADDON", "RELEASE_VARIABLE", "UNVERIFIED_FLAG_FOR_SME"]
+  },
+  "l2_groups": {
+    "Manage Transportation Network": {
+      "l3_leaves": {
+        "Manage Transportation Master Data": {
+          "sub_capabilities": [
+            {"name": "Locations (ship-from, ship-to, cross-dock, port)", "provenance": "ORACLE_DOCUMENTATION"},
+            {"name": "Location groups and geography hierarchy", "provenance": "ORACLE_DOCUMENTATION"},
+            {"name": "Equipment groups and equipment types", "provenance": "ORACLE_DOCUMENTATION"},
+            {"name": "Transportation modes (LTL, TL, Air, Ocean, Rail, Parcel)", "provenance": "ORACLE_DOCUMENTATION"},
+            {"name": "Itineraries and lanes", "provenance": "ORACLE_DOCUMENTATION"},
+            {"name": "Rate records, rate offerings, rate geography/service", "provenance": "ORACLE_DOCUMENTATION"},
+            {"name": "Calendars (carrier, facility operating hours)", "provenance": "ORACLE_DOCUMENTATION"},
+            {"name": "Involved-party and contact setup", "provenance": "ORACLE_DOCUMENTATION"}
+          ]
+        },
+        "Set Up Workflow": {
+          "sub_capabilities": [
+            {"name": "Business process automation (BPA) rule configuration", "provenance": "CONFIGURATION_DEPENDENT"},
+            {"name": "Agent-based automation for planning, tendering, invoicing triggers", "provenance": "CONFIGURATION_DEPENDENT"},
+            {"name": "Workflow approval routing for exceptions", "provenance": "CONFIGURATION_DEPENDENT"}
+          ]
+        }
+      }
+    },
+    "Manage Transportation Sourcing": {
+      "l3_leaves": {
+        "Prepare for Bid": {"sub_capabilities": [
+          {"name": "Bid solicitation scope definition (lanes, volume, service level)", "provenance": "ORACLE_DOCUMENTATION"},
+          {"name": "Historical volume/rate baseline for bid package", "provenance": "ORACLE_DOCUMENTATION"}
+        ]},
+        "Create Bid": {"sub_capabilities": [
+          {"name": "RFP/RFQ creation for carrier sourcing", "provenance": "ORACLE_DOCUMENTATION"},
+          {"name": "Lane and rate structure definition per bid", "provenance": "ORACLE_DOCUMENTATION"}
+        ]},
+        "Execute Bid": {"sub_capabilities": [
+          {"name": "Carrier bid submission and response capture", "provenance": "ORACLE_DOCUMENTATION"},
+          {"name": "Bid round management (single/multi-round)", "provenance": "UNVERIFIED_FLAG_FOR_SME"}
+        ]},
+        "Analyze Bid": {"sub_capabilities": [
+          {"name": "Bid comparison and scenario analysis", "provenance": "ORACLE_DOCUMENTATION"},
+          {"name": "Cost-based and service-based bid scoring", "provenance": "ORACLE_DOCUMENTATION"}
+        ]},
+        "Award Bid": {"sub_capabilities": [
+          {"name": "Award allocation across carriers per lane", "provenance": "ORACLE_DOCUMENTATION"},
+          {"name": "Award-to-rate-record activation", "provenance": "ORACLE_DOCUMENTATION"}
+        ]},
+        "Generate Rates": {"sub_capabilities": [
+          {"name": "Rate record generation from awarded bid", "provenance": "ORACLE_DOCUMENTATION"},
+          {"name": "Effective-dated rate versions", "provenance": "ORACLE_DOCUMENTATION"},
+          {"name": "Accessorial and fuel surcharge rate components", "provenance": "ORACLE_DOCUMENTATION"}
+        ]}
+      }
+    },
+    "Manage Transportation Orders": {
+      "l3_leaves": {
+        "Capture Transportation Orders": {"sub_capabilities": [
+          {"name": "Manual transportation order entry", "provenance": "ORACLE_DOCUMENTATION"},
+          {"name": "Inbound order integration (Order Management order release)", "provenance": "INTEGRATION_DEPENDENT"},
+          {"name": "Order line / multi-line transportation orders", "provenance": "ORACLE_DOCUMENTATION"}
+        ]},
+        "Process Transportation Orders": {"sub_capabilities": [
+          {"name": "Order consolidation across shipments", "provenance": "ORACLE_DOCUMENTATION"},
+          {"name": "Order splitting / partial shipment", "provenance": "ORACLE_DOCUMENTATION"},
+          {"name": "Priority / urgent transportation order handling", "provenance": "CONFIGURATION_DEPENDENT"}
+        ]},
+        "Change Transportation Orders": {"sub_capabilities": [
+          {"name": "Quantity, date, and address changes post-capture", "provenance": "ORACLE_DOCUMENTATION"},
+          {"name": "Cancellation before/after planning", "provenance": "ORACLE_DOCUMENTATION"},
+          {"name": "Change propagation to already-planned shipments", "provenance": "UNVERIFIED_FLAG_FOR_SME"}
+        ]}
+      }
+    },
+    "Manage Shipment Planning and Optimization": {
+      "l3_leaves": {
+        "Plan and Optimize Shipments": {"sub_capabilities": [
+          {"name": "Multi-stop shipment planning", "provenance": "ORACLE_DOCUMENTATION"},
+          {"name": "Multi-leg / multi-modal transportation planning", "provenance": "ORACLE_DOCUMENTATION"},
+          {"name": "Consolidation and deconsolidation", "provenance": "ORACLE_DOCUMENTATION"},
+          {"name": "Load building and equipment planning", "provenance": "ORACLE_DOCUMENTATION"},
+          {"name": "Rate-based, cost-based, and service-based planning objectives", "provenance": "ORACLE_DOCUMENTATION"},
+          {"name": "Capacity, weight, volume, and time-window constraints", "provenance": "ORACLE_DOCUMENTATION"},
+          {"name": "Geographic and carrier constraints", "provenance": "ORACLE_DOCUMENTATION"},
+          {"name": "Manual, automated, and batch/bulk planning modes", "provenance": "ORACLE_DOCUMENTATION"},
+          {"name": "Replanning and plan modification after disruption", "provenance": "ORACLE_DOCUMENTATION"}
+        ]}
+      }
+    },
+    "Manage Booking / Tendering": {
+      "l3_leaves": {
+        "Manage Shipment Booking / Tendering": {"sub_capabilities": [
+          {"name": "Tender creation and transmission to carrier", "provenance": "ORACLE_DOCUMENTATION"},
+          {"name": "Tender acceptance / rejection capture", "provenance": "ORACLE_DOCUMENTATION"},
+          {"name": "Tender timeout and auto re-tender", "provenance": "ORACLE_DOCUMENTATION"},
+          {"name": "Manual re-tender to alternate carrier", "provenance": "ORACLE_DOCUMENTATION"},
+          {"name": "Carrier ranking / preference-driven tender sequencing", "provenance": "CONFIGURATION_DEPENDENT"}
+        ]},
+        "Manage Shipment Appointments": {"sub_capabilities": [
+          {"name": "Pickup and delivery appointment scheduling", "provenance": "ORACLE_DOCUMENTATION"},
+          {"name": "Dock/facility appointment slot management", "provenance": "CONFIGURATION_DEPENDENT"}
+        ]},
+        "Export Shipments Information to External Systems": {"sub_capabilities": [
+          {"name": "EDI 204 (tender) / 990 (response) / 214 (status) outbound", "provenance": "INTEGRATION_DEPENDENT"},
+          {"name": "REST API shipment export to carrier/3PL portals", "provenance": "INTEGRATION_DEPENDENT"}
+        ]}
+      }
+    },
+    "Track Shipments and Manage Events": {
+      "l3_leaves": {
+        "Manage Tracking and Events": {"sub_capabilities": [
+          {"name": "Planned vs. actual milestone tracking", "provenance": "ORACLE_DOCUMENTATION"},
+          {"name": "Exception events (late, early, missed pickup/delivery)", "provenance": "ORACLE_DOCUMENTATION"},
+          {"name": "ETA recalculation on delay", "provenance": "ORACLE_DOCUMENTATION"},
+          {"name": "Carrier GPS/telematics event ingestion", "provenance": "INTEGRATION_DEPENDENT"},
+          {"name": "Damaged / lost shipment event capture", "provenance": "UNVERIFIED_FLAG_FOR_SME"}
+        ]}
+      }
+    },
+    "Manage Fleet": {
+      "l3_leaves": {
+        "Manage Fleet Trucks, Capacity and Availability": {"sub_capabilities": [
+          {"name": "Private fleet truck/trailer resource setup", "provenance": "OPTIONAL_ADDON"},
+          {"name": "Driver availability and hours-of-service constraints", "provenance": "OPTIONAL_ADDON"},
+          {"name": "Fleet capacity vs. for-hire carrier capacity blending in planning", "provenance": "UNVERIFIED_FLAG_FOR_SME"}
+        ]}
+      }
+    },
+    "Manage Freight Payment and Audit": {
+      "l3_leaves": {
+        "Manage Freight Invoices": {"sub_capabilities": [
+          {"name": "Freight invoice receipt (EDI 210 / manual / carrier portal)", "provenance": "INTEGRATION_DEPENDENT"},
+          {"name": "Rate and accessorial validation against contracted rate record", "provenance": "ORACLE_DOCUMENTATION"},
+          {"name": "Variance detection and dispute workflow", "provenance": "ORACLE_DOCUMENTATION"}
+        ]},
+        "Manage Freight Payments": {"sub_capabilities": [
+          {"name": "Freight cost accrual", "provenance": "ORACLE_DOCUMENTATION"},
+          {"name": "Payables integration for carrier settlement", "provenance": "INTEGRATION_DEPENDENT"},
+          {"name": "Financial reconciliation (accrual vs. actual invoice)", "provenance": "ORACLE_DOCUMENTATION"}
+        ]}
+      }
+    },
+    "Analyze Transportation Management": {
+      "l3_leaves": {
+        "Analyze Transportation Management": {"sub_capabilities": [
+          {"name": "Carrier performance scorecards", "provenance": "ORACLE_DOCUMENTATION"},
+          {"name": "OTBI / transportation analytics dashboards", "provenance": "ORACLE_DOCUMENTATION"},
+          {"name": "Cost-per-mile / cost-per-shipment reporting", "provenance": "ORACLE_DOCUMENTATION"}
+        ]}
+      }
+    }
+  },
+  "_cross_module_context": {
+    "Order Management": {
+      "capability_summary": "Sales orders released for shipment become the demand source for OTM transportation orders. Order-level ship-to, requested delivery date, and priority flow into OTM's order capture.",
+      "otm_touchpoint": "OTM ↔ Order Management: transportation order creation from released sales order lines"
+    },
+    "Inventory Management": {
+      "capability_summary": "Ship confirm and receipt transactions on the inventory side are triggered by or reconcile against OTM shipment execution and delivery events.",
+      "otm_touchpoint": "OTM ↔ Inventory Management: shipment confirmation / receipt event sync"
+    },
+    "Procurement": {
+      "capability_summary": "Inbound purchase orders can generate inbound transportation orders in OTM for supplier-to-DC or supplier-to-plant moves.",
+      "otm_touchpoint": "OTM ↔ Procurement: inbound PO transportation order creation"
+    },
+    "Warehouse Management": {
+      "capability_summary": "Pick/pack completion and dock scheduling in WMS coordinate with OTM's shipment appointment and load-building process.",
+      "otm_touchpoint": "OTM ↔ WMS: shipment/pick handoff and dock appointment sync"
+    },
+    "Financials": {
+      "capability_summary": "Freight cost accruals and carrier settlement from OTM's Freight Payment and Audit area post into Payables/GL.",
+      "otm_touchpoint": "OTM ↔ Financials: freight accrual and payables settlement"
+    }
+  }
+}

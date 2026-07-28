@@ -1,0 +1,531 @@
+{
+  "kb_id": "ca45e37e-0b9f-4fb2-88f3-14428b3dec60",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-28T02:09:51.066984+00:00",
+  "source": "sme_approved",
+  "oracle_version": "AUTO",
+  "confidence": 0.7,
+  "verified_by_human": true,
+  "expires_at": "2026-10-26T02:09:51.066990+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Service Center",
+    "oracle_release": "AUTO",
+    "doc_type": "module_seed",
+    "provider": "",
+    "model": "",
+    "source_filename": "",
+    "process_name": "Service Center \u2014 Coverage Expansion",
+    "business_context_type": "",
+    "business_context_values": []
+  },
+  "keywords": [
+    "access",
+    "action",
+    "agent",
+    "ai\u2011powered",
+    "assistant",
+    "auto",
+    "automatic",
+    "case",
+    "contact",
+    "custom",
+    "drag\u2011and\u2011drop",
+    "duty",
+    "effectiveness",
+    "employee",
+    "field",
+    "from",
+    "generate",
+    "inbound",
+    "module_seed",
+    "notification",
+    "object",
+    "picker",
+    "primary",
+    "problem",
+    "questions",
+    "relation",
+    "remove",
+    "report",
+    "response",
+    "role",
+    "service center",
+    "solution",
+    "standalone",
+    "starter",
+    "store",
+    "suggestions",
+    "table",
+    "usage",
+    "workflow"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 12,
+    "requirements_count": 16,
+    "elapsed_seconds": 0,
+    "positive_count": 8,
+    "negative_count": 2,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Service Center \u2014 Coverage Expansion",
+    "module": "Service Center",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "fr_id": "SERV-1",
+        "description": "Add Primary Contact Field to Case Page"
+      },
+      {
+        "fr_id": "SERV-2",
+        "description": "Remove Employee Picker Field from Case Page"
+      },
+      {
+        "fr_id": "SERV-3",
+        "description": "Custom Starter Questions for Case Analyzer AI"
+      },
+      {
+        "fr_id": "SERV-4",
+        "description": "Generate AI Usage Effectiveness Report"
+      },
+      {
+        "fr_id": "SERV-5",
+        "description": "Standalone Duty Role Access to Interactions"
+      },
+      {
+        "fr_id": "SERV-6",
+        "description": "Automatic Response to New Inbound Email Request"
+      },
+      {
+        "fr_id": "SERV-7",
+        "description": "Store Problem and Solution per Chat Session"
+      },
+      {
+        "fr_id": "SERV-8",
+        "description": "Notification Assistant as Workflow Agent"
+      },
+      {
+        "fr_id": "SERV-9",
+        "description": "AI\u2011Powered Action Suggestions in Action Bar"
+      },
+      {
+        "fr_id": "SERV-10",
+        "description": "Drag\u2011and\u2011Drop Relation Object Table for Service Request"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Add Primary Contact Field to Case Page",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Case Management",
+      "process_name": "Service Center",
+      "preconditions": "User has Case Management role; feature \"Add or Remove Fields from Primary Contact Picker\" is enabled (opt\u2011in completed).",
+      "test_data": "Case ID = 100001; Primary Contact field = \"Customer Email\"; Value = \"john.doe@example.com\"",
+      "steps": [
+        {
+          "action": "Navigate to the Case Details page for Case ID 100001.",
+          "expected_result": "Case page loads with editable fields."
+        },
+        {
+          "action": "Select the Primary Contact picker and add the custom field \"Customer Email\".",
+          "expected_result": "The field appears in the picker list."
+        },
+        {
+          "action": "Enter the email value and save the case.",
+          "expected_result": "Case is saved without error and the email is stored."
+        }
+      ],
+      "expected_result": "The custom field is successfully added to the Primary Contact picker and persisted on the case record.",
+      "business_rules": "Custom fields added via the picker must be stored on the case and visible to other users with view permission.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Request to Resolution > Customer Service > Analyze Customer Service > Analyze Field Service Performance",
+        "Request to Resolution > Field Service > Deliver Field Service > Schedule and Dispatch Onsite Field Service"
+      ]
+    },
+    {
+      "tc_name": "Remove Employee Picker Field from Case Page",
+      "test_type": "Negative",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Case Management",
+      "process_name": "Service Center",
+      "preconditions": "User has Case Management role; feature enabled.",
+      "test_data": "Case ID = 100002; Attempt to remove mandatory field \"Assigned Employee\".",
+      "steps": [
+        {
+          "action": "Open Case ID 100002 and access the Employee picker configuration.",
+          "expected_result": "Configuration dialog appears."
+        },
+        {
+          "action": "Attempt to deselect the mandatory field \"Assigned Employee\".",
+          "expected_result": "System prevents removal and shows validation message."
+        }
+      ],
+      "expected_result": "The system blocks removal of mandatory fields and displays an appropriate error.",
+      "business_rules": "Mandatory fields cannot be removed from the picker configuration.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Request to Resolution > Customer Service > Analyze Customer Service > Analyze Field Service Performance",
+        "Request to Resolution > Field Service > Deliver Field Service > Schedule and Dispatch Onsite Field Service"
+      ]
+    },
+    {
+      "tc_name": "Custom Starter Questions for Case Analyzer AI",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Case Management",
+      "process_name": "Service Center",
+      "preconditions": "AI Agent feature is enabled; user has access to Case Analyzer.",
+      "test_data": "Case ID = 100003; Starter question = \"What is the product model?\"",
+      "steps": [
+        {
+          "action": "Open the Case Analyzer AI for Case ID 100003.",
+          "expected_result": "AI interface loads."
+        },
+        {
+          "action": "Add a custom starter question \"What is the product model?\" to the AI configuration.",
+          "expected_result": "Question appears in the starter list."
+        },
+        {
+          "action": "Run the AI analysis.",
+          "expected_result": "AI prompts with the custom starter question and captures response."
+        }
+      ],
+      "expected_result": "The AI Agent includes the custom starter question in its interaction flow and records the answer.",
+      "business_rules": "Custom starter questions must be presented first in the AI dialogue sequence.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Establish Service Level Agreements",
+        "Cloud Service Management > Establish Cloud Service Governance > Generate Cloud Service Strategy > Approve/ Reject Business Case"
+      ]
+    },
+    {
+      "tc_name": "Generate AI Usage Effectiveness Report",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Service Analytics",
+      "process_name": "Service Center",
+      "preconditions": "User has Service Analytics role; AI-driven reports feature is enabled.",
+      "test_data": "Report period = Last 30 days; Metrics = AI suggestion acceptance rate.",
+      "steps": [
+        {
+          "action": "Navigate to Service Analytics > AI Usage, Effectiveness and Engagement Reports.",
+          "expected_result": "Report selection screen appears."
+        },
+        {
+          "action": "Select the period 'Last 30 days' and run the report.",
+          "expected_result": "Report renders with metrics and charts."
+        }
+      ],
+      "expected_result": "The report displays AI usage statistics for the selected period.",
+      "business_rules": "Report data must reflect only actions performed by users with AI suggestions enabled.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Request to Resolution > Customer Service > Analyze Customer Service > Generate Customer Service Intelligence",
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Report and Reconcile Asset Activities"
+      ]
+    },
+    {
+      "tc_name": "Standalone Duty Role Access to Interactions",
+      "test_type": "Configuration",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Service Channels",
+      "process_name": "Service Center",
+      "preconditions": "Duty role \"Interaction Agent\" is created and assigned to test user; role is standalone (no other privileges).",
+      "test_data": "User = test.agent; Role = Interaction Agent",
+      "steps": [
+        {
+          "action": "Log in as test.agent.",
+          "expected_result": "User lands on home page."
+        },
+        {
+          "action": "Attempt to access the Interactions worklist.",
+          "expected_result": "Interactions list is visible and accessible."
+        },
+        {
+          "action": "Attempt to access Service Requests module.",
+          "expected_result": "Access denied with appropriate message."
+        }
+      ],
+      "expected_result": "User can view Interactions but cannot access other modules, confirming role isolation.",
+      "business_rules": "Standalone duty roles restrict access to only the designated functional area.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Establish Service Level Agreements",
+        "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Portfolio > Conduct Feasibility Study for Each New, Changed or Decommissioned Service"
+      ]
+    },
+    {
+      "tc_name": "Automatic Response to New Inbound Email Request",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Service Channels",
+      "process_name": "Service Center",
+      "preconditions": "Feature \"Automatically Respond to New Inbound Email Requests\" is enabled; inbound email account configured.",
+      "test_data": "Incoming email subject = \"Service Request: Unable to login\"; Auto\u2011response template = \"Thank you for contacting us...\"",
+      "steps": [
+        {
+          "action": "Send an email to the configured inbound address.",
+          "expected_result": "Email is received by the system."
+        },
+        {
+          "action": "System detects new inbound request and triggers auto\u2011response.",
+          "expected_result": "Auto\u2011response email is sent back to the sender."
+        },
+        {
+          "action": "Verify that a Service Request record is created.",
+          "expected_result": "SR with matching subject is created in Service Request Management."
+        }
+      ],
+      "expected_result": "An automatic acknowledgment email is sent and a corresponding Service Request is created.",
+      "business_rules": "Auto\u2011response must be sent within 2 minutes of email receipt and include the SR reference number.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Request to Resolution > Customer Service > Deliver Customer Care > Raise Service Request",
+        "Request to Resolution > Customer Service > Deliver Customer Care > Review Customer Service Request"
+      ]
+    },
+    {
+      "tc_name": "Store Problem and Solution per Chat Session",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Service Channels",
+      "process_name": "Service Center",
+      "preconditions": "Chat channel is enabled; user has Chat Agent role.",
+      "test_data": "Chat session ID = CHAT12345; Problem = \"Cannot reset password\"; Solution = \"Provided password reset link\"",
+      "steps": [
+        {
+          "action": "Start a chat session with a customer.",
+          "expected_result": "Chat window opens."
+        },
+        {
+          "action": "Enter problem description and solution into the designated fields.",
+          "expected_result": "Fields accept input."
+        },
+        {
+          "action": "End the chat session.",
+          "expected_result": "Chat is closed and data is persisted."
+        },
+        {
+          "action": "Re\u2011open the chat record from history.",
+          "expected_result": "Stored problem and solution are displayed."
+        }
+      ],
+      "expected_result": "Problem and solution details are saved and retrievable for the chat session.",
+      "business_rules": "Each chat session must retain a single problem and solution entry for audit purposes.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Establish Service Level Agreements",
+        "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Portfolio > Identify and Define New/ Changed Services and Solution Architecture to Meet Cloud Strategy"
+      ]
+    },
+    {
+      "tc_name": "AI\u2011Powered Action Suggestions in Action Bar",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Service Request Management",
+      "process_name": "Service Center",
+      "preconditions": "AI Action Suggestions feature is enabled; user has Service Request role.",
+      "test_data": "Service Request ID = SR20001; Context = \"Customer reported outage\"",
+      "steps": [
+        {
+          "action": "Open Service Request SR20001.",
+          "expected_result": "SR details page loads."
+        },
+        {
+          "action": "Observe the Action Bar for AI\u2011suggested actions.",
+          "expected_result": "Suggested actions such as \"Create Incident\" or \"Escalate\" appear."
+        },
+        {
+          "action": "Select the suggestion \"Create Incident\".",
+          "expected_result": "Incident creation wizard opens pre\u2011populated with SR data."
+        }
+      ],
+      "expected_result": "AI suggestions are displayed and actionable, improving efficiency.",
+      "business_rules": "AI suggestions must be relevant to the SR context and not duplicate existing actions.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Rewards Lifecycle > Manage Stock Plans > Request Stock Action",
+        "Request to Resolution > Customer Service > Deliver Customer Care > Raise Service Request"
+      ]
+    },
+    {
+      "tc_name": "Drag\u2011and\u2011Drop Relation Object Table for Service Request",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Service Request Management",
+      "process_name": "Service Center",
+      "preconditions": "Feature enabled; user has edit rights on Service Request.",
+      "test_data": "SR ID = SR30001; Related objects = Attachments, Contacts",
+      "steps": [
+        {
+          "action": "Open SR30001 details page.",
+          "expected_result": "Page displays relation object tables."
+        },
+        {
+          "action": "Drag an attachment from the file list into the Attachments relation table.",
+          "expected_result": "Attachment is linked to the SR."
+        },
+        {
+          "action": "Drag a contact record into the Contacts relation table.",
+          "expected_result": "Contact is associated with the SR."
+        }
+      ],
+      "expected_result": "Related objects can be linked via drag\u2011and\u2011drop and persist after save.",
+      "business_rules": "Only objects of compatible type may be dropped into a given relation table.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Request to Resolution > Customer Service > Deliver Customer Care > Raise Service Request",
+        "Request to Resolution > Customer Service > Deliver Customer Care > Review Customer Service Request"
+      ]
+    },
+    {
+      "tc_name": "Duplicate Contact Detection on Inbound Email",
+      "test_type": "Negative",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Service Channels",
+      "process_name": "Service Center",
+      "preconditions": "Duplicate detection feature enabled; existing contact with email \"bob.jones@example.com\" present.",
+      "test_data": "Incoming email from \"bob.jones@example.com\"",
+      "steps": [
+        {
+          "action": "Send email to inbound address.",
+          "expected_result": "Email is received."
+        },
+        {
+          "action": "System attempts to create contact.",
+          "expected_result": "Duplicate detection triggers."
+        },
+        {
+          "action": "System presents duplicate warning and links email to existing contact.",
+          "expected_result": "No new contact is created; existing contact is linked."
+        }
+      ],
+      "expected_result": "The system prevents duplicate contact creation and associates the email with the existing contact.",
+      "business_rules": "Duplicate detection must run before any new contact is persisted.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Establish Service Level Agreements",
+        "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Portfolio > Conduct Feasibility Study for Each New, Changed or Decommissioned Service"
+      ]
+    },
+    {
+      "tc_name": "Reschedule Field Service Activity from Service Work Order",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Work Order Management",
+      "process_name": "Service Center",
+      "preconditions": "Work Order ID = WO50001 with scheduled activity; user has Work Order edit rights.",
+      "test_data": "New start time = 2026-08-01 09:00; New end time = 2026-08-01 11:00",
+      "steps": [
+        {
+          "action": "Open Work Order WO50001.",
+          "expected_result": "Work Order details load."
+        },
+        {
+          "action": "Select the activity and choose 'Reschedule'.",
+          "expected_result": "Reschedule dialog appears."
+        },
+        {
+          "action": "Enter new start and end times and save.",
+          "expected_result": "Activity times are updated and reflected in the schedule."
+        }
+      ],
+      "expected_result": "The activity is successfully rescheduled and the changes are persisted.",
+      "business_rules": "Rescheduling must respect technician availability and business calendar constraints.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Request to Resolution > Customer Service > Manage Customer Service > Manage Customer Service Work",
+        "Request to Resolution > Customer Service > Deliver Customer Care > Customer Self Service Activity"
+      ]
+    },
+    {
+      "tc_name": "Manage Technician Preferences and Access Schedules",
+      "test_type": "Configuration",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Work Order Management",
+      "process_name": "Service Center",
+      "preconditions": "Technician user exists; admin role has access to technician preference page.",
+      "test_data": "Technician = tech001; Preference = \"Preferred Regions\" = \"North America\"; Schedule = \"Mon\u2011Fri 08:00\u201117:00\"",
+      "steps": [
+        {
+          "action": "Log in as admin and navigate to Technician Preferences.",
+          "expected_result": "Preference screen loads."
+        },
+        {
+          "action": "Select tech001 and set Preferred Regions to \"North America\".",
+          "expected_result": "Preference is saved."
+        },
+        {
+          "action": "Open the technician's schedule page and verify working hours.",
+          "expected_result": "Schedule shows Mon\u2011Fri 08:00\u201117:00."
+        }
+      ],
+      "expected_result": "Technician preferences and schedules are configurable and correctly displayed.",
+      "business_rules": "Preferences must be stored per technician and used for work order assignment logic.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Request to Resolution > Customer Service > Manage Customer Service > Manage Customer Service Schedules",
+        "Request to Resolution > Customer Service > Manage Customer Service > Manage Customer Service Work"
+      ]
+    }
+  ],
+  "review_status": "approved",
+  "duplicates_skipped": 4,
+  "review_notes": "",
+  "reviewed_by": 49,
+  "reviewed_at": "2026-07-28T02:33:47.332816+00:00"
+}

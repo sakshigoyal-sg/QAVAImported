@@ -1,0 +1,615 @@
+{
+  "kb_id": "6c180973-d4ca-438a-a21c-337f59939f9d",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-28T01:34:10.541190+00:00",
+  "source": "sme_approved",
+  "oracle_version": "AUTO",
+  "confidence": 0.7,
+  "verified_by_human": true,
+  "expires_at": "2026-10-26T01:34:10.541196+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "HCM Data Loader",
+    "oracle_release": "AUTO",
+    "doc_type": "module_seed",
+    "provider": "",
+    "model": "",
+    "source_filename": "",
+    "process_name": "HCM Data Loader \u2014 Coverage Expansion",
+    "business_context_type": "",
+    "business_context_values": []
+  },
+  "keywords": [
+    "access",
+    "attachments",
+    "attribute",
+    "auto",
+    "binary",
+    "configure",
+    "count",
+    "data",
+    "denied",
+    "encrypted",
+    "existing",
+    "file",
+    "full",
+    "hcm data loader",
+    "hcmcommondataloader",
+    "incremental",
+    "individual",
+    "large",
+    "load",
+    "mandatory",
+    "missing",
+    "module_seed",
+    "name",
+    "parameter",
+    "performance",
+    "reject",
+    "role",
+    "service",
+    "test",
+    "thread",
+    "update",
+    "validation",
+    "with",
+    "without",
+    "worker",
+    "worker.dat",
+    "workers"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 15,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 4,
+    "negative_count": 4,
+    "boundary_count": 2,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "HCM Data Loader \u2014 Coverage Expansion",
+    "module": "HCM Data Loader",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "fr_id": "HCM -1",
+        "description": "Full Load of Worker Data via ZIP"
+      },
+      {
+        "fr_id": "HCM -2",
+        "description": "Incremental Update of Existing Workers"
+      },
+      {
+        "fr_id": "HCM -3",
+        "description": "Load of Binary Attachments via BlobFiles Folder"
+      },
+      {
+        "fr_id": "HCM -4",
+        "description": "Reject ZIP with Encrypted Individual .dat File"
+      },
+      {
+        "fr_id": "HCM -5",
+        "description": "ZIP File Name Validation \u2013 Special Characters"
+      },
+      {
+        "fr_id": "HCM -6",
+        "description": "Performance Test \u2013 Large ZIP with Multithreaded Processing"
+      },
+      {
+        "fr_id": "HCM -7",
+        "description": "Missing Mandatory Attribute in Worker.dat"
+      },
+      {
+        "fr_id": "HCM -8",
+        "description": "Configure Thread Count Parameter and Verify Impact"
+      },
+      {
+        "fr_id": "HCM -9",
+        "description": "Load via HcmCommonDataLoader Web Service"
+      },
+      {
+        "fr_id": "HCM -10",
+        "description": "Access Denied for Role Without HCM Data Load Duty"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Full Load of Worker Data via ZIP",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Low",
+      "l2_process": "Bulk Load",
+      "process_name": "HCM Data Loader",
+      "preconditions": "User has HCM Data Load duty; Worker.dat template generated; valid .zip file name (alphanumeric).",
+      "test_data": "ZIP file containing Worker.dat with 100 valid worker records.",
+      "steps": [
+        {
+          "action": "Navigate to the HCM Data Loader UI and select 'Import and Load Data' task.",
+          "expected_result": "Import screen displayed."
+        },
+        {
+          "action": "Upload the prepared ZIP file.",
+          "expected_result": "File accepted and queued for processing."
+        },
+        {
+          "action": "Submit the load request.",
+          "expected_result": "Load job starts; status shows 'In Progress'."
+        },
+        {
+          "action": "Monitor job until completion.",
+          "expected_result": "Job completes with status 'Success' and no error messages."
+        }
+      ],
+      "expected_result": "All 100 worker records are created in Oracle HCM; no errors reported.",
+      "business_rules": "Each Worker record must contain all mandatory attributes as defined in the Worker template.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Secure Cloud Applications and Data > Manage Data",
+        "Hire to Retire > Employee Lifecycle > Add Resources > Manage Pending Worker"
+      ]
+    },
+    {
+      "tc_name": "Incremental Update of Existing Workers",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Bulk Load",
+      "process_name": "HCM Data Loader",
+      "preconditions": "Existing workers already loaded; user has HCM Data Load duty.",
+      "test_data": "ZIP file with Worker.dat containing updates to 20 existing workers (e.g., changed job title).",
+      "steps": [
+        {
+          "action": "Open HCM Data Loader and choose 'Import and Load Data'.",
+          "expected_result": "Import screen appears."
+        },
+        {
+          "action": "Upload the incremental ZIP file.",
+          "expected_result": "File accepted."
+        },
+        {
+          "action": "Select 'Partial/Incremental Load' option (if available).",
+          "expected_result": "Option applied."
+        },
+        {
+          "action": "Submit the load request.",
+          "expected_result": "Processing starts."
+        },
+        {
+          "action": "Verify job completes with 'Success' and no errors.",
+          "expected_result": "Success status returned."
+        }
+      ],
+      "expected_result": "The 20 workers are updated with new values; other workers remain unchanged.",
+      "business_rules": "Only changed attributes are overwritten; mandatory fields must still be present.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Portfolio > Prioritise and Update OCA Services Roadmap",
+        "Cloud Service Management > Manage Cloud Service > Secure Cloud Applications and Data > Manage Data"
+      ]
+    },
+    {
+      "tc_name": "Load of Binary Attachments via BlobFiles Folder",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Attachment Load",
+      "process_name": "HCM Data Loader",
+      "preconditions": "User has HCM Data Load duty; attachment files prepared.",
+      "test_data": "ZIP containing Worker.dat plus BlobFiles folder with photo.jpg for a worker.",
+      "steps": [
+        {
+          "action": "Navigate to 'Import and Load Data' and upload the ZIP.",
+          "expected_result": "File accepted."
+        },
+        {
+          "action": "Submit the load request.",
+          "expected_result": "Processing begins."
+        },
+        {
+          "action": "After job success, open the worker record in HCM.",
+          "expected_result": "Attachment (photo) is visible."
+        }
+      ],
+      "expected_result": "Binary attachment is stored and linked to the worker record.",
+      "business_rules": "BlobFiles folder is processed after .dat files; file name must match the attribute reference in Worker.dat.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Secure Cloud Applications and Data > Manage Data",
+        "Hire to Retire > Employee Lifecycle > Manage Workforce Records > Share Data Access"
+      ]
+    },
+    {
+      "tc_name": "Reject ZIP with Encrypted Individual .dat File",
+      "test_type": "Negative",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "File Validation",
+      "process_name": "HCM Data Loader",
+      "preconditions": "User has HCM Data Load duty.",
+      "test_data": "ZIP where Worker.dat is encrypted (e.g., password protected).",
+      "steps": [
+        {
+          "action": "Attempt to upload the encrypted ZIP via 'Import and Load Data'.",
+          "expected_result": "Upload accepted but validation fails."
+        },
+        {
+          "action": "Submit the load request.",
+          "expected_result": "Job fails during import phase with error about encrypted data files."
+        }
+      ],
+      "expected_result": "Load job is rejected; error message indicates encryption of individual data files is not supported.",
+      "business_rules": "Only the whole ZIP may be encrypted; individual .dat files must be plain text.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Establish Cloud Service Governance > Generate Cloud Service Strategy > Approve/ Reject Business Case",
+        "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Portfolio > Approve/ Reject Change Request"
+      ]
+    },
+    {
+      "tc_name": "ZIP File Name Validation \u2013 Special Characters",
+      "test_type": "Negative",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "File Naming",
+      "process_name": "HCM Data Loader",
+      "preconditions": "User has HCM Data Load duty.",
+      "test_data": "ZIP file named 'Worker_Load@2023.zip' (contains '@').",
+      "steps": [
+        {
+          "action": "Upload the ZIP via the HCM Data Loader UI.",
+          "expected_result": "System displays validation error about invalid characters in file name."
+        }
+      ],
+      "expected_result": "Upload is blocked; user receives clear error indicating only alphanumeric characters are allowed.",
+      "business_rules": "ZIP file name must consist of a\u2011z, A\u2011Z, and 0\u20119 only.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Secure Cloud Applications and Data > Manage Data",
+        "Hire to Retire > Employee Lifecycle > Manage Workforce Records > Share Data Access"
+      ]
+    },
+    {
+      "tc_name": "Performance Test \u2013 Large ZIP with Multithreaded Processing",
+      "test_type": "Boundary",
+      "priority": "Low",
+      "risk": "Medium",
+      "l2_process": "Performance",
+      "process_name": "HCM Data Loader",
+      "preconditions": "HCM Data Loader configured with default thread settings; user has duty role.",
+      "test_data": "ZIP containing 10,000 Worker.dat rows across multiple .dat files.",
+      "steps": [
+        {
+          "action": "Upload the large ZIP and start the load.",
+          "expected_result": "Job starts."
+        },
+        {
+          "action": "Measure total processing time.",
+          "expected_result": "Processing completes within acceptable SLA (e.g., < 15 minutes)."
+        },
+        {
+          "action": "Verify no data loss or partial loads.",
+          "expected_result": "All records loaded successfully."
+        }
+      ],
+      "expected_result": "System processes the large data set using multithreading without performance degradation.",
+      "business_rules": "References among objects processed on separate threads are managed automatically.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Lead to Order > Sales > Manage Incentive Compensation > Collect Transactions and Performance Data",
+        "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Test and Accept Asset"
+      ]
+    },
+    {
+      "tc_name": "Missing Mandatory Attribute in Worker.dat",
+      "test_type": "Exception",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Data Validation",
+      "process_name": "HCM Data Loader",
+      "preconditions": "User has HCM Data Load duty.",
+      "test_data": "ZIP with Worker.dat where required field 'PersonNumber' is omitted for several rows.",
+      "steps": [
+        {
+          "action": "Upload and submit the ZIP.",
+          "expected_result": "Import phase succeeds; load phase begins."
+        },
+        {
+          "action": "Observe error reporting.",
+          "expected_result": "Load job fails with error messages indicating missing mandatory attribute."
+        }
+      ],
+      "expected_result": "Job ends with error status; no partial records are committed.",
+      "business_rules": "All mandatory attributes must be present; missing values cause load failure.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Secure Cloud Applications and Data > Manage Data",
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Mandatory Quarterly Release"
+      ]
+    },
+    {
+      "tc_name": "Configure Thread Count Parameter and Verify Impact",
+      "test_type": "Configuration",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Configuration",
+      "process_name": "HCM Data Loader",
+      "preconditions": "Administrator access to HCM Data Loader configuration task; baseline performance metrics recorded.",
+      "test_data": "Set thread count to 8; use same 5,000\u2011row Worker ZIP as baseline.",
+      "steps": [
+        {
+          "action": "Navigate to 'Configure HCM Data Loader' task and change thread count to 8.",
+          "expected_result": "Parameter saved."
+        },
+        {
+          "action": "Run the same load job.",
+          "expected_result": "Job completes."
+        },
+        {
+          "action": "Compare processing time with baseline.",
+          "expected_result": "Reduced processing time observed."
+        }
+      ],
+      "expected_result": "Increased thread count improves load performance without errors.",
+      "business_rules": "Thread count can be adjusted to optimize processing for the environment.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Set Up and Configure Asset",
+        "Acquire to Retire > Asset Lifecycle Management > Manage Customer Asset Information > Configure Customer Asset"
+      ]
+    },
+    {
+      "tc_name": "Load via HcmCommonDataLoader Web Service",
+      "test_type": "Integration",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Integration",
+      "process_name": "HCM Data Loader",
+      "preconditions": "Web service client configured with proper authentication; user has duty role.",
+      "test_data": "SOAP request to HcmCommonDataLoader service with payload referencing the ZIP file stored in UCM.",
+      "steps": [
+        {
+          "action": "Invoke the web service method to import the ZIP.",
+          "expected_result": "Service acknowledges receipt."
+        },
+        {
+          "action": "Poll the service for job status.",
+          "expected_result": "Job reaches 'Success' status."
+        },
+        {
+          "action": "Verify data in HCM.",
+          "expected_result": "Loaded records are present."
+        }
+      ],
+      "expected_result": "Data is successfully loaded via the web service interface.",
+      "business_rules": "HCM Data Loader can be triggered through the HcmCommonDataLoader web service.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Establish Service Level Agreements",
+        "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Portfolio > Conduct Feasibility Study for Each New, Changed or Decommissioned Service"
+      ]
+    },
+    {
+      "tc_name": "Access Denied for Role Without HCM Data Load Duty",
+      "test_type": "Negative",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Security",
+      "process_name": "HCM Data Loader",
+      "preconditions": "User assigned a custom role lacking ORA_HRC_HCM_DATA_LOAD_DUTY.",
+      "test_data": "Attempt to access 'Import and Load Data' task.",
+      "steps": [
+        {
+          "action": "Log in as the restricted user and navigate to the Data Exchange work area.",
+          "expected_result": "User cannot see the 'Import and Load Data' task."
+        },
+        {
+          "action": "Attempt to directly access the URL for the task.",
+          "expected_result": "System returns an authorization error."
+        }
+      ],
+      "expected_result": "User is prevented from uploading or loading data; appropriate security message displayed.",
+      "business_rules": "Only roles with HCM Data Load duty can perform import and load operations.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Manage Workforce Records > Share Data Access",
+        "Record to Report > Financial Control > Maintain Accounting Master Data > Maintain Data Access Set Data"
+      ]
+    },
+    {
+      "tc_name": "Reject Unsupported Business Object",
+      "test_type": "Negative",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Object Support",
+      "process_name": "HCM Data Loader",
+      "preconditions": "User has HCM Data Load duty.",
+      "test_data": "ZIP containing CustomObject.dat (object not listed in supported business objects).",
+      "steps": [
+        {
+          "action": "Upload the ZIP and submit load.",
+          "expected_result": "Import phase fails with error about unsupported business object."
+        }
+      ],
+      "expected_result": "Job is aborted; error indicates the business object is not supported by HDL.",
+      "business_rules": "HCM Data Loader only supports business objects defined in the product services.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Establish Cloud Service Governance > Generate Cloud Service Strategy > Approve/ Reject Business Case",
+        "Record to Report > Financial Control > Maintain Accounting Master Data > Maintain Business Unit Data"
+      ]
+    },
+    {
+      "tc_name": "Load Using Spreadsheet Template Converted to .dat",
+      "test_type": "Positive",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Template Generation",
+      "process_name": "HCM Data Loader",
+      "preconditions": "User generated a spreadsheet template for Worker component and exported to .dat format.",
+      "test_data": "ZIP containing Worker.dat derived from spreadsheet with 50 valid rows.",
+      "steps": [
+        {
+          "action": "Upload the ZIP via 'Import and Load Data'.",
+          "expected_result": "File accepted."
+        },
+        {
+          "action": "Submit the load request.",
+          "expected_result": "Job completes successfully."
+        }
+      ],
+      "expected_result": "All 50 workers are created; no errors reported.",
+      "business_rules": "Spreadsheet templates can be used to produce .dat files for loading.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Secure Cloud Applications and Data > Manage Data",
+        "Hire to Retire > Employee Lifecycle > Manage Workforce Records > Share Data Access"
+      ]
+    },
+    {
+      "tc_name": "Process ZIP Containing Both BlobFiles and ClobFiles",
+      "test_type": "Exception",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Attachment Load",
+      "process_name": "HCM Data Loader",
+      "preconditions": "User has HCM Data Load duty; both binary and text attachment files prepared.",
+      "test_data": "ZIP with Worker.dat, BlobFiles folder (photo.jpg) and ClobFiles folder (resume.txt).",
+      "steps": [
+        {
+          "action": "Upload and submit the ZIP.",
+          "expected_result": "Job starts."
+        },
+        {
+          "action": "Monitor job for errors.",
+          "expected_result": "Job completes with success; both attachment types are processed."
+        },
+        {
+          "action": "Open the worker record to verify attachments.",
+          "expected_result": "Photo and resume appear correctly."
+        }
+      ],
+      "expected_result": "Binary and character large objects are loaded and linked to the worker record.",
+      "business_rules": "BlobFiles and ClobFiles folders are recognized and processed during load.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Secure Cloud Applications and Data > Manage Data",
+        "Hire to Retire > Employee Lifecycle > Manage Workforce Records > Share Data Access"
+      ]
+    },
+    {
+      "tc_name": "Partial Load with Mixed Success and Failure",
+      "test_type": "Boundary",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Error Handling",
+      "process_name": "HCM Data Loader",
+      "preconditions": "User has HCM Data Load duty.",
+      "test_data": "ZIP containing Worker.dat where 30 rows are valid and 10 rows have duplicate PersonNumber.",
+      "steps": [
+        {
+          "action": "Upload and submit the ZIP.",
+          "expected_result": "Job runs."
+        },
+        {
+          "action": "Review error report on the HCM Data Loader interface.",
+          "expected_result": "Errors listed for duplicate records; success messages for valid rows."
+        },
+        {
+          "action": "Verify that the 30 valid workers exist.",
+          "expected_result": "30 new workers are present."
+        }
+      ],
+      "expected_result": "Valid records are loaded; invalid records are reported without rolling back successful loads.",
+      "business_rules": "Load process is transactional per record; errors do not prevent other valid records from being persisted.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Secure Cloud Applications and Data > Manage Data",
+        "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Background Checks with Partner Integration"
+      ]
+    },
+    {
+      "tc_name": "Reconciliation via View Business Objects Task",
+      "test_type": "Reconciliation",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Reconciliation",
+      "process_name": "HCM Data Loader",
+      "preconditions": "Successful load of Worker data completed.",
+      "test_data": "N/A",
+      "steps": [
+        {
+          "action": "Navigate to 'View Business Objects' task.",
+          "expected_result": "List of loaded business objects displayed."
+        },
+        {
+          "action": "Select 'Worker' component and view count.",
+          "expected_result": "Count matches number of records loaded."
+        },
+        {
+          "action": "Export the list and compare with source file.",
+          "expected_result": "All records are accounted for."
+        }
+      ],
+      "expected_result": "The system shows the exact number of workers loaded, confirming data integrity.",
+      "business_rules": "View Business Objects provides real\u2011time information on loaded objects.",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Record to Report > Financial Control > Maintain Accounting Master Data > Maintain Business Unit Data",
+        "Cloud Service Management > Establish Cloud Service Governance > Generate Cloud Service Strategy > Approve/ Reject Business Case"
+      ]
+    }
+  ],
+  "review_status": "approved",
+  "duplicates_skipped": 0,
+  "review_notes": "",
+  "reviewed_by": 49,
+  "reviewed_at": "2026-07-28T01:51:28.692822+00:00"
+}

@@ -1,0 +1,615 @@
+{
+  "kb_id": "4fe7a3f7-a66b-4bc0-a918-176a2170aae5",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-28T02:11:21.752700+00:00",
+  "source": "sme_approved",
+  "oracle_version": "AUTO",
+  "confidence": 0.7,
+  "verified_by_human": true,
+  "expires_at": "2026-10-26T02:11:21.752705+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Service Request Management",
+    "oracle_release": "AUTO",
+    "doc_type": "module_seed",
+    "provider": "",
+    "model": "",
+    "source_filename": "",
+    "process_name": "Service Request Management \u2014 Coverage Expansion",
+    "business_context_type": "",
+    "business_context_values": []
+  },
+  "keywords": [
+    "access",
+    "approval",
+    "assign",
+    "attempt",
+    "auto",
+    "control",
+    "create",
+    "creation",
+    "custom",
+    "external",
+    "failure",
+    "handle",
+    "integration",
+    "invoke",
+    "maximum",
+    "module_seed",
+    "reject",
+    "request",
+    "rest",
+    "role\u2011based",
+    "service",
+    "service request management",
+    "support",
+    "task",
+    "type",
+    "validate",
+    "validation",
+    "with",
+    "workflow"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 17,
+    "requirements_count": 17,
+    "elapsed_seconds": 0,
+    "positive_count": 8,
+    "negative_count": 5,
+    "boundary_count": 1,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Service Request Management \u2014 Coverage Expansion",
+    "module": "Service Request Management",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "fr_id": "SERV-1",
+        "description": "Create New Service Request"
+      },
+      {
+        "fr_id": "SERV-2",
+        "description": "Assign Service Request to Support Team"
+      },
+      {
+        "fr_id": "SERV-3",
+        "description": "Validate Role\u2011Based Access Control for Service Request Creation"
+      },
+      {
+        "fr_id": "SERV-4",
+        "description": "Service Request Approval Workflow \u2013 Manager Approval"
+      },
+      {
+        "fr_id": "SERV-5",
+        "description": "Reject Service Request with Validation Message"
+      },
+      {
+        "fr_id": "SERV-6",
+        "description": "Add Custom Task Type to Service Request"
+      },
+      {
+        "fr_id": "SERV-7",
+        "description": "Invoke External REST Service on Service Request Closure"
+      },
+      {
+        "fr_id": "SERV-8",
+        "description": "Handle Failure of External Integration on Closure"
+      },
+      {
+        "fr_id": "SERV-9",
+        "description": "Create Service Request with Maximum Field Lengths"
+      },
+      {
+        "fr_id": "SERV-10",
+        "description": "Attempt Service Request Creation with Missing Mandatory Field"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Create New Service Request",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Low",
+      "l2_process": "Service Request Creation",
+      "process_name": "Service Request Management",
+      "preconditions": "User logged in with Service Request Creator role; Customer record exists.",
+      "test_data": "Customer ID = 12345, Request Type = \"Incident\", Description = \"Unable to access portal\", Priority = \"Medium\"",
+      "steps": [
+        {
+          "action": "Navigate to Service Request Management > Create Service Request.",
+          "expected_result": "Create Service Request screen is displayed."
+        },
+        {
+          "action": "Enter required fields using test data and click Save.",
+          "expected_result": "Service Request is saved and a unique Request ID is generated."
+        }
+      ],
+      "expected_result": "A new service request record is created with status \"Open\" and visible in the request list.",
+      "business_rules": "All mandatory fields must be provided; system generates sequential Request ID.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Request to Resolution > Customer Service > Deliver Customer Care > Raise Service Request",
+        "Request to Resolution > Customer Service > Deliver Customer Care > Review Customer Service Request"
+      ]
+    },
+    {
+      "tc_name": "Assign Service Request to Support Team",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Assignment",
+      "process_name": "Service Request Management",
+      "preconditions": "Service request exists (ID 1001); Support team \"Level 1\" is configured.",
+      "test_data": "Request ID = 1001, Team = \"Level 1\"",
+      "steps": [
+        {
+          "action": "Open the service request record.",
+          "expected_result": "Request details are displayed."
+        },
+        {
+          "action": "Select \"Assign\" action and choose team \"Level 1\".",
+          "expected_result": "Team selection dropdown shows \"Level 1\"."
+        },
+        {
+          "action": "Confirm assignment.",
+          "expected_result": "Request status changes to \"Assigned\" and assigned team is recorded."
+        }
+      ],
+      "expected_result": "The request is assigned to the selected support team and appears in the team's work queue.",
+      "business_rules": "A request can be assigned only to an active support team; assignment updates request status.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Request to Resolution > Customer Service > Deliver Customer Care > Raise Service Request",
+        "Request to Resolution > Customer Service > Deliver Customer Care > Review Customer Service Request"
+      ]
+    },
+    {
+      "tc_name": "Validate Role\u2011Based Access Control for Service Request Creation",
+      "test_type": "Negative",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Security / RBAC",
+      "process_name": "Service Request Management",
+      "preconditions": "User logged in with role \"Read\u2011Only\" (no create permission).",
+      "test_data": "N/A",
+      "steps": [
+        {
+          "action": "Attempt to navigate to Service Request Management > Create Service Request.",
+          "expected_result": "Access denied message or Create button is disabled."
+        }
+      ],
+      "expected_result": "User is prevented from creating a service request and receives an appropriate authorization error.",
+      "business_rules": "Only users with \"Service Request Creator\" role may create requests.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Request to Resolution > Customer Service > Deliver Customer Care > Raise Service Request",
+        "Request to Resolution > Customer Service > Deliver Customer Care > Review Customer Service Request"
+      ]
+    },
+    {
+      "tc_name": "Service Request Approval Workflow \u2013 Manager Approval",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Medium",
+      "l2_process": "Approval",
+      "process_name": "Service Request Management",
+      "preconditions": "Service request in status \"Pending Approval\"; Approver user assigned as manager.",
+      "test_data": "Request ID = 2002, Approver = ManagerUser",
+      "steps": [
+        {
+          "action": "Login as ManagerUser and open the pending request.",
+          "expected_result": "Request details are visible with Approve/Reject buttons."
+        },
+        {
+          "action": "Click Approve.",
+          "expected_result": "System records approval and changes status to \"Approved\"."
+        }
+      ],
+      "expected_result": "Request moves to next processing step after manager approval.",
+      "business_rules": "Requests requiring manager approval must be explicitly routed; approval updates request status.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Request to Resolution > Customer Service > Deliver Customer Care > Raise Service Request",
+        "Request to Resolution > Customer Service > Deliver Customer Care > Review Customer Service Request"
+      ]
+    },
+    {
+      "tc_name": "Reject Service Request with Validation Message",
+      "test_type": "Negative",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Approval",
+      "process_name": "Service Request Management",
+      "preconditions": "Service request pending approval; Approver logged in.",
+      "test_data": "Request ID = 2003, Rejection Reason = \"Insufficient information\"",
+      "steps": [
+        {
+          "action": "Click Reject and enter rejection reason.",
+          "expected_result": "System saves reason and changes status to \"Rejected\"."
+        },
+        {
+          "action": "Verify that the request appears in the rejected list with the entered reason.",
+          "expected_result": "Reason is displayed correctly."
+        }
+      ],
+      "expected_result": "Request is rejected and the reason is stored for audit.",
+      "business_rules": "Rejection must capture a mandatory reason field.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Portfolio > Approve/ Reject Change Request",
+        "Request to Resolution > Customer Service > Deliver Customer Care > Raise Service Request"
+      ]
+    },
+    {
+      "tc_name": "Add Custom Task Type to Service Request",
+      "test_type": "Configuration",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Custom Task Management",
+      "process_name": "Service Request Management",
+      "preconditions": "Administrator logged in; Custom task type \"Hardware Replacement\" not yet defined.",
+      "test_data": "Task Name = \"Hardware Replacement\", Description = \"Replace faulty hardware\", Default Owner = \"Support Team\"",
+      "steps": [
+        {
+          "action": "Navigate to Setup > Custom Task Types.",
+          "expected_result": "Custom Task Types page is displayed."
+        },
+        {
+          "action": "Click Add, fill in task details, and Save.",
+          "expected_result": "New task type appears in the list."
+        },
+        {
+          "action": "Create a new service request and assign the custom task.",
+          "expected_result": "Task appears under the request with correct default owner."
+        }
+      ],
+      "expected_result": "Custom task type is created and can be used in service requests.",
+      "business_rules": "Custom task types must have unique names and may define default owners.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Request to Resolution > Customer Service > Deliver Customer Care > Raise Service Request",
+        "Request to Resolution > Customer Service > Deliver Customer Care > Review Customer Service Request"
+      ]
+    },
+    {
+      "tc_name": "Invoke External REST Service on Service Request Closure",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Integration",
+      "process_name": "Service Request Management",
+      "preconditions": "External ticketing system endpoint configured; Service request in status \"Resolved\".",
+      "test_data": "Request ID = 3001, REST Endpoint = \"https://api.vendor.com/tickets/close\"",
+      "steps": [
+        {
+          "action": "Click Close on the service request.",
+          "expected_result": "System sends a POST to the configured REST endpoint with request payload."
+        },
+        {
+          "action": "Monitor response from external system.",
+          "expected_result": "Successful HTTP 200 response is received."
+        }
+      ],
+      "expected_result": "Service request is closed and external system is notified of closure.",
+      "business_rules": "On closure, a configured integration call must be made; failure aborts closure.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Record to Report > Financial Control > Manage Indirect Taxes > External Tax Partner Integration",
+        "Request to Resolution > Customer Service > Deliver Customer Care > Raise Service Request"
+      ]
+    },
+    {
+      "tc_name": "Handle Failure of External Integration on Closure",
+      "test_type": "Exception",
+      "priority": "High",
+      "risk": "High",
+      "l2_process": "Integration",
+      "process_name": "Service Request Management",
+      "preconditions": "External endpoint returns HTTP 500 error; Service request ready to close.",
+      "test_data": "Request ID = 3002, REST Endpoint = \"https://api.vendor.com/tickets/close\"",
+      "steps": [
+        {
+          "action": "Attempt to close the request.",
+          "expected_result": "System attempts REST call and receives error."
+        },
+        {
+          "action": "System displays error message and keeps request status unchanged.",
+          "expected_result": "User can retry or cancel."
+        }
+      ],
+      "expected_result": "Closure is prevented and error is logged for investigation.",
+      "business_rules": "If integration call fails, request must remain open and error must be captured.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Record to Report > Financial Control > Manage Indirect Taxes > External Tax Partner Integration",
+        "Request to Resolution > Customer Service > Deliver Customer Care > Raise Service Request"
+      ]
+    },
+    {
+      "tc_name": "Create Service Request with Maximum Field Lengths",
+      "test_type": "Boundary",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Boundary",
+      "process_name": "Service Request Management",
+      "preconditions": "User with create permission logged in.",
+      "test_data": "Description = 4000 characters (max allowed), Subject = 255 characters (max allowed)",
+      "steps": [
+        {
+          "action": "Enter maximum length values into fields and save.",
+          "expected_result": "Record is saved without truncation errors."
+        }
+      ],
+      "expected_result": "Service request is created successfully with full field content preserved.",
+      "business_rules": "Field length limits must be enforced; values at limit are accepted.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Request to Resolution > Customer Service > Deliver Customer Care > Raise Service Request",
+        "Request to Resolution > Customer Service > Deliver Customer Care > Review Customer Service Request"
+      ]
+    },
+    {
+      "tc_name": "Attempt Service Request Creation with Missing Mandatory Field",
+      "test_type": "Negative",
+      "priority": "High",
+      "risk": "Medium",
+      "l2_process": "Negative Input Validation",
+      "process_name": "Service Request Management",
+      "preconditions": "User logged in with create rights.",
+      "test_data": "Missing = \"Request Type\"",
+      "steps": [
+        {
+          "action": "Leave Request Type blank and click Save.",
+          "expected_result": "System displays validation error indicating mandatory field missing."
+        }
+      ],
+      "expected_result": "Request is not saved and user is prompted to correct the error.",
+      "business_rules": "All mandatory fields must be provided before saving.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Request to Resolution > Customer Service > Deliver Customer Care > Raise Service Request",
+        "Request to Resolution > Customer Service > Deliver Customer Care > Review Customer Service Request"
+      ]
+    },
+    {
+      "tc_name": "Bulk Import of Service Requests via CSV",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Data Load",
+      "process_name": "Service Request Management",
+      "preconditions": "Import utility enabled; CSV file prepared with 50 valid records.",
+      "test_data": "CSV columns: CustomerID, RequestType, Description, Priority",
+      "steps": [
+        {
+          "action": "Navigate to Service Request Management > Import.",
+          "expected_result": "Import screen is displayed."
+        },
+        {
+          "action": "Upload CSV and start import.",
+          "expected_result": "System processes each row and creates corresponding requests."
+        },
+        {
+          "action": "Review import summary.",
+          "expected_result": "Summary shows 50 records successfully imported."
+        }
+      ],
+      "expected_result": "All 50 service requests are created and visible in the request list.",
+      "business_rules": "Import must validate each row; all rows must meet mandatory field rules.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Request to Resolution > Customer Service > Deliver Customer Care > Raise Service Request",
+        "Request to Resolution > Customer Service > Deliver Customer Care > Review Customer Service Request"
+      ]
+    },
+    {
+      "tc_name": "Email Notification Sent on Request Assignment",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Notification",
+      "process_name": "Service Request Management",
+      "preconditions": "Email service configured; Request assigned to user \"tech_user\".",
+      "test_data": "Request ID = 4001, Assigned User Email = tech_user@example.com",
+      "steps": [
+        {
+          "action": "Assign request to tech_user.",
+          "expected_result": "System triggers email notification."
+        },
+        {
+          "action": "Check email inbox of tech_user.",
+          "expected_result": "Email with subject \"New Service Request Assigned\" is received."
+        }
+      ],
+      "expected_result": "Assigned user receives a timely email notification with request details.",
+      "business_rules": "Assignment must generate an email alert to the assignee.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Request to Resolution > Customer Service > Deliver Customer Care > Raise Service Request",
+        "Request to Resolution > Customer Service > Deliver Customer Care > Review Customer Service Request"
+      ]
+    },
+    {
+      "tc_name": "Audit Trail Entry Created on Request Status Change",
+      "test_type": "Reconciliation",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Audit",
+      "process_name": "Service Request Management",
+      "preconditions": "Request in status \"Open\"; user changes status to \"In Progress\".",
+      "test_data": "Request ID = 5001, Old Status = \"Open\", New Status = \"In Progress\"",
+      "steps": [
+        {
+          "action": "Change request status and save.",
+          "expected_result": "Status updates to \"In Progress\"."
+        },
+        {
+          "action": "Open Audit Log for the request.",
+          "expected_result": "Log shows entry with user, timestamp, old and new status."
+        }
+      ],
+      "expected_result": "An audit record accurately reflects the status transition.",
+      "business_rules": "All status changes must be captured in audit logs for compliance.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Portfolio > Approve/ Reject Change Request",
+        "Hire to Retire > Employee Lifecycle > Manage Time and Labor > Request Time Change"
+      ]
+    },
+    {
+      "tc_name": "Search Service Requests by Customer Name",
+      "test_type": "Positive",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Search",
+      "process_name": "Service Request Management",
+      "preconditions": "Multiple requests exist for customer \"Acme Corp\".",
+      "test_data": "Search Keyword = \"Acme Corp\"",
+      "steps": [
+        {
+          "action": "Enter keyword in global search box and execute.",
+          "expected_result": "Result list displays all requests linked to Acme Corp."
+        }
+      ],
+      "expected_result": "Search returns correct set of service requests.",
+      "business_rules": "Search must match customer name across request records.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Request to Resolution > Customer Service > Deliver Customer Care > Review Customer Service Request",
+        "Request to Resolution > Customer Service > Manage Customer Service > Manage Customer Service Resources"
+      ]
+    },
+    {
+      "tc_name": "Verify Data Masking for Sensitive Fields in Service Request Detail",
+      "test_type": "Negative",
+      "priority": "Medium",
+      "risk": "High",
+      "l2_process": "Security",
+      "process_name": "Service Request Management",
+      "preconditions": "Sensitive field \"Customer SSN\" is stored; user without \"Sensitive Data\" role accesses request.",
+      "test_data": "Request ID = 6001",
+      "steps": [
+        {
+          "action": "Open request detail page.",
+          "expected_result": "SSN field displays masked value (e.g., ***\u2011**\u20111234)."
+        }
+      ],
+      "expected_result": "Sensitive data is not fully visible to unauthorized users.",
+      "business_rules": "Only users with appropriate role can view full sensitive data; others see masked values.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Request to Resolution > Customer Service > Deliver Customer Care > Raise Service Request",
+        "Request to Resolution > Customer Service > Deliver Customer Care > Review Customer Service Request"
+      ]
+    },
+    {
+      "tc_name": "Performance Test: Open Service Request List with 10,000 Records",
+      "test_type": "Positive",
+      "priority": "Low",
+      "risk": "Medium",
+      "l2_process": "Performance",
+      "process_name": "Service Request Management",
+      "preconditions": "Database seeded with 10,000 open service requests.",
+      "test_data": "N/A",
+      "steps": [
+        {
+          "action": "Navigate to Service Request List page.",
+          "expected_result": "Page loads within acceptable threshold (e.g., <5 seconds)."
+        },
+        {
+          "action": "Apply filter for status = \"Open\".",
+          "expected_result": "Filtered results load promptly."
+        }
+      ],
+      "expected_result": "System handles large result sets without significant latency.",
+      "business_rules": "List pages must support pagination and efficient queries.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Request to Resolution > Customer Service > Deliver Customer Care > Raise Service Request",
+        "Request to Resolution > Customer Service > Deliver Customer Care > Review Customer Service Request"
+      ]
+    },
+    {
+      "tc_name": "Cancel Service Request Before Assignment",
+      "test_type": "Negative",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Cancellation",
+      "process_name": "Service Request Management",
+      "preconditions": "Request in status \"Open\" and not yet assigned.",
+      "test_data": "Request ID = 7001, Cancellation Reason = \"User withdrew\"",
+      "steps": [
+        {
+          "action": "Click Cancel on the request and provide reason.",
+          "expected_result": "System changes status to \"Cancelled\" and records reason."
+        }
+      ],
+      "expected_result": "Request is cancelled and removed from active work queues.",
+      "business_rules": "Cancellation is allowed only while request is unassigned; reason must be captured.",
+      "synthetic_data": true,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Request to Resolution > Customer Service > Deliver Customer Care > Raise Service Request",
+        "Request to Resolution > Customer Service > Deliver Customer Care > Review Customer Service Request"
+      ]
+    }
+  ],
+  "review_status": "approved",
+  "duplicates_skipped": 0,
+  "review_notes": "",
+  "reviewed_by": 49,
+  "reviewed_at": "2026-07-28T02:33:46.847916+00:00"
+}

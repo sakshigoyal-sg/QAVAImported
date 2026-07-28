@@ -1,0 +1,592 @@
+{
+  "kb_id": "62f9fa18-107c-495b-83f3-8f412f7c008a",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-27T18:06:16.842494+00:00",
+  "source": "sme_approved",
+  "oracle_version": "AUTO",
+  "confidence": 0.9,
+  "verified_by_human": true,
+  "expires_at": "2026-10-25T18:06:16.842500+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Backlog Management",
+    "oracle_release": "AUTO",
+    "doc_type": "module_seed",
+    "provider": "",
+    "model": "",
+    "source_filename": "",
+    "process_name": "Backlog Management \u2014 Coverage Expansion",
+    "business_context_type": "",
+    "business_context_values": []
+  },
+  "keywords": [
+    "associate",
+    "association",
+    "auto",
+    "backlog",
+    "backlog management",
+    "create",
+    "details",
+    "duplicate",
+    "from",
+    "invalid",
+    "item",
+    "items",
+    "missing",
+    "module_seed",
+    "prioritize",
+    "project",
+    "rank",
+    "spreadsheet",
+    "task",
+    "upload",
+    "with",
+    "without"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 15,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 10,
+    "negative_count": 5,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Backlog Management \u2014 Coverage Expansion",
+    "module": "Backlog Management",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "fr_id": "BACK-1",
+        "description": "Create Backlog Item"
+      },
+      {
+        "fr_id": "BACK-2",
+        "description": "Rank and Prioritize Backlog Items"
+      },
+      {
+        "fr_id": "BACK-3",
+        "description": "Associate Project with Backlog Item"
+      },
+      {
+        "fr_id": "BACK-4",
+        "description": "Create Task for Backlog Item"
+      },
+      {
+        "fr_id": "BACK-5",
+        "description": "Upload Backlog Items from Spreadsheet"
+      },
+      {
+        "fr_id": "BACK-6",
+        "description": "Invalid Project Association"
+      },
+      {
+        "fr_id": "BACK-7",
+        "description": "Duplicate Backlog Item"
+      },
+      {
+        "fr_id": "BACK-8",
+        "description": "Backlog Item without Project"
+      },
+      {
+        "fr_id": "BACK-9",
+        "description": "Backlog Item with Invalid Task"
+      },
+      {
+        "fr_id": "BACK-10",
+        "description": "Backlog Item with Missing Details"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Create Backlog Item",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Low",
+      "l2_process": "Backlog Management",
+      "process_name": "Backlog Management",
+      "preconditions": "User has access to Backlog Management",
+      "test_data": "Backlog item details",
+      "steps": [
+        {
+          "action": "Navigate to Backlog Management",
+          "expected_result": "Backlog Management page is displayed"
+        },
+        {
+          "action": "Click on Create Backlog Item",
+          "expected_result": "Create Backlog Item page is displayed"
+        },
+        {
+          "action": "Enter backlog item details",
+          "expected_result": "Backlog item is created successfully"
+        }
+      ],
+      "expected_result": "Backlog item is created successfully",
+      "business_rules": "Backlog item is assigned to a scrum master or product owner",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Lease Management > Manage Leased Assets > Create Lease",
+        "Cloud Service Management > Optimise Business Adoption of Cloud Services > Evaluate Proposed Cloud Service Updates > Create Proposal in Response to Business event/ Opportunity"
+      ]
+    },
+    {
+      "tc_name": "Rank and Prioritize Backlog Items",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Backlog Management",
+      "process_name": "Backlog Management",
+      "preconditions": "Backlog items exist",
+      "test_data": "Backlog item details",
+      "steps": [
+        {
+          "action": "Navigate to Backlog Management",
+          "expected_result": "Backlog Management page is displayed"
+        },
+        {
+          "action": "Select a backlog item",
+          "expected_result": "Backlog item details are displayed"
+        },
+        {
+          "action": "Update rank and priority",
+          "expected_result": "Rank and priority are updated successfully"
+        }
+      ],
+      "expected_result": "Rank and priority are updated successfully",
+      "business_rules": "Backlog items are ranked and prioritized based on business requirements",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Manage Backlog Planning > Maintain Backlog Planning Process",
+        "Plan to Produce > Supply Chain Planning > Manage Backlog Planning > Execute Backlog Planning"
+      ]
+    },
+    {
+      "tc_name": "Associate Project with Backlog Item",
+      "test_type": "Positive",
+      "priority": "High",
+      "risk": "Low",
+      "l2_process": "Backlog Management",
+      "process_name": "Backlog Management",
+      "preconditions": "Backlog item and project exist",
+      "test_data": "Project details",
+      "steps": [
+        {
+          "action": "Navigate to Backlog Management",
+          "expected_result": "Backlog Management page is displayed"
+        },
+        {
+          "action": "Select a backlog item",
+          "expected_result": "Backlog item details are displayed"
+        },
+        {
+          "action": "Associate a project",
+          "expected_result": "Project is associated with backlog item successfully"
+        }
+      ],
+      "expected_result": "Project is associated with backlog item successfully",
+      "business_rules": "Only project managers can associate a project with a backlog item",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Innovation Project",
+        "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Background Checks with Partner Integration"
+      ]
+    },
+    {
+      "tc_name": "Create Task for Backlog Item",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Backlog Management",
+      "process_name": "Backlog Management",
+      "preconditions": "Backlog item exists",
+      "test_data": "Task details",
+      "steps": [
+        {
+          "action": "Navigate to Backlog Management",
+          "expected_result": "Backlog Management page is displayed"
+        },
+        {
+          "action": "Select a backlog item",
+          "expected_result": "Backlog item details are displayed"
+        },
+        {
+          "action": "Create a task",
+          "expected_result": "Task is created successfully"
+        }
+      ],
+      "expected_result": "Task is created successfully",
+      "business_rules": "Tasks are created for backlog items to track work",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Lease Management > Manage Leased Assets > Create Lease",
+        "Cloud Service Management > Optimise Business Adoption of Cloud Services > Evaluate Proposed Cloud Service Updates > Create Proposal in Response to Business event/ Opportunity"
+      ]
+    },
+    {
+      "tc_name": "Upload Backlog Items from Spreadsheet",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Backlog Management",
+      "process_name": "Backlog Management",
+      "preconditions": "Spreadsheet with backlog items exists",
+      "test_data": "Spreadsheet details",
+      "steps": [
+        {
+          "action": "Navigate to Backlog Management",
+          "expected_result": "Backlog Management page is displayed"
+        },
+        {
+          "action": "Download spreadsheet template",
+          "expected_result": "Spreadsheet template is downloaded successfully"
+        },
+        {
+          "action": "Enter backlog items in spreadsheet",
+          "expected_result": "Backlog items are entered successfully"
+        },
+        {
+          "action": "Upload spreadsheet",
+          "expected_result": "Backlog items are uploaded successfully"
+        }
+      ],
+      "expected_result": "Backlog items are uploaded successfully",
+      "business_rules": "Backlog items can be uploaded from a spreadsheet",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Order to Cash > Order Fulfillment > Manage Fulfilment > Fulfill From Inventory",
+        "Order to Cash > Materials Management and Logistics > Manage Inventory Operations > Manage Consigned Inventory from Supplier"
+      ]
+    },
+    {
+      "tc_name": "Invalid Project Association",
+      "test_type": "Negative",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Backlog Management",
+      "process_name": "Backlog Management",
+      "preconditions": "Backlog item and project exist",
+      "test_data": "Project details",
+      "steps": [
+        {
+          "action": "Navigate to Backlog Management",
+          "expected_result": "Backlog Management page is displayed"
+        },
+        {
+          "action": "Select a backlog item",
+          "expected_result": "Backlog item details are displayed"
+        },
+        {
+          "action": "Associate an invalid project",
+          "expected_result": "Error message is displayed"
+        }
+      ],
+      "expected_result": "Error message is displayed",
+      "business_rules": "Only valid projects can be associated with a backlog item",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Innovation Project",
+        "Plan to Perform > Planning, Budgeting and Forecasting > Create and Distribute Plans and Budgets > Create Project Portfolio Plans"
+      ]
+    },
+    {
+      "tc_name": "Duplicate Backlog Item",
+      "test_type": "Negative",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Backlog Management",
+      "process_name": "Backlog Management",
+      "preconditions": "Backlog item exists",
+      "test_data": "Backlog item details",
+      "steps": [
+        {
+          "action": "Navigate to Backlog Management",
+          "expected_result": "Backlog Management page is displayed"
+        },
+        {
+          "action": "Create a duplicate backlog item",
+          "expected_result": "Error message is displayed"
+        }
+      ],
+      "expected_result": "Error message is displayed",
+      "business_rules": "Duplicate backlog items are not allowed",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Lead to Order > Sales > Manage Trading Community Data Quality > Identify Duplicate Trading Community Information",
+        "Lead to Order > Sales > Manage Trading Community Data Quality > Resolve Duplicate Trading Community Information"
+      ]
+    },
+    {
+      "tc_name": "Backlog Item without Project",
+      "test_type": "Negative",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Backlog Management",
+      "process_name": "Backlog Management",
+      "preconditions": "Backlog item exists",
+      "test_data": "Backlog item details",
+      "steps": [
+        {
+          "action": "Navigate to Backlog Management",
+          "expected_result": "Backlog Management page is displayed"
+        },
+        {
+          "action": "Select a backlog item without a project",
+          "expected_result": "Warning message is displayed"
+        }
+      ],
+      "expected_result": "Warning message is displayed",
+      "business_rules": "Backlog items should be associated with a project",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Innovation Project",
+        "Plan to Perform > Planning, Budgeting and Forecasting > Create and Distribute Plans and Budgets > Create Project Portfolio Plans"
+      ]
+    },
+    {
+      "tc_name": "Backlog Item with Invalid Task",
+      "test_type": "Negative",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Backlog Management",
+      "process_name": "Backlog Management",
+      "preconditions": "Backlog item and task exist",
+      "test_data": "Task details",
+      "steps": [
+        {
+          "action": "Navigate to Backlog Management",
+          "expected_result": "Backlog Management page is displayed"
+        },
+        {
+          "action": "Select a backlog item",
+          "expected_result": "Backlog item details are displayed"
+        },
+        {
+          "action": "Create an invalid task",
+          "expected_result": "Error message is displayed"
+        }
+      ],
+      "expected_result": "Error message is displayed",
+      "business_rules": "Tasks should be valid and associated with a backlog item",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Background Checks with Partner Integration",
+        "Hire to Retire > Rewards Lifecycle > Manage Employee Benefits Enrollment > Manage Life Events with Employee Enrollment Opportunity"
+      ]
+    },
+    {
+      "tc_name": "Backlog Item with Missing Details",
+      "test_type": "Negative",
+      "priority": "Low",
+      "risk": "Low",
+      "l2_process": "Backlog Management",
+      "process_name": "Backlog Management",
+      "preconditions": "Backlog item exists",
+      "test_data": "Backlog item details",
+      "steps": [
+        {
+          "action": "Navigate to Backlog Management",
+          "expected_result": "Backlog Management page is displayed"
+        },
+        {
+          "action": "Create a backlog item with missing details",
+          "expected_result": "Error message is displayed"
+        }
+      ],
+      "expected_result": "Error message is displayed",
+      "business_rules": "Backlog items should have all required details",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Background Checks with Partner Integration",
+        "Hire to Retire > Rewards Lifecycle > Manage Employee Benefits Enrollment > Manage Life Events with Employee Enrollment Opportunity"
+      ]
+    },
+    {
+      "tc_name": "Backlog Item Search",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Backlog Management",
+      "process_name": "Backlog Management",
+      "preconditions": "Backlog items exist",
+      "test_data": "Search criteria",
+      "steps": [
+        {
+          "action": "Navigate to Backlog Management",
+          "expected_result": "Backlog Management page is displayed"
+        },
+        {
+          "action": "Search for a backlog item",
+          "expected_result": "Search results are displayed"
+        }
+      ],
+      "expected_result": "Search results are displayed",
+      "business_rules": "Backlog items can be searched using various criteria",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Applicant Lifecycle > Manage Candidate Experience > Search Jobs",
+        "Plan to Produce > Supply Chain Planning > Manage Backlog Planning > Maintain Backlog Planning Process"
+      ]
+    },
+    {
+      "tc_name": "Backlog Item Filter",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Backlog Management",
+      "process_name": "Backlog Management",
+      "preconditions": "Backlog items exist",
+      "test_data": "Filter criteria",
+      "steps": [
+        {
+          "action": "Navigate to Backlog Management",
+          "expected_result": "Backlog Management page is displayed"
+        },
+        {
+          "action": "Filter backlog items",
+          "expected_result": "Filtered results are displayed"
+        }
+      ],
+      "expected_result": "Filtered results are displayed",
+      "business_rules": "Backlog items can be filtered using various criteria",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Manage Backlog Planning > Maintain Backlog Planning Process",
+        "Plan to Produce > Supply Chain Planning > Manage Backlog Planning > Execute Backlog Planning"
+      ]
+    },
+    {
+      "tc_name": "Backlog Item Sort",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Backlog Management",
+      "process_name": "Backlog Management",
+      "preconditions": "Backlog items exist",
+      "test_data": "Sort criteria",
+      "steps": [
+        {
+          "action": "Navigate to Backlog Management",
+          "expected_result": "Backlog Management page is displayed"
+        },
+        {
+          "action": "Sort backlog items",
+          "expected_result": "Sorted results are displayed"
+        }
+      ],
+      "expected_result": "Sorted results are displayed",
+      "business_rules": "Backlog items can be sorted using various criteria",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Manage Backlog Planning > Maintain Backlog Planning Process",
+        "Plan to Produce > Supply Chain Planning > Manage Backlog Planning > Execute Backlog Planning"
+      ]
+    },
+    {
+      "tc_name": "Backlog Item Export",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Backlog Management",
+      "process_name": "Backlog Management",
+      "preconditions": "Backlog items exist",
+      "test_data": "Export criteria",
+      "steps": [
+        {
+          "action": "Navigate to Backlog Management",
+          "expected_result": "Backlog Management page is displayed"
+        },
+        {
+          "action": "Export backlog items",
+          "expected_result": "Backlog items are exported successfully"
+        }
+      ],
+      "expected_result": "Backlog items are exported successfully",
+      "business_rules": "Backlog items can be exported using various criteria",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Order to Cash > Order Fulfillment > Manage Global Trade > Manage Export Process",
+        "Order to Cash > Order Fulfillment > Manage Global Trade > Maintain Automated Export System Certification"
+      ]
+    },
+    {
+      "tc_name": "Backlog Item Import",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "risk": "Low",
+      "l2_process": "Backlog Management",
+      "process_name": "Backlog Management",
+      "preconditions": "Backlog items exist in a file",
+      "test_data": "Import criteria",
+      "steps": [
+        {
+          "action": "Navigate to Backlog Management",
+          "expected_result": "Backlog Management page is displayed"
+        },
+        {
+          "action": "Import backlog items",
+          "expected_result": "Backlog items are imported successfully"
+        }
+      ],
+      "expected_result": "Backlog items are imported successfully",
+      "business_rules": "Backlog items can be imported using various criteria",
+      "synthetic_data": false,
+      "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
+      "source": "module_seed",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Lead to Order > Sales > Acquire Trading Community Information > Import Trading Community Information",
+        "Order to Cash > Order Fulfillment > Manage Global Trade > Manage Import Process"
+      ]
+    }
+  ],
+  "review_status": "approved",
+  "duplicates_skipped": 0,
+  "review_notes": "",
+  "reviewed_by": 49,
+  "reviewed_at": "2026-07-28T00:37:13.249497+00:00"
+}
