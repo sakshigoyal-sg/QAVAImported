@@ -579,10 +579,51 @@ class KnowledgeBase:
 
     # ── Match Engine (reuse / modify / generate decision) ───────────────────────
 
-    REUSE_THRESHOLD = 0.80
-    MODIFY_THRESHOLD = 0.40
+    REUSE_THRESHOLD = 0.80   # legacy ceiling — now used as the embedding floor
+                             # for the OPTIONAL_STANDARD_FUSION split, not as
+                             # the sole reuse gate (see _kb_reuse_decision).
+    MODIFY_THRESHOLD = 0.40  # embedding floor: below this, no match at all.
+    TRUST_USAGE_THRESHOLD = 2  # a case must be SME-approved AND already
+                                # reused/adapted this many times before it's
+                                # eligible for verbatim reuse — a single
+                                # approval alone isn't proof it generalizes.
 
-    def _kb_reuse_decision(self, score: float, full: dict, current_context: list) -> tuple:
+    def _taxonomy_l3_leaves(self, text: str) -> set:
+        """Resolve free text to its L3 taxonomy leaf name(s) via the existing
+        lexical (word-overlap) resolver — paraphrase-tolerant, unlike raw
+        embedding similarity, and already used to tag every saved TC
+        (_tag_taxonomy_l3). No new taxonomy infra; just a second call site."""
+        if not text or not text.strip():
+            return set()
+        try:
+            from core.knowledge_service import resolve_taxonomy_l3
+            hits = resolve_taxonomy_l3(text, limit=2)
+            return {h["l3"].lower() for h in hits if h.get("l3")}
+        except Exception:
+            return set()
+
+    def _entry_trust(self, kb_entry_id: str) -> tuple:
+        """Return (verified_by_human, usage_count) for a KB entry, read
+        directly from its own file (filename-prefixed glob — O(1), not a
+        full-KB scan) rather than a new DB column, since this data already
+        lives on the entry JSON (see approve_entry/increment_usage_count)."""
+        if not kb_entry_id:
+            return False, 0
+        prefix = kb_entry_id[:8]
+        try:
+            for f in SUBDIR_TG.glob(f"kb_{prefix}_*.json"):
+                try:
+                    data = json.loads(f.read_text())
+                    if data.get("kb_id") == kb_entry_id:
+                        return bool(data.get("verified_by_human")), int(data.get("usage_count", 0) or 0)
+                except Exception:
+                    continue
+        except Exception:
+            pass
+        return False, 0
+
+    def _kb_reuse_decision(self, score: float, full: dict, current_context: list,
+                            taxonomy_match: bool = False, trusted: bool = False) -> tuple:
         """
         Implementation-Aware Test Case Generation, Phase 2 — decide the
         `kb_reuse_mode` for a semantic hit, not just its raw similarity score.
@@ -591,13 +632,28 @@ class KnowledgeBase:
         implementation context (e.g. a different Inventory Organization type)
         and carry that context's fabricated/placeholder test data. Returns
         (match_type, kb_reuse_mode).
+
+        2026-07-29 revision — a single flat embedding threshold turned out to
+        almost never fire even when re-processing the IDENTICAL source
+        document, because requirement extraction re-paraphrases wording every
+        run and paraphrase drift alone costs enough cosine similarity to miss
+        a 0.80 cutoff (measured: 0.73 on a literal re-run). Reuse now requires
+        a composite of signals that are individually paraphrase-tolerant
+        (taxonomy_match) or already-vetted (trusted), rather than embedding
+        score alone:
+          - taxonomy_match: FR and candidate TC resolve to the same L3
+            business-process leaf (lexical word-overlap, not embedding —
+            robust to reword/paraphrase).
+          - context_match: existing business_context_values overlap check.
+          - trusted: SME-approved AND usage_count >= TRUST_USAGE_THRESHOLD —
+            proven across more than one real run, not just approved once.
+        A high embedding score with NO taxonomy match no longer reuses
+        verbatim (new guard against generic lexical-similarity false
+        positives) — it still falls through to an adaptation pass.
         """
         if score < self.MODIFY_THRESHOLD or not full:
             return "generate", "NO_KB_MATCH"
-        if score < self.REUSE_THRESHOLD:
-            return "modify", "ADAPT_TO_IMPLEMENTATION"
 
-        # score >= REUSE_THRESHOLD from here on — context is the deciding factor.
         try:
             kb_context = json.loads(full.get("business_context_values") or "[]")
         except (TypeError, ValueError):
@@ -606,25 +662,32 @@ class KnowledgeBase:
 
         if not current_context:
             # Nothing to compare against for THIS document — cannot detect a
-            # mismatch, so preserve today's behavior rather than blocking reuse
-            # on an absence of information.
-            return "reuse", "REUSE_AS_IS"
-        if not kb_context:
+            # mismatch, so treat context as compatible rather than blocking
+            # reuse on an absence of information (preserves prior behavior).
+            context_match = True
+        elif not kb_context:
             # Legacy entry (predates this field) or a KB case with no recorded
             # context — never blindly reused; force an adaptation pass so any
             # placeholder data gets replaced with this document's real context.
-            return "modify", "ADAPT_TO_IMPLEMENTATION"
+            context_match = False
+        else:
+            current_lower = {v.lower() for v in current_context}
+            kb_lower = {v.lower() for v in kb_context}
+            context_match = bool(current_lower & kb_lower)
 
-        current_lower = {v.lower() for v in current_context}
-        kb_lower = {v.lower() for v in kb_context}
-        if current_lower & kb_lower:
+        if taxonomy_match and context_match and trusted:
             return "reuse", "REUSE_AS_IS"
-        # Both sides have context, and they don't overlap — this case
-        # demonstrably belongs to a different implementation context. It's
-        # valid, generated Oracle Fusion functionality, just not necessarily
-        # this customer's configuration — surface it separately rather than
-        # merging it into the core suite as if it were.
-        return "modify", "OPTIONAL_STANDARD_FUSION"
+
+        if taxonomy_match and score >= self.REUSE_THRESHOLD and current_context and kb_context and not context_match:
+            # Both sides have real context, and they don't overlap — this case
+            # demonstrably belongs to a different implementation context. It's
+            # valid, generated Oracle Fusion functionality, just not
+            # necessarily this customer's configuration — surface it
+            # separately rather than merging it into the core suite as if it
+            # were the same context.
+            return "modify", "OPTIONAL_STANDARD_FUSION"
+
+        return "modify", "ADAPT_TO_IMPLEMENTATION"
 
     def find_match_for_requirement(self, fr_description: str, module: str = "",
                                     process_name: str = "",
@@ -635,14 +698,17 @@ class KnowledgeBase:
 
         Returns {"match_type": "reuse"|"modify"|"generate", "tc": dict|None,
                   "score": float, "kb_reuse_mode": str}
-          - "reuse" (kb_reuse_mode=REUSE_AS_IS): score >= REUSE_THRESHOLD, full
-            step detail was found, and business context is compatible (or
-            unknown on both sides) — the case can be used as-is.
+          - "reuse" (kb_reuse_mode=REUSE_AS_IS): embedding score clears the
+            MODIFY_THRESHOLD floor AND the candidate resolves to the same L3
+            taxonomy leaf as this requirement (paraphrase-tolerant structural
+            check) AND business context is compatible (or unknown on both
+            sides) AND the candidate is SME-approved with usage_count >=
+            TRUST_USAGE_THRESHOLD — the case can be used as-is.
           - "modify" (kb_reuse_mode=ADAPT_TO_IMPLEMENTATION or
-            OPTIONAL_STANDARD_FUSION): score >= MODIFY_THRESHOLD, or a
-            REUSE_THRESHOLD-scoring case whose business context doesn't match
-            this document's — hand to AI as an adaptation base rather than
-            reusing verbatim.
+            OPTIONAL_STANDARD_FUSION): score >= MODIFY_THRESHOLD but one of
+            the reuse conditions above isn't met (no taxonomy match, context
+            mismatch, or not yet trust-tier) — hand to AI as an adaptation
+            base rather than reusing verbatim.
           - "generate" (kb_reuse_mode=NO_KB_MATCH): nothing close enough was
             found — AI generates fresh, and the result is auto-saved back into
             the KB/KG afterward.
@@ -665,7 +731,14 @@ class KnowledgeBase:
                     full = _db.get_full_tc_by_name_sync(top["tc_name"], top.get("module", module))
                     score = top["score"]
                     if full:
-                        match_type, reuse_mode = self._kb_reuse_decision(score, full, current_context)
+                        fr_leaves = self._taxonomy_l3_leaves(query)
+                        tc_probe = f"{full.get('tc_name', '')} {full.get('process_name', '')}"
+                        tc_leaves = self._taxonomy_l3_leaves(tc_probe)
+                        taxonomy_match = bool(fr_leaves and tc_leaves and (fr_leaves & tc_leaves))
+                        verified, usage = self._entry_trust(full.get("kb_entry_id", ""))
+                        trusted = verified and usage >= self.TRUST_USAGE_THRESHOLD
+                        match_type, reuse_mode = self._kb_reuse_decision(
+                            score, full, current_context, taxonomy_match, trusted)
                         if match_type != "generate":
                             return {"match_type": match_type, "tc": full, "score": score,
                                     "kb_reuse_mode": reuse_mode}
