@@ -2288,11 +2288,33 @@ def analyze_release_impact(
     grounded_ctx = None
     try:
         from core.knowledge_service import get_context as _kg_get_context
+        # Real, specific release code (e.g. "26B") -> use the hard metadata
+        # filter so grounding can't silently mix in a different release's
+        # chunks. "AUTO"/"ALL"/blank has no ingested content tagged that way,
+        # so filtering on it would zero out grounding entirely — skip strict
+        # filtering in that case and fall back to today's broader search.
+        _strict = bool(re.match(r"^\d{2}[A-D]$", (oracle_release or "").strip().upper()))
+        # On-demand ingestion: a release the user picks that hasn't been
+        # scheduled/ingested yet (outside AUTO_INGEST_RELEASES, or simply not
+        # reached its weekly cron slot) previously meant analyzing with zero
+        # grounding, silently. Trigger ingestion now instead — bounded by
+        # release_ingester's own per-source page cap, so this adds latency
+        # only on a release's first-ever request, not every run.
+        if _strict:
+            try:
+                from core.copilot.ingestion.release_ingester import is_release_ingested
+                if not is_release_ingested(oracle_release.strip().upper()):
+                    from core.copilot.ingestion.scheduler import run_release_ingestion
+                    logger.info("[ImpactAnalyzer] %s not yet ingested — triggering on-demand ingestion", oracle_release)
+                    run_release_ingestion(oracle_release.strip().upper())
+            except Exception as _ing_err:
+                logger.debug("[ImpactAnalyzer] On-demand ingestion skipped: %s", _ing_err)
         grounded_ctx = _kg_get_context(
             feature="impact_analysis",
             module=module_hint,
             query=f"Oracle Fusion {oracle_release} {module_hint} new features changes",
             release=oracle_release,
+            strict_release_filter=_strict,
         )
         if grounded_ctx.grounded:
             grounded_block = "\n\nGROUNDED CONTEXT (from ingested Oracle documentation — prefer over training knowledge where they conflict):\n" + grounded_ctx.to_prompt_context(max_chars=3000)

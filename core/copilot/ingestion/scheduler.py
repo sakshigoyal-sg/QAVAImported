@@ -20,6 +20,7 @@ CRON_INCREMENTAL   = os.environ.get("INGESTION_CRON_INCREMENTAL",   "0 3 * * *")
 CRON_RELEASE_CHECK = os.environ.get("INGESTION_CRON_RELEASE_CHECK", "0 6 * * 1")   # Monday 6am
 CRON_PRODUCT_DOCS  = os.environ.get("INGESTION_CRON_PRODUCT_DOCS",  "0 4 * * 0")   # Sunday 4am
 CRON_SOURCE_VERIFY = os.environ.get("INGESTION_CRON_SOURCE_VERIFY", "0 7 * * 1")   # Monday 7am
+CRON_READINESS     = os.environ.get("INGESTION_CRON_READINESS",     "0 6 * * 2")   # Tuesday 6am
 
 # Releases to auto-ingest — add new releases here as Oracle publishes them
 # 26C included ahead of GA (~Aug 2026): the weekly check retries until Oracle
@@ -176,6 +177,41 @@ def run_product_docs_ingestion_job(pillar_filter: str = "") -> dict:
         _product_docs_running = False
 
 
+_readiness_ingestion_running: bool = False
+
+
+def run_readiness_ingestion_job(releases: list = None) -> dict:
+    """
+    Weekly cron: refresh the Oracle Readiness "What's New" guides (the most
+    structurally complete per-release/module/feature source the platform has
+    — see ADR-017) for AUTO_INGEST_RELEASES. Previously this ingester only
+    ever ran once, manually, with its 193 entries embedded into ChromaDB via
+    a one-off migration script — never on a schedule, so it went stale as
+    soon as Oracle published new guides. Safe to call from cron or API
+    trigger; self-guards against overlapping runs.
+    """
+    global _readiness_ingestion_running
+    if _readiness_ingestion_running:
+        logger.info("[Scheduler] Readiness ingestion already running — skipping")
+        return {"skipped": True, "reason": "already_running"}
+    _readiness_ingestion_running = True
+    start = time.time()
+    try:
+        from core.copilot.ingestion.oracle_readiness_ingester import ingest_all_readiness
+        target_releases = releases or [r.strip().upper() for r in AUTO_INGEST_RELEASES if r.strip()]
+        logger.info("[Scheduler] Starting Oracle Readiness ingestion (releases=%s)...", target_releases)
+        stats = ingest_all_readiness(releases=target_releases)
+        stats["duration_seconds"] = time.time() - start
+        logger.info("[Scheduler] Readiness ingestion done in %.0fs — %s",
+                    stats["duration_seconds"], stats)
+        return stats
+    except Exception as e:
+        logger.error("[Scheduler] Readiness ingestion failed: %s", e)
+        return {"success": False, "error": str(e)}
+    finally:
+        _readiness_ingestion_running = False
+
+
 _source_verify_running: bool = False
 
 
@@ -318,10 +354,23 @@ def start_scheduler() -> BackgroundScheduler:
         misfire_grace_time=3600,
     )
 
+    # Weekly Oracle Readiness "What's New" refresh (Tuesday 6am, after the
+    # release check runs) — the most structurally complete per-release source
+    # (ADR-017), previously never scheduled.
+    _scheduler.add_job(
+        run_readiness_ingestion_job,
+        trigger=CronTrigger.from_crontab(CRON_READINESS),
+        id="readiness_ingestion",
+        replace_existing=True,
+        max_instances=1,
+        misfire_grace_time=7200,
+    )
+
     _scheduler.start()
     logger.info(
-        "Ingestion scheduler started — full: '%s', incremental: '%s', release_check: '%s', source_verify: '%s'",
-        CRON_FULL, CRON_INCREMENTAL, CRON_RELEASE_CHECK, CRON_SOURCE_VERIFY,
+        "Ingestion scheduler started — full: '%s', incremental: '%s', release_check: '%s', "
+        "source_verify: '%s', readiness: '%s'",
+        CRON_FULL, CRON_INCREMENTAL, CRON_RELEASE_CHECK, CRON_SOURCE_VERIFY, CRON_READINESS,
     )
 
     # On startup: ingest any releases not yet done (non-blocking)
@@ -434,6 +483,17 @@ def trigger_manual(run_type: str = "full", oracle_release: str = "26B") -> bool:
             kwargs={"pillar_filter": oracle_release},  # repurpose arg as pillar filter
             daemon=True,
             name="product_docs_ingestion",
+        )
+        t.start()
+        return True
+
+    if run_type == "readiness":
+        if _readiness_ingestion_running:
+            return False
+        t = threading.Thread(
+            target=run_readiness_ingestion_job,
+            daemon=True,
+            name="readiness_ingestion",
         )
         t.start()
         return True

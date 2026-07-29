@@ -315,7 +315,7 @@ def _resolve_chapter_url(source_tag: str) -> str:
     return ""
 
 
-def _semantic_retrieve(query: str, n_results: int = 5) -> list:
+def _semantic_retrieve(query: str, n_results: int = 5, release_filter: Optional[str] = None) -> list:
     """Query core/copilot's ChromaDB via the hybrid retriever. Returns []
     (never raises) if embeddings/vector store are unavailable — matches the
     existing fail-open pattern in impact_analyzer.py::_ground_citations_from_kb.
@@ -323,7 +323,10 @@ def _semantic_retrieve(query: str, n_results: int = 5) -> list:
     Backfills metadata['url'] via _resolve_chapter_url() when a chunk's
     source ingestion pipeline didn't embed a direct URL — without this,
     downstream provenance/citation logic (which only trusts metadata['url'])
-    silently drops these chunks' source entirely."""
+    silently drops these chunks' source entirely.
+
+    release_filter: opt-in exact oracle_release match (see vector_store.py::
+    search_multi's docstring) — omit to keep today's release-agnostic search."""
     if not query or len(query.strip()) < 10:
         return []
     try:
@@ -335,7 +338,7 @@ def _semantic_retrieve(query: str, n_results: int = 5) -> list:
             return []
         from core.copilot.rag.hybrid_retriever import retrieve
         qvec = embed_single(query)
-        hits = retrieve(qvec, query, n_results=n_results)
+        hits = retrieve(qvec, query, n_results=n_results, release_filter=release_filter)
         for h in hits:
             meta = h.setdefault("metadata", {}) or {}
             if not meta.get("url") and meta.get("source"):
@@ -428,6 +431,7 @@ def get_context(
     catalog_name: Optional[str] = None,
     n_chunks: int = 5,
     kb_examples: Optional[list] = None,
+    strict_release_filter: bool = False,
 ) -> GroundedContext:
     """
     Build a GroundedContext for one generation call.
@@ -443,6 +447,15 @@ def get_context(
                  in by the caller (this module does not import
                  KnowledgeBase directly to avoid a circular/heavy dependency
                  for features that don't need it)
+    strict_release_filter: when True and `release` is set, restricts semantic
+                 retrieval to chunks tagged with that exact oracle_release
+                 (see vector_store.py::search_multi). Previously `release` was
+                 accepted but only stored for display — never an actual query
+                 filter, so results could silently mix content from other
+                 releases. False by default so every existing caller (nav
+                 resolver, test generator) keeps today's broader, release-
+                 agnostic grounding unchanged; Release Impact Analysis opts in
+                 explicitly since release-scoping is core to that feature.
     """
     ctx = GroundedContext(feature=feature, module=module, release=release, query=query)
     provenance: list = []
@@ -466,8 +479,9 @@ def get_context(
     # sequence (performance finding, 2026-07-09). Both already fail open
     # (return [] on any error), so a thread raising is not expected, but
     # future.result() would surface it exactly like a direct call would.
+    _release_filter = release.strip().upper() if (strict_release_filter and release) else None
     with ThreadPoolExecutor(max_workers=2) as pool:
-        chunks_future = pool.submit(_semantic_retrieve, query, n_chunks)
+        chunks_future = pool.submit(_semantic_retrieve, query, n_chunks, _release_filter)
         kg_future = pool.submit(_query_knowledge_graph, canonical_module or module)
         chunks = chunks_future.result()
         kg_related = kg_future.result()

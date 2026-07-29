@@ -568,6 +568,22 @@ def ingest_all_readiness(
     state = _load_state()
     summary = {"ingested": 0, "skipped": 0, "failed": 0, "total": 0}
 
+    # ── Import here to avoid circular deps at module level ──────────────────
+    # This ingester previously wrote KB JSON only — the 193 entries from
+    # ADR-017 only became visible to knowledge_service.get_context() via a
+    # one-off manual migration script, not this function itself. Embedding
+    # inline here means every future scheduled/on-demand run stays grounded
+    # without a separate migration step (see ADR-017, ADR-032-area plan).
+    try:
+        from core.copilot.embeddings import chunk_text, embed_texts, embeddings_available
+        from core.copilot.vector_store import upsert_chunks, COLLECTION_ORACLE
+        _vector_available = embeddings_available()
+        if not _vector_available:
+            logger.info("[ReadinessIngester] Embeddings unavailable (no API key) — KB-only mode.")
+    except Exception as e:
+        logger.warning("[ReadinessIngester] Vector store unavailable: %s — KB-only mode", e)
+        _vector_available = False
+
     try:
         # Filter catalog
         catalog = [
@@ -625,6 +641,37 @@ def ingest_all_readiness(
             safe_prod = re.sub(r"[^a-z0-9]+", "_", product_name.lower())
             fname = f"kb_{kb_id}_readiness_{release}_{safe_prod}.json"
             (_KB_DIR / fname).write_text(json.dumps(entry_data, indent=2))
+
+            # Embed into ChromaDB so get_context() can retrieve this guide's
+            # feature summary for grounding, same collection/tagging pattern
+            # as release_ingester.py's chunks (module/oracle_release metadata,
+            # so a release-scoped retrieval filter can select these too).
+            if _vector_available:
+                try:
+                    embed_text = entry_data["executive_summary"] + " " + " ".join(
+                        f"{m['module_name']}: {'; '.join(m['affected_features'][:5])}"
+                        for m in entry_data["impacted_modules"]
+                    )
+                    chunks = chunk_text(embed_text)
+                    if chunks:
+                        vecs = embed_texts(chunks)
+                        docs = [{
+                            "id":        f"readiness_{kb_id}_{i}",
+                            "embedding": vec,
+                            "text":      chunk,
+                            "metadata":  {
+                                "kb_id":          kb_id,
+                                "module":         list(entry_data["impacted_modules"])[0]["module_name"] if entry_data["impacted_modules"] else pillar,
+                                "oracle_release":  release,
+                                "content_type":   "release_notes",
+                                "source_type":    "oracle_readiness",
+                                "chunk_index":    str(i),
+                                "ingested_at":    str(int(time.time())),
+                            },
+                        } for i, (chunk, vec) in enumerate(zip(chunks, vecs))]
+                        upsert_chunks(COLLECTION_ORACLE, docs)
+                except Exception as _emb_err:
+                    logger.debug("[ReadinessIngester] Embedding skipped for %s: %s", guide_key, _emb_err)
 
             state["ingested"][guide_key] = {
                 "kb_id":         kb_id,
