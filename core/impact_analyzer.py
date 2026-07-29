@@ -1594,20 +1594,48 @@ def _enforce_source_citations(items: list, fallback_release: str) -> list[dict]:
     return items
 
 
+def _find_existing_regression_tests(module_name: str, risk_area: str, limit: int = 3) -> list[dict]:
+    """Query the REAL test-case KB/library for coverage that already exists,
+    before ever synthesizing a new test row. Previously this feature never
+    called any of the KB's test-query functions at all — every regression
+    recommendation was fabricated from module/AI-agent metadata alone, which
+    directly contradicted "use the existing test library, don't build a
+    separate test-generation engine." Fails open (empty list) on any error,
+    same fail-open pattern as every other KB lookup in this module."""
+    try:
+        from core.knowledge_base import KnowledgeBase
+        hits = KnowledgeBase().retrieve_relevant_test_cases(
+            f"{module_name} {risk_area}", module=module_name, limit=limit
+        )
+        return [h for h in hits if h.get("tc_name")]
+    except Exception as e:
+        logger.debug("[ImpactAnalyzer] Existing-test lookup skipped for %s/%s: %s",
+                     module_name, risk_area, e)
+        return []
+
+
 def _link_regression_to_findings(
     modules: list,
     ai_capabilities: list,
     existing_regression: list,
 ) -> list[dict]:
     """
-    Generate regression tests LINKED to High/Critical findings.
-    Rule: 2 tests per High module, 1 per AI agent.
-    Never generate tests in isolation from findings.
+    Link High/Critical findings to regression coverage — query-first,
+    synthesize-only-on-gap:
+      1. Query the real test-case KB for existing coverage of the finding's
+         module/risk area (`_find_existing_regression_tests`).
+      2. Hit found -> recommend it as real "existing regression tests to
+         execute" (real tc_name, source="existing_test_case") — not a
+         fabricated row.
+      3. No hit -> fall through to synthesizing a new-scenario recommendation
+         (source="coverage_gap"), clearly labeled as a gap rather than
+         presented as if coverage already existed.
+    Rule (unchanged from before): up to 2 areas per High module, 1 per AI agent.
     """
     linked_regression = list(existing_regression)  # keep LLM-generated ones
     existing_areas = {r.get("area", "").lower() for r in linked_regression}
 
-    # 2 tests per High severity module
+    # Up to 2 areas per High-severity module
     for mod in modules:
         if mod.get("severity") == "High":
             module_name = mod.get("module_name", "")
@@ -1615,33 +1643,83 @@ def _link_regression_to_findings(
 
             for i, risk_area in enumerate(high_risk[:2]):
                 area = f"{module_name} > {risk_area}"
-                if area.lower() not in existing_areas:
-                    existing_areas.add(area.lower())
+                if area.lower() in existing_areas:
+                    continue
+                existing_areas.add(area.lower())
+
+                existing_hits = _find_existing_regression_tests(module_name, risk_area)
+                if existing_hits:
                     linked_regression.append({
                         "area": area,
                         "priority": "P1",
                         "rationale": (
-                            f"Linked to High-severity finding: {mod.get('impact_description', '')[:200]}"
+                            f"Existing test coverage found for High-severity finding: "
+                            f"{mod.get('impact_description', '')[:200]}"
+                        ),
+                        "test_scope": f"Execute existing regression coverage for {area}.",
+                        "existing_test_cases": [
+                            {"tc_name": h.get("tc_name", ""), "test_type": h.get("test_type", "")}
+                            for h in existing_hits
+                        ],
+                        "test_scenarios": [h.get("tc_name", "") for h in existing_hits],
+                        "estimated_cycles": 1,
+                        "module": module_name,
+                        "linked_finding": module_name,
+                        "source": "existing_test_case",
+                        "source_citation": mod.get("source_citation",
+                                                    "Inferred — verify against Oracle Readiness"),
+                    })
+                else:
+                    linked_regression.append({
+                        "area": area,
+                        "priority": "P1",
+                        "rationale": (
+                            f"Coverage gap — no existing test found for High-severity finding: "
+                            f"{mod.get('impact_description', '')[:200]}"
                         ),
                         "test_scope": _generate_test_scope(module_name, risk_area, mod),
                         "test_scenarios": _generate_test_scenarios(module_name, risk_area, mod),
                         "estimated_cycles": 2,
                         "module": module_name,
                         "linked_finding": module_name,
+                        "source": "coverage_gap",
                         "source_citation": mod.get("source_citation",
                                                     "Inferred — verify against Oracle Readiness"),
                     })
 
-    # 1 test per AI agent
+    # 1 area per AI agent
     for ai in ai_capabilities:
         agent_name = ai.get("agent_name", "AI Feature")
-        area = f"{ai.get('module', 'Platform')} > {agent_name} — AI Output Validation"
-        if area.lower() not in existing_areas:
-            existing_areas.add(area.lower())
+        ai_module = ai.get("module", "Platform")
+        area = f"{ai_module} > {agent_name} — AI Output Validation"
+        if area.lower() in existing_areas:
+            continue
+        existing_areas.add(area.lower())
+
+        existing_hits = _find_existing_regression_tests(ai_module, f"{agent_name} AI")
+        if existing_hits:
             linked_regression.append({
                 "area": area,
                 "priority": "P1",
-                "rationale": f"AI agent introduces automation risk — validate outputs before go-live",
+                "rationale": f"Existing test coverage found for {agent_name} — re-run to validate this release.",
+                "test_scope": f"Execute existing regression coverage for {agent_name}.",
+                "existing_test_cases": [
+                    {"tc_name": h.get("tc_name", ""), "test_type": h.get("test_type", "")}
+                    for h in existing_hits
+                ],
+                "test_scenarios": [h.get("tc_name", "") for h in existing_hits],
+                "estimated_cycles": 1,
+                "module": ai_module,
+                "linked_finding": agent_name,
+                "source": "existing_test_case",
+                "source_citation": ai.get("source_citation",
+                                          "Inferred — verify against Oracle Readiness"),
+            })
+        else:
+            linked_regression.append({
+                "area": area,
+                "priority": "P1",
+                "rationale": "Coverage gap — AI agent introduces automation risk with no existing test found.",
                 "test_scope": (
                     f"Validate {agent_name} AI suggestions are accurate and do not bypass "
                     f"existing controls. Test with edge cases and boundary data."
@@ -1652,8 +1730,9 @@ def _link_regression_to_findings(
                     "Confirm existing approval workflows still trigger correctly when AI is active",
                 ],
                 "estimated_cycles": 1,
-                "module": ai.get("module", "Platform"),
+                "module": ai_module,
                 "linked_finding": agent_name,
+                "source": "coverage_gap",
                 "source_citation": ai.get("source_citation",
                                           "Inferred — verify against Oracle Readiness"),
             })
