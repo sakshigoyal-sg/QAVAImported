@@ -2466,6 +2466,24 @@ def analyze_release_impact(
     active_modules_source = "explicit"
     if active_modules_raw:
         active_modules = [m.strip() for m in active_modules_raw.split(",") if m.strip()]
+        # Resolve colloquial/free-text scope terms ("Backflush", "Cycle
+        # Counting") to their canonical module before matching — previously
+        # these were compared verbatim against LLM-produced module_name
+        # strings via _modules_agree's token-overlap, which only works when
+        # the user already typed a real Oracle module name. A term that fails
+        # to resolve keeps its raw text unchanged (never dropped), so this is
+        # purely additive — it can only add a matchable canonical name
+        # alongside what was already being compared.
+        try:
+            from core.knowledge_service import resolve_scope_term
+            resolved_extra = []
+            for term in active_modules:
+                r = resolve_scope_term(term)
+                if r["resolved_module"] and r["resolved_module"] not in active_modules:
+                    resolved_extra.append(r["resolved_module"])
+            active_modules.extend(resolved_extra)
+        except Exception as _scope_err:
+            logger.debug("[ImpactAnalyzer] Scope-term resolution skipped: %s", _scope_err)
     else:
         active_modules = _client_active_modules_from_kg()
         active_modules_source = "kg_test_coverage (proxy — no explicit client footprint supplied)"
