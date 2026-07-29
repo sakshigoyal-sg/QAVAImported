@@ -1541,6 +1541,44 @@ def _client_active_modules_from_kg() -> list:
         return []
 
 
+def _classify_impact_confidence(client_relevant: bool, has_active_modules: bool,
+                                 source: str, is_integration: bool = False) -> str:
+    """
+    Deterministic (not LLM-self-rated) classification of how confident this
+    finding's relevance is — additive alongside the existing severity/
+    risk_score/change_type axes, never replacing them. Previously there was
+    no distinction anywhere between "Oracle changed X, and we've confirmed
+    the customer uses X" vs "Oracle changed X, might matter, we don't know
+    the customer's footprint" — every finding was presented with the same
+    confidence regardless of how much customer-context evidence backed it.
+
+    Values: DIRECT | CONFIGURATION_DEPENDENT | INTEGRATION | POTENTIAL |
+    NOT_APPLICABLE | INFORMATIONAL. Derived from signals already computed
+    here (client_relevant, active_modules source) plus finding type — no new
+    numeric scoring, same pattern as this session's nav-resolver confidence
+    and KB-match trust-tier work (rule-based buckets, not a model's opinion
+    of its own confidence).
+
+    `source == "explicit"` means the active-modules list came from the
+    caller's own explicit input (today: the active_modules form field —
+    Phase 3 wires an uploaded config workbook's confirmed module/feature list
+    into this same "explicit" path, which is what will let this function
+    actually distinguish DIRECT from CONFIGURATION_DEPENDENT with real
+    per-feature confirmation; until then, explicit-and-matched is the
+    strongest signal available and maps to DIRECT).
+    """
+    if is_integration:
+        return "INTEGRATION"
+    if not has_active_modules:
+        # Nothing to compare against — can't confirm OR deny relevance.
+        return "POTENTIAL"
+    if client_relevant:
+        return "DIRECT" if source == "explicit" else "CONFIGURATION_DEPENDENT"
+    # An active-modules list WAS supplied and this finding's module isn't in
+    # it — actively checked, not just unconfirmed.
+    return "NOT_APPLICABLE"
+
+
 def _apply_client_context(modules: list, configs: list, integrations: list,
                            active_modules: list, source: str) -> dict:
     """
@@ -1551,19 +1589,30 @@ def _apply_client_context(modules: list, configs: list, integrations: list,
     findings — this is a filter/sort hint for the report, not a hard cut,
     since an "impacts modules you don't use" finding may still matter for
     planned future rollout.
+
+    Also derives `impact_confidence` per finding (see
+    _classify_impact_confidence) — additive to client_relevant, not a
+    replacement for it.
     """
+    has_active = bool(active_modules)
     for item in modules:
         item["client_relevant"] = any(
             _modules_agree(item.get("module_name", ""), am) for am in active_modules
         )
+        item["impact_confidence"] = _classify_impact_confidence(
+            item["client_relevant"], has_active, source)
     for item in configs:
         item["client_relevant"] = any(
             _modules_agree(item.get("module", ""), am) for am in active_modules
         )
+        item["impact_confidence"] = _classify_impact_confidence(
+            item["client_relevant"], has_active, source)
     for item in integrations:
         item["client_relevant"] = any(
             _modules_agree(item.get("module", ""), am) for am in active_modules
         )
+        item["impact_confidence"] = _classify_impact_confidence(
+            item["client_relevant"], has_active, source, is_integration=True)
 
     relevant_count = sum(1 for m in modules if m.get("client_relevant"))
     return {
