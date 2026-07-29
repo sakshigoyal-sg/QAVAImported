@@ -753,9 +753,9 @@
             </select>
           </div>
           <div class="field-group mt-3">
-            <label class="field-label">Pillar</label>
+            <label class="field-label">Scope</label>
             <select id="ia-module" class="field-input">
-              <option value="All" selected>All Pillars</option>
+              <option value="All" selected>Entire Release (All Pillars)</option>
               <option value="Procurement">Procurement</option>
               <option value="Finance">Finance / Financials</option>
               <option value="HCM">HCM</option>
@@ -766,8 +766,8 @@
           </div>
           <div class="field-group mt-3">
             <label class="field-label">Your Active Modules <span style="color:#9ca3af;font-weight:400">(optional)</span></label>
-            <input type="text" id="ia-active-modules" class="field-input" placeholder="e.g. Payables, General Ledger, Order Management">
-            <div class="field-hint">Comma-separated. Flags which findings actually affect your environment vs. modules you don't use. Leave blank to use your Knowledge Base's test coverage as a rough proxy.</div>
+            <input type="text" id="ia-active-modules" class="field-input" placeholder="e.g. Payables, General Ledger, Backflush, Cycle Counting">
+            <div class="field-hint">Comma-separated — module names or plain descriptions (e.g. "Backflush", "Cycle Counting", "3PL") are resolved automatically, you don't need to know exact Oracle naming. Flags which findings actually affect your environment vs. modules you don't use. Leave blank to use your Knowledge Base's test coverage as a rough proxy.</div>
           </div>
         </div>
 
@@ -785,24 +785,24 @@
 
             <div id="ia-paste-panel">
               <textarea id="ia-release-text" class="release-textarea" rows="12" oninput="iaUpdateButton()"
-                placeholder="Optional: Paste release notes for a specific analysis, or leave blank to use AI's built-in knowledge of the selected release.&#10;&#10;Have an Oracle config workbook instead of release notes? Switch to Upload File — we'll detect it and offer to analyze it against your selected release in Config Workbook Reviewer, with a retest plan.&#10;&#10;Example:&#10;Oracle Fusion Cloud 26B What's New&#10;Procurement: New supplier qualification workflow..."></textarea>
+                placeholder="Optional: paste release notes, or leave blank — the portal already maintains its own knowledge of Oracle's official release documentation and will ground the analysis in that automatically.&#10;&#10;Have an Oracle config workbook instead of release notes? Switch to Upload File — it will be analyzed inline as part of this same job, no separate step needed.&#10;&#10;Example:&#10;Oracle Fusion Cloud 26B What's New&#10;Procurement: New supplier qualification workflow..."></textarea>
             </div>
 
             <div id="ia-file-panel" class="hidden">
               <div class="drop-zone" id="ia-drop-zone" onclick="document.getElementById('ia-file-input').click()">
-                <input type="file" id="ia-file-input" accept=".pdf,.docx,.doc,.xlsx,.xls" style="display:none" multiple onchange="iaOnFileSelected(event)" />
+                <input type="file" id="ia-file-input" accept=".pdf,.docx,.doc,.xlsx,.xls,.csv" style="display:none" multiple onchange="iaOnFileSelected(event)" />
                 <div class="drop-icon" id="ia-drop-icon">
                   <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#ea1b3d" stroke-width="1.5"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
                 </div>
-                <div class="drop-text" id="ia-drop-text">Drop release notes files here</div>
-                <div class="drop-sub" id="ia-drop-sub">PDF &middot; DOCX &middot; XLSX &mdash; up to 30 MB each (config workbooks auto-detected) &middot; or <span class="drop-link">browse files</span></div>
+                <div class="drop-text" id="ia-drop-text">Drop release notes or a config workbook here</div>
+                <div class="drop-sub" id="ia-drop-sub">PDF &middot; DOCX &middot; XLSX &middot; CSV &mdash; up to 30 MB each &middot; or <span class="drop-link">browse files</span></div>
               </div>
               <div id="ia-file-info" class="file-info-bar hidden"></div>
-              <div id="ia-config-handoff-banner" class="hidden" style="margin-top:12px;padding:12px 14px;background:#fffbeb;border:1px solid #fde68a;border-radius:6px;color:#92400e;font-size:13px;">
-                <div style="margin-bottom:8px;"><strong id="ia-config-handoff-filename">This file</strong> looks like an Oracle config workbook, not release notes. Config Workbook Reviewer can analyze it against your selected release and give you a retest plan.</div>
+              <div id="ia-config-handoff-banner" class="hidden" style="margin-top:12px;padding:12px 14px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;color:#1e3a8a;font-size:13px;">
+                <div style="margin-bottom:8px;"><strong id="ia-config-handoff-filename">This file</strong> looks like an Oracle config workbook. It will be analyzed as part of this release-impact job — its configured modules and completeness are folded into the report, so you don't need a separate pass.</div>
                 <div style="display:flex;gap:8px;">
-                  <button class="btn-outline" style="padding:6px 12px;font-size:13px;" onclick="iaHandoffToConfigReview()">Analyze as Config Workbook &rarr;</button>
-                  <button class="btn-ghost" style="padding:6px 12px;font-size:13px;" onclick="iaDismissConfigHandoff()">These are release notes</button>
+                  <button class="btn-ghost" style="padding:6px 12px;font-size:13px;" onclick="iaDismissConfigHandoff()">Got it</button>
+                  <button class="btn-outline" style="padding:6px 12px;font-size:13px;" onclick="iaHandoffToConfigReview()">Open standalone Config Review instead &rarr;</button>
                 </div>
               </div>
             </div>

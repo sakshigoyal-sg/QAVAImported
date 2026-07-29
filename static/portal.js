@@ -1689,11 +1689,12 @@ function iaHandleFiles(files) {
 }
 
 // Extension-only heuristic (not a real workbook parse) — a spreadsheet upload
-// here could genuinely be release notes in tabular form (the existing
-// placeholder already allows that), so this offers a choice via the banner
-// rather than forcing a redirect. Config Workbook Reviewer already has the
-// real parsing/detection logic (agent/config_workbook_reviewer.py) — this
-// handoff reuses that feature instead of duplicating it here.
+// here could genuinely be release notes in tabular form. The backend
+// (app.py's /impact/analyze) now analyzes an .xlsx/.xls upload inline via
+// ConfigWorkbookReviewer as part of this same job, so this banner is purely
+// informational — it no longer redirects by default. The "Open standalone
+// Config Review instead" button remains for users who specifically want that
+// page's own dedicated review/diff UI instead of the folded-in summary.
 function iaCheckConfigHandoff() {
   const banner = document.getElementById('ia-config-handoff-banner');
   if (!banner) return;
