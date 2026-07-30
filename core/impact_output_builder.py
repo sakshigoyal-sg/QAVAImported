@@ -36,6 +36,27 @@ PRIORITY_COLORS = {
     "P3":          "1A7A3C",
 }
 
+# Display labels for the impact_confidence field — the raw enum values
+# (DIRECT/NOT_APPLICABLE/etc.) stay as-is in the JSON output for programmatic
+# consumers, but "NOT_APPLICABLE" read as an alarming all-caps error message
+# in the report itself (live feedback: confused with the unrelated Coverage
+# Gaps sheet's "Not Analyzed" status, which is a different concept — module
+# coverage vs. active-modules relevance). These labels say what the field
+# actually means: relevance to the active-modules list the user supplied,
+# not whether the finding itself was analyzed.
+IMPACT_CONFIDENCE_LABELS = {
+    "DIRECT":                  "Direct — Confirmed",
+    "CONFIGURATION_DEPENDENT": "Configuration-Dependent",
+    "INTEGRATION":             "Integration-Related",
+    "POTENTIAL":               "Potential — Unconfirmed",
+    "NOT_APPLICABLE":          "Not in Your Active Modules",
+    "INFORMATIONAL":           "Informational",
+}
+
+
+def _confidence_label(value: str) -> str:
+    return IMPACT_CONFIDENCE_LABELS.get(value, value)
+
 
 def build_impact_excel(analysis: dict, params: dict, job_id: str, output_dir: str) -> str:
     """Build 6-sheet Impact Analysis Excel workbook. Returns file path."""
@@ -305,10 +326,13 @@ def build_impact_excel(analysis: dict, params: dict, job_id: str, output_dir: st
             sev = mod.get("severity", "Medium")
             row_fill = white_fill if row_idx % 2 == 0 else blue_alt
             features = "\n".join(f"• {f}" for f in mod.get("affected_features", []))
+            impact_desc = mod.get("impact_description", "")
+            if mod.get("cross_pillar_note"):
+                impact_desc = f"{impact_desc}\n\n⚠ {mod['cross_pillar_note']}"
             row_data = [
                 mod.get("module_name", ""),
                 sev,
-                mod.get("impact_description", ""),
+                impact_desc,
                 features,
                 mod.get("effort_estimate", ""),
                 mod.get("navigation_path", ""),
@@ -316,7 +340,7 @@ def build_impact_excel(analysis: dict, params: dict, job_id: str, output_dir: st
             if has_client_context:
                 row_data.append("✅ Yes" if mod.get("client_relevant") else "— No")
             if has_confidence:
-                row_data.append(mod.get("impact_confidence", ""))
+                row_data.append(_confidence_label(mod.get("impact_confidence", "")))
             for col_idx, val in enumerate(row_data, 1):
                 cell = ws2.cell(row=row_idx, column=col_idx, value=val)
                 if col_idx == 2:  # Severity column — color coded
@@ -877,11 +901,14 @@ def build_impact_word(analysis: dict, params: dict, job_id: str, output_dir: str
         tbl.style = "Table Grid"
         _table_header(tbl, ["Module", "Severity", "Confidence", "Impact Description", "Effort"])
         for mod in modules:
+            word_desc = mod.get("impact_description", "")[:300]
+            if mod.get("cross_pillar_note"):
+                word_desc = f"{word_desc} ⚠ {mod['cross_pillar_note']}"
             _table_row(tbl, [
                 mod.get("module_name", ""),
                 mod.get("severity", ""),
-                mod.get("impact_confidence", ""),
-                mod.get("impact_description", "")[:300],
+                _confidence_label(mod.get("impact_confidence", "")),
+                word_desc,
                 mod.get("effort_estimate", ""),
             ])
 

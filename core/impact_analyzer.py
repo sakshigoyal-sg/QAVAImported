@@ -860,6 +860,21 @@ def _detect_ai_capabilities(
             "risk_level": risk_level,
         })
 
+    # Try to pull a real, specific agent/feature name out of the module's own
+    # text (same extractor Source 3 already uses on raw sentences) instead of
+    # defaulting straight to the module name — live-caught: Source 1/2 were
+    # emitting rows where "Agent / Feature" was literally identical to
+    # "Module" (e.g. "Human Capital Management - Core HR" listed as its own
+    # AI agent), which reads as a fabricated/placeholder row. When no real
+    # name is extractable, label it as an unnamed feature scoped to that
+    # module rather than duplicating the module name outright.
+    def _module_agent_name(mod: dict, combined: str) -> str:
+        extracted = _extract_agent_name(combined)
+        if extracted != "AI Feature":
+            return extracted
+        module_name = mod.get("module_name", "")
+        return f"{module_name} — AI Feature" if module_name else "AI Feature"
+
     # ── Source 1: LLM flagged ai_impact=True ────────────────────────────────
     for mod in modules:
         if mod.get("ai_impact") is True:
@@ -870,7 +885,7 @@ def _detect_ai_capabilities(
                 " ".join(mod.get("affected_features", [])),
             ])
             _add_cap(
-                agent_name=mod.get("module_name", "AI Feature"),
+                agent_name=_module_agent_name(mod, combined),
                 module=mod.get("module_name", ""),
                 description=mod.get("impact_description", ""),
                 combined_text=combined,
@@ -887,7 +902,7 @@ def _detect_ai_capabilities(
         ])
         if _ai_keyword_hit(combined):
             _add_cap(
-                agent_name=mod.get("module_name", "AI Feature"),
+                agent_name=_module_agent_name(mod, combined),
                 module=mod.get("module_name", ""),
                 description=mod.get("impact_description", ""),
                 combined_text=combined,
@@ -1602,8 +1617,16 @@ def _apply_client_context(modules: list, configs: list, integrations: list,
         item["impact_confidence"] = _classify_impact_confidence(
             item["client_relevant"], has_active, source)
     for item in configs:
+        # Config-area text matters here, not only the `module` field — a
+        # config item is often filed under a broader module than the exact
+        # term a user types (live-caught: "Cost Accounting - Costing Methods"
+        # filed under module "SCM - Inventory Management", so a user typing
+        # "Cost Accounting" as their active module never matched it even
+        # though it's exactly what they meant). Check both.
         item["client_relevant"] = any(
-            _modules_agree(item.get("module", ""), am) for am in active_modules
+            _modules_agree(item.get("module", ""), am)
+            or _modules_agree(item.get("config_area", ""), am)
+            for am in active_modules
         )
         item["impact_confidence"] = _classify_impact_confidence(
             item["client_relevant"], has_active, source)
@@ -1920,10 +1943,20 @@ def _get_high_risk_areas(module_name: str, key_changes: list) -> list[str]:
             ]
             if matched_risks:
                 return matched_risks[:2]
-            return meta["high_risk_areas"][:2]
+            # No keyword match within this pillar — `high_risk_areas` is a
+            # PILLAR-WIDE list (e.g. HCM's covers Payroll, Fast Formula,
+            # Benefits, Absence, HCM Extracts together), not per-sub-module.
+            # Blindly returning its first two entries here previously handed
+            # every unmatched HCM finding "Payroll Processing"/"Fast Formula"
+            # regardless of whether it was actually about Payroll — live-caught:
+            # a Talent Management finding labeled "> Payroll Processing" in the
+            # Regression Test Plan. Fall through to the same safe, honestly-
+            # generic label used when no pillar matches at all, rather than
+            # borrowing another sub-module's specific-sounding risk area.
+            break
 
-    # Generic fallback
-    return ["End-to-End Transaction Flow", "Integration Points Validation"]
+    # Generic fallback — module-scoped, not borrowed from an unrelated sub-module.
+    return [f"{module_name} — Core Functional Regression", "Integration Points Validation"]
 
 
 def _generate_test_scope(module_name: str, risk_area: str, mod: dict) -> str:
@@ -2618,6 +2651,31 @@ def analyze_release_impact(
     result["client_context"] = _apply_client_context(
         modules, configs, integrations, active_modules, active_modules_source
     )
+
+    # ── Step 11c: Cross-pillar note ───────────────────────────────────────────
+    # A single-pillar scope selection (e.g. module_hint="HCM") can legitimately
+    # produce findings in other pillars (Payroll's GL posting integration,
+    # shared Security Console roles) — the LLM isn't restricted to only the
+    # selected pillar. Previously nothing explained why a "HCM" report
+    # contained "Financials - General Ledger"/"SCM - Inventory Management"
+    # findings, which read as a scope leak even when it's a real cross-module
+    # relationship. Tag findings outside the selected pillar so the report
+    # says so instead of leaving the reader to wonder.
+    if module_hint and module_hint not in ("All", "", None):
+        try:
+            from core.knowledge_service import resolve_module as _resolve_module_pillar
+            _, hint_pillar = _resolve_module_pillar(module_hint)
+            hint_pillar = hint_pillar or module_hint
+            for mod in modules:
+                _, mod_pillar = _resolve_module_pillar(mod.get("module_name", ""))
+                if mod_pillar and hint_pillar and mod_pillar.lower() != hint_pillar.lower():
+                    mod["cross_pillar_note"] = (
+                        f"Outside selected scope ({hint_pillar}) — included because it's "
+                        f"related to the {hint_pillar} findings above (e.g. shared "
+                        f"integration, security, or downstream posting)."
+                    )
+        except Exception as _cp_err:
+            logger.debug("[ImpactAnalyzer] Cross-pillar tagging skipped: %s", _cp_err)
 
     # ── Step 12: Ground citations against the real ingested KB, then enforce ─
     # Grounding tries to replace LLM-guessed/generic citations with real Oracle
