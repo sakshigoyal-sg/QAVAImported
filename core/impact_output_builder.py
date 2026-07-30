@@ -36,6 +36,27 @@ PRIORITY_COLORS = {
     "P3":          "1A7A3C",
 }
 
+# Display labels for the impact_confidence field — the raw enum values
+# (DIRECT/NOT_APPLICABLE/etc.) stay as-is in the JSON output for programmatic
+# consumers, but "NOT_APPLICABLE" read as an alarming all-caps error message
+# in the report itself (live feedback: confused with the unrelated Coverage
+# Gaps sheet's "Not Analyzed" status, which is a different concept — module
+# coverage vs. active-modules relevance). These labels say what the field
+# actually means: relevance to the active-modules list the user supplied,
+# not whether the finding itself was analyzed.
+IMPACT_CONFIDENCE_LABELS = {
+    "DIRECT":                  "Direct — Confirmed",
+    "CONFIGURATION_DEPENDENT": "Configuration-Dependent",
+    "INTEGRATION":             "Integration-Related",
+    "POTENTIAL":               "Potential — Unconfirmed",
+    "NOT_APPLICABLE":          "Not in Your Active Modules",
+    "INFORMATIONAL":           "Informational",
+}
+
+
+def _confidence_label(value: str) -> str:
+    return IMPACT_CONFIDENCE_LABELS.get(value, value)
+
 
 def build_impact_excel(analysis: dict, params: dict, job_id: str, output_dir: str) -> str:
     """Build 6-sheet Impact Analysis Excel workbook. Returns file path."""
@@ -280,11 +301,21 @@ def build_impact_excel(analysis: dict, params: dict, job_id: str, output_dir: st
 
     client_ctx = analysis.get("client_context", {})
     has_client_context = bool(client_ctx.get("active_modules"))
+    # Additive column, present only when at least one finding carries it —
+    # old entries/jobs from before this field existed render unchanged (same
+    # discipline as every other conditional column in this codebase).
+    has_confidence = any(mod.get("impact_confidence") for mod in modules)
     m_headers = ["Module Name", "Severity", "Impact Description", "Affected Features", "Effort", "Navigation Path"]
     m_widths = {1: 22, 2: 12, 3: 50, 4: 40, 5: 12, 6: 45}
+    next_col = 7
     if has_client_context:
         m_headers.append("Client Relevant")
-        m_widths[7] = 16
+        m_widths[next_col] = 16
+        next_col += 1
+    if has_confidence:
+        m_headers.append("Impact Confidence")
+        m_widths[next_col] = 20
+        next_col += 1
     for col_idx, h in enumerate(m_headers, 1):
         hdr(ws2.cell(row=1, column=col_idx, value=h))
     ws2.row_dimensions[1].height = 28
@@ -295,16 +326,21 @@ def build_impact_excel(analysis: dict, params: dict, job_id: str, output_dir: st
             sev = mod.get("severity", "Medium")
             row_fill = white_fill if row_idx % 2 == 0 else blue_alt
             features = "\n".join(f"• {f}" for f in mod.get("affected_features", []))
+            impact_desc = mod.get("impact_description", "")
+            if mod.get("cross_pillar_note"):
+                impact_desc = f"{impact_desc}\n\n⚠ {mod['cross_pillar_note']}"
             row_data = [
                 mod.get("module_name", ""),
                 sev,
-                mod.get("impact_description", ""),
+                impact_desc,
                 features,
                 mod.get("effort_estimate", ""),
                 mod.get("navigation_path", ""),
             ]
             if has_client_context:
                 row_data.append("✅ Yes" if mod.get("client_relevant") else "— No")
+            if has_confidence:
+                row_data.append(_confidence_label(mod.get("impact_confidence", "")))
             for col_idx, val in enumerate(row_data, 1):
                 cell = ws2.cell(row=row_idx, column=col_idx, value=val)
                 if col_idx == 2:  # Severity column — color coded
@@ -754,6 +790,10 @@ def build_impact_word(analysis: dict, params: dict, job_id: str, output_dir: str
     integrations = analysis.get("impacted_integrations", [])
     regression = analysis.get("regression_test_areas", [])
     actions = analysis.get("recommended_actions", [])
+    ai_capabilities = analysis.get("ai_capabilities", [])
+    opt_in_tracker = analysis.get("opt_in_tracker", [])
+    redwood_impacts = analysis.get("redwood_impacts", [])
+    coverage_gaps = analysis.get("coverage_gaps", [])
     stats = analysis.get("stats", {})
     overall_risk = analysis.get("overall_risk", "Medium")
     release = params.get("oracle_release", "26A")
@@ -857,14 +897,18 @@ def build_impact_word(analysis: dict, params: dict, job_id: str, output_dir: str
     if modules:
         doc.add_paragraph()
         _heading("Impacted Modules", level=2)
-        tbl = doc.add_table(rows=0, cols=4)
+        tbl = doc.add_table(rows=0, cols=5)
         tbl.style = "Table Grid"
-        _table_header(tbl, ["Module", "Severity", "Impact Description", "Effort"])
+        _table_header(tbl, ["Module", "Severity", "Confidence", "Impact Description", "Effort"])
         for mod in modules:
+            word_desc = mod.get("impact_description", "")[:300]
+            if mod.get("cross_pillar_note"):
+                word_desc = f"{word_desc} ⚠ {mod['cross_pillar_note']}"
             _table_row(tbl, [
                 mod.get("module_name", ""),
                 mod.get("severity", ""),
-                mod.get("impact_description", "")[:300],
+                _confidence_label(mod.get("impact_confidence", "")),
+                word_desc,
                 mod.get("effort_estimate", ""),
             ])
 
@@ -906,8 +950,15 @@ def build_impact_word(analysis: dict, params: dict, job_id: str, output_dir: str
             _heading(reg.get("area", ""), level=3)
             _kv("Module", reg.get("module", ""))
             _kv("Priority", reg.get("priority", ""))
+            source = reg.get("source", "")
+            if source:
+                _kv("Coverage", "Existing test case" if source == "existing_test_case" else "Coverage gap — new scenario")
             _kv("Rationale", reg.get("rationale", ""))
             _para(reg.get("test_scope", ""), size=9, indent=0.2)
+            existing_tcs = reg.get("existing_test_cases", [])
+            if existing_tcs:
+                for tc in existing_tcs:
+                    _para(f"• {tc.get('tc_name', '')} ({tc.get('test_type', '')})", size=8.5, indent=0.35, color=GRAY)
 
     # ── Actions ──
     if actions:
@@ -928,6 +979,67 @@ def build_impact_word(analysis: dict, params: dict, job_id: str, output_dir: str
         for act in actions:
             _heading(f"[{act.get('action_id', '')}] {act.get('title', '')}", level=3)
             _para(act.get("description", ""), size=9, indent=0.2)
+
+    # ── AI Capabilities ── (previously only in Excel/JSON — Word silently
+    # dropped this and the next three sections, an inconsistent deliverable
+    # from the same job; this closes that gap.)
+    if ai_capabilities:
+        doc.add_paragraph()
+        _heading("AI Capabilities", level=2)
+        tbl5 = doc.add_table(rows=0, cols=4)
+        tbl5.style = "Table Grid"
+        _table_header(tbl5, ["Agent / Feature", "Module", "Enablement", "Risk Level"])
+        for ai in ai_capabilities:
+            _table_row(tbl5, [
+                ai.get("agent_name", ""),
+                ai.get("module", ""),
+                ai.get("enablement", "Opt-in Required"),
+                ai.get("risk_level", "High"),
+            ])
+
+    # ── Opt-In Tracker ──
+    if opt_in_tracker:
+        doc.add_paragraph()
+        _heading("Opt-In Tracker", level=2)
+        tbl6 = doc.add_table(rows=0, cols=4)
+        tbl6.style = "Table Grid"
+        _table_header(tbl6, ["Feature", "Module", "Opt-In Required", "Action Required"])
+        for oi in opt_in_tracker:
+            _table_row(tbl6, [
+                oi.get("feature", ""),
+                oi.get("module", ""),
+                "Yes" if oi.get("opt_in_required") else "No",
+                oi.get("action_required", "")[:200],
+            ])
+
+    # ── Redwood Impact ──
+    if redwood_impacts:
+        doc.add_paragraph()
+        _heading("Redwood UI Impact", level=2)
+        tbl7 = doc.add_table(rows=0, cols=4)
+        tbl7.style = "Table Grid"
+        _table_header(tbl7, ["Feature", "Module", "UI Change Type", "Training Required"])
+        for rw in redwood_impacts:
+            _table_row(tbl7, [
+                rw.get("feature", ""),
+                rw.get("module", ""),
+                rw.get("ui_change_type", ""),
+                rw.get("training_required", "Yes"),
+            ])
+
+    # ── Coverage Gaps ──
+    if coverage_gaps:
+        doc.add_paragraph()
+        _heading("Coverage Gaps", level=2)
+        tbl8 = doc.add_table(rows=0, cols=3)
+        tbl8.style = "Table Grid"
+        _table_header(tbl8, ["Pillar", "Status", "Reason"])
+        for gap in coverage_gaps:
+            _table_row(tbl8, [
+                gap.get("pillar", ""),
+                gap.get("status", ""),
+                gap.get("reason", "")[:200],
+            ])
 
     # ── Footer ──
     doc.add_paragraph()

@@ -20,7 +20,7 @@ import logging
 import math
 import os
 from pathlib import Path
-from typing import Any
+from typing import Any, Optional
 
 logger = logging.getLogger(__name__)
 
@@ -143,6 +143,7 @@ def retrieve(
     query_embedding: list,
     query_text: str,
     n_results: int = 6,
+    release_filter: Optional[str] = None,
 ) -> list[dict]:
     """
     Hybrid retrieval. Drop-in replacement for vector_store.search_multi().
@@ -151,6 +152,10 @@ def retrieve(
         query_embedding: Dense embedding vector
         query_text:      Raw query string (for BM25)
         n_results:       Number of final results
+        release_filter:  optional exact oracle_release to restrict results to
+                          (passed straight through to search_multi's ChromaDB
+                          where-clause) — opt-in, omitting it preserves today's
+                          release-agnostic behavior.
 
     Returns:
         List of chunk dicts (same shape as vector_store.search_multi output)
@@ -158,7 +163,7 @@ def retrieve(
     # Import here to avoid circular deps + allow fallback if chromadb missing
     try:
         from core.copilot.vector_store import search_multi
-        vector_hits = search_multi(query_embedding, n_results=n_results * 2)
+        vector_hits = search_multi(query_embedding, n_results=n_results * 2, release_filter=release_filter)
     except Exception as exc:
         logger.warning("[HybridRetriever] Vector search failed: %s — returning empty", exc)
         vector_hits = []
@@ -170,6 +175,13 @@ def retrieve(
     try:
         _bm25.build()
         bm25_hits = _bm25.search(query_text, n=n_results * 2)
+        if release_filter:
+            _release_by_id = {
+                entry["id"]: (entry.get("raw", {}).get("meta", {}) or {}).get("oracle_release")
+                for entry in _bm25._corpus
+            }
+            bm25_hits = [(doc_id, score) for doc_id, score in bm25_hits
+                         if _release_by_id.get(doc_id) == release_filter]
     except Exception as exc:
         logger.warning("[HybridRetriever] BM25 search failed: %s — falling back to vector only", exc)
         return vector_hits[:n_results]

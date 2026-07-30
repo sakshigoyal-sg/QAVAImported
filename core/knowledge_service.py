@@ -222,6 +222,97 @@ def resolve_module(module: str) -> tuple[Optional[str], Optional[str]]:
     return None, None
 
 
+def resolve_scope_term(text: str) -> dict:
+    """Resolve a free-text scope term (e.g. a colloquial feature/process name
+    a user typed, not necessarily a real Oracle module name) to a canonical
+    module, via a three-tier fallback — cheapest/most-precise first:
+
+      1. resolve_module() — exact/alias/substring against the governed module
+         registry. Fast path for exact or already-aliased names.
+      2. resolve_taxonomy_l3() — word-overlap against oracle_taxonomy.json's
+         L1/L2/L3 process names. Catches named business processes that aren't
+         module aliases (e.g. a taxonomy leaf) but doesn't invent a module.
+      3. ChromaDB semantic search over already-ingested Oracle content — for
+         genuinely colloquial terms neither lexical tier catches (e.g.
+         "Backflush", which is real ingested Manufacturing feature content but
+         not a module name or taxonomy leaf itself). The resolved module comes
+         from a real ingested chunk's own metadata, not an LLM guess — this
+         deliberately does NOT hand-add aliases to the governed module
+         registry, since data/oracle_module_registry.json's extension_policy
+         requires new entries to come from a confirmed Oracle document (the
+         readiness Feature Summary's Module column), not from resolving one
+         free-text request. Semantic resolution over real ingested evidence
+         stays within that policy; hardcoding a guessed alias would not.
+
+    Returns {"input": text, "resolved_module": str|None, "pillar": str|None,
+             "method": "alias"|"taxonomy"|"semantic"|"unresolved",
+             "evidence": str|None} — resolved_module is None (method
+    "unresolved") only when all three tiers find nothing, so callers can
+    always fall back to using the raw text as before this function existed."""
+    text = (text or "").strip()
+    if not text:
+        return {"input": text, "resolved_module": None, "pillar": None, "method": "unresolved", "evidence": None}
+
+    # resolve_module()'s tier-3 fallback is plain substring matching — safe
+    # for real names ("Cycle Counting", "Transportation Management") but a
+    # false-positive risk for short acronyms (live-caught: "MES" substring-
+    # matched into "Collaboration Messaging" via "mes" inside "messaging").
+    # Skip the alias tier for very short input and let taxonomy/semantic
+    # (which require real overlap/embedding evidence, not raw substrings)
+    # have the first say instead.
+    if len(text) > 3:
+        canonical, pillar = resolve_module(text)
+        if canonical:
+            return {"input": text, "resolved_module": canonical, "pillar": pillar, "method": "alias", "evidence": None}
+
+    l3_hits = resolve_taxonomy_l3(text, limit=1)
+    if l3_hits:
+        hit = l3_hits[0]
+        # Taxonomy leaves aren't module names — try resolving the pillar/L1
+        # label itself against the module registry (e.g. pillar "SCM" already
+        # resolves directly); otherwise surface the taxonomy path as the best
+        # available scope signal without fabricating a module.
+        canonical2, pillar2 = resolve_module(hit["pillar"])
+        return {
+            "input": text,
+            "resolved_module": canonical2,
+            "pillar": pillar2 or hit["pillar"],
+            "method": "taxonomy",
+            "evidence": f"{hit['pillar']} > {hit['l1']} > {hit['l2']} > {hit['l3']}",
+        }
+
+    try:
+        from core.copilot.embeddings import embed_single, embeddings_available
+        from core.copilot.vector_store import search, COLLECTION_ORACLE, get_collection
+        if embeddings_available() and get_collection(COLLECTION_ORACLE).count() > 0:
+            qvec = embed_single(text)
+            hits = search(COLLECTION_ORACLE, qvec, n_results=3)
+            for h in hits:
+                meta = h.get("metadata") or {}
+                mod = meta.get("module")
+                # 0.70, not the stricter cutoff used elsewhere for full-sentence
+                # FR-vs-TC matching — a single bare term ("Backflush") embeds
+                # less precisely than a full sentence, live-measured at ~0.70
+                # distance against its own real ingested Manufacturing content.
+                # Genuinely ambiguous short acronyms ("3PL") measured ~0.72+
+                # with no clear winner — stay honestly unresolved rather than
+                # guess, consistent with this platform's UNVERIFIED-over-wrong
+                # pattern elsewhere (nav resolver, KB match engine).
+                if mod and h.get("distance", 1.0) < 0.70:
+                    canonical3, pillar3 = resolve_module(mod)
+                    return {
+                        "input": text,
+                        "resolved_module": canonical3 or mod,
+                        "pillar": pillar3,
+                        "method": "semantic",
+                        "evidence": meta.get("url") or meta.get("title") or mod,
+                    }
+    except Exception as e:
+        logger.debug("[KnowledgeService] Semantic scope resolution unavailable: %s", e)
+
+    return {"input": text, "resolved_module": None, "pillar": None, "method": "unresolved", "evidence": None}
+
+
 _TAXONOMY_STOPWORDS = {
     "management", "and", "the", "of", "cloud", "common", "process", "processes",
     "oracle", "fusion", "system", "general", "overview", "support",
@@ -315,7 +406,7 @@ def _resolve_chapter_url(source_tag: str) -> str:
     return ""
 
 
-def _semantic_retrieve(query: str, n_results: int = 5) -> list:
+def _semantic_retrieve(query: str, n_results: int = 5, release_filter: Optional[str] = None) -> list:
     """Query core/copilot's ChromaDB via the hybrid retriever. Returns []
     (never raises) if embeddings/vector store are unavailable — matches the
     existing fail-open pattern in impact_analyzer.py::_ground_citations_from_kb.
@@ -323,7 +414,10 @@ def _semantic_retrieve(query: str, n_results: int = 5) -> list:
     Backfills metadata['url'] via _resolve_chapter_url() when a chunk's
     source ingestion pipeline didn't embed a direct URL — without this,
     downstream provenance/citation logic (which only trusts metadata['url'])
-    silently drops these chunks' source entirely."""
+    silently drops these chunks' source entirely.
+
+    release_filter: opt-in exact oracle_release match (see vector_store.py::
+    search_multi's docstring) — omit to keep today's release-agnostic search."""
     if not query or len(query.strip()) < 10:
         return []
     try:
@@ -335,7 +429,7 @@ def _semantic_retrieve(query: str, n_results: int = 5) -> list:
             return []
         from core.copilot.rag.hybrid_retriever import retrieve
         qvec = embed_single(query)
-        hits = retrieve(qvec, query, n_results=n_results)
+        hits = retrieve(qvec, query, n_results=n_results, release_filter=release_filter)
         for h in hits:
             meta = h.setdefault("metadata", {}) or {}
             if not meta.get("url") and meta.get("source"):
@@ -428,6 +522,7 @@ def get_context(
     catalog_name: Optional[str] = None,
     n_chunks: int = 5,
     kb_examples: Optional[list] = None,
+    strict_release_filter: bool = False,
 ) -> GroundedContext:
     """
     Build a GroundedContext for one generation call.
@@ -443,6 +538,15 @@ def get_context(
                  in by the caller (this module does not import
                  KnowledgeBase directly to avoid a circular/heavy dependency
                  for features that don't need it)
+    strict_release_filter: when True and `release` is set, restricts semantic
+                 retrieval to chunks tagged with that exact oracle_release
+                 (see vector_store.py::search_multi). Previously `release` was
+                 accepted but only stored for display — never an actual query
+                 filter, so results could silently mix content from other
+                 releases. False by default so every existing caller (nav
+                 resolver, test generator) keeps today's broader, release-
+                 agnostic grounding unchanged; Release Impact Analysis opts in
+                 explicitly since release-scoping is core to that feature.
     """
     ctx = GroundedContext(feature=feature, module=module, release=release, query=query)
     provenance: list = []
@@ -466,8 +570,9 @@ def get_context(
     # sequence (performance finding, 2026-07-09). Both already fail open
     # (return [] on any error), so a thread raising is not expected, but
     # future.result() would surface it exactly like a direct call would.
+    _release_filter = release.strip().upper() if (strict_release_filter and release) else None
     with ThreadPoolExecutor(max_workers=2) as pool:
-        chunks_future = pool.submit(_semantic_retrieve, query, n_chunks)
+        chunks_future = pool.submit(_semantic_retrieve, query, n_chunks, _release_filter)
         kg_future = pool.submit(_query_knowledge_graph, canonical_module or module)
         chunks = chunks_future.result()
         kg_related = kg_future.result()

@@ -2427,11 +2427,11 @@ def generate_test_cases(client, provider: str, model: str, requirements: dict, p
     # adapt for a partial match, or fall through to normal generation for gaps.
     reuse_tcs: list = []
     matches: dict = {}
+    frs: list = requirements.get("functional_requirements", [])
     try:
         from .knowledge_base import KnowledgeBase
         _kb = KnowledgeBase()
         _kb_state = _kb_state_fingerprint(_kb)
-        frs = requirements.get("functional_requirements", [])
         process_name = requirements.get("process_name", "")
         matches = _kb.find_matches_for_requirements(
             frs, detected_module, process_name,
@@ -3103,6 +3103,14 @@ def generate_test_cases(client, provider: str, model: str, requirements: dict, p
 
     stats = {
         "test_cases_count":      len(all_test_cases),
+        # Requirement-extraction is a non-deterministic LLM call — the same
+        # document can be split into a different number of FRs run to run,
+        # which is the single biggest driver of case-count variance between
+        # otherwise-similar runs. Surfaced explicitly so a 50-vs-20 count
+        # difference is attributable (fewer FRs extracted this run vs. a
+        # provider dropping a chunk, see chunks_failed/diagnostics below)
+        # instead of opaque.
+        "requirements_extracted_count": len(frs),
         "scenarios_count":       len(all_scenarios),
         "positive_count":        sum(1 for tc in all_test_cases if tc.get("test_type") == "Positive"),
         "negative_count":        sum(1 for tc in all_test_cases if tc.get("test_type") == "Negative"),

@@ -35,7 +35,7 @@ class _Settings:
     fdd_max_file_size_mb: int = int(os.environ.get("FDD_MAX_FILE_SIZE_MB", 200))
 
     # ── Allowed file extensions ────────────────────────────────────────────
-    allowed_extensions: Set[str] = {".pdf", ".docx", ".doc", ".xlsx", ".xls", ".apk", ".zip"}
+    allowed_extensions: Set[str] = {".pdf", ".docx", ".doc", ".xlsx", ".xls", ".csv", ".apk", ".zip"}
     video_allowed_extensions: Set[str] = {".mp4", ".mov", ".avi", ".mkv", ".webm"}
 
     _fdd_text_ext:       Set[str] = {".pdf", ".docx", ".doc", ".txt", ".md", ".xlsx", ".xls"}
