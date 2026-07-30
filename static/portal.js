@@ -43,6 +43,13 @@ let _savedProviders = new Set(); // providers that have a saved key in DB
 // mode — no API key required, no mode toggle, no "Enterprise Mode" banner chrome.
 let _scopedAccount = false;
 
+// demo1@infobeans.com-only UI trims (2026-07-30 request) — gated on this one
+// account's email so no other user's UI is ever touched. Nav-level hides
+// (Test Chat, Knowledge Base, Platform Dashboard, ...) go through the
+// existing allowed_features mechanism instead (see core/seed_accounts.py);
+// this flag only covers in-page elements allowed_features can't reach.
+let _isDemo1 = false;
+
 function getPortalMode() {
   if (_scopedAccount) return 'enterprise';
   return localStorage.getItem('portal_mode') || 'lite';
@@ -297,6 +304,41 @@ function _applyFeatureScope(user) {
   if (allowed.length > 0 && !allowed.includes(_currentPage)) {
     _doNavigate(allowed[0]);
   }
+
+  _isDemo1 = (user.email || '').toLowerCase() === 'demo1@infobeans.com';
+  if (_isDemo1) _applyDemo1Restrictions();
+}
+
+// In-page trims for demo1@infobeans.com only — see _isDemo1 above. Hides
+// elements that allowed_features (nav-level) can't reach, and picks Upload
+// File as the default Release Analysis input tab. Purely additive
+// class/state changes; no other account ever sets _isDemo1, so this never
+// runs for anyone else.
+function _applyDemo1Restrictions() {
+  const hide = (id) => { const el = document.getElementById(id); if (el) el.classList.add('hidden'); };
+
+  // Generate Test Cases — Test Data Catalog
+  hide('tg-catalog-toggle-btn');
+
+  // Oracle Release Analysis — Scope + Your Active Modules fields
+  hide('ia-scope-group');
+  hide('ia-active-modules-group');
+  // Default to Upload File instead of Paste Text
+  if (typeof iaToggleInput === 'function') iaToggleInput('file');
+
+  // Config Review — Review Options tab/card
+  hide('cr-options-card');
+
+  // Model option for LLM provider, everywhere it isn't already hidden by
+  // enterprise mode (provider/model cards are already CSS-hidden for
+  // enterprise; fdd's Model field lives outside that card so needs an
+  // explicit hide, and tg's is covered by class too but hidden here for
+  // certainty regardless of mode).
+  document.querySelectorAll('.tg-group-model').forEach(el => el.classList.add('hidden'));
+  hide('fdd-model-group');
+  hide('ia-model-card');
+  hide('vc-model-card');
+  hide('ng-model-card');
 }
 
 function _updateSidebarUser(user) {
@@ -6701,6 +6743,7 @@ function _renderKgComposition(stats) {
         </div>
       </div>
       <div>
+        ${_isDemo1 ? '' : `
         <div style="font-size:11px;font-weight:700;color:#6b7280;text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px">Graph Edges (Relationships)</div>
         <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:14px">
           ${edges.map(e => `
@@ -6710,7 +6753,7 @@ function _renderKgComposition(stats) {
                   background:${e.color}18;padding:2px 6px;border-radius:3px;white-space:nowrap">${_esc(e.rel)}</span>
               <span style="font-size:11px;color:#6b7280">${_esc(e.desc)}</span>
             </div>`).join('')}
-        </div>
+        </div>`}
         <div style="padding:10px;border:2px solid ${covPct>=80?'#16a34a':covPct>=50?'#d97706':'#dc2626'}33;
             border-radius:4px;background:${covPct>=80?'#f0fdf4':covPct>=50?'#fffbeb':'#fef2f2'}">
           <div style="font-size:11px;font-weight:700;color:#6b7280;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px">Coverage Summary</div>

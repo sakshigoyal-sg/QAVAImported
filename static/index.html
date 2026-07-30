@@ -752,7 +752,7 @@
               <option value="25B">25B &mdash; May 2025</option>
             </select>
           </div>
-          <div class="field-group mt-3">
+          <div class="field-group mt-3" id="ia-scope-group">
             <label class="field-label">Scope</label>
             <select id="ia-module" class="field-input">
               <option value="All" selected>Entire Release (All Pillars)</option>
@@ -764,7 +764,7 @@
               <option value="Manufacturing">Manufacturing</option>
             </select>
           </div>
-          <div class="field-group mt-3">
+          <div class="field-group mt-3" id="ia-active-modules-group">
             <label class="field-label">Your Active Modules <span style="color:#9ca3af;font-weight:400">(optional)</span></label>
             <input type="text" id="ia-active-modules" class="field-input" placeholder="e.g. Payables, General Ledger, Backflush, Cycle Counting">
             <div class="field-hint">Comma-separated — module names or plain descriptions (e.g. "Backflush", "Cycle Counting", "3PL") are resolved automatically, you don't need to know exact Oracle naming. Flags which findings actually affect your environment vs. modules you don't use. Leave blank to use your Knowledge Base's test coverage as a rough proxy.</div>
@@ -1554,7 +1554,7 @@
 
       <!-- Left panel: options -->
       <div class="config-panel">
-        <div class="card">
+        <div class="card" id="cr-options-card">
           <div class="card-title">Review Options</div>
           <div class="field-group">
             <label class="field-label">Oracle Module <span class="optional-tag">optional</span></label>
@@ -1774,7 +1774,7 @@
             <label class="field-label">Project Name <span class="optional-tag">optional</span></label>
             <input type="text" id="fdd-project-name" class="field-input" placeholder="e.g. Oracle Fusion Cloud Phase 2">
           </div>
-          <div class="field-group mt-3">
+          <div class="field-group mt-3" id="fdd-model-group">
             <label class="field-label">Model <span class="optional-tag">optional</span></label>
             <input type="text" id="fdd-model" class="field-input" placeholder="Default model">
             <div class="field-hint">Leave blank to use the provider&rsquo;s default.</div>
