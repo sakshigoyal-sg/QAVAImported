@@ -860,6 +860,21 @@ def _detect_ai_capabilities(
             "risk_level": risk_level,
         })
 
+    # Try to pull a real, specific agent/feature name out of the module's own
+    # text (same extractor Source 3 already uses on raw sentences) instead of
+    # defaulting straight to the module name — live-caught: Source 1/2 were
+    # emitting rows where "Agent / Feature" was literally identical to
+    # "Module" (e.g. "Human Capital Management - Core HR" listed as its own
+    # AI agent), which reads as a fabricated/placeholder row. When no real
+    # name is extractable, label it as an unnamed feature scoped to that
+    # module rather than duplicating the module name outright.
+    def _module_agent_name(mod: dict, combined: str) -> str:
+        extracted = _extract_agent_name(combined)
+        if extracted != "AI Feature":
+            return extracted
+        module_name = mod.get("module_name", "")
+        return f"{module_name} — AI Feature" if module_name else "AI Feature"
+
     # ── Source 1: LLM flagged ai_impact=True ────────────────────────────────
     for mod in modules:
         if mod.get("ai_impact") is True:
@@ -870,7 +885,7 @@ def _detect_ai_capabilities(
                 " ".join(mod.get("affected_features", [])),
             ])
             _add_cap(
-                agent_name=mod.get("module_name", "AI Feature"),
+                agent_name=_module_agent_name(mod, combined),
                 module=mod.get("module_name", ""),
                 description=mod.get("impact_description", ""),
                 combined_text=combined,
@@ -887,7 +902,7 @@ def _detect_ai_capabilities(
         ])
         if _ai_keyword_hit(combined):
             _add_cap(
-                agent_name=mod.get("module_name", "AI Feature"),
+                agent_name=_module_agent_name(mod, combined),
                 module=mod.get("module_name", ""),
                 description=mod.get("impact_description", ""),
                 combined_text=combined,
@@ -1541,6 +1556,44 @@ def _client_active_modules_from_kg() -> list:
         return []
 
 
+def _classify_impact_confidence(client_relevant: bool, has_active_modules: bool,
+                                 source: str, is_integration: bool = False) -> str:
+    """
+    Deterministic (not LLM-self-rated) classification of how confident this
+    finding's relevance is — additive alongside the existing severity/
+    risk_score/change_type axes, never replacing them. Previously there was
+    no distinction anywhere between "Oracle changed X, and we've confirmed
+    the customer uses X" vs "Oracle changed X, might matter, we don't know
+    the customer's footprint" — every finding was presented with the same
+    confidence regardless of how much customer-context evidence backed it.
+
+    Values: DIRECT | CONFIGURATION_DEPENDENT | INTEGRATION | POTENTIAL |
+    NOT_APPLICABLE | INFORMATIONAL. Derived from signals already computed
+    here (client_relevant, active_modules source) plus finding type — no new
+    numeric scoring, same pattern as this session's nav-resolver confidence
+    and KB-match trust-tier work (rule-based buckets, not a model's opinion
+    of its own confidence).
+
+    `source == "explicit"` means the active-modules list came from the
+    caller's own explicit input (today: the active_modules form field —
+    Phase 3 wires an uploaded config workbook's confirmed module/feature list
+    into this same "explicit" path, which is what will let this function
+    actually distinguish DIRECT from CONFIGURATION_DEPENDENT with real
+    per-feature confirmation; until then, explicit-and-matched is the
+    strongest signal available and maps to DIRECT).
+    """
+    if is_integration:
+        return "INTEGRATION"
+    if not has_active_modules:
+        # Nothing to compare against — can't confirm OR deny relevance.
+        return "POTENTIAL"
+    if client_relevant:
+        return "DIRECT" if source == "explicit" else "CONFIGURATION_DEPENDENT"
+    # An active-modules list WAS supplied and this finding's module isn't in
+    # it — actively checked, not just unconfirmed.
+    return "NOT_APPLICABLE"
+
+
 def _apply_client_context(modules: list, configs: list, integrations: list,
                            active_modules: list, source: str) -> dict:
     """
@@ -1551,19 +1604,38 @@ def _apply_client_context(modules: list, configs: list, integrations: list,
     findings — this is a filter/sort hint for the report, not a hard cut,
     since an "impacts modules you don't use" finding may still matter for
     planned future rollout.
+
+    Also derives `impact_confidence` per finding (see
+    _classify_impact_confidence) — additive to client_relevant, not a
+    replacement for it.
     """
+    has_active = bool(active_modules)
     for item in modules:
         item["client_relevant"] = any(
             _modules_agree(item.get("module_name", ""), am) for am in active_modules
         )
+        item["impact_confidence"] = _classify_impact_confidence(
+            item["client_relevant"], has_active, source)
     for item in configs:
+        # Config-area text matters here, not only the `module` field — a
+        # config item is often filed under a broader module than the exact
+        # term a user types (live-caught: "Cost Accounting - Costing Methods"
+        # filed under module "SCM - Inventory Management", so a user typing
+        # "Cost Accounting" as their active module never matched it even
+        # though it's exactly what they meant). Check both.
         item["client_relevant"] = any(
-            _modules_agree(item.get("module", ""), am) for am in active_modules
+            _modules_agree(item.get("module", ""), am)
+            or _modules_agree(item.get("config_area", ""), am)
+            for am in active_modules
         )
+        item["impact_confidence"] = _classify_impact_confidence(
+            item["client_relevant"], has_active, source)
     for item in integrations:
         item["client_relevant"] = any(
             _modules_agree(item.get("module", ""), am) for am in active_modules
         )
+        item["impact_confidence"] = _classify_impact_confidence(
+            item["client_relevant"], has_active, source, is_integration=True)
 
     relevant_count = sum(1 for m in modules if m.get("client_relevant"))
     return {
@@ -1594,20 +1666,48 @@ def _enforce_source_citations(items: list, fallback_release: str) -> list[dict]:
     return items
 
 
+def _find_existing_regression_tests(module_name: str, risk_area: str, limit: int = 3) -> list[dict]:
+    """Query the REAL test-case KB/library for coverage that already exists,
+    before ever synthesizing a new test row. Previously this feature never
+    called any of the KB's test-query functions at all — every regression
+    recommendation was fabricated from module/AI-agent metadata alone, which
+    directly contradicted "use the existing test library, don't build a
+    separate test-generation engine." Fails open (empty list) on any error,
+    same fail-open pattern as every other KB lookup in this module."""
+    try:
+        from core.knowledge_base import KnowledgeBase
+        hits = KnowledgeBase().retrieve_relevant_test_cases(
+            f"{module_name} {risk_area}", module=module_name, limit=limit
+        )
+        return [h for h in hits if h.get("tc_name")]
+    except Exception as e:
+        logger.debug("[ImpactAnalyzer] Existing-test lookup skipped for %s/%s: %s",
+                     module_name, risk_area, e)
+        return []
+
+
 def _link_regression_to_findings(
     modules: list,
     ai_capabilities: list,
     existing_regression: list,
 ) -> list[dict]:
     """
-    Generate regression tests LINKED to High/Critical findings.
-    Rule: 2 tests per High module, 1 per AI agent.
-    Never generate tests in isolation from findings.
+    Link High/Critical findings to regression coverage — query-first,
+    synthesize-only-on-gap:
+      1. Query the real test-case KB for existing coverage of the finding's
+         module/risk area (`_find_existing_regression_tests`).
+      2. Hit found -> recommend it as real "existing regression tests to
+         execute" (real tc_name, source="existing_test_case") — not a
+         fabricated row.
+      3. No hit -> fall through to synthesizing a new-scenario recommendation
+         (source="coverage_gap"), clearly labeled as a gap rather than
+         presented as if coverage already existed.
+    Rule (unchanged from before): up to 2 areas per High module, 1 per AI agent.
     """
     linked_regression = list(existing_regression)  # keep LLM-generated ones
     existing_areas = {r.get("area", "").lower() for r in linked_regression}
 
-    # 2 tests per High severity module
+    # Up to 2 areas per High-severity module
     for mod in modules:
         if mod.get("severity") == "High":
             module_name = mod.get("module_name", "")
@@ -1615,33 +1715,83 @@ def _link_regression_to_findings(
 
             for i, risk_area in enumerate(high_risk[:2]):
                 area = f"{module_name} > {risk_area}"
-                if area.lower() not in existing_areas:
-                    existing_areas.add(area.lower())
+                if area.lower() in existing_areas:
+                    continue
+                existing_areas.add(area.lower())
+
+                existing_hits = _find_existing_regression_tests(module_name, risk_area)
+                if existing_hits:
                     linked_regression.append({
                         "area": area,
                         "priority": "P1",
                         "rationale": (
-                            f"Linked to High-severity finding: {mod.get('impact_description', '')[:200]}"
+                            f"Existing test coverage found for High-severity finding: "
+                            f"{mod.get('impact_description', '')[:200]}"
+                        ),
+                        "test_scope": f"Execute existing regression coverage for {area}.",
+                        "existing_test_cases": [
+                            {"tc_name": h.get("tc_name", ""), "test_type": h.get("test_type", "")}
+                            for h in existing_hits
+                        ],
+                        "test_scenarios": [h.get("tc_name", "") for h in existing_hits],
+                        "estimated_cycles": 1,
+                        "module": module_name,
+                        "linked_finding": module_name,
+                        "source": "existing_test_case",
+                        "source_citation": mod.get("source_citation",
+                                                    "Inferred — verify against Oracle Readiness"),
+                    })
+                else:
+                    linked_regression.append({
+                        "area": area,
+                        "priority": "P1",
+                        "rationale": (
+                            f"Coverage gap — no existing test found for High-severity finding: "
+                            f"{mod.get('impact_description', '')[:200]}"
                         ),
                         "test_scope": _generate_test_scope(module_name, risk_area, mod),
                         "test_scenarios": _generate_test_scenarios(module_name, risk_area, mod),
                         "estimated_cycles": 2,
                         "module": module_name,
                         "linked_finding": module_name,
+                        "source": "coverage_gap",
                         "source_citation": mod.get("source_citation",
                                                     "Inferred — verify against Oracle Readiness"),
                     })
 
-    # 1 test per AI agent
+    # 1 area per AI agent
     for ai in ai_capabilities:
         agent_name = ai.get("agent_name", "AI Feature")
-        area = f"{ai.get('module', 'Platform')} > {agent_name} — AI Output Validation"
-        if area.lower() not in existing_areas:
-            existing_areas.add(area.lower())
+        ai_module = ai.get("module", "Platform")
+        area = f"{ai_module} > {agent_name} — AI Output Validation"
+        if area.lower() in existing_areas:
+            continue
+        existing_areas.add(area.lower())
+
+        existing_hits = _find_existing_regression_tests(ai_module, f"{agent_name} AI")
+        if existing_hits:
             linked_regression.append({
                 "area": area,
                 "priority": "P1",
-                "rationale": f"AI agent introduces automation risk — validate outputs before go-live",
+                "rationale": f"Existing test coverage found for {agent_name} — re-run to validate this release.",
+                "test_scope": f"Execute existing regression coverage for {agent_name}.",
+                "existing_test_cases": [
+                    {"tc_name": h.get("tc_name", ""), "test_type": h.get("test_type", "")}
+                    for h in existing_hits
+                ],
+                "test_scenarios": [h.get("tc_name", "") for h in existing_hits],
+                "estimated_cycles": 1,
+                "module": ai_module,
+                "linked_finding": agent_name,
+                "source": "existing_test_case",
+                "source_citation": ai.get("source_citation",
+                                          "Inferred — verify against Oracle Readiness"),
+            })
+        else:
+            linked_regression.append({
+                "area": area,
+                "priority": "P1",
+                "rationale": "Coverage gap — AI agent introduces automation risk with no existing test found.",
                 "test_scope": (
                     f"Validate {agent_name} AI suggestions are accurate and do not bypass "
                     f"existing controls. Test with edge cases and boundary data."
@@ -1652,8 +1802,9 @@ def _link_regression_to_findings(
                     "Confirm existing approval workflows still trigger correctly when AI is active",
                 ],
                 "estimated_cycles": 1,
-                "module": ai.get("module", "Platform"),
+                "module": ai_module,
                 "linked_finding": agent_name,
+                "source": "coverage_gap",
                 "source_citation": ai.get("source_citation",
                                           "Inferred — verify against Oracle Readiness"),
             })
@@ -1792,10 +1943,20 @@ def _get_high_risk_areas(module_name: str, key_changes: list) -> list[str]:
             ]
             if matched_risks:
                 return matched_risks[:2]
-            return meta["high_risk_areas"][:2]
+            # No keyword match within this pillar — `high_risk_areas` is a
+            # PILLAR-WIDE list (e.g. HCM's covers Payroll, Fast Formula,
+            # Benefits, Absence, HCM Extracts together), not per-sub-module.
+            # Blindly returning its first two entries here previously handed
+            # every unmatched HCM finding "Payroll Processing"/"Fast Formula"
+            # regardless of whether it was actually about Payroll — live-caught:
+            # a Talent Management finding labeled "> Payroll Processing" in the
+            # Regression Test Plan. Fall through to the same safe, honestly-
+            # generic label used when no pillar matches at all, rather than
+            # borrowing another sub-module's specific-sounding risk area.
+            break
 
-    # Generic fallback
-    return ["End-to-End Transaction Flow", "Integration Points Validation"]
+    # Generic fallback — module-scoped, not borrowed from an unrelated sub-module.
+    return [f"{module_name} — Core Functional Regression", "Integration Points Validation"]
 
 
 def _generate_test_scope(module_name: str, risk_area: str, mod: dict) -> str:
@@ -2288,11 +2449,33 @@ def analyze_release_impact(
     grounded_ctx = None
     try:
         from core.knowledge_service import get_context as _kg_get_context
+        # Real, specific release code (e.g. "26B") -> use the hard metadata
+        # filter so grounding can't silently mix in a different release's
+        # chunks. "AUTO"/"ALL"/blank has no ingested content tagged that way,
+        # so filtering on it would zero out grounding entirely — skip strict
+        # filtering in that case and fall back to today's broader search.
+        _strict = bool(re.match(r"^\d{2}[A-D]$", (oracle_release or "").strip().upper()))
+        # On-demand ingestion: a release the user picks that hasn't been
+        # scheduled/ingested yet (outside AUTO_INGEST_RELEASES, or simply not
+        # reached its weekly cron slot) previously meant analyzing with zero
+        # grounding, silently. Trigger ingestion now instead — bounded by
+        # release_ingester's own per-source page cap, so this adds latency
+        # only on a release's first-ever request, not every run.
+        if _strict:
+            try:
+                from core.copilot.ingestion.release_ingester import is_release_ingested
+                if not is_release_ingested(oracle_release.strip().upper()):
+                    from core.copilot.ingestion.scheduler import run_release_ingestion
+                    logger.info("[ImpactAnalyzer] %s not yet ingested — triggering on-demand ingestion", oracle_release)
+                    run_release_ingestion(oracle_release.strip().upper())
+            except Exception as _ing_err:
+                logger.debug("[ImpactAnalyzer] On-demand ingestion skipped: %s", _ing_err)
         grounded_ctx = _kg_get_context(
             feature="impact_analysis",
             module=module_hint,
             query=f"Oracle Fusion {oracle_release} {module_hint} new features changes",
             release=oracle_release,
+            strict_release_filter=_strict,
         )
         if grounded_ctx.grounded:
             grounded_block = "\n\nGROUNDED CONTEXT (from ingested Oracle documentation — prefer over training knowledge where they conflict):\n" + grounded_ctx.to_prompt_context(max_chars=3000)
@@ -2444,12 +2627,55 @@ def analyze_release_impact(
     active_modules_source = "explicit"
     if active_modules_raw:
         active_modules = [m.strip() for m in active_modules_raw.split(",") if m.strip()]
+        # Resolve colloquial/free-text scope terms ("Backflush", "Cycle
+        # Counting") to their canonical module before matching — previously
+        # these were compared verbatim against LLM-produced module_name
+        # strings via _modules_agree's token-overlap, which only works when
+        # the user already typed a real Oracle module name. A term that fails
+        # to resolve keeps its raw text unchanged (never dropped), so this is
+        # purely additive — it can only add a matchable canonical name
+        # alongside what was already being compared.
+        try:
+            from core.knowledge_service import resolve_scope_term
+            resolved_extra = []
+            for term in active_modules:
+                r = resolve_scope_term(term)
+                if r["resolved_module"] and r["resolved_module"] not in active_modules:
+                    resolved_extra.append(r["resolved_module"])
+            active_modules.extend(resolved_extra)
+        except Exception as _scope_err:
+            logger.debug("[ImpactAnalyzer] Scope-term resolution skipped: %s", _scope_err)
     else:
         active_modules = _client_active_modules_from_kg()
         active_modules_source = "kg_test_coverage (proxy — no explicit client footprint supplied)"
     result["client_context"] = _apply_client_context(
         modules, configs, integrations, active_modules, active_modules_source
     )
+
+    # ── Step 11c: Cross-pillar note ───────────────────────────────────────────
+    # A single-pillar scope selection (e.g. module_hint="HCM") can legitimately
+    # produce findings in other pillars (Payroll's GL posting integration,
+    # shared Security Console roles) — the LLM isn't restricted to only the
+    # selected pillar. Previously nothing explained why a "HCM" report
+    # contained "Financials - General Ledger"/"SCM - Inventory Management"
+    # findings, which read as a scope leak even when it's a real cross-module
+    # relationship. Tag findings outside the selected pillar so the report
+    # says so instead of leaving the reader to wonder.
+    if module_hint and module_hint not in ("All", "", None):
+        try:
+            from core.knowledge_service import resolve_module as _resolve_module_pillar
+            _, hint_pillar = _resolve_module_pillar(module_hint)
+            hint_pillar = hint_pillar or module_hint
+            for mod in modules:
+                _, mod_pillar = _resolve_module_pillar(mod.get("module_name", ""))
+                if mod_pillar and hint_pillar and mod_pillar.lower() != hint_pillar.lower():
+                    mod["cross_pillar_note"] = (
+                        f"Outside selected scope ({hint_pillar}) — included because it's "
+                        f"related to the {hint_pillar} findings above (e.g. shared "
+                        f"integration, security, or downstream posting)."
+                    )
+        except Exception as _cp_err:
+            logger.debug("[ImpactAnalyzer] Cross-pillar tagging skipped: %s", _cp_err)
 
     # ── Step 12: Ground citations against the real ingested KB, then enforce ─
     # Grounding tries to replace LLM-guessed/generic citations with real Oracle

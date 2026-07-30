@@ -1758,6 +1758,20 @@ async def analyze_impact(
     upload_files = file if isinstance(file, list) else ([file] if file else [])
     upload_files = [f for f in upload_files if f and f.filename]
 
+    # Config file upload used to only trigger a "go review this on the Config
+    # Review page" handoff banner (portal.js iaCheckConfigHandoff) — the file
+    # itself was still just generic-text-extracted here, so its structured
+    # module/completeness data never reached this analysis. Now an .xlsx/.xls
+    # upload is parsed with the same deterministic ConfigWorkbookReviewer
+    # engine that page uses (unchanged, reused as-is) right here in the same
+    # job — its confirmed module list feeds active_modules (so
+    # impact_confidence can classify DIRECT instead of just POTENTIAL) and a
+    # derived summary grounds the LLM narrative. Config Workbook Reviewer's
+    # own standalone page/route is untouched; this is an additional input
+    # mode on the Impact page, not a replacement.
+    config_derived_modules: set = set()
+    config_summary_blocks: list = []
+
     if upload_files:
         parsed_texts = []
         for uploaded in upload_files:
@@ -1771,8 +1785,41 @@ async def analyze_impact(
 
             file_path = await _write_temp_file(uploaded.filename, contents)
             try:
-                parsed = await asyncio.to_thread(parse_document, file_path, "AUTO")
-                parsed_texts.append(f"=== File: {uploaded.filename} ===\n{parsed.raw_text}")
+                if ext in (".xlsx", ".xls"):
+                    try:
+                        from agent.config_workbook_reviewer import ConfigWorkbookReviewer
+                        reviewer = ConfigWorkbookReviewer()
+                        wb_data = await asyncio.to_thread(reviewer.parse_workbook, file_path)
+                        if wb_data.get("success"):
+                            completeness = await asyncio.to_thread(reviewer.validate_completeness, wb_data)
+                            distinct_modules = sorted({
+                                i["module"] for i in wb_data.get("config_items", [])
+                                if i.get("module") and i["module"] != "General"
+                            })
+                            config_derived_modules.update(distinct_modules)
+                            config_summary_blocks.append(
+                                f"=== Config Workbook: {uploaded.filename} ===\n"
+                                f"Modules configured: {', '.join(distinct_modules) or 'None detected'}\n"
+                                f"Config items: {wb_data.get('config_items_count', 0)}\n"
+                                f"Completeness score: {completeness.get('completeness_score', 'n/a')}\n"
+                                f"Missing mandatory fields: {len(completeness.get('missing_fields', []))}\n"
+                                f"High-risk/TBD items: {len(completeness.get('high_risk_tbd', []))}"
+                            )
+                            parsed_texts.append(config_summary_blocks[-1])
+                        else:
+                            # Not a real config workbook (or unparseable) —
+                            # fall back to generic text extraction rather
+                            # than dropping the file's content entirely.
+                            parsed = await asyncio.to_thread(parse_document, file_path, "AUTO")
+                            parsed_texts.append(f"=== File: {uploaded.filename} ===\n{parsed.raw_text}")
+                    except Exception as _cfg_err:
+                        logger.warning(f"Config workbook parse failed for {uploaded.filename}, "
+                                       f"falling back to text extraction: {_cfg_err}")
+                        parsed = await asyncio.to_thread(parse_document, file_path, "AUTO")
+                        parsed_texts.append(f"=== File: {uploaded.filename} ===\n{parsed.raw_text}")
+                else:
+                    parsed = await asyncio.to_thread(parse_document, file_path, "AUTO")
+                    parsed_texts.append(f"=== File: {uploaded.filename} ===\n{parsed.raw_text}")
             finally:
                 _cleanup_file(file_path)
 
@@ -1780,6 +1827,14 @@ async def analyze_impact(
             text_content = "\n\n".join(parsed_texts)
 
     # text_content may be empty — analyzer handles this by using AI's built-in release knowledge
+
+    # Merge config-derived modules into the explicit active_modules field
+    # (union, never overwrites what the user already typed) — this is what
+    # lets _apply_client_context's "explicit" source path classify these
+    # modules as impact_confidence=DIRECT instead of just POTENTIAL.
+    if config_derived_modules:
+        existing = {m.strip() for m in active_modules.split(",") if m.strip()}
+        active_modules = ", ".join(sorted(existing | config_derived_modules))
 
     job_id = str(uuid.uuid4())
     params = {
@@ -1943,6 +1998,10 @@ async def enterprise_impact(
     upload_files = file if isinstance(file, list) else ([file] if file else [])
     upload_files = [f for f in upload_files if f and f.filename]
 
+    # Same config-workbook-inline routing as /impact/analyze (see comment
+    # there) — kept in sync since this is the same feature's enterprise path.
+    config_derived_modules: set = set()
+
     if upload_files:
         parsed_texts = []
         for uploaded in upload_files:
@@ -1955,12 +2014,45 @@ async def enterprise_impact(
                 raise HTTPException(413, f"File too large ({size_mb:.1f}MB).")
             file_path = await _write_temp_file(uploaded.filename, contents)
             try:
-                parsed = await asyncio.to_thread(parse_document, file_path, "AUTO")
-                parsed_texts.append(f"=== File: {uploaded.filename} ===\n{parsed.raw_text}")
+                if ext in (".xlsx", ".xls"):
+                    try:
+                        from agent.config_workbook_reviewer import ConfigWorkbookReviewer
+                        reviewer = ConfigWorkbookReviewer()
+                        wb_data = await asyncio.to_thread(reviewer.parse_workbook, file_path)
+                        if wb_data.get("success"):
+                            completeness = await asyncio.to_thread(reviewer.validate_completeness, wb_data)
+                            distinct_modules = sorted({
+                                i["module"] for i in wb_data.get("config_items", [])
+                                if i.get("module") and i["module"] != "General"
+                            })
+                            config_derived_modules.update(distinct_modules)
+                            parsed_texts.append(
+                                f"=== Config Workbook: {uploaded.filename} ===\n"
+                                f"Modules configured: {', '.join(distinct_modules) or 'None detected'}\n"
+                                f"Config items: {wb_data.get('config_items_count', 0)}\n"
+                                f"Completeness score: {completeness.get('completeness_score', 'n/a')}\n"
+                                f"Missing mandatory fields: {len(completeness.get('missing_fields', []))}\n"
+                                f"High-risk/TBD items: {len(completeness.get('high_risk_tbd', []))}"
+                            )
+                        else:
+                            parsed = await asyncio.to_thread(parse_document, file_path, "AUTO")
+                            parsed_texts.append(f"=== File: {uploaded.filename} ===\n{parsed.raw_text}")
+                    except Exception as _cfg_err:
+                        logger.warning(f"Config workbook parse failed for {uploaded.filename}, "
+                                       f"falling back to text extraction: {_cfg_err}")
+                        parsed = await asyncio.to_thread(parse_document, file_path, "AUTO")
+                        parsed_texts.append(f"=== File: {uploaded.filename} ===\n{parsed.raw_text}")
+                else:
+                    parsed = await asyncio.to_thread(parse_document, file_path, "AUTO")
+                    parsed_texts.append(f"=== File: {uploaded.filename} ===\n{parsed.raw_text}")
             finally:
                 _cleanup_file(file_path)
         if parsed_texts:
             text_content = "\n\n".join(parsed_texts)
+
+    if config_derived_modules:
+        existing = {m.strip() for m in active_modules.split(",") if m.strip()}
+        active_modules = ", ".join(sorted(existing | config_derived_modules))
 
     job_id = str(uuid.uuid4())
     params = {

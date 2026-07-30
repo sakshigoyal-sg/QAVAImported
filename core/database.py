@@ -355,7 +355,8 @@ async def create_user(email: str, username: str, hashed_pw: str,
             "client_name": client_name, "allowed_features": allowed_features}
 
 
-async def create_user_with_role(email: str, username: str, hashed_pw: str, role: str) -> dict:
+async def create_user_with_role(email: str, username: str, hashed_pw: str, role: str,
+                                 allowed_features: str = "") -> dict:
     """Internal-only account provisioning — deliberately a separate function
     from create_user() rather than an optional `role` param there, so the
     public /auth/register path (which calls create_user()) has no code path
@@ -369,8 +370,8 @@ async def create_user_with_role(email: str, username: str, hashed_pw: str, role:
         row = await existing.fetchone()
         if row:
             await conn.execute(
-                "UPDATE users SET username=?, hashed_pw=?, role=? WHERE id=?",
-                (username.strip(), hashed_pw, role, row["id"]),
+                "UPDATE users SET username=?, hashed_pw=?, role=?, allowed_features=? WHERE id=?",
+                (username.strip(), hashed_pw, role, allowed_features.strip(), row["id"]),
             )
             await conn.commit()
             user_id = row["id"]
@@ -378,11 +379,12 @@ async def create_user_with_role(email: str, username: str, hashed_pw: str, role:
             cur = await conn.execute(
                 "INSERT INTO users (email, username, hashed_pw, role, created_at, client_name, allowed_features) "
                 "VALUES (?,?,?,?,?,?,?)",
-                (email.lower().strip(), username.strip(), hashed_pw, role, now, "", ""),
+                (email.lower().strip(), username.strip(), hashed_pw, role, now, "", allowed_features.strip()),
             )
             await conn.commit()
             user_id = cur.lastrowid
-    return {"id": user_id, "email": email.lower().strip(), "username": username, "role": role}
+    return {"id": user_id, "email": email.lower().strip(), "username": username, "role": role,
+            "allowed_features": allowed_features}
 
 
 async def get_user_by_email(email: str) -> Optional[dict]:

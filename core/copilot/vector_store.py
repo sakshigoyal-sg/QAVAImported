@@ -101,7 +101,8 @@ def search(collection_name: str, query_embedding: list, n_results: int = 6,
 
 def search_multi(query_embedding: list, n_results: int = 6,
                  module_filter: Optional[str] = None,
-                 prefer_redwood: bool = True) -> list[dict]:
+                 prefer_redwood: bool = True,
+                 release_filter: Optional[str] = None) -> list[dict]:
     """
     Search both oracle and redwood collections, merge and rank results.
     Redwood results are boosted (lower distance penalty).
@@ -109,6 +110,14 @@ def search_multi(query_embedding: list, n_results: int = 6,
     Note: module_filter is NOT applied to COLLECTION_ORACLE because oracle_docs
     metadata uses full module names ("General Ledger") while the query engine
     detects abbreviated codes ("GL"). Semantic similarity handles relevance.
+
+    release_filter: when set, restricts COLLECTION_ORACLE to chunks tagged
+    with this exact oracle_release (release_ingester.py/oracle_readiness_ingester.py
+    both tag chunks this way). Opt-in only — omitting it preserves today's
+    behavior (release-agnostic semantic search) for every existing caller.
+    A chunk with no oracle_release metadata at all (e.g. product-doc guides)
+    is excluded when this filter is set, trading breadth for release precision
+    — only pass this when the caller genuinely needs release-scoped results.
     """
     results = []
 
@@ -120,8 +129,11 @@ def search_multi(query_embedding: list, n_results: int = 6,
         r["distance"] *= 0.7  # boost: 30% closer
     results.extend(redwood)
 
-    # General oracle knowledge — no module filter; semantic search handles relevance
-    oracle = search(COLLECTION_ORACLE, query_embedding, n_results=n_results)
+    # General oracle knowledge — no module filter; semantic similarity handles
+    # relevance. release_filter is the one exception, applied as a real
+    # ChromaDB where-clause when the caller opts in.
+    oracle_filters = {"oracle_release": release_filter} if release_filter else None
+    oracle = search(COLLECTION_ORACLE, query_embedding, n_results=n_results, filters=oracle_filters)
     for r in oracle:
         r["_boosted"] = False
         r["_source_collection"] = "oracle"

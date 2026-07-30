@@ -43,6 +43,13 @@ let _savedProviders = new Set(); // providers that have a saved key in DB
 // mode — no API key required, no mode toggle, no "Enterprise Mode" banner chrome.
 let _scopedAccount = false;
 
+// demo1@infobeans.com-only UI trims (2026-07-30 request) — gated on this one
+// account's email so no other user's UI is ever touched. Nav-level hides
+// (Test Chat, Knowledge Base, Platform Dashboard, ...) go through the
+// existing allowed_features mechanism instead (see core/seed_accounts.py);
+// this flag only covers in-page elements allowed_features can't reach.
+let _isDemo1 = false;
+
 function getPortalMode() {
   if (_scopedAccount) return 'enterprise';
   return localStorage.getItem('portal_mode') || 'lite';
@@ -297,6 +304,41 @@ function _applyFeatureScope(user) {
   if (allowed.length > 0 && !allowed.includes(_currentPage)) {
     _doNavigate(allowed[0]);
   }
+
+  _isDemo1 = (user.email || '').toLowerCase() === 'demo1@infobeans.com';
+  if (_isDemo1) _applyDemo1Restrictions();
+}
+
+// In-page trims for demo1@infobeans.com only — see _isDemo1 above. Hides
+// elements that allowed_features (nav-level) can't reach, and picks Upload
+// File as the default Release Analysis input tab. Purely additive
+// class/state changes; no other account ever sets _isDemo1, so this never
+// runs for anyone else.
+function _applyDemo1Restrictions() {
+  const hide = (id) => { const el = document.getElementById(id); if (el) el.classList.add('hidden'); };
+
+  // Generate Test Cases — Test Data Catalog
+  hide('tg-catalog-toggle-btn');
+
+  // Oracle Release Analysis — Scope + Your Active Modules fields
+  hide('ia-scope-group');
+  hide('ia-active-modules-group');
+  // Default to Upload File instead of Paste Text
+  if (typeof iaToggleInput === 'function') iaToggleInput('file');
+
+  // Config Review — Review Options tab/card
+  hide('cr-options-card');
+
+  // Model option for LLM provider, everywhere it isn't already hidden by
+  // enterprise mode (provider/model cards are already CSS-hidden for
+  // enterprise; fdd's Model field lives outside that card so needs an
+  // explicit hide, and tg's is covered by class too but hidden here for
+  // certainty regardless of mode).
+  document.querySelectorAll('.tg-group-model').forEach(el => el.classList.add('hidden'));
+  hide('fdd-model-group');
+  hide('ia-model-card');
+  hide('vc-model-card');
+  hide('ng-model-card');
 }
 
 function _updateSidebarUser(user) {
@@ -438,7 +480,13 @@ const _PROVIDER_KEY_PATTERNS = [
   { provider: 'anthropic',  test: k => k.startsWith('sk-ant-') },
   { provider: 'openrouter', test: k => k.startsWith('sk-or-') },
   { provider: 'groq',       test: k => k.startsWith('gsk_') },
-  { provider: 'gemini',     test: k => k.startsWith('AIza') },
+  // Incident (2026-07-28): Google issues Gemini API keys in more than one
+  // shape — the well-known "AIza..." format, and also a newer "AQ...."
+  // format (verified live against generativelanguage.googleapis.com — a
+  // real "AQ." key authenticates successfully). Only matching "AIza" left
+  // legitimate "AQ." keys undetected, silently falling through to whatever
+  // provider tab was last active instead of Gemini.
+  { provider: 'gemini',     test: k => k.startsWith('AIza') || k.startsWith('AQ.') },
   { provider: 'cerebras',   test: k => k.startsWith('csk-') },
   { provider: 'togetherai', test: k => k.startsWith('tgp_') || /^[a-f0-9]{64}$/i.test(k) },
   { provider: 'openai',     test: k => k.startsWith('sk-') },  // bare "sk-" last: least specific
@@ -471,13 +519,33 @@ function _autoDetectProvider(prefix) {
   if (!keyInput) return;
   const detected = _detectProviderFromKey(keyInput.value);
   if (!detected) {
-    if (badge) badge.classList.add('hidden');
+    // Incident (2026-07-28): silently doing nothing here left the hidden
+    // provider field pointed at whatever tab was active before (Anthropic,
+    // by default) — a pasted key in an unrecognized format (e.g. a Google
+    // OAuth token instead of an AIza... Gemini key) got silently sent AS
+    // Anthropic's key, producing a confusing "invalid x-api-key" error from
+    // the wrong provider entirely. Now this is loud instead of silent: warn
+    // and force the manual picker open so the user must pick correctly
+    // rather than unknowingly sending the wrong key to the wrong provider.
+    if (badge) {
+      const hasKey = keyInput.value.trim().length > 0;
+      badge.classList.toggle('hidden', !hasKey);
+      if (hasKey) {
+        badge.textContent = "Couldn't detect provider from this key — select it manually below";
+        badge.style.color = '#b91c1c';
+      }
+    }
+    if (keyInput.value.trim().length > 0) {
+      const picker = document.getElementById(`${prefix}-provider-picker`);
+      if (picker && picker.classList.contains('hidden')) _toggleManualProvider(prefix);
+    }
     return;
   }
   const current = document.getElementById(`${prefix}-provider`)?.value;
   if (detected !== current) _applyProviderUI(prefix, detected);
   if (badge) {
     badge.textContent = `Detected: ${_PROVIDER_DISPLAY_NAMES[detected] || detected}`;
+    badge.style.color = '';
     badge.classList.remove('hidden');
   }
 }
@@ -1663,11 +1731,12 @@ function iaHandleFiles(files) {
 }
 
 // Extension-only heuristic (not a real workbook parse) — a spreadsheet upload
-// here could genuinely be release notes in tabular form (the existing
-// placeholder already allows that), so this offers a choice via the banner
-// rather than forcing a redirect. Config Workbook Reviewer already has the
-// real parsing/detection logic (agent/config_workbook_reviewer.py) — this
-// handoff reuses that feature instead of duplicating it here.
+// here could genuinely be release notes in tabular form. The backend
+// (app.py's /impact/analyze) now analyzes an .xlsx/.xls upload inline via
+// ConfigWorkbookReviewer as part of this same job, so this banner is purely
+// informational — it no longer redirects by default. The "Open standalone
+// Config Review instead" button remains for users who specifically want that
+// page's own dedicated review/diff UI instead of the folded-in summary.
 function iaCheckConfigHandoff() {
   const banner = document.getElementById('ia-config-handoff-banner');
   if (!banner) return;
@@ -6674,6 +6743,7 @@ function _renderKgComposition(stats) {
         </div>
       </div>
       <div>
+        ${_isDemo1 ? '' : `
         <div style="font-size:11px;font-weight:700;color:#6b7280;text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px">Graph Edges (Relationships)</div>
         <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:14px">
           ${edges.map(e => `
@@ -6683,7 +6753,7 @@ function _renderKgComposition(stats) {
                   background:${e.color}18;padding:2px 6px;border-radius:3px;white-space:nowrap">${_esc(e.rel)}</span>
               <span style="font-size:11px;color:#6b7280">${_esc(e.desc)}</span>
             </div>`).join('')}
-        </div>
+        </div>`}
         <div style="padding:10px;border:2px solid ${covPct>=80?'#16a34a':covPct>=50?'#d97706':'#dc2626'}33;
             border-radius:4px;background:${covPct>=80?'#f0fdf4':covPct>=50?'#fffbeb':'#fef2f2'}">
           <div style="font-size:11px;font-weight:700;color:#6b7280;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px">Coverage Summary</div>
