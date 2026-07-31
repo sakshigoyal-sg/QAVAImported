@@ -1,0 +1,610 @@
+{
+  "kb_id": "7c732344-47d5-491a-a0b5-be6687516ab9",
+  "entry_type": "impact_analysis",
+  "created_at": "2026-07-30T00:26:14.274231+00:00",
+  "source": "auto_save",
+  "oracle_version": "26B",
+  "confidence": 0.85,
+  "verified_by_human": false,
+  "expires_at": "2026-10-28T00:26:14.274238+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Manufacturing",
+    "oracle_release": "26B",
+    "provider": "groq",
+    "model": "llama-3.3-70b-versatile",
+    "overall_risk": "High"
+  },
+  "keywords": [
+    "26b",
+    "bom",
+    "breaking",
+    "cost management",
+    "discrete manufacturing",
+    "financials",
+    "hcm",
+    "inspection",
+    "inventory management",
+    "manufacturing",
+    "order management",
+    "process manufacturing",
+    "procurement",
+    "production",
+    "quality",
+    "routing",
+    "shipping",
+    "warehouse management",
+    "wip",
+    "work order"
+  ],
+  "summary": {
+    "total_impacted_modules": 9,
+    "high_severity_count": 4,
+    "breaking_changes": 1,
+    "elapsed_seconds": 14.3
+  },
+  "impacted_modules": [
+    {
+      "module_name": "Manufacturing",
+      "pillar": "SCM",
+      "severity": "High",
+      "severity_justification": "New feature: Back-to-Back Supply Order with On-Hand Availability",
+      "strategic_impact": "High",
+      "transaction_impact": "High",
+      "financial_impact": "High",
+      "integration_impact": true,
+      "ui_impact": "Medium",
+      "ai_impact": false,
+      "change_type": "New Feature",
+      "enablement_type": "Auto-enabled",
+      "opt_in_required": false,
+      "regression_risk": true,
+      "regression_risk_reason": "Payments and AutoInvoice",
+      "impact_description": "The new Back-to-Back Supply Order feature allows for automatic creation of supply orders based on on-hand availability. This change impacts the manufacturing process and requires regression testing.",
+      "affected_features": [
+        "Back-to-Back Supply Order",
+        "On-Hand Availability"
+      ],
+      "key_changes": [
+        "New feature: Back-to-Back Supply Order",
+        "Enhanced On-Hand Availability calculation"
+      ],
+      "effort_estimate": "Medium",
+      "navigation_path": "Navigator > Manufacturing > Supply Chain",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faims/overview-of-back-to-back-fulfillment.html",
+      "risk_score": 5,
+      "risk_level": "Critical",
+      "risk_score_label": "5/5 \u2014 Critical",
+      "client_relevant": false,
+      "impact_confidence": "NOT_APPLICABLE",
+      "source_snippet": "Oracle SCM \u2014 Manufacturing: Implementing Manufacturing and Supply Chain Materials Management. Chapter: Overview of Back-to-Back Fulfillment. Sections: . The back-to-back fulfillmen",
+      "citation_confidence": 0.67
+    },
+    {
+      "module_name": "Financials",
+      "pillar": "Financials",
+      "severity": "High",
+      "severity_justification": "New feature: Lease Accounting",
+      "strategic_impact": "High",
+      "transaction_impact": "High",
+      "financial_impact": "High",
+      "integration_impact": true,
+      "ui_impact": "Medium",
+      "ai_impact": false,
+      "change_type": "New Feature",
+      "enablement_type": "Auto-enabled",
+      "opt_in_required": false,
+      "regression_risk": true,
+      "regression_risk_reason": "Lease Accounting and Payments",
+      "impact_description": "The new Lease Accounting feature allows for automated lease accounting and reporting. This change impacts the financial reporting process and requires regression testing.",
+      "affected_features": [
+        "Lease Accounting",
+        "Financial Reporting"
+      ],
+      "key_changes": [
+        "New feature: Lease Accounting",
+        "Enhanced Financial Reporting"
+      ],
+      "effort_estimate": "Medium",
+      "navigation_path": "Navigator > Financials > Accounting",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/financials/26b/facsf/overview-of-oracle-financials-cloud.html",
+      "risk_score": 5,
+      "risk_level": "Critical",
+      "risk_score_label": "5/5 \u2014 Critical",
+      "client_relevant": false,
+      "impact_confidence": "NOT_APPLICABLE",
+      "source_snippet": "Reports and Analytics panel\ntab or work area. Accessing the Oracle Business Intelligence (BI) Enterprise Edition through the Reports and Analytics panel tab. See the new objects an",
+      "citation_confidence": 0.5
+    },
+    {
+      "module_name": "Procurement",
+      "pillar": "Procurement",
+      "severity": "High",
+      "severity_justification": "Financial/accounting impact \u2014 compliance and audit risk requires High priority",
+      "strategic_impact": "Medium",
+      "transaction_impact": "Medium",
+      "financial_impact": "Medium",
+      "integration_impact": true,
+      "ui_impact": "Low",
+      "ai_impact": false,
+      "change_type": "Enhancement",
+      "enablement_type": "Auto-enabled",
+      "opt_in_required": false,
+      "regression_risk": true,
+      "regression_risk_reason": "Procurement and Payments",
+      "impact_description": "The enhanced 3-Way Match Validation feature improves the procurement process by automating the validation of invoices and purchase orders. This change impacts the procurement process and requires regression testing.",
+      "affected_features": [
+        "3-Way Match Validation",
+        "Procurement"
+      ],
+      "key_changes": [
+        "Enhanced 3-Way Match Validation",
+        "Improved Procurement Process"
+      ],
+      "effort_estimate": "Low",
+      "navigation_path": "Navigator > Procurement > Purchasing",
+      "source_citation": "https://www.youtube.com/watch?v=1J6zxlDA_xk",
+      "risk_score": 5,
+      "risk_level": "Critical",
+      "risk_score_label": "5/5 \u2014 Critical",
+      "client_relevant": false,
+      "impact_confidence": "NOT_APPLICABLE",
+      "source_snippet": "ments. one is invoracle integration cloude and the other one is purchase order. the system will not basically consider the receipt that we have uh created or the receipt quantity.",
+      "citation_confidence": 0.55
+    },
+    {
+      "module_name": "HCM",
+      "pillar": "HCM",
+      "severity": "Medium",
+      "severity_justification": "Enhancement: Payroll",
+      "strategic_impact": "Medium",
+      "transaction_impact": "Medium",
+      "financial_impact": "Medium",
+      "integration_impact": true,
+      "ui_impact": "Low",
+      "ai_impact": false,
+      "change_type": "Enhancement",
+      "enablement_type": "Auto-enabled",
+      "opt_in_required": false,
+      "regression_risk": true,
+      "regression_risk_reason": "Payroll and Benefits",
+      "impact_description": "The enhanced Payroll feature improves the payroll process by automating the calculation of employee salaries and benefits. This change impacts the payroll process and requires regression testing.",
+      "affected_features": [
+        "Payroll",
+        "Benefits"
+      ],
+      "key_changes": [
+        "Enhanced Payroll",
+        "Improved Benefits Calculation"
+      ],
+      "effort_estimate": "Low",
+      "navigation_path": "Navigator > HCM > Payroll",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/hcm/26b/payr-26b/index.html",
+      "risk_score": 5,
+      "risk_level": "Critical",
+      "risk_score_label": "5/5 \u2014 Critical",
+      "client_relevant": false,
+      "impact_confidence": "NOT_APPLICABLE"
+    },
+    {
+      "module_name": "Inventory Management",
+      "pillar": "SCM",
+      "severity": "Medium",
+      "severity_justification": "Enhancement: Kanban Pull Sequence",
+      "strategic_impact": "Medium",
+      "transaction_impact": "Medium",
+      "financial_impact": "Medium",
+      "integration_impact": true,
+      "ui_impact": "Low",
+      "ai_impact": false,
+      "change_type": "Enhancement",
+      "enablement_type": "Auto-enabled",
+      "opt_in_required": false,
+      "regression_risk": true,
+      "regression_risk_reason": "Inventory Management and Supply Chain",
+      "impact_description": "The enhanced Kanban Pull Sequence feature improves the inventory management process by automating the replenishment of inventory. This change impacts the inventory management process and requires regression testing.",
+      "affected_features": [
+        "Kanban Pull Sequence",
+        "Inventory Management"
+      ],
+      "key_changes": [
+        "Enhanced Kanban Pull Sequence",
+        "Improved Inventory Management"
+      ],
+      "effort_estimate": "Low",
+      "navigation_path": "Navigator > Inventory Management > Supply Chain",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/famml/overview-of-tasks-from-the-inventory-management-work-area.html",
+      "risk_score": 5,
+      "risk_level": "Critical",
+      "risk_score_label": "5/5 \u2014 Critical",
+      "client_relevant": false,
+      "impact_confidence": "NOT_APPLICABLE",
+      "source_snippet": "n between\ntwo projects. Manage Reservations and Picks Search, review, and maintain reservations and picks. Create linkages between supply and demand sources\nby using reservations a",
+      "citation_confidence": 0.57
+    },
+    {
+      "module_name": "Order Management",
+      "pillar": "SCM",
+      "severity": "Medium",
+      "severity_justification": "Enhancement: Forward Flow Supply Order Generation",
+      "strategic_impact": "Medium",
+      "transaction_impact": "Medium",
+      "financial_impact": "Medium",
+      "integration_impact": true,
+      "ui_impact": "Low",
+      "ai_impact": false,
+      "change_type": "Enhancement",
+      "enablement_type": "Auto-enabled",
+      "opt_in_required": false,
+      "regression_risk": true,
+      "regression_risk_reason": "Order Management and Supply Chain",
+      "impact_description": "The enhanced Forward Flow Supply Order Generation feature improves the order management process by automating the generation of supply orders. This change impacts the order management process and requires regression testing.",
+      "affected_features": [
+        "Forward Flow Supply Order Generation",
+        "Order Management"
+      ],
+      "key_changes": [
+        "Enhanced Forward Flow Supply Order Generation",
+        "Improved Order Management"
+      ],
+      "effort_estimate": "Low",
+      "navigation_path": "Navigator > Order Management > Supply Chain",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26b/mfg26b/index.html",
+      "risk_score": 5,
+      "risk_level": "Critical",
+      "risk_score_label": "5/5 \u2014 Critical",
+      "client_relevant": false,
+      "impact_confidence": "NOT_APPLICABLE"
+    },
+    {
+      "module_name": "Cost Management",
+      "pillar": "SCM",
+      "severity": "Medium",
+      "severity_justification": "Enhancement: Cost Management",
+      "strategic_impact": "Medium",
+      "transaction_impact": "Medium",
+      "financial_impact": "Medium",
+      "integration_impact": true,
+      "ui_impact": "Low",
+      "ai_impact": false,
+      "change_type": "Enhancement",
+      "enablement_type": "Auto-enabled",
+      "opt_in_required": false,
+      "regression_risk": true,
+      "regression_risk_reason": "Cost Management and Supply Chain",
+      "impact_description": "The enhanced Cost Management feature improves the cost management process by automating the calculation of costs. This change impacts the cost management process and requires regression testing.",
+      "affected_features": [
+        "Cost Management",
+        "Supply Chain"
+      ],
+      "key_changes": [
+        "Enhanced Cost Management",
+        "Improved Supply Chain"
+      ],
+      "effort_estimate": "Low",
+      "navigation_path": "Navigator > Cost Management > Supply Chain",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fapma/supported-cost-methods.html",
+      "risk_score": 5,
+      "risk_level": "Critical",
+      "risk_score_label": "5/5 \u2014 Critical",
+      "client_relevant": false,
+      "impact_confidence": "NOT_APPLICABLE",
+      "source_snippet": "Oracle SCM \u2014 Cost Management: Using Supply Chain Cost Management. Chapter: Supported Cost Methods. Sections: . The cost methods used to cost your transactions are configured using",
+      "citation_confidence": 0.6
+    },
+    {
+      "module_name": "Warehouse Management",
+      "pillar": "SCM",
+      "severity": "Medium",
+      "severity_justification": "Enhancement: Warehouse Management",
+      "strategic_impact": "Medium",
+      "transaction_impact": "Medium",
+      "financial_impact": "Medium",
+      "integration_impact": true,
+      "ui_impact": "Low",
+      "ai_impact": false,
+      "change_type": "Enhancement",
+      "enablement_type": "Auto-enabled",
+      "opt_in_required": false,
+      "regression_risk": true,
+      "regression_risk_reason": "Warehouse Management and Supply Chain",
+      "impact_description": "The enhanced Warehouse Management feature improves the warehouse management process by automating the management of inventory. This change impacts the warehouse management process and requires regression testing.",
+      "affected_features": [
+        "Warehouse Management",
+        "Supply Chain"
+      ],
+      "key_changes": [
+        "Enhanced Warehouse Management",
+        "Improved Supply Chain"
+      ],
+      "effort_estimate": "Low",
+      "navigation_path": "Navigator > Warehouse Management > Supply Chain",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/logistics/26b/wms26b/index.html",
+      "risk_score": 5,
+      "risk_level": "Critical",
+      "risk_score_label": "5/5 \u2014 Critical",
+      "client_relevant": false,
+      "impact_confidence": "NOT_APPLICABLE",
+      "source_snippet": "Oracle Warehouse Management 26B delivers 39 new features and enhancements across 7 functional areas. AI-driven features: 4. Features requiring opt-in or setup: 16.\nWarehouse Manage",
+      "citation_confidence": 0.61
+    }
+  ],
+  "impacted_configurations": [
+    {
+      "config_area": "Profile Option ORA_MFG_BACK_TO_BACK_SUPPLY_ORDER",
+      "severity": "High",
+      "strategic_impact": "High",
+      "description": "The Back-to-Back Supply Order profile option is used to enable or disable the back-to-back supply order feature.",
+      "action_required": "Update the profile option to enable the back-to-back supply order feature.",
+      "module": "Manufacturing",
+      "opt_in_required": false,
+      "navigation_path": "Navigator > Setup and Maintenance > Profile Options",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26b/mfg26b/index.html",
+      "client_relevant": false,
+      "impact_confidence": "NOT_APPLICABLE"
+    },
+    {
+      "config_area": "Lookup Type MFG_KANBAN_PULL_SEQUENCE",
+      "severity": "Medium",
+      "strategic_impact": "Medium",
+      "description": "The Kanban Pull Sequence lookup type is used to define the kanban pull sequence for inventory management.",
+      "action_required": "Update the lookup type to reflect the changes to the kanban pull sequence.",
+      "module": "Inventory Management",
+      "opt_in_required": false,
+      "navigation_path": "Navigator > Setup and Maintenance > Lookup Types",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26b/inv26b/26B-inventory-wn-t73655.htm",
+      "client_relevant": false,
+      "impact_confidence": "NOT_APPLICABLE"
+    },
+    {
+      "config_area": "BIP Path /fscmRestApi/resources/11.13.18.05/procurementPurchasing",
+      "severity": "Medium",
+      "strategic_impact": "Medium",
+      "description": "The procurement purchasing BIP path is used to define the procurement purchasing process.",
+      "action_required": "Update the BIP path to reflect the changes to the procurement purchasing process.",
+      "module": "Procurement",
+      "opt_in_required": false,
+      "navigation_path": "Navigator > Setup and Maintenance > BIP Paths",
+      "source_citation": "https://www.youtube.com/watch?v=KVPFFDowJZw",
+      "client_relevant": false,
+      "impact_confidence": "NOT_APPLICABLE",
+      "source_snippet": "e the external url link is in the application level let's go to the procurement from procurement procurement foundations configure procurement business functions level here select",
+      "citation_confidence": 0.55
+    },
+    {
+      "config_area": "AME Rule Set Name MFG_RULE_SET",
+      "severity": "Medium",
+      "strategic_impact": "Medium",
+      "description": "The manufacturing rule set is used to define the rules for manufacturing.",
+      "action_required": "Update the rule set to reflect the changes to the manufacturing process.",
+      "module": "Manufacturing",
+      "opt_in_required": false,
+      "navigation_path": "Navigator > Setup and Maintenance > AME Rule Sets",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26b/mfg26b/index.html",
+      "client_relevant": false,
+      "impact_confidence": "NOT_APPLICABLE"
+    }
+  ],
+  "impacted_integrations": [
+    {
+      "integration_name": "/fscmRestApi/resources/11.13.18.05/manufacturing",
+      "severity": "High",
+      "change_type": "Breaking",
+      "strategic_impact": "High",
+      "description": "The manufacturing REST API has been updated to reflect the changes to the manufacturing process.",
+      "recommended_action": "Update the integration to reflect the changes to the manufacturing REST API.",
+      "module": "Manufacturing",
+      "affected_systems": [
+        "OIC",
+        "External System"
+      ],
+      "regression_risk": true,
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26b/mfg26b/26B-mfg-wn-f43178.htm",
+      "client_relevant": false,
+      "impact_confidence": "INTEGRATION",
+      "source_snippet": "will auto create the PO and the CM work order details are stamped on the CM PO as well The PO is sent to the contract manufacturer. The work definition Pdf or json file will go as",
+      "citation_confidence": 0.47
+    },
+    {
+      "integration_name": "/fscmRestApi/resources/11.13.18.05/procurementPurchasing",
+      "severity": "Medium",
+      "change_type": "Enhanced",
+      "strategic_impact": "Medium",
+      "description": "The procurement purchasing REST API has been updated to reflect the changes to the procurement purchasing process.",
+      "recommended_action": "Update the integration to reflect the changes to the procurement purchasing REST API.",
+      "module": "Procurement",
+      "affected_systems": [
+        "OIC",
+        "External System"
+      ],
+      "regression_risk": true,
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26b/mfg26b/index.html",
+      "client_relevant": false,
+      "impact_confidence": "INTEGRATION"
+    },
+    {
+      "integration_name": "/fscmRestApi/resources/11.13.18.05/inventoryManagement",
+      "severity": "Medium",
+      "change_type": "Enhanced",
+      "strategic_impact": "Medium",
+      "description": "The inventory management REST API has been updated to reflect the changes to the inventory management process.",
+      "recommended_action": "Update the integration to reflect the changes to the inventory management REST API.",
+      "module": "Inventory Management",
+      "affected_systems": [
+        "OIC",
+        "External System"
+      ],
+      "regression_risk": true,
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26b/inv26b/26B-inventory-wn-t73655.htm",
+      "client_relevant": false,
+      "impact_confidence": "INTEGRATION"
+    }
+  ],
+  "regression_test_areas": [
+    {
+      "area": "Procurement > Create Standard PO > 3-Way Match Validation",
+      "priority": "P1",
+      "rationale": "The 3-way match validation feature has been enhanced and requires regression testing.",
+      "test_scope": "Test the 3-way match validation feature with different scenarios and data conditions.",
+      "test_scenarios": [
+        "Create a standard PO with 3-way match validation enabled",
+        "Create a standard PO with 3-way match validation disabled"
+      ],
+      "estimated_cycles": 2,
+      "module": "Procurement",
+      "linked_finding": "Procurement",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26b/mfg26b/index.html"
+    },
+    {
+      "area": "Manufacturing > Back-to-Back Supply Order > On-Hand Availability",
+      "priority": "P1",
+      "rationale": "The back-to-back supply order feature has been updated and requires regression testing.",
+      "test_scope": "Test the back-to-back supply order feature with different scenarios and data conditions.",
+      "test_scenarios": [
+        "Create a back-to-back supply order with on-hand availability",
+        "Create a back-to-back supply order without on-hand availability"
+      ],
+      "estimated_cycles": 2,
+      "module": "Manufacturing",
+      "linked_finding": "Manufacturing",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26b/mfg26b/index.html"
+    },
+    {
+      "area": "Inventory Management > Kanban Pull Sequence > Automatic Replenishment",
+      "priority": "P2",
+      "rationale": "The kanban pull sequence feature has been updated and requires regression testing.",
+      "test_scope": "Test the kanban pull sequence feature with different scenarios and data conditions.",
+      "test_scenarios": [
+        "Create a kanban pull sequence with automatic replenishment",
+        "Create a kanban pull sequence without automatic replenishment"
+      ],
+      "estimated_cycles": 2,
+      "module": "Inventory Management",
+      "linked_finding": "Inventory Management",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26b/inv26b/26B-inventory-wn-t73655.htm"
+    },
+    {
+      "area": "Order Management > Forward Flow Supply Order Generation > Contract Manufacturing",
+      "priority": "P2",
+      "rationale": "The forward flow supply order generation feature has been updated and requires regression testing.",
+      "test_scope": "Test the forward flow supply order generation feature with different scenarios and data conditions.",
+      "test_scenarios": [
+        "Create a forward flow supply order with contract manufacturing",
+        "Create a forward flow supply order without contract manufacturing"
+      ],
+      "estimated_cycles": 2,
+      "module": "Order Management",
+      "linked_finding": "Order Management",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26b/mfg26b/index.html"
+    },
+    {
+      "area": "Cost Management > Cost Management > Supply Chain",
+      "priority": "P2",
+      "rationale": "The cost management feature has been updated and requires regression testing.",
+      "test_scope": "Test the cost management feature with different scenarios and data conditions.",
+      "test_scenarios": [
+        "Create a cost management plan with supply chain",
+        "Create a cost management plan without supply chain"
+      ],
+      "estimated_cycles": 2,
+      "module": "Cost Management",
+      "linked_finding": "Cost Management",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26b/mfg26b/index.html"
+    },
+    {
+      "area": "Warehouse Management > Warehouse Management > Supply Chain",
+      "priority": "P2",
+      "rationale": "The warehouse management feature has been updated and requires regression testing.",
+      "test_scope": "Test the warehouse management feature with different scenarios and data conditions.",
+      "test_scenarios": [
+        "Create a warehouse management plan with supply chain",
+        "Create a warehouse management plan without supply chain"
+      ],
+      "estimated_cycles": 2,
+      "module": "Warehouse Management",
+      "linked_finding": "Warehouse Management",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26b/mfg26b/index.html"
+    }
+  ],
+  "recommended_actions": [
+    {
+      "action_id": "RA-001",
+      "title": "Update Profile Options",
+      "priority": "Immediate",
+      "category": "Configuration",
+      "description": "Update the profile options to reflect the changes to the manufacturing process.",
+      "owner_role": "Oracle Functional Consultant",
+      "effort": "Low",
+      "due_before_go_live": true,
+      "dependencies": [],
+      "linked_finding": "Manufacturing",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26b/maint26b/26B-maintenance-wn-f46392.htm",
+      "source_snippet": "es, improving visibility into repair estimates, and ensuring timely procurement of critical parts. Steps to enable and configure In the Setup and Maintenance work area, search for",
+      "citation_confidence": 0.49
+    },
+    {
+      "action_id": "RA-002",
+      "title": "Update Lookup Types",
+      "priority": "Immediate",
+      "category": "Configuration",
+      "description": "Update the lookup types to reflect the changes to the inventory management process.",
+      "owner_role": "Oracle Functional Consultant",
+      "effort": "Low",
+      "due_before_go_live": true,
+      "dependencies": [],
+      "linked_finding": "Inventory Management",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26b/inv26b/26B-inventory-wn-t70657.htm",
+      "source_snippet": "Revision History. . Revision History This document will continue to evolve as existing sections change and new information is added. All updates appear in the following table: Date",
+      "citation_confidence": 0.6
+    },
+    {
+      "action_id": "RA-003",
+      "title": "Update BIP Paths",
+      "priority": "Immediate",
+      "category": "Configuration",
+      "description": "Update the BIP paths to reflect the changes to the procurement purchasing process.",
+      "owner_role": "Oracle Functional Consultant",
+      "effort": "Low",
+      "due_before_go_live": true,
+      "dependencies": [],
+      "linked_finding": "Procurement",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26b/proc26b/26B-procurement-wn-t71382.htm",
+      "source_snippet": "Revision History. . Revision History This document will continue to evolve as existing sections change and new information is added. All updates appear in the following table: Date",
+      "citation_confidence": 0.58
+    },
+    {
+      "action_id": "RA-004",
+      "title": "Update AME Rule Sets",
+      "priority": "Immediate",
+      "category": "Configuration",
+      "description": "Update the AME rule sets to reflect the changes to the manufacturing process.",
+      "owner_role": "Oracle Functional Consultant",
+      "effort": "Low",
+      "due_before_go_live": true,
+      "dependencies": [],
+      "linked_finding": "Manufacturing",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26b/mfg26b/index.html"
+    },
+    {
+      "action_id": "RA-005",
+      "title": "Test Manufacturing Process",
+      "priority": "Short-Term",
+      "category": "Testing",
+      "description": "Test the manufacturing process with different scenarios and data conditions.",
+      "owner_role": "Oracle Functional Consultant",
+      "effort": "Medium",
+      "due_before_go_live": true,
+      "dependencies": [
+        "RA-001",
+        "RA-002",
+        "RA-003",
+        "RA-004"
+      ],
+      "linked_finding": "Manufacturing",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faumf/overview-of-oracle-manufacturing-cloud.html",
+      "source_snippet": "llowing: Set Up Manufacturing Plant\nData Oracle Fusion Cloud Manufacturing empowers manufacturing engineers with web-based interface tools to build a foundation of manufacturing pl",
+      "citation_confidence": 0.56
+    }
+  ],
+  "executive_summary": "The Oracle Fusion Cloud 26B release notes cover updates to the Manufacturing, Financials, Procurement, HCM, and SCM pillars. Key themes include new features, enhancements, and bug fixes. The scope of this analysis includes all impacted modules, configurations, integrations, and regression areas."
+}

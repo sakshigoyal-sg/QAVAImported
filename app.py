@@ -892,6 +892,12 @@ async def run_impact_job(job_id: str, release_text: str, params: dict, user_id: 
             await asyncio.to_thread(kb.save_impact_analysis, impact_data, params, job.stats)
         except Exception as _kb_err:
             logger.warning(f"[Job {job_id[:8]}] KB save skipped: {_kb_err}")
+        # 2026-07-30 — same cross-machine diagnostics file the test-generation
+        # job already writes (logs/diagnostics/{job_id}.json); impact-analysis
+        # jobs previously never wrote one at all. job.stats already carries
+        # the "diagnostics" sub-dict built in analyze_release_impact() (env
+        # fingerprint, KB state, per-pillar-group trace, full LLM call trace).
+        _save_diagnostics_file(job_id, params.get("filename", "release_notes"), job.job_type, job.stats)
         await _db.upsert_job(job, user_id)
         await _send_notifications(job, params)
         logger.info(

@@ -30,6 +30,8 @@ from .test_generator import (
     _call_with_retry,
     _parse_json_with_recovery,
     call_ai,
+    _env_fingerprint,
+    _kb_state_fingerprint,
 )
 
 try:
@@ -2258,6 +2260,7 @@ def _run_impact_pass(
     module_context: str, hint_block: str, content_block: str, kb_block: str,
     min_modules: int, min_configs: int, min_regression: int, min_actions: int,
     system_prompt: str, effective_call_ai,
+    _trace_binding: tuple = None,
 ) -> dict:
     """One LLM analysis pass — the exact prompt/call/parse sequence
     analyze_release_impact() used to run inline exactly once. Now shared by
@@ -2266,6 +2269,15 @@ def _run_impact_pass(
     caller for a chunked pass covering fewer pillars, so the combined total
     across chunks still lands near the original single-call minimums instead
     of doubling them."""
+    # 2026-07-30 — re-bind the caller's LLM trace on this worker thread when
+    # one is passed (pillar-group dispatch runs this inside a
+    # ThreadPoolExecutor; threading.local() bindings don't cross threads on
+    # their own). No-op (and harmless) when called without one — the
+    # single-call, non-chunked path already has the trace bound on the main
+    # thread from analyze_release_impact().
+    if _trace_binding is not None:
+        from . import call_trace as _call_trace_mod
+        _call_trace_mod.bind_trace(*_trace_binding)
     schema = _build_impact_schema()
     user_prompt = (
         f"Produce a COMPREHENSIVE, IMPLEMENTATION-GRADE impact assessment for Oracle Fusion Cloud {oracle_release}."
@@ -2355,6 +2367,19 @@ def analyze_release_impact(
         12. Source citation enforcement
         13. Stats recalculation
     """
+    # 2026-07-30 — job-scoped LLM call trace (every attempt: provider, model,
+    # duration, prompt/response previews, success/failure), the same
+    # mechanism core/test_generator.py's generate_test_cases() uses, so
+    # release-impact jobs get the same post-mortem detail. Bound on the main
+    # thread here; _run_impact_pass re-binds it at the start of its own task
+    # when dispatched into the pillar-group ThreadPoolExecutor below, since
+    # threading.local() bindings don't cross threads on their own. Logging
+    # only — never changes what this function returns.
+    from . import call_trace as _call_trace_mod
+    _llm_trace, _llm_trace_lock = _call_trace_mod.new_trace()
+    _call_trace_mod.bind_trace(_llm_trace, _llm_trace_lock)
+    _pillar_group_trace: list = []
+
     oracle_release = params.get("oracle_release", "")  # NEVER default — use what user selected
     if not oracle_release:
         # Try to detect from text
@@ -2510,7 +2535,9 @@ def analyze_release_impact(
             i: [p for j, g in enumerate(_PILLAR_GROUPS) if j != i for p in g]
             for i in range(len(_PILLAR_GROUPS))
         }
+        import time as _time
         chunk_results = [None] * len(_PILLAR_GROUPS)
+        _t_dispatch0 = _time.time()
         with ThreadPoolExecutor(max_workers=len(_PILLAR_GROUPS)) as pool:
             futures = {}
             for i, group in enumerate(_PILLAR_GROUPS):
@@ -2525,15 +2552,26 @@ def analyze_release_impact(
                     group_context, hint_block, content_block, kb_block,
                     min_modules=4, min_configs=2, min_regression=5, min_actions=3,
                     system_prompt=system_prompt, effective_call_ai=_effective_call_ai,
+                    _trace_binding=(_llm_trace, _llm_trace_lock),
                 )] = i
             for future in as_completed(futures):
                 i = futures[future]
                 try:
                     chunk_results[i] = future.result()
+                    _pillar_group_trace.append({
+                        "group": _PILLAR_GROUPS[i], "ok": True,
+                        "modules_found": len((chunk_results[i] or {}).get("impacted_modules", [])),
+                        "elapsed_since_dispatch_ms": int((_time.time() - _t_dispatch0) * 1000),
+                    })
                 except Exception as e:
                     logger.warning(f"[ImpactAnalyzer] Pillar group {_PILLAR_GROUPS[i]} failed: {e}. "
                                     "Continuing with the other group's findings only.")
                     chunk_results[i] = {}
+                    _pillar_group_trace.append({
+                        "group": _PILLAR_GROUPS[i], "ok": False,
+                        "error": str(e), "error_type": type(e).__name__,
+                        "elapsed_since_dispatch_ms": int((_time.time() - _t_dispatch0) * 1000),
+                    })
         result = _merge_pillar_group_results(chunk_results, oracle_release)
     else:
         result = _run_impact_pass(
@@ -2729,6 +2767,12 @@ def analyze_release_impact(
     med_c   = sum(1 for m in final_modules if m.get("severity") == "Medium")
     crit_c  = sum(1 for m in final_modules if m.get("severity") == "Critical")
 
+    try:
+        from .knowledge_base import KnowledgeBase
+        _diag_kb = KnowledgeBase()
+    except Exception:
+        _diag_kb = None
+
     stats = {
         "total_impacted_modules":  len(final_modules),
         "critical_count":          sum(1 for m in final_modules if m.get("risk_level") == "Critical"),
@@ -2752,7 +2796,27 @@ def analyze_release_impact(
         "knowledge_grounded":       bool(grounded_ctx and grounded_ctx.grounded),
         "knowledge_chunks_used":    len(grounded_ctx.chunks) if grounded_ctx else 0,
         "knowledge_canonical_module": grounded_ctx.canonical_module if grounded_ctx else None,
+        # 2026-07-30 — same cross-machine diagnostics pattern as
+        # core/test_generator.py's generate_test_cases(): environment
+        # fingerprint, KB state, per-pillar-group pass/fail, and every LLM
+        # call attempt (provider, model, duration, prompt/response previews,
+        # retries/fallbacks). Lets a degraded or unexpected impact-analysis
+        # run be diagnosed after the fact instead of only knowing "pillar
+        # group X failed" with no further detail.
+        "diagnostics": {
+            "environment": _env_fingerprint(provider, model),
+            "kb_state": _kb_state_fingerprint(_diag_kb),
+            "pillar_group_trace": _pillar_group_trace,
+            "llm_call_trace": _llm_trace,
+            "llm_call_summary": {
+                "total_calls": sum(1 for c in _llm_trace if "ok" in c),
+                "failed_calls": sum(1 for c in _llm_trace if c.get("ok") is False),
+                "total_duration_ms": sum(c.get("duration_ms", 0) for c in _llm_trace if "ok" in c),
+                "events": sum(1 for c in _llm_trace if "event" in c),
+            },
+        },
     }
+    _call_trace_mod.unbind_trace()
 
     # Recalculate overall risk from calibrated severity distribution
     # Critical=25pts, High-only=15pts, Medium=5pts (no double-counting of Critical in high_c)

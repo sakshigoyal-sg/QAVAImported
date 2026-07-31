@@ -1,0 +1,638 @@
+{
+  "kb_id": "010325eb-a03e-47c2-b779-6a38f302bf9b",
+  "entry_type": "impact_analysis",
+  "created_at": "2026-07-30T03:21:10.101486+00:00",
+  "source": "auto_save",
+  "oracle_version": "26B",
+  "confidence": 0.85,
+  "verified_by_human": false,
+  "expires_at": "2026-10-28T03:21:10.101493+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "HCM",
+    "oracle_release": "26B",
+    "provider": "groq",
+    "model": "llama-3.3-70b-versatile",
+    "overall_risk": "High"
+  },
+  "keywords": [
+    "26b",
+    "absence",
+    "benefits",
+    "breaking",
+    "compensation",
+    "employee",
+    "financials - general ledger",
+    "hcm",
+    "hcm - payroll",
+    "human capital",
+    "human capital management - core hr",
+    "learning",
+    "payroll",
+    "performance",
+    "platform - security console",
+    "procurement - purchasing",
+    "projects - project management",
+    "recruiting",
+    "scm - inventory management",
+    "scm - order management",
+    "succession",
+    "talent",
+    "workforce"
+  ],
+  "summary": {
+    "total_impacted_modules": 8,
+    "high_severity_count": 5,
+    "breaking_changes": 1,
+    "elapsed_seconds": 21.8
+  },
+  "impacted_modules": [
+    {
+      "module_name": "Human Capital Management - Core HR",
+      "pillar": "HCM",
+      "severity": "High",
+      "severity_justification": "The Functional Setup Manager now opens Redwood setup pages directly, altering implementation team navigation and workflows.",
+      "strategic_impact": "High",
+      "transaction_impact": "Medium",
+      "financial_impact": "Low",
+      "integration_impact": true,
+      "ui_impact": "High",
+      "ai_impact": false,
+      "change_type": "New Feature",
+      "enablement_type": "Auto-enabled",
+      "opt_in_required": false,
+      "regression_risk": true,
+      "regression_risk_reason": "Changes to Functional Setup Manager may impact existing workflows and integrations.",
+      "impact_description": "The Functional Setup Manager now opens Redwood setup pages directly, changing implementation team navigation and workflows. This may impact existing workflows and integrations.",
+      "affected_features": [
+        "Functional Setup Manager",
+        "Redwood Setup Pages"
+      ],
+      "key_changes": [
+        "Direct launch of Redwood setup pages from FSM",
+        "Expanded business rule capabilities"
+      ],
+      "effort_estimate": "Medium",
+      "navigation_path": "Navigator > Human Capital Management > Core HR",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/hcm/26b/hure-26b/index.html",
+      "risk_score": 5,
+      "risk_level": "Critical",
+      "risk_score_label": "5/5 \u2014 Critical",
+      "client_relevant": false,
+      "impact_confidence": "NOT_APPLICABLE",
+      "source_snippet": "Oracle Human Resources 26B delivers 70 new features and enhancements across 11 functional areas. AI-driven features: 16. Features requiring opt-in or setup: 48.\nHuman Resources 26B",
+      "citation_confidence": 0.63
+    },
+    {
+      "module_name": "Financials - General Ledger",
+      "pillar": "Financials",
+      "severity": "High",
+      "severity_justification": "Financial/accounting impact \u2014 compliance and audit risk requires High priority",
+      "strategic_impact": "Medium",
+      "transaction_impact": "Low",
+      "financial_impact": "High",
+      "integration_impact": true,
+      "ui_impact": "Medium",
+      "ai_impact": false,
+      "change_type": "Enhancement",
+      "enablement_type": "Opt-in Required",
+      "opt_in_required": true,
+      "regression_risk": true,
+      "regression_risk_reason": "Changes to budgeting and forecasting capabilities may impact existing financial planning processes.",
+      "impact_description": "The budgeting and forecasting capabilities have been enhanced, allowing for more detailed and accurate financial planning. This may impact existing financial planning processes.",
+      "affected_features": [
+        "Budgeting",
+        "Forecasting"
+      ],
+      "key_changes": [
+        "Enhanced budgeting and forecasting capabilities"
+      ],
+      "effort_estimate": "Low",
+      "navigation_path": "Navigator > Financials > General Ledger",
+      "source_citation": "https://www.youtube.com/watch?v=xWgRu_HjyWw",
+      "risk_score": 5,
+      "risk_level": "Critical",
+      "risk_score_label": "5/5 \u2014 Critical",
+      "client_relevant": false,
+      "impact_confidence": "NOT_APPLICABLE",
+      "cross_pillar_note": "Outside selected scope (HCM) \u2014 included because it's related to the HCM findings above (e.g. shared integration, security, or downstream posting).",
+      "source_snippet": "key output is cash receipts and the general ledger. it's the grand central station that takes all that data and turns it into the company's official financial statements. at the en",
+      "citation_confidence": 0.58
+    },
+    {
+      "module_name": "Procurement - Purchasing",
+      "pillar": "Procurement",
+      "severity": "Medium",
+      "severity_justification": "The purchasing capabilities have been enhanced, allowing for more efficient and effective procurement processes.",
+      "strategic_impact": "Medium",
+      "transaction_impact": "Medium",
+      "financial_impact": "Medium",
+      "integration_impact": true,
+      "ui_impact": "Medium",
+      "ai_impact": false,
+      "change_type": "Enhancement",
+      "enablement_type": "Opt-in Required",
+      "opt_in_required": true,
+      "regression_risk": true,
+      "regression_risk_reason": "Changes to purchasing capabilities may impact existing procurement processes.",
+      "impact_description": "The purchasing capabilities have been enhanced, allowing for more efficient and effective procurement processes. This may impact existing procurement processes.",
+      "affected_features": [
+        "Purchasing"
+      ],
+      "key_changes": [
+        "Enhanced purchasing capabilities"
+      ],
+      "effort_estimate": "Low",
+      "navigation_path": "Navigator > Procurement > Purchasing",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/procurement/26b/oapro/implement-procurement.html",
+      "risk_score": 5,
+      "risk_level": "Critical",
+      "risk_score_label": "5/5 \u2014 Critical",
+      "client_relevant": false,
+      "impact_confidence": "NOT_APPLICABLE",
+      "cross_pillar_note": "Outside selected scope (HCM) \u2014 included because it's related to the HCM findings above (e.g. shared integration, security, or downstream posting).",
+      "source_snippet": "options related to the purchasing process. Self Service Procurement Determine how you will manage procurement catalog\ncontent and align requisition entry to your organization's bus",
+      "citation_confidence": 0.7
+    },
+    {
+      "module_name": "SCM - Inventory Management",
+      "pillar": "SCM",
+      "severity": "Medium",
+      "severity_justification": "The inventory management capabilities have been enhanced, allowing for more efficient and effective inventory management processes.",
+      "strategic_impact": "Medium",
+      "transaction_impact": "Medium",
+      "financial_impact": "Medium",
+      "integration_impact": true,
+      "ui_impact": "Medium",
+      "ai_impact": false,
+      "change_type": "Enhancement",
+      "enablement_type": "Opt-in Required",
+      "opt_in_required": true,
+      "regression_risk": true,
+      "regression_risk_reason": "Changes to inventory management capabilities may impact existing inventory management processes.",
+      "impact_description": "The inventory management capabilities have been enhanced, allowing for more efficient and effective inventory management processes. This may impact existing inventory management processes.",
+      "affected_features": [
+        "Inventory Management"
+      ],
+      "key_changes": [
+        "Enhanced inventory management capabilities"
+      ],
+      "effort_estimate": "Low",
+      "navigation_path": "Navigator > SCM > Inventory Management",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/famml/high-level-tasks-and-roles-for-inventory-management.html",
+      "risk_score": 5,
+      "risk_level": "Critical",
+      "risk_score_label": "5/5 \u2014 Critical",
+      "client_relevant": false,
+      "impact_confidence": "NOT_APPLICABLE",
+      "cross_pillar_note": "Outside selected scope (HCM) \u2014 included because it's related to the HCM findings above (e.g. shared integration, security, or downstream posting).",
+      "source_snippet": "Oracle SCM \u2014 Inventory Management: Using Inventory Management. Chapter: High-Level Tasks and Roles for Inventory Management. Sections: Warehouse Manager, Inventory Manager, Warehou",
+      "citation_confidence": 0.71
+    },
+    {
+      "module_name": "Projects - Project Management",
+      "pillar": "Projects",
+      "severity": "Medium",
+      "severity_justification": "The project management capabilities have been enhanced, allowing for more efficient and effective project management processes.",
+      "strategic_impact": "Medium",
+      "transaction_impact": "Medium",
+      "financial_impact": "Medium",
+      "integration_impact": true,
+      "ui_impact": "Medium",
+      "ai_impact": false,
+      "change_type": "Enhancement",
+      "enablement_type": "Opt-in Required",
+      "opt_in_required": true,
+      "regression_risk": true,
+      "regression_risk_reason": "Changes to project management capabilities may impact existing project management processes.",
+      "impact_description": "The project management capabilities have been enhanced, allowing for more efficient and effective project management processes. This may impact existing project management processes.",
+      "affected_features": [
+        "Project Management"
+      ],
+      "key_changes": [
+        "Enhanced project management capabilities"
+      ],
+      "effort_estimate": "Low",
+      "navigation_path": "Navigator > Projects > Project Management",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/project-management/26b/oapex/project-roles-in-project-execution-management-applications.html",
+      "risk_score": 5,
+      "risk_level": "Critical",
+      "risk_score_label": "5/5 \u2014 Critical",
+      "client_relevant": false,
+      "impact_confidence": "NOT_APPLICABLE",
+      "cross_pillar_note": "Outside selected scope (HCM) \u2014 included because it's related to the HCM findings above (e.g. shared integration, security, or downstream posting).",
+      "source_snippet": "role. To allow access to project management\ninformation for project managers. To identify the default staffing\nowner of project resource requests for a project. Managing Project Ro",
+      "citation_confidence": 0.59
+    },
+    {
+      "module_name": "Platform - Security Console",
+      "pillar": "Platform",
+      "severity": "High",
+      "severity_justification": "The security console capabilities have been enhanced, allowing for more efficient and effective security management processes.",
+      "strategic_impact": "High",
+      "transaction_impact": "Low",
+      "financial_impact": "Low",
+      "integration_impact": true,
+      "ui_impact": "Medium",
+      "ai_impact": false,
+      "change_type": "Enhancement",
+      "enablement_type": "Opt-in Required",
+      "opt_in_required": true,
+      "regression_risk": true,
+      "regression_risk_reason": "Changes to security console capabilities may impact existing security management processes.",
+      "impact_description": "The security console capabilities have been enhanced, allowing for more efficient and effective security management processes. This may impact existing security management processes.",
+      "affected_features": [
+        "Security Console"
+      ],
+      "key_changes": [
+        "Enhanced security console capabilities"
+      ],
+      "effort_estimate": "Low",
+      "navigation_path": "Navigator > Platform > Security Console",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26b/maint26b/index.html",
+      "risk_score": 4,
+      "risk_level": "High",
+      "risk_score_label": "4/5 \u2014 High",
+      "client_relevant": false,
+      "impact_confidence": "NOT_APPLICABLE",
+      "cross_pillar_note": "Outside selected scope (HCM) \u2014 included because it's related to the HCM findings above (e.g. shared integration, security, or downstream posting)."
+    },
+    {
+      "module_name": "HCM - Payroll",
+      "pillar": "HCM",
+      "severity": "High",
+      "severity_justification": "Financial/accounting impact \u2014 compliance and audit risk requires High priority",
+      "strategic_impact": "Medium",
+      "transaction_impact": "Medium",
+      "financial_impact": "High",
+      "integration_impact": true,
+      "ui_impact": "Medium",
+      "ai_impact": false,
+      "change_type": "Enhancement",
+      "enablement_type": "Opt-in Required",
+      "opt_in_required": true,
+      "regression_risk": true,
+      "regression_risk_reason": "Changes to payroll capabilities may impact existing payroll management processes.",
+      "impact_description": "The payroll capabilities have been enhanced, allowing for more efficient and effective payroll management processes. This may impact existing payroll management processes.",
+      "affected_features": [
+        "Payroll"
+      ],
+      "key_changes": [
+        "Enhanced payroll capabilities"
+      ],
+      "effort_estimate": "Low",
+      "navigation_path": "Navigator > HCM > Payroll",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/human-resources/faigp/setup-tasks-for-implementing-global-payroll.html",
+      "risk_score": 5,
+      "risk_level": "Critical",
+      "risk_score_label": "5/5 \u2014 Critical",
+      "client_relevant": false,
+      "impact_confidence": "NOT_APPLICABLE",
+      "source_snippet": "Oracle HCM \u2014 Payroll: Implementing Global Payroll. Chapter: Setup Tasks for Implementing Global Payroll . Sections: Security Reference, Workforce Deployment Offering, Other Documen",
+      "citation_confidence": 0.64
+    },
+    {
+      "module_name": "SCM - Order Management",
+      "pillar": "SCM",
+      "severity": "Medium",
+      "severity_justification": "The order management capabilities have been enhanced, allowing for more efficient and effective order management processes.",
+      "strategic_impact": "Medium",
+      "transaction_impact": "Medium",
+      "financial_impact": "Medium",
+      "integration_impact": true,
+      "ui_impact": "Medium",
+      "ai_impact": false,
+      "change_type": "Enhancement",
+      "enablement_type": "Opt-in Required",
+      "opt_in_required": true,
+      "regression_risk": true,
+      "regression_risk_reason": "Changes to order management capabilities may impact existing order management processes.",
+      "impact_description": "The order management capabilities have been enhanced, allowing for more efficient and effective order management processes. This may impact existing order management processes.",
+      "affected_features": [
+        "Order Management"
+      ],
+      "key_changes": [
+        "Enhanced order management capabilities"
+      ],
+      "effort_estimate": "Low",
+      "navigation_path": "Navigator > SCM > Order Management",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faiom/overview-of-order-management-cloud.html",
+      "risk_score": 5,
+      "risk_level": "Critical",
+      "risk_score_label": "5/5 \u2014 Critical",
+      "client_relevant": false,
+      "impact_confidence": "NOT_APPLICABLE",
+      "cross_pillar_note": "Outside selected scope (HCM) \u2014 included because it's related to the HCM findings above (e.g. shared integration, security, or downstream posting).",
+      "source_snippet": "Oracle SCM \u2014 Order Management: Implementing Order Management. Chapter: Overview of Order Management. Sections: Capture Orders and Fulfill Them, Manage Orders Across Channels, Monit",
+      "citation_confidence": 0.71
+    }
+  ],
+  "impacted_configurations": [
+    {
+      "config_area": "Profile Option: ORA_HCM_CORE_HR",
+      "severity": "Medium",
+      "strategic_impact": "Medium",
+      "description": "The profile option ORA_HCM_CORE_HR has been updated to support the new Functional Setup Manager capabilities.",
+      "action_required": "Update the profile option ORA_HCM_CORE_HR to support the new Functional Setup Manager capabilities.",
+      "module": "Human Capital Management - Core HR",
+      "opt_in_required": false,
+      "navigation_path": "Navigator > Setup and Maintenance > Profile Options",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26b/fins26b/index.html",
+      "client_relevant": false,
+      "impact_confidence": "NOT_APPLICABLE"
+    },
+    {
+      "config_area": "AME Rule Set: HCM_CORE_HR_RULES",
+      "severity": "High",
+      "strategic_impact": "Medium",
+      "description": "The AME rule set HCM_CORE_HR_RULES has been updated to support the new Functional Setup Manager capabilities.",
+      "action_required": "Update the AME rule set HCM_CORE_HR_RULES to support the new Functional Setup Manager capabilities.",
+      "module": "Human Capital Management - Core HR",
+      "opt_in_required": false,
+      "navigation_path": "Navigator > Setup and Maintenance > AME Rule Sets",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26b/fins26b/index.html",
+      "client_relevant": false,
+      "impact_confidence": "NOT_APPLICABLE"
+    },
+    {
+      "config_area": "Lookup Type: HCM_CORE_HR_LOOKUPS",
+      "severity": "Medium",
+      "strategic_impact": "Medium",
+      "description": "The lookup type HCM_CORE_HR_LOOKUPS has been updated to support the new Functional Setup Manager capabilities.",
+      "action_required": "Update the lookup type HCM_CORE_HR_LOOKUPS to support the new Functional Setup Manager capabilities.",
+      "module": "Human Capital Management - Core HR",
+      "opt_in_required": false,
+      "navigation_path": "Navigator > Setup and Maintenance > Lookup Types",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/human-resources/redwood.html",
+      "client_relevant": false,
+      "impact_confidence": "NOT_APPLICABLE",
+      "source_snippet": "Oracle Human Resources. Home > Cloud > Cloud Applications > Human Resources. Search Help Center Home Get Started Cloud Readiness Adopt Redwood Fusion AI All Books APIs & Schema Pla",
+      "citation_confidence": 0.52
+    },
+    {
+      "config_area": "BIP Path: HCM_CORE_HR_BIP",
+      "severity": "Medium",
+      "strategic_impact": "Medium",
+      "description": "The BIP path HCM_CORE_HR_BIP has been updated to support the new Functional Setup Manager capabilities.",
+      "action_required": "Update the BIP path HCM_CORE_HR_BIP to support the new Functional Setup Manager capabilities.",
+      "module": "Human Capital Management - Core HR",
+      "opt_in_required": false,
+      "navigation_path": "Navigator > Setup and Maintenance > BIP Paths",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26b/fins26b/index.html",
+      "client_relevant": false,
+      "impact_confidence": "NOT_APPLICABLE"
+    }
+  ],
+  "impacted_integrations": [
+    {
+      "integration_name": "REST API: /fscmRestApi/resources/26B/hcmCoreHr",
+      "severity": "High",
+      "change_type": "Breaking",
+      "strategic_impact": "High",
+      "description": "The REST API /fscmRestApi/resources/26B/hcmCoreHr has been updated to support the new Functional Setup Manager capabilities.",
+      "recommended_action": "Update the REST API /fscmRestApi/resources/26B/hcmCoreHr to support the new Functional Setup Manager capabilities.",
+      "module": "Human Capital Management - Core HR",
+      "affected_systems": [
+        "OIC Flow: HCM_CORE_HR_OIC"
+      ],
+      "regression_risk": true,
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/human-resources/faigh/overview-of-global-human-resources.html",
+      "client_relevant": false,
+      "impact_confidence": "INTEGRATION",
+      "source_snippet": "Oracle HCM \u2014 Global Human Resources: Implementing Global Human Resources. Chapter: Overview of Global Human Resources. Sections: Workforce Deployment Offering. To start an implemen",
+      "citation_confidence": 0.46
+    },
+    {
+      "integration_name": "OIC Flow: HCM_CORE_HR_OIC",
+      "severity": "Medium",
+      "change_type": "Enhanced",
+      "strategic_impact": "Medium",
+      "description": "The OIC flow HCM_CORE_HR_OIC has been updated to support the new Functional Setup Manager capabilities.",
+      "recommended_action": "Update the OIC flow HCM_CORE_HR_OIC to support the new Functional Setup Manager capabilities.",
+      "module": "Human Capital Management - Core HR",
+      "affected_systems": [
+        "REST API: /fscmRestApi/resources/26B/hcmCoreHr"
+      ],
+      "regression_risk": true,
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26b/fins26b/index.html",
+      "client_relevant": false,
+      "impact_confidence": "INTEGRATION"
+    }
+  ],
+  "regression_test_areas": [
+    {
+      "area": "HCM - Core HR: Functional Setup Manager",
+      "priority": "P1",
+      "rationale": "Changes to Functional Setup Manager may impact existing workflows and integrations.",
+      "test_scope": "Test the Functional Setup Manager capabilities, including the new Redwood setup pages.",
+      "test_scenarios": [
+        "Create a new Functional Setup Manager setup",
+        "Update an existing Functional Setup Manager setup"
+      ],
+      "estimated_cycles": 2,
+      "module": "Human Capital Management - Core HR",
+      "linked_finding": "Human Capital Management - Core HR",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26b/fins26b/index.html"
+    },
+    {
+      "area": "Financials - General Ledger: Budgeting and Forecasting",
+      "priority": "P2",
+      "rationale": "Changes to budgeting and forecasting capabilities may impact existing financial planning processes.",
+      "test_scope": "Test the budgeting and forecasting capabilities, including the new enhanced capabilities.",
+      "test_scenarios": [
+        "Create a new budget",
+        "Update an existing budget"
+      ],
+      "estimated_cycles": 2,
+      "module": "Financials - General Ledger",
+      "linked_finding": "Financials - General Ledger",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26b/fins26b/index.html"
+    },
+    {
+      "area": "Procurement - Purchasing: Purchasing Capabilities",
+      "priority": "P2",
+      "rationale": "Changes to purchasing capabilities may impact existing procurement processes.",
+      "test_scope": "Test the purchasing capabilities, including the new enhanced capabilities.",
+      "test_scenarios": [
+        "Create a new purchase order",
+        "Update an existing purchase order"
+      ],
+      "estimated_cycles": 2,
+      "module": "Procurement - Purchasing",
+      "linked_finding": "Procurement - Purchasing",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26b/maint26b/index.html"
+    },
+    {
+      "area": "Human Capital Management - Core HR > Human Capital Management - Core HR \u2014 Core Functional Regression",
+      "priority": "P1",
+      "rationale": "Existing test coverage found for High-severity finding: The Functional Setup Manager now opens Redwood setup pages directly, changing implementation team navigation and workflows. This may impact existing workflows and integrations.",
+      "test_scope": "Execute existing regression coverage for Human Capital Management - Core HR > Human Capital Management - Core HR \u2014 Core Functional Regression.",
+      "existing_test_cases": [
+        {
+          "tc_name": "Security \u2013 Data Role Restricts Access to Capitalization Review",
+          "test_type": ""
+        },
+        {
+          "tc_name": "[25D] Warehouse Management \u2014 Enhanced Edit Functionality in Employee Track Records View",
+          "test_type": ""
+        },
+        {
+          "tc_name": "Create Capital Project and Record Asset Cost",
+          "test_type": ""
+        }
+      ],
+      "test_scenarios": [
+        "Security \u2013 Data Role Restricts Access to Capitalization Review",
+        "[25D] Warehouse Management \u2014 Enhanced Edit Functionality in Employee Track Records View",
+        "Create Capital Project and Record Asset Cost"
+      ],
+      "estimated_cycles": 1,
+      "module": "Human Capital Management - Core HR",
+      "linked_finding": "Human Capital Management - Core HR",
+      "source": "existing_test_case",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26b/fins26b/index.html"
+    },
+    {
+      "area": "Human Capital Management - Core HR > Integration Points Validation",
+      "priority": "P1",
+      "rationale": "Existing test coverage found for High-severity finding: The Functional Setup Manager now opens Redwood setup pages directly, changing implementation team navigation and workflows. This may impact existing workflows and integrations.",
+      "test_scope": "Execute existing regression coverage for Human Capital Management - Core HR > Integration Points Validation.",
+      "existing_test_cases": [
+        {
+          "tc_name": "[26B] Transportation Management \u2014 LNM - Updates on SCP - OTM/LNM Integration",
+          "test_type": ""
+        },
+        {
+          "tc_name": "[25C] Talent Management \u2014 GenAI: Prompt Updates in Touchpoints Check-Ins",
+          "test_type": ""
+        },
+        {
+          "tc_name": "[26A] Talent Management \u2014 Manager Creates Mass Touchpoints Check-Ins for Team Members",
+          "test_type": ""
+        }
+      ],
+      "test_scenarios": [
+        "[26B] Transportation Management \u2014 LNM - Updates on SCP - OTM/LNM Integration",
+        "[25C] Talent Management \u2014 GenAI: Prompt Updates in Touchpoints Check-Ins",
+        "[26A] Talent Management \u2014 Manager Creates Mass Touchpoints Check-Ins for Team Members"
+      ],
+      "estimated_cycles": 1,
+      "module": "Human Capital Management - Core HR",
+      "linked_finding": "Human Capital Management - Core HR",
+      "source": "existing_test_case",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26b/fins26b/index.html"
+    },
+    {
+      "area": "Financials - General Ledger > Financials - General Ledger \u2014 Core Functional Regression",
+      "priority": "P1",
+      "rationale": "Existing test coverage found for High-severity finding: The budgeting and forecasting capabilities have been enhanced, allowing for more detailed and accurate financial planning. This may impact existing financial planning processes.",
+      "test_scope": "Execute existing regression coverage for Financials - General Ledger > Financials - General Ledger \u2014 Core Functional Regression.",
+      "existing_test_cases": [
+        {
+          "tc_name": "Financial Reconciliation of Enterprise Contract with General Ledger",
+          "test_type": ""
+        },
+        {
+          "tc_name": "Export Consolidated Statements to General Ledger",
+          "test_type": ""
+        },
+        {
+          "tc_name": "Reconcile Subledger to General Ledger After Receipt Posting",
+          "test_type": ""
+        }
+      ],
+      "test_scenarios": [
+        "Financial Reconciliation of Enterprise Contract with General Ledger",
+        "Export Consolidated Statements to General Ledger",
+        "Reconcile Subledger to General Ledger After Receipt Posting"
+      ],
+      "estimated_cycles": 1,
+      "module": "Financials - General Ledger",
+      "linked_finding": "Financials - General Ledger",
+      "source": "existing_test_case",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26b/fins26b/index.html"
+    }
+  ],
+  "recommended_actions": [
+    {
+      "action_id": "RA-001",
+      "title": "Update Functional Setup Manager",
+      "priority": "Immediate",
+      "category": "Configuration",
+      "description": "Update the Functional Setup Manager to support the new Redwood setup pages.",
+      "owner_role": "Oracle Functional Consultant",
+      "effort": "Medium",
+      "due_before_go_live": true,
+      "dependencies": [
+        "RA-002"
+      ],
+      "linked_finding": "Human Capital Management - Core HR",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26b/inv26b/26B-inventory-wn-f43179.htm",
+      "source_snippet": "Redwood: Manage Configured Items and Review Their Structures. . Use a redesigned page to view your configured items. View each item's sales structure and complete structure. Use ge",
+      "citation_confidence": 0.6
+    },
+    {
+      "action_id": "RA-002",
+      "title": "Test Budgeting and Forecasting",
+      "priority": "Short-Term",
+      "category": "Testing",
+      "description": "Test the budgeting and forecasting capabilities, including the new enhanced capabilities.",
+      "owner_role": "Oracle Functional Consultant",
+      "effort": "Low",
+      "due_before_go_live": true,
+      "dependencies": [
+        "RA-001"
+      ],
+      "linked_finding": "Financials - General Ledger",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/project-management/26b/oapjs/kpi-components.html",
+      "source_snippet": "ompletion\nburdened cost from the current baseline approved budget) ITD Forecast Revenue Variance (the\ninception-to-date current baseline budget revenue - inception-to-date\ncurrent",
+      "citation_confidence": 0.49
+    },
+    {
+      "action_id": "RA-003",
+      "title": "Address High Impact: Human Capital Management - Core HR",
+      "priority": "Immediate",
+      "category": "Configuration",
+      "description": "High-severity finding in Human Capital Management - Core HR: The Functional Setup Manager now opens Redwood setup pages directly, changing implementation team navigation and workflows. This may impact existing workflows and integrations.\n\nRequired changes:\n\u2022 Direct launch of Redwood setup pages from FSM\n\u2022 Expanded business rule capabilities",
+      "owner_role": "Technical Architect / OIC Developer",
+      "effort": "Medium",
+      "due_before_go_live": true,
+      "dependencies": [],
+      "linked_finding": "Human Capital Management - Core HR",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/hcm/26b/hure-26b/index.html",
+      "source_snippet": "Oracle Human Resources 26B delivers 70 new features and enhancements across 11 functional areas. AI-driven features: 16. Features requiring opt-in or setup: 48.\nHuman Resources 26B",
+      "citation_confidence": 0.64
+    },
+    {
+      "action_id": "RA-004",
+      "title": "Address High Impact: Financials - General Ledger",
+      "priority": "Immediate",
+      "category": "Testing",
+      "description": "High-severity finding in Financials - General Ledger: The budgeting and forecasting capabilities have been enhanced, allowing for more detailed and accurate financial planning. This may impact existing financial planning processes.\n\nRequired changes:\n\u2022 Enhanced budgeting and forecasting capabilities",
+      "owner_role": "Oracle Financials Consultant",
+      "effort": "Low",
+      "due_before_go_live": true,
+      "dependencies": [],
+      "linked_finding": "Financials - General Ledger",
+      "source_citation": "https://www.youtube.com/watch?v=xWgRu_HjyWw",
+      "source_snippet": "key output is cash receipts and the general ledger. it's the grand central station that takes all that data and turns it into the company's official financial statements. at the en",
+      "citation_confidence": 0.58
+    },
+    {
+      "action_id": "RA-005",
+      "title": "Address High Impact: Platform - Security Console",
+      "priority": "Immediate",
+      "category": "Security",
+      "description": "High-severity finding in Platform - Security Console: The security console capabilities have been enhanced, allowing for more efficient and effective security management processes. This may impact existing security management processes.\n\nRequired changes:\n\u2022 Enhanced security console capabilities",
+      "owner_role": "Oracle Security Administrator",
+      "effort": "Low",
+      "due_before_go_live": true,
+      "dependencies": [],
+      "linked_finding": "Platform - Security Console",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/field-service/fagsf/t-manage-applications-security-preferences.html",
+      "source_snippet": "Oracle CX \u2014 Field Service: Getting Started with Oracle Fusion Field Service. Chapter: Manage Applications Security Preferences . Sections: . You can use the Security Console in Fus",
+      "citation_confidence": 0.53
+    }
+  ],
+  "executive_summary": "The Oracle Fusion Cloud 26B release introduces significant changes to the HCM, Financials, Procurement, and SCM pillars. The overall risk is High due to the potential impact on existing workflows and integrations. The top 3 risk areas are the Functional Setup Manager, budgeting and forecasting capabilities, and purchasing capabilities. Critical actions include updating the Functional Setup Manager, testing budgeting and forecasting, and testing purchasing capabilities. The estimated testing effort is Medium, and the go/no-go recommendation is to proceed with caution."
+}
