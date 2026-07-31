@@ -143,6 +143,7 @@ def _call_with_provider_fallback(call_fn: Callable, client, provider: str, model
     preserves today's behavior for every existing caller.
     """
     from .enterprise_provider import get_enterprise_providers, mark_provider_failure, is_provider_circuit_broken
+    from . import call_trace
 
     tried = {provider.lower()}
     last_err = None
@@ -163,6 +164,10 @@ def _call_with_provider_fallback(call_fn: Callable, client, provider: str, model
                 f"~{ceiling} TPM ceiling — skipping straight to fallback instead of a "
                 f"guaranteed 413."
             )
+            call_trace.record_call(
+                ts=time.time(), event="preflight_oversized_skip", provider=provider,
+                call_purpose=call_purpose, estimated_tokens=estimated, ceiling=ceiling,
+            )
 
     if not _oversized_for_primary and not is_provider_circuit_broken(provider):
         try:
@@ -170,8 +175,15 @@ def _call_with_provider_fallback(call_fn: Callable, client, provider: str, model
         except Exception as primary_err:
             mark_provider_failure(provider, str(primary_err))
             last_err = primary_err
+            call_trace.record_call(
+                ts=time.time(), event="primary_provider_exhausted", provider=provider,
+                call_purpose=call_purpose, error=str(primary_err), error_type=type(primary_err).__name__,
+            )
     elif not _oversized_for_primary:
         logger.info(f"[TestGen] {provider} already circuit-broken this job — skipping straight to fallback")
+        call_trace.record_call(
+            ts=time.time(), event="circuit_broken_skip", provider=provider, call_purpose=call_purpose,
+        )
 
     for fb_provider, fb_key, fb_model in get_enterprise_providers(providers=allowed_providers):
         fb_lower = fb_provider.lower()
@@ -182,15 +194,31 @@ def _call_with_provider_fallback(call_fn: Callable, client, provider: str, model
             fb_client = create_ai_client(fb_provider, fb_key)
         except Exception as e:
             logger.warning(f"[TestGen] Chunk fallback: could not build client for {fb_provider}: {e}")
+            call_trace.record_call(
+                ts=time.time(), event="fallback_client_build_failed", provider=fb_provider,
+                call_purpose=call_purpose, error=str(e), error_type=type(e).__name__,
+            )
             continue
         logger.info(f"[TestGen] Chunk fallback: {provider} exhausted, retrying with {fb_provider}...")
+        call_trace.record_call(
+            ts=time.time(), event="fallback_attempt", from_provider=provider, to_provider=fb_provider,
+            call_purpose=call_purpose,
+        )
         try:
             return _call_with_retry(lambda: call_fn(fb_client, fb_provider, fb_model, system_prompt, user_prompt, max_tokens=max_tokens, call_purpose=call_purpose))
         except Exception as fb_err:
             mark_provider_failure(fb_provider, str(fb_err))
             last_err = fb_err
+            call_trace.record_call(
+                ts=time.time(), event="fallback_provider_exhausted", provider=fb_provider,
+                call_purpose=call_purpose, error=str(fb_err), error_type=type(fb_err).__name__,
+            )
             continue
 
+    call_trace.record_call(
+        ts=time.time(), event="all_providers_exhausted", tried=sorted(tried), call_purpose=call_purpose,
+        error=str(last_err) if last_err else "no fallback provider configured",
+    )
     raise last_err or RuntimeError(f"No fallback provider available ({provider} circuit-broken, none configured)")
 
 # ─── Oracle Module Context — loaded from data/oracle_modules.json ───────────
@@ -551,8 +579,56 @@ def _record_llm_usage(provider: str, model: str, input_tokens: int, output_token
         logger.debug(f"[TestGen] usage recording skipped: {e}")
 
 
+def _preview(text: str, head: int = 600, tail: int = 300) -> str:
+    """Truncate long text for diagnostics logging — keep the head (system/
+    instruction context is usually front-loaded) and the tail (where a
+    truncated or malformed response most often shows the damage), dropping
+    the middle rather than just chopping at N chars."""
+    if text is None:
+        return ""
+    if len(text) <= head + tail + 20:
+        return text
+    return f"{text[:head]}\n…[{len(text) - head - tail} chars omitted]…\n{text[-tail:]}"
+
+
 def call_ai(client, provider: str, model: str, system_prompt: str, user_prompt: str, max_tokens: int = 4096,
             call_purpose: str = "", temperature: float = 0.25) -> str:
+    """Thin logging wrapper around _call_ai_impl (2026-07-30 — detailed
+    per-call diagnostics for post-mortem analysis of test-generation and
+    release-impact jobs). Records provider/model/purpose, latency, prompt and
+    response char counts + previews, and success/failure to whatever trace
+    is currently bound via core.call_trace (a no-op if nothing is bound, so
+    this changes no behavior for existing callers — same return value, same
+    exception, same type, on every path). This wrapper is the ONLY place
+    call_ai's behavior differs from before; the actual provider dispatch
+    logic is unchanged, just moved into _call_ai_impl below."""
+    from . import call_trace
+    _t0 = time.time()
+    try:
+        result = _call_ai_impl(client, provider, model, system_prompt, user_prompt,
+                                max_tokens=max_tokens, call_purpose=call_purpose, temperature=temperature)
+    except Exception as e:
+        call_trace.record_call(
+            ts=time.time(), provider=provider, model=model, call_purpose=call_purpose,
+            ok=False, duration_ms=int((time.time() - _t0) * 1000),
+            system_prompt_chars=len(system_prompt or ""), user_prompt_chars=len(user_prompt or ""),
+            prompt_preview=_preview((system_prompt or "")[:800] + "\n---\n" + (user_prompt or "")),
+            error=str(e), error_type=type(e).__name__,
+        )
+        raise
+    call_trace.record_call(
+        ts=time.time(), provider=provider, model=model, call_purpose=call_purpose,
+        ok=True, duration_ms=int((time.time() - _t0) * 1000),
+        system_prompt_chars=len(system_prompt or ""), user_prompt_chars=len(user_prompt or ""),
+        response_chars=len(result or ""),
+        prompt_preview=_preview((system_prompt or "")[:800] + "\n---\n" + (user_prompt or "")),
+        response_preview=_preview(result or ""),
+    )
+    return result
+
+
+def _call_ai_impl(client, provider: str, model: str, system_prompt: str, user_prompt: str, max_tokens: int = 4096,
+                   call_purpose: str = "", temperature: float = 0.25) -> str:
     """Unified AI call — handles Anthropic, OpenAI, and OCI APIs.
 
     Incident (2026-07-24): the same document produced 42 test cases on one
@@ -890,6 +966,11 @@ def _call_with_retry(fn: Callable, retries: int = 3, backoff: list = None) -> st
                     wait = backoff[min(attempt, len(backoff) - 1)]
                 wait = min(wait, _MAX_RETRY_WAIT_SECONDS) * random.uniform(0.8, 1.3)
                 logger.warning(f"Rate limit / server error on attempt {attempt + 1}. Retrying in {wait:.1f}s...")
+                from . import call_trace
+                call_trace.record_call(
+                    ts=time.time(), event="retry_wait", attempt=attempt + 1, wait_seconds=round(wait, 1),
+                    error=str(e), error_type=type(e).__name__,
+                )
                 time.sleep(wait)
             else:
                 raise
@@ -1784,50 +1865,200 @@ STANDARD_TEST_TYPE_MANDATE = [
 ]
 
 
-def _relevant_test_types_for_fr(fr: dict) -> list:
-    """
-    Implementation-Aware Test Case Generation, Phase 4 — only mandate a
-    scenario type when the FR actually implies it, instead of blindly
-    generating all 5 STANDARD_TEST_TYPE_MANDATE entries for every requirement
-    regardless of content. Positive is always relevant (every requirement has
-    a happy path). Each other entry's "relevance" tag maps to a concrete
-    signal in the FR's own extracted fields — never invented, only detected:
-      - mandatory_field: at least one field_definition has mandatory=true
-      - business_rule:   business_rules is non-empty
-      - boundary_field:  a field_definition has max_length, or is numeric/date/currency
-      - role_rule:       a business_rule/validation_rule mentions a role/permission/
-                          authorization concept
-    A weaker signal set than none of these being present still yields just
-    Positive — not zero coverage, and not an invented boundary/security case
-    with no textual basis.
-    """
-    relevant = [STANDARD_TEST_TYPE_MANDATE[0]]  # Positive always applies
+def _kb_match_covers_positive(match: dict) -> bool:
+    """True only when a KB reuse match's own test case is itself Positive —
+    a Negative/Resilience/Integration/Boundary KB reuse does NOT excuse
+    skipping the Positive case for this FR. Fixes a real bug (2026-07-30):
+    skip_positive used to fire on match_type=='reuse' alone, so an FR whose
+    only KB match happened to be a Negative case shipped with zero Positive/
+    happy-path coverage anywhere in the deliverable."""
+    if not match or match.get("match_type") != "reuse":
+        return False
+    tc = match.get("tc") or {}
+    return (tc.get("test_type") or tc.get("tc_type") or "") == "Positive"
 
+
+def _consumed_variant_family_for_fr(fr: dict, variant_families: list) -> dict:
+    """The single variant_family (if any) whose named values drive this FR's
+    Positive-scenario count, chosen by word-overlap between the family name
+    and the FR's own description/process_id (same lexical-overlap style used
+    elsewhere in this codebase for taxonomy-leaf matching — no new matching
+    infra). Only the single strongest-overlap family is returned, never more
+    than one, so a multi-dimension FR (e.g. Demand Type x Component Class)
+    doesn't get its dimensions crossed into a Cartesian product here — see
+    _build_scenario_inventory's docstring for the crossing rule."""
+    if not variant_families:
+        return None
+    fr_text = f"{fr.get('description', '')} {fr.get('process_id', '')}".lower()
+    fr_words = set(re.findall(r"[a-z0-9]+", fr_text))
+    best, best_overlap = None, 0
+    for fam in variant_families:
+        if not isinstance(fam, dict):
+            continue
+        fam_name = fam.get("family_name", "") or ""
+        values = fam.get("values", []) or []
+        if not fam_name or not values:
+            continue
+        fam_words = set(re.findall(r"[a-z0-9]+", fam_name.lower()))
+        overlap = len(fam_words & fr_words)
+        if overlap > best_overlap:
+            best, best_overlap = fam, overlap
+    return best
+
+
+def _build_scenario_inventory(fr: dict, variant_families: list = None) -> dict:
+    """
+    Deterministic, UNCAPPED scenario inventory for one FR — computed before
+    generation (so chunk budgeting/top-up stay deterministic), derived only
+    from already-extracted fields, never invented and never numerically
+    capped. Fixes the 2026-07-30 bug where Positive was hardcoded to exactly
+    1/FR while Negative got up to 2/FR: the number of scenarios returned per
+    type now reflects exactly how many distinct, materially different
+    scenarios the source document evidences for THIS FR — a FR naming 5
+    demand types yields 5 Positive entries, one naming 1 yields 1, one naming
+    none yields the single generic happy-path entry (today's old minimum,
+    unchanged as a floor, not a ceiling elsewhere).
+
+    Multi-dimension rule (replaces a cap as the combinatorial-growth guard):
+    only ONE variant_family drives Positive scenario count per FR
+    (_consumed_variant_family_for_fr picks the strongest textual match) —
+    dimensions are never crossed into a Cartesian product here. If the
+    document's own business/validation rule text explicitly names two
+    dimensions together, that combination surfaces naturally as its own
+    Negative/Boundary business-rule scenario below, not as a Positive
+    cross-product.
+
+    Returns {"Positive": [...], "Negative": [...], "Boundary": [...],
+    "Security": [...]}, each item a dict with "label" (dedup key) and
+    "instruction" (scenario-specific prompt text).
+    """
+    variant_families = variant_families or []
+    inventory: dict = {"Positive": [], "Negative": [], "Boundary": [], "Security": []}
+
+    # --- Positive: one scenario per distinct valid business path ---
+    family = _consumed_variant_family_for_fr(fr, variant_families)
+    if family:
+        for val in family.get("values", []):
+            inventory["Positive"].append({
+                "label": f"variant:{family['family_name']}={val}".lower(),
+                "instruction": (
+                    f"happy path for {family['family_name']} = '{val}': all fields valid, "
+                    f"workflow completes using this variant's own rules/system/behavior if "
+                    f"the document specifies any differences. tc_name describes the "
+                    f"successful business outcome for this variant."
+                ),
+            })
+    else:
+        field_defs = fr.get("field_definitions", []) or []
+        enum_field = next(
+            (f for f in field_defs if isinstance(f, dict) and f.get("mandatory")
+             and isinstance(f.get("valid_values"), list) and len(f.get("valid_values")) > 1),
+            None,
+        )
+        if enum_field:
+            for val in enum_field["valid_values"]:
+                inventory["Positive"].append({
+                    "label": f"field:{enum_field.get('field')}={val}".lower(),
+                    "instruction": (
+                        f"happy path with {enum_field.get('field')} = '{val}': all fields "
+                        f"valid, workflow completes. tc_name describes the successful "
+                        f"business outcome for this value."
+                    ),
+                })
+        else:
+            inventory["Positive"].append({
+                "label": "generic",
+                "instruction": "happy path: all fields valid, workflow completes, record created/approved. tc_name describes the successful business outcome.",
+            })
+
+    # --- Negative: one scenario per distinct negative signal actually present ---
     field_defs = fr.get("field_definitions", []) or []
+    for f in field_defs:
+        if isinstance(f, dict) and f.get("mandatory") and f.get("field"):
+            inventory["Negative"].append({
+                "label": f"missing_field:{f['field']}".lower(),
+                "instruction": f"leave mandatory field '{f['field']}' blank and submit. tc_name states this field is missing and what Oracle error fires.",
+            })
     business_rules = fr.get("business_rules", []) or []
+    for rule in business_rules:
+        rule_text = rule if isinstance(rule, str) else str(rule)
+        if not rule_text.strip():
+            continue
+        inventory["Negative"].append({
+            "label": f"business_rule:{rule_text[:60]}".lower(),
+            "instruction": f"violate this business rule: \"{rule_text[:160]}\". tc_name states the exact rule violated and the resulting Oracle error/block.",
+        })
+    error_conditions = fr.get("error_conditions", []) or []
+    for cond in error_conditions:
+        cond_text = cond if isinstance(cond, str) else (cond.get("description", "") if isinstance(cond, dict) else str(cond))
+        if not cond_text.strip():
+            continue
+        inventory["Negative"].append({
+            "label": f"error_condition:{cond_text[:60]}".lower(),
+            "instruction": f"trigger this documented error condition: \"{cond_text[:160]}\". tc_name states the trigger and the exact resulting error/behavior.",
+        })
+
+    # --- Boundary: one scenario per field with a real, documented edge ---
+    for f in field_defs:
+        if not isinstance(f, dict):
+            continue
+        field_name = f.get("field")
+        if not field_name:
+            continue
+        if f.get("max_length"):
+            inventory["Boundary"].append({
+                "label": f"boundary:{field_name}:max_length".lower(),
+                "instruction": f"enter '{field_name}' at exactly its max length ({f.get('max_length')}) and one character over. tc_name states the exact boundary tested.",
+            })
+        elif f.get("type") in ("number", "date", "currency"):
+            inventory["Boundary"].append({
+                "label": f"boundary:{field_name}:{f.get('type')}".lower(),
+                "instruction": f"enter '{field_name}' at its minimum/maximum/zero {f.get('type')} edge value implied by the requirement. tc_name states the exact boundary tested.",
+            })
+
+    # --- Security: one scenario per distinct role/permission clause found ---
     validation_rules = fr.get("validation_rules", []) or []
-    rule_text = " ".join(str(r) for r in (business_rules + validation_rules)).lower()
+    role_kw = ("role", "permission", "authoriz", "access", "privilege")
+    for rule in (business_rules + validation_rules):
+        rule_text = rule if isinstance(rule, str) else str(rule)
+        low = rule_text.lower()
+        if any(kw in low for kw in role_kw):
+            inventory["Security"].append({
+                "label": f"security:{rule_text[:60]}".lower(),
+                "instruction": f"attempt the action without the required role/permission per: \"{rule_text[:160]}\". tc_name states the unauthorized role and what access is blocked.",
+            })
 
-    has_mandatory_field = any(isinstance(f, dict) and f.get("mandatory") for f in field_defs)
-    has_boundary_field = any(
-        isinstance(f, dict) and (f.get("max_length") or f.get("type") in ("number", "date", "currency"))
-        for f in field_defs
-    )
-    has_role_signal = any(
-        kw in rule_text for kw in ("role", "permission", "authoriz", "access", "privilege")
-    )
+    # De-dup within each type by normalized label — exact/near-exact only
+    # (wording variations of the same underlying scenario are an accepted,
+    # stated limitation, not attempted here; see plan risks).
+    for test_type, scenarios in inventory.items():
+        seen = set()
+        deduped = []
+        for s in scenarios:
+            key = re.sub(r"\s+", " ", s["label"].strip())
+            if key in seen:
+                continue
+            seen.add(key)
+            deduped.append(s)
+        inventory[test_type] = deduped
 
-    for entry in STANDARD_TEST_TYPE_MANDATE[1:]:
-        rel = entry.get("relevance")
-        if rel == "mandatory_field" and has_mandatory_field:
-            relevant.append(entry)
-        elif rel == "business_rule" and business_rules:
-            relevant.append(entry)
-        elif rel == "boundary_field" and has_boundary_field:
-            relevant.append(entry)
-        elif rel == "role_rule" and has_role_signal:
-            relevant.append(entry)
+    return inventory
 
+
+def _relevant_test_types_for_fr(fr: dict, variant_families: list = None) -> list:
+    """
+    Uncapped, document-driven scenario mandate for one FR (2026-07-30 fix).
+    Replaces the old fixed "1 Positive / up to 2 Negative / 1 Boundary /
+    1 Security" quota with an enumeration of _build_scenario_inventory's
+    real, evidenced scenarios — the count returned reflects exactly how many
+    distinct scenarios the source document supports for this FR, never a
+    hardcoded number and never an artificial ceiling in either direction.
+    """
+    inventory = _build_scenario_inventory(fr, variant_families)
+    relevant = []
+    for test_type in ("Positive", "Negative", "Boundary", "Security"):
+        for scenario in inventory.get(test_type, []):
+            relevant.append({"test_type": test_type, "instruction": scenario["instruction"]})
     return relevant
 
 
@@ -1854,20 +2085,22 @@ _STANDARD_MAX_EXPECTED_CASES = 9
 
 
 def _pack_frs_by_budget(frs: list, fr_matches: dict, test_type_mandate: list,
-                         max_expected_cases: int) -> list:
+                         max_expected_cases: int, variant_families: list = None) -> list:
     """Pack consecutive FRs into chunks so each chunk's _expected_case_count
     stays under max_expected_cases, instead of a flat FR-count slice. A
     single FR whose own mandate already exceeds the budget still gets its
     own chunk (never dropped) — the budget bounds groups, not individual FRs.
     Preserves input order (matches the prior slice-based chunking's ordering
-    guarantees)."""
+    guarantees). variant_families (2026-07-30) is the document-level list
+    threaded through so an uncapped, variant-driven Positive count sizes
+    chunks accurately instead of assuming the old flat per-FR count."""
     if not frs:
         return []
     chunks: list = []
     current: list = []
     for fr in frs:
         candidate = current + [fr]
-        if current and _expected_case_count(candidate, fr_matches, test_type_mandate) > max_expected_cases:
+        if current and _expected_case_count(candidate, fr_matches, test_type_mandate, variant_families) > max_expected_cases:
             chunks.append(current)
             current = [fr]
         else:
@@ -1877,24 +2110,27 @@ def _pack_frs_by_budget(frs: list, fr_matches: dict, test_type_mandate: list,
     return chunks
 
 
-def _expected_case_count(frs: list, fr_matches: dict, test_type_mandate: list = None) -> int:
+def _expected_case_count(frs: list, fr_matches: dict, test_type_mandate: list = None,
+                          variant_families: list = None) -> int:
     """
     How many test cases this chunk should produce, used by the top-up
     mechanism to detect a shortfall. With a project-specific mandate this is
     still a flat len(frs) * len(mandate). Without one (the standard path),
-    Phase 4 made the per-FR type count variable (_relevant_test_types_for_fr),
-    so this sums the real relevant-type count per FR instead of assuming a
-    flat 5 — a FR relevant for only Positive+Negative shouldn't make the
-    top-up mechanism think 3 cases are "missing" when none are.
+    the per-FR type count is variable and UNCAPPED (_relevant_test_types_for_fr,
+    2026-07-30 fix) — this sums the real, document-evidenced scenario count
+    per FR instead of assuming a flat number, so the top-up mechanism doesn't
+    think cases are "missing" when none are, and doesn't under-detect a real
+    shortfall on an FR with many document-evidenced scenarios.
     """
     if test_type_mandate:
         return len(frs) * len(test_type_mandate)
     total = 0
     for fr in frs:
         fr_id = fr.get("id", "")
-        n = len(_relevant_test_types_for_fr(fr))
-        if fr_matches and fr_matches.get(fr_id, {}).get("match_type") == "reuse":
-            n -= 1  # Positive already covered by the KB reuse
+        n = len(_relevant_test_types_for_fr(fr, variant_families))
+        match = fr_matches.get(fr_id, {}) if fr_matches else {}
+        if _kb_match_covers_positive(match):
+            n -= 1  # Positive already covered by a verified-Positive KB reuse
         total += max(n, 0)
     return total
 
@@ -1910,8 +2146,17 @@ def _build_chunk_prompt(
     context_block: str = "",
     test_type_mandate: list = None,
     fr_matches: dict = None,
+    all_variant_families: list = None,
 ) -> str:
-    """Build a focused prompt for a single chunk of requirements."""
+    """Build a focused prompt for a single chunk of requirements.
+
+    all_variant_families (2026-07-30): the FULL document's variant_families,
+    used for per-FR Positive-scenario derivation even in later chunks where
+    chunk_reqs["variant_families"] has been popped to avoid re-emitting the
+    standalone VARIANT COVERAGE block (see the idx>0 handling in
+    generate_test_cases()). Falls back to chunk_reqs's own copy when not
+    passed, so existing callers (e.g. generate_test_cases_for_chunk, used
+    standalone by the test-gen chat) keep working unchanged."""
     frs = chunk_reqs.get("functional_requirements", [])
     fr_count = len(frs)
     bp_count = len(chunk_reqs.get("business_processes", []))
@@ -1969,29 +2214,51 @@ Module reference values: {td_examples}"""
         # A KB match already covering the Positive case for a FR (fr_matches)
         # removes that one from the list, so AI never duplicates a case that
         # was already reused as-is from the knowledge base.
+        fr_level_variant_families = (
+            all_variant_families if all_variant_families is not None
+            else chunk_reqs.get("variant_families", [])
+        )
+        consumed_family_names = set()
         fr_breakdown = ""
         tc_counter = tc_id_start
         total_cases = 0
         for i, fr in enumerate(frs):
             fr_id = fr.get("id", f"FR-{i+1:03d}")
             fr_desc = fr.get("description", "")[:80]  # was 120
-            skip_positive = bool(fr_matches and fr_matches.get(fr_id, {}).get("match_type") == "reuse")
+            # 2026-07-30 fix: a KB match only excuses Positive generation when
+            # the matched case is ITSELF Positive — a Negative/Resilience/
+            # Integration reuse used to silently suppress the FR's Positive
+            # case entirely, leaving no happy-path coverage anywhere.
+            match = fr_matches.get(fr_id, {}) if fr_matches else {}
+            skip_positive = _kb_match_covers_positive(match)
             fr_breakdown += f"\n  {fr_id}: {fr_desc}\n"
-            for mandate_entry in _relevant_test_types_for_fr(fr):
+            family = _consumed_variant_family_for_fr(fr, fr_level_variant_families)
+            if family:
+                consumed_family_names.add(family.get("family_name"))
+            for mandate_entry in _relevant_test_types_for_fr(fr, fr_level_variant_families):
                 if skip_positive and mandate_entry["test_type"] == "Positive":
                     fr_breakdown += f"    → (Positive case already covered by an existing KB test case — do NOT generate one for {fr_id})\n"
                     continue
                 fr_breakdown += f"    → {module_prefix}-{tc_counter:03d} {mandate_entry['test_type']} — {mandate_entry['instruction']}\n"
                 tc_counter += 1; total_cases += 1
 
-        # Integrations get their own mandated cases — up to 6 buckets per
-        # system (Phase 3: Positive/Negative/Edge/Failure/Recovery/
-        # Reconciliation, see the INTEGRATION COVERAGE instructions above).
-        # Without an explicit slot per bucket in this breakdown the model
-        # treats them as background info and only produces one generic case.
+        # Integrations get their own mandated cases — one bucket set per
+        # system, evidence-driven (Phase 3: Positive/Negative/Edge always;
+        # Failure/Recovery/Reconciliation only when the integration's own
+        # extracted fields evidence them — see INTEGRATION COVERAGE
+        # instructions above). Without an explicit slot per bucket in this
+        # breakdown the model treats them as background info and only
+        # produces one generic case. requirement_id is explicitly forced to
+        # "" here (2026-07-30 fix) — these are document-level, cross-cutting
+        # cases; leaving requirement_id unconstrained caused the model to
+        # default them all to whichever FR was textually nearest (confirmed:
+        # 44% of one job's cases landed under one unrelated FR this way).
         integrations = chunk_reqs.get("integrations", [])
         if integrations:
-            fr_breakdown += "\n  INTEGRATIONS (one numbered slot per bucket per system — see INTEGRATION COVERAGE rules):\n"
+            fr_breakdown += ("\n  INTEGRATIONS (one numbered slot per bucket per system — see INTEGRATION "
+                              "COVERAGE rules. For EVERY case below, set requirement_id to \"\" (empty "
+                              "string) — these are document-level, cross-cutting cases, not tied to a "
+                              "single functional requirement, so do NOT attach them to the nearest FR):\n")
             for integ in integrations[:6]:
                 sys_name = integ.get("system", "") if isinstance(integ, dict) else str(integ)
                 trigger = integ.get("trigger", "") if isinstance(integ, dict) else ""
@@ -2039,11 +2306,14 @@ Module reference values: {td_examples}"""
         # type field" case is not equivalent coverage to one case per named
         # order type, since each variant typically has different rules,
         # systems, or behavior attached to it in the source document.
+        # Skip any family already consumed by a per-FR match above
+        # (2026-07-30 fix) — otherwise the same family produces cases twice,
+        # once under its matched FR and once again here as generic/unlinked.
         variant_families = chunk_reqs.get("variant_families", [])
         for family in variant_families[:8]:
             fam_name = family.get("family_name", "") if isinstance(family, dict) else ""
             values = family.get("values", []) if isinstance(family, dict) else []
-            if not fam_name or not values:
+            if not fam_name or not values or fam_name in consumed_family_names:
                 continue
             fr_breakdown += f"\n  VARIANT COVERAGE — {fam_name} (generate ONE case PER named value below, not one generic case for all of them):\n"
             for val in values[:12]:
@@ -2269,6 +2539,7 @@ def generate_test_cases_for_chunk(
     today: str = None,
     applicability_map: dict = None,
     kb_reuse_mode_map: dict = None,
+    all_variant_families: list = None,
 ) -> dict:
     """Generate test cases for one chunk of FRs/BPs — a fully-parameterized
     extraction of what was previously the FR-based _process_fr_chunk closure
@@ -2296,6 +2567,16 @@ def generate_test_cases_for_chunk(
     fr_matches = fr_matches or {}
     today = today or _date.today().strftime("%Y-%m-%d")
     frs = chunk_requirements.get("functional_requirements", [])
+    # 2026-07-30: falls back to this chunk's own variant_families when the
+    # caller doesn't pass the full document's — correct for standalone/chat
+    # callers, and for the batch pipeline's first FR chunk; later chunks pass
+    # the full document list explicitly (see _process_fr_chunk) since their
+    # own chunk_requirements has variant_families popped to avoid re-emitting
+    # the standalone VARIANT COVERAGE block.
+    effective_variant_families = (
+        all_variant_families if all_variant_families is not None
+        else chunk_requirements.get("variant_families", [])
+    )
 
     user_prompt = _build_chunk_prompt(
         detected_module, detected_release, chunk_requirements,
@@ -2303,6 +2584,7 @@ def generate_test_cases_for_chunk(
         section_name=section_name, context_block=context_block,
         test_type_mandate=test_type_mandate,
         fr_matches=fr_matches,
+        all_variant_families=effective_variant_families,
     )
 
     # Additive navigation-resolver enrichment (ENABLE_NAV_RESOLVER, off by
@@ -2329,7 +2611,7 @@ def generate_test_cases_for_chunk(
         logger.warning(f"[TestGen] Chunk failed on all providers: {e}. Skipping.")
         return {"ok": False, "tcs": [], "scenarios": [], "failed_frs": frs}
 
-    expected = _expected_case_count(frs, fr_matches, test_type_mandate)
+    expected = _expected_case_count(frs, fr_matches, test_type_mandate, effective_variant_families)
     got = len(chunk_result.get("test_cases", []))
     failed_frs: list = []
     if got < expected:
@@ -2343,6 +2625,7 @@ def generate_test_cases_for_chunk(
             section_name=section_name, context_block=context_block,
             test_type_mandate=test_type_mandate,
             fr_matches=fr_matches,
+            all_variant_families=effective_variant_families,
         )
         try:
             def _topup(up=topup_prompt, sp=effective_system_prompt):
@@ -2407,6 +2690,15 @@ def generate_test_cases(client, provider: str, model: str, requirements: dict, p
     def _record_chunk(**fields) -> None:
         with _chunk_trace_lock:
             _chunk_trace.append(fields)
+
+    # 2026-07-30 — job-scoped LLM call trace (every attempt: provider, model,
+    # duration, prompt/response previews, success/failure) for post-mortem
+    # analysis. Bound on the main thread here; each ThreadPoolExecutor worker
+    # below re-binds it at the start of its own task, since threading.local()
+    # bindings don't cross threads on their own.
+    from . import call_trace as _call_trace_mod
+    _llm_trace, _llm_trace_lock = _call_trace_mod.new_trace()
+    _call_trace_mod.bind_trace(_llm_trace, _llm_trace_lock)
 
     detected_module = requirements.get("module", params.get("module", "AUTO"))
     detected_release = requirements.get("release", params.get("oracle_release", "26B"))
@@ -2585,6 +2877,7 @@ def generate_test_cases(client, provider: str, model: str, requirements: dict, p
             function is also called directly (no thread pool) for
             _TIGHT_TPM_PROVIDERS, so there is exactly one implementation of
             this logic regardless of dispatch mode."""
+            _call_trace_mod.bind_trace(_llm_trace, _llm_trace_lock)
             sec_name = sec.get("section_name", "")
             sec_content = sec.get("content", "")
             l2 = sec.get("l2_process", sec_name)
@@ -2765,13 +3058,19 @@ def generate_test_cases(client, provider: str, model: str, requirements: dict, p
         all_frs = requirements.get("functional_requirements", [])
         all_bps = requirements.get("business_processes", [])
 
+        # Document-level variant_families (2026-07-30) — used for accurate,
+        # uncapped chunk-size budgeting even though individual later chunks
+        # have their own copy popped (see idx>0 below) to avoid re-emitting
+        # the standalone VARIANT COVERAGE block more than once.
+        _all_variant_families = requirements.get("variant_families", [])
+
         chunks = []
         if all_bps:
             for bp in all_bps:
                 bp_frs = [fr for fr in all_frs if fr.get("process_id") == bp.get("id")]
                 if not bp_frs:
                     continue
-                for fr_group in _pack_frs_by_budget(bp_frs, matches, test_type_mandate, _max_expected_cases):
+                for fr_group in _pack_frs_by_budget(bp_frs, matches, test_type_mandate, _max_expected_cases, _all_variant_families):
                     chunks.append({
                         "business_processes": [bp],
                         "functional_requirements": fr_group,
@@ -2779,10 +3078,10 @@ def generate_test_cases(client, provider: str, model: str, requirements: dict, p
                     })
         bp_ids = {bp.get("id") for bp in all_bps}
         orphan_frs = [fr for fr in all_frs if fr.get("process_id") not in bp_ids]
-        for fr_group in _pack_frs_by_budget(orphan_frs, matches, test_type_mandate, _max_expected_cases):
+        for fr_group in _pack_frs_by_budget(orphan_frs, matches, test_type_mandate, _max_expected_cases, _all_variant_families):
             chunks.append({"business_processes": [], "functional_requirements": fr_group, "section_name": ""})
         if not chunks:
-            fallback_group = _pack_frs_by_budget(all_frs, matches, test_type_mandate, _max_expected_cases)
+            fallback_group = _pack_frs_by_budget(all_frs, matches, test_type_mandate, _max_expected_cases, _all_variant_families)
             chunks = [{"business_processes": all_bps, "functional_requirements": fallback_group[0] if fallback_group else [], "section_name": ""}]
 
         logger.info(f"[TestGen] FR-based multi-pass: {len(chunks)} chunk(s) for {len(all_frs)} FRs")
@@ -2803,6 +3102,7 @@ def generate_test_cases(client, provider: str, model: str, requirements: dict, p
             here rather than in the extracted function (see that function's
             docstring) — it's the one path not shared with the chat feature.
             """
+            _call_trace_mod.bind_trace(_llm_trace, _llm_trace_lock)
             # Cosmetic-only suggested TC-ID seed for the prompt text (see the
             # identical note in _process_section) — index-spaced so numbers
             # don't visually collide across chunks in the prompt, but nothing
@@ -2864,6 +3164,7 @@ def generate_test_cases(client, provider: str, model: str, requirements: dict, p
                     section_name=sec_name, context_block=context_block,
                     test_type_mandate=test_type_mandate,
                     fr_matches=matches,
+                    all_variant_families=_all_variant_families,
                 )
                 # Same additive navigation-resolver enrichment as the non-debate
                 # path (generate_test_cases_for_chunk) — debate mode bypasses
@@ -2884,7 +3185,7 @@ def generate_test_cases(client, provider: str, model: str, requirements: dict, p
                                    case_count=0, top_up=False, debate=True, error=str(e)[:200])
                     return {"ok": False, "tcs": [], "scenarios": [], "failed_frs": chunk["functional_requirements"]}
 
-                expected = _expected_case_count(chunk["functional_requirements"], matches, test_type_mandate)
+                expected = _expected_case_count(chunk["functional_requirements"], matches, test_type_mandate, _all_variant_families)
                 got = len(chunk_result.get("test_cases", []))
                 failed_frs: list = []
                 if got < expected:
@@ -2898,6 +3199,7 @@ def generate_test_cases(client, provider: str, model: str, requirements: dict, p
                         section_name=sec_name, context_block=context_block,
                         test_type_mandate=test_type_mandate,
                         fr_matches=matches,
+                        all_variant_families=_all_variant_families,
                     )
                     try:
                         def _topup(up=topup_prompt, sp=_debate_system_prompt):
@@ -2940,6 +3242,7 @@ def generate_test_cases(client, provider: str, model: str, requirements: dict, p
                 test_type_mandate=test_type_mandate, fr_matches=matches, cfg=cfg,
                 allow_tight_tpm=not _fr_concurrent_ok, today=today,
                 applicability_map=applicability_map, kb_reuse_mode_map=kb_reuse_mode_map,
+                all_variant_families=_all_variant_families,
             )
             _record_chunk(unit="fr_chunk", name=f"chunk_{idx+1}", provider=provider,
                            ok=_chunk_res.get("ok", False), case_count=len(_chunk_res.get("tcs", [])),
@@ -3162,8 +3465,23 @@ def generate_test_cases(client, provider: str, model: str, requirements: dict, p
             "environment": _env_fp,
             "kb_state": _kb_state,
             "chunk_trace": _chunk_trace,
+            # 2026-07-30 — every LLM call attempt (chunk generation, top-ups,
+            # extraction, JSON-recovery calls) plus every retry/fallback
+            # decision, in chronological order: provider, model, duration,
+            # prompt/response char counts + previews, success/failure. This
+            # is what lets a failed or degraded run be diagnosed after the
+            # fact instead of only knowing "chunk 4 failed" with no further
+            # detail. See core/call_trace.py.
+            "llm_call_trace": _llm_trace,
+            "llm_call_summary": {
+                "total_calls": sum(1 for c in _llm_trace if "ok" in c),
+                "failed_calls": sum(1 for c in _llm_trace if c.get("ok") is False),
+                "total_duration_ms": sum(c.get("duration_ms", 0) for c in _llm_trace if "ok" in c),
+                "events": sum(1 for c in _llm_trace if "event" in c),
+            },
         },
     }
+    _call_trace_mod.unbind_trace()
 
     result = {
         "test_scenarios":   all_scenarios,

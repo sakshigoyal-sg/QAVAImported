@@ -1,0 +1,763 @@
+{
+  "kb_id": "4ff0cbbd-b84e-43b5-94d9-50b8f8b613e9",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-30T03:32:21.656186+00:00",
+  "source": "pending_review",
+  "oracle_version": "11.13.18.05",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2026-10-28T03:32:21.656196+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Manufacturing",
+    "oracle_release": "11.13.18.05",
+    "doc_type": "FDD",
+    "provider": "anthropic",
+    "model": "claude-sonnet-4-6",
+    "source_filename": "4fc9b29f-7a85-4d55-98c3-f53e7ae79cdf_FDD3_Manufacturing_SCM_WorkOrder_Backflush.docx",
+    "process_name": "Discrete Work Order Completion & Backflush Transaction Design",
+    "business_context_type": "Inventory Organization / Plant",
+    "business_context_values": [
+      "Meridian Industrial Products Plant 1",
+      "Meridian Industrial Products Plant 2",
+      "Meridian Industrial Products Plant 3"
+    ]
+  },
+  "keywords": [
+    "11.13.18.05",
+    "accept",
+    "account",
+    "automatic",
+    "backflush",
+    "bom",
+    "capture",
+    "class",
+    "completion",
+    "designated",
+    "discrete manufacturing",
+    "explicit",
+    "fdd",
+    "inspection",
+    "manual",
+    "manufacturing",
+    "operation",
+    "partial",
+    "pick/issue",
+    "prevent",
+    "process manufacturing",
+    "production",
+    "provide",
+    "quality",
+    "require",
+    "rework",
+    "routing",
+    "scrap",
+    "shall",
+    "shop-floor",
+    "support",
+    "system",
+    "wip",
+    "work",
+    "work order"
+  ],
+  "summary": {
+    "scenarios_count": 1,
+    "test_cases_count": 1,
+    "requirements_count": 10,
+    "elapsed_seconds": 920.8,
+    "positive_count": 1,
+    "negative_count": 3,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Discrete Work Order Completion & Backflush Transaction Design",
+    "module": "Manufacturing",
+    "business_processes": [
+      {
+        "id": "BP-001",
+        "name": "Work Order Creation (Manual)",
+        "description": "Production Schedulers manually create Work Orders for make-to-order or engineering-sample builds, referencing an approved Work Definition.",
+        "roles": [
+          "Production Scheduler"
+        ],
+        "preconditions": [
+          "Approved Work Definition (routing + BOM) exists for the item."
+        ],
+        "navigation_path": "Navigator > Manufacturing > Work Execution > Create Work Order",
+        "workflow_steps": [
+          "Work Order created manually by Production Scheduler."
+        ],
+        "business_rules": [
+          "Work Order must reference an approved Work Definition."
+        ],
+        "complexity": "Medium",
+        "priority": "P1"
+      },
+      {
+        "id": "BP-002",
+        "name": "Work Order Creation (Automated from Supply Planning)",
+        "description": "Work Orders are automatically generated from Planned Order recommendations released by Supply Planning for standard make items.",
+        "roles": [
+          "Supply Planner"
+        ],
+        "preconditions": [
+          "Planned Order recommendation exists in Supply Planning.",
+          "Approved Work Definition (routing + BOM) exists for the item."
+        ],
+        "navigation_path": "Navigator > Supply Chain Planning > Supply Planning > Release Planned Orders",
+        "workflow_steps": [
+          "Planned Order released from Supply Planning.",
+          "Work Order automatically created."
+        ],
+        "business_rules": [
+          "Work Order must reference an approved Work Definition."
+        ],
+        "complexity": "Medium",
+        "priority": "P1"
+      },
+      {
+        "id": "BP-003",
+        "name": "Work Order Release and Shop Floor Visibility",
+        "description": "Upon release, Work Order component requirements and routing operations become active and visible to the shop floor.",
+        "roles": [
+          "Production Supervisor",
+          "Production Operator"
+        ],
+        "preconditions": [
+          "Work Order is in 'Created' or 'Planned' status."
+        ],
+        "navigation_path": "Navigator > Manufacturing > Work Execution > Manage Work Orders > Release Work Order",
+        "workflow_steps": [
+          "Work Order released to shop floor.",
+          "Component requirements and operation sequence become active."
+        ],
+        "business_rules": [],
+        "complexity": "Low",
+        "priority": "P1"
+      },
+      {
+        "id": "BP-004",
+        "name": "Operation Transaction Reporting (Manual)",
+        "description": "Operators manually report Move and Complete transactions at each routing operation as production progresses.",
+        "roles": [
+          "Production Operator"
+        ],
+        "preconditions": [
+          "Work Order is in 'Released' status.",
+          "Prior operations are completed (sequence enforcement)."
+        ],
+        "navigation_path": "Navigator > Manufacturing > Work Execution > Report Production",
+        "workflow_steps": [
+          "Operator reports 'Start' transaction for an operation.",
+          "Operator reports 'Complete' transaction for an operation."
+        ],
+        "business_rules": [
+          "Mandatory upstream operations must be completed before downstream operations can be completed, unless an explicit skip/override with reason is used."
+        ],
+        "complexity": "Medium",
+        "priority": "P1"
+      },
+      {
+        "id": "BP-005",
+        "name": "Operation Transaction Reporting (Automated via MES)",
+        "description": "For high-volume stamping lines, operation completions are reported automatically via a Manufacturing Execution System (MES) interface using REST APIs.",
+        "roles": [
+          "MES System Account"
+        ],
+        "preconditions": [
+          "Work Order is in 'Released' status.",
+          "Prior operations are completed (sequence enforcement).",
+          "MES is configured to call Oracle Fusion Manufacturing REST APIs."
+        ],
+        "navigation_path": "REST API: /fscmRestApi/resources/11.13.18.05/workOrderOperationTransactions",
+        "workflow_steps": [
+          "MES calls Oracle Fusion Manufacturing REST API to report operation completion."
+        ],
+        "business_rules": [
+          "MES-submitted transactions are subject to the same validation rules as manually keyed transactions.",
+          "MES-submitted transactions referencing an operation sequence out of the expected order will be rejected by a validation Fast Formula/Groovy script."
+        ],
+        "complexity": "High",
+        "priority": "P1"
+      }
+    ],
+    "functional_requirements": [
+      {
+        "id": "FR-01",
+        "description": "System shall support automatic Work Order creation from Supply Planning Planned Order release for all standard make items.",
+        "process_id": "BP-002",
+        "acceptance_criteria": "Work Orders are automatically created in Manufacturing when Planned Orders are released from Supply Planning.",
+        "validation_rules": [],
+        "business_rules": [],
+        "field_definitions": [],
+        "error_conditions": [],
+        "data_elements": [
+          "Planned Order",
+          "Work Order"
+        ],
+        "test_types_needed": [
+          "Positive",
+          "Integration"
+        ]
+      },
+      {
+        "id": "FR-02",
+        "description": "System shall support manual Work Order creation for non-standard, engineering-sample, and make-to-order demand.",
+        "process_id": "BP-001",
+        "acceptance_criteria": "Users with appropriate roles can manually create Work Orders.",
+        "validation_rules": [],
+        "business_rules": [],
+        "field_definitions": [],
+        "error_conditions": [],
+        "data_elements": [
+          "Work Order"
+        ],
+        "test_types_needed": [
+          "Positive",
+          "Security"
+        ]
+      },
+      {
+        "id": "FR-03",
+        "description": "System shall backflush designated Class C components automatically at the routing operation configured as the 'backflush point' in the Work Definition.",
+        "process_id": "BP-006",
+        "acceptance_criteria": "Inventory is automatically reduced for Class C components upon completion of the backflush operation.",
+        "validation_rules": [],
+        "business_rules": [
+          "Backflush components are Class C items.",
+          "Backflush occurs at the 'backflush point' operation configured in the Work Definition.",
+          "Consumption quantity is based on BOM standard usage."
+        ],
+        "field_definitions": [
+          {
+            "field": "Work Definition 'Backflush Point' flag",
+            "type": "checkbox",
+            "mandatory": false,
+            "max_length": null,
+            "valid_values": [],
+            "default_value": null
+          },
+          {
+            "field": "Component 'Supply Type'",
+            "type": "lookup",
+            "mandatory": true,
+            "max_length": null,
+            "valid_values": [
+              "Operation Pull",
+              "Push",
+              "Assembly Pull"
+            ],
+            "default_value": null
+          }
+        ],
+        "error_conditions": [
+          "Backflush component has insufficient on-hand quantity: Operation completion transaction fails; error displayed to operator/MES with item and shortage quantity."
+        ],
+        "data_elements": [
+          "Class C Component",
+          "Work Definition",
+          "Bill of Material",
+          "Inventory On-hand"
+        ],
+        "test_types_needed": [
+          "Positive",
+          "Negative",
+          "Boundary"
+        ]
+      },
+      {
+        "id": "FR-04",
+        "description": "System shall require explicit pick/issue transactions for all Class A and Class B components; these shall not be configured for backflush.",
+        "process_id": "BP-007",
+        "acceptance_criteria": "Class A and B components are not backflushed and require manual issue transactions.",
+        "validation_rules": [],
+        "business_rules": [
+          "Class A/B components must have 'Supply Type' of 'Push' or 'Assembly Pull'."
+        ],
+        "field_definitions": [
+          {
+            "field": "Component 'Supply Type'",
+            "type": "lookup",
+            "mandatory": true,
+            "max_length": null,
+            "valid_values": [
+              "Operation Pull",
+              "Push",
+              "Assembly Pull"
+            ],
+            "default_value": null
+          }
+        ],
+        "error_conditions": [],
+        "data_elements": [
+          "Class A Component",
+          "Class B Component",
+          "Inventory Issue Transaction"
+        ],
+        "test_types_needed": [
+          "Positive",
+          "Negative"
+        ]
+      },
+      {
+        "id": "FR-05",
+        "description": "System shall capture Scrap Account and Scrap Reason Code as mandatory fields on any scrap transaction.",
+        "process_id": "BP-008",
+        "acceptance_criteria": "Scrap transactions cannot be saved without a Scrap Account and Scrap Reason Code.",
+        "validation_rules": [
+          "Scrap Account: mandatory",
+          "Scrap Reason Code: mandatory"
+        ],
+        "business_rules": [
+          "Scrap Reason Code lookup type ORA_WIS_SCRAP_REASON must be configured with plant-specific values."
+        ],
+        "field_definitions": [
+          {
+            "field": "Scrap Account",
+            "type": "lookup",
+            "mandatory": true,
+            "max_length": null,
+            "valid_values": [],
+            "default_value": "Default Scrap Account per Inventory Organization in Manufacturing Plant Parameters"
+          },
+          {
+            "field": "Scrap Reason Code",
+            "type": "lookup",
+            "mandatory": true,
+            "max_length": null,
+            "valid_values": [
+              "Die Defect",
+              "Material Defect",
+              "Operator Error",
+              "Setup Scrap"
+            ],
+            "default_value": null
+          }
+        ],
+        "error_conditions": [
+          "Scrap transaction submitted without a reason code: Transaction rejected \u2014 reason code is a mandatory attribute."
+        ],
+        "data_elements": [
+          "Scrap Quantity",
+          "Scrap Account",
+          "Scrap Reason Code"
+        ],
+        "test_types_needed": [
+          "Positive",
+          "Negative"
+        ]
+      },
+      {
+        "id": "FR-06",
+        "description": "System shall accept operation completion transactions submitted via REST API from the MES for the two designated high-volume stamping lines, with the same validation rules as manually keyed transactions.",
+        "process_id": "BP-005",
+        "acceptance_criteria": "MES-submitted operation completions successfully create transactions and adhere to all validation rules.",
+        "validation_rules": [
+          "Operation Sequence Number: validated against expected next sequence.",
+          "transactionQuantity (Complete type): direct copy from MES.",
+          "transactionQuantity (Scrap type) + scrapReasonCode: split into separate Scrap transaction line; reason code mapped from MES defect code table.",
+          "transactionDate: converted from MES local plant time to UTC.",
+          "transactedBy: looked up against HCM Person Number using badge-to-person cross-reference table."
+        ],
+        "business_rules": [
+          "MES integration uses OAuth2 with a dedicated service account.",
+          "A validation Fast Formula/Groovy script rejects MES-submitted transactions referencing an operation sequence out of the expected order."
+        ],
+        "field_definitions": [
+          {
+            "field": "workOrderNumber",
+            "type": "text",
+            "mandatory": true,
+            "max_length": null,
+            "valid_values": [],
+            "default_value": null
+          },
+          {
+            "field": "operationSequenceNumber",
+            "type": "number",
+            "mandatory": true,
+            "max_length": null,
+            "valid_values": [],
+            "default_value": null
+          },
+          {
+            "field": "transactionQuantity (Complete type)",
+            "type": "number",
+            "mandatory": true,
+            "max_length": null,
+            "valid_values": [],
+            "default_value": null
+          },
+          {
+            "field": "transactionQuantity (Scrap type)",
+            "type": "number",
+            "mandatory": false,
+            "max_length": null,
+            "valid_values": [],
+            "default_value": null
+          },
+          {
+            "field": "scrapReasonCode",
+            "type": "text",
+            "mandatory": false,
+            "max_length": null,
+            "valid_values": [],
+            "default_value": null
+          },
+          {
+            "field": "transactionDate",
+            "type": "date",
+            "mandatory": true,
+            "max_length": null,
+            "valid_values": [],
+            "default_value": null
+          },
+          {
+            "field": "transactedBy",
+            "type": "text",
+            "mandatory": true,
+            "max_length": null,
+            "valid_values": [],
+            "default_value": null
+          }
+        ],
+        "error_conditions": [
+          "MES submits completion for an operation out of sequence: Transaction rejected by validation script; error returned to MES with reason code.",
+          "Badge ID not found in Person cross-reference table: Transaction processed using the MES service account as transactedBy; a data-quality exception logged for HR/IT follow-up."
+        ],
+        "data_elements": [
+          "Work Order Number",
+          "Operation Sequence Number",
+          "Quantity Completed",
+          "Quantity Scrapped",
+          "Scrap Reason Code",
+          "Timestamp",
+          "Operator Badge ID"
+        ],
+        "test_types_needed": [
+          "Positive",
+          "Negative",
+          "Integration",
+          "Security"
+        ]
+      },
+      {
+        "id": "FR-07",
+        "description": "System shall prevent a Work Order from being reported complete at a downstream operation if a mandatory upstream operation has not been completed (sequence enforcement), unless an explicit skip/override with reason is used.",
+        "process_id": "BP-004",
+        "acceptance_criteria": "Attempts to complete out-of-sequence operations are blocked without an override.",
+        "validation_rules": [],
+        "business_rules": [],
+        "field_definitions": [],
+        "error_conditions": [
+          "Attempted completion of a downstream operation before the mandatory upstream operation is completed is blocked (no override reason provided)."
+        ],
+        "data_elements": [
+          "Operation Sequence"
+        ],
+        "test_types_needed": [
+          "Negative"
+        ]
+      },
+      {
+        "id": "FR-08",
+        "description": "System shall support partial lot completions, allowing a subset of the Work Order quantity to complete into finished goods while the remainder continues in process.",
+        "process_id": "BP-010",
+        "acceptance_criteria": "Partial quantities can be completed, and the Work Order remains open for the remaining quantity.",
+        "validation_rules": [],
+        "business_rules": [],
+        "field_definitions": [
+          {
+            "field": "Quantity Completed",
+            "type": "number",
+            "mandatory": true,
+            "max_length": null,
+            "valid_values": [],
+            "default_value": null
+          }
+        ],
+        "error_conditions": [
+          "Partial completion leaves a residual quantity below the minimum transactable unit: System rounds per item UOM precision rules; residual routed to next scheduled run of that Work Order."
+        ],
+        "data_elements": [
+          "Work Order Quantity",
+          "Completed Quantity",
+          "Remaining Quantity"
+        ],
+        "test_types_needed": [
+          "Positive",
+          "Boundary"
+        ]
+      },
+      {
+        "id": "FR-09",
+        "description": "System shall provide a shop-floor exception dashboard (OTBI) showing Work Orders with negative variance (over-consumption vs. BOM standard) exceeding a configurable threshold.",
+        "process_id": null,
+        "acceptance_criteria": "A dashboard displays Work Orders with material over-consumption.",
+        "validation_rules": [],
+        "business_rules": [
+          "Threshold for negative variance is configurable."
+        ],
+        "field_definitions": [],
+        "error_conditions": [],
+        "data_elements": [
+          "Work Order",
+          "Consumed Quantity",
+          "BOM Standard Usage",
+          "Variance"
+        ],
+        "test_types_needed": [
+          "Reporting"
+        ]
+      },
+      {
+        "id": "FR-10",
+        "description": "System shall support a rework transaction returning a specified quantity to an earlier operation without creating a duplicate demand for consumed materials already backflushed.",
+        "process_id": "BP-009",
+        "acceptance_criteria": "Rework transactions correctly adjust quantities and do not double-consume backflushed components.",
+        "validation_rules": [],
+        "business_rules": [],
+        "field_definitions": [
+          {
+            "field": "Quantity to Rework",
+            "type": "number",
+            "mandatory": true,
+            "max_length": null,
+            "valid_values": [],
+            "default_value": null
+          },
+          {
+            "field": "Target Operation Sequence",
+            "type": "number",
+            "mandatory": true,
+            "max_length": null,
+            "valid_values": [],
+            "default_value": null
+          }
+        ],
+        "error_conditions": [],
+        "data_elements": [
+          "Rework Quantity",
+          "Operation Sequence",
+          "Backflushed Components"
+        ],
+        "test_types_needed": [
+          "Positive"
+        ]
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "s_no": 8,
+      "tc_id": "MAN-008",
+      "scenario_id": "TS-001",
+      "requirement_id": "FR-01",
+      "pillar": "Functional",
+      "module": "Manufacturing",
+      "sub_module": "Work Orders",
+      "business_context_type": "Inventory Organization / Plant",
+      "business_context_value": "Meridian Industrial Products Plant 1",
+      "summary": "Verifies that a Work Order is automatically created in Manufacturing after a Planned Order is successfully released from Supply Planning for a standard make item.",
+      "tc_name": "Automatically Create Work Order from Released Planned Order for Standard Make Item",
+      "test_type": "Positive",
+      "priority": "P1",
+      "preconditions": [
+        "Supply Planner",
+        "Planned Order recommendation exists in Supply Planning for item 'FG-STANDARD-ITEM-001' in 'Meridian Industrial Products Plant 1'.",
+        "Approved Work Definition (routing + BOM) exists for 'FG-STANDARD-ITEM-001' in 'Meridian Industrial Products Plant 1'."
+      ],
+      "test_data": {
+        "Item Number": "FG-STANDARD-ITEM-001",
+        "Planned Order Status": "Released",
+        "Work Order Quantity": "100",
+        "Organization": "Meridian Industrial Products Plant 1"
+      },
+      "synthetic_test_data": false,
+      "test_data_source": "DOCUMENT",
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud as Supply Planner at https://[instance].oraclecloud.com",
+          "navigation_path": null,
+          "ui_element": "Sign In button",
+          "test_data_value": null,
+          "expected_result": "Home page loads"
+        },
+        {
+          "step_no": 2,
+          "action": "Click Navigator icon (top-left hamburger menu)",
+          "navigation_path": null,
+          "ui_element": "Navigator icon",
+          "test_data_value": null,
+          "expected_result": "Navigator panel expands"
+        },
+        {
+          "step_no": 3,
+          "action": "Click 'Supply Chain Planning' in Navigator",
+          "navigation_path": "Navigator > Supply Chain Planning",
+          "ui_element": "Supply Chain Planning",
+          "test_data_value": null,
+          "expected_result": "Supply Chain Planning menu expands"
+        },
+        {
+          "step_no": 4,
+          "action": "Click 'Supply Planning' in Supply Chain Planning menu",
+          "navigation_path": "Navigator > Supply Chain Planning > Supply Planning",
+          "ui_element": "Supply Planning",
+          "test_data_value": null,
+          "expected_result": "Supply Planning work area loads"
+        },
+        {
+          "step_no": 5,
+          "action": "Click 'Manage Planned Orders' in Tasks panel",
+          "navigation_path": "Navigator > Supply Chain Planning > Supply Planning > Manage Planned Orders",
+          "ui_element": "Manage Planned Orders",
+          "test_data_value": null,
+          "expected_result": "Manage Planned Orders page loads"
+        },
+        {
+          "step_no": 6,
+          "action": "Enter 'FG-STANDARD-ITEM-001' in 'Item' field",
+          "navigation_path": null,
+          "ui_element": "Item",
+          "test_data_value": "FG-STANDARD-ITEM-001",
+          "expected_result": "Item field displays 'FG-STANDARD-ITEM-001'"
+        },
+        {
+          "step_no": 7,
+          "action": "Enter 'Meridian Industrial Products Plant 1' in 'Organization' field",
+          "navigation_path": null,
+          "ui_element": "Organization",
+          "test_data_value": "Meridian Industrial Products Plant 1",
+          "expected_result": "Organization field displays 'Meridian Industrial Products Plant 1'"
+        },
+        {
+          "step_no": 8,
+          "action": "Click 'Search' button",
+          "navigation_path": null,
+          "ui_element": "Search",
+          "test_data_value": null,
+          "expected_result": "Search results display planned orders for 'FG-STANDARD-ITEM-001'"
+        },
+        {
+          "step_no": 9,
+          "action": "Select the Planned Order with 'Work Order Quantity' of '100'",
+          "navigation_path": null,
+          "ui_element": "Planned Order row",
+          "test_data_value": null,
+          "expected_result": "Planned Order row is highlighted"
+        },
+        {
+          "step_no": 10,
+          "action": "Click 'Release' button",
+          "navigation_path": null,
+          "ui_element": "Release",
+          "test_data_value": null,
+          "expected_result": "Confirmation dialog 'Do you want to release the selected planned orders?' appears"
+        },
+        {
+          "step_no": 11,
+          "action": "Click 'Yes' in confirmation dialog",
+          "navigation_path": null,
+          "ui_element": "Yes button",
+          "test_data_value": null,
+          "expected_result": "Message 'Planned orders were released successfully.' displays"
+        },
+        {
+          "step_no": 12,
+          "action": "Click Navigator icon (top-left hamburger menu)",
+          "navigation_path": null,
+          "ui_element": "Navigator icon",
+          "test_data_value": null,
+          "expected_result": "Navigator panel expands"
+        },
+        {
+          "step_no": 13,
+          "action": "Click 'Manufacturing and Supply Chain' in Navigator",
+          "navigation_path": "Navigator > Manufacturing and Supply Chain",
+          "ui_element": "Manufacturing and Supply Chain",
+          "test_data_value": null,
+          "expected_result": "Manufacturing and Supply Chain menu expands"
+        },
+        {
+          "step_no": 14,
+          "action": "Click 'Manufacturing' in Manufacturing and Supply Chain menu",
+          "navigation_path": "Navigator > Manufacturing and Supply Chain > Manufacturing",
+          "ui_element": "Manufacturing",
+          "test_data_value": null,
+          "expected_result": "Manufacturing work area loads"
+        },
+        {
+          "step_no": 15,
+          "action": "Click 'Manage Work Orders' in Tasks panel",
+          "navigation_path": "Navigator > Manufacturing and Supply Chain > Manufacturing > Manage Work Orders",
+          "ui_element": "Manage Work Orders",
+          "test_data_value": null,
+          "expected_result": "Manage Work Orders page loads"
+        },
+        {
+          "step_no": 16,
+          "action": "Enter 'FG-STANDARD-ITEM-001' in 'Item' field",
+          "navigation_path": null,
+          "ui_element": "Item",
+          "test_data_value": "FG-STANDARD-ITEM-001",
+          "expected_result": "Item field displays 'FG-STANDARD-ITEM-001'"
+        },
+        {
+          "step_no": 17,
+          "action": "Enter 'Meridian Industrial Products Plant 1' in 'Organization' field",
+          "navigation_path": null,
+          "ui_element": "Organization",
+          "test_data_value": "Meridian Industrial Products Plant 1",
+          "expected_result": "Organization field displays 'Meridian Industrial Products Plant 1'"
+        },
+        {
+          "step_no": 18,
+          "action": "Click 'Search' button",
+          "navigation_path": null,
+          "ui_element": "Search",
+          "test_data_value": null,
+          "expected_result": "Search results display work orders for 'FG-STANDARD-ITEM-001'"
+        },
+        {
+          "step_no": 19,
+          "action": "Verify a new Work Order with 'Work Order Quantity' of '100' and 'Status' of 'Released' is displayed",
+          "navigation_path": null,
+          "ui_element": "Work Order table",
+          "test_data_value": null,
+          "expected_result": "Work Order for 'FG-STANDARD-ITEM-001' with quantity '100' and status 'Released' is visible"
+        }
+      ],
+      "expected_final_outcome": "A new Work Order is successfully created and released in Manufacturing, corresponding to the Planned Order released from Supply Planning.",
+      "actual_result": "",
+      "status": "Not Executed",
+      "expected_error_message": null,
+      "test_data_setup": "Pre-existing Planned Order recommendation for FG-STANDARD-ITEM-001 in Meridian Industrial Products Plant 1. Approved Work Definition for FG-STANDARD-ITEM-001.",
+      "automation_feasibility": "High",
+      "automation_notes": "Steps involve standard UI interactions and verification of record creation. Can be automated using Selenium/OATS.",
+      "oracle_notes": "The automatic creation of the Work Order is an asynchronous process triggered by the release of the Planned Order. A short delay might be observed before the Work Order appears in Manufacturing.",
+      "created_date": "2026-07-30",
+      "l2_process": "Work Order Creation (Automated from Supply Planning)",
+      "client_specific": "NO",
+      "tpl_applicable": "NO",
+      "coverage_status": "OK",
+      "kb_reuse_mode": "ADAPT_TO_IMPLEMENTATION",
+      "quality_gate_verdict": "CONFIRMED",
+      "quality_gate_reasons": [],
+      "implementation_applicability": "INTEGRATION",
+      "oracle_fusion_validity": "VALID",
+      "applicability_rule": "Requirement is fulfilled via integration with Supply Planning.",
+      "traceability_type": "INTEGRATION",
+      "execution_system": "Supply Planning",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Source to Pay > Purchasing > Manage Purchase Orders > Create Purchase Order",
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Maintenance Work Orders"
+      ]
+    }
+  ],
+  "review_status": "pending",
+  "duplicates_skipped": 7
+}

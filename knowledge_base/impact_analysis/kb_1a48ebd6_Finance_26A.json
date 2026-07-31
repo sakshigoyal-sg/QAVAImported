@@ -1,0 +1,122 @@
+{
+  "kb_id": "1a48ebd6-9451-4546-bd50-9299de16a462",
+  "entry_type": "impact_analysis",
+  "created_at": "2026-07-29T17:44:22.284145+00:00",
+  "oracle_version": "26A",
+  "confidence": 0.75,
+  "verified_by_human": false,
+  "expires_at": "2027-01-25T17:44:22.284145+00:00",
+  "usage_count": 0,
+  "source": "release_ingester",
+  "meta": {
+    "module": "Finance",
+    "oracle_release": "26A",
+    "source": "oracle_cloud_readiness",
+    "auto_ingested": true,
+    "ai_agents_found": 7
+  },
+  "keywords": [
+    "26a",
+    "finance",
+    "what's new",
+    "release notes",
+    "oracle cloud readiness",
+    "new feature"
+  ],
+  "summary": {
+    "module": "Finance",
+    "oracle_release": "26A",
+    "ai_agents_found": 7,
+    "content_chars": 11943,
+    "source": "oracle_cloud_readiness"
+  },
+  "release_notes_text": "Oracle Financials 26A. Home > Cloud > Cloud Applications > Financials > 26A. Search Help Center Home Get Started Cloud Readiness / What's New Adopt Redwood AI Agents All Books APIs & Schema Videos Bite-Size Learning Top Tasks Use Implement Administer Configure and Extend Analyze and Report Secure Integrate Home Cloud Cloud Applications Financials 26A Oracle Financials 26A Get Started Oracle Financials delivers a comprehensive solution designed to automate and streamline your organization's financial management processes end-to-end. Select your update: Oracle Financials 26A Oracle Financials 26C Oracle Financials 26B Learn What's New in Your Update See What's New Access readiness announcements Understand Your Solution Review cumulative documentation Watch how-to videos See Oracle Architecture Center Join Communities Join Oracle Cloud Customer Connect Submit a product review of your Oracle experiences Start Your Subscription Activate your order Manage and monitor services\n\nOracle Financials 26A. Home > Cloud > Cloud Applications > Financials > 26A. Search Help Center Home Get Started Cloud Readiness / What's New Adopt Redwood AI Agents All Books APIs & Schema Videos Bite-Size Learning Top Tasks Use Implement Administer Configure and Extend Analyze and Report Secure Integrate Home Cloud Cloud Applications Financials 26A Oracle Financials 26A AI Agents Expenses Agent See what's new Read the General Adoption guidance Explore the forum Ledger Agent See what's new Read the General Adoption guidance Watch the Getting Started event replay Explore the forum Payables Agent See what's new Payments Agent See what's new Learn About AI Agents Understand AI Agents in Fusion Discover AI Agents for ERP Read about Touchless Finance Operations Use AI Agents Explore the AI Agent Marketplace See top general questions Join Communities Visit the AI for Fusion Applications forum Visit the ERP Resource Center Attend ERP events\n\nOracle Financials 26A. Home > Cloud > Cloud Applications > Financials > 26A. Search Help Center Home Get Started Cloud Readiness / What's New Adopt Redwood AI Agents All Books APIs & Schema Videos Bite-Size Learning Top Tasks Use Implement Administer Configure and Extend Analyze and Report Secure Integrate Home Cloud Cloud Applications Financials 26A Oracle Financials 26A All Books Activating, Managing, and Monitoring Cloud Services HTML Getting Started with Oracle Digital Assistant for Fusion Applications HTML PDF Describes how to do general tasks, such as configure, access, set up, export, import, and upgrade digital assistant for your Oracle Fusion Cloud Applications. Getting Started with Your Financials Implementation HTML PDF Provides a high-level introduction to some best practices for implementing applications in Oracle Fusion Cloud Financials. Creating and Administering Analytics and Reports for Financials HTML PDF Provides advanced instruction on creating and configuring Oracl\n\nOracle Financials 26A. Home > Cloud > Cloud Applications > Financials > 26A. Search Help Center Home Get Started Cloud Readiness / What's New Adopt Redwood AI Agents All Books APIs & Schema Videos Bite-Size Learning Top Tasks Use Implement Administer Configure and Extend Analyze and Report Secure Integrate Home Cloud Cloud Applications Financials 26A Oracle Financials 26A Development (APIs & Schema) REST API for Common Features in Oracle Fusion Cloud Applications HTML Last Updated January 2026 You can use Oracle REST APIs to view and manage data stored in Oracle Fusion Cloud Applications. Whether you're experienced with or new to REST, use this guide to find what you need, including: A quick start how-to that walks you through a simple request example. Use cases that provide real-world solutions with code examples. Detailed descriptions for each REST resource. Some REST resources have more than one version. In the Tasks section, when you expand a resource that has more than one version\n\nOracle Financials 26A. Home > Cloud > Cloud Applications > Financials > 26A. Search Help Center Home Get Started Cloud Readiness / What's New Adopt Redwood AI Agents All Books APIs & Schema Videos Bite-Size Learning Top Tasks Use Implement Administer Configure and Extend Analyze and Report Secure Integrate Home Cloud Cloud Applications Financials 26A Oracle Financials 26A Videos Google might require you to sign in before you can watch videos hosted on YouTube. For more information, refer to this FAQ . Accounting Hub | Register a Source System Text alternative to video Accounting Hub | Upload Transaction Data for Accounting Text alternative to video Financials | Enabling Budgetary Control for Payables Payments Text alternative to video General Ledger | Create an Allocation Rule and Generate Allocations Text alternative to video General Ledger | Create Journal Approval Rules Text alternative to video Expenses | Introducing the Expenses Work Area Text alternative to video Expenses | Creat\n\nOracle Financials 26A. Home > Cloud > Cloud Applications > Financials > 26A. Search Help Center Home Get Started Cloud Readiness / What's New Adopt Redwood AI Agents All Books APIs & Schema Videos Bite-Size Learning Top Tasks Use Implement Administer Configure and Extend Analyze and Report Secure Integrate Home Cloud Cloud Applications Financials 26A Oracle Financials 26A Use Do the Basics Use common features and functionality Set up desktop integration with Excel Schedule processes Troubleshoot issues Use infolets and work areas Go Mobile Submit an expense report Match corporate card expenses Use General Ledger Capture journal transactions Define recurring journals using Calculation Manager Learn about allocations Manage intercompany transactions Close accounting periods Manage financial reporting and analysis Manage budgets Use Payables Invoice to Pay Manage invoices Manage payments Manage accounts payable balances Manage banking Enroll suppliers for standing offers Use Receivables C\n\nOracle Financials 26A. Home > Cloud > Cloud Applications > Financials > 26A. Search Help Center Home Get Started Cloud Readiness / What's New Adopt Redwood AI Agents All Books APIs & Schema Videos Bite-Size Learning Top Tasks Use Implement Administer Configure and Extend Analyze and Report Secure Integrate Home Cloud Cloud Applications Financials 26A Oracle Financials 26A Implement Prepare to Implement Perform critical tasks Verify system requirements Review fixes and known issues Use Functional Setup Manager Manage offering opt-in and setup Implement Financials Get started with Financials Implement Financials common features Learn about General Ledger allocations Use rapid implementation Upload data using spreadsheets Export and import setup data Implement Accounting Hub Learn about Accounting Hub best practices Implement Budgetary Control Learn about Budgetary Control best practices Review a Budgetary Control case study Implement Funds Capture Learn about payment gateway integration \n\nOracle Financials 26A. Home > Cloud > Cloud Applications > Financials > 26A. Search Help Center Home Get Started Cloud Readiness / What's New Adopt Redwood AI Agents All Books APIs & Schema Videos Bite-Size Learning Top Tasks Use Implement Administer Configure and Extend Analyze and Report Secure Integrate Home Cloud Cloud Applications Financials 26A Oracle Financials 26A Administer Set Up Financials Use rapid implementation Upload data using spreadsheets Set up journal approvals Configure invoice imaging Import Data Get started with file-based data import Extract Data Create a Business Intelligence Cloud data extract Maintain and Update Review fixes and known issues Review release readiness Administer Analytics and Reports Use scheduled processes Understand process sets Set process options Manage submitted processes and view output Understand scheduled process statuses Configure flexfields Follow best practices for scheduled processes Troubleshoot Errors Fix expense account issues\n\nOracle Financials 26A. Home > Cloud > Cloud Applications > Financials > 26A. Search Help Center Home Get Started Cloud Readiness / What's New Adopt Redwood AI Agents All Books APIs & Schema Videos Bite-Size Learning Top Tasks Use Implement Administer Configure and Extend Analyze and Report Secure Integrate Home Cloud Cloud Applications Financials 26A Oracle Financials 26A Configure and Extend Get Started Get started with configurations and extensions Understand context layers Understand the configuration life cycle Understand sandboxes Learn About Tools Understand Page Composer Understand Visual Builder Studio Choose appropriate tools to configure and extend your application Choose appropriate tools to move and troubleshoot configurations Choose appropriate tools to change text Troubleshoot and Migrate Configurations Troubleshoot configuration issues What the migration set includes Move configurations Modify Pages Configure the global page template Modify page content and layout using \n\nOracle Financials 26A. Home > Cloud > Cloud Applications > Financials > 26A. Search Help Center Home Get Started Cloud Readiness / What's New Adopt Redwood AI Agents All Books APIs & Schema Videos Bite-Size Learning Top Tasks Use Implement Administer Configure and Extend Analyze and Report Secure Integrate Home Cloud Cloud Applications Financials 26A Oracle Financials 26A Analyze and Report Get Started Get started with reporting Understand reporting solutions View Oracle Transactional Business Intelligence library Use Analytics and Reports Understand Financials analytics and reports View analytics and reports Use general ledger reports Use payables reports Use receivables reports Use other Financials Cloud reports Use Financial Reporting Center Learn about Financial Reporting Center Define Financial Reporting Center Use Financial Reporting Web Studio Configure Smart View Client for users Define Essbase database connections in workspace Create financial statements Use Accounting Hub Rep\n\nOracle Financials 26A. Home > Cloud > Cloud Applications > Financials > 26A. Search Help Center Home Get Started Cloud Readiness / What's New Adopt Redwood AI Agents All Books APIs & Schema Videos Bite-Size Learning Top Tasks Use Implement Administer Configure and Extend Analyze and Report Secure Integrate Home Cloud Cloud Applications Financials 26A Oracle Financials 26A Secure Secure Oracle Financials Cloud Understand Financials security Consider other Financials security setup Understand securing Oracle Cloud Use the Security Console Synchronize User Information Use the Bridge for Microsoft Active Directory Prepare Cloud Service for Users Prepare for implementation users Prepare for application users Create and manage users Provision roles Understand ERP self service roles Set Up Financials Security Understand General Ledger security Understand Subledger Accounting security Understand Payables predefined roles Define bank account security Secure payment information Encrypt credit ca\n\nOracle Financials 26A. Home > Cloud > Cloud Applications > Financials > 26A. Search Help Center Home Get Started Cloud Readiness / What's New Adopt Redwood AI Agents All Books APIs & Schema Videos Bite-Size Learning Top Tasks Use Implement Administer Configure and Extend Analyze and Report Secure Integrate Home Cloud Cloud Applications Financials 26A Oracle Financials 26A Integrate Get Started Learn about ERP Cloud integrations Manage Integrations Enable an SFTP channel within Payments Integrate with tax partners for US sales tax Subscribe to business events Integrate with Other Applications Use External Data Integration Services for ERP Cloud Integrate Revenue Management with E-Business Suite Integrate with AI Apps for Financials Connect with REST APIs Review REST API services Discover Web Services Review SOAP web services Integrate with Bank Partners Embedded Banking Questions and Answers Bank Account Validation Services Questions and Answers Virtual Card Questions and Answers",
+  "ai_agents_discovered": [
+    {
+      "agent_name": "Ai Agents Expenses Agent",
+      "module": "Finance",
+      "description": "APIs & Schema Videos Bite-Size Learning Top Tasks Use Implement Administer Configure and Extend Analyze and Report Secure Integrate Home Cloud Cloud Applications Financials 26A Oracle Financials 26A AI Agents Expenses Agent See what's new Read the General Adoption guidance Explore the forum Ledger A",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/financials/26a/agents.html",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Ledger Agent",
+      "module": "Finance",
+      "description": "end Analyze and Report Secure Integrate Home Cloud Cloud Applications Financials 26A Oracle Financials 26A AI Agents Expenses Agent See what's new Read the General Adoption guidance Explore the forum Ledger Agent See what's new Read the General Adoption guidance Watch the Getting Started event repla",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/financials/26a/agents.html",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Payables Agent",
+      "module": "Finance",
+      "description": "enses Agent See what's new Read the General Adoption guidance Explore the forum Ledger Agent See what's new Read the General Adoption guidance Watch the Getting Started event replay Explore the forum Payables Agent See what's new Payments Agent See what's new Learn About AI Agents Understand AI Agen",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/financials/26a/agents.html",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Payments Agent",
+      "module": "Finance",
+      "description": "d the General Adoption guidance Explore the forum Ledger Agent See what's new Read the General Adoption guidance Watch the Getting Started event replay Explore the forum Payables Agent See what's new Payments Agent See what's new Learn About AI Agents Understand AI Agents in Fusion Discover AI Agent",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/financials/26a/agents.html",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Ai Agent",
+      "module": "Finance",
+      "description": "es Agent See what's new Payments Agent See what's new Learn About AI Agents Understand AI Agents in Fusion Discover AI Agents for ERP Read about Touchless Finance Operations Use AI Agents Explore the AI Agent Marketplace See top general questions Join Communities Visit the AI for Fusion Applications",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/financials/26a/agents.html",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Oracle Digital Assistant",
+      "module": "Finance",
+      "description": "d Extend Analyze and Report Secure Integrate Home Cloud Cloud Applications Financials 26A Oracle Financials 26A All Books Activating, Managing, and Monitoring Cloud Services HTML Getting Started with Oracle Digital Assistant for Fusion Applications HTML PDF Describes how to do general tasks, such as",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/financials/26a/books.html",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Ai Agent",
+      "module": "Finance",
+      "description": "Payable to Fixed Assets Text alternative to video Fusion AI | How can I give users access to AI agents? Text alternative to video Fusion AI | How can I give users access for configuring agents within AI Agent Studio? Text alternative to video Cross-Product Features | Learn about release updates usin",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/financials/26a/videos.html",
+      "discovered_from": "release_ingester"
+    }
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "Finance",
+      "overall_impact": "Review Required",
+      "severity": "Medium",
+      "summary": "Oracle 26A What's New for Finance \u2014 see release_notes_text for details",
+      "oracle_release": "26A"
+    }
+  ]
+}

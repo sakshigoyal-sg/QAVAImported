@@ -1,0 +1,555 @@
+{
+  "kb_id": "0922dab1-27d9-49c0-92c0-ab5319223eb6",
+  "entry_type": "impact_analysis",
+  "created_at": "2026-07-30T00:28:07.058682+00:00",
+  "source": "auto_save",
+  "oracle_version": "26B",
+  "confidence": 0.85,
+  "verified_by_human": false,
+  "expires_at": "2026-10-28T00:28:07.058687+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "All",
+    "oracle_release": "26B",
+    "provider": "groq",
+    "model": "llama-3.3-70b-versatile",
+    "overall_risk": "High"
+  },
+  "keywords": [
+    "26b",
+    "all",
+    "breaking",
+    "financials - payables",
+    "human capital management - core hr",
+    "platform - security console",
+    "procurement - purchasing",
+    "projects - project management",
+    "supply chain management - inventory management"
+  ],
+  "summary": {
+    "total_impacted_modules": 6,
+    "high_severity_count": 5,
+    "breaking_changes": 1,
+    "elapsed_seconds": 7.1
+  },
+  "impacted_modules": [
+    {
+      "module_name": "Financials - Payables",
+      "pillar": "Financials",
+      "severity": "High",
+      "severity_justification": "AI/agentic capability \u2014 automation conflict and governance assessment required",
+      "strategic_impact": "High",
+      "transaction_impact": "High",
+      "financial_impact": "High",
+      "integration_impact": true,
+      "ui_impact": "Medium",
+      "ai_impact": true,
+      "change_type": "New Feature",
+      "enablement_type": "Opt-in Required",
+      "opt_in_required": true,
+      "regression_risk": true,
+      "regression_risk_reason": "Changes to invoice processing may affect existing workflows and integrations.",
+      "impact_description": "Generative AI is now available for enhanced invoice processing, leveraging AI to extract, validate, and create invoices. This change may impact existing workflows and integrations.",
+      "affected_features": [
+        "Invoice Processing",
+        "Payables Workarea"
+      ],
+      "key_changes": [
+        "Generative AI for Invoice Processing (opt-in)",
+        "Redwood experience for Payables Workarea"
+      ],
+      "effort_estimate": "Medium",
+      "navigation_path": "Navigator > Financials > Payables",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26b/fins26b/26B-fin-wn-f43769.htm",
+      "risk_score": 5,
+      "risk_level": "Critical",
+      "risk_score_label": "5/5 \u2014 Critical",
+      "client_relevant": true,
+      "impact_confidence": "DIRECT",
+      "source_snippet": "Payables Agent for Invoice Ingestion, Compliance, and Control. . Overview The Payables Agent delivers automation and best practices across the invoice lifecycle, enabling near-touc",
+      "citation_confidence": 0.69
+    },
+    {
+      "module_name": "Procurement - Purchasing",
+      "pillar": "Procurement",
+      "severity": "High",
+      "severity_justification": "AI/agentic capability \u2014 automation conflict and governance assessment required",
+      "strategic_impact": "High",
+      "transaction_impact": "High",
+      "financial_impact": "High",
+      "integration_impact": true,
+      "ui_impact": "Medium",
+      "ai_impact": true,
+      "change_type": "New Feature",
+      "enablement_type": "Opt-in Required",
+      "opt_in_required": true,
+      "regression_risk": true,
+      "regression_risk_reason": "Changes to procurement workflows may affect existing integrations and business processes.",
+      "impact_description": "AI-driven recommendations are now available for requisition lines to suggest items or suppliers based on historical data. This change may impact existing procurement workflows and integrations.",
+      "affected_features": [
+        "Requisition Lines",
+        "Procurement Workarea"
+      ],
+      "key_changes": [
+        "AI Recommendations for Requisition Lines (opt-in)",
+        "Enhanced Change Order Management"
+      ],
+      "effort_estimate": "Medium",
+      "navigation_path": "Navigator > Procurement > Purchasing",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26b/proc26b/26B-procurement-wn-t71382.htm",
+      "risk_score": 5,
+      "risk_level": "Critical",
+      "risk_score_label": "5/5 \u2014 Critical",
+      "client_relevant": true,
+      "impact_confidence": "DIRECT",
+      "source_snippet": "Revision History. . Revision History This document will continue to evolve as existing sections change and new information is added. All updates appear in the following table: Date",
+      "citation_confidence": 0.7
+    },
+    {
+      "module_name": "Projects - Project Management",
+      "pillar": "Projects",
+      "severity": "Medium",
+      "severity_justification": "The introduction of new project management features poses a medium risk due to potential changes in project workflows.",
+      "strategic_impact": "Medium",
+      "transaction_impact": "Medium",
+      "financial_impact": "Medium",
+      "integration_impact": true,
+      "ui_impact": "Low",
+      "ai_impact": false,
+      "change_type": "Enhancement",
+      "enablement_type": "Auto-enabled",
+      "opt_in_required": false,
+      "regression_risk": true,
+      "regression_risk_reason": "Changes to project workflows may affect existing integrations and business processes.",
+      "impact_description": "New project management features are now available, including enhanced project planning and tracking. This change may impact existing project workflows and integrations.",
+      "affected_features": [
+        "Project Planning",
+        "Project Tracking"
+      ],
+      "key_changes": [
+        "Enhanced Project Planning",
+        "Improved Project Tracking"
+      ],
+      "effort_estimate": "Low",
+      "navigation_path": "Navigator > Projects > Project Management",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26b/ppm26b/26B-ppm-wn-t73643.htm",
+      "risk_score": 5,
+      "risk_level": "Critical",
+      "risk_score_label": "5/5 \u2014 Critical",
+      "client_relevant": false,
+      "impact_confidence": "NOT_APPLICABLE"
+    },
+    {
+      "module_name": "Human Capital Management - Core HR",
+      "pillar": "HCM",
+      "severity": "High",
+      "severity_justification": "The introduction of new features and enhancements to existing features in Core HR requires significant testing and validation.",
+      "strategic_impact": "High",
+      "transaction_impact": "High",
+      "financial_impact": "Low",
+      "integration_impact": true,
+      "ui_impact": "High",
+      "ai_impact": false,
+      "change_type": "New Feature",
+      "enablement_type": "Auto-enabled",
+      "opt_in_required": false,
+      "regression_risk": true,
+      "regression_risk_reason": "Changes to Core HR features and configurations may impact existing workflows and integrations.",
+      "impact_description": "The introduction of new features and enhancements to existing features in Core HR may require changes to existing workflows and integrations. The new features include enhanced employee data management and improved reporting capabilities.",
+      "affected_features": [
+        "Employee Data Management",
+        "Reporting"
+      ],
+      "key_changes": [
+        "Enhanced Employee Data Management",
+        "Improved Reporting Capabilities"
+      ],
+      "effort_estimate": "High",
+      "navigation_path": "Navigator > Human Capital Management > Core HR",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/human-resources/fawhr/overview-of-using-global-human-resources.html",
+      "risk_score": 5,
+      "risk_level": "Critical",
+      "risk_score_label": "5/5 \u2014 Critical",
+      "client_relevant": false,
+      "impact_confidence": "NOT_APPLICABLE",
+      "source_snippet": "Oracle HCM \u2014 Global Human Resources: Using Global Human Resources. Chapter: Overview of Using Global Human Resources. Sections: Set Up Workforce Structures, Create and Maintain Per",
+      "citation_confidence": 0.64
+    },
+    {
+      "module_name": "Supply Chain Management - Inventory Management",
+      "pillar": "SCM",
+      "severity": "Medium",
+      "severity_justification": "The introduction of new features and enhancements to existing features in Inventory Management requires moderate testing and validation.",
+      "strategic_impact": "Medium",
+      "transaction_impact": "Medium",
+      "financial_impact": "Low",
+      "integration_impact": true,
+      "ui_impact": "Medium",
+      "ai_impact": false,
+      "change_type": "Enhancement",
+      "enablement_type": "Opt-in Required",
+      "opt_in_required": true,
+      "regression_risk": true,
+      "regression_risk_reason": "Changes to Inventory Management features and configurations may impact existing workflows and integrations.",
+      "impact_description": "The introduction of new features and enhancements to existing features in Inventory Management may require changes to existing workflows and integrations. The new features include improved inventory tracking and management capabilities.",
+      "affected_features": [
+        "Inventory Tracking",
+        "Inventory Management"
+      ],
+      "key_changes": [
+        "Improved Inventory Tracking",
+        "Enhanced Inventory Management Capabilities"
+      ],
+      "effort_estimate": "Medium",
+      "navigation_path": "Navigator > Supply Chain Management > Inventory Management",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faucc/overview-of-vendor-managed-inventory.html",
+      "risk_score": 4,
+      "risk_level": "High",
+      "risk_score_label": "4/5 \u2014 High",
+      "client_relevant": true,
+      "impact_confidence": "DIRECT",
+      "source_snippet": "Oracle SCM \u2014 Supply Chain Collaboration: Using Supply Chain Collaboration. Chapter: Overview of Vendor-Managed Inventory. Sections: . Vendor-managed inventory (VMI) is a supply cha",
+      "citation_confidence": 0.66
+    },
+    {
+      "module_name": "Platform - Security Console",
+      "pillar": "Platform",
+      "severity": "High",
+      "severity_justification": "The introduction of new features and enhancements to existing features in Security Console requires significant testing and validation.",
+      "strategic_impact": "High",
+      "transaction_impact": "High",
+      "financial_impact": "Low",
+      "integration_impact": true,
+      "ui_impact": "High",
+      "ai_impact": false,
+      "change_type": "New Feature",
+      "enablement_type": "Auto-enabled",
+      "opt_in_required": false,
+      "regression_risk": true,
+      "regression_risk_reason": "Changes to Security Console features and configurations may impact existing workflows and integrations.",
+      "impact_description": "The introduction of new features and enhancements to existing features in Security Console may require changes to existing workflows and integrations. The new features include enhanced security and access management capabilities.",
+      "affected_features": [
+        "Security Management",
+        "Access Management"
+      ],
+      "key_changes": [
+        "Enhanced Security Management",
+        "Improved Access Management Capabilities"
+      ],
+      "effort_estimate": "High",
+      "navigation_path": "Navigator > Platform > Security Console",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/platform/26b/sec26b/26B-security-wn-t73660.htm",
+      "risk_score": 5,
+      "risk_level": "Critical",
+      "risk_score_label": "5/5 \u2014 Critical",
+      "client_relevant": true,
+      "impact_confidence": "DIRECT"
+    }
+  ],
+  "impacted_configurations": [
+    {
+      "config_area": "Profile Option ORA_FND_ENABLE_REDWOOD",
+      "severity": "Medium",
+      "strategic_impact": "Medium",
+      "description": "The Redwood experience is now enabled for Payables and Procurement modules.",
+      "action_required": "Review and update profile options for Redwood enablement.",
+      "module": "Financials",
+      "opt_in_required": false,
+      "navigation_path": "Navigator > Setup and Maintenance > Profile Options",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/human-resources/faigp/profile-options-for-redwood-user-experience-setup-for-payroll.html",
+      "client_relevant": false,
+      "impact_confidence": "NOT_APPLICABLE",
+      "source_snippet": "Oracle HCM \u2014 Payroll: Implementing Global Payroll. Chapter: Profile Options for Redwood User Experience Setup for Payroll. Sections: . Redwood is the new user experience in Oracle",
+      "citation_confidence": 0.7
+    },
+    {
+      "config_area": "Lookup Type INV_INVOICE_TYPE",
+      "severity": "High",
+      "strategic_impact": "Low",
+      "description": "The invoice type lookup has been updated to include new invoice types.",
+      "action_required": "Review and update lookup values for invoice types.",
+      "module": "Financials",
+      "opt_in_required": false,
+      "navigation_path": "Navigator > Setup and Maintenance > Lookups",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26b/fins26b/26B-fin-wn-t73640.htm",
+      "client_relevant": false,
+      "impact_confidence": "NOT_APPLICABLE"
+    },
+    {
+      "config_area": "Profile Option ORA_FND_E",
+      "severity": "Medium",
+      "strategic_impact": "Medium",
+      "description": "The introduction of new features and enhancements to existing features in Core HR requires changes to existing profile options.",
+      "action_required": "Update profile options to reflect new features and enhancements.",
+      "module": "Human Capital Management - Core HR",
+      "opt_in_required": false,
+      "navigation_path": "Navigator > Setup and Maintenance > Profile Options",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/hcm/26b/corehr26b/26B-core-hr-wn-t73650.htm",
+      "client_relevant": false,
+      "impact_confidence": "NOT_APPLICABLE"
+    },
+    {
+      "config_area": "Lookup Type INV_ITEM_TYPE",
+      "severity": "Low",
+      "strategic_impact": "Low",
+      "description": "The introduction of new features and enhancements to existing features in Inventory Management requires changes to existing lookup types.",
+      "action_required": "Update lookup types to reflect new features and enhancements.",
+      "module": "Supply Chain Management - Inventory Management",
+      "opt_in_required": true,
+      "navigation_path": "Navigator > Setup and Maintenance > Lookup Types",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26b/inv26b/26B-inventory-wn-t73655.htm",
+      "client_relevant": true,
+      "impact_confidence": "DIRECT"
+    }
+  ],
+  "impacted_integrations": [
+    {
+      "integration_name": "/fscmRestApi/resources/11.13.18.05/invoices",
+      "severity": "High",
+      "change_type": "Breaking",
+      "strategic_impact": "High",
+      "description": "The invoice API has been updated to include new fields and changed validation rules.",
+      "recommended_action": "Update API payload and test with new validation rules.",
+      "module": "Financials",
+      "affected_systems": [
+        "OIC flow name",
+        "external system"
+      ],
+      "regression_risk": true,
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26b/fins26b/26B-fin-wn-t73640.htm",
+      "client_relevant": false,
+      "impact_confidence": "INTEGRATION"
+    },
+    {
+      "integration_name": "/fscmRestApi/resources/26B/inventory",
+      "severity": "High",
+      "change_type": "New",
+      "strategic_impact": "High",
+      "description": "The introduction of new features and enhancements to existing features in Inventory Management requires changes to existing integrations.",
+      "recommended_action": "Update integrations to reflect new features and enhancements.",
+      "module": "Supply Chain Management - Inventory Management",
+      "affected_systems": [
+        "OIC",
+        "External System"
+      ],
+      "regression_risk": true,
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26b/inv26b/26B-inventory-wn-t73655.htm",
+      "client_relevant": true,
+      "impact_confidence": "INTEGRATION"
+    }
+  ],
+  "regression_test_areas": [
+    {
+      "area": "Procurement > Create Standard PO > 3-Way Match Validation",
+      "priority": "P1",
+      "rationale": "Changes to procurement workflows and invoice processing may affect existing integrations and business processes.",
+      "test_scope": "Test scenarios include creating a standard PO with 3-way match validation, verifying invoice creation and validation, and checking for errors and warnings.",
+      "test_scenarios": [
+        "Create a standard PO with 3-way match validation and verify invoice creation and validation.",
+        "Test error handling for invalid invoice data and verify warning messages."
+      ],
+      "estimated_cycles": 2,
+      "module": "Procurement",
+      "linked_finding": "Procurement - Purchasing",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26b/proc26b/26B-procurement-wn-t73649.htm"
+    },
+    {
+      "area": "Human Capital Management - Core HR > Employee Data Management",
+      "priority": "P1",
+      "rationale": "The introduction of new features and enhancements to existing features in Core HR requires significant testing and validation.",
+      "test_scope": "Test all scenarios related to employee data management, including data entry, data validation, and data reporting.",
+      "test_scenarios": [
+        "Create a new employee record and verify that all required fields are populated correctly.",
+        "Update an existing employee record and verify that all changes are reflected correctly."
+      ],
+      "estimated_cycles": 2,
+      "module": "Human Capital Management - Core HR",
+      "linked_finding": "Human Capital Management - Core HR",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/hcm/26b/corehr26b/26B-core-hr-wn-t73650.htm"
+    },
+    {
+      "area": "Supply Chain Management - Inventory Management > Inventory Tracking",
+      "priority": "P2",
+      "rationale": "The introduction of new features and enhancements to existing features in Inventory Management requires moderate testing and validation.",
+      "test_scope": "Test all scenarios related to inventory tracking, including inventory receipt, inventory issue, and inventory transfer.",
+      "test_scenarios": [
+        "Create a new inventory receipt and verify that all required fields are populated correctly.",
+        "Update an existing inventory issue and verify that all changes are reflected correctly."
+      ],
+      "estimated_cycles": 1,
+      "module": "Supply Chain Management - Inventory Management",
+      "linked_finding": "Supply Chain Management - Inventory Management",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26b/inv26b/26B-inventory-wn-t73655.htm"
+    },
+    {
+      "area": "Financials - Payables > Payments",
+      "priority": "P1",
+      "rationale": "Existing test coverage found for High-severity finding: Generative AI is now available for enhanced invoice processing, leveraging AI to extract, validate, and create invoices. This change may impact existing workflows and integrations.",
+      "test_scope": "Execute existing regression coverage for Financials - Payables > Payments.",
+      "existing_test_cases": [
+        {
+          "tc_name": "Run Cash Management Reconciliation After Virtual Card Payments",
+          "test_type": ""
+        },
+        {
+          "tc_name": "Create Payment Justification and Verify PAM Inclusion",
+          "test_type": ""
+        },
+        {
+          "tc_name": "Reject Payment Justification Missing Program Record",
+          "test_type": ""
+        }
+      ],
+      "test_scenarios": [
+        "Run Cash Management Reconciliation After Virtual Card Payments",
+        "Create Payment Justification and Verify PAM Inclusion",
+        "Reject Payment Justification Missing Program Record"
+      ],
+      "estimated_cycles": 1,
+      "module": "Financials - Payables",
+      "linked_finding": "Financials - Payables",
+      "source": "existing_test_case",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26b/fins26b/26B-fin-wn-t73640.htm"
+    },
+    {
+      "area": "Financials - Payables > AutoInvoice",
+      "priority": "P1",
+      "rationale": "Existing test coverage found for High-severity finding: Generative AI is now available for enhanced invoice processing, leveraging AI to extract, validate, and create invoices. This change may impact existing workflows and integrations.",
+      "test_scope": "Execute existing regression coverage for Financials - Payables > AutoInvoice.",
+      "existing_test_cases": [
+        {
+          "tc_name": "Payables Integration - Successful Settlement",
+          "test_type": ""
+        },
+        {
+          "tc_name": "Payables Integration - Failed Transmission (Connectivity Issue)",
+          "test_type": ""
+        },
+        {
+          "tc_name": "Create and Submit Shipment Order with Freight Accrual to Payables/GL",
+          "test_type": ""
+        }
+      ],
+      "test_scenarios": [
+        "Payables Integration - Successful Settlement",
+        "Payables Integration - Failed Transmission (Connectivity Issue)",
+        "Create and Submit Shipment Order with Freight Accrual to Payables/GL"
+      ],
+      "estimated_cycles": 1,
+      "module": "Financials - Payables",
+      "linked_finding": "Financials - Payables",
+      "source": "existing_test_case",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26b/fins26b/26B-fin-wn-t73640.htm"
+    },
+    {
+      "area": "Procurement - Purchasing > 3-Way Match",
+      "priority": "P1",
+      "rationale": "Existing test coverage found for High-severity finding: AI-driven recommendations are now available for requisition lines to suggest items or suppliers based on historical data. This change may impact existing procurement workflows and integrations.",
+      "test_scope": "Execute existing regression coverage for Procurement - Purchasing > 3-Way Match.",
+      "existing_test_cases": [
+        {
+          "tc_name": "Confirm Receipt to Resolve Invoice Hold with Quantity Mismatch",
+          "test_type": ""
+        },
+        {
+          "tc_name": "Reconciliation: Verify PO Total Matches Processed Requisition Total",
+          "test_type": ""
+        },
+        {
+          "tc_name": "Inbound PO Transportation Order Creation - Procurement to OTM",
+          "test_type": ""
+        }
+      ],
+      "test_scenarios": [
+        "Confirm Receipt to Resolve Invoice Hold with Quantity Mismatch",
+        "Reconciliation: Verify PO Total Matches Processed Requisition Total",
+        "Inbound PO Transportation Order Creation - Procurement to OTM"
+      ],
+      "estimated_cycles": 1,
+      "module": "Procurement - Purchasing",
+      "linked_finding": "Procurement - Purchasing",
+      "source": "existing_test_case",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26b/proc26b/26B-procurement-wn-t73649.htm"
+    }
+  ],
+  "recommended_actions": [
+    {
+      "action_id": "RA-001",
+      "title": "Review Redwood Enablement",
+      "priority": "Immediate",
+      "category": "Configuration",
+      "description": "Review and update profile options for Redwood enablement, ensuring correct setup and navigation for Payables and Procurement modules.",
+      "owner_role": "Oracle Functional Consultant",
+      "effort": "Low",
+      "due_before_go_live": true,
+      "dependencies": [
+        "RA-002"
+      ],
+      "linked_finding": "Financials - Payables",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26b/inv26b/26B-inventory-wn-f43180.htm",
+      "source_snippet": "Redwood: Enable Supply Chain Orchestration's Redesigned Landing Page. . Use Supply Chain Orchestration's redesigned landing page as the starting point to manage your supply request",
+      "citation_confidence": 0.64
+    },
+    {
+      "action_id": "RA-001",
+      "title": "Update Profile Options",
+      "priority": "Immediate",
+      "category": "Configuration",
+      "description": "Update profile options to reflect new features and enhancements in Core HR.",
+      "owner_role": "Oracle Functional Consultant",
+      "effort": "Medium",
+      "due_before_go_live": true,
+      "dependencies": [],
+      "linked_finding": "Human Capital Management - Core HR",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26b/maint26b/26B-maintenance-wn-f46392.htm",
+      "source_snippet": "es, improving visibility into repair estimates, and ensuring timely procurement of critical parts. Steps to enable and configure In the Setup and Maintenance work area, search for",
+      "citation_confidence": 0.53
+    },
+    {
+      "action_id": "RA-002",
+      "title": "Update Integrations",
+      "priority": "Short-Term",
+      "category": "Integration",
+      "description": "Update integrations to reflect new features and enhancements in Inventory Management.",
+      "owner_role": "Technical Architect",
+      "effort": "High",
+      "due_before_go_live": true,
+      "dependencies": [
+        "RA-001"
+      ],
+      "linked_finding": "Supply Chain Management - Inventory Management",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26b/inv26b/26B-inventory-wn-t73655.htm"
+    },
+    {
+      "action_id": "RA-004",
+      "title": "Address High Impact: Financials - Payables",
+      "priority": "Immediate",
+      "category": "Integration",
+      "description": "High-severity finding in Financials - Payables: Generative AI is now available for enhanced invoice processing, leveraging AI to extract, validate, and create invoices. This change may impact existing workflows and integrations.\n\nRequired changes:\n\u2022 Generative AI for Invoice Processing (opt-in)\n\u2022 Redwood experience for Payables Workarea",
+      "owner_role": "Oracle Financials Consultant",
+      "effort": "Medium",
+      "due_before_go_live": true,
+      "dependencies": [],
+      "linked_finding": "Financials - Payables",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26b/fins26b/26B-fin-wn-f43769.htm",
+      "source_snippet": "Payables Agent for Invoice Ingestion, Compliance, and Control. . Overview The Payables Agent delivers automation and best practices across the invoice lifecycle, enabling near-touc",
+      "citation_confidence": 0.68
+    },
+    {
+      "action_id": "RA-005",
+      "title": "Address High Impact: Procurement - Purchasing",
+      "priority": "Immediate",
+      "category": "Integration",
+      "description": "High-severity finding in Procurement - Purchasing: AI-driven recommendations are now available for requisition lines to suggest items or suppliers based on historical data. This change may impact existing procurement workflows and integrations.\n\nRequired changes:\n\u2022 AI Recommendations for Requisition Lines (opt-in)\n\u2022 Enhanced Change Order Management",
+      "owner_role": "Oracle Procurement Consultant",
+      "effort": "Medium",
+      "due_before_go_live": true,
+      "dependencies": [],
+      "linked_finding": "Procurement - Purchasing",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26b/proc26b/26B-procurement-wn-t71382.htm",
+      "source_snippet": "Revision History. . Revision History This document will continue to evolve as existing sections change and new information is added. All updates appear in the following table: Date",
+      "citation_confidence": 0.69
+    }
+  ],
+  "executive_summary": "The Oracle Fusion Cloud 26B release introduces significant changes to Financials, Procurement, and Projects pillars, posing a high overall risk due to potential impacts on business operations. Key risk areas include changes to invoice processing, procurement workflows, and project management. Critical actions include reviewing and updating profile options for Redwood enablement, testing integrations and workflows, and verifying error handling and warning messages. The estimated testing effort is medium to high, and a go/no-go recommendation will depend on the outcome of regression testing and risk mitigation efforts."
+}
