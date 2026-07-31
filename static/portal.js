@@ -6383,6 +6383,417 @@ async function _refreshReviewBadge() {
 
 let _dashLoaded = false;
 
+// ═══════════════════════════════════════════════════════════════════════════
+// Test Automation & Regression Assurance page (2026-07-30) — frontend/demo
+// only. All data comes from AutomationDataProvider (static/automation_data.js,
+// mock data, no backend endpoints exist yet). Every render function here
+// reads from that provider and nothing else — swapping it for real API calls
+// later is a body-only change in automation_data.js, no edits needed here.
+// ═══════════════════════════════════════════════════════════════════════════
+
+let _automationPageLoaded = false;
+let _automationRepoData = [];
+// Runs added by the simulated "Run Regression Automation" button this
+// session — prepended ahead of AutomationDataProvider's static history so a
+// simulated run shows up in Run History without a page reload. Not
+// persisted; resets on refresh, consistent with this being a demo, not a
+// real execution log.
+let _automationExtraRuns = [];
+// Once a run is triggered it stays "in progress" — a real regression suite
+// takes far longer than this page stays open, so the button intentionally
+// never re-enables itself. It only resets on a full page reload (i.e. the
+// server restarting this session), per explicit product direction. Tracked
+// here (not just as DOM state) so navigating away and back to this page
+// re-applies the disabled/in-progress UI instead of forgetting it.
+let _automationRunInProgress = false;
+let _automationRunningLabel = '';
+
+function automationInit() {
+  if (_automationPageLoaded) return;
+  _automationPageLoaded = true;
+  automationRefresh();
+}
+
+function automationRefresh() {
+  const summary = AutomationDataProvider.getDashboardSummary();
+  const summaryBar = document.getElementById('automation-summary-bar');
+  if (summaryBar) {
+    const field = (label, value) => `
+      <div>
+        <div style="font-size:10px;font-weight:700;color:#9ca3af;text-transform:uppercase;letter-spacing:.05em">${_esc(label)}</div>
+        <div style="font-size:14px;font-weight:600;color:var(--ib-text);margin-top:2px">${_esc(String(value))}</div>
+      </div>`;
+    const statusField = (label, value) => `
+      <div>
+        <div style="font-size:10px;font-weight:700;color:#9ca3af;text-transform:uppercase;letter-spacing:.05em">${_esc(label)}</div>
+        <div style="margin-top:4px"><span style="display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:3px 11px;border-radius:11px;background:#dcfce7;color:#166534"><span style="width:6px;height:6px;border-radius:50%;background:#16a34a;display:inline-block"></span>${_esc(String(value))}</span></div>
+      </div>`;
+    summaryBar.innerHTML = [
+      field('Project', summary.project),
+      field('Environment', summary.environment),
+      field('Current Release', summary.current_release),
+      field('Last Execution', summary.last_execution),
+      statusField('Status', summary.health),
+    ].join('');
+  }
+
+  const kpis = AutomationDataProvider.getKpis();
+  const kpiRow = document.getElementById('automation-kpi-row');
+  if (kpiRow) {
+    const card = (label, value, color) => `<div class="stat-card" style="--color:${color}"><div class="stat-value" style="color:${color}">${_esc(String(value))}</div><div class="stat-label">${_esc(label)}</div></div>`;
+    kpiRow.innerHTML = [
+      card('Total Test Assets', kpis.total_tests.toLocaleString(), '#475569'),
+      card('Automated', kpis.automated_tests.toLocaleString(), '#16a34a'),
+      card('Automation Ready', kpis.automation_ready.toLocaleString(), '#d97706'),
+      card('Manual', kpis.manual_tests.toLocaleString(), '#2563eb'),
+      card('Automation Coverage', kpis.automation_coverage_pct + '%', '#0d9488'),
+      card('Last Execution Pass Rate', kpis.last_pass_rate_pct + '%', 'var(--ib-red)'),
+    ].join('');
+  }
+
+  const suiteSelect = document.getElementById('automation-suite-select');
+  if (suiteSelect && !suiteSelect.dataset.filled) {
+    suiteSelect.dataset.filled = '1';
+    suiteSelect.innerHTML = AutomationDataProvider.getSuiteOptions()
+      .map(s => `<option value="${_esc(s.value)}">${_esc(s.label)}</option>`).join('');
+  }
+  _automationUpdateRunButtonLabel();
+  _automationApplyRunInProgressState();
+
+  _automationRepoData = AutomationDataProvider.getTestRepository();
+  _automationPopulateRepoFilters();
+  _automationRenderRepository();
+  _automationRenderCoverage();
+  _automationRenderComparison();
+  _automationRenderRegressionSummary();
+  _automationRenderImpacted();
+  _automationRenderRuns();
+}
+
+// Keeps the button's label in sync with the selected suite ("Run HCM Only
+// Automation" vs "Run Full Regression Suite Automation") so it's clear what
+// will be triggered before the click, not just after.
+function _automationUpdateRunButtonLabel() {
+  const btn = document.getElementById('automation-run-btn');
+  const sel = document.getElementById('automation-suite-select');
+  if (!btn || !sel || _automationRunInProgress) return;
+  const label = sel.options[sel.selectedIndex]?.textContent || 'Regression';
+  btn.textContent = `▶ Run ${label}`;
+}
+
+// Re-applies the "in progress" button/status state on every render — so
+// navigating away from this page and back doesn't forget that a run is
+// still (notionally) executing.
+function _automationApplyRunInProgressState() {
+  if (!_automationRunInProgress) return;
+  const btn = document.getElementById('automation-run-btn');
+  const sel = document.getElementById('automation-suite-select');
+  const statusEl = document.getElementById('automation-run-status');
+  if (btn) { btn.disabled = true; btn.textContent = `${_automationRunningLabel} — Execution In Progress…`; }
+  if (sel) sel.disabled = true;
+  if (statusEl) statusEl.textContent = 'Execution in progress — a detailed report will be shared via Slack and email once complete.';
+}
+
+function _automationStatusBadgeClass(status) {
+  const s = (status || '').toLowerCase();
+  if (s === 'completed' || s === 'passed' || s === 'pass') return 'pass';
+  if (s === 'failed' || s === 'fail') return 'fail';
+  return 'not-exec';
+}
+
+const AUTOMATION_TABS = ['coverage', 'repository', 'comparison', 'impacted'];
+
+function automationTabSelect(tab) {
+  AUTOMATION_TABS.forEach(t => {
+    document.getElementById(`automation-tab-${t}`)?.classList.toggle('active', t === tab);
+    document.getElementById(`automation-panel-${t}`)?.classList.toggle('hidden', t !== tab);
+  });
+}
+
+function _automationPopulateRepoFilters() {
+  const modules = [...new Set(_automationRepoData.map(t => t.module))].sort();
+  const types   = [...new Set(_automationRepoData.map(t => t.type))].sort();
+  const statuses = [...new Set(_automationRepoData.map(t => t.status))].sort();
+  const fill = (id, values) => {
+    const sel = document.getElementById(id);
+    if (!sel || sel.dataset.filled) return;
+    sel.dataset.filled = '1';
+    values.forEach(v => {
+      const opt = document.createElement('option');
+      opt.value = v; opt.textContent = v;
+      sel.appendChild(opt);
+    });
+  };
+  fill('automation-filter-module', modules);
+  fill('automation-filter-type', types);
+  fill('automation-filter-status', statuses);
+}
+
+function _automationRenderRepository() {
+  const tbody = document.getElementById('automation-repo-tbody');
+  if (!tbody) return;
+  const modF = document.getElementById('automation-filter-module')?.value || '';
+  const typeF = document.getElementById('automation-filter-type')?.value || '';
+  const statF = document.getElementById('automation-filter-status')?.value || '';
+  const rows = _automationRepoData.filter(t =>
+    (!modF || t.module === modF) && (!typeF || t.type === typeF) && (!statF || t.status === statF));
+
+  const countEl = document.getElementById('automation-repo-count');
+  if (countEl) {
+    const total = AutomationDataProvider.getRepositoryTotal();
+    const moduleTotal = modF ? AutomationDataProvider.getModuleAssetTotal(modF) : null;
+    if (modF && moduleTotal) {
+      // Module-filtered: state the module's real repository size instead of
+      // leaving a 2-3-row sample looking inconsistent against the page-level
+      // 1,560 total — the sample rows are illustrative entries drawn from
+      // that module's actual asset count.
+      countEl.textContent = `${_esc(modF)} has ${moduleTotal.toLocaleString()} test assets in the repository — showing ${rows.length.toLocaleString()} representative ${rows.length === 1 ? 'entry' : 'entries'} below${typeF || statF ? ' matching the additional filters' : ''}`;
+    } else if (typeF || statF) {
+      countEl.textContent = `Showing ${rows.length.toLocaleString()} matching test${rows.length === 1 ? '' : 's'} from the sample below (repository: ${total.toLocaleString()} total)`;
+    } else {
+      countEl.textContent = `${_automationRepoData.length.toLocaleString()} representative entries shown below, out of ${total.toLocaleString()} test assets in the repository`;
+    }
+  }
+
+  tbody.innerHTML = rows.map(t => `
+    <tr>
+      <td>${_esc(t.test_id)}</td>
+      <td>${_esc(t.name)}</td>
+      <td>${_esc(t.module)}</td>
+      <td>${_esc(t.process)}</td>
+      <td>${_esc(t.type)}</td>
+      <td>${_esc(t.status)}</td>
+      <td>${_esc(t.last_execution)}</td>
+      <td>${t.last_result === 'Passed' || t.last_result === 'Failed' ? `<span class="status-badge ${_automationStatusBadgeClass(t.last_result)}">${_esc(t.last_result)}</span>` : _esc(t.last_result)}</td>
+      <td>${_esc(t.release_coverage)}</td>
+    </tr>`).join('') || '<tr><td colspan="9" style="color:#9ca3af">No tests match the selected filters.</td></tr>';
+}
+
+// Coverage status tiers: >=80% reads as "Live" (fully trusted for release
+// sign-off), 70-79% as "On Track" (still closing the gap). Both green —
+// darker for Live, lighter for On Track — so the row is scannable at a
+// glance without reading the number first.
+function _automationCoverageTier(pct) {
+  if (pct >= 80) return { badgeBg: '#dcfce7', badgeText: '#166534', bar: '#16a34a', label: 'Live' };
+  if (pct >= 70) return { badgeBg: '#f0fdf4', badgeText: '#4d7c0f', bar: '#86efac', label: 'On Track' };
+  return { badgeBg: '#fef3c7', badgeText: '#92400e', bar: '#f59e0b', label: 'Below Target' };
+}
+
+function _automationRenderCoverage() {
+  const el = document.getElementById('automation-coverage-bars');
+  if (!el) return;
+  const rows = AutomationDataProvider.getCoverageByModule();
+  el.innerHTML = rows.map(r => {
+    const tier = _automationCoverageTier(r.automated_pct);
+    return `
+    <div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+        <span style="font-weight:600;color:var(--ib-text);font-size:13px">${_esc(r.module)}</span>
+        <span style="display:flex;align-items:center;gap:8px">
+          <span style="font-size:11px;font-weight:700;padding:2px 9px;border-radius:10px;background:${tier.badgeBg};color:${tier.badgeText}">${tier.label}</span>
+          <span style="font-size:13px;font-weight:700;color:var(--ib-text);min-width:34px;text-align:right">${r.automated_pct}%</span>
+        </span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" style="width:${r.automated_pct}%;background:${tier.bar}"></div></div>
+    </div>`;
+  }).join('');
+}
+
+function _automationComparisonBadge(comparison) {
+  const map = {
+    'Stable': 'pass', 'Fixed': 'pass', 'Newly Covered': 'pass',
+    'Potential Regression': 'fail', 'Not Executed': 'not-exec',
+  };
+  return map[comparison] || 'not-exec';
+}
+
+function _automationRenderComparison() {
+  const el = document.getElementById('automation-comparison-tbody');
+  if (!el) return;
+  const rows = AutomationDataProvider.getReleaseComparison('26B', '26C');
+  el.innerHTML = rows.map(r => `
+    <tr>
+      <td>${_esc(r.test_id)} &mdash; ${_esc(r.scenario)}</td>
+      <td>${_esc(r.module)}</td>
+      <td>${_esc(r.result_26b)}</td>
+      <td>${_esc(r.result_26c)}</td>
+      <td><span class="status-badge ${_automationComparisonBadge(r.comparison)}">${_esc(r.comparison)}</span></td>
+      <td><span class="kb-risk-badge kb-risk-${_esc(r.impact === 'None' ? 'Low' : r.impact)}">${_esc(r.impact)}</span></td>
+    </tr>`).join('');
+}
+
+function _automationRenderRegressionSummary() {
+  const el = document.getElementById('automation-regression-summary');
+  if (!el) return;
+  const s = AutomationDataProvider.getRegressionSummary();
+  const releaseBlock = (label, rel) => `
+    <div class="card" style="margin:0">
+      <div class="card-title" style="margin-bottom:8px">Release ${_esc(label)}</div>
+      <div style="font-size:13px;line-height:1.8">
+        <div>Tests Executed: <strong>${rel.tests_executed.toLocaleString()}</strong></div>
+        <div>Passed: <strong>${rel.passed.toLocaleString()}</strong></div>
+        <div>Failed: <strong>${rel.failed.toLocaleString()}</strong></div>
+        <div>Blocked: <strong>${rel.blocked.toLocaleString()}</strong></div>
+        <div>Pass Rate: <strong>${rel.pass_rate_pct}%</strong></div>
+      </div>
+    </div>`;
+  el.innerHTML = releaseBlock('26B', s.release_26b) + releaseBlock('26C', s.release_26c) + `
+    <div style="grid-column:1/-1;border-top:1px solid #e5e7eb;padding-top:12px;font-size:13px">
+      <strong>Regression Impact</strong>
+      <ul style="margin:6px 0 0;padding-left:18px;color:var(--ib-text-2)">
+        <li>${s.impact.behavior_changed} tests changed behavior</li>
+        <li>${s.impact.needs_script_update} tests require script updates</li>
+        <li>${s.impact.needs_new_test_data} tests require new test data</li>
+        <li>${s.impact.needs_navigation_update} tests require navigation updates</li>
+        <li>${s.impact.needs_functional_review} tests require functional review</li>
+      </ul>
+    </div>`;
+}
+
+function _automationRenderImpacted() {
+  const el = document.getElementById('automation-impacted-tbody');
+  if (!el) return;
+  const rows = AutomationDataProvider.getImpactedTests();
+  el.innerHTML = rows.map(t => `
+    <tr>
+      <td>${_esc(t.test_id)}</td>
+      <td>${_esc(t.name)}</td>
+      <td>${_esc(t.module)}</td>
+      <td>${_esc(t.release)}</td>
+      <td>${_esc(t.failure_type)}</td>
+      <td><span class="kb-risk-badge kb-risk-${_esc(t.severity)}">${_esc(t.severity)}</span></td>
+      <td>${_esc(t.status)}</td>
+      <td>${_esc(t.action)}</td>
+    </tr>`).join('');
+}
+
+function _automationRenderRuns() {
+  const el = document.getElementById('automation-runs-tbody');
+  if (!el) return;
+  const rows = _automationExtraRuns.concat(AutomationDataProvider.getRecentRuns());
+  el.innerHTML = rows.map(r => {
+    const running = r.status === 'Running';
+    return `
+    <tr style="cursor:pointer" onclick="automationRunDetailOpen('${_esc(r.run_id)}')">
+      <td>${_esc(r.run_id)}</td>
+      <td>${_esc(r.release)}</td>
+      <td>${_esc(r.environment)}</td>
+      <td>${_esc(r.scope || 'Full Regression Suite')}</td>
+      <td>${running ? '—' : r.tests.toLocaleString()}</td>
+      <td>${running ? '—' : `<span class="status-badge pass">${r.passed.toLocaleString()}</span>`}</td>
+      <td>${running ? '—' : (r.failed > 0 ? `<span class="status-badge fail">${r.failed.toLocaleString()}</span>` : r.failed)}</td>
+      <td>${running ? '—' : r.pass_rate_pct + '%'}</td>
+      <td><span class="status-badge ${_automationStatusBadgeClass(r.status)}">${_esc(r.status)}</span></td>
+      <td>${_esc(r.date)}</td>
+    </tr>`;
+  }).join('');
+}
+
+function automationRunDetailOpen(runId) {
+  const run = _automationExtraRuns.find(r => r.run_id === runId) || AutomationDataProvider.getRunDetail(runId);
+  if (!run) return;
+  document.getElementById('automation-run-modal-title').textContent = run.run_id;
+  document.getElementById('automation-run-modal-meta').innerHTML =
+    `${_esc(run.release)} &middot; ${_esc(run.environment)} &middot; ${_esc(run.scope || 'Full Regression Suite')} &middot; ${_esc(run.date)} &middot; <span class="status-badge ${_automationStatusBadgeClass(run.status)}">${_esc(run.status)}</span>`;
+
+  if (run.status === 'Running') {
+    document.getElementById('automation-run-modal-body').innerHTML = `
+      <div style="text-align:center;padding:20px 10px">
+        <div style="font-size:14px;color:var(--ib-text)">Execution in progress.</div>
+        <div style="font-size:13px;color:var(--ib-text-2);margin-top:6px">${_esc(run.notes)}</div>
+        <div style="font-size:12px;color:var(--ib-text-2);margin-top:10px">Started: ${_esc(run.start_time)}</div>
+      </div>`;
+    document.getElementById('automation-run-modal').classList.remove('hidden');
+    return;
+  }
+
+  const passPct = Math.round((run.passed / run.tests) * 1000) / 10;
+  const failPct = Math.round((run.failed / run.tests) * 1000) / 10;
+  const blockPct = Math.max(0, 100 - passPct - failPct);
+  const stat = (label, value) => `
+    <div style="text-align:center;padding:10px 6px;border:1px solid #e5e7eb;border-radius:6px">
+      <div style="font-size:20px;font-weight:800;color:var(--ib-text)">${value}</div>
+      <div style="font-size:11px;color:var(--ib-text-2);text-transform:uppercase;letter-spacing:.04em;margin-top:2px">${label}</div>
+    </div>`;
+
+  document.getElementById('automation-run-modal-body').innerHTML = `
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:16px">
+      ${stat('Tests', run.tests.toLocaleString())}
+      ${stat('Passed', run.passed.toLocaleString())}
+      ${stat('Failed', run.failed.toLocaleString())}
+      ${stat('Blocked', run.blocked.toLocaleString())}
+    </div>
+    <div style="margin-bottom:16px">
+      <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px">
+        <span style="font-weight:600">Pass Rate</span><span>${run.pass_rate_pct}%</span>
+      </div>
+      <div style="height:10px;border-radius:5px;overflow:hidden;display:flex;background:#e5e7eb">
+        <div style="width:${passPct}%;background:#16a34a" title="Passed ${passPct}%"></div>
+        <div style="width:${failPct}%;background:#dc2626" title="Failed ${failPct}%"></div>
+        <div style="width:${blockPct}%;background:#9ca3af" title="Blocked ${blockPct}%"></div>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:13px;margin-bottom:14px">
+      <div><strong>Start:</strong> ${_esc(run.start_time)}</div>
+      <div><strong>End:</strong> ${_esc(run.end_time)}</div>
+    </div>
+    <div style="font-size:13px;color:var(--ib-text-2);border-top:1px solid #e5e7eb;padding-top:12px">${_esc(run.notes)}</div>`;
+  document.getElementById('automation-run-modal').classList.remove('hidden');
+}
+
+function automationRunDetailClose() {
+  document.getElementById('automation-run-modal').classList.add('hidden');
+}
+
+function _automationToast(title, sub) {
+  const toast = document.getElementById('automation-toast');
+  if (!toast) return;
+  document.getElementById('automation-toast-title').textContent = title;
+  document.getElementById('automation-toast-sub').textContent = sub || '';
+  toast.classList.remove('hidden');
+  setTimeout(() => toast.classList.add('hidden'), 6000);
+}
+
+function automationRunSimulate() {
+  const btn = document.getElementById('automation-run-btn');
+  const sel = document.getElementById('automation-suite-select');
+  const statusEl = document.getElementById('automation-run-status');
+  if (!btn || btn.disabled || _automationRunInProgress) return;
+
+  const scopeValue = sel ? sel.value : 'all';
+  const now = new Date();
+  const fmt = (d) => d.toLocaleString('en-US', { year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false }) + ' local';
+  const runId = 'REG-26C-' + now.getTime().toString().slice(-5);
+
+  AutomationDataProvider.runRegression(
+    scopeValue,
+    (label, i, total) => { if (statusEl) statusEl.textContent = `(${i + 1}/${total}) ${label}…`; },
+    (info) => {
+      // Fires immediately (see automation_data.js) with the suite's label
+      // and test count — this is what actually starts the "in progress"
+      // state; the stage labels above are just visual feedback on top of it.
+      _automationRunInProgress = true;
+      _automationRunningLabel = info.label;
+      _automationToast('Regression automation initiated successfully.', `${info.label} — ${info.testCount.toLocaleString()} tests queued.`);
+
+      _automationExtraRuns.unshift({
+        run_id: runId, release: '26C', environment: 'Test', scope: info.label,
+        tests: info.testCount, passed: 0, failed: 0, blocked: 0, pass_rate_pct: 0,
+        status: 'Running', date: now.toLocaleDateString('en-US', { month: 'short', day: '2-digit', year: 'numeric' }),
+        start_time: fmt(now), end_time: '—',
+        notes: `Executing ${info.testCount.toLocaleString()} tests. A detailed report will be shared via Slack and email once the run completes.`,
+      });
+      _automationRenderRuns();
+      _automationApplyRunInProgressState();
+    },
+    () => {
+      // Stage sequence has finished — drop back to the persistent in-progress
+      // message instead of freezing on the last stage's label.
+      _automationApplyRunInProgressState();
+    }
+  );
+}
+
 async function platformDashInit() {
   if (_dashLoaded) return;
   await platformDashRefresh();

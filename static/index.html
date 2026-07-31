@@ -110,6 +110,14 @@
   </a>
 
   <div class="sidebar-divider"></div>
+  <div class="sidebar-section-label">QUALITY ENGINEERING</div>
+  <a class="nav-item" onclick="navigateTo('automation'); automationInit();" data-page="automation">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+    Test Automation &amp; Regression
+    <span class="ng-nav-badge">NEW</span>
+  </a>
+
+  <div class="sidebar-divider"></div>
   <div class="sidebar-section-label">PLATFORM</div>
   <a class="nav-item" onclick="navigateTo('platform-dash'); platformDashInit();" data-page="platform-dash">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
@@ -2353,6 +2361,127 @@
   <div id="dash-heatmap" style="display:none"></div>
 </div><!-- /page-platform-dash -->
 
+<!-- ═══════════════════ PAGE: TEST AUTOMATION & REGRESSION ═══════════════════
+     Frontend/demo-only. Data source: static/automation_data.js
+     (AutomationDataProvider — mock data, no backend endpoints exist yet).
+     ═══════════════════════════════════════════════════════════════════════ -->
+<div id="page-automation" class="page hidden">
+  <div class="page-header">
+    <div>
+      <div class="page-eyebrow">Quality Engineering</div>
+      <h1 class="page-title">Test Automation &amp; Regression Assurance</h1>
+      <p class="page-subtitle">Automated testing and continuous regression validation for Oracle Fusion applications.</p>
+    </div>
+  </div>
+
+  <!-- ═══ DASHBOARD (always visible, top of page) ═══ -->
+
+  <!-- Hero: project summary -->
+  <div class="card" id="automation-summary-bar" style="display:flex;flex-wrap:wrap;gap:28px;border-top:3px solid var(--ib-charcoal)">
+    <div style="color:var(--ib-text-2);font-size:13px">Loading…</div>
+  </div>
+
+  <!-- Primary action bar -->
+  <div class="card" style="margin-top:14px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;padding:22px;background:linear-gradient(180deg,#fff7f8 0%,#ffffff 100%);border:1px solid var(--ib-red-soft)">
+    <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px">
+      <select id="automation-suite-select" class="field-input" style="width:auto" onchange="_automationUpdateRunButtonLabel()">
+        <!-- Options populated from AutomationDataProvider.getSuiteOptions() -->
+      </select>
+      <button class="btn-primary" id="automation-run-btn" onclick="automationRunSimulate()" style="font-size:15px;padding:12px 28px">&#9654; Run Regression Automation</button>
+    </div>
+    <div id="automation-run-status" style="font-size:13px;color:var(--ib-text-2);min-height:18px;width:100%"></div>
+  </div>
+
+  <!-- Executive KPI row -->
+  <div class="stats-row" id="automation-kpi-row" style="grid-template-columns:repeat(auto-fill,minmax(150px,1fr));margin-top:14px"></div>
+
+  <!-- ═══ RUN HISTORY (always visible, directly under the dashboard) ═══ -->
+  <div class="card" style="margin-top:14px">
+    <div class="card-title" style="margin-bottom:10px">Run History <span style="font-weight:400;color:var(--ib-text-2);font-size:12px">&mdash; most recent execution first</span></div>
+    <div style="overflow-x:auto">
+      <table class="tc-steps-table" style="width:100%">
+        <thead>
+          <tr><th>Execution</th><th>Release</th><th>Environment</th><th>Scope</th><th>Tests</th><th>Passed</th><th>Failed</th><th>Pass Rate</th><th>Status</th><th>Date</th></tr>
+        </thead>
+        <tbody id="automation-runs-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ═══ SUB-SECTIONS (tabbed) ═══ -->
+  <div class="input-toggle" style="margin-top:18px;flex-wrap:wrap">
+    <button class="toggle-btn active" id="automation-tab-coverage" onclick="automationTabSelect('coverage')">Automation Coverage</button>
+    <button class="toggle-btn" id="automation-tab-repository" onclick="automationTabSelect('repository')">Test Repository</button>
+    <button class="toggle-btn" id="automation-tab-comparison" onclick="automationTabSelect('comparison')">Release Comparison (26B vs 26C)</button>
+    <button class="toggle-btn" id="automation-tab-impacted" onclick="automationTabSelect('impacted')">Failed &amp; Impacted Tests</button>
+  </div>
+
+  <!-- Test repository -->
+  <div id="automation-panel-repository" class="card hidden" style="margin-top:0;border-top-left-radius:0">
+    <div class="card-title">Test Repository <span style="font-weight:400;color:var(--ib-text-2);font-size:12px">&mdash; reusable Oracle Fusion automation assets</span></div>
+    <div id="automation-repo-count" style="font-size:12px;color:var(--ib-text-2);margin:4px 0 8px"></div>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;margin:12px 0">
+      <select id="automation-filter-module" class="field-input" style="width:auto" onchange="_automationRenderRepository()">
+        <option value="">All Modules</option>
+      </select>
+      <select id="automation-filter-type" class="field-input" style="width:auto" onchange="_automationRenderRepository()">
+        <option value="">All Test Types</option>
+      </select>
+      <select id="automation-filter-status" class="field-input" style="width:auto" onchange="_automationRenderRepository()">
+        <option value="">All Automation Statuses</option>
+      </select>
+    </div>
+    <div style="overflow-x:auto">
+      <table class="tc-steps-table" style="width:100%">
+        <thead>
+          <tr>
+            <th>Test ID</th><th>Name</th><th>Module</th><th>Process</th><th>Type</th>
+            <th>Automation Status</th><th>Last Execution</th><th>Last Result</th><th>Release Coverage</th>
+          </tr>
+        </thead>
+        <tbody id="automation-repo-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Automation coverage by module -->
+  <div id="automation-panel-coverage" class="card" style="margin-top:0;border-top-left-radius:0">
+    <div class="card-title" style="margin-bottom:12px">Automation Coverage by Module</div>
+    <div id="automation-coverage-bars" style="display:flex;flex-direction:column;gap:10px"></div>
+  </div>
+
+  <!-- Release regression comparison (test-level) + regression summary -->
+  <div id="automation-panel-comparison" class="card hidden" style="margin-top:0;border-top-left-radius:0">
+    <div class="card-title">Release Regression Comparison (26B vs 26C)</div>
+    <p style="font-size:12px;color:var(--ib-text-2);margin:4px 0 12px">The same representative regression scenarios, executed against the 26B production baseline and 26C on our Test instance ahead of its August 2026 GA.</p>
+    <div style="overflow-x:auto">
+      <table class="tc-steps-table" style="width:100%">
+        <thead>
+          <tr><th>Test Scenario</th><th>Module</th><th>26B Result</th><th>26C Result</th><th>Comparison</th><th>Impact</th></tr>
+        </thead>
+        <tbody id="automation-comparison-tbody"></tbody>
+      </table>
+    </div>
+    <div class="card-title" style="margin:20px 0 12px">Regression Results Summary</div>
+    <div id="automation-regression-summary" style="display:grid;grid-template-columns:1fr 1fr;gap:16px"></div>
+  </div>
+
+  <!-- Failed / impacted tests -->
+  <div id="automation-panel-impacted" class="card hidden" style="margin-top:0;border-top-left-radius:0">
+    <div class="card-title">Failed &amp; Impacted Tests</div>
+    <p style="font-size:12px;color:var(--ib-text-2);margin:4px 0 12px">Tests requiring attention after the release comparison &mdash; connects conceptually to Release Impact Analysis findings.</p>
+    <div style="overflow-x:auto">
+      <table class="tc-steps-table" style="width:100%">
+        <thead>
+          <tr><th>Test ID</th><th>Name</th><th>Module</th><th>Release</th><th>Failure Type</th><th>Severity</th><th>Status</th><th>Recommended Action</th></tr>
+        </thead>
+        <tbody id="automation-impacted-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+
+</div><!-- /page-automation -->
+
 
 <!-- ─────────────── PAGE: KNOWLEDGE GRAPH ─────────────── -->
 <div id="page-platform-kg" class="page hidden">
@@ -2659,7 +2788,8 @@
 
 </main>
 
-<script src="portal.js?v=20260730a"></script>
+<script src="automation_data.js?v=20260730i"></script>
+<script src="portal.js?v=20260730i"></script>
 
 <!-- ─── Navigation Warning Modal ─────────────────────────────────── -->
 <div id="nav-warn-modal" class="modal-overlay hidden">
@@ -2734,6 +2864,38 @@
     <div class="training-toast-sub" id="training-toast-sub">Result available for Claude, Grok, OpenAI &amp; Gemini</div>
   </div>
   <button class="training-toast-close" onclick="document.getElementById('training-toast').classList.add('hidden')" title="Dismiss">&#10005;</button>
+</div>
+
+<!-- ─── Automation Toast (Test Automation & Regression page only) ─── -->
+<div id="automation-toast" class="training-toast hidden">
+  <div class="training-toast-icon">&#9881;</div>
+  <div class="training-toast-body">
+    <div class="training-toast-title" id="automation-toast-title">Regression automation initiated successfully.</div>
+    <div class="training-toast-sub" id="automation-toast-sub"></div>
+  </div>
+  <button class="training-toast-close" onclick="document.getElementById('automation-toast').classList.add('hidden')" title="Dismiss">&#10005;</button>
+</div>
+
+<!-- ─── Automation Run Detail Modal (Test Automation & Regression page only) ─── -->
+<div id="automation-run-modal" class="tc-modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="automation-run-modal-title">
+  <div class="tc-modal-box" style="max-width:600px">
+    <div class="tc-modal-header">
+      <div class="tc-modal-header-left">
+        <span class="tc-modal-eyebrow">Automation Run</span>
+        <h2 class="tc-modal-title" id="automation-run-modal-title">&nbsp;</h2>
+        <div class="tc-modal-meta" id="automation-run-modal-meta"></div>
+      </div>
+      <div class="tc-modal-header-right">
+        <button class="tc-modal-close-btn" onclick="automationRunDetailClose()" title="Close">&#10005;</button>
+      </div>
+    </div>
+    <div class="tc-modal-body">
+      <div id="automation-run-modal-body" style="font-size:13px;line-height:1.7"></div>
+    </div>
+    <div class="tc-modal-footer">
+      <button class="btn-secondary" onclick="automationRunDetailClose()">Close</button>
+    </div>
+  </div>
 </div>
 
 <!-- ══════════════════════════════════════════════════════════════
