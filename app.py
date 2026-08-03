@@ -765,7 +765,7 @@ async def run_generation_job(job_id: str, file_path: str, params: dict, user_id:
             # inside generate_test_cases() BEFORE the KB-first merge above
             # (line ~598) appended kb_sourced_tcs to test_data["test_cases"]
             # — spreading alone left the portal's stat cards showing the
-            # pre-merge AI-only counts (e.g. 51 test cases, Positive/Negative/
+            # pre-merge AI-only counts (e.g. 51 test cases, Positive/Validation/
             # Boundary/Security summing to only the AI-generated subset) while
             # the actual Excel/JSON output correctly had more (e.g. 103, with
             # every KB-first case hardcoded test_type="Positive"). Not
@@ -774,7 +774,7 @@ async def run_generation_job(job_id: str, file_path: str, params: dict, user_id:
             "test_cases_count":      tc_count,
             "scenarios_count":       sc_count,
             "positive_count":        sum(1 for tc in _final_tcs if tc.get("test_type") == "Positive"),
-            "negative_count":        sum(1 for tc in _final_tcs if tc.get("test_type") == "Negative"),
+            "negative_count":        sum(1 for tc in _final_tcs if tc.get("test_type") == "Validation"),
             "boundary_count":        sum(1 for tc in _final_tcs if tc.get("test_type") == "Boundary"),
             "security_count":        sum(1 for tc in _final_tcs if tc.get("test_type") == "Security"),
             "integration_count":     sum(1 for tc in _final_tcs if tc.get("test_type") == "Integration"),
@@ -3121,7 +3121,7 @@ async def kb_download_template(current_user: dict = Depends(get_current_user)):
         ("• TC ID — fill only on the first step row of each test case. Leave blank for continuation rows.", False, "000000", 9),
         ("• Pillar — Functional / Integration / Security / Performance (fill on first row only)", False, "000000", 9),
         ("• Module — e.g. Procurement, Finance, HCM, SCM, Projects, Manufacturing", False, "000000", 9),
-        ("• Test Type — Positive / Negative / Boundary / Security", False, "000000", 9),
+        ("• Test Type — Positive / Validation / Boundary / Security", False, "000000", 9),
         ("• Priority — P1 / P2 / P3", False, "000000", 9),
         ("• Navigation Path — full Oracle path e.g. Navigator > Procurement > Purchase Orders > Create Order", False, "000000", 9),
         ("• Action — granular UI action e.g. 'Click the Supplier field and enter ACME Supplies Corp'", False, "000000", 9),
@@ -3130,7 +3130,7 @@ async def kb_download_template(current_user: dict = Depends(get_current_user)):
         ("", False, "000000", 9),
         ("TIPS FOR BEST AI TRAINING", True, "1E3C78", 11),
         ("• Include at least 5-10 test cases per module for meaningful improvement", False, "000000", 9),
-        ("• Mix Positive, Negative, and Boundary test types", False, "000000", 9),
+        ("• Mix Positive, Validation, and Boundary test types", False, "000000", 9),
         ("• Use your real Oracle instance navigation paths", False, "000000", 9),
         ("• The more specific your test data values, the better the AI learns", False, "000000", 9),
         ("• You can directly re-upload any generated Excel output from this portal", False, "000000", 9),
@@ -3705,23 +3705,23 @@ async def run_scenario_job(job_id: str, params: dict, user_id: int = 0):
             _scenario_frs.append({"id": "FR-002", "process_id": "BP-001",
                 "description": f"Data validation and mandatory field enforcement for: {objective or module}",
                 "acceptance_criteria": "System enforces mandatory fields, rejects invalid values with specific Oracle error messages",
-                "test_types_needed": ["Negative"]})
+                "test_types_needed": ["Validation"]})
         if l2_val or l3_val:
             _scenario_frs.append({"id": "FR-003", "process_id": "BP-001",
                 "description": f"Business rule and approval workflow validation for {l2_val or l3_val or module}",
                 "acceptance_criteria": "Approval routing correct, business rules enforced, status transitions verified",
-                "test_types_needed": ["Positive", "Negative"]})
+                "test_types_needed": ["Positive", "Validation"]})
         if user_steps:
             _scenario_frs.append({"id": "FR-004", "process_id": "BP-001",
                 "description": f"User-specified test scope: {user_steps[:200]}",
                 "acceptance_criteria": expected or "Steps execute as specified",
-                "test_types_needed": ["Positive", "Negative"]})
+                "test_types_needed": ["Positive", "Validation"]})
         # Always ensure at least one FR
         if not _scenario_frs:
             _scenario_frs.append({"id": "FR-001", "process_id": "BP-001",
                 "description": f"{module} core functionality verification",
                 "acceptance_criteria": "Transaction completes and data is persisted correctly",
-                "test_types_needed": ["Positive", "Negative"]})
+                "test_types_needed": ["Positive", "Validation"]})
 
         requirements = {
             "module": module, "release": oracle_release,

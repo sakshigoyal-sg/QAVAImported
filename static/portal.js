@@ -1219,7 +1219,7 @@ function tgShowResults(data) {
     { value: stats.scenarios_count || 0, label: 'Scenarios', color: '#1E3C78' },
     { value: stats.test_cases_count || 0, label: 'Test Cases', color: '#C50034' },
     { value: stats.positive_count || 0, label: 'Positive', color: '#065f46' },
-    { value: stats.negative_count || 0, label: 'Negative', color: '#991b1b' },
+    { value: stats.negative_count || 0, label: 'Validation', color: '#991b1b' },
     { value: stats.boundary_count || 0, label: 'Boundary', color: '#b45309' },
     { value: stats.security_count || 0, label: 'Security', color: '#9d174d' },
     { value: stats.requirements_covered || 0, label: 'Req. Covered', color: '#1a7a3c' },
@@ -2413,7 +2413,7 @@ function _tcRender(idx) {
   if (metaEl) metaEl.textContent = [module, release, role].filter(Boolean).join(' \u00b7 ');
 
   // Badges
-  const typeColors = { Positive:'#15803d', Negative:'#ea1b3d', Boundary:'#b45309', Security:'#7c1fa8', Integration:'#1e40af' };
+  const typeColors = { Positive:'#15803d', Validation:'#ea1b3d', Boundary:'#b45309', Security:'#7c1fa8', Integration:'#1e40af' };
   const prioColors = { P1:'#ea1b3d', P2:'#b45309', P3:'#15803d', High:'#ea1b3d', Medium:'#b45309', Low:'#15803d' };
   let badges = '';
   if (testType) {
@@ -3181,7 +3181,7 @@ function kbRenderList(entries) {
       statsHtml = `<div class="history-stats">
         <span><strong>${summary.test_cases_count || 0}</strong> test cases</span>
         <span>${summary.requirements_count || 0} requirements</span>
-        <span>${summary.positive_count || 0} pos / ${summary.negative_count || 0} neg / ${summary.boundary_count || 0} boundary</span>
+        <span>${summary.positive_count || 0} pos / ${summary.negative_count || 0} validation / ${summary.boundary_count || 0} boundary</span>
         <span>${summary.elapsed_seconds ? summary.elapsed_seconds + 's' : ''}</span>
         <span title="Number of times the match engine reused or adapted this entry for a later job">${usageCount > 0 ? `&#9851; Reused ${usageCount}x` : 'Not yet reused'}</span>
       </div>`;

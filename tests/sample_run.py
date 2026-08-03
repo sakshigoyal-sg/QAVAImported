@@ -83,7 +83,7 @@ MOCK_REQUIREMENTS = {
             "process_id": "BP-001",
             "acceptance_criteria": "PO cannot be submitted without Supplier, Ship-to, Bill-to, and at least one line",
             "data_elements": ["Supplier", "Ship-to Location", "Bill-to Location", "PO Line"],
-            "test_types_needed": ["Positive", "Negative", "Boundary"],
+            "test_types_needed": ["Positive", "Validation", "Boundary"],
         },
         {
             "id": "FR-002",
@@ -91,7 +91,7 @@ MOCK_REQUIREMENTS = {
             "process_id": "BP-001",
             "acceptance_criteria": "POs above $10,000 route to Manager; above $50,000 route to Director",
             "data_elements": ["PO Amount", "Approval Hierarchy"],
-            "test_types_needed": ["Positive", "Negative", "Boundary"],
+            "test_types_needed": ["Positive", "Validation", "Boundary"],
         },
         {
             "id": "FR-003",
@@ -99,7 +99,7 @@ MOCK_REQUIREMENTS = {
             "process_id": "BP-002",
             "acceptance_criteria": "Invoice quantity and price within 5% tolerance of PO and Receipt",
             "data_elements": ["Invoice Quantity", "Invoice Price", "Receipt Quantity", "PO Price"],
-            "test_types_needed": ["Positive", "Negative", "Boundary"],
+            "test_types_needed": ["Positive", "Validation", "Boundary"],
         },
     ],
     "integrations": ["Oracle Payables", "Oracle Inventory", "Supplier Portal"],
@@ -188,8 +188,8 @@ MOCK_TEST_DATA = {
             "tc_id": "TC-PRO-002",
             "scenario_id": "TS-001",
             "requirement_id": "FR-001",
-            "tc_name": "Submit PO without mandatory Supplier field — Negative",
-            "test_type": "Negative",
+            "tc_name": "Submit PO without mandatory Supplier field — Validation",
+            "test_type": "Validation",
             "priority": "P1",
             "preconditions": ["Buyer role assigned"],
             "steps": [
@@ -861,21 +861,21 @@ def test_mock_ai_pipeline():
     assert stats["scenarios_count"] == 2
     ok(f"Mock test data: {stats['test_cases_count']} test cases, {stats['scenarios_count']} scenarios")
 
-    # Verify positive/negative/boundary counts match the fixture's own data
+    # Verify positive/validation/boundary counts match the fixture's own data
     # (2026-07-30: no longer hardcoded to "exactly 1 each" — that literally
     # encoded the fixed-1-Positive-per-FR bug as correct behavior. This still
     # catches a real regression in build_json/counting logic, just without
     # assuming a single Positive case is the only valid shape.)
     tcs = test_data["test_cases"]
     pos = sum(1 for tc in tcs if tc["test_type"] == "Positive")
-    neg = sum(1 for tc in tcs if tc["test_type"] == "Negative")
+    neg = sum(1 for tc in tcs if tc["test_type"] == "Validation")
     bnd = sum(1 for tc in tcs if tc["test_type"] == "Boundary")
     expected_pos = sum(1 for tc in test_data["test_cases"] if tc["test_type"] == "Positive")
-    expected_neg = sum(1 for tc in test_data["test_cases"] if tc["test_type"] == "Negative")
+    expected_neg = sum(1 for tc in test_data["test_cases"] if tc["test_type"] == "Validation")
     expected_bnd = sum(1 for tc in test_data["test_cases"] if tc["test_type"] == "Boundary")
     assert pos == expected_pos and neg == expected_neg and bnd == expected_bnd
     assert pos >= 1, "at least one Positive case expected"
-    ok(f"Test case types: {pos} Positive, {neg} Negative, {bnd} Boundary")
+    ok(f"Test case types: {pos} Positive, {neg} Validation, {bnd} Boundary")
 
     # Verify steps exist on all test cases
     for tc in tcs:
