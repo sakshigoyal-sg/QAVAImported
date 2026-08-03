@@ -265,7 +265,7 @@ def generate_for_scope(
     process_id / fr_ids narrow which FRs to generate for (both optional —
     neither given means every FR in `requirements`). test_type/count, if
     given, are passed through as an instruction in context_block (steering
-    the model toward e.g. "3 Negative cases") rather than a hard filter,
+    the model toward e.g. "3 Validation cases") rather than a hard filter,
     since the model — not this function — decides how many cases to emit
     per FR. feedback (for "regenerate, too generic") is appended the same
     way, reusing _build_chunk_prompt's existing context_block parameter —
@@ -419,7 +419,7 @@ def generate_without_inventory(
         "guess a release number (e.g. \"26A:\") in the test case name or description; just "
         "describe the action and expected outcome directly. "
         "Each test case MUST have a 'preconditions' list (exact role name, exact data/config "
-        "prerequisite — never empty) and a 'test_type' (Positive/Negative/Boundary/Security). "
+        "prerequisite — never empty) and a 'test_type' (Positive/Validation/Boundary/Security). "
         "Break every test case's 'steps' into a MINIMUM of 6 separate atomic step objects — "
         "login, navigate, open the task, enter each field individually, save and verify. Never "
         "collapse the whole flow into a single step; each step object needs its own 'action' and "

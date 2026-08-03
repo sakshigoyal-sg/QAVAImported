@@ -50,7 +50,7 @@ def _recompute_stats(stats: dict, all_test_cases: list) -> dict:
     stats = dict(stats)
     stats["test_cases_count"]     = len(all_test_cases)
     stats["positive_count"]       = sum(1 for tc in all_test_cases if tc.get("test_type") == "Positive")
-    stats["negative_count"]       = sum(1 for tc in all_test_cases if tc.get("test_type") == "Negative")
+    stats["negative_count"]       = sum(1 for tc in all_test_cases if tc.get("test_type") == "Validation")
     stats["boundary_count"]       = sum(1 for tc in all_test_cases if tc.get("test_type") == "Boundary")
     stats["security_count"]       = sum(1 for tc in all_test_cases if tc.get("test_type") == "Security")
     stats["integration_count"]    = sum(1 for tc in all_test_cases if tc.get("test_type") == "Integration")
@@ -190,13 +190,13 @@ def build_excel(requirements: dict, test_data: dict, params: dict, job_id: str, 
 
     # Stats cards row — every category _recompute_stats tracks gets its own
     # tile so the row always sums to Total Test Cases. Previously only
-    # Positive/Negative/Boundary were shown, silently dropping Security/
+    # Positive/Validation/Boundary were shown, silently dropping Security/
     # Integration/Reconciliation/Resilience cases from the visible total
     # (invisible on documents with none of those, but confirmed live on a
     # 47-case run where the 3 visible tiles summed to 41, not 47).
     dark_purple_fill = PatternFill("solid", fgColor="4A2E6B")
     dark_teal_fill = PatternFill("solid", fgColor="1A5C5C")
-    stat_labels = ["Total Scenarios", "Total Test Cases", "Positive", "Negative", "Boundary",
+    stat_labels = ["Total Scenarios", "Total Test Cases", "Positive", "Validation", "Boundary",
                    "Security", "Integration", "Reconciliation", "Resilience", "Req. Covered"]
     stat_values = [
         stats.get("scenarios_count", len(scenarios)),
@@ -438,7 +438,7 @@ def build_excel(requirements: dict, test_data: dict, params: dict, job_id: str, 
     ws5.freeze_panes = "A2"
 
     td_headers = ["TC ID", "Test Case Name", "Test Type", "Data Requirements",
-                  "Valid Values / Examples", "Invalid Values (for Negative)", "Automation Notes"]
+                  "Valid Values / Examples", "Invalid Values (for Validation)", "Automation Notes"]
     td_widths = {1: 14, 2: 35, 3: 13, 4: 40, 5: 35, 6: 35, 7: 35}
 
     for col_idx, header in enumerate(td_headers, 1):
@@ -466,8 +466,8 @@ def build_excel(requirements: dict, test_data: dict, params: dict, job_id: str, 
             tc.get("tc_name", ""),
             test_type,
             data_requirements,
-            valid_examples if test_type != "Negative" else "N/A (negative test)",
-            valid_examples if test_type == "Negative" else "N/A (positive test)",
+            valid_examples if test_type != "Validation" else "N/A (validation test)",
+            valid_examples if test_type == "Validation" else "N/A (positive test)",
             _safe(tc.get("oracle_notes")),
         ]
         for col_idx, val in enumerate(row_data, 1):
@@ -625,7 +625,7 @@ def build_excel_chat(requirements: dict, test_data: dict, params: dict, job_id: 
     c.alignment = Alignment(horizontal="center", vertical="center")
     ws1.row_dimensions[2].height = 22
 
-    stat_labels = ["Total Test Cases", "Positive", "Negative", "Boundary"]
+    stat_labels = ["Total Test Cases", "Positive", "Validation", "Boundary"]
     stat_values = [
         stats.get("test_cases_count", len(test_cases)),
         stats.get("positive_count", 0),
@@ -906,7 +906,7 @@ def build_word(requirements: dict, test_data: dict, params: dict, job_id: str, o
     _kv("Total Test Scenarios", str(stats.get("scenarios_count", len(scenarios))))
     _kv("Total Test Cases", str(stats.get("test_cases_count", len(test_cases))))
     _kv("Positive Tests", str(stats.get("positive_count", 0)))
-    _kv("Negative Tests", str(stats.get("negative_count", 0)))
+    _kv("Validation Tests", str(stats.get("negative_count", 0)))
     _kv("Boundary Tests", str(stats.get("boundary_count", 0)))
     _kv("Security Tests", str(stats.get("security_count", 0)))
     _kv("Integration Tests", str(stats.get("integration_count", 0)))

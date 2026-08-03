@@ -1,7 +1,7 @@
 """
 L3 Gap Closer — generates real, Redwood-navigation-detailed test cases to
 close taxonomy coverage gaps (core/taxonomy_coverage.py): the same 5-type
-mandate (Positive/Negative x2/Boundary/Security — core.test_generator.
+mandate (Positive/Validation x2/Boundary/Security — core.test_generator.
 STANDARD_TEST_TYPE_MANDATE) applied per individual uncovered L3 leaf, or as
 multi-step end-to-end flows per L0 pillar considering realistic integration
 touchpoints (data/integration_catalog.json).
@@ -57,7 +57,7 @@ Return ONLY a JSON array with exactly {len(STANDARD_TEST_TYPE_MANDATE)} test cas
 [
   {{
     "tc_name": "short descriptive name",
-    "test_type": "Positive | Negative | Boundary | Security",
+    "test_type": "Positive | Validation | Boundary | Security",
     "priority": "P2",
     "preconditions": ["setup required before this test"],
     "steps": [ ... ],
@@ -224,7 +224,7 @@ Generate the full mandated set of {len(STANDARD_TEST_TYPE_MANDATE)} test cases f
     requirements = {
         "process_name": f"{l0} — Coverage Gap Closure",
         "module": l0, "release": "AUTO",
-        "summary": f"{len(all_tcs)} test case(s) (5-type mandate: Positive/Negative x2/Boundary/Security) "
+        "summary": f"{len(all_tcs)} test case(s) (5-type mandate: Positive/Validation x2/Boundary/Security) "
                     f"closing coverage for {gaps_covered}/{len(gaps)} taxonomy gap(s) in the {l0} pillar.",
         "functional_requirements": frs, "business_processes": [],
     }
@@ -233,7 +233,7 @@ Generate the full mandated set of {len(STANDARD_TEST_TYPE_MANDATE)} test cases f
         "generation_stats": {
             "scenarios_count": 0, "test_cases_count": len(all_tcs),
             "positive_count": sum(1 for t in all_tcs if t.get("test_type") == "Positive"),
-            "negative_count": sum(1 for t in all_tcs if t.get("test_type") == "Negative"),
+            "negative_count": sum(1 for t in all_tcs if t.get("test_type") == "Validation"),
             "boundary_count": sum(1 for t in all_tcs if t.get("test_type") == "Boundary"),
             "security_count": sum(1 for t in all_tcs if t.get("test_type") == "Security"),
             "requirements_covered": gaps_covered,

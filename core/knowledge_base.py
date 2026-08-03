@@ -173,7 +173,7 @@ class KnowledgeBase:
                 "requirements_count": len(requirements.get("functional_requirements", [])),
                 "elapsed_seconds": job_stats.get("elapsed_seconds", 0),
                 "positive_count":  job_stats.get("positive_count",  sum(1 for tc in all_tcs if tc.get("test_type") == "Positive")),
-                "negative_count":  job_stats.get("negative_count",  sum(1 for tc in all_tcs if tc.get("test_type") == "Negative")),
+                "negative_count":  job_stats.get("negative_count",  sum(1 for tc in all_tcs if tc.get("test_type") == "Validation")),
                 "boundary_count":  job_stats.get("boundary_count",  sum(1 for tc in all_tcs if tc.get("test_type") == "Boundary")),
                 "security_count":  job_stats.get("security_count",  sum(1 for tc in all_tcs if tc.get("test_type") == "Security")),
             },

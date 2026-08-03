@@ -1082,7 +1082,7 @@ REQUIREMENTS_SCHEMA = """{
       ],
       "error_conditions": ["<condition>: <Oracle error text>"],
       "data_elements": ["<field or data element>"],
-      "test_types_needed": ["Positive", "Negative", "Boundary", "Security"]
+      "test_types_needed": ["Positive", "Validation", "Boundary", "Security"]
     }
   ],
   "integrations": [
@@ -1098,7 +1098,7 @@ REQUIREMENTS_SCHEMA = """{
   ],
   "explicit_test_scenarios": [
     {"description": "<scenario text, close to verbatim from the document>",
-     "test_type": "Positive|Negative|Boundary|Security|Integration|Reconciliation|Resilience"}
+     "test_type": "Positive|Validation|Boundary|Security|Integration|Reconciliation|Resilience"}
   ],
   "variant_families": [
     {"family_name": "<e.g. 'Order Type', '3PL Partner', 'Item Classification', 'Facility'>",
@@ -1404,14 +1404,14 @@ TEST_CASES_SCHEMA = """{
       "tc_id": "TC-001",
       "scenario_id": "TS-001",
       "requirement_id": "FR-001",
-      "pillar": "Functional|Integration|Security|Performance",
+      "pillar": "Functional|Integration|Security|Performance — must match this case's own test_type (Integration/Reconciliation/Resilience -> Integration; Security -> Security; everything else -> Functional)",
       "module": "<Oracle module>",
       "sub_module": "<Oracle sub-module>",
       "business_context_type": "<from the requirement's business context, e.g. 'Inventory Organization' — leave blank if none applies>",
       "business_context_value": "<the specific value this case applies to, e.g. '3PL/WMS controlled facility' — leave blank if this case isn't context-specific>",
       "summary": "<one sentence: what this validates>",
       "tc_name": "<Specific, action-first description of exactly what this case validates — 8 to 15 words. Make every tc_name unique and self-explanatory. GOOD: 'Create AP Invoice with 3-Way Match Against Open PO and Confirmed Receipt' or 'Block Invoice Submission When Unit Price Exceeds PO Tolerance by 15%'. BAD: 'Accounts Payable - Invoice Entry - Positive'>",
-      "test_type": "Positive|Negative|Boundary|Security|Integration|Reconciliation|Resilience",
+      "test_type": "Positive|Validation|Boundary|Security|Integration|Reconciliation|Resilience",
       "priority": "P1|P2|P3",
       "preconditions": [
         "<exact role>",
@@ -1434,7 +1434,7 @@ TEST_CASES_SCHEMA = """{
       "expected_final_outcome": "<system state after all steps>",
       "actual_result": "",
       "status": "Not Executed",
-      "expected_error_message": "<exact Oracle error text for Negative/Boundary, else null>",
+      "expected_error_message": "<exact Oracle error text for Validation/Boundary, else null>",
       "test_data_setup": "<data setup with specific IDs/values>",
       "automation_feasibility": "High|Medium|Low",
       "automation_notes": "<what makes automation easy or hard for this test case>",
@@ -1815,7 +1815,7 @@ def _build_match_guidance_block(frs: list, matches: dict) -> str:
         tc = m["tc"]
         tc_name = tc.get("tc_name", "")
         if m["match_type"] == "reuse":
-            reuse_lines.append(f"  {fr_id}: reused existing case \"{tc_name}\" (similarity {m['score']:.2f}) — do not duplicate this as a Positive case, only generate Negative/Boundary/Security variants for {fr_id}.")
+            reuse_lines.append(f"  {fr_id}: reused existing case \"{tc_name}\" (similarity {m['score']:.2f}) — do not duplicate this as a Positive case, only generate Validation/Boundary/Security variants for {fr_id}.")
         elif m["match_type"] == "modify":
             reuse_mode = m.get("kb_reuse_mode", "ADAPT_TO_IMPLEMENTATION")
             if reuse_mode == "OPTIONAL_STANDARD_FUSION":
@@ -1854,9 +1854,9 @@ def _build_match_guidance_block(frs: list, matches: dict) -> str:
 # document-driven generation instead of a single Positive-only case.
 STANDARD_TEST_TYPE_MANDATE = [
     {"test_type": "Positive", "instruction": "happy path: all fields valid, workflow completes, record created/approved. tc_name describes the successful business outcome."},
-    {"test_type": "Negative", "instruction": "missing mandatory field: leave one required field blank and submit. tc_name states which field is missing and what Oracle error fires.",
+    {"test_type": "Validation", "instruction": "missing mandatory field: leave one required field blank and submit. tc_name states which field is missing and what Oracle error fires.",
      "relevance": "mandatory_field"},
-    {"test_type": "Negative", "instruction": "business rule violation: duplicate record, invalid combination, or amount out of tolerance. tc_name states the exact rule violated.",
+    {"test_type": "Validation", "instruction": "business rule violation: duplicate record, invalid combination, or amount out of tolerance. tc_name states the exact rule violated.",
      "relevance": "business_rule"},
     {"test_type": "Boundary", "instruction": "edge value: max character length, zero quantity, past/future date, or minimum/maximum amount. tc_name states the exact boundary tested.",
      "relevance": "boundary_field"},
@@ -1865,12 +1865,86 @@ STANDARD_TEST_TYPE_MANDATE = [
 ]
 
 
+# 2026-08-01 — real, confirmed pattern in live output: a "business rule
+# violation" scenario (STANDARD_TEST_TYPE_MANDATE's Validation instruction)
+# doesn't always end in rejection — some rules describe conditional/alternate
+# VALID behavior (e.g. "Class A/B components remain explicit pick/issue" ->
+# testing a Class A component correctly does NOT get backflushed is a
+# successful, no-error outcome, not a rejection). The model sometimes labels
+# these "Validation" anyway because the instruction text primes it to describe
+# "the resulting error/block" even when the FR's own business rule doesn't
+# actually produce one. Deterministic phrase markers, not a guess: only
+# reclassifies when the case's own expected_final_outcome/summary explicitly
+# says the transaction succeeded and contains no rejection phrase. Confirmed
+# against 14 real cases from a live run (2026-07-31 job 43ffe515) before
+# being added here — every genuine rejection case was left untouched, every
+# "succeeds, but X didn't happen, no error expected" case was reclassified.
+_SUCCESS_OUTCOME_MARKERS = (
+    "succeeds", "succeeded", "successfully", "processed successfully",
+    "no error is expected", "no error expected", "completes successfully",
+)
+_REJECTION_OUTCOME_MARKERS = (
+    "is rejected", "rejected due to", "transaction fails", "transaction is blocked",
+    "is blocked", "is denied", "is prevented from", "cannot be", "unable to",
+    "validation error", "error message is displayed", "not created", "not submitted",
+    "not approved", "fails validation",
+)
+
+
+def _reclassify_mislabeled_validations(test_cases: list) -> int:
+    """
+    Post-generation correction: a Validation case whose own documented
+    outcome describes a SUCCESSFUL transaction (the system correctly applies
+    a business rule and produces a valid alternate result, no error) is not
+    actually a rejection scenario — it's a rule-driven Boundary variant.
+    Only ever moves Validation -> Boundary; never touches any other type,
+    and never touches a case whose own text contains a rejection phrase
+    (even alongside a success phrase) or neither — those are left exactly
+    as generated rather than reclassified on a weak signal. Mutates
+    test_cases in place. Returns the number of cases reclassified, for
+    logging/diagnostics.
+    """
+    reclassified = 0
+    for tc in test_cases:
+        if tc.get("test_type") != "Validation":
+            continue
+        outcome_text = " ".join(str(tc.get(f, "") or "") for f in
+                                 ("expected_final_outcome", "summary", "tc_name")).lower()
+        has_success = any(m in outcome_text for m in _SUCCESS_OUTCOME_MARKERS)
+        has_rejection = any(m in outcome_text for m in _REJECTION_OUTCOME_MARKERS)
+        if has_success and not has_rejection:
+            note = ("Auto-reclassified from Validation to Boundary: the case's own "
+                     "documented outcome describes a successful transaction (a "
+                     "business rule correctly producing a valid alternate result), "
+                     "not a rejection.")
+            existing_notes = (tc.get("oracle_notes") or "").strip()
+            tc["oracle_notes"] = f"{existing_notes} [{note}]".strip() if existing_notes else note
+            tc["test_type"] = "Boundary"
+            reclassified += 1
+    return reclassified
+
+
+def _derive_pillar(tc: dict) -> str:
+    """QA-testing-category pillar (distinct from the Oracle module), derived
+    from the case's own test_type rather than defaulted blindly. 2026-08-02
+    fix: every case that reached the `tc.setdefault("pillar", ...)` call
+    sites used to default to "Functional" regardless of test_type whenever
+    the model omitted the field — so a real Integration or Security case
+    displayed as "Functional" in the Excel Pillar column."""
+    test_type = tc.get("test_type", "")
+    if test_type == "Security":
+        return "Security"
+    if test_type in ("Integration", "Reconciliation", "Resilience"):
+        return "Integration"
+    return "Functional"
+
+
 def _kb_match_covers_positive(match: dict) -> bool:
     """True only when a KB reuse match's own test case is itself Positive —
-    a Negative/Resilience/Integration/Boundary KB reuse does NOT excuse
+    a Validation/Resilience/Integration/Boundary KB reuse does NOT excuse
     skipping the Positive case for this FR. Fixes a real bug (2026-07-30):
     skip_positive used to fire on match_type=='reuse' alone, so an FR whose
-    only KB match happened to be a Negative case shipped with zero Positive/
+    only KB match happened to be a Validation case shipped with zero Positive/
     happy-path coverage anywhere in the deliverable."""
     if not match or match.get("match_type") != "reuse":
         return False
@@ -1912,7 +1986,7 @@ def _build_scenario_inventory(fr: dict, variant_families: list = None) -> dict:
     generation (so chunk budgeting/top-up stay deterministic), derived only
     from already-extracted fields, never invented and never numerically
     capped. Fixes the 2026-07-30 bug where Positive was hardcoded to exactly
-    1/FR while Negative got up to 2/FR: the number of scenarios returned per
+    1/FR while Validation got up to 2/FR: the number of scenarios returned per
     type now reflects exactly how many distinct, materially different
     scenarios the source document evidences for THIS FR — a FR naming 5
     demand types yields 5 Positive entries, one naming 1 yields 1, one naming
@@ -1925,15 +1999,15 @@ def _build_scenario_inventory(fr: dict, variant_families: list = None) -> dict:
     dimensions are never crossed into a Cartesian product here. If the
     document's own business/validation rule text explicitly names two
     dimensions together, that combination surfaces naturally as its own
-    Negative/Boundary business-rule scenario below, not as a Positive
+    Validation/Boundary business-rule scenario below, not as a Positive
     cross-product.
 
-    Returns {"Positive": [...], "Negative": [...], "Boundary": [...],
+    Returns {"Positive": [...], "Validation": [...], "Boundary": [...],
     "Security": [...]}, each item a dict with "label" (dedup key) and
     "instruction" (scenario-specific prompt text).
     """
     variant_families = variant_families or []
-    inventory: dict = {"Positive": [], "Negative": [], "Boundary": [], "Security": []}
+    inventory: dict = {"Positive": [], "Validation": [], "Boundary": [], "Security": []}
 
     # --- Positive: one scenario per distinct valid business path ---
     family = _consumed_variant_family_for_fr(fr, variant_families)
@@ -1971,11 +2045,11 @@ def _build_scenario_inventory(fr: dict, variant_families: list = None) -> dict:
                 "instruction": "happy path: all fields valid, workflow completes, record created/approved. tc_name describes the successful business outcome.",
             })
 
-    # --- Negative: one scenario per distinct negative signal actually present ---
+    # --- Validation: one scenario per distinct rejection signal actually present ---
     field_defs = fr.get("field_definitions", []) or []
     for f in field_defs:
         if isinstance(f, dict) and f.get("mandatory") and f.get("field"):
-            inventory["Negative"].append({
+            inventory["Validation"].append({
                 "label": f"missing_field:{f['field']}".lower(),
                 "instruction": f"leave mandatory field '{f['field']}' blank and submit. tc_name states this field is missing and what Oracle error fires.",
             })
@@ -1984,16 +2058,34 @@ def _build_scenario_inventory(fr: dict, variant_families: list = None) -> dict:
         rule_text = rule if isinstance(rule, str) else str(rule)
         if not rule_text.strip():
             continue
-        inventory["Negative"].append({
+        inventory["Validation"].append({
             "label": f"business_rule:{rule_text[:60]}".lower(),
-            "instruction": f"violate this business rule: \"{rule_text[:160]}\". tc_name states the exact rule violated and the resulting Oracle error/block.",
+            # 2026-08-01: a business rule doesn't always mean rejection — some
+            # rules describe conditional/alternate VALID behavior (e.g. "Class
+            # A/B components remain explicit pick/issue" means a Class A
+            # component correctly does NOT get backflushed, which is a
+            # successful, no-error outcome). Only label this Validation if
+            # attempting to violate the rule genuinely gets rejected/blocked
+            # with an error — if the more natural test of this rule is "the
+            # system correctly applies it and produces a valid alternate
+            # result, no error", use test_type Boundary instead, and the
+            # tc_name/expected outcome must NOT claim an error occurred when
+            # none did.
+            "instruction": (
+                f"test this business rule: \"{rule_text[:160]}\". If attempting to violate it causes "
+                f"Oracle to reject/block the transaction with an error, use test_type Validation and state "
+                f"the exact rule violated and the resulting error. If the rule instead describes correct "
+                f"alternate/conditional behavior with no error (e.g. an item class or config value routes "
+                f"to a different valid outcome), use test_type Boundary instead — do not label a "
+                f"successful, no-error outcome as Validation."
+            ),
         })
     error_conditions = fr.get("error_conditions", []) or []
     for cond in error_conditions:
         cond_text = cond if isinstance(cond, str) else (cond.get("description", "") if isinstance(cond, dict) else str(cond))
         if not cond_text.strip():
             continue
-        inventory["Negative"].append({
+        inventory["Validation"].append({
             "label": f"error_condition:{cond_text[:60]}".lower(),
             "instruction": f"trigger this documented error condition: \"{cond_text[:160]}\". tc_name states the trigger and the exact resulting error/behavior.",
         })
@@ -2048,7 +2140,7 @@ def _build_scenario_inventory(fr: dict, variant_families: list = None) -> dict:
 def _relevant_test_types_for_fr(fr: dict, variant_families: list = None) -> list:
     """
     Uncapped, document-driven scenario mandate for one FR (2026-07-30 fix).
-    Replaces the old fixed "1 Positive / up to 2 Negative / 1 Boundary /
+    Replaces the old fixed "1 Positive / up to 2 Validation / 1 Boundary /
     1 Security" quota with an enumeration of _build_scenario_inventory's
     real, evidenced scenarios — the count returned reflects exactly how many
     distinct scenarios the source document supports for this FR, never a
@@ -2056,7 +2148,7 @@ def _relevant_test_types_for_fr(fr: dict, variant_families: list = None) -> list
     """
     inventory = _build_scenario_inventory(fr, variant_families)
     relevant = []
-    for test_type in ("Positive", "Negative", "Boundary", "Security"):
+    for test_type in ("Positive", "Validation", "Boundary", "Security"):
         for scenario in inventory.get(test_type, []):
             relevant.append({"test_type": test_type, "instruction": scenario["instruction"]})
     return relevant
@@ -2135,6 +2227,26 @@ def _expected_case_count(frs: list, fr_matches: dict, test_type_mandate: list = 
     return total
 
 
+# 2026-08-02 — real, confirmed live incident: the uncapped scenario inventory
+# (_build_scenario_inventory, 2026-07-30) lets a single FR's own mandate
+# legitimately exceed the ~9-case chunk-packing budget (_pack_frs_by_budget
+# still gives that one FR its own chunk rather than dropping cases — by
+# design), but every chunk-generation call site still requested a flat
+# max_tokens=8192 (floored to 16000 for Anthropic / 32000 for Gemini inside
+# _call_ai_impl) regardless of how many cases were actually mandated. On a
+# real run (job 3f88b6bc, 2026-08-02) an FR mandating 24 cases truncated on
+# nearly every attempt ("Chunk got 8/24"), each truncation burning a repair +
+# recovery + top-up cycle, turning a ~6-minute job into 15+ minutes stuck in
+# a truncate/retry loop. Scales the request with the real expected case
+# count instead of a flat constant — 32000 matches the ceiling already
+# proven safe in this file (the existing Gemini floor above), not a new,
+# unverified value.
+def _dynamic_chunk_max_tokens(expected_cases: int) -> int:
+    """Output token budget sized to how many cases this call actually has to
+    produce, instead of a flat constant that only fits the common case."""
+    return max(8192, min(32000, 500 + expected_cases * 1300))
+
+
 def _build_chunk_prompt(
     detected_module: str,
     detected_release: str,
@@ -2209,7 +2321,7 @@ Module reference values: {td_examples}"""
         # Standard mandate: only the scenario types this specific FR's own
         # business/validation rules actually imply (_relevant_test_types_for_fr,
         # Phase 4) — not a blind fixed 5 per FR. Positive is always included;
-        # Negative/Boundary/Security appear only when the FR's field
+        # Validation/Boundary/Security appear only when the FR's field
         # definitions or business rules contain a concrete signal for them.
         # A KB match already covering the Positive case for a FR (fr_matches)
         # removes that one from the list, so AI never duplicates a case that
@@ -2226,7 +2338,7 @@ Module reference values: {td_examples}"""
             fr_id = fr.get("id", f"FR-{i+1:03d}")
             fr_desc = fr.get("description", "")[:80]  # was 120
             # 2026-07-30 fix: a KB match only excuses Positive generation when
-            # the matched case is ITSELF Positive — a Negative/Resilience/
+            # the matched case is ITSELF Positive — a Validation/Resilience/
             # Integration reuse used to silently suppress the FR's Positive
             # case entirely, leaving no happy-path coverage anywhere.
             match = fr_matches.get(fr_id, {}) if fr_matches else {}
@@ -2243,7 +2355,7 @@ Module reference values: {td_examples}"""
                 tc_counter += 1; total_cases += 1
 
         # Integrations get their own mandated cases — one bucket set per
-        # system, evidence-driven (Phase 3: Positive/Negative/Edge always;
+        # system, evidence-driven (Phase 3: Positive/Validation/Edge always;
         # Failure/Recovery/Reconciliation only when the integration's own
         # extracted fields evidence them — see INTEGRATION COVERAGE
         # instructions above). Without an explicit slot per bucket in this
@@ -2268,7 +2380,7 @@ Module reference values: {td_examples}"""
                     continue
                 buckets = [
                     ("Integration", f"{sys_name}: {trigger[:100]} — outbound trigger AND inbound confirmation succeed"),
-                    ("Negative", f"{sys_name}: invalid/malformed payload or missing mandatory field is rejected"),
+                    ("Validation", f"{sys_name}: invalid/malformed payload or missing mandatory field is rejected"),
                     ("Boundary", f"{sys_name}: partial transaction, duplicate message, or zero-quantity edge case"),
                     ("Resilience", f"{sys_name}: connection/timeout failure — expect {failure_handling or 'the documented/plausible Oracle failure behavior'}"),
                 ]
@@ -2292,7 +2404,7 @@ Module reference values: {td_examples}"""
             for scenario in explicit_scenarios[:15]:
                 desc = scenario.get("description", "") if isinstance(scenario, dict) else str(scenario)
                 stype = scenario.get("test_type", "Positive") if isinstance(scenario, dict) else "Positive"
-                if stype not in ("Positive", "Negative", "Boundary", "Security", "Integration",
+                if stype not in ("Positive", "Validation", "Boundary", "Security", "Integration",
                                   "Reconciliation", "Resilience"):
                     stype = "Integration"
                 if not desc:
@@ -2337,18 +2449,28 @@ Variation coverage cases (see VARIATION COVERAGE rules) are ADDITIONAL, on top o
 {mandate_block}
 
 ━━━ STEP RULES ━━━
-Minimum 6 steps per test case. Each step = ONE atomic UI action:
+Minimum 6 steps per test case — THIS APPLIES TO EVERY CASE, INCLUDING system/API-triggered
+ones (MES, REST integrations, scheduled jobs). Never submit fewer than 6 steps just because
+the trigger isn't a human UI action.
+For a UI-driven case, each step = ONE atomic UI action:
   Step 1: Always login — "Log in to Oracle Fusion Cloud as [Role] at https://[instance].oraclecloud.com → Enter username/password → Click Sign In → Home page loads"
   Step 2: Always navigate — "Click Navigator icon (top-left hamburger menu) → Navigator panel expands"
   Step 3: Open module — "Click [{detected_module}] in Navigator → Click [Workarea] → [Page name] loads"
   Step 4: Open task — "Click [Create / Manage / Search] button → [Form/Search page] opens"
   Step 5+: Enter each field individually — "Click '[Field Label]' field → Enter '[specific value]' → Field displays '[specific value]'"
   Last step: Save and verify — "Click 'Save and Close' → [exact Oracle confirmation message] → Record [ID/Number] created/updated"
+For a system/API-triggered case (no human login), still write at least 6 steps covering the
+full verification depth, e.g.: (1) preconditions/setup state, (2) the actual API/system call
+with its exact payload, (3) the immediate system response/status code, (4) log in to Oracle
+Fusion UI to verify the resulting record, (5) verify each affected field/status in that record,
+(6) verify any side effect (exception log, audit trail, downstream transaction). Do not
+collapse a system-triggered case to 2 steps ("send request" + "check result") — verify the
+full downstream effect, not just the immediate response.
 
 {test_data_block}
 
-━━━ NEGATIVE / BOUNDARY STEPS ━━━
-For Negative tests: enter the invalid value then click Save → include exact Oracle error message in expected_result
+━━━ VALIDATION / BOUNDARY STEPS ━━━
+For Validation tests: enter the invalid value then click Save → include exact Oracle error message in expected_result
 For Boundary tests: enter the edge value (max chars, zero, past date) → include exact Oracle validation message
 For Security tests: log in as wrong role → navigate to feature → include exact error message
 
@@ -2370,7 +2492,7 @@ ONE case per bucket below (skip a bucket only if it is genuinely not applicable,
 oracle_notes rather than silently omitting it):
   1. Positive (test_type="Integration"): the outbound trigger AND inbound confirmation succeed
      (e.g. send shipment request to 3PL → receive and process ship confirmation)
-  2. Negative (test_type="Negative"): the integration receives an invalid/malformed payload,
+  2. Validation (test_type="Validation"): the integration receives an invalid/malformed payload,
      missing mandatory field, or invalid reference (item/org/status) — expect the exact rejection
   3. Edge (test_type="Boundary"): a partial transaction, duplicate message, zero quantity, or
      maximum-size payload for this specific integration
@@ -2587,6 +2709,11 @@ def generate_test_cases_for_chunk(
         all_variant_families=effective_variant_families,
     )
 
+    # Computed before the call (not after, as before) so the request's own
+    # max_tokens can scale with it — see _dynamic_chunk_max_tokens.
+    expected = _expected_case_count(frs, fr_matches, test_type_mandate, effective_variant_families)
+    _chunk_max_tokens = _dynamic_chunk_max_tokens(expected)
+
     # Additive navigation-resolver enrichment (ENABLE_NAV_RESOLVER, off by
     # default) — see .claude/plans/crystalline-drifting-sloth.md. Resolves
     # Oracle-grounded navigation via retrieval BEFORE generation and appends
@@ -2603,15 +2730,14 @@ def generate_test_cases_for_chunk(
     try:
         raw = _call_with_provider_fallback(
             call_ai, client, provider, model, effective_system_prompt, user_prompt,
-            max_tokens=8192, allow_tight_tpm=allow_tight_tpm, call_purpose="chunk_generation",
+            max_tokens=_chunk_max_tokens, allow_tight_tpm=allow_tight_tpm, call_purpose="chunk_generation",
             allowed_providers=allowed_providers,
         )
-        chunk_result = _parse_json_with_recovery(raw, client, provider, model, system_prompt, max_tokens=8192, user_prompt=user_prompt, list_wrap_key="test_cases")
+        chunk_result = _parse_json_with_recovery(raw, client, provider, model, system_prompt, max_tokens=_chunk_max_tokens, user_prompt=user_prompt, list_wrap_key="test_cases")
     except Exception as e:
         logger.warning(f"[TestGen] Chunk failed on all providers: {e}. Skipping.")
         return {"ok": False, "tcs": [], "scenarios": [], "failed_frs": frs}
 
-    expected = _expected_case_count(frs, fr_matches, test_type_mandate, effective_variant_families)
     got = len(chunk_result.get("test_cases", []))
     failed_frs: list = []
     if got < expected:
@@ -2627,10 +2753,11 @@ def generate_test_cases_for_chunk(
             fr_matches=fr_matches,
             all_variant_families=effective_variant_families,
         )
+        _topup_max_tokens = _dynamic_chunk_max_tokens(expected - got)
         try:
             def _topup(up=topup_prompt, sp=effective_system_prompt):
-                return call_ai(client, provider, model, sp, up, max_tokens=8192, call_purpose="chunk_topup")
-            tr = _parse_json_with_recovery(_call_with_retry(_topup), client, provider, model, effective_system_prompt, max_tokens=8192, user_prompt=topup_prompt, list_wrap_key="test_cases")
+                return call_ai(client, provider, model, sp, up, max_tokens=_topup_max_tokens, call_purpose="chunk_topup")
+            tr = _parse_json_with_recovery(_call_with_retry(_topup), client, provider, model, effective_system_prompt, max_tokens=_topup_max_tokens, user_prompt=topup_prompt, list_wrap_key="test_cases")
             chunk_result["test_cases"] = chunk_result.get("test_cases", []) + tr.get("test_cases", [])
             chunk_result["test_scenarios"] = chunk_result.get("test_scenarios", []) + tr.get("test_scenarios", [])
             logger.info(f"[TestGen] Top-up added {len(tr.get('test_cases', []))} cases")
@@ -2645,7 +2772,7 @@ def generate_test_cases_for_chunk(
         tc.setdefault("created_date", today)
         tc.setdefault("actual_result", "")
         tc.setdefault("status", "Not Executed")
-        tc.setdefault("pillar", "Functional")
+        tc["pillar"] = tc.get("pillar") or _derive_pillar(tc)
         tc.setdefault("module", detected_module)
         tc.setdefault("sub_module", "")
         tc.setdefault("summary", tc.get("tc_name", ""))
@@ -2870,7 +2997,7 @@ def generate_test_cases(client, provider: str, model: str, requirements: dict, p
             else:
                 expanded_sections.append(sec)
 
-        def _process_section(sec: dict) -> dict:
+        def _process_section(sec: dict, is_retry: bool = False) -> dict:
             """Generate test cases for one document section. Returns a result
             dict instead of mutating shared state directly — safe to call from
             a worker thread. See _CHUNK_CONCURRENCY dispatch below; this same
@@ -2908,9 +3035,10 @@ def generate_test_cases(client, provider: str, model: str, requirements: dict, p
                 test_type_mandate=test_type_mandate,
             )
 
-            logger.info(f"[TestGen] Section '{sec_name}'")
+            logger.info(f"[TestGen] {'Retry: ' if is_retry else ''}Section '{sec_name}'")
             if progress_cb:
-                progress_cb(f"Generating test cases for section '{sec_name}'...")
+                _sec_label = f"Retrying section '{sec_name}' (second pass)..." if is_retry else f"Generating test cases for section '{sec_name}'..."
+                progress_cb(_sec_label)
 
             try:
                 raw = _call_with_provider_fallback(
@@ -2961,7 +3089,7 @@ def generate_test_cases(client, provider: str, model: str, requirements: dict, p
                 tc.setdefault("created_date", today)
                 tc.setdefault("actual_result", "")
                 tc.setdefault("status", "Not Executed")
-                tc.setdefault("pillar", "Functional")
+                tc["pillar"] = tc.get("pillar") or _derive_pillar(tc)
                 tc.setdefault("module", detected_module)
                 tc.setdefault("sub_module", "")
                 tc.setdefault("summary", tc.get("tc_name", ""))
@@ -3033,7 +3161,7 @@ def generate_test_cases(client, provider: str, model: str, requirements: dict, p
             time.sleep(_FAILED_CHUNK_COOLOFF_SECONDS)
             for i in _retry_secs:
                 try:
-                    _second = _process_section(_section_work_items[i])
+                    _second = _process_section(_section_work_items[i], is_retry=True)
                 except Exception as e:
                     logger.warning(f"[TestGen] Second-pass section raised: {e}")
                     continue
@@ -3086,7 +3214,7 @@ def generate_test_cases(client, provider: str, model: str, requirements: dict, p
 
         logger.info(f"[TestGen] FR-based multi-pass: {len(chunks)} chunk(s) for {len(all_frs)} FRs")
 
-        def _process_fr_chunk(idx: int, chunk: dict) -> dict:
+        def _process_fr_chunk(idx: int, chunk: dict, is_retry: bool = False) -> dict:
             """Generate test cases for one FR chunk. Returns a result dict
             instead of mutating shared state directly — same rationale and
             dispatch pattern as _process_section above.
@@ -3131,9 +3259,15 @@ def generate_test_cases(client, provider: str, model: str, requirements: dict, p
             # FRs into every chunk regardless of relevance.
             chunk_kb_block = kb_block + _build_match_guidance_block(chunk["functional_requirements"], matches)
 
-            logger.info(f"[TestGen] Chunk {idx+1}/{len(chunks)}: {len(chunk['functional_requirements'])} FRs")
+            # 2026-08-02: distinct wording for the second-pass retry — it reuses
+            # this same function at the chunk's original index, and an
+            # unmarked "Generating chunk 1/9" line reads exactly like the job
+            # restarted from scratch instead of retrying just this one
+            # previously-failed chunk (real user confusion, live run).
+            _label = f"Retrying chunk {idx+1}/{len(chunks)} (second pass)" if is_retry else f"Generating chunk {idx+1}/{len(chunks)}"
+            logger.info(f"[TestGen] {'Retry: ' if is_retry else ''}Chunk {idx+1}/{len(chunks)}: {len(chunk['functional_requirements'])} FRs")
             if progress_cb:
-                progress_cb(f"Generating chunk {idx+1}/{len(chunks)} ({len(chunk['functional_requirements'])} requirements)...")
+                progress_cb(f"{_label} ({len(chunk['functional_requirements'])} requirements)...")
 
             # Debate-aware call: when ENABLE_DEBATE_MODE=true, runs parallel
             # generation + cross-critique + synthesis across providers. This
@@ -3175,17 +3309,20 @@ def generate_test_cases(client, provider: str, model: str, requirements: dict, p
                     _debate_nav_resolution = _resolve_chunk_navigation(detected_module, chunk_reqs, detected_release)
                     if _debate_nav_resolution:
                         _debate_system_prompt = system_prompt + _build_nav_context_block(_debate_nav_resolution)
+                # Computed before the call so max_tokens scales with it —
+                # see _dynamic_chunk_max_tokens.
+                expected = _expected_case_count(chunk["functional_requirements"], matches, test_type_mandate, _all_variant_families)
+                _chunk_max_tokens = _dynamic_chunk_max_tokens(expected)
                 try:
-                    _chunk_call_ai = _get_debate_caller(call_ai, provider, model, "test_generation", max_tokens=8192)
-                    raw = _call_with_retry(lambda: _chunk_call_ai(client, provider, model, _debate_system_prompt, user_prompt, max_tokens=8192, call_purpose="chunk_generation"))
-                    chunk_result = _parse_json_with_recovery(raw, client, provider, model, _debate_system_prompt, max_tokens=8192, user_prompt=user_prompt, list_wrap_key="test_cases")
+                    _chunk_call_ai = _get_debate_caller(call_ai, provider, model, "test_generation", max_tokens=_chunk_max_tokens)
+                    raw = _call_with_retry(lambda: _chunk_call_ai(client, provider, model, _debate_system_prompt, user_prompt, max_tokens=_chunk_max_tokens, call_purpose="chunk_generation"))
+                    chunk_result = _parse_json_with_recovery(raw, client, provider, model, _debate_system_prompt, max_tokens=_chunk_max_tokens, user_prompt=user_prompt, list_wrap_key="test_cases")
                 except Exception as e:
                     logger.warning(f"[TestGen] Chunk {idx+1} failed on all providers: {e}. Skipping.")
                     _record_chunk(unit="fr_chunk", name=f"chunk_{idx+1}", provider=provider, ok=False,
                                    case_count=0, top_up=False, debate=True, error=str(e)[:200])
                     return {"ok": False, "tcs": [], "scenarios": [], "failed_frs": chunk["functional_requirements"]}
 
-                expected = _expected_case_count(chunk["functional_requirements"], matches, test_type_mandate, _all_variant_families)
                 got = len(chunk_result.get("test_cases", []))
                 failed_frs: list = []
                 if got < expected:
@@ -3201,10 +3338,11 @@ def generate_test_cases(client, provider: str, model: str, requirements: dict, p
                         fr_matches=matches,
                         all_variant_families=_all_variant_families,
                     )
+                    _topup_max_tokens = _dynamic_chunk_max_tokens(expected - got)
                     try:
                         def _topup(up=topup_prompt, sp=_debate_system_prompt):
-                            return call_ai(client, provider, model, sp, up, max_tokens=8192, call_purpose="chunk_topup")
-                        tr = _parse_json_with_recovery(_call_with_retry(_topup), client, provider, model, _debate_system_prompt, max_tokens=8192, user_prompt=topup_prompt, list_wrap_key="test_cases")
+                            return call_ai(client, provider, model, sp, up, max_tokens=_topup_max_tokens, call_purpose="chunk_topup")
+                        tr = _parse_json_with_recovery(_call_with_retry(_topup), client, provider, model, _debate_system_prompt, max_tokens=_topup_max_tokens, user_prompt=topup_prompt, list_wrap_key="test_cases")
                         chunk_result["test_cases"] = chunk_result.get("test_cases", []) + tr.get("test_cases", [])
                         chunk_result["test_scenarios"] = chunk_result.get("test_scenarios", []) + tr.get("test_scenarios", [])
                         logger.info(f"[TestGen] Top-up added {len(tr.get('test_cases', []))} cases")
@@ -3216,7 +3354,7 @@ def generate_test_cases(client, provider: str, model: str, requirements: dict, p
                     tc.setdefault("created_date", today)
                     tc.setdefault("actual_result", "")
                     tc.setdefault("status", "Not Executed")
-                    tc.setdefault("pillar", "Functional")
+                    tc["pillar"] = tc.get("pillar") or _derive_pillar(tc)
                     tc.setdefault("module", detected_module)
                     tc.setdefault("sub_module", "")
                     tc.setdefault("summary", tc.get("tc_name", ""))
@@ -3301,7 +3439,7 @@ def generate_test_cases(client, provider: str, model: str, requirements: dict, p
             time.sleep(_FAILED_CHUNK_COOLOFF_SECONDS)
             for i in _retry_idxs:
                 try:
-                    _second = _process_fr_chunk(i, chunks[i])
+                    _second = _process_fr_chunk(i, chunks[i], is_retry=True)
                 except Exception as e:
                     logger.warning(f"[TestGen] Second-pass chunk {i + 1} raised: {e}")
                     continue
@@ -3361,7 +3499,7 @@ def generate_test_cases(client, provider: str, model: str, requirements: dict, p
         tc.setdefault("created_date", today)
         tc.setdefault("actual_result", "")
         tc.setdefault("status", "Not Executed")
-        tc.setdefault("pillar", "Functional")
+        tc["pillar"] = tc.get("pillar") or _derive_pillar(tc)
         tc.setdefault("module", detected_module)
         tc.setdefault("l2_process", detected_module)
         tc.setdefault("client_specific", "NO")
@@ -3376,7 +3514,7 @@ def generate_test_cases(client, provider: str, model: str, requirements: dict, p
         tc.setdefault("created_date", today)
         tc.setdefault("actual_result", "")
         tc.setdefault("status", "Not Executed")
-        tc.setdefault("pillar", "Functional")
+        tc["pillar"] = tc.get("pillar") or _derive_pillar(tc)
         tc.setdefault("module", detected_module)
         tc.setdefault("l2_process", "Client Customisation")
         tc["client_specific"] = "YES"
@@ -3392,6 +3530,15 @@ def generate_test_cases(client, provider: str, model: str, requirements: dict, p
         tc.setdefault("kb_reuse_mode", "NO_KB_MATCH")
         tc.setdefault("synthetic_test_data", False)
         all_test_cases.append(tc)
+
+    # ── Correct Validation cases whose own outcome describes a success ─────
+    # (2026-08-01) — run before stats are computed below so positive_count/
+    # negative_count/boundary_count reflect the corrected labels, not the
+    # model's raw (sometimes wrong) test_type.
+    _n_reclassified = _reclassify_mislabeled_validations(all_test_cases)
+    if _n_reclassified:
+        logger.info(f"[TestGen] Reclassified {_n_reclassified} Validation case(s) to Boundary "
+                    f"(outcome described a successful transaction, not a rejection)")
 
     # ── CHANGE 4: Coverage check ───────────────────────────────────────────
     coverage_report = _coverage_check(
@@ -3416,7 +3563,7 @@ def generate_test_cases(client, provider: str, model: str, requirements: dict, p
         "requirements_extracted_count": len(frs),
         "scenarios_count":       len(all_scenarios),
         "positive_count":        sum(1 for tc in all_test_cases if tc.get("test_type") == "Positive"),
-        "negative_count":        sum(1 for tc in all_test_cases if tc.get("test_type") == "Negative"),
+        "negative_count":        sum(1 for tc in all_test_cases if tc.get("test_type") == "Validation"),
         "boundary_count":        sum(1 for tc in all_test_cases if tc.get("test_type") == "Boundary"),
         "security_count":        sum(1 for tc in all_test_cases if tc.get("test_type") == "Security"),
         "integration_count":     sum(1 for tc in all_test_cases if tc.get("test_type") == "Integration"),

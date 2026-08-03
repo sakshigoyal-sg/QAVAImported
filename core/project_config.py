@@ -111,7 +111,7 @@ ORACLE_INVENTORY_CONFIG = ProjectConfig(
         {
             "code": "TC-04",
             "name": "Exception / Error Path",
-            "test_type": "Negative",
+            "test_type": "Validation",
             "description": "Partial receipt, lock code applied, quality rejection, serial number mismatch, or system fault. Verify Oracle shows correct error and allows correction.",
         },
         {
