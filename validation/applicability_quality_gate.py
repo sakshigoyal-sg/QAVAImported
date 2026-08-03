@@ -100,11 +100,34 @@ def check_test_case(tc: dict, business_context_values: Optional[list] = None,
     if not is_na_placeholder and any(isinstance(s, dict) and not s.get("action") for s in steps):
         reasons.append("At least one step has no action text.")
 
+    # 2026-08-01 — a case with zero steps, a step with no expected_result, or
+    # no documented final outcome is not deliverable as-is: a reviewer/tester
+    # has nothing to execute or verify against. These checks don't fix the
+    # content — they flag it for review the same way the leaked-KB-data check
+    # above already does, so an empty case never ships silently as CONFIRMED
+    # or gets softened to merely PLAUSIBLE.
+    incomplete = False
+    if not is_na_placeholder:
+        if not steps:
+            reasons.append("No steps generated.")
+            incomplete = True
+        elif any(isinstance(s, dict) and not str(s.get("expected_result", "")).strip() for s in steps):
+            reasons.append("At least one step has no expected_result.")
+            incomplete = True
+        elif len(steps) < 3:
+            reasons.append(f"Only {len(steps)} step(s) — likely incomplete for a real scenario.")
+            incomplete = True
+
+        if not str(tc.get("expected_final_outcome", "")).strip():
+            reasons.append("No expected_final_outcome documented.")
+            incomplete = True
+
     if not reasons:
         verdict = "CONFIRMED"
-    elif leaked:
-        # Unadapted fabricated data is more severe than the other checks —
-        # never softened to PLAUSIBLE even if it's the only reason.
+    elif leaked or incomplete:
+        # Unadapted fabricated data, or a case with no steps/expected
+        # results/outcome to execute against, is more severe than the other
+        # checks — never softened to PLAUSIBLE even if it's the only reason.
         verdict = "UNKNOWN_REQUIRES_REVIEW"
     elif len(reasons) == 1 and "no requirement_id" not in reasons[0].lower():
         verdict = "PLAUSIBLE"

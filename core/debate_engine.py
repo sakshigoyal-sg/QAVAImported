@@ -273,7 +273,7 @@ You are a senior Oracle Fusion QA architect peer-reviewing AI-generated test cas
 Critically analyze the test cases below. Identify SPECIFIC, ACTIONABLE issues:
 
 1. MISSING SCENARIOS — which positive/negative/boundary/security scenarios are absent?
-   Target mix: 40% Positive / 30% Negative / 20% Boundary / 10% Security.
+   Target mix: 40% Positive / 30% Validation / 20% Boundary / 10% Security.
 2. THIN STEPS — test cases with fewer than 6 steps (name the exact test case IDs).
 3. GENERIC DATA — placeholder values like "Test Value", "Sample", "123" instead of
    Oracle-specific data (PO-2024-10001, SUPP-001, INV-2024-50001, etc.).
@@ -366,7 +366,7 @@ Synthesize the BEST possible final test case set by:
 1. Including the strongest, most specific test cases from ALL responses (deduplicate by scenario).
 2. Fixing every issue flagged in the critiques — add missing scenarios, expand thin steps,
    replace generic data with Oracle-specific values (PO-2024-10001, SUPP-001, etc.).
-3. Ensuring coverage mix: 40% Positive / 30% Negative / 20% Boundary / 10% Security.
+3. Ensuring coverage mix: 40% Positive / 30% Validation / 20% Boundary / 10% Security.
 4. Every test case must have ≥ 6 steps with full Oracle Navigator paths (containing ">").
 5. Where models disagreed on a scenario's importance, include it (err on more coverage).
 
@@ -455,7 +455,7 @@ _DOMAIN_THIRD_ROLE_PROMPTS: Dict[str, str] = {
 ADDITIONAL ROLE FOR THIS RESPONSE: You are the domain compliance reviewer. \
 Before finalizing, explicitly re-check: (a) every navigation step uses a \
 plausible Oracle Fusion Cloud Navigator path, not a generic or fabricated one; \
-(b) the test-type mix approaches 40% Positive / 30% Negative / 20% Boundary / \
+(b) the test-type mix approaches 40% Positive / 30% Validation / 20% Boundary / \
 10% Security; (c) no test case relies on generic placeholder data instead of \
 Oracle-specific values. Fix anything you find before answering.""",
     "impact_analysis": """\

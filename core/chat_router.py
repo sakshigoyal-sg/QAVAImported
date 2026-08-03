@@ -69,7 +69,7 @@ Return ONLY this exact JSON structure, no markdown, no explanation:
   "action": "generate_all|generate_scoped|generate_more|regenerate|export|list_inventory|chat",
   "process_id": "<BP-xxx id if action is generate_scoped, else null>",
   "fr_ids": ["<FR-xxx id(s)> if action is generate_more or regenerate, else []"],
-  "test_type": "<Positive|Negative|Boundary|Security|Reconciliation|Resilience if the user specified one, else null>",
+  "test_type": "<Positive|Validation|Boundary|Security|Reconciliation|Resilience if the user specified one, else null>",
   "count": <integer if the user specified a number of additional cases, else null>,
   "feedback": "<the user's critique/instruction text if action is regenerate, else null>",
   "export_format": "<xlsx|docx|json if action is export, else null>",

@@ -438,7 +438,7 @@ def _make_config_data(num_items=10, num_tbd=3, num_high_risk=2, num_tcs=6):
     test_cases = [
         {"tc_id": f"CTC-{i:03d}", "tc_name": f"Config TC {i}",
          "module": "HCM", "sub_module": "Payroll",
-         "test_type": "Positive" if i % 2 else "Negative",
+         "test_type": "Positive" if i % 2 else "Validation",
          "priority": "High",
          "objective": f"Verify config {i}",
          "preconditions": "User logged in",
