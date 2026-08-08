@@ -1,0 +1,37 @@
+{
+  "kb_id": "f6de654e-cab6-44f4-8d03-bf1906d3c021",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T22:47:40.773066+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T22:47:40.773066+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Recruiting",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faimh",
+    "guide_title": "Implementing Recruiting",
+    "chapter_title": "Maintaining Oracle Search for Oracle Recruiting",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faimh/maintaining-oracle-search.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faimh",
+    "hcm",
+    "new provisioning",
+    "oracle_docs",
+    "p2t/t2t",
+    "recruiting",
+    "upgrade"
+  ],
+  "content": "Oracle HCM \u2014 Recruiting: Implementing Recruiting. Chapter: Maintaining Oracle Search for Oracle Recruiting. Sections: New Provisioning, Upgrade, P2T/T2T. Oracle Search is the default search engine for new and existing customers of Oracle Fusion Cloud Recruiting. Oracle Search needs to be maintained after an upgrade or Production to Test (P2T) or Test to Test (T2T). With Oracle Search, these features become available: Recruiters and hiring managers\ncan find candidate profiles using advanced search filters and boolean\nexpressions. Recruiters and Hiring Team members\ncan see candidates that they're responsible for when the Candidate\nSecurity for Candidate Search is enabled. External candidates can see similar\njobs when searching for jobs. External candidates can search\nfor jobs using a postal code. External candidates can explore jobs using a map view. External candidates can see the\ndistance between their selected location and the job location. External candidates can use the\nWork Location, Organization, and Job Requisition filters. External candidates can see job\nrequisition flexfield values exposed by recruiters. Note: If you\u2019re not using advanced job application filters: You don\u2019t need to enable the profile option ORA_IRC_JA_ORACLE_SEARCH_ENABLED . You don\u2019t need to run the scheduled process called ESS job to create index definition and perform initial ingest to OSCS , with the value fa-hcm-job application in the Index Name to Reingest field. If you\u2019re using advanced job application filters: You need to enable the profile option ORA_IRC_JA_ORACLE_SEARCH_ENABLED . You need to run the scheduled process called ESS job to create index definition and perform initial ingest to OSCS after P2T or T2T. In the Index Name to Reingest field, enter the value fa-hcm-job application . New Provisioning Run the Load Workers into the Candidate Table scheduled process. Run these scheduled processes one time sequentially: Load and Index Master Geography Hierarchy without any parameters. This scheduled process automatically creates the Applcore index \"fa-hcm-irc-geohierarchies\" and ingests the data for that index. Load and Index Job Requisitions with the Drop and Recreate indexing mode. This scheduled process is required for both Standard Search and Smart search. Load and Index Candidates with the Drop and Recreate Index indexing mode. Index Job Summary for Each Requisition with the Full mode. This scheduled process is required for the Career Coach Search and Smart Search. Schedule the following processes to run every 15 minutes: Maintain Candidates and Job Requisitions for Search Index Candidate Attachments Index Job Summary for Each Requisition with the Incremental mode. This scheduled process is required for the Career Coach Search and Smart Search. Upgrade No need to run or schedule any scheduled processes. P2T/T2T Cancel these scheduled processes: Maintain Candidates and Job Requisitions for Search Index Candidate Attachments Run these scheduled processes one time sequentially: Load and Index Master Geography Hierarchy without any parameters. This scheduled process automatically creates the Applcore index \"fa-hcm",
+  "chapter_title": "Maintaining Oracle Search for Oracle Recruiting",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faimh/maintaining-oracle-search.html",
+  "guide_title": "Implementing Recruiting",
+  "product": "Recruiting",
+  "pillar": "HCM"
+}

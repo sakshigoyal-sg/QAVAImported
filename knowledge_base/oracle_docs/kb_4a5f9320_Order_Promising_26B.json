@@ -1,0 +1,37 @@
+{
+  "kb_id": "4a5f9320-1291-4085-8215-787add91b8a8",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T22:57:52.840381+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T22:57:52.840381+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Order Promising",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "fascp",
+    "guide_title": "Using Order Promising",
+    "chapter_title": "Overview of Global Order Promising",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fascp/overview-of-global-order-promising.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "examples",
+    "fascp",
+    "make your supply chain flexible and resilient",
+    "oracle_docs",
+    "order promising",
+    "principles of promising",
+    "scm"
+  ],
+  "content": "Oracle SCM \u2014 Order Promising: Using Order Promising. Chapter: Overview of Global Order Promising. Sections: Make Your Supply Chain Flexible and Resilient, Principles of Promising, Examples. Oracle Global Order Promising is an application that helps you fulfill sales orders by the requested date for items that you receive from your ordering application, such as Oracle Order Management. Promising considers the supply that is or might be available in your entire supply chain, including suppliers, factories, distribution centers, and warehouses. Assume you sell an item named the AS54888 Desktop Computer. You place a sales order in Order Management for the AS54888 with a requested delivery date of March 10. Order Management sends a request that includes these details to Promising. The request might be to check and see whether the item is available, or to schedule and reserve the item for fulfillment. Promising uses its schedule to look at a variety of sources that can fulfill demand within the date that Order Management requested, depending on how you set it up. For example, it can try to get supply from: Work orders that create supply for the item in manufacturing Transfer orders that transfer supply between organizations when that supply already exists Purchase orders that purchase supply for the item from a supplier Promising sends supply details to Order Management, including the source that will supply the item, fulfillment dates, and so on. Promising can do this in different ways, depending on how you set it up: Select from a variety of fulfillment locations. Use an available-to-promise rule that you create to consume on-hand supply that already exists in your supply chain, inventory that's in transit, or to get supply through a purchase order, transfer order, or through a planned order that Promising receives from Supply Planning. Use a capable-to-promise rule that you create to build supply that doesn't already exist in your supply chain. Capable-to-promise is the capacity to build inventory that isn't currently available in your supply chain. Substitute the ordered item with another item. If there isn't enough supply to fulfill the item from a single location, then Promising can split the order line according to location, time, substitution. Make Your Supply Chain Flexible and Resilient Consider this example of a supply chain. How it works: Order Management sends a request to Promising to promise an item, such as the AS54888 Computer, according to the requested arrival date. Promising uses the set ups that you make in the Global Order Promising work area to examine the supply chain and promise the item so it arrives at your customer's site by the requested arrival date. Promising sends promising details to Order Management, such as the Promised Arrival Date. Assume your supply chain has: Supplier A and Supplier B Factory A and Factory B National Distribution Center 1 National Distribution Center 2 National Distribution Center 3 National Distribution Center 4 Regional Distribution Center 1 Regional Distribution Center 2 Retail Store 1 Retail Store 2 Retail Store 3 Retail Store 4 Truck Transit Rail Transit You can set up Promising",
+  "chapter_title": "Overview of Global Order Promising",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fascp/overview-of-global-order-promising.html",
+  "guide_title": "Using Order Promising",
+  "product": "Order Promising",
+  "pillar": "SCM"
+}

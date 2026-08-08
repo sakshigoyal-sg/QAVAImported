@@ -1,0 +1,35 @@
+{
+  "kb_id": "573f2ac1-338e-4d52-bd03-86c6d1964afa",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T22:42:04.363668+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T22:42:04.363668+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Compensation",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faiwc",
+    "guide_title": "Implementing Compensation",
+    "chapter_title": "Base Pay Setup and Maintenance Tasks",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faiwc/base-pay-setup-and-maintenance-tasks.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "compensation",
+    "faiwc",
+    "hcm",
+    "oracle_docs",
+    "security reference"
+  ],
+  "content": "Oracle HCM \u2014 Compensation: Implementing Compensation. Chapter: Base Pay Setup and Maintenance Tasks. Sections: Security Reference. You can calculate, adjust, and maintain salary and hourly earnings for your people by completing these setup tasks in the sequence listed. Task Name Description Recommended Help Elements Create legislative data group (LDG) payroll elements to use when you configure salary bases. For example, create recurring standard earnings to handle annual salaries and hourly earnings. Create a Payroll Element to Use with Salary Bases Troubleshoot Salary-Related Issues Grades Create grades that record people's level of compensation. And define one or more grades that apply for jobs and positions. You use the grade rates for grades to validate salary proposals. Grades How Grades, Grade Rates, and Sets Work with Legislative Data Groups Grade Rates Create grade rates to hold the pay values related to each grade. Grade rates linked to salary bases typically serve as guidelines to validate that proposed salary is appropriate for that grade. Grade Rates How Grades, Grade Rates, and Sets Work with Legislative Data Groups Progression Grade Ladder Optionally create progression grade ladders to automatically move people from one grade, or grade and step, to the next level in a grade ladder. For example, you want to automatically move new hires to the next step after their first 6 months on the job. Grade Step Progression Setup and Maintenance Tasks How You Validate Salary Changes with the Grade Range Troubleshoot Salary-Related Issues Compensation Zones Optionally create compensation zone and zone types to use in salary range differentials that adjust base ranges by compensation or wage regions. For example, you want to pay everyone working on the East Coast of the US at 1.1 times the standard grade rate. You want to pay everyone working on the West Coast at 1.2 times. You pay Central people the standard grade rate and everyone in the South at 0.8 times. Overview of Salary Range Differentials Configure Compensation Zone Types and Zones Salary Range Differentials Optionally create salary range differentials to adjust base salary ranges from the grade rate associated with the salary basis. Differentials vary, for example, to reflect the cost of living in different locations or the relative ease of hiring. You use these differentials when configuring salary bases. Overview of Salary Range Differentials Configure Salary Range Differentials How You Validate Salary Changes with the Grade Range Configure Actions Optionally add actions to identify the cause when creating or changing salary. For example, track that salary changed as part of a promotion or transfer. Action Framework Action Reasons Optionally add reasons to associate with actions, mostly for reporting and analysis. For example, when a manager changes someone's salary as part of a transfer, have them indicate whether it's because of cost of living. Action Framework Manage Common Lookups Optionally change or add components to the CMP_SALARY_COMPONENTS and ORA_CMP_SIMPLE_SALARY_COMPS lookup types to better support yo",
+  "chapter_title": "Base Pay Setup and Maintenance Tasks",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faiwc/base-pay-setup-and-maintenance-tasks.html",
+  "guide_title": "Implementing Compensation",
+  "product": "Compensation",
+  "pillar": "HCM"
+}

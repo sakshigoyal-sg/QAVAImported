@@ -1,0 +1,35 @@
+{
+  "kb_id": "832a4b48-9b9a-4897-b767-2cefca85b7b0",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T22:43:05.189017+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T22:43:05.189017+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Payroll",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faigp",
+    "guide_title": "Implementing Global Payroll",
+    "chapter_title": "Overview of Time and Absence data for Payroll",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faigp/overview-of-time-and-absence-data-for-payroll.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faigp",
+    "hcm",
+    "load data options",
+    "oracle_docs",
+    "payroll"
+  ],
+  "content": "Oracle HCM \u2014 Payroll: Implementing Global Payroll. Chapter: Overview of Time and Absence data for Payroll. Sections: Load Data Options. You can automate the regular import of time card entries and absence entries. Load Data Options The application that you use to record time and absences determines options for importing data to payroll. This table lists the applications for transferring data to payroll. Source Application Data Load Options Time card For Oracle Fusion Time and Labor,\nsubmit the Load Time Card Batches process. For third-party time applications,\nyou can load time cards using HCM Data Loader. Absences For Absence Management, use the Absence Records task to record an absence\nand transfer it directly to the person's absence calculation card. When you set up the plan in Absence Management, select\nthe Transfer absence payment information\nfor payroll processing check box. Find this setting in\nthe Payroll Integration section\nof the Entries and Balances tab\non the Create Absence Plan page. For third-party absence applications,\nyou can load absence records using HCM Data Loader.",
+  "chapter_title": "Overview of Time and Absence data for Payroll",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faigp/overview-of-time-and-absence-data-for-payroll.html",
+  "guide_title": "Implementing Global Payroll",
+  "product": "Payroll",
+  "pillar": "HCM"
+}

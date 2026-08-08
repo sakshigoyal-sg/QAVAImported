@@ -1,0 +1,34 @@
+{
+  "kb_id": "f8832780-f7b7-4d93-b0f8-6797566cd4e7",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T23:10:19.351170+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T23:10:19.351170+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "B2C Service",
+    "oracle_release": "26B",
+    "pillar": "CX",
+    "guide_code": "famug",
+    "guide_title": "Using B2C Service",
+    "chapter_title": "How You Determine the Functionality Your Organization Needs",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/b2c-service/famug/t-Determining-the-functionality-your-organization-needs-am1236997.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "b2c service",
+    "chapter",
+    "cx",
+    "famug",
+    "oracle_docs"
+  ],
+  "content": "Oracle CX \u2014 B2C Service: Using B2C Service. Chapter: How You Determine the Functionality Your Organization Needs. Sections: . In order to configure your application with all the functionality your organization needs, identify those needs before creating your own navigation set. While you can update any navigation set after you create it, we recommend doing it beforehand to save time and work. Answers to the following questions can help determine what additional functionality beyond the defaults you want to use. If you answer Yes to any question, contact your Oracle account manager to enable the product or component. Do you plan to use Outreach to communicate with your customers through mailings and campaigns and Feedback to survey your customers and prospects? If Yes, enable Outreach and Feedback. See Overview of Mailings , Overview of Campaigns , and Overview of Surveys . Do you want your sales staff to manage and track all opportunity and related organization and contact information, and track quote interactions sent to customers and prospects? If Yes, enable Opportunity Tracking. See Overview of Opportunities and How You Manage Quotes . You must enable Outreach and Opportunity Tracking in order for certain items to appear in the default list of configuration items for the administrator special account. For instance, if you want tracked link categories and the external suppression list to appear in your list of configuration items, contact your Oracle account manager to enable Outreach before you start this procedure. Likewise, if you want the product catalog, price scehdules, strategies, quote templates, territories, and sales periods in your list of configuration items, Opportunity Tracking must be enabled. If you create navigation sets before Outreach and Opportunity Tracking are enabled, you\u2019ll have to manually add those items to the list of configuration items for the Configuration button after the products are enabled. Additionally, while there are no configuration items associated with Feedback, you must enable it in order to access the Surveys and Questions explorers and create questions and surveys.",
+  "chapter_title": "How You Determine the Functionality Your Organization Needs",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/b2c-service/famug/t-Determining-the-functionality-your-organization-needs-am1236997.html",
+  "guide_title": "Using B2C Service",
+  "product": "B2C Service",
+  "pillar": "CX"
+}

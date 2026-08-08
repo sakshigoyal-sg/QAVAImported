@@ -1,0 +1,36 @@
+{
+  "kb_id": "5560a54b-a1ba-4fe5-b74f-85212304071e",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T22:33:22.376353+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T22:33:22.376353+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Tax",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "fautx",
+    "guide_title": "Using Tax",
+    "chapter_title": "How Tax Configuration Options Are Used for Tax Determination",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/fautx/how-tax-configuration-options-are-used-for-tax-determination.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "fautx",
+    "financials",
+    "how tax data is determined",
+    "oracle_docs",
+    "settings that affect the application of tax data on transactions",
+    "tax"
+  ],
+  "content": "Oracle Financials \u2014 Tax: Using Tax. Chapter: How Tax Configuration Options Are Used for Tax Determination. Sections: Settings That Affect the Application of Tax Data on Transactions, How Tax Data Is Determined. At transaction time, the owner of the transaction\nderives the configuration options that are used. When you enter a transaction for a given first-party\norganization, the tax data applied to that transaction is determined\nby the: Configurations defined for the\ncombination of that first-party organization (business unit or first-party\nlegal entity) Tax regime derived from the addresses\nor from the tax classification codes used on the transaction Settings That Affect the Application of Tax Data on Transactions Use tax content subscriptions to define which configuration\nowner's setup is used for transactions for a specific first-party\nlegal entity or business unit for a specific tax regime. Also, use\ntax content subscriptions to specify whether any shared content can\nbe overridden by the subscribing party to allow unique, separate setup\nfor certain tax content. Tax content subscription options are: Common configuration Party-specific configuration Common configuration with party overrides Parent first-party organization with\nparty overrides How Tax Data Is Determined Based on the defaults and tax rules you have defined,\ntax data is applied to transactions as follows: Configuration for Taxes and Rules Option Tax Content Available Common configuration The tax determination process uses\nonly the tax content owned by the global configuration owner. If you manually override tax information\non the transaction, only the tax content owned by the global configuration\nowner is displayed in the list of valid values available. Party-specific configuration The tax determination process uses\nonly the tax content owned by the first-party organization, business\nunit or fist party legal entity, for whom the transaction is being\nentered. If you manually override tax information\non the transaction, only the tax content owned by the first-party\norganization is displayed in the list of valid values available. Note: For the first-party organization it can be the business\nunit owning the tax content or the first-party legal entity-owned\nsetup depending on the specific subscription being used. Common configuration with party overrides The tax determination process uses\nany tax content owned by the first party for whom the transaction\nis being entered. In the absence of tax content owned by that first-party\norganization, the tax determination process uses tax content owned\nby the global configuration owner. If you manually override tax information\non the transaction, both the override tax content owned by the specific\nfirst party and the tax content owned by the global configuration\nowner that you haven't overridden are displayed in the list of valid\nvalues available. Parent first-party organization with party overrides The tax determination process uses\nany tax content owned by the first party for whom the transaction\nis being entered. In the absence of tax content owned by the first-party\norganization, the tax determination process uses tax content owned\nby the parent firs",
+  "chapter_title": "How Tax Configuration Options Are Used for Tax Determination",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/fautx/how-tax-configuration-options-are-used-for-tax-determination.html",
+  "guide_title": "Using Tax",
+  "product": "Tax",
+  "pillar": "Financials"
+}

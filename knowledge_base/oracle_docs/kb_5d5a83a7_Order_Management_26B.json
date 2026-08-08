@@ -1,0 +1,35 @@
+{
+  "kb_id": "5d5a83a7-01b9-4935-b3ae-b462100a4ff1",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T22:53:58.596939+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T22:53:58.596939+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Order Management",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "fauom",
+    "guide_title": "Using Order Management",
+    "chapter_title": "How Order Management Converts Source Orders Into Sales Orders",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fauom/how-order-management-transforms-source-orders-into-sales-orders.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "fauom",
+    "oracle_docs",
+    "order management",
+    "parts of sales orders that you can use during fulfillment",
+    "scm"
+  ],
+  "content": "Oracle SCM \u2014 Order Management: Using Order Management. Chapter: How Order Management Converts Source Orders Into Sales Orders. Sections: Parts of Sales Orders That You Can Use During Fulfillment. Order Management converts the source order that you create in Order Management or that it receives from a source system so it can optimize order fulfillment. Order Management converts a source order: Receives a source order that you\nsubmit in Order Management or that it gets from a source system. The\nsource order in this example includes three order lines. Separates the source order into order lines. Assigns each order line to\na new orchestration\nprocess that it creates to orchestrate fulfillment for the\norder line. For example, it might assign\norder line 1-1 to orchestration process 300100090333478, and\norder line 1-2 to orchestration process 300100090333457. The diagram includes part of the view that you use to monitor fulfillment. For details, see Monitor Order Fulfillment . Starts the orchestration process that fulfills the order line. You can use a fulfillment view in Order Management's classic pages to monitor the orchestration process. Order Management typically finishes transformation\nwithin a few seconds after you submit. Order Management sets the completion date of the\nfinal step in the orchestration process to the requested date of the\nsource order. The Last Fulfillment Completion Step sets the final\nstep of the orchestration process. Parts of Sales Orders That You Can Use During Fulfillment Use these parts to monitor and manage order fulfillment: Part of Sales Order Description Order Includes order lines: The relationship between a sales\norder and an order line is similar to the relationship that exists\nbetween a source order and a source order line. A sales order in Order Management might not exactly mirror the structure of a source order in a source system. Order line The relationship between a sales\norder and order lines preserves some of the original structure of\nthe source order, making it easier to keep track of the original intent\nof the source order, even if Order Management splits order lines\nfor the sales order. Order line that you have submitted to fulfillment Part of a sales order you can modify in the Order\nManagement work area. For example: Schedule or unschedule an order line. Reserve items for an order line. Substitute an item on an order line. Change the warehouse, shipping method, or demand class on an order line. Orchestration process An order administrator can set up an orchestration\nprocess to determine the tasks that the process does. You can't modify an orchestration process in the\nOrder Management work area, but you can monitor an instance of it\nwhile it manages the order line, and monitor progress. Return order line Represents an order line that Order Management\nuses to return items. Its similar to an order line, but it includes\na set of attributes that are specific to returning items.",
+  "chapter_title": "How Order Management Converts Source Orders Into Sales Orders",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fauom/how-order-management-transforms-source-orders-into-sales-orders.html",
+  "guide_title": "Using Order Management",
+  "product": "Order Management",
+  "pillar": "SCM"
+}

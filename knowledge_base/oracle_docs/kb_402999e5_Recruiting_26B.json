@@ -1,0 +1,37 @@
+{
+  "kb_id": "402999e5-cb12-4caa-af4b-ad4748e2618a",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T22:47:04.316991+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T22:47:04.316991+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Recruiting",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faush",
+    "guide_title": "Using Recruiting",
+    "chapter_title": "Overview of Using Recruiting",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faush/overview-of-using-recruiting.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "candidate selection",
+    "chapter",
+    "faush",
+    "hcm",
+    "job requisitions",
+    "oracle_docs",
+    "recruiting",
+    "recruiting campaigns"
+  ],
+  "content": "Oracle HCM \u2014 Recruiting: Using Recruiting. Chapter: Overview of Using Recruiting. Sections: Job Requisitions, Recruiting Campaigns, Candidate Selection, Job Offers. Recruiters and hiring managers can use the Hiring work area to find the best candidates for a job. Oracle Fusion Cloud Recruiting provides tools to source and nurture candidates, create and manage job requisitions, screen and select candidates, create and manage job offers, and onboard new employees into the organization. It also provides career sites for employees and external candidates to search, discover, and apply to jobs using a smooth application process. Let's look at some of the key features. Job Requisitions You create job requisitions that contain the specific requirements for a job for which candidates are hired. A job requisition can contain prescreening questionnaires and screening services such as background checks. You post job requisitions on the career site that candidates visit as they search for jobs to apply for or refer people for the job. Recruiting Campaigns You create recruiting campaigns to advertise\njob requisitions and promote other recruitment initiatives. For example,\nyou can use campaigns to invite candidates to RSVP recruiting events,\nor advertise about the company's benefits and corporate culture. Candidate Selection You search the database to find qualified candidates for current or planned jobs. You can match candidates to the job requisitions. You can also put candidates in candidate pools and manage sourcing activities for current or future job positions that you're currently recruiting for. You can move the candidate's job applications after they have applied to the job requisitions during the selection process. The candidate selection process tracks and manages candidates from the time their job application is confirmed to the time that they're hired. Job Offers You create job offers by providing details\nsuch as proposed start date, job assignment, salary, or other compensation.\nYou extend job offers to candidates. Candidates receive the offers,\nconsider the content, and respond to the offers by either accepting\nor declining them. When the candidate accepts the job offer, the candidate\njob application is handed over to the HR specialist who finalizes\nthe HR records for this worker.",
+  "chapter_title": "Overview of Using Recruiting",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faush/overview-of-using-recruiting.html",
+  "guide_title": "Using Recruiting",
+  "product": "Recruiting",
+  "pillar": "HCM"
+}

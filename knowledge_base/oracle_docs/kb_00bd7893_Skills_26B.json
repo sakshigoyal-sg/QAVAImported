@@ -1,0 +1,37 @@
+{
+  "kb_id": "00bd7893-5a41-4a60-a198-909f5b0bf37a",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T22:53:05.201757+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T22:53:05.201757+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Skills",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faudy",
+    "guide_title": "Using Dynamic Skills",
+    "chapter_title": "Skill Types",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faudy/skill-types-0.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faudy",
+    "hcm",
+    "interacting with different skill types",
+    "oracle_docs",
+    "other skills",
+    "required skills",
+    "skills"
+  ],
+  "content": "Oracle HCM \u2014 Skills: Using Dynamic Skills. Chapter: Skill Types. Sections: Required Skills, Other Skills, Interacting with Different Skill Types. There are two types of required skills that might show in Skills Center. Required Skills Role skills - Skills specified in the Skills Center content section of the job profile associated with the primary-assignment job you're in. Role skills indicate the skills you must have for that role. Core skills - Skills assigned to you by a manager you report into at any level in your primary assignment hierarchy. The core skill might be assigned to you by multiple managers and using multiple options (job, direct reports, organization, and so on) in the Team Skills Center. Core and role skills are automatically added to your profile, and show up in your Skills Center as skills you're required to have along with required skill levels if skill levels are specified. When the skill is automatically added, any of the following could happen. If the skill doesn't yet exist on your profile, the skill is added as a skill you need to develop. Also, if a skill level is specified, it's indicated as a requirement on the skill in your profile. If a required level has been specified and the skill is currently showing on your profile as developed at a level lower than the required level, it's switched to a skill that not yet been acquired, as the requirement for that skill hasn't yet been satisfied. developed at or above the required level, the skill is left as-is as the requirement for that skill has been satisfied. If no required level has been specified for the skill and the skill exists as developed skill on your profile, it's left as-is as the requirement for that skill has been satisfied. Similarly, If no required level has been specified for the skill and the skill exists on your profile as a skill in development, it's left as-is as the requirement for that skill hasn't been satisfied. Required Skill State Required Skill Level Specified Required Skill in Skills Center Skill already on profile as Developed skill Current skill level is below required level Converted to a skill that's In Development Current skill level is at or above required level No change Skill already on profile as skill In Development Current skill level is below required level No change Current skill level is at or above required level Converted to a skill that's Developed Skill not on profile Added as a skill In Development A requirement for a skill can be contributed to your profile from multiple sources and by multiple managers (for core skills, as the case might be). These multiple contributions are resolved in the following manner: Only one version of the skill requirement is applied to your profile and available in your Skills Center. The highest level required, across all role and core skill requirements specified for the skill, is applied to your profile. If, at some point, the skill stops to be a required skill, it stays in your profile in its current state and simply ceases to show as a required skill on the profile. It's no longer a role or core skill. Other Skills You can add skills ",
+  "chapter_title": "Skill Types",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faudy/skill-types-0.html",
+  "guide_title": "Using Dynamic Skills",
+  "product": "Skills",
+  "pillar": "HCM"
+}

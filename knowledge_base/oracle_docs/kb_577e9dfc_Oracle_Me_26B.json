@@ -1,0 +1,34 @@
+{
+  "kb_id": "577e9dfc-725a-40e8-986b-6cf5e00655af",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T22:45:36.728229+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T22:45:36.728229+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Oracle Me",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "fauat",
+    "guide_title": "Administering and Using Oracle Me Applications",
+    "chapter_title": "Configure Global Settings",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/fauat/configure-global-settings.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "fauat",
+    "hcm",
+    "oracle me",
+    "oracle_docs"
+  ],
+  "content": "Oracle HCM \u2014 Oracle Me: Administering and Using Oracle Me Applications. Chapter: Configure Global Settings. Sections: . You can configure reward points, core values, and program images. The rules that you define here apply to all programs. Click Navigator > My Client Groups > Show More > Configure Global Settings . You can find the page under the Celebrate section. You can configure these key aspects: Reward Points You can configure the recognition program to send rewards points along with each recognition. Employees can\u2019t redeem the points they receive. If your organization doesn't use reward points in recognitions, you can deselect the Reward Points option. If reward points are enabled for a program, each employee receives 200 points per month to recognize others. Redeem Points You can enable the Redeem Points option to have employees convert their reward points to cash. They'll receive the equivalent amount in their next paycheck. You need to select the currency to which you want the points to be converted and enter the conversion rate. For example, you can select USD as the currency and 2 as the conversion rate to indicate that 2 points are equivalent to 1 USD. Also, select a payroll element or click Add Payroll Element. After the conversion, the equivalent amount is paid through element entries Core Values Core values are the fundamental principles and beliefs of an organization. In Celebrate, you can enable employees to recognize core values that their colleagues exhibit. When you define core values here, they\u2019re available to all programs you create. Program Images A program image provides visual appeal to a recognition message that your employees can send to their colleagues. Apart from the images shipped with the product, you can even upload your own. When you define images here, they\u2019re available to all programs you create",
+  "chapter_title": "Configure Global Settings",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/fauat/configure-global-settings.html",
+  "guide_title": "Administering and Using Oracle Me Applications",
+  "product": "Oracle Me",
+  "pillar": "HCM"
+}

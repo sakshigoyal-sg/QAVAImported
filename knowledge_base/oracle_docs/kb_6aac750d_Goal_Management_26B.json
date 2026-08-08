@@ -1,0 +1,36 @@
+{
+  "kb_id": "6aac750d-94cd-4a74-8ec0-aaec3dde4bed",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T22:49:34.785351+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T22:49:34.785351+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Goal Management",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faigm",
+    "guide_title": "Implementing Goal Management",
+    "chapter_title": "Overview of Implementing Goal Management",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faigm/overview-of-implementing-goal-management.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faigm",
+    "goal management",
+    "hcm",
+    "oracle_docs",
+    "prerequisites",
+    "workforce development offering"
+  ],
+  "content": "Oracle HCM \u2014 Goal Management: Implementing Goal Management. Chapter: Overview of Implementing Goal Management. Sections: Prerequisites, Workforce Development Offering. This guide describes the setup and implementation tasks of Oracle Fusion Cloud Goal Management. Using the tasks described in the guide, you can define goals that support common objectives of an organization. Oracle Fusion Cloud Goal Management is part of the Workforce Development offering of Oracle Fusion Cloud Human Capital Management. To start an implementation of Oracle Human Capital Management Cloud, you need to opt into the offerings applicable to your business requirements. Refer the Oracle Fusion Cloud Applications: Using Functional Setup Manager guide to manage the opt-in and setup of your offerings. This topic provides this information: Prerequisite tasks and related\ninformation about implementing Oracle Fusion Goal Management Cloud Description of the Goal Management\nfunctional area Prerequisites Before setting up Oracle Fusion Cloud Goal Management, you must implement one of these bases: HCM Base Talent Management Base You also need to configure other applications and elements. The table lists sources of information, including guides and help topics, and a description of what they contain. This information can help you set up the configuration that fits your business needs and processes. Source Contents Oracle Fusion Cloud Talent Management: Implementing Talent Management Base Describes user and role synchronization, implementation\nuser setup, enterprise and workforce structures, workforce profiles,\napprovals, help configuration, and more. Oracle Fusion Cloud HCM: HCM Integrations Provides an overview of how applications integrate with Oracle HCM Cloud. Oracle Fusion Cloud HCM: Securing HCM Describes Oracle Fusion Cloud HCM security, types of roles and how to create them, managing user accounts, types of security profiles and managing them, and Oracle Fusion Cloud Transactional Business Intelligence and Business Intelligence Publisher security. Workforce Development Offering Use this offering to configure your employee profiles, manage goals, review employees performance, and manage their succession plans. The following table describes the primary features of Worker Goal Setting offering explained in this guide. For the full list of functional areas and features in this offering, use the Associated Features report. Functional Area Description Define Worker Goal Setting Use this functional area to configure these worker goal settings: Lookups Descriptive flexfields Profile options Goal value sets Goal library Notifications",
+  "chapter_title": "Overview of Implementing Goal Management",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faigm/overview-of-implementing-goal-management.html",
+  "guide_title": "Implementing Goal Management",
+  "product": "Goal Management",
+  "pillar": "HCM"
+}

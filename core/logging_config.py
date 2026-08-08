@@ -27,6 +27,9 @@ _SENSITIVE_KEYS = frozenset({
     "api_key", "password", "secret", "token", "fernet_key",
     "notify_webhook", "oci_config", "authorization",
 })
+# FUSION_TEST_PASSWORD (Phase 4) needs no addition here: _redact()'s substring
+# match on "password" below already covers it, same as every other *_PASSWORD-
+# shaped key in this codebase.
 _API_KEY_RE = re.compile(
     r"(sk-ant-api|sk-ant-|gsk_|sk-or-v1-|AIza)\S+",
     re.IGNORECASE,

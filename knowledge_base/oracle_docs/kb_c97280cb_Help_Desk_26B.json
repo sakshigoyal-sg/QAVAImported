@@ -1,0 +1,36 @@
+{
+  "kb_id": "c97280cb-49f5-4bfd-a474-f3c9604bf591",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T23:12:11.596028+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T23:12:11.596028+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Help Desk",
+    "oracle_release": "26B",
+    "pillar": "CX",
+    "guide_code": "faurd",
+    "guide_title": "Using Help Desk",
+    "chapter_title": "How do I use notifications?",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/fusion-service/faurd/review-notifications.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "bell notifications",
+    "chapter",
+    "cx",
+    "faurd",
+    "help desk",
+    "omnichannel notifications",
+    "oracle_docs"
+  ],
+  "content": "Oracle CX \u2014 Help Desk: Using Help Desk. Chapter: How do I use notifications?. Sections: Bell Notifications, Omnichannel Notifications. Here's an overview of how the Bell and Omnichannel\nnotifications work in the application. Specific notifications are\npredefined by your administrator or manager. Bell Notifications The Notifications (bell) icon on the global header indicates the number of notifications you've received. As an agent, you can get notified about help desk requests assigned, service requests escalated, and other important events that require your attention. Note: To open a notification in the Redwood user interface, your administrator must have assigned the SVC_NAVIGATE_TO_SERVICE_CENTER_FROM_NOTIFICATIONS_PRIV privilege to you. Here's how you can check your notifications: Start on the Home page. Click Notifications (the bell icon) to view all bell notifications. The Notifications window is displayed. Do any of these: Search for notifications by keyword. Click a notification link to take further action on that record. You can drill into a help desk request's details. For example, clicking on a notification about a help desk request that's escalated, takes you to the activity feed for that request. Click Dismiss to remove a notification from the list. After you click the notification link or click Dismiss , the notification is marked as read and it's cleared from the notification list. Note: If you want SR notifications sent when assignments take place, you must implement a Groovy script to enable this functionality. See How do I use Groovy script to notify an agent that a service request has been assigned? . Omnichannel Notifications The application routes your multichannel notifications, all with the same look and feel. Here's how the different types of multichannel notifications work. Interactive (real-time) notifications, such as incoming phone calls offers. You can accept or decline these notifications. If you don't take any action, the chat offer times out. You can receive single or multiple chat offers. Multiple chat offers are stacked up. A desktop or toast notification is displayed if you don't have the Service Center Redwood interface in focus on your desktop.",
+  "chapter_title": "How do I use notifications?",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/fusion-service/faurd/review-notifications.html",
+  "guide_title": "Using Help Desk",
+  "product": "Help Desk",
+  "pillar": "CX"
+}

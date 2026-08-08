@@ -1,0 +1,34 @@
+{
+  "kb_id": "ddf63f0f-21b1-4086-a60e-301795afd14d",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T23:04:47.675074+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T23:04:47.675074+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Procurement",
+    "oracle_release": "26B",
+    "pillar": "Procurement",
+    "guide_code": "oaprc",
+    "guide_title": "Using Procurement",
+    "chapter_title": "Create an Approved Supplier List Entry for an Item",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/procurement/26b/oaprc/create-an-approved-supplier-list-entry-for-an-item.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "create an approved supplier list entry",
+    "oaprc",
+    "oracle_docs",
+    "procurement"
+  ],
+  "content": "Oracle Procurement \u2014 Procurement: Using Procurement. Chapter: Create an Approved Supplier List Entry for an Item. Sections: Create an Approved Supplier List Entry. This example demonstrates how an approved\nsupplier list entry for an item is created. This entry links a procurement\ncatalog item with a supplier to ensure orders are placed with authorized\nsuppliers. Your company, InFusion America, has had success ordering\nits ergonomic keyboards from Advanced Network Devices. Your category\nmanager has decided to create an approved supplier list entry for\nthis combination for global use within the procurement BU and uses\nthe following steps to create the entry for this item and supplier. Create an Approved Supplier List Entry She navigates to the Manage Approved Supplier List\nEntries page. For example, from the Purchase Agreements work area,\nselect the Manage Approved Supplier List Entries task. She clicks the Create icon or selects the Create link\nfrom the Actions menu. On the Create Approved Supplier List Entry page,\nshe enters the information listed in the following table. The application\nentered values in the other fields are verified and accepted as is. Field Data Item KB18761 Supplier Advanced Network Devices Supplier Site FRESNO Status Approved In the Supplier-Item Attributes region she selects\nthe Purchasing UOM field of the Global attribute line and enters \"Case\nof 10\". She then clicks the Add icon or selects Add Row from\nthe Actions menu to create a new attribute row.. For this attribute line she selects Boston Manufacturing\nfor the Ship-to Organization and enters a Minimum Order Quantity of\n5. She clicks Save and Close , then clicks OK on the confirmation\nmessage.",
+  "chapter_title": "Create an Approved Supplier List Entry for an Item",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/procurement/26b/oaprc/create-an-approved-supplier-list-entry-for-an-item.html",
+  "guide_title": "Using Procurement",
+  "product": "Procurement",
+  "pillar": "Procurement"
+}

@@ -1,0 +1,34 @@
+{
+  "kb_id": "1da164ff-0f8e-4742-84ef-83559d4d878d",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T22:55:59.096842+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T22:55:59.096842+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Manufacturing",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "faims",
+    "guide_title": "Implementing Manufacturing and Supply Chain Materials Management",
+    "chapter_title": "Set Up Supply Chain Orchestration for Back-to-Back Fulfillment",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faims/set-up-supply-chain-orchestration-for-back-to-back-fulfillment.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faims",
+    "manufacturing",
+    "oracle_docs",
+    "scm"
+  ],
+  "content": "Oracle SCM \u2014 Manufacturing: Implementing Manufacturing and Supply Chain Materials Management. Chapter: Set Up Supply Chain Orchestration for Back-to-Back Fulfillment. Sections: . The orchestration processes that Supply Chain\nOrchestration uses for back-to-back fulfillment come predefined. In\nmost situations, you can use them without modification. Supply Chain Orchestration automatically assigns\nan orchestration process to the order for each item where you set\nthe Back-to-Back Enabled option to Yes in the Product Information\nManagement work area. Order Promising recommends to use make, buy,\ntransfer, or on-hand to create supply when it schedules fulfillment. If your user manually creates a supply request, then\nSupply Chain Orchestration combines demand details from Order Management\nwith the supply recommendation from Order Promising when it creates\nthe supply request document. Use Purchase Order Instead of Transfer Order Orchestration uses a transfer order to process an\ninternal transfer from one warehouse to another warehouse, by default.\nHowever, you might need to use a purchase order to process an internal\ntransfer. For example, to address a financial reason. As an option, set up a rule that creates the supply\ndocument so it changes the behavior of the supply demand. The rule\ndetermines whether to use a transfer order or a purchase order to\nfulfill a transfer request that starts in a back-to-back sales order.",
+  "chapter_title": "Set Up Supply Chain Orchestration for Back-to-Back Fulfillment",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faims/set-up-supply-chain-orchestration-for-back-to-back-fulfillment.html",
+  "guide_title": "Implementing Manufacturing and Supply Chain Materials Management",
+  "product": "Manufacturing",
+  "pillar": "SCM"
+}

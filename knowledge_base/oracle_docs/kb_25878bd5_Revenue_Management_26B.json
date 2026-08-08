@@ -1,0 +1,37 @@
+{
+  "kb_id": "25878bd5-9e64-4610-9787-259518e4f8cb",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T22:32:54.981842+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T22:32:54.981842+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Revenue Management",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "fafrm",
+    "guide_title": "Using Revenue Management",
+    "chapter_title": "Performance Obligations",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/fafrm/performance-obligations.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "explicit performance obligations",
+    "fafrm",
+    "financials",
+    "implied performance obligations",
+    "oracle_docs",
+    "performance obligation satisfaction",
+    "revenue management"
+  ],
+  "content": "Oracle Financials \u2014 Revenue Management: Using Revenue Management. Chapter: Performance Obligations. Sections: Explicit Performance Obligations, Implied Performance Obligations, Performance Obligation Satisfaction. A performance obligation is a distinct promise in the customer contract to transfer goods or services to the customer. A customer contract can have one or more performance obligations. The source document lines that are included in a contract are grouped into performance obligations. Performance obligations can be either explicit or implied. You can configure your setup to identify performance\nobligations automatically using any of the following: Performance obligation identification\nrules Performance obligation templates Implied performance obligation\ntemplates Explicit Performance Obligations Explicit performance obligations are the goods or services that are explicitly stated in the contract. Use performance obligation identification rules and performance obligation templates to configure these obligations. Implied Performance Obligations Implied performance obligations include promises\nthat are implied by an entity's customary business practices or published\npolicies. These promises aren't explicitly stated in the contract. Implied performance obligations: Aren't captured in the upstream\napplications Can be added automatically in customer\ncontracts using the Implied Performance Obligation templates Performance Obligation Satisfaction Satisfaction methods, together with satisfaction measurement models, specify when and how the application satisfies performance obligations and recognizes revenue. The satisfaction method defines at what level of satisfaction completeness a performance obligation is to be satisfied before revenue can be recognized, either Require complete or Allow partial. The satisfaction measurement model defines the way each of the performance obligation's promises are satisfied, either Quantity, Percentage Complete, or Period. The application defines and assigns the satisfaction method during the performance obligation identification process based on the configuration of the performance obligation rule or template used to create the performance obligation. When creating the performance obligation identification rules or templates, select the satisfaction method as either: Require complete: Revenue is recognized only after the obligation is fully satisfied, that is, when all promises in the performance obligation are fulfilled. Allow partial: Revenue is recognized when at least one of the promises in the performance obligation is fulfilled. The satisfaction measurement model is assigned based on the type of goods or services being provided and the event that defines satisfaction of that promise when passing the transaction (revenue data) to Revenue Management. If Revenue Management doesn't receive the satisfaction measurement model with the transaction data, it uses the default value defined in the Manage Source Document Types page. Each performance obligation uses one or more satisfaction events that specify what proportion of the promised detail is satisfied. The application processes satisfaction events according to the ass",
+  "chapter_title": "Performance Obligations",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/fafrm/performance-obligations.html",
+  "guide_title": "Using Revenue Management",
+  "product": "Revenue Management",
+  "pillar": "Financials"
+}

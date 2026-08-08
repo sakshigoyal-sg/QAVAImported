@@ -1,0 +1,35 @@
+{
+  "kb_id": "04eb85d7-c9da-4657-bbb0-f54547b72ac7",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T22:35:12.068527+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T22:35:12.068527+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Receivables",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "fairp",
+    "guide_title": "Implementing Receivables Credit to Cash",
+    "chapter_title": "Tax Rate Code Source",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/fairp/tax-rate-code-source.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "fairp",
+    "financials",
+    "oracle_docs",
+    "receivables",
+    "tax rate code source options"
+  ],
+  "content": "Oracle Financials \u2014 Receivables: Implementing Receivables Credit to Cash. Chapter: Tax Rate Code Source. Sections: Tax Rate Code Source Options. When you define a receivables activity, you use the Tax Rate Code Source to indicate how Receivables allocates tax amounts for the activity. Tax Rate Code Source Options None Allocate the entire tax amount according to the GL Account Source you specified. You use this option if you don't want to account for tax separately. Activity Allocate the tax amount to the asset or liability tax accounts specified by the activity. Invoice Distribute the tax amount to the tax accounts specified by the tax rate code on the invoice. You can't choose this option if the activity type is Miscellaneous Cash or Late Charges. Enable the Recoverable option to indicate that the tax for this activity is recoverable. Don't enable this option if tax is nonrecoverable. Note: In the event of a tax adjustment to an invoice with zero amount tax distributions, you can\u2019t set the adjustment activity Tax Rate Code Source to Invoice.",
+  "chapter_title": "Tax Rate Code Source",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/fairp/tax-rate-code-source.html",
+  "guide_title": "Implementing Receivables Credit to Cash",
+  "product": "Receivables",
+  "pillar": "Financials"
+}

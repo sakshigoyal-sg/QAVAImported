@@ -1,0 +1,34 @@
+{
+  "kb_id": "51e6bd5e-9987-44a2-92e5-40aaea1f73e5",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T22:50:25.814557+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T22:50:25.814557+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Learning",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "fatul",
+    "guide_title": "Using Learning",
+    "chapter_title": "Outcome Skills and Qualifications Definition for Oracle Learning",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/fatul/outcome-skills-and-qualifications-definition-for-orcle-learning.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "fatul",
+    "hcm",
+    "learning",
+    "oracle_docs"
+  ],
+  "content": "Oracle HCM \u2014 Learning: Using Learning. Chapter: Outcome Skills and Qualifications Definition for Oracle Learning. Sections: . Courses and specializations can optionally include skills and qualifications as outcomes that essentially reflect the learning objectives. And after the learner completes the learning, their talent person profile is automatically updated with the applicable skills and qualifications. For example, after a learner successfully completes the Microsoft Word Basics course, they get a certification written to their profile. After they complete the Microsoft Office Basics specialization, they get certifications written to their profile for Microsoft Word Basics, Microsoft PowerPoint Basics, and Microsoft Excel Basics.",
+  "chapter_title": "Outcome Skills and Qualifications Definition for Oracle Learning",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/fatul/outcome-skills-and-qualifications-definition-for-orcle-learning.html",
+  "guide_title": "Using Learning",
+  "product": "Learning",
+  "pillar": "HCM"
+}

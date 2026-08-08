@@ -1,0 +1,34 @@
+{
+  "kb_id": "0d19b821-cf0e-43c5-997c-b69fb8382aa7",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T23:12:21.454785+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T23:12:21.454785+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Help Desk",
+    "oracle_release": "26B",
+    "pillar": "CX",
+    "guide_code": "faurd",
+    "guide_title": "Using Help Desk",
+    "chapter_title": "Help Desk Request Details Page",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/fusion-service/faurd/help-desk-request-details-page.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "cx",
+    "faurd",
+    "help desk",
+    "oracle_docs"
+  ],
+  "content": "Oracle CX \u2014 Help Desk: Using Help Desk. Chapter: Help Desk Request Details Page. Sections: . On the Help Desk Request Details page, you can review the help desk request, add messages, copy, or edit the request. On the details page, you can: Click Back to return to your search results on the My Help\npage. Click the edit icon to access the\nrequest in edit mode. Send a message to the agent that's\nassigned to the request. Enter your message in the Subject field and click Send . Close the request by clicking on the command bar and selecting Close Help Desk Request . Copy the Help Desk request by clicking on the command bar and selecting Copy Help Desk Request .",
+  "chapter_title": "Help Desk Request Details Page",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/fusion-service/faurd/help-desk-request-details-page.html",
+  "guide_title": "Using Help Desk",
+  "product": "Help Desk",
+  "pillar": "CX"
+}

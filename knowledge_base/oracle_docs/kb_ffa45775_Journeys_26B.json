@@ -1,0 +1,34 @@
+{
+  "kb_id": "ffa45775-9ba2-4124-a29d-11b293a9b39d",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T22:45:25.950005+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T22:45:25.950005+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Journeys",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faijh",
+    "guide_title": "Implementing and Using Journeys",
+    "chapter_title": "How You Configure Other Events in Journeys",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faijh/how-you-configure-other-events-in-journeys.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faijh",
+    "hcm",
+    "journeys",
+    "oracle_docs"
+  ],
+  "content": "Oracle HCM \u2014 Journeys: Implementing and Using Journeys. Chapter: How You Configure Other Events in Journeys. Sections: . You can configure events in your journeys by selecting predefined attributes and creating a condition which when met triggers a journey automatically. You use Condition Builder to configure conditions that include specific attributes. If you need to include more than one condition, you create condition groups comprising expressions. Then you connect the expression groups using an OR or AND connector. For more information about the event related attributes that you can configure in your expression, see this topic: What are the event attributes that you can configure to trigger journeys automatically?",
+  "chapter_title": "How You Configure Other Events in Journeys",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faijh/how-you-configure-other-events-in-journeys.html",
+  "guide_title": "Implementing and Using Journeys",
+  "product": "Journeys",
+  "pillar": "HCM"
+}

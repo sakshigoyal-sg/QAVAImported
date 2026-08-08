@@ -1,0 +1,34 @@
+{
+  "kb_id": "c934f961-df25-4723-bd24-c6d805c90b0d",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T22:58:47.114108+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T22:58:47.114108+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Quality Management",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "fauqm",
+    "guide_title": "Using Quality Management",
+    "chapter_title": "Inspection Levels",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fauqm/inspection-levels.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "fauqm",
+    "oracle_docs",
+    "quality management",
+    "scm"
+  ],
+  "content": "Oracle SCM \u2014 Quality Management: Using Quality Management. Chapter: Inspection Levels. Sections: . An inspection level determines\nthe relative amount and frequency of inspection. You create an inspection level and associate it with\na Receiving or Work in Process inspection plan. With inspection levels, you can determine if: The entire quantity must be inspected,\nor if sampling should be employed All receipt lines must be inspected\nor if some can be skipped Note: Skip lot is applicable only for the Receiving\ninspections. Except for the Receiving plan type and the Work in\nProcess plan type, all other plan types only allow 100 percent inspection\nlevel. When sampling is enabled in an inspection level,\nyou can choose one of these sampling types: Sampling Plan Type Description ANSI/ASQC Z1.4 Standard Where certain number of defects are acceptable, you\ncan define inspection levels with acceptance sampling based on different\nacceptable quality limits. For example, based on the size of the quantity\nreceived, you can automatically derive the tolerance limit for acceptable\ndefects. During inspection, if defects are within the tolerance limit,\nyou can accept the received quantity. Fixed Count Specify the fixed number of samples to be inspected.\nThis enables you to inspect a fixed number of samples irrespective\nof the receipt line quantity during a\nreceiving inspection, and work order operation completion\nquantity during a work in process inspection. Percentage Specify the percentage of the total quantity to be\ninspected. Also, you can specify the amount of material required\nto perform all tests against a single sample, including a sample quantity\nunit of measure. During inspection, once results are entered for the\nrequired samples, the inspection disposition is automatically determined\nas accepted or rejected based on the inspection level leveraged in\nthe inspection plan: With percentage-based sampling\nand fixed count sampling, the entire inspection quantity will be rejected\nif even one of the representative samples fails the inspection. With AQL sampling, the entire inspection\nquantity will be rejected if the number of representative samples\nthat fail inspection is greater than or equal to the rejection quantity\nas set forth in the Acceptable Quality Limit tables Note: If either percentage or fixed count inspection level\nis selected in an inspection plan, during the in-line work in process\ninspections for serial controlled items, you can use the Inspect All\noption, only for completion quantities of less than 800.",
+  "chapter_title": "Inspection Levels",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fauqm/inspection-levels.html",
+  "guide_title": "Using Quality Management",
+  "product": "Quality Management",
+  "pillar": "SCM"
+}

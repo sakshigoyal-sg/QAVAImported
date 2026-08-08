@@ -1,0 +1,36 @@
+{
+  "kb_id": "54afcbfb-d0cf-4f1a-8f80-13615e61da86",
+  "entry_type": "oracle_docs_guide",
+  "created_at": "2026-08-02T22:54:25.461623+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T22:54:25.461623+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Order Management",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "fauom",
+    "guide_title": "Using Order Management",
+    "guide_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fauom/index.html",
+    "chapters_ingested": 15,
+    "source_type": "oracle_docs"
+  },
+  "keywords": [
+    "documentation",
+    "fauom",
+    "oracle_docs",
+    "order management",
+    "scm"
+  ],
+  "summary": {
+    "guide_title": "Using Order Management",
+    "product": "Order Management",
+    "pillar": "SCM",
+    "chapters_ingested": 15,
+    "topics_covered": "Use the Order Management Page to Get Started; Fulfill Sales Orders; Example of a Sales Order; Parts of Sales Orders That You Can Use During Fulfillment; Negative Values; Order Details; Order Line Details; Pricing",
+    "guide_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fauom/index.html"
+  }
+}

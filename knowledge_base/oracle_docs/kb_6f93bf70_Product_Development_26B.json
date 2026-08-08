@@ -1,0 +1,34 @@
+{
+  "kb_id": "6f93bf70-6d22-47e0-8561-f10ecf8be860",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T23:00:41.176675+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T23:00:41.176675+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Product Development",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "faupd",
+    "guide_title": "Using Product Development",
+    "chapter_title": "Search Query Example",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faupd/search-query-example.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faupd",
+    "oracle_docs",
+    "product development",
+    "scm"
+  ],
+  "content": "Oracle SCM \u2014 Product Development: Using Product Development. Chapter: Search Query Example. Sections: . Here\u2019s an example that shows how to perform a search using the Search box with filters. On the Product Management Search page, select Item using the arrow next to the page title. In the Search text box, type Capacitor . As you type this word, suggestions are displayed and the suggested text for autocomplete also appears in grey color. From the displayed suggestions, select XC1103 . The search results are automatically refreshed to display capacitors with the item number XC1103. Click the Primary Unit of Measure suggested filter beneath the Search text box and select the value Each . Click anywhere on the page. The selected filter is applied and the search results are refreshed to display XC1103 items with primary UOM as Each.",
+  "chapter_title": "Search Query Example",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faupd/search-query-example.html",
+  "guide_title": "Using Product Development",
+  "product": "Product Development",
+  "pillar": "SCM"
+}

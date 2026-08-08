@@ -1,0 +1,37 @@
+{
+  "kb_id": "f55c207a-1be9-4e2a-8d46-6af07f4d0e14",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T23:01:48.525402+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T23:01:48.525402+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Cost Management",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "fapma",
+    "guide_title": "Using Supply Chain Cost Management",
+    "chapter_title": "Receipt Accrual, Reconciliation, and Clearing",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fapma/receipt-accrual-reconciliation-and-clearing.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "audit receipt accrual clearing balances",
+    "chapter",
+    "cost management",
+    "fapma",
+    "oracle_docs",
+    "receipt accrual creation",
+    "receipt accrual reconciliation and clearing",
+    "scm"
+  ],
+  "content": "Oracle SCM \u2014 Cost Management: Using Supply Chain Cost Management. Chapter: Receipt Accrual, Reconciliation, and Clearing. Sections: Receipt Accrual Creation, Receipt Accrual Reconciliation and Clearing, Audit Receipt Accrual Clearing Balances. When goods are interfaced from Oracle Receiving to Oracle Receipt Accounting, Receipt Accounting recognizes the liability to the supplier, and creates accruals for receipts destined for inventory or expense. For consigned purchases, the supplier accrual is booked upon change of ownership. Receipt Accounting then reconciles these accrual\nbalances against the corresponding invoices from accounts payable\nand clears them to inventory valuation. The following discusses receipt accruals, their reconciliation,\nand clearing. Receipt Accrual Creation When goods are received and delivered to inventory\nor expense destinations, the receipt accounting application creates\naccrued liability balances for the estimated cost of purchase order\nreceipts. The application creates accruals for: Inventory destination receipts, which\nare always accrued on receipt Expense destination receipts, which\nare accrued on receipt, or at period end if the supplier invoice hasn't\nyet been processed When it processes the supplier invoice, Accounts Payable\ncreates the actual supplier liability and offsets the accrual balances.\nThe accrued liability account typically has high volumes of entries\ngoing through it, and may have remaining balances that must be justified\nif the account payable invoice hasn't yet been processed; or if the\nAccount Payable invoice has been processed, any remaining balance\nmust be resolved and cleared. Receipt Accounting provides tools to\nhelp with this reconciliation. Receipt Accrual Reconciliation and Clearing Some of the remaining balance in the accrued\nliability account can be automatically cleared by Receipt Accounting\nand Cost Accounting to the appropriate purchase expense or asset account,\nbased on your predefined clearing rules. However, some of this balance\nwill represent uninvoiced quantities, or other discrepancies which\nyou will want to resolve and clear manually. You can manually clear receipt accrual balances from the Adjust Receipt Accrual Balances page for purchases without receipts but with invoices matched to the order: You\u2019ve matched an invoice incorrectly to a wrong PO distribution for which receipt didn't get created in the period. You\u2019ve open invoices for a receipt that was corrected or returned and the PO is closed. This helps you to reconcile and clear out old accrual accounts in accounts payable for orders that are closed or no further activity is expected in the period. Note: You can clear out old accruals in accounts payables without any receipts for orders that are matched to order only. Use Accrual Clearing Reason as the accounting source to derive the relevant account for the Receiving Inspection account. If the accrual balance is cleared assuming no further receipts, and subsequently if receipts are recorded, you must manually reverse the accrual clearing for the accrual account to reconcile. Example 1: Assume that the purchase order receipt\nis for 100 units at $5 each; the application creates a credit to the\naccrued liability ac",
+  "chapter_title": "Receipt Accrual, Reconciliation, and Clearing",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fapma/receipt-accrual-reconciliation-and-clearing.html",
+  "guide_title": "Using Supply Chain Cost Management",
+  "product": "Cost Management",
+  "pillar": "SCM"
+}

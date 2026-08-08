@@ -1,0 +1,37 @@
+{
+  "kb_id": "3718482c-5dda-4359-b810-4b47a18ebee4",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T22:59:12.887800+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T22:59:12.887800+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Receiving",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "famli",
+    "guide_title": "Using Receiving",
+    "chapter_title": "Cancellation of Inbound Shipments",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/famli/cancellation-of-inbound-shipments.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "cancellation of the entire shipment versus cancellation\nof shipment line",
+    "chapter",
+    "famli",
+    "lines eligible for cancellation",
+    "oracle_docs",
+    "ramifications of canceling an inbound shipment",
+    "receiving",
+    "scm"
+  ],
+  "content": "Oracle SCM \u2014 Receiving: Using Receiving. Chapter: Cancellation of Inbound Shipments. Sections: Lines Eligible for Cancellation, Cancellation of the Entire Shipment Versus Cancellation\nof Shipment Line, Ramifications of Canceling an Inbound Shipment. You can cancel inbound shipment lines or entire\ninbound shipments prior to receiving the material into the warehouse. Important points to consider when canceling inbound\nshipments include: Lines eligible for cancellation Cancellation of the entire shipment\nversus cancellation of shipment line Ramifications of canceling an inbound\nshipment Lines Eligible for Cancellation You can only cancel ASN or ASBN lines that\nhaven't been fully received up to the ordered quantity. In-transit\nshipment lines, transfer order shipment lines, and fully received\nlines can't be canceled. Cancellation of the Entire Shipment Versus Cancellation\nof Shipment Line You can cancel one or more lines of a shipment,\nor you can cancel the entire shipment. If you cancel all lines on\na shipment, the entire shipment is canceled. Ramifications of Canceling an Inbound Shipment If you cancel an ASN or ASBN line, it won't\nbe available for receiving against the shipment. If you cancel the\nASN or ASBN, the entire shipment won't be available for receiving.\nOnce a shipment is canceled, it can't be queried from the Manage Inbound\nShipments page.",
+  "chapter_title": "Cancellation of Inbound Shipments",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/famli/cancellation-of-inbound-shipments.html",
+  "guide_title": "Using Receiving",
+  "product": "Receiving",
+  "pillar": "SCM"
+}

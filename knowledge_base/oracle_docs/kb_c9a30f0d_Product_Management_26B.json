@@ -1,0 +1,36 @@
+{
+  "kb_id": "c9a30f0d-9d14-4e2f-a501-35e4b8f7af37",
+  "entry_type": "oracle_docs_guide",
+  "created_at": "2026-08-02T23:01:16.875790+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T23:01:16.875790+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Product Management",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "fapim",
+    "guide_title": "Using Product Master Data Management",
+    "guide_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fapim/index.html",
+    "chapters_ingested": 14,
+    "source_type": "oracle_docs"
+  },
+  "keywords": [
+    "documentation",
+    "fapim",
+    "oracle_docs",
+    "product management",
+    "scm"
+  ],
+  "summary": {
+    "guide_title": "Using Product Master Data Management",
+    "product": "Product Management",
+    "pillar": "SCM",
+    "chapters_ingested": 14,
+    "topics_covered": "Edit Page Layout; Create and Manage KPIs and Visualizations; Add KPIs and Visualizations to Landing Page; Product Information Management Landing Page; Manage Items; Manage New Item Request; Manage Item Batches; Manage Import Maps",
+    "guide_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fapim/index.html"
+  }
+}

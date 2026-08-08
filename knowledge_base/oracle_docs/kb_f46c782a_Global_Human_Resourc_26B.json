@@ -1,0 +1,35 @@
+{
+  "kb_id": "f46c782a-7ce8-44a3-bb82-27a94d7a38b6",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T22:38:57.888759+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T22:38:57.888759+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Global Human Resources",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faigh",
+    "guide_title": "Implementing Global Human Resources",
+    "chapter_title": "Overview of Global Human Resources",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faigh/overview-of-global-human-resources.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faigh",
+    "global human resources",
+    "hcm",
+    "oracle_docs",
+    "workforce deployment offering"
+  ],
+  "content": "Oracle HCM \u2014 Global Human Resources: Implementing Global Human Resources. Chapter: Overview of Global Human Resources. Sections: Workforce Deployment Offering. To start an implementation of Global Human Resources, a user with the Application Implementation Consultant role (ORA_ASM_APPLICATION_IMPLEMENTATION_CONSULTANT_JOB) must opt into the offerings applicable to your business requirements. Refer to the Oracle Fusion Cloud Applications Using Functional Setup Manager guide to manage the opt-in and setup of your offerings. Workforce Deployment Offering Use this offering to align resources and\npeople with business objectives, and enter and maintain information\nrelated to people, employment, and work structures. The following table specifies the primary functional\nareas of this offering. For the full list of functional areas and\nfeatures in this offering, use the Associated Features report that\nyou review when you plan the implementation of your offering. Functional Area Description Enterprise Profile Manage geographies, file import, reference data,\nand data access for users. Legal Structures Manage information related to legal entities - jurisdictions,\nauthorities, addresses, registration, and tax profile. Organization Structures Manage business units and business unit set assignment. Workforce Structures Manage work structures including legislative data\ngroups, enterprise information, locations, departments, divisions,\nreporting establishments, department, position, and organization trees,\ndisability organizations, grades, grade rates, grade ladders, jobs,\nand positions. You can also define seniority dates, collective agreements,\nand worker unions. HCM Data Loader Configure HCM Data Loader and HCM Spreadsheet Data\nLoader for bulk data loading. Import and load data using HCM Data\nLoader. Manage access to spreadsheet templates, and configure spreadsheets\nto suit business needs. Workforce Information Manage your workforce information including banks,\nactions, assignment statuses, checklist templates, document types,\nand eligibility profiles. Elements and Formulas Define elements for base pay, absences, benefits,\ntime and labor, and payroll. You can also define formulas for specific\nareas such as payroll calculation. Payroll Manage payroll legislations, payroll and time definitions,\nfast formulas, and rate definitions. Benefits Configure eligibility profiles for checklists. Absence Management Configure absence plans, types, categories, certifications,\nand reasons for employees, including formulas, eligibility profiles,\nand rates. HCM Data Extract Define extract definitions for HCM. Time and Labor Define time entry, processing, and device processing\nconfigurations, including entry field and layouts, time categories\nand consumers, validation and calculation rules, groups and profiles. Workforce Health and Safety Incidents Define settings for environment, health, and safety.",
+  "chapter_title": "Overview of Global Human Resources",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faigh/overview-of-global-human-resources.html",
+  "guide_title": "Implementing Global Human Resources",
+  "product": "Global Human Resources",
+  "pillar": "HCM"
+}

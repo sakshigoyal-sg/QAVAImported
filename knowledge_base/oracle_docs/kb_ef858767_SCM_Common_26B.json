@@ -1,0 +1,37 @@
+{
+  "kb_id": "ef858767-d34c-4fcc-bd5b-85c646af50ca",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T23:03:54.611091+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T23:03:54.611091+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "SCM Common",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "fammi",
+    "guide_title": "Getting Started with Manufacturing and Supply Chain Implementation",
+    "chapter_title": "Find Guides, Readiness Material, and Other Resources",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fammi/find-guides-readiness-material-and-other-resources.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "browse for content",
+    "chapter",
+    "fammi",
+    "oracle_docs",
+    "review readiness material",
+    "scm",
+    "scm common",
+    "search for content"
+  ],
+  "content": "Oracle SCM \u2014 SCM Common: Getting Started with Manufacturing and Supply Chain Implementation. Chapter: Find Guides, Readiness Material, and Other Resources. Sections: Browse for Content, Search for Content, Review Readiness Material. The Oracle Help Center has guides, videos, readiness material, playbooks, and other resources for Oracle Fusion Cloud Applications. Browse for Content From anywhere in the Oracle Help Center , open the main menu and click Cloud Applications > Fusion Applications Suite . Or, click Fusion Applications Suite on the Help Center home page. On the Oracle Fusion Cloud Applications Suite page, click the name of your product. Use the side navigation to find a specific resource, for example: All Books: See all the guides for the product. Cloud Readiness / What's New: Learn what's new or changed in a particular release update. Readiness material is published before the update happens, to help you prepare for it. APIs & Schema: Get reference information about REST APIs, tables and views, and more. Tip: Use the breadcrumbs to get to other parts of the\nHelp Center. Search for Content The filter in the search bar controls the scope of your search. The filter you get depends on where you\u2019re at in the Help Center. For example, on a page for a specific product, you get search results only from that product. When you have a guide open, you search within that guide. Tip: No matter where you\u2019re at, you can remove the filter in the search bar to search across the entire Help Center. After you get your search results, you can apply more filters, for example to see only videos published within the past year. Search results might come from places other than the Help Center, for example My Oracle Support or oracle.com. Review Readiness Material From anywhere in the Help Center, open the main menu and click Cloud Applications > Cloud Applications Readiness . On the Cloud Applications Readiness page, use the side navigation to access readiness material. Examples of Release Readiness Resources Entry in Side Navigation Readiness Resource Create or View Reports A report that lists features for the specific pillars, products, modules, and release updates that you select. You get summary information about each feature, and you can also click a feature name or download a spreadsheet to get more details. You can also open and download predefined reports for all products, to see all the features from the past two years, all the Redwood features, or all the features with AI. <Product Category> What\u2019s New documents that provide details about the features in a specific product and release update. To see which features are delivered disabled or enabled by default, click Feature Summary in the table of contents. Features with Opt-In Expiration List of features where the current option to opt in won\u2019t be there in the future. See when each feature will no longer be optional.",
+  "chapter_title": "Find Guides, Readiness Material, and Other Resources",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fammi/find-guides-readiness-material-and-other-resources.html",
+  "guide_title": "Getting Started with Manufacturing and Supply Chain Implementation",
+  "product": "SCM Common",
+  "pillar": "SCM"
+}

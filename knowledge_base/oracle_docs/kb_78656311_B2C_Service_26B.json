@@ -1,0 +1,36 @@
+{
+  "kb_id": "78656311-0c27-4eeb-abae-3398d083664f",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T23:11:12.092490+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T23:11:12.092490+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "B2C Service",
+    "oracle_release": "26B",
+    "pillar": "CX",
+    "guide_code": "fauka",
+    "guide_title": "Using Knowledge Advanced",
+    "chapter_title": "Add an Answer Link to an Article",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/b2c-service/fauka/c-Adding-Answer-Link-to-Articles.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "add an article link",
+    "b2c service",
+    "chapter",
+    "choosing a link format",
+    "cx",
+    "fauka",
+    "oracle_docs"
+  ],
+  "content": "Oracle CX \u2014 B2C Service: Using Knowledge Advanced. Chapter: Add an Answer Link to an Article. Sections: Choosing a link format, Add an article link. You can include a link to another knowledge base article. Users can click on the links when viewing articles in customer portal, and in the Search Knowledgebase window in Agent Desktop. Article links are not active in the Agent Desktop Content page, or in the BUI Authoring tool Content page. Choosing a link format You can insert the link using the Answer ID or the Document ID. There are important differences between how these links work in the application. Use Answer ID to link to a specific article. If the article exists in multiple locales, the user sees the article in the locale that you have linked to, which may be different than their preferred locale. You can use the link checker in Service Cloud to find and fix broken Answer ID links. Use Document ID to create links that resolve correctly when articles exist in multiple locales, so that users see the article in their preferred locale. The link checker doesn't find broken Document ID links. You must maintain them manually. Add an article link Select text in the article to use as link text, or place your cursor where you want to create the link. Right-click on the selected text and select Create Answer Link , or click Insert/Edit Answer Link on the editor toolbar. In the Answer Link window, enter the article Answer ID or Document ID in the appropriate field. Enter link text in Anchor Text , if you didn't select text previously. Enter the article title in Title to provide hover text for the link.",
+  "chapter_title": "Add an Answer Link to an Article",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/b2c-service/fauka/c-Adding-Answer-Link-to-Articles.html",
+  "guide_title": "Using Knowledge Advanced",
+  "product": "B2C Service",
+  "pillar": "CX"
+}

@@ -1,0 +1,34 @@
+{
+  "kb_id": "705c9c70-8a3d-4c8b-ba88-9139833782b4",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T23:04:14.248611+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T23:04:14.248611+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "SCM Common",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "fammi",
+    "guide_title": "Getting Started with Manufacturing and Supply Chain Implementation",
+    "chapter_title": "Set Up a Business Unit as a Profit Center",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fammi/set-up-a-business-unit-as-a-profit-center.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "fammi",
+    "oracle_docs",
+    "scm",
+    "scm common"
+  ],
+  "content": "Oracle SCM \u2014 SCM Common: Getting Started with Manufacturing and Supply Chain Implementation. Chapter: Set Up a Business Unit as a Profit Center. Sections: . To indicate that a business unit is a profit\ncenter, select the Primary Ledger check box in the Financial Reporting region in the Assign Business\nFunctions page. To do this: Select the Setup and Maintenance\nwork area icon on the main page. On the Setup drop-down list, select Manufacturing and Supply Chain Materials Management . On the Setup: Manufacturing and\nSupply Chain Materials Management page, select the Organization Structures\nfunctional area. In the Organization Structures\nregion, click Manage Business Unit . On the Manage Business Units page,\nselect your business unit. Click Actions and then select Assign\nBusiness Functions . On the Assign Business Functions\npage, select the check box in the Enabled column for Materials Management . In the Financial Reporting region,\nselect the Below legal entity check box. The following figure shows the Financial Reporting\narea, with the Below legal entity check box enabled. Selecting this check box indicates that the business\nunit is a profit center.",
+  "chapter_title": "Set Up a Business Unit as a Profit Center",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fammi/set-up-a-business-unit-as-a-profit-center.html",
+  "guide_title": "Getting Started with Manufacturing and Supply Chain Implementation",
+  "product": "SCM Common",
+  "pillar": "SCM"
+}

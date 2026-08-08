@@ -1,0 +1,37 @@
+{
+  "kb_id": "27c44553-516f-45e4-bd97-192068c5e0a1",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T22:31:09.482411+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T22:31:09.482411+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Receivables",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "faofc",
+    "guide_title": "Using Receivables Credit to Cash",
+    "chapter_title": "Requirements for Completing a Receivables Transaction",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/faofc/requirements-for-completing-a-receivables-transaction.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faofc",
+    "financials",
+    "oracle_docs",
+    "receivables",
+    "requirements for completing a standard credit memo",
+    "requirements for completing a standard invoice",
+    "requirements for completing an invoice with rules"
+  ],
+  "content": "Oracle Financials \u2014 Receivables: Using Receivables Credit to Cash. Chapter: Requirements for Completing a Receivables Transaction. Sections: Requirements for Completing a Standard Invoice, Requirements for Completing an Invoice with Rules, Requirements for Completing a Standard Credit Memo. Before you can complete a Receivables transaction,\nyou must ensure that you have entered all required information. The\ninformation required to complete a transaction differs depending on\nthe transaction class. When you complete a Receivables transaction, this action\ncreates payment schedules based on the payment terms and transaction\ndate that you specified. If the transaction type on the transaction\nhas Open Receivables set to Yes,\nReceivables includes the transaction in the standard aging and collection\nprocess. If you later change the transaction type to one with Open Receivables set to No, Receivables removes\nthis transaction from the standard aging and collection process. If you later need to set a completed transaction\nto Incomplete, the receipt method and payment instrument assigned\nto the transaction are retained. Note: If your enterprise uses Control of Transaction Completion on some or all of your invoices and credit memos, then these transactions may require independent review and completion by a designated approver. Different requirements apply depending on the kind\nof transaction: Standard Invoice Invoice with Rules Standard Credit Memo Requirements for Completing a Standard Invoice These requirements apply to a standard invoice (invoice\nwithout rules): The invoice must have at least one\nline. The accounting date of the invoice\nmust be in an Open or Future period. The invoice sign must agree with the\ncreation sign of the transaction type. The sum of the distributions for each\nline must equal the invoice line amount. If freight was entered for the invoice,\nyou must specify a freight account. If the Require\nSalesperson Receivables system option is enabled, you\nmust assign one or more salespersons to each line. If salespersons are assigned to each\nline, the total revenue sales credit percentage must equal 100 percent. All the activity date ranges for the\nsetup values, for example, payment terms, must be valid for the invoice\ndate. If the invoice uses an automatic receipt\nmethod, you must enter customer bank, branch, and account information. Requirements for Completing an Invoice with Rules These requirements apply to an invoice with rules: The invoice must satisfy the requirements\nfor a standard invoice. Each line must have a revenue scheduling\nrule and a rule start date. Each line must have valid account sets. Any tax calculated or entered must\nhave valid tax account sets. Requirements for Completing a Standard Credit Memo These requirements apply to a standard credit memo: The credit memo must satisfy the requirements\nfor a standard invoice. You must enter at least one credit\nmemo line and specify revenue account assignments for each line. You must specify a valid receivable\naccount. If your credit memo is crediting tax,\nyou must specify valid tax accounts. If your credit memo is crediting freight,\nyou must specify valid freight accounts. Note: You can't change a credit memo that you entered against\nan invoice or debit memo from Compl",
+  "chapter_title": "Requirements for Completing a Receivables Transaction",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/faofc/requirements-for-completing-a-receivables-transaction.html",
+  "guide_title": "Using Receivables Credit to Cash",
+  "product": "Receivables",
+  "pillar": "Financials"
+}

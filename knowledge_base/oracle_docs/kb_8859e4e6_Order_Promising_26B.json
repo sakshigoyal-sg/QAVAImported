@@ -1,0 +1,37 @@
+{
+  "kb_id": "8859e4e6-8d34-4163-a988-5da84a33182f",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T22:58:03.514548+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T22:58:03.514548+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Order Promising",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "fascp",
+    "guide_title": "Using Order Promising",
+    "chapter_title": "Get Promising Dates in Real Time",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fascp/get-promising-dates-in-real-time.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "fascp",
+    "guidelines for collecting",
+    "how it works",
+    "oracle_docs",
+    "order promising",
+    "scm",
+    "source promising"
+  ],
+  "content": "Oracle SCM \u2014 Order Promising: Using Order Promising. Chapter: Get Promising Dates in Real Time. Sections: How it Works, Guidelines for Collecting, Source Promising, Notes, Limitations. Get accurate available-to-promise dates from across millions of possible fulfillment scenarios. Use this feature to get the supply that's currently on hand or in transit from Inventory Management, Manufacturing, and Shipping without having to collect data. This reduces the amount of data processing that Promising must do and reduces the time Promising needs to collect supply data. Promising can then optimize fulfillment for your item from millions of different possible scenarios according to where the item does or could reside in your supply chain at any given moment. Use this feature when your supply is fragmented across warehouses and distribution centers: Get supply updates in real time, updated every second. Schedule sales orders for thousands or even millions of items across hundreds of organizations. Remove the latency that happens when you have to collect supply and demand data for your items, then synchronize that data with your transaction system. Improve promising accuracy. You can consider supply that's on hand and in transit, in real time, across your item\u2019s supply chain. Use this feature when you need to create new supply through capable-to-promise rules, when inventory isn't available, when you don't want to procure or build new supply to fulfill customer demand, and you want Promising to only consider supply that's on hand or in transit. How it Works Promising uses your global and local sourcing rules to determine supply sources, and it does it in two phases to promise each new sales order. Assume you have two organizations. The Sales organization is upstream of the Manufacturing organization in your supply chain. Here's what Promising does: Nets demand and supply against each other in Sales to determine what supply is available in Sales. Examines your supply chain network from Sales to Manufacturing, adds unmet demand to the demand that currently exists in Manufacturing, then nets demand against whatever supply currently exists in Manufacturing. If Sales has more supply than it needs to meet its own demand, then Promising moves on to the second phase, Calculates the supply that's available for Sales before it calculates it for Manufacturing. Promises the new sales order according to the supply that's available, lead times, calendars, and so on. Assume you sell the AS54888 desktop item, and you keep supply for it in Sales and in Manufacturing. The supply for Sales and Manufacturing is: 10 units on day 1 50 units on day 5 100 units on Day 10 100 units on day 12 So, Sales and Manufacturing each have a total supply of 260 units. What the Numbers Mean You receive new demand of 50 units on day 13 for the item in Sales. Assume Promising already promised some supply to fulfill previous sales orders for 20 units, 300 units, and 40 units, for a total demand quantity of 360 units. So, the total quantity of unmet demand in Sales is 100 units (360 minus 260). Promising propagates the unmet demand to Manufacturing, according to how you set up y",
+  "chapter_title": "Get Promising Dates in Real Time",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fascp/get-promising-dates-in-real-time.html",
+  "guide_title": "Using Order Promising",
+  "product": "Order Promising",
+  "pillar": "SCM"
+}

@@ -1,0 +1,37 @@
+{
+  "kb_id": "8fcaff52-fce6-4c57-9b15-feb8ef01a921",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T23:03:35.703753+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T23:03:35.703753+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Maintenance",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "faumm",
+    "guide_title": "Using Maintenance",
+    "chapter_title": "Overview of Assets",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faumm/overview-of-assets.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "asset routes",
+    "chapter",
+    "faumm",
+    "maintenance",
+    "managing assets",
+    "oracle_docs",
+    "scm",
+    "types of assets"
+  ],
+  "content": "Oracle SCM \u2014 Maintenance: Using Maintenance. Chapter: Overview of Assets. Sections: Types of Assets, Managing Assets, Asset Routes. Oracle Maintenance provides an integrated asset management application that can be used to define and maintain assets for an internal organization or an external customer. An asset is an item, thing, or entity that has potential or actual value to an individual, customer or an organization. An asset definition is the data content representing an asset. When an asset is defined, the asset is available to be tracked, managed, maintained and repaired efficiently, resulting in maximum utilization of the asset over its lifetime. If you've been assigned a job role your enterprise uses for maintenance manager or asset administrator work, you can manage assets. These roles include global grants for the Installed Base Asset data object to stripe some data conditions for customer assets. If user-defined roles are created to view, create, and edit assets, system administrators must create a new data security policy in case the Maintenance Manager, Technician, or Asset Administrator roles aren\u2019t assigned to a user. Create a Data Security Policy in the Data Security Policy train stop Policy Name: Grant to Asset Policy Description: Grant that enables access to assets. Database Resource: Installed Base Asset Data Set: All Values Actions: Manage Installed Base Asset Save the Role Run the scheduled process: Import User and Role Application Security Data Types of Assets The assets are categorized into two types: customer assets and enterprise assets. The maintenance application enables you to manage and track both customer assets and enterprise assets. Enterprise assets are internally owned and managed and customer assets are owned by external customer parties, which may or not be maintained in Maintenance. This table discusses the features of customer assets\nand enterprise assets: Feature Customer Assets Enterprise Assets Creation Can be created in Maintenance, or using REST API and File-Based Data Import. Note: To create customer assets, you must have the Asset Administrator role. Can be created in Maintenance, or using REST API and File-Based Data Import. Note: To create enterprise assets, you must have the Maintenance Manager role. Update Can be managed and edited in Maintenance, or using REST API and File-Based Data Import. Customer assets are typically managed in the Engagement Cloud, SCM Cloud or functionality such as Service Logistics or Depot Repair. Can be managed and edited in Maintenance, or using REST API and File-Based Data Import. Item Must have an item associated with the customer assets. Note: Items and assets may move between or be maintained across organizations over time. Therefore, it's recommended to have a consistent serial control policy across organizations to ensure a uniform and consistent tracking experience. For more details on item setup, refer to the Implementing Manufacturing and Supply Chain Materials Management. Must have an item associated with the enterprise assets. Note: Items and assets may move between or be maintained across",
+  "chapter_title": "Overview of Assets",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faumm/overview-of-assets.html",
+  "guide_title": "Using Maintenance",
+  "product": "Maintenance",
+  "pillar": "SCM"
+}

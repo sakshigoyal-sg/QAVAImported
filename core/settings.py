@@ -90,6 +90,21 @@ class _Settings:
     # .claude/plans/crystalline-drifting-sloth.md.
     enable_nav_resolver: bool = os.environ.get("ENABLE_NAV_RESOLVER", "false").lower() in ("1", "true", "yes")
 
+    # ── Testing Evidence & Execution Foundation (Phase 4) ───────────────────
+    # ENABLE_EVIDENCE_ENGINE: deterministic evidence-status queries + project
+    #   attention queue (core/evidence_engine.py). Read-only, no LLM calls —
+    #   safe on by default.
+    # ENABLE_FUSION_EXECUTION: the real Playwright-driven Oracle Fusion
+    #   execution adapter (automation/). Off by default — Playwright is
+    #   imported lazily only when this is true, so the base install never
+    #   requires it.
+    # ENABLE_EVIDENCE_AI_SUMMARY: optional LLM narration layer over already-
+    #   assembled deterministic findings (core/evidence_explainer.py) — never
+    #   alters status/classification/ordering, narration only. Off by default.
+    enable_evidence_engine: bool = os.environ.get("ENABLE_EVIDENCE_ENGINE", "true").lower() in ("1", "true", "yes")
+    enable_fusion_execution: bool = os.environ.get("ENABLE_FUSION_EXECUTION", "false").lower() in ("1", "true", "yes")
+    enable_evidence_ai_summary: bool = os.environ.get("ENABLE_EVIDENCE_AI_SUMMARY", "false").lower() in ("1", "true", "yes")
+
     # ── CORS ───────────────────────────────────────────────────────────────
     @property
     def allowed_origins(self) -> list[str]:

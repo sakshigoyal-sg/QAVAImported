@@ -1,0 +1,34 @@
+{
+  "kb_id": "82826c99-9aad-4154-beda-7f021ed26302",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T22:55:47.591871+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T22:55:47.591871+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Manufacturing",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "faims",
+    "guide_title": "Implementing Manufacturing and Supply Chain Materials Management",
+    "chapter_title": "Considerations for Implementing Back-to-Back Fulfillment",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faims/considerations-for-implementing-back-to-back-fulfillment.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faims",
+    "manufacturing",
+    "oracle_docs",
+    "scm"
+  ],
+  "content": "Oracle SCM \u2014 Manufacturing: Implementing Manufacturing and Supply Chain Materials Management. Chapter: Considerations for Implementing Back-to-Back Fulfillment. Sections: . Use back-to-back fulfillment when you prefer not to keep stock on hand. The following table provides points to consider before\nimplementing back-to-back fulfillment. Consideration Description Cost-effective fulfillment for high-cost, non-stocked, slow-moving items Back-to-back fulfillment is best suited for items\nthat your organizations choose not to stock. A request for supply\nis created only after a sales order is scheduled for items you have\ndesignated for back-to-back fulfillment. This fulfillment process\nflow also offers your organizations the flexibility to extend their\nproduct offerings even if they don't directly stock goods. Prevents loss or misallocation of supply The essence of the back-to-back process flow is the\nfirm link that exists between the demand document (sales order) and\nthe supply document (purchase order, transfer order, or work order).\nThis link between sales order and supply document is crucial in preventing\nmisallocation or diversion of supply for other demands. Provides organizations with more centralized control\nover the fulfillment process Fulfillment decisions are controlled centrally for\nback-to-back flows. This allows your organizations to designate items\nto be back-to-back enabled and apply sourcing rules to determine supply\ncreation options. Provides 360 degree visibility of the supply creation\nand fulfillment process Back-to-back fulfillment allows for visibility to\ndemand, supply, and exceptions in the fulfillment flow. This high-level\nvisibility provides your order fulfillment and supply chain operations\nmanagers with up-to-date information and enhances their responsiveness\nto exceptions. Reducing incidence of fulfillment delays is a key factor\nin back-to-back fulfillment.",
+  "chapter_title": "Considerations for Implementing Back-to-Back Fulfillment",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faims/considerations-for-implementing-back-to-back-fulfillment.html",
+  "guide_title": "Implementing Manufacturing and Supply Chain Materials Management",
+  "product": "Manufacturing",
+  "pillar": "SCM"
+}

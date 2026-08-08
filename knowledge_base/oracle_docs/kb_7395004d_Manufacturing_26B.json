@@ -1,0 +1,37 @@
+{
+  "kb_id": "7395004d-f4a5-4d10-afba-1e6b95f95db8",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T22:55:23.305297+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T22:55:23.305297+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Manufacturing",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "faumf",
+    "guide_title": "Using Manufacturing",
+    "chapter_title": "How You Manage Resources",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faumf/how-you-manage-resources.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "associate equipment resource instances",
+    "associate labor resource instances",
+    "chapter",
+    "faumf",
+    "manufacturing",
+    "oracle_docs",
+    "resource instances",
+    "scm"
+  ],
+  "content": "Oracle SCM \u2014 Manufacturing: Using Manufacturing. Chapter: How You Manage Resources. Sections: Resource Instances, Associate Labor Resource Instances, Associate Equipment Resource Instances. Resources are people, machines, and tools\nallocated to a work center. Resources are of two types: Labor Equipment If you're responsible for manufacturing engineer tasks for your enterprise, you can search for, create, edit, and delete the resources using the Manage Resources page. Navigate to the Manage\nResources page using one of two paths: Click Navigator > Work Definition . In the Tasks pane, select Manage Work Areas . In the Setup and Maintenance work\narea, go to the following: Offering: Manufacturing and Supply\nChain Materials Management Functional Area: Manufacturing\nMaster Data Task: Manage Production Resources Here's an illustration of how the resources and resource\ninstances associate to a work center. Figure 3 An illustration of how the resources and\nresource instances associate to a work center. You can schedule a resource in a work definition\nand work order if the usage UOM belongs to the UOM class as defined\nin the profile SCM Common: Default Service Duration Class (RCS_DEFAULT_UOM_CLASS_CODE_FOR_SVC_DURATION).\nFor any scheduled resource, it's recommended that this profile be\nset to a UOM class that represents units of measure for Time. Resource Instances Resource instances are granular representations of a resource in the Oracle Fusion Cloud Manufacturing application. One or more resource instances can be associated to a resource. You can identify a resource by a unique code known as the identifier, and a name. You can also optionally assign a primary work center\nto the resource instance to identify the department or location that\nthe resource instance primarily works in. Tip: Assigning a primary work center to a resource instance\nhelps in quick assignment of the resource instance in work orders\nand work execution transactions. You can deactivate or reactivate a resource instance\nby updating the Inactive On field. When a resource instance is deactivated,\nit's not available for further use until reactivated. You can delete\na resource instance only if it's not used in work execution. Associate Labor Resource Instances A labor resource instance represents the\nnames of actual people working in the manufacturing shop floor. A\nlabor resource instance can be optionally associated to a person record\navailable in the Oracle Trading Community Architecture. Such associations\nare unique within a plant. Note: Oracle Trading Community Architecture represents a repository of person and organization parties identified through their party usages. Oracle Manufacturing allows the subset of Oracle Trading Community Architecture person party records to assign person type resource instances. Person types in Oracle Trading Community Architecture\nthat can be associated to a resource instance and can be any of the\nfollowing: Employee Contingent Worker Partner Contact You can define persons of types Employees or Contingent Workers in Oracle Fusion Cloud Human Capital Management (HCM) and are automatically propagated to the Oracle Trading Community Architectu",
+  "chapter_title": "How You Manage Resources",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faumf/how-you-manage-resources.html",
+  "guide_title": "Using Manufacturing",
+  "product": "Manufacturing",
+  "pillar": "SCM"
+}

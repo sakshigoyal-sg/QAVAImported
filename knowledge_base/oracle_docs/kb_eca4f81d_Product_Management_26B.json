@@ -1,0 +1,37 @@
+{
+  "kb_id": "eca4f81d-8b78-4259-927f-a265bca63704",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T23:00:58.706131+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T23:00:58.706131+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Product Management",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "fapim",
+    "guide_title": "Using Product Master Data Management",
+    "chapter_title": "How You Use the Product Information Management Work Area",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fapim/how-you-use-the-product-information-management-work-area.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "fapim",
+    "manage items",
+    "manage new item request",
+    "oracle_docs",
+    "product information management landing page",
+    "product management",
+    "scm"
+  ],
+  "content": "Oracle SCM \u2014 Product Management: Using Product Master Data Management. Chapter: How You Use the Product Information Management Work Area. Sections: Product Information Management Landing Page, Manage Items, Manage New Item Request, Manage Item Batches, Manage Import Maps. From the Product Information Management work area, you can scan the status of your product workflow using infolets, and also view event notifications. You can use the Tasks pane to manage items, new item requests, item batches, and import items from external data systems using import maps. Note: If the Product Information Management work area is not available in the Navigator\u2019s Product Management menu, then navigate to the Configuration menu, click Structure , and expand Product Management . For Product Information Management , the Navigator and Springboard columns must have a green check mark. If it doesn\u2019t have the green check mark, see Create and Edit Groups for more information. Product Information Management Landing Page The Product Information Management landing page contains infolets to manage product information. For example, the Items for Definition infolet lets you view any new item requests. The Details tab in a new item request has detailed information for your analysis. After you have analyzed the request, you can decide to act on the request immediately or you can decide to come back to it later. Apart from the infolets, you also receive notifications about events and workflow that need your attention. You can also search for items, catalogs, and so on from the Quick Search pane in Product Information Management work area. The Tasks pane has all the tasks that will help you manage your product data. Manage Items Use the Manage Items task to search for items. Open the desired item from the Search Results table and edit or view the attributes for item. Manage New Item Request Use the Manage New Item Request task to see what new items are there for you to introduce in the product workflow. Open a new item request to view the item details and its priority, and take appropriate actions. Manage Item Batches Use the Manage Item Batches task to view the batches of items imported from other data systems. The Search Results table gives you an overview of the status of the item batch. You can analyze a batch and look for any errors. For example, if the number of items available in the batch and the number of items imported don't match, it indicates that you have an error. Click the batch number to see the details of the import and analyze any error. You can also export the result of an item batch to a spreadsheet for offline analysis. Manage Import Maps Use the Manage Import Maps task to search for an import map and look at the mapping detail for the import map. Before creating a mapping of items, it's a good practice to view the source file details. To map your item entries, you can drag a column header from the source data to a corresponding attribute name in the master data. Refresh the preview table to see how the external data maps to the master data attributes.",
+  "chapter_title": "How You Use the Product Information Management Work Area",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fapim/how-you-use-the-product-information-management-work-area.html",
+  "guide_title": "Using Product Master Data Management",
+  "product": "Product Management",
+  "pillar": "SCM"
+}

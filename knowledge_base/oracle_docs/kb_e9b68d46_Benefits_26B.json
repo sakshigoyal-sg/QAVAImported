@@ -1,0 +1,34 @@
+{
+  "kb_id": "e9b68d46-c4b1-4730-a9d1-2a010a428d68",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T22:40:33.566680+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T22:40:33.566680+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Benefits",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "facmb",
+    "guide_title": "Using Benefits",
+    "chapter_title": "Row Limit on Benefits Dashboard Counts",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/facmb/row-limit-on-benefits-dashboard-counts.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "benefits",
+    "chapter",
+    "facmb",
+    "hcm",
+    "oracle_docs"
+  ],
+  "content": "Oracle HCM \u2014 Benefits: Using Benefits. Chapter: Row Limit on Benefits Dashboard Counts. Sections: . If you see any errors due to the high volume of data used for the calculation of activity counts in Benefits dashboard, you can apply the row limit on those counts. This limits the number of rows used for the calculation of activity counts. The maximum value used for limiting the row counts is 50000. Here\u2019s how the row limits are calculated: Calculation of Row Limits Value You Set Value Used for Calculations 50000 or less. The value you set. More than 50000. 50000 Any non-numeric values. For example, Fifteen Thousand. 50000 Values include special characters. For example, 25,000 or 150.5 50000",
+  "chapter_title": "Row Limit on Benefits Dashboard Counts",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/facmb/row-limit-on-benefits-dashboard-counts.html",
+  "guide_title": "Using Benefits",
+  "product": "Benefits",
+  "pillar": "HCM"
+}

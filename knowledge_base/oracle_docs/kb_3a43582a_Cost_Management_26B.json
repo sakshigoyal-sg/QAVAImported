@@ -1,0 +1,34 @@
+{
+  "kb_id": "3a43582a-1735-44a2-b4b6-46619f39aa11",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T23:01:26.647934+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T23:01:26.647934+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Cost Management",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "fapma",
+    "guide_title": "Using Supply Chain Cost Management",
+    "chapter_title": "Impact of Legal Entity Time Zone on Accounting Dates",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fapma/impact-of-legal-entity-time-zone-on-accounting-dates.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "cost management",
+    "fapma",
+    "oracle_docs",
+    "scm"
+  ],
+  "content": "Oracle SCM \u2014 Cost Management: Using Supply Chain Cost Management. Chapter: Impact of Legal Entity Time Zone on Accounting Dates. Sections: . As mentioned earlier, the server time zone is used by default to record and derive the various accounting dates. However, when the legal entity time zone is enabled, it plays an important role in how the accounting dates are recorded and derived. The table here lists time zone used for recording and deriving the accounting dates depending on whether the legal entity time zone is disabled or enabled. Date Legal Entity Time Zone Enabled Cost date The cost date is derived from the transaction date.\nThe transaction date is converted into the legal entity time zone. Accounting date or general ledger date This date is derived from the cost date. As the cost\ndate is already in the legal entity time zone it ensures that the\ntransactions are accounted in the correct general ledger periods. Cost cutoff date The date entered by the user is in the legal entity\ntime zone. Cost adjustment date The date entered by the user is in the legal entity\ntime zone. Transaction overhead effective date The date entered by the user is in the legal entity\ntime zone. Cost scenario effective date The date entered by the user is in the legal entity\ntime zone. It's the effective start date for standard costs, resource\nrates, and overhead rates after publishing the scenario. Cost roll up date For regular items, the work definition effective\ndates are converted into the legal entity time zone. For configured items, the work order start dates\nare converted into the legal entity time zone. Currency conversion This uses the transaction date. The transaction date\nis converted into the legal entity time zone. Period end validations The transaction dates are converted into the legal\nentity time zone to determine if they should be considered for period\nend validations.",
+  "chapter_title": "Impact of Legal Entity Time Zone on Accounting Dates",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fapma/impact-of-legal-entity-time-zone-on-accounting-dates.html",
+  "guide_title": "Using Supply Chain Cost Management",
+  "product": "Cost Management",
+  "pillar": "SCM"
+}

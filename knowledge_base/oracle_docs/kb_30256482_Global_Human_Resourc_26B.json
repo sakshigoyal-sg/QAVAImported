@@ -1,0 +1,37 @@
+{
+  "kb_id": "30256482-b2e0-4689-a367-174dd940a12a",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T22:39:08.069942+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T22:39:08.069942+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Global Human Resources",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faigh",
+    "guide_title": "Implementing Global Human Resources",
+    "chapter_title": "Design an Enterprise Configuration",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faigh/design-an-enterprise-configuration.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "enterprise details",
+    "faigh",
+    "global human resources",
+    "hcm",
+    "oracle_docs",
+    "resulting enterprise configuration",
+    "scenario"
+  ],
+  "content": "Oracle HCM \u2014 Global Human Resources: Implementing Global Human Resources. Chapter: Design an Enterprise Configuration. Sections: Scenario, Enterprise Details, Resulting Enterprise Configuration. This example illustrates how to set up an\nenterprise based on a global company operating mainly in the US and\nthe UK with a single primary industry. Scenario InFusion Corporation is a multinational enterprise\nin the high technology industry with product lines that include all\nthe components that are required to build and maintain air quality\nmonitoring systems for homes and businesses. Its primary locations\nare in the US and the UK, but it has smaller outlets in France, Saudi\nArabia, and the United Arab Emirates (UAE). Enterprise Details In the US, InFusion employs 400 people and has company\nrevenue of 120 million US dollars. Outside the US, InFusion employs\n200 people and has revenue of 60 million US dollars. InFusion requires three divisions. The US division covers the US locations. The Europe division covers UK\nand France. Saudi Arabia and the UAE are covered\nby the Middle East division. InFusion requires legal entities with legal employers,\npayroll statutory units, tax reporting units, and legislative data\ngroups for the US, UK, France, Saudi Arabia, and UAE, to employ and\npay its workers in those countries. InFusion requires a number of departments across\nthe enterprise for each area of business, such as sales and marketing,\nand a number of cost centers to track and report on the costs of those\ndepartments. InFusion has general managers responsible for business\nunits within each country. Those business units may share reference\ndata. Some reference data can be defined within a reference data set\nthat multiple business units may subscribe to. Business units are\nalso required for financial purposes. Financial transactions are always\nprocessed within a business unit. Resulting Enterprise Configuration Based on this analysis, InFusion requires an enterprise\nwith multiple divisions, ledgers, legal employers, payroll statutory\nunits, tax reporting units, legislative data groups, departments,\ncost centers, and business units. This figure illustrates the enterprise configuration that results from the analysis of InFusion Corporation.",
+  "chapter_title": "Design an Enterprise Configuration",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faigh/design-an-enterprise-configuration.html",
+  "guide_title": "Implementing Global Human Resources",
+  "product": "Global Human Resources",
+  "pillar": "HCM"
+}

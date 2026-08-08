@@ -1,0 +1,34 @@
+{
+  "kb_id": "19149f4e-bbcc-40dd-bf9f-144754224939",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T22:50:21.840171+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T22:50:21.840171+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Learning",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "fatul",
+    "guide_title": "Using Learning",
+    "chapter_title": "Prerequisite Skills and Qualifications Definition for Oracle Learning",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/fatul/prerequisite-skills-and-qualifications-definition-for-oracle-learning.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "fatul",
+    "hcm",
+    "learning",
+    "oracle_docs"
+  ],
+  "content": "Oracle HCM \u2014 Learning: Using Learning. Chapter: Prerequisite Skills and Qualifications Definition for Oracle Learning. Sections: . Courses and specializations might have prerequisite skills and qualifications that learners need to have in their talent profiles before they can enroll in the learning. These prerequisites can include competencies, honors and awards, languages, and licenses and certifications. For example, a learner needs basic Microsoft Word skills before they can enroll in your organization's Advanced Microsoft Word course. Or, to enroll in the instructor-led Spanish offering for the course, the learner must be fluent in Spanish. Specialization prerequisites are independent of any prerequisites for the courses that make up the specialization. For example, your company's Advanced Microsoft Office specialization requires learners to have basic competencies in Microsoft Word, PowerPoint, and Excel. The specialization includes the Advanced Microsoft Word course, which requires intermediate experience with Microsoft Word. Learners can start the specialization if they have the basic certifications. They can't start the advanced course, however, until they also have the intermediate-level skill. Learners can see any course or specialization prerequisites on the details page. They can also see whether they achieved each prerequisite, per their current talent profile.",
+  "chapter_title": "Prerequisite Skills and Qualifications Definition for Oracle Learning",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/fatul/prerequisite-skills-and-qualifications-definition-for-oracle-learning.html",
+  "guide_title": "Using Learning",
+  "product": "Learning",
+  "pillar": "HCM"
+}

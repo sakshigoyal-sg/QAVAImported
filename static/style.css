@@ -28,6 +28,11 @@
   --green-soft:     #dcfce7;
   --amber:          #b45309;
   --amber-soft:     #fef3c7;
+  /* Failure/danger is a semantic signal, not a brand accent — stays red in
+     every theme (including opkey's teal), unlike --ib-red which brand
+     variants remap. Never overridden inside a [data-brand="..."] block. */
+  --danger:         #dc2626;
+  --danger-bg:      #fee2e2;
 
   /* Provider dots */
   --claude-color:      #d97706;
@@ -47,12 +52,41 @@
   --shadow-card:    0 15px 35px rgba(0,0,0,0.07);
   --shadow-sm:      0 2px 8px rgba(0,0,0,0.06);
   --shadow-stat:    8px 8px 0 var(--ib-red-soft);  /* stats boxes only */
+  --font-family:    'Lexend', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+/* ── Opkey-inspired variant (Phase 8) ──────────────────────────────────────
+   Applied only when document.documentElement carries data-brand="opkey" —
+   set client-side by _applyThemeVariant() in portal.js, driven by the
+   logged-in user's theme_variant field (demo2@infobeans.com only; every
+   other account defaults to "" and stays fully InfoBeans). Same component
+   classes throughout the app (.pd-stat-tile, .pd-pill, .pd-feature-tile,
+   .data-table, ...) — only the token values change, never structure. The
+   InfoBeans block above is untouched. */
+:root[data-brand="opkey"] {
+  --ib-red:         #3B9C96;
+  --ib-red-dark:    #2C7A75;
+  --ib-red-soft:    #CFEEEA;
+  --ib-red-bg:      #EAF7F5;
+  --ib-charcoal:    #1F3634;
+  --ib-text:        #23383A;
+  --ib-text-2:      #5F7A7C;
+  --border:         #DCEDEB;
+  --border-soft:    #EEF7F6;
+  --gray-bg:        #EAF5F4;
+  --impact:         #2E7D74;
+  --impact-soft:    #E2F3F0;
+  --radius:         10px;
+  --radius-md:      999px;        /* Opkey's pill-shaped inputs/buttons */
+  --radius-lg:      16px;
+  --shadow-stat:    0 8px 24px rgba(59,156,150,0.15);  /* soft, not InfoBeans' hard offset */
+  --font-family:    -apple-system, BlinkMacSystemFont, ui-rounded, 'SF Pro Rounded', 'Segoe UI', sans-serif;
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 body {
-  font-family: 'Lexend', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-family: var(--font-family);
   font-size: 14px;
   font-weight: 300;
   color: var(--ib-text);
@@ -348,6 +382,29 @@ body {
 .field-input:focus { outline: none; border-color: var(--ib-red); }
 .field-hint { font-size: 11.5px; color: #aaaabc; font-weight: 300; }
 
+/* Automation "Run a Suite" bar — select + button must share one height,
+   or the row reads as two mismatched controls (thin select, tall button). */
+.automation-run-select {
+  width: auto;
+  min-width: 280px;
+  height: 46px;
+  padding: 0 16px;
+  font-size: 14px;
+  font-weight: 500;
+  box-sizing: border-box;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23676775' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 16px;
+  padding-right: 36px;
+}
+.automation-run-btn.btn-primary {
+  height: 46px;
+  padding: 0 26px;
+  font-size: 14px;
+  box-sizing: border-box;
+}
+
 .key-row    { display: flex; gap: 6px; }
 .key-toggle {
   padding: 9px 12px;
@@ -505,6 +562,27 @@ body {
   transition: opacity 0.15s, background 0.15s;
   white-space: nowrap;
 }
+
+/* Danger outline — always red, even under the opkey brand override (unlike
+   .btn-outline, which follows --ib-red into teal there). For failure/error
+   actions where the semantic color must not follow brand theming. */
+.btn-outline-danger {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 12px;
+  background: transparent;
+  color: var(--danger);
+  border: 1.5px solid var(--danger);
+  border-radius: var(--radius);
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.15s, background 0.15s;
+  white-space: nowrap;
+}
+.btn-outline-danger:hover { background: var(--danger-bg); }
 .btn-outline:hover { background: var(--ib-red-bg); opacity: 0.9; }
 .btn-outline:disabled { opacity: 0.4; cursor: not-allowed; }
 
@@ -3952,6 +4030,9 @@ body[data-portal-mode="enterprise"] #ng-key-panel {
   color: var(--white);
 }
 .tc-steps-table thead th {
+  position: sticky;
+  top: 0;
+  background: var(--ib-charcoal);
   padding: 9px 12px;
   text-align: left;
   font-weight: 600;
@@ -3959,6 +4040,7 @@ body[data-portal-mode="enterprise"] #ng-key-panel {
   letter-spacing: 0.05em;
   text-transform: uppercase;
   white-space: nowrap;
+  z-index: 1;
 }
 .tc-steps-table tbody tr {
   border-bottom: 1px solid var(--border-soft);
@@ -3967,7 +4049,7 @@ body[data-portal-mode="enterprise"] #ng-key-panel {
 .tc-steps-table tbody tr:hover { background: var(--gray-bg); }
 .tc-steps-table tbody tr.tc-step-failed { background: #fff5f5; }
 .tc-steps-table tbody tr.tc-step-passed { background: #f0fdf4; }
-.tc-steps-table td { padding: 10px 12px; vertical-align: top; color: var(--ib-text); }
+.tc-steps-table td { padding: 10px 12px; vertical-align: top; color: var(--ib-text); font-variant-numeric: tabular-nums; }
 
 /* Column widths */
 .tc-col-num      { width: 42px; text-align: center; color: var(--ib-text-2); font-weight: 600; }
@@ -4470,5 +4552,173 @@ body[data-portal-mode="enterprise"] #ng-key-panel {
   padding: 14px 24px;
   border-top: 1px solid var(--border);
   background: var(--gray-bg);
+}
+
+/* ── Phase 6: Client-presentation polish components ──────────────────────────
+   Additive only — reuses existing tokens (--ib-red, --ib-charcoal, --radius,
+   --shadow-stat, --green/--amber). Nothing above is renamed or removed, so
+   every existing page keeps its current look; these classes are opt-in. */
+
+/* Hero stat band — more breathing room than the dense .stats-row grid it
+   sits alongside elsewhere in the app. */
+.pd-hero-band {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 16px;
+  padding: 20px 4px 4px;
+  margin-bottom: 20px;
+  border-top: 1px solid var(--border);
+}
+
+/* Icon-led stat tile. Quiet by default (--shadow-sm) — only .pd-stat-tile-hero
+   carries the brand's bold flat offset shadow, so one tile reads as the
+   headline and the other five don't compete with it. */
+.pd-stat-tile {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 18px 16px;
+  box-shadow: var(--shadow-sm);
+  min-width: 0;
+  max-width: 260px;
+  margin: 0 auto;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.pd-stat-tile:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.08); }
+.pd-stat-tile-hero { box-shadow: var(--shadow-stat); border-color: var(--ib-red-soft); }
+/* Danger variant for the merged Release Readiness tile — always red, not
+   themed (unlike .pd-stat-tile-hero's --ib-red-soft border, which follows
+   the opkey brand into teal). Only applied when the project actually has
+   failures or open attention items; a fully "Ready" project keeps the
+   normal hero styling. */
+.pd-stat-tile-danger { border-color: var(--danger); background: var(--danger-bg); box-shadow: 0 8px 24px rgba(220,38,38,0.12); }
+.pd-stat-tile-danger .pd-stat-icon { background: #fff; color: var(--danger); }
+.pd-stat-icon {
+  width: 30px; height: 30px; border-radius: 50%;
+  background: var(--ib-red-bg); color: var(--ib-red);
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 12px;
+}
+.pd-stat-icon svg { width: 16px; height: 16px; }
+.pd-stat-tile-value {
+  font-size: 24px; font-weight: 700; color: var(--ib-charcoal); line-height: 1.1;
+  letter-spacing: -0.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  width: 100%;
+}
+.pd-stat-tile-label { font-size: 11.5px; color: var(--ib-text-2); margin-top: 4px; font-weight: 400; }
+
+/* Status pill: colored dot + label, one component reused for every
+   readiness/result/status value across the Command Center, Automation,
+   Release Assurance, Repository and Execution History surfaces. */
+.pd-pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 11.5px; font-weight: 600; padding: 3px 10px 3px 8px;
+  border-radius: 999px; white-space: nowrap; letter-spacing: 0.01em;
+  background: var(--gray-bg); color: var(--ib-text-2);
+}
+.pd-pill::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; flex-shrink: 0; }
+.pd-pill-pass    { background: var(--green-soft); color: var(--green); }
+.pd-pill-fail    { background: var(--danger-bg);  color: var(--danger); }
+.pd-pill-blocked { background: var(--amber-soft); color: var(--amber); }
+.pd-pill-neutral { background: var(--gray-bg); color: var(--ib-text-2); }
+
+/* Quick Actions: compact horizontal action buttons (icon-left, label-right)
+   — reads as a row of shortcuts, deliberately distinct from the taller
+   icon-top showcase cards below (.pd-feature-tile) so the two sections
+   don't blur into "two rows of the same tile." Reuses the sidebar's
+   existing inline-SVG icon language, no new icon set. */
+.pd-tile-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.pd-action-tile {
+  display: flex; flex-direction: row; align-items: center; gap: 10px;
+  padding: 11px 14px; border: 1px solid var(--border); border-radius: 999px;
+  background: var(--gray-bg); cursor: pointer; text-align: left;
+  font-family: inherit; transition: border-color 0.15s ease, background 0.15s ease, transform 0.15s ease;
+}
+.pd-action-tile:hover { border-color: var(--ib-red); background: var(--white); box-shadow: var(--shadow-sm); transform: translateY(-1px); }
+.pd-action-tile svg { width: 15px; height: 15px; color: var(--ib-red); flex-shrink: 0; }
+.pd-action-tile-label { font-size: 12.5px; font-weight: 500; color: var(--ib-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.pd-feature-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+.pd-feature-tile {
+  display: flex; flex-direction: column; gap: 8px; padding: 16px;
+  border: 1px solid var(--border); border-radius: 6px; background: var(--white);
+  cursor: pointer; text-align: left; font-family: inherit;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+}
+.pd-feature-tile:hover { border-color: var(--ib-red); box-shadow: var(--shadow-sm); transform: translateY(-1px); }
+.pd-feature-tile-icon {
+  width: 34px; height: 34px; border-radius: 8px;
+  background: var(--ib-red-bg); color: var(--ib-red);
+  display: flex; align-items: center; justify-content: center;
+}
+.pd-feature-tile-icon svg { width: 18px; height: 18px; }
+.pd-feature-tile-title { font-size: 13.5px; font-weight: 600; color: var(--ib-text); }
+.pd-feature-tile-desc  { font-size: 11.5px; color: var(--ib-text-2); line-height: 1.5; font-weight: 300; }
+.pd-feature-tile-metric { font-size: 12px; color: var(--ib-red); font-weight: 600; line-height: 1.4; }
+
+/* Calmer list rows (Attention Required / Test Cases / Recent Activity) —
+   small leading icon + tightened padding so a dense list doesn't compete
+   visually with the pills/tiles above it. */
+.pd-list-row {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 4px; border-bottom: 1px solid var(--border);
+}
+.pd-list-row:last-child { border-bottom: none; }
+.pd-list-row-icon {
+  width: 26px; height: 26px; border-radius: 50%; flex-shrink: 0;
+  background: var(--gray-bg); color: var(--ib-text-2);
+  display: flex; align-items: center; justify-content: center;
+}
+.pd-list-row-icon svg { width: 13px; height: 13px; }
+
+/* Elegant data table (Phase 8) — Test Management / Run History. Previously
+   .data-table had no styling at all (raw browser-default table), which read
+   as unfinished at 1,000+ row scale. Sticky header, soft dividers instead of
+   a hard grid, a hover state, tabular figures for anything numeric/date. */
+.data-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 12.5px;
+}
+.data-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  text-align: left;
+  padding: 10px 12px;
+  background: var(--white);
+  color: var(--ib-text-2);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border-bottom: 2px solid var(--border);
+  white-space: nowrap;
+}
+.data-table tbody td {
+  padding: 10px 12px;
+  border-bottom: 1px solid #f3f4f6;
+  color: var(--ib-text);
+  vertical-align: middle;
+  font-variant-numeric: tabular-nums;
+}
+.data-table tbody tr {
+  transition: background-color 0.1s ease;
+}
+.data-table tbody tr:hover {
+  background: var(--gray-bg);
+}
+.data-table tbody tr:last-child td {
+  border-bottom: none;
 }
 

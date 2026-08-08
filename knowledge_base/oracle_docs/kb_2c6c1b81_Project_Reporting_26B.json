@@ -1,0 +1,34 @@
+{
+  "kb_id": "2c6c1b81-2804-49c2-a6e8-28f6a27bc780",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T23:07:46.179158+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T23:07:46.179158+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Project Reporting",
+    "oracle_release": "26B",
+    "pillar": "Projects",
+    "guide_code": "oapjs",
+    "guide_title": "Using Project Performance Reporting",
+    "chapter_title": "Who can run the summarization processes and what data can they view?",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/oapjs/who-can-run-the-summarization-processes-and-what-data-can-they-view-0.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "oapjs",
+    "oracle_docs",
+    "project reporting",
+    "projects"
+  ],
+  "content": "Oracle Projects \u2014 Project Reporting: Using Project Performance Reporting. Chapter: Who can run the summarization processes and what data can they view?. Sections: . This table details the processes you can run if you\u2019re assigned any of these job roles. It also lists the pages where you can view the summarized data once the processes are complete. Job Role Processes You Can Run Where You Can View Summarized Data Project Manager Update Project Performance Data Update Project Contract Performance Data Maintain Project Performance Data Generate KPI Values Project Overview page ((Financials tab, Financial Performance region) Project Performance Dashboard Project Management Dashboard Project Manager Dashboard Review Project Performance page Analyze KPI Categories page Project Performance, Project Insights, Task Performance and Resource Performance REST API SmartView (An Excel plugin that is used to develop custom reports based on Projects Essbase Cube data) Project Administrator Update Project Performance Data Update Project Contract Performance Data Generate KPI Values Project Performance, Task Performance and Resource Performance REST API Project Application Administrator Generate Project Updates E-Mail Create Copy of Agile Project Progress Data Update EPS Data Maintain Project Performance Data Enterprise Project Structure (Project Hierarchy Dashboard) Custom Project Administrator Update Project Performance Data Maintain Project Performance Data (when Run Maintain Project Performance privilege is assigned) Project Performance Dashboard, Project Management Dashboard (when Manage Project Performance privilege is assigned) Review Project Performance page (when Review Project Performance privilege is assigned) Project Overview page (when View Project Financial Performance in Project Home privilege is assigned) Analyze KPI Categories page (when Review Project Performance Health privilege is assigned) Project Accountant Update Project Contract Performance Data Update Project Performance Data Generate KPI Values Review Project Performance page Project Performance Dashboard Project Performance, Task Performance and Resource Performance REST API SmartView Project Executive Update EPS Data Enterprise Project Structure (Project Hierarchy Dashboard) Grants Administrator Update Award Performance Data Update Project Performance Data Update Project Contract Performance Data Generate KPI Values Project Performance, Task Performance and Resource Performance REST API Principal Investigator Update Award Performance Data Doesn\u2019t have the privileges to view summarized data. Project Integration Specialist Doesn\u2019t have the privileges to run any process. Project Performance, Task Performance and Resource Performance REST API",
+  "chapter_title": "Who can run the summarization processes and what data can they view?",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/oapjs/who-can-run-the-summarization-processes-and-what-data-can-they-view-0.html",
+  "guide_title": "Using Project Performance Reporting",
+  "product": "Project Reporting",
+  "pillar": "Projects"
+}

@@ -1,0 +1,35 @@
+{
+  "kb_id": "c12f4601-28f6-44f8-ba50-4556ff18263e",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T22:39:35.723829+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T22:39:35.723829+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Absence Management",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "fauam",
+    "guide_title": "Using Absence Management",
+    "chapter_title": "Open-ended Absences",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/fauam/open-ended-absences.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "absence management",
+    "calculation of qualified entitlements for open-ended\nabsences",
+    "chapter",
+    "fauam",
+    "hcm",
+    "oracle_docs"
+  ],
+  "content": "Oracle HCM \u2014 Absence Management: Using Absence Management. Chapter: Open-ended Absences. Sections: Calculation of Qualified Entitlements for Open-ended\nAbsences. For qualification plans, you can record an\nopen-ended absence when the employee isn't sure about the end date\nof the absence. This open-ended option is applicable for some absences,\nsuch as maternity or illness. When you select the Open-ended check box, the end date is no longer available. You can enter an\nestimated end date, but this date is not used in entitlement calculation.\nInstead, the entitlement is calculated for 365 days. If the absence\nrequires an extension beyond one year, a Pending Evaluation record is created, which denotes that\nthe absence can be extended by 90 days when the Evaluate Absences process is run. When an end date is entered on the absence, the entitlement\nis recalculated based on the actual end date. Calculation of Qualified Entitlements for Open-ended\nAbsences The applicable payment percentage defined during\nplan setup determines the entitlement calculation for open-ended absences. For example, an employee is eligible for qualified\nentitlements for 365 days. When the employee schedules an open-ended\nabsence, the calculation displays as follows in the Entitlements section\nof the Plan Use tab: Absence Duration Qualified Entitlement Display 365 days Displays the absence in a new row with the activity\nas Qualified Entitlement . Exceeds 365 days Displays the absence in a new row with the activity\nas Pending evaluation . This denotes\nthat the absence can be extended by 90 days when the Evaluate Absences process is run. After the employee enters an end date, a new row\nis generated with an Entitlement exceeded entry for the unpaid days.",
+  "chapter_title": "Open-ended Absences",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/fauam/open-ended-absences.html",
+  "guide_title": "Using Absence Management",
+  "product": "Absence Management",
+  "pillar": "HCM"
+}

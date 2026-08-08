@@ -1,0 +1,35 @@
+{
+  "kb_id": "bc7c1311-e4de-4a9a-aeef-3b14a530bf5b",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T22:43:17.020012+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T22:43:17.020012+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Payroll",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faigp",
+    "guide_title": "Implementing Global Payroll",
+    "chapter_title": "Select Country Extensions",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faigp/select-country-extensions.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faigp",
+    "hcm",
+    "how to set the extension",
+    "oracle_docs",
+    "payroll"
+  ],
+  "content": "Oracle HCM \u2014 Payroll: Implementing Global Payroll. Chapter: Select Country Extensions. Sections: How to Set the Extension. This example demonstrates how to configure\npayroll-related features for countries and territories in an enterprise. The Vision enterprise has employees in several countries\nwith different payroll arrangements: In the United States and United\nKingdom, the enterprise pays employees using Oracle Fusion Global\nPayroll. In France, the enterprise extracts\nand sends payroll-related data to third-party payroll provider using\nPayroll Interface extract definitions. In China, the enterprise stores\nonly HR data in Oracle Fusion Applications and doesn't require any\ndata for payroll purposes. The following table summarizes the key decisions to\nconsider while deciding on the product usage for a country. Decisions to Consider In This Example Do your plans include processing payrolls within Oracle\nFusion for any country? Yes, using Global Payroll in the US and UK Do your plans include extracting or transferring\npayroll-related data to a third-party provider for any country? Yes, using Payroll Interface extracts in France Do your plans include processing only HR details? Yes, using Global HR in China How to Set the Extension Select the Features by\nCountry or Territory task from My Client Groups > Show More > Payroll . In the Selected Extension list, select the country extension for the countries as shown in\nthis table. The following table lists the country names and the product\nusage that you can select for this scenario. Country Extension United States Payroll United Kingdom Payroll France Payroll Interface China Human Resources or None Click Save ,\nand then click Done .",
+  "chapter_title": "Select Country Extensions",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faigp/select-country-extensions.html",
+  "guide_title": "Implementing Global Payroll",
+  "product": "Payroll",
+  "pillar": "HCM"
+}

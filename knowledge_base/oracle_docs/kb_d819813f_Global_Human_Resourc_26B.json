@@ -1,0 +1,35 @@
+{
+  "kb_id": "d819813f-0202-4581-88b5-f4ce02f64926",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T22:39:14.035385+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T22:39:14.035385+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Global Human Resources",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faigh",
+    "guide_title": "Implementing Global Human Resources",
+    "chapter_title": "Overview",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faigh/Chunk2063271775.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faigh",
+    "global human resources",
+    "hcm",
+    "oracle_docs",
+    "the role of your legal entities"
+  ],
+  "content": "Oracle HCM \u2014 Global Human Resources: Implementing Global Human Resources. Chapter: Overview. Sections: The Role of Your Legal Entities. A legal entity is a recognized party with rights and responsibilities\ngiven by legislation. Legal entities have the following rights and responsibilities\nto: Own property Trade Repay debt Account for themselves to regulators,\ntaxation authorities, and owners according to rules specified in the\nrelevant legislation Their rights and responsibilities may be enforced\nthrough the judicial system. Define a legal entity for each registered\ncompany or other entity recognized in law for which you want to record\nassets, liabilities, expenses and income, pay transaction taxes, or\nperform intercompany trading. A legal entity has responsibility for elements of\nyour enterprise for the following reasons: Facilitating local compliance Minimizing the enterprise's tax\nliability Preparing for acquisitions or disposals\nof parts of the enterprise Isolating one area of the business\nfrom risks in another area. For example, your enterprise develops\nproperty and also leases properties. You could operate the property\ndevelopment business as a separate legal entity to limit risk to your\nleasing business. The Role of Your Legal Entities In configuring your enterprise structure in Oracle Fusion Cloud Applications, the contracting party on any transaction is always the legal entity. Individual legal entities: Own the assets of the enterprise Record sales and pay taxes on those\nsales Make purchases and incur expenses Perform other transactions Legal entities must comply with the regulations of\njurisdictions, in which they register. Europe now allows for companies\nto register in one member country and do business in all member countries,\nand the US allows for companies to register in one state and do business\nin all states. To support local reporting requirements, legal reporting\nunits are created and registered. You are required to publish specific and periodic\ndisclosures of your legal entities' operations based on different\njurisdictions' requirements. Certain annual or more frequent accounting\nreports are referred to as statutory or external reporting. These\nreports must be filed with specified national and regulatory authorities.\nFor example, in the United States (US), your publicly owned entities\n(corporations) are required to file quarterly and annual reports,\nas well as other periodic reports, with the Securities and Exchange\nCommission (SEC), which enforces statutory reporting requirements\nfor public corporations. Individual entities privately held or held by public\ncompanies don't have to file separately. In other countries, your\nindividual entities do have to file in their own name, as well as\nat the public group level. Disclosure requirements are diverse. For\nexample, your local entities may have to file locally to comply with\nlocal regulations in a local currency, as well as being included in\nyour enterprise's reporting requirements in different currency. A legal entity can represent all or part of your\nenterprise's management framework. For example, if you operate",
+  "chapter_title": "Overview",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faigh/Chunk2063271775.html",
+  "guide_title": "Implementing Global Human Resources",
+  "product": "Global Human Resources",
+  "pillar": "HCM"
+}

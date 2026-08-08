@@ -1,0 +1,37 @@
+{
+  "kb_id": "2427f96b-f262-49fa-ac3b-9adddd888082",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T23:08:45.745123+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T23:08:45.745123+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Project Management",
+    "oracle_release": "26B",
+    "pillar": "Projects",
+    "guide_code": "oapfm",
+    "guide_title": "Implementing Project Financial Management and Grants Management",
+    "chapter_title": "Project Unit Components",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/oapfm/project-unit-components.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "general properties",
+    "oapfm",
+    "oracle_docs",
+    "project management",
+    "projects",
+    "related business units",
+    "set assignments"
+  ],
+  "content": "Oracle Projects \u2014 Project Management: Implementing Project Financial Management and Grants Management. Chapter: Project Unit Components. Sections: General Properties, Set Assignments, Related Business Units, Reporting Setup. Project units are operational subsets of an enterprise that conducts business operations using projects and enforces consistent project planning, management, analysis, and reporting. Project units often represent lines of business, such as Consulting Services, Sales, and Research and Development. You must set up at least one project unit to use in Oracle Project Portfolio Management. Maintain independent setup data for each project unit\nwhile sharing a common approach to financial management across all\nproject units. The following graphic shows two project units that\nshare a common approach to financial management and data. Each project\nunit maintains separate reference data for managing projects. General Properties General property options include the default reference\ndata set the application uses for any new reference data object associated\nwith the project unit. You can override the default set for each reference\ndata object. The method of project number creation, either manual\nor automatic, is also included in general properties. Set Assignments Assign sets to project units to determine how the application shares reference\ndata across different lines of business in a company. A project unit\nis a set determinant for the following objects. Project Definition: Includes set-enabled\nreference data for the project definition including: Class code Financial plan type Project Transaction Types: Includes\nset-enabled reference data for project transactions including: Project expenditure type Project work type Set assignment configuration includes the following\noptions for each project unit. Reference Data Object: For the project\ndefinition and project transaction types. Reference Data Set Code: By default,\nthe set for each reference data object is from the default set specified\nfor the project unit. Related Business Units You associate business units with a project unit to\nidentify the business units that are accountable for financial transactions\nof projects in each project unit. You can change the project unit\nand business unit association if you haven't used the combination\non a project or project template. If a business unit isn't associated\nwith any project unit, then the business unit is valid for all project\nunits. Reporting Setup Project performance reporting configuration includes\nthe following options for each project unit. Commitments to include in the summarization. Planning amount allocation basis\nfor summarization.",
+  "chapter_title": "Project Unit Components",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/oapfm/project-unit-components.html",
+  "guide_title": "Implementing Project Financial Management and Grants Management",
+  "product": "Project Management",
+  "pillar": "Projects"
+}

@@ -1,0 +1,35 @@
+{
+  "kb_id": "3b1bb8a6-125d-45fe-86e2-d1cdf8ba12bd",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T23:13:28.261213+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T23:13:28.261213+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Field Service",
+    "oracle_release": "26B",
+    "pillar": "CX",
+    "guide_code": "faaca",
+    "guide_title": "Using Core Application \u2014 Field Service",
+    "chapter_title": "Keyboard Shortcuts",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/field-service/faaca/c-keyboardshortcuts.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "cx",
+    "faaca",
+    "field service",
+    "oracle_docs",
+    "restart or reload the application"
+  ],
+  "content": "Oracle CX \u2014 Field Service: Using Core Application \u2014 Field Service. Chapter: Keyboard Shortcuts. Sections: Restart or Reload the Application. Oracle Fusion Field Service is based on Oracle JavaScript Extension Toolkit (JET), which comes with standard keyboard shortcuts. Oracle JET keyboard shortcuts are described in the Oracle JavaScript Extension Toolkit (JET) Keyboard and Touch Reference. This table lists the user-interface elements and the location of their keyboard shortcuts. Element Keyboard Shortcut Available At Push, toggle, and menu buttons https://docs.oracle.com/en/middleware/jet/6/reference-keyboard-touch/oj.ojButton.html Set of buttons https://docs.oracle.com/en/middleware/jet/6/reference-keyboard-touch/oj.ojButtonsetOne.html Chart https://docs.oracle.com/en/middleware/jet/6/reference-keyboard-touch/oj.ojChart.html Collapsible header https://docs.oracle.com/en/middleware/jet/6/reference-keyboard-touch/oj.ojCollapsible.html Color palette or swatch https://docs.oracle.com/en/middleware/jet/6/reference-keyboard-touch/oj.ojColorPalette.html Table https://docs.oracle.com/en/middleware/jet/6/reference-keyboard-touch/oj.ojDataGrid.html Date picker https://docs.oracle.com/en/middleware/jet/6/reference-keyboard-touch/oj.ojDatePicker.html Dialog https://docs.oracle.com/en/middleware/jet/6/reference-keyboard-touch/oj.ojDialog.html Gantt chart https://docs.oracle.com/en/middleware/jet/6/reference-keyboard-touch/oj.ojGantt.html Element to enter a number https://docs.oracle.com/en/middleware/jet/6/reference-keyboard-touch/oj.ojInputNumber.html Text box https://docs.oracle.com/en/middleware/jet/6/reference-keyboard-touch/oj.ojInputText.html Element to enter time https://docs.oracle.com/en/middleware/jet/6/reference-keyboard-touch/oj.ojInputTime.html Label https://docs.oracle.com/en/middleware/jet/6/reference-keyboard-touch/oj.ojLabel.html Drop-down list https://docs.oracle.com/en/middleware/jet/6/reference-keyboard-touch/oj.ojListView.html Drop-down list https://docs.oracle.com/en/middleware/jet/6/reference-keyboard-touch/oj.ojMenu.html Button https://docs.oracle.com/en/middleware/jet/6/reference-keyboard-touch/oj.ojMenuButton.html Message https://docs.oracle.com/en/middleware/jet/6/reference-keyboard-touch/oj.ojMessages.html Nested list https://docs.oracle.com/en/middleware/jet/6/reference-keyboard-touch/oj.ojNavigationList.html Context menu https://docs.oracle.com/en/middleware/jet/6/reference-keyboard-touch/oj.ojPopup.html Progress bar https://docs.oracle.com/en/middleware/jet/6/reference-keyboard-touch/oj.ojProgress.html Option buttons https://docs.oracle.com/en/middleware/jet/6/reference-keyboard-touch/oj.ojRadioset.html Meter gauge https://docs.oracle.com/en/middleware/jet/6/reference-keyboard-touch/oj.ojStatusMeterGauge.html Switch https://docs.oracle.com/en/middleware/jet/6/reference-keyboard-touch/oj.ojSwitch.html Table https://docs.oracle.com/en/middleware/jet/6/reference-keyboard-touch/oj.ojTable.html Text area https://docs.oracle.com/en/middleware/jet/6/reference-keyboard-touch/oj.ojTextArea.html Toolbar https://docs.oracle.com/en/middleware/jet/6/reference-keyboard-touch/oj.o",
+  "chapter_title": "Keyboard Shortcuts",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/field-service/faaca/c-keyboardshortcuts.html",
+  "guide_title": "Using Core Application \u2014 Field Service",
+  "product": "Field Service",
+  "pillar": "CX"
+}

@@ -1,0 +1,34 @@
+{
+  "kb_id": "983d60c6-c860-4514-acc5-3b2dd6d6680c",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T22:45:35.236885+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T22:45:35.236885+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Oracle Me",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "fauat",
+    "guide_title": "Administering and Using Oracle Me Applications",
+    "chapter_title": "User Roles and Privileges for Oracle Celebrate",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/fauat/user-roles-and-privileges-for-oracle-celebrate.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "fauat",
+    "hcm",
+    "oracle me",
+    "oracle_docs"
+  ],
+  "content": "Oracle HCM \u2014 Oracle Me: Administering and Using Oracle Me Applications. Chapter: User Roles and Privileges for Oracle Celebrate. Sections: . Managers and employees need to have the following user roles, respectively, to access Oracle Celebrate: Job Roles Features Navigation WorkforceRecognition and Award Program Administrator ORA_CEL_WORKFORCE_RECOGNITION_ AND_AWARD_PROGRAM_ADMINISTRATOR_JOB Global settings Navigator > My Client Groups > Show More> Configure Global Settings under Celebrate. Programs Navigator > My Client Groups > Show More> Configure Programs under Celebrate. Employee ORA_PER_EMPLOYEE_ABSTRACT Recognize your peers. View and respond to the recognitions happening around you. Navigator > Me > Show More> Celebrate under Celebrate.",
+  "chapter_title": "User Roles and Privileges for Oracle Celebrate",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/fauat/user-roles-and-privileges-for-oracle-celebrate.html",
+  "guide_title": "Administering and Using Oracle Me Applications",
+  "product": "Oracle Me",
+  "pillar": "HCM"
+}

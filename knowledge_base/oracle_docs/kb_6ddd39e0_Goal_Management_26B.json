@@ -1,0 +1,37 @@
+{
+  "kb_id": "6ddd39e0-b94b-4df9-a76d-64b81b6b061f",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T22:49:14.507103+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T22:49:14.507103+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Goal Management",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faugm",
+    "guide_title": "Using Goal Management",
+    "chapter_title": "Review Periods in Talent Management",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faugm/review-periods-in-talent-management.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faugm",
+    "goal management",
+    "hcm",
+    "link goal plans and goal plan sets to performance\ndocuments",
+    "manage review periods",
+    "oracle_docs",
+    "review periods you see"
+  ],
+  "content": "Oracle HCM \u2014 Goal Management: Using Goal Management. Chapter: Review Periods in Talent Management. Sections: Manage Review Periods, Review Periods You See, Link Goal Plans and Goal Plan Sets to Performance\nDocuments, Associate Check-In Templates with Review Periods. Review periods are business periods that\nyou use to measure performance and achieve results. Review periods\nenable you to organize your processes into time bound business cycles.\nFor example, you can create a review period for the Financial Year\n2020 as FY2020. You can link Talent Management business objects that\nhave the same review period time line. Review period is a common component\nthat ties to goal plans and performance document periods. For example,\nyou can connect an employee's performance to business objectives and\nresults by associating goal plans in the Goals work area and performance\ndocuments in the Performance Management work area with business periods\nusing review periods. Manage Review Periods As an HR specialist or administrator, you manage review periods on the Review\nPeriods page. HR specialists can go to My Client Groups > Goals , and then select the Review Periods link. HR specialists can go to My Client Groups > Performance , and then select\nthe Review Periods link. Administrators can search for and\nuse the Review Periods task in\nthe Setup and Maintenance area. These considerations apply for review periods: You can create review periods whenever\nyou want to, and later associate them with goal plans, goal plan sets\n(if enabled), and performance documents. Each review period must have a\nunique name. If a review period is in use, then\nyou can't modify its start and end dates. You can set the status of a review\nperiod to active or inactive any time. The business objects already\nassociated with a review period that you make inactive continue to\nuse the review period. But HR specialists can't see an inactive review\nperiod when creating a business object, such as a goal plan, goal\nplan set, or performance document. You can hide inactive review periods\nin all employees and managers responsive pages. You need to set the Display Inactive Review Periods (ORA_HRT_DISPLAY_INACTIVE_REVIEW_PERIODS)\nprofile option to No . But remember\nthat HR specialists will continue to see inactive review periods regardless\nof the profile option value. You can also delete review periods\nthat aren't in use. Review Periods You See You can now only see relevant review periods\non the Goal Management and Performance Management responsive pages. On the employee Goals spotlight page, you can see only those\nreview periods for which the employee has an assigned goal plan. But\nif primary goal plan is enabled, you can see all review periods. On the employee Performance Spotlight page, you can see\nonly these review periods: Review periods where the employee\nhas a performance document created for them or an Anytime document\ncan be created Review periods where the employee\nhas a check-in document created for them or a check-in document can\nbe created On the Performance spotlight page, an employee can also see\nreview periods where the employee has a received a request to provide\nparticipant feedback for another employee. On the Evaluate Performance page,\nmanagers can se",
+  "chapter_title": "Review Periods in Talent Management",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faugm/review-periods-in-talent-management.html",
+  "guide_title": "Using Goal Management",
+  "product": "Goal Management",
+  "pillar": "HCM"
+}

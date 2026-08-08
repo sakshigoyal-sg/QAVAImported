@@ -1,0 +1,37 @@
+{
+  "kb_id": "1ff20dbd-110c-43de-b506-1ffb6d334f24",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T22:34:44.939521+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T22:34:44.939521+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Payables",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "faipp",
+    "guide_title": "Implementing Payables Invoice to Pay",
+    "chapter_title": "Example of Creating Balanced Liability Account Entries by All Segments Except Natural Account",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/faipp/example-of-creating-balanced-liability-account-entries-by-all.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faipp",
+    "financials",
+    "oracle_docs",
+    "payables",
+    "resulting liability account journal entries",
+    "scenario",
+    "transaction details"
+  ],
+  "content": "Oracle Financials \u2014 Payables: Implementing Payables Invoice to Pay. Chapter: Example of Creating Balanced Liability Account Entries by All Segments Except Natural Account. Sections: Scenario, Transaction Details, Resulting Liability Account Journal Entries. On the Manage Common Options for Payables\nand Procurement page, you can select a method for automatic offsets. The following\nexample illustrates how liability accounts are built using the method\ncalled All segments, except natural account. Scenario A supplier sends you an invoice for two items. The\noffsetting liability account must retain all segments of the invoice distribution, except for the account segment. Transaction Details The invoice is for 100 USD and consists of: Item 1 for 60 USD Item 2 for 40 USD The accounting flexfield consists\nof the following segments: Primary balancing Account Cost center Each primary balancing segment\nvalue represents a company. The default liability account for\nthe supplier site is 00-LIAB-000. This table lists the distribution information that\nyou enter for each invoice item line. Invoice Distribution Debit Credit 01-EXP1-111 60 02-EXP2-222 40 Resulting Liability Account Journal Entries This table lists the liability accounts and amounts\nthat are automatically created for the invoice. Account Debit Credit 01-LIAB-111 60 02-LIAB-222 40",
+  "chapter_title": "Example of Creating Balanced Liability Account Entries by All Segments Except Natural Account",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/faipp/example-of-creating-balanced-liability-account-entries-by-all.html",
+  "guide_title": "Implementing Payables Invoice to Pay",
+  "product": "Payables",
+  "pillar": "Financials"
+}

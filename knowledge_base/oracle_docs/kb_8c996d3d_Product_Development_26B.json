@@ -1,0 +1,37 @@
+{
+  "kb_id": "8c996d3d-b5a3-4424-a544-815a05ac4c33",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T23:00:36.560200+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T23:00:36.560200+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Product Development",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "faupd",
+    "guide_title": "Using Product Development",
+    "chapter_title": "Using Views in Product Management Search",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faupd/using-views-in-product-management-search.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "create personal views",
+    "edit personal views",
+    "faupd",
+    "oracle_docs",
+    "product development",
+    "saving column spacing",
+    "scm"
+  ],
+  "content": "Oracle SCM \u2014 Product Development: Using Product Development. Chapter: Using Views in Product Management Search. Sections: Create Personal Views, Edit Personal Views, Saving Column Spacing. In Product Management Search, views are grouped into two types\u2014system views and personal views. System views are predefined and available in the application by default. Only administrators can create and modify the system views. All other users can access the system views but can't edit them. Users can create personal views by copying a system view and modifying the columns to suit their requirements. Personal views are associated with only the user who created them. When the user logs in again, they can access the personal views they've created. You can also identify important columns and choose the order in which you want to view these columns for a specific task. In the Product Management work area, when you click the Search tab at the bottom, the Product Management Search page displays based on the default system view. If you\u2019ve set a personal view as default, then the Product Management Search page will initially display the default view. You can control the display of columns in your personal view. The personal view will maintain the same view settings as the system view from which it was created. The following screenshot shows the view name that\u2019s currently being used. Only the person who created the personal view can use the view. When necessary, the administrator can edit the personal view on the Configure View page. On this page, the administrator can create system views that the business users can use to create their personal views. Create Personal Views To create a personal view: Click the current system view name. A view selector appears that displays all the enabled system views and the current view name is highlighted. To create a personal view based on another system view, you must first click the required system view name to make it the current view. The Product Management Search page changes to display the column names based on the selected system view. Click the view name and then click the Duplicate icon for the highlighted the view name. The Columns drawer slides open on the right side and displays all the attributes (column names) that are configured in the current view. You can show or hide the columns by selecting or clearing the checkboxes, and you can change the order of the columns using the icon. After you\u2019ve completed the changes, click Save As . The Columns drawer displays, where you can specify the details for the personal view. Enter a name for the new personal view. Also, you can select the Mark as default checkbox to set the personal view as the default view. Click Save and Apply to save the view as a personal view. Edit Personal Views To edit a personal view, go to the view selector and click the Edit icon next to the view name. The Columns drawer appears. You can show or hide columns by selecting or clearing the checkboxes and change the order of the columns using the icon. After you\u2019ve completed the changes, click Save . Saving Column Spacing If you change the column spacing in the search results, resave your ",
+  "chapter_title": "Using Views in Product Management Search",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faupd/using-views-in-product-management-search.html",
+  "guide_title": "Using Product Development",
+  "product": "Product Development",
+  "pillar": "SCM"
+}

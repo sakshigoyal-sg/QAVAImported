@@ -1,0 +1,37 @@
+{
+  "kb_id": "a1ef2d63-0c62-4de1-96d6-59fb83826503",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T22:41:09.197816+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T22:41:09.197816+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Benefits",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faibf",
+    "guide_title": "Implementing Benefits",
+    "chapter_title": "Displayed and Hidden Responsive Benefits Fields",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faibf/displayed-and-hidden-responsive-benefits-fields.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "benefits",
+    "benefits service center",
+    "chapter",
+    "faibf",
+    "hcm",
+    "oracle_docs",
+    "self-service benefits: beneficiary organizations",
+    "self-service enrollment: create a new contact"
+  ],
+  "content": "Oracle HCM \u2014 Benefits: Implementing Benefits. Chapter: Displayed and Hidden Responsive Benefits Fields. Sections: Self-Service Enrollment: Create a New Contact, Self-Service Benefits: Beneficiary Organizations, Benefits Service Center. You can configure Benefits attributes using\nTransaction Design Studio. Self-Service Enrollment: Create a New Contact You can configure these read-only fields on the Create\na New Contact page before you enroll your contacts. Basic Information (Region\nDisplayed) Attribute Displayed Global Name attributes as defined by name style Yes Enter local name No Local Name attributes as defined by name style No Relationship Yes What is the start date of this relationship Yes Contact Effective Start Date No Gender Yes Date of Birth Yes This person is an emergency contact Yes Legislation Conditionally PER_PERSON_CONTACT_RELATIONSHIP_DDF No PER_CONTACT_RELSHIPS_DFF No Statutory Dependent No Covered by another plan Yes Plan Yes Disability Type Yes Disability Status Yes Student Status Yes Tobacco Use Yes National Identifier (Region\nDisplayed) Attribute Displayed National Identifier Type Yes National Identifier Yes Place of Issue No Issue Date No Expiration Date No PER_NATIONAL_IDENTIFIERS_DFF No Communication: Phones(Region\nDisplayed) Attribute Displayed Type Yes Country Yes Area Code Yes Number Yes Extension No Date From No Date To No Validity No PER_PHONES_DFF No Communication: Emails(Region\nDisplayed) Attribute Displayed Type Yes Address Yes Date From No Date To No PER_EMAIL_ADDRESSES_DFF No Addresses (Region Displayed) Attribute Displayed Country Yes Type Yes Address attributes as defined by the address format Yes PER_PERSON_ADDR_USG_DFF Yes Passports (Region Not Displayed) Attribute Displayed Country No Type No Number No Issuing Authority No Issue Date No Expiration Date No Profession No PER_PERSON_PASSPORT_LEG_DDF No Visas and Permits (Region\nNot Displayed) Attribute Displayed Country No Type No Category No Number No Status No Issuing Authority No Issue Date No Expiration Date No Status Date No Entry Date No Current No Issuing Location No Profession No PER_PERSON_VISA_LEG_DDF No PER_VISA_PERMIT_DFF No Comments and Attachments\n(Region Not Displayed) Attribute Displayed Country No Self-Service Benefits: Beneficiary Organizations You can configure these read-only fields on the Add\nBeneficiary Organizations page before you enroll your contacts. Attribute Displayed Start Date Yes Additional Information Conditionally Beneficiary Type Yes Trust Description Conditionally Trust Name Conditionally Trust and Executor No Registration No Benefits Service Center You can add these attributes to Benefits Service\nCentre using the Design Studio. All other attributes in Benefits Service\nCentre are displayed out of the box. People to Cover Attribute Displayed Effective Start Date No Effective End Date No Emergency Contact No Benefits Relationship: Landing\nPage Attribute Displayed Usage No Legal Employer No Evaluated Life Events Attribute Displayed Usage No Notified Date No WHO Columns No Last Updated Date No Last Updated By No Created By No Creation Date No Potential Life Events Attribute Displayed Collapsing Rule Name No Court Orders, Summary Page Attribute Displayed Court Or",
+  "chapter_title": "Displayed and Hidden Responsive Benefits Fields",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faibf/displayed-and-hidden-responsive-benefits-fields.html",
+  "guide_title": "Implementing Benefits",
+  "product": "Benefits",
+  "pillar": "HCM"
+}

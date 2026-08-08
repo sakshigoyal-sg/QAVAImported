@@ -1,0 +1,36 @@
+{
+  "kb_id": "a458d99a-747d-49e9-934f-e67a4173fd94",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T22:33:05.813204+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T22:33:05.813204+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Revenue Management",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "fafrm",
+    "guide_title": "Using Revenue Management",
+    "chapter_title": "How Revenue Basis Import Data Is Processed",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/fafrm/how-revenue-basis-import-data-is-processed.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "fafrm",
+    "financials",
+    "how revenue\ndata is processed",
+    "oracle_docs",
+    "revenue management",
+    "settings that affect the revenue basis data import process"
+  ],
+  "content": "Oracle Financials \u2014 Revenue Management: Using Revenue Management. Chapter: How Revenue Basis Import Data Is Processed. Sections: Settings That Affect the Revenue Basis Data Import Process, How Revenue\nData Is Processed. You can use the import process to import revenue-related data such as sales orders. This data reflects promises made to customers and is used to create contracts and performance obligations in Revenue Management. You can also import data that reflects revisions, terminations, and satisfaction of obligations for customer contracts. Use the Revenue Basis Data Import template to enter\nthe revenue data that will be imported into Revenue Management. The\ntemplate contains a detailed instruction worksheet on how to prepare\nand upload your revenue data. The template also provides field-level\nbubble help to help you with entering your data. Settings That Affect the Revenue Basis Data Import Process The Revenue Basis Data Import template contains an\ninstructions tab, plus three tabs that represent the tables where\nthe data is loaded: Spreadsheet Tab Description Instructions and DAT Generation Contains instruction information about preparing\nand loading data, the format of the template, submitting the Validate\nCustomer Contract Source Data process, and correcting import errors. VRM_SOURCE_DOCUMENTS Enter the source document header information. VRM_SOURCE_DOC_LINES Enter information about the source document lines,\nsuch as the quantity, unit selling price, and line amount. VRM_SOURCE_DOC_SUB_LINES Enter information about satisfaction events. When entering data in the Revenue Basis Data Import\ntemplate, ensure the following: The values for the following columns\nshould be the same in the VRM_SOURCE_DOCUMENTS worksheet and the VRM_SOURCE_DOC_LINES\nworksheet of the Revenue Basis Data Import template for related rows: Source document type code Source document unique identifier\n1 through 5 Source document unique identifier\ncharacter 1 through 5 Date of source document Bill-to customer site reference\nin the source system Ship-to customer site reference\nin the source system Bill-to customer reference in the\nsource system Ship-to customer reference in the\nsource system Customer classification of a bill-to\ncustomer Source system The values for the following columns\nshould be the same in the VRM_SOURCE_DOC_LINES worksheet and the VRM_SOURCE_DOC_SUB_LINES\nworksheet of the Revenue Basis Data Import template for related rows: Source document type unique identifier Flexible source document line reference\n1 through 5 Flexible source document line unique\nidentifier character 1 through 5 How Revenue\nData Is Processed Load the Data After you finish preparing the\ndata in the parent and child worksheets, click the Generate DAT File button. The process generates\na Zip file that contains the DAT file. Click Navigator > File Import and\nExport . Click the Plus icon in the Search Results table. Browse and upload the Zip file\nthat has been generated. Select fin/revenueManagement/import\nas the account. Click Save and Close so that the file is placed in the SFTP\nserver or UCM. Navigate to the Scheduled Processes\npage and click Schedule New Process . Select the Load Interface File for Im",
+  "chapter_title": "How Revenue Basis Import Data Is Processed",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/fafrm/how-revenue-basis-import-data-is-processed.html",
+  "guide_title": "Using Revenue Management",
+  "product": "Revenue Management",
+  "pillar": "Financials"
+}

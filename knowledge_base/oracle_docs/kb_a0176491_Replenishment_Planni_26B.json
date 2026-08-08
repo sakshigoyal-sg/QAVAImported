@@ -1,0 +1,34 @@
+{
+  "kb_id": "a0176491-802a-49d0-b530-5ccace903b9e",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T23:01:55.221109+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T23:01:55.221109+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Replenishment Planning",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "faurp",
+    "guide_title": "Using Replenishment Planning",
+    "chapter_title": "Overview of Oracle Replenishment Planning",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faurp/overview-of-oracle-replenishment-planning.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faurp",
+    "oracle_docs",
+    "replenishment planning",
+    "scm"
+  ],
+  "content": "Oracle SCM \u2014 Replenishment Planning: Using Replenishment Planning. Chapter: Overview of Oracle Replenishment Planning. Sections: . This topic provides an overview of Oracle Replenishment Planning. Here's what you can do in the Replenishment\nPlanning work area: Maintain optimum inventory levels\nat each node of your supply chain while meeting customer service targets. Use automated processes to maintain\ninventory policy parameters, dynamically update on-hand inventory,\nreduce costs by calculating the economic order quantity (EOQ) for\nreplenishments, and improve customer service levels. Perform dynamic demand segmentation\nby grouping item-location combinations into segments that are meaningful\nto your business. Calculate service level-based inventory\npolicies and thresholds. Integrate demand forecasting and\ntime-phased inventory replenishment. Set up a multiechelon replenishment plan to balance demand and supply at each echelon of your supply chain and perform replenishment planning in a holistic manner. Rebalance inventories to move items\nfrom locations with excess inventory to locations with inventory shortages. Perform end item substitution and supersession during demand fulfillment. Simulate inventory planning. Set up and monitor exceptions. Use rich, embedded analytics. Open the Buyer Planning work area to manage buy recommendations from Replenishment Planning. Buyer Planning helps you evaluate ways to consolidate and group planned orders. Additionally, you can release buy recommendations from within Buyer Planning. Also, with REST services, you can generate replenishment orders, manage segments, and integrate Replenishment Planning with other modules in Oracle Fusion Cloud Applications. This table shows how Replenishment Planning integrates with Oracle Fusion Applications: Family in Oracle Fusion Applications Entities Collected by Replenishment Planning Entities Released by Replenishment Planning Oracle Fusion Cloud Inventory Management On-hand inventory Inventory transfers Consumption history Inventory transfer recommendations Oracle Fusion Cloud Procurement Purchase orders Requisitions Buy recommendations Oracle Fusion Cloud Order Management Sales orders Shipment history Not applicable Oracle Fusion Cloud Product Lifecycle Management Items Organizations Not applicable",
+  "chapter_title": "Overview of Oracle Replenishment Planning",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faurp/overview-of-oracle-replenishment-planning.html",
+  "guide_title": "Using Replenishment Planning",
+  "product": "Replenishment Planning",
+  "pillar": "SCM"
+}

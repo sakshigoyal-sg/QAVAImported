@@ -1,0 +1,34 @@
+{
+  "kb_id": "cfdbbef2-3bea-482d-be4c-2a89289fa8df",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T22:30:53.187559+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T22:30:53.187559+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Payables",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "fappp",
+    "guide_title": "Using Payables Invoice to Pay",
+    "chapter_title": "Overview of One Time Payments",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/fappp/overview-of-one-time-payments.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "fappp",
+    "financials",
+    "oracle_docs",
+    "payables"
+  ],
+  "content": "Oracle Financials \u2014 Payables: Using Payables Invoice to Pay. Chapter: Overview of One Time Payments. Sections: . The One Time Payments feature enables you to import transactions from external systems as payment requests. Use the File Based Data Import (FBDI) template and make payments through Oracle Fusion Cloud. You can import, update, approve, and pay transactions and get the status update for payments. The payees, parties, and bank accounts are created automatically when transactions are imported into the application. The transactions are validated automatically after they're imported. This eliminates the need for manual intervention. Points to Consider You can use the new Import Payment\nRequests FBDI to enter the payment request information and upload\ninto Payables. Only invoices with the type: Payment Request can be\nentered into this FBDI spreadsheet. The default liability and expense\naccounts for payment requests must be configured in the Common Options\nfor Payables and Procurement. Implementation of the One Time\nPayment feature doesn't impact the existing functionality for payment\nrequest from Oracle Fusion Accounts Receivables and Oracle Fusion\nExpenses. You can create a Payment Process\nRequest (PPR) template by selecting a specific source, so that One\nTime Payments can be processed separately. You can use the ERP Integration\nweb service for importing transactions to achieve automated processing.",
+  "chapter_title": "Overview of One Time Payments",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/fappp/overview-of-one-time-payments.html",
+  "guide_title": "Using Payables Invoice to Pay",
+  "product": "Payables",
+  "pillar": "Financials"
+}

@@ -1,0 +1,36 @@
+{
+  "kb_id": "19272b06-d298-4da9-ba34-925e127d09e1",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T23:05:46.597926+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T23:05:46.597926+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Project Costing",
+    "oracle_release": "26B",
+    "pillar": "Projects",
+    "guide_code": "oapjc",
+    "guide_title": "Using Project Costing",
+    "chapter_title": "Internal and External Commitments",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/oapjc/internal-and-external-commitments.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "about the update project performance data process",
+    "chapter",
+    "internal and external commitment transaction differences",
+    "oapjc",
+    "oracle_docs",
+    "project costing",
+    "projects"
+  ],
+  "content": "Oracle Projects \u2014 Project Costing: Using Project Costing. Chapter: Internal and External Commitments. Sections: Internal and External Commitment Transaction Differences, About the Update Project Performance Data process. A commitment is a future cost transaction. A commitment can be an outstanding purchase requisition or purchase order charged to a project, or received goods that aren't yet paid for. A commitment can also be a transaction charged to a project that is invoiced but not transferred to Oracle Project costing. Internal and External Commitment Transaction Differences Here are the key differences between internal and external commitment transactions. Differentiating Factor Internal Commitments External Commitments What are they? Commitments, such as requisitions, purchase orders, and payables invoices that are created within Oracle applications. Commitments that are created outside Oracle applications in an external application. For more information on commitments, see What's a commitment transaction? Where to review them? Project accountants and grants accountants can view internal commitments in the Manage Committed Costs page. All project-related commitments appear by default in the Manage Committed Costs page. Such commitments include all open project-related requisitions and purchase orders that are not canceled, closed, or final-closed, and all project-related Payables invoices that are not yet interfaced to Project Costing. Project Managers can view internal commitments in the Manage Project Costs page for their project, in the Projects work area. Project accountants and grants accountants can view external commitments in the Manage Committed Costs page. Project Managers can view external commitments in the Manage Project Costs page for their project, in the Projects work area. How to import them? Run the Update Project Performance Data process with the Summarize Commitment Transactions parameter set to Yes . You must also ensure that the Include in Summarization check box is enabled for the appropriate commitment types and statuses in the Reporting Setup of the project unit. This will also summarize the internal commitments. Note that for the project to be impacted by the committed costs you import, the status of the commitments should be Active . Use the Project Commitments REST API service. How to process them? They are processed automatically when you run the Update Project Performance Data process. For grants, they are processed automatically when you run the Update Award Performance Data Without Producing Report process. Run the Import Commitments process. How to summarize them? They are summarized automatically when you run the Update Project Performance Data process. For grants, they are summarized automatically when you run the Update Award Performance Data Without Producing Report process. Keep in mind that the parameter Summarize Commitment Transactions should be set to Yes and Include in Summarization check box should be enabled for the appropriate commitment types and statuses in the Reporting Setup of the project unit. Note: The summarized commitments per the setup of the reporting options for the project unit is viewable in the Pro",
+  "chapter_title": "Internal and External Commitments",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/oapjc/internal-and-external-commitments.html",
+  "guide_title": "Using Project Costing",
+  "product": "Project Costing",
+  "pillar": "Projects"
+}

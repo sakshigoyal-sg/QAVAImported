@@ -1,0 +1,37 @@
+{
+  "kb_id": "87bd7dfa-64e0-4cac-8781-88c7d9fb61bc",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T23:06:16.784598+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T23:06:16.784598+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Project Billing",
+    "oracle_release": "26B",
+    "pillar": "Projects",
+    "guide_code": "oapjb",
+    "guide_title": "Using Project Revenue and Billing",
+    "chapter_title": "How Bill Plan and Revenue Plan Components Work Together",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/oapjb/how-bill-plan-and-revenue-plan-components-work-together.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "general information",
+    "hold option",
+    "invoice or revenue method",
+    "oapjb",
+    "oracle_docs",
+    "project billing",
+    "projects"
+  ],
+  "content": "Oracle Projects \u2014 Project Billing: Using Project Revenue and Billing. Chapter: How Bill Plan and Revenue Plan Components Work Together. Sections: Hold Option, Invoice or Revenue Method, General Information, Billing Extensions, Schedules and Overrides. Bill plans and revenue plans provide you with the ability to create a consolidated set of billing attributes that can be shared across contract lines within a contract. Create bill plans and revenue plans within a contract, and associate them to one or more contract lines. Configure the regions of a bill plan and revenue plan\naccording to your invoicing and revenue recognition requirements.\nThe regions are: Hold option Invoice or Revenue Method Name General Information Billing Extensions Schedules and Overrides Hold Option Enable the hold option to prevent transactions associated\nwith contract lines using the bill plan or revenue plan from being\nincluded in invoice or revenue generation. Invoice or Revenue Method Determine how you want to invoice or recognize revenue\nfor the contract lines that use the bill plan or revenue plan. Select\nthe invoice method or revenue method that has a method classification\nwith the invoicing or revenue recognition instructions that meet your\nrequirements. General Information Define customer information, invoicing instructions\nand invoice summarization options for the bill plan. Select the associated\ncontract lines for the bill plan or revenue plan. The following table\nexplains the options. Feature Description Customer Information The invoice customer, site, and contact person that\nreceives the invoice for project-related work on contract lines that\nuse the bill plan. Invoice Information Instructions for the billing currency, billing cycle,\npayment terms, billing offset days, and the bill set number for the\ninvoices. Enter any specific comments that you want to appear on the\ncustomer invoice. Also enter any instructions for the billing administrator\nto follow during invoice preparation. Letter of Credit Details Only award contracts can use letter of credit billing.\nSelect the Letter of credit billing check box and provide a unique\nDocument Number for the bill plan. Caution: If any bill plan of an award contract uses letter\nof credit, then all the bill plans must use letter of credit billing\nand the bill plan can't be set to the federal invoice format SF270. Invoice Summarization Options Select the labor, nonlabor, and event formats that\ngroup transactions on invoice lines. Associated Contract Lines Select the contract lines that you want to use the\nbill plan or revenue plan. Each bill plan or revenue plan can be associated\nwith multiple contract lines within a contract. However, a contract\nline can only be linked to one bill plan or revenue plan. Associate contract lines to the bill plan or revenue\nplan when the contract is in Draft status. After the contract is approved,\nyou must place the contract under amendment to change or add contract\nlines. Billing Extensions Optionally, add a billing extension to calculate the\ninvoice or revenue event amounts for contract lines using the bill\nplan or revenue plan. If the invoice or revenue method uses a billing\nextension, it's automatically copied onto the bill plan or reven",
+  "chapter_title": "How Bill Plan and Revenue Plan Components Work Together",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/oapjb/how-bill-plan-and-revenue-plan-components-work-together.html",
+  "guide_title": "Using Project Revenue and Billing",
+  "product": "Project Billing",
+  "pillar": "Projects"
+}

@@ -1,0 +1,17 @@
+{
+  "application": "Oracle Fusion Cloud",
+  "release": "Oracle 26C Quarterly Update",
+  "test_cycle": "Quarterly Update Validation",
+  "environment": "UAT",
+  "latest_release_assessment_job_id": "52184c76-9319-402f-b20a-66923831b055",
+  "latest_config_review": {
+    "completeness_score": 54,
+    "missing_fields_count": 0,
+    "high_risk_tbd_count": 0,
+    "overall_risk": "",
+    "module": "Mixed: Inventory Management, Manufacturing",
+    "oracle_release": "26C",
+    "filename": "config_workbook_sample.xlsx",
+    "reviewed_at": 1786017970.20451
+  }
+}

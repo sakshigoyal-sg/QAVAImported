@@ -1,0 +1,37 @@
+{
+  "kb_id": "7332d22c-7bd9-4623-85a3-53cb68870081",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T22:31:11.695745+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T22:31:11.695745+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Receivables",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "faofc",
+    "guide_title": "Using Receivables Credit to Cash",
+    "chapter_title": "Automatic Assignment of Third-Party Tax Registration Number During Transaction Creation",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/faofc/automatic-assignment-of-third-party-tax-registration-number-during-transaction-creation.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "determine the legal entities for automatic assignment",
+    "enable automatic assignment",
+    "faofc",
+    "financials",
+    "oracle_docs",
+    "receivables",
+    "set tax registration default controls by country"
+  ],
+  "content": "Oracle Financials \u2014 Receivables: Using Receivables Credit to Cash. Chapter: Automatic Assignment of Third-Party Tax Registration Number During Transaction Creation. Sections: Determine the Legal Entities for Automatic Assignment, Enable Automatic Assignment, Set Tax Registration Default Controls by Country, Create and Assign Tax Registration Numbers to Customers, Automatic Assignment of the Third-Party Tax Registration Number. Automatically assign a third-party tax registration number to the bill-to customer in Receivables transactions during transaction creation. Transaction creation includes: Import AutoInvoice process. Manual creation using the Create Transaction pages. REST API and PL/SQL API web services. Note: The automatic assignment of the tax registration number only occurs during transaction creation, and not during any transaction edits. Transactions include invoices, credit memos, and debit memos. Automatic assignment of the tax registration number to credit memos created manually only applies to on-account credit memos created using the Create Transaction: Credit Memo page. It doesn't apply to credit memos created using the Credit Transaction page. You manually assign a third-party tax registration number to the bill-to customer in the Customer tabbed region of the Create or Edit Transaction page. The Third-Party Tax Registration Number field makes available for selection any tax registration numbers defined for the customer and its customer sites. If you manually assign the third-party tax registration number during transaction creation, then this value is used and automatic tax registration number assignment is not used. If you enable automatic assignment, the third-party tax registration number is assigned: For Import AutoInvoice, during the import and initial creation of the invoice. For Create Transaction pages and REST API and PL/SQL API web services, on the first save of the transaction. Any saves after the first save are considered as updates only. Before you start Automatic assignment of customer tax registrations numbers to transactions is useful for legal entities in countries and tax jurisdictions that require the third-party tax registration number on transactions. Before you prepare for automatic assignment, you must ensure that you set up all the required tax regimes, taxes, and tax jurisdictions in Oracle Tax needed to comply with the tax authority requirements. To automatically assign third-party tax registration numbers to transactions, you must also complete these setups: Determine which legal entities to enable for automatic assignment. Enable automatic assignment on the tax profile of the legal entity that processes customer transactions. Set country default controls for tax regime and tax for the applicable tax authority country, to account for cases where more than one tax registration number is defined for a country. Create and assign tax registration numbers to the applicable customers and customer sites. Determine the Legal Entities for Automatic Assignment Ensure that the legal entity or legal entities enabled for automatic assignment of the third-party tax registration number are assigned to the applicable transactions. A legal entity is looked for and assigned to a transaction in this order: Legal entity of the transaction type assigned to the transaction. Legal entity of the transaction source assigned to the transaction. Defa",
+  "chapter_title": "Automatic Assignment of Third-Party Tax Registration Number During Transaction Creation",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/faofc/automatic-assignment-of-third-party-tax-registration-number-during-transaction-creation.html",
+  "guide_title": "Using Receivables Credit to Cash",
+  "product": "Receivables",
+  "pillar": "Financials"
+}

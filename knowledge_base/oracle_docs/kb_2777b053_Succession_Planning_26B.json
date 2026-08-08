@@ -1,0 +1,34 @@
+{
+  "kb_id": "2777b053-e5c1-433c-b463-750a41a53330",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T22:51:55.444745+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T22:51:55.444745+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Succession Planning",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "fatrs",
+    "guide_title": "Implementing Talent Review and Succession Management",
+    "chapter_title": "Synchronize Talent Data for AI Recommendations",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/fatrs/synchronize-talent-data-for-ai-recommendations.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "fatrs",
+    "hcm",
+    "oracle_docs",
+    "succession planning"
+  ],
+  "content": "Oracle HCM \u2014 Succession Planning: Implementing Talent Review and Succession Management. Chapter: Synchronize Talent Data for AI Recommendations. Sections: . If you\u2019re live on Career Development, Succession Management, or Dynamic Skills, then you need to schedule the Synchronize Talent Data for AI Recommendations process to view AI-based suggestions. Sign in as an admin user with the PER_RUN_HR_PROCESSES_PRIV privilege. Select Scheduled Processes from either the Tools tab or from the navigator. Click Schedule New Process . Search for the job Synchronize Talent Data for AI Recommendations . Provide the parameters according to this table. Parameter Value AI Feature If you\u2019re activating AI Talent Best Match, select Best Profile Matches . If you\u2019re activating Dynamic Skills, select Skills Suggestions . If you\u2019ve activated both these applications, run two different scheduled processes, one with the value Best Profile Matches, and another for Skills Suggestions. Talent Object Select All to ingest all object types. You may optionally choose to ingest one talent object at a time. From Date Indicates the date from which we want the Talent Object data to be pushed to AI cloud. When left blank, an incremental ingestion will pick the Talent Object data from the last successful run. Number of Threads Select the number of parallel java processes to run during ingestion. Use the default value unless you've a specific reason to select a different value. Default: 8, Minimum: 1, Maximum: 20 Submission Notes Provide optional comments regarding the current scheduled process. Click Submit . Use the refresh icon to track recently submitted jobs. What to do next There will be a parent job and one or more child jobs depending on the parallel threads in action. After the jobs complete successfully, you can check the scheduled process logs to get more details like the ingested file names, ingestion path, the number of profiles, and so on. These logs also record any errors that may occur.",
+  "chapter_title": "Synchronize Talent Data for AI Recommendations",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/fatrs/synchronize-talent-data-for-ai-recommendations.html",
+  "guide_title": "Implementing Talent Review and Succession Management",
+  "product": "Succession Planning",
+  "pillar": "HCM"
+}

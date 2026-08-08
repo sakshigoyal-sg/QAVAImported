@@ -1,0 +1,36 @@
+{
+  "kb_id": "c8ba9ccf-4bb9-424c-9efe-b1b728c0badf",
+  "entry_type": "oracle_docs_guide",
+  "created_at": "2026-08-02T23:03:10.942986+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T23:03:10.942986+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Supply Chain Collaboration",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "faucc",
+    "guide_title": "Using Supply Chain Collaboration",
+    "guide_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faucc/index.html",
+    "chapters_ingested": 14,
+    "source_type": "oracle_docs"
+  },
+  "keywords": [
+    "documentation",
+    "faucc",
+    "oracle_docs",
+    "scm",
+    "supply chain collaboration"
+  ],
+  "summary": {
+    "guide_title": "Using Supply Chain Collaboration",
+    "product": "Supply Chain Collaboration",
+    "pillar": "SCM",
+    "chapters_ingested": 14,
+    "topics_covered": "VMI When Supplier Owns Inventory Planning and\nReplenishment; Supplier Inventory Planning Owner Flow; VMI When Enterprise Owns Inventory Planning and\nReplenishment; Enterprise Inventory Planning Owner Flow",
+    "guide_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faucc/index.html"
+  }
+}

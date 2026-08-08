@@ -1,0 +1,34 @@
+{
+  "kb_id": "92a92dd5-a6db-4ce9-96e7-f841d40a281d",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T22:33:09.535515+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T22:33:09.535515+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Revenue Management",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "fafrm",
+    "guide_title": "Using Revenue Management",
+    "chapter_title": "Override Currency Conversion Details for Revenue Contract Lines",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/fafrm/override-currency-conversion-details-for-revenue-contract-lines.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "fafrm",
+    "financials",
+    "oracle_docs",
+    "revenue management"
+  ],
+  "content": "Oracle Financials \u2014 Revenue Management: Using Revenue Management. Chapter: Override Currency Conversion Details for Revenue Contract Lines. Sections: . When you're required to use the conversion rate type specified in the source document, you can provide currency conversion details in the Revenue Basis Data Import template. The application uses the conversion details provided on the source document instead of applying the conversion details defined in the Manage System Options for Revenue Management page. Enter currency conversion details in these three columns in the VRM_SOURCE_DOCUMENTS worksheet: Column Description Conversion Rate Type Used to convert the entered selling amount and the extended standalone selling price to the ledger currency. The default value is blank, which means that when converting currency, the application uses the conversion rate type specified on the Manage System Options for Revenue Management page with the accounting contract date as the conversion date Conversion Date The application uses the conversion date and the conversion rate type to convert the entered selling amount and the extended standalone selling price to the ledger currency. The default value is blank, which means that the application sets the conversion date to the source document date if the Conversion Rate Type is provided by the source. When no conversion rate type is provided by the source, the application uses the conversion rate type specified in the Manage System Options for Revenue Management page and sets the conversion date to the accounting contract date. Conversion Rate Used to convert the entered selling amount and the extended standalone selling price to the ledger currency. Applies only when the conversion rate type is User. For other conversion rate types, the application ignores the conversion rate. When the conversion rate type information is available on the source document worksheet, the application converts the entered selling amount and the extended standalone selling price using the source document information instead of the information specified in the Manage System Options for Revenue Management page. Note: Make sure that you use the same conversion details for the invoice to offset the revenue clearing account. Use the Correct Contract Document Errors spreadsheet to correct any conversion information you entered in the Revenue Basis Data Import template that failed validation. After you correct the errors, upload the corrected lines for further processing.",
+  "chapter_title": "Override Currency Conversion Details for Revenue Contract Lines",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/fafrm/override-currency-conversion-details-for-revenue-contract-lines.html",
+  "guide_title": "Using Revenue Management",
+  "product": "Revenue Management",
+  "pillar": "Financials"
+}

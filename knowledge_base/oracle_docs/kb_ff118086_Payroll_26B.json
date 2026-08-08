@@ -1,0 +1,36 @@
+{
+  "kb_id": "ff118086-72f6-420a-bc70-54440b172b32",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T22:43:52.048884+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T22:43:52.048884+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Payroll",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faagp",
+    "guide_title": "Administering Global Payroll",
+    "chapter_title": "Payroll Relationship and Termination Dates",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faagp/payroll-relationship-and-termination-dates.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faagp",
+    "hcm",
+    "oracle_docs",
+    "payroll",
+    "reverse terminate payroll association",
+    "terminate and delete payroll"
+  ],
+  "content": "Oracle HCM \u2014 Payroll: Administering Global Payroll. Chapter: Payroll Relationship and Termination Dates. Sections: Terminate and Delete Payroll, Reverse Terminate Payroll Association. When you terminate an employee or end an\nassignment record, the Payroll Relationship page displays the corresponding dates. These dates control how earnings\nand deductions are processed for the terminated employment record. For example, David Ellis resigned from his teaching\npost at Royal High School, and his line manager enters a termination\ndate of 22-July-2020. The application will process David's last payroll\npayment for 31-July-2020. You can view these termination dates on\nthe payroll relationship page for David. These dates show up at all\nthe employment levels of David, such as assignment, associated payroll,\nand payroll relationship. This image shows David's Ellis payroll processing\ndates and the behavior of the application for handling the payroll\nrecords: Name Date Application Behavior Last Standard Earnings Date 22-JUL-2020 Sets the Last Standard Earnings Date as David's termination\ndate. Last Standard Process Date 31-JULY-2020 Sets the Last Standard Process Date as the process\ndate of the payroll period in which David's termination occurred. Final Close Date 31-AUG-2021 Enter a Final Close Date on David's assignment. This date will carry over to David's payroll, payment methods and payroll relationship records. The Final Close Date ends the payroll records. You\ncan't perform any payroll actions for David after this date, such\nas calculate payroll, make retro payments, or balance adjustments. The date you provide would depend on your business\nrequirements, such as when your company makes commission payments\nto terminated employees. However, the best approach is to enter a\nFinal Close date that falls after tax year-end. You can perform any\nbalance adjustments as part of your year-end processing. Note: If you enter a Final Close date for a person who has other active assignments, the payroll relationship still remains active. Note: Define a Final Close date to ensure only active employees are considered for processing in the payroll run. Remember to enter a Final Close date for all terminated employees, so that they're excluded from the Calculate Payroll process. You can also use Autocomplete Rules to default the Final Close date when an employee is terminated. You can derive the Final Close date in 2 different ways: As a predefined (static) date valid for all terminated employees across the enterprise. For example, 31-DEC-2024. In this case, the business object for Final Close is PayDate. As a derived date (dynamic), based on the employee termination date + x number of days. For example, if Final Close date = Termination date (such as 31-JAN-24) + 90 days, Final Close date = 31-APR-24. For more information, see Overview of Element Duration Date and the related topics below. End Date 31-AUG-2021 This date is defaulted when you enter the Final Close\nDate. Terminate and Delete Payroll You can terminate or delete a payroll association from the Payroll Association region. Select Edit and then click Delete to choose between Delete Payroll Asso",
+  "chapter_title": "Payroll Relationship and Termination Dates",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faagp/payroll-relationship-and-termination-dates.html",
+  "guide_title": "Administering Global Payroll",
+  "product": "Payroll",
+  "pillar": "HCM"
+}

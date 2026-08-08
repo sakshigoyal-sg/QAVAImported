@@ -1,0 +1,34 @@
+{
+  "kb_id": "c91af4c0-e64c-4b95-8bfe-c50f4040d72e",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T23:01:16.823120+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T23:01:16.823120+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Product Management",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "fapim",
+    "guide_title": "Using Product Master Data Management",
+    "chapter_title": "Generate AI-based Formatted Product Descriptions ",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fapim/generate-ai-based-formatted-product-descriptions.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "fapim",
+    "oracle_docs",
+    "product management",
+    "scm"
+  ],
+  "content": "Oracle SCM \u2014 Product Management: Using Product Master Data Management. Chapter: Generate AI-based Formatted Product Descriptions . Sections: . In Product Information Management work area, you can automatically create detailed product descriptions based on the existing attributes, which can include various formatting elements (such as bold, italics, bullet points, and embedded images). This provides more descriptive and visually organized product information. You can generate the product description when you're creating or editing an item. To use this feature, you must do the following: In the Offerings work area, enable the Data Governance and Data Consolidation features at the offering level for the Product Management offering. In the Setup and Maintenance work area, set the ORA_SCM_GENAI_EGI_ITEM_DESC profile option to Y using the Manage Administrator Profile Values task. To generate the product descriptions: In the Product Information Management work area, search and open the item in edit mode for which you want to generate a product description or create an item. In Formatted Description , click AI Assist . After some time, the product description displays within the Formatted Description field along with the features and benefits. If you're not satisfied, click AI Assist again to view a different formatted description. If you\u2019ve manually entered a description in this field, then clicking AI Assist will use your content to generate an improved product description and then replace the existing content with the automatically generated description. Also, you can edit the generated description using the Edit Formatted Description option. Note: The AI capabilities for creating keyword rich product descriptions uses the item description as the input parameter. Hence, providing more descriptive details in the description will help create more appropriate descriptions. Click Save to save the changes for the item.",
+  "chapter_title": "Generate AI-based Formatted Product Descriptions ",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fapim/generate-ai-based-formatted-product-descriptions.html",
+  "guide_title": "Using Product Master Data Management",
+  "product": "Product Management",
+  "pillar": "SCM"
+}

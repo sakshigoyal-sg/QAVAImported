@@ -1,0 +1,37 @@
+{
+  "kb_id": "5a2ff144-5d02-4b5b-8c41-8daf3070bb9e",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T23:09:53.470573+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T23:09:53.470573+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Project Management",
+    "oracle_release": "26B",
+    "pillar": "Projects",
+    "guide_code": "fapfm",
+    "guide_title": "Getting Started with Your Project Management Implementation",
+    "chapter_title": "Create and Manage a Project Unit",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/fapfm/create-and-manage-a-project-unit.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "creating project units",
+    "fapfm",
+    "manage project unit options",
+    "managing project unit set assignments",
+    "oracle_docs",
+    "project management",
+    "projects"
+  ],
+  "content": "Oracle Projects \u2014 Project Management: Getting Started with Your Project Management Implementation. Chapter: Create and Manage a Project Unit. Sections: Creating Project Units, Manage Project Unit Options, Managing Project Unit Set Assignments. To create a project unit, either enable an existing organization as a project unit or create a new organization as a project unit in Oracle Human Capital Management. After an organization is defined as a project unit, the project unit appears in searches on the Manage Project Units page. Note: You must set up at least one project unit for your\norganization. Creating Project Units Click Navigator > Setup\nand Maintenance , and search for the Manage Project Unit Organizations task. Click the Manage Project Unit Organizations link. On the Manage Project Unit Organizations\npage, click the Create icon. Enable Create new and enter code and name for the project unit. Note: You can select an existing organization to define\nas a project unit. Enable Select an existing\norganization to define as a project unit and search for\nan existing organization. Select the organization and enter a code. Click Save and Close . Click Done . Manage Project Unit Options Use the Manage Project Unit Options task to set up\nthe general and reporting options for your project unit. Click Navigator > Setup\nand Maintenance , and search for the Manage\nProject Unit Options task. Click the Manage Project Unit Options link. Click the project unit you want\nto edit. On the Manage Project Units: General\nProperties page, in the Default Set section, select the default reference data set that you want to\nuse for the reference data objects within the project unit. In the Project Numbering section, select the project numbering\nmethod and type. Click Next . On the Manage Project Units: Related\nBusiness Units page, associate the business units with the project\nunit. Select the business units that are accountable for financial\ntransactions of projects in each project unit. Click Next . On the Manage Project Units: Reporting\nSetup page, complete the reporting options as appropriate. Click Save and Close . Click Done . Managing Project Unit Set Assignments Determine how reference data is shared or partitioned\nacross the different lines of business in your company. Click Navigator > Setup\nand Maintenance , and search for the Manage Project Unit Set Assignments task. Click the Manage Project Unit Set Assignments link. On the Manage Project Unit: Set\nAssignments page, change the assignment for each object as required. Click Save and Close . Click Done .",
+  "chapter_title": "Create and Manage a Project Unit",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/fapfm/create-and-manage-a-project-unit.html",
+  "guide_title": "Getting Started with Your Project Management Implementation",
+  "product": "Project Management",
+  "pillar": "Projects"
+}

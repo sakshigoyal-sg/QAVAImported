@@ -1,0 +1,34 @@
+{
+  "kb_id": "59b7bc6d-6773-4d6f-9304-2028aeb3f787",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T22:36:11.710504+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T22:36:11.710504+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Financials Common",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "facsf",
+    "guide_title": "Getting Started with Your Financials Implementation",
+    "chapter_title": "Other Financials Security Considerations",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/facsf/other-financials-security-considerations.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "facsf",
+    "financials",
+    "financials common",
+    "oracle_docs"
+  ],
+  "content": "Oracle Financials \u2014 Financials Common: Getting Started with Your Financials Implementation. Chapter: Other Financials Security Considerations. Sections: . Common functionality that's not job specific, such as creating expense reports and time cards, are granted to the abstract role Enterprise Resource Planning Self Service User . Abstract roles like Employee , Contingent Worker , and Line Manager also grant access to common functionalities across a wide collection of Oracle Fusion Cloud Applications. A library of duty roles, packaging access to respective Transaction Business Intelligence subject areas and corresponding detail pages, are also available as building blocks to provide self-service reporting access. Oracle Fusion Cloud Financials includes the following roles that are designed for initial implementation and the ongoing management of setup and reference data: Application\nImplementation Manager: Used to manage implementation\nprojects and assign implementation tasks. Application\nImplementation Consultant: Used to access all setup tasks. IT Security Manager: Used to access the Security Console to manage roles, users, and security. Financial Integration Specialist: Used to plan, coordinate, and supervise all activities related to the integration of financials information systems. Note: For the ongoing management of setup and reference\ndata, the predefined Financial Application\nAdministrator role provides access to all financial setup\ntasks. Separation of Duties Considerations Separation of duties (SOD) separates activities such as approving, recording, processing, and reconciling results so you can more easily prevent or detect unintentional errors and willful fraud. Oracle Financials includes prebuilt roles that can accelerate deployment. To find out whether they could be valuable to your organization: Gather your FIN stakeholders, for example, the owners of business processes, IT security administrators, and internal audit / financial governance teams. Identify the prebuilt roles that are relevant to your FIN activities. Determine whether those roles should be used as is, or fine-tuned to suit your operational, security, and compliance requirements. For example, if a user has the Create Payments and Approve Invoice privileges, you might consider it an SoD conflict. The predefined Accounts Payable Manager role has the privileges of Force Approve Invoices and Create Payments. When you assess and balance the cost of duty separation against reduction of risk, you might determine that the Accounts Payable Manager role should not be allowed to perform Force Approve Invoices and remove that privilege. To learn more about SoD, see Using Advanced Controls in the Oracle Help Center (http://docs.oracle.com). To learn more about the policies and roles, see the Security Reference Manuals in the Oracle Help Center. Data Security Considerations Use segment value security rules\nto restrict access to transactions, journal entries, and balances\nbased on certain values in the chart of accounts, such as specific\ncompanies and cost center values, to individual roles. Use data access set security for Oracle Gen",
+  "chapter_title": "Other Financials Security Considerations",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/facsf/other-financials-security-considerations.html",
+  "guide_title": "Getting Started with Your Financials Implementation",
+  "product": "Financials Common",
+  "pillar": "Financials"
+}

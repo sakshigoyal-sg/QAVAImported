@@ -1,0 +1,34 @@
+{
+  "kb_id": "e3737e69-77d8-4b1e-bebb-ae488b20a4b6",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T22:55:41.113446+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T22:55:41.113446+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Manufacturing",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "faims",
+    "guide_title": "Implementing Manufacturing and Supply Chain Materials Management",
+    "chapter_title": "How Back-to-Back Fulfillment Works",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faims/how-back-to-back-fulfillment-works.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faims",
+    "manufacturing",
+    "oracle_docs",
+    "scm"
+  ],
+  "content": "Oracle SCM \u2014 Manufacturing: Implementing Manufacturing and Supply Chain Materials Management. Chapter: How Back-to-Back Fulfillment Works. Sections: . The back-to-back process flow is one in which specific sales order demand triggers supply creation and a link is established between the sales order and the supply. An organization procures goods from an internal or external supplier or source to a specific warehouse from where you can combine those goods with others to create a single shipment to the customer. Back-to-back supply processes are similar to regular supply processes that deliver supply to a warehouse except for one difference; the back-to-back supply is always reserved to an order management fulfillment line. At a high level, you can think of back-to-back fulfillment\nas a three-step process: Creation of a customer sales order\n(source of demand). Creation and fulfillment of supply\ndocument (source of supply) to the fulfillment warehouse. Shipment of sales order from the\nfulfillment warehouse to the customer. However, the back-to-back flow is truly a highly integrated process flow involving several Oracle Fusion Cloud applications. The following figure shows the back-to-back process flow in detail. An explanation for each number follows the figure. Explanation of Callouts The back-to-back flow begins with order capture. Typically, an order entry specialist enters a customer sales order for an item that's designated for back-to-back fulfillment. After the sales order is entered and scheduled, Oracle Global Order Promising is invoked. Global Order Promising performs\ntwo key functions: First, Global Order Promising promises\norders for back-back items by choosing the best possible sources across\nthe supply chain, while considering sourcing rules, available-to-promise\n(ATP) rules, and other constraints. Note: ATP calculations are currently supported only for\ndiscrete manufacturing. Second, Global Order Promising releases supply recommendations (or the supply picture) to Oracle Supply Chain Orchestration. These supply recommendations are based on how Global Order Promising pegs supply against the back-to-back demand. After the sales order fulfillment line is scheduled, Oracle Fusion Cloud Order Management releases the fulfillment line information (or the demand picture) to Supply Chain Orchestration. Supply Chain Orchestration processes\nthe demand picture from Order Management and the supply picture from\nGlobal Order Promising to create a supply order in Supply Chain Orchestration. Supply Chain Orchestration also triggers the creation of supply documents in the supply execution application. Depending on how sourcing rules are defined and how Global Order Promising sends its supply recommendations, the supply document can be a purchase order in Oracle Fusion Cloud Procurement, a work order in the Oracle Fusion Cloud Manufacturing solution, or a transfer order in Oracle Fusion Cloud Inventory Management. Note: Back-to-back purchase order creation requires the\ninitiation of a purchase requisition, which is then converted (automatically\nor manually) to a purchase order. Supply Chain Orchestrati",
+  "chapter_title": "How Back-to-Back Fulfillment Works",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faims/how-back-to-back-fulfillment-works.html",
+  "guide_title": "Implementing Manufacturing and Supply Chain Materials Management",
+  "product": "Manufacturing",
+  "pillar": "SCM"
+}

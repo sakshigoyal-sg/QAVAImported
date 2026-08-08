@@ -1,0 +1,34 @@
+{
+  "kb_id": "0d84ead0-f6c6-4f97-803b-2e8a0b0b4ea2",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T22:50:15.823545+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T22:50:15.823545+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Learning",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "fatul",
+    "guide_title": "Using Learning",
+    "chapter_title": "Example of How a Course, Offerings, and Activities Work Together in Oracle Learning",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/fatul/how-courses-offerings-and-activities-work-together.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "fatul",
+    "hcm",
+    "learning",
+    "oracle_docs"
+  ],
+  "content": "Oracle HCM \u2014 Learning: Using Learning. Chapter: Example of How a Course, Offerings, and Activities Work Together in Oracle Learning. Sections: . A course contains one or more offerings, which in turn contain one or more activities. Each offering covers the same learning, just using a different method, time, or place. You only need to complete one offering to complete the course. In this example the Health and Safety course contains these three offerings, each with their own activities: An eLearning, or self-paced offering that learners everywhere can complete at any time The associated activity consists of SCORM content. A blending offering that's available in New York in 2021 One associated activity is an instructor-led training (ILT) session in March from 8:00a to 4:00p. The other associated activity is video content that learners complete online. An ILT offering in Atlanta in 2021 The two associated ILT sessions are in April from 8:00a to 4:00p",
+  "chapter_title": "Example of How a Course, Offerings, and Activities Work Together in Oracle Learning",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/fatul/how-courses-offerings-and-activities-work-together.html",
+  "guide_title": "Using Learning",
+  "product": "Learning",
+  "pillar": "HCM"
+}

@@ -1,0 +1,34 @@
+{
+  "kb_id": "4bf4af7e-9687-4aa9-958b-d01ca6c8df99",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T22:47:06.495996+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T22:47:06.495996+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Recruiting",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faush",
+    "guide_title": "Using Recruiting",
+    "chapter_title": "Job Requisition Creation Process",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faush/job-requisition-creation-process.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faush",
+    "hcm",
+    "oracle_docs",
+    "recruiting"
+  ],
+  "content": "Oracle HCM \u2014 Recruiting: Using Recruiting. Chapter: Job Requisition Creation Process. Sections: . There are three scenarios that you can use to create job requisitions. You'll have access to these scenarios depending on your privileges and roles. Recruiter process: As a recruiter, you're responsible for the entire job requisition creation process. You initiate the creation of the job requisition, you add details about the job requisition, and you submit the job requisition for approval. When the job requisition is approved, you can enter job formatting information and post the job requisition on career sites. Hiring manager process: As a hiring\nmanager, you're responsible for the entire job requisition creation\nprocess. You initiate the creation of the job requisition, you then\nenter details about the job requisition, and you submit the job requisition\nfor approval. When the job requisition is approved, you can enter\njob formatting information and post the job requisition on career\nsites. Shared process: The process is\nshared between the hiring manager and the recruiter. The hiring manager\ninitiates the creation of the job requisition. The recruiter receives\na notification to enter details about the job requisition. The recruiter\nthen submits the job requisition for approval. When the job requisition\nis approved, the recruiter enters job formatting information and posts\nthe job requisition on career sites.",
+  "chapter_title": "Job Requisition Creation Process",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faush/job-requisition-creation-process.html",
+  "guide_title": "Using Recruiting",
+  "product": "Recruiting",
+  "pillar": "HCM"
+}

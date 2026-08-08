@@ -28,13 +28,16 @@ class Permission(str, Enum):
     MANAGE_USERS      = "manage_users"
     MANAGE_PLUGINS    = "manage_plugins"
     MANAGE_INGESTION  = "manage_ingestion"  # trigger/view ingestion runs, view ingested sources
+    APPROVE_AUTOMATION = "approve_automation"  # map generated steps into the executable-step vocabulary (Phase 4)
+    EXECUTE_AUTOMATION = "execute_automation"  # trigger a real automated run against Oracle Fusion (Phase 4)
     ADMIN             = "admin"   # super-permission: bypasses all checks
 
 
 _VIEWER:        Set[Permission] = {Permission.VIEW_JOBS, Permission.VIEW_KB}
 _ANALYST:       Set[Permission] = _VIEWER | {Permission.CREATE_JOB, Permission.CREATE_KB}
 _PROJECT_ADMIN: Set[Permission] = _ANALYST | {Permission.APPROVE_KB, Permission.DELETE_KB,
-                                               Permission.MANAGE_USERS, Permission.MANAGE_PLUGINS}
+                                               Permission.MANAGE_USERS, Permission.MANAGE_PLUGINS,
+                                               Permission.APPROVE_AUTOMATION, Permission.EXECUTE_AUTOMATION}
 _ORG_ADMIN:     Set[Permission] = _PROJECT_ADMIN | {Permission.VIEW_AUDIT, Permission.MANAGE_INGESTION}
 _SUPER_ADMIN:   Set[Permission] = {Permission.ADMIN}
 

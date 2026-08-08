@@ -7,7 +7,7 @@
   "confidence": 0.9,
   "verified_by_human": true,
   "expires_at": "2026-10-22T14:15:00.782839+00:00",
-  "usage_count": 9,
+  "usage_count": 20,
   "meta": {
     "module": "Manufacturing",
     "oracle_release": "11.13.18.05",

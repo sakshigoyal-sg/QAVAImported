@@ -1,0 +1,34 @@
+{
+  "kb_id": "0b52bed2-15ee-4b4d-a4a5-0ef49dac9ef2",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T23:07:19.745381+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T23:07:19.745381+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Project Reporting",
+    "oracle_release": "26B",
+    "pillar": "Projects",
+    "guide_code": "oapjs",
+    "guide_title": "Using Project Performance Reporting",
+    "chapter_title": "What budgets and forecasts are included in the summarization?",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/oapjs/what-budgets-and-forecasts-are-included-in-the-summarization.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "oapjs",
+    "oracle_docs",
+    "project reporting",
+    "projects"
+  ],
+  "content": "Oracle Projects \u2014 Project Reporting: Using Project Performance Reporting. Chapter: What budgets and forecasts are included in the summarization?. Sections: . Certain financial plan types are included in summarization by default, while you must manually select others. Approved forecast and baseline budget versions of the following financial plan types are automatically included in summarization of project performance data: Approved Revenue Budget Approved Cost Budget Primary Revenue Forecast Primary Cost Forecast Apart from the default financial plan types, you can\ninclude up to four others in summarization of project performance\ndata.",
+  "chapter_title": "What budgets and forecasts are included in the summarization?",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/oapjs/what-budgets-and-forecasts-are-included-in-the-summarization.html",
+  "guide_title": "Using Project Performance Reporting",
+  "product": "Project Reporting",
+  "pillar": "Projects"
+}

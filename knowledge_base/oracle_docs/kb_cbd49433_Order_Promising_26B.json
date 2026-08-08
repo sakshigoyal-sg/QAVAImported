@@ -1,0 +1,37 @@
+{
+  "kb_id": "cbd49433-9449-44c9-a6d1-3730c122c6d8",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T22:57:56.980736+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T22:57:56.980736+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Order Promising",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "fascp",
+    "guide_title": "Using Order Promising",
+    "chapter_title": "Set Up Your Items in Product Management",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fascp/set-up-your-item-in-product-information-management.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "bill of resources",
+    "chapter",
+    "database promising",
+    "fascp",
+    "lead times",
+    "oracle_docs",
+    "order promising",
+    "scm"
+  ],
+  "content": "Oracle SCM \u2014 Order Promising: Using Order Promising. Chapter: Set Up Your Items in Product Management. Sections: Lead Times, Database Promising, Bill of Resources, Order Management, Configured Items. Use the Product Management work area to do various set ups that affect promising on your item. Each navigation path in this topic describes how to get to the attribute. For example, go to the Product Management work area, click Tasks > Manage Items , search for and open your item for editing, then navigate to Specifications > Item Organization > Planning > Lead Time . Lead Times Attribute in Product Management See This Topic for Details Specifications > Item Organization > Planning > Lead Time Processing Days Postprocessing Days Consider Your Lead Times Guidelines for Using Lead Time Mode Specifications > Item Organization > Planning > General Planning Make or Buy Specifications > Item Organization > Planning > Lead Time Postprocessing Days Fixed Variable Set Postprocessing Lead Times Specifications > Item Organization > Planning > Lead Time Preprocessing Days Processing Days Postprocessing Days Variable Fixed Cumulative Total Cumulative Manufacturing Split or Substitute Fulfillment Lines Specifications > Item Organization > Planning > Lead Time Cumulative Total Cumulative Manufacturing Promising Modes for ATP Rules Time Fence Database Promising Attribute in Product Management See This Topic for Details Specifications > Item Organization > Planning > MPS MRP Planning Create Supply Create Supply After Specifications > Item Organization > Planning > Lead Time Postprocessing Days Database Promising Bill of Resources Attribute in Product Management See This Topic for Details Specifications > Item Organization > Planning > General Planning Make or Buy Specifications > Item Organization > Planning > Lead Time Processing Days Postprocessing Days Guidelines for Creating a Bill of Resources Create a Bill of Resources Order Management Attribute in Product Management See This Topic for Details Specifications > Item Organization > Sales and Order Management > Order Management Check ATP Get Promising Dates in Real Time Collect Source System Data Specifications > Item Organization > Sales and Order Management > Order Management Back-to-Back Enabled How Promising Promises a Back-to-Back Sales Order Use Supply Chain Orchestration in Your Back-to-Back Flows Set Up Promising to Support Your Back-to-Back Flow Guidelines for Reducing Inventory Guidelines for Reserving Inventory Don't Use Order Promising to Schedule Fulfillment Specifications > Item Organization > Sales and Order Management > Order Management Shippable Collect Source System Data Set Up Dual Measures Troubleshoot Your Supply Chain Orchestration Flows Configured Items Attribute in Product Management See This Topic for Details Specifications > Item Organization > Manufacturing > Item Structure Base Model Autocreated Configuration Pick Components Promise Your Configured Items Include Resources for Configurable Options Include Supplier Capacity When You Promise ATO Items Database Promising Overview of Configure-to-Order",
+  "chapter_title": "Set Up Your Items in Product Management",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fascp/set-up-your-item-in-product-information-management.html",
+  "guide_title": "Using Order Promising",
+  "product": "Order Promising",
+  "pillar": "SCM"
+}

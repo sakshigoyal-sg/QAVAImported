@@ -1,0 +1,36 @@
+{
+  "kb_id": "a174f138-24d0-40f3-aab6-ee10689abdba",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T23:05:42.207871+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T23:05:42.207871+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Project Costing",
+    "oracle_release": "26B",
+    "pillar": "Projects",
+    "guide_code": "oapjc",
+    "guide_title": "Using Project Costing",
+    "chapter_title": "Enter Project Costs with ADFdi Spreadsheets",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/oapjc/enter-project-costs-with-adfdi-spreadsheets.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "oapjc",
+    "oracle_docs",
+    "project costing",
+    "projects",
+    "spreadsheets for capturing costs from project costing",
+    "spreadsheets for capturing costs from third-party\napplications"
+  ],
+  "content": "Oracle Projects \u2014 Project Costing: Using Project Costing. Chapter: Enter Project Costs with ADFdi Spreadsheets. Sections: Spreadsheets for Capturing Costs from Project Costing, Spreadsheets for Capturing Costs from Third-Party\nApplications. Capture different types of project cost transactions\nusing Application Development Framework Desktop Integration(ADFdi)\nMicrosoft Excel spreadsheets. Enter transaction attributes based on\nthe nature and source of the transaction and export them to Oracle\nFusion Project Costing. You can use specific spreadsheets to capture costs\nfrom Project Costing and third-party applications. Spreadsheets for Capturing Costs from Project Costing Download the spreadsheets from the Capture Costs task under the Capture group in the Tasks panel tab on the Costs Overview page to create\ncost transactions belonging to Oracle Fusion Project Costing. Create Labor Costs: Use this for\ncreating and exporting uncosted time card batches. Create Nonlabor Costs: Use this for\ncreating and exporting uncosted nonlabor batches such as usages or\nmiscellaneous transactions. Spreadsheets for Capturing Costs from Third-Party\nApplications Download the spreadsheets from the Capture Costs task under the Capture group in the Tasks panel tab on the Costs Overview page to create\ncost transactions for third-party applications. Create Labor Costs for Third-Party\nApplications: Use this for creating and exporting uncosted labor batches. Create Nonlabor Costs for Third-Party\nApplications: Use this for creating and exporting uncosted nonlabor\nbatches. Create Costed or Accounted Transactions\nfor Third-Party Applications: Use this for creating and exporting\ncosted or accounted labor or nonlabor batches.",
+  "chapter_title": "Enter Project Costs with ADFdi Spreadsheets",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/oapjc/enter-project-costs-with-adfdi-spreadsheets.html",
+  "guide_title": "Using Project Costing",
+  "product": "Project Costing",
+  "pillar": "Projects"
+}

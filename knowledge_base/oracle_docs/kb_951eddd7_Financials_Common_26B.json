@@ -1,0 +1,37 @@
+{
+  "kb_id": "951eddd7-5301-4b99-9637-46458e24075f",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T22:36:16.768711+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T22:36:16.768711+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Financials Common",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "facsf",
+    "guide_title": "Getting Started with Your Financials Implementation",
+    "chapter_title": "Overview of General Ledger Security",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/facsf/overview-of-general-ledger-security.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "data security",
+    "facsf",
+    "financials",
+    "financials common",
+    "functional security",
+    "oracle_docs",
+    "security assignment"
+  ],
+  "content": "Oracle Financials \u2014 Financials Common: Getting Started with Your Financials Implementation. Chapter: Overview of General Ledger Security. Sections: Functional Security, Data Security, Security Assignment. General ledger functions and data are secured\nthrough job roles, data access sets, and segment value security rules. Functional Security Functional security, which is what you can do, is managed using job roles. The following job roles are predefined for Oracle General Ledger: General Accounting Manager General Accountant Financial Analyst Each job role includes direct privilege grants, as\nwell as duty role assignments, to provide access to application functions\nthat correspond to their responsibilities. For example, the General\nAccounting Manager role grants comprehensive access to all General\nLedger functions to the general accounting manager, controller, and\nchief financial officer in your organization. Data Security Data security, which controls what action can be\ntaken against which data, is managed using: Data access sets Segment value security rules Data access sets can be defined to grant access to\na ledger, ledger set, or specific primary balancing segment values\nassociated with a ledger. You decide whether each data access set\nprovides read-only access or read and write access to the ledger,\nledger set, or specific primary balancing segment values, which typically\nrepresent your legal entities that belong to that ledger. Primary\nbalancing segment values without a specific legal entity association\ncan also be directly assigned to the ledger. Segment value security rules control access to data\nthat's tagged with the value set values associated with any segment\nin your chart of accounts. Security Assignment Use the Security Console to assign users roles (job\nroles, as well as roles created for segment value security rules or\nothers). Use the Manage Data Access Set Data Access for Users task\nto assign users data access sets as the security context paired with\ntheir General Ledger job role assignments. For more information about security assignments and\nmanaging data access for users, see the Oracle ERP Cloud Securing\nERP guide.",
+  "chapter_title": "Overview of General Ledger Security",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/facsf/overview-of-general-ledger-security.html",
+  "guide_title": "Getting Started with Your Financials Implementation",
+  "product": "Financials Common",
+  "pillar": "Financials"
+}

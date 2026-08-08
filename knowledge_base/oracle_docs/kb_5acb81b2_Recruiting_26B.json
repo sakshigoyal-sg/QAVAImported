@@ -1,0 +1,34 @@
+{
+  "kb_id": "5acb81b2-b725-4b64-9acc-eede4eb34473",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T22:47:31.453772+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T22:47:31.453772+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Recruiting",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faush",
+    "guide_title": "Using Recruiting",
+    "chapter_title": "Preview a Job Requisition",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faush/preview-a-job-requisition.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faush",
+    "hcm",
+    "oracle_docs",
+    "recruiting"
+  ],
+  "content": "Oracle HCM \u2014 Recruiting: Using Recruiting. Chapter: Preview a Job Requisition. Sections: . You can preview a job requisition to see how the information is shown to candidates on the career site. On the Job Requisitions page, click on a job requisition. In the Actions menu, select Preview Job Requisition . In the Preview field, indicate if you want to preview the requisition as an internal or external candidate, on a desktop computer or a mobile device. Only active external career sites for which the requisition's context matches the filters of the site are available for selection. In the Language field, select the language to preview the requisition. You can preview the information in the different languages that are active for the requisition.",
+  "chapter_title": "Preview a Job Requisition",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faush/preview-a-job-requisition.html",
+  "guide_title": "Using Recruiting",
+  "product": "Recruiting",
+  "pillar": "HCM"
+}

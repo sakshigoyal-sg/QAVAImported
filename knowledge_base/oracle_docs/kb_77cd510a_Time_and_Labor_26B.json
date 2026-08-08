@@ -1,0 +1,34 @@
+{
+  "kb_id": "77cd510a-1d34-4860-b01b-936292fc2690",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T22:44:05.621220+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T22:44:05.621220+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Time and Labor",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "fautl",
+    "guide_title": "Using Time and Labor",
+    "chapter_title": "How You View WFM Team Schedules",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/fautl/how-you-view-wfm-team-schedules.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "fautl",
+    "hcm",
+    "oracle_docs",
+    "time and labor"
+  ],
+  "content": "Oracle HCM \u2014 Time and Labor: Using Time and Labor. Chapter: How You View WFM Team Schedules. Sections: . You can view published team schedules for all your peers' or team's assignments, for example, to trade shifts and cover staffing shortages. Individuals can filter schedules by manager. Managers can filter schedules to show all assignments or only primary assignments. Individuals: Use the Team Schedule task in the Time and Absences work area. Line managers: Go to My Teams > Team Schedule . Time and labor managers or schedulers working with scheduling groups: Go to My Client Groups > Team Schedule . People with a blue dot next on their schedule have updates. Also, when a shift crosses midnight, the schedule shows it as 2 shifts. The first shift ends at midnight, the second shift starts at midnight. To see shift details, double-click the shift.",
+  "chapter_title": "How You View WFM Team Schedules",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/fautl/how-you-view-wfm-team-schedules.html",
+  "guide_title": "Using Time and Labor",
+  "product": "Time and Labor",
+  "pillar": "HCM"
+}

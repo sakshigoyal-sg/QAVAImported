@@ -1,0 +1,37 @@
+{
+  "kb_id": "dde2a918-c61c-4deb-89ab-dd16b26b18fe",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T22:39:26.540494+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T22:39:26.540494+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Absence Management",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "fauam",
+    "guide_title": "Using Absence Management",
+    "chapter_title": "Overview of Using Absence Management",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/fauam/overview-of-using-absence-management.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "absence management",
+    "chapter",
+    "fauam",
+    "hcm",
+    "maintain absence enrollments",
+    "manage absence processing",
+    "oracle_docs",
+    "schedule and record absences"
+  ],
+  "content": "Oracle HCM \u2014 Absence Management: Using Absence Management. Chapter: Overview of Using Absence Management. Sections: Schedule and Record Absences, Maintain Absence Enrollments, Manage Absence Processing, Report and Analyze Absence Data, Maintain Absence Setup. You can schedule and approve absences, maintain\nabsences, and analyze absence data using Absence Management. This high-level workflow summarizes the absences\nactivities for different roles. Schedule and Record Absences Employees, or their managers can: Record absences Review the daily breakdown for the absence period Maintain Absence Enrollments Human resource (HR) specialists use the Manage Absences and Entitlements page to: Record absences Review entitlements and balances for the absence period Review plans that the worker is currently enrolled in Calculate accruals Adjust plan balances Enroll workers in new plans Manage Absence Processing HR specialists can manage absence information\nfor multiple employees using these processes. Process Name Description Evaluate Absences Automatically runs when you enter an absence. You\ncan also manually run this process to calculate entitlements for absences\nwith special conditions, such as duration changes or open-ended absences. Update Accrual Plan Enrollments Determines an employee's plan eligibility and updates\nenrollments, such as new hire, termination, and transfer events. For\nexample, the process determines plan enrollment and terminates the\nenrollment if the employee is no longer eligible for the plan. Calculate Accruals and Balances Calculates the absence balance for each active enrollment\nand updates the accrual plan balance. Evaluate Certification Updates Checks whether certification requirements are past\ntheir due dates. Withdraw Accruals and Balances Withdraws and updates accrual balances or deletes\nenrollments in bulk. You typically run this process to correct existing\naccrual data. Generate Daily Breakdown of Absence Details Creates a report listing the daily details of an\nabsence based on how absence type rules are configured. Report and Analyze Absence Data Managers and HR specialists can compare absence\ntrends in their organizations over time using absence analytics. Review absence reports based on\na grouping of similar absence types to an absence category. For example,\nan organization might want to view how illness-related absences are\nimpacting its operations Investigate attendance issues by\nreviewing employee absence history Validate and revise existing polices\nfor real-world relevance by analyzing absence cases Maintain Absence Setup Administrators need to perform periodic maintenance\nof various absence configurations to comply with changes in organization\npolicies for absence management. For more information about these\ntasks, see the Implementing Absence Management guide. Absence Management Work Areas To manage absences, start from the following\nwork areas: Role Navigation to Work Area HR Specialist Select Navigator > My Client Groups > Person Management Manager Select Navigator > My Team > Absences Worker Select Navigator > Me > Time and Absences Administrator Select Navigator > My Client Groups > Absences",
+  "chapter_title": "Overview of Using Absence Management",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/fauam/overview-of-using-absence-management.html",
+  "guide_title": "Using Absence Management",
+  "product": "Absence Management",
+  "pillar": "HCM"
+}

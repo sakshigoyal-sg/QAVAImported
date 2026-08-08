@@ -1,0 +1,34 @@
+{
+  "kb_id": "64bc0650-4a87-43bc-a3e2-bd6ab31a013f",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T23:14:39.740091+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T23:14:39.740091+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Field Service",
+    "oracle_release": "26B",
+    "pillar": "CX",
+    "guide_code": "faadu",
+    "guide_title": "Administering Oracle Fusion Field Service",
+    "chapter_title": "Configure the Reasons for Skipping Activities Suggested when Idle",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/field-service/faadu/t-configure-reasons-for-skipping-activities-suggested-when-idle.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "cx",
+    "faadu",
+    "field service",
+    "oracle_docs"
+  ],
+  "content": "Oracle CX \u2014 Field Service: Administering Oracle Fusion Field Service. Chapter: Configure the Reasons for Skipping Activities Suggested when Idle. Sections: . If you've configured Oracle Fusion Field Service to suggest activities to mobile workers when they're idle, you can also have the resources select a reason if they don\u2019t want to accept a suggested activity. Click Configuration > Business Rules . On the Business Rules page, click the pencil icon in the Reasons for skipping activities suggested when idle field. A list of preconfigured reasons appears. You can\u2019t add more reasons to the list, you can only select from them. On the Configure Skip Reasons dialog box, select the reasons that you want to add. Click Add and then click Update . The reasons are displayed on the Business Rules page. Click Save on the Business Rules page. The Skip suggested job dialog box is shown to mobile workers if they don\u2019t accept a suggested activity.",
+  "chapter_title": "Configure the Reasons for Skipping Activities Suggested when Idle",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/field-service/faadu/t-configure-reasons-for-skipping-activities-suggested-when-idle.html",
+  "guide_title": "Administering Oracle Fusion Field Service",
+  "product": "Field Service",
+  "pillar": "CX"
+}

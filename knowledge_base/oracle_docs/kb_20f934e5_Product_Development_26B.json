@@ -1,0 +1,34 @@
+{
+  "kb_id": "20f934e5-8c87-4684-999c-43f436d43781",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T23:00:30.345236+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T23:00:30.345236+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Product Development",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "faupd",
+    "guide_title": "Using Product Development",
+    "chapter_title": "Search Results",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faupd/search-results.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faupd",
+    "oracle_docs",
+    "product development",
+    "scm"
+  ],
+  "content": "Oracle SCM \u2014 Product Development: Using Product Development. Chapter: Search Results. Sections: . The search results are displayed in the search results region. A table within the search results will display the results as rows. The number of rows isn't limited. The table columns and their order depend on the selected view. The Product Management Search page is optimized to display more rows in the search results, and you can easily scroll down through the results. The count shows the number of rows in the search and is dynamically updated without slowing the search. View Data Presence Indicators Additional Features Search Query Example",
+  "chapter_title": "Search Results",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faupd/search-results.html",
+  "guide_title": "Using Product Development",
+  "product": "Product Development",
+  "pillar": "SCM"
+}

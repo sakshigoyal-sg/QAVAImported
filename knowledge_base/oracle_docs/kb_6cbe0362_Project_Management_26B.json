@@ -1,0 +1,34 @@
+{
+  "kb_id": "6cbe0362-1c43-40fe-9910-fc33cdd04c61",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T23:08:41.715916+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T23:08:41.715916+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Project Management",
+    "oracle_release": "26B",
+    "pillar": "Projects",
+    "guide_code": "oapfm",
+    "guide_title": "Implementing Project Financial Management and Grants Management",
+    "chapter_title": "Why isn't the updated legal entity name reflecting in the Manage Project Organization Classification page?",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/oapfm/why-isn-t-the-updated-legal-entity-name-reflecting-in-the-manage-project-organization-classification-page.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "oapfm",
+    "oracle_docs",
+    "project management",
+    "projects"
+  ],
+  "content": "Oracle Projects \u2014 Project Management: Implementing Project Financial Management and Grants Management. Chapter: Why isn't the updated legal entity name reflecting in the Manage Project Organization Classification page?. Sections: . If the effective date you are using to view the data on the Manage Project Organization Classification page is before the effective start date of the Legal Entity name change, the system will display the old Legal Entity name as it was valid at that point in time. Conversely, if the effective date used for viewing is on or after the date the Legal Entity name change became effective, the new name will be displayed.",
+  "chapter_title": "Why isn't the updated legal entity name reflecting in the Manage Project Organization Classification page?",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/oapfm/why-isn-t-the-updated-legal-entity-name-reflecting-in-the-manage-project-organization-classification-page.html",
+  "guide_title": "Implementing Project Financial Management and Grants Management",
+  "product": "Project Management",
+  "pillar": "Projects"
+}

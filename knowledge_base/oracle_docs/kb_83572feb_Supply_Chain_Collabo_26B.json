@@ -1,0 +1,34 @@
+{
+  "kb_id": "83572feb-4736-490d-92c2-d7565480f13d",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T23:03:10.896536+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T23:03:10.896536+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Supply Chain Collaboration",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "faucc",
+    "guide_title": "Using Supply Chain Collaboration",
+    "chapter_title": "Types of Supply Collaboration",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faucc/types-of-supply-collaboration.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faucc",
+    "oracle_docs",
+    "scm",
+    "supply chain collaboration"
+  ],
+  "content": "Oracle SCM \u2014 Supply Chain Collaboration: Using Supply Chain Collaboration. Chapter: Types of Supply Collaboration. Sections: . The following types of supply collaborations\nare supported: Managed collaboration: Where the collaboration plan and collaboration relationship are defined in Oracle Supply Chain Collaboration. B2B Only collaboration: Where the\ncollaboration plan and collaboration relationship aren't defined in\nSupply Chain Collaboration and Supply Chain Collaboration is a pass\nthrough to Oracle Collaboration Messaging Framework. For B2B Only\ncollaboration, the supplier site must be enabled for Collaboration\nMessaging Framework forecast or commit collaboration. B2B Only collaboration\ndata won't be included in the following: Oracle Supplier Portal Supply Chain Collaboration exception\nevaluation Supply Chain Collaboration historical\ntables For more information on using collaboration messaging,\nsee the Oracle Procurement Cloud Implementing Procurement guide.",
+  "chapter_title": "Types of Supply Collaboration",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faucc/types-of-supply-collaboration.html",
+  "guide_title": "Using Supply Chain Collaboration",
+  "product": "Supply Chain Collaboration",
+  "pillar": "SCM"
+}

@@ -1,0 +1,35 @@
+{
+  "kb_id": "f7615ef0-e9f3-4aad-a53a-0a8c518ace27",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T22:42:54.840454+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T22:42:54.840454+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Payroll",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faigp",
+    "guide_title": "Implementing Global Payroll",
+    "chapter_title": "Overview",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faigp/overview-of-implementing-global-payroll.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faigp",
+    "hcm",
+    "oracle_docs",
+    "payroll",
+    "workforce deployment offering"
+  ],
+  "content": "Oracle HCM \u2014 Payroll: Implementing Global Payroll. Chapter: Overview. Sections: Workforce Deployment Offering. Use the Application Implementation Consultant role (ORA_PAY_APPLICATION_IMPLEMENTATION_CONSULTANT_JOB) to access the Workforce Deployment offerings in the Setup and Maintenance and start an implementation of Cloud Payroll. Refer to the Functional Setup Manager guide to manage\nthe opt-in and setup of your offerings. Workforce Deployment Offering You use this offering to set up enterprise\nstructures, legal entities, and organizations to create and maintain\ninformation related to people, employment, and work structures. This\noffering also has tasks for you to define payroll business objects\nrequired for processing and costing payroll, processing payments,\nand generating statutory reports. This table outlines the primary functional areas\nof this offering. For the full list of functional areas and features\nin this offering, use the Associated Features report. Review the report\nwhen you plan the implementation of your offering. The setup steps\nrequired for payroll vary depending on your business requirements. Functional Area Description Legal Structures Manage legal entities, legal reporting units, tax\nreporting units, payroll statutory units, legal authorities, legal\nregistrations and jurisdictions, and legal authorities. Organization Structures Manage organization structures, business units, and\norganization models that best suit your business process. Workforce Structures Manage locations, divisions, departments, jobs, positions,\nand grades. Elements and Formulas Configure elements and formulas to record earnings\nand deductions for processing payroll and reporting. Payroll Define payroll objects and payment methods required\nfor payroll calculations and reporting, and processing and making\npayments.",
+  "chapter_title": "Overview",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faigp/overview-of-implementing-global-payroll.html",
+  "guide_title": "Implementing Global Payroll",
+  "product": "Payroll",
+  "pillar": "HCM"
+}

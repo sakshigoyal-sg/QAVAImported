@@ -1,0 +1,37 @@
+{
+  "kb_id": "184ac0de-c3e7-40e8-81d7-d041a8068060",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T22:46:23.066732+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T22:46:23.066732+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "HCM Integration",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "fahdl",
+    "guide_title": "HCM Data Loader",
+    "chapter_title": "Business-Object Structure",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/fahdl/business-object-structure.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "fahdl",
+    "hcm",
+    "hcm integration",
+    "integration-enabled objects",
+    "loading logical objects",
+    "oracle_docs",
+    "terminology"
+  ],
+  "content": "Oracle HCM \u2014 HCM Integration: HCM Data Loader. Chapter: Business-Object Structure. Sections: Terminology, Loading Logical Objects, Integration-Enabled Objects. Each Oracle HCM Cloud business object is\na hierarchy of business-object components. At the top of the hierarchy\nis the parent component, and beneath it may be child and grandchild\ncomponents. Each business-object component has multiple attributes. This figure shows a generic business-object\nstructure. For example, the Rating Model business object includes\nRating Model, Rating Level, and Rating Category components. The Rating\nModel component is the parent of the other two components. Each component\nhas attributes such as RatingName , RatingModelCode , RatingLevelCode , and so on. The most complex business object supported by HCM\nData Loader is the Worker object, where five levels exist in the object\nhierarchy. These range from the Worker component at the top to Assignment\nWork Measure, Assignment Manager, Assignment Grade Steps, and Assignment\nExtra Information at the bottom. By contrast, the Person Type object\nhas only the Person Type component. Terminology This table defines the terms used by HCM Data Loader\nto refer to business objects. Term Meaning Object or business object Refers to the complete object, which is the parent\ncomponent and all child components. For example, Grade and Worker\nare business objects. Component or business-object component Refers to components of a business object. For example,\nPerson Name and Work Relationship are components of the Worker object. Logical object Refers to a group of related components that form\none occurrence of a business object. For example, the grade IC1 is\na logical object. Loading Logical Objects When you deliver multiple components for the same\nbusiness object together, HCM Data Loader groups them and loads the\ncomplete logical object. It doesn't process the components separately.\nIf any component of the logical object fails validation, then the\nwhole logical object is rejected. As HCM Data Loader loads only complete\nlogical objects, you can be sure of exactly which data has been loaded.\nFor example, when loading jobs, you know which jobs loaded successfully and which jobs failed to\nload. Integration-Enabled Objects HCM Data Loader can load any integration-enabled\nbusiness object. An integration-enabled business object supports these\nfour key types: Oracle Fusion GUID Oracle Fusion surrogate ID Source key User key An integration-enabled object has an entry in the\nIntegration Key Map table, where its GUIDs and source keys exist. HCM Data Loader can also load a few objects, such as Department Tree, that aren't integration enabled. Typically, Oracle HCM Cloud doesn't own such objects and although you can't identify the object by a source key nor GUID, you can often reference foreign objects using integration keys, such as the parent and child departments while creating a department tree. Tip: You can review business-object details on the View\nBusiness Objects page. The Integration Keys\nSupported field on the Component Details tab for a selected\ncomponent indicates whether the component is integrati",
+  "chapter_title": "Business-Object Structure",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/fahdl/business-object-structure.html",
+  "guide_title": "HCM Data Loader",
+  "product": "HCM Integration",
+  "pillar": "HCM"
+}

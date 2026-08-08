@@ -1,0 +1,35 @@
+{
+  "kb_id": "b340b056-9676-4c8b-8c9a-cd749d974f01",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T22:44:29.604970+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T22:44:29.604970+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Time and Labor",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faitl",
+    "guide_title": "Implementing Time and Labor",
+    "chapter_title": "Overview of Implementing Time and Labor",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faitl/overview-of-implementing-time-and-labor.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faitl",
+    "hcm",
+    "oracle_docs",
+    "time and labor",
+    "time and labor task lists"
+  ],
+  "content": "Oracle HCM \u2014 Time and Labor: Implementing Time and Labor. Chapter: Overview of Implementing Time and Labor. Sections: Time and Labor Task Lists. You can address simple to complex time reporting for permanent and contingent employees using this rule-based time management application. Individuals can report time using time cards, calendar, and web clock. They can also use third-party time collection devices, such as badge and biometric readers. Line managers can report, review, and submit time cards for their people, including delegates. Time and labor managers can report, review, and submit time for their people using time cards and processes that generate mass time. For web clock and third-party devices, the import\nprocess validates event-related time data and creates or completes time entries. Time and labor managers\nresolve any badge and time entry exceptions identified during this\nvalidation. When anyone saves or submits a time card, time entry\nrules run to validate reported time. Managers resolve any time entry\nexceptions identified during this validation. Next, calculation rules\nrun using the time data validated by the time entry rules. Then, time consumer validation\nruns for the relevant calculated time data. Finally, time consumer\nadministrators transfer time data for further processing, such as\npayroll and project costing. Here's a summary of this flow. Time and Labor Task Lists You access Time and Labor setup tasks in the Setup and Maintenance work area. The tasks are part of the Workforce Deployment offering, Time, and Labor functional area. If you already implemented Oracle Global Human Resources Cloud, required for Time and Labor processing, you've completed many prerequisite tasks. If you pay worked time according to time card entries, you need to complete tasks in the Elements and Formulas functional area too. The Implementing Global Human Resources guide explains these tasks. You need to show all Time and Labor setup tasks to\ncomplete these configurations: Time entry Time processing File processing for time collection devices",
+  "chapter_title": "Overview of Implementing Time and Labor",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faitl/overview-of-implementing-time-and-labor.html",
+  "guide_title": "Implementing Time and Labor",
+  "product": "Time and Labor",
+  "pillar": "HCM"
+}

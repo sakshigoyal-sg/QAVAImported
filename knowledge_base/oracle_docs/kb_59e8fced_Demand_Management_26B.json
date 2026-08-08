@@ -1,0 +1,34 @@
+{
+  "kb_id": "59e8fced-5007-4662-972b-761dfc9ccdb6",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T22:56:28.753332+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T22:56:28.753332+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Demand Management",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "fasdm",
+    "guide_title": "Using Demand Management",
+    "chapter_title": "Design the Conditions for Data Access Sets",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fasdm/design-the-conditions-for-data-access-sets.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "demand management",
+    "fasdm",
+    "oracle_docs",
+    "scm"
+  ],
+  "content": "Oracle SCM \u2014 Demand Management: Using Demand Management. Chapter: Design the Conditions for Data Access Sets. Sections: . You can create conditions for data security using different entities. You can set conditions first and enable data security later. Here are the things you think about when you\u2019re creating conditions for data access sets: Provide read or write access to the users when you define conditions for your data access set. Conditions are not bound to a data access set. They are bound to an entity. Create conditions and use them in multiple data access sets. Delete one or more existing conditions for a selected entity. However, you can\u2019t delete a condition already assigned to a data access set. Create multiple conditions for an entity in a data access set but assign only one condition to a data access set. Data security applies with AND condition when you select entities within a data access set and with OR condition when you select entities across various access sets. Here are the entities using which you can create conditions: Entity What attributes you\u2019re using to create conditions Item Hierarchy and level, such as category Organization Business unit, legal entity, geographical zone, and so on Customer Customer account, customer class, and customer site Supplier Seeded customer hierarchy and its associated levels Measure Group Measures and measure groups Sales Organization Sales representatives and sales team. Applicable only to the Sales and Operations module. Segment Group Segments Note: Enabling security using segment group does not apply to Global Order Promising and Backlog Management modules and Bill of Resources, Audit Trail, and View Collected Measure pages.",
+  "chapter_title": "Design the Conditions for Data Access Sets",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fasdm/design-the-conditions-for-data-access-sets.html",
+  "guide_title": "Using Demand Management",
+  "product": "Demand Management",
+  "pillar": "SCM"
+}

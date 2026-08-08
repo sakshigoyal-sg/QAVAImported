@@ -1,0 +1,34 @@
+{
+  "kb_id": "12c20fbc-8f07-4e8e-bd4d-8a03079bec3c",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T23:03:14.155279+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T23:03:14.155279+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Maintenance",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "faumm",
+    "guide_title": "Using Maintenance",
+    "chapter_title": "Oracle Maintenance",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faumm/overview-of-oracle-maintenance-cloud.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faumm",
+    "maintenance",
+    "oracle_docs",
+    "scm"
+  ],
+  "content": "Oracle SCM \u2014 Maintenance: Using Maintenance. Chapter: Oracle Maintenance. Sections: . Oracle Maintenance provides a wide range of features that enables you to maintain and repair the assets in a balanced and cost effective manner. Every organization wants to operate their assets with more efficiency, up time, and effectiveness. So, it becomes fundamental to ensure that the scheduled maintenance activities for the assets happen on time and the on-demand repairs for the assets are addressed with utmost urgency. These maintenance and repair processes must be consistent, repeatable, and cost effective. Maintenance helps you overcome the challenges and establish the maintenance processes that satisfy the key requirements. Using Maintenance, you can create and manage the asset definition, set up the organization to support the maintenance activities, define consistent and reusable maintenance processes, define and manage the maintenance activity, perform execution transactions, and print various reports. These key capabilities of the Maintenance are briefly discussed as follows: Create and Manage Assets The Maintenance application provides a comprehensive ability to define and maintain assets across the organization using maintenance processes that are consistent and repeatable. You can also define utilization meters for your asset as a way to track your asset utilization and drive a preventative maintenance forecast. Set Up the Organization\nfor Performing Maintenance Activity You can set up organizations specifically as a maintenance\norganization. To define various functionality of the organization,\nyou can set up the plant parameters. You can set up multiple work\nareas and work centers for performing the maintenance work. You can\nset up the required resources for the maintenance work and assign\nthem to the applicable work centers. Define Consistent and Reusable\nMaintenance Processes In Maintenance, operations are used to define the sequence of steps to be performed in maintaining an asset using a maintenance work order. You can create and manage a library of operation templates called maintenance standard operations. You can then reuse the maintenance standard operations when you define maintenance work definitions and maintenance work orders. The maintenance work definition is used to define\nthe maintenance process of an asset including the operations, steps,\nmaterials, and resources. You can create and manage the maintenance\nwork definitions to help you design and manage the maintenance processes.\nYou can easily create a maintenance work order by referring to a maintenance\nwork definition. In such event, the operations, materials, and resources\ndefined in the maintenance work definition are automatically carried\nover to the maintenance work order. Define and Manage Maintenance\nActivity The maintenance work orders are used to initiate\nthe maintenance process. In a maintenance work order, you specify\nthe asset information, operations, material, and resource requirements.\nYou can create and manage the maintenance work orders. Various m",
+  "chapter_title": "Oracle Maintenance",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faumm/overview-of-oracle-maintenance-cloud.html",
+  "guide_title": "Using Maintenance",
+  "product": "Maintenance",
+  "pillar": "SCM"
+}

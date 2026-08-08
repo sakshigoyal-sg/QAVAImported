@@ -1,0 +1,34 @@
+{
+  "kb_id": "84a0c31f-8441-4285-ac02-aaaa4c87925d",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T22:50:51.670568+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T22:50:51.670568+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Learning",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faiml",
+    "guide_title": "Implementing Learning",
+    "chapter_title": "Assignment Attribution Type Lookup for Oracle Learning",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faiml/assignment-attribution-type-lookup-for-learning.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faiml",
+    "hcm",
+    "learning",
+    "oracle_docs"
+  ],
+  "content": "Oracle HCM \u2014 Learning: Implementing Learning. Chapter: Assignment Attribution Type Lookup for Oracle Learning. Sections: . The ORA_WLF_ASSIGN_ATTR_LOOKUP lookup type has the Assign As choices used when creating learning assignments and recommendations. Delivered choices include Human Resources Department, Legal Department, Security Team, Self, and Workplace Safety Department. Edit and add to the lookup type as appropriate. To review the delivered choices and descriptions, go to Setup and Maintenance > Tasks panel > Search > Manage Common Lookups .",
+  "chapter_title": "Assignment Attribution Type Lookup for Oracle Learning",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faiml/assignment-attribution-type-lookup-for-learning.html",
+  "guide_title": "Implementing Learning",
+  "product": "Learning",
+  "pillar": "HCM"
+}

@@ -1,0 +1,34 @@
+{
+  "kb_id": "670651da-265c-4996-91b5-0da70f017659",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T23:14:06.761100+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T23:14:06.761100+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Field Service",
+    "oracle_release": "26B",
+    "pillar": "CX",
+    "guide_code": "fagsf",
+    "guide_title": "Getting Started with Oracle Fusion Field Service",
+    "chapter_title": "Manage Applications Security Preferences ",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/field-service/fagsf/t-manage-applications-security-preferences.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "cx",
+    "fagsf",
+    "field service",
+    "oracle_docs"
+  ],
+  "content": "Oracle CX \u2014 Field Service: Getting Started with Oracle Fusion Field Service. Chapter: Manage Applications Security Preferences . Sections: . You can use the Security Console in Fusion Applications to manage security tasks such as creating user roles, setting up API authentication, managing certificates, and viewing security analytics. The Manage Applications Security Preferences task lets you review or adjust these security settings before creating users. This task is optional. The Manage Applications Security Preferences task lets you configure any of these parameters before you start creating users in Oracle Fusion Applications, if necessary. The Securing Applications book mentioned at the beginning of this chapter contains all the details you might need or be interested in regarding the Security Console. Navigation: Navigator > My Enterprise > Setup and Maintenance > Users and Security To manage security preferences: If you don't see this task in the list, click All Tasks . Click Manage Applications Security Preferences . The Security Console opens in a new browser window. Navigate the Security Console to view or edit your security settings as needed. When finished, close the Security Console window. For more information on the Security Console, see the Securing Applications guide available in the Common Books section in Oracle Fusion Cloud Applications Suite .",
+  "chapter_title": "Manage Applications Security Preferences ",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/field-service/fagsf/t-manage-applications-security-preferences.html",
+  "guide_title": "Getting Started with Oracle Fusion Field Service",
+  "product": "Field Service",
+  "pillar": "CX"
+}

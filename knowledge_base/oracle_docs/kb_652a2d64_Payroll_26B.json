@@ -1,0 +1,37 @@
+{
+  "kb_id": "652a2d64-c073-4b21-864c-bfc5aa3973af",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T22:43:12.879182+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T22:43:12.879182+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Payroll",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faigp",
+    "guide_title": "Implementing Global Payroll",
+    "chapter_title": "How You Delete Physical Records from Date-Effective Objects",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faigp/how-you-delete-physical-records-from-date-effective-objects.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faigp",
+    "final records",
+    "first or only records",
+    "hcm",
+    "intermediate records",
+    "oracle_docs",
+    "payroll"
+  ],
+  "content": "Oracle HCM \u2014 Payroll: Implementing Global Payroll. Chapter: How You Delete Physical Records from Date-Effective Objects. Sections: Intermediate Records, First or Only Records, Final Records. The effect of deleting a physical record from a date-effective object depends on the record's position in the object's history. Consider the date-effective object, which has three\nphysical records, shown in this table. Physical Record Effective Start Date Effective End Date Attribute Value 3 15 August, 2022 C 2 30 October, 2021 14 August, 2022 B 1 10 June, 2020 29 October, 2021 A Intermediate Records If you delete physical record two, where the attribute\nvalue is B, then the object is as shown in this table after the deletion. Physical Record Effective Start Date Effective End Date Attribute Value 2 15 August, 2022 C 1 10 June, 2020 14 August, 2022 A If physical records exist both before and after the\ndeleted record, then the deletion adjusts the dates of the surrounding\nrecords automatically. The effective end date of the\nprevious record is now the day before the effective start date of\nthis record. This change closes the gap in the object's effective\ndates. First or Only Records In most cases, you can't delete the first or only\nphysical record. If you can delete the first physical record, then\nthe object exists from the effective start date of the next physical\nrecord (30 October, 2010 in this example). If only one physical record\nexists, then deleting that record is the same as deleting the object. Final Records If you delete the final physical record, then the\ndeletion removes the effective end date automatically from the previous\nphysical record (14 August, 2011, in this example).",
+  "chapter_title": "How You Delete Physical Records from Date-Effective Objects",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faigp/how-you-delete-physical-records-from-date-effective-objects.html",
+  "guide_title": "Implementing Global Payroll",
+  "product": "Payroll",
+  "pillar": "HCM"
+}

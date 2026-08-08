@@ -1,0 +1,37 @@
+{
+  "kb_id": "9bb754c3-15bb-496e-a136-3a91cfc80105",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T22:42:41.058695+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T22:42:41.058695+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Payroll",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "oapay",
+    "guide_title": "Using Global Payroll for Employees",
+    "chapter_title": "View and Update Pay Information for the UK",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/oapay/view-and-update-pay-information-for-the-uk.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "document delivery preferences",
+    "hcm",
+    "oapay",
+    "oracle_docs",
+    "payment methods",
+    "payroll",
+    "payslips"
+  ],
+  "content": "Oracle HCM \u2014 Payroll: Using Global Payroll for Employees. Chapter: View and Update Pay Information for the UK. Sections: Document Delivery Preferences, Payslips, Payment Methods, Year-End Documents, New Starter Declaration. Use the pages in the Pay work area to view\nand update your pay information. These are the pages you can access from the Pay work\narea: Document Delivery Preferences Payslips Payment Methods Year-End Documents New Starter Declaration Document Delivery Preferences Use the Document Delivery Preferences access\nand edit your document delivery preferences. From the list of document types, select a document\ntype to set its preferences. You can set your preferences for these\ndocument types: P60: You can select Online, Paper,\nor Online and Paper Pension Automatic Enrolment: Online Payslip: You can select Online,\nPaper, or Online and Paper Payslips Use this to view details of your payslips\nfor the last 3 months, last 12 months or a specific date range. You\ncan also view the hours related to your earnings, if it's set up by\nyour employer. Payment Methods Use this to access and edit your payment\nmethod details. Year-End Documents View and print year-end documents for a set\nof years or for a specific date range for these documents, provided\nyour employer has granted online access:: Benefits-in Kind or P11D statement P60 for each assignment New Starter Declaration Complete the new starter declaration form\nand submit this information to your employer. This declaration includes\noptions for both student loans and postgraduate loans as required\nby HMRC.",
+  "chapter_title": "View and Update Pay Information for the UK",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/oapay/view-and-update-pay-information-for-the-uk.html",
+  "guide_title": "Using Global Payroll for Employees",
+  "product": "Payroll",
+  "pillar": "HCM"
+}

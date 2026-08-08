@@ -1,0 +1,36 @@
+{
+  "kb_id": "6fb47cde-d286-48b2-a441-6028ad9fc8d0",
+  "entry_type": "oracle_docs_guide",
+  "created_at": "2026-08-02T22:33:14.869070+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T22:33:14.869070+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Revenue Management",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "fafrm",
+    "guide_title": "Using Revenue Management",
+    "guide_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/fafrm/index.html",
+    "chapters_ingested": 15,
+    "source_type": "oracle_docs"
+  },
+  "keywords": [
+    "documentation",
+    "fafrm",
+    "financials",
+    "oracle_docs",
+    "revenue management"
+  ],
+  "summary": {
+    "guide_title": "Using Revenue Management",
+    "product": "Revenue Management",
+    "pillar": "Financials",
+    "chapters_ingested": 15,
+    "topics_covered": "Manage Contracts; Manage Standalone Selling Prices; Accounting; Import Data into Revenue Management; Identify Contracts in Revenue Management; Explicit Performance Obligations; Implied Performance Obligations; Performance Obligation Satisfaction",
+    "guide_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/fafrm/index.html"
+  }
+}

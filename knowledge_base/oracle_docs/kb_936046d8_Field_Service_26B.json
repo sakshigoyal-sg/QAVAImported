@@ -1,0 +1,34 @@
+{
+  "kb_id": "936046d8-b2ae-4269-b932-79ae509b03cd",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T23:13:34.720397+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T23:13:34.720397+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Field Service",
+    "oracle_release": "26B",
+    "pillar": "CX",
+    "guide_code": "faaca",
+    "guide_title": "Using Core Application \u2014 Field Service",
+    "chapter_title": "Redwood Theme in Oracle Field Service",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/field-service/faaca/c-redwoodtheme.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "cx",
+    "faaca",
+    "field service",
+    "oracle_docs"
+  ],
+  "content": "Oracle CX \u2014 Field Service: Using Core Application \u2014 Field Service. Chapter: Redwood Theme in Oracle Field Service. Sections: . You can use Oracle's new Redwood theme. When you apply the new Redwood theme, the Core Application shows the new design colors, icons and more. The Redwood theme provides the following characteristics: New colors for header with Redwood stripe Updated icons in header and action menu Changed form for avatar element Action bar shows under 'Actions' button on Mobile Worker's screens Updated fonts and buttons on Mobile Worker's screens About Page When the new Redwood theme is applied, the About page will be displayed with a new design based on the Redwood theme. For all existing themes, the older design will be displayed. This image displays the About page displaying redwood theme when you open it in large-screen devices: This image displays the About page displaying redwood theme when you open it in small-screen devices. Examples of Screens Showing Redwood Theme Here are example screens showing the latest Redwood theme. Manage Page on large-screen devices: This screenshot shows the Manage page in Redwood theme on large screen devices: Manage Page for small-screen devices: This screenshot shows the Manage page in Redwood theme on small screen devices: Dispatch Console on large-screen devices: This screenshot shows the Dispatch Console in Redwood theme on large screen devices: Landing on small-screen devices This screenshot shows the landing page in Redwood theme on small screen devices: The Time view and List view pages in Dispatch Console now display in Redwood style to provide better user experience. This feature includes these user interface changes in the Dispatch Console: Time view changes. The application now displays the Time view with these changes: The header of the Gantt chart is aligned with the Manage page. The non-scheduled and not ordered icons have been updated to the Redwood style. The horizontal scroll bar uses the full width when regular scrollbars are enabled in the OS. (By default, overlay scrollbars are used.) List View The application now displays the List view with these changes: The table header design was updated to the Redwood style. The check boxes that allow activity selection were updated to the Redwood style. Dialog Boxes Here are the changes: The dialog boxes on the Dispatch Console containing the frame and buttons appear in Redwood style. This image shows the dialog windows in Redwood style: The dialog windows appear in Redwood style and include the Change group of activities and Cancel group of activities dialog boxes. Activity and Inventory Types Tables Starting Update 22C, the Activity Types and Inventory Types table pages are available as standard Redwood tables. The progressing loading approach used for scrolling down these tables allow you to navigate to those items not currently displayed on the page. Activity Types page The Activity Types page offers these functions: Add new activity type Modify activity type Clone activity type Group actions - Delete, Activate, Deactivate, Set color Inventory Types page The In",
+  "chapter_title": "Redwood Theme in Oracle Field Service",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/field-service/faaca/c-redwoodtheme.html",
+  "guide_title": "Using Core Application \u2014 Field Service",
+  "product": "Field Service",
+  "pillar": "CX"
+}
