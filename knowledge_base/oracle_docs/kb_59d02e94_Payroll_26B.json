@@ -1,0 +1,37 @@
+{
+  "kb_id": "59d02e94-7be5-4628-8ef0-b0cec0a16017",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T22:42:50.082263+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T22:42:50.082263+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Payroll",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "oapay",
+    "guide_title": "Using Global Payroll for Employees",
+    "chapter_title": "View and Update Pay Information for China",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/oapay/view-and-update-pay-information-for-china.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "document delivery preferences",
+    "hcm",
+    "oapay",
+    "oracle_docs",
+    "payment methods",
+    "payroll",
+    "payslips"
+  ],
+  "content": "Oracle HCM \u2014 Payroll: Using Global Payroll for Employees. Chapter: View and Update Pay Information for China. Sections: Document Delivery Preferences, Payslips, Payment Methods, Social Security Accounts. Use the pages in the Pay work area to view\nand update your pay information. These are the pages you can access from the Pay work\narea: Document Delivery Preferences Payslips Payment Methods Social Security Accounts Document Delivery Preferences Use the Document Delivery Preferences to\naccess and edit your document delivery preferences. To open the Document Delivery Preferences page, from\nthe Pay work area, select Document Delivery\nPreferences . On the Document Delivery Preferences page, from the\nlist of document types, select a document type to set its preferences.\nOnly those document types are listed that you're configured to view.\nFor example, for payslip, you can select Online , Paper , or Online and Paper . Payslips Use this to view details of your payslips\nfor the last 3 months, last 12 months, or a specific date range. Payment Methods Use this to access and edit your payment\nmethod details. Social Security Accounts Use this to view your social security accounts.",
+  "chapter_title": "View and Update Pay Information for China",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/oapay/view-and-update-pay-information-for-china.html",
+  "guide_title": "Using Global Payroll for Employees",
+  "product": "Payroll",
+  "pillar": "HCM"
+}

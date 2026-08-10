@@ -1,0 +1,34 @@
+{
+  "kb_id": "eb29a465-7451-455f-ba58-fd5bf2738829",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T22:55:46.177738+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T22:55:46.177738+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Manufacturing",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "faims",
+    "guide_title": "Implementing Manufacturing and Supply Chain Materials Management",
+    "chapter_title": "Oracle Applications That Support Back-to-Back Fulfillment",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faims/oracle-applications-that-support-back-to-back-fulfillment.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faims",
+    "manufacturing",
+    "oracle_docs",
+    "scm"
+  ],
+  "content": "Oracle SCM \u2014 Manufacturing: Implementing Manufacturing and Supply Chain Materials Management. Chapter: Oracle Applications That Support Back-to-Back Fulfillment. Sections: . There are several Oracle Fusion Cloud applications that support back-to-back fulfillment, however, some additional setup is required. The following table lists those applications, a brief\ndescription of their importance in back-to-back fulfillment, and when\nyou must perform additional setup for the applications. The supply\nflow columns indicate which applications support which flows, and\nthe comments describe at a high-level the product-specific back-to-back\nsetup that's required for the flows to work. For setup instructions,\nsee Setting Up Back-to-Back Fulfillment: Roadmap. Oracle Application Make Supply Flow Buy Supply Flow Transfer Supply Flow On-Hand Supply Flow Comments For More Information Oracle Product Information Management Yes Yes Yes Yes You must identify items for back-to-back orders.\nThis is a mandatory first step in implementing back-to-back fulfillment.\nDepending on your supply demand needs, setup of additional applications\nmight also be necessary. Enable Items for Back-to-Back Fulfillment: Oracle Global Order Promising Yes Yes Yes Yes You must create available-to-promise (ATP) rules so that Global Order Promising can send scheduling information (when product can ship and where from) to Oracle Order Management. In addition, you must also set up sourcing rules so that Global Order Promising can send Supply Chain Orchestration buy, make, transfer and on hand recommendations for where to obtain supply to fulfill the sales order. How You Configure Global Order Promising to Support Back-to-Back Fulfillment Oracle Supply Chain Orchestration Yes Yes Yes Yes Supply Chain Orchestration provides predefined back-to-back\nprocesses for all supply creation flows (buy, make, transfer, and\non hand). Set Up Supply Chain Orchestration for Back-to-Back Fulfillment Oracle Fusion Cloud Manufacturing Yes No No No For each item that will be fulfilled through back-to-back\nmake flow, you must set up a work definition to describe the manufacturing\nprocess to build that item. This definition also allows automatic\ncreation of the work order. How You Configure Manufacturing to Support Back-to-Back Fulfillment Oracle Fusion Cloud Procurement No Yes No No By default, Procurement isn't configured for back-to-back\nfulfillment. However, you can set up Procurement to support back-to-back\nfulfillment to: Execute buy order recommendations\nthrough purchases orders Automate purchase order creation\nfor back-to-back order items and submit for approval Also, if you want to automate purchase order creation,\nyou must create blanket purchase agreements for your back-to-back\norder items. Enable Procurement to Support Back-to-Back Fulfillment How You Automate Purchase Order Creation for Back-to-Back Items Oracle Fusion Cloud Procurement: Implementing Procurement guide Oracle Fusion Cloud Order Management Yes Yes Yes Yes There's no setup required beyond the normal order-to-cash\n(OTC) setups. Order Management has predefined processes for back-to-back\nfulfillment that are automati",
+  "chapter_title": "Oracle Applications That Support Back-to-Back Fulfillment",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faims/oracle-applications-that-support-back-to-back-fulfillment.html",
+  "guide_title": "Implementing Manufacturing and Supply Chain Materials Management",
+  "product": "Manufacturing",
+  "pillar": "SCM"
+}

@@ -1,0 +1,36 @@
+{
+  "kb_id": "bef435d9-4544-4129-a2ca-c631a639cdcc",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T22:49:50.977704+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T22:49:50.977704+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Goal Management",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faigm",
+    "guide_title": "Implementing Goal Management",
+    "chapter_title": "Descriptive Flexfields for Goals",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faigm/descriptive-flexfields-for-goals.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "define descriptive flexfield\nsegments",
+    "deploy descriptive flexfields",
+    "faigm",
+    "goal management",
+    "hcm",
+    "oracle_docs"
+  ],
+  "content": "Oracle HCM \u2014 Goal Management: Implementing Goal Management. Chapter: Descriptive Flexfields for Goals. Sections: Define Descriptive Flexfield\nSegments, Deploy Descriptive Flexfields. You can add descriptive flexfields to goals and goal plans. You can use descriptive flexfields to add your company-specific\nattributes to an entity. For example, you can create a descriptive\nflexfield to distinguish between goals that are for projects or those\nfor a half year or full year. Define Descriptive Flexfield\nSegments Use the Worker Goal Descriptive Flexfields task in the Setup and Maintenance work area to define a segment for a descriptive flexfield for Oracle Fusion Cloud Goal Management and Oracle Fusion Cloud Career Development. This table describes the descriptive flexfields available by default in Oracle Fusion Cloud Goal Management and Oracle Fusion Cloud Career Development. Descriptive Flexfield Description HRG_GOALS Worker goals and alignment details. These details\nappear on the My Goals page. HRG_GOAL_PLANS_B Goal plan details appear on pages used to create and edit performance goal plans. Deploy Descriptive Flexfields Remember to deploy the changed or configured flexfield\nto ensure that the latest definition is available to users.",
+  "chapter_title": "Descriptive Flexfields for Goals",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faigm/descriptive-flexfields-for-goals.html",
+  "guide_title": "Implementing Goal Management",
+  "product": "Goal Management",
+  "pillar": "HCM"
+}

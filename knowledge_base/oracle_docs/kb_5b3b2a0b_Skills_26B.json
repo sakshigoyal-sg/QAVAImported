@@ -1,0 +1,34 @@
+{
+  "kb_id": "5b3b2a0b-b300-42e1-8ffc-eb6edadba2ee",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T22:52:59.565488+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T22:52:59.565488+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Skills",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faudy",
+    "guide_title": "Using Dynamic Skills",
+    "chapter_title": "Welcome to Oracle AI Apps for Talent Management",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faudy/welcome-to-ai-apps-for-talent-management.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faudy",
+    "hcm",
+    "oracle_docs",
+    "skills"
+  ],
+  "content": "Oracle HCM \u2014 Skills: Using Dynamic Skills. Chapter: Welcome to Oracle AI Apps for Talent Management. Sections: . Oracle AI Apps for Talent Management uses artificial intelligence and machine learning algorithms to provide features to the HR specialists, recruiters, candidates, employees, and managers. Here's a summary of the AI Apps features, along with activation and ingestion scheduled processes details: Feature Product AI Apps to Activate Scheduled Processes for Ingestion Audience Description Time to Hire Recruiting Time to Hire None. AI Apps will use BI Publisher credentials to retrieve data Recruiters Provide estimates about the time taken to make a hire for job requisition. Suggested Candidates Recruiting AI Talent Best Match Synchronize Talent Data for AI Recommendations Recruiters Suggest best-fit candidates for job requisitions. Similar Candidates Recruiting AI Talent Best Match Synchronize Talent Data for AI Recommendations Recruiters Find candidates who have skills and experience similar to existing candidates. Similar Jobs Recruiting AI Talent Best Match Synchronize Talent Data for AI Recommendations Candidates Suggest jobs similar to the selected job requisition. Suggested Jobs Recruiting AI Talent Best Match Synchronize Talent Data for AI Recommendations Candidates Suggest jobs that match a candidate's profile. Skills Advisor for Candidates Recruiting Dynamic Skills Synchronize Recruiting Data for Candidate Recommendations Synchronize Talent Data for AI Recommendations Candidates Suggest skills to candidates so that they can quickly select the relevant skills and add details. Skills Advisor for Job Requisitions Recruiting Dynamic Skills Synchronize Recruiting Data for Candidate Recommendations Synchronize Talent Data for AI Recommendations Recruiters Suggest skills to recruiters so that they can quickly add the required skills to a requisition and enhance the job description. Suggested Careers Career Development AI Talent Best Match Synchronize Talent Data for AI Recommendations Employees Suggest careers to employees to plan their career path. Suggested Successors Succession Management AI Talent Best Match Synchronize Talent Data for AI Recommendations HR specialists Managers Suggest candidates for HR specialists and managers to add to succession plans. Skills Center Profile Management Both Dynamic Skills and AI Talent Best Match Synchronize Recruiting Data for Candidate Recommendations Synchronize Talent Data for AI Recommendations Employees Managers Provides a centralized place for employees and managers to manage skills and suggest actions to drive personal and organizational growth. Skills Advisor for Job Profiles Profile Management Both Dynamic Skills and AI Talent Best Match Synchronize Recruiting Data for Candidate Recommendations Synchronize Talent Data for AI Recommendations Recruiters Provide AI suggestions for skills for recruiters to enter skills for job profiles. Skills Advisor for Position Profiles Profile Management Both Dynamic Skills and AI Talent Best Match Synchronize Talent Data for AI Recommendations HR administrators Sugg",
+  "chapter_title": "Welcome to Oracle AI Apps for Talent Management",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faudy/welcome-to-ai-apps-for-talent-management.html",
+  "guide_title": "Using Dynamic Skills",
+  "product": "Skills",
+  "pillar": "HCM"
+}

@@ -1,0 +1,34 @@
+{
+  "kb_id": "2d5cee5c-9197-4362-a2dd-0f688b3fde9d",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T23:14:15.252488+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T23:14:15.252488+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Field Service",
+    "oracle_release": "26B",
+    "pillar": "CX",
+    "guide_code": "faadu",
+    "guide_title": "Administering Oracle Fusion Field Service",
+    "chapter_title": "Configuration Page Access and Visibility Settings",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/field-service/faadu/c-companyConfigurationScreenSettings.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "cx",
+    "faadu",
+    "field service",
+    "oracle_docs"
+  ],
+  "content": "Oracle CX \u2014 Field Service: Administering Oracle Fusion Field Service. Chapter: Configuration Page Access and Visibility Settings. Sections: . You can allow or deny access to the Configuration page for each user type. This means, all users of a particular type will either have the Configuration item in their menu or not. The visibility settings for user access to this page include \u2018hidden,\u2019 \u2018read-write,\u2019 and \u2018read-only.\u2019 Customize Configuration Page On the Configuration page, you can configure the items and their visibilities. This customization takes place within a dedicated context layout called \u2018Configuration.\u2019 Similar to other context layouts, you can customize the Configuration page for each user type. In other words, all users of the selected type will see the same items on the page with the same level of visibility. Company Configuration Items The Configuration context layout can include only the company configuration items. Consequently, when you open the \u2018 Add property\u2019 dialog box, it will display only the list of items related to company configuration. Conversely, company configuration items are not part of the action list in any other context layout.",
+  "chapter_title": "Configuration Page Access and Visibility Settings",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/field-service/faadu/c-companyConfigurationScreenSettings.html",
+  "guide_title": "Administering Oracle Fusion Field Service",
+  "product": "Field Service",
+  "pillar": "CX"
+}

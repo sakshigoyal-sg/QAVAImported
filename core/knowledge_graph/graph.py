@@ -61,6 +61,20 @@ class KnowledgeGraph:
         """
         Upsert an entity node. Returns the entity id.
         If entity_id is provided, uses it (for deterministic ids from KB ingestion).
+
+        On conflict, props are merged (RFC 7396 JSON merge patch via SQLite's json_patch —
+        confirmed available, sqlite 3.51) rather than overwritten wholesale, and a `_meta`
+        block (observation_count, first/last_observed_at, confidence) is maintained
+        atomically inside the same UPDATE — no read-modify-write, safe under concurrent
+        writers. `confidence` is taken as the running max, not the latest value, so a
+        lower-confidence re-observation (e.g. a routine automated pass after an SME already
+        corroborated something) can't silently erode it. `verified` is deliberately NOT
+        touched here — see core/knowledge_graph/ingestion.py, which omits that key from the
+        patch entirely unless the observation's own origin is "manual_correction", so
+        json_patch's merge semantics (absent key = unchanged) keep it sticky once true and
+        never let an automated re-observation demote it back to false. Callers that don't
+        use the `_meta` convention (existing KB-ingestion callers) are unaffected — this
+        bookkeeping is a no-op if `_meta` is never present in props.
         """
         eid = entity_id or str(uuid.uuid4())[:16]
         props_json = json.dumps(props or {}, default=str)
@@ -71,8 +85,21 @@ class KnowledgeGraph:
                 INSERT INTO kg_entities (id, type, name, props_json, project_id, created_at)
                 VALUES (?,?,?,?,?,?)
                 ON CONFLICT(id) DO UPDATE SET
-                    name=excluded.name, props_json=excluded.props_json
-            """, (eid, entity_type.value, name, props_json, project_id, now))
+                    name = excluded.name,
+                    props_json = json_set(
+                        json_patch(kg_entities.props_json, excluded.props_json),
+                        '$._meta.observation_count',
+                        COALESCE(json_extract(kg_entities.props_json, '$._meta.observation_count'), 0) + 1,
+                        '$._meta.first_observed_at',
+                        COALESCE(json_extract(kg_entities.props_json, '$._meta.first_observed_at'), ?),
+                        '$._meta.last_observed_at', ?,
+                        '$._meta.confidence',
+                        max(
+                            COALESCE(json_extract(kg_entities.props_json, '$._meta.confidence'), 0),
+                            COALESCE(json_extract(excluded.props_json, '$._meta.confidence'), 0)
+                        )
+                    )
+            """, (eid, entity_type.value, name, props_json, project_id, now, now, now))
             conn.commit()
         except Exception as e:
             logger.warning("KG add_entity failed: %s", e)
@@ -142,12 +169,18 @@ class KnowledgeGraph:
 
     def add_edge(self, from_id: str, to_id: str, relation: Relation,
                  weight: float = 1.0) -> None:
+        """Upsert an edge. `weight` accumulates atomically on conflict (SQL-level
+        `weight = weight + excluded.weight`, no read-modify-write) — callers observing
+        a repeated occurrence (e.g. the same PRECEDES pair extracted from a second
+        document) should keep passing weight=1.0 per observation, not a running total;
+        the running total is computed here, not by the caller."""
         conn = _conn()
         try:
             conn.execute("""
                 INSERT INTO kg_edges (from_id, to_id, relation, weight, created_at)
                 VALUES (?,?,?,?,?)
-                ON CONFLICT(from_id, to_id, relation) DO UPDATE SET weight=excluded.weight
+                ON CONFLICT(from_id, to_id, relation) DO UPDATE SET
+                    weight = kg_edges.weight + excluded.weight
             """, (from_id, to_id, relation.value, weight, time.time()))
             conn.commit()
         except Exception as e:
@@ -163,6 +196,23 @@ class KnowledgeGraph:
                 (from_id, to_id, relation.value)
             ).fetchone()
             return row is not None
+        finally:
+            conn.close()
+
+    def get_edges_for_entities(self, entity_ids: List[str]) -> List[dict]:
+        """All edges where either endpoint is in entity_ids — one batch query
+        instead of N+1 has_edge/traverse calls, for callers assembling a
+        subgraph view (e.g. a project-level process map) over a known node set."""
+        if not entity_ids:
+            return []
+        conn = _conn()
+        try:
+            placeholders = ",".join("?" * len(entity_ids))
+            rows = conn.execute(f"""
+                SELECT from_id, to_id, relation, weight FROM kg_edges
+                WHERE from_id IN ({placeholders}) OR to_id IN ({placeholders})
+            """, list(entity_ids) + list(entity_ids)).fetchall()
+            return [dict(r) for r in rows]
         finally:
             conn.close()
 

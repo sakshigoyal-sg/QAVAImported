@@ -1,0 +1,34 @@
+{
+  "kb_id": "5d29e763-1a5c-4de1-b215-6a1b0cef9759",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T23:12:00.921337+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T23:12:00.921337+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "B2C Service",
+    "oracle_release": "26B",
+    "pillar": "CX",
+    "guide_code": "faiku",
+    "guide_title": "Implementing Knowledge Advanced",
+    "chapter_title": "Define an Analyst Navigation Set",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/b2c-service/faika/c-Defining-a-Knowledge-Advanced-Analyst-Navigation-Set-ab1050762.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "b2c service",
+    "chapter",
+    "cx",
+    "faiku",
+    "oracle_docs"
+  ],
+  "content": "Oracle CX \u2014 B2C Service: Implementing Knowledge Advanced. Chapter: Define an Analyst Navigation Set. Sections: . Knowledge analysts need to have access to the Knowledge Advanced\npackaged reports and components. You can create a simple navigation\nset for analysts based on typical default settings. If you are modifying\nan existing navigation set, you can follow the procedure in this section\nto add the items that a Knowledge Advanced analyst requires. You can\nedit this navigation set at any time to add or remove items, or to\nre-organize it. Select Navigation Sets from the Application Appearance menu under Configuration in the Navigation pane to see the Navigation Sets Explorer , which lists all existing navigation\nsets in a folder hierarchy. Select New from ribbon menu to open\nthe New Navigation Set page. Select the Analytics item and locate\nthe Reports and Components folders. Locate and expand the Public Reports folder, then locate and expand the OKCS folder Add the contents of the OKCS folder\nto the navigation set. Locate and expand the Components folder,\nthen locate and expand the Analytics folder. Add the Advanced Searches Summary component\nto the navigation set. Save the new navigation set and give it a descriptive name,\nfor example, KA Analyst Nav .",
+  "chapter_title": "Define an Analyst Navigation Set",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/b2c-service/faika/c-Defining-a-Knowledge-Advanced-Analyst-Navigation-Set-ab1050762.html",
+  "guide_title": "Implementing Knowledge Advanced",
+  "product": "B2C Service",
+  "pillar": "CX"
+}

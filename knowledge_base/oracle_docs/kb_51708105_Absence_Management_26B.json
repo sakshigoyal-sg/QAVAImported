@@ -1,0 +1,37 @@
+{
+  "kb_id": "51708105-92cb-4adb-afdd-4856414399a0",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T22:40:02.761250+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T22:40:02.761250+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Absence Management",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faiam",
+    "guide_title": "Implementing Absence Management",
+    "chapter_title": "How an Individual's Schedule Is Identified",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faiam/how-an-individual-s-schedule-is-identified.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "absence management",
+    "chapter",
+    "employment work week",
+    "faiam",
+    "hcm",
+    "oracle_docs",
+    "published schedule (workforce management)",
+    "search order"
+  ],
+  "content": "Oracle HCM \u2014 Absence Management: Implementing Absence Management. Chapter: How an Individual's Schedule Is Identified. Sections: Search Order, Published Schedule (Workforce Management), Employment Work Week, Primary Work Schedule, Standard Working Hours. You can set up an individual's work time in different ways. So, the process that identifies a person's official schedule for a selected time period uses the individual's current schedule or work hours. It also considers applicable calendar events, work schedule resource exceptions, and absence entries. Search Order The process searches for someone's schedule in this order, before applying the result to the assignment: Published schedule Employment work week Primary work schedule Standard working hours If the process doesn't find a schedule, it uses the default hours 8:30a to 5:00p. Published Schedule (Workforce Management) The process builds the published schedule using the employment work week, primary work schedule, or standard working hours for each person. It can also build it using published schedules from other scheduling apps. The published schedule shows applicable calendar events and absences. Employment Work Week The person's employment record can include the setup for their employment work week. Schedules that the process builds from the work week also show applicable calendar events and absences. Primary Work Schedule The primary work schedule links to one of these levels. Schedules that the process builds from the work schedule also show assigned calendar events and resource exceptions, and applicable absences. Primary assignment of the person Position Job Department Location Legal Employer Enterprise The process moves through the schedule hierarchy\nin the specified order and stops as soon as it finds a primary schedule.\nThis example hierarchy shows primary work schedules associated with\nthree levels. Departments 1 and 3 don't have primary schedules, so the primary schedule at the enterprise level applies to everyone, with one exception. A person in department 3 has a schedule for their primary assignment. That primary assignment schedule applies instead of the enterprise-level schedule. Department 2 has a primary schedule, and it applies to everyone in that department. The calendar events and resource exceptions that exist in the primary work schedule affect everyone's schedules, regardless of level. Any absences they report during the selected time period also affect the individual's schedule. Standard Working Hours The person's primary assignment includes their standard working hours. Schedules built with these hours also show applicable calendar events and absences.",
+  "chapter_title": "How an Individual's Schedule Is Identified",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faiam/how-an-individual-s-schedule-is-identified.html",
+  "guide_title": "Implementing Absence Management",
+  "product": "Absence Management",
+  "pillar": "HCM"
+}

@@ -1,0 +1,37 @@
+{
+  "kb_id": "0208cdcb-d404-4f6d-a2f2-edb34ed4528b",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T22:31:44.424647+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T22:31:44.424647+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Fixed Assets",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "faalm",
+    "guide_title": "Using Assets",
+    "chapter_title": "Overview of Asset Lifecycle Management",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/faalm/overview-of-asset-lifecycle-management.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faalm",
+    "financials",
+    "fixed assets",
+    "integrate with maintenance and receiving",
+    "integrate with maintenance management and installed base",
+    "integrate with payables",
+    "oracle_docs"
+  ],
+  "content": "Oracle Financials \u2014 Fixed Assets: Using Assets. Chapter: Overview of Asset Lifecycle Management. Sections: Integrate with Payables, Integrate with Maintenance and Receiving, Integrate with Maintenance Management and Installed Base, Integrate with Project Costing, Integrate with Subledger Accounting. Oracle Assets automates asset management and simplifies fixed asset accounting tasks. The application: Uses a unified source of asset\ndata (with data from your Oracle Fusion applications as well as external\nfeeder systems). Provides you with visibility into\nyour assets worldwide. Provides data security and function\naccess. You can streamline standard asset management tasks\nwith automated business flows for these transactions: Asset additions Asset transfers Disposals Reclassifications Financial adjustments Legacy data conversions You can also use standard accounting, operational,\nand registry reports for ease of reconciliation and analysis. Assets directly integrates with the following applications: Oracle Payables Oracle Project Costing Oracle Subledger Accounting Integrate with Payables To create assets from invoice information\nin Payables, use the following flow: Use the Create Mass Additions for\nAssets process to send valid invoice line distributions and associated\ndiscounts from Payables to the Mass Additions interface table in Assets. Review the mass addition lines\nin Assets and determine whether to create assets from the lines. Create the assets in Assets. Integrate with Maintenance and Receiving To create assets from receipts from Oracle Receiving, use the following flow: Create the purchase order in Oracle Procurement. Receive the items into the inventory organization defined in the purchase order. Create the assets in Assets. Integrate with Maintenance Management and Installed Base Associate your fixed asset with the Installed Base and Maintenance asset either manually, or through file-based data import (FBDI) or REST services. Integrate with Project Costing To create assets from project lines in Project\nCosting, use the following flow: Collect construction-in-process\n(CIP) costs for capital assets you're building in Project Costing. When you finish building your CIP\nasset, capitalize the associated costs as asset lines in Project Costing. Run the Interface Assets process\nto send valid capital asset lines to the Mass Additions interface\ntable in Assets. Review the mass addition lines\nin Assets and determine whether to create assets from the lines. Create the assets in Assets. Note: If you use Project Costing to build CIP assets, you\ndon't need to create CIP assets in Assets. For costs that originate\nin Payables, you should send CIP costs to Project Costing and capitalized\ncosts to Assets. Integrate with Subledger Accounting Assets is fully integrated with Subledger\nAccounting for generating accounting entries, transaction drill down,\nand reporting. You can: Run the Create Accounting for Assets\nprocess to create journal entries for transaction events in Assets. Transfer and post the journal entries to Oracle General Ledger. Use the accounting reports to review\naccounting information for your assets, and to reconcile to the general\nledger.",
+  "chapter_title": "Overview of Asset Lifecycle Management",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/faalm/overview-of-asset-lifecycle-management.html",
+  "guide_title": "Using Assets",
+  "product": "Fixed Assets",
+  "pillar": "Financials"
+}

@@ -1,0 +1,36 @@
+{
+  "kb_id": "4a3d7921-dc13-4e66-b1c9-1b1ee9c057b7",
+  "entry_type": "oracle_docs_guide",
+  "created_at": "2026-08-02T23:10:43.236149+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T23:10:43.236149+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "B2C Service",
+    "oracle_release": "26B",
+    "pillar": "CX",
+    "guide_code": "famug",
+    "guide_title": "Using B2C Service",
+    "guide_url": "https://docs.oracle.com/en/cloud/saas/b2c-service/famug/index.html",
+    "chapters_ingested": 15,
+    "source_type": "oracle_docs"
+  },
+  "keywords": [
+    "b2c service",
+    "cx",
+    "documentation",
+    "famug",
+    "oracle_docs"
+  ],
+  "summary": {
+    "guide_title": "Using B2C Service",
+    "product": "B2C Service",
+    "pillar": "CX",
+    "chapters_ingested": 15,
+    "topics_covered": "N/A",
+    "guide_url": "https://docs.oracle.com/en/cloud/saas/b2c-service/famug/index.html"
+  }
+}

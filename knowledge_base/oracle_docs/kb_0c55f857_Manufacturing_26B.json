@@ -1,0 +1,34 @@
+{
+  "kb_id": "0c55f857-3943-4254-8313-73a52456ffda",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T22:55:04.592656+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T22:55:04.592656+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Manufacturing",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "faumf",
+    "guide_title": "Using Manufacturing",
+    "chapter_title": "Overview of Manufacturing Job Roles and Work Areas",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faumf/overview-of-manufacturing-job-roles-and-work-areas.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faumf",
+    "manufacturing",
+    "oracle_docs",
+    "scm"
+  ],
+  "content": "Oracle SCM \u2014 Manufacturing: Using Manufacturing. Chapter: Overview of Manufacturing Job Roles and Work Areas. Sections: . Oracle Manufacturing provides the following three predefined job roles. Oracle recommends that security administrators don't assign these predefined roles directly to users. Instead, make a copy of a predefined role, remove the privileges that your users don't need, and assign users the role that contains only the privileges they need. So, the names of the roles your enterprise uses may be different from the names in this list. Manufacturing\nEngineer: A role responsible for developing, maintaining,\nand improving manufacturing processes needed to achieve production\ngoals according to product specifications. Production\nSupervisor: A role responsible for managing shop floor\nproduction resources and activities, to ensure on-time production\nof products at the required quality levels that meet customer expectations. Production\nOperator: A role responsible for efficient operation of\nequipment, or assembly of goods, based on standard operating procedures,\nand reporting production progress. For more information about privileges, refer to the Oracle Supply Chain Management Cloud Security Reference for Manufacturing and Supply Chain Materials Management guide. Based on the roles assigned to the user, manufacturing\ntasks are accessed and performed through the following two distinctly\ndifferent work areas: Work Definition: This work area provides insight into key setup information for a\nmanufacturing plant, and lists all the tasks to define and manage\nmanufacturing setup data. Work Execution: This work area provides insight into plant, work area, and work\ncenter level production information, and lists all the tasks to manage\nand execute production activities.",
+  "chapter_title": "Overview of Manufacturing Job Roles and Work Areas",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faumf/overview-of-manufacturing-job-roles-and-work-areas.html",
+  "guide_title": "Using Manufacturing",
+  "product": "Manufacturing",
+  "pillar": "SCM"
+}

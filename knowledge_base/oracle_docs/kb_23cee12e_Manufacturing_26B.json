@@ -1,0 +1,34 @@
+{
+  "kb_id": "23cee12e-9a83-4c96-ad8f-6a377adeea3e",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T22:55:54.697424+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T22:55:54.697424+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Manufacturing",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "faims",
+    "guide_title": "Implementing Manufacturing and Supply Chain Materials Management",
+    "chapter_title": "How You Configure Global Order Promising to Support Back-to-Back Fulfillment",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faims/how-you-configure-global-order-promising-to-support-back-to-back.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faims",
+    "manufacturing",
+    "oracle_docs",
+    "scm"
+  ],
+  "content": "Oracle SCM \u2014 Manufacturing: Implementing Manufacturing and Supply Chain Materials Management. Chapter: How You Configure Global Order Promising to Support Back-to-Back Fulfillment. Sections: . This topic provides supporting documentation for a step in the Setting Up Back-to-Back Fulfillment roadmap. If you have a requirement to build products to meet your supply demand for back-to-back orders, you must configure Oracle Global Order Promising. The Global Order Promising Rules tasks that you configure\nin the Order Promising work area in the Manufacturing and Supply Chain\nMaterials Management offering are: Manage ATP Rules Manage Sourcing Rules Manage Assignment Sets Configuring Global Order Promising to support back-to-back\nfulfillment is similar to configuration for standard order promising.\nHowever, there are additional needs specific to back-to-back order\npromising. The following table provides the configuration settings\nyou must apply. Task Name Settings Comments Manage ATP Rules Select Supply chain availability\nsearch for the Promising Mode NA Manage ATP Rules Enable Search Components\nand Resources This is mandatory for back-to-back make recommendations. Manage ATP Rules Select the Supply Types you want supported NA Manage ATP Rules Set the Infinite Availability\nTime Fence Definition to a large value If the flow is required to support long-lead items,\nset this attribute. Otherwise, make this value consistent with the\nplanning time fence for the enterprise. Note: If Global Order Promising doesn't find sufficient\nsupply until the Infinite Time Fence, it assumes there's an infinite\nsupply for the manufactured item. Therefore, Global Order Promising\ndoesn't generate any recommendations. Manage Sourcing Rules Choose Local for the Organization Assignment Type Depending on the general setup, ranking of sources,\nand the ability to provide supply in the required lead time, Global\nOrder Promising recommends make, transfer, or on hand supply recommendations. Manage Sourcing Rules (Optional) Enter the Start\nDate and End Date for Sourcing Rule Effective Dates NA Manage Sourcing Rules Define supply sources in the Sources table NA Manage Assignment Sets Provide the following attributes: Assignment Level Item Define the sourcing rule within\nthe assignment set (in the Sourcing Rule or Bill of Distribution column) Global Order Promising supports assignment at multiple\nhierarchical levels. Tip: For a manufactured item, you must associate the item\nwith a \"Make At\" sourcing rule specified for the organization for\nwhich the item will be manufactured. Global Order Promising looks through sourcing to\ndetermine what type of supply recommendation to generate at the fulfillment\norganization. The following table shows the supply generation recommendations\nfor various scenarios. Scenario Supply Recommendation Available-to-promise (ATP) supply available at fulfillment\norganization Generate ATP (on-hand) recommendation Supply available at upstream organization defined\nin the local sourcing rule Generate transfer recommendation Supply available through components and resources\nat fulfillment organization Generate make recommendation Supply available at supplier de",
+  "chapter_title": "How You Configure Global Order Promising to Support Back-to-Back Fulfillment",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faims/how-you-configure-global-order-promising-to-support-back-to-back.html",
+  "guide_title": "Implementing Manufacturing and Supply Chain Materials Management",
+  "product": "Manufacturing",
+  "pillar": "SCM"
+}

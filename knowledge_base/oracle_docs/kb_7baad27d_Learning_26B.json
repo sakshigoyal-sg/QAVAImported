@@ -1,0 +1,34 @@
+{
+  "kb_id": "7baad27d-d70f-4aa7-ad72-3a122f2f27d6",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T22:50:35.320967+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T22:50:35.320967+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Learning",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faiml",
+    "guide_title": "Implementing Learning",
+    "chapter_title": "About the Implementing Oracle Fusion Cloud Learning Guide",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faiml/about-the-implementing-oracle-fusion-cloud-learning-guide.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faiml",
+    "hcm",
+    "learning",
+    "oracle_docs"
+  ],
+  "content": "Oracle HCM \u2014 Learning: Implementing Learning. Chapter: About the Implementing Oracle Fusion Cloud Learning Guide. Sections: . This guide is primarily for implementors and application administrators. It contains the concepts and tasks to implement Oracle Learning and integrate with external content providers and virtual classroom providers. The Using Oracle Fusion Cloud Learning guide is primarily for learning administrators and contains the concepts and tasks to create and manage the learning catalog, learning assignments, and learning recommendations. It also covers the self-service Me > Learning and My Team > Learning tasks at the end.",
+  "chapter_title": "About the Implementing Oracle Fusion Cloud Learning Guide",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faiml/about-the-implementing-oracle-fusion-cloud-learning-guide.html",
+  "guide_title": "Implementing Learning",
+  "product": "Learning",
+  "pillar": "HCM"
+}

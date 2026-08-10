@@ -1,0 +1,37 @@
+{
+  "kb_id": "5bd83f79-de69-4a98-bfd2-75d676937207",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T22:46:31.958711+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T22:46:31.958711+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "HCM Integration",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "fahdl",
+    "guide_title": "HCM Data Loader",
+    "chapter_title": "The MERGE Instruction",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/fahdl/the-merge-instruction.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "fahdl",
+    "hcm",
+    "hcm integration",
+    "instruction format",
+    "oracle_docs",
+    "restrictions",
+    "validation"
+  ],
+  "content": "Oracle HCM \u2014 HCM Integration: HCM Data Loader. Chapter: The MERGE Instruction. Sections: Instruction Format, Restrictions, Validation. The MERGE instruction identifies a data line.\nYou use the MERGE instruction whether creating or updating objects,\nand HCM Data Loader identifies the correct action. You can supply either partial or complete objects\nusing the MERGE instruction. The data supplied on the MERGE line is\nmerged into existing Oracle HCM Cloud data. The order in which you\nspecify MERGE lines isn't necessarily the order in which HCM Data\nLoader processes them. Instruction Format The MERGE line has this format: MERGE|<DISCRIMINATOR>|<ATTRIBUTE 1>|<ATTRIBUTE 2>|<ATTRIBUTE n> For example: MERGE|Job|SE|Software Engineer|Common|2015/01/01|4712/12/31 Restrictions These restrictions apply to the MERGE line: You must not supply multiple MERGE\nlines for the same component in a single data file, unless the object\nis date-effective. For example, you can't supply two MERGE lines,\none to create a Person Ethnicity component and one to update it, in\nthe same data file. As the component isn't date-effective, these instructions\nwould correct the data rather than update it. In such cases, you can\nsupply only current data. Alternatively, you can create the record\nin one data file and update it in a different data file. Note: HCM Data Loader doesn't process individual file lines,\nbut groups related lines. This grouping works for date-effective records\nbecause the file lines are processed in order of effective start date. You can include MERGE and DELETE\ninstructions in the same file, but not for the same logical record.\nFor example, you can't load multiple date-effective records for the\nsame component, such as a single Job, using a mix of MERGE and DELETE\ninstructions. However, you can provide both MERGE and DELETE instructions\nfor components of a single logical object. For example, you can provide: MERGE instructions for Worker and\nPerson Name DELETE instructions for the Person\nEmail and Person Phone components of the same Worker object Validation Each MERGE line must: Be preceded by the METADATA line\nfor the same discriminator. Contain the same attributes as\nthe relevant METADATA line and in the same order. Not include values for attributes\nthat aren't in the METADATA line. Contain a unique identifier for\nitself, using any of the supported key types. In addition, each data\nline for a child component must include a unique reference to its\nparent. For example, GradeRateValue must include a unique reference\nto its associated GradeRate.",
+  "chapter_title": "The MERGE Instruction",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/fahdl/the-merge-instruction.html",
+  "guide_title": "HCM Data Loader",
+  "product": "HCM Integration",
+  "pillar": "HCM"
+}

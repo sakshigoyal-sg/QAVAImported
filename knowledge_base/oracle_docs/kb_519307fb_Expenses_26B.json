@@ -1,0 +1,35 @@
+{
+  "kb_id": "519307fb-ce74-4301-8ecd-45165d2902c3",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T22:32:37.377816+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T22:32:37.377816+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Expenses",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "fawde",
+    "guide_title": "Using Expenses",
+    "chapter_title": "How You Create Expense from Email Receipts",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/fawde/how-you-create-expense-from-email-receipts.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "expenses",
+    "fawde",
+    "financials",
+    "notifications",
+    "oracle_docs"
+  ],
+  "content": "Oracle Financials \u2014 Expenses: Using Expenses. Chapter: How You Create Expense from Email Receipts. Sections: Notifications. When you're on a business trip, you may want\nto keep filing your expenses as you incur them. Oracle Fusion Expenses\nprovides you with the convenience of creating expenses on the go without\naccessing the Expenses web application. If your company chooses to provide you this flexibility,\nyour administrator gives you an email address to which you can forward\nthe receipts of your expenses. You can mail the receipts as an attachment\nor as an inline content of your email. For example, if you take a\ntaxi to visit your business client, you may get the receipt for the\ntravel as an email. To create this expense, you forward the email\nto the email address provided by your administrator. After the application receives your email, it authenticates\nif the email is sent by an authorized user. The application verifies\nif the email address from which the receipt is received exists as\na valid work email address in Oracle HCM Cloud. For example, you may\nhave separate work and personal email addresses. If you forward an\nemail receipt using your personal email, the application doesn't verify\nyou as an authentic user. This is because it can verify you using\nonly your work email address that's in the application. Here are some other details that the application\nverifies before it processes the email receipts: The user is an active employee. The user has the required privileges. The associated business unit is\nenabled for electronic receipt processing. After authenticating the user, the application extracts\ndetails, such as merchant, date, amount, currency, location, and so\non from the email receipt. Then, it creates an expense item using\nthese details. Based on the details in your receipt, the application\nis also able to assign an expense type to the expense item. Next, the application matches the expense to the\nappropriate corporate card charges. Your application administrator\ncan also configure tolerance values for matching different kinds of\nexpenses. In such a case, the application considers these configurations\nwhile matching the expenses to the corporate card charges. Here are\nthe different field that can be matched in this process: Expense date Amount Currency Merchant Expense type Expense category If the email receipt expense exactly matches a corporate\ncard charge, the expense is automatically submitted in an expense\nreport, including other expense items that are queued for auto submission.\nIf there's a potential match, you need to confirm the match in the\nExpenses web application to proceed. After the matching process, the information in the\nemail receipt and the corporate card charge are merged and updated\nin the expense. This involves identifying whether to use the information\nin the email receipt or the corporate card charge for the expense.\nHere's the criteria for merging of the information Expense amount from the corporate\ncard charge is used for the expense. Merchant name from the corporate\ncard charge is used for the expense unless it's null. Expense ty",
+  "chapter_title": "How You Create Expense from Email Receipts",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/fawde/how-you-create-expense-from-email-receipts.html",
+  "guide_title": "Using Expenses",
+  "product": "Expenses",
+  "pillar": "Financials"
+}

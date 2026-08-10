@@ -1,0 +1,36 @@
+{
+  "kb_id": "093d2a1c-d0d4-4159-8ee6-3a2d9eb93d81",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T22:50:03.017027+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T22:50:03.017027+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Goal Management",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faigm",
+    "guide_title": "Implementing Goal Management",
+    "chapter_title": "Goal Notifications",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faigm/goal-notifications.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faigm",
+    "goal management",
+    "goal management notifications",
+    "hcm",
+    "oracle_docs",
+    "profile options for goal management notifications"
+  ],
+  "content": "Oracle HCM \u2014 Goal Management: Implementing Goal Management. Chapter: Goal Notifications. Sections: Profile Options for Goal Management Notifications, Goal Management Notifications. As an administrator, you can configure notifications for actions done on performance goals. Use the Goal Management Notification Settings task in the Setup and Maintenance work area to do this. When you enable notifications for goal actions, users get notifications through email. They can also use the Notifications icon in the global header to view their notifications. Profile Options for Goal Management Notifications To ensure that users receive error-free notifications, you need to set the values of all the profile options listed in this table to TRUE . Profile Options for Notifications Profile Option Code Profile Display Name BIP_EMAIL_NOTIFICATION_HCM BI Publisher Notifications Enabled for Human Capital Management BIP_EMAIL_NOTIFICATION_HCM_TALENT BI Publisher Notifications Enabled for Talent Management BIP_ONLINE_NOTIFICATION_HCM BI Publisher Worklist Notifications Enabled for Human Capital Management BIP_ONLINE_NOTIFICATION_HCM_TALENT Note: This profile option isn't delivered. You need to create this and set it to TRUE . BI Publisher Worklist Notifications Enabled for Talent Management BIP_ONLINE_NOTIFICATION_HCM_GOALS Note: This profile option isn't delivered. You need to create this and set it to TRUE . BI Publisher Worklist Notifications Enabled for Goals and Career Management Goal Management Notifications This table lists the notifications that you can enable or disable for performance goals. Notification Effect of Enabling HR assigns a goal The workers get a notification when the HR specialist mass assigns performance goals to them. HR cancels a goal The worker gets a notification when the HR specialist cancels their goal. HR deletes a goal The worker gets a notification when the HR specialist deletes their goal. HR generates goal plan The workers get a notification when the HR specialist assigns a goal plan to them. HR generates goal plan set The workers get a notification when the HR specialist assigns a goal plan set to them. HR updates a goal The worker gets a notification when the HR specialist updates their goal. Manager aligns a goal The worker gets a notification when their manager aligns their goal to another goal. Manager assigns a goal The workers get a notification when their manager assigns a goal to them. Manager cancels a goal The worker gets a notification when their manager cancels their goal. Manager cancels an assigned goal The worker and their HR specialist get a notification when a manager cancels a goal that was assigned by the HR specialist. Manager creates a goal The workers get a notification when their manager creates a goal for them. Manager creates a note for a worker goal The worker gets a notification when their manager adds a note to their goal. Manager deletes a goal The worker gets a notification when their manager deletes their goal. Manager deletes a goal assigned by HR The worker gets a notification when their manager deletes a goal that was assigned to them by their HR specialist. Manager deletes a ",
+  "chapter_title": "Goal Notifications",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faigm/goal-notifications.html",
+  "guide_title": "Implementing Goal Management",
+  "product": "Goal Management",
+  "pillar": "HCM"
+}

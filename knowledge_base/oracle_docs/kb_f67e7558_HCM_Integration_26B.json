@@ -1,0 +1,36 @@
+{
+  "kb_id": "f67e7558-421d-46f6-a0ac-fc346dd91d42",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T22:46:19.616142+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T22:46:19.616142+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "HCM Integration",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "fahdl",
+    "guide_title": "HCM Data Loader",
+    "chapter_title": "User Keys",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/fahdl/user-keys.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "fahdl",
+    "hcm",
+    "hcm integration",
+    "oracle_docs",
+    "user keys for child objects",
+    "when to use user keys"
+  ],
+  "content": "Oracle HCM \u2014 HCM Integration: HCM Data Loader. Chapter: User Keys. Sections: When to Use User Keys, User Keys for Child Objects. Most Oracle HCM Cloud business objects, regardless\nof whether they're enabled for integration, have one or more attributes\nthat make up a user key. The user key, which is also known as a natural\nkey, is always visible on the user interface. For example: The user key for an organization\nis the organization name. The user key for an area of responsibility\nis the responsibility name plus the person number. When to Use User Keys User keys are part of the business object definition.\nThey're always required when you create a logical object, regardless\nof how you create it. You can also use user keys when updating logical\nobjects. However, the value of a user key can change, and some user-key\nattributes are translatable. For this reason, you can't update some\nbusiness objects if you supply only user keys to reference them. Therefore,\nwhenever possible, you're recommended to use source keys when updating\nobjects. User keys are recommended when: You're referencing or maintaining\nan object that wasn't created with a source key. The source-key value is unknown. User Keys for Child Objects When a business object is bound by another, the user\nkey must include the user key for its parent. For example: Jobs are always part of a set. Therefore, job code alone\ndoesn't uniquely identify a job. Instead, the set code must be part of the user key for\na job. Job grades apply to a specific\njob. Therefore, the user key for a job grade must include both the\nuser key for the grade and the user key for the parent job. Therefore, the user key for\nthe job grade is made up of the grade code, job code, and set code.",
+  "chapter_title": "User Keys",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/fahdl/user-keys.html",
+  "guide_title": "HCM Data Loader",
+  "product": "HCM Integration",
+  "pillar": "HCM"
+}

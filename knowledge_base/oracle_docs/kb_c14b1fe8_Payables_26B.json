@@ -1,0 +1,37 @@
+{
+  "kb_id": "c14b1fe8-5987-43d7-93e6-e2e69f023e2b",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T22:34:32.033414+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T22:34:32.033414+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Payables",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "faipp",
+    "guide_title": "Implementing Payables Invoice to Pay",
+    "chapter_title": "Processing Electronic Invoices",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/faipp/processing-electronic-invoices.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faipp",
+    "financials",
+    "how collaboration messaging framework is configured",
+    "oracle_docs",
+    "payables",
+    "set up electronic invoicing using a service provider",
+    "set up electronic invoicing using cmk web service"
+  ],
+  "content": "Oracle Financials \u2014 Payables: Implementing Payables Invoice to Pay. Chapter: Processing Electronic Invoices. Sections: How Collaboration Messaging Framework Is Configured, Set Up Electronic Invoicing Using a Service Provider, Set Up Electronic Invoicing Using CMK Web Service. Oracle Payables provides the ability to receive electronic invoices from suppliers. Oracle Fusion Collaboration Messaging Framework (CMK) provides a simplified way to set up business to business (B2B) communication with trading partners. CMK supports two models for setting up B2B messaging with trading partners. Using a service provider: In this model, a service provider acts as an intermediary between the trading partners and the Oracle Fusion Applications customers. Oracle Business Network (OBN) is a ready-to-use service provider in CMK. Once a trading partner joins OBN, the partner can exchange messages with any Oracle Fusion Applications client. Other than OBN, you can also define other service providers if needed. Using CMK web service: CMK provides a web service for exchanging messages without using OBN or other service providers. This lets a supplier communicate directly with CMK. This figure illustrates invoice processing through email using the Collaboration Messaging Framework. How Collaboration Messaging Framework Is Configured There are 2 ways in which you can configure CMK. You can set up electronic invoicing using a service provider. You can set up electronic invoicing directly with CMK web service. Set Up Electronic Invoicing Using a Service Provider CMK includes OBN as a ready-to-use service provider, making it very easy to set up and connect to trading partners on the network. You must configure any other service providers in the Collaboration Messaging work area. Here\u2019s the procedure to follow: Navigate to the Manage Collaboration Messaging Service Providers page. Create a new Service Provider. In Delivery Methods, you can specify how the service provider receives the outgoing messages. Select Inbound Collaboration Messages tab to configure XML invoice formats for the service provider. Each XML format supported by CMK is available as a separate message definition. For example, select UBL_2.1_EN_16931_INVOICE_IN for EN 16931 invoice in UBL format. In Outbound Collaboration Messages tab, you can configure the list of outbound messages that the service provider requires. Click Save and Close . Next, perform these steps to configure the Trading Partners using this service provider: Navigate to the Manage B2B page. Select the service provider and enter the trading partner identification. Select Inbound Collaboration Messages tab and add the XML invoice formats for this supplier. You must associate the supplier sites used for electronic invoicing with the trading partners. Here\u2019s how you do so: Navigate to the supplier site and select the B2B Communication method as Collaboration Messaging Framework . In Associated Collaboration Documents, click the Edit button. Add the trading partner created earlier and add PROCESS_INVOICE_IN in Collaboration Documents . Set Up Electronic Invoicing Using CMK Web Service If the supplier communicates directly using the CMK web service, then there's no need to set up a service provider. Follow these st",
+  "chapter_title": "Processing Electronic Invoices",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/faipp/processing-electronic-invoices.html",
+  "guide_title": "Implementing Payables Invoice to Pay",
+  "product": "Payables",
+  "pillar": "Financials"
+}

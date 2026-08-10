@@ -1,0 +1,37 @@
+{
+  "kb_id": "7b802567-5eb5-43ee-9f79-50b48fe3e725",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T23:03:01.439655+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T23:03:01.439655+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Supply Chain Collaboration",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "faucc",
+    "guide_title": "Using Supply Chain Collaboration",
+    "chapter_title": "Vendor-Managed Inventory Components",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faucc/vendor-managed-inventory-components.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faucc",
+    "oracle_docs",
+    "scm",
+    "supplier inventory planning owner flow",
+    "supply chain collaboration",
+    "vmi when enterprise owns inventory planning and\nreplenishment",
+    "vmi when supplier owns inventory planning and\nreplenishment"
+  ],
+  "content": "Oracle SCM \u2014 Supply Chain Collaboration: Using Supply Chain Collaboration. Chapter: Vendor-Managed Inventory Components. Sections: VMI When Supplier Owns Inventory Planning and\nReplenishment, Supplier Inventory Planning Owner Flow, VMI When Enterprise Owns Inventory Planning and\nReplenishment, Enterprise Inventory Planning Owner Flow. Vendor-managed inventory (VMI) provides visibility\ninto the entire replenishment process. VMI enables the supplier or\nthe enterprise user to own inventory planning and replenishment creation\nactivities. Based on the process and actions performed, VMI tasks\nare performed in the following product work areas: Oracle Fusion Cloud Supply Chain Collaboration Oracle Fusion Cloud Procurement Oracle Fusion Cloud Inventory Management Oracle Fusion Cloud Financials VMI When Supplier Owns Inventory Planning and\nReplenishment This figure provides an overview of VMI when a supplier\nowns inventory planning and replenishment: Note: The process illustrates the supplier as the min-max quantity source. However, this process also supports the enterprise as the min-max quantity source. Min-max quantities can be manually updated or automatically calculated using the Calculate Min-Max Planning Policy Parameters scheduled process. For more information, see the Oracle Supply Chain Management Using Inventory Management guide. Work Areas VMI Process Actions Supplier Portal Supplier updates the item's minimum and maximum quantities Suppliers provide minimum and maximum thresholds Inventory Management Enterprise maintains on-hand quantities in Inventory\nManagement Share on-hand quantities with suppliers and VMI analysts Supplier Portal Calculate replenishment status using on-hand quantities\nand minimum and maximum thresholds Suppliers create replenishment requests Supply Chain Collaboration Replenishment request is transformed into an externally\nmanaged purchase requisition using the Purchase Request web service NA Procurement Based on a blanket purchase agreement, a purchase\norder is generated from the requisition, either automatically or manually Create and approve the purchase order If the requisition is not automatically converted\ninto a purchase order. You can search for requisitions requiring manual\nprocessing, using the Process Requisitions and View Requisition Lines\ntasks. Enterprise users can find the number of the generated\npurchase requisition using the Manage Replenishment Requests page\nin the Supply Chain Collaboration work area. Supplier Portal Purchase order awaits shipment Supplier creates an advanced shipment notice (ASN) Supplier ships the product Inventory Management Enterprise receives the shipment and delivers the\nitems Create a receipt notice Supplier Portal Supplier creates an invoice or enterprise can generate\nthe invoice on behalf of the supplier Supplier creates an invoice Financials Enterprise pays supplier Enterprise creates a payment notice Supplier Inventory Planning Owner Flow The VMI process flow when a supplier owns inventory\nplanning and replenishment includes the following steps: Depending on who the min-max quantity\nsource is for an item, the enterprise user or the supplier sets the\nminimum and maximum quantities for the item. If enterprise and VMI\nrelationship scope is organization, min-max quantities are set on\nthe item record. If enterp",
+  "chapter_title": "Vendor-Managed Inventory Components",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faucc/vendor-managed-inventory-components.html",
+  "guide_title": "Using Supply Chain Collaboration",
+  "product": "Supply Chain Collaboration",
+  "pillar": "SCM"
+}

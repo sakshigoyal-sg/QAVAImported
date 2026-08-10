@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=20260714a" />
+  <link rel="stylesheet" href="style.css?v=20260806l" />
 </head>
 <body>
 
@@ -127,6 +127,19 @@
   <a class="nav-item" onclick="navigateTo('platform-kg'); platformKgInit();" data-page="platform-kg">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="M12 7v4M8.5 17l3.5-6M15.5 17l-3.5-6"/></svg>
     Knowledge Graph
+  </a>
+  <a class="nav-item" onclick="navigateTo('projects'); pdInit();" data-page="projects">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 7v13h18V7"/><path d="M3 7l2-4h14l2 4"/><path d="M9 11h6"/></svg>
+    Projects
+    <span class="ng-nav-badge">NEW</span>
+  </a>
+  <a class="nav-item" onclick="navigateTo('test-mgmt')" data-page="test-mgmt">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+    Test Management
+  </a>
+  <a class="nav-item" onclick="navigateTo('run-history')" data-page="run-history">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+    Run History
   </a>
   <a class="nav-item" onclick="navigateTo('taxonomy-coverage'); platformTaxonomyCoverageInit();" data-page="taxonomy-coverage">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3v18h18"/><path d="M18.7 8l-5.1 5.2-2.8-2.7L7 14.3"/></svg>
@@ -322,13 +335,19 @@
     <div class="card" style="margin-top:16px">
       <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap">
         <div class="field-group" style="margin:0;flex:1;min-width:220px">
+          <label class="field-label">Project <span class="optional-tag">optional</span></label>
+          <select id="tg-project-select" class="field-input" onchange="tgProjectSelectChange()">
+            <option value="">No Project</option>
+          </select>
+        </div>
+        <div class="field-group" style="margin:0;flex:1;min-width:220px">
           <label class="field-label">Client Name <span class="optional-tag">optional</span></label>
           <input type="text" id="tg-client-name" class="field-input" placeholder="e.g. Acme Corp"
                  onblur="tgCatalogAutoLoad()">
         </div>
         <button class="btn-outline" onclick="tgCatalogToggle()" id="tg-catalog-toggle-btn">&#128203; Test Data Catalog</button>
       </div>
-      <div class="field-hint" style="margin-top:6px">Ties this generation to a client so its test data catalog is used automatically.</div>
+      <div class="field-hint" id="tg-client-project-hint" style="margin-top:6px">Ties this generation to a client so its test data catalog is used automatically, and links extracted processes/requirements/test cases into that project's Knowledge Graph.</div>
 
       <div id="tg-catalog-panel" class="hidden" style="margin-top:14px;border-top:1px solid #e5e5ea;padding-top:14px">
         <div class="field-hint" style="margin-bottom:10px">
@@ -558,6 +577,7 @@
         <button class="btn-primary" onclick="downloadFile('tg', 'excel')">&#128229; Download Excel</button>
         <button class="btn-outline" onclick="downloadFile('tg', 'json')">{ } JSON</button>
         <button class="btn-outline" onclick="jiraOpenModal('tg')">&#128196; Export to Jira</button>
+        <button class="btn-outline" onclick="pmOpen()">&#128506; Process Map</button>
         <button class="btn-ghost" onclick="tgResetToIdle()">&#8617; New Generation</button>
       </div>
     </div>
@@ -659,6 +679,13 @@
         <button class="btn-outline" onclick="releaseDiffToggle()" id="release-diff-toggle-btn">&#8646; Release Diff</button>
         <div class="header-badge impact-badge" id="ia-risk-badge" style="display:none"></div>
       </div>
+    </div>
+
+    <!-- Release Assurance continuous cycle (Phase 9) — scoped accounts only -->
+    <div id="ia-release-assurance-card" class="card hidden" style="border-top:3px solid var(--ib-charcoal)">
+      <div class="card-title" style="margin-bottom:2px">Release Assurance Cycle</div>
+      <div style="font-size:11.5px;color:var(--ib-text-2);margin-bottom:10px">Analyze the release, cross-check it against the config book, then track pre- and post-release testing — one continuous loop, not a one-off report.</div>
+      <div id="ia-release-assurance-body"><div style="color:var(--ib-text-2);font-size:13px">Loading…</div></div>
     </div>
 
     <!-- Release-over-Release Diff panel (collapsible) -->
@@ -785,7 +812,7 @@
 
         <div id="ia-idle-state">
           <div class="card">
-            <div class="card-title">Release Notes Input</div>
+            <div class="card-title">Config Workbook / Release Analysis Input</div>
             <div class="input-toggle">
               <button class="toggle-btn active" id="ia-btn-paste" onclick="iaToggleInput('paste')">Paste Text</button>
               <button class="toggle-btn" id="ia-btn-file" onclick="iaToggleInput('file')">Upload File</button>
@@ -802,7 +829,7 @@
                 <div class="drop-icon" id="ia-drop-icon">
                   <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#ea1b3d" stroke-width="1.5"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
                 </div>
-                <div class="drop-text" id="ia-drop-text">Drop release notes or a config workbook here</div>
+                <div class="drop-text" id="ia-drop-text">Drop a config workbook or release analysis file here</div>
                 <div class="drop-sub" id="ia-drop-sub">PDF &middot; DOCX &middot; XLSX &middot; CSV &mdash; up to 30 MB each &middot; or <span class="drop-link">browse files</span></div>
               </div>
               <div id="ia-file-info" class="file-info-bar hidden"></div>
@@ -1128,6 +1155,16 @@
             </select>
           </div>
           <div class="field-hint mt-2">Longer videos and more frames = more API calls and time. Start with defaults.</div>
+        </div>
+
+        <div class="card">
+          <div class="field-group" style="margin:0">
+            <label class="field-label">Project <span class="optional-tag">optional</span></label>
+            <select id="vc-project-select" class="field-input">
+              <option value="">No Project</option>
+            </select>
+            <div class="field-hint mt-2">Links this video's extracted process/test case into that project's Knowledge Graph.</div>
+          </div>
         </div>
 
       </div>
@@ -1597,6 +1634,13 @@
             <textarea id="cr-release-notes" class="field-input" rows="4"
               placeholder="Paste Oracle release notes to highlight which config items are touched by this release..."></textarea>
             <div class="field-hint">Pasting notes escalates affected items to HIGH risk and tags them as release-touched.</div>
+          </div>
+          <div class="field-group mt-3">
+            <label class="field-label">Project <span class="optional-tag">optional</span></label>
+            <select id="cr-project-select" class="field-input">
+              <option value="">No Project</option>
+            </select>
+            <div class="field-hint">Link this review to a project's Release Assurance cycle (Config Book Cross-Check stage).</div>
           </div>
           <div class="field-group mt-3">
             <label class="field-label checkbox-label">
@@ -2381,13 +2425,17 @@
     <div style="color:var(--ib-text-2);font-size:13px">Loading…</div>
   </div>
 
-  <!-- Primary action bar -->
-  <div class="card" style="margin-top:14px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;padding:22px;background:linear-gradient(180deg,#fff7f8 0%,#ffffff 100%);border:1px solid var(--ib-red-soft)">
-    <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px">
-      <select id="automation-suite-select" class="field-input" style="width:auto" onchange="_automationUpdateRunButtonLabel()">
+  <!-- Primary action bar — only for accounts with no project-scoped Active
+       Automation Suites list (which already has its own per-suite Run
+       Suite buttons); hidden, not removed, so the element IDs below stay
+       valid for the run-in-progress state helpers either way. -->
+  <div class="card" id="automation-run-bar" style="margin-top:14px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;padding:24px;background:linear-gradient(180deg,#fff7f8 0%,#ffffff 100%);border:1px solid var(--ib-red-soft)">
+    <div style="font-size:10.5px;font-weight:700;color:var(--ib-text-2);text-transform:uppercase;letter-spacing:.06em">Run a Suite</div>
+    <div style="display:flex;flex-wrap:wrap;align-items:stretch;justify-content:center;gap:10px">
+      <select id="automation-suite-select" class="field-input automation-run-select" onchange="_automationUpdateRunButtonLabel()">
         <!-- Options populated from AutomationDataProvider.getSuiteOptions() -->
       </select>
-      <button class="btn-primary" id="automation-run-btn" onclick="automationRunSimulate()" style="font-size:15px;padding:12px 28px">&#9654; Run Regression Automation</button>
+      <button class="btn-primary automation-run-btn" id="automation-run-btn" onclick="automationRunSimulate()">&#9654; Run Regression Automation</button>
     </div>
     <div id="automation-run-status" style="font-size:13px;color:var(--ib-text-2);min-height:18px;width:100%"></div>
   </div>
@@ -2395,10 +2443,16 @@
   <!-- Executive KPI row -->
   <div class="stats-row" id="automation-kpi-row" style="grid-template-columns:repeat(auto-fill,minmax(150px,1fr));margin-top:14px"></div>
 
+  <!-- Active Automation Suites (Phase 5) -->
+  <div class="card" id="automation-suites-card" style="margin-top:14px">
+    <div class="card-title" style="margin-bottom:10px">Active Automation Suites</div>
+    <div id="automation-suites-list"><div style="color:var(--ib-text-2);font-size:13px">Loading…</div></div>
+  </div>
+
   <!-- ═══ RUN HISTORY (always visible, directly under the dashboard) ═══ -->
   <div class="card" style="margin-top:14px">
     <div class="card-title" style="margin-bottom:10px">Run History <span style="font-weight:400;color:var(--ib-text-2);font-size:12px">&mdash; most recent execution first</span></div>
-    <div style="overflow-x:auto">
+    <div style="overflow:auto;max-height:520px;border:1px solid var(--border);border-radius:6px">
       <table class="tc-steps-table" style="width:100%">
         <thead>
           <tr><th>Execution</th><th>Release</th><th>Environment</th><th>Scope</th><th>Tests</th><th>Passed</th><th>Failed</th><th>Pass Rate</th><th>Status</th><th>Date</th></tr>
@@ -2431,7 +2485,7 @@
         <option value="">All Automation Statuses</option>
       </select>
     </div>
-    <div style="overflow-x:auto">
+    <div style="overflow:auto;max-height:520px;border:1px solid var(--border);border-radius:6px">
       <table class="tc-steps-table" style="width:100%">
         <thead>
           <tr>
@@ -2446,7 +2500,7 @@
 
   <!-- Automation coverage by module -->
   <div id="automation-panel-coverage" class="card" style="margin-top:0;border-top-left-radius:0">
-    <div class="card-title" style="margin-bottom:12px">Automation Coverage by Module</div>
+    <div class="card-title" style="margin-bottom:12px">Automation Coverage by Pillar</div>
     <div id="automation-coverage-bars" style="display:flex;flex-direction:column;gap:10px"></div>
   </div>
 
@@ -2454,7 +2508,7 @@
   <div id="automation-panel-comparison" class="card hidden" style="margin-top:0;border-top-left-radius:0">
     <div class="card-title">Release Regression Comparison (26B vs 26C)</div>
     <p style="font-size:12px;color:var(--ib-text-2);margin:4px 0 12px">The same representative regression scenarios, executed against the 26B production baseline and 26C on our Test instance ahead of its August 2026 GA.</p>
-    <div style="overflow-x:auto">
+    <div style="overflow:auto;max-height:520px;border:1px solid var(--border);border-radius:6px">
       <table class="tc-steps-table" style="width:100%">
         <thead>
           <tr><th>Test Scenario</th><th>Module</th><th>26B Result</th><th>26C Result</th><th>Comparison</th><th>Impact</th></tr>
@@ -2470,7 +2524,7 @@
   <div id="automation-panel-impacted" class="card hidden" style="margin-top:0;border-top-left-radius:0">
     <div class="card-title">Failed &amp; Impacted Tests</div>
     <p style="font-size:12px;color:var(--ib-text-2);margin:4px 0 12px">Tests requiring attention after the release comparison &mdash; connects conceptually to Release Impact Analysis findings.</p>
-    <div style="overflow-x:auto">
+    <div style="overflow:auto;max-height:520px;border:1px solid var(--border);border-radius:6px">
       <table class="tc-steps-table" style="width:100%">
         <thead>
           <tr><th>Test ID</th><th>Name</th><th>Module</th><th>Release</th><th>Failure Type</th><th>Severity</th><th>Status</th><th>Recommended Action</th></tr>
@@ -2526,6 +2580,8 @@
       <!-- Type tab bar -->
       <div class="platform-type-tabs" id="kg-type-tabs">
         <button class="platform-type-tab active" data-type="test_case"     onclick="kgTabSelect(this)">Test Cases</button>
+        <button class="platform-type-tab"         data-type="process"      onclick="kgTabSelect(this)">Business Processes</button>
+        <button class="platform-type-tab"         data-type="requirement"  onclick="kgTabSelect(this)">Requirements</button>
         <button class="platform-type-tab"         data-type="module"       onclick="kgTabSelect(this)">Modules</button>
         <button class="platform-type-tab"         data-type="kb_entry"     onclick="kgTabSelect(this)">KB Entries</button>
         <button class="platform-type-tab"         data-type="e2e_scenario" onclick="kgTabSelect(this)">E2E Scenarios</button>
@@ -2533,9 +2589,13 @@
         <button class="platform-type-tab"         data-type="change"       onclick="kgTabSelect(this)">Changes</button>
       </div>
 
-      <!-- Search -->
-      <div style="margin-bottom:12px">
+      <!-- Search + project filter -->
+      <div style="margin-bottom:12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap">
         <input type="text" id="kg-search-input" class="field-input" placeholder="Filter by name…" style="max-width:320px" oninput="kgSearch()" />
+        <select id="kg-project-select" class="field-input" style="max-width:220px" onchange="kgProjectFilterChanged()">
+          <option value="">All Projects</option>
+        </select>
+        <button class="btn-outline" id="kg-view-process-map-btn" style="display:none;font-size:12px;padding:6px 14px" onclick="pmOpenForProject(window._kgProjectFilter)">View Process Map</button>
       </div>
 
       <!-- Results -->
@@ -2571,6 +2631,204 @@
   </div>
 
 </div><!-- /page-platform-kg -->
+
+<div id="page-projects" class="page hidden">
+  <div class="page-header">
+    <div>
+      <div class="page-eyebrow">Implementation Tracking</div>
+      <h1 class="page-title">Projects</h1>
+      <p class="page-subtitle">Every copilot project's knowledge graph, process coverage, and manual test execution history in one place</p>
+    </div>
+    <div style="display:flex;gap:8px;align-self:flex-start">
+      <button class="btn-primary" onclick="pdShowCreateForm()">+ New Project</button>
+      <button class="btn-outline" onclick="pdInit(true)">&#8635; Refresh</button>
+    </div>
+  </div>
+
+  <div id="pd-list-view">
+    <div id="pd-create-form" class="card hidden" style="margin-bottom:14px">
+      <div class="card-title">New Project</div>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:10px">
+        <div class="field-group" style="flex:1;min-width:200px">
+          <label class="field-label">Name <span class="required">*</span></label>
+          <input type="text" id="pd-new-name" class="field-input" placeholder="e.g. Acme Fusion Implementation" />
+        </div>
+        <div class="field-group" style="flex:1;min-width:200px">
+          <label class="field-label">Client <span class="required">*</span></label>
+          <input type="text" id="pd-new-client" class="field-input" placeholder="e.g. Acme Corp" />
+        </div>
+        <div class="field-group" style="flex:1;min-width:200px">
+          <label class="field-label">Modules in scope <span class="optional-tag">optional</span></label>
+          <input type="text" id="pd-new-modules" class="field-input" placeholder="Comma-separated, e.g. Manufacturing, SCM" />
+        </div>
+        <div class="field-group" style="min-width:160px">
+          <label class="field-label">Go-live date <span class="optional-tag">optional</span></label>
+          <input type="date" id="pd-new-golive" class="field-input" />
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:14px">
+        <button class="btn-primary" onclick="pdCreateProject()">Create Project</button>
+        <button class="btn-outline" onclick="pdHideCreateForm()">Cancel</button>
+      </div>
+      <div id="pd-create-error" style="color:#991b1b;font-size:12px;margin-top:8px"></div>
+    </div>
+
+    <div id="pd-list" class="card">
+      <div style="color:var(--ib-text-2);font-size:13px;padding:8px">Loading projects…</div>
+    </div>
+  </div>
+
+  <div id="pd-detail-view" class="hidden">
+    <button class="btn-outline" style="margin-bottom:14px" onclick="pdShowList()">&larr; Back to Projects</button>
+
+    <!-- Command Center header strip (Phase 5) -->
+    <div class="card" id="pd-cc-header" style="margin-bottom:14px">
+      <div style="color:var(--ib-text-2);font-size:13px;padding:8px">Loading…</div>
+    </div>
+
+    <!-- Status row (Phase 6) — icon-led tiles, spacious hero band -->
+    <div id="pd-cc-status-row" class="pd-hero-band"></div>
+
+    <!-- What You Can Do (Phase 8) — merged Quick Actions + Platform Capabilities.
+         Both used to list the same destinations twice (verb-first vs noun-first);
+         this is the single click-through, each tile carrying a real metric. -->
+    <div class="card" style="margin-bottom:14px;background:var(--gray-bg);border-color:var(--border)">
+      <div class="card-title">What You Can Do</div>
+      <div style="font-size:12px;color:var(--ib-text-2);margin-bottom:10px">The full testing platform for this implementation — not just release analysis.</div>
+      <div id="pd-feature-strip" class="pd-feature-strip"></div>
+    </div>
+
+    <div id="pd-detail-panel-overview">
+      <div id="pd-detail-meta" class="hidden"></div>
+
+      <div class="card">
+        <div class="card-title">Attention Required</div>
+        <div style="font-size:12px;color:var(--ib-text-2);margin-bottom:10px">Deterministic evidence gaps, ordered by severity — every item traces to a real requirement, test case, or execution record, never a guessed score.</div>
+        <div id="pd-attention-list"><div style="color:var(--ib-text-2);font-size:13px;padding:8px">Loading…</div></div>
+      </div>
+
+      <div class="card" style="margin-top:14px">
+        <div style="display:flex;align-items:center;justify-content:space-between">
+          <div class="card-title">Recent Activity</div>
+          <a href="javascript:void(0)" onclick="navigateTo('run-history')" style="font-size:12px;color:var(--ib-red);font-weight:600">View all &rarr;</a>
+        </div>
+        <div id="pd-executions-list"><div style="color:var(--ib-text-2);font-size:13px;padding:8px">Loading executions…</div></div>
+      </div>
+    </div>
+  </div>
+</div><!-- /page-projects -->
+
+<!-- Test Management (Phase 7) — dedicated, paginated page for the project's
+     full test-case set (promoted out of the Command Center's old Test
+     Repository tab, which didn't scale past a few dozen rows). -->
+<div id="page-test-mgmt" class="page hidden">
+  <div class="page-header">
+    <div>
+      <div class="page-eyebrow">Quality Engineering</div>
+      <h1 class="page-title">Test Management</h1>
+      <p class="page-subtitle">Every test case in this project's Knowledge Graph — searchable, filterable, and traceable to its module and requirement.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px">
+      <input type="text" id="tm-search" class="field-input" placeholder="Search test cases…" style="max-width:220px" oninput="tmApplyFilters()" />
+      <select id="tm-filter-module" class="field-input" style="max-width:170px" onchange="tmApplyFilters()"><option value="">All Modules</option></select>
+      <select id="tm-filter-type" class="field-input" style="max-width:170px" onchange="tmApplyFilters()"><option value="">All Test Types</option></select>
+      <select id="tm-filter-automation" class="field-input" style="max-width:170px" onchange="tmApplyFilters()">
+        <option value="">All Automation Status</option>
+        <option value="Automated">Automated</option>
+        <option value="Manual">Manual</option>
+      </select>
+      <select id="tm-filter-result" class="field-input" style="max-width:170px" onchange="tmApplyFilters()">
+        <option value="">All Latest Results</option>
+        <option value="pass">Passed</option>
+        <option value="fail">Failed</option>
+        <option value="blocked">Blocked</option>
+        <option value="not_run">Not Run</option>
+      </select>
+      <button class="btn-outline" onclick="tmClearFilters()">Clear Filters</button>
+    </div>
+    <div id="tm-count" style="font-size:12px;color:var(--ib-text-2);margin-bottom:8px"></div>
+    <div style="overflow:auto;max-height:640px;border:1px solid var(--border);border-radius:6px">
+      <table class="data-table">
+        <thead><tr>
+          <th>Test ID</th><th>Test Case Name</th><th>Module</th><th>Test Type</th>
+          <th>Automation Status</th><th>Latest Result</th><th>Last Executed</th><th>Record Result</th>
+        </tr></thead>
+        <tbody id="tm-tbody"><tr><td colspan="8" style="padding:10px;color:var(--ib-text-2)">Loading…</td></tr></tbody>
+      </table>
+    </div>
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-top:14px">
+      <div id="tm-page-label" style="font-size:12px;color:var(--ib-text-2)"></div>
+      <div style="display:flex;gap:8px">
+        <button class="btn-outline" id="tm-prev" onclick="tmGoPage(-1)">&larr; Prev</button>
+        <button class="btn-outline" id="tm-next" onclick="tmGoPage(1)">Next &rarr;</button>
+      </div>
+    </div>
+  </div>
+</div><!-- /page-test-mgmt -->
+
+<!-- Run History (Phase 7) — dedicated, paginated past-executions view
+     (manual + automated), promoted out of the Command Center's capped
+     "Recent Activity" list. Real records only, no fabricated trend data. -->
+<div id="page-run-history" class="page hidden">
+  <div class="page-header">
+    <div>
+      <div class="page-eyebrow">Quality Engineering</div>
+      <h1 class="page-title">Run History</h1>
+      <p class="page-subtitle">Every recorded execution for this project — manual and automated — newest first.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px">
+      <input type="text" id="rh-search" class="field-input" placeholder="Search by test case…" style="max-width:220px" oninput="rhApplyFilters()" />
+      <select id="rh-filter-source" class="field-input" style="max-width:170px" onchange="rhApplyFilters()">
+        <option value="">All Sources</option>
+        <option value="manual">Manual</option>
+        <option value="automated">Automated</option>
+      </select>
+      <select id="rh-filter-result" class="field-input" style="max-width:170px" onchange="rhApplyFilters()">
+        <option value="">All Results</option>
+        <option value="pass">Passed</option>
+        <option value="fail">Failed</option>
+        <option value="blocked">Blocked</option>
+      </select>
+      <button class="btn-outline" onclick="rhClearFilters()">Clear Filters</button>
+    </div>
+    <div id="rh-count" style="font-size:12px;color:var(--ib-text-2);margin-bottom:8px"></div>
+    <div style="overflow:auto;max-height:640px;border:1px solid var(--border);border-radius:6px">
+      <table class="data-table">
+        <thead><tr>
+          <th>Date</th><th>Test Case</th><th>Release</th><th>Source</th>
+          <th>Result</th><th>Executed By</th><th>Evidence</th>
+        </tr></thead>
+        <tbody id="rh-tbody"><tr><td colspan="7" style="padding:10px;color:var(--ib-text-2)">Loading…</td></tr></tbody>
+      </table>
+    </div>
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-top:14px">
+      <div id="rh-page-label" style="font-size:12px;color:var(--ib-text-2)"></div>
+      <div style="display:flex;gap:8px">
+        <button class="btn-outline" id="rh-prev" onclick="rhGoPage(-1)">&larr; Prev</button>
+        <button class="btn-outline" id="rh-next" onclick="rhGoPage(1)">Next &rarr;</button>
+      </div>
+    </div>
+  </div>
+</div><!-- /page-run-history -->
+
+<!-- Execution Run Detail Modal (Phase 4) -->
+<div id="exec-run-modal" class="modal-overlay hidden">
+  <div class="modal-box" style="max-width:640px">
+    <div class="modal-header">
+      <div class="card-title" style="margin:0">Execution Evidence</div>
+      <button class="modal-close" onclick="execRunModalClose()">&times;</button>
+    </div>
+    <div class="modal-body" id="exec-run-modal-body" style="max-height:70vh;overflow-y:auto">
+      <div style="color:var(--ib-text-2);font-size:13px;padding:8px">Loading…</div>
+    </div>
+  </div>
+</div><!-- /exec-run-modal -->
 
 
 <!-- ─────────────── PAGE: TAXONOMY COVERAGE ─────────────── -->
@@ -2789,7 +3047,7 @@
 </main>
 
 <script src="automation_data.js?v=20260731a"></script>
-<script src="portal.js?v=20260731a"></script>
+<script src="portal.js?v=20260807m"></script>
 
 <!-- ─── Navigation Warning Modal ─────────────────────────────────── -->
 <div id="nav-warn-modal" class="modal-overlay hidden">
@@ -2898,6 +3156,27 @@
   </div>
 </div>
 
+<div id="automation-failures-modal" class="tc-modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="automation-failures-modal-title">
+  <div class="tc-modal-box" style="max-width:640px">
+    <div class="tc-modal-header">
+      <div class="tc-modal-header-left">
+        <span class="tc-modal-eyebrow">Last Execution</span>
+        <h2 class="tc-modal-title" id="automation-failures-modal-title">Failures</h2>
+        <div class="tc-modal-meta" id="automation-failures-modal-meta"></div>
+      </div>
+      <div class="tc-modal-header-right">
+        <button class="tc-modal-close-btn" onclick="automationFailuresModalClose()" title="Close">&#10005;</button>
+      </div>
+    </div>
+    <div class="tc-modal-body">
+      <div id="automation-failures-modal-body" style="max-height:60vh;overflow:auto"></div>
+    </div>
+    <div class="tc-modal-footer">
+      <button class="btn-secondary" onclick="automationFailuresModalClose()">Close</button>
+    </div>
+  </div>
+</div>
+
 <!-- ══════════════════════════════════════════════════════════════
      Test Case Detail Modal
      Opens when user clicks "View Test Cases" on a completed job.
@@ -2960,6 +3239,20 @@
         </div>
       </div>
 
+      <!-- Execution History (Phase 5) — only shown when opened from a project context -->
+      <div id="tc-exec-history-section" class="tc-section hidden">
+        <h3 class="tc-section-title">Execution History</h3>
+        <div style="overflow-x:auto">
+          <table class="data-table">
+            <thead><tr>
+              <th>Execution Date</th><th>Test Cycle</th><th>Environment</th><th>Source</th>
+              <th>Result</th><th>Duration</th><th>Executed By</th><th>Evidence</th>
+            </tr></thead>
+            <tbody id="tc-exec-history-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
     </div><!-- /body -->
 
     <!-- Footer: navigation + counter -->
@@ -2974,6 +3267,38 @@
 
   </div><!-- /tc-modal-box -->
 </div><!-- /tc-detail-modal -->
+
+<!-- ─────────────── PROCESS MAP MODAL ─────────────── -->
+<div id="pm-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="pm-modal-title">
+  <div class="modal-box" style="max-width:1120px;max-height:88vh">
+    <div class="modal-header">
+      <div>
+        <div class="modal-title" id="pm-modal-title">Process Map</div>
+        <div id="pm-modal-note" style="font-size:11px;color:var(--ib-text-2);margin-top:2px">
+          Business processes extracted from the source document, in document order &mdash; not a mined or observed usage flow.
+          <span id="pm-map-type-note"></span>
+        </div>
+      </div>
+      <button class="modal-close" onclick="pmClose()">&times;</button>
+    </div>
+    <div class="modal-body" style="padding:14px 20px;overflow:auto">
+      <div id="pm-toolbar" style="display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap">
+        <button class="btn-outline" style="font-size:11px;padding:5px 10px" onclick="pmSelectAllUncovered()">Select All Uncovered</button>
+        <button class="btn-outline" style="font-size:11px;padding:5px 10px" onclick="pmClearSelection()">Clear Selection</button>
+        <span id="pm-selection-count" style="font-size:11px;color:var(--ib-text-2)">0 selected</span>
+        <button class="btn-primary" style="font-size:11px;padding:5px 12px;margin-left:auto" id="pm-generate-btn" onclick="pmGenerateSelected()" disabled>Generate Test Cases for Selected</button>
+      </div>
+      <div style="display:flex;gap:16px;align-items:flex-start">
+        <div id="pm-graph-wrap" style="flex:1;min-width:0;overflow:auto;border:1px solid #e5e7eb;border-radius:6px;background:#fafafa;max-height:60vh">
+          <div id="pm-graph-loading" style="padding:40px;text-align:center;color:var(--ib-text-2);font-size:13px">Loading process map&hellip;</div>
+        </div>
+        <div id="pm-detail-panel" style="width:280px;flex-shrink:0;border:1px solid #e5e7eb;border-radius:6px;padding:14px;font-size:12px;color:#374151;max-height:60vh;overflow:auto">
+          <div style="color:var(--ib-text-2)">Click a node to see its detail here.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div><!-- /pm-modal -->
 
 
 </body>

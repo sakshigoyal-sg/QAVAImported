@@ -1,0 +1,34 @@
+{
+  "kb_id": "7595c367-055c-4284-a393-e62e4eda43b7",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T22:33:58.080328+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T22:33:58.080328+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "General Ledger",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "faigl",
+    "guide_title": "Implementing Enterprise Structures and General Ledger",
+    "chapter_title": "Overview of Diagnostic Tests for Enterprise Structures Setup",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/faigl/overview-of-diagnostic-tests-for-enterprise-structures-setup.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faigl",
+    "financials",
+    "general ledger",
+    "oracle_docs"
+  ],
+  "content": "Oracle Financials \u2014 General Ledger: Implementing Enterprise Structures and General Ledger. Chapter: Overview of Diagnostic Tests for Enterprise Structures Setup. Sections: . You can run diagnostic tests to perform a health check and data validation on the data for these enterprise structure setups. Chart of accounts Value sets and values Account hierarchies versions Accounting calendars Legal entities and legal reporting\nunits Ledgers setup To access the Diagnostic Dashboard and run the diagnostic\ntests, you must be granted the Application Diagnostics Regular User\njob role. After you have been granted the role, you can run the diagnostics\ntests by selecting the Run Diagnostics Tests link in the Settings and Actions menu. Note: If you have the Application Diagnostics Viewer job\nrole, you can view the diagnostic test results, but not run the diagnostic\ntests.",
+  "chapter_title": "Overview of Diagnostic Tests for Enterprise Structures Setup",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/faigl/overview-of-diagnostic-tests-for-enterprise-structures-setup.html",
+  "guide_title": "Implementing Enterprise Structures and General Ledger",
+  "product": "General Ledger",
+  "pillar": "Financials"
+}

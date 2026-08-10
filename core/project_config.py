@@ -242,6 +242,47 @@ def delete_test_data_catalog(client_name: str) -> bool:
     return False
 
 
+# ── Per-project presentation display fields (Phase 5) ───────────────────────
+# copilot_projects has no oracle_release/environment/test_cycle columns (and
+# adding them there would be a schema change for what is, today, only display
+# text for one client-presentation account). Same file-based per-entity JSON
+# pattern as the test-data catalog above, keyed by project_id instead of
+# client_name — the single source every screen (Command Center header,
+# Automation Dashboard hero, Release Assurance) reads through, so none of them
+# can independently drift from another (see Phase 5 plan §16).
+
+_PRESENTATION_DIR = Path(__file__).parent.parent / "data" / "project_presentation"
+
+
+def _presentation_path(project_id: int) -> Path:
+    return _PRESENTATION_DIR / f"{int(project_id)}.json"
+
+
+def save_presentation_config(project_id: int, config: dict) -> None:
+    """config keys: application, release, test_cycle, environment,
+    latest_release_assessment_job_id (any subset — merges onto the existing
+    file rather than requiring every key every call)."""
+    _PRESENTATION_DIR.mkdir(parents=True, exist_ok=True)
+    existing = load_presentation_config(project_id)
+    existing.update({k: v for k, v in (config or {}).items() if v is not None})
+    _presentation_path(project_id).write_text(json.dumps(existing, indent=2))
+    logger.info("Presentation config saved for project %s: %s", project_id, list(existing.keys()))
+
+
+def load_presentation_config(project_id: int) -> dict:
+    """Returns {} (never raises) when no presentation config has been saved for
+    this project — callers should fall back to neutral placeholders, not crash,
+    since most projects never opt into this display layer."""
+    path = _presentation_path(project_id)
+    if not path.exists():
+        return {}
+    try:
+        return json.loads(path.read_text())
+    except Exception as e:
+        logger.warning("Failed to load presentation config for project %s: %s", project_id, e)
+        return {}
+
+
 def build_catalog_prompt_block(catalog: dict[str, list[str]]) -> str:
     """Render a client's catalog as an instruction block for the generation prompt."""
     if not catalog:

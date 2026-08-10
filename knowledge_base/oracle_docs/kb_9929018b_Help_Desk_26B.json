@@ -1,0 +1,35 @@
+{
+  "kb_id": "9929018b-9592-4996-85dd-89d50bc40f59",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T23:12:26.677681+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T23:12:26.677681+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Help Desk",
+    "oracle_release": "26B",
+    "pillar": "CX",
+    "guide_code": "faurd",
+    "guide_title": "Using Help Desk",
+    "chapter_title": "View and Update a Help Desk Request",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/fusion-service/faurd/view-and-update-a-help-desk-request.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "close the request",
+    "cx",
+    "faurd",
+    "help desk",
+    "oracle_docs"
+  ],
+  "content": "Oracle CX \u2014 Help Desk: Using Help Desk. Chapter: View and Update a Help Desk Request. Sections: Close the Request. Here's how you view and update a help desk\nrequest. From My Help, click on the name of the help desk\nrequest that you want to view or edit. Here, you view the request, or add and read messages\nbetween you and the agent that's assigned to the request. Click the bullet list icon to edit more details,\nadd and read messages a message, or add attachments. Close the Request You can close the request by selecting Close Help\nDesk Request from the drop down list in the Assistant. Enter a Close Request Description and click Save . You now see the request is in a resolved status in\nthe summary region. When you go Back to the My Help page, you also see\nthe request in the resolved status in the View My Requests list.",
+  "chapter_title": "View and Update a Help Desk Request",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/fusion-service/faurd/view-and-update-a-help-desk-request.html",
+  "guide_title": "Using Help Desk",
+  "product": "Help Desk",
+  "pillar": "CX"
+}

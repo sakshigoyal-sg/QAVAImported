@@ -1,0 +1,37 @@
+{
+  "kb_id": "58093346-e1b0-43d2-947e-59bcb9511f39",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T22:49:17.888828+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T22:49:17.888828+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Goal Management",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faugm",
+    "guide_title": "Using Goal Management",
+    "chapter_title": "How You Make Performance Goals Available to Workers",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faugm/how-you-make-performance-goals-available-to-workers.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "assign goals to workers",
+    "chapter",
+    "faugm",
+    "goal management",
+    "hcm",
+    "oracle_docs",
+    "share goals with organization",
+    "share goals with others"
+  ],
+  "content": "Oracle HCM \u2014 Goal Management: Using Goal Management. Chapter: How You Make Performance Goals Available to Workers. Sections: Assign Goals to Workers, Share Goals with Organization, Share Goals with Others. HR specialists and managers, if allowed, can assign goals to workers\nso that they can adapt the assigned goals to their particular requirements. Managers can allocate goals to workers in these ways: Add goals to the workers from the Goals\ntab in the worker's person spotlight. Add goals to the selected workers\non the Goals and Performance Overview page. Mark a goal as a goal that can be shared\nwith the organization while adding or editing a goal on the Goals\npage of the manager. Share goals with workers and colleagues\non the manager's Goals page. Add goals in the Performance Goals\nsection of a worker's performance document or import another worker's\ngoals to the performance document of a worker. HR specialists can allocate goals to workers in these\nways: Add goals in the Goals section\nwhile creating or editing a mass assignment process. Add goals in the Goals section\nwhile creating or editing a goal plan. Add a performance goal while conducting\na talent review meeting. Assign Goals to Workers This table describes methods that different\nroles use to assign goals to workers. Role Description Managers Managers can assign their own goals, add new ones,\nor use existing goals from the goal library. They can assign goals\nto all their direct reports or a specific direct report. When a primary\ngoal plan is active, managers can also assign goals to people who\ndon't directly report to them. When managers assign their own goals to workers,\nthe workers' goals are aligned automatically to the manager's goal. Managers can cascade goals using goal assignment.\nSenior managers can assign their goal to other managers who report\nto them. The line managers can in turn assign the goals to their direct\nreports. They can assign the goals exactly as they're, or change them\nto fit the population to which they're assigning the goals. HR specialists HR specialists can assign goals to workers by creating\na goal plan associated with a review period for a specific population\nand adding goals to the plan. The HR specialist can add goals directly\nto the plan either before or after creating it. Depending upon the\ngoal plan settings, HR specialists can add additional goals to the\nplan. Note: If you have an active primary goal plan, all goals\nare assigned to the primary goal plan of the selected review period\nand worker job assignment. HR specialists can use mass assignment requests,\napplication-generated spreadsheets, and other tools such as data loaders\nto assign goals to workers. Share Goals with Organization Goal administrators or organization owners\ncan share their goals and make them available for workers in their\nhierarchy. These goals are labeled as Organization Goal in the Goals\npage. The people who report to the person sharing the goal can see\nthese goals in the Organization Goals subsection of the Goals Shared\nwith Me section of their goal page. They can add these organization\ngoals as their own goals. Share Goals with Others Managers can share goals with their direct\nand",
+  "chapter_title": "How You Make Performance Goals Available to Workers",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faugm/how-you-make-performance-goals-available-to-workers.html",
+  "guide_title": "Using Goal Management",
+  "product": "Goal Management",
+  "pillar": "HCM"
+}

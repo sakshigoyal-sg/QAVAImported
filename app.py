@@ -145,6 +145,7 @@ class JobType(str, Enum):
     IMPACT_ANALYSIS = "impact_analysis"
     VIDEO_ANALYSIS = "video_analysis"
     FDD_GENERATION  = "fdd_generation"
+    AUTOMATED_EXECUTION = "automated_execution"
 
 
 @dataclass
@@ -165,6 +166,7 @@ class Job:
     params: dict = field(default_factory=dict)
     result: Optional[dict] = None
     log: list = field(default_factory=list)  # timestamped step log — polled live by the UI
+    project_id: Optional[int] = None  # optional copilot_projects link — see core/knowledge_graph/ingestion.py
 
 
 JOB_STORE: dict[str, Job] = {}
@@ -289,6 +291,21 @@ def _sanitize_error(msg: str) -> str:
     if not msg:
         return msg
     return _API_KEY_RE.sub("[REDACTED]", str(msg))
+
+
+def _resolve_release_phase(project: dict) -> Optional[str]:
+    """Resolved once at execution_runs row creation time (Phase 9) — 'pre_release'
+    if now is before the project's go_live_date, 'post_release' if on/after it.
+    None when the project has no go_live_date, so the Release Assurance cycle
+    view shows an honest 'not applicable' state instead of guessing."""
+    go_live_date = (project or {}).get("go_live_date")
+    if not go_live_date:
+        return None
+    try:
+        go_live_ts = datetime.strptime(go_live_date[:10], "%Y-%m-%d").timestamp()
+    except (ValueError, TypeError):
+        return None
+    return "post_release" if time.time() >= go_live_ts else "pre_release"
 
 
 def _resolve_ai_config(params: dict) -> tuple:
@@ -800,6 +817,23 @@ async def run_generation_job(job_id: str, file_path: str, params: dict, user_id:
                             f"({rq.get('duplicates_skipped', 0)} duplicates skipped)")
         except Exception as _kb_err:
             logger.warning(f"[Job {job_id[:8]}] Review queue save skipped: {_kb_err}")
+        # Knowledge-graph ingestion: additive, best-effort — a graph write failure
+        # must never fail the job itself, same posture as the review-queue save
+        # above. Only fires when this job is attached to a project; the common
+        # case today (no project chosen) intentionally writes nothing, since
+        # there's no project-scoped graph to attach a one-off job's knowledge to.
+        if job.project_id is not None:
+            try:
+                from core.knowledge_graph.graph import KnowledgeGraph
+                from core.knowledge_graph.ingestion import submit_observations
+                from core.knowledge_graph.producers.test_generation import build_observation_batch
+                _batch = build_observation_batch(str(job.project_id), job_id, requirements, test_data.get("test_cases", []))
+                _ing = await asyncio.to_thread(submit_observations, KnowledgeGraph(), _batch)
+                logger.info(f"[Job {job_id[:8]}] KG ingest: +{_ing.entities_created} new, "
+                            f"{_ing.entities_merged} merged, {_ing.edges_written} edges"
+                            + (f", {len(_ing.errors)} errors" if _ing.errors else ""))
+            except Exception as _kg_err:
+                logger.warning(f"[Job {job_id[:8]}] KG ingestion skipped: {_kg_err}")
         _save_diagnostics_file(job_id, params.get("filename", ""), job.job_type, job.stats,
                                 test_cases=_final_tcs)
         await _db.upsert_job(job, user_id)
@@ -888,6 +922,15 @@ async def run_impact_job(job_id: str, release_text: str, params: dict, user_id: 
             "redwood_changes_count": stats.get("redwood_changes_count", 0),
             "coverage_gaps": len(impact_data.get("coverage_gaps", [])),
         }
+        if job.project_id is not None:
+            try:
+                from core.project_config import save_presentation_config
+                await asyncio.to_thread(
+                    save_presentation_config, job.project_id,
+                    {"latest_release_assessment_job_id": job_id},
+                )
+            except Exception as _link_err:
+                logger.warning(f"[Job {job_id[:8]}] Release-assurance linkage skipped: {_link_err}")
         try:
             await asyncio.to_thread(kb.save_impact_analysis, impact_data, params, job.stats)
         except Exception as _kb_err:
@@ -968,6 +1011,21 @@ async def run_video_job(job_id: str, file_path: str, params: dict, user_id: int 
             await asyncio.to_thread(kb.save_video_analysis, test_case, params, job.stats)
         except Exception as _kb_err:
             logger.warning(f"[Job {job_id[:8]}] Video KB save skipped: {_kb_err}")
+        # Knowledge-graph ingestion: additive, best-effort — same posture as the
+        # test-generation job's KG hook above. Only fires when this job is
+        # attached to a project.
+        if job.project_id is not None:
+            try:
+                from core.knowledge_graph.graph import KnowledgeGraph
+                from core.knowledge_graph.ingestion import submit_observations
+                from core.knowledge_graph.producers.video_discovery import build_observation_batch
+                _batch = build_observation_batch(str(job.project_id), job_id, test_case)
+                _ing = await asyncio.to_thread(submit_observations, KnowledgeGraph(), _batch)
+                logger.info(f"[Job {job_id[:8]}] KG ingest: +{_ing.entities_created} new, "
+                            f"{_ing.entities_merged} merged, {_ing.edges_written} edges"
+                            + (f", {len(_ing.errors)} errors" if _ing.errors else ""))
+            except Exception as _kg_err:
+                logger.warning(f"[Job {job_id[:8]}] KG ingest skipped: {_kg_err}")
         await _db.upsert_job(job, user_id)
         logger.info(f"[Job {job_id[:8]}] Video analysis complete in {elapsed:.1f}s — {steps_count} steps")
 
@@ -980,6 +1038,133 @@ async def run_video_job(job_id: str, file_path: str, params: dict, user_id: int 
         logger.exception(f"[Job {job_id[:8]}] Video job failed: {e}")
     finally:
         _cleanup_file(file_path)
+
+
+# ─── Background: Automated Execution Job (Phase 4) ───────────────────────────
+
+async def run_execution_job(job_id: str, run_id: str, project_id: int, tc_entity_id: str,
+                             definition: dict, environment: str, user_id: int = 0):
+    """Loads the approved ExecutableTest, runs it through automation/runner.py
+    with the real Fusion adapter, writes execution_runs/execution_steps,
+    appends a test_execution_records row (source='automated'), and pushes
+    both the new execution_run producer and the existing execution_feedback
+    producer so the process-level rollup and the Process Map pick up the
+    result — same best-effort KG posture as every other job type."""
+    job = JOB_STORE[job_id]
+    start_time = time.time()
+    try:
+        _update_job(job, JobStatus.ANALYZING, 10, "Preparing execution environment...")
+
+        from automation.executable_step import ExecutableTest
+        from automation.runner import run_execution
+
+        executable_test = ExecutableTest.from_dict(definition)
+        artifact_dir = str(OUTPUT_DIR / "execution_runs" / run_id)
+
+        # Adapter selection: the real Playwright/Fusion adapter when this server is
+        # actually configured for it (ENABLE_FUSION_EXECUTION + real credentials);
+        # otherwise MockAdapter — still a real execution through this exact
+        # pipeline (real DB rows, real KG updates, real evidence engine
+        # classification), just without a real browser target. The adapter
+        # identity is recorded on execution_runs.adapter for logs/diagnostics only
+        # — never the client-facing execution label (Phase 5 plan §9/§18).
+        if settings.enable_fusion_execution:
+            from automation.fusion_playwright_adapter import FusionPlaywrightAdapter
+            adapter = FusionPlaywrightAdapter(run_id=run_id, artifact_dir=artifact_dir)
+        else:
+            from automation.mock_adapter import MockAdapter
+            adapter = MockAdapter(
+                force_fail_step=int(definition.get("force_fail_step") or 0),
+                force_fail_message=definition.get("force_fail_message") or "",
+            )
+
+        _update_job(job, JobStatus.ANALYZING, 30, "Running automated test steps...")
+        result = await asyncio.to_thread(run_execution, run_id, executable_test, adapter, artifact_dir)
+
+        _update_job(job, JobStatus.BUILDING, 80, "Recording evidence...")
+        for sr in result["step_results"]:
+            await _db.create_execution_step(
+                run_id=run_id, step_no=sr.step_no, action=executable_test.steps[sr.step_no - 1].action,
+                target_description=executable_test.steps[sr.step_no - 1].target, status=sr.status,
+                started_at=sr.started_at, completed_at=sr.completed_at,
+                error_message=sr.error_message, screenshot_path=sr.screenshot_path, page_url=sr.page_url,
+            )
+        await _db.complete_execution_run(
+            run_id=run_id, overall_status=result["overall_status"], page_url=result["page_url"],
+            observed_message=result["observed_message"], failure_classification=result["failure_classification"],
+            failure_classification_source=result["failure_classification_source"],
+            trace_path=result["trace_path"], log_path=result["log_path"],
+        )
+
+        _STATUS_TO_RESULT = {"PASSED": "pass", "FAILED": "fail"}
+        exec_result = _STATUS_TO_RESULT.get(result["overall_status"], "blocked")  # ABORTED/ERROR → blocked
+        await _db.create_execution_record(
+            project_id=project_id, job_id=definition.get("job_id", ""), tc_id=definition.get("tc_id", ""),
+            tc_name=definition.get("tc_name", ""), bp_key="", result=exec_result,
+            notes=result["observed_message"], executed_by=user_id,
+            failure_type=result["failure_classification"] or "", source="automated", run_id=run_id,
+        )
+
+        # Best-effort KG update: new EXECUTION_RUN entity + EXECUTED edge, then
+        # the existing execution_feedback rollup — same posture as every other
+        # KG hook in this file (never fails the job itself).
+        try:
+            from core.knowledge_graph.graph import KnowledgeGraph
+            from core.knowledge_graph.ingestion import submit_observations
+            from core.knowledge_graph.entity_types import EntityType
+            from core.knowledge_graph.relations import Relation
+            kg = KnowledgeGraph()
+            tc_entity = kg.get_entity(tc_entity_id)
+            if tc_entity:
+                run_row = await _db.get_execution_run(run_id)
+                from core.knowledge_graph.producers.execution_run import build_observation_batch as build_run_batch
+                tc_source_ref = (tc_entity.get("props") or {}).get("_meta", {}).get("source_ref", "")
+                _batch = build_run_batch(str(project_id), run_row, tc_entity_id, tc_entity["name"], tc_source_ref)
+                await asyncio.to_thread(submit_observations, kg, _batch)
+
+                processes = kg.traverse(tc_entity_id, Relation.TESTS, direction="outgoing", depth=1)
+                bp_key = None
+                direct_process = next((e for e in processes if e["type"] == EntityType.PROCESS.value), None)
+                if direct_process:
+                    bp_key = direct_process["id"]
+                else:
+                    requirement = next((e for e in processes if e["type"] == EntityType.REQUIREMENT.value), None)
+                    if requirement:
+                        parents = kg.traverse(requirement["id"], Relation.PART_OF, direction="outgoing",
+                                               depth=1, entity_type_filter=EntityType.PROCESS)
+                        if parents:
+                            bp_key = parents[0]["id"]
+                if bp_key:
+                    bp_entity = kg.get_entity(bp_key)
+                    if bp_entity:
+                        summary = await _db.get_execution_summary_for_project(project_id)
+                        from core.knowledge_graph.producers.execution_feedback import build_observation_batch as build_feedback_batch
+                        _fb_batch = build_feedback_batch(str(project_id), bp_key, bp_entity["name"],
+                                                          summary.get(bp_key, {}), definition.get("job_id", ""))
+                        await asyncio.to_thread(submit_observations, kg, _fb_batch)
+        except Exception as _kg_err:
+            logger.warning(f"[Job {job_id[:8]}] Execution KG update skipped: {_kg_err}")
+
+        elapsed = time.time() - start_time
+        job.status = JobStatus.COMPLETE
+        job.progress = 100
+        job.message = f"Execution {result['overall_status']} in {elapsed:.1f}s"
+        job.completed_at = time.time()
+        job.result = {"run_id": run_id, "overall_status": result["overall_status"]}
+        job.stats = {"overall_status": result["overall_status"], "elapsed_seconds": round(elapsed, 1),
+                     "step_count": len(result["step_results"]),
+                     "failure_classification": result["failure_classification"]}
+        await _db.upsert_job(job, user_id)
+        logger.info(f"[Job {job_id[:8]}] Automated execution {result['overall_status']} — run {run_id[:8]}")
+
+    except Exception as e:
+        job.status = JobStatus.FAILED
+        job.error = _sanitize_error(str(e))
+        job.progress = 0
+        job.message = f"Failed: {_sanitize_error(str(e))}"
+        await _db.complete_execution_run(run_id=run_id, overall_status="ERROR", observed_message=str(e))
+        await _db.upsert_job(job, user_id)
+        logger.exception(f"[Job {job_id[:8]}] Automated execution job failed: {e}")
 
 
 async def run_batch_job(batch_id: str, file_entries: list, params: dict):
@@ -1610,6 +1795,7 @@ async def auth_login(req: LoginRequest):
         "role": user.get("role", "user"),
         "client_name": user.get("client_name", ""),
         "allowed_features": [f for f in (user.get("allowed_features") or "").split(",") if f],
+        "theme_variant": user.get("theme_variant") or "",
     }
     from core.audit import audit_log, AuditEvent
     audit_log(AuditEvent.LOGIN, user_id=user["id"], metadata={"email": user["email"]})
@@ -1632,6 +1818,7 @@ async def auth_me(current_user: dict = Depends(get_current_user)):
         "role":            current_user.get("role", "user"),
         "client_name":     current_user.get("client_name", ""),
         "allowed_features": [f for f in (current_user.get("allowed_features") or "").split(",") if f],
+        "theme_variant":   current_user.get("theme_variant") or "",
         "saved_keys":      _mask_saved_keys(saved_keys),
         "saved_providers": list(saved_keys.keys()),
     }
@@ -1672,6 +1859,7 @@ async def upload_document(
     notify_webhook: str = Form(default=""),
     client_name: str = Form(default=""),
     project_context: str = Form(default=""),
+    project_id: Optional[int] = Form(default=None),
     current_user: dict = Depends(get_current_user),
 ):
     ext = Path(file.filename).suffix.lower()
@@ -1680,6 +1868,11 @@ async def upload_document(
             status_code=422,
             detail=f"Unsupported file type '{ext}'. Allowed: {', '.join(ALLOWED_EXTENSIONS)}",
         )
+
+    if project_id is not None:
+        project = await _db.get_project(project_id, current_user["id"])
+        if not project:
+            raise HTTPException(status_code=404, detail="Project not found.")
 
     api_key = await _resolve_api_key(api_key, provider, current_user["id"])
     if not api_key:
@@ -1719,7 +1912,7 @@ async def upload_document(
         "project_context": project_context.strip(),
     }
 
-    job = Job(job_id=job_id, job_type=JobType.TEST_GENERATION, params=_safe_params(params))
+    job = Job(job_id=job_id, job_type=JobType.TEST_GENERATION, params=_safe_params(params), project_id=project_id)
     JOB_STORE[job_id] = job
 
     background_tasks.add_task(run_generation_job, job_id, file_path, params, current_user["id"])
@@ -1749,6 +1942,7 @@ async def analyze_impact(
     file: Optional[list[UploadFile]] = File(default=None),
     notify_webhook: str = Form(default=""),
     active_modules: str = Form(default=""),
+    project_id: Optional[int] = Form(default=None),
     current_user: dict = Depends(get_current_user),
 ):
     api_key = await _resolve_api_key(api_key, provider, current_user["id"])
@@ -1757,6 +1951,11 @@ async def analyze_impact(
 
     if provider.lower() not in ALLOWED_PROVIDERS:
         raise HTTPException(status_code=422, detail=f"Provider must be one of: {', '.join(ALLOWED_PROVIDERS)}.")
+
+    if project_id is not None:
+        project = await _db.get_project(project_id, current_user["id"])
+        if not project:
+            raise HTTPException(status_code=404, detail="Project not found.")
 
     # Get release notes text — either from pasted text or uploaded file(s)
     text_content = release_text.strip()
@@ -1854,14 +2053,14 @@ async def analyze_impact(
         "user_id": current_user["id"],
     }
 
-    job = Job(job_id=job_id, job_type=JobType.IMPACT_ANALYSIS, params=_safe_params(params))
+    job = Job(job_id=job_id, job_type=JobType.IMPACT_ANALYSIS, params=_safe_params(params), project_id=project_id)
     JOB_STORE[job_id] = job
 
     background_tasks.add_task(run_impact_job, job_id, text_content, params, current_user["id"])
 
     logger.info(
         f"[Job {job_id[:8]}] IMPACT — release={oracle_release}, module={module}, "
-        f"provider={provider}, text_len={len(text_content)}"
+        f"provider={provider}, text_len={len(text_content)}, project_id={project_id}"
     )
 
     return JSONResponse(
@@ -1881,11 +2080,17 @@ async def upload_video(
     model: str = Form(default=""),
     frame_interval: float = Form(default=2.0),
     max_frames: int = Form(default=60),
+    project_id: Optional[int] = Form(default=None),
     current_user: dict = Depends(get_current_user),
 ):
     ext = Path(file.filename).suffix.lower()
     if ext not in VIDEO_ALLOWED_EXTENSIONS:
         raise HTTPException(status_code=422, detail=f"Unsupported video format '{ext}'. Allowed: {', '.join(VIDEO_ALLOWED_EXTENSIONS)}")
+
+    if project_id is not None:
+        project = await _db.get_project(project_id, current_user["id"])
+        if not project:
+            raise HTTPException(404, "Project not found")
 
     api_key = await _resolve_api_key(api_key, provider, current_user["id"])
     if not api_key:
@@ -1914,7 +2119,7 @@ async def upload_video(
         "user_id": current_user["id"],
     }
 
-    job = Job(job_id=job_id, job_type=JobType.VIDEO_ANALYSIS, params=_safe_params(params))
+    job = Job(job_id=job_id, job_type=JobType.VIDEO_ANALYSIS, params=_safe_params(params), project_id=project_id)
     JOB_STORE[job_id] = job
     background_tasks.add_task(run_video_job, job_id, file_path, params, current_user["id"])
 
@@ -1947,6 +2152,7 @@ async def enterprise_generate(
     module: str = Form(default="AUTO"),
     client_name: str = Form(default=""),
     project_context: str = Form(default=""),
+    project_id: Optional[int] = Form(default=None),
     current_user: dict = Depends(get_current_user),
 ):
     if not is_enterprise_available():
@@ -1955,6 +2161,11 @@ async def enterprise_generate(
     ext = Path(file.filename).suffix.lower()
     if ext not in ALLOWED_EXTENSIONS:
         raise HTTPException(422, f"Unsupported file type '{ext}'. Allowed: {', '.join(ALLOWED_EXTENSIONS)}")
+
+    if project_id is not None:
+        project = await _db.get_project(project_id, current_user["id"])
+        if not project:
+            raise HTTPException(status_code=404, detail="Project not found.")
 
     contents = await file.read()
     size_mb = len(contents) / (1024 * 1024)
@@ -1975,7 +2186,7 @@ async def enterprise_generate(
         "enterprise": True,
     }
 
-    job = Job(job_id=job_id, job_type=JobType.TEST_GENERATION, params=_safe_params(params))
+    job = Job(job_id=job_id, job_type=JobType.TEST_GENERATION, params=_safe_params(params), project_id=project_id)
     JOB_STORE[job_id] = job
 
     background_tasks.add_task(
@@ -2084,6 +2295,7 @@ async def enterprise_video(
     file: UploadFile = File(...),
     frame_interval: float = Form(default=2.0),
     max_frames: int = Form(default=60),
+    project_id: Optional[int] = Form(default=None),
     current_user: dict = Depends(get_current_user),
 ):
     if not is_enterprise_available(video=True):
@@ -2092,6 +2304,11 @@ async def enterprise_video(
     ext = Path(file.filename).suffix.lower()
     if ext not in VIDEO_ALLOWED_EXTENSIONS:
         raise HTTPException(422, f"Unsupported video format '{ext}'. Allowed: {', '.join(VIDEO_ALLOWED_EXTENSIONS)}")
+
+    if project_id is not None:
+        project = await _db.get_project(project_id, current_user["id"])
+        if not project:
+            raise HTTPException(404, "Project not found")
 
     contents = await file.read()
     size_mb = len(contents) / (1024 * 1024)
@@ -2109,7 +2326,7 @@ async def enterprise_video(
         "enterprise": True,
     }
 
-    job = Job(job_id=job_id, job_type=JobType.VIDEO_ANALYSIS, params=_safe_params(params))
+    job = Job(job_id=job_id, job_type=JobType.VIDEO_ANALYSIS, params=_safe_params(params), project_id=project_id)
     JOB_STORE[job_id] = job
 
     background_tasks.add_task(run_enterprise_video_job, job_id, contents, file.filename, params, current_user["id"])
@@ -2468,6 +2685,214 @@ async def run_retry_failed_job(job_id: str, failed_frs: list, params: dict, user
         job.message = f"Retry failed: {_sanitize_error(str(e))}"
         await _db.upsert_job(job, user_id)
         logger.exception(f"[Job {job_id[:8]}] Retry failed: {e}")
+
+
+@app.get("/api/jobs/{job_id}/process-map")
+async def get_process_map(job_id: str, current_user: dict = Depends(get_current_user)):
+    """Node/edge graph for a completed test-generation job's extracted
+    business_processes + functional_requirements, with per-node test
+    coverage — see core/process_map.py for exactly what's derived vs. real
+    (no invented process flow or coverage numbers). Reads the job's
+    persisted JSON output on disk, same as /download/{job_id}?format=json —
+    same JOB_STORE-then-DB fallback as download_file() above, so this still
+    works for a job older than the current server process (JOB_STORE is
+    wiped on every restart; job_history + the output file on disk are not)."""
+    job = JOB_STORE.get(job_id)
+    if job:
+        _assert_job_owner(job, current_user)
+        if job.status != JobStatus.COMPLETE:
+            raise HTTPException(status_code=400, detail="Job is not complete yet.")
+        json_path = job.output_json_path
+    else:
+        row = await _db.get_job_by_id(job_id)
+        if not row:
+            raise HTTPException(status_code=404, detail="Job not found.")
+        if row["user_id"] != current_user["id"]:
+            raise HTTPException(status_code=403, detail="Access denied: this job belongs to another user.")
+        if row["status"] != JobStatus.COMPLETE.value:
+            raise HTTPException(status_code=400, detail="Job is not complete yet.")
+        json_path = row["output_json_path"]
+
+    if not json_path or not os.path.exists(json_path):
+        raise HTTPException(status_code=404, detail="No process map available for this job (output file missing).")
+
+    from core.process_map import build_process_map
+    def _load():
+        with open(json_path, "r", encoding="utf-8") as f:
+            doc = json.load(f)
+        return build_process_map(doc.get("analysis") or {}, doc.get("test_cases") or [])
+    return await asyncio.to_thread(_load)
+
+
+@app.post("/api/jobs/{job_id}/process-map/generate")
+async def generate_from_process_map(
+    job_id: str,
+    background_tasks: BackgroundTasks,
+    body: dict = {},
+    current_user: dict = Depends(get_current_user),
+):
+    """Generate test cases for exactly the FRs behind the node(s) a user
+    selected on the Process Map view — a scoped, on-demand top-up, not a
+    full re-run. Reuses generate_for_scope() (core/chat_test_generator.py,
+    already the scoped-generation engine behind the test-gen chat feature)
+    for the actual generation call, and the same queue_for_review SME-gate
+    every other generation path in this app goes through (see
+    run_generation_job/run_retry_failed_job above) — new cases land in the
+    review queue, never straight into the live KB."""
+    orig = JOB_STORE.get(job_id)
+    if orig:
+        _assert_job_owner(orig, current_user)
+        if orig.status != JobStatus.COMPLETE:
+            raise HTTPException(status_code=400, detail="Original job is not complete yet.")
+        orig_params = orig.params or {}
+        orig_stats = orig.stats or {}
+        orig_project_id = orig.project_id
+    else:
+        # JOB_STORE is wiped on restart — same DB fallback as /download and
+        # GET .../process-map above, so process-map generation still works
+        # against a job from before the current server process.
+        row = await _db.get_job_by_id(job_id)
+        if not row:
+            raise HTTPException(status_code=404, detail=f"Job '{job_id}' not found.")
+        if row["user_id"] != current_user["id"]:
+            raise HTTPException(status_code=403, detail="Access denied: this job belongs to another user.")
+        if row["status"] != JobStatus.COMPLETE.value:
+            raise HTTPException(status_code=400, detail="Original job is not complete yet.")
+        orig_params = json.loads(row["params_json"]) if row.get("params_json") else {}
+        orig_stats = json.loads(row["stats_json"]) if row.get("stats_json") else {}
+        orig_project_id = row.get("project_id")
+
+    fr_ids = (body or {}).get("fr_ids") or []
+    if not fr_ids or not isinstance(fr_ids, list):
+        raise HTTPException(status_code=422, detail="fr_ids (non-empty list) is required.")
+
+    new_job_id = str(uuid.uuid4())
+    gen_params = {
+        **{k: v for k, v in orig_params.items() if k != "api_key"},
+        "module": orig_stats.get("detected_module") or orig_params.get("module", "AUTO"),
+        "oracle_release": orig_stats.get("detected_release") or orig_params.get("oracle_release", "AUTO"),
+        "process_map_of": job_id,
+        # Explicit, not inherited: _assert_job_owner reads this new job's OWN
+        # params, so ownership must never depend on orig_params happening to
+        # carry it (e.g. a legacy/incomplete params_json on the original job).
+        "user_id": current_user["id"],
+    }
+    job = Job(job_id=new_job_id, job_type=JobType.TEST_GENERATION, params=_safe_params(gen_params), project_id=orig_project_id)
+    JOB_STORE[new_job_id] = job
+
+    background_tasks.add_task(run_process_map_generate_job, new_job_id, job_id, fr_ids, gen_params, current_user["id"])
+
+    logger.info(f"[Job {new_job_id[:8]}] Process-map generate started for {len(fr_ids)} FR(s) from job {job_id[:8]}")
+    return JSONResponse(status_code=202, content={
+        "job_id": new_job_id, "status": "queued",
+        "message": f"Generating test cases for {len(fr_ids)} selected requirement(s).",
+    })
+
+
+async def run_process_map_generate_job(job_id: str, source_job_id: str, fr_ids: list, params: dict, user_id: int = 0):
+    """Background runner for the process-map "generate selected" action.
+    Modeled directly on run_retry_failed_job above — same provider cascade,
+    same output-building, same review-queue gate — just scoped to
+    caller-selected fr_ids via generate_for_scope() instead of a whole
+    failed chunk."""
+    job = JOB_STORE[job_id]
+    start_time = time.time()
+    source_job = JOB_STORE.get(source_job_id)
+    source_json_path = source_job.output_json_path if source_job else None
+    if not source_json_path:
+        # Source job fell out of JOB_STORE (server restarted since it ran) —
+        # same DB fallback as /download and GET .../process-map above.
+        row = await _db.get_job_by_id(source_job_id)
+        source_json_path = row["output_json_path"] if row else None
+
+    try:
+        _update_job(job, JobStatus.GENERATING, 10, f"Generating test cases for {len(fr_ids)} selected requirement(s)...")
+
+        if not source_json_path or not Path(source_json_path).exists():
+            raise RuntimeError("Source job's output is no longer available on disk.")
+        source_doc = json.loads(Path(source_json_path).read_text())
+        requirements = source_doc.get("analysis") or {}
+        if not requirements.get("functional_requirements"):
+            raise RuntimeError("Source job has no extracted requirements to generate from.")
+
+        providers = get_enterprise_providers()
+        if not providers:
+            raise RuntimeError("No enterprise AI provider keys configured on the server.")
+
+        from core.chat_test_generator import generate_for_scope
+
+        async def _runner(provider: str, api_key: str, model: str):
+            attempt_params = {**params, "provider": provider, "api_key": api_key, "model": model}
+            client = await asyncio.to_thread(create_ai_client, provider, api_key)
+            result = await asyncio.to_thread(
+                generate_for_scope, client, provider, model, requirements, attempt_params,
+                fr_ids=fr_ids,
+            )
+
+            tcs = result.get("tcs", [])
+            if not result.get("ok") or not tcs:
+                job.status = JobStatus.FAILED
+                job.error = "no_cases"
+                job.message = "Generation produced no test cases for the selected requirements."
+                return
+
+            elapsed = time.time() - start_time
+            test_data = {
+                "test_cases": tcs, "test_scenarios": result.get("scenarios", []),
+                "generation_stats": {"elapsed_seconds": round(elapsed, 1)},
+            }
+            scoped_requirements = {
+                **requirements,
+                "functional_requirements": [fr for fr in requirements.get("functional_requirements", [])
+                                             if fr.get("id") in set(fr_ids)],
+            }
+            excel_path, json_path, word_path = await asyncio.gather(
+                asyncio.to_thread(build_excel, scoped_requirements, test_data, attempt_params, job_id, str(OUTPUT_DIR)),
+                asyncio.to_thread(build_json, scoped_requirements, test_data, attempt_params, str(OUTPUT_DIR), elapsed),
+                asyncio.to_thread(build_word, scoped_requirements, test_data, attempt_params, job_id, str(OUTPUT_DIR)),
+            )
+            job.status = JobStatus.COMPLETE
+            job.progress = 100
+            job.completed_at = time.time()
+            job.output_excel_path = excel_path
+            job.output_json_path = json_path
+            job.output_word_path = word_path
+            job.message = f"Generated {len(tcs)} test case(s) for {len(fr_ids)} selected requirement(s)."
+            job.stats = {
+                "test_cases_count": len(tcs),
+                "elapsed_seconds": round(elapsed, 1),
+                "process_map_of": source_job_id,
+                "fr_ids": fr_ids,
+            }
+            try:
+                rq = await asyncio.to_thread(kb.queue_for_review, scoped_requirements, test_data, attempt_params, job.stats)
+                if rq.get("queued"):
+                    job.stats["review_queued"] = rq["queued"]
+                    job.stats["duplicates_skipped"] = rq.get("duplicates_skipped", 0)
+            except Exception as _kb_err:
+                logger.warning(f"[Job {job_id[:8]}] Review queue save skipped: {_kb_err}")
+            if job.project_id is not None:
+                try:
+                    from core.knowledge_graph.graph import KnowledgeGraph
+                    from core.knowledge_graph.ingestion import submit_observations
+                    from core.knowledge_graph.producers.test_generation import build_observation_batch
+                    _batch = build_observation_batch(str(job.project_id), job_id, scoped_requirements, tcs)
+                    _ing = await asyncio.to_thread(submit_observations, KnowledgeGraph(), _batch)
+                    logger.info(f"[Job {job_id[:8]}] KG ingest: +{_ing.entities_created} new, "
+                                f"{_ing.entities_merged} merged, {_ing.edges_written} edges"
+                                + (f", {len(_ing.errors)} errors" if _ing.errors else ""))
+                except Exception as _kg_err:
+                    logger.warning(f"[Job {job_id[:8]}] KG ingestion skipped: {_kg_err}")
+            await _db.upsert_job(job, user_id)
+
+        await _run_enterprise_cascade(job_id, _runner, providers, user_id, label="ProcessMapGenerate")
+
+    except Exception as e:
+        job.status = JobStatus.FAILED
+        job.error = _sanitize_error(str(e))
+        job.message = f"Generation failed: {_sanitize_error(str(e))}"
+        await _db.upsert_job(job, user_id)
+        logger.exception(f"[Job {job_id[:8]}] Process-map generate failed: {e}")
 
 
 _DOWNLOAD_MEDIA_TYPES = {
@@ -3471,6 +3896,7 @@ async def review_config_workbook(
     oracle_release: str = Form(default=CURRENT_RELEASE),
     release_notes: str = Form(default=""),
     generate_tests: str = Form(default="true"),
+    project_id: Optional[int] = Form(default=None),
     current_user: dict = Depends(get_current_user),
 ):
     """
@@ -3481,6 +3907,11 @@ async def review_config_workbook(
     If previous_file is supplied (an earlier signed-off version of the same
     workbook), also runs ConfigDiffEngine: what changed since last sign-off,
     and which existing test scripts that change puts at risk.
+
+    Optional project_id links this review to a project's Release Assurance cycle —
+    persists a compact summary via project_config.save_presentation_config (same
+    merge-on-write pattern as latest_release_assessment_job_id), not a job_history
+    row, since this route is synchronous/stateless by design.
     """
     ext = Path(file.filename).suffix.lower()
     if ext not in (".xlsx", ".xls"):
@@ -3591,6 +4022,24 @@ async def review_config_workbook(
             len(test_cases), Path(excel_path).name if excel_path else None,
             Path(word_path).name if word_path else None,
         )
+
+        if project_id is not None:
+            try:
+                from core.project_config import save_presentation_config
+                await asyncio.to_thread(save_presentation_config, project_id, {
+                    "latest_config_review": {
+                        "completeness_score": validation.get("completeness_score"),
+                        "missing_fields_count": len(validation.get("missing_fields", [])),
+                        "high_risk_tbd_count": len(validation.get("high_risk_tbd", [])),
+                        "overall_risk": impact.get("overall_risk", ""),
+                        "module": workbook_data.get("module_detected"),
+                        "oracle_release": workbook_data.get("oracle_release"),
+                        "filename": file.filename,
+                        "reviewed_at": time.time(),
+                    }
+                })
+            except Exception as _link_err:
+                logger.warning("[ConfigReview] Release-assurance linkage skipped: %s", _link_err)
 
         return JSONResponse({
             "success": True,
@@ -4299,11 +4748,545 @@ async def copilot_get_project(
     project_id: int,
     current_user: dict = Depends(get_current_user),
 ):
-    """Get a specific project's details."""
+    """Get a specific project's details, merged with its optional Phase 5
+    presentation display fields (application/release/test_cycle/environment/
+    latest_release_assessment_job_id) if any have been saved for it — see
+    core/project_config.py's per-project JSON store. Additive: projects with
+    no presentation config saved simply omit these keys, unaffected."""
     project = await _db.get_project(project_id, current_user["id"])
     if not project:
         raise HTTPException(404, "Project not found")
+    from core.project_config import load_presentation_config
+    presentation = load_presentation_config(project_id)
+    if presentation:
+        project["presentation"] = presentation
     return project
+
+
+@app.get("/api/copilot/projects/{project_id}/process-map")
+async def copilot_project_process_map(
+    project_id: int,
+    current_user: dict = Depends(get_current_user),
+):
+    """Graph-native Process Map aggregated across every job ingested into this
+    project's knowledge graph — the project-scoped counterpart to
+    GET /api/jobs/{job_id}/process-map (which stays job-scoped, unchanged)."""
+    project = await _db.get_project(project_id, current_user["id"])
+    if not project:
+        raise HTTPException(404, "Project not found")
+    from core.knowledge_graph import KnowledgeGraph
+    from core.knowledge_graph.project_process_map import build_project_process_map
+    return build_project_process_map(KnowledgeGraph(), str(project_id))
+
+
+@app.get("/api/copilot/projects/{project_id}/executions")
+async def copilot_list_executions(
+    project_id: int,
+    job_id: str = "",
+    tc_id: str = "",
+    source: str = "",
+    suite_run_id: str = "",
+    limit: int = 500,
+    offset: int = 0,
+    current_user: dict = Depends(get_current_user),
+):
+    """Test-execution history for a project (manual + automated), plus the
+    per-process pass/fail/blocked rollup used to drive the Project Dashboard.
+    Optional filters (Phase 5): job_id+tc_id narrow to one test case's
+    Execution History; source='automated' narrows to the Automation
+    Dashboard's Run History; suite_run_id narrows to one suite run's child
+    results. All additive — the no-filter call every existing caller makes
+    is unaffected (default limit=500 matches the prior hardcoded behavior).
+    Phase 7: `limit`/`offset` + the new `total` field support the dedicated,
+    paginated Run History page."""
+    project = await _db.get_project(project_id, current_user["id"])
+    if not project:
+        raise HTTPException(404, "Project not found")
+    records = await _db.get_execution_records(
+        project_id, job_id=job_id, tc_id=tc_id, source=source, suite_run_id=suite_run_id,
+        limit=limit, offset=offset,
+    )
+    total = await _db.count_execution_records(
+        project_id, job_id=job_id, tc_id=tc_id, source=source, suite_run_id=suite_run_id,
+    )
+    summary = await _db.get_execution_summary_for_project(project_id)
+    return {"records": records, "total": total, "summary_by_bp_key": summary}
+
+
+class ExecutionRecordCreate(BaseModel):
+    job_id: str
+    tc_id: str
+    tc_name: str = ""
+    result: str
+    notes: str = ""
+    failure_type: str = ""
+    root_cause: str = ""
+
+
+@app.post("/api/copilot/projects/{project_id}/executions", status_code=201)
+async def copilot_create_execution(
+    project_id: int,
+    body: ExecutionRecordCreate,
+    current_user: dict = Depends(get_current_user),
+):
+    """Record a manual test-execution result and, best-effort, roll it into
+    the knowledge graph's process entity so process-level pass/fail history
+    is visible wherever that process shows up (Process Map, KG page).
+
+    bp_key is resolved server-side from the deterministic test-case entity id
+    the test-generation producer already assigns
+    (core/knowledge_graph/producers/test_generation.py) — the frontend never
+    needs to know a KG entity id."""
+    project = await _db.get_project(project_id, current_user["id"])
+    if not project:
+        raise HTTPException(404, "Project not found")
+    if body.result not in ("pass", "fail", "blocked"):
+        raise HTTPException(422, "result must be one of: pass, fail, blocked")
+
+    from core.knowledge_graph import KnowledgeGraph
+    from core.knowledge_graph.entity_types import EntityType
+    from core.knowledge_graph.relations import Relation
+
+    bp_key = ""
+    kg = KnowledgeGraph()
+    try:
+        tc_entity_id = f"tc:{project_id}:{body.job_id}:{body.tc_id}"
+        if kg.get_entity(tc_entity_id):
+            # TESTS is one hop (test_case -> requirement, or test_case -> process
+            # directly for video-discovery-sourced test cases); PART_OF is a
+            # second, DIFFERENT relation (requirement -> process) — traverse()
+            # only follows one relation type per call, so this is two calls,
+            # not one depth=2 traversal.
+            tested = kg.traverse(tc_entity_id, Relation.TESTS, direction="outgoing", depth=1)
+            direct_process = next((e for e in tested if e["type"] == EntityType.PROCESS.value), None)
+            if direct_process:
+                bp_key = direct_process["id"]
+            else:
+                requirement = next((e for e in tested if e["type"] == EntityType.REQUIREMENT.value), None)
+                if requirement:
+                    parents = kg.traverse(
+                        requirement["id"], Relation.PART_OF, direction="outgoing",
+                        depth=1, entity_type_filter=EntityType.PROCESS,
+                    )
+                    if parents:
+                        bp_key = parents[0]["id"]
+    except Exception as e:
+        logger.warning(f"[Executions] bp_key resolution failed for project {project_id}: {e}")
+
+    record = await _db.create_execution_record(
+        project_id=project_id, job_id=body.job_id, tc_id=body.tc_id, tc_name=body.tc_name,
+        bp_key=bp_key, result=body.result, notes=body.notes,
+        failure_type=body.failure_type, root_cause=body.root_cause,
+        executed_by=current_user["id"],
+    )
+
+    if bp_key:
+        try:
+            entity = kg.get_entity(bp_key)
+            if entity:
+                summary = await _db.get_execution_summary_for_project(project_id)
+                from core.knowledge_graph.ingestion import submit_observations
+                from core.knowledge_graph.producers.execution_feedback import build_observation_batch
+                _batch = build_observation_batch(
+                    str(project_id), bp_key, entity["name"], summary.get(bp_key, {}), body.job_id,
+                )
+                await asyncio.to_thread(submit_observations, kg, _batch)
+        except Exception as e:
+            logger.warning(f"[Executions] KG execution_summary update skipped: {e}")
+
+    return record
+
+
+# ── Automated execution: approval + trigger (Phase 4) ─────────────────────────
+
+class ApproveAutomationRequest(BaseModel):
+    job_id: str
+    tc_id: str
+    steps: list  # list of {step_no, action, target, value, expected} dicts
+    environment_binding: str = ""
+
+
+@app.post("/api/copilot/projects/{project_id}/test-cases/{tc_entity_id}/approve-automation", status_code=201)
+async def copilot_approve_automation(
+    project_id: int,
+    tc_entity_id: str,
+    body: ApproveAutomationRequest,
+    current_user: dict = Depends(require_permission(Permission.APPROVE_AUTOMATION)),
+):
+    """Human-reviewed mapping of a generated test case's free-text steps into
+    the fixed executable-step vocabulary (automation/executable_step.py).
+    Never auto-approved, never LLM-approved — a human must submit this body
+    explicitly. Rejects the whole request (writes nothing) if any step uses
+    an action outside the approved vocabulary."""
+    project = await _db.get_project(project_id, current_user["id"])
+    if not project:
+        raise HTTPException(404, "Project not found")
+
+    from automation.executable_step import InvalidActionError, validate_steps
+    try:
+        validate_steps(body.steps)
+    except InvalidActionError as e:
+        raise HTTPException(422, str(e))
+
+    definition = await _db.create_executable_test_definition(
+        project_id=project_id, tc_entity_id=tc_entity_id, job_id=body.job_id, tc_id=body.tc_id,
+        steps=body.steps, environment_binding=body.environment_binding, approved_by=current_user["id"],
+    )
+    return definition
+
+
+@app.post("/api/copilot/projects/{project_id}/test-cases/{tc_entity_id}/execute", status_code=202)
+async def copilot_execute_automation(
+    project_id: int,
+    tc_entity_id: str,
+    background_tasks: BackgroundTasks,
+    current_user: dict = Depends(require_permission(Permission.EXECUTE_AUTOMATION)),
+):
+    """Triggers one real automated run — requires an ACTIVE
+    executable_test_definitions row for this test case (the approval gate).
+    Follows the exact existing job pipeline pattern (Job/JOB_STORE/
+    background_tasks) used by every other job type in this file."""
+    project = await _db.get_project(project_id, current_user["id"])
+    if not project:
+        raise HTTPException(404, "Project not found")
+
+    definition = await _db.get_active_executable_test_definition(project_id, tc_entity_id)
+    if not definition:
+        raise HTTPException(422, "No approved automation-ready definition exists for this test case. "
+                                  "Approve one via /approve-automation first.")
+
+    run_id = str(uuid.uuid4())
+    environment = definition.get("environment_binding") or "FUSION_TEST"
+    adapter_name = "playwright_fusion_v1" if settings.enable_fusion_execution else "mock_v1"
+    await _db.create_execution_run(
+        run_id=run_id, project_id=project_id, tc_entity_id=tc_entity_id,
+        job_id=definition["job_id"], tc_id=definition["tc_id"], environment=environment,
+        oracle_release="", adapter=adapter_name, triggered_by=current_user["id"],
+        release_phase=_resolve_release_phase(project),
+    )
+
+    job_id = str(uuid.uuid4())
+    job = Job(job_id=job_id, job_type=JobType.AUTOMATED_EXECUTION,
+              params=_safe_params({"run_id": run_id, "tc_entity_id": tc_entity_id}), project_id=project_id)
+    JOB_STORE[job_id] = job
+    background_tasks.add_task(run_execution_job, job_id, run_id, project_id, tc_entity_id,
+                               definition, environment, current_user["id"])
+
+    logger.info(f"[Execution {job_id[:8]}] Started run {run_id[:8]} for tc_entity {tc_entity_id}")
+    return {"job_id": job_id, "run_id": run_id, "status": "queued"}
+
+
+@app.get("/api/copilot/projects/{project_id}/attention-queue")
+async def copilot_attention_queue(
+    project_id: int,
+    current_user: dict = Depends(get_current_user),
+):
+    """Deterministic project attention queue (core/evidence_engine.py) —
+    fixed severity ordering, no scoring, every item traces to real rows."""
+    project = await _db.get_project(project_id, current_user["id"])
+    if not project:
+        raise HTTPException(404, "Project not found")
+    if not settings.enable_evidence_engine:
+        return {"items": []}
+    from core.evidence_engine import get_project_attention_queue
+    items = await asyncio.to_thread(get_project_attention_queue, str(project_id), project_id)
+    return {"items": items}
+
+
+@app.get("/api/copilot/projects/{project_id}/executions/{run_id}")
+async def copilot_execution_run_detail(
+    project_id: int,
+    run_id: str,
+    current_user: dict = Depends(get_current_user),
+):
+    """Full evidence detail for one automated run — steps, screenshots,
+    trace/log references — for the execution evidence viewer modal."""
+    project = await _db.get_project(project_id, current_user["id"])
+    if not project:
+        raise HTTPException(404, "Project not found")
+    run = await _db.get_execution_run(run_id)
+    if not run or run["project_id"] != project_id:
+        raise HTTPException(404, "Execution run not found")
+    steps = await _db.get_execution_steps(run_id)
+    return {"run": run, "steps": steps}
+
+
+# ── Test Case Repository (Phase 5) ─────────────────────────────────────────────
+
+@app.get("/api/copilot/projects/{project_id}/test-cases")
+async def copilot_list_test_cases(
+    project_id: int,
+    limit: int = 50,
+    offset: int = 0,
+    current_user: dict = Depends(get_current_user),
+):
+    """Project-scoped Test Case Repository row set — one flat row per KG
+    TEST_CASE entity, cross-referenced with its latest execution result and
+    automation-approval status. Reuses the same KG query the dashboard
+    already uses (find_entities) and the same execution-records helper
+    every other execution-aware view reads — no new data source, this is
+    the join the frontend would otherwise have to do client-side across
+    three separate calls.
+
+    Phase 7: the project's real test-case count grew from 19 to 1,000+
+    (linked in from the Knowledge Graph's orphaned pool — see
+    scripts/link_kb_testcases_to_project.py), so this now paginates
+    (`limit`/`offset`) instead of always returning everything. `total` and
+    `aggregate` are computed over the FULL set before slicing, so a caller
+    that only needs summary numbers (e.g. the Command Center's stat tiles)
+    can pass `limit=1` and read those two fields without paying to
+    transfer 1,000+ rows."""
+    project = await _db.get_project(project_id, current_user["id"])
+    if not project:
+        raise HTTPException(404, "Project not found")
+
+    from core.knowledge_graph.evidence_queries import find_test_cases_for_project
+    entities = find_test_cases_for_project(str(project_id))
+    records = await _db.get_execution_records(project_id, limit=5000)
+    active_tc_entity_ids = await _db.get_active_definition_tc_entity_ids(project_id)
+
+    latest_by_key: dict = {}
+    for r in records:
+        key = (r["job_id"], r["tc_id"])
+        existing = latest_by_key.get(key)
+        if existing is None or r["executed_at"] > existing["executed_at"]:
+            latest_by_key[key] = r
+
+    rows = []
+    for e in entities:
+        props = e.get("props") or {}
+        job_id = (props.get("_meta") or {}).get("source_ref", "")
+        tc_id = props.get("tc_id", "")
+        latest = latest_by_key.get((job_id, tc_id))
+        rows.append({
+            "tc_entity_id": e["id"],
+            "tc_id": tc_id,
+            "name": e.get("name", ""),
+            "module": props.get("module", ""),
+            "test_type": props.get("test_type", ""),
+            "requirement_id": props.get("requirement_id", ""),
+            "oracle_release": props.get("oracle_release", ""),
+            "job_id": job_id,
+            "automation_status": "Automated" if e["id"] in active_tc_entity_ids else "Manual",
+            "latest_result": latest["result"] if latest else "not_run",
+            "last_executed": latest["executed_at"] if latest else None,
+        })
+
+    total = len(rows)
+    aggregate = {
+        "automated": sum(1 for r in rows if r["automation_status"] == "Automated"),
+        "manual": sum(1 for r in rows if r["automation_status"] == "Manual"),
+        "passed": sum(1 for r in rows if r["latest_result"] == "pass"),
+        "failed": sum(1 for r in rows if r["latest_result"] == "fail"),
+        "blocked": sum(1 for r in rows if r["latest_result"] == "blocked"),
+        "not_run": sum(1 for r in rows if r["latest_result"] == "not_run"),
+    }
+    return {"test_cases": rows[offset:offset + limit], "total": total, "aggregate": aggregate}
+
+
+# ── Release Assurance (Phase 5) ─────────────────────────────────────────────────
+
+@app.get("/api/copilot/projects/{project_id}/release-assurance")
+async def copilot_release_assurance(
+    project_id: int,
+    current_user: dict = Depends(get_current_user),
+):
+    """Phase 9 — the Release Assurance continuous cycle, as 4 independent stages:
+    Impact Analysis, Config Book Cross-Check, Pre-Release Testing, Post-Release
+    Testing. Each stage reports its own "available" flag — one stage missing
+    data never hides the others, and every number here traces to a real linked
+    job, a real config-review summary, or a real execution_runs row (never
+    fabricated). Cross-references core/project_config.py's
+    latest_release_assessment_job_id / latest_config_review against this
+    project's real KG test cases and execution history — joins, not a new
+    pipeline."""
+    project = await _db.get_project(project_id, current_user["id"])
+    if not project:
+        raise HTTPException(404, "Project not found")
+
+    from core.project_config import load_presentation_config
+    pres = load_presentation_config(project_id)
+
+    # ── Stage 1: Release Impact Analysis ──
+    impact_analysis: dict = {"available": False}
+    job_id = pres.get("latest_release_assessment_job_id")
+    impact_data = None
+    if job_id:
+        row = await _db.get_job_by_id(job_id)
+        if row and row.get("output_json_path") and os.path.exists(row["output_json_path"]):
+            with open(row["output_json_path"]) as f:
+                # build_impact_json() (core/impact_output_builder.py) wraps the
+                # real analysis under "analysis" alongside a "meta" block —
+                # unwrap it here rather than reading top-level keys that don't exist.
+                impact_data = json.load(f).get("analysis", {})
+            impacted_modules = [m.get("module_name", "") for m in impact_data.get("impacted_modules", [])
+                                 if m.get("module_name")]
+            impact_analysis = {
+                "available": True,
+                "release": impact_data.get("release_version", ""),
+                "overall_risk": impact_data.get("overall_risk", ""),
+                "impacted_modules": impacted_modules,
+                "impacted_module_count": len(impacted_modules),
+            }
+
+    # ── Stage 2: Config Book Cross-Check ──
+    config_review = pres.get("latest_config_review")
+    config_review = {"available": True, **config_review} if config_review else {"available": False}
+
+    # ── Stages 3/4: Pre-Release / Post-Release Testing ──
+    # Module isn't captured on TEST_CASE entities today (only tc_id/test_type/
+    # requirement_id — see core/knowledge_graph/producers/test_generation.py),
+    # so a module-scoped subset can't be resolved yet; the whole project's
+    # real automated-execution set is the honest, disclosed scope rather than
+    # an invented module-filtered count.
+    go_live_date = project.get("go_live_date")
+
+    async def _phase_rollup(phase: str) -> dict:
+        if not go_live_date:
+            return {"available": False}
+        recs = await _db.get_execution_records(project_id, source="automated", release_phase=phase, limit=5000)
+        if not recs:
+            return {"available": True, "executed": 0, "passed": 0, "failed": 0, "blocked": 0, "pass_rate_pct": 0}
+        # Reflect the most recent run within this phase, not a blended
+        # average across every historical run in it — a post-release phase
+        # that went "issues found" -> "after fixes" should read as the
+        # current (fixed) state, not an average that mutes the fix.
+        latest_suite_run_id = max(recs, key=lambda r: r["executed_at"]).get("run_suite_run_id")
+        if latest_suite_run_id:
+            recs = [r for r in recs if r.get("run_suite_run_id") == latest_suite_run_id]
+        executed = len(recs)
+        passed = sum(1 for r in recs if r["result"] == "pass")
+        failed = sum(1 for r in recs if r["result"] == "fail")
+        blocked = sum(1 for r in recs if r["result"] == "blocked")
+        return {
+            "available": True, "executed": executed, "passed": passed,
+            "failed": failed, "blocked": blocked,
+            "pass_rate_pct": round(passed / executed * 100) if executed else 0,
+        }
+
+    pre_release = await _phase_rollup("pre_release")
+    post_release = await _phase_rollup("post_release")
+
+    def _stage_status(stage: dict, extra_ok: bool = True) -> str:
+        if not stage.get("available"):
+            return "not_started"
+        if not extra_ok:
+            return "in_progress"
+        return "complete"
+
+    stage_status = {
+        "impact_analysis": _stage_status(impact_analysis),
+        "config_review": _stage_status(config_review),
+        "pre_release": _stage_status(pre_release, extra_ok=pre_release.get("executed", 0) > 0),
+        "post_release": _stage_status(post_release, extra_ok=post_release.get("executed", 0) > 0),
+    }
+
+    return {
+        "available": impact_analysis["available"] or config_review["available"]
+                     or pre_release["available"] or post_release["available"],
+        "go_live_date": go_live_date,
+        "impact_analysis": impact_analysis,
+        "config_review": config_review,
+        "pre_release": pre_release,
+        "post_release": post_release,
+        "stage_status": stage_status,
+    }
+
+
+# ── Automation Suites (Phase 5) ─────────────────────────────────────────────────
+
+class AutomationSuiteCreate(BaseModel):
+    name: str
+    description: str = ""
+    scope_label: str = ""
+    test_definition_ids: list[int]
+
+
+@app.get("/api/copilot/projects/{project_id}/automation-suites")
+async def copilot_list_automation_suites(
+    project_id: int,
+    current_user: dict = Depends(get_current_user),
+):
+    """Named groups of already-approved executable_test_definitions rows —
+    reuses the real approve/execute pipeline entirely, adds no new
+    execution semantics. Each suite carries a live member count and, once
+    run at least once, a real pass/fail/blocked rollup for its most recent
+    run (core.database.get_automation_suites)."""
+    project = await _db.get_project(project_id, current_user["id"])
+    if not project:
+        raise HTTPException(404, "Project not found")
+    return await _db.get_automation_suites(project_id)
+
+
+@app.post("/api/copilot/projects/{project_id}/automation-suites", status_code=201)
+async def copilot_create_automation_suite(
+    project_id: int,
+    body: AutomationSuiteCreate,
+    current_user: dict = Depends(require_permission(Permission.APPROVE_AUTOMATION)),
+):
+    project = await _db.get_project(project_id, current_user["id"])
+    if not project:
+        raise HTTPException(404, "Project not found")
+    return await _db.create_automation_suite(
+        project_id=project_id, name=body.name, description=body.description,
+        scope_label=body.scope_label, test_definition_ids=body.test_definition_ids,
+    )
+
+
+@app.post("/api/copilot/projects/{project_id}/automation-suites/{suite_id}/run", status_code=202)
+async def copilot_run_automation_suite(
+    project_id: int,
+    suite_id: int,
+    background_tasks: BackgroundTasks,
+    current_user: dict = Depends(require_permission(Permission.EXECUTE_AUTOMATION)),
+):
+    """Fires one real execution per suite member, sequentially, through the
+    exact same pipeline a single-test /execute uses — the only difference is
+    every resulting execution_runs row is tagged with a shared suite_run_id
+    so the frontend can re-group them into one parent run for progress/
+    results rendering (Phase 5 plan §11/§12)."""
+    project = await _db.get_project(project_id, current_user["id"])
+    if not project:
+        raise HTTPException(404, "Project not found")
+    suite = await _db.get_automation_suite(project_id, suite_id)
+    if not suite:
+        raise HTTPException(404, "Automation suite not found")
+    members = await _db.get_suite_member_definitions(suite_id)
+    if not members:
+        raise HTTPException(422, "This suite has no approved test definitions to run.")
+
+    suite_run_id = str(uuid.uuid4())
+    await _db.set_suite_last_run(suite_id, suite_run_id)
+    release_phase = _resolve_release_phase(project)
+
+    queued = []
+    for definition in members:
+        run_id = str(uuid.uuid4())
+        environment = definition.get("environment_binding") or "FUSION_TEST"
+        adapter_name = "playwright_fusion_v1" if settings.enable_fusion_execution else "mock_v1"
+        await _db.create_execution_run(
+            run_id=run_id, project_id=project_id, tc_entity_id=definition["tc_entity_id"],
+            job_id=definition["job_id"], tc_id=definition["tc_id"], environment=environment,
+            oracle_release="", adapter=adapter_name, triggered_by=current_user["id"],
+            release_phase=release_phase,
+        )
+        # Tag this run with the parent suite_run_id right away — run_execution_job's
+        # complete_execution_run() only rewrites the terminal-status columns, so a
+        # value set here survives to completion untouched.
+        await _db.set_run_suite_run_id(run_id, suite_run_id)
+
+        job_id = str(uuid.uuid4())
+        job = Job(job_id=job_id, job_type=JobType.AUTOMATED_EXECUTION,
+                  params=_safe_params({"run_id": run_id, "tc_entity_id": definition["tc_entity_id"],
+                                        "suite_run_id": suite_run_id}),
+                  project_id=project_id)
+        JOB_STORE[job_id] = job
+        background_tasks.add_task(run_execution_job, job_id, run_id, project_id, definition["tc_entity_id"],
+                                   definition, environment, current_user["id"])
+        queued.append({"job_id": job_id, "run_id": run_id, "tc_id": definition["tc_id"]})
+
+    logger.info(f"[Suite {suite_id}] Run {suite_run_id[:8]} queued {len(queued)} test(s)")
+    return {"suite_run_id": suite_run_id, "test_count": len(queued), "queued": queued}
 
 
 # ── Chat session endpoints ────────────────────────────────────────────────────
@@ -5485,9 +6468,10 @@ async def kg_entities(
     limit: int = 200,
     pillar: str = "",
     ai_only: bool = False,
+    project_id: str = "",
     current_user: dict = Depends(get_current_user),
 ):
-    """Search entities by type and optional name substring, pillar, or AI-only filter."""
+    """Search entities by type and optional name substring, pillar, project, or AI-only filter."""
     from core.knowledge_graph import KnowledgeGraph, EntityType
     try:
         et = EntityType(entity_type)
@@ -5495,7 +6479,8 @@ async def kg_entities(
         raise HTTPException(status_code=400, detail=f"Unknown entity_type '{entity_type}'")
     # When ai_only, over-fetch then filter to AI-based test cases
     fetch_limit = limit if not ai_only else max(limit, 3000)
-    entities = KnowledgeGraph().find_entities(et, name_contains=name, limit=fetch_limit, pillar=pillar)
+    entities = KnowledgeGraph().find_entities(et, name_contains=name, limit=fetch_limit,
+                                               pillar=pillar, project_id=project_id)
     if ai_only:
         from core.tc_semantic_index import is_ai_based
         entities = [e for e in entities if is_ai_based(e.get("name", ""))][:limit]
@@ -7303,10 +8288,14 @@ if static_dir.exists():
 
 if __name__ == "__main__":
     import uvicorn
+    # PORT env var override (default 8000) — lets a demo run on port 80
+    # (`sudo PORT=80 .venv/bin/python3 app.py`) without touching this file,
+    # so the address bar can show a plain hostname with no port suffix.
+    _port = int(os.environ.get("PORT", "8000"))
     print("\n" + "=" * 60)
     print("  Oracle AI Assistant — InfoBeans Technologies")
     print("=" * 60)
-    print(f"  Portal:    http://localhost:8000")
-    print(f"  API Docs:  http://localhost:8000/docs")
+    print(f"  Portal:    http://localhost:{_port}")
+    print(f"  API Docs:  http://localhost:{_port}/docs")
     print("=" * 60 + "\n")
-    uvicorn.run("app:app", host="0.0.0.0", port=8000, reload=False)
+    uvicorn.run("app:app", host="0.0.0.0", port=_port, reload=False)

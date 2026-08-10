@@ -1,0 +1,36 @@
+{
+  "kb_id": "89d3eacc-b3d4-4314-97d7-3bee2eca86c9",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T22:40:56.665143+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T22:40:56.665143+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Benefits",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faibf",
+    "guide_title": "Implementing Benefits",
+    "chapter_title": "Overview of Implementing Benefits",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faibf/overview-of-implementing-benefits.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "benefits",
+    "chapter",
+    "enabling benefits",
+    "faibf",
+    "getting started",
+    "hcm",
+    "oracle_docs"
+  ],
+  "content": "Oracle HCM \u2014 Benefits: Implementing Benefits. Chapter: Overview of Implementing Benefits. Sections: Getting Started, Enabling Benefits. To start an implementation of benefits, you need the ORA_ASM_APPLICATION_IMPLEMENTATION_CONSULTANT_JOB Application Implementation Consultant role. Opt into the Compensation Management offering in the Setup and Maintenance work area. Use the Benefits functional area in that offering to view and access tasks. Users with the Benefits Administrator job role perform each setup task. Getting Started Before you begin, review the following documents\navailable in the Benefits functional area: Lists of setup tasks Descriptions of the options and\nfeatures you can select when you configure the offering Lists of business objects and enterprise\napplications associated with the offering If you already implemented Oracle Fusion Global Human\nResources, which is required for Benefits processing, you completed\nmany prerequisite tasks. Enabling Benefits As an implementor, you enable and configure\nthe Benefits feature for the Compensation Management offering in the\nOfferings work area.",
+  "chapter_title": "Overview of Implementing Benefits",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faibf/overview-of-implementing-benefits.html",
+  "guide_title": "Implementing Benefits",
+  "product": "Benefits",
+  "pillar": "HCM"
+}

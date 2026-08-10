@@ -1,0 +1,37 @@
+{
+  "kb_id": "d474633c-33b7-4e66-9e44-59456c487249",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T22:51:12.738225+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T22:51:12.738225+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Succession Planning",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "fautr",
+    "guide_title": "Using Talent Review and Succession Management",
+    "chapter_title": "How Talent Review Works with Profiles, Goals, and Performance Management",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/fautr/how-talent-review-works-with-profiles-goals-and-performance.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "fautr",
+    "hcm",
+    "oracle_docs",
+    "succession planning",
+    "talent review and goals",
+    "talent review and performance management",
+    "talent review and profiles"
+  ],
+  "content": "Oracle HCM \u2014 Succession Planning: Using Talent Review and Succession Management. Chapter: How Talent Review Works with Profiles, Goals, and Performance Management. Sections: Talent Review and Profiles, Talent Review and Goals, Talent Review and Performance Management. Talent review integrates with Profiles, Goals Management, and Performance Management. You use talent review templates to control this integration. Create talent review templates on the Manage Talent Review Templates page. In the Setup and Maintenance work area, use the following: Offering: Workforce Development Functional Area: Talent Review Task: Configure Talent Review Dashboard\nOptions This image shows the data integration of Talent Review\nwith Profiles, Goals Management, and Performance Management. Talent Review and Profiles You can include any of these delivered ratings and their associated rating models from Profiles in a Talent Review meeting template: Performance Potential Overall Competencies Rating Overall Goals Rating Impact of Loss Risk of Loss Talent Score You can also use custom ratings created in Profiles Talent Review meeting template. Reviewers rate the review population based on the\nratings included in the template. When a facilitator conducts the\nmeeting, the participants can view the ratings of each worker in the\nreview population on the meeting dashboard. The facilitator can show\nhow the latest ratings compare with the prior ratings of the workers\nstored in profiles. The latest overall performance rating for a worker\ncan come from any of these sources: Overall rating in the performance\ndocument Rating that a participant provides\nwhile preparing the review content before the meeting Career Planning card The facilitator can change the ratings of the workers\nduring the meeting. When the facilitator submits the meeting, the\nratings of the workers in the review population is updated in Profiles. Talent Review and Goals A facilitator can assign a performance goal or a development goal to a worker in the review population while conducting a Talent Review\nmeeting. A facilitator can assign a new goal or an existing goal from\nthe goal library. Workers can view the goals assigned on their performance\ngoal or development goal pages. Talent Review and Performance Management You can enable ratings for the performance document\nsections. If the performance document is configured to do so, when\na performance document is completed, the worker's profile is updated\nto include these changes made in the performance document: Overall ratings Competencies and proficiency rating\nlevels Competencies and goals section\nratings When the ratings are enabled, you can configure the\ntalent review template to include overall worker competencies, overall\nratings, and overall goals ratings",
+  "chapter_title": "How Talent Review Works with Profiles, Goals, and Performance Management",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/fautr/how-talent-review-works-with-profiles-goals-and-performance.html",
+  "guide_title": "Using Talent Review and Succession Management",
+  "product": "Succession Planning",
+  "pillar": "HCM"
+}

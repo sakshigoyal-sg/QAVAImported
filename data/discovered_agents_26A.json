@@ -1,0 +1,79 @@
+[
+  {
+    "agent_name": "Ai Agents Expenses Agent",
+    "module": "Finance",
+    "description": "APIs & Schema Videos Bite-Size Learning Top Tasks Use Implement Administer Configure and Extend Analyze and Report Secure Integrate Home Cloud Cloud Applications Financials 26A Oracle Financials 26A AI Agents Expenses Agent See what's new Read the General Adoption guidance Explore the forum Ledger A",
+    "enablement": "Auto-enabled",
+    "config_required": "See Oracle Cloud Readiness for configuration steps",
+    "automation_conflict": "Validate against existing customisations and integrations",
+    "risk_level": "Medium",
+    "source_citation": "https://docs.oracle.com/en/cloud/saas/financials/26a/agents.html",
+    "discovered_from": "release_ingester"
+  },
+  {
+    "agent_name": "Ledger Agent",
+    "module": "Finance",
+    "description": "end Analyze and Report Secure Integrate Home Cloud Cloud Applications Financials 26A Oracle Financials 26A AI Agents Expenses Agent See what's new Read the General Adoption guidance Explore the forum Ledger Agent See what's new Read the General Adoption guidance Watch the Getting Started event repla",
+    "enablement": "Auto-enabled",
+    "config_required": "See Oracle Cloud Readiness for configuration steps",
+    "automation_conflict": "Validate against existing customisations and integrations",
+    "risk_level": "Medium",
+    "source_citation": "https://docs.oracle.com/en/cloud/saas/financials/26a/agents.html",
+    "discovered_from": "release_ingester"
+  },
+  {
+    "agent_name": "Payables Agent",
+    "module": "Finance",
+    "description": "enses Agent See what's new Read the General Adoption guidance Explore the forum Ledger Agent See what's new Read the General Adoption guidance Watch the Getting Started event replay Explore the forum Payables Agent See what's new Payments Agent See what's new Learn About AI Agents Understand AI Agen",
+    "enablement": "Auto-enabled",
+    "config_required": "See Oracle Cloud Readiness for configuration steps",
+    "automation_conflict": "Validate against existing customisations and integrations",
+    "risk_level": "Medium",
+    "source_citation": "https://docs.oracle.com/en/cloud/saas/financials/26a/agents.html",
+    "discovered_from": "release_ingester"
+  },
+  {
+    "agent_name": "Payments Agent",
+    "module": "Finance",
+    "description": "d the General Adoption guidance Explore the forum Ledger Agent See what's new Read the General Adoption guidance Watch the Getting Started event replay Explore the forum Payables Agent See what's new Payments Agent See what's new Learn About AI Agents Understand AI Agents in Fusion Discover AI Agent",
+    "enablement": "Auto-enabled",
+    "config_required": "See Oracle Cloud Readiness for configuration steps",
+    "automation_conflict": "Validate against existing customisations and integrations",
+    "risk_level": "Medium",
+    "source_citation": "https://docs.oracle.com/en/cloud/saas/financials/26a/agents.html",
+    "discovered_from": "release_ingester"
+  },
+  {
+    "agent_name": "Ai Agent",
+    "module": "Finance",
+    "description": "es Agent See what's new Payments Agent See what's new Learn About AI Agents Understand AI Agents in Fusion Discover AI Agents for ERP Read about Touchless Finance Operations Use AI Agents Explore the AI Agent Marketplace See top general questions Join Communities Visit the AI for Fusion Applications",
+    "enablement": "Auto-enabled",
+    "config_required": "See Oracle Cloud Readiness for configuration steps",
+    "automation_conflict": "Validate against existing customisations and integrations",
+    "risk_level": "Medium",
+    "source_citation": "https://docs.oracle.com/en/cloud/saas/financials/26a/agents.html",
+    "discovered_from": "release_ingester"
+  },
+  {
+    "agent_name": "Oracle Digital Assistant",
+    "module": "Finance",
+    "description": "d Extend Analyze and Report Secure Integrate Home Cloud Cloud Applications Financials 26A Oracle Financials 26A All Books Activating, Managing, and Monitoring Cloud Services HTML Getting Started with Oracle Digital Assistant for Fusion Applications HTML PDF Describes how to do general tasks, such as",
+    "enablement": "Auto-enabled",
+    "config_required": "See Oracle Cloud Readiness for configuration steps",
+    "automation_conflict": "Validate against existing customisations and integrations",
+    "risk_level": "Medium",
+    "source_citation": "https://docs.oracle.com/en/cloud/saas/financials/26a/books.html",
+    "discovered_from": "release_ingester"
+  },
+  {
+    "agent_name": "Ai Agent",
+    "module": "Finance",
+    "description": "Payable to Fixed Assets Text alternative to video Fusion AI | How can I give users access to AI agents? Text alternative to video Fusion AI | How can I give users access for configuring agents within AI Agent Studio? Text alternative to video Cross-Product Features | Learn about release updates usin",
+    "enablement": "Auto-enabled",
+    "config_required": "See Oracle Cloud Readiness for configuration steps",
+    "automation_conflict": "Validate against existing customisations and integrations",
+    "risk_level": "Medium",
+    "source_citation": "https://docs.oracle.com/en/cloud/saas/financials/26a/videos.html",
+    "discovered_from": "release_ingester"
+  }
+]

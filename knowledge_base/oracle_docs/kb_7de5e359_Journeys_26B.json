@@ -1,0 +1,36 @@
+{
+  "kb_id": "7de5e359-2177-483d-9101-2f6d76d61696",
+  "entry_type": "oracle_docs_guide",
+  "created_at": "2026-08-02T22:45:27.484130+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T22:45:27.484130+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Journeys",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faijh",
+    "guide_title": "Implementing and Using Journeys",
+    "guide_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faijh/index.html",
+    "chapters_ingested": 13,
+    "source_type": "oracle_docs"
+  },
+  "keywords": [
+    "documentation",
+    "faijh",
+    "hcm",
+    "journeys",
+    "oracle_docs"
+  ],
+  "summary": {
+    "guide_title": "Implementing and Using Journeys",
+    "product": "Journeys",
+    "pillar": "HCM",
+    "chapters_ingested": 13,
+    "topics_covered": "Checklist Lookups; How You Use Predefined Templates; How to Configure Person Events; Expression for Absence Type; Expression for Absence Status",
+    "guide_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faijh/index.html"
+  }
+}

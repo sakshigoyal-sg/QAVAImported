@@ -1,0 +1,37 @@
+{
+  "kb_id": "5d4c2851-ec5a-47ea-8dad-6196d74a70de",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T22:40:17.610358+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T22:40:17.610358+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Absence Management",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faiam",
+    "guide_title": "Implementing Absence Management",
+    "chapter_title": "Global Absence Elective Disbursement Evaluation Formula",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faiam/global-absence-elective-disbursement-evaluation-formula-0.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "absence management",
+    "chapter",
+    "configuration point in hcm cloud",
+    "contexts",
+    "faiam",
+    "hcm",
+    "navigation",
+    "oracle_docs"
+  ],
+  "content": "Oracle HCM \u2014 Absence Management: Implementing Absence Management. Chapter: Global Absence Elective Disbursement Evaluation Formula. Sections: Configuration Point in HCM Cloud, Navigation, Contexts, Input Values, Return Variables. The Global Absence Elective Disbursement Evaluation formula is used to validate elective disbursements in an accrual plan and set payment percentages for the disbursement. The formula can also be used to override the disbursement amount elected by the worker. An organization might have a rule such that if an employee\u2019s accrual balance as of the election date is below a certain minimum threshold limit, then the disbursement should not be allowed. Whereas, if the balance is between two other threshold values, then the payment percentage should be 75%. In such cases, you can compose a Global Absence Elective Disbursement Evaluation formula and attach it to the accrual plan. Configuration Point in HCM Cloud If you have created this formula, you can attach this formula to the absence plan definition. Navigation In the Absence Administration work area, click Absence Plans to open the Absence Plans page. On the Search Results section toolbar, click Create to open the Create Absence Plan dialog box. In the Plan Type field, select Accrual . Click Continue . On the Edit Absence Plan page Accruals tab Plan Limits section, select a value other than None in the Carryover Rule field . After defining the carryover rule as desired, select Formula in the Carryover Proration field Select the defined formula from the Carryover Proration Formula field. Contexts The following contexts are available in this formula type: Context Name Data Type ABSENCE_ENTRY_ID Number ABSENCE_TYPE_ID Number ACCRUAL_PLAN_ID Number DATE_EARNED Date EFFECTIVE_DATE Date END_DATE Date ENTERPRISE_ID Number HR_ASSIGNMENT_ID Number HR_RELATIONSHIP_ID Number HR_TERM_ID Number JOB_ID Number LEGAL_EMPLOYER_ID Number LEGISLATIVE_DATA_GROUP_ID Number ORGANIZATION_ID Number PAYROLL_ASSIGNMENT_ID Number PAYROLL_ID Number PAYROLL_RELATIONSHIP_ID Number PAYROLL_TERM_ID Number PERSON_ID Number START_DATE Date Input Values Variable Name Data Type Description IV_ACCRUAL Number Accrual value received from the accrual matrix IV_CARRYOVER Number Carryover limit received from accrual matrix IV_CEILING Number Ceiling limit received from the accrual matrix IV_ACCRUALPERIODSTARTDATE Date Start date of accrual period IV_ACCRUALPERIODENDDATE Date End date of accrual period IV_CALEDARSTARTDATE Date Start date of accrual calendar year IV_CALEDARENDDATE Date End date of accrual calendar year IV_PLANENROLLMENTSTARTDATE Date Start date of enrollment IV_PLANENROLLMENTENDDATE Date End date of enrollment IV_BAND_CHG_DT1* Date If the accrual matrix band definition consists of grades or derived factors length of service or age, then this input value fetches the date on which worker has had a change in any of these factors within the period. IV_BAND_CHG_BEFVAL1* Number Accrual value as per the matrix before IV_BAND_CHG_DT1 IV_BAND_CHG_AFTVAL1* Number Accrual value as per the matrix after IV_BAND_CHG_DT1 IV_EVENT_DATES Date_Number Array of dates returned by the Accrual Event formula. IV_ACCRUAL_VALUES Number_Number Array of a",
+  "chapter_title": "Global Absence Elective Disbursement Evaluation Formula",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faiam/global-absence-elective-disbursement-evaluation-formula-0.html",
+  "guide_title": "Implementing Absence Management",
+  "product": "Absence Management",
+  "pillar": "HCM"
+}

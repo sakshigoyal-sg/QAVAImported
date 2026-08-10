@@ -1,0 +1,36 @@
+{
+  "kb_id": "71886ff1-dfca-4d80-b2ee-85d246665cf5",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T23:05:53.033875+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T23:05:53.033875+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Project Costing",
+    "oracle_release": "26B",
+    "pillar": "Projects",
+    "guide_code": "oapjc",
+    "guide_title": "Using Project Costing",
+    "chapter_title": "How External Commitment Transactions are Processed",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/oapjc/how-external-commitment-transactions-are-processed.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "how external\ncommitment transactions are processed",
+    "oapjc",
+    "oracle_docs",
+    "project costing",
+    "projects",
+    "settings that affect processing of external commitment transactions"
+  ],
+  "content": "Oracle Projects \u2014 Project Costing: Using Project Costing. Chapter: How External Commitment Transactions are Processed. Sections: Settings That Affect Processing of External Commitment Transactions, How External\nCommitment Transactions Are Processed. After validating and importing data for external\ncommitments, process the transactions to determine additional values\nsuch as period information, capitalizable and billable status, and\namounts in various currencies such as transaction, ledger, and project\ncurrencies. Thereafter, commitment transactions are ready for summarization. Settings That Affect Processing of External Commitment Transactions Settings for the following affect processing of external\ncommitment transactions: Organization Transaction source, document, and\ndocument entry Project and task: Currency conversion\nattributes at the project level determine how transaction currency\namount is converted to project currency amount. The billable status\nand work type of the task determine if the commitment transaction\nis billable. Task-level burden schedule assignment is used for calculating\nthe burden amounts. Expenditure type: The required rate\nsetting determines if a unit price is required to calculate the commitment\namount. Burden structure and schedules: These\ndetermine how commitment transaction is burdened. Currency conversion attributes for\nproject, provider, and receiver business units: These determine how\namounts in transaction currency are converted to project, provider,\nand receiver ledger currencies. How External\nCommitment Transactions Are Processed You can process external commitment transactions in\nthe following ways:. Manage Committed Costs page: Select\ntransactions for processing based on the expenditure business unit,\ncommitment source type (external in this case), processing status,\ntransaction source, document, document entry, or project and task.\nFrom the search results, select a transaction and process it. Even\nthough a single transaction is selected, all transactions in the search\nresults belonging to the same commitment source type (external in\nthis case) and processing status as that of the selected transaction\nwill be processed. Import Commitments page: Select transactions\nfor processing based on the expenditure business unit, commitment\nsource type, and process mode. The process mode setting determines\nwhether to process all transactions or only the transactions in a\nparticular status. Oracle Fusion Project Costing performs the following\ntasks when processing external commitment transactions: Determines capitalizable and billable\nnature of the commitment transactions. Allocates overhead costs to the commitment\ntransactions. Determines project and subledger\naccounting periods. Converts transaction amounts to project\ncurrency and project ledger currency.",
+  "chapter_title": "How External Commitment Transactions are Processed",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/oapjc/how-external-commitment-transactions-are-processed.html",
+  "guide_title": "Using Project Costing",
+  "product": "Project Costing",
+  "pillar": "Projects"
+}

@@ -1,0 +1,35 @@
+{
+  "kb_id": "43427be7-0a3e-4fb7-8c03-3bc8ca91010b",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T22:42:06.145196+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T22:42:06.145196+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Compensation",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faiwc",
+    "guide_title": "Implementing Compensation",
+    "chapter_title": "Individual Compensation Setup and Maintenance Tasks",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faiwc/individual-compensation-setup-and-maintenance-tasks.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "compensation",
+    "faiwc",
+    "hcm",
+    "oracle_docs",
+    "security reference"
+  ],
+  "content": "Oracle HCM \u2014 Compensation: Implementing Compensation. Chapter: Individual Compensation Setup and Maintenance Tasks. Sections: Security Reference. You can let people award compensation outside of the regular compensation cycle and manage personal contributions. To do this, complete these setup tasks in the sequence listed. Task Name Description Recommended Help Elements Create legislative data group (LDG) payroll elements to use when you configure individual compensation plans. For example, create recurring standard earnings to handle vehicle or gym allowances. Create information elements to handle stock grants and to store nonmonetary information, such as durations or points. Create recurring voluntary deductions to handle savings plans and charitable contributions. And create nonrecurring voluntary deductions to handle onetime charitable contributions. Create a Payroll Element to Use with Individual Compensation Plans Configure Actions Optionally add HR actions that specify access to individual compensation plans. For example, you can add the Transfer action to a moving allowance plan to make the plan available when people transfer someone using that action. Action Framework Plan Access Restrictions in an Individual Compensation Plan Configuration Plan Access Restrictions Eligibility Profiles Optionally create eligibility profiles to define criteria that decide whether a person qualifies for the linked individual compensation plan option. For example, identify appropriate vehicle allowance options based on people's job title and proximity to a specific office. How Eligibility Works With Other Objects Eligibility Profiles Document Types Optionally create document types to link with options for individual compensation plans. You can then request or require people proposing allocations for the options attach supporting documents. Approvers can use the documents when deciding to approve or reject the proposals. For example, set up a vehicle allowance option to require a vehicle details document. Document Type Settings for Individual Compensation Options in an Individual Compensation Plan Configuration Individual Compensation Plans Create the individual compensation plans that let managers and HR specialists award compensation outside of the regular compensation cycle. For example, let managers give spot bonuses or grant stock shares. Overview of Individual Compensation Plan Access Restrictions Spot Bonus and Stock Grant Plan Configuration Car Allowance Plan Configuration Charity or Savings Contribution Plan Configuration Manage Task Configurations for Human Capital Management Optionally change default approval workflows to support your individual compensation allocation policies. For example, automatically approve personal contributions. And route individual compensation and administer compensation allocations for approval. How Default Approval Tasks for Salary and Individual Compensation Work How You Configure Different Approval Flows for Individual Compensation Allocations and Personal Contributions Manage Profile Options Enable the applicable individual compensation actions controlled by p",
+  "chapter_title": "Individual Compensation Setup and Maintenance Tasks",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faiwc/individual-compensation-setup-and-maintenance-tasks.html",
+  "guide_title": "Implementing Compensation",
+  "product": "Compensation",
+  "pillar": "HCM"
+}

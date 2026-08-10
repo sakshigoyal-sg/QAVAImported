@@ -1,0 +1,37 @@
+{
+  "kb_id": "7ed109b9-174a-48ad-b317-524bb269c1bf",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T23:08:30.155743+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T23:08:30.155743+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Project Management",
+    "oracle_release": "26B",
+    "pillar": "Projects",
+    "guide_code": "oapfm",
+    "guide_title": "Implementing Project Financial Management and Grants Management",
+    "chapter_title": "Rapid Implementation of Project Financial Management Applications",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/oapfm/rapid-implementation-of-project-financial-management.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "after you complete",
+    "before you begin",
+    "chapter",
+    "oapfm",
+    "oracle_docs",
+    "project management",
+    "projects",
+    "use rapid implementation"
+  ],
+  "content": "Oracle Projects \u2014 Project Management: Implementing Project Financial Management and Grants Management. Chapter: Rapid Implementation of Project Financial Management Applications. Sections: Before You Begin, Use Rapid Implementation, After You Complete. Project application administrators can use the rapid implementation feature to quickly set up the Project Financial Management offering. Rapid implementation minimizes the overall time and effort for your implementation by avoiding intense data entry. This spreadsheet has a worksheet for key setup object or group of setup objects. The setup includes key business objects and tasks, such as resources, burdening, and subledger accounting. The rapid implementation feature enables you to: Define the most important attributes\nthat are required to set up the Project Financial Management offering\nusing the ProjectsDataUpload.xlsm spreadsheet. The spreadsheet has\nworksheets for key business objects and the most important attributes\nyou must define. Additional attributes are automatically populated\nduring the upload process. Implement the common best practices\nas default setup options. You can disable any value that isn't applicable\nto your organization. Set up project organizations for\nsimple organization structures that don't require organization hierarchies\nsuch as, capitalized interest. Reduce the need for application\ndomain experts. Enter the setup data into the spreadsheet and upload\nthe data without any technical training. Before You Begin Set up chart of accounts, legal\nentities, ledgers, and business units as part of Oracle Fusion General\nLedger setup. Set up workers in HCM. If your business units own projects\nor incur project costs, you must also enter them as departments. You\ncan create and classify these departments as Project Expenditure Organization\nand Project and Task Owning Organization using the HCM Data Loader. If you need project organizations\nwith hierarchies, use the Manage Organization Hierarchies and Classifications\nto set up hierarchies. Optionally, set up jobs. If there\nare any jobs in the job rates worksheet which don't exist in the application,\nthen the jobs are created automatically when you upload the spreadsheet. Create Units of Measure other than\ncurrency and hours. Use Rapid Implementation Download the Rapid Implementation\nfor Project Financial Management Applications spreadsheet\nfrom the Setup and Maintenance work area. Search for the Define Project Financial Management Configuration for\nRapid Implementation task list. Prepare the set up data in the\nspreadsheet to upload information such as project organizations, project\ntypes, expenditures types, and subledger accounting. Navigate to Setup and Maintenance\nwork area and search for the Create Project\nFinancial Management Setup Data in Spreadsheet task. Click Create Project Financial Management Setup Data in Spreadsheet to download the ProjectsDataUpload.xlsm (Rapid Implementation for Project Financial Management Applications)\nspreadsheet. Open the spreadsheet. If a security\nwarning is displayed, click Options , select Enable this content , and click OK . Review the instructions on the Projects Workbook Instructions worksheet. Open the Options worksheet. Select the required ",
+  "chapter_title": "Rapid Implementation of Project Financial Management Applications",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/oapfm/rapid-implementation-of-project-financial-management.html",
+  "guide_title": "Implementing Project Financial Management and Grants Management",
+  "product": "Project Management",
+  "pillar": "Projects"
+}

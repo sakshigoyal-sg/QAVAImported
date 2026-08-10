@@ -1,0 +1,36 @@
+{
+  "kb_id": "0990cbd9-378c-42ea-bbd4-af517e844168",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T22:49:21.193934+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T22:49:21.193934+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Goal Management",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faugm",
+    "guide_title": "Using Goal Management",
+    "chapter_title": "Request Feedback for Your Team Member's Performance Goals",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faugm/request-feedback-for-your-team-member-s-performance-goals.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "before you request feedback",
+    "chapter",
+    "faugm",
+    "goal management",
+    "hcm",
+    "oracle_docs",
+    "request feedback"
+  ],
+  "content": "Oracle HCM \u2014 Goal Management: Using Goal Management. Chapter: Request Feedback for Your Team Member's Performance Goals. Sections: Before You Request Feedback, Request Feedback. As a manager, you might want feedback from other people who have worked with your team members regarding their performance goals. For example, a team member might have worked on a short-term project with another project manager and you might want the project manager's feedback regarding the team member's performance. Before You Request Feedback You can request feedback only if these criteria\nare met: An active performance goal feedback\ntemplate exists. Your administrator has enabled\nthese features for performance goals: Drill-down mode Feedback requests in Transaction\nDesign Studio You must be able to update the\nperformance goal. Request Feedback To request feedback for a performance goal\nof your team member: Go to the Goals page of the person. Select the goal plan that has the\ngoals for which you want to request feedback. Select the goals for which you\nwant to request feedback. Select the Request Feedback action. Specify these details on the Request\nFeedback page: People whose feedback you want.\nYou can also choose to share the feedback with the team member you're\nrequesting the feedback for. Tip: Did you know that you can select any or all of your\nteam member's peers or direct reports when requesting feedback? If\nyour administrator has enabled this feature, you can see the Select Peers and Select Direct Reports buttons to do this. Additional questions apart from\nthose on the standard performance goal feedback template. The date by when you need the feedback. Optional message for the people\nyou're requesting feedback from. Note: The due date for the feedback and the message sent\nis the same for all the selected goals. Click Submit . The people whose feedback you requested are notified\nwhen the feedback request is sent.",
+  "chapter_title": "Request Feedback for Your Team Member's Performance Goals",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faugm/request-feedback-for-your-team-member-s-performance-goals.html",
+  "guide_title": "Using Goal Management",
+  "product": "Goal Management",
+  "pillar": "HCM"
+}

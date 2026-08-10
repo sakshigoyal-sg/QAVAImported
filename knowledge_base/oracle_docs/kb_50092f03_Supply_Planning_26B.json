@@ -1,0 +1,37 @@
+{
+  "kb_id": "50092f03-dc4e-42b6-8582-a7a616fdff3a",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T22:57:06.653285+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T22:57:06.653285+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Supply Planning",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "fausp",
+    "guide_title": "Using Supply Planning",
+    "chapter_title": "Assign Time Zones to Locations in Supply Chain Planning",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fausp/assign-time-zones-to-locations-in-supply-chain-planning.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "assign time zones in supply network model",
+    "calculate in-transit time",
+    "chapter",
+    "fausp",
+    "oracle_docs",
+    "scm",
+    "supply planning",
+    "update time zones using data collections"
+  ],
+  "content": "Oracle SCM \u2014 Supply Planning: Using Supply Planning. Chapter: Assign Time Zones to Locations in Supply Chain Planning. Sections: Update Time Zones Using Data Collections, Assign Time Zones in Supply Network Model, Calculate In-Transit Time, View Time Zones in Supplies and Demands, Release to Execution. You can view supplies and demands in your Supply Chain Planning work area based on the time zone of the organization, customer site, or supplier site. In addition, you can calculate precise in-transit time because supply chain planning considers the time zone difference between the source and destination locations. The following points discuss in detail how you can\ncollect time zone details and view orders depending on the locations'\ntime zone: Update Time Zones Using Data Collections Assign Time Zones in Supply Network\nModel Calculate In-Transit Time View Time Zones in Supplies and\nDemands Release to Execution Update Time Zones Using Data Collections Use data collections to update organizations, customer\nsite, or supplier site time zones. You can update the time zone in\none of following three ways: Collect the organization's time\nzone from an Oracle Fusion source system. Collect time zones from an external\nsource system using the organization, customer, and supplier import\ntemplates. Update the time zone on Customers\nand Suppliers tabs of the Maintain Supply Network Model page. If you are collecting from an Oracle Fusion source\nsystem, then you can update the organization's time zone using the\ndata collections method only. You cannot manually update the organization's\ntime zone using the Maintain Supply Network Model page in your Supply\nChain Planning work area. Assign Time Zones in Supply Network Model Before collecting time zones or converting time zones to a local time, you must first assign time zones to organizations, customer sites, and supplier sites. A new time zone field is available on the Organizations, Customers, and Suppliers tab of the Maintain Supply Network Model page in your Supply Chain Planning work area. You cannot collect customer site and supplier site\ntime zones from an Oracle Fusion source system. To update the customer\nsite or supplier site time zone, use one of the following options: Use the customer or supplier import\ntemplate to update the customer site or supplier site time zone. You\ncan also use this template if you are collecting from an external\nsource system. Update the customer site and supplier\nsite time zones directly in the Maintain Supply Network Model page. When you recollect new customer and supplier data\nfrom an Oracle Fusion source system, the existing customer site and\nsupplier site time zone information is preserved. If you do not collect\nor update the customer site or supplier site time zone, then planning\ncalculations assume that the customer site or supplier site is located\nin the same time zone as the organization that is associated with\nthe demand or supply. When you collect the supplies and demands, collections\nautomatically convert the associated dates from the database server\ntime zone (Coordinated Universal Time or UTC) to the local time zone\nbased on where the event takes place. In addition, when you collect\nshipments and booking history from the Oracle Fusion source system\nfor use in the Dem",
+  "chapter_title": "Assign Time Zones to Locations in Supply Chain Planning",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fausp/assign-time-zones-to-locations-in-supply-chain-planning.html",
+  "guide_title": "Using Supply Planning",
+  "product": "Supply Planning",
+  "pillar": "SCM"
+}

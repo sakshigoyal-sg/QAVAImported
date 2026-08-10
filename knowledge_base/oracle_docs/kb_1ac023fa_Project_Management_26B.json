@@ -1,0 +1,37 @@
+{
+  "kb_id": "1ac023fa-c461-4284-87f2-d19c7843485f",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T23:09:44.849731+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T23:09:44.849731+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Project Management",
+    "oracle_release": "26B",
+    "pillar": "Projects",
+    "guide_code": "fapfm",
+    "guide_title": "Getting Started with Your Project Management Implementation",
+    "chapter_title": "Where to Find Information About Scheduled Processes in Projects",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/fapfm/where-to-find-information-about-scheduled-processes-in-projects.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "cost management and control",
+    "fapfm",
+    "grant management",
+    "oracle_docs",
+    "planning, scheduling, and forecasting",
+    "project management",
+    "projects"
+  ],
+  "content": "Oracle Projects \u2014 Project Management: Getting Started with Your Project Management Implementation. Chapter: Where to Find Information About Scheduled Processes in Projects. Sections: Planning, Scheduling, and Forecasting, Grant Management, Cost Management and Control, Project Billing and Revenue, Performance Management. Here are some scheduled processes that are available as part of Oracle Project Management Cloud. Planning, Scheduling, and Forecasting Maintain Project Organizations See: Set Up Organizations Change Project and Task Organizations See: Options to Change Project and Task Organizations Import Projects See: Import Projects Import Resource Breakdown Structures See: Import Resource Breakdown Structures Process Build New Organization Burden Multipliers See: Burden Multipliers for New Organizations: How They Are Added to Burden Schedules See: How Burden Schedule Components Work Together Import Project Budgets See: Import Project Budgets Import Financial Project Plan See: Import Financial Project Plans Import Project Forecasts See: Import Project Forecasts Import Project Progress See: Import Project Progress Grant Management Import Awards See: Import Awards Cost Management and Control Open Project Accounting Period See: Options to Maintain Accounting Periods and Project Accounting Periods Import Costs See: Import Costs Process Generate Burden Costs See: How Burden Costs Are Calculated Recalculate Burden Cost Amounts See: Recalculate Burden Costs Generate Capitalized Interest Transactions See: Considerations for Managing Capitalized Interest Identify Cross-Charge Transactions See: Cross-Charge Options for Project Business Units Import Unassigned Asset Lines See: Import Unassigned Asset Lines Release Allocation Transactions See: Allocation Statuses Reverse Allocation Transactions See: When do I reverse an allocation? Project Billing and Revenue Import Project Billing Events See: Import Project Billing Events Performance Management Generate KPI Values See: How KPI Values Are Generated Maintain Project Performance Data See: Project Performance Data Summarization Update Project Performance Data; Update Project Plan Data See: Project Performance Data Summarization Import Project Key Performance Indicators See: Import Project Key Performance Indicators Resource Management Initiate Absence Records Transfer to Oracle Fusion Project Execution See: Absence Management Integration Project Enterprise Labor Resources See: Project Enterprise Labor Resources Report Import Project Enterprise Resources See: Import Project Enterprise Resources Import Project Resource Assignments See: Import Project Resource Assignments Process Import Project Resource Requests See: Import Project Resource Requests Process Import Resource Actual Hours See: Import Resource Actual Hours Import Resource Pools and Membership See: Import Resource Pools and Memberships Process Project Resource Search Index See: Project Resource Search Index Maintain Project Enterprise Labor Resources Set up Conditions and Import HCM Person See:",
+  "chapter_title": "Where to Find Information About Scheduled Processes in Projects",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/fapfm/where-to-find-information-about-scheduled-processes-in-projects.html",
+  "guide_title": "Getting Started with Your Project Management Implementation",
+  "product": "Project Management",
+  "pillar": "Projects"
+}

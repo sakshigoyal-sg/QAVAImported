@@ -1,0 +1,34 @@
+{
+  "kb_id": "f73bc94e-aefe-4377-8f2f-dfd4b5e4601a",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T22:47:27.930167+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T22:47:27.930167+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Recruiting",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faush",
+    "guide_title": "Using Recruiting",
+    "chapter_title": "Edit a Non-Draft Job Requisition",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faush/edit-a-non-draft-job-requisition.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faush",
+    "hcm",
+    "oracle_docs",
+    "recruiting"
+  ],
+  "content": "Oracle HCM \u2014 Recruiting: Using Recruiting. Chapter: Edit a Non-Draft Job Requisition. Sections: . You can modify the value of many fields in non-draft job requisitions. Before you start You need the privilege Update Job Requisition (IRC_UPDATE_JOB_REQUISITION). If you have the privilege Update Job Requisition After Draft Phase (IRC_UPDATE_JOB_REQUISITION_AFTER_DRAFT_PHASE), you will have additional editing capabilities. Here's what to do On the Job Requisitions page, click on a non-draft job requisition. Click a tab on the left panel. The Edit button is displayed for sections you can modify. Click Edit . Modify field values as needed. Click Save .",
+  "chapter_title": "Edit a Non-Draft Job Requisition",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faush/edit-a-non-draft-job-requisition.html",
+  "guide_title": "Using Recruiting",
+  "product": "Recruiting",
+  "pillar": "HCM"
+}

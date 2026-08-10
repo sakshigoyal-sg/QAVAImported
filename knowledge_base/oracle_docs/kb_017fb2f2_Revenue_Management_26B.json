@@ -1,0 +1,34 @@
+{
+  "kb_id": "017fb2f2-a9ad-43b2-b234-0282d2785b62",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T22:32:58.901977+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T22:32:58.901977+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Revenue Management",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "fafrm",
+    "guide_title": "Using Revenue Management",
+    "chapter_title": "Revenue Recognition for Additional Satisfaction Events",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/fafrm/revenue-recognition-for-additional-satisfaction-events.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "fafrm",
+    "financials",
+    "oracle_docs",
+    "revenue management"
+  ],
+  "content": "Oracle Financials \u2014 Revenue Management: Using Revenue Management. Chapter: Revenue Recognition for Additional Satisfaction Events. Sections: . You can define rules to recognize revenue based on specific conditions or contingencies such as customer acceptance, proof of delivery and payment received. Revenue Management recognizes revenue primarily based on satisfaction events such as fulfillment and the passage of time. However, when you want to only recognize revenue when primary and additional events are satisfied, you can define these events and conditions in the Create Additional Satisfaction Event Rule page. The two types of satisfaction events differ in the following ways: Primary satisfaction event: the fulfillment of a performance obligation is based on the terms of the contract. Additional satisfaction event: the fulfillment of a performance obligation is based on additional events such as customer acceptance, proof of delivery, or payment as dictated by the internal revenue recognition policies of the business. An additional satisfaction event is assigned to a performance obligation based on the configuration in the Create Additional Satisfaction Event Rule page. When the application creates a performance obligation, it applies rules and assigns additional satisfaction events based on these rules. The application doesn't recognize revenue until the assigned additional satisfaction events are fulfilled. You can import the fulfillment of additional satisfaction events using the VRM_SOURCE_DOC_ADDL_SUBLINES tab in the Revenue Basis Data Import template. Run the Validate Customer Contracts process to validate the additional satisfaction event data. You can view and correct validation and data errors using the Correct Contract Document Errors spreadsheet. After importing the fulfillment of your additional satisfaction events, the Validate Customer Contract Source Data process validates the additional sublines and displays any errors in the output. Correct any errors and import the revised additional sublines. In the case of a contract modification, the application reevaluates and assigns the additional satisfaction events to all the revenue lines of the contract based on the additional satisfaction event rules. Similarly, for returns, the revenue lines are reevaluated for the additional satisfaction event rules. The additional satisfaction events are assigned to each promised detail line. You can view information on your additional satisfaction events in the Edit Customer Contract page in the Performance Obligations tab and the Promised Details tab: Performance Obligations tab Additional Satisfaction Event column: indicates whether the performance obligation or any line of the performance obligation has at least one additional satisfaction event assigned to it. Satisfaction Status of Additional Event column: indicates the satisfaction status of all the additional events on the performance obligation. Expected values are Fully satisfied, Extent satisfied, and Not started. Promised Details tab Additional Satisfaction Event: indicates whether the promised detail line has at least one ad",
+  "chapter_title": "Revenue Recognition for Additional Satisfaction Events",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/fafrm/revenue-recognition-for-additional-satisfaction-events.html",
+  "guide_title": "Using Revenue Management",
+  "product": "Revenue Management",
+  "pillar": "Financials"
+}

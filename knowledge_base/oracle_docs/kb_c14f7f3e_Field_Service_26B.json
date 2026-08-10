@@ -1,0 +1,34 @@
+{
+  "kb_id": "c14f7f3e-6d82-4f3a-be34-ebe0ed2c5db8",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T23:13:13.479427+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T23:13:13.479427+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Field Service",
+    "oracle_release": "26B",
+    "pillar": "CX",
+    "guide_code": "faaca",
+    "guide_title": "Using Core Application \u2014 Field Service",
+    "chapter_title": "Sign in",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/field-service/faaca/c-logging-in.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "cx",
+    "faaca",
+    "field service",
+    "oracle_docs"
+  ],
+  "content": "Oracle CX \u2014 Field Service: Using Core Application \u2014 Field Service. Chapter: Sign in. Sections: . Use https://<environment_name>.fs.ocs.oraclecloud.com URL scheme to access Oracle Fusion Field Service Core Application . To sign in to a specific domain, such as Test or Production, use the corresponding URL. If you choose an address based on the alternate name, be aware that it changes when you rename the environment. While this is rare, you'll need to inform and re-train users to access the correct environment. Contact your administrator for your user name and password. All users, including dispatchers, administrators, and field resources, use the same URL to sign in. Access to different pages is controlled by user permissions.",
+  "chapter_title": "Sign in",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/field-service/faaca/c-logging-in.html",
+  "guide_title": "Using Core Application \u2014 Field Service",
+  "product": "Field Service",
+  "pillar": "CX"
+}

@@ -1,0 +1,34 @@
+{
+  "kb_id": "f42289fb-f732-431c-bff7-7338131c32a4",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T22:39:29.814783+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T22:39:29.814783+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Absence Management",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "fauam",
+    "guide_title": "Using Absence Management",
+    "chapter_title": "Absence Recording Statuses",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/fauam/absence-recording-statuses.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "absence management",
+    "chapter",
+    "fauam",
+    "hcm",
+    "oracle_docs"
+  ],
+  "content": "Oracle HCM \u2014 Absence Management: Using Absence Management. Chapter: Absence Recording Statuses. Sections: . When you add an absence, the absence record\ndisplays the current status of the absence request. Depending on\nyour role, you may receive a notification to take further action on\nthe absence request. The absence status changes accordingly based\non time and events. Status Description Saved You saved an absence request but haven't submitted\nit yet. Awaiting Approval Your submitted absence is waiting to be approved.\nOn approval, the status changes to Scheduled or Completed . Denied Your submitted absence wasn't approved. Your rejected\nabsence record doesn't appear any more in the Absence Records section. Scheduled Your absence request is approved for a period in\nthe future. In progress Your approved absence has started. Completed You completed the scheduled absence. Pending reevaluation If your work schedule changes for a submitted future\nabsence, your absence is placed for evaluation. The status changes\nonly when the administrator runs the Evaluate\nAbsences process using the Schedule\nand Monitor Absence Processes task in the Absences work\narea. Awaiting withdrawal approval You canceled a scheduled absence and it's waiting\nto be approved. On approval, the status changes to Withdrawn . Withdrawn Your canceled absence is approved and withdrawn.",
+  "chapter_title": "Absence Recording Statuses",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/fauam/absence-recording-statuses.html",
+  "guide_title": "Using Absence Management",
+  "product": "Absence Management",
+  "pillar": "HCM"
+}

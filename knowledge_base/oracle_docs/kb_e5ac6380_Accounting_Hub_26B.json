@@ -1,0 +1,36 @@
+{
+  "kb_id": "e5ac6380-9a51-44a0-9433-f30fcd04e231",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T22:38:05.474101+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T22:38:05.474101+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Accounting Hub",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "faaac",
+    "guide_title": "Implementing Accounting Hub",
+    "chapter_title": "Overview of Implementation Options for Oracle Accounting Hub Cloud",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/faiac/overview-of-implementation-options-for-oracle-accounting-hub.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "accounting for diverse transactions",
+    "accounting hub",
+    "chapter",
+    "expansion of financial reporting",
+    "faaac",
+    "financials",
+    "oracle_docs"
+  ],
+  "content": "Oracle Financials \u2014 Accounting Hub: Implementing Accounting Hub. Chapter: Overview of Implementation Options for Oracle Accounting Hub Cloud. Sections: Accounting for Diverse Transactions, Expansion of Financial Reporting. The Oracle Accounting Hub Cloud has two possible\nimplementation scenarios that can be used separately or in conjunction\nwith each other. These scenarios are: Accounting for diverse business system\nevents and transactions with configurable and auditable rule-based\naccounting transformations. Expansion of financial reporting\nenabling creation of multidimensional, self-service reporting and\nanalytics with real-time accounting information from a single source\nwith flexible formatting options. This figure illustrates Accounting Hub implementation\nscenarios. Accounting for Diverse Transactions The Oracle Accounting Hub Cloud provides accounting\nfor diverse business system events and transactions using configurable\nand auditable rule-based accounting transformations. The Accounting\nHub process: Begins with transactions and data\nfrom your non-Oracle, industry-specific subledgers and other general\nledgers. Generates accounting events using\nthe Create Accounting process to create journals that can be posted\nto the Oracle General Ledger from specific subledgers and other general\nledgers. Ends with complete reporting and\nanalysis solutions. See the following for details on implementing this\nscenario: Define Accounting Transformation chapter in the Oracle Financials\nCloud Implementing Accounting Hub guide. Expansion of Financial Reporting Oracle Accounting Hub Cloud enables creation\nof multidimensional, self-service reporting and analytics with real\ntime accounting information from a single source with flexible formatting\noptions. The Financial Reporting Center includes: Predefined financial reports Ability to create reports, Flexible options for dissemination\nof such reports Account Monitor and Account Inspector\nproviding drill-down and pivot views of your balances Oracle Hyperion Smart View providing\nspreadsheet analytics Oracle Transaction Business Intelligence\nOracle Business Intelligence Publisher provide key performance indicators\n(KPI), dashboards, and flexible reporting For more information refer to the Using EPM with\nOracle Financials Cloud link on the Books for Oracle Financials Cloud\npage of the Oracle Help Center at https://docs.oracle.com.",
+  "chapter_title": "Overview of Implementation Options for Oracle Accounting Hub Cloud",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/faiac/overview-of-implementation-options-for-oracle-accounting-hub.html",
+  "guide_title": "Implementing Accounting Hub",
+  "product": "Accounting Hub",
+  "pillar": "Financials"
+}

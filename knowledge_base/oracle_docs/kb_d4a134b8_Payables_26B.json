@@ -1,0 +1,35 @@
+{
+  "kb_id": "d4a134b8-073c-4b7d-8128-b348d6fae57d",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T22:30:47.155896+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T22:30:47.155896+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Payables",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "fappp",
+    "guide_title": "Using Payables Invoice to Pay",
+    "chapter_title": "Example of Creating Recurring Invoices",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/fappp/example-of-creating-recurring-invoices.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "creating recurring invoices",
+    "fappp",
+    "financials",
+    "oracle_docs",
+    "payables"
+  ],
+  "content": "Oracle Financials \u2014 Payables: Using Payables Invoice to Pay. Chapter: Example of Creating Recurring Invoices. Sections: Creating Recurring Invoices. This example demonstrates how to create invoices\nfor a recurring rent expense. The following table summarizes key decisions for\nthis scenario. Decision to Consider In This Example Does the supplier send an invoice for the rent? No How often do you pay rent? Once a month Does a Payables calendar exist with a type of General\nPurpose and a period frequency of monthly? Yes What's the monthly rent expense? 12,000 USD How long does the rental agreement last? One year How many lines are on the invoice? One What departments are affected by the rent charge? All of the departments in the distribution set called Rent\nExpense Creating Recurring Invoices From the Invoices landing page, click the Create Recurring Invoices task to open the\nCreate Recurring Invoices spreadsheet. Click Yes to\nconnect to the application. Sign in to Oracle Fusion Applications. Complete the fields, as shown in this table. Field Value Business Unit Select the business unit Invoice Number RENT Invoice Amount 12,000 Supplier Select the supplier Supplier Site Select the supplier site Invoice Currency USD Calendar Name Monthly From Period Apr-14 To Period Mar-15 Distribution Set Rent Expense Click Create Recurring\nInvoices . Review the upload results in the Template Row Status column and in the confirmation\nmessage. Validate the invoices from the Manage Invoices\npage or through the Validate Payables Invoices process.",
+  "chapter_title": "Example of Creating Recurring Invoices",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/fappp/example-of-creating-recurring-invoices.html",
+  "guide_title": "Using Payables Invoice to Pay",
+  "product": "Payables",
+  "pillar": "Financials"
+}

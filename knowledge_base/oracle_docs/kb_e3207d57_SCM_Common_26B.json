@@ -1,0 +1,35 @@
+{
+  "kb_id": "e3207d57-da58-4fef-8211-76965b944d84",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T23:03:58.668376+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T23:03:58.668376+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "SCM Common",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "fammi",
+    "guide_title": "Getting Started with Manufacturing and Supply Chain Implementation",
+    "chapter_title": "Enable a Functional Area for Implementation",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fammi/enable-a-functional-area-for-implementation.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "enabling functional areas",
+    "fammi",
+    "oracle_docs",
+    "scm",
+    "scm common"
+  ],
+  "content": "Oracle SCM \u2014 SCM Common: Getting Started with Manufacturing and Supply Chain Implementation. Chapter: Enable a Functional Area for Implementation. Sections: Enabling Functional Areas. To start with the implementation of the MSCMM\noffering, you must enable the Shipping and Manufacturing functional\nareas. Enabling Functional Areas The steps to enable the functional areas are: On the Setup and Maintenance page,\nselect Manufacturing and Supply\nChain Materials Management from the drop-down\nlist. On the Setup: Manufacturing and Supply Chain Materials Management page, click the Change Feature Opt In link. On the Opt In: Manufacturing and Supply Chain Materials Management page, select the check box in the Enable column for the following functional areas in Manufacturing and Supply Chain Materials Management Shipping Manufacturing Click Done .",
+  "chapter_title": "Enable a Functional Area for Implementation",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fammi/enable-a-functional-area-for-implementation.html",
+  "guide_title": "Getting Started with Manufacturing and Supply Chain Implementation",
+  "product": "SCM Common",
+  "pillar": "SCM"
+}

@@ -1,0 +1,36 @@
+{
+  "kb_id": "50a9bdbb-dc08-4fb8-ba0b-1a618467a7d0",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T23:05:16.526337+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T23:05:16.526337+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Procurement",
+    "oracle_release": "26B",
+    "pillar": "Procurement",
+    "guide_code": "oapro",
+    "guide_title": "Implementing Procurement",
+    "chapter_title": "Considerations for Defining Currencies",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/procurement/26b/oapro/considerations-for-defining-currencies.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "currency codes",
+    "date ranges",
+    "oapro",
+    "oracle_docs",
+    "procurement",
+    "symbols"
+  ],
+  "content": "Oracle Procurement \u2014 Procurement: Implementing Procurement. Chapter: Considerations for Defining Currencies. Sections: Currency Codes, Date Ranges, Symbols. Consider these points about entering the currency\ncode, date range, or symbol for the currency, when you create or edit\ncurrencies. Currency Codes You can't change a currency code after you\nenable the currency, even if you later disable that currency. Date Ranges You can enter transactions denominated in\nthe currency only for the dates within the specified range. If you\ndon't enter a start date, then the currency is valid immediately.\nIf you don't enter an end date, then the currency is valid indefinitely. Symbols Some applications support displaying currency\nsymbols. You may enter the symbol associated with a currency so that\nit appears along with the amount.",
+  "chapter_title": "Considerations for Defining Currencies",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/procurement/26b/oapro/considerations-for-defining-currencies.html",
+  "guide_title": "Implementing Procurement",
+  "product": "Procurement",
+  "pillar": "Procurement"
+}

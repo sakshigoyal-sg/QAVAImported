@@ -1,0 +1,34 @@
+{
+  "kb_id": "8d52e78b-2389-4c2e-b19c-8cf39e055668",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T22:36:14.227943+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T22:36:14.227943+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Financials Common",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "facsf",
+    "guide_title": "Getting Started with Your Financials Implementation",
+    "chapter_title": "Security for Country-Specific Features",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/facsf/security-for-country-specific-features.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "facsf",
+    "financials",
+    "financials common",
+    "oracle_docs"
+  ],
+  "content": "Oracle Financials \u2014 Financials Common: Getting Started with Your Financials Implementation. Chapter: Security for Country-Specific Features. Sections: . For new implementations, you must assign the country-specific duty roles to your enterprise job roles or users to use the features specific to these regions. You must assign custom roles based on the following country-specific duty roles to FSCM application and OBI application stripe. After assigning these custom roles you can view the country-specific reports on the Scheduled Processes page, and open the Parameters page of the selected process. This table describes the duty roles for each region: Region Duty Role Role Code Europe, the Middle East, and Africa (EMEA) EMEA Financial Reporting ORA_JE_EMEA_FINANCIAL_REPORTING_DUTY Asia Pacific (APAC) APAC Financial Reporting ORA_JA_APAC_FINANCIAL_REPORTING_DUTY Asia Pacific (APAC) Enterprise Financial Data Export Management for China ORA_JA_CN_ENTERPRISE_FINANCIAL_DATA_EXPORT_ONLY_FOR_CHINA_DUTY_OBI Asia Pacific (APAC) Golden Tax Management for China ORA_JA_GOLDEN_TAX_MANAGEMENT_FOR_CHINA_DUTY_OBI",
+  "chapter_title": "Security for Country-Specific Features",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/facsf/security-for-country-specific-features.html",
+  "guide_title": "Getting Started with Your Financials Implementation",
+  "product": "Financials Common",
+  "pillar": "Financials"
+}

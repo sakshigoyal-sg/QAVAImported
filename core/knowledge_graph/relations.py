@@ -13,3 +13,5 @@ class Relation(str, Enum):
     INTRODUCED_IN = "introduced_in" # change → release; ai_agent → release
     USES          = "uses"          # process → integration; test_case → ai_agent
     TRAINED_FROM  = "trained_from"  # kb_entry → test_case (few-shot source)
+    PRECEDES      = "precedes"      # process → process (document-order sequence)
+    EXECUTED      = "executed"      # execution_run → test_case (Phase 4)

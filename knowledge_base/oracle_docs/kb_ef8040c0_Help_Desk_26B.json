@@ -1,0 +1,36 @@
+{
+  "kb_id": "ef8040c0-4754-4c87-a00a-fa1af85ee298",
+  "entry_type": "oracle_docs_guide",
+  "created_at": "2026-08-02T23:13:06.491372+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T23:13:06.491372+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Help Desk",
+    "oracle_release": "26B",
+    "pillar": "CX",
+    "guide_code": "farhd",
+    "guide_title": "Implementing Help Desk",
+    "guide_url": "https://docs.oracle.com/en/cloud/saas/fusion-service/farhd/index.html",
+    "chapters_ingested": 14,
+    "source_type": "oracle_docs"
+  },
+  "keywords": [
+    "cx",
+    "documentation",
+    "farhd",
+    "help desk",
+    "oracle_docs"
+  ],
+  "summary": {
+    "guide_title": "Implementing Help Desk",
+    "product": "Help Desk",
+    "pillar": "CX",
+    "chapters_ingested": 14,
+    "topics_covered": "Implementing Help Desk Course; Implementation Foundation Course; Sign Up for Oracle Cloud Learning Subscriptions; Classic HR Help Desk Migration Resources; Help Desk Functional Areas; Enable Elastic Search; Enable Group By (Optional); HR Help Desk",
+    "guide_url": "https://docs.oracle.com/en/cloud/saas/fusion-service/farhd/index.html"
+  }
+}

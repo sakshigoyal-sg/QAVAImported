@@ -1,0 +1,34 @@
+{
+  "kb_id": "b56f3020-ab97-436a-a3e6-e781324122f6",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T22:34:09.358021+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T22:34:09.358021+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "General Ledger",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "faigl",
+    "guide_title": "Implementing Enterprise Structures and General Ledger",
+    "chapter_title": "What happens if I don't use the Enterprise Structures Configurator to set up my enterprise structures?",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/faigl/what-happens-if-i-don-t-use-the-enterprise-structures.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faigl",
+    "financials",
+    "general ledger",
+    "oracle_docs"
+  ],
+  "content": "Oracle Financials \u2014 General Ledger: Implementing Enterprise Structures and General Ledger. Chapter: What happens if I don't use the Enterprise Structures Configurator to set up my enterprise structures?. Sections: . The Enterprise Structures Configurator is an interview-based tool that guides you through setting up divisions, legal entities, business units, and reference data sets. If you don't use the Enterprise Structures Configurator, then you must set up your enterprise structure using the individual tasks that correspond to each enterprise component. In addition, you can't set up multiple configurations and compare different scenarios. Using the Enterprise Structures Configurator is the recommended process for setting up your enterprise structures.",
+  "chapter_title": "What happens if I don't use the Enterprise Structures Configurator to set up my enterprise structures?",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/faigl/what-happens-if-i-don-t-use-the-enterprise-structures.html",
+  "guide_title": "Implementing Enterprise Structures and General Ledger",
+  "product": "General Ledger",
+  "pillar": "Financials"
+}

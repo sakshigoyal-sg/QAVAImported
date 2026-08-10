@@ -1,0 +1,37 @@
+{
+  "kb_id": "2aeeb8a1-d3b8-4968-aa90-4b89b25a47c9",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T23:01:04.501224+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T23:01:04.501224+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Product Management",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "fapim",
+    "guide_title": "Using Product Master Data Management",
+    "chapter_title": "What You Can Do in Product Master Data Management",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fapim/what-you-can-do-in-product-master-data-management.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "data governance tasks",
+    "fapim",
+    "item management tasks",
+    "oracle_docs",
+    "product information management work area tasks",
+    "product management",
+    "scm"
+  ],
+  "content": "Oracle SCM \u2014 Product Management: Using Product Master Data Management. Chapter: What You Can Do in Product Master Data Management. Sections: Product Information Management Work Area Tasks, Item Management Tasks, Data Governance Tasks, Data Consolidation Tasks. You perform tasks for Product Master Data\nManagement in the Product Information Management work area. Product Information Management Work Area Tasks The Product Information Management work area\nprovides these lists of tasks in the panel drawer: Item Management Data Governance Data Consolidation The tasks related to these lists are described in\nthe following tables. Item Management Tasks These tasks enable you to create and modify\nitems, and the entities built with items. Items are the basic unit\nof product information data. Task What you do in this task Define Product Create items and apply predefined templates that\nprovide all of the basic information to help you get started quickly. Manage Product Specifications Specify values for product operational attributes\nat a product level as well as product revision level, allowing you\nto control how an item is processed by downstream applications. Manage Product Relationships and Associations Define item relationships to relate two internal\nitems using predefined as well as user defined relationship types.\nCapture attributes to further qualify the relationship as well as\nspecify effectivity dates to phase the relationships in or out. Define\nand maintain GTIN (Global Trade Identification Number) cross references\nto relate items using the industry standard allowing for tracking\nand identification of trading partner items. Assign items to multiple\norganizations to manage them in context of locations they're manufactured,\nstocked, and distributed from. Manage Product Packs Define and manage product pack information by creating\nhomogeneous and heterogeneous packaging configurations of sellable\nitems. Manage Product Bundles and Structures Define and manage product structures to represent\nvarious product hierarchies. Copy product structures from existing\nstructures with the ability to preview the components you're copying.\nAssociate common product structures to a master product structure\nto maintain a single definition across multiple organizations. Manage Product Attachments Associate unstructured content as attachments to\na product. Categorize attachments in various predefined and user defined\ncategories to organize and provide quick access to important documents\nfor the product. Manage Product Revisions Manage item revisions to track major changes to\nan item in terms of its form, fit, or function. Introduce new item\nrevisions through a formal change order framework to generate an audit\ntrail as well as streamline implementation of new revisions. Define Catalogs Define and manage catalogs to categorize items in\na structured hierarchy. Associate images and attachments to catalogs\nand categories to help you quickly build rich catalog content. Share\ncategory and item associations from a source or master catalog with\nmultiple catalogs enabling you to reuse existing data and ease administration\nof catalogs. Define Advanced Catalogs Manage catalog mapping between two catalog hierarchies\nas well as attributes for ",
+  "chapter_title": "What You Can Do in Product Master Data Management",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fapim/what-you-can-do-in-product-master-data-management.html",
+  "guide_title": "Using Product Master Data Management",
+  "product": "Product Management",
+  "pillar": "SCM"
+}

@@ -1,0 +1,37 @@
+{
+  "kb_id": "137c6720-ba67-46be-9aa6-c237bc501345",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T23:03:33.559359+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T23:03:33.559359+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Maintenance",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "faumm",
+    "guide_title": "Using Maintenance",
+    "chapter_title": "How You Manage Maintenance Work Centers",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faumm/how-you-manage-maintenance-work-centers.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "add resources to a work center and allocate resources\nto a shift",
+    "chapter",
+    "create, edit, and delete a work center",
+    "faumm",
+    "maintenance",
+    "oracle_docs",
+    "scm",
+    "view and manage resource exceptions"
+  ],
+  "content": "Oracle SCM \u2014 Maintenance: Using Maintenance. Chapter: How You Manage Maintenance Work Centers. Sections: Create, Edit, and Delete a Work Center, Add Resources to a Work Center and Allocate Resources\nto a Shift, View and Manage Resource Exceptions. The work centers are specific production\nunits that consist of people or equipment with similar capabilities.\nEach work center is associated with a valid work area and can be used\nfor capacity requirement planning and detailed scheduling. The Manage Work Centers page serves as a starting\npoint to create, edit, and delete work centers. To access the Manage\nWork Centers page, based on your security privilege, you can do either\nof the following: In the Maintenance Management work\narea, in the Tasks pane, click the Manage Maintenance Work Centers\nlink. In the Setup and Maintenance work\narea, use the following: Offering: Manufacturing and Supply\nChain Materials Management Functional Area: Maintenance Management Task: Manage Maintenance Work Centers Create, Edit, and Delete a Work Center You create a work center by providing a unique name\nand code for the work center, and a valid work area to which the work\ncenter is associated. A work center is deactivated or reactivated by updating\nthe Inactive On field. You can't delete a work center if: The work center has any resource\nassociated with it. The work center is being referenced\nin a work definition operation. The work center is being referenced\nin a work order operation. Add Resources to a Work Center and Allocate Resources\nto a Shift After creating a work center, you can add resources\nto it and then allocate shift hours to each resource. You can add a resource to a work center by selecting\nfrom or entering values for the following fields: Field Description Resource The unique identifier of the resource. Inactive On The date on which the resource becomes inactive. Default Units Available Number of resource units available in a work center. Available 24 Hours Indicator whether a resource is available 24 hours\na day. A resource that isn't available 24 hours is available only\nduring the shifts assigned to it. Check Capable To Promise Indicator whether the Global Order Promising engine\nconsiders the capacity of this resource during order promising. Utilization The percentage of the resource time available for\nthe task. Efficiency The percentage of the time a resource takes to complete\na task. Utilization and Efficiency Percentages: The utilization and efficiency percentages are by\ndefault set to 100%. When these percentages are set to less than 100%,\nthey extend the scheduled duration of the resource during work order\nscheduling. For example, if 1 hour of work is required to be done\nusing the resource R1 starting from 10 AM on a specific work order,\nand if its efficiency is 50%, and utilization is 50%, then the scheduler\ndetermines the end time for this resource as 2 PM, calculated as following: 1 / ( 0.5 * 0.5 ) = 4 hours Resource Allocation: A resource is available in shifts if the Available\n24 Hours field isn't selected. When a shift-based resource is associated\nwith a work center, default units of the resource are automatically\nassigned to all the shifts of the maintenance organization. You can\nupdate ",
+  "chapter_title": "How You Manage Maintenance Work Centers",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faumm/how-you-manage-maintenance-work-centers.html",
+  "guide_title": "Using Maintenance",
+  "product": "Maintenance",
+  "pillar": "SCM"
+}

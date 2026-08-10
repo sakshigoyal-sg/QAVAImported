@@ -1,0 +1,35 @@
+{
+  "kb_id": "54f5a674-73d2-4811-b079-d0b94b9f7956",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T22:43:18.943992+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T22:43:18.943992+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Payroll",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faigp",
+    "guide_title": "Implementing Global Payroll",
+    "chapter_title": "Geographies, Address Styles, and Country Extensions",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faigp/overview-of-implementing-global-payroll-features.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faigp",
+    "hcm",
+    "oracle_docs",
+    "payroll",
+    "payroll feature choices"
+  ],
+  "content": "Oracle HCM \u2014 Payroll: Implementing Global Payroll. Chapter: Geographies, Address Styles, and Country Extensions. Sections: Payroll Feature Choices. To implement payroll, you must first understand\npayroll feature choices and concepts. You can then plan your payroll\nimplementation using the Functional Setup Manager. Functional Setup\nManager enables rapid and efficient planning, configuration, implementation,\ndeployment, and ongoing maintenance of the application through administration. Payroll Feature Choices As part of feature choices for payroll processing\nyou: Select the correct country extension\nsetting for each of your countries and territories on the Features\nby Country or Territory page. The country extension setting ensures\nthat certain payroll-related features, such as element templates,\nwork correctly in your implementation. Select the Payroll Costing Options\nto cost your payroll and the appropriate subledger accounting rules. Select the appropriate precision\nfor the currency of each country or territory where you're processing\npayroll. Set the currency of each country\nor territory where you're sending payroll data to a third-party payroll\nprovider. However, don't select that country or territory as a feature\nchoice. Select the Payroll Interface extension on the Features by\nCountry or Territory page.",
+  "chapter_title": "Geographies, Address Styles, and Country Extensions",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faigp/overview-of-implementing-global-payroll-features.html",
+  "guide_title": "Implementing Global Payroll",
+  "product": "Payroll",
+  "pillar": "HCM"
+}

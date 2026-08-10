@@ -1,0 +1,34 @@
+{
+  "kb_id": "5aa8c908-1159-4407-b10a-e99786d63bef",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T23:02:41.296170+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T23:02:41.296170+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Supply Chain Collaboration",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "faucc",
+    "guide_title": "Using Supply Chain Collaboration",
+    "chapter_title": "Supply Collaboration Flow",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faucc/supply-collaboration-flow.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faucc",
+    "oracle_docs",
+    "scm",
+    "supply chain collaboration"
+  ],
+  "content": "Oracle SCM \u2014 Supply Chain Collaboration: Using Supply Chain Collaboration. Chapter: Supply Collaboration Flow. Sections: . The supply collaboration process flow includes\nthe following steps: A Supply Chain Planner uses Oracle Fusion applications, such as Oracle Supply Planning or Oracle Planning Central to create supply plans. The supply plans can use organizations and items defined within the Oracle Fusion product data model or imported from an external source system. The Supply Chain Planner decides which supply plan data to send to Oracle Supply Chain Collaboration. The data can be filtered by attributes such as suppliers, items, and so on. Supply Chain Collaboration receives\nthe supply plans and stores the supply plans in interface tables. Supply Chain Collaboration decomposition\nprocess decomposes the supply plans and creates order forecasts. The orchestration process publishes the order forecasts to the suppliers through Oracle Supplier Portal, B2B Messaging using Oracle Fusion Collaboration Messaging Framework, or web services. The Supply Chain Collaboration\nPlanners and the Supplier Demand Planners can view the open collaboration\ntasks. The Supply Chain Collaboration\nPlanners and the Supplier Demand Planners can view the exceptions\nthat potentially need attention arising due to various reasons, such\nas past due commits, forecast changes, and forecast commit mismatches. The Supplier Demand Planners can\nreview each time bucket request and commit to supply the requested\nitem quantity in Supplier Portal. The Supply Chain Collaboration Planners\ncan search and view all the published order forecasts and commits\non the Manage Order Forecasts and Commits page. The Supply Chain Collaboration\nPlanners can also update order commits on behalf of a supplier. The orchestration process triggers\ndecomposition of the order commits from suppliers and stores the order\ncommits in interface tables. The Supply Chain Planners can pull\nsupplier commits back into Supply Planning or Planning Central Cloud\nService as supplier capacity.",
+  "chapter_title": "Supply Collaboration Flow",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faucc/supply-collaboration-flow.html",
+  "guide_title": "Using Supply Chain Collaboration",
+  "product": "Supply Chain Collaboration",
+  "pillar": "SCM"
+}

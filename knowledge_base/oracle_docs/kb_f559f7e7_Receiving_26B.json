@@ -1,0 +1,37 @@
+{
+  "kb_id": "f559f7e7-9dbb-4e31-9abd-f27f58fe3961",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T22:59:23.279825+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T22:59:23.279825+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Receiving",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "famli",
+    "guide_title": "Using Receiving",
+    "chapter_title": "Receipt Routing",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/famli/receipt-routing.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "direct receipt",
+    "famli",
+    "inspection receipt",
+    "oracle_docs",
+    "receiving",
+    "scm",
+    "standard receipt"
+  ],
+  "content": "Oracle SCM \u2014 Receiving: Using Receiving. Chapter: Receipt Routing. Sections: Direct Receipt, Standard Receipt, Inspection Receipt. Oracle Receiving supports the receipt of purchase orders, return material authorizations (RMAs), and interorganization shipments in each of three receipt routing methods. These receipt routing methods include: Direct receipt Standard receipt Inspection receipt You can override the receipt routing option at receipt\ntime by changing the destination type for specific suppliers, items,\nand orders if the receiving user profile for the Allow Routing Override option is enabled. Direct Receipt A two-step process executed as a single transaction where shipments are received into a receiving location first and then put away in the same transaction. Put away happens automatically upon receipt creation. Standard Receipt A two-step process where shipments are received into a receiving location first and then put away in a separate transaction. Standard receipts can be inspected or transferred before put away. For example, goods might be received, but someone may need to decide which location the goods are to be sent. The goods might sit on a dock while waiting to be delivered to a final destination. Inspection Receipt A three-step process where shipments are received into a receiving location first, then inspected, and then put away in separate transactions. You can accept or reject material during the inspection, and put away to separate locations, based on the inspection result.",
+  "chapter_title": "Receipt Routing",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/famli/receipt-routing.html",
+  "guide_title": "Using Receiving",
+  "product": "Receiving",
+  "pillar": "SCM"
+}

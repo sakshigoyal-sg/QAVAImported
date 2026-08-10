@@ -1,0 +1,35 @@
+{
+  "kb_id": "14914287-37b2-483e-82a3-48f119bca4cf",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T22:40:19.494551+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T22:40:19.494551+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Absence Management",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faiam",
+    "guide_title": "Implementing Absence Management",
+    "chapter_title": "Formulas for Qualification Plans",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faiam/formulas-for-qualification-plans.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "absence management",
+    "chapter",
+    "faiam",
+    "formulas for qualification plan rules",
+    "hcm",
+    "oracle_docs"
+  ],
+  "content": "Oracle HCM \u2014 Absence Management: Implementing Absence Management. Chapter: Formulas for Qualification Plans. Sections: Formulas for Qualification Plan Rules. Use the Absence Plan page to incorporate\nqualification plan rules. However, if you want to define other special\nrules to suit your requirement, you can write your own formulas. Formulas for Qualification Plan Rules The following table lists the aspects of a qualification\nplan for which you can write a formula and identifies the formula\ntype for each. Rule Description Formula Type to Use Start Rule When the rolling backward plan term starts. A rolling\nbackward term is a specific time period that precedes the absence\nstart date. Global Absence Plan Roll Backward End Qualification Date Rule Date when eligible workers enroll in the plan. Global Absence Plan Enrollment Start Date Conversion Formula Method to calculate the absence duration differently. Example: You want to consider only whole working\ndays in a sickness absence in the entitlement calculation. In such\ncases, you define logic in a formula to convert the absence duration\nto a value that excludes partial working days. Global Absence Plan Duration Entitlement Definition Type Determines payment percentages to apply during the\nabsence period. Global Absence Entitlement Entitlement Formula (Qualification Details section) A level that determines the payment that workers\nreceive for a specific number of days during a long leave of absence\nbased on their length of service. Global Absence Band Entitlement Absence Payment Rate Rule Method to calculate payment during absence period. Global Absence Plan Use Rate",
+  "chapter_title": "Formulas for Qualification Plans",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faiam/formulas-for-qualification-plans.html",
+  "guide_title": "Implementing Absence Management",
+  "product": "Absence Management",
+  "pillar": "HCM"
+}

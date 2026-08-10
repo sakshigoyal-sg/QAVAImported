@@ -1,0 +1,35 @@
+{
+  "kb_id": "dd3d53f9-5f43-4b7c-9ce7-370cc1a79a93",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T22:30:04.870929+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T22:30:04.870929+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "General Ledger",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "faugl",
+    "guide_title": "Using General Ledger",
+    "chapter_title": "Example of an Accounting Cycle",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/faugl/example-of-an-accounting-cycle.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faugl",
+    "financials",
+    "general ledger",
+    "oracle_docs",
+    "scenario"
+  ],
+  "content": "Oracle Financials \u2014 General Ledger: Using General Ledger. Chapter: Example of an Accounting Cycle. Sections: Scenario. This example demonstrates the steps in completing\nthe accounting cycle to achieve successful financial reporting for\nyour enterprise. These steps may vary based on your business processes\nand enterprise structure. Scenario Your company, InFusion Corporation, is a multinational\nconglomerate that operates in the United States (US) and the United\nKingdom (UK). InFusion Corporation: Uses Oracle General Ledger and the Oracle Payables and Oracle Receivables subledgers. Includes all the components to\nbuild and maintain air quality monitoring systems for homes and businesses\nin your business line. Provides funding to your customers\nfor the start up costs of these systems through your financial services\norganization. Purchases raw materials from other\ncountries, which requires you to record foreign currency transactions. Consists of three subsidiaries. InFusion Financial Services InFusion UK Services InFusion America Consolidates financials with all\nits subsidiaries monthly in the parent, InFusion Corporation ledger. The following are the tasks that your staff performs\nto complete the accounting cycle and ensure accurate capturing of\nyour accounting transactions. Open the accounting period. Enter manual journal entries: standard,\nstatistical, and intercompany balancing journal entries between your\nparent company and your three subsidiaries. Import journals from your subledgers.\nCorrect or delete journal entries that failed the import process.\nIf necessary, run the import process again. Define journals that occur periodically\nand allocation journal formulas for transactions that have a common\nformat, require allocation of amounts or accounts to other accounts,\nor that are entered frequently. Generate recurring and allocation\njournal batches based on your defined formulas. Review the details of the unposted\njournal batches. Edit unposted journals to change\nor correct information, including the batch period and the journal\ncurrency. Post journal batches manually or\nautomatically. Check for posting errors. Use the\nPosting Execution Report and the Automatic Posting Execution Report\nto check the results of your posting. These reports are created automatically\nwhen the posting programs are completed. Reverse posted journals as needed.\nAssign a reversing period to the journal, generate the journal, and\npost the reversing batch. Note: Journals can be set to automatically reverse when\nyou open the period. Subsequent adjustments to the accounts are then\nbased on balances net of those reversals. Revalue foreign currency denominated\nbalances to reflect conversion rate fluctuations at the end of the\naccounting period. Translate actual account balances\nin your UK subsidiary to US dollars to report to your US parent. You\nconsolidate the ledgers for all your subsidiaries in US dollars. Consolidate ledgers by defining and\nrunning a consolidation for all your subsidiaries. Produce financial reports and perform\nonline inquiries to review current account balances. Close the c",
+  "chapter_title": "Example of an Accounting Cycle",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/faugl/example-of-an-accounting-cycle.html",
+  "guide_title": "Using General Ledger",
+  "product": "General Ledger",
+  "pillar": "Financials"
+}

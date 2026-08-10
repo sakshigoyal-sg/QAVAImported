@@ -1,0 +1,35 @@
+{
+  "kb_id": "c9202605-d866-43d6-9e74-7b5ca329ba2e",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T22:45:12.595297+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T22:45:12.595297+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Journeys",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faijh",
+    "guide_title": "Implementing and Using Journeys",
+    "chapter_title": "Predefined Journey Templates",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faijh/predefined-journey-templates.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faijh",
+    "hcm",
+    "how you use predefined templates",
+    "journeys",
+    "oracle_docs"
+  ],
+  "content": "Oracle HCM \u2014 Journeys: Implementing and Using Journeys. Chapter: Predefined Journey Templates. Sections: How You Use Predefined Templates. You can use any of the available predefined journey templates to assign to workers. Use the Checklist Templates page to search and modify predefined journey templates. Template Name Category Oracle - Add a Child Journey Onboarding Oracle - Complete Your HCM Profile Onboarding Oracle \u2013 Benefits Enrollment Benefits Oracle - Employee Recognition Award Compensation Oracle - Employee Spot Bonus Award Compensation Oracle - Employee Work Anniversary Compensation Oracle - Incident Vehicle Health and Safety Oracle - Intra-Company Transfer Journey Assignment Onboarding Oracle - Journey to an International Assignment Onboarding Oracle - Journey to taking on an Additional Role Onboarding Oracle - Just Married Person Oracle - Learning Record Activation Learn Oracle - Long Non-Sick Leave Absence Oracle - Long Sick Leave Absence Oracle - Onboarding Journey Enterprise Onboarding Oracle - Onboarding Process Enterprise Onboarding Oracle - Off boarding Journey Off boarding Oracle - Parental Leave Absence Oracle - Performance Improvement Guidelines Talent Management Oracle - Promotion Journey Onboarding Oracle - Return from Leave Onboarding Oracle - Return to the Workplace Enterprise Onboarding Oracle - Reduction in Force or Furlough Off boarding Oracle - Relocation Journey Onboarding Oracle - Safe Travels Onboarding Oracle - Sick Leave Absence Oracle - Succession Readiness Talent Management Oracle - Virus or Illness or Injury Health and Safety How You Use Predefined Templates You need to modify available predefined journey templates before you can use it. You use the Checklist Templates page to find a predefined journey template and make the changes you need. On the Checklist Templates page,\nenable the Draft filter to search\nfor predefined templates. After you identify a template,\nduplicate it to create a copy. Provide a unique name for your\ncopy. Optionally, you can make changes\nas required. You must configure either an action or an event to trigger the journey automatically. You can manually assign the journey otherwise. Save your changes. Activate the template by changing the status from Draft to Active . The journey template is ready for use.",
+  "chapter_title": "Predefined Journey Templates",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faijh/predefined-journey-templates.html",
+  "guide_title": "Implementing and Using Journeys",
+  "product": "Journeys",
+  "pillar": "HCM"
+}

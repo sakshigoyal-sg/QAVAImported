@@ -1,0 +1,37 @@
+{
+  "kb_id": "68062693-f6e2-4704-bb17-8fcc79b4a153",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T22:30:07.311761+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T22:30:07.311761+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "General Ledger",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "faugl",
+    "guide_title": "Using General Ledger",
+    "chapter_title": "How to Prevent a General Ledger Period from Closing When Open Subledger Periods Exist",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/faugl/how-to-prevent-a-general-ledger-period-from-closing-when-open.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "benefits",
+    "chapter",
+    "exceptions that prevent a period from closing",
+    "faugl",
+    "financials",
+    "general ledger",
+    "how to set it up",
+    "oracle_docs"
+  ],
+  "content": "Oracle Financials \u2014 General Ledger: Using General Ledger. Chapter: How to Prevent a General Ledger Period from Closing When Open Subledger Periods Exist. Sections: Exceptions That Prevent a Period from Closing, Benefits, How to Set It Up, How to Optionally Exclude Specific Subledgers, What It Means to Include Assets Subledger. You can prevent an Oracle General Ledger accounting period from closing when any, or some of the corresponding subledgers are still open, or the period has incomplete accounting entries or transactions. This can help ensure an effective period close process that validates all transactions are complete and aren't held up during the close. Note: You can enable the Prevent\nGeneral Ledger Period From Closing When Open Subledger Periods Exist option on a primary ledger. Refer to the How to Set It Up section for details. Exceptions That Prevent a Period from Closing When you enable this feature, the period close process\nprevents the corresponding General Ledger accounting period from being\nclosed if any of the following exceptions exist: Period status exception Accounting periods for the following subledgers aren't\nclosed: Oracle Assets Oracle Cost Management Oracle Payables Oracle Project Foundation Oracle Receivables Oracle Revenue Management Note: The period status exception doesn't apply to the\nIntercompany subledger. You can exclude one or more of these subledgers except for Assets, which is automatically excluded by default. When a subledger is excluded, the General Ledger period close process skips the period status exception if it occurs within the context of those excluded subledgers. Transaction exceptions Unprocessed and untransferred subledger\ntransactions Pending transactions in the General\nLedger interface Unposted transactions in General\nLedger Note: Regardless of how the option is set, you can't close a General Ledger period for a ledger that has pending Intercompany transactions with the following transaction statuses: Approved Error Received Sent Transferred to provider general ledger Transferred to receiver general ledger Transferred to Receivables Benefits Here are the benefits of using this feature. Brings the General Ledger period\nclose process in line with corporate-wide business policy. Helps you comply with the general business practice\nof not allowing a closed General Ledger period to be reopened unless\nthere are material changes. In general, periods aren't reopened unless\nthere are strong justifications and related approvals. By using this\nfeature, you might not need to reopen a closed period, because you\nalready ensured that all unprocessed transactions and exceptions were\nduly resolved before closing it. Provides more meaningful and accurate\nfinancial reporting, because all exceptions would have been resolved\nand accounted for, before reporting. Helps you comply with audit requirements,\nif any. How to Set It Up In the Setup and Maintenance work\narea, go to the Specify Ledger Options task: Offering: Financials Functional Area: General Ledger Task: Specify Ledger Options, with\nthe primary ledger scope set In the Period Close section, select\nthe Prevent General Ledger Period Closure\nWhen Open Subledger Periods Exist option. Here's an image of the ledger option with field help on the Specify Ledger Options page. Save the change",
+  "chapter_title": "How to Prevent a General Ledger Period from Closing When Open Subledger Periods Exist",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/faugl/how-to-prevent-a-general-ledger-period-from-closing-when-open.html",
+  "guide_title": "Using General Ledger",
+  "product": "General Ledger",
+  "pillar": "Financials"
+}

@@ -1,0 +1,34 @@
+{
+  "kb_id": "d24bae53-2bab-49fe-81be-fef6e99e5971",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T23:14:23.545099+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T23:14:23.545099+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Field Service",
+    "oracle_release": "26B",
+    "pillar": "CX",
+    "guide_code": "faadu",
+    "guide_title": "Administering Oracle Fusion Field Service",
+    "chapter_title": "Add a Map Layer",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/field-service/faadu/t-addACustomMapLayer.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "cx",
+    "faadu",
+    "field service",
+    "oracle_docs"
+  ],
+  "content": "Oracle CX \u2014 Field Service: Administering Oracle Fusion Field Service. Chapter: Add a Map Layer. Sections: . Map layers are layers that are added on top of a map to identify places of interest that are specific to your business. For example, you might add a layer that shows only the airports in a specific area. You can add layers through an external source or internally through APIs. You can use APIs or you can upload a file from your local device to upload shape files for each layer. You can also add a layer for your work zone, which is visible to all users. Before you start If you're adding a map layer internally, you must upload the shape file through the metadata API. Note: Work Zone layers aren't displayed on the Map view. Here's what to do Click Configuration . In the General section, click Business Rules . In the Maps and Geocoding section,\nclick Add new . The Add Map Layer dialog box appears. Select whether you want to create a Work Zone layer or\na map layer. You can add only one Work Zone layer; after you add it, the Create work zone layer option is grayed out. You can add a maximum of 10 map layers per environment. Enter the name of the layer in the preferred language. The languages displayed here are the languages that you've selected for Company language in the Display page. This option isn't available for the Create work zone layer option. The application adds the name \u2018Work Zone Layer\u2019 automatically and translates into the required languages. Add a label for the custom layer in the Label field. If you've added a custom layer through the metadata API, the name is suggested as you type it. If you haven't added any layer through API and you don't add an external source, you can't save the layer. This option isn't available for the Create work zone layer option. The application adds the name \u2018wz_layer\u2019 automatically and translates into the required languages. Select the status of the layer in the Status drop-down list. A layer with the Active status is available and a layer with the Inactive status isn't available. This option isn't available for the Create work zone layer option. Select the location from which you want to use the shape\nfor the layer: Upload local file: Select this option to upload a shape file from your local device. You must select a zip file that doesn't exceed 150 MB. If the file isn't a valid zip file, or if the zip file exceeds 150 MB, an error message is shown. You must correct the errors and upload again. Oracle Fusion Field Service stores this file until you delete the layer with the associated shape file. Upload file using URL : Select this option to upload a shape file that's available on a different computer. These fields are displayed: URL to shape file: Enter the URL to the location where the shape file is available. Use only a secure protocol, that's, a HTTPS URL. Username and Password: Enter the username and password to access the shape file location. SRID: Enter the shape identifier that was generated in the application in which the shape was created. Upload shapefile later via API: Select this option to uploa",
+  "chapter_title": "Add a Map Layer",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/field-service/faadu/t-addACustomMapLayer.html",
+  "guide_title": "Administering Oracle Fusion Field Service",
+  "product": "Field Service",
+  "pillar": "CX"
+}

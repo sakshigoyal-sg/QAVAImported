@@ -1,0 +1,37 @@
+{
+  "kb_id": "75ea1c4d-7194-411d-a2ba-22fa7661b4e7",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T22:40:29.377575+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T22:40:29.377575+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Benefits",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "facmb",
+    "guide_title": "Using Benefits",
+    "chapter_title": "Overview of the My Dashboard Page",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/facmb/overview-of-the-my-dashboard-page.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "benefits",
+    "chapter",
+    "facmb",
+    "hcm",
+    "how you adjust the timeline",
+    "how you learn more about benefits activities",
+    "how you view the benefits summary for a specific\nperson",
+    "oracle_docs"
+  ],
+  "content": "Oracle HCM \u2014 Benefits: Using Benefits. Chapter: Overview of the My Dashboard Page. Sections: How You Adjust the Timeline, How You Learn More About Benefits Activities, How You View the Benefits Summary for a Specific\nPerson. Administrators can use the My Dashboard page to see at a glance the list of tasks they need to perform. For example, you can quickly get to know how many people have life events that need manual intervention, and how many people have pending actions. You can get to the details from the activity counts, or even jump to a specific person's benefits summary to do person-related benefits tasks. To get to the My Dashboard page, on the Home page,\nclick Benefits Administration , and then click Enrollment . How You Adjust the Timeline By default, benefits activities that happened in\nthe current week appear. You can change the timeline by choosing to\nview activities in the current month, the next 3 months into the future,\nor the last 3 months in the past. How You Learn More About Benefits Activities You can use the My Dashboard page to see at a glance\nthe list of tasks you need to perform. For instance, you see that\n10 people have pending actions. If you want to learn more about this\nactivity count, simply click the activity link to access a page to\nsee those persons that have the pending actions. Then, click the person's\nname to open their benefits summary. On that page, you can check the\nscorecard to know how many pending actions the person has. For example,\n10 pending actions. Click the count to open a page that tells you\nthe specific action item that's pending. How You View the Benefits Summary for a Specific\nPerson If you want to open the benefits summary of a specific\nperson, enter the name, or person number, or any other keyword, such\nas an email address, in the Search for a Person box. If the person\nrecord exists, you should see the person record appear in the results\nbelow the box. Click the person's name to open their Benefits Summary\npage.",
+  "chapter_title": "Overview of the My Dashboard Page",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/facmb/overview-of-the-my-dashboard-page.html",
+  "guide_title": "Using Benefits",
+  "product": "Benefits",
+  "pillar": "HCM"
+}

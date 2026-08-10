@@ -1,0 +1,37 @@
+{
+  "kb_id": "0079bf09-6702-41b1-be9c-ce3eb01c410c",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T22:54:47.002118+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T22:54:47.002118+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Order Management",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "faiom",
+    "guide_title": "Implementing Order Management",
+    "chapter_title": "Quick Start to Set Up Order-to-Cash",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faiom/quick-start-for-setting-up-order-to-cash.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faiom",
+    "get ready",
+    "oracle_docs",
+    "order management",
+    "scm",
+    "set up common components",
+    "set up organizations and items, and import items"
+  ],
+  "content": "Oracle SCM \u2014 Order Management: Implementing Order Management. Chapter: Quick Start to Set Up Order-to-Cash. Sections: Get Ready, Set Up Common Components, Set Up Organizations and Items, and Import Items, Connect Source Systems and Set Up Customers, Collect Data and Set Up Global Order Promising. Do the minimum steps needed to set up Oracle Order Management when you don't use all the tasks that are available in the Order Management offering, such as setting up a test instance of Order Management. Caution: This topic doesn't include all the steps and security\ntasks that are required to fully set up Order Management. It includes\nonly the steps needed so you can receive and fulfill test orders. For details about how to use the predefined set up, see Prepare to Set Up Order-to-Cash . Summary of the Steps Get ready. Set up common components. Set up item organizations and models, and import items. Connect source systems and set\nup customers. Collect data and set up Global Order Promising. Set up Order Management and Pricing,\nand test your set up. Get Ready Consider the data you will use\nin your test environment. For example: Items you will add to a sales order Customers who will order the items Item Organization you will use\nas the source to fulfill each item Units of measure (UOM) you will\nuse Currency you will use in each sales\norder Users who will create sales orders As part of planning your test, create a list for\neach of these data, such as a list of items, list of customers, and\nso on. You can then use these details later during set up. Get the URLs, User IDs, and passwords\nyou need to access Order Management and other applications,\nsuch as the Security Console. Get these details\nfrom the Oracle provisioning team. Get the user name and password\nfor each user. Contact the person who installed the systems to get\nthe user names and passwords they used or specified when they installed\nand provisioned the application: User Description Super user for Oracle Applications The default user name is FAADMIN. System administrator for the Security Console Not applicable. System administrator for Oracle Identity Manager The default system administrator is XELSYSADM. Identify details for your test\norders: Identify the items that the test\norders will contain and the customers who will order them. Identify the item organizations that you\nwill associate with these items. Identify the units of measure (UOMs)\nand currencies that these test orders will use. Security Tasks You Might\nNeed to Do Get a list of the tasks you might need to do. For details, see Securing SCM . Here are the tasks you can do in the Setup and Maintenance\nwork area after you acquire the super user: Manage Job Roles Manage Data Security Policies Manage Data Access for Users This topic uses predefined job roles. You must create your own job roles, depending on your security requirements. For details, see Get the Privileges That You Need to Implement Order Management . Set Up Common Components Prepare the super user for user\nmanagement and configuration. Prepare the IT Security Manager\nRole. Create the setup task list for\nthe Order Management offering. This offering includes the tasks you must\ndo. A large task list displays when you create the list\nfor the Order Management offering. Make su",
+  "chapter_title": "Quick Start to Set Up Order-to-Cash",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faiom/quick-start-for-setting-up-order-to-cash.html",
+  "guide_title": "Implementing Order Management",
+  "product": "Order Management",
+  "pillar": "SCM"
+}

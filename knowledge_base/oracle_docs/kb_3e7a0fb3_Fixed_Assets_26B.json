@@ -1,0 +1,36 @@
+{
+  "kb_id": "3e7a0fb3-0777-4f45-b266-88855d5defde",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T22:31:49.386262+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T22:31:49.386262+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Fixed Assets",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "faalm",
+    "guide_title": "Using Assets",
+    "chapter_title": "Considerations for Adding Assets",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/faalm/considerations-for-adding-assets.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faalm",
+    "financials",
+    "fixed assets",
+    "manual additions",
+    "mass additions",
+    "oracle_docs"
+  ],
+  "content": "Oracle Financials \u2014 Fixed Assets: Using Assets. Chapter: Considerations for Adding Assets. Sections: Manual Additions, Mass Additions. To add acquired assets to Oracle Assets, record the assets using one of the following methods: Manual additions Mass additions Manual Additions Manually add a single asset by entering all\nrequired information and any optional information directly into Assets\nusing: The Add Assets page (generally\nused to enter a single asset) A spreadsheet (generally used to\nenter multiple assets) Mass Additions Add multiple assets automatically from an\nexternal source. Create assets from: One or more invoice distribution lines in Oracle Payables Construction-in-process (CIP) asset lines in Oracle Projects Asset information from another\nassets system Information from any other feeder\nsystem using the interface You must prepare the mass additions to become assets\nbefore you post them to Assets.",
+  "chapter_title": "Considerations for Adding Assets",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/faalm/considerations-for-adding-assets.html",
+  "guide_title": "Using Assets",
+  "product": "Fixed Assets",
+  "pillar": "Financials"
+}

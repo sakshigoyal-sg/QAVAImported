@@ -1,0 +1,35 @@
+{
+  "kb_id": "854f10b4-91d2-44f9-98b5-10c265b0a143",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T22:42:27.525188+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T22:42:27.525188+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Payroll",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "oapay",
+    "guide_title": "Using Global Payroll for Employees",
+    "chapter_title": "View My Payslip and Bank Details",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/oapay/view-my-payslip-and-bank-details.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "hcm",
+    "oapay",
+    "oracle_docs",
+    "payroll",
+    "set up personal payment method example for direct deposit"
+  ],
+  "content": "Oracle HCM \u2014 Payroll: Using Global Payroll for Employees. Chapter: View My Payslip and Bank Details. Sections: Set Up Personal Payment Method Example for Direct Deposit. You can view your payslip and bank details\non the Payroll page from your home page. You can also set up your\nbank details. To view the PDF of a full payslip: Click Me on your home page. Click Pay to open the Payroll page. Click My Payslips to access and view your payslips. Note: Use the ORA_PAY_ENABLE_PREVIEW_MODE profile option to enable preview of the payslip PDF document without downloading it. At any given time you can view 25 payslips listed by date order. Payslips with the latest available date are displayed at the top of the page. Select a payslip to view the details. Select multiple payslips and view details of the payslip you selected last. Select a payslip and view within the Summary region of the payslip page the following tabs: Earnings Deductions Net Pay Distribution Payroll Preview Select the Earnings tab to view a summary of the amounts paid on the payslip. Select the Deductions tab to view a summary of the amounts deducted on the payslip. These two tabs also include an analytics region that break down the payslip amounts in a pie chart and provide a bar chart to compare payslips. Note: A pie-chart can't display negative values such as a salary or absence deduction. Therefore, the information displayed on the pie chart may not match the earnings and deductions listed in the earnings and deduction regions. By default, the bar chart displays history details for four payslips. You can use the chart to compare the details across the payslips. Select the Net Pay Distribution tab to view the net pay distribution information such as the bank account details. Select the Payroll Preview tab to view the payslip, held in the Document of Records, and embedded within the Payslips page. You can also download the document from this page. Select the check boxes against the payslips and use the Export option at the top of the page to export one or more payslip documents. You can print your payslip or save it to your computer. Your payslips are stored in the application and you can retrieve them at any time. Set Up Personal Payment Method Example for Direct Deposit Personal payment methods define how you want to receive your payments, such as by check or direct deposit. Follow these steps to create a direct deposit personal payment method. You must create your bank accounts before you can associate payment methods. Create your bank accounts for most of your payment paid to your checking account and for a small percentage paid to your savings account. Create your checking account: Choose the Payment Methods task in your Pay area. In the Bank Accounts section, click Add. Enter your checking bank account\ndetails. Click Save . Create your savings account: In the Bank Accounts section on the Payment Methods page, click\nAdd. Enter your savings bank account\ndetails. Click Save . Create your personal payment method to be paid to your checking account In the My Payment Methods section, on the Payment Methods page,\nclick Add. Enter a name for your payment met",
+  "chapter_title": "View My Payslip and Bank Details",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/oapay/view-my-payslip-and-bank-details.html",
+  "guide_title": "Using Global Payroll for Employees",
+  "product": "Payroll",
+  "pillar": "HCM"
+}

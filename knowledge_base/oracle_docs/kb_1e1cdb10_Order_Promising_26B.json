@@ -1,0 +1,36 @@
+{
+  "kb_id": "1e1cdb10-7968-4f4b-8275-0f17a6219073",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T22:57:59.170319+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T22:57:59.170319+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Order Promising",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "fascp",
+    "guide_title": "Using Order Promising",
+    "chapter_title": "Set up Geography for Promising",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fascp/set-up-geography-for-promising.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "fascp",
+    "hierarchy",
+    "oracle_docs",
+    "order promising",
+    "scm",
+    "try it"
+  ],
+  "content": "Oracle SCM \u2014 Order Promising: Using Order Promising. Chapter: Set up Geography for Promising. Sections: Hierarchy, Try It. Set up geography so Oracle Global Order Promising can use it to source your supply. Geography includes regions, zones, and transit times. You set up geography so Promising can use it in a variety of different ways. For example: Help identify the sourcing rule that Promising uses to source your item. See Consider Your Sourcing Hierarchy and Assignment Set Hierarchy . As part of your assignment levels. See Set Your Assignment Levels and Get Promising Dates in Real Time . Help determine what cutoff time to use. See Use Cutoff Times to Control Your Shipments . Allocate supply in a hierarchy. See Get Supply from a Node's Parent . Preserve a fixed amount or a percent of supply for each region. See Allocate Supply in Source Promising . Specify the ship-to region or zone when you check availability. See Examine Availability Dates . Here's an overview: Note: You use the Setup and Maintenance work area to set up your zones, validate them, and then set up your transit times. At run time, Global Order Promising uses your geography as input to the sourcing rule that it uses to promise your item. Hierarchy Each sourcing rule uses a hierarchy. For example, the rule uses this hierarchy when it assigns a region in the United States: 1. Region: Country. 2. Zones that include states but not counties, cities, or ZIP codes. 3. Region: State. 4. Zones that include counties but not cities or ZIP codes. 5. Region: County. 6. Zones that include cities but not ZIP codes. 7. Region: City. 8. Zones that include ZIP codes. 9. Region: ZIP code. Your sourcing rule will use the most specific assignment first, where 1 is the least specific, and 9 is the most specific. For example, assume you set up: A region that includes the United Sates A zone that includes California, Oregon, and Washington A region that includes Oregon Your sourcing rule will use Oregon. For background, see Source Your Supply Chain . Try It Assume you need to allocate supply according to the hierarchy described in Get Supply from a Node's Parent . For brevity, this topic describes only how to set up the geography between the Northwest zone and the Northeast zone. Summary of the Setup Set up your zones. Manage the geography. Manage the transit time. This topic uses example values. You might need different values for your implementation. Set Up Your Zones Go to the Setup and Maintenance work area, then go to the Manage Shipping Zones task. On the Manage Zone Types page, click Actions > Create . On the Create Zone Type page, enter the value: Attribute Value Zone Type Northwest Select Bounded by Country , then set the value: Attribute Value Country United States In the Select Geography area, to the right of the State attribute, add a check mark to the Zone Creation Allowed option. Set the State attribute: Click down arrow > Search . In the Search dialog, click Advanced , set the Name attribute to CA, then click Search . Select the result, then click OK > Save and Close . On the Manage Zone Types page, click Next",
+  "chapter_title": "Set up Geography for Promising",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fascp/set-up-geography-for-promising.html",
+  "guide_title": "Using Order Promising",
+  "product": "Order Promising",
+  "pillar": "SCM"
+}

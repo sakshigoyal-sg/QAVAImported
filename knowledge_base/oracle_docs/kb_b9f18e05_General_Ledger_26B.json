@@ -1,0 +1,36 @@
+{
+  "kb_id": "b9f18e05-83d8-439f-90e1-5ef9c7d2de04",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T22:34:05.737331+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T22:34:05.737331+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "General Ledger",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "faigl",
+    "guide_title": "Implementing Enterprise Structures and General Ledger",
+    "chapter_title": "How You Roll Back an Enterprise Structure Configuration",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/faigl/how-you-roll-back-an-enterprise-structure-configuration.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faigl",
+    "financials",
+    "general ledger",
+    "oracle_docs",
+    "roll back a configuration automatically",
+    "roll back a configuration manually"
+  ],
+  "content": "Oracle Financials \u2014 General Ledger: Implementing Enterprise Structures and General Ledger. Chapter: How You Roll Back an Enterprise Structure Configuration. Sections: Roll Back a Configuration Manually, Roll Back a Configuration Automatically. The Enterprise Structures Configurator provides\nthe ability to roll back an enterprise configuration. Roll Back a Configuration Manually You can manually roll back an enterprise configuration\nafter loading it, for example, because you decide you don't want to\nuse it. Clicking the Roll Back Configuration button on the Manage\nEnterprise Configuration page rolls back any enterprise structures\nthat were created as a part of loading the configuration. Roll Back a Configuration Automatically If an error occurs during the process of loading the\nconfiguration, then the application automatically rolls back any enterprise\nstructures that were created before the error was encountered.",
+  "chapter_title": "How You Roll Back an Enterprise Structure Configuration",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/faigl/how-you-roll-back-an-enterprise-structure-configuration.html",
+  "guide_title": "Implementing Enterprise Structures and General Ledger",
+  "product": "General Ledger",
+  "pillar": "Financials"
+}

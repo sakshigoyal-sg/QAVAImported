@@ -1,0 +1,36 @@
+{
+  "kb_id": "0ddf6eef-4e2d-439b-a6e7-4e4084e2dc47",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T23:05:50.889831+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T23:05:50.889831+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Project Costing",
+    "oracle_release": "26B",
+    "pillar": "Projects",
+    "guide_code": "oapjc",
+    "guide_title": "Using Project Costing",
+    "chapter_title": "How External Commitment Transactions are Validated",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/oapjc/how-external-commitment-transactions-are-validated.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "how external\ncommitment transactions are validated",
+    "oapjc",
+    "oracle_docs",
+    "project costing",
+    "projects",
+    "settings that affect external commitment transaction validation"
+  ],
+  "content": "Oracle Projects \u2014 Project Costing: Using Project Costing. Chapter: How External Commitment Transactions are Validated. Sections: Settings That Affect External Commitment Transaction Validation, How External\nCommitment Transactions Are Validated. Oracle Fusion Project Costing validates all\nexternal commitment transactions for a set of predefined and configurable\ncriteria before importing them. External commitment transactions are\nvalidated against data entry, standard business rules, and transaction\ncontrols. Settings That Affect External Commitment Transaction Validation The import and accounting options that you specify\nat the following levels affect external commitment transactions validation. Transaction document Document entry Project type Transaction controls How External\nCommitment Transactions Are Validated Validation is a key step in external commitment transaction\nprocessing. The following table describes the different types of validations\nand sample rules within the validation type that govern the validation\nprocess. Validations Description Data entry validation For each commitment transaction, values must be provided\nfor the following required attributes: Commitment transaction business unit\nID or name Source ID or name Document ID or name Document entry ID or name Expenditure item date Project ID or name or number Task ID or name or number Expenditure type ID or name Commitment transaction expenditure\norganization ID or name Commitment transaction creation date Source application commitment transaction\nnumber Total commitment quantity Commitment transaction currency Original transaction reference All the provided values must be valid. Business rule validation Validations are performed to ensure the following: Costing and accounting attributes\nof the commitment transactions match with the source, document, and\ndocument entry options. Transactions are charged to a project\nand not a project template. The current project status allows new\ncost transactions to be incurred. Expenditure item lies within the\nproject dates. Expenditure item lies within task\ntransaction dates. Task is chargeable. Expenditure type of the external\ncommitment transaction is active and is valid for the project unit. Expenditure organization is active. Expenditure item lies within expenditure\norganization dates. Transaction control validation If there are any transaction controls defined at the\nproject or task level, then the application validates all defined\ntransaction controls. The controls are based on combinations of project,\ntask, expenditure category, expenditure type, system person type,\nand job. Data entry and business rule validations are performed\nwhen the administrator in the third-party application independently\nvalidates the external commitment transactions with Oracle Fusion\nProject Costing validation service or as a part of importing commitment\ntransactions using Import External Commitment Transactions service\nin Oracle Fusion Project Costing. If the transaction validation results in errors, the\napplication tracks the errors including the cause of the error and\nthe action needed to fix the error. You can review the validation\nerrors in the output from the Oracle Fusion Project Costing extern",
+  "chapter_title": "How External Commitment Transactions are Validated",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/oapjc/how-external-commitment-transactions-are-validated.html",
+  "guide_title": "Using Project Costing",
+  "product": "Project Costing",
+  "pillar": "Projects"
+}

@@ -1,0 +1,36 @@
+{
+  "kb_id": "c2ab0889-97d6-4cb8-b918-6597f69ea7cc",
+  "entry_type": "oracle_docs_guide",
+  "created_at": "2026-08-02T22:48:01.853673+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T22:48:01.853673+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Recruiting",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faimh",
+    "guide_title": "Implementing Recruiting",
+    "guide_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faimh/index.html",
+    "chapters_ingested": 15,
+    "source_type": "oracle_docs"
+  },
+  "keywords": [
+    "documentation",
+    "faimh",
+    "hcm",
+    "oracle_docs",
+    "recruiting"
+  ],
+  "summary": {
+    "guide_title": "Implementing Recruiting",
+    "product": "Recruiting",
+    "pillar": "HCM",
+    "chapters_ingested": 15,
+    "topics_covered": "Before You Start; Recruiting and Candidate Experience Management; Job Requisitions; Candidate Experience; Candidate Job Applications; Job Offers; Source Candidates; Security Reference",
+    "guide_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faimh/index.html"
+  }
+}

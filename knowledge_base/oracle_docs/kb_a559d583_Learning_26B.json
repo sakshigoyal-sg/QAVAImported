@@ -1,0 +1,34 @@
+{
+  "kb_id": "a559d583-a7d5-4564-9f1d-359ae1c96c1b",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T22:50:32.300223+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T22:50:32.300223+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Learning",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "fatul",
+    "guide_title": "Using Learning",
+    "chapter_title": "Learning Communities Definition for Oracle Learning",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/fatul/learning-communities-definition-for-oracle-learning.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "fatul",
+    "hcm",
+    "learning",
+    "oracle_docs"
+  ],
+  "content": "Oracle HCM \u2014 Learning: Using Learning. Chapter: Learning Communities Definition for Oracle Learning. Sections: . Learning communities can be formal and organize learning catalog content into categories and topics that make browsing and discovery more intuitive for learners. For example, they group content around areas of interest, such as finance or technology. They can also be informal collaborative communities that people at your company create and share. Here are some examples of how people can use learning communities: A learning administrator creates a Health and Safety community and assigns it to people who work with dangerous chemicals or equipment. A manager creates a community for everyone on the team to help people gain important knowledge and skills to complete organizational objectives. A finance domain expert at your company creates a community as a central method to distribute the most recent financial learning items. Members also participate in discussions related to finance, such as the latest regulations and their effects on policies and supporting technology. A team leader for user experience design creates a community where members can publish their design insights. They can also share interesting design-related articles, videos, and tutorials.",
+  "chapter_title": "Learning Communities Definition for Oracle Learning",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/fatul/learning-communities-definition-for-oracle-learning.html",
+  "guide_title": "Using Learning",
+  "product": "Learning",
+  "pillar": "HCM"
+}

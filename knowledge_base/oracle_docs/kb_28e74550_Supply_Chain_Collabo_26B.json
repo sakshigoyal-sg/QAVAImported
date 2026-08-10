@@ -1,0 +1,34 @@
+{
+  "kb_id": "28e74550-e4e0-4032-b214-de3da5a22005",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T23:02:51.196405+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T23:02:51.196405+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Supply Chain Collaboration",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "faucc",
+    "guide_title": "Using Supply Chain Collaboration",
+    "chapter_title": "Contract Manufacturing Collaboration with Original Equipment Manufacturers",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faucc/contract-manufacturing-collaboration-with-original-equipment.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faucc",
+    "oracle_docs",
+    "scm",
+    "supply chain collaboration"
+  ],
+  "content": "Oracle SCM \u2014 Supply Chain Collaboration: Using Supply Chain Collaboration. Chapter: Contract Manufacturing Collaboration with Original Equipment Manufacturers. Sections: . The contract manufacturing collaboration\nprocess enables the original equipment manufacturers (OEM) to track\ncontract manufacturer's manufacturing progress. OEM can navigate from Oracle Supply Chain Collaboration, the Supply Chain Collaboration work area or Oracle Supply Chain Orchestration, the Supply Lines Overview work area to: Search for and view the supplier-provided\nupdates for the in-progress contract manufacturing purchase orders. Resubmit a report to manufacturing\nif the automatic submission fails.",
+  "chapter_title": "Contract Manufacturing Collaboration with Original Equipment Manufacturers",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faucc/contract-manufacturing-collaboration-with-original-equipment.html",
+  "guide_title": "Using Supply Chain Collaboration",
+  "product": "Supply Chain Collaboration",
+  "pillar": "SCM"
+}

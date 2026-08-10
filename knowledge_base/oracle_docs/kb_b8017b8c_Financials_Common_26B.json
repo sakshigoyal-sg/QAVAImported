@@ -1,0 +1,34 @@
+{
+  "kb_id": "b8017b8c-46fc-414b-b3f8-d533ee99a2df",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T22:35:41.641719+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T22:35:41.641719+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Financials Common",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "fafcf",
+    "guide_title": "Implementing Common Features for Financials",
+    "chapter_title": "Set CSV as the Default Option for Exporting Table Data",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/fafcf/set-csv-as-the-default-option-for-exporting-table-data.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "fafcf",
+    "financials",
+    "financials common",
+    "oracle_docs"
+  ],
+  "content": "Oracle Financials \u2014 Financials Common: Implementing Common Features for Financials. Chapter: Set CSV as the Default Option for Exporting Table Data. Sections: . You can specify Comma Separated Values (CSV) as the default file format for exporting most table data to excel. To specify this setting, use the File Format for Export to Excel profile option. Note: For tables that contain rows with detail facets,\nthe table data doesn't get exported to the CSV format. Follow these steps: In the Setup and Maintenance work\narea, go to the Manage Administrator Profile\nValues task in the Application Extensions functional area. Search for the File Format for Export to Excel (ORACLE.ADF.VIEW.EXPORT_DEFAULT_TYPE) profile option. In the ORACLE.ADF.VIEW.EXPORT_DEFAULT_TYPE:\nProfile Values section, click the New icon. From the Profile Level list, select Site . From the Profile Value field, select Export to CSV . Click Save and Close .",
+  "chapter_title": "Set CSV as the Default Option for Exporting Table Data",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/fafcf/set-csv-as-the-default-option-for-exporting-table-data.html",
+  "guide_title": "Implementing Common Features for Financials",
+  "product": "Financials Common",
+  "pillar": "Financials"
+}

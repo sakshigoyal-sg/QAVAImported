@@ -1,0 +1,37 @@
+{
+  "kb_id": "63365b89-30a6-422b-a2fe-8a6242df02a7",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T22:52:36.157374+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T22:52:36.157374+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Career Development",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faucd",
+    "guide_title": "Using Career Development",
+    "chapter_title": "How the Individual Score for Person to Person, Job to Person, and Job to Job Analyses is Calculated",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faucd/how-the-individual-score-for-person-to-person-job-to-person-and.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "career development",
+    "chapter",
+    "deciding the priority",
+    "faucd",
+    "hcm",
+    "oracle_docs",
+    "profile ratings in best-fit calculations",
+    "relative weight"
+  ],
+  "content": "Oracle HCM \u2014 Career Development: Using Career Development. Chapter: How the Individual Score for Person to Person, Job to Person, and Job to Job Analyses is Calculated. Sections: Deciding the Priority, Profile Ratings in Best-Fit Calculations, Relative Weight, Relative Rating, Individual Score of a Content Item. In best-fit analyses, each content item of the selected profile must match these target profiles: person to person; job to person; and job to job. The individual score of each content item of the target profile\nis based on the priority set at the content type or content item level. The following graphic shows how the individual score\nis calculated for each content of the selected profile that match\nwith the target profile. The graphic is applicable for only person\nto person, job to person, and job to job analyses. Deciding the Priority The best-fit algorithm uses the priority assigned\nto the content type or content item of the selected profile. The priority\nis used to decide the overall score of the target profile. Depending on the analysis\ntype, you select the priority on the Find Best Fit Person or on the\nFind Best Fit Job page. You can either select a common priority value\nfor all content items within a content type or specify priority using\ndetails. To specify priority using details: Select the Priority Using Details option on the Find Best Fit Person\nor Find Best Fit Job page. Click the Details icon. The Best Fit Criteria page opens. Specify the Match option for each content item within a content type.\nThe value you select for the Match option is the priority value allocated at the content item level.\nThe application calculates the individual score of each content item\nby considering the match value as the priority value for the content\nitem. Note: You can't use the Priority\nUsing Details option for the Work Requirements content\ntype. The priority for this content type is always specified at the\ncontent type level. The application considers only the Travel Domestically\nand Travel Internationally work requirements for best-fit calculations.\nThe application calculates the individual score of the Work Requirements\ncontent type for a target profile as follows: If both travel requirements of\nthe source and target profiles match, then the Individual Score =\nRelative Weight * 100. If only one travel requirement\nof the source and target profiles match, then the Individual Score\n= 0.5 * Relative Weight * 100. If none of the travel requirements\nof the source and target profiles match, then work requirements are\nignored in best-fit calculations. The priority of a content type is populated using\nthe HRT_MATCH_IMPORTANCE lookup type values. Depending on the Match option value, the application calculates\nthe score for each content item within a content type. The following table illustrates the value of each\npriority level. These values are application-defined and can't be\nmodified. Priority Level Value None 0 Low 1 Medium 2 High 3 Important 4 Very Important 5 Priority Using Details Match of content item Profile Ratings in Best-Fit Calculations The overall score of a target profile also includes\nany ratings entered for the content items of the Competencies and\nLanguages content types. The Competencies content type uses the Proficiency\nrating model. The fol",
+  "chapter_title": "How the Individual Score for Person to Person, Job to Person, and Job to Job Analyses is Calculated",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faucd/how-the-individual-score-for-person-to-person-job-to-person-and.html",
+  "guide_title": "Using Career Development",
+  "product": "Career Development",
+  "pillar": "HCM"
+}

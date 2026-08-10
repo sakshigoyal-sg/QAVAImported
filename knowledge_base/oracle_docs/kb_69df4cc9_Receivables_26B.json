@@ -1,0 +1,37 @@
+{
+  "kb_id": "69df4cc9-2d09-45d3-9f88-1fbe07de1893",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T22:31:26.592620+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T22:31:26.592620+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Receivables",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "faofc",
+    "guide_title": "Using Receivables Credit to Cash",
+    "chapter_title": "Structured Payment References on Transactions and Receipts",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/faofc/structured-payment-references-on-transactions-and-receipts.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faofc",
+    "financials",
+    "oracle_docs",
+    "receivables",
+    "structured payment reference field",
+    "structured payment references on receipts",
+    "structured payment references on transactions"
+  ],
+  "content": "Oracle Financials \u2014 Receivables: Using Receivables Credit to Cash. Chapter: Structured Payment References on Transactions and Receipts. Sections: Structured Payment Reference Field, Structured Payment References on Transactions, Structured Payment References on Receipts, Receipt Reconciliation in Cash Management. The structured payment reference, also known\nas a creditor reference, is an internationally recognized standard\nfor matching transactions to remittances. The structured payment reference is an alphanumeric\nstring, with each character or group of characters carrying information\nrelated to the details of a specific transaction and payments against\nthat transaction: supplier, customer, transaction details, receipts,\nbank account information, and control characters. As required by certain countries, the structured\npayment reference appears on all communications between suppliers\nand customers related to the processing of payments against specific\ntransactions. This includes the supplier invoices, and all related\nremittances, bank transfers, and bank statements and reconciliation. Structured Payment Reference Field Use the Structured Payment\nReference field to enter your structured payment references\nfor both transactions and receipts. This is a free text field with\na maximum length of 256 characters. The Structured Payment Reference field appears on these pages: Create/Edit/Review/View Transaction\n(Invoice and Debit Memo) Create/Edit Receipt Edit Receipt: Application Reference\nWindow Structured Payment References on Transactions Enter a structured payment reference on your applicable\ninvoices and debit memos in the Miscellaneous tabbed region of the\nCreate and Edit Transaction pages. You can use the Edit and Review Transaction pages\nto update the structured payment reference on a transaction until\nyou print the transaction. After printing a transaction, which is\nequivalent to customer delivery, the structured payment reference\nis a permanent part of the transaction and can't be updated. By default, the structured payment reference prints\nas text only. You can print the structured payment reference as a\nQR (Quick Reference) code on invoice transactions. In the Invoice Template Name parameter of the Print\nReceivables Transactions process, select the template Default Invoice\nTemplate With SPR to generate the QR code. You can optionally set\nthis template as the default print template for invoices using BI\nPublisher. Note: You can only print the structured payment reference on transactions belonging to customer accounts with the Preferred Delivery Method set to Paper or Email. XML, Portal Upload, and any custom delivery method don't include the structured payment reference. The View Transaction page is accessible from the\nReview Customer Account Details page and from General Ledger. You\ncan refer to the structured payment reference in the View Transaction\npage to identify the transaction for related customer service activities. Structured Payment References on Receipts You can include the structured payment reference\non your standard receipts. Include the structured payment reference when you\ncreate a receipt using any of these methods: Create and Edit Receipt pages Enter a structured payment reference in the header section\nof the Create or Edit Receipt p",
+  "chapter_title": "Structured Payment References on Transactions and Receipts",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/faofc/structured-payment-references-on-transactions-and-receipts.html",
+  "guide_title": "Using Receivables Credit to Cash",
+  "product": "Receivables",
+  "pillar": "Financials"
+}

@@ -1,0 +1,37 @@
+{
+  "kb_id": "c0c96a72-06e6-4945-902b-c6cf36049f52",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T22:31:06.684735+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T22:31:06.684735+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Payables",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "fappp",
+    "guide_title": "Using Payables Invoice to Pay",
+    "chapter_title": "Prepayments",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/fappp/prepayments.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "applying a prepayment",
+    "chapter",
+    "creating a prepayment",
+    "fappp",
+    "financials",
+    "oracle_docs",
+    "payables",
+    "unapplying a prepayment"
+  ],
+  "content": "Oracle Financials \u2014 Payables: Using Payables Invoice to Pay. Chapter: Prepayments. Sections: Creating a Prepayment, Applying a Prepayment, Unapplying a Prepayment. A prepayment is a payment you make to suppliers in anticipation of their provision of goods or services. In Oracle Fusion Payables, a prepayment is a type of invoice that you can apply to an outstanding invoice to reduce the invoice amount. You must fully pay a prepayment before you can apply it. On the Manage Invoice Options page, you can set prepayment\noptions, such as whether to show available prepayments during invoice\nentry. Creating a Prepayment To create a prepayment, specify an invoice type of Prepayment . The Allow prepayment application option indicates that the prepayment is available for application\nand classifies the prepayment as temporary. An example of a temporary\nprepayment is a catering deposit to a hotel. When the invoice from\nthe hotel arrives, you can apply the prepayment to the invoice to\nreduce the invoice amount due. If you disable the Allow prepayment\napplication option, you can't apply the prepayment and\nthe prepayment is classified as permanent. An example of a permanent\nprepayment is a lease deposit for which you don't expect to receive\nan invoice. Applying a Prepayment When you apply a prepayment, the invoice is updated\nto reflect the amount paid and the prepayment amount available for\napplication is reduced. A prepayment application line with corresponding\ndistributions is added to the invoice. Applied prepayments can be either inclusive or exclusive.\nA supplier might send you an invoice that references a prepayment.\nIf the supplier reduces the invoice amount by the prepayment and associated\ntax, the prepayment is inclusive. You can designate a prepayment as\ninclusive by selecting the Included on Invoice option when applying the prepayment. When you apply an exclusive\nprepayment to an invoice, the unpaid invoice amount is reduced by\nthe amount of the prepayment application. If a prepayment is matched to a purchase order, purchase\norder quantities are updated during prepayment application. You can also pay a prepayment in a currency that's different from the invoice currency. If you choose to do so, you must ensure that both the invoice and the prepayment have the same invoice currency. For example, consider the following payables documents. Invoice: Invoice currency is USD, payment currency is CAD Prepayment: Invoice currency is USD, payment currency is RUB You can apply the prepayment to this invoice because both payables documents have an invoice currency of USD. Unapplying a Prepayment If a prepayment is mistakenly applied to an invoice,\nyou can unapply the prepayment. The prepayment is then available for\napplication to another invoice.",
+  "chapter_title": "Prepayments",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/fappp/prepayments.html",
+  "guide_title": "Using Payables Invoice to Pay",
+  "product": "Payables",
+  "pillar": "Financials"
+}

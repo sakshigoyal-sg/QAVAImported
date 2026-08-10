@@ -1,0 +1,34 @@
+{
+  "kb_id": "e24d7eae-a731-4a0e-9d16-82c25a133765",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T22:48:13.458621+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T22:48:13.458621+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Performance Management",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faupm",
+    "guide_title": "Using Performance Management",
+    "chapter_title": "Anytime Performance Documents",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faupm/anytime-performance-documents.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faupm",
+    "hcm",
+    "oracle_docs",
+    "performance management"
+  ],
+  "content": "Oracle HCM \u2014 Performance Management: Using Performance Management. Chapter: Anytime Performance Documents. Sections: . HR specialists, managers (including matrix managers), and workers create anytime performance documents when they want to evaluate projects, performance improvement plans, or on any other occasion that needs a formal evaluation. They can create anytime performance documents for annual evaluations (in addition to standard performance documents) and at any time during a review period. They can also create multiple anytime documents for the same assignment for an employee. Remember that you must configure a performance template for anytime documents before you begin creating them.",
+  "chapter_title": "Anytime Performance Documents",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faupm/anytime-performance-documents.html",
+  "guide_title": "Using Performance Management",
+  "product": "Performance Management",
+  "pillar": "HCM"
+}

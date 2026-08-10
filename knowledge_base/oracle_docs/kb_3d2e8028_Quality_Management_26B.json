@@ -1,0 +1,36 @@
+{
+  "kb_id": "3d2e8028-3783-4985-9d50-f1b82fa1e382",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T22:58:36.621178+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T22:58:36.621178+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Quality Management",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "fauqm",
+    "guide_title": "Using Quality Management",
+    "chapter_title": "Types of Inspection Characteristics",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fauqm/types-of-inspection-characteristics.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "fauqm",
+    "item based inspection characteristics",
+    "non-item based inspection characteristics",
+    "oracle_docs",
+    "quality management",
+    "scm"
+  ],
+  "content": "Oracle SCM \u2014 Quality Management: Using Quality Management. Chapter: Types of Inspection Characteristics. Sections: Item Based Inspection Characteristics, Non-Item Based Inspection Characteristics. You can define item based and non-item based\ninspection characteristics. Item Based Inspection Characteristics You can map attribute values defined for a given item class to an item-based characteristic in order to verify that an item meets the required product specifications when you are performing an inspection. For example, in your item definition, you have attributes for Minimum Weight, Maximum Weight, and Optimal Weight defined in your Physical Attributes item class. You've specified the appropriate value for those attributes for each of your items in the item definition. You can define an item-based characteristic called Weight, where you can map the value of \"Item Class\" to Physical Attributes, the value of \"Target Attribute Reference\" to Optimal Weight, \"Minimum Attribute Reference\" to Minimum Weight, and \"Maximum Attribute Reference\" to Maximum Weight. Non-Item Based Inspection Characteristics You can define inspection characteristics that aren't\nmapped to item attribute values. These non-item inspection characteristics\ncan be of type: Number, Character, or Date. You must specify a target\nvalue for all of the types, and where applicable, a range or list\nof valid values as well as a unit of measure. Note: For a non-item inspection characteristic of type:\nCharacter, you can choose not to specify a value set. This enables\nyou to enter free-form text for that characteristic during an inspection.\nAny result entered for such a characteristic added directly to an\ninspection or as part of an inspection plan is accepted without an\nevaluation against specifications, and is recorded for data collection\npurposes. You can use the non-item based inspection characteristics\nfor both item and resource related inspections.",
+  "chapter_title": "Types of Inspection Characteristics",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fauqm/types-of-inspection-characteristics.html",
+  "guide_title": "Using Quality Management",
+  "product": "Quality Management",
+  "pillar": "SCM"
+}

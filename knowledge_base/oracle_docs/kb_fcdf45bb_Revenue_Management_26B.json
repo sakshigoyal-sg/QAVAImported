@@ -1,0 +1,34 @@
+{
+  "kb_id": "fcdf45bb-e9ad-4b2d-8463-d6b2cf71c619",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T22:32:53.092336+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T22:32:53.092336+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Revenue Management",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "fafrm",
+    "guide_title": "Using Revenue Management",
+    "chapter_title": "Update the Contract Freeze Date for Multiple Contracts",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/fafrm/update-the-contract-freeze-date-for-multiple-contracts.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "fafrm",
+    "financials",
+    "oracle_docs",
+    "revenue management"
+  ],
+  "content": "Oracle Financials \u2014 Revenue Management: Using Revenue Management. Chapter: Update the Contract Freeze Date for Multiple Contracts. Sections: . This example shows you how to update the freeze date for multiple contracts. Navigate to the Manage Customer Contracts page. Search for contracts that are pending allocation and that have the allocation pending reason Awaiting Contract Freeze. Click the check box next to each individual contract you want to update the freeze date for or click the Select All check box to update the freeze date for all contracts. In the Actions menu, click Freeze to display the Freeze Contracts window. Select the date you want to use as the freeze date of the selected contracts. Select the current date to freeze the selected contracts immediately, process the contracts to determine the transaction price, allocate the transaction price across performance obligations, recognize revenue, and perform additional accounting tasks. Select a future date as the freeze date, depending on when you expect all of the performance obligations to complete. The selected contracts will freeze on this date. You can see the statistics for the selected contracts, the contracts that are eligible for an updated freeze date, and the contracts that aren't eligible for an updated freeze date. Click OK to freeze the contract date.",
+  "chapter_title": "Update the Contract Freeze Date for Multiple Contracts",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/fafrm/update-the-contract-freeze-date-for-multiple-contracts.html",
+  "guide_title": "Using Revenue Management",
+  "product": "Revenue Management",
+  "pillar": "Financials"
+}

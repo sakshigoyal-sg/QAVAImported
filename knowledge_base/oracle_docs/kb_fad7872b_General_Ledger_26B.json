@@ -1,0 +1,36 @@
+{
+  "kb_id": "fad7872b-c597-41bf-8e9f-14169d5e64b2",
+  "entry_type": "oracle_docs_guide",
+  "created_at": "2026-08-02T22:30:34.233332+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T22:30:34.233332+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "General Ledger",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "faugl",
+    "guide_title": "Using General Ledger",
+    "guide_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/faugl/index.html",
+    "chapters_ingested": 14,
+    "source_type": "oracle_docs"
+  },
+  "keywords": [
+    "documentation",
+    "faugl",
+    "financials",
+    "general ledger",
+    "oracle_docs"
+  ],
+  "summary": {
+    "guide_title": "Using General Ledger",
+    "product": "General Ledger",
+    "pillar": "Financials",
+    "chapters_ingested": 14,
+    "topics_covered": "Scenario; Exceptions That Prevent a Period from Closing; Benefits; How to Set It Up; How to Optionally Exclude Specific Subledgers; What It Means to Include Assets Subledger; Example of How It Works; Entering Journals Manually",
+    "guide_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/faugl/index.html"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "kb_id": "40d8742c-6736-430e-a386-e59ac1090cd4",
+  "entry_type": "oracle_docs_guide",
+  "created_at": "2026-08-02T22:41:55.696191+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T22:41:55.696191+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Compensation",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "facmc",
+    "guide_title": "Using Compensation",
+    "guide_url": "https://docs.oracle.com/en/cloud/saas/human-resources/facmc/index.html",
+    "chapters_ingested": 12,
+    "source_type": "oracle_docs"
+  },
+  "keywords": [
+    "compensation",
+    "documentation",
+    "facmc",
+    "hcm",
+    "oracle_docs"
+  ],
+  "summary": {
+    "guide_title": "Using Compensation",
+    "product": "Compensation",
+    "pillar": "HCM",
+    "chapters_ingested": 12,
+    "topics_covered": "How the Salary Basis Affects Salary; Sample Calculated Salary Amounts; Assumptions; Person Working Hours = Standard Working Hours\n(40h); Person Working Hours = Standard Working Hours\n(35h); Person Working Hours < Standard Working Hours; Person Working Hours > Standard Working Hours; Reference",
+    "guide_url": "https://docs.oracle.com/en/cloud/saas/human-resources/facmc/index.html"
+  }
+}

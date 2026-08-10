@@ -1,0 +1,36 @@
+{
+  "kb_id": "b24e1063-e93b-4819-8407-5a42db1f3949",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T22:32:17.102731+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T22:32:17.102731+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Expenses",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "fawde",
+    "guide_title": "Using Expenses",
+    "chapter_title": "Overview of the Expenses Work Area",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/fawde/example-of-introducing-the-expenses-work-area.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "creating an expense report",
+    "expenses",
+    "exploring the work area",
+    "fawde",
+    "financials",
+    "oracle_docs"
+  ],
+  "content": "Oracle Financials \u2014 Expenses: Using Expenses. Chapter: Overview of the Expenses Work Area. Sections: Exploring the Work Area, Creating an Expense Report. This worked example shows you how to use\nthe Expenses work area, and create an expense report. The expense\nreport is for business travel and contains itemized hotel expenses,\nincluding personal expenses. It covers the following tasks: Exploring the work area Creating an expense report Entering expense items Itemizing expense items Submitting the expense report Exploring the Work Area On the Home page, click Me > Expenses . The Expenses work area opens. You can see up to five tabs depending on the features that are enabled for you. Each tab leads to a separate page in the work area. Here are the details of the pages: The Travel and Expenses page opens by default and is available to all employees. You can use this page to create and manage your expense items and reports. The Approvals page is used to approve expense reports and cash advance requests. This page is available only for managers. The Cash Advances page is where you can request cash advances, and then manage any advances that haven't been applied to an expense report. The Authorization page enables you to submit a request to approve estimated expenses for a future activity. The Trips page can be used to automatically create an expense report from a trip and book travel. Click the Go to Task icon to perform these additional tasks: Advanced Search Manage Bank Accounts Manage Delegates View Cumulative Mileage Create Expense Items in Spreadsheet Use the global search field to search items across expense reports, cash expense items, and corporate card items. The Travel and Expenses page displays a set of cards, each representing an expense report. You can use the first card, Create Report , to create expense reports. Review the other expense cards that appear in a carousal: Cards are arranged based on their status. The actionable cards appear first, followed by other cards. Each card displays information, such as expense report status, purpose, amount, and so on. The cards contain a list of actions that you can perform on the expense report directly from the card. The actions in the list change based on the status of the expense report. Review the Available Expense Items section for expense items that are not added to an expense report. Creating an Expense Report To create an expense report, complete these steps: Click the Create Report card. Tip: If you want to add an existing expense item to the expense report, select the expense item in the Available Expense Items section and then click the Create Report card. On the Create Expense Report page, in the Purpose field, enter EXM Expense Report . Click Save . A confirmation message appears, which includes the automatically assigned report number. Click OK .",
+  "chapter_title": "Overview of the Expenses Work Area",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/fawde/example-of-introducing-the-expenses-work-area.html",
+  "guide_title": "Using Expenses",
+  "product": "Expenses",
+  "pillar": "Financials"
+}

@@ -1,0 +1,37 @@
+{
+  "kb_id": "ff92a810-30c4-4805-9bd7-881e6f2a155c",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T23:09:40.245561+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T23:09:40.245561+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Project Management",
+    "oracle_release": "26B",
+    "pillar": "Projects",
+    "guide_code": "fapfm",
+    "guide_title": "Getting Started with Your Project Management Implementation",
+    "chapter_title": "The Financial Plan Version Approval Workflow",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/fapfm/the-financial-plan-version-approval-workflow.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "fapfm",
+    "how to enable the financial plan version approval workflow",
+    "human task workflow concepts",
+    "key components of approval workflow",
+    "oracle_docs",
+    "project management",
+    "projects"
+  ],
+  "content": "Oracle Projects \u2014 Project Management: Getting Started with Your Project Management Implementation. Chapter: The Financial Plan Version Approval Workflow. Sections: How to Enable the Financial Plan Version Approval Workflow, Key Components of Approval Workflow, Human Task Workflow Concepts, Participant Model Implemented in Financial Plan\n                Version Approval Workflow, The Financial Plan Version Approval Process. Every time someone submits a budget version for baseline or a forecast version for approval, the application triggers the Financial Plan Version Approval workflow. This workflow notifies the configured approvers, who must approve or reject the financial plan version. It also sends a non-action notification to the project manager of the plan version and the user who initiated the workflow. In the BPM Worklist tool, this workflow is named ApprovePlanVersion . The project manager is the default approver for this workflow. How to Enable the Financial Plan Version Approval Workflow In the Setup and Maintenance work area, go to the Manage Financial Plan Types task and select the Use workflow for status changes check box for the financial plan type to which the budget or forecast versions belong. Key Components of Approval Workflow Using approval workflow, you can define complex and multistage routing rules. The key components of approval workflow are: Component Description Oracle SOA Suite Approval Management Extensions Approval management extensions of the human workflow services from Oracle SOA Suite are the core of approval functionality in Oracle Cloud. With these components, you can perform many key integrated tasks for the approval functionality. Here are the key functions of approval management extensions: Integrates with Oracle HCM Cloud to derive approvers based on the supervisory, job role, and position-based hierarchies defined in Oracle HCM Cloud. Provides the framework for defining approval rules for various business documents like financial plan version and invoice approvals. Provides the ability to select complex routing patterns based on your business processes, such as whether to route documents to approvers in sequential or in parallel. Oracle Business Process Management (BPM) Provides an interface named BPM Worklist for business users to perform the following key activities related to approval management: Provides an interface to work with various notifications tasks assigned to them. The BPM Worklist is a web-based application that displays all worklist tasks that're assigned to business users and they can perform various approval-related actions on the tasks assigned to them. Using this application, users can drill down to the task assigned to them, for example, an approver can drill down to the Financial Plan Approval Notification task to see the budget version details like version amounts and a requester can perform the necessary approval action. Provides an interface to set up and manage approval rules. Oracle Human Capital Management Cloud (Oracle HCM Cloud) Used for defining various employee hierarchies like supervisory, job-based, or position-based. Approval management extensions integrate with Oracle HCM Cloud to derive the required approvers if approval rules are configured based on Oracle HCM Cloud hierarchies. Human Task Workflow Concepts To set up an approval hierarchy, you must define these as part of your workflow rule",
+  "chapter_title": "The Financial Plan Version Approval Workflow",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/fapfm/the-financial-plan-version-approval-workflow.html",
+  "guide_title": "Getting Started with Your Project Management Implementation",
+  "product": "Project Management",
+  "pillar": "Projects"
+}

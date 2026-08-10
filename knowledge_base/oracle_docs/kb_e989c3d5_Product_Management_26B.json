@@ -1,0 +1,37 @@
+{
+  "kb_id": "e989c3d5-492d-49d4-be2b-2198725adbd5",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T23:00:50.733978+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T23:00:50.733978+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Product Management",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "fapim",
+    "guide_title": "Using Product Master Data Management",
+    "chapter_title": "Access Key Product Management Information and Tasks Using Product Management Landing Page",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fapim/access-key-product-management-information-and-tasks-using-product-management-landing-page-0.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "add kpis and visualizations to landing page",
+    "chapter",
+    "create and manage kpis and visualizations",
+    "edit page layout",
+    "fapim",
+    "oracle_docs",
+    "product management",
+    "scm"
+  ],
+  "content": "Oracle SCM \u2014 Product Management: Using Product Master Data Management. Chapter: Access Key Product Management Information and Tasks Using Product Management Landing Page. Sections: Edit Page Layout, Create and Manage KPIs and Visualizations, Add KPIs and Visualizations to Landing Page. Using the Product Management Landing page, you can view a summary of issues that need your attention by reviewing the Key Performance Indicators (KPIs) and the corresponding visualizations that provide details for the KPIs. For example, if you\u2019ve pinned 5 items in the Clipboard that need your attention and you launch the application the next day, you can see the pinned items in the KPI and the details in the visualizations show 5 items. By default, the predefined KPIs are displayed. You can add additional KPIs. Also, you can monitor KPIs related to your work, and navigate to the relevant pages. The Product Management Landing page displays the following panels by default: Pinned items : Shows the count of items that are pinned on the Navigator Clipboard. This panel is displayed by default. Table : Displays the visualizations related to the pinned items. In this table, you can: Perform a search related to the pinned items. Use suggested filters to filter the items based on item class and/or description. Export the displayed search results to an Excel file. View saved searches and create personalized search. Actions : Provides a list of quick links for navigating to additional pages based on your role. Your top tasks can be pinned and will display on the landing page. It contains up to 12 pinned links so that they're always available. All other tasks can be accessed using the View all actions link at the bottom. Clicking this link opens the Actions drawer where you can search for actions, pin actions, and click to navigate to the pages. Use the Pin icon to add the action to the Actions panel. Edit Page Layout You can edit the layout of the Product Management Landing page if you've the Manage Page Layout (EGP_LANDING_PAGE_LAYOUT) privilege. To edit the page layout: On the Product Management page, click Edit Page Layout . The Product Management page displays in edit mode. Hover on a panel to display a four-arrow icon .You can move and reposition a panel by clicking and dragging this icon. To add KPIs and visualizations, see Add KPIs and Visualizations to Landing Page . Create and Manage KPIs and Visualizations You can define OTBI-based KPIs and visualizations using the Visualization Configurations tool using the following steps: Step 1: Create an analysis in OTBI and save the analysis in the Share/Custom folder. Step 2: Create KPI Access the Visualization Configurations tool using the following URL by replacing <Server> with your local server name: https://<Server>/fscmUI/redwood/cx-analytics/application/container/dvconfig Click Add to create a KPI or visualization. The Create Configuration page is displayed. Click Create . The KPI is created. Step 3: Create a visualization In the same Visualization Configurations tool, click Add . On the Create Configuration page, select Bar Chart, Pie Chart, Tabular Chart, and so on as the Visualization Type and then click Create . The KPIs and visualizations that are created is displayed on the Visualization Config",
+  "chapter_title": "Access Key Product Management Information and Tasks Using Product Management Landing Page",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fapim/access-key-product-management-information-and-tasks-using-product-management-landing-page-0.html",
+  "guide_title": "Using Product Master Data Management",
+  "product": "Product Management",
+  "pillar": "SCM"
+}

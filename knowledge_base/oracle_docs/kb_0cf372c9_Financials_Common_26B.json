@@ -1,0 +1,35 @@
+{
+  "kb_id": "0cf372c9-72c0-4f76-9d20-7affa9d809a3",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T22:35:53.176944+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T22:35:53.176944+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Financials Common",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "fafcf",
+    "guide_title": "Implementing Common Features for Financials",
+    "chapter_title": "Language Packs on Your Application",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/fafcf/language-packs-on-your-application.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "fafcf",
+    "financials",
+    "financials common",
+    "how to install language packs",
+    "oracle_docs"
+  ],
+  "content": "Oracle Financials \u2014 Financials Common: Implementing Common Features for Financials. Chapter: Language Packs on Your Application. Sections: How to Install Language Packs. A language pack contains artifacts that are translated to a specific language. Translated artifacts include UI text, predefined data, messages, BI catalog data, and so on. Here are the supported languages other than American English: Arabic Chinese (Simplified) Chinese (Traditional) Croatian Czech Danish Dutch Finnish French (Canadian) French (European) German Greek Hebrew Hungarian Italian Japanese Korean Norwegian Portuguese (Brazilian) Polish Romanian Russian Slovak Spanish Swedish Thai Turkish Ukrainian Vietnamese How to Install Language Packs To install language packs on all your environments,\ncontact your help desk. For more information about language packs,\nsee Oracle Applications Cloud Service Definition - Language Packs\n(2073202.1) on My Oracle Support at https://support.oracle.com. There's\nno limit to the number of language packs you can ask for in one service\nrequest. But you must only install the language packs you need to\nconduct your day-to-day business because of these reasons: Once you request a language pack,\nthe installation will be scheduled for all your environments, including\nproduction, staging, and test environments, so that they're all in\nsync. It takes time and resources to\ninstall language packs. So you might get extended outages during updates,\nespecially if you have four or more language packs installed in your\nenvironments. Once you install any language,\nyou can't uninstall it later. You can view all available languages, whether they're\nalready installed or available for installation and translation. In\nthe Setup and Maintenance work area, use the Manage Languages task in the Application Extensions functional\narea. Each dialect is treated as a separate language. Generally, you\ndon't need to edit any of the fields on the Manage Languages page,\nunless absolutely necessary.",
+  "chapter_title": "Language Packs on Your Application",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/fafcf/language-packs-on-your-application.html",
+  "guide_title": "Implementing Common Features for Financials",
+  "product": "Financials Common",
+  "pillar": "Financials"
+}

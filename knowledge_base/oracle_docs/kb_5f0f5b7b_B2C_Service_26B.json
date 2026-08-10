@@ -1,0 +1,34 @@
+{
+  "kb_id": "5f0f5b7b-1169-4e06-82ee-b062ed7d04af",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T23:11:38.774658+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T23:11:38.774658+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "B2C Service",
+    "oracle_release": "26B",
+    "pillar": "CX",
+    "guide_code": "faiku",
+    "guide_title": "Implementing Knowledge Advanced",
+    "chapter_title": "B2C Service Interfaces",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/b2c-service/faika/c-Associating-Knowledge-Advanced-Objects-with-Service-Cloud-Interfaces-ab1011560.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "b2c service",
+    "chapter",
+    "cx",
+    "faiku",
+    "oracle_docs"
+  ],
+  "content": "Oracle CX \u2014 B2C Service: Implementing Knowledge Advanced. Chapter: B2C Service Interfaces. Sections: . Every site has a primary interface, and may have additional interfaces. The primary interface is typically the first interface that was defined for your organization. If only one interface is defined, it is the primary interface. Note: Oracle defines your interfaces as part of the provisioning process; you cannot define or configure interfaces. Multiple interfaces enable you to create specific user experiences for various types of users, such as support agents and customers. You might use multiple interfaces to support various brands, business units, locales, or agent requirements. You can find information about deploying multiple interfaces in Using B2C Service .",
+  "chapter_title": "B2C Service Interfaces",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/b2c-service/faika/c-Associating-Knowledge-Advanced-Objects-with-Service-Cloud-Interfaces-ab1011560.html",
+  "guide_title": "Implementing Knowledge Advanced",
+  "product": "B2C Service",
+  "pillar": "CX"
+}

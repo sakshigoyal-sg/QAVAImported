@@ -1,0 +1,35 @@
+{
+  "kb_id": "8781b4e9-da58-442f-8382-0eb069726b92",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T22:43:40.473372+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T22:43:40.473372+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Payroll",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faagp",
+    "guide_title": "Administering Global Payroll",
+    "chapter_title": "Payroll Tasks in Person Spotlight",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faagp/payroll-tasks-in-person-spotlight.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faagp",
+    "hcm",
+    "oracle_docs",
+    "payroll",
+    "what payroll administrators can do"
+  ],
+  "content": "Oracle HCM \u2014 Payroll: Administering Global Payroll. Chapter: Payroll Tasks in Person Spotlight. Sections: What Payroll Administrators Can Do. Professional payroll users can see their workers' information in the Person Spotlight page, and take certain actions depending on the security configuration of their role. Currently, you can navigate to Person Spotlight using any of the following navigation paths: Search for a person using the Global Search option, and you will be redirected to the employee Public Info page where the Person Spotlight Menu is available. Use the Me menu on your Home page and chose either the Directory or Public Information tasks. What Payroll Administrators Can Do Payroll Managers or Payroll Administrators can manage their workers' information in the Person Spotlight. For example, a Payroll Administrator can enter element entries for a worker and submit a QuickPay calculation. The available tasks and actions depend on the security configuration of their role. They can do any of these actions: Adjust Individual Balances Calculate Quickpay Access Calculations Cards Element Entries Costing for a Person Personal Payment Methods Payroll Relationship Payslip",
+  "chapter_title": "Payroll Tasks in Person Spotlight",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faagp/payroll-tasks-in-person-spotlight.html",
+  "guide_title": "Administering Global Payroll",
+  "product": "Payroll",
+  "pillar": "HCM"
+}

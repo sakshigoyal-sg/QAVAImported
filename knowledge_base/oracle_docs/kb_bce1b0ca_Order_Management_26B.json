@@ -1,0 +1,35 @@
+{
+  "kb_id": "bce1b0ca-6fec-4145-80cf-53c6e8db39a0",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T22:54:57.806556+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T22:54:57.806556+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Order Management",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "faiom",
+    "guide_title": "Implementing Order Management",
+    "chapter_title": "AI: Purchase Orders to Sales Orders Converter",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faiom/ai-purchase-orders-to-sales-orders-converter.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faiom",
+    "guidelines",
+    "oracle_docs",
+    "order management",
+    "scm"
+  ],
+  "content": "Oracle SCM \u2014 Order Management: Implementing Order Management. Chapter: AI: Purchase Orders to Sales Orders Converter. Sections: Guidelines. Use the Purchase Orders to Sales Orders Converter to automatically convert a purchase order from a PDF file into a sales order. This AI agent will take the PDF files you upload that contain your purchase orders and convert them into sales orders. Realize these benefits: Let AI do the tedious work. You don't have to manually convert a sales order into a purchase order. Increase efficiency. Reduce data entry errors and automatically fix errors. Improve timeliness. Automatically fix errors and get the order into draft status instead failing. Try It Go to the Setup and Maintenance work area, then use the Manage Administrator Profile Values task to set the Enable VBCS Progressive Web Application User Interface (ORA_HCM_VBCS_PWA_ENABLED) profile to Y at the site level. Go to Home > Tools > AI Agent Studio , then search for the Purchase Order to Sales Order Converter template. Click Actions > Copy Template , enter a suffix, then click Continue . We recommend that you use the suffix to indicate versions, such as 1, 2, 3. For this example, assume you enter 1 for the suffix. Click Publish , then confirm that the agent's status is Published. Click Agent Teams , then query for Purchase Order to Sales Order Converter 1. Copy the value that's in the Agent Team Code attribute. For this example, assume it's PURCHASEORDERTOSALESORDERCONVERTOR_1. Go to the Order Management work area, click Sales Orders , then click Settings and Actions > Edit Page in Visual Builder Studio . Set the convertPOtoSOAgentName attribute to PURCHASEORDERTOSALESORDERCONVERTOR_1. Verify that the Sales Order page displays the Create Sales Order from Purchase Order button. To view a similar procedure that has screen prints, see AI Agent: Data Access Advisor for Sales Orders . As an option, if you want to automatically fix errors, do steps 1 through 9 except use the Sales Order Correction Assistant template in step 3. In step 9, set salesOrderCorrectionAgentName to SALES_ORDER_CORRECTION_ASSISTANT. Test: Go to the Order Management work area, then click Sales Orders > Create Sales Orders from Purchase Orders . Select your Business Unit, upload one or more PDF files that contain your purchase orders, then click Create Order . Notice the process ID in the message, such as 263153. Click Action Status , then click 263153 in the Process Id column. Error Example Assume you have a purchase order but its customer, item, and payment term aren't correct. You use Create Sales Orders from Purchase Orders, click Action Status , then click 211297 in the Process Id column, then click 4 Errors on the Action Report. Examine the warnings, then click the order number to examine the order. You can also click Issues Needing Your Attention . Guidelines You must use Order Management's redesigned pages. Your PDF must include values for these attributes: Customer Ordered Date Purchase Order Number Ship-to Address Item Quantity Unit Price As an option, you can include a value for any other order attribute. Note The pur",
+  "chapter_title": "AI: Purchase Orders to Sales Orders Converter",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faiom/ai-purchase-orders-to-sales-orders-converter.html",
+  "guide_title": "Implementing Order Management",
+  "product": "Order Management",
+  "pillar": "SCM"
+}

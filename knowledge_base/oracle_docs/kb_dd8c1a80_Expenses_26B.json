@@ -1,0 +1,34 @@
+{
+  "kb_id": "dd8c1a80-b251-4716-8841-6e8327aec013",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T22:32:33.775266+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T22:32:33.775266+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Expenses",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "fawde",
+    "guide_title": "Using Expenses",
+    "chapter_title": "Detection of Duplicate Expenses",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/fawde/detection-of-duplicate-expenses.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "expenses",
+    "fawde",
+    "financials",
+    "oracle_docs"
+  ],
+  "content": "Oracle Financials \u2014 Expenses: Using Expenses. Chapter: Detection of Duplicate Expenses. Sections: . An expense that matches an existing expense\nin the same report or a different report that was submitted is called\na duplicate expense. A duplicate expense may be a result of human error\nor possible fraudulent activity, and can be introduced while: Uploading corporate card charges Creating expense items through\nan online application, digital assistant, mobile device, or an ADFdi\nspreadsheet Auto-creating recurring cash expenses Creating expense from travel itinerary Creating expense from the web application Duplicate expenses are detected using an algorithm\nin the Duplicate Detection Features Configuration file. The algorithm\nchecks for all the expenses created by an employee in the last six\nmonths and detects duplicate expenses based on the expense fields,\nsuch as amount, date, currency, expense type, merchant, and so on.\nOnly the expenses that aren't submitted are marked as duplicates of\nsubmitted expenses. When an employee creates an expense on the web-based\napplication, the algorithm runs and immediately shows a warning message\nin the work area that the newly created expense is a duplicate of\nan existing expense. The employee can take the necessary action to\neither delete the current expense or continue creating the expense\nif it's not a duplicate. For example, if an employee tries to add two different\nfuel expenses with the same date and amount, the application would\nindicate the expense that's not submitted as a potential duplicate\nexpense. The employee can review and delete the duplicate expense.\nIf the expenses are valid, the employee can continue to create the\nexpense. When an employee creates duplicate expenses using\nsources other than the web, such as email forwarding or Digital Assistant,\nthe expenses are marked as duplicates on the web UI, and employees\nare notified in the form of a banner at the top of the work area. Employees can open the banner to review the expense\nitems currently marked as duplicates and perform one of these actions: Delete the duplicate items. Merge one or more items with the\noriginal expense. The remaining items get added to the work area with\nthe Just Added tag. When a duplicate expense is inside a report, it shows\nan error message to resolve the potential duplicate expense. Employees\naren't allowed to submit reports until all the errors are resolved.\nThe error messages ensure double payments are avoided because of duplicate\nexpenses.",
+  "chapter_title": "Detection of Duplicate Expenses",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/fawde/detection-of-duplicate-expenses.html",
+  "guide_title": "Using Expenses",
+  "product": "Expenses",
+  "pillar": "Financials"
+}

@@ -1,0 +1,34 @@
+{
+  "kb_id": "41653228-d4c0-47cc-88a8-9749fb4a44d0",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T22:56:57.821748+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T22:56:57.821748+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Supply Planning",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "fausp",
+    "guide_title": "Using Supply Planning",
+    "chapter_title": "Update Planner Data with New Employee Information",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fausp/update-planner-data-with-new-employee-information.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "fausp",
+    "oracle_docs",
+    "scm",
+    "supply planning"
+  ],
+  "content": "Oracle SCM \u2014 Supply Planning: Using Supply Planning. Chapter: Update Planner Data with New Employee Information. Sections: . If a planner's employee information (such as employee number, employee name, or email) changes, then that information can be updated in the planners table in several ways. For external source systems, the collection process looks for the employee number in the data managed by Oracle Fusion Cloud Human Capital Management. If the employee number is available in the employee data managed by Oracle Fusion Cloud Human Capital Management, then its respective details (employee name and email) are extracted and populated in the planners table. If the employee number isn\u2019t available in the employee data managed by Oracle Fusion Cloud Human Capital Management, then the collection process populates the employee number as provided in the comma-separated values (CSV) file in the planners table. Employee details are updatable only once during the initial collection process. For example, in the first collection run, 123456 is provided for an employee number. If you change the employee number to 100100 on the second collection run, then the latest employee details aren\u2019t reflected in the planners table. To change a planner\u2019s employee information, you can select a different employee by using the Manage Planners UI or you can mass update planners. There are two methods to mass update planners. They both involve removing planner data and then collecting the planner data again with any changes. Method A In one of the Supply Chain Planning work areas, select the Manage Planners task. Delete all the planners who need their employee information updated. Collect the planner data again by using the Load Planning Data from Files scheduled process. Method B Note: Method B will purge planner data for all planners. In the Scheduled Processes work area, click Schedule New Process . In the Schedule New Process dialog box, search for and select the Purge Data Repository process. In the Process Details dialog box: Select the Source System . Set Purge Global Entities = Yes . In the Reference Data tab, move Planners to Selected Entities. Click Submit . The scheduled process purges the planner data. Collect the planner data again by using the Load Planning Data from Files scheduled process.",
+  "chapter_title": "Update Planner Data with New Employee Information",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fausp/update-planner-data-with-new-employee-information.html",
+  "guide_title": "Using Supply Planning",
+  "product": "Supply Planning",
+  "pillar": "SCM"
+}

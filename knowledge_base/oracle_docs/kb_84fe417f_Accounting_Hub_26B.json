@@ -1,0 +1,37 @@
+{
+  "kb_id": "84fe417f-4391-4e2f-a187-aa8bf0cf8cb1",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T22:38:00.811692+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T22:38:00.811692+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Accounting Hub",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "faaac",
+    "guide_title": "Implementing Accounting Hub",
+    "chapter_title": "How Oracle Accounting Hub Cloud Works",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/faiac/how-oracle-accounting-hub-cloud-works.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "accounting hub",
+    "chapter",
+    "faaac",
+    "financials",
+    "oracle accounting hub cloud for external\nsource systems",
+    "oracle general ledger",
+    "oracle_docs",
+    "the oracle\naccounting hub cloud components"
+  ],
+  "content": "Oracle Financials \u2014 Accounting Hub: Implementing Accounting Hub. Chapter: How Oracle Accounting Hub Cloud Works. Sections: The Oracle\nAccounting Hub Cloud Components, Oracle Accounting Hub Cloud for External\nSource Systems, Oracle General Ledger, Financial Reporting Center. The Oracle Accounting Hub Cloud process begins\nby using financial data from any or all of the following: Non-Oracle source systems including\ntransaction and reference information from industry-specific applications. Oracle Fusion subledgers including\nsubledger journals. Oracle E-Business Suite, Oracle PeopleSoft,\nand Oracle JD Edwards general ledgers including account balances. The Accounting Hub process ends with complete reporting\nand analysis solutions. The Oracle\nAccounting Hub Cloud Components The Accounting Hub contains the following components: Accounting transformation to transform\nexternal source data. Oracle General Ledger to enter and\npost journals including allocations. Oracle Financial Reporting Center\nfor reporting and analysis. Integration with Oracle Planning\nand Budgeting Cloud and Oracle Financial Consolidation and Close Cloud. This figure illustrates the Oracle Accounting Hub\nCloud components. Oracle Accounting Hub Cloud for External\nSource Systems Oracle Accounting Hub Cloud\nenables you to perform accounting transformations on external, non-Oracle\nsource system data. It utilizes the same subledger accounting rules\nengine that is also used to flexibly create accounting for Oracle\nsubledgers such as Payables and Receivables. Oracle Accounting Hub\nCloud includes: Registration of your external source\nsystems, indicating what types of transactions or activities require\naccounting from those source systems. Create a library of transaction and\nreference information that is used for defining accounting treatments. Configurable accounting rules to\ndefine accounting treatments for transactions. Accounting rules engine that combines\ntransaction and reference information from source systems with accounting\nrules to create detailed journals stored in an accounting repository. Detailed subledger accounting journal\nentry repository to enable audit and accounting reconciliation of\nbalances. Reports and user interface inquiries\nfor analyzing accounting transformations. Configurable analytical balances\nbased upon source system or reference attributes. Oracle General Ledger The Oracle General Ledger combines traditional general\nledger functionality with embedded Oracle Hyperion Essbase functionality.\nThe general ledger functionality includes: Journal entry creation, including\nupdating of account balances cubes and tables. Date effective trees for chart of accounts maintenance\nand financial reporting, including What If analysis. Automatic balances cube creation\nfrom the chart of accounts configuration, simplifying implementation. Preaggregated balances at every summarization\nlevel across each dimension of the chart of accounts and accounting\nperiods to improve reporting performance. Multidimensional analysis using dimensions, such as the\nchart of accounts, periods, and currency, to provide drill down and\ndrill through functionally. Drill to details and source ledger\nbalances from summary balances. Intelligence and analytics embedded\nwithin the co",
+  "chapter_title": "How Oracle Accounting Hub Cloud Works",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/faiac/how-oracle-accounting-hub-cloud-works.html",
+  "guide_title": "Implementing Accounting Hub",
+  "product": "Accounting Hub",
+  "pillar": "Financials"
+}

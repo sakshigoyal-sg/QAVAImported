@@ -1,0 +1,35 @@
+{
+  "kb_id": "75606566-eedd-41d2-9e52-5420e51046d1",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T22:44:35.914254+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T22:44:35.914254+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Time and Labor",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faitl",
+    "guide_title": "Implementing Time and Labor",
+    "chapter_title": "Time Entry Setup and Maintenance Tasks",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faitl/time-entry-setup-and-maintenance-tasks.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faitl",
+    "hcm",
+    "oracle_docs",
+    "security reference",
+    "time and labor"
+  ],
+  "content": "Oracle HCM \u2014 Time and Labor: Implementing Time and Labor. Chapter: Time Entry Setup and Maintenance Tasks. Sections: Security Reference. You can address simple to complex time reporting methods with your time entry configurations. Individuals can report time using time cards, calendar, and web clock. Depending on your implementation, they can also use third-party time collection devices, such as badge and biometric readers. Line managers can report, review, and submit time cards for their people, including delegates. Time and labor managers can report, review, and submit time for their people using time cards and processes that generate mass time. Configure time entry methods to support your policies by completing these tasks in the order listed. Unless otherwise specified, the tasks are in the Setup and Maintenance work area, Workforce Deployment offering, Time and Labor functional area. Task Description Recommended Help Elements Functional area: Elements and Formulas Create the payroll elements required for payroll processing of time data transferred to the Payroll time consumer. This includes elements for public holidays, if you want to automatically create holiday entries on people's time cards. Basic Process to Integrate Global Payroll and Time and Labor Create Time Card Elements for Time Entries Generate Data Dictionary Time Attributes Link time attributes stored in the data dictionary to time card elements. Also link them to any absence types enabled for time entry. These attributes identify the time data for transfer to the appropriate time consumer for processing. The time card elements, such as Regular US, Overtime CAN, and Public Holiday INDIA make up the drop-down list for the Payroll Time Type attribute. The absence types make up the drop-down list for the Absence Management Type attribute. You use these drop-down list values when you create time card fields and web clock buttons. Time reporters use them when they report time worked and time off. Generate Time Attributes and Time Card Fields for Your Elements Generate Data Dictionary Time Attributes Generate Time Card Fields Optionally generate multiattribute fields for the selected legislative data group. You've the option to include absence types when defining time card fields. Generate Time Attributes and Time Card Fields for Your Elements Time and Labor Value Sets Optionally create value sets for your own data sources, such as drop-down lists for custom time attributes. For example, you create the Meal Taken custom time attribute with a data source that contains these values: Breakfast, Lunch, and Dinner. You can use them with time cards, calendar, web clock, and processes that generate mass time based on business requirements. You can't use them with third-party device files. But, they can still apply to time cards and time entries created and viewed by managers. Create Value Sets to Use with Custom Time Attributes Custom Time Attributes Optionally create your own time attributes to record more time data to meet organization-specific requirements. For example, record whether people took Breakfast, Lunch, or Dinne",
+  "chapter_title": "Time Entry Setup and Maintenance Tasks",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faitl/time-entry-setup-and-maintenance-tasks.html",
+  "guide_title": "Implementing Time and Labor",
+  "product": "Time and Labor",
+  "pillar": "HCM"
+}

@@ -192,6 +192,119 @@ async def init_db() -> None:
             );
             CREATE INDEX IF NOT EXISTS idx_cp_user ON copilot_projects(user_id);
 
+            -- ── Manual test execution records (append-only) ──────────────────────────
+            -- One row per recorded run of one test case. Append-only, not a mutable
+            -- "current status" field, so real First-run/Last-run and pass/fail history
+            -- can be computed (MIN/MAX/GROUP BY over real rows) instead of fabricated.
+            -- bp_key holds a knowledge-graph PROCESS entity id (kg_entities.id) once
+            -- the test case's node has been ingested (core/knowledge_graph/ingestion.py)
+            -- — a plain string, not an FK, since kg_entities isn't SQLite-FK-friendly
+            -- (see core/knowledge_graph/graph.py) and a record may be created before
+            -- ingestion has run for that job.
+            CREATE TABLE IF NOT EXISTS test_execution_records (
+                id            INTEGER PRIMARY KEY AUTOINCREMENT,
+                project_id    INTEGER NOT NULL REFERENCES copilot_projects(id) ON DELETE CASCADE,
+                job_id        TEXT    NOT NULL,
+                tc_id         TEXT    NOT NULL,
+                tc_name       TEXT    NOT NULL DEFAULT '',
+                bp_key        TEXT    NOT NULL DEFAULT '',
+                result        TEXT    NOT NULL,
+                notes         TEXT    NOT NULL DEFAULT '',
+                failure_type  TEXT    NOT NULL DEFAULT '',
+                root_cause    TEXT    NOT NULL DEFAULT '',
+                executed_by   INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+                executed_at   REAL    NOT NULL,
+                created_at    REAL    NOT NULL
+            );
+            CREATE INDEX IF NOT EXISTS idx_ter_project ON test_execution_records(project_id, executed_at DESC);
+            CREATE INDEX IF NOT EXISTS idx_ter_tc      ON test_execution_records(project_id, job_id, tc_id);
+            CREATE INDEX IF NOT EXISTS idx_ter_bp      ON test_execution_records(project_id, bp_key);
+
+            -- ── Automated execution: approval gate (Phase 4) ──────────────────────────
+            -- A generated test case's free-text steps are never executed directly — a
+            -- human must map them into the small fixed action vocabulary
+            -- (automation/executable_step.py) and approve the mapping. version bumps
+            -- and the prior row flips to SUPERSEDED on re-approval, so there is always
+            -- exactly one ACTIVE definition per test case, never a silent overwrite.
+            CREATE TABLE IF NOT EXISTS executable_test_definitions (
+                id                  INTEGER PRIMARY KEY AUTOINCREMENT,
+                project_id          INTEGER NOT NULL REFERENCES copilot_projects(id) ON DELETE CASCADE,
+                tc_entity_id        TEXT    NOT NULL,
+                job_id              TEXT    NOT NULL,
+                tc_id               TEXT    NOT NULL,
+                steps_json          TEXT    NOT NULL,
+                environment_binding TEXT    NOT NULL DEFAULT '',
+                version             INTEGER NOT NULL DEFAULT 1,
+                status              TEXT    NOT NULL DEFAULT 'ACTIVE',
+                approved_by         INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+                approved_at         REAL    NOT NULL
+            );
+            CREATE INDEX IF NOT EXISTS idx_etd_tc ON executable_test_definitions(project_id, tc_entity_id, status);
+
+            -- ── Automated execution: runs (Phase 4, append-only evidence) ─────────────
+            CREATE TABLE IF NOT EXISTS execution_runs (
+                id                          INTEGER PRIMARY KEY AUTOINCREMENT,
+                run_id                      TEXT    NOT NULL UNIQUE,
+                project_id                  INTEGER NOT NULL REFERENCES copilot_projects(id) ON DELETE CASCADE,
+                tc_entity_id                TEXT    NOT NULL,
+                job_id                      TEXT    NOT NULL,
+                tc_id                       TEXT    NOT NULL,
+                environment                 TEXT    NOT NULL DEFAULT '',
+                oracle_release              TEXT    NOT NULL DEFAULT '',
+                adapter                     TEXT    NOT NULL DEFAULT '',
+                started_at                  REAL    NOT NULL,
+                completed_at                REAL,
+                overall_status              TEXT    NOT NULL DEFAULT 'RUNNING',
+                triggered_by                INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+                data_context_json           TEXT    NOT NULL DEFAULT '{}',
+                page_url                    TEXT    NOT NULL DEFAULT '',
+                observed_message            TEXT    NOT NULL DEFAULT '',
+                failure_classification      TEXT,
+                failure_classification_source TEXT  NOT NULL DEFAULT 'SYSTEM',
+                trace_path                  TEXT    NOT NULL DEFAULT '',
+                log_path                    TEXT    NOT NULL DEFAULT ''
+            );
+            CREATE INDEX IF NOT EXISTS idx_er_project ON execution_runs(project_id, started_at DESC);
+            CREATE INDEX IF NOT EXISTS idx_er_tc      ON execution_runs(project_id, tc_entity_id, started_at DESC);
+
+            -- ── Automated execution: per-step results (Phase 4) ────────────────────────
+            CREATE TABLE IF NOT EXISTS execution_steps (
+                id                  INTEGER PRIMARY KEY AUTOINCREMENT,
+                run_id              TEXT    NOT NULL REFERENCES execution_runs(run_id) ON DELETE CASCADE,
+                step_no             INTEGER NOT NULL,
+                action              TEXT    NOT NULL,
+                target_description  TEXT    NOT NULL DEFAULT '',
+                status              TEXT    NOT NULL DEFAULT 'PENDING',
+                started_at          REAL,
+                completed_at        REAL,
+                error_message       TEXT    NOT NULL DEFAULT '',
+                screenshot_path     TEXT    NOT NULL DEFAULT '',
+                page_url            TEXT    NOT NULL DEFAULT ''
+            );
+            CREATE INDEX IF NOT EXISTS idx_es_run ON execution_steps(run_id, step_no);
+
+            -- ── Automation suites (Phase 5) ────────────────────────────────────────────
+            -- A suite is just a named, described group of already-approved
+            -- executable_test_definitions rows — no new execution semantics, it reuses
+            -- the real approve/execute pipeline entirely (see automation/runner.py).
+            CREATE TABLE IF NOT EXISTS automation_suites (
+                id              INTEGER PRIMARY KEY AUTOINCREMENT,
+                project_id      INTEGER NOT NULL REFERENCES copilot_projects(id) ON DELETE CASCADE,
+                name            TEXT    NOT NULL,
+                description     TEXT    NOT NULL DEFAULT '',
+                scope_label     TEXT    NOT NULL DEFAULT '',
+                last_run_id     TEXT,
+                created_at      REAL    NOT NULL
+            );
+            CREATE INDEX IF NOT EXISTS idx_asu_project ON automation_suites(project_id);
+
+            CREATE TABLE IF NOT EXISTS automation_suite_members (
+                suite_id            INTEGER NOT NULL REFERENCES automation_suites(id) ON DELETE CASCADE,
+                test_definition_id  INTEGER NOT NULL REFERENCES executable_test_definitions(id) ON DELETE CASCADE,
+                UNIQUE(suite_id, test_definition_id)
+            );
+            CREATE INDEX IF NOT EXISTS idx_asm_suite ON automation_suite_members(suite_id);
+
             -- ── Copilot: chat sessions ────────────────────────────────────────────────
             CREATE TABLE IF NOT EXISTS copilot_chat_sessions (
                 id          INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -290,11 +403,42 @@ async def init_db() -> None:
         except Exception:
             pass
 
+        # Safe migration: theme_variant for scoped client demo views (Phase 8) —
+        # "" (default) means the InfoBeans theme every account has always had;
+        # a named variant (currently only "opkey") switches static/style.css's
+        # :root[data-brand="..."] token override on, client-side, via
+        # _applyThemeVariant() in portal.js. Empty default preserves existing
+        # behavior for every pre-existing user, same pattern as allowed_features.
+        try:
+            await conn.execute("ALTER TABLE users ADD COLUMN theme_variant TEXT NOT NULL DEFAULT ''")
+            await conn.commit()
+        except Exception:
+            pass
+
         # Safe migration: job_history never tracked PDF outputs (FDD generator
         # produces a PDF export that had no column to persist to, so it silently
         # dropped out of history/downloads after any server restart).
         try:
             await conn.execute("ALTER TABLE job_history ADD COLUMN output_pdf_path TEXT")
+            await conn.commit()
+        except Exception:
+            pass
+
+        # Safe migration: optional link from a job to a copilot_projects row, so a
+        # test-generation job's extracted knowledge can be ingested into that
+        # project's graph (core/knowledge_graph/ingestion.py) instead of being a
+        # disconnected one-off. NULL for the common case today (no project chosen).
+        try:
+            await conn.execute(
+                "ALTER TABLE job_history ADD COLUMN project_id INTEGER REFERENCES copilot_projects(id)"
+            )
+            await conn.commit()
+        except Exception:
+            pass
+        try:
+            await conn.execute(
+                "CREATE INDEX IF NOT EXISTS idx_jh_project ON job_history(project_id, created_at DESC)"
+            )
             await conn.commit()
         except Exception:
             pass
@@ -317,6 +461,77 @@ async def init_db() -> None:
         # cases here instead, keyed by a "kind" field in the JSON itself.
         try:
             await conn.execute("ALTER TABLE copilot_chat_messages ADD COLUMN payload_json TEXT NOT NULL DEFAULT 'null'")
+            await conn.commit()
+        except Exception:
+            pass
+
+        # Safe migration: source distinguishes a human-clicked Pass/Fail/Blocked
+        # (Phase 3) from a real automated run (Phase 4) — both append into this
+        # SAME table so evidence rollups have one source of truth instead of two
+        # parallel tables. run_id links an automated row to its execution_runs
+        # detail (screenshots/steps/trace); NULL for manual rows.
+        try:
+            await conn.execute("ALTER TABLE test_execution_records ADD COLUMN source TEXT NOT NULL DEFAULT 'manual'")
+            await conn.commit()
+        except Exception:
+            pass
+        try:
+            await conn.execute("ALTER TABLE test_execution_records ADD COLUMN run_id TEXT")
+            await conn.commit()
+        except Exception:
+            pass
+
+        # Safe migration: an approved definition can optionally carry a deliberate
+        # step-level mismatch (Phase 5 §12's realistic controlled-failure scenario —
+        # e.g. FIN-AP-014's expected-vs-observed validation-text divergence). NULL/0
+        # for every normal definition; MockAdapter only forces a failure when
+        # force_fail_step is non-zero, so this is inert everywhere except the one
+        # seeded row the presentation reset script sets it on.
+        try:
+            await conn.execute("ALTER TABLE executable_test_definitions ADD COLUMN force_fail_step INTEGER NOT NULL DEFAULT 0")
+            await conn.commit()
+        except Exception:
+            pass
+        try:
+            await conn.execute("ALTER TABLE executable_test_definitions ADD COLUMN force_fail_message TEXT NOT NULL DEFAULT ''")
+            await conn.commit()
+        except Exception:
+            pass
+
+        # Safe migration: suite_run_id groups the individual per-test execution_runs
+        # rows that were all triggered by one "Run Suite" action (Phase 5) — the
+        # backend still starts one real execution per test (unchanged pipeline), this
+        # column just lets the frontend re-group child runs under their parent suite
+        # run for progress/results rendering. NULL for every pre-existing / single-
+        # test-run row.
+        try:
+            await conn.execute("ALTER TABLE execution_runs ADD COLUMN suite_run_id TEXT")
+            await conn.commit()
+        except Exception:
+            pass
+        try:
+            await conn.execute(
+                "CREATE INDEX IF NOT EXISTS idx_er_suite_run ON execution_runs(suite_run_id)"
+            )
+            await conn.commit()
+        except Exception:
+            pass
+
+        # Safe migration: release_phase (Phase 9) — 'pre_release' or 'post_release',
+        # resolved once at run-creation time from the project's go_live_date (never
+        # recomputed on read, so an old run's phase never silently flips after
+        # go-live passes). NULL for a run whose project has no go_live_date set,
+        # or for any pre-existing row — the Release Assurance cycle view shows
+        # those as "not applicable" rather than guessing.
+        try:
+            await conn.execute("ALTER TABLE execution_runs ADD COLUMN release_phase TEXT")
+            await conn.commit()
+        except Exception:
+            pass
+        try:
+            await conn.execute(
+                "CREATE INDEX IF NOT EXISTS idx_er_release_phase ON execution_runs(release_phase)"
+            )
             await conn.commit()
         except Exception:
             pass
@@ -356,7 +571,7 @@ async def create_user(email: str, username: str, hashed_pw: str,
 
 
 async def create_user_with_role(email: str, username: str, hashed_pw: str, role: str,
-                                 allowed_features: str = "") -> dict:
+                                 allowed_features: str = "", theme_variant: str = "") -> dict:
     """Internal-only account provisioning — deliberately a separate function
     from create_user() rather than an optional `role` param there, so the
     public /auth/register path (which calls create_user()) has no code path
@@ -370,21 +585,21 @@ async def create_user_with_role(email: str, username: str, hashed_pw: str, role:
         row = await existing.fetchone()
         if row:
             await conn.execute(
-                "UPDATE users SET username=?, hashed_pw=?, role=?, allowed_features=? WHERE id=?",
-                (username.strip(), hashed_pw, role, allowed_features.strip(), row["id"]),
+                "UPDATE users SET username=?, hashed_pw=?, role=?, allowed_features=?, theme_variant=? WHERE id=?",
+                (username.strip(), hashed_pw, role, allowed_features.strip(), theme_variant.strip(), row["id"]),
             )
             await conn.commit()
             user_id = row["id"]
         else:
             cur = await conn.execute(
-                "INSERT INTO users (email, username, hashed_pw, role, created_at, client_name, allowed_features) "
-                "VALUES (?,?,?,?,?,?,?)",
-                (email.lower().strip(), username.strip(), hashed_pw, role, now, "", allowed_features.strip()),
+                "INSERT INTO users (email, username, hashed_pw, role, created_at, client_name, allowed_features, theme_variant) "
+                "VALUES (?,?,?,?,?,?,?,?)",
+                (email.lower().strip(), username.strip(), hashed_pw, role, now, "", allowed_features.strip(), theme_variant.strip()),
             )
             await conn.commit()
             user_id = cur.lastrowid
     return {"id": user_id, "email": email.lower().strip(), "username": username, "role": role,
-            "allowed_features": allowed_features}
+            "allowed_features": allowed_features, "theme_variant": theme_variant}
 
 
 async def get_user_by_email(email: str) -> Optional[dict]:
@@ -392,7 +607,7 @@ async def get_user_by_email(email: str) -> Optional[dict]:
         conn.row_factory = aiosqlite.Row
         async with conn.execute(
             "SELECT id, email, username, hashed_pw, role, created_at, last_login, "
-            "client_name, allowed_features FROM users WHERE email=?",
+            "client_name, allowed_features, theme_variant FROM users WHERE email=?",
             (email.lower().strip(),)
         ) as cur:
             row = await cur.fetchone()
@@ -404,7 +619,7 @@ async def get_user_by_id(user_id: int) -> Optional[dict]:
         conn.row_factory = aiosqlite.Row
         async with conn.execute(
             "SELECT id, email, username, role, created_at, last_login, "
-            "client_name, allowed_features FROM users WHERE id=?",
+            "client_name, allowed_features, theme_variant FROM users WHERE id=?",
             (user_id,)
         ) as cur:
             row = await cur.fetchone()
@@ -463,8 +678,9 @@ async def upsert_job(job, user_id: int) -> None:
                 INSERT INTO job_history
                     (job_id, user_id, job_type, status, progress, message, error,
                      created_at, completed_at, params_json, stats_json,
-                     output_excel_path, output_json_path, output_word_path, output_pdf_path)
-                VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+                     output_excel_path, output_json_path, output_word_path, output_pdf_path,
+                     project_id)
+                VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
                 ON CONFLICT(job_id) DO UPDATE SET
                     status            = excluded.status,
                     progress          = excluded.progress,
@@ -475,7 +691,8 @@ async def upsert_job(job, user_id: int) -> None:
                     output_excel_path = excluded.output_excel_path,
                     output_json_path  = excluded.output_json_path,
                     output_word_path  = excluded.output_word_path,
-                    output_pdf_path   = excluded.output_pdf_path
+                    output_pdf_path   = excluded.output_pdf_path,
+                    project_id        = excluded.project_id
             """, (
                 job.job_id,
                 user_id,
@@ -492,6 +709,7 @@ async def upsert_job(job, user_id: int) -> None:
                 getattr(job, "output_json_path", None),
                 getattr(job, "output_word_path", None),
                 getattr(job, "output_pdf_path", None),
+                getattr(job, "project_id", None),
             ))
             await conn.commit()
     except Exception as e:
@@ -509,7 +727,8 @@ async def get_job_by_id(job_id: str) -> Optional[dict]:
         conn.row_factory = aiosqlite.Row
         async with conn.execute("""
             SELECT job_id, user_id, job_type, status, output_excel_path,
-                   output_json_path, output_word_path, output_pdf_path
+                   output_json_path, output_word_path, output_pdf_path,
+                   params_json, stats_json, project_id
             FROM job_history WHERE job_id = ?
         """, (job_id,)) as cur:
             row = await cur.fetchone()
@@ -1021,6 +1240,439 @@ async def get_project(project_id: int, user_id: int) -> Optional[dict]:
             d = dict(row)
             d["modules_scope"] = json.loads(d.get("modules_scope") or "[]")
             return d
+
+
+# ── Manual test execution records ───────────────────────────────────────────
+
+async def create_execution_record(project_id: int, job_id: str, tc_id: str, tc_name: str,
+                                    bp_key: str, result: str, notes: str, executed_by: int,
+                                    executed_at: Optional[float] = None,
+                                    failure_type: str = "", root_cause: str = "",
+                                    source: str = "manual", run_id: Optional[str] = None) -> dict:
+    """source='manual' (default, Phase 3 human-clicked Pass/Fail/Blocked) or
+    'automated' (Phase 4 real execution run, run_id points at execution_runs.run_id
+    for full step/screenshot/trace detail). Both append into this same table so
+    get_execution_summary_for_project has one source of truth for evidence."""
+    now = time.time()
+    async with aiosqlite.connect(DB_PATH) as conn:
+        conn.row_factory = aiosqlite.Row
+        cur = await conn.execute("""
+            INSERT INTO test_execution_records
+                (project_id, job_id, tc_id, tc_name, bp_key, result, notes,
+                 failure_type, root_cause, executed_by, executed_at, created_at, source, run_id)
+            VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+        """, (project_id, job_id, tc_id, tc_name, bp_key, result, notes,
+              failure_type, root_cause, executed_by, executed_at or now, now, source, run_id))
+        await conn.commit()
+        return {
+            "id": cur.lastrowid, "project_id": project_id, "job_id": job_id, "tc_id": tc_id,
+            "tc_name": tc_name, "bp_key": bp_key, "result": result, "notes": notes,
+            "failure_type": failure_type, "root_cause": root_cause,
+            "executed_by": executed_by, "executed_at": executed_at or now,
+            "source": source, "run_id": run_id,
+        }
+
+
+async def get_execution_records(project_id: int, job_id: str = "", tc_id: str = "",
+                                  bp_key: str = "", source: str = "",
+                                  suite_run_id: str = "", release_phase: str = "",
+                                  limit: int = 500, offset: int = 0) -> list:
+    """LEFT JOINs execution_runs (via test_execution_records.run_id, set only for
+    source='automated' rows) so callers get environment/oracle_release/adapter/
+    suite_run_id/release_phase inline without a second N+1 lookup per row (Phase 5
+    Run History / Execution History renderers need exactly this). Manual rows
+    simply carry NULLs for the joined columns — existing callers reading only the
+    base test_execution_records fields are unaffected."""
+    q = """
+        SELECT t.*, r.environment AS run_environment, r.oracle_release AS run_release,
+               r.adapter AS run_adapter, r.suite_run_id AS run_suite_run_id,
+               r.release_phase AS run_release_phase
+        FROM test_execution_records t
+        LEFT JOIN execution_runs r ON r.run_id = t.run_id
+        WHERE t.project_id=?
+    """
+    params: list = [project_id]
+    if job_id:
+        q += " AND t.job_id=?"
+        params.append(job_id)
+    if tc_id:
+        q += " AND t.tc_id=?"
+        params.append(tc_id)
+    if bp_key:
+        q += " AND t.bp_key=?"
+        params.append(bp_key)
+    if source:
+        q += " AND t.source=?"
+        params.append(source)
+    if suite_run_id:
+        q += " AND r.suite_run_id=?"
+        params.append(suite_run_id)
+    if release_phase:
+        q += " AND r.release_phase=?"
+        params.append(release_phase)
+    q += " ORDER BY t.executed_at DESC LIMIT ? OFFSET ?"
+    params.append(limit)
+    params.append(offset)
+    async with aiosqlite.connect(DB_PATH) as conn:
+        conn.row_factory = aiosqlite.Row
+        async with conn.execute(q, params) as cur:
+            rows = await cur.fetchall()
+            return [dict(r) for r in rows]
+
+
+async def count_execution_records(project_id: int, job_id: str = "", tc_id: str = "",
+                                    bp_key: str = "", source: str = "",
+                                    suite_run_id: str = "", release_phase: str = "") -> int:
+    """Total-row companion to get_execution_records() for pagination —
+    same filters, no LIMIT/OFFSET, single COUNT(*)."""
+    q = "SELECT COUNT(*) FROM test_execution_records t WHERE t.project_id=?"
+    params: list = [project_id]
+    if job_id:
+        q += " AND t.job_id=?"
+        params.append(job_id)
+    if tc_id:
+        q += " AND t.tc_id=?"
+        params.append(tc_id)
+    if bp_key:
+        q += " AND t.bp_key=?"
+        params.append(bp_key)
+    if source:
+        q += " AND t.source=?"
+        params.append(source)
+    if suite_run_id:
+        q += """ AND EXISTS (SELECT 1 FROM execution_runs r
+                              WHERE r.run_id = t.run_id AND r.suite_run_id=?)"""
+        params.append(suite_run_id)
+    if release_phase:
+        q += """ AND EXISTS (SELECT 1 FROM execution_runs r
+                              WHERE r.run_id = t.run_id AND r.release_phase=?)"""
+        params.append(release_phase)
+    async with aiosqlite.connect(DB_PATH) as conn:
+        async with conn.execute(q, params) as cur:
+            row = await cur.fetchone()
+            return row[0] if row else 0
+
+
+async def get_execution_summary_for_project(project_id: int) -> dict:
+    """Per-bp_key rollup: {bp_key: {first_run, last_run, pass_count, fail_count,
+    blocked_count, executed_count, manual: {...same 4 counts}, automated: {...same
+    4 counts}}}. One aggregation query, real numbers only — no bp_key means the
+    record predates that test case's graph ingestion and is grouped under ""
+    (caller's choice whether to surface that bucket). Top-level shape is
+    unchanged from Phase 3 (existing callers reading pass_count/fail_count/etc
+    directly still work); manual/automated are additive nested breakdowns so a
+    caller can tell whether "current passing evidence" came from a human click
+    or a real execution run."""
+    async with aiosqlite.connect(DB_PATH) as conn:
+        conn.row_factory = aiosqlite.Row
+        async with conn.execute("""
+            SELECT bp_key,
+                   MIN(executed_at) AS first_run,
+                   MAX(executed_at) AS last_run,
+                   SUM(CASE WHEN result='pass' THEN 1 ELSE 0 END) AS pass_count,
+                   SUM(CASE WHEN result='fail' THEN 1 ELSE 0 END) AS fail_count,
+                   SUM(CASE WHEN result='blocked' THEN 1 ELSE 0 END) AS blocked_count,
+                   COUNT(*) AS executed_count,
+                   SUM(CASE WHEN source='manual'    AND result='pass'    THEN 1 ELSE 0 END) AS manual_pass_count,
+                   SUM(CASE WHEN source='manual'    AND result='fail'    THEN 1 ELSE 0 END) AS manual_fail_count,
+                   SUM(CASE WHEN source='manual'    AND result='blocked' THEN 1 ELSE 0 END) AS manual_blocked_count,
+                   SUM(CASE WHEN source='manual'                         THEN 1 ELSE 0 END) AS manual_executed_count,
+                   SUM(CASE WHEN source='automated' AND result='pass'    THEN 1 ELSE 0 END) AS automated_pass_count,
+                   SUM(CASE WHEN source='automated' AND result='fail'    THEN 1 ELSE 0 END) AS automated_fail_count,
+                   SUM(CASE WHEN source='automated' AND result='blocked' THEN 1 ELSE 0 END) AS automated_blocked_count,
+                   SUM(CASE WHEN source='automated'                      THEN 1 ELSE 0 END) AS automated_executed_count,
+                   MAX(CASE WHEN source='automated' THEN executed_at END) AS automated_last_run
+            FROM test_execution_records
+            WHERE project_id=?
+            GROUP BY bp_key
+        """, (project_id,)) as cur:
+            rows = await cur.fetchall()
+            result = {}
+            for r in rows:
+                d = dict(r)
+                d["manual"] = {
+                    "pass_count": d.pop("manual_pass_count"), "fail_count": d.pop("manual_fail_count"),
+                    "blocked_count": d.pop("manual_blocked_count"), "executed_count": d.pop("manual_executed_count"),
+                }
+                d["automated"] = {
+                    "pass_count": d.pop("automated_pass_count"), "fail_count": d.pop("automated_fail_count"),
+                    "blocked_count": d.pop("automated_blocked_count"), "executed_count": d.pop("automated_executed_count"),
+                    "last_run": d.pop("automated_last_run"),
+                }
+                result[d["bp_key"]] = d
+            return result
+
+
+# ── Automated execution runs (Phase 4) ─────────────────────────────────────────
+
+async def create_executable_test_definition(project_id: int, tc_entity_id: str, job_id: str,
+                                              tc_id: str, steps: list, environment_binding: str,
+                                              approved_by: int, force_fail_step: int = 0,
+                                              force_fail_message: str = "") -> dict:
+    """Supersedes any prior ACTIVE definition for the same test case (version
+    bump, not overwrite — the old row stays queryable as SUPERSEDED evidence
+    of what was previously approved). force_fail_step/force_fail_message are
+    normally 0/"" (real pass-through run); the Phase 5 presentation reset
+    script is the only caller that sets them, for its one deliberately
+    realistic controlled-failure test case."""
+    now = time.time()
+    async with aiosqlite.connect(DB_PATH) as conn:
+        conn.row_factory = aiosqlite.Row
+        prior = await conn.execute(
+            "SELECT id, version FROM executable_test_definitions "
+            "WHERE project_id=? AND tc_entity_id=? AND status='ACTIVE'",
+            (project_id, tc_entity_id),
+        )
+        prior_row = await prior.fetchone()
+        next_version = (prior_row["version"] + 1) if prior_row else 1
+        if prior_row:
+            await conn.execute(
+                "UPDATE executable_test_definitions SET status='SUPERSEDED' WHERE id=?",
+                (prior_row["id"],),
+            )
+        cur = await conn.execute("""
+            INSERT INTO executable_test_definitions
+                (project_id, tc_entity_id, job_id, tc_id, steps_json, environment_binding,
+                 version, status, approved_by, approved_at, force_fail_step, force_fail_message)
+            VALUES (?,?,?,?,?,?,?,'ACTIVE',?,?,?,?)
+        """, (project_id, tc_entity_id, job_id, tc_id, json.dumps(steps), environment_binding,
+              next_version, approved_by, now, force_fail_step, force_fail_message))
+        await conn.commit()
+        return {
+            "id": cur.lastrowid, "project_id": project_id, "tc_entity_id": tc_entity_id,
+            "job_id": job_id, "tc_id": tc_id, "steps": steps, "environment_binding": environment_binding,
+            "version": next_version, "status": "ACTIVE", "approved_by": approved_by, "approved_at": now,
+            "force_fail_step": force_fail_step, "force_fail_message": force_fail_message,
+        }
+
+
+async def get_active_executable_test_definition(project_id: int, tc_entity_id: str) -> Optional[dict]:
+    async with aiosqlite.connect(DB_PATH) as conn:
+        conn.row_factory = aiosqlite.Row
+        async with conn.execute(
+            "SELECT * FROM executable_test_definitions WHERE project_id=? AND tc_entity_id=? AND status='ACTIVE'",
+            (project_id, tc_entity_id),
+        ) as cur:
+            row = await cur.fetchone()
+            if not row:
+                return None
+            d = dict(row)
+            d["steps"] = json.loads(d.pop("steps_json"))
+            return d
+
+
+async def get_active_definition_tc_entity_ids(project_id: int) -> set:
+    """Every tc_entity_id with a currently-ACTIVE executable_test_definitions
+    row for this project — the Test Repository / Automation Dashboard's
+    'Automated' flag is exactly membership in this set, so it always matches
+    the same approval-gate truth the execute route itself checks."""
+    async with aiosqlite.connect(DB_PATH) as conn:
+        async with conn.execute(
+            "SELECT DISTINCT tc_entity_id FROM executable_test_definitions WHERE project_id=? AND status='ACTIVE'",
+            (project_id,),
+        ) as cur:
+            rows = await cur.fetchall()
+            return {r[0] for r in rows}
+
+
+async def create_execution_run(run_id: str, project_id: int, tc_entity_id: str, job_id: str,
+                                 tc_id: str, environment: str, oracle_release: str, adapter: str,
+                                 triggered_by: int, release_phase: Optional[str] = None) -> dict:
+    now = time.time()
+    async with aiosqlite.connect(DB_PATH) as conn:
+        await conn.execute("""
+            INSERT INTO execution_runs
+                (run_id, project_id, tc_entity_id, job_id, tc_id, environment, oracle_release,
+                 adapter, started_at, overall_status, triggered_by, release_phase)
+            VALUES (?,?,?,?,?,?,?,?,?,'RUNNING',?,?)
+        """, (run_id, project_id, tc_entity_id, job_id, tc_id, environment, oracle_release,
+              adapter, now, triggered_by, release_phase))
+        await conn.commit()
+    return {"run_id": run_id, "project_id": project_id, "tc_entity_id": tc_entity_id,
+            "started_at": now, "overall_status": "RUNNING", "release_phase": release_phase}
+
+
+async def set_run_suite_run_id(run_id: str, suite_run_id: str) -> None:
+    """Tags one execution_runs row with its parent suite run immediately after
+    creation — complete_execution_run() only ever rewrites terminal-status
+    columns, so this value survives untouched to completion."""
+    async with aiosqlite.connect(DB_PATH) as conn:
+        await conn.execute("UPDATE execution_runs SET suite_run_id=? WHERE run_id=?", (suite_run_id, run_id))
+        await conn.commit()
+
+
+async def complete_execution_run(run_id: str, overall_status: str, page_url: str = "",
+                                   observed_message: str = "", failure_classification: Optional[str] = None,
+                                   failure_classification_source: str = "SYSTEM",
+                                   trace_path: str = "", log_path: str = "",
+                                   data_context: Optional[dict] = None) -> None:
+    """Terminal update for one run — execution_runs stays append-only across
+    DIFFERENT runs (a new run_id per execution), but each run's own row is
+    legitimately mutated exactly once here to record its outcome."""
+    async with aiosqlite.connect(DB_PATH) as conn:
+        await conn.execute("""
+            UPDATE execution_runs SET
+                completed_at=?, overall_status=?, page_url=?, observed_message=?,
+                failure_classification=?, failure_classification_source=?,
+                trace_path=?, log_path=?, data_context_json=?
+            WHERE run_id=?
+        """, (time.time(), overall_status, page_url, observed_message, failure_classification,
+              failure_classification_source, trace_path, log_path,
+              json.dumps(data_context or {}), run_id))
+        await conn.commit()
+
+
+async def get_execution_run(run_id: str) -> Optional[dict]:
+    async with aiosqlite.connect(DB_PATH) as conn:
+        conn.row_factory = aiosqlite.Row
+        async with conn.execute("SELECT * FROM execution_runs WHERE run_id=?", (run_id,)) as cur:
+            row = await cur.fetchone()
+            if not row:
+                return None
+            d = dict(row)
+            d["data_context"] = json.loads(d.pop("data_context_json") or "{}")
+            return d
+
+
+async def create_execution_step(run_id: str, step_no: int, action: str, target_description: str,
+                                  status: str, started_at: float, completed_at: float,
+                                  error_message: str = "", screenshot_path: str = "",
+                                  page_url: str = "") -> None:
+    async with aiosqlite.connect(DB_PATH) as conn:
+        await conn.execute("""
+            INSERT INTO execution_steps
+                (run_id, step_no, action, target_description, status, started_at,
+                 completed_at, error_message, screenshot_path, page_url)
+            VALUES (?,?,?,?,?,?,?,?,?,?)
+        """, (run_id, step_no, action, target_description, status, started_at,
+              completed_at, error_message, screenshot_path, page_url))
+        await conn.commit()
+
+
+async def get_execution_steps(run_id: str) -> list:
+    async with aiosqlite.connect(DB_PATH) as conn:
+        conn.row_factory = aiosqlite.Row
+        async with conn.execute(
+            "SELECT * FROM execution_steps WHERE run_id=? ORDER BY step_no", (run_id,)
+        ) as cur:
+            rows = await cur.fetchall()
+            return [dict(r) for r in rows]
+
+
+# ── Automation suites (Phase 5) ─────────────────────────────────────────────────
+
+async def create_automation_suite(project_id: int, name: str, description: str,
+                                    scope_label: str, test_definition_ids: list) -> dict:
+    """test_definition_ids: executable_test_definitions.id values (must already be
+    ACTIVE — caller's responsibility, same trust boundary as create_execution_run
+    reusing an already-approved definition)."""
+    now = time.time()
+    async with aiosqlite.connect(DB_PATH) as conn:
+        conn.row_factory = aiosqlite.Row
+        cur = await conn.execute(
+            "INSERT INTO automation_suites (project_id, name, description, scope_label, created_at) "
+            "VALUES (?,?,?,?,?)",
+            (project_id, name, description, scope_label, now),
+        )
+        suite_id = cur.lastrowid
+        for td_id in test_definition_ids:
+            await conn.execute(
+                "INSERT OR IGNORE INTO automation_suite_members (suite_id, test_definition_id) VALUES (?,?)",
+                (suite_id, td_id),
+            )
+        await conn.commit()
+        return {"id": suite_id, "project_id": project_id, "name": name,
+                "description": description, "scope_label": scope_label, "created_at": now}
+
+
+async def get_automation_suites(project_id: int) -> list:
+    """Each suite row gets test_count (live member count) and, when the suite has
+    been run at least once (last_run_id set), a real pass/fail/blocked rollup for
+    that specific run via test_execution_records.run_id -> execution_runs.suite_run_id
+    — not an all-time rollup, so 'Latest Result' reflects the most recent run only."""
+    async with aiosqlite.connect(DB_PATH) as conn:
+        conn.row_factory = aiosqlite.Row
+        async with conn.execute(
+            "SELECT * FROM automation_suites WHERE project_id=? ORDER BY created_at", (project_id,)
+        ) as cur:
+            suites = [dict(r) for r in await cur.fetchall()]
+        for suite in suites:
+            async with conn.execute(
+                "SELECT COUNT(*) AS c FROM automation_suite_members WHERE suite_id=?", (suite["id"],)
+            ) as cur:
+                row = await cur.fetchone()
+                suite["test_count"] = row["c"] if row else 0
+            suite["last_run"] = None
+            suite["last_result"] = None
+            if suite.get("last_run_id"):
+                async with conn.execute("""
+                    SELECT SUM(CASE WHEN t.result='pass' THEN 1 ELSE 0 END) AS passed,
+                           SUM(CASE WHEN t.result='fail' THEN 1 ELSE 0 END) AS failed,
+                           SUM(CASE WHEN t.result='blocked' THEN 1 ELSE 0 END) AS blocked,
+                           COUNT(*) AS total, MAX(t.executed_at) AS last_run
+                    FROM test_execution_records t
+                    JOIN execution_runs r ON r.run_id = t.run_id
+                    WHERE r.suite_run_id = ?
+                """, (suite["last_run_id"],)) as cur2:
+                    rollup = await cur2.fetchone()
+                    if rollup and rollup["total"]:
+                        suite["last_run"] = rollup["last_run"]
+                        suite["last_result"] = {
+                            "passed": rollup["passed"] or 0, "failed": rollup["failed"] or 0,
+                            "blocked": rollup["blocked"] or 0, "total": rollup["total"],
+                        }
+        return suites
+
+
+async def get_automation_suite(project_id: int, suite_id: int) -> Optional[dict]:
+    async with aiosqlite.connect(DB_PATH) as conn:
+        conn.row_factory = aiosqlite.Row
+        async with conn.execute(
+            "SELECT * FROM automation_suites WHERE id=? AND project_id=?", (suite_id, project_id)
+        ) as cur:
+            row = await cur.fetchone()
+            return dict(row) if row else None
+
+
+async def get_suite_member_definitions(suite_id: int) -> list:
+    """Each member's full executable_test_definitions row (steps_json parsed) —
+    the caller iterates this to fire one real /execute per member, same as a
+    single-test run today."""
+    async with aiosqlite.connect(DB_PATH) as conn:
+        conn.row_factory = aiosqlite.Row
+        async with conn.execute("""
+            SELECT d.* FROM executable_test_definitions d
+            JOIN automation_suite_members m ON m.test_definition_id = d.id
+            WHERE m.suite_id = ? AND d.status='ACTIVE'
+        """, (suite_id,)) as cur:
+            rows = [dict(r) for r in await cur.fetchall()]
+            for r in rows:
+                r["steps"] = json.loads(r.pop("steps_json"))
+            return rows
+
+
+async def sync_suite_members(suite_id: int, test_definition_ids: list) -> None:
+    """Replaces a suite's membership wholesale. Needed because approving a
+    test case always creates a NEW executable_test_definitions version and
+    supersedes the old one (create_executable_test_definition) — re-running
+    the Phase 5 presentation reset script without this would leave existing
+    suites pointing at now-SUPERSEDED definition ids forever."""
+    async with aiosqlite.connect(DB_PATH) as conn:
+        await conn.execute("DELETE FROM automation_suite_members WHERE suite_id=?", (suite_id,))
+        for td_id in test_definition_ids:
+            await conn.execute(
+                "INSERT OR IGNORE INTO automation_suite_members (suite_id, test_definition_id) VALUES (?,?)",
+                (suite_id, td_id),
+            )
+        await conn.commit()
+
+
+async def set_suite_last_run(suite_id: int, suite_run_id: str) -> None:
+    async with aiosqlite.connect(DB_PATH) as conn:
+        await conn.execute(
+            "UPDATE automation_suites SET last_run_id=? WHERE id=?", (suite_run_id, suite_id)
+        )
+        await conn.commit()
 
 
 # ── Copilot: chat operations ──────────────────────────────────────────────────

@@ -1,0 +1,34 @@
+{
+  "kb_id": "689f40cf-2d15-4247-a2c1-4254737b0d00",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T22:56:52.658139+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T22:56:52.658139+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Supply Planning",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "fausp",
+    "guide_title": "Using Supply Planning",
+    "chapter_title": "Actions to Manage Your Plans",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fausp/actions-to-manage-your-plans.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "fausp",
+    "oracle_docs",
+    "scm",
+    "supply planning"
+  ],
+  "content": "Oracle SCM \u2014 Supply Planning: Using Supply Planning. Chapter: Actions to Manage Your Plans. Sections: . The Actions menu on the Manage Plans and\nthe Edit Plan pages are integrated plan management pages for all plan\ntypes. When you open the Edit Plan page, note that only the plan name\ndisplays in the heading. Note: Not all action options are available on both the\nManage Plans page and the Edit Plan page. For example, the Compare\naction is only available when you're in an open plan on the Edit Plan\npage. Also, not all action options are available for all plan types\nor work areas. For example, the Planning Central work area doesn't\ninclude Archive, Compare, or Copy to Simulation Set in the Actions\nmenu. The following table lists the available options in\nthe Actions menu and the description of each option. Action Description Approve Initiate and complete the approval process for a\nplan. When you rerun the plan, the Approved status is removed\nfrom the Approval Status column. Archive Archive a plan. Cancel Compare Cancel the comparison of plan data. Close Close a loaded plan from memory. This option isn't\navailable for Demand Plan types. Compare Compare plan data with another plan. Copy to Simulation Set Open the Copy to Simulation Set dialog box to copy\nplan data to an existing simulation set. Plan data includes items,\nresource availability, bill of resources, and so on. This option is\navailable only for Supply Plan and Demand and Supply Plan types. Create Open the Create Plan dialog box where you can define\nthe plan options for your new plan. Depending on your plan type, define\nthe scope, demand, safety stock, and supply options. The Safety Stock\ntab isn't available for Sales and Operations Plan types. Delete Delete a plan and its archive versions. This irrevocable\naction purges the plan from memory and the database. Duplicate Create a copy of an existing plan to leverage previously\ndefined plans or to perform what-if simulation analysis. You can decide\nwhether you want to copy only the plan options or copy the plan options\nincluding plan data. Edit Plan Options Open the Plan Options dialog box where you can edit\nyour plan options. Depending on your plan type, you can change the\nscope, demand, safety stock, and supply options. Export Export the data from the Search Results table on\nthe Manage Plans page to a spreadsheet. Export Plan Data Extract all multidimensional plan data from a plan\ninto a set of files for offline reporting and analysis. Load Load the plan into memory. This option is available\nonly for Supply Plan, Sales and Operations Plan, and Demand and Supply\nPlan types. Manage Tables, Graphs, and Analysis Sets Open the Manage Tables, Graphs, and Analysis Sets\ndialog box. You can search for tables, graphs, tiles, tile sets, and\nanalysis sets and manage them. Open Open the Edit Plan page for an existing plan. Note\nthat only the plan name displays in the page heading. Publish Order Forecast Starts the Publish Order Forecast job. You can publish\nthe order forecast without saving the plan to the database. This option\nis available in the Actions me",
+  "chapter_title": "Actions to Manage Your Plans",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fausp/actions-to-manage-your-plans.html",
+  "guide_title": "Using Supply Planning",
+  "product": "Supply Planning",
+  "pillar": "SCM"
+}

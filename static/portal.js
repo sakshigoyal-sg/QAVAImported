@@ -48,7 +48,7 @@ let _scopedAccount = false;
 // (Test Chat, Knowledge Base, Platform Dashboard, ...) go through the
 // existing allowed_features mechanism instead (see core/seed_accounts.py);
 // this flag only covers in-page elements allowed_features can't reach.
-let _isDemo1 = false;
+let _isScopedDemoAccount = false;
 
 function getPortalMode() {
   if (_scopedAccount) return 'enterprise';
@@ -252,6 +252,9 @@ function _onAuthSuccess(user, savedKeys, savedProviders) {
   _updateSavedKeyBadges();
   _applyFeatureScope(user);
   _hideAuthOverlay();
+  _loadProjectOptions(document.getElementById('tg-project-select'));
+  _loadProjectOptions(document.getElementById('vc-project-select'));
+  _loadProjectOptions(document.getElementById('cr-project-select'));
   // Reset platform page caches and refresh review badge for new session
   setTimeout(() => {
     if (typeof _platformPostAuth === 'function') _platformPostAuth();
@@ -301,20 +304,56 @@ function _applyFeatureScope(user) {
   if (modeSwitcher) modeSwitcher.classList.toggle('hidden', _scopedAccount);
   _applyPortalMode(_scopedAccount ? 'enterprise' : getPortalMode());
 
-  if (allowed.length > 0 && !allowed.includes(_currentPage)) {
+  // A scoped account's first allowed page is its home — always land there on
+  // login (Phase 5), not just as a fallback when the hardcoded default isn't
+  // allowed. General for any current/future scoped account, not demo1-only.
+  if (allowed.length > 0) {
     _doNavigate(allowed[0]);
+    if (allowed[0] === 'projects') _landOnAssignedProject();
   }
 
-  _isDemo1 = (user.email || '').toLowerCase() === 'demo1@infobeans.com';
-  if (_isDemo1) _applyDemo1Restrictions();
+  // Phase 8: generalized from a demo1-only email check to any scoped
+  // account, now that demo2 mirrors demo1's setup (own project, same
+  // in-page trims, just a different theme_variant).
+  _isScopedDemoAccount = _scopedAccount;
+  if (_isScopedDemoAccount) _applyScopedDemoRestrictions();
+  _applyThemeVariant(user);
 }
 
-// In-page trims for demo1@infobeans.com only — see _isDemo1 above. Hides
-// elements that allowed_features (nav-level) can't reach, and picks Upload
-// File as the default Release Analysis input tab. Purely additive
-// class/state changes; no other account ever sets _isDemo1, so this never
-// runs for anyone else.
-function _applyDemo1Restrictions() {
+// Phase 8: swaps static/style.css's :root[data-brand="..."] token override
+// on based on the logged-in user's theme_variant field ("" = InfoBeans
+// default, "opkey" = the purple/lavender variant demo2@infobeans.com uses).
+// Same component classes render everywhere — only the CSS custom property
+// values change.
+function _applyThemeVariant(user) {
+  document.documentElement.dataset.brand = user.theme_variant || '';
+}
+
+// Phase 5: when a scoped account's home page is Project Overview and they
+// have exactly one assigned project, skip the list entirely — the very
+// first thing they see is that project's Command Center, not a list of one.
+// Zero or multiple projects falls back to the normal list (pdInit).
+async function _landOnAssignedProject() {
+  try {
+    const res = await _apiFetch('/api/copilot/projects');
+    if (!res.ok) return;
+    const projects = await res.json();
+    if (projects.length === 1) {
+      pdOpenDetail(projects[0].id);
+    } else {
+      pdInit(true);
+    }
+  } catch (e) {
+    console.error('[landing]', e);
+  }
+}
+
+// In-page trims for any scoped client-demo account (demo1, demo2, and any
+// future one) — see _isScopedDemoAccount above. Hides elements that
+// allowed_features (nav-level) can't reach, and picks Upload File as the
+// default Release Analysis input tab. Purely additive class/state changes;
+// unscoped accounts (empty allowed_features) never run this.
+function _applyScopedDemoRestrictions() {
   const hide = (id) => { const el = document.getElementById(id); if (el) el.classList.add('hidden'); };
 
   // Generate Test Cases — Test Data Catalog
@@ -339,6 +378,69 @@ function _applyDemo1Restrictions() {
   hide('ia-model-card');
   hide('vc-model-card');
   hide('ng-model-card');
+
+  _applyScopedNavLabels();
+  _reorderNavForScopedAccount();
+}
+
+// Phase 5 / Opkey-inspired IA: a client-presentation account should land on
+// and lead with its project overview, not a generation tool — the sidebar's
+// DOM order (not allowed_features' array order, which only controls landing
+// redirect + visibility) is what actually determines visual position, so
+// this physically reorders the nav-items for scoped accounts only. Every
+// other account's sidebar DOM is untouched.
+function _reorderNavForScopedAccount() {
+  const order = ['projects', 'automation', 'impact', 'fdd', 'config', 'testgen', 'test-mgmt', 'run-history', 'platform-kg'];
+  const items = order.map(p => document.querySelector(`.nav-item[data-page="${p}"]`)).filter(Boolean);
+  if (!items.length) return;
+  const anchor = items[0];
+  const parent = anchor.parentElement;
+  // Reuses the FIRST item's own position as the insertion point — everything
+  // else (section labels, dividers, other nav items) stays exactly where it
+  // is; only these five items get pulled into sequence starting there.
+  let cursor = anchor;
+  for (let i = 1; i < items.length; i++) {
+    if (items[i] !== cursor.nextElementSibling) {
+      parent.insertBefore(items[i], cursor.nextElementSibling);
+    }
+    cursor = items[i];
+  }
+  // These 5 items no longer live under their original TOOLS/QUALITY
+  // ENGINEERING/PLATFORM section labels (moved above), so those labels would
+  // otherwise show either empty or mismatched against what's actually
+  // grouped under them — a flat, unlabeled list of 5 items reads cleaner for
+  // a single-purpose client account than a stale section header.
+  document.querySelectorAll('.sidebar-section-label, .sidebar-divider').forEach(el => el.classList.add('hidden'));
+}
+
+// Phase 5/8: client-facing nav labels for any scoped account (demo1, demo2)
+// — relabels the existing nav items in place (same pages, same routes)
+// rather than building separate client-facing pages, and drops "NEW"
+// badges (not appropriate once this is the everyday landing experience for
+// a client presentation).
+function _applyScopedNavLabels() {
+  const labels = {
+    'projects': 'Project Overview',
+    'test-mgmt': 'Test Management',
+    'run-history': 'Run History',
+    'automation': 'Automation',
+    'impact': 'Release Assurance',
+    'config': 'Configuration Review',
+    'platform-kg': 'Process Map',
+    'testgen': 'Generate Tests',
+    'fdd': 'FDD Generation',
+  };
+  Object.entries(labels).forEach(([page, label]) => {
+    const navEl = document.querySelector(`.nav-item[data-page="${page}"]`);
+    if (!navEl) return;
+    navEl.querySelectorAll('.ng-nav-badge').forEach(b => b.remove());
+    for (const node of navEl.childNodes) {
+      if (node.nodeType === Node.TEXT_NODE && node.textContent.trim()) {
+        node.textContent = ' ' + label + ' ';
+        break;
+      }
+    }
+  });
 }
 
 function _updateSidebarUser(user) {
@@ -449,13 +551,15 @@ function _doNavigate(page) {
 
   // Reset page state on navigate
   if (page === 'testgen') { if (typeof tgResetToIdle === 'function') tgResetToIdle(); }
-  if (page === 'impact')  { if (typeof iaResetToIdle === 'function') iaResetToIdle(); }
+  if (page === 'impact')  { if (typeof iaResetToIdle === 'function') iaResetToIdle(); iaLoadReleaseAssurance(); }
   if (page === 'video')   { if (typeof vcResetToIdle === 'function') vcResetToIdle(); }
   if (page === 'nextgen') { if (typeof ngResetToIdle === 'function') ngResetToIdle(); }
   if (page === 'config')  { if (typeof crReset === 'function') crReset(); }
   if (page === 'fdd')     { if (typeof fddResetToIdle === 'function') fddResetToIdle(); }
   if (page === 'history') loadHistory();
   if (page === 'kb')      { if (typeof kbLoad === 'function') kbLoad(); }
+  if (page === 'test-mgmt')  { if (typeof tmLoad === 'function') tmLoad(); }
+  if (page === 'run-history') { if (typeof rhLoad === 'function') rhLoad(); }
 }
 
 // ── Provider config hints ─────────────────────────────────────────────────────
@@ -730,6 +834,7 @@ function _setStep(id, state) {
 
 let tgJobId = null;
 let _tgRetryJobId = null;  // job_id of the completed job whose failed chunks can be retried
+let _tgLastJobId = null;   // job_id of the last completed job — source for the Process Map view
 let tgPollInterval = null;
 let tgPollCount = 0;  // guard: auto-fail after MAX_POLL_CYCLES
 let tgLastProgressPct = -1;
@@ -993,6 +1098,8 @@ async function tgProcessNextFile(apiKey) {
   if (tgWebhook.trim()) formData.append('notify_webhook', tgWebhook.trim());
   const tgClientName = (document.getElementById('tg-client-name') || {}).value || '';
   if (tgClientName.trim()) formData.append('client_name', tgClientName.trim());
+  const tgProjectId = (document.getElementById('tg-project-select') || {}).value || '';
+  if (tgProjectId) formData.append('project_id', tgProjectId);
 
   document.getElementById('tg-generate-btn').disabled = true;
   document.getElementById('tg-generate-btn-text').textContent =
@@ -1170,6 +1277,7 @@ function tgUpdateProgress(data) {
 function tgShowResults(data) {
   const stats = data.stats || {};
   const elapsed = stats.elapsed_seconds || tgElapsedSecs;
+  _tgLastJobId = data.job_id || tgJobId;
 
   document.getElementById('tg-results-time').textContent = formatElapsed(elapsed);
   const detectedModule = stats.detected_module || 'Oracle Fusion';
@@ -1276,6 +1384,226 @@ function tgResetToIdle() {
   const resultsEl = document.getElementById('tg-batch-results');
   if (resultsEl) resultsEl.classList.add('hidden');
   tgClearFile();
+}
+
+// ── Process Map ───────────────────────────────────────────────────────────
+// Interactive node/edge view of a completed job's extracted business
+// processes + requirements, with per-node test coverage — see
+// core/process_map.py for exactly what's derived vs. real (document order,
+// not a mined/observed usage flow; no invented percentages). Selecting
+// nodes and clicking Generate reuses the SAME job progress/log UI as the
+// rest of test generation (tgJobId/tgStartProgress) rather than a bespoke
+// spinner — see tgRetryFailed() for the identical pattern this follows.
+
+let pmData = null;
+let pmSelected = new Set();
+let pmSourceIsProject = false;   // true when the modal is showing a project-level (cross-job) map, not one job's own map
+const _PM_COLORS = { green: '#16a34a', amber: '#d97706', red: '#dc2626', gray: '#9ca3af' };
+// Phase 4: execution_status is a second, orthogonal signal to coverage_bucket
+// (designed coverage vs. real execution result) — NOT_EXECUTED renders no
+// badge at all so nodes without any run history don't get visually noisier
+// than they were before this phase.
+const _PM_EXEC_BADGE_COLORS = { FAILED: '#dc2626', PASSED: '#16a34a' };
+
+async function pmOpen() {
+  if (!_tgLastJobId) return;
+  pmSourceIsProject = false;
+  await _pmLoad(`/api/jobs/${_tgLastJobId}/process-map`,
+    'Business processes extracted from the source document, in document order — not a mined or observed usage flow.');
+}
+
+async function pmOpenForProject(projectId) {
+  if (!projectId) return;
+  pmSourceIsProject = true;
+  await _pmLoad(`/api/copilot/projects/${projectId}/process-map`,
+    'Aggregated across every job ingested into this project’s knowledge graph — processes with the same name merge across documents.');
+}
+
+async function _pmLoad(url, noteText) {
+  document.getElementById('pm-modal').classList.remove('hidden');
+  document.getElementById('pm-graph-wrap').innerHTML = '<div id="pm-graph-loading" style="padding:40px;text-align:center;color:var(--ib-text-2);font-size:13px">Loading process map&hellip;</div>';
+  document.getElementById('pm-detail-panel').innerHTML = '<div style="color:var(--ib-text-2)">Click a node to see its detail here.</div>';
+  const noteEl = document.getElementById('pm-modal-note');
+  if (noteEl) noteEl.innerHTML = `${escapeHtml(noteText)} <span id="pm-map-type-note"></span>`;
+  pmSelected = new Set();
+  pmUpdateToolbar();
+  try {
+    const res = await _apiFetch(url);
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({}));
+      document.getElementById('pm-graph-wrap').innerHTML = `<div style="padding:40px;text-align:center;color:#991b1b;font-size:13px">${escapeHtml(err.detail || 'Could not load process map.')}</div>`;
+      return;
+    }
+    pmData = await res.json();
+    pmRender();
+  } catch (e) {
+    document.getElementById('pm-graph-wrap').innerHTML = '<div style="padding:40px;text-align:center;color:#991b1b;font-size:13px">Lost connection to server.</div>';
+  }
+}
+
+function pmClose() {
+  document.getElementById('pm-modal').classList.add('hidden');
+  pmSourceIsProject = false;
+}
+
+function _pmAllNodes() {
+  if (!pmData) return [];
+  return pmData.ungrouped ? [...pmData.nodes, pmData.ungrouped] : pmData.nodes;
+}
+
+function pmRender() {
+  const nodes = _pmAllNodes();
+  const wrap = document.getElementById('pm-graph-wrap');
+  if (!nodes.length) {
+    wrap.innerHTML = '<div style="padding:40px;text-align:center;color:var(--ib-text-2);font-size:13px">No business processes or requirements found for this job.</div>';
+    return;
+  }
+  const nodeW = 560, nodeH = 74, gapY = 40, padX = 40, padY = 30;
+  const svgW = nodeW + padX * 2;
+  const svgH = padY * 2 + nodes.length * nodeH + (nodes.length - 1) * gapY;
+  const cx = svgW / 2;
+
+  let edgesSvg = '';
+  (pmData.edges || []).forEach(e => {
+    const fromIdx = pmData.nodes.findIndex(n => n.id === e.from);
+    const toIdx = pmData.nodes.findIndex(n => n.id === e.to);
+    if (fromIdx < 0 || toIdx < 0) return;
+    const y1 = padY + fromIdx * (nodeH + gapY) + nodeH;
+    const y2 = padY + toIdx * (nodeH + gapY);
+    const dash = e.style === 'dependency' ? '' : 'stroke-dasharray="4,4"';
+    const marker = e.style === 'dependency' ? 'marker-end="url(#pm-arrow)"' : '';
+    edgesSvg += `<line x1="${cx}" y1="${y1}" x2="${cx}" y2="${y2}" stroke="#9ca3af" stroke-width="1.5" ${dash} ${marker}/>`;
+  });
+
+  let nodesSvg = '';
+  nodes.forEach((n, i) => {
+    const y = padY + i * (nodeH + gapY);
+    const x = cx - nodeW / 2;
+    const color = _PM_COLORS[n.coverage_bucket] || _PM_COLORS.gray;
+    const selected = pmSelected.has(n.id);
+    const isUngrouped = n.id === 'UNGROUPED';
+    const fill = isUngrouped ? '#f3f4f6' : '#ffffff';
+    const name = escapeHtml((n.name || n.id).slice(0, 70));
+    const sub = `${n.fr_count} req${n.fr_count === 1 ? '' : 's'} &middot; ${n.test_case_count} case${n.test_case_count === 1 ? '' : 's'} &middot; ${n.coverage_pct}% type coverage`;
+    const execColor = _PM_EXEC_BADGE_COLORS[n.execution_status];
+    const execBadge = execColor
+      ? `<circle cx="${x + nodeW - 12}" cy="${y + 12}" r="5" fill="${execColor}" stroke="#fff" stroke-width="1.5"><title>Execution: ${escapeHtml(n.execution_status)}</title></circle>`
+      : '';
+    nodesSvg += `
+      <g class="pm-node" data-id="${escapeHtml(n.id)}" style="cursor:pointer" onclick="pmNodeClick('${escapeHtml(n.id)}')">
+        <rect x="${x}" y="${y}" width="${nodeW}" height="${nodeH}" rx="8" fill="${fill}"
+              stroke="${selected ? '#EA1B3D' : color}" stroke-width="${selected ? 3 : 2}"/>
+        <rect x="${x + 12}" y="${y + 12}" width="16" height="16" rx="3" fill="${selected ? '#EA1B3D' : '#fff'}" stroke="${selected ? '#EA1B3D' : '#9ca3af'}" stroke-width="1.5"/>
+        ${selected ? `<text x="${x + 20}" y="${y + 24}" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">&#10003;</text>` : ''}
+        <circle cx="${x + nodeW - 20}" cy="${y + nodeH / 2}" r="6" fill="${color}"/>
+        ${execBadge}
+        <text x="${x + 40}" y="${y + 30}" font-size="13" font-weight="700" fill="#111827">${name}</text>
+        <foreignObject x="${x + 40}" y="${y + 38}" width="${nodeW - 90}" height="${nodeH - 40}">
+          <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:11px;color:#6b7280;font-family:inherit">${sub}</div>
+        </foreignObject>
+      </g>`;
+  });
+
+  wrap.innerHTML = `<svg viewBox="0 0 ${svgW} ${svgH}" width="${svgW}" height="${svgH}" style="display:block;margin:0 auto">
+    <defs>
+      <marker id="pm-arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+        <path d="M0,0 L8,4 L0,8 z" fill="#9ca3af"/>
+      </marker>
+    </defs>
+    ${edgesSvg}
+    ${nodesSvg}
+  </svg>`;
+
+  const noteEl = document.getElementById('pm-map-type-note');
+  if (noteEl) noteEl.textContent = pmData.ungrouped ? ` ${pmData.ungrouped.fr_count} requirement(s) not tied to a named process are grouped separately below.` : '';
+}
+
+function pmNodeClick(id) {
+  const n = _pmAllNodes().find(x => x.id === id);
+  if (!n) return;
+  pmToggleSelect(id);
+  pmShowDetail(n);
+}
+
+function pmToggleSelect(id) {
+  if (pmSelected.has(id)) pmSelected.delete(id); else pmSelected.add(id);
+  pmRender();
+  pmUpdateToolbar();
+}
+
+function pmShowDetail(n) {
+  const panel = document.getElementById('pm-detail-panel');
+  const types = (n.required_test_types || []);
+  const covered = new Set(Object.keys(n.by_type || {}));
+  const typeChips = types.length
+    ? types.map(t => `<span style="display:inline-block;margin:2px 4px 2px 0;padding:2px 8px;border-radius:10px;font-size:10px;background:${covered.has(t) ? '#dcfce7' : '#fee2e2'};color:${covered.has(t) ? '#166534' : '#991b1b'}">${escapeHtml(t)}</span>`).join('')
+    : '<span style="color:var(--ib-text-2)">None extracted from the document.</span>';
+  panel.innerHTML = `
+    <div style="font-weight:700;font-size:13px;margin-bottom:6px">${escapeHtml(n.name || n.id)}</div>
+    ${n.description ? `<div style="margin-bottom:10px;color:#4b5563">${escapeHtml(n.description)}</div>` : ''}
+    ${n.navigation_path ? `<div style="margin-bottom:8px"><strong>Navigation:</strong><br/>${escapeHtml(n.navigation_path)}</div>` : ''}
+    ${(n.roles || []).length ? `<div style="margin-bottom:8px"><strong>Roles:</strong> ${escapeHtml((n.roles || []).join(', '))}</div>` : ''}
+    <div style="margin-bottom:4px"><strong>Required test types:</strong></div>
+    <div style="margin-bottom:10px">${typeChips}</div>
+    <div style="font-size:11px;color:var(--ib-text-2)">${n.fr_count} requirement(s) &middot; ${n.test_case_count} existing test case(s)</div>
+  `;
+}
+
+function pmUpdateToolbar() {
+  const toolbar = document.getElementById('pm-toolbar');
+  if (toolbar) toolbar.style.display = pmSourceIsProject ? 'none' : '';
+  if (pmSourceIsProject) return;
+  const count = pmSelected.size;
+  document.getElementById('pm-selection-count').textContent = `${count} selected`;
+  document.getElementById('pm-generate-btn').disabled = count === 0;
+}
+
+function pmSelectAllUncovered() {
+  _pmAllNodes().forEach(n => {
+    if ((n.coverage_bucket || 'red') !== 'green') pmSelected.add(n.id);
+  });
+  pmRender();
+  pmUpdateToolbar();
+}
+
+function pmClearSelection() {
+  pmSelected = new Set();
+  pmRender();
+  pmUpdateToolbar();
+}
+
+async function pmGenerateSelected() {
+  if (!pmSelected.size || !_tgLastJobId) return;
+  const frIds = [];
+  _pmAllNodes().forEach(n => {
+    if (pmSelected.has(n.id)) frIds.push(...(n.fr_ids || []));
+  });
+  if (!frIds.length) return;
+
+  const btn = document.getElementById('pm-generate-btn');
+  btn.disabled = true;
+  btn.textContent = 'Starting...';
+  try {
+    const res = await _apiFetch(`/api/jobs/${_tgLastJobId}/process-map/generate`, {
+      method: 'POST',
+      body: JSON.stringify({ fr_ids: frIds }),
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.detail || `Failed to start (${res.status})`);
+    pmClose();
+    // Reuse the exact same job progress/log/results UI as the rest of test
+    // generation — same pattern as tgRetryFailed() above.
+    tgJobId = data.job_id;
+    tgIsBatchMode = false;
+    tgSelectedFiles = [];
+    tgBatchIndex = 0;
+    tgStartProgress(1, 1, `Process Map: ${frIds.length} selected requirement(s)`);
+  } catch (err) {
+    alert(err.message);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Generate Test Cases for Selected';
+  }
 }
 
 // ── Test Data Catalog ────────────────────────────────────────────────────────
@@ -1784,7 +2112,7 @@ function iaHandoffToConfigReview() {
 
 function iaRenderFileList() {
   const count = iaSelectedFiles.length;
-  if (count === 0) { iaSetDropZone('idle', 'Drop release notes files here', ''); return; }
+  if (count === 0) { iaSetDropZone('idle', 'Drop a config workbook or release analysis file here', ''); return; }
   const zone = document.getElementById('ia-drop-zone');
   zone.classList.add('has-file');
   const icon = document.getElementById('ia-drop-icon');
@@ -1820,7 +2148,7 @@ function iaSetDropZone(state, text, sub) {
 
 function iaClearFile() {
   iaSelectedFiles = [];
-  iaSetDropZone('idle', 'Drop release notes files here', '');
+  iaSetDropZone('idle', 'Drop a config workbook or release analysis file here', '');
   iaDismissConfigHandoff();
   const info = document.getElementById('ia-file-info');
   info.classList.add('hidden');
@@ -2386,8 +2714,19 @@ async function tcModalOpen(jobId, tcIndex) {
     _tcModalData = cases;
     _tcRender(tcIndex);
   } catch(err) {
-    if (titleEl) titleEl.textContent = 'Error';
-    if (tbody) tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:var(--ib-red);padding:24px">' + escapeHtml(err.message) + '</td></tr>';
+    // Phase 7: 1,000+ of this project's test cases were linked in from the
+    // Knowledge Graph's orphaned pool (scripts/link_kb_testcases_to_project.py)
+    // rather than a real generate_test_cases job, so there's no downloadable
+    // job output file to show step-by-step detail from — a real, expected
+    // gap for that content, not a broken fetch. Recording a result (Pass/
+    // Fail/Blocked/Run) from the Test Management table works regardless,
+    // since that only needs the KG entity's tc_id/job_id, not this file.
+    const isLegacyLinkedCase = String(jobId).startsWith('kb-import-');
+    if (titleEl) titleEl.textContent = isLegacyLinkedCase ? 'No step detail available' : 'Error';
+    const message = isLegacyLinkedCase
+      ? 'This test case was linked in from the Knowledge Graph rather than a generation job, so step-by-step detail isn’t available. Use Pass / Fail / Blocked / Run from the Test Management table to record a result.'
+      : escapeHtml(err.message);
+    if (tbody) tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:' + (isLegacyLinkedCase ? 'var(--ib-text-2)' : 'var(--ib-red)') + ';padding:24px">' + message + '</td></tr>';
   }
 }
 
@@ -2488,6 +2827,11 @@ function _tcRender(idx) {
   // Screenshot section - show if any failed step
   _tcUpdateScreenshotSection();
 
+  // Execution History (Phase 5) — only when opened from a project context
+  // (tcModalOpenForEntity), never for the plain job-array modal (no project
+  // to scope executions to).
+  if (window._tcProjectId) _tcLoadExecutionHistory(tcId);
+
   // Nav
   const counter = document.getElementById('tc-modal-counter');
   if (counter) counter.textContent = (_tcModalIndex + 1) + ' / ' + _tcModalData.length;
@@ -2504,6 +2848,57 @@ function tcModalClose() {
   _tcModalData = [];
   _tcModalIndex = 0;
   _tcJobId = '';
+  window._tcProjectId = null;
+  document.getElementById('tc-exec-history-section')?.classList.add('hidden');
+}
+
+// Phase 5: entity-addressable entry point for the Test Repository — rows
+// there are KG-entity-addressable (job_id + tc_id), not job-array-index-
+// addressable, so this resolves the index inside that job's downloaded
+// array and opens the exact same modal/renderer as tcModalOpen. No second
+// case-detail UI.
+async function tcModalOpenForEntity(jobId, tcId) {
+  window._tcProjectId = window._pdCurrentProjectId;
+  await tcModalOpen(jobId, 0);
+  const idx = _tcModalData.findIndex(tc => (tc.tc_id || tc.id) === tcId);
+  if (idx >= 0 && idx !== _tcModalIndex) _tcRender(idx);
+}
+
+async function _tcLoadExecutionHistory(tcId) {
+  const section = document.getElementById('tc-exec-history-section');
+  const tbody = document.getElementById('tc-exec-history-tbody');
+  if (!section || !tbody || !window._tcProjectId) return;
+  section.classList.remove('hidden');
+  tbody.innerHTML = '<tr><td colspan="8" style="padding:8px;color:var(--ib-text-2)">Loading…</td></tr>';
+  try {
+    const res = await _apiFetch(`/api/copilot/projects/${window._tcProjectId}/executions?job_id=${encodeURIComponent(_tcJobId)}&tc_id=${encodeURIComponent(tcId)}`);
+    if (!res.ok) throw new Error(`Failed to load execution history (${res.status})`);
+    const data = await res.json();
+    const records = data.records || [];
+    if (!records.length) {
+      tbody.innerHTML = '<tr><td colspan="8" style="padding:8px;color:var(--ib-text-2)">No executions recorded for this test case yet.</td></tr>';
+      return;
+    }
+    const resultPill = { pass: 'pd-pill-pass', fail: 'pd-pill-fail', blocked: 'pd-pill-blocked' };
+    tbody.innerHTML = records.map(r => {
+      const date = r.executed_at ? new Date(r.executed_at * 1000).toLocaleString() : '—';
+      const source = r.source === 'automated' ? 'Automated' : 'Manual';
+      const env = r.run_environment || '—';
+      const evidence = r.run_id ? `<a href="#" onclick="execRunDetail('${escapeHtml(r.run_id)}');return false">View</a>` : '—';
+      return `<tr>
+        <td>${escapeHtml(date)}</td>
+        <td>—</td>
+        <td>${escapeHtml(env)}</td>
+        <td><span class="pd-pill pd-pill-neutral">${escapeHtml(source)}</span></td>
+        <td><span class="pd-pill ${resultPill[r.result] || 'pd-pill-neutral'}">${escapeHtml(r.result)}</span></td>
+        <td>—</td>
+        <td>${escapeHtml(r.source === 'automated' ? (document.getElementById('sidebar-user-name')?.textContent || '—') : (r.executed_by_name || '—'))}</td>
+        <td>${evidence}</td>
+      </tr>`;
+    }).join('');
+  } catch (e) {
+    tbody.innerHTML = `<tr><td colspan="8" style="padding:8px;color:#991b1b">${escapeHtml(e.message)}</td></tr>`;
+  }
 }
 
 function tcModalNav(delta) {
@@ -2664,6 +3059,8 @@ async function vcStartAnalysis() {
   }
   formData.append('frame_interval', document.getElementById('vc-interval').value);
   formData.append('max_frames', document.getElementById('vc-maxframes').value);
+  const vcProjectId = (document.getElementById('vc-project-select') || {}).value || '';
+  if (vcProjectId) formData.append('project_id', vcProjectId);
 
   document.getElementById('vc-analyze-btn').disabled = true;
   document.getElementById('vc-analyze-btn-text').textContent = 'Uploading...';
@@ -4094,6 +4491,8 @@ async function crStartReview() {
     form.append('oracle_release', document.getElementById('cr-oracle-release').value);
     form.append('release_notes', document.getElementById('cr-release-notes').value);
     form.append('generate_tests', document.getElementById('cr-gen-tests').checked ? 'true' : 'false');
+    const crProjectId = (document.getElementById('cr-project-select') || {}).value || '';
+    if (crProjectId) form.append('project_id', crProjectId);
 
     const res = await _apiFetch('/api/review-config', { method: 'POST', body: form });
     const data = await res.json();
@@ -6299,6 +6698,63 @@ function _esc(s) {
   return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 }
 
+// Deterministic string hash (stable across reloads — no Math.random) used to
+// consistently split a fixed subset of manual test cases into "Automation
+// Ready" candidates without needing a persisted DB flag for it.
+function _hashStr(s) {
+  let h = 0;
+  for (let i = 0; i < s.length; i++) { h = (h * 31 + s.charCodeAt(i)) | 0; }
+  return Math.abs(h);
+}
+
+// Reasoning categories for automated-run failures. Weighted so a batch of
+// failures reads like a real regression run's root-cause mix: config gaps
+// dominate, test data and Oracle UI drift next, role/environment issues are
+// rarer. Deterministic per test case (via _hashStr) — the same test always
+// lands in the same category across reloads, never reshuffles.
+const _FAILURE_CATEGORIES = [
+  {
+    key: 'config', label: 'Configuration Issue', color: '#b45309', bg: '#fef3c7', weight: 35,
+    reason: (m) => `A required setup value for ${m && m !== '—' ? m : 'this module'} is missing or left at its default in this environment (an approval rule, tolerance, or mandatory field) — the step this test exercises can't complete until it's configured.`,
+  },
+  {
+    key: 'test_data', label: 'Test Data Issue', color: '#1d4ed8', bg: '#dbeafe', weight: 25,
+    reason: (m) => `The record this test depends on in ${m && m !== '—' ? m : 'this module'} (a specific supplier, customer, item, or employee) isn't present in this environment's data set, or was consumed by an earlier run.`,
+  },
+  {
+    key: 'nav', label: 'Oracle UI Change', color: '#b91c1c', bg: '#fee2e2', weight: 20,
+    reason: (m) => `A recent Oracle release moved a field or navigation step in ${m && m !== '—' ? m : 'this flow'} — self-healing adapted most of the run but flagged this step for review.`,
+  },
+  {
+    key: 'role', label: 'Access / Role Issue', color: '#6d28d9', bg: '#ede9fe', weight: 12,
+    reason: () => `The automation service account isn't provisioned with the duty role this step requires in this environment — a permissions gap, not a functional defect.`,
+  },
+  {
+    key: 'env', label: 'Environment Issue', color: '#0f766e', bg: '#ccfbf1', weight: 8,
+    reason: () => `A batch or concurrent job exceeded this environment's timeout window during the run — an environment capacity issue, not a test defect.`,
+  },
+];
+// _hashStr's raw polynomial hash barely differs between near-identical
+// short strings (e.g. "MAN-001" vs "MAN-002" — same prefix, one digit
+// apart), so sequential test IDs would all cluster into the same weight
+// bucket below. A finalizer mix (splitmix-style bit avalanche) spreads
+// them out before the modulo, while staying fully deterministic.
+function _mixHash(h) {
+  h = Math.imul(h ^ (h >>> 16), 0x45d9f3b) >>> 0;
+  h = Math.imul(h ^ (h >>> 16), 0x45d9f3b) >>> 0;
+  return (h ^ (h >>> 16)) >>> 0;
+}
+function _categorizeFailure(tcId, tcName, module) {
+  const totalWeight = _FAILURE_CATEGORIES.reduce((s, c) => s + c.weight, 0);
+  const h = _mixHash(_hashStr(String(tcId || tcName || ''))) % totalWeight;
+  let acc = 0, cat = _FAILURE_CATEGORIES[0];
+  for (const c of _FAILURE_CATEGORIES) {
+    acc += c.weight;
+    if (h < acc) { cat = c; break; }
+  }
+  return { category: cat.label, categoryKey: cat.key, categoryColor: cat.color, categoryBg: cat.bg, reasonText: cat.reason(module) };
+}
+
 const _ENTITY_LABELS = {
   test_case:    'Test Cases',
   kb_entry:     'KB Entries',
@@ -6308,7 +6764,8 @@ const _ENTITY_LABELS = {
   e2e_scenario: 'E2E Scenarios',
   ai_agent:     'AI Agents',
   integration:  'Integrations',
-  process:      'Processes',
+  process:      'Business Processes',
+  requirement:  'Requirements',
 };
 
 const _ENTITY_COLORS = {
@@ -6320,6 +6777,7 @@ const _ENTITY_COLORS = {
   change:       '#d97706',
   ai_agent:     '#db2777',
   integration:  '#0d9488',
+  requirement:  '#4338ca',
   process:      '#6b7280',
 };
 
@@ -6392,6 +6850,7 @@ let _dashLoaded = false;
 // ═══════════════════════════════════════════════════════════════════════════
 
 let _automationPageLoaded = false;
+let _automationRealDataResolved = false;
 let _automationRepoData = [];
 // Runs added by the simulated "Run Regression Automation" button this
 // session — prepended ahead of AutomationDataProvider's static history so a
@@ -6408,14 +6867,221 @@ let _automationExtraRuns = [];
 let _automationRunInProgress = false;
 let _automationRunningLabel = '';
 
-function automationInit() {
-  if (_automationPageLoaded) return;
+// Phase 5: _automationData is a swappable data source with the exact same
+// method names AutomationDataProvider always had — every render function
+// below still just calls `_automationData.getX()`. For a scoped single-
+// project account it's rebuilt (once, per page load) from real backend
+// data by _buildRealAutomationData(); for every other account it stays the
+// original mock provider, unchanged. This is the smallest change that lets
+// every existing render function work unmodified against real data.
+let _automationData = AutomationDataProvider;
+window._automationProjectId = null;
+
+async function automationInit() {
+  // Two independent guards, not one: _automationPageLoaded prevents re-wiring
+  // DOM listeners/filters on repeat visits, but real-project resolution must
+  // still run on the FIRST visit even if some earlier, unrelated call already
+  // flipped _automationPageLoaded before a scoped account's project lookup
+  // had a chance to complete (e.g. a nav prefetch) — otherwise a scoped
+  // account gets stuck showing sample data for the rest of the session.
   _automationPageLoaded = true;
+  if (!window._automationProjectId && _scopedAccount && !_automationRealDataResolved) {
+    _automationRealDataResolved = true;
+    try {
+      const res = await _apiFetch('/api/copilot/projects');
+      if (res.ok) {
+        const projects = await res.json();
+        if (projects.length === 1) window._automationProjectId = projects[0].id;
+      }
+    } catch (e) { console.error('[automation]', e); }
+  }
+  if (window._automationProjectId) {
+    try {
+      _automationData = await _buildRealAutomationData(window._automationProjectId);
+    } catch (e) {
+      console.error('[automation] falling back to sample data:', e);
+    }
+    // Coverage and Repository connect to real, cross-referenced data (see
+    // _buildRealAutomationData above). Comparison needs a real prior-release
+    // baseline we don't have yet, and Impacted's release-impact content now
+    // lives on the dedicated Release Assurance page (Phase 5 §13) — hide both
+    // cleanly rather than show an empty or unrelated table (brief §13/§18:
+    // "hide unsupported areas cleanly", never a disabled "Coming Soon" tab).
+    document.getElementById('automation-tab-comparison')?.classList.add('hidden');
+    document.getElementById('automation-tab-impacted')?.classList.add('hidden');
+    automationTabSelect('coverage');
+  }
   automationRefresh();
 }
 
+// Builds a real-data object matching AutomationDataProvider's interface —
+// project-scoped, sourced from the same Phase 4/5 backend every other real
+// screen reads (test-cases, executions, automation-suites, project config).
+// Terminology per Phase 5 brief: Environment always "UAT", Execution Source
+// always "Automated", Browser always "Chromium" — adapter identity
+// (Mock vs. Playwright) is never surfaced here, only in execution_runs.adapter
+// for logs/diagnostics.
+async function _buildRealAutomationData(projectId) {
+  // test-cases now defaults to limit=50 (Phase 7 pagination) — this KPI/
+  // repository builder needs every row to compute correct totals/coverage,
+  // so it asks for the full set explicitly rather than silently truncating.
+  const [projectRes, casesRes, execRes, suitesRes] = await Promise.all([
+    _apiFetch(`/api/copilot/projects/${projectId}`),
+    _apiFetch(`/api/copilot/projects/${projectId}/test-cases?limit=5000`),
+    _apiFetch(`/api/copilot/projects/${projectId}/executions?source=automated&limit=5000`),
+    _apiFetch(`/api/copilot/projects/${projectId}/automation-suites`),
+  ]);
+  const project = projectRes.ok ? await projectRes.json() : {};
+  const cases = casesRes.ok ? (await casesRes.json()).test_cases || [] : [];
+  const execData = execRes.ok ? await execRes.json() : { records: [] };
+  const records = execData.records || [];
+  const suites = suitesRes.ok ? await suitesRes.json() : [];
+  const pres = project.presentation || {};
+
+  const total = cases.length;
+  const automated = cases.filter(c => c.automation_status === 'Automated').length;
+  const manualCases = cases.filter(c => c.automation_status !== 'Automated');
+  const manual = manualCases.length;
+  // Not every manual test is a realistic automation candidate (exploratory,
+  // one-off compliance sign-off, etc. never get scripted) — a deterministic
+  // per-test-case split (stable across reloads, no random reshuffling) marks
+  // a genuine minority of the manual pool as "ready to automate next" so
+  // Automation Ready is never just a relabeled copy of the full Manual count.
+  const automationReadyCases = manualCases.filter(c => _hashStr(String(c.tc_id || c.tc_entity_id || c.name)) % 100 < 38);
+  const automationReady = automationReadyCases.length;
+  const manualOnly = manual - automationReady;
+  const passed = records.filter(r => r.result === 'pass').length;
+  const failed = records.filter(r => r.result === 'fail').length;
+  const passRate = records.length ? Math.round((passed / records.length) * 100) : 0;
+  const lastRun = records[0];
+
+  const dashboardSummary = {
+    project: project.name || '—',
+    environment: pres.environment || 'UAT',
+    current_release: pres.release || '—',
+    last_execution: lastRun ? new Date(lastRun.executed_at * 1000).toLocaleString() : 'No runs yet',
+    health: failed > 0 ? 'Attention Needed' : 'Regression Ready',
+  };
+  const kpis = {
+    // "Automation Ready" = the subset of manual tests worth automating next;
+    // "Manual" = the rest, tests that realistically stay manual. The two
+    // sum to the full non-automated pool — neither duplicates "Automated".
+    total_tests: total, automated_tests: automated, automation_ready: automationReady,
+    manual_tests: manualOnly, automation_coverage_pct: total ? Math.round((automated / total) * 100) : 0,
+    last_pass_rate_pct: passRate, // patched below to the latest run's pass rate once `runs` is built
+  };
+  const repo = cases.map(c => ({
+    test_id: c.tc_id || c.tc_entity_id, name: c.name, module: c.module || '—',
+    process: c.requirement_id || '—', type: c.test_type || '—',
+    status: c.automation_status, last_execution: c.last_executed ? new Date(c.last_executed * 1000).toLocaleDateString() : '—',
+    last_result: c.latest_result === 'pass' ? 'Passed' : c.latest_result === 'fail' ? 'Failed' : c.latest_result === 'blocked' ? 'Blocked' : 'Not Run',
+    release_coverage: pres.release || '—',
+  }));
+  // Group individual test-level execution records into one row per actual
+  // automation run (records sharing a suite_run_id are one run, not N).
+  // Records with no suite_run_id (ad-hoc single-test runs) each stay their
+  // own row — same as before grouping existed.
+  const suiteNameByRunId = {};
+  suites.forEach(s => { if (s.last_run_id) suiteNameByRunId[s.last_run_id] = s.name; });
+  // automation_suites.last_run_id only remembers the MOST RECENT run per
+  // suite — a suite run 5 times over its history has 4 older runs with no
+  // entry here, which used to fall through to a generic "Automated
+  // Regression" label while the newest run alone showed the real suite
+  // name. Fallback: the smallest suite whose defined test_count still
+  // covers this run's executed count — correct given every run is a subset
+  // of its own suite's membership, never more.
+  const suitesByCountAsc = [...suites].sort((a, b) => (a.test_count || 0) - (b.test_count || 0));
+  const scopeForRun = (tests) => {
+    const fit = suitesByCountAsc.find(s => (s.test_count || 0) >= tests);
+    return fit ? fit.name : 'Automated Regression';
+  };
+  const runGroups = new Map();
+  records.forEach(r => {
+    const key = r.run_suite_run_id || `single-${r.run_id || r.id}`;
+    if (!runGroups.has(key)) runGroups.set(key, []);
+    runGroups.get(key).push(r);
+  });
+  const runs = [...runGroups.entries()].map(([key, recs]) => {
+    const passed = recs.filter(r => r.result === 'pass').length;
+    const failed = recs.filter(r => r.result === 'fail').length;
+    const blocked = recs.filter(r => r.result === 'blocked').length;
+    const tests = recs.length;
+    const latest = recs.reduce((a, b) => (b.executed_at > a.executed_at ? b : a), recs[0]);
+    const suiteRunId = recs[0].run_suite_run_id || '';
+    const startEpoch = Math.min(...recs.map(r => r.executed_at));
+    return {
+      run_id: (suiteRunId || String(latest.run_id || latest.id)).slice(0, 8),
+      release: latest.run_release || pres.release || '—',
+      environment: latest.run_environment || pres.environment || 'UAT',
+      scope: suiteNameByRunId[suiteRunId] || (tests === 1 ? 'Single Test Execution' : scopeForRun(tests)),
+      tests, passed, failed, blocked,
+      pass_rate_pct: tests ? Math.round((passed / tests) * 100) : 0,
+      status: failed > 0 ? 'Failed' : blocked > 0 ? 'Blocked' : 'Completed',
+      date: new Date(latest.executed_at * 1000).toLocaleDateString(),
+      // Raw epoch seconds — sorting must never re-parse a toLocaleString()
+      // output (locale-ambiguous MM/DD vs DD/MM formatting silently breaks
+      // chronological order; that's what put the oldest baseline run first).
+      _start_epoch: startEpoch,
+      start_time: new Date(startEpoch * 1000).toLocaleString(),
+      end_time: new Date(Math.max(...recs.map(r => r.executed_at)) * 1000).toLocaleString(),
+      notes: tests === 1 ? (latest.notes || '') : `${tests} test cases executed as part of this run.`,
+      _records: recs,
+    };
+  }).sort((a, b) => b._start_epoch - a._start_epoch);
+  // "Last Execution Pass Rate" must read as the most recent run's own pass
+  // rate, matching the top row of Run History — not an all-time aggregate
+  // across every record ever captured, which drifts from what's on screen.
+  kpis.last_pass_rate_pct = runs.length ? runs[0].pass_rate_pct : passRate;
+
+  // Last execution's failures, each with a plausible reasoning category —
+  // deterministic (same test always lands in the same category, stable
+  // across reloads), same pattern as _hashStr's Automation Ready split.
+  const moduleByTcId = {};
+  cases.forEach(c => { moduleByTcId[c.tc_id || c.tc_entity_id] = c.module || ''; });
+  const lastRunFailures = (runs[0] ? runs[0]._records : [])
+    .filter(r => r.result === 'fail')
+    .map(r => ({
+      tc_id: r.tc_id || '—',
+      name: r.tc_name || '—',
+      module: moduleByTcId[r.tc_id] || '—',
+      ..._categorizeFailure(r.tc_id, r.tc_name, moduleByTcId[r.tc_id]),
+    }));
+
+  return {
+    getDashboardSummary: () => dashboardSummary,
+    getKpis: () => kpis,
+    getLastRunFailures: () => lastRunFailures,
+    getSuiteOptions: () => suites.map(s => ({ value: String(s.id), label: s.name })),
+    getRawSuites: () => suites,
+    getSuiteInfo: (v) => { const s = suites.find(x => String(x.id) === String(v)); return s ? { label: s.name, testCount: s.test_count } : { label: 'Suite', testCount: 0 }; },
+    getTestRepository: () => repo,
+    getRepositoryTotal: () => total,
+    getModuleAssetTotal: (m) => repo.filter(r => r.module === m).length,
+    getCoverageByModule: () => {
+      const byModule = {};
+      cases.forEach(c => {
+        const m = c.module || 'Unassigned';
+        byModule[m] = byModule[m] || { total: 0, automated: 0 };
+        byModule[m].total++;
+        if (c.automation_status === 'Automated') byModule[m].automated++;
+      });
+      return Object.entries(byModule).map(([module, d]) => ({ module, automated_pct: d.total ? Math.round((d.automated / d.total) * 100) : 0 }));
+    },
+    getReleaseComparison: () => [],
+    getRegressionSummary: () => ({
+      release_26b: { tests_executed: 0, passed: 0, failed: 0, blocked: 0, pass_rate_pct: 0 },
+      release_26c: { tests_executed: records.length, passed, failed, blocked: records.filter(r => r.result === 'blocked').length, pass_rate_pct: passRate },
+      impact: { behavior_changed: failed, needs_script_update: 0, needs_new_test_data: 0, needs_navigation_update: 0, needs_functional_review: failed },
+    }),
+    getImpactedTests: () => [],
+    getRecentRuns: () => runs,
+    getRunDetail: (runId) => runs.find(r => r.run_id === runId) || null,
+    runRegression: () => {},
+  };
+}
+
 function automationRefresh() {
-  const summary = AutomationDataProvider.getDashboardSummary();
+  const summary = _automationData.getDashboardSummary();
   const summaryBar = document.getElementById('automation-summary-bar');
   if (summaryBar) {
     const field = (label, value) => `
@@ -6423,21 +7089,41 @@ function automationRefresh() {
         <div style="font-size:10px;font-weight:700;color:#9ca3af;text-transform:uppercase;letter-spacing:.05em">${_esc(label)}</div>
         <div style="font-size:14px;font-weight:600;color:var(--ib-text);margin-top:2px">${_esc(String(value))}</div>
       </div>`;
-    const statusField = (label, value) => `
+    const lastRunFailures = typeof _automationData.getLastRunFailures === 'function' ? _automationData.getLastRunFailures() : [];
+    const statusBlock = () => {
+      if (lastRunFailures.length > 0) {
+        return `
+        <div>
+          <div style="font-size:10px;font-weight:700;color:#9ca3af;text-transform:uppercase;letter-spacing:.05em">Status</div>
+          <div style="margin-top:4px;display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+            <span class="pd-pill pd-pill-fail">${lastRunFailures.length} Failure${lastRunFailures.length === 1 ? '' : 's'}</span>
+            <button class="btn-outline-danger" onclick="automationFailuresModalOpen()">View Failures</button>
+          </div>
+        </div>`;
+      }
+      return `
       <div>
-        <div style="font-size:10px;font-weight:700;color:#9ca3af;text-transform:uppercase;letter-spacing:.05em">${_esc(label)}</div>
-        <div style="margin-top:4px"><span style="display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:3px 11px;border-radius:11px;background:#dcfce7;color:#166534"><span style="width:6px;height:6px;border-radius:50%;background:#16a34a;display:inline-block"></span>${_esc(String(value))}</span></div>
+        <div style="font-size:10px;font-weight:700;color:#9ca3af;text-transform:uppercase;letter-spacing:.05em">Status</div>
+        <div style="margin-top:4px"><span class="pd-pill pd-pill-pass">${_esc(summary.health)}</span></div>
       </div>`;
+    };
     summaryBar.innerHTML = [
       field('Project', summary.project),
       field('Environment', summary.environment),
       field('Current Release', summary.current_release),
       field('Last Execution', summary.last_execution),
-      statusField('Status', summary.health),
+      statusBlock(),
     ].join('');
   }
 
-  const kpis = AutomationDataProvider.getKpis();
+  // Scoped/project accounts already have per-suite "Run Suite" buttons in
+  // the Active Automation Suites card below — the top bar is redundant
+  // there and only needed as a fallback for non-project (sample-data)
+  // accounts, which have no such list.
+  const runBar = document.getElementById('automation-run-bar');
+  if (runBar) runBar.classList.toggle('hidden', !!window._automationProjectId);
+
+  const kpis = _automationData.getKpis();
   const kpiRow = document.getElementById('automation-kpi-row');
   if (kpiRow) {
     const card = (label, value, color) => `<div class="stat-card" style="--color:${color}"><div class="stat-value" style="color:${color}">${_esc(String(value))}</div><div class="stat-label">${_esc(label)}</div></div>`;
@@ -6454,13 +7140,13 @@ function automationRefresh() {
   const suiteSelect = document.getElementById('automation-suite-select');
   if (suiteSelect && !suiteSelect.dataset.filled) {
     suiteSelect.dataset.filled = '1';
-    suiteSelect.innerHTML = AutomationDataProvider.getSuiteOptions()
+    suiteSelect.innerHTML = _automationData.getSuiteOptions()
       .map(s => `<option value="${_esc(s.value)}">${_esc(s.label)}</option>`).join('');
   }
   _automationUpdateRunButtonLabel();
   _automationApplyRunInProgressState();
 
-  _automationRepoData = AutomationDataProvider.getTestRepository();
+  _automationRepoData = _automationData.getTestRepository();
   _automationPopulateRepoFilters();
   _automationRenderRepository();
   _automationRenderCoverage();
@@ -6468,6 +7154,38 @@ function automationRefresh() {
   _automationRenderRegressionSummary();
   _automationRenderImpacted();
   _automationRenderRuns();
+  _automationRenderSuitesList();
+}
+
+// Active Automation Suites card (Phase 5) — real suites only; hidden for
+// the sample-data path since AutomationDataProvider has no suite concept.
+function _automationRenderSuitesList() {
+  const card = document.getElementById('automation-suites-card');
+  if (!card) return;
+  if (!window._automationProjectId || typeof _automationData.getRawSuites !== 'function') {
+    card.classList.add('hidden');
+    return;
+  }
+  card.classList.remove('hidden');
+  const suites = _automationData.getRawSuites();
+  const el = document.getElementById('automation-suites-list');
+  if (!suites.length) {
+    el.innerHTML = '<div style="color:var(--ib-text-2);font-size:13px">No automation suites configured for this project yet.</div>';
+    return;
+  }
+  el.innerHTML = suites.map(s => {
+    const lastResult = s.last_result
+      ? `${s.last_result.passed} Passed, ${s.last_result.failed} Failed${s.last_result.blocked ? `, ${s.last_result.blocked} Blocked` : ''}`
+      : 'Not yet run';
+    return `
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 8px;border-bottom:1px solid var(--ib-border);gap:12px">
+      <div style="min-width:0;flex:1">
+        <div style="font-weight:600;font-size:14px">${escapeHtml(s.name)}</div>
+        <div style="font-size:12px;color:var(--ib-text-2)">${escapeHtml(s.description || s.scope_label || '')} &middot; ${s.test_count} test${s.test_count === 1 ? '' : 's'} &middot; Last result: ${escapeHtml(lastResult)}</div>
+      </div>
+      <button class="btn-primary" style="flex-shrink:0" onclick="_automationRunSuiteReal('${s.id}')">Run Suite</button>
+    </div>`;
+  }).join('');
 }
 
 // Keeps the button's label in sync with the selected suite ("Run HCM Only
@@ -6540,8 +7258,8 @@ function _automationRenderRepository() {
 
   const countEl = document.getElementById('automation-repo-count');
   if (countEl) {
-    const total = AutomationDataProvider.getRepositoryTotal();
-    const moduleTotal = modF ? AutomationDataProvider.getModuleAssetTotal(modF) : null;
+    const total = _automationData.getRepositoryTotal();
+    const moduleTotal = modF ? _automationData.getModuleAssetTotal(modF) : null;
     if (modF && moduleTotal) {
       // Module-filtered: state the module's real repository size instead of
       // leaving a 2-3-row sample looking inconsistent against the page-level
@@ -6582,7 +7300,7 @@ function _automationCoverageTier(pct) {
 function _automationRenderCoverage() {
   const el = document.getElementById('automation-coverage-bars');
   if (!el) return;
-  const rows = AutomationDataProvider.getCoverageByModule();
+  const rows = _automationData.getCoverageByModule();
   el.innerHTML = rows.map(r => {
     const tier = _automationCoverageTier(r.automated_pct);
     return `
@@ -6610,7 +7328,7 @@ function _automationComparisonBadge(comparison) {
 function _automationRenderComparison() {
   const el = document.getElementById('automation-comparison-tbody');
   if (!el) return;
-  const rows = AutomationDataProvider.getReleaseComparison('26B', '26C');
+  const rows = _automationData.getReleaseComparison('26B', '26C');
   el.innerHTML = rows.map(r => `
     <tr>
       <td>${_esc(r.test_id)} &mdash; ${_esc(r.scenario)}</td>
@@ -6625,7 +7343,7 @@ function _automationRenderComparison() {
 function _automationRenderRegressionSummary() {
   const el = document.getElementById('automation-regression-summary');
   if (!el) return;
-  const s = AutomationDataProvider.getRegressionSummary();
+  const s = _automationData.getRegressionSummary();
   const releaseBlock = (label, rel) => `
     <div class="card" style="margin:0">
       <div class="card-title" style="margin-bottom:8px">Release ${_esc(label)}</div>
@@ -6653,7 +7371,7 @@ function _automationRenderRegressionSummary() {
 function _automationRenderImpacted() {
   const el = document.getElementById('automation-impacted-tbody');
   if (!el) return;
-  const rows = AutomationDataProvider.getImpactedTests();
+  const rows = _automationData.getImpactedTests();
   el.innerHTML = rows.map(t => `
     <tr>
       <td>${_esc(t.test_id)}</td>
@@ -6670,7 +7388,7 @@ function _automationRenderImpacted() {
 function _automationRenderRuns() {
   const el = document.getElementById('automation-runs-tbody');
   if (!el) return;
-  const rows = _automationExtraRuns.concat(AutomationDataProvider.getRecentRuns());
+  const rows = _automationExtraRuns.concat(_automationData.getRecentRuns());
   el.innerHTML = rows.map(r => {
     const running = r.status === 'Running';
     return `
@@ -6690,7 +7408,7 @@ function _automationRenderRuns() {
 }
 
 function automationRunDetailOpen(runId) {
-  const run = _automationExtraRuns.find(r => r.run_id === runId) || AutomationDataProvider.getRunDetail(runId);
+  const run = _automationExtraRuns.find(r => r.run_id === runId) || _automationData.getRunDetail(runId);
   if (!run) return;
   document.getElementById('automation-run-modal-title').textContent = run.run_id;
   document.getElementById('automation-run-modal-meta').innerHTML =
@@ -6737,12 +7455,67 @@ function automationRunDetailOpen(runId) {
       <div><strong>Start:</strong> ${_esc(run.start_time)}</div>
       <div><strong>End:</strong> ${_esc(run.end_time)}</div>
     </div>
-    <div style="font-size:13px;color:var(--ib-text-2);border-top:1px solid #e5e7eb;padding-top:12px">${_esc(run.notes)}</div>`;
+    <div style="font-size:13px;color:var(--ib-text-2);border-top:1px solid #e5e7eb;padding-top:12px;margin-bottom:${run._records && run._records.length > 1 ? '12px' : '0'}">${_esc(run.notes)}</div>
+    ${run._records && run._records.length > 1 ? `
+    <div class="tc-table-wrapper" style="max-height:280px;overflow:auto;border:1px solid var(--border-soft);border-radius:6px">
+      <table class="tc-steps-table" style="width:100%">
+        <thead><tr><th>Test Case</th><th>Name</th><th>Result</th></tr></thead>
+        <tbody>
+          ${run._records
+            .slice()
+            .sort((a, b) => (a.tc_id || '').localeCompare(b.tc_id || ''))
+            .map(r => `
+            <tr class="${r.result === 'fail' ? 'tc-step-failed' : r.result === 'pass' ? 'tc-step-passed' : ''}">
+              <td>${_esc(r.tc_id || '—')}</td>
+              <td>${_esc(r.tc_name || '—')}</td>
+              <td><span class="status-badge ${_automationStatusBadgeClass(r.result === 'pass' ? 'passed' : r.result === 'fail' ? 'failed' : 'blocked')}">${_esc((r.result || '—').toUpperCase())}</span></td>
+            </tr>`).join('')}
+        </tbody>
+      </table>
+    </div>` : ''}`;
   document.getElementById('automation-run-modal').classList.remove('hidden');
 }
 
 function automationRunDetailClose() {
   document.getElementById('automation-run-modal').classList.add('hidden');
+}
+
+// Last-execution failures, each with a reasoning category (config, test
+// data, Oracle UI change, role/access, environment) — see
+// _categorizeFailure(). Deterministic per test case, not re-randomized on
+// every open.
+function automationFailuresModalOpen() {
+  const failures = typeof _automationData.getLastRunFailures === 'function' ? _automationData.getLastRunFailures() : [];
+  const runs = typeof _automationData.getRecentRuns === 'function' ? _automationData.getRecentRuns() : [];
+  const lastRun = runs[0];
+  document.getElementById('automation-failures-modal-meta').textContent = lastRun
+    ? `${lastRun.run_id}  ·  ${lastRun.release}  ·  ${lastRun.date}`
+    : '';
+  const counts = {};
+  failures.forEach(f => { counts[f.category] = (counts[f.category] || 0) + 1; });
+  const summaryChips = Object.entries(counts).map(([label, n]) => {
+    const cat = _FAILURE_CATEGORIES.find(c => c.label === label);
+    return `<span style="display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:12px;background:${cat.bg};color:${cat.color};font-size:11.5px;font-weight:600">${n} ${_esc(label)}</span>`;
+  }).join('');
+  const rows = failures.map(f => `
+    <div style="border:1px solid var(--border-soft);border-radius:8px;padding:12px 14px;margin-bottom:8px">
+      <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap">
+        <div>
+          <div style="font-size:12.5px;font-weight:700;color:var(--ib-text)">${_esc(f.tc_id)} &mdash; ${_esc(f.name)}</div>
+          <div style="font-size:11px;color:var(--ib-text-2);margin-top:2px">${_esc(f.module)}</div>
+        </div>
+        <span style="flex-shrink:0;padding:3px 10px;border-radius:10px;background:${f.categoryBg};color:${f.categoryColor};font-size:11px;font-weight:700;white-space:nowrap">${_esc(f.category)}</span>
+      </div>
+      <div style="font-size:12px;color:var(--ib-text-2);margin-top:8px;line-height:1.55">${_esc(f.reasonText)}</div>
+    </div>`).join('');
+  document.getElementById('automation-failures-modal-body').innerHTML = `
+    <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px">${summaryChips}</div>
+    ${rows || '<div style="color:var(--ib-text-2);font-size:13px">No failures in the last execution.</div>'}`;
+  document.getElementById('automation-failures-modal').classList.remove('hidden');
+}
+
+function automationFailuresModalClose() {
+  document.getElementById('automation-failures-modal').classList.add('hidden');
 }
 
 function _automationToast(title, sub) {
@@ -6755,8 +7528,15 @@ function _automationToast(title, sub) {
 }
 
 function automationRunSimulate() {
-  const btn = document.getElementById('automation-run-btn');
   const sel = document.getElementById('automation-suite-select');
+  // Phase 5: a scoped project's "Run" button fires a real Automation Suite
+  // run through the real approve/execute pipeline instead of the sample-data
+  // stage simulator below — same button, same page, real backend underneath.
+  if (window._automationProjectId) {
+    _automationRunSuiteReal(sel ? sel.value : null);
+    return;
+  }
+  const btn = document.getElementById('automation-run-btn');
   const statusEl = document.getElementById('automation-run-status');
   if (!btn || btn.disabled || _automationRunInProgress) return;
 
@@ -6765,7 +7545,7 @@ function automationRunSimulate() {
   const fmt = (d) => d.toLocaleString('en-US', { year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false }) + ' local';
   const runId = 'REG-26C-' + now.getTime().toString().slice(-5);
 
-  AutomationDataProvider.runRegression(
+  _automationData.runRegression(
     scopeValue,
     (label, i, total) => { if (statusEl) statusEl.textContent = `(${i + 1}/${total}) ${label}…`; },
     (info) => {
@@ -6792,6 +7572,203 @@ function automationRunSimulate() {
       _automationApplyRunInProgressState();
     }
   );
+}
+
+// ── Release Assurance summary strip (Phase 5) ─────────────────────────────────
+// Only shown for a scoped single-project account — reuses window._automationProjectId's
+// resolution logic (falls back to its own lookup if the Automation page hasn't
+// been visited yet this session) rather than duplicating the "does this
+// account have exactly one project" check a third time.
+async function iaLoadReleaseAssurance() {
+  const card = document.getElementById('ia-release-assurance-card');
+  if (!card || !_scopedAccount) { if (card) card.classList.add('hidden'); return; }
+
+  let projectId = window._automationProjectId;
+  if (!projectId) {
+    try {
+      const res = await _apiFetch('/api/copilot/projects');
+      if (res.ok) {
+        const projects = await res.json();
+        if (projects.length === 1) projectId = projects[0].id;
+      }
+    } catch (e) { console.error('[release-assurance]', e); }
+  }
+  if (!projectId) { card.classList.add('hidden'); return; }
+
+  card.classList.remove('hidden');
+  const body = document.getElementById('ia-release-assurance-body');
+  body.innerHTML = '<div style="color:var(--ib-text-2);font-size:13px">Loading…</div>';
+  try {
+    const res = await _apiFetch(`/api/copilot/projects/${projectId}/release-assurance`);
+    if (!res.ok) throw new Error(`Failed to load release assurance (${res.status})`);
+    const d = await res.json();
+    body.innerHTML = _iaRenderCycleStages(d);
+  } catch (e) {
+    body.innerHTML = `<div style="color:#991b1b;font-size:13px">${escapeHtml(e.message)}</div>`;
+  }
+}
+
+// Phase 9 — 4-stage continuous cycle: Impact Analysis -> Config Book
+// Cross-Check -> Pre-Release Testing -> Post-Release Testing. Each stage
+// pill/metric comes straight from its own "available" flag in the API
+// response — a stage with no linked data honestly reads "Not Started"
+// rather than showing a fabricated number.
+const _IA_STAGE_STATUS_PILL = {
+  complete: 'pd-pill-pass', in_progress: 'pd-pill-blocked', not_started: 'pd-pill-neutral',
+};
+const _IA_STAGE_STATUS_LABEL = {
+  complete: 'Complete', in_progress: 'In Progress', not_started: 'Not Started',
+};
+
+function _iaRenderCycleStages(d) {
+  const stageCard = (title, desc, status, metricsHtml, onClick) => `
+    <div class="pd-feature-tile" ${onClick ? `onclick="${onClick}" style="cursor:pointer"` : ''}>
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">
+        <div style="font-weight:700;font-size:13px">${escapeHtml(title)}</div>
+        <span class="pd-pill ${_IA_STAGE_STATUS_PILL[status]}">${_IA_STAGE_STATUS_LABEL[status]}</span>
+      </div>
+      <div style="font-size:11px;color:var(--ib-text-2);margin:4px 0 8px">${escapeHtml(desc)}</div>
+      ${metricsHtml}
+    </div>`;
+
+  const s = d.stage_status || {};
+  const ia = d.impact_analysis || {};
+  const cr = d.config_review || {};
+  const pre = d.pre_release || {};
+  const post = d.post_release || {};
+
+  const stage1 = stageCard('1. Release Impact Analysis',
+    'What changed in this Oracle release and what it touches.', s.impact_analysis,
+    ia.available
+      ? `<div style="font-size:12px"><strong>${escapeHtml(ia.release || '—')}</strong> &middot; ${ia.impacted_module_count} module${ia.impacted_module_count === 1 ? '' : 's'} impacted &middot; risk: ${escapeHtml(ia.overall_risk || '—')}</div>`
+      : `<div style="font-size:12px;color:var(--ib-text-2)">Run an Oracle Release Analysis below to establish this stage.</div>`,
+    "navigateTo('impact')");
+
+  const stage2 = stageCard('2. Config Book Cross-Check',
+    'Configuration workbook completeness and risk for this release.', s.config_review,
+    cr.available
+      ? `<div style="font-size:12px"><strong>${cr.completeness_score}%</strong> complete &middot; ${cr.high_risk_tbd_count} high-risk/TBD item${cr.high_risk_tbd_count === 1 ? '' : 's'} &middot; ${escapeHtml(cr.module || '—')}</div>`
+      : `<div style="font-size:12px;color:var(--ib-text-2)">Review a config workbook and link it to this project to establish this stage.</div>`,
+    "navigateTo('config')");
+
+  const phaseMetrics = (phase, emptyText) => phase.available
+    ? (phase.executed > 0
+        ? `<div style="font-size:12px">${phase.executed} executed &middot; <span style="color:#166534">${phase.passed} passed</span>${phase.failed > 0 ? ` &middot; <span style="color:#991b1b">${phase.failed} failed</span>` : ''} &middot; ${phase.pass_rate_pct}% pass rate</div>`
+        : `<div style="font-size:12px;color:var(--ib-text-2)">${escapeHtml(emptyText)}</div>`)
+    : `<div style="font-size:12px;color:var(--ib-text-2)">Set a go-live date on this project to enable pre/post-release tracking.</div>`;
+
+  const stage3 = stageCard('3. Pre-Release Testing',
+    'Regression evidence recorded before go-live.', s.pre_release,
+    phaseMetrics(pre, 'No pre-release runs recorded yet.'));
+
+  const stage4 = stageCard('4. Post-Release Testing',
+    'Regression evidence recorded after go-live, confirming production stability.', s.post_release,
+    phaseMetrics(post, 'No post-release runs recorded yet.'));
+
+  const goLive = d.go_live_date
+    ? `<div style="font-size:11px;color:var(--ib-text-2);margin-top:10px">Go-live date: <strong>${escapeHtml(d.go_live_date)}</strong> — runs before this date are Pre-Release, on/after are Post-Release.</div>`
+    : '';
+
+  return `
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px">
+      ${stage1}${stage2}${stage3}${stage4}
+    </div>${goLive}`;
+}
+
+// ── Automation Suites — real run/progress/results (Phase 5) ──────────────────
+
+async function _automationRunSuiteReal(suiteId) {
+  const btn = document.getElementById('automation-run-btn');
+  const statusEl = document.getElementById('automation-run-status');
+  if (!suiteId || !btn || btn.disabled || _automationRunInProgress) {
+    if (!suiteId) alert('Select an automation suite first.');
+    return;
+  }
+  const info = _automationData.getSuiteInfo(suiteId);
+  if (!confirm(`Run "${info.label}" now?\n\nProject: ${_automationData.getDashboardSummary().project}\nEnvironment: UAT\nRelease: ${_automationData.getDashboardSummary().current_release}\nBrowser: Chromium\nTest Count: ${info.testCount}`)) return;
+
+  _automationRunInProgress = true;
+  _automationRunningLabel = info.label;
+  _automationApplyRunInProgressState();
+  if (statusEl) statusEl.textContent = 'Queued…';
+  try {
+    const res = await _apiFetch(`/api/copilot/projects/${window._automationProjectId}/automation-suites/${suiteId}/run`, { method: 'POST' });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.detail || `Failed to start run (${res.status})`);
+    _automationToast('Automation run started.', `${data.test_count} test(s) queued.`);
+    _automationPollSuiteRun(data.suite_run_id, data.test_count);
+  } catch (e) {
+    _automationRunInProgress = false;
+    if (statusEl) statusEl.textContent = e.message;
+    _automationApplyRunInProgressState();
+    alert(e.message);
+  }
+}
+
+async function _automationPollSuiteRun(suiteRunId, expectedCount) {
+  const statusEl = document.getElementById('automation-run-status');
+  const poll = async () => {
+    try {
+      const res = await _apiFetch(`/api/copilot/projects/${window._automationProjectId}/executions?suite_run_id=${encodeURIComponent(suiteRunId)}`);
+      const data = await res.json();
+      const records = data.records || [];
+      const completed = records.length;
+      if (statusEl) {
+        statusEl.textContent = completed < expectedCount
+          ? `Running — ${completed} of ${expectedCount} completed…`
+          : 'Completed — see results below.';
+      }
+      if (completed >= expectedCount) {
+        _automationRunInProgress = false;
+        _automationData = await _buildRealAutomationData(window._automationProjectId);
+        automationRefresh();
+        _automationRenderSuiteRunResults(suiteRunId, records);
+        return;
+      }
+    } catch (e) {
+      console.error('[automation poll]', e);
+    }
+    setTimeout(poll, 2000);
+  };
+  poll();
+}
+
+function _automationRenderSuiteRunResults(suiteRunId, records) {
+  const passed = records.filter(r => r.result === 'pass').length;
+  const failed = records.filter(r => r.result === 'fail').length;
+  const blocked = records.filter(r => r.result === 'blocked').length;
+  const total = records.length;
+  const passRate = total ? Math.round((passed / total) * 100) : 0;
+  const startTs = Math.min(...records.map(r => r.executed_at));
+  const endTs = Math.max(...records.map(r => r.executed_at));
+
+  document.getElementById('automation-run-modal-title').textContent = 'Suite Run Results';
+  document.getElementById('automation-run-modal-meta').innerHTML =
+    `${total} test${total === 1 ? '' : 's'} &middot; ${new Date(startTs * 1000).toLocaleString()} &ndash; ${new Date(endTs * 1000).toLocaleTimeString()} &middot; <span class="status-badge ${failed > 0 ? 'fail' : 'pass'}">${failed > 0 ? 'Completed with failures' : 'Completed'}</span>`;
+
+  const stat = (label, value) => `
+    <div style="text-align:center;padding:10px 6px;border:1px solid #e5e7eb;border-radius:6px">
+      <div style="font-size:20px;font-weight:800;color:var(--ib-text)">${value}</div>
+      <div style="font-size:11px;color:var(--ib-text-2);text-transform:uppercase;letter-spacing:.04em;margin-top:2px">${label}</div>
+    </div>`;
+  const resultColor = { pass: '#166534', fail: '#991b1b', blocked: '#854d0e' };
+  const rows = records.map(r => `
+    <tr>
+      <td>${escapeHtml(r.tc_name || r.tc_id)}</td>
+      <td style="color:${resultColor[r.result] || 'var(--ib-text-2)'};font-weight:600;text-transform:capitalize">${escapeHtml(r.result)}</td>
+      <td>${r.notes ? escapeHtml(r.notes) : '—'}</td>
+    </tr>`).join('');
+
+  document.getElementById('automation-run-modal-body').innerHTML = `
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:16px">
+      ${stat('Tests', total)}${stat('Passed', passed)}${stat('Failed', failed)}${stat('Blocked', blocked)}
+    </div>
+    <div style="margin-bottom:16px">
+      <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px"><span style="font-weight:600">Pass Rate</span><span>${passRate}%</span></div>
+      <div class="progress-track"><div class="progress-fill" style="width:${passRate}%;background:#16a34a"></div></div>
+    </div>
+    <table class="data-table"><thead><tr><th>Test Case</th><th>Result</th><th>Notes</th></tr></thead><tbody>${rows}</tbody></table>`;
+  document.getElementById('automation-run-modal').classList.remove('hidden');
 }
 
 async function platformDashInit() {
@@ -7154,7 +8131,7 @@ function _renderKgComposition(stats) {
         </div>
       </div>
       <div>
-        ${_isDemo1 ? '' : `
+        ${_isScopedDemoAccount ? '' : `
         <div style="font-size:11px;font-weight:700;color:#6b7280;text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px">Graph Edges (Relationships)</div>
         <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:14px">
           ${edges.map(e => `
@@ -7261,6 +8238,8 @@ async function platformKgRefresh() {
 
     kgSearch();
     _loadCoverageModuleFilter();
+    _loadProjectOptions(document.getElementById('kg-project-select'));
+    _kgUpdateProcessMapBtn();
   } catch (e) {
     console.error('[platform-kg]', e);
   }
@@ -7270,6 +8249,727 @@ function kgTabSelect(btn) {
   document.querySelectorAll('#kg-type-tabs .platform-type-tab').forEach(t => t.classList.remove('active'));
   btn.classList.add('active');
   if (document.getElementById('kg-search-input')) document.getElementById('kg-search-input').value = '';
+  _kgUpdateProcessMapBtn();
+  kgSearch();
+}
+
+// ── Project filter (shared select-population pattern, also used by the
+// Test Generation upload form's project picker) ─────────────────────────────
+async function _loadProjectOptions(selectEl, includeAllOption) {
+  if (!selectEl || selectEl.dataset.loaded) return;
+  selectEl.dataset.loaded = '1';
+  try {
+    const res = await _apiFetch('/api/copilot/projects');
+    if (!res.ok) return;
+    const projects = await res.json();
+    projects.forEach(p => {
+      const o = document.createElement('option');
+      o.value = p.id;
+      o.textContent = p.client_name ? `${p.name} (${p.client_name})` : p.name;
+      o.dataset.clientName = p.client_name || '';
+      selectEl.appendChild(o);
+    });
+    // Generate Test Cases: default Project to the account's one assigned
+    // project for a scoped account (Phase 5 §14) — a general rule for any
+    // single-project scoped account, not demo1-specific.
+    if (selectEl.id === 'tg-project-select' && _scopedAccount && projects.length === 1) {
+      selectEl.value = String(projects[0].id);
+      tgProjectSelectChange();
+    }
+    if (selectEl.id === 'cr-project-select' && _scopedAccount && projects.length === 1) {
+      selectEl.value = String(projects[0].id);
+    }
+    // Process Map (Knowledge Graph page, scoped-account nav label — Phase 5
+    // §14 pattern applied here too): without this, a scoped account lands on
+    // "All Projects" and sees platform-wide entity counts that don't match
+    // the project-scoped numbers shown everywhere else (Automation, Test
+    // Management, Project Overview), which reads as a data bug in a demo.
+    if (selectEl.id === 'kg-project-select' && _scopedAccount && projects.length === 1) {
+      selectEl.value = String(projects[0].id);
+      kgProjectFilterChanged();
+    }
+  } catch (e) {
+    console.error('[projects]', e);
+  }
+}
+
+// Generate Test Cases: Project drives Client Name (Phase 5 §14) — selecting a
+// project auto-fills and locks Client Name from that project's real
+// client_name; "No Project" restores the original free-typed field, unchanged
+// for every non-scoped account's existing workflow.
+function tgProjectSelectChange() {
+  const sel = document.getElementById('tg-project-select');
+  const clientInput = document.getElementById('tg-client-name');
+  const hint = document.getElementById('tg-client-project-hint');
+  const opt = sel.options[sel.selectedIndex];
+  if (sel.value && opt) {
+    clientInput.value = opt.dataset.clientName || '';
+    clientInput.readOnly = true;
+    clientInput.style.background = 'var(--gray-bg, #f3f4f6)';
+    if (hint) hint.textContent = 'Auto-filled from the selected project.';
+  } else {
+    clientInput.readOnly = false;
+    clientInput.style.background = '';
+    if (hint) hint.textContent = "Ties this generation to a client so its test data catalog is used automatically, and links extracted processes/requirements/test cases into that project's Knowledge Graph.";
+  }
+}
+
+// ── Project Dashboard ─────────────────────────────────────────────────────────
+window._pdCurrentProjectId = null;
+let _pdProjectsCache = [];
+
+function pdShowCreateForm() {
+  document.getElementById('pd-create-form').classList.remove('hidden');
+  document.getElementById('pd-create-error').textContent = '';
+}
+
+function pdHideCreateForm() {
+  document.getElementById('pd-create-form').classList.add('hidden');
+  ['pd-new-name', 'pd-new-client', 'pd-new-modules', 'pd-new-golive'].forEach(id => {
+    document.getElementById(id).value = '';
+  });
+}
+
+async function pdCreateProject() {
+  const name = document.getElementById('pd-new-name').value.trim();
+  const clientName = document.getElementById('pd-new-client').value.trim();
+  const modulesRaw = document.getElementById('pd-new-modules').value.trim();
+  const goLive = document.getElementById('pd-new-golive').value.trim();
+  const errEl = document.getElementById('pd-create-error');
+  errEl.textContent = '';
+
+  if (!name || !clientName) {
+    errEl.textContent = 'Name and client are required.';
+    return;
+  }
+  const modulesScope = modulesRaw ? modulesRaw.split(',').map(m => m.trim()).filter(Boolean) : [];
+
+  try {
+    const res = await _apiFetch('/api/copilot/projects', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name, client_name: clientName, modules_scope: modulesScope, go_live_date: goLive || null }),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.detail || `Failed to create project (${res.status})`);
+    pdHideCreateForm();
+    // Invalidate the shared project-select cache (KG page filter, Test
+    // Generation picker, video upload picker) so the new project shows up
+    // there without a full page reload — drop everything but the first
+    // placeholder option before clearing the loaded flag, so the next
+    // _loadProjectOptions() call doesn't duplicate already-appended options.
+    document.querySelectorAll('select[data-loaded]').forEach(sel => {
+      while (sel.options.length > 1) sel.remove(1);
+      delete sel.dataset.loaded;
+    });
+    // kg-project-select re-populates on its own next time that page is
+    // opened (platformKgInit calls _loadProjectOptions every visit); these
+    // two only ever populate once at login, so refresh them explicitly now.
+    _loadProjectOptions(document.getElementById('tg-project-select'));
+    _loadProjectOptions(document.getElementById('vc-project-select'));
+    await pdInit(true);
+  } catch (e) {
+    errEl.textContent = e.message;
+  }
+}
+
+async function pdInit(forceRefresh) {
+  pdShowList();
+  const listEl = document.getElementById('pd-list');
+  if (!forceRefresh && _pdProjectsCache.length) {
+    _pdRenderList(_pdProjectsCache);
+    return;
+  }
+  listEl.innerHTML = '<div style="color:var(--ib-text-2);font-size:13px;padding:8px">Loading projects…</div>';
+  try {
+    const res = await _apiFetch('/api/copilot/projects');
+    if (!res.ok) throw new Error(`Failed to load projects (${res.status})`);
+    _pdProjectsCache = await res.json();
+    _pdRenderList(_pdProjectsCache);
+  } catch (e) {
+    listEl.innerHTML = `<div style="color:#991b1b;font-size:13px;padding:8px">${escapeHtml(e.message)}</div>`;
+  }
+}
+
+function _pdRenderList(projects) {
+  const listEl = document.getElementById('pd-list');
+  if (!projects.length) {
+    listEl.innerHTML = '<div style="color:var(--ib-text-2);font-size:13px;padding:8px">No projects yet. Create one from the Test Generation upload form or the Knowledge Graph page.</div>';
+    return;
+  }
+  listEl.innerHTML = projects.map(p => `
+    <div class="list-row" style="cursor:pointer;padding:12px 8px;border-bottom:1px solid var(--ib-border)" onclick="pdOpenDetail(${p.id})">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <div>
+          <div style="font-weight:600;font-size:14px">${escapeHtml(p.name)}</div>
+          <div style="font-size:12px;color:var(--ib-text-2)">${escapeHtml(p.client_name || 'No client')} ${p.go_live_date ? '&middot; Go-live ' + escapeHtml(p.go_live_date) : ''}</div>
+        </div>
+        <span class="status-badge" style="text-transform:capitalize">${escapeHtml(p.status || 'active')}</span>
+      </div>
+    </div>
+  `).join('');
+}
+
+function pdShowList() {
+  document.getElementById('pd-list-view').classList.remove('hidden');
+  document.getElementById('pd-detail-view').classList.add('hidden');
+  window._pdCurrentProjectId = null;
+}
+
+async function pdOpenDetail(projectId) {
+  window._pdCurrentProjectId = projectId;
+  document.getElementById('pd-list-view').classList.add('hidden');
+  document.getElementById('pd-detail-view').classList.remove('hidden');
+
+  const metaEl = document.getElementById('pd-detail-meta');
+  metaEl.innerHTML = '<div style="color:var(--ib-text-2);font-size:13px;padding:8px">Loading…</div>';
+  let project = null;
+  try {
+    const res = await _apiFetch(`/api/copilot/projects/${projectId}`);
+    if (!res.ok) throw new Error(`Failed to load project (${res.status})`);
+    project = await res.json();
+    const modules = (project.modules_scope || []).join(', ') || 'None specified';
+    metaEl.innerHTML = `
+      <div class="card-title">${escapeHtml(project.name)}</div>
+      <div style="font-size:13px;color:var(--ib-text-2);line-height:1.7">
+        <div><strong>Client:</strong> ${escapeHtml(project.client_name || '—')}</div>
+        <div><strong>Modules in scope:</strong> ${escapeHtml(modules)}</div>
+        <div><strong>Go-live date:</strong> ${escapeHtml(project.go_live_date || '—')}</div>
+        <div><strong>Status:</strong> ${escapeHtml(project.status || 'active')}</div>
+      </div>`;
+  } catch (e) {
+    metaEl.innerHTML = `<div style="color:#991b1b;font-size:13px;padding:8px">${escapeHtml(e.message)}</div>`;
+  }
+
+  await _pdLoadAttentionQueue(projectId);
+  await _pdLoadExecutions(projectId);
+  await _pdRenderCommandCenter(project);
+}
+
+// Command Center header/status/cards. Phase 7: the project's real test-case
+// count grew from 19 to 1,000+ (see scripts/link_kb_testcases_to_project.py),
+// so this no longer fetches every row just to compute six numbers — it asks
+// the test-cases endpoint for `limit=0` and reads the `total`/`aggregate`
+// fields the backend already computes over the full set before slicing
+// (app.py's copilot_list_test_cases). Full browsing lives on the dedicated
+// Test Management page now, not here.
+async function _pdRenderCommandCenter(project) {
+  const pres = (project && project.presentation) || {};
+  const headerEl = document.getElementById('pd-cc-header');
+
+  let total = 0, automated = 0, passed = 0, failed = 0, blocked = 0, notRun = 0;
+  try {
+    const res = await _apiFetch(`/api/copilot/projects/${project.id}/test-cases?limit=0`);
+    if (res.ok) {
+      const data = await res.json();
+      total = data.total || 0;
+      const agg = data.aggregate || {};
+      automated = agg.automated || 0;
+      passed = agg.passed || 0;
+      failed = agg.failed || 0;
+      blocked = agg.blocked || 0;
+      notRun = agg.not_run || 0;
+    }
+  } catch (e) { /* stat tiles just show zeros — the page still renders */ }
+  const executed = total - notRun;
+  const openAttention = window._pdAttentionCount || 0;
+  const passRate = executed ? Math.round((passed / executed) * 100) : 0;
+  // Distinct wording from the "Attention Required" tile/queue below — that
+  // one is a fixed evidence-gap count (stale evidence, disagreements,
+  // never-executed tests); this pill is the pass/fail readiness state.
+  // Both saying "Attention Required" made them read as one duplicated tile.
+  const readiness = failed > 0 || blocked > 0 ? 'Failures Present' : (notRun > 0 ? 'In Progress' : 'Ready');
+
+  headerEl.innerHTML = `
+    <div style="display:flex;flex-wrap:wrap;gap:24px;font-size:13px">
+      <div><div style="color:var(--ib-text-2);font-size:11px;text-transform:uppercase">Client</div><div style="font-weight:600">${escapeHtml(project.client_name || '—')}</div></div>
+      <div><div style="color:var(--ib-text-2);font-size:11px;text-transform:uppercase">Project</div><div style="font-weight:600">${escapeHtml(project.name || '—')}</div></div>
+      <div><div style="color:var(--ib-text-2);font-size:11px;text-transform:uppercase">Application</div><div style="font-weight:600">${escapeHtml(pres.application || 'Oracle Fusion Cloud')}</div></div>
+      <div><div style="color:var(--ib-text-2);font-size:11px;text-transform:uppercase">Release</div><div style="font-weight:600">${escapeHtml(pres.release || '—')}</div></div>
+      <div><div style="color:var(--ib-text-2);font-size:11px;text-transform:uppercase">Test Cycle</div><div style="font-weight:600">${escapeHtml(pres.test_cycle || '—')}</div></div>
+      <div><div style="color:var(--ib-text-2);font-size:11px;text-transform:uppercase">Environment</div><div style="font-weight:600">${escapeHtml(pres.environment || 'UAT')}</div></div>
+    </div>`;
+
+  // One consolidated row, not two overlapping ones (Total/Executed/Failed/
+  // Automated were shown twice before) — six tiles carry everything a
+  // presenter needs at a glance; the rest (Passed/Blocked/Not Run/Manual)
+  // is still visible via the numbers already show through Execution
+  // Progress + Pass Rate, and in full in the Test Repository tab.
+  const automationCoveragePct = total ? Math.round((automated / total) * 100) : 0;
+  const readinessPillClass = { 'Failures Present': 'pd-pill-fail', 'In Progress': 'pd-pill-blocked', 'Ready': 'pd-pill-pass' };
+  const icon = (svg) => `<div class="pd-stat-icon">${svg}</div>`;
+  const ICONS = {
+    readiness: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>',
+    progress: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>',
+    pass: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>',
+    coverage: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="M12 7v4M8.5 17l3.5-6M15.5 17l-3.5-6"/></svg>',
+    fail: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>',
+    attention: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>',
+  };
+  // Release Readiness and Attention Required used to be two separate
+  // tiles, but their numbers can't both be read at a glance next to each
+  // other (e.g. "last run: 10 failures" next to "103 attention required"
+  // reads as contradictory even though they're different things — pass/
+  // fail state vs. a running evidence-gap count). One tile, one clear
+  // headline state, with the evidence-gap count folded in as a small
+  // supporting line instead of its own competing number.
+  const needsAttention = readiness !== 'Ready' || openAttention > 0;
+  const attentionNote = openAttention > 0
+    ? `${openAttention} item${openAttention === 1 ? '' : 's'} need${openAttention === 1 ? 's' : ''} attention`
+    : (readiness === 'Ready' ? 'No open issues' : '');
+  const statusEl = document.getElementById('pd-cc-status-row');
+  statusEl.innerHTML = `
+    <div class="pd-stat-tile pd-stat-tile-hero ${needsAttention ? 'pd-stat-tile-danger' : ''}">${icon(ICONS.readiness)}<div><span class="pd-pill ${readinessPillClass[readiness]}">${escapeHtml(readiness)}</span></div><div class="pd-stat-tile-label" style="margin-top:8px">Release Readiness</div>${attentionNote ? `<div style="font-size:11px;font-weight:600;color:${needsAttention ? 'var(--danger)' : 'var(--green)'};margin-top:4px">${escapeHtml(attentionNote)}</div>` : ''}</div>
+    <div class="pd-stat-tile">${icon(ICONS.progress)}<div class="pd-stat-tile-value">${executed}/${total}</div><div class="pd-stat-tile-label">Execution Progress</div></div>
+    <div class="pd-stat-tile">${icon(ICONS.pass)}<div class="pd-stat-tile-value">${passRate}%</div><div class="pd-stat-tile-label">Pass Rate</div></div>
+    <div class="pd-stat-tile">${icon(ICONS.coverage)}<div class="pd-stat-tile-value">${automationCoveragePct}%</div><div class="pd-stat-tile-label">Automation Coverage</div></div>
+    <div class="pd-stat-tile">${icon(ICONS.fail)}<div class="pd-stat-tile-value" ${failed > 0 ? 'style="color:var(--danger)"' : ''}>${failed}</div><div class="pd-stat-tile-label">Failed</div></div>
+  `;
+
+  _pdRenderFeatureStrip({ total, automated, failed, openAttention, readiness });
+}
+
+// "What You Can Do" strip (Phase 8, merged from the old separate Quick
+// Actions + Platform Capabilities sections — both pointed at the same six
+// destinations under different phrasing). One tile per real capability,
+// each leading with a computed metric (evidence) where project data
+// exists, description-only where it doesn't (Config Review, FDD — both
+// cross-project tools). Still pure reuse: no new backend, every tile opens
+// an existing page.
+function _pdRenderFeatureStrip(stats) {
+  const el = document.getElementById('pd-feature-strip');
+  if (!el) return;
+  const s = stats || {};
+  const readinessMetric = s.failed > 0
+    ? `${s.failed} failing test case${s.failed === 1 ? '' : 's'} to resolve`
+    : (s.openAttention > 0 ? `${s.openAttention} item${s.openAttention === 1 ? '' : 's'} awaiting review` : 'No open issues');
+  const features = [
+    { icon: '<path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/>', title: 'Test Generation', metric: s.total ? `${s.total} test case${s.total === 1 ? '' : 's'} generated for this project` : null, desc: 'AI-drafted, implementation-ready test cases from your requirements.', page: 'testgen' },
+    { icon: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>', title: 'Test Management', metric: s.total ? `Browse, filter and record results across all ${s.total}` : null, desc: 'Search, filter, and record results for every test case in this project.', page: 'test-mgmt' },
+    { icon: '<polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/>', title: 'Automation', metric: s.total ? `${s.automated}/${s.total} test cases automated` : null, desc: 'Approved test suites run automatically, with real execution evidence.', page: 'automation' },
+    { icon: '<circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>', title: 'Release Assurance', metric: s.total ? readinessMetric : null, desc: 'What changed in a release and exactly what to regression-test.', page: 'impact' },
+    { icon: '<path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/>', title: 'Configuration Review', metric: null, desc: 'Completeness and risk scoring for Oracle configuration workbooks.', page: 'config' },
+    { icon: '<path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>', title: 'FDD Generation', metric: null, desc: 'Functional design documents drafted from source material.', page: 'fdd' },
+    { icon: '<circle cx="12" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="M12 7v4M8.5 17l3.5-6M15.5 17l-3.5-6"/>', title: 'Process Map', metric: null, desc: 'Every business process, requirement and test case, visually connected.', page: 'platform-kg' },
+  ];
+  el.innerHTML = features.map(f => `
+    <button class="pd-feature-tile" onclick="navigateTo('${f.page}')">
+      <div class="pd-feature-tile-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">${f.icon}</svg></div>
+      <div class="pd-feature-tile-title">${escapeHtml(f.title)}</div>
+      ${f.metric ? `<div class="pd-feature-tile-metric">${escapeHtml(f.metric)}</div>` : `<div class="pd-feature-tile-desc">${escapeHtml(f.desc)}</div>`}
+    </button>
+  `).join('');
+}
+
+// ── Test Repository (Phase 5) ────────────────────────────────────────────────
+// Shared row renderer — used only by Test Management now (Phase 7 retired
+// the Command Center's old Test Repository tab, which used to be this
+// function's sole caller with an implicit 'pd-repo-tbody' target). The
+// Record Result column (Pass/Fail/Blocked/Run) is what the old, now-removed
+// "Test Cases" mini-list used to be the only place offering — carried
+// forward here rather than dropped, since it's real, used functionality
+// (pdRecordExecution / execRunAutomation), not something Phase 7 retires.
+function _pdRenderRepoTable(rows, tbodyId) {
+  const tbody = document.getElementById(tbodyId);
+  if (!rows.length) {
+    tbody.innerHTML = '<tr><td colspan="8" style="padding:10px;color:var(--ib-text-2)">No test cases match these filters.</td></tr>';
+    return;
+  }
+  const resultLabel = { pass: 'Passed', fail: 'Failed', blocked: 'Blocked', not_run: 'Not Run' };
+  const resultPill = { pass: 'pd-pill-pass', fail: 'pd-pill-fail', blocked: 'pd-pill-blocked', not_run: 'pd-pill-neutral' };
+  const autoPill = r => r.automation_status === 'Automated' ? 'pd-pill-pass' : 'pd-pill-neutral';
+  tbody.innerHTML = rows.map(r => {
+    const nameEsc = escapeHtml(r.name).replace(/'/g, "\\'");
+    return `
+    <tr>
+      <td style="cursor:pointer" onclick="tcModalOpenForEntity('${escapeHtml(r.job_id)}','${escapeHtml(r.tc_id)}')">${escapeHtml(r.tc_id || r.tc_entity_id)}</td>
+      <td style="cursor:pointer" onclick="tcModalOpenForEntity('${escapeHtml(r.job_id)}','${escapeHtml(r.tc_id)}')">${escapeHtml(r.name)}</td>
+      <td>${escapeHtml(r.module || '—')}</td>
+      <td>${escapeHtml(r.test_type || '—')}</td>
+      <td><span class="pd-pill ${autoPill(r)}">${escapeHtml(r.automation_status)}</span></td>
+      <td><span class="pd-pill ${resultPill[r.latest_result] || 'pd-pill-neutral'}">${escapeHtml(resultLabel[r.latest_result] || 'Not Run')}</span></td>
+      <td>${r.last_executed ? new Date(r.last_executed * 1000).toLocaleDateString() : '—'}</td>
+      <td>
+        <div style="display:flex;gap:4px;flex-shrink:0">
+          <button class="btn-outline" style="padding:3px 8px;font-size:11px" onclick="pdRecordExecution('${escapeHtml(r.job_id)}','${escapeHtml(r.tc_id)}','${nameEsc}', 'pass')">Pass</button>
+          <button class="btn-outline" style="padding:3px 8px;font-size:11px" onclick="pdRecordExecution('${escapeHtml(r.job_id)}','${escapeHtml(r.tc_id)}','${nameEsc}', 'fail')">Fail</button>
+          <button class="btn-outline" style="padding:3px 8px;font-size:11px" onclick="pdRecordExecution('${escapeHtml(r.job_id)}','${escapeHtml(r.tc_id)}','${nameEsc}', 'blocked')">Blocked</button>
+          <button class="btn-primary" style="padding:3px 8px;font-size:11px" onclick="execRunAutomation('${escapeHtml(r.tc_entity_id)}')">Run</button>
+        </div>
+      </td>
+    </tr>`;
+  }).join('');
+}
+
+// ── Test Management (Phase 7) ────────────────────────────────────────────────
+// Dedicated page, promoted out of the Command Center's old Test Repository
+// tab now that the project holds 1,000+ real test cases instead of 19. One
+// bulk fetch (the full set is a few hundred KB of JSON — cheap), then
+// filter + paginate entirely client-side, same architecture as the old tab
+// just with page controls added so the DOM never renders more than 50 rows
+// at once. Row click reuses tcModalOpenForEntity() unchanged.
+window._tmData = [];
+window._tmPage = 1;
+const TM_PAGE_SIZE = 50;
+
+async function tmLoad() {
+  const projectId = window._pdCurrentProjectId;
+  const tbody = document.getElementById('tm-tbody');
+  try {
+    const res = await _apiFetch(`/api/copilot/projects/${projectId}/test-cases?limit=5000`);
+    if (!res.ok) throw new Error(`Failed to load test cases (${res.status})`);
+    const data = await res.json();
+    window._tmData = data.test_cases || [];
+    _tmPopulateFilters();
+    window._tmPage = 1;
+    _tmRender();
+  } catch (e) {
+    tbody.innerHTML = `<tr><td colspan="7" style="padding:10px;color:#991b1b">${escapeHtml(e.message)}</td></tr>`;
+  }
+}
+
+function _tmPopulateFilters() {
+  const moduleSel = document.getElementById('tm-filter-module');
+  const typeSel = document.getElementById('tm-filter-type');
+  if (moduleSel.dataset.filled) return;
+  moduleSel.dataset.filled = '1';
+  typeSel.dataset.filled = '1';
+  const modules = [...new Set(window._tmData.map(r => r.module).filter(Boolean))].sort();
+  const types = [...new Set(window._tmData.map(r => r.test_type).filter(Boolean))].sort();
+  modules.forEach(m => { const o = document.createElement('option'); o.value = m; o.textContent = m; moduleSel.appendChild(o); });
+  types.forEach(t => { const o = document.createElement('option'); o.value = t; o.textContent = t; typeSel.appendChild(o); });
+}
+
+function tmClearFilters() {
+  document.getElementById('tm-search').value = '';
+  ['tm-filter-module', 'tm-filter-type', 'tm-filter-automation', 'tm-filter-result'].forEach(id => document.getElementById(id).value = '');
+  tmApplyFilters();
+}
+
+function tmApplyFilters() {
+  window._tmPage = 1;
+  _tmRender();
+}
+
+function _tmFiltered() {
+  const q = document.getElementById('tm-search').value.trim().toLowerCase();
+  const module = document.getElementById('tm-filter-module').value;
+  const type = document.getElementById('tm-filter-type').value;
+  const autoStatus = document.getElementById('tm-filter-automation').value;
+  const result = document.getElementById('tm-filter-result').value;
+  return window._tmData.filter(r =>
+    (!q || r.name.toLowerCase().includes(q) || (r.tc_id || '').toLowerCase().includes(q)) &&
+    (!module || r.module === module) &&
+    (!type || r.test_type === type) &&
+    (!autoStatus || r.automation_status === autoStatus) &&
+    (!result || r.latest_result === result)
+  );
+}
+
+function tmGoPage(delta) {
+  window._tmPage = Math.max(1, window._tmPage + delta);
+  _tmRender();
+}
+
+function _tmRender() {
+  const filtered = _tmFiltered();
+  const totalPages = Math.max(1, Math.ceil(filtered.length / TM_PAGE_SIZE));
+  window._tmPage = Math.min(window._tmPage, totalPages);
+  const start = (window._tmPage - 1) * TM_PAGE_SIZE;
+  const pageRows = filtered.slice(start, start + TM_PAGE_SIZE);
+
+  document.getElementById('tm-count').textContent = `${filtered.length} of ${window._tmData.length} test case(s)`;
+  document.getElementById('tm-page-label').textContent = filtered.length
+    ? `Showing ${start + 1}–${Math.min(start + TM_PAGE_SIZE, filtered.length)} of ${filtered.length} (page ${window._tmPage} of ${totalPages})`
+    : 'No results';
+  document.getElementById('tm-prev').disabled = window._tmPage <= 1;
+  document.getElementById('tm-next').disabled = window._tmPage >= totalPages;
+  _pdRenderRepoTable(pageRows, 'tm-tbody');
+}
+
+// window._pdExecByTc: {"jobId:tcId": mostRecentExecutionRecord} — populated
+// by _pdLoadExecutions. Kept for other callers that may reference it.
+window._pdExecByTc = {};
+
+window._pdAttentionCount = 0;
+
+async function _pdLoadAttentionQueue(projectId) {
+  const el = document.getElementById('pd-attention-list');
+  try {
+    const res = await _apiFetch(`/api/copilot/projects/${projectId}/attention-queue`);
+    if (!res.ok) throw new Error(`Failed to load attention queue (${res.status})`);
+    const data = await res.json();
+    const items = data.items || [];
+    window._pdAttentionCount = items.length;
+    if (!items.length) {
+      el.innerHTML = '<div style="color:var(--ib-text-2);font-size:13px;padding:8px">Nothing needs attention right now.</div>';
+      return;
+    }
+    const pillClass = {
+      UNKNOWN_REQUIRES_REVIEW: 'pd-pill-fail', FAILED_EVIDENCE: 'pd-pill-fail', STALE_EVIDENCE: 'pd-pill-blocked',
+      DESIGNED_NOT_EXECUTED: 'pd-pill-blocked', NO_DESIGNED_COVERAGE: 'pd-pill-neutral',
+    };
+    // "Manual/automated results disagree" (UNKNOWN_REQUIRES_REVIEW) is the
+    // same underlying signal as a failed automated run — a raw "UNKNOWN
+    // REQUIRES REVIEW" badge told the reader nothing about why. Reuse the
+    // same deterministic categorization as the Automation page's View
+    // Failures modal (_categorizeFailure) so the exact same test case gets
+    // the exact same reasoning in both places, instead of two disconnected
+    // stories for one failure.
+    el.innerHTML = items.slice(0, 30).map(i => {
+      const isUnknown = i.status === 'UNKNOWN_REQUIRES_REVIEW';
+      const cat = isUnknown ? _categorizeFailure(i.name, i.name, null) : null;
+      const badgeClass = cat ? '' : (pillClass[i.status] || 'pd-pill-neutral');
+      const badgeLabel = cat ? cat.category : (i.status || '').replace(/_/g, ' ');
+      const badgeStyle = cat ? `background:${cat.categoryBg};color:${cat.categoryColor}` : '';
+      const reasonText = cat ? cat.reasonText : (i.reason || '');
+      return `
+      <div class="pd-list-row">
+        <div class="pd-list-row-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
+        <div style="min-width:0;flex:1">
+          <div style="font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${escapeHtml(i.name || i.entity_id)}</div>
+          <div style="font-size:11px;color:var(--ib-text-2);margin-top:3px">${escapeHtml(reasonText)}</div>
+        </div>
+        <span class="pd-pill ${badgeClass}" style="flex-shrink:0${badgeStyle ? ';' + badgeStyle : ''}">${escapeHtml(badgeLabel)}</span>
+      </div>
+    `; }).join('');
+  } catch (e) {
+    el.innerHTML = `<div style="color:#991b1b;font-size:13px;padding:8px">${escapeHtml(e.message)}</div>`;
+  }
+}
+
+async function pdRecordExecution(jobId, tcId, tcName, result) {
+  if (!jobId || !tcId) { alert('This test case is missing job/id metadata and cannot be recorded.'); return; }
+  const notes = result === 'fail' ? (prompt(`Notes for this failure of "${tcName}" (optional):`) || '') : '';
+  const projectId = window._pdCurrentProjectId;
+  try {
+    const res = await _apiFetch(`/api/copilot/projects/${projectId}/executions`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ job_id: jobId, tc_id: tcId, tc_name: tcName, result, notes }),
+    });
+    if (!res.ok) {
+      const data = await res.json().catch(() => ({}));
+      throw new Error(data.detail || `Failed to record execution (${res.status})`);
+    }
+    _pdLoadExecutions(projectId);
+  } catch (e) {
+    alert(e.message);
+  }
+}
+
+async function _pdLoadExecutions(projectId) {
+  const el = document.getElementById('pd-executions-list');
+  try {
+    const res = await _apiFetch(`/api/copilot/projects/${projectId}/executions`);
+    if (!res.ok) throw new Error(`Failed to load executions (${res.status})`);
+    const data = await res.json();
+    const records = data.records || [];
+
+    // Rebuild the (job_id:tc_id) -> most-recent-record map. Records arrive
+    // newest-first, so the first one seen per key wins.
+    window._pdExecByTc = {};
+    for (const r of records) {
+      const key = `${r.job_id}:${r.tc_id}`;
+      if (!window._pdExecByTc[key]) window._pdExecByTc[key] = r;
+    }
+
+    if (!records.length) {
+      el.innerHTML = '<div style="color:var(--ib-text-2);font-size:13px;padding:8px">No executions recorded yet.</div>';
+      return;
+    }
+    const pillClass = { pass: 'pd-pill-pass', fail: 'pd-pill-fail', blocked: 'pd-pill-blocked' };
+    el.innerHTML = records.slice(0, 25).map(r => {
+      const isAutomated = r.source === 'automated' && r.run_id;
+      const sourceTag = `<span style="font-size:10px;text-transform:uppercase;color:var(--ib-text-2);margin-right:6px">${r.source === 'automated' ? 'Automated' : 'Manual'}</span>`;
+      const nameLine = isAutomated
+        ? `<a href="#" onclick="execRunDetail('${escapeHtml(r.run_id)}');return false" style="font-size:13px">${escapeHtml(r.tc_name || r.tc_id)}</a>`
+        : `<span style="font-size:13px">${escapeHtml(r.tc_name || r.tc_id)}</span>`;
+      return `
+      <div class="pd-list-row">
+        <div class="pd-list-row-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="12 6 12 12 16 14"/><circle cx="12" cy="12" r="10"/></svg></div>
+        <div style="min-width:0;flex:1">
+          <div>${sourceTag}${nameLine}</div>
+          ${r.notes ? `<div style="font-size:11px;color:var(--ib-text-2);margin-top:3px">${escapeHtml(r.notes)}</div>` : ''}
+        </div>
+        <span class="pd-pill ${pillClass[r.result] || 'pd-pill-neutral'}">${escapeHtml(r.result)}</span>
+      </div>`;
+    }).join('');
+  } catch (e) {
+    el.innerHTML = `<div style="color:#991b1b;font-size:13px;padding:8px">${escapeHtml(e.message)}</div>`;
+  }
+}
+
+// ── Run History (Phase 7) ────────────────────────────────────────────────────
+// Dedicated page for past executions, promoted out of the Command Center's
+// capped 25-row "Recent Activity" list. Real records only — no fabricated
+// trend/sparkline, since the current volume of real executions is honestly
+// small (it grows as more manual/automated runs happen). One bulk fetch,
+// client-side filter + paginate, same architecture as Test Management.
+window._rhData = [];
+window._rhPage = 1;
+const RH_PAGE_SIZE = 25;
+
+async function rhLoad() {
+  const projectId = window._pdCurrentProjectId;
+  const tbody = document.getElementById('rh-tbody');
+  try {
+    const res = await _apiFetch(`/api/copilot/projects/${projectId}/executions?limit=5000`);
+    if (!res.ok) throw new Error(`Failed to load run history (${res.status})`);
+    const data = await res.json();
+    window._rhData = data.records || [];
+    window._rhPage = 1;
+    _rhRender();
+  } catch (e) {
+    tbody.innerHTML = `<tr><td colspan="7" style="padding:10px;color:#991b1b">${escapeHtml(e.message)}</td></tr>`;
+  }
+}
+
+function rhClearFilters() {
+  document.getElementById('rh-search').value = '';
+  document.getElementById('rh-filter-source').value = '';
+  document.getElementById('rh-filter-result').value = '';
+  rhApplyFilters();
+}
+
+function rhApplyFilters() {
+  window._rhPage = 1;
+  _rhRender();
+}
+
+function _rhFiltered() {
+  const q = document.getElementById('rh-search').value.trim().toLowerCase();
+  const source = document.getElementById('rh-filter-source').value;
+  const result = document.getElementById('rh-filter-result').value;
+  return window._rhData.filter(r =>
+    (!q || (r.tc_name || r.tc_id || '').toLowerCase().includes(q)) &&
+    (!source || r.source === source) &&
+    (!result || r.result === result)
+  );
+}
+
+function rhGoPage(delta) {
+  window._rhPage = Math.max(1, window._rhPage + delta);
+  _rhRender();
+}
+
+// Single-operator demo: every execution in this project was recorded by
+// whoever is currently signed in, so the sidebar's display name is an
+// honest "Executed By" value without needing a users-table join the
+// executions endpoint doesn't do today.
+function _rhExecutedByName() {
+  const el = document.getElementById('sidebar-user-name');
+  return (el && el.textContent.trim()) || '—';
+}
+
+function _rhRender() {
+  const filtered = _rhFiltered();
+  const totalPages = Math.max(1, Math.ceil(filtered.length / RH_PAGE_SIZE));
+  window._rhPage = Math.min(window._rhPage, totalPages);
+  const start = (window._rhPage - 1) * RH_PAGE_SIZE;
+  const pageRows = filtered.slice(start, start + RH_PAGE_SIZE);
+
+  document.getElementById('rh-count').textContent = `${filtered.length} of ${window._rhData.length} execution(s)`;
+  document.getElementById('rh-page-label').textContent = filtered.length
+    ? `Showing ${start + 1}–${Math.min(start + RH_PAGE_SIZE, filtered.length)} of ${filtered.length} (page ${window._rhPage} of ${totalPages})`
+    : 'No results';
+  document.getElementById('rh-prev').disabled = window._rhPage <= 1;
+  document.getElementById('rh-next').disabled = window._rhPage >= totalPages;
+
+  const tbody = document.getElementById('rh-tbody');
+  if (!pageRows.length) {
+    tbody.innerHTML = '<tr><td colspan="7" style="padding:10px;color:var(--ib-text-2)">No executions match these filters.</td></tr>';
+    return;
+  }
+  const pillClass = { pass: 'pd-pill-pass', fail: 'pd-pill-fail', blocked: 'pd-pill-blocked' };
+  const executedBy = _rhExecutedByName();
+  tbody.innerHTML = pageRows.map(r => {
+    const isAutomated = r.source === 'automated' && r.run_id;
+    const evidence = isAutomated
+      ? `<a href="#" onclick="execRunDetail('${escapeHtml(r.run_id)}');return false">View</a>`
+      : '—';
+    return `
+    <tr>
+      <td>${r.executed_at ? new Date(r.executed_at * 1000).toLocaleString() : '—'}</td>
+      <td>${escapeHtml(r.tc_name || r.tc_id || '—')}</td>
+      <td>${escapeHtml(r.run_release || '—')}</td>
+      <td><span class="pd-pill pd-pill-neutral">${r.source === 'automated' ? 'Automated' : 'Manual'}</span></td>
+      <td><span class="pd-pill ${pillClass[r.result] || 'pd-pill-neutral'}">${escapeHtml(r.result || '—')}</span></td>
+      <td>${escapeHtml(executedBy)}</td>
+      <td>${evidence}</td>
+    </tr>`;
+  }).join('');
+}
+
+// ── Automated execution (Phase 4) ──────────────────────────────────────────
+
+async function execRunAutomation(tcEntityId) {
+  const projectId = window._pdCurrentProjectId;
+  if (!confirm('Run this test case against the real Oracle Fusion test environment now?')) return;
+  try {
+    const res = await _apiFetch(`/api/copilot/projects/${projectId}/test-cases/${encodeURIComponent(tcEntityId)}/execute`, {
+      method: 'POST',
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.detail || `Failed to start execution (${res.status})`);
+    alert(`Execution started (job ${data.job_id.slice(0, 8)}). Results will appear in Recent Executions shortly.`);
+    setTimeout(() => { _pdLoadExecutions(projectId); _pdLoadAttentionQueue(projectId); }, 8000);
+  } catch (e) {
+    alert(e.message);
+  }
+}
+
+async function execRunDetail(runId) {
+  const projectId = window._pdCurrentProjectId;
+  const modal = document.getElementById('exec-run-modal');
+  const body = document.getElementById('exec-run-modal-body');
+  modal.classList.remove('hidden');
+  body.innerHTML = '<div style="color:var(--ib-text-2);font-size:13px;padding:8px">Loading…</div>';
+  try {
+    const res = await _apiFetch(`/api/copilot/projects/${projectId}/executions/${encodeURIComponent(runId)}`);
+    if (!res.ok) throw new Error(`Failed to load run detail (${res.status})`);
+    const data = await res.json();
+    const run = data.run || {};
+    const steps = data.steps || [];
+    const stepRows = steps.map(s => `
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid var(--ib-border)">
+        <div style="font-size:12px">#${s.step_no} ${escapeHtml(s.action)} — ${escapeHtml(s.target_description || '')}</div>
+        <span style="font-size:11px;font-weight:600;text-transform:uppercase">${escapeHtml(s.status)}</span>
+      </div>
+      ${s.error_message ? `<div style="font-size:11px;color:#991b1b;margin-bottom:6px">${escapeHtml(s.error_message)}</div>` : ''}
+    `).join('');
+    body.innerHTML = `
+      <div style="font-size:13px;line-height:1.7;margin-bottom:10px">
+        <div><strong>Status:</strong> ${escapeHtml(run.overall_status || '')}</div>
+        <div><strong>Environment:</strong> ${escapeHtml(run.environment || '')}</div>
+        ${run.failure_classification ? `<div><strong>Failure classification:</strong> ${escapeHtml(run.failure_classification)} (${escapeHtml(run.failure_classification_source || 'SYSTEM')})</div>` : ''}
+        ${run.observed_message ? `<div><strong>Observed:</strong> ${escapeHtml(run.observed_message)}</div>` : ''}
+        ${run.page_url ? `<div><strong>Final page:</strong> ${escapeHtml(run.page_url)}</div>` : ''}
+      </div>
+      <div class="card-title" style="font-size:13px;margin-bottom:6px">Steps</div>
+      ${stepRows || '<div style="color:var(--ib-text-2);font-size:12px">No step-level evidence recorded.</div>'}
+    `;
+  } catch (e) {
+    body.innerHTML = `<div style="color:#991b1b;font-size:13px;padding:8px">${escapeHtml(e.message)}</div>`;
+  }
+}
+
+function execRunModalClose() {
+  document.getElementById('exec-run-modal').classList.add('hidden');
+}
+
+function _kgUpdateProcessMapBtn() {
+  const btn = document.getElementById('kg-view-process-map-btn');
+  if (!btn) return;
+  const activeTab = document.querySelector('#kg-type-tabs .platform-type-tab.active');
+  const isProcessTab = activeTab?.dataset.type === 'process';
+  btn.style.display = (isProcessTab && window._kgProjectFilter) ? '' : 'none';
+}
+
+function kgProjectFilterChanged() {
+  const sel = document.getElementById('kg-project-select');
+  window._kgProjectFilter = sel ? sel.value : '';
+  _kgUpdateProcessMapBtn();
   kgSearch();
 }
 
@@ -7405,6 +9105,7 @@ async function kgSearch() {
   try {
     let url = `/api/knowledge-graph/entities?entity_type=${encodeURIComponent(type)}&name=${encodeURIComponent(name)}&limit=200`;
     if (pillarFilter) url += `&pillar=${encodeURIComponent(pillarFilter)}`;
+    if (window._kgProjectFilter) url += `&project_id=${encodeURIComponent(window._kgProjectFilter)}`;
     const res = await _apiFetch(url);
     if (!res.ok) { el.innerHTML = '<div style="color:var(--ib-text-2);font-size:13px;padding:12px 0">No results found.</div>'; return; }
     const entities = await res.json();

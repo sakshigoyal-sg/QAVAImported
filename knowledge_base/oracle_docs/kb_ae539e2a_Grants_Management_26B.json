@@ -1,0 +1,34 @@
+{
+  "kb_id": "ae539e2a-9c15-43bb-88f7-33b05add2849",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T23:08:04.463017+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T23:08:04.463017+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Grants Management",
+    "oracle_release": "26B",
+    "pillar": "Projects",
+    "guide_code": "faugr",
+    "guide_title": "Using Grants Management",
+    "chapter_title": "Award and Award Project Validations",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/faugr/award-and-award-project-validations.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faugr",
+    "grants management",
+    "oracle_docs",
+    "projects"
+  ],
+  "content": "Oracle Projects \u2014 Grants Management: Using Grants Management. Chapter: Award and Award Project Validations. Sections: . When you create an award and define award attributes, the application validates certain award details. After details are validated, you can create and associate projects to the award and define award project attributes. The award project details are validated before you can add funding for the award. The award, award project, and award funding validations\nare as follows: Budget periods for the award are\nwithin the award date range. Budget period names are unique\nand budget periods are contiguous. They must not overlap or have a\ngap. The total credit percentage for\nall organizations adds up to 100 percent for the award. The total credit percentage for\nthe internal personnel adds up to 100 percent for the award. One or more principal investigators\ncan exist for the entire award duration. But at any point of time\nonly one principal investigator must be assigned to the award. Certificates are valid and haven't\npassed the expiration date. The funding amount allocated to projects must not exceed the total award funding amount. The funding issue can't be deleted\nif funding is allocated to a project. Note: You can't delete award internal or external projects if a contract line, budget line, or funding exists for the award. These validations are applicable when you create\nand define awards and award projects from an award template or another\naward.",
+  "chapter_title": "Award and Award Project Validations",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/faugr/award-and-award-project-validations.html",
+  "guide_title": "Using Grants Management",
+  "product": "Grants Management",
+  "pillar": "Projects"
+}

@@ -56,6 +56,30 @@ _TAXONOMY_PATH = Path(__file__).parent.parent / "data" / "oracle_taxonomy.json"
 _INTEGRATION_CATALOG_PATH = Path(__file__).parent.parent / "data" / "integration_catalog.json"
 _SEED_STATE_FILE = Path(__file__).parent.parent / "data" / "e2e_flow_seed_state.json"
 
+# L0 pillar names (data/oracle_taxonomy.json) are E2E flow monikers, not real
+# Oracle modules (data/oracle_modules.json) — storing one as `module` reads
+# as a fabricated module name anywhere module is displayed (Automation
+# Coverage by Pillar, module filters, etc.). Maps each to the real module
+# that most concretely owns that flow's core system of record. Kept in sync
+# with scripts/fix_e2e_module_labels.py, which corrects any test cases
+# already seeded before this map existed. "Product Lifecycle Management" is
+# the one L0 name that already IS a real module — not in this map.
+_REAL_MODULE_MAP = {
+    "Hire to Retire":          "Global Human Resources",
+    "Acquire to Retire":       "Fixed Assets",
+    "Cloud Service Management": "Help Desk",
+    "Lead to Order":           "Sales",
+    "Order to Cash":           "Order Management",
+    "Plan to Perform":         "Planning and Budgeting",
+    "Plan to Produce":         "Production Scheduling",
+    "Project to Result":       "Project Management",
+    "Record to Report":        "General Ledger",
+    "Request to Resolution":   "Service Request Management",
+    "Risk and Compliance":     "Advanced Financial Controls",
+    "Source to Pay":           "Purchasing",
+    "Target to Lead":          "Marketing",
+}
+
 _SYSTEM_PROMPT = """You are an Oracle Fusion Cloud QA architect drafting end-to-end (E2E) test
 scenarios that span multiple business processes within one pillar, not a
 single isolated process. Each flow must realistically chain together several
@@ -222,7 +246,7 @@ def seed_pillar(l0_name: str, pillar: dict, count: int, catalog: dict, l1_filter
     valid_l3_paths = {f"{l0_name} > {n}" for n in _sample_l3_names(pillar, limit=10_000, l1_filter=l1_filter)}
     tcs = [_flow_to_tc(f, l0_name, valid_l3_paths) for f in flows]
 
-    module_label = l1_filter or l0_name
+    module_label = l1_filter or _REAL_MODULE_MAP.get(l0_name, l0_name)
     kb = KnowledgeBase()
     requirements = {
         "module": module_label,

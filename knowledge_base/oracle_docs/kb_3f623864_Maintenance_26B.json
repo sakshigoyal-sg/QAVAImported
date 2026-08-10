@@ -1,0 +1,37 @@
+{
+  "kb_id": "3f623864-ddc1-4c4a-9f9f-5c874fbe16c1",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T23:03:38.039824+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T23:03:38.039824+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Maintenance",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "faumm",
+    "guide_title": "Using Maintenance",
+    "chapter_title": "How You Manage Assets in the User Interface",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faumm/how-you-manage-assets-in-the-user-interface.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faumm",
+    "maintenance",
+    "more ways to search using smart search",
+    "oracle_docs",
+    "scm",
+    "search for an asset using the asset information management page",
+    "search for an asset using the manage assets page"
+  ],
+  "content": "Oracle SCM \u2014 Maintenance: Using Maintenance. Chapter: How You Manage Assets in the User Interface. Sections: Search for an Asset Using the Manage Assets Page, Search for an Asset Using the Asset Information Management Page, More Ways to Search Using Smart Search, View the Asset 360. Manage your assets using either the Manage Assets page or the Asset Information Management. Use the existing Manage Assets page to search for, create, and edit your assets. On this page, you enter one of several mandatory search criteria and optionally one or more additional filter criteria. A standard database search gives you results in a list, where you can view the attachments and details of the item associated with the asset. You can also mark an asset as favorite for easy tracking. On the new Asset Information Management page, you can search for your assets using Oracle's smart search and filters. You can quickly and easily perform full-text searches for assets across dozens of attributes including descriptive flexfields, using this enhanced search function. You can view the search results in a table and sort your matching records further. For more details on setting up this new page, refer to the section entitled How to Use Smart Search to Search For and View Assets in the New Assets UI in the Maintenance chapter of the Implementing Manufacturing and Supply Chain Materials Management guide Note: You can use deep links to open asset pages without\nnavigating through the menu structure. This helps you edit asset details\nby clicking a deep link that's embedded on an OTBI analysis, Application\nComposer-enabled page, or a custom page. For more details on deep\nRefer to the Maintenance chapter of the Implementing Manufacturing\nand Supply Chain Materials Management guide. You can create or update assets manually in the UI,\nor via REST API or File-Based Data Import. Search for an Asset Using the Manage Assets Page You can search for assets based on the privileges you have. If you've been assigned a job role your enterprise uses for maintenance manager work, you can search for customer assets. If you've been assigned a job role your enterprise uses for asset administrator work, you can search for enterprise assets. A Maintenance Manager can only view enterprise assets that operate in maintenance-enabled organizations for which they have access. Defining an organization relationship expands the search to include assets that operate in a non-maintenance organization, provide they have access to those additional organizations. An Asset Administrator sees only customer assets, by default. However, a user with both privileges sees both enterprise and customer assets. In the Maintenance work area, from the Tasks pane, click the Manage Assets link to open the Manage Assets page. Use basic keywords to look for one or more assets. The keyword is searched across the following attributes of all the assets: Asset Number, Description, and Item. You can also use these filters for an advanced search using various attributes of the assets: Number Description Item Serial Number Show only IoT enabled assets Include child assets Operating Organization (applicable for maintenance assets only and is a required field) Customer (applicable for customer assets only) Locatio",
+  "chapter_title": "How You Manage Assets in the User Interface",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faumm/how-you-manage-assets-in-the-user-interface.html",
+  "guide_title": "Using Maintenance",
+  "product": "Maintenance",
+  "pillar": "SCM"
+}

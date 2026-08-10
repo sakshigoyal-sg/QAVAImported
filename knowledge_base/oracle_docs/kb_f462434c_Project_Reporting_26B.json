@@ -1,0 +1,35 @@
+{
+  "kb_id": "f462434c-0444-4479-90ed-20ceaacc9df1",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T23:07:42.762953+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T23:07:42.762953+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Project Reporting",
+    "oracle_release": "26B",
+    "pillar": "Projects",
+    "guide_code": "oapjs",
+    "guide_title": "Using Project Performance Reporting",
+    "chapter_title": "Import Project Key Performance Indicators",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/oapjs/import-project-key-performance-indicators.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "oapjs",
+    "oracle_docs",
+    "output report",
+    "project reporting",
+    "projects"
+  ],
+  "content": "Oracle Projects \u2014 Project Reporting: Using Project Performance Reporting. Chapter: Import Project Key Performance Indicators. Sections: Output Report. Import KPIs for project templates and projects that are enabled for financial management into Oracle Fusion Cloud Project Management by using the Import Project Key Performance Indicators file-based data import feature. You can also use the Excel template to update KPI\nassignments to project templates and projects that are enabled for\nfinancial management. For example, if you no longer want to see the\nvalues of certain KPIs for a project, then you can disable those KPIs\nfor that project. The Excel template is part of the External Data Integration Services for Oracle Cloud feature. To download the Project Key Performance Indicators Interface Excel workbook template, see the File-Based Data Import (FBDI) for Project Management guide. To attach or disable KPIs for project templates or\nprojects: Prepare your data in the Project\nKey Performance Indicators Interface macro-enabled Excel workbook\ntemplate. Click Generate CSV File in the template to create a comma-separated\nvalues file. Navigate to the Scheduled Processes\npage. Click Schedule New Process , select Load Interface File for Import from the Name drop-down list, select Import Project Key Performance Indicators from the Import Process drop-down\nlist, upload the data file, and click Submit . Output Report After the Import Project\nKey Performance Indicators process is complete, the Import Project Key Performance Indicators: Generate\nReport process runs automatically and creates the Import\nProject Key Performance Indicators Report. This output report details: The number of KPIs and projects\nthat were processed, attached successfully, and not attached. Also,\nlists the KPIs and projects that weren't attached. The errors due to which the records\nweren't processed. Correct these errors in the same output report\nand re-upload it. Review the output report and repeat the following\nsteps until all rows are imported successfully and the KPIs are attached\nto the project templates or projects: Correct the errors in the Import\nProject Key Performance Indicators Report output report. Generate CSV files. Submit the Load Interface File for Import process.",
+  "chapter_title": "Import Project Key Performance Indicators",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/oapjs/import-project-key-performance-indicators.html",
+  "guide_title": "Using Project Performance Reporting",
+  "product": "Project Reporting",
+  "pillar": "Projects"
+}

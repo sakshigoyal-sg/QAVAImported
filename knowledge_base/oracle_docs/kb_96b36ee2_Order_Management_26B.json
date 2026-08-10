@@ -1,0 +1,34 @@
+{
+  "kb_id": "96b36ee2-6745-4288-b7f4-85da68875ceb",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T22:54:09.804137+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T22:54:09.804137+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Order Management",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "fauom",
+    "guide_title": "Using Order Management",
+    "chapter_title": "Manage Sales Credits for Sales Orders",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fauom/sales-credits-for-sales-orders.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "fauom",
+    "oracle_docs",
+    "order management",
+    "scm"
+  ],
+  "content": "Oracle SCM \u2014 Order Management: Using Order Management. Chapter: Manage Sales Credits for Sales Orders. Sections: . Use a sales order's Sales Credits attribute to assign the revenue percentage and nonrevenue percentage of the sales credit that each salesperson whose involved with the sales order receives. Order Management distributes the credit according\nto how you set these percentages. You can also manage sales credits\non the order line. A sales credit is a percentage of the total revenue\nof a sales order that a salesperson receives as commission for the\norder. Use it to: Report on salesperson performance. Report on achieving quota. Assist with calculating compensation. Assist with forecasting according\nto territory. You can set these percentages: Sales Credit Assignment Description Revenue Percentage Set the percentage of the total revenue that the\nsalesperson receives as commission for work they do that's directly\nrelated to selling the sales order. You must distribute exactly 100% of the total revenue\nof the sales order. Assume the revenue for a sales order is $100 and\nyou add two salespeople in the Manage Sales Credits dialog: If you set the revenue percentage\nfor one salesperson to 60, then you must set the revenue percentage\nfor the other salesperson to 40. If you add only one salesperson,\nthen you must set the revenue percentage to 100. Nonrevenue Percentage Set the percentage of the total revenue that the\nsalesperson receives as commission for work they do that isn't directly\nrelated to selling the sales order. For example, for revenue from\na sales bonus. You can specify a distribution of the percentage\nthat's equal to any fraction of the total revenue of the sales order. Your order administrator uses Trading Community Architecture to set up each salesperson as a resource when the salesperson is a member of a sales organization. Order Management displays the salespeople who are related to the business unit in the Manage Sales Credits dialog. Consult your company policies to determine the salespeople you must add and the percentages to enter. Order Management sends the sales credit details that you set to Oracle Receivables, which then sends details to Oracle Incentive Compensation so it can pay commission. For details about sales credits and percentages, ask your order administrator.",
+  "chapter_title": "Manage Sales Credits for Sales Orders",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fauom/sales-credits-for-sales-orders.html",
+  "guide_title": "Using Order Management",
+  "product": "Order Management",
+  "pillar": "SCM"
+}

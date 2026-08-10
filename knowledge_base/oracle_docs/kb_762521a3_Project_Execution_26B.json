@@ -1,0 +1,37 @@
+{
+  "kb_id": "762521a3-6e93-4ab4-83d2-d0c683225c6a",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T23:06:48.505489+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T23:06:48.505489+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Project Execution",
+    "oracle_release": "26B",
+    "pillar": "Projects",
+    "guide_code": "oapem",
+    "guide_title": "Using Project Execution Management",
+    "chapter_title": "Project Requirements",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/oapem/project-requirements.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "associate projects and tasks to track work",
+    "build a requirement hierarchy",
+    "chapter",
+    "manage backlog items",
+    "oapem",
+    "oracle_docs",
+    "project execution",
+    "projects"
+  ],
+  "content": "Oracle Projects \u2014 Project Execution: Using Project Execution Management. Chapter: Project Requirements. Sections: Build a Requirement Hierarchy, Manage Backlog Items, Associate Projects and Tasks to Track Work. If you manage projects using the Agile development method, you start by identifying the high-level requirements and separating them further to manage the completion of work on the requirement. You use the Project Requirements work area to: Organize backlog items by requirements Manage your list of backlog items Create project tasks for backlog\nitems Build a Requirement Hierarchy You can organize requirements into a hierarchy and split them into lower-level requirements. You can finally break them down into backlog items. Use the requirement hierarchy to manage the work that must be completed to fulfill the requirement. You can view and create backlog items at any level\nof the hierarchy and also search for requirements and backlog items. The following example shows a simple two-level requirement\nhierarchy. You can break down the top-level requirement, enhancements\nto resource management into: Create resource requests Request and assign resources Manage Backlog Items You can split requirements into backlog items and associate them to the lowest-level of the hierarchy. Backlog items represent a list of incremental work that must be done to meet a requirement. Do the following to use backlog items to track product\ndevelopment: Assign ownership of backlog items\nto scrum masters and product owners. Rank and prioritize backlog items. Capture user stories and acceptance\ncriteria for a backlog item. Create tasks and capture task details\nsuch as resource, task dates, and effort. Associate deliverables with backlog\nitems. Tip: In addition to manually creating backlog items, you\ncan also download a spreadsheet from the application, enter backlog\nitems in Microsoft Excel, and upload the new backlog items. Associate Projects and Tasks to Track Work You can associate your projects with backlog\nitems to track the completion of work on a requirement. Associate\nprojects to backlog items by selecting a project from the list in\nthe Project Name column. If the\nproject doesn't exist, you can also create a project using the Create link in the Project Name column on the Manage Backlog Items page. After you associate a backlog item to a project,\nyou can use the Tasks tab in\nthe Backlog Item Details region\nto create project tasks for each backlog item. Note: Only project managers of a project can associate\nthe backlog item with a project or task.",
+  "chapter_title": "Project Requirements",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/oapem/project-requirements.html",
+  "guide_title": "Using Project Execution Management",
+  "product": "Project Execution",
+  "pillar": "Projects"
+}

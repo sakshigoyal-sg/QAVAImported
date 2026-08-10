@@ -1,0 +1,37 @@
+{
+  "kb_id": "509e9632-9181-4615-86e9-cec95a069942",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T22:42:25.614638+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T22:42:25.614638+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Payroll",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "oapay",
+    "guide_title": "Using Global Payroll for Employees",
+    "chapter_title": "Using Global Payroll",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/oapay/using-global-payroll.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "hcm",
+    "oapay",
+    "oracle_docs",
+    "payment method processing order",
+    "payment methods",
+    "payroll",
+    "payslips"
+  ],
+  "content": "Oracle HCM \u2014 Payroll: Using Global Payroll for Employees. Chapter: Using Global Payroll. Sections: Payslips, Payment Methods, Payment Method Processing Order, Exception Payment Methods, Payroll Relationship Switcher. You can manage your payroll information,\nwhich, depending on access, may include viewing payslips, defining\npayment methods, and setting up document delivery preferences, from\nthe payroll work area on your Home page. This graphic shows you the different tasks that you\ncan do in the application: Payslips A payslip provides a record of the individual\npayroll payments you have received, including pay amounts, deductions\ntaken, and accruals. Use the My Payslips task to view the summary of a payslip, such as the earnings and deductions. You can also preview the full payslip document, held in document of records, embedded on the page. Payment Methods Payment methods define how you want to be paid your payroll payments. If you want to be paid by direct deposit, you must create your bank accounts before creating your payment methods. Use the redesigned Payment Methods task in your Pay work area to create bank accounts and define payment method details. The payment method overview displays in a card layout. Each card contains a summary of the payment method info, such as payment method name, payment amount, and bank details if applicable. You can drill down into the payment method details, such as bank information, when applicable. You can do the following on the Payment Methods page: Create a payment method and associated bank account in the same transaction. View and update bank accounts, such as to inactivate bank accounts that are no longer in use. Reorder payment methods to change the order of processing when they start and end on the same date. Create exception payment methods to have certain earnings paid to a different bank account is available by extending the functionality of this page. Enforce double entry of bank account information to verify the details are correct and prevent keying errors is available by extending the functionality of this page. You need to create bank accounts and associate them to payment methods to be paid with direct deposit. Or, if your company allows, by international transfer. However, if you want to be paid by check, you can skip this and go directly to set up your payment methods. Here are some important things to know about managing your bank accounts: When you create a bank account, it's automatically created with an active status. When you create a bank account for an international payment, you must select a country to continue. When you make a bank account inactive because you have closed it or no longer want to receive payments there, you can make it inactive. This action is effective tomorrow, which means your bank account will remain active until the end of today, the day you make it inactive. Once you have received a payment into your bank account, the only action you can take is to make it inactive. Be sure to create and edit your payment methods to match your bank accounts updates. For example, if you make a bank account inactive, update the payment method to associate it to an active bank account. You ne",
+  "chapter_title": "Using Global Payroll",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/oapay/using-global-payroll.html",
+  "guide_title": "Using Global Payroll for Employees",
+  "product": "Payroll",
+  "pillar": "HCM"
+}

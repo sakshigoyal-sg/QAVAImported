@@ -1,0 +1,37 @@
+{
+  "kb_id": "2b405a75-2eb1-450f-b9a4-b7f67ae8c0ae",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T22:51:48.522081+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T22:51:48.522081+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Succession Planning",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "fatrs",
+    "guide_title": "Implementing Talent Review and Succession Management",
+    "chapter_title": "Structure of Implementing Talent Review and Succession Management Guide",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/fatrs/structure-of-implementing-talent-review-and-succession-management-guide.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "activate oracle ai apps for talent management",
+    "chapter",
+    "fatrs",
+    "hcm",
+    "introduction",
+    "oracle_docs",
+    "succession planning",
+    "talent review"
+  ],
+  "content": "Oracle HCM \u2014 Succession Planning: Implementing Talent Review and Succession Management. Chapter: Structure of Implementing Talent Review and Succession Management Guide. Sections: Introduction, Activate Oracle AI Apps for Talent Management, Talent Review, Succession Management, Talent Pools. This guide explains the setup and implementation tasks of Oracle Fusion Cloud Talent Review and Succession Management. This topic describes the contents of each chapter\nincluded in the following sections of the guide: Introduction Talent Review Succession Management Talent Pools Personalization Using Transaction\nDesign Studio Introduction Chapter Title Contents 1 Introduction An overview of implementing Oracle Talent Review and Succession Management and description of the guide structure Activate Oracle AI Apps for Talent Management Chapter Title Contents 2 Activate Oracle AI Apps for Talent Management Explains how to configure and activate AI apps for Oracle Fusion Talent Management products Talent Review Chapter Title Contents 3 Talent Review Overview An overview of Oracle Talent Review 4 Talent Review Profile Options and Descriptive Flexfields Describes the consequences of setting up the talent review profile option and defining a segment for a descriptive flexfield for Talent Review 5 Talent Review Templates Describes how to create talent review templates and configure the box chart matrix 6 Potential Assessment Provides an overview of the potential assessment and describes how to configure it 7 Talent Review Tasks and Notes Provides an overview of talent review tasks and notes and how to use them 8 Talent Review Integrations Describes how Oracle Talent Review integrates with other applications Succession Management Chapter Title Contents 9 Succession Management Overview of succession management Overview of lookups and descriptive flexfields for Oracle Succession Management Describes how to enable succession organization charts Describes how the user can configure alerts for succession plans Explains how you can use succession plan related deep links Describes how you can add an object note to a succession plan Describes how Oracle Succession Management integrates with other applications Talent Pools Chapter Title Contents 10 Talent Pools Overview of talent pools Overview of talent pool related descriptive flexfields Explains how you can use talent pool related deep links Explains how you can dispose talent pool related data for terminated employees Personalization Using Transaction Design Studio Chapter Title Contents 11 Personalization Using Transaction Design Studio Explains the actions to use in Transaction Design\nStudio to configure Talent Review, Succession Management, and Talent\nPool pages.",
+  "chapter_title": "Structure of Implementing Talent Review and Succession Management Guide",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/fatrs/structure-of-implementing-talent-review-and-succession-management-guide.html",
+  "guide_title": "Implementing Talent Review and Succession Management",
+  "product": "Succession Planning",
+  "pillar": "HCM"
+}

@@ -1,0 +1,34 @@
+{
+  "kb_id": "e9991297-e516-474c-be49-887f2bbf5a5b",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T22:53:51.335826+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T22:53:51.335826+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Inventory Management",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "famml",
+    "guide_title": "Using Inventory Management",
+    "chapter_title": "What's the difference between the Document Number and Source Document Number on the Review Item Supply and Demand page?",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/famml/what-s-the-difference-between-the-document-number-and-source.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "famml",
+    "inventory management",
+    "oracle_docs",
+    "scm"
+  ],
+  "content": "Oracle SCM \u2014 Inventory Management: Using Inventory Management. Chapter: What's the difference between the Document Number and Source Document Number on the Review Item Supply and Demand page?. Sections: . The Document Number field displays the external source order number. The Source Document Number field displays the Oracle Order Management sales order number. This column displays values for only the sales order and sales order reservation demand types. When you capture sales orders using an external source system and integrate those orders into Oracle Order Management, it's helpful to have both the Document Number and Source Document Number fields available on the Review Item Supply and Demand page. This lets you view both the external source order number and Oracle Order Management sales order number when reviewing your item's specific supplies and demands. Note: If you don't see the Source\nDocument Number field displaying on the page, select View > Show Columns . Then, select the Source Document Number check box.",
+  "chapter_title": "What's the difference between the Document Number and Source Document Number on the Review Item Supply and Demand page?",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/famml/what-s-the-difference-between-the-document-number-and-source.html",
+  "guide_title": "Using Inventory Management",
+  "product": "Inventory Management",
+  "pillar": "SCM"
+}

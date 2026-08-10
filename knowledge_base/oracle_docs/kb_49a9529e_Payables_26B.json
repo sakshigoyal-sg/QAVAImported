@@ -1,0 +1,37 @@
+{
+  "kb_id": "49a9529e-cee0-457e-81c3-374091190b75",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T22:30:42.755269+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T22:30:42.755269+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Payables",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "fappp",
+    "guide_title": "Using Payables Invoice to Pay",
+    "chapter_title": "Document Sequencing in Payables",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/fappp/document-sequencing-in-payables.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "fappp",
+    "financials",
+    "managing invoice options",
+    "managing payables document sequences",
+    "oracle_docs",
+    "payables",
+    "specifying ledger options"
+  ],
+  "content": "Oracle Financials \u2014 Payables: Using Payables Invoice to Pay. Chapter: Document Sequencing in Payables. Sections: Specifying Ledger Options, Managing Payables Document Sequences, Managing Invoice Options, Managing Payment Options. Document sequences are unique numbers that\nare automatically or manually assigned to a created and saved document.\nYou can sequence invoices and payments by assigning them voucher numbers. To set up sequencing for invoices and payments, perform\nthe following tasks: Specify Ledger Options Manage Payables Document Sequences (Optional) Manage Invoice Options (Optional) Manage Payment Options Note: The Create Chart of Accounts, Ledger, Legal Entities,\nand Business Units in Spreadsheet task is an alternative method for\ncreating document sequences. You can configure the spreadsheet to automatically\ncreate a document sequence for invoices and payments. The spreadsheet\nupload process assigns the invoice document sequence to predefined document sequence\ncategories, such as Standard Invoices and Credit Memo Invoices. Specifying Ledger Options You can set the following ledger options: Sequencing\nBy : Enables document sequencing for the ledger or legal\nentities associated with that ledger. Enforce\nDocument Sequencing : When set to Payables , indicates that invoices and payments require\nvoucher numbers. Enforce\nChronological Order on Document Date : Checks the accounting\ndate on the invoice header when you save an invoice. The date must\nbe the same as, or later than, the latest accounting date of an existing\ninvoice with the same legal entity and sequence. Note: The Enforce Chronological\nOrder on Document Date option applies only when you sequence\nby legal entity. This table describes how the combination of ledger\noption settings affects the assignment of voucher numbers to invoices\nand payments. Sequencing By Enforce Document Sequencing for Payables? Enforce Chronological Order on Document Date? Voucher Number Assignment on Invoices and Payments Ledger No No Optional Ledger Yes No Required Legal entity No No Optional Legal entity Yes No Required Legal entity No Yes Required Legal entity Yes Yes Required No sequencing Not applicable Not applicable Optional for imported invoices only Note: The invoice import process rejects invoices if the Enforce Document Sequencing for Payables option is set to Yes and you\nmanually provide a voucher number. If you require manual voucher numbering\nduring import, set the Sequencing By option to No sequencing . Managing Payables Document Sequences With the Manage Payables Document Sequences task\nyou can: Create a document sequence for\nthe applicable determinant type: ledger or legal entity. Assign the sequence to one or more\ndocument sequence categories. Specify the ledgers or legal entities\nthat the assignment applies to. Optionally enable the Audit option to store audit information\nin the AP_DOC_SEQUENCE_AUDIT table. Note: You can view audit information by running the Payment\nAudit by Voucher Number Report and the Payables Invoice Audit by Voucher\nNumber Listing. Managing Invoice Options You can set the Allow document\ncategory override option to allow changes to the default\ndocument category on an invoice. Managing Payment Op",
+  "chapter_title": "Document Sequencing in Payables",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/fappp/document-sequencing-in-payables.html",
+  "guide_title": "Using Payables Invoice to Pay",
+  "product": "Payables",
+  "pillar": "Financials"
+}

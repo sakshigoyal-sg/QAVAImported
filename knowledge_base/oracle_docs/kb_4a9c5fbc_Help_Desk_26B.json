@@ -1,0 +1,36 @@
+{
+  "kb_id": "4a9c5fbc-a215-469d-974c-49b20ea2598d",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T23:12:56.827676+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T23:12:56.827676+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Help Desk",
+    "oracle_release": "26B",
+    "pillar": "CX",
+    "guide_code": "farhd",
+    "guide_title": "Implementing Help Desk",
+    "chapter_title": "What job roles do I grant to users for Help Desk?",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/fusion-service/farhd/grant-the-next-gen-help-desk-job-roles-to-test-users.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "cx",
+    "farhd",
+    "help desk",
+    "hr help desk",
+    "internal help desk",
+    "oracle_docs"
+  ],
+  "content": "Oracle CX \u2014 Help Desk: Implementing Help Desk. Chapter: What job roles do I grant to users for Help Desk?. Sections: HR Help Desk, Internal Help Desk. Here's a list of job roles for employees and agents for Help Desk. When you've successfully enabled the interface for the Redwood experience and granted access to users, the new icons for Help Desk appear on the Home Page. HR Help Desk Employee : Next Gen Human Resources Help Desk User Agent : Next Gen Human Resource Help Desk Agent Next Gen Human Resource Help Desk Manager Administrator : Next Gen Human Resource Help Desk Administrator Internal Help Desk Employee : Internal Help Desk User (Internal \u2013 non-HCM SRs) Agent : Internal Help Desk Agent Internal Help Desk Manager Administrator : Internal Help Desk Administrator Once the access is granted and you've enabled the interface for the Redwood experience, new icons for Help Desk appear on the Home Page.",
+  "chapter_title": "What job roles do I grant to users for Help Desk?",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/fusion-service/farhd/grant-the-next-gen-help-desk-job-roles-to-test-users.html",
+  "guide_title": "Implementing Help Desk",
+  "product": "Help Desk",
+  "pillar": "CX"
+}

@@ -1,0 +1,36 @@
+{
+  "kb_id": "36a35d3c-656d-405e-964b-c97f74520bc4",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T22:32:32.380894+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T22:32:32.380894+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Expenses",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "fawde",
+    "guide_title": "Using Expenses",
+    "chapter_title": "How You Manage Delegates",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/fawde/how-you-manage-delegates.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "delegate another person",
+    "expenses",
+    "fawde",
+    "financials",
+    "oracle_docs",
+    "perform expense tasks for another person"
+  ],
+  "content": "Oracle Financials \u2014 Expenses: Using Expenses. Chapter: How You Manage Delegates. Sections: Delegate Another Person, Perform Expense Tasks for Another Person. A delegate is a person you have authorized\nto perform manage expense tasks for you. The manage delegates functionality in Oracle Fusion\nExpenses enables you to perform two different actions: Delegate another person to manage\nyour expense reports, authorizations, and cash advances. Enter expense reports, authorizations,\nand cash advances for another person. Delegate Another Person You can delegate another person to manage expense\nreports, authorizations, and cash advances on your behalf. For example,\nas an executive, you can delegate the expenses permissions to your\nexecutive assistant. You can delegate another person to perform your expense\ntasks by adding their name to the Delegates section on the Manage\nDelegates page. This authorization ends when you inactivate your delegate. Perform Expense Tasks for Another Person You can enter expense reports for another person.\nFor example, you can enter expense reports for your manager if your\nmanager has authorized you to do expenses on his or her behalf. You\ncan view the persons who have authorized you to perform expense tasks\non their behalf in the Permissions section on the Manage Delegates\npage. To create an expense report for another person, first\naccess Expenses by using your own user name and password. Then, in\nthe Expenses work area, select the name of the person for whom you're\nperforming expenses tasks. If you perform expenses tasks for another person,\nyou assume the same responsibility for expense report management as\nthe person who has given you permission. For example, you can perform\nthese actions: View and manage expense items and\nexpense reports. View and manage authorizations. View and manage cash advances.",
+  "chapter_title": "How You Manage Delegates",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/fawde/how-you-manage-delegates.html",
+  "guide_title": "Using Expenses",
+  "product": "Expenses",
+  "pillar": "Financials"
+}

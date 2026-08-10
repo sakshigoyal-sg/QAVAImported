@@ -1,0 +1,34 @@
+{
+  "kb_id": "8a247164-fe70-483e-9777-61064f85216c",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T23:10:49.426320+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T23:10:49.426320+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "B2C Service",
+    "oracle_release": "26B",
+    "pillar": "CX",
+    "guide_code": "fauka",
+    "guide_title": "Using Knowledge Advanced",
+    "chapter_title": "Add an Article to the Knowledge Base",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/b2c-service/fauka/c-Adding-an-Article-to-the-Knowledge-Base-ag1147550.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "b2c service",
+    "chapter",
+    "cx",
+    "fauka",
+    "oracle_docs"
+  ],
+  "content": "Oracle CX \u2014 B2C Service: Using Knowledge Advanced. Chapter: Add an Article to the Knowledge Base. Sections: . Use the following procedure to add an article. Select Add for the type of article you want to add. Knowledge Advanced displays the Add Content page for the selected content type. The Add Content page displays various required and optional form fields, which are determined by the types of articles that you can create, also known as the content type definition. Note: Administrators define content types as part of the Knowledge Advanced administration process. Enter the required and optional information. Red asterisks (*) indicate required fields. If you omit required information, Knowledge Advanced displays an error message. Click Spell Checker if you want to use the application's spell checking feature. Select Save Document . If your administrator has not enabled workflow on the content type, you can optionally select Save and Publish Document to publish the article. If you need to add to this article later before you publish, select Save and Continue Editing then you can navigate away from the page or select Cancel and your work is saved.",
+  "chapter_title": "Add an Article to the Knowledge Base",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/b2c-service/fauka/c-Adding-an-Article-to-the-Knowledge-Base-ag1147550.html",
+  "guide_title": "Using Knowledge Advanced",
+  "product": "B2C Service",
+  "pillar": "CX"
+}

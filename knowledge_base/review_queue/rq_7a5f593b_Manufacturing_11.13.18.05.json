@@ -1,0 +1,1478 @@
+{
+  "kb_id": "7a5f593b-8a47-4ae9-89e7-567eaab03fe4",
+  "entry_type": "test_generation",
+  "created_at": "2026-08-05T03:49:15.276507+00:00",
+  "source": "pending_review",
+  "oracle_version": "11.13.18.05",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2026-11-03T03:49:15.276515+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Manufacturing",
+    "oracle_release": "11.13.18.05",
+    "doc_type": "TDD",
+    "provider": "anthropic",
+    "model": "claude-sonnet-4-6",
+    "source_filename": "04526569-cbf8-4d75-bd05-211b3627318c_FDD3_Manufacturing_SCM_WorkOrder_Backflush.docx",
+    "process_name": "Discrete Work Order Completion & Backflush Transaction",
+    "business_context_type": "Inventory Organization",
+    "business_context_values": [
+      "Manufacturing Inventory Organization"
+    ]
+  },
+  "keywords": [
+    "11.13.18.05",
+    "accept",
+    "account",
+    "automatic",
+    "backflush",
+    "bom",
+    "capture",
+    "class",
+    "completion",
+    "designated",
+    "discrete manufacturing",
+    "explicit",
+    "inspection",
+    "manual",
+    "manufacturing",
+    "operation",
+    "partial",
+    "pick/issue",
+    "prevent",
+    "process manufacturing",
+    "production",
+    "provide",
+    "quality",
+    "require",
+    "rework",
+    "routing",
+    "scrap",
+    "shall",
+    "shop-floor",
+    "support",
+    "system",
+    "tdd",
+    "wip",
+    "work",
+    "work order"
+  ],
+  "summary": {
+    "scenarios_count": 1,
+    "test_cases_count": 7,
+    "requirements_count": 10,
+    "elapsed_seconds": 776.2,
+    "positive_count": 2,
+    "negative_count": 5,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Discrete Work Order Completion & Backflush Transaction",
+    "module": "Manufacturing",
+    "business_processes": [
+      {
+        "id": "BP-001",
+        "name": "Work Order Creation",
+        "description": "Work Orders are created either automatically from Supply Planning Planned Orders or manually by Production Schedulers for specific demands. This initiates the manufacturing process.",
+        "roles": [
+          "Production Scheduler"
+        ],
+        "preconditions": [
+          "Approved Work Definition (routing and BOM) exists for the item."
+        ],
+        "navigation_path": "Navigator > Manufacturing > Work Execution > Manage Work Orders",
+        "workflow_steps": [
+          "Work Order created (auto from Planned Order release, or manual) referencing an approved Work Definition (routing + BOM)."
+        ],
+        "business_rules": [
+          "Work Order creation can be automatic from Planned Order release.",
+          "Work Order creation can be manual for make-to-order, engineering-sample, and non-standard builds."
+        ],
+        "complexity": "Medium",
+        "priority": "P1"
+      },
+      {
+        "id": "BP-002",
+        "name": "Work Order Release and Shop Floor Execution",
+        "description": "Upon release, Work Order requirements become active. Operators or MES report progress through Move and Complete transactions at each operation, triggering component consumption and scrap recording.",
+        "roles": [
+          "Production Operator",
+          "Material Handler",
+          "Shop Floor Supervisor"
+        ],
+        "preconditions": [
+          "Work Order is created and released.",
+          "Components are available in inventory."
+        ],
+        "navigation_path": "Navigator > Manufacturing > Work Execution > Report Production",
+        "workflow_steps": [
+          "Work Order released to the shop floor; component requirements and operation sequence become active.",
+          "Operator/MES reports 'Start' and 'Complete' transactions at each routing operation as work progresses.",
+          "At backflush-enabled operations, the system automatically consumes designated low-value components from the operation's default supply subinventory/locator at the point of completion.",
+          "Explicit pick/issue transactions are performed by the operator (or Material Handler) for non-backflush (Class A/B) components prior to or at the operation where they are consumed.",
+          "Scrap identified during an operation is recorded with Scrap Account and Reason Code; scrapped quantity is removed from the job's remaining quantity.",
+          "Rework, where applicable, routes the affected quantity back to a prior operation via a 'Return' transaction before re-progressing forward."
+        ],
+        "business_rules": [
+          "Component backflush occurs automatically at configured operations for Class C items.",
+          "Explicit pick/issue is required for Class A/B components.",
+          "Scrap transactions require a Scrap Account and Reason Code.",
+          "Operation sequence must be enforced unless an explicit skip/override is used.",
+          "Partial lot completions are supported."
+        ],
+        "complexity": "High",
+        "priority": "P1"
+      },
+      {
+        "id": "BP-003",
+        "name": "Work Order Completion to Inventory",
+        "description": "The final operation completion transaction receives the finished quantity into finished goods inventory at standard cost, partially or fully closing the Work Order and triggering associated WIP and inventory accounting transactions.",
+        "roles": [
+          "Production Operator",
+          "MES Service Account"
+        ],
+        "preconditions": [
+          "All preceding operations are completed.",
+          "Finished goods inventory subinventory and locator are defined."
+        ],
+        "navigation_path": "Navigator > Manufacturing > Work Execution > Report Production",
+        "workflow_steps": [
+          "Final operation completion transaction receives the completed quantity into finished goods inventory at the item's standard cost, closing (or partially closing, for split lots) the Work Order."
+        ],
+        "business_rules": [
+          "Completed quantity is received into finished goods inventory at standard cost.",
+          "WIP and inventory accounting transactions are triggered upon completion."
+        ],
+        "complexity": "Medium",
+        "priority": "P1"
+      }
+    ],
+    "functional_requirements": [
+      {
+        "id": "FR-01",
+        "description": "System shall support automatic Work Order creation from Supply Planning Planned Order release for all standard make items.",
+        "process_id": "BP-001",
+        "acceptance_criteria": "A Work Order is automatically created in Manufacturing when a Planned Order is released from Supply Planning.",
+        "validation_rules": [],
+        "business_rules": [
+          "Applies to standard make items."
+        ],
+        "field_definitions": [],
+        "error_conditions": [],
+        "data_elements": [
+          "Planned Order",
+          "Work Order"
+        ],
+        "test_types_needed": [
+          "Positive",
+          "Integration"
+        ]
+      },
+      {
+        "id": "FR-02",
+        "description": "System shall support manual Work Order creation for non-standard, engineering-sample, and make-to-order demand.",
+        "process_id": "BP-001",
+        "acceptance_criteria": "A user with appropriate roles can manually create a Work Order in Manufacturing.",
+        "validation_rules": [],
+        "business_rules": [
+          "Applies to non-standard, engineering-sample, and make-to-order demand."
+        ],
+        "field_definitions": [],
+        "error_conditions": [],
+        "data_elements": [
+          "Work Order"
+        ],
+        "test_types_needed": [
+          "Positive",
+          "Security"
+        ]
+      },
+      {
+        "id": "FR-03",
+        "description": "System shall backflush designated Class C components automatically at the routing operation configured as the 'backflush point' in the Work Definition.",
+        "process_id": "BP-002",
+        "acceptance_criteria": "Upon completion of a backflush-configured operation, the system automatically issues the BOM-standard quantity of Class C components from inventory.",
+        "validation_rules": [],
+        "business_rules": [
+          "Components must be designated as Class C.",
+          "Operation must be configured as the 'backflush point' in the Work Definition.",
+          "Consumption is at the BOM-standard usage quantity."
+        ],
+        "field_definitions": [
+          {
+            "field": "Backflush Point",
+            "type": "checkbox",
+            "mandatory": false,
+            "max_length": null,
+            "valid_values": [],
+            "default_value": null
+          },
+          {
+            "field": "Supply Type",
+            "type": "lookup",
+            "mandatory": true,
+            "max_length": null,
+            "valid_values": [
+              "Operation Pull",
+              "Push",
+              "Assembly Pull"
+            ],
+            "default_value": null
+          }
+        ],
+        "error_conditions": [
+          "Backflush component has insufficient on-hand quantity: Operation completion transaction fails; error displayed to operator/MES with item and shortage quantity"
+        ],
+        "data_elements": [
+          "Work Definition",
+          "Operation Sequence",
+          "Component Item",
+          "Quantity"
+        ],
+        "test_types_needed": [
+          "Positive",
+          "Negative",
+          "Boundary"
+        ]
+      },
+      {
+        "id": "FR-04",
+        "description": "System shall require explicit pick/issue transactions for all Class A and Class B components; these shall not be configured for backflush.",
+        "process_id": "BP-002",
+        "acceptance_criteria": "Class A and Class B components are not automatically backflushed and require a separate material issue transaction.",
+        "validation_rules": [],
+        "business_rules": [
+          "Applies to Class A and Class B components.",
+          "These components must not have 'Operation Pull' supply type."
+        ],
+        "field_definitions": [
+          {
+            "field": "Supply Type",
+            "type": "lookup",
+            "mandatory": true,
+            "max_length": null,
+            "valid_values": [
+              "Operation Pull",
+              "Push",
+              "Assembly Pull"
+            ],
+            "default_value": null
+          }
+        ],
+        "error_conditions": [],
+        "data_elements": [
+          "Component Item",
+          "Supply Type"
+        ],
+        "test_types_needed": [
+          "Positive",
+          "Validation"
+        ]
+      },
+      {
+        "id": "FR-05",
+        "description": "System shall capture Scrap Account and Scrap Reason Code as mandatory fields on any scrap transaction.",
+        "process_id": "BP-002",
+        "acceptance_criteria": "A scrap transaction cannot be saved without a valid Scrap Account and Scrap Reason Code.",
+        "validation_rules": [
+          "Scrap Account: mandatory",
+          "Scrap Reason Code: mandatory, lookup type ORA_WIS_SCRAP_REASON with plant-specific values (e.g., Die Defect, Material Defect, Operator Error, Setup Scrap)"
+        ],
+        "business_rules": [
+          "Default Scrap Account can be configured per Inventory Organization in Manufacturing Plant Parameters.",
+          "Override of default Scrap Account is permitted at transaction entry."
+        ],
+        "field_definitions": [
+          {
+            "field": "Scrap Account",
+            "type": "lookup",
+            "mandatory": true,
+            "max_length": null,
+            "valid_values": [],
+            "default_value": "Configured in Manufacturing Plant Parameters"
+          },
+          {
+            "field": "Scrap Reason Code",
+            "type": "lookup",
+            "mandatory": true,
+            "max_length": null,
+            "valid_values": [
+              "Die Defect",
+              "Material Defect",
+              "Operator Error",
+              "Setup Scrap"
+            ],
+            "default_value": null
+          }
+        ],
+        "error_conditions": [
+          "Scrap transaction submitted without a reason code: Transaction rejected \u2014 reason code is a mandatory attribute"
+        ],
+        "data_elements": [
+          "Scrap Quantity",
+          "Scrap Account",
+          "Scrap Reason Code"
+        ],
+        "test_types_needed": [
+          "Positive",
+          "Validation",
+          "Negative"
+        ]
+      },
+      {
+        "id": "FR-06",
+        "description": "System shall accept operation completion transactions submitted via REST API from the MES for the two designated high-volume stamping lines, with the same validation rules as manually keyed transactions.",
+        "process_id": "BP-002",
+        "acceptance_criteria": "MES-submitted operation completion transactions are processed successfully, creating corresponding inventory and WIP transactions, and adhering to all validation rules.",
+        "validation_rules": [
+          "Operation Sequence Number: validated against expected next sequence.",
+          "Quantity Completed (good): direct copy.",
+          "Quantity Scrapped: split into a separate Scrap transaction line; reason code mapped from MES defect code table.",
+          "Line/Station Timestamp: converted from MES local plant time to UTC.",
+          "Operator Badge ID: looked up against HCM Person Number using a maintained badge-to-person cross-reference table."
+        ],
+        "business_rules": [
+          "MES uses OAuth2 client credentials for authentication.",
+          "MES service account role assignment limited to Work Order Operation Transaction REST resources (least-privilege).",
+          "A validation Fast Formula / groovy script rejects MES-submitted transactions referencing an operation sequence out of the expected order."
+        ],
+        "field_definitions": [
+          {
+            "field": "workOrderNumber",
+            "type": "text",
+            "mandatory": true,
+            "max_length": null,
+            "valid_values": [],
+            "default_value": null
+          },
+          {
+            "field": "operationSequenceNumber",
+            "type": "number",
+            "mandatory": true,
+            "max_length": null,
+            "valid_values": [],
+            "default_value": null
+          },
+          {
+            "field": "transactionQuantity (Complete type)",
+            "type": "number",
+            "mandatory": true,
+            "max_length": null,
+            "valid_values": [],
+            "default_value": null
+          },
+          {
+            "field": "transactionQuantity (Scrap type)",
+            "type": "number",
+            "mandatory": false,
+            "max_length": null,
+            "valid_values": [],
+            "default_value": null
+          },
+          {
+            "field": "scrapReasonCode",
+            "type": "text",
+            "mandatory": false,
+            "max_length": null,
+            "valid_values": [],
+            "default_value": null
+          },
+          {
+            "field": "transactionDate",
+            "type": "date",
+            "mandatory": true,
+            "max_length": null,
+            "valid_values": [],
+            "default_value": null
+          },
+          {
+            "field": "transactedBy",
+            "type": "text",
+            "mandatory": true,
+            "max_length": null,
+            "valid_values": [],
+            "default_value": null
+          }
+        ],
+        "error_conditions": [
+          "MES submits completion for an operation out of sequence: Transaction rejected by validation script; error returned to MES with reason code",
+          "Badge ID not found in Person cross-reference table: Transaction processed using the MES service account as transactedBy; a data-quality exception logged for HR/IT follow-up"
+        ],
+        "data_elements": [
+          "Work Order Number",
+          "Operation Sequence Number",
+          "Quantity Completed",
+          "Quantity Scrapped",
+          "Scrap Reason Code",
+          "Timestamp",
+          "Operator Badge ID"
+        ],
+        "test_types_needed": [
+          "Positive",
+          "Integration",
+          "Validation",
+          "Negative",
+          "Security"
+        ]
+      },
+      {
+        "id": "FR-07",
+        "description": "System shall prevent a Work Order from being reported complete at a downstream operation if a mandatory upstream operation has not been completed (sequence enforcement), unless an explicit skip/override with reason is used.",
+        "process_id": "BP-002",
+        "acceptance_criteria": "Attempting to complete an out-of-sequence operation without an override is blocked by the system.",
+        "validation_rules": [
+          "Operation sequence must be followed."
+        ],
+        "business_rules": [
+          "Explicit skip/override with reason is an exception."
+        ],
+        "field_definitions": [],
+        "error_conditions": [
+          "Attempted completion of a downstream operation before the mandatory upstream operation is completed is blocked (no override reason provided)."
+        ],
+        "data_elements": [
+          "Operation Sequence"
+        ],
+        "test_types_needed": [
+          "Negative",
+          "Validation"
+        ]
+      },
+      {
+        "id": "FR-08",
+        "description": "System shall support partial lot completions, allowing a subset of the Work Order quantity to complete into finished goods while the remainder continues in process.",
+        "process_id": "BP-003",
+        "acceptance_criteria": "A partial quantity of a Work Order can be completed, reducing the open quantity on the Work Order and receiving the completed amount into inventory.",
+        "validation_rules": [],
+        "business_rules": [],
+        "field_definitions": [
+          {
+            "field": "Quantity Completed",
+            "type": "number",
+            "mandatory": true,
+            "max_length": null,
+            "valid_values": [],
+            "default_value": null
+          }
+        ],
+        "error_conditions": [
+          "Partial completion leaves a residual quantity below the minimum transactable unit: System rounds per item UOM precision rules; residual routed to next scheduled run of that Work Order"
+        ],
+        "data_elements": [
+          "Work Order Quantity",
+          "Completed Quantity"
+        ],
+        "test_types_needed": [
+          "Positive",
+          "Boundary"
+        ]
+      },
+      {
+        "id": "FR-09",
+        "description": "System shall provide a shop-floor exception dashboard (OTBI) showing Work Orders with negative variance (over-consumption vs. BOM standard) exceeding a configurable threshold.",
+        "process_id": "BP-002",
+        "acceptance_criteria": "An OTBI dashboard displays Work Orders with material over-consumption beyond a defined threshold.",
+        "validation_rules": [],
+        "business_rules": [
+          "Threshold for negative variance is configurable."
+        ],
+        "field_definitions": [],
+        "error_conditions": [],
+        "data_elements": [
+          "Work Order Number",
+          "BOM Standard Usage",
+          "Actual Consumption",
+          "Variance"
+        ],
+        "test_types_needed": [
+          "Reporting"
+        ]
+      },
+      {
+        "id": "FR-10",
+        "description": "System shall support a rework transaction returning a specified quantity to an earlier operation without creating a duplicate demand for consumed materials already backflushed.",
+        "process_id": "BP-002",
+        "acceptance_criteria": "A rework transaction moves a quantity back to a prior operation, and previously backflushed components are not re-consumed.",
+        "validation_rules": [],
+        "business_rules": [],
+        "field_definitions": [
+          {
+            "field": "Quantity to Rework",
+            "type": "number",
+            "mandatory": true,
+            "max_length": null,
+            "valid_values": [],
+            "default_value": null
+          },
+          {
+            "field": "Return to Operation",
+            "type": "number",
+            "mandatory": true,
+            "max_length": null,
+            "valid_values": [],
+            "default_value": null
+          }
+        ],
+        "error_conditions": [],
+        "data_elements": [
+          "Rework Quantity",
+          "Operation Sequence"
+        ],
+        "test_types_needed": [
+          "Positive"
+        ]
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "s_no": 1,
+      "tc_id": "MAN-001",
+      "scenario_id": "TS-001",
+      "requirement_id": "FR-03",
+      "pillar": "Functional",
+      "module": "Manufacturing",
+      "sub_module": "Work Execution",
+      "business_context_type": "Inventory Organization",
+      "business_context_value": "Manufacturing Inventory Organization",
+      "summary": "Validates the successful automatic backflushing of Class C components when a work order is created automatically from a planned order and its backflush operation is completed.",
+      "tc_name": "Complete Backflush Operation for Automatic Work Order to Trigger Class C Component Consumption",
+      "test_type": "Positive",
+      "priority": "P1",
+      "preconditions": [
+        "Production Supervisor role",
+        "Work Order (WO-AUTO-001) created automatically from a planned order, released, with a Class C component (C-COMP-001) designated as 'Operation Pull' and 'Backflush Point' at Operation 20.",
+        "Sufficient on-hand quantity for C-COMP-001 in the default supply subinventory.",
+        "Work Definition for FG-PROD-001 configured with Operation 20 as backflush point."
+      ],
+      "test_data": {
+        "Work Order": "WO-AUTO-001",
+        "Operation Sequence": "20",
+        "Quantity Completed": "10",
+        "Item": "FG-PROD-001",
+        "Component Item": "C-COMP-001",
+        "Supply Type": "Operation Pull",
+        "Backflush Point": "Yes"
+      },
+      "synthetic_test_data": true,
+      "test_data_source": "SYNTHETIC",
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud as Production Supervisor",
+          "navigation_path": null,
+          "ui_element": "Sign In button",
+          "test_data_value": null,
+          "expected_result": "Home page loads"
+        },
+        {
+          "step_no": 2,
+          "action": "Click Navigator icon (top-left hamburger menu)",
+          "navigation_path": null,
+          "ui_element": "Navigator icon",
+          "test_data_value": null,
+          "expected_result": "Navigator panel expands"
+        },
+        {
+          "step_no": 3,
+          "action": "Click 'Manufacturing' in Navigator",
+          "navigation_path": "Navigator > Manufacturing",
+          "ui_element": "Manufacturing",
+          "test_data_value": null,
+          "expected_result": "Manufacturing work area loads"
+        },
+        {
+          "step_no": 4,
+          "action": "Click 'Work Execution' in Manufacturing work area",
+          "navigation_path": "Navigator > Manufacturing > Work Execution",
+          "ui_element": "Work Execution",
+          "test_data_value": null,
+          "expected_result": "Work Execution page loads"
+        },
+        {
+          "step_no": 5,
+          "action": "Click 'Report Production' in Tasks panel",
+          "navigation_path": "Navigator > Manufacturing > Work Execution > Report Production",
+          "ui_element": "Report Production",
+          "test_data_value": null,
+          "expected_result": "Report Production page loads"
+        },
+        {
+          "step_no": 6,
+          "action": "Click 'Work Order' field",
+          "navigation_path": null,
+          "ui_element": "Work Order",
+          "test_data_value": "WO-AUTO-001",
+          "expected_result": "Field displays 'WO-AUTO-001'"
+        },
+        {
+          "step_no": 7,
+          "action": "Click 'Operation Sequence' field",
+          "navigation_path": null,
+          "ui_element": "Operation Sequence",
+          "test_data_value": "20",
+          "expected_result": "Field displays '20'"
+        },
+        {
+          "step_no": 8,
+          "action": "Click 'Quantity Completed' field",
+          "navigation_path": null,
+          "ui_element": "Quantity Completed",
+          "test_data_value": "10",
+          "expected_result": "Field displays '10'"
+        },
+        {
+          "step_no": 9,
+          "action": "Click 'Save and Close'",
+          "navigation_path": null,
+          "ui_element": "Save and Close button",
+          "test_data_value": null,
+          "expected_result": "Confirmation message: 'The transaction was processed successfully.' displays; Inventory on-hand for C-COMP-001 is reduced by the BOM-standard quantity (e.g., 10 units)"
+        }
+      ],
+      "expected_final_outcome": "Work Order operation 20 is completed, and Class C component C-COMP-001 is automatically backflushed from inventory.",
+      "actual_result": "",
+      "status": "Not Executed",
+      "expected_error_message": null,
+      "test_data_setup": "Work Order WO-AUTO-001 created automatically, released. Item FG-PROD-001 with Work Definition where C-COMP-001 is Class C, Operation Pull, backflush point at Operation 20. Sufficient on-hand for C-COMP-001.",
+      "automation_feasibility": "High",
+      "automation_notes": "Standard UI interaction, easily automatable.",
+      "oracle_notes": "",
+      "created_date": "2026-08-05",
+      "l2_process": "Work Order Release and Shop Floor Execution",
+      "client_specific": "NO",
+      "tpl_applicable": "NO",
+      "coverage_status": "OK",
+      "kb_reuse_mode": "ADAPT_TO_IMPLEMENTATION",
+      "quality_gate_verdict": "CONFIRMED",
+      "quality_gate_reasons": [],
+      "implementation_applicability": "CORE",
+      "oracle_fusion_validity": "VALID",
+      "applicability_rule": "Traces directly to FR-03 in the source document.",
+      "traceability_type": "DIRECT",
+      "execution_system": "Oracle Fusion Manufacturing",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Maintenance Work Orders",
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Complete Required Maintenance"
+      ]
+    },
+    {
+      "s_no": 2,
+      "tc_id": "MAN-002",
+      "scenario_id": "TS-001",
+      "requirement_id": "FR-03",
+      "pillar": "Functional",
+      "module": "Manufacturing",
+      "sub_module": "Work Execution",
+      "business_context_type": "Inventory Organization",
+      "business_context_value": "Manufacturing Inventory Organization",
+      "summary": "Validates the successful automatic backflushing of Class C components when a work order is created manually and its backflush operation is completed.",
+      "tc_name": "Complete Backflush Operation for Manual Work Order to Trigger Class C Component Consumption",
+      "test_type": "Positive",
+      "priority": "P1",
+      "preconditions": [
+        "Production Supervisor role",
+        "Work Order (WO-MANUAL-002) created manually, released, with a Class C component (C-COMP-001) designated as 'Operation Pull' and 'Backflush Point' at Operation 20.",
+        "Sufficient on-hand quantity for C-COMP-001 in the default supply subinventory.",
+        "Work Definition for FG-PROD-001 configured with Operation 20 as backflush point."
+      ],
+      "test_data": {
+        "Work Order": "WO-MANUAL-002",
+        "Operation Sequence": "20",
+        "Quantity Completed": "5",
+        "Item": "FG-PROD-001",
+        "Component Item": "C-COMP-001",
+        "Supply Type": "Operation Pull",
+        "Backflush Point": "Yes"
+      },
+      "synthetic_test_data": true,
+      "test_data_source": "SYNTHETIC",
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud as Production Supervisor",
+          "navigation_path": null,
+          "ui_element": "Sign In button",
+          "test_data_value": null,
+          "expected_result": "Home page loads"
+        },
+        {
+          "step_no": 2,
+          "action": "Click Navigator icon (top-left hamburger menu)",
+          "navigation_path": null,
+          "ui_element": "Navigator icon",
+          "test_data_value": null,
+          "expected_result": "Navigator panel expands"
+        },
+        {
+          "step_no": 3,
+          "action": "Click 'Manufacturing' in Navigator",
+          "navigation_path": "Navigator > Manufacturing",
+          "ui_element": "Manufacturing",
+          "test_data_value": null,
+          "expected_result": "Manufacturing work area loads"
+        },
+        {
+          "step_no": 4,
+          "action": "Click 'Work Execution' in Manufacturing work area",
+          "navigation_path": "Navigator > Manufacturing > Work Execution",
+          "ui_element": "Work Execution",
+          "test_data_value": null,
+          "expected_result": "Work Execution page loads"
+        },
+        {
+          "step_no": 5,
+          "action": "Click 'Report Production' in Tasks panel",
+          "navigation_path": "Navigator > Manufacturing > Work Execution > Report Production",
+          "ui_element": "Report Production",
+          "test_data_value": null,
+          "expected_result": "Report Production page loads"
+        },
+        {
+          "step_no": 6,
+          "action": "Click 'Work Order' field",
+          "navigation_path": null,
+          "ui_element": "Work Order",
+          "test_data_value": "WO-MANUAL-002",
+          "expected_result": "Field displays 'WO-MANUAL-002'"
+        },
+        {
+          "step_no": 7,
+          "action": "Click 'Operation Sequence' field",
+          "navigation_path": null,
+          "ui_element": "Operation Sequence",
+          "test_data_value": "20",
+          "expected_result": "Field displays '20'"
+        },
+        {
+          "step_no": 8,
+          "action": "Click 'Quantity Completed' field",
+          "navigation_path": null,
+          "ui_element": "Quantity Completed",
+          "test_data_value": "5",
+          "expected_result": "Field displays '5'"
+        },
+        {
+          "step_no": 9,
+          "action": "Click 'Save and Close'",
+          "navigation_path": null,
+          "ui_element": "Save and Close button",
+          "test_data_value": null,
+          "expected_result": "Confirmation message: 'The transaction was processed successfully.' displays; Inventory on-hand for C-COMP-001 is reduced by the BOM-standard quantity (e.g., 5 units)"
+        }
+      ],
+      "expected_final_outcome": "Work Order operation 20 is completed, and Class C component C-COMP-001 is automatically backflushed from inventory.",
+      "actual_result": "",
+      "status": "Not Executed",
+      "expected_error_message": null,
+      "test_data_setup": "Work Order WO-MANUAL-002 created manually, released. Item FG-PROD-001 with Work Definition where C-COMP-001 is Class C, Operation Pull, backflush point at Operation 20. Sufficient on-hand for C-COMP-001.",
+      "automation_feasibility": "High",
+      "automation_notes": "Standard UI interaction, easily automatable.",
+      "oracle_notes": "",
+      "created_date": "2026-08-05",
+      "l2_process": "Work Order Release and Shop Floor Execution",
+      "client_specific": "NO",
+      "tpl_applicable": "NO",
+      "coverage_status": "OK",
+      "kb_reuse_mode": "ADAPT_TO_IMPLEMENTATION",
+      "quality_gate_verdict": "CONFIRMED",
+      "quality_gate_reasons": [],
+      "implementation_applicability": "CORE",
+      "oracle_fusion_validity": "VALID",
+      "applicability_rule": "Traces directly to FR-03 in the source document.",
+      "traceability_type": "DIRECT",
+      "execution_system": "Oracle Fusion Manufacturing",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Maintenance Work Orders",
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Complete Required Maintenance"
+      ]
+    },
+    {
+      "s_no": 3,
+      "tc_id": "MAN-003",
+      "scenario_id": "TS-001",
+      "requirement_id": "FR-03",
+      "pillar": "Functional",
+      "module": "Manufacturing",
+      "sub_module": "Work Definition",
+      "business_context_type": "Inventory Organization",
+      "business_context_value": "Manufacturing Inventory Organization",
+      "summary": "Verifies that creating a Work Definition component without specifying 'Supply Type' results in a validation error.",
+      "tc_name": "Prevent Work Definition Component Creation When Supply Type Field Is Blank",
+      "test_type": "Validation",
+      "priority": "P2",
+      "preconditions": [
+        "Manufacturing Engineer role",
+        "Standard Item (FG-PROD-001) exists.",
+        "Component Item (C-COMP-001) exists."
+      ],
+      "test_data": {
+        "Item": "FG-PROD-001",
+        "Component": "C-COMP-001",
+        "Quantity": "1",
+        "Supply Type": null
+      },
+      "synthetic_test_data": true,
+      "test_data_source": "SYNTHETIC",
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud as Manufacturing Engineer",
+          "navigation_path": null,
+          "ui_element": "Sign In button",
+          "test_data_value": null,
+          "expected_result": "Home page loads"
+        },
+        {
+          "step_no": 2,
+          "action": "Click Navigator icon (top-left hamburger menu)",
+          "navigation_path": null,
+          "ui_element": "Navigator icon",
+          "test_data_value": null,
+          "expected_result": "Navigator panel expands"
+        },
+        {
+          "step_no": 3,
+          "action": "Click 'Manufacturing' in Navigator",
+          "navigation_path": "Navigator > Manufacturing",
+          "ui_element": "Manufacturing",
+          "test_data_value": null,
+          "expected_result": "Manufacturing work area loads"
+        },
+        {
+          "step_no": 4,
+          "action": "Click 'Manage Work Definitions' in Tasks panel",
+          "navigation_path": "Navigator > Manufacturing > Work Definition > Manage Work Definitions",
+          "ui_element": "Manage Work Definitions",
+          "test_data_value": null,
+          "expected_result": "Manage Work Definitions page loads"
+        },
+        {
+          "step_no": 5,
+          "action": "Click 'Create' button",
+          "navigation_path": null,
+          "ui_element": "Create button",
+          "test_data_value": null,
+          "expected_result": "Create Work Definition page loads"
+        },
+        {
+          "step_no": 6,
+          "action": "Click 'Item' field",
+          "navigation_path": null,
+          "ui_element": "Item",
+          "test_data_value": "FG-PROD-001",
+          "expected_result": "Field displays 'FG-PROD-001'"
+        },
+        {
+          "step_no": 7,
+          "action": "Click 'Add Row' in Components section",
+          "navigation_path": null,
+          "ui_element": "Add Row button",
+          "test_data_value": null,
+          "expected_result": "New row added to Components table"
+        },
+        {
+          "step_no": 8,
+          "action": "Click 'Component' field in new row",
+          "navigation_path": null,
+          "ui_element": "Component",
+          "test_data_value": "C-COMP-001",
+          "expected_result": "Field displays 'C-COMP-001'"
+        },
+        {
+          "step_no": 9,
+          "action": "Click 'Quantity' field in new row",
+          "navigation_path": null,
+          "ui_element": "Quantity",
+          "test_data_value": "1",
+          "expected_result": "Field displays '1'"
+        },
+        {
+          "step_no": 10,
+          "action": "Leave 'Supply Type' field blank",
+          "navigation_path": null,
+          "ui_element": "Supply Type",
+          "test_data_value": null,
+          "expected_result": "Field remains blank"
+        },
+        {
+          "step_no": 11,
+          "action": "Click 'Save and Close'",
+          "navigation_path": null,
+          "ui_element": "Save and Close button",
+          "test_data_value": null,
+          "expected_result": "Error message: 'You must enter a value for the Supply Type attribute.' displays"
+        }
+      ],
+      "expected_final_outcome": "Work Definition component creation is blocked due to missing mandatory 'Supply Type' field.",
+      "actual_result": "",
+      "status": "Not Executed",
+      "expected_error_message": "You must enter a value for the Supply Type attribute.",
+      "test_data_setup": "Item FG-PROD-001 and C-COMP-001 exist.",
+      "automation_feasibility": "High",
+      "automation_notes": "Standard UI validation, easily automatable.",
+      "oracle_notes": "",
+      "created_date": "2026-08-05",
+      "l2_process": "Work Order Release and Shop Floor Execution",
+      "client_specific": "NO",
+      "tpl_applicable": "NO",
+      "coverage_status": "OK",
+      "kb_reuse_mode": "ADAPT_TO_IMPLEMENTATION",
+      "quality_gate_verdict": "CONFIRMED",
+      "quality_gate_reasons": [],
+      "implementation_applicability": "CORE",
+      "oracle_fusion_validity": "VALID",
+      "applicability_rule": "Traces directly to FR-03 in the source document.",
+      "traceability_type": "DIRECT",
+      "execution_system": "Oracle Fusion Manufacturing",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Maintenance Work Orders",
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Mandatory Quarterly Release"
+      ]
+    },
+    {
+      "s_no": 4,
+      "tc_id": "MAN-004",
+      "scenario_id": "TS-001",
+      "requirement_id": "FR-03",
+      "pillar": "Functional",
+      "module": "Manufacturing",
+      "sub_module": "Work Execution",
+      "business_context_type": "Inventory Organization",
+      "business_context_value": "Manufacturing Inventory Organization",
+      "summary": "Verifies that attempting to backflush a non-Class C component does not trigger automatic consumption, adhering to the business rule 'Components must be designated as Class C'.",
+      "tc_name": "Prevent Automatic Backflush for Non-Class C Component at Designated Operation",
+      "test_type": "Validation",
+      "priority": "P2",
+      "preconditions": [
+        "Production Supervisor role",
+        "Work Order (WO-NONC-003) released, with a Class A component (A-COMP-002) designated as 'Operation Pull' and 'Backflush Point' at Operation 20.",
+        "Sufficient on-hand quantity for A-COMP-002.",
+        "Work Definition for FG-PROD-001 configured with Operation 20 as backflush point."
+      ],
+      "test_data": {
+        "Work Order": "WO-NONC-003",
+        "Operation Sequence": "20",
+        "Quantity Completed": "1",
+        "Item": "FG-PROD-001",
+        "Component Item": "A-COMP-002",
+        "Supply Type": "Operation Pull",
+        "Backflush Point": "Yes",
+        "Item Class": "Class A"
+      },
+      "synthetic_test_data": true,
+      "test_data_source": "SYNTHETIC",
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud as Production Supervisor",
+          "navigation_path": null,
+          "ui_element": "Sign In button",
+          "test_data_value": null,
+          "expected_result": "Home page loads"
+        },
+        {
+          "step_no": 2,
+          "action": "Click Navigator icon (top-left hamburger menu)",
+          "navigation_path": null,
+          "ui_element": "Navigator icon",
+          "test_data_value": null,
+          "expected_result": "Navigator panel expands"
+        },
+        {
+          "step_no": 3,
+          "action": "Click 'Manufacturing' in Navigator",
+          "navigation_path": "Navigator > Manufacturing",
+          "ui_element": "Manufacturing",
+          "test_data_value": null,
+          "expected_result": "Manufacturing work area loads"
+        },
+        {
+          "step_no": 4,
+          "action": "Click 'Work Execution' in Manufacturing work area",
+          "navigation_path": "Navigator > Manufacturing > Work Execution",
+          "ui_element": "Work Execution",
+          "test_data_value": null,
+          "expected_result": "Work Execution page loads"
+        },
+        {
+          "step_no": 5,
+          "action": "Click 'Report Production' in Tasks panel",
+          "navigation_path": "Navigator > Manufacturing > Work Execution > Report Production",
+          "ui_element": "Report Production",
+          "test_data_value": null,
+          "expected_result": "Report Production page loads"
+        },
+        {
+          "step_no": 6,
+          "action": "Click 'Work Order' field",
+          "navigation_path": null,
+          "ui_element": "Work Order",
+          "test_data_value": "WO-NONC-003",
+          "expected_result": "Field displays 'WO-NONC-003'"
+        },
+        {
+          "step_no": 7,
+          "action": "Click 'Operation Sequence' field",
+          "navigation_path": null,
+          "ui_element": "Operation Sequence",
+          "test_data_value": "20",
+          "expected_result": "Field displays '20'"
+        },
+        {
+          "step_no": 8,
+          "action": "Click 'Quantity Completed' field",
+          "navigation_path": null,
+          "ui_element": "Quantity Completed",
+          "test_data_value": "1",
+          "expected_result": "Field displays '1'"
+        },
+        {
+          "step_no": 9,
+          "action": "Click 'Save and Close'",
+          "navigation_path": null,
+          "ui_element": "Save and Close button",
+          "test_data_value": null,
+          "expected_result": "Confirmation message: 'The transaction was processed successfully.' displays; Inventory on-hand for A-COMP-002 remains unchanged, no automatic backflush occurs."
+        }
+      ],
+      "expected_final_outcome": "Work Order operation 20 is completed, but Class A component A-COMP-002 is NOT automatically backflushed, as it is not designated as Class C.",
+      "actual_result": "",
+      "status": "Not Executed",
+      "expected_error_message": null,
+      "test_data_setup": "Work Order WO-NONC-003 released. Item FG-PROD-001 with Work Definition where A-COMP-002 is Class A, Operation Pull, backflush point at Operation 20. Sufficient on-hand for A-COMP-002.",
+      "automation_feasibility": "High",
+      "automation_notes": "Verifying lack of inventory transaction requires post-completion check, but UI interaction is standard.",
+      "oracle_notes": "Oracle's behavior for non-Class C items with 'Operation Pull' and 'Backflush Point' enabled is to not backflush them automatically. This is a validation of the business rule, not an error condition.",
+      "created_date": "2026-08-05",
+      "l2_process": "Work Order Release and Shop Floor Execution",
+      "client_specific": "NO",
+      "tpl_applicable": "NO",
+      "coverage_status": "OK",
+      "kb_reuse_mode": "ADAPT_TO_IMPLEMENTATION",
+      "quality_gate_verdict": "CONFIRMED",
+      "quality_gate_reasons": [],
+      "implementation_applicability": "CORE",
+      "oracle_fusion_validity": "VALID",
+      "applicability_rule": "Traces directly to FR-03 in the source document.",
+      "traceability_type": "DIRECT",
+      "execution_system": "Oracle Fusion Manufacturing",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Maintenance Work Orders",
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Mandatory Quarterly Release"
+      ]
+    },
+    {
+      "s_no": 5,
+      "tc_id": "MAN-005",
+      "scenario_id": "TS-001",
+      "requirement_id": "FR-03",
+      "pillar": "Functional",
+      "module": "Manufacturing",
+      "sub_module": "Work Execution",
+      "business_context_type": "Inventory Organization",
+      "business_context_value": "Manufacturing Inventory Organization",
+      "summary": "Verifies that completing an operation not configured as a 'backflush point' does not trigger automatic backflushing for Class C components.",
+      "tc_name": "Prevent Automatic Backflush When Operation Is Not Configured as Backflush Point",
+      "test_type": "Validation",
+      "priority": "P2",
+      "preconditions": [
+        "Production Supervisor role",
+        "Work Order (WO-NOBP-004) released, with a Class C component (C-COMP-001) linked to Operation 10 (not a backflush point) and Operation 20 (a backflush point).",
+        "Sufficient on-hand quantity for C-COMP-001.",
+        "Work Definition for FG-PROD-001 configured with Operation 20 as backflush point, but Operation 10 is NOT."
+      ],
+      "test_data": {
+        "Work Order": "WO-NOBP-004",
+        "Operation Sequence": "10",
+        "Quantity Completed": "1",
+        "Item": "FG-PROD-001",
+        "Component Item": "C-COMP-001",
+        "Supply Type": "Operation Pull",
+        "Backflush Point (Operation 10)": "No"
+      },
+      "synthetic_test_data": true,
+      "test_data_source": "SYNTHETIC",
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud as Production Supervisor",
+          "navigation_path": null,
+          "ui_element": "Sign In button",
+          "test_data_value": null,
+          "expected_result": "Home page loads"
+        },
+        {
+          "step_no": 2,
+          "action": "Click Navigator icon (top-left hamburger menu)",
+          "navigation_path": null,
+          "ui_element": "Navigator icon",
+          "test_data_value": null,
+          "expected_result": "Navigator panel expands"
+        },
+        {
+          "step_no": 3,
+          "action": "Click 'Manufacturing' in Navigator",
+          "navigation_path": "Navigator > Manufacturing",
+          "ui_element": "Manufacturing",
+          "test_data_value": null,
+          "expected_result": "Manufacturing work area loads"
+        },
+        {
+          "step_no": 4,
+          "action": "Click 'Work Execution' in Manufacturing work area",
+          "navigation_path": "Navigator > Manufacturing > Work Execution",
+          "ui_element": "Work Execution",
+          "test_data_value": null,
+          "expected_result": "Work Execution page loads"
+        },
+        {
+          "step_no": 5,
+          "action": "Click 'Report Production' in Tasks panel",
+          "navigation_path": "Navigator > Manufacturing > Work Execution > Report Production",
+          "ui_element": "Report Production",
+          "test_data_value": null,
+          "expected_result": "Report Production page loads"
+        },
+        {
+          "step_no": 6,
+          "action": "Click 'Work Order' field",
+          "navigation_path": null,
+          "ui_element": "Work Order",
+          "test_data_value": "WO-NOBP-004",
+          "expected_result": "Field displays 'WO-NOBP-004'"
+        },
+        {
+          "step_no": 7,
+          "action": "Click 'Operation Sequence' field",
+          "navigation_path": null,
+          "ui_element": "Operation Sequence",
+          "test_data_value": "10",
+          "expected_result": "Field displays '10'"
+        },
+        {
+          "step_no": 8,
+          "action": "Click 'Quantity Completed' field",
+          "navigation_path": null,
+          "ui_element": "Quantity Completed",
+          "test_data_value": "1",
+          "expected_result": "Field displays '1'"
+        },
+        {
+          "step_no": 9,
+          "action": "Click 'Save and Close'",
+          "navigation_path": null,
+          "ui_element": "Save and Close button",
+          "test_data_value": null,
+          "expected_result": "Confirmation message: 'The transaction was processed successfully.' displays; Inventory on-hand for C-COMP-001 remains unchanged, no automatic backflush occurs."
+        }
+      ],
+      "expected_final_outcome": "Work Order operation 10 is completed, but Class C component C-COMP-001 is NOT automatically backflushed, as Operation 10 is not configured as a backflush point.",
+      "actual_result": "",
+      "status": "Not Executed",
+      "expected_error_message": null,
+      "test_data_setup": "Work Order WO-NOBP-004 released. Item FG-PROD-001 with Work Definition where C-COMP-001 is Class C, Operation Pull, linked to Operation 10 (not backflush point) and Operation 20 (backflush point). Sufficient on-hand for C-COMP-001.",
+      "automation_feasibility": "High",
+      "automation_notes": "Verifying lack of inventory transaction requires post-completion check, but UI interaction is standard.",
+      "oracle_notes": "Oracle's behavior is to only backflush at operations explicitly marked as 'Backflush Point'. This is a validation of the business rule, not an error condition.",
+      "created_date": "2026-08-05",
+      "l2_process": "Work Order Release and Shop Floor Execution",
+      "client_specific": "NO",
+      "tpl_applicable": "NO",
+      "coverage_status": "OK",
+      "kb_reuse_mode": "ADAPT_TO_IMPLEMENTATION",
+      "quality_gate_verdict": "CONFIRMED",
+      "quality_gate_reasons": [],
+      "implementation_applicability": "CORE",
+      "oracle_fusion_validity": "VALID",
+      "applicability_rule": "Traces directly to FR-03 in the source document.",
+      "traceability_type": "DIRECT",
+      "execution_system": "Oracle Fusion Manufacturing",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Maintenance Work Orders",
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Mandatory Quarterly Release"
+      ]
+    },
+    {
+      "s_no": 6,
+      "tc_id": "MAN-006",
+      "scenario_id": "TS-001",
+      "requirement_id": "FR-03",
+      "pillar": "Functional",
+      "module": "Manufacturing",
+      "sub_module": "Work Execution",
+      "business_context_type": "Inventory Organization",
+      "business_context_value": "Manufacturing Inventory Organization",
+      "summary": "Verifies that backflushed quantity for Class C components matches the BOM-standard usage quantity, even if a different quantity is manually entered for the component.",
+      "tc_name": "Ensure Class C Component Backflush Consumes BOM-Standard Quantity Despite Manual Override Attempt",
+      "test_type": "Validation",
+      "priority": "P2",
+      "preconditions": [
+        "Production Supervisor role",
+        "Work Order (WO-BOMQ-005) released, with a Class C component (C-COMP-001) having a BOM-standard quantity of 2 per FG-PROD-001, designated as 'Operation Pull' and 'Backflush Point' at Operation 20.",
+        "Sufficient on-hand quantity for C-COMP-001.",
+        "Work Definition for FG-PROD-001 configured with Operation 20 as backflush point."
+      ],
+      "test_data": {
+        "Work Order": "WO-BOMQ-005",
+        "Operation Sequence": "20",
+        "Quantity Completed": "1",
+        "Item": "FG-PROD-001",
+        "Component Item": "C-COMP-001",
+        "BOM Standard Quantity": "2",
+        "Attempted Backflush Quantity": "3"
+      },
+      "synthetic_test_data": true,
+      "test_data_source": "SYNTHETIC",
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud as Production Supervisor",
+          "navigation_path": null,
+          "ui_element": "Sign In button",
+          "test_data_value": null,
+          "expected_result": "Home page loads"
+        },
+        {
+          "step_no": 2,
+          "action": "Click Navigator icon (top-left hamburger menu)",
+          "navigation_path": null,
+          "ui_element": "Navigator icon",
+          "test_data_value": null,
+          "expected_result": "Navigator panel expands"
+        },
+        {
+          "step_no": 3,
+          "action": "Click 'Manufacturing' in Navigator",
+          "navigation_path": "Navigator > Manufacturing",
+          "ui_element": "Manufacturing",
+          "test_data_value": null,
+          "expected_result": "Manufacturing work area loads"
+        },
+        {
+          "step_no": 4,
+          "action": "Click 'Work Execution' in Manufacturing work area",
+          "navigation_path": "Navigator > Manufacturing > Work Execution",
+          "ui_element": "Work Execution",
+          "test_data_value": null,
+          "expected_result": "Work Execution page loads"
+        },
+        {
+          "step_no": 5,
+          "action": "Click 'Report Production' in Tasks panel",
+          "navigation_path": "Navigator > Manufacturing > Work Execution > Report Production",
+          "ui_element": "Report Production",
+          "test_data_value": null,
+          "expected_result": "Report Production page loads"
+        },
+        {
+          "step_no": 6,
+          "action": "Click 'Work Order' field",
+          "navigation_path": null,
+          "ui_element": "Work Order",
+          "test_data_value": "WO-BOMQ-005",
+          "expected_result": "Field displays 'WO-BOMQ-005'"
+        },
+        {
+          "step_no": 7,
+          "action": "Click 'Operation Sequence' field",
+          "navigation_path": null,
+          "ui_element": "Operation Sequence",
+          "test_data_value": "20",
+          "expected_result": "Field displays '20'"
+        },
+        {
+          "step_no": 8,
+          "action": "Click 'Quantity Completed' field",
+          "navigation_path": null,
+          "ui_element": "Quantity Completed",
+          "test_data_value": "1",
+          "expected_result": "Field displays '1'"
+        },
+        {
+          "step_no": 9,
+          "action": "Attempt to manually adjust the backflush quantity for C-COMP-001 to '3' (if UI allows temporary entry)",
+          "navigation_path": null,
+          "ui_element": "Component Quantity field (if editable)",
+          "test_data_value": "3",
+          "expected_result": "System either prevents entry, or reverts to BOM quantity upon save, or displays a warning that backflush quantity will be BOM standard."
+        },
+        {
+          "step_no": 10,
+          "action": "Click 'Save and Close'",
+          "navigation_path": null,
+          "ui_element": "Save and Close button",
+          "test_data_value": null,
+          "expected_result": "Confirmation message: 'The transaction was processed successfully.' displays; Inventory on-hand for C-COMP-001 is reduced by '2' (BOM standard quantity for 1 unit of FG-PROD-001), not '3'."
+        }
+      ],
+      "expected_final_outcome": "Work Order operation 20 is completed, and Class C component C-COMP-001 is automatically backflushed at its BOM-standard usage quantity (2 units), overriding any manual input.",
+      "actual_result": "",
+      "status": "Not Executed",
+      "expected_error_message": null,
+      "test_data_setup": "Work Order WO-BOMQ-005 released. Item FG-PROD-001 with Work Definition where C-COMP-001 is Class C, Operation Pull, backflush point at Operation 20, BOM quantity 2. Sufficient on-hand for C-COMP-001.",
+      "automation_feasibility": "Medium",
+      "automation_notes": "Requires verifying the actual inventory transaction quantity post-completion, not just UI confirmation. Manual override attempt might vary by UI version.",
+      "oracle_notes": "Oracle Fusion Manufacturing enforces BOM-standard usage for backflushed components. Manual adjustments are typically for push components or explicit issues, not automatic backflush.",
+      "created_date": "2026-08-05",
+      "l2_process": "Work Order Release and Shop Floor Execution",
+      "client_specific": "NO",
+      "tpl_applicable": "NO",
+      "coverage_status": "OK",
+      "kb_reuse_mode": "ADAPT_TO_IMPLEMENTATION",
+      "quality_gate_verdict": "CONFIRMED",
+      "quality_gate_reasons": [],
+      "implementation_applicability": "CORE",
+      "oracle_fusion_validity": "VALID",
+      "applicability_rule": "Traces directly to FR-03 in the source document.",
+      "traceability_type": "DIRECT",
+      "execution_system": "Oracle Fusion Manufacturing",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Maintenance Work Orders",
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Mandatory Quarterly Release"
+      ]
+    },
+    {
+      "s_no": 7,
+      "tc_id": "MAN-007",
+      "scenario_id": "TS-001",
+      "requirement_id": "FR-03",
+      "pillar": "Functional",
+      "module": "Manufacturing",
+      "sub_module": "Work Execution",
+      "business_context_type": "Inventory Organization",
+      "business_context_value": "Manufacturing Inventory Organization",
+      "summary": "Verifies that completing a backflush operation fails when there is insufficient on-hand quantity for a Class C component, displaying an error.",
+      "tc_name": "Prevent Backflush Operation Completion When Class C Component Has Insufficient On-Hand Quantity",
+      "test_type": "Validation",
+      "priority": "P1",
+      "preconditions": [
+        "Production Supervisor role",
+        "Work Order (WO-SHORT-006) released, with a Class C component (C-COMP-001) designated as 'Operation Pull' and 'Backflush Point' at Operation 20.",
+        "Insufficient on-hand quantity for C-COMP-001 (e.g., BOM requires 2, on-hand is 1).",
+        "Work Definition for FG-PROD-001 configured with Operation 20 as backflush point."
+      ],
+      "test_data": {
+        "Work Order": "WO-SHORT-006",
+        "Operation Sequence": "20",
+        "Quantity Completed": "1",
+        "Item": "FG-PROD-001",
+        "Component Item": "C-COMP-001",
+        "BOM Standard Quantity": "2",
+        "On-hand Quantity": "1"
+      },
+      "synthetic_test_data": true,
+      "test_data_source": "KB_ADAPTED",
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud as Production Supervisor",
+          "navigation_path": null,
+          "ui_element": "Sign In button",
+          "test_data_value": null,
+          "expected_result": "Home page loads"
+        },
+        {
+          "step_no": 2,
+          "action": "Click Navigator icon (top-left hamburger menu)",
+          "navigation_path": null,
+          "ui_element": "Navigator icon",
+          "test_data_value": null,
+          "expected_result": "Navigator panel expands"
+        },
+        {
+          "step_no": 3,
+          "action": "Click 'Manufacturing' in Navigator",
+          "navigation_path": "Navigator > Manufacturing",
+          "ui_element": "Manufacturing",
+          "test_data_value": null,
+          "expected_result": "Manufacturing work area loads"
+        },
+        {
+          "step_no": 4,
+          "action": "Click 'Work Execution' in Manufacturing work area",
+          "navigation_path": "Navigator > Manufacturing > Work Execution",
+          "ui_element": "Work Execution",
+          "test_data_value": null,
+          "expected_result": "Work Execution page loads"
+        },
+        {
+          "step_no": 5,
+          "action": "Click 'Report Production' in Tasks panel",
+          "navigation_path": "Navigator > Manufacturing > Work Execution > Report Production",
+          "ui_element": "Report Production",
+          "test_data_value": null,
+          "expected_result": "Report Production page loads"
+        },
+        {
+          "step_no": 6,
+          "action": "Click 'Work Order' field",
+          "navigation_path": null,
+          "ui_element": "Work Order",
+          "test_data_value": "WO-SHORT-006",
+          "expected_result": "Field displays 'WO-SHORT-006'"
+        },
+        {
+          "step_no": 7,
+          "action": "Click 'Operation Sequence' field",
+          "navigation_path": null,
+          "ui_element": "Operation Sequence",
+          "test_data_value": "20",
+          "expected_result": "Field displays '20'"
+        },
+        {
+          "step_no": 8,
+          "action": "Click 'Quantity Completed' field",
+          "navigation_path": null,
+          "ui_element": "Quantity Completed",
+          "test_data_value": "1",
+          "expected_result": "Field displays '1'"
+        },
+        {
+          "step_no": 9,
+          "action": "Click 'Save and Close'",
+          "navigation_path": null,
+          "ui_element": "Save and Close button",
+          "test_data_value": null,
+          "expected_result": "Error message: 'The transaction failed because the on-hand quantity for item C-COMP-001 is insufficient. Required: 2, Available: 1.' displays; Operation completion is prevented."
+        }
+      ],
+      "expected_final_outcome": "Work Order operation completion fails due to insufficient on-hand quantity for the backflushed Class C component, and an error message is displayed.",
+      "actual_result": "",
+      "status": "Not Executed",
+      "expected_error_message": "The transaction failed because the on-hand quantity for item C-COMP-001 is insufficient. Required: 2, Available: 1.",
+      "test_data_setup": "Work Order WO-SHORT-006 released. Item FG-PROD-001 with Work Definition where C-COMP-001 is Class C, Operation Pull, backflush point at Operation 20, BOM quantity 2. On-hand quantity for C-COMP-001 is 1.",
+      "automation_feasibility": "High",
+      "automation_notes": "Direct UI interaction and error message validation are straightforward.",
+      "oracle_notes": "",
+      "created_date": "2026-08-05",
+      "l2_process": "Work Order Release and Shop Floor Execution",
+      "client_specific": "NO",
+      "tpl_applicable": "NO",
+      "coverage_status": "OK",
+      "kb_reuse_mode": "ADAPT_TO_IMPLEMENTATION",
+      "quality_gate_verdict": "CONFIRMED",
+      "quality_gate_reasons": [],
+      "implementation_applicability": "CORE",
+      "oracle_fusion_validity": "VALID",
+      "applicability_rule": "Traces directly to FR-03 in the source document.",
+      "traceability_type": "DIRECT",
+      "execution_system": "Oracle Fusion Manufacturing",
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Maintenance Work Orders",
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Mandatory Quarterly Release"
+      ]
+    }
+  ],
+  "review_status": "pending",
+  "duplicates_skipped": 0
+}

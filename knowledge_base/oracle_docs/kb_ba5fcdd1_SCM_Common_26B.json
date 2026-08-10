@@ -1,0 +1,34 @@
+{
+  "kb_id": "ba5fcdd1-5c09-46b6-bf87-2d9455ff014d",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T23:03:56.740405+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T23:03:56.740405+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "SCM Common",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "fammi",
+    "guide_title": "Getting Started with Manufacturing and Supply Chain Implementation",
+    "chapter_title": "Access the Setup and Maintenance Work Area",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fammi/access-the-setup-and-maintenance-work-area.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "fammi",
+    "oracle_docs",
+    "scm",
+    "scm common"
+  ],
+  "content": "Oracle SCM \u2014 SCM Common: Getting Started with Manufacturing and Supply Chain Implementation. Chapter: Access the Setup and Maintenance Work Area. Sections: . To start your implementation of the Manufacturing\nand Supply Chain Materials Management (MSCMM) offering, you must first\nsign in to the application and navigate to the Setup and Maintenance\nwork area. To do this: Go to the Oracle Cloud Applications\nURL and sign in with the user name and password provided by the applications\nsystem administrator. On the Welcome page, navigate to\nthe Setup and Maintenance work area. You can access the Setup and Maintenance\nwork area in three ways: Select the Setup and Maintenance\nwork area from the Navigator main page. To do this: Click the Navigator icon and select Setup and Maintenance . Click the Setup and Maintenance\nicon on the Main page. The following figure shows a partial view of the\nhome page with the Setup and Maintenance icon. Click the Profile icon on the Main\npage and select Administration\n> Setup and Maintenance...",
+  "chapter_title": "Access the Setup and Maintenance Work Area",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fammi/access-the-setup-and-maintenance-work-area.html",
+  "guide_title": "Getting Started with Manufacturing and Supply Chain Implementation",
+  "product": "SCM Common",
+  "pillar": "SCM"
+}

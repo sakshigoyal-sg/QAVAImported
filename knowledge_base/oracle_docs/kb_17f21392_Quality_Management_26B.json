@@ -1,0 +1,34 @@
+{
+  "kb_id": "17f21392-b770-4667-92e5-0cb0249aebd1",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T22:58:39.591471+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T22:58:39.591471+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Quality Management",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "fauqm",
+    "guide_title": "Using Quality Management",
+    "chapter_title": "Associate an Inspection Characteristic with a Characteristic Group",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fauqm/associate-an-inspection-characteristic-with-a-characteristic.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "fauqm",
+    "oracle_docs",
+    "quality management",
+    "scm"
+  ],
+  "content": "Oracle SCM \u2014 Quality Management: Using Quality Management. Chapter: Associate an Inspection Characteristic with a Characteristic Group. Sections: . A characteristic group is a set of inspection characteristics. You may associate an inspection\ncharacteristic with one or more characteristic groups. Characteristic groups are very useful to add a set\nof characteristics to an inspection plan or inspection result, at\na time, without having to add them separately. For example, you may have 10 tests that you always run on a particular category of items. If you associate the 10 characteristics (tests) with a characteristic group, when you are defining your inspection plan specifications, you would only have to choose the characteristic group to add the 10 characteristics (tests) all at once instead of having to individually add each of the 10 characteristics.",
+  "chapter_title": "Associate an Inspection Characteristic with a Characteristic Group",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fauqm/associate-an-inspection-characteristic-with-a-characteristic.html",
+  "guide_title": "Using Quality Management",
+  "product": "Quality Management",
+  "pillar": "SCM"
+}

@@ -1,0 +1,36 @@
+{
+  "kb_id": "29d1d330-ee05-47b7-8885-7bfa8c6b48f6",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T23:05:00.755040+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T23:05:00.755040+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Procurement",
+    "oracle_release": "26B",
+    "pillar": "Procurement",
+    "guide_code": "oapro",
+    "guide_title": "Implementing Procurement",
+    "chapter_title": "Purchase and Activation of Oracle Fusion Cloud Applications",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/procurement/26b/oapro/purchase-and-activation-of-oracle-cloud-application-services.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "alternative versions of specified oracle services",
+    "chapter",
+    "oapro",
+    "oracle_docs",
+    "procurement",
+    "service availability in us government regions",
+    "service purchase and activation"
+  ],
+  "content": "Oracle Procurement \u2014 Procurement: Implementing Procurement. Chapter: Purchase and Activation of Oracle Fusion Cloud Applications. Sections: Service Purchase and Activation, Service Availability in US Government Regions, Alternative Versions of Specified Oracle Services, Next Steps. Purchase, activate, and manage services for Oracle Fusion Cloud Applications services. The process involves: Purchasing and activating your\nservices. Verifying that the services are\nactivated, monitoring the services, and performing other administrative\ntasks. Service Purchase and Activation Your buyer or an Oracle sales representative orders a cloud service and specifies information about the account administrator during the ordering process. The account administrator performs the functions of both the service administrator and the tenancy administrator. Here's how your buyer can order a subscription: Go to Oracle Cloud Applications to browse applications and compare products and features. When ready to order, click Contact Sales to chat, call, or submit a message to Oracle Sales. The account administrator receives an email to activate the service. As part of activation, the account administrator associates the new cloud subscription with an Oracle account. See: Activating Your Oracle Cloud Applications Order Service Availability in US Government Regions If you're in noncommercial regions within the US, contact your Oracle account or sales representative for details about service and feature availability in your regions. Alternative Versions of Specified Oracle Services From time to time, at Oracle\u2019s sole discretion, Oracle may make alternative versions of specified Oracle services available for customers to access on a limited basis. These alternative versions may not have the same feature sets as the versions of these services for which a fee is paid, and Oracle may terminate and no longer make available these alternative versions at any time. Next Steps The administrator who's identified during the activation process creates backup tenancy administrators for managing and monitoring the service. See: Managing Oracle Cloud Users with Specific Job Functions The same administrator or any of the tenancy administrators would manage and monitor the service, including creating and managing environment families and environments. See: Fusion Applications Environment Management As part of managing an environment, the administrator adds Fusion administrators. See: Environment Management Tasks Fusion administrators can sign in to Fusion Applications and get other users set up so that they can also sign in and work in Fusion Applications. Functional implementors perform configuration and setup steps in Fusion Applications. Developers can add features to extend the application. Your cloud service will be updated regularly. See: Oracle Applications Cloud - Fusion Applications Update Policy (KB160632) on My Oracle Cloud Support .",
+  "chapter_title": "Purchase and Activation of Oracle Fusion Cloud Applications",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/procurement/26b/oapro/purchase-and-activation-of-oracle-cloud-application-services.html",
+  "guide_title": "Implementing Procurement",
+  "product": "Procurement",
+  "pillar": "Procurement"
+}

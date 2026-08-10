@@ -1,0 +1,35 @@
+{
+  "kb_id": "55ec481e-f8f2-4f4e-b150-d07fe13d9375",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T23:11:23.897422+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T23:11:23.897422+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "B2C Service",
+    "oracle_release": "26B",
+    "pillar": "CX",
+    "guide_code": "fauka",
+    "guide_title": "Using Knowledge Advanced",
+    "chapter_title": "Publish Options",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/b2c-service/fauka/c-Select-Publishing-Options-ag1139088.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "b2c service",
+    "chapter",
+    "cx",
+    "fauka",
+    "oracle_docs",
+    "publish and unpublish articles"
+  ],
+  "content": "Oracle CX \u2014 B2C Service: Using Knowledge Advanced. Chapter: Publish Options. Sections: Publish and Unpublish Articles. The Publishing Options fields specify valid\npublication dates for the article, as in the following example. This article would start displaying publicly on February 1, 2017 at 10:30 and then display for an indefinite amount of time. The Historical Usefulness Display Position means that at time of publication it appears at or near the top of search results and as the article ages, it will begin to drop from that position as newer articles like it are published. The article is scheduled to be reviewed on January 7, 2017 at 11:30, prior to being displayed. You can change the Review Date to a date later than the Display On date to review the article\u2019s usefulness for a period following publication. The time field uses a 24 hour clock. The following table describes the fields used to define display\ndates, review dates, and editing notes. Publishing Options Option Description Display On Specifies the initial date and time that\nthe article will be available to web site users. Knowledge Advanced\nuses the current date and time as the default. You can create an article\nto publish at a later date by editing the current version and changing\nthe Display On date. This creates a new minor\nversion of the article. The Remove After date\nfor the previous version should be adjusted accordingly. Remove After Specifies the final date and time that the\narticle will be available to web site users; however the article will\nstill remain in the repository and can be re-activated by changing\nthe publishing dates. Review Date Specifies the date the article is to be flagged\nfor review. Display Position Specifies various considerations to determine\nhow this article should be displayed on the page. Reason for Edit Provides a way for you to track what you\nhave changed in your own or in somebody else's article. This information\nis tracked in the article history. This field is optional. Note: If the Default Lifespan (days) setting\nhas been defined in the Content Type definition,\narticles in that content type automatically have an expiration date\nthat is relative to its creation date. Publish and Unpublish Articles You can publish\narticles that you are creating or editing at the same time that you\nsave the completed article. You can also publish a saved draft from\nthe article view page. To publish an article when creating or\nediting, select the Save and Publish Document option. To publish a previously saved draft article, open the article\ndetails, then select Publish This Version in\nthe article's Properties. You can also publish all versions of the\narticle that exist in the current locale by selecting Publish\nAll Versions in This Locale . When an article is\nunpublished, it is removed from search results and browse lists. The\narticle and its history are maintained in the knowledge base. To unpublish\nan article, open the article details, then select Unpublish\nthis Version in the article's Properties.",
+  "chapter_title": "Publish Options",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/b2c-service/fauka/c-Select-Publishing-Options-ag1139088.html",
+  "guide_title": "Using Knowledge Advanced",
+  "product": "B2C Service",
+  "pillar": "CX"
+}

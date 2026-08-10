@@ -1,0 +1,37 @@
+{
+  "kb_id": "1dc04207-b7b7-4f5d-aa8d-331873b703b8",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T22:52:38.793839+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T22:52:38.793839+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Career Development",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faucd",
+    "guide_title": "Using Career Development",
+    "chapter_title": "How the Individual Score for Person to Job Analysis is Calculated",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faucd/how-the-individual-score-for-person-to-job-analysis-is.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "career development",
+    "chapter",
+    "faucd",
+    "hcm",
+    "oracle_docs",
+    "profile ratings in best-fit calculations",
+    "relative weight",
+    "verifying the importance"
+  ],
+  "content": "Oracle HCM \u2014 Career Development: Using Career Development. Chapter: How the Individual Score for Person to Job Analysis is Calculated. Sections: Verifying the Importance, Profile Ratings in Best-Fit Calculations, Relative Weight, Relative Rating, Individual Score of a Content Item. In the person to job analysis, each content item of the\ntarget job profile must match the selected person profile. The individual score of each content item of the target job profile is based on the importance of the content\nitem. The following graphic shows how the individual score\nis calculated for each content item of the target job profile. The\ncontent item must match with the corresponding content item in the\nselected person profile. The graphic is applicable only for the person\nto job analysis. Verifying the Importance When you do a person to job analysis, the best-fit\nalgorithm utilizes the importance of all content associated with a\ntarget job to find the best-fit job for the selected person profile.\nThe option to enter the priority for a person profile type is disabled\non the UI. Note: The importance for the Work Requirements content type is always\nspecified at the content type level. The application considers only\nthe work requirement properties Travel Domestically and Travel Internationally\nfor best-fit calculations. The application calculates the individual\nscore of the Work Requirements content type as follows: If both travel requirements of\nthe source and target profiles match, then the Individual Score =\nRelative Weight * 100. If only one travel requirement\nof the source and target profiles match, then the Individual Score\n= 0.5 * Relative Weight * 100. If none of the travel requirements\nof the source and target profiles match, then work requirements are\nignored in best-fit calculations. The importance of a content type is populated using\nthe HRT_MATCH_IMPORTANCE lookup type values. Profile Ratings in Best-Fit Calculations Any ratings entered for the content items of the\ncontent type competencies and languages are also used in the calculation\nof the overall score of a target profile. The Competencies content type uses the Proficiency\nrating model. The following table illustrates the default rating levels\nof the Proficiency Rating Model and corresponding value that application\nassigns to the rating level. Rating Level Value Foundation 1 Intermediate 2 Skilled 3 Advanced 4 Expert 5 The Languages content type uses the Language Rating\nModel. The following table illustrates the default rating levels of\nthe Language Rating Model and corresponding value that application\nassigns to the rating level. Rating Level Value Low 1 Moderate 2 High 3 Relative Weight The application calculates the relative weight of\nthe content item for which the importance is specified at the content\nitem or content type level. The relative weight is the importance\nof a content item of the job profile with respect to all the other\ncontent items in the job profile. The relative weight in the person\nto job analysis is calculated only for the target profile content\nitems using the following equation: Relative Weight = Content item priority / Sum of\nimportance for all content items Example: The target job profile has in all three\ncontent types Competencies, Degrees, an",
+  "chapter_title": "How the Individual Score for Person to Job Analysis is Calculated",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faucd/how-the-individual-score-for-person-to-job-analysis-is.html",
+  "guide_title": "Using Career Development",
+  "product": "Career Development",
+  "pillar": "HCM"
+}

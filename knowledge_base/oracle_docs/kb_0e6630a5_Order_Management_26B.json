@@ -1,0 +1,37 @@
+{
+  "kb_id": "0e6630a5-ebef-4f93-a6da-1cbc39449817",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T22:54:55.630832+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T22:54:55.630832+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Order Management",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "faiom",
+    "guide_title": "Implementing Order Management",
+    "chapter_title": "AI: Create Your Own Agent",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faiom/create-guided-journeys-for-faqs-in-order-management.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "add an agent",
+    "add your sources",
+    "chapter",
+    "faiom",
+    "get ready",
+    "oracle_docs",
+    "order management",
+    "scm"
+  ],
+  "content": "Oracle SCM \u2014 Order Management: Implementing Order Management. Chapter: AI: Create Your Own Agent. Sections: Get Ready, Add Your Sources, Add an Agent, Add and Test Your Journey, Guidelines. Create your own AI agent to help answer questions that your users have about how to create and manage sales orders in the Order Management work area. You can upload various sources of information, such as policy documents, contractual agreements, and government regulations. The agent will use those sources to answer specific questions that you have about how to manage sales orders in the Order Management work area: For example, how do I: Return a sales order. Cancel a closed sales order. Split an order line. Cancel a drop shipment that has a pending requisition. Return only part of a sales order. Receive credit for the part I return, put the returned quantity back in inventory. Make sure my sales order meets my country's trade agreement requirements. Make sure my sales order meets environmental regulations to reduce global warming. Summary of the Setup Get ready. Add your sources. Add an agent. Add and test your journey. This example implements the agent in a guided journey. You can implement in other contexts. Get Ready Assume you want to create an agent to answer some of your more frequently asked questions about how to create and manage sales orders: Identify and get access to the source documents that contain your company's policies for managing sales orders, such as policy documents, contractual agreements, and government regulations. For this example, go to Technical Reference for Oracle Order Management (Doc ID 2051639.1) , open the Payloads_and_Other_Example_Files.docx attachment, then download these files: Using Order Management.pdf. Contains Oracle documentation that describes how to use Order Management. Our Return Policies.pdf. Contains example return policies for a fictitious company. Make sure you have these privileges: Manage Intelligent Agent (HRC_MANAGE_AI_AGENT_PRIV) Access Intelligent Agent Chat (HRC_ACCESS_AI_AGENT_CHAT_PRIV) Initiate Order (FOM_CREATE_ORDER_PRIV) View Orders (FOM_VIEW_ORDERS_PRIV) Revise Order (FOM_REVISE_ORDER_PRIV) Set up Visual Builder Studio. For details, see: Extend Oracle Cloud Applications in Visual Builder Express Mode Extend SCM Redwood Application Pages Using Visual Builder Studio Go to the Setup and Maintenance work area, then use the Manage Administrator Profile Values task to set these profile options to Y: Set This Profile Option So You Can ORA_HCM_VBCS_PWA_ENABLED Access the administrative interface. ORA_PER_GUIDED_JOURNEYS_SETUP_REDWOOD_ENABLED Use the guided journeys setup page. ORA_PER_AGENT_TASK_TYPE_GUIDED_JOURNEYS_ENABLED Set up agents in guided journeys. Add Your Sources Go to Home > Tools > AI Agent Studio . On the AI Agent Studio page, click Tools . On the Tools Library page, click Add . On the New Tool page, set these values: Attribute Value Tool Type Document Tool Name Sources for FAQs Tool Code SOURCES_FOR_FAQS Family SCM Product Order Management Description Source documents to answer FAQs. Click Add under Documents, then set these values: Attribute Value Name My Policy Documents De",
+  "chapter_title": "AI: Create Your Own Agent",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faiom/create-guided-journeys-for-faqs-in-order-management.html",
+  "guide_title": "Implementing Order Management",
+  "product": "Order Management",
+  "pillar": "SCM"
+}

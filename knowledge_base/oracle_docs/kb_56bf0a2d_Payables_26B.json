@@ -1,0 +1,37 @@
+{
+  "kb_id": "56bf0a2d-65cb-4ab1-b0d5-fa426bae632f",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T22:34:48.291163+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T22:34:48.291163+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Payables",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "faipp",
+    "guide_title": "Implementing Payables Invoice to Pay",
+    "chapter_title": "Configure Escheatment Options",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/faipp/configure-escheatment-options.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faipp",
+    "financials",
+    "how you add escheatment to a custom accounting method",
+    "oracle_docs",
+    "payables",
+    "setting up an unclaimed fund account",
+    "setting up minimum days to escheat a payment"
+  ],
+  "content": "Oracle Financials \u2014 Payables: Implementing Payables Invoice to Pay. Chapter: Configure Escheatment Options. Sections: Setting Up an Unclaimed Fund Account, Setting Up Minimum Days to Escheat a Payment, How You Add Escheatment to a Custom Accounting Method, ACCESS REQUIREMENTS. You can use Payables to identify and escheat payments that haven\u2019t been cleared over a certain time period. To do that, there are some options that you must configure. You must configure these options for enabling escheatment feature. Unclaimed fund account Minimum days to escheat payment Setting Up an Unclaimed Fund Account When you escheat and unclaimed check, its payable amount must be stored in an account before it\u2019s transferred to the escheatment authority. Follow these steps to configure this account. Go to Navigator > My Enterprise > Setup and Maintenance . From the Setup and Maintenance work area, go to the Manage Common Options for Payables and Procurement task. Offering: Financials Functional Area: Payables Task: Manage Common Options for Payables and Procurement In the Default Distributions section, enter the Unclaimed Fund field. Click Save . This account will be used to hold funds till you create an invoice to transfer it to the escheatment authority. Setting Up Minimum Days to Escheat a Payment Before you escheat a payment, you must define a minimum time duration for the validity of a check. Till this time has passed, a check can stay in the Negotiable state. Beyond this duration, Payables identifies this check as valid for escheatment. Here\u2019s how you set this duration. Go to Navigator > My Enterprise > Setup and Maintenance . From the Setup and Maintenance work area, go to the Manage Payment Options task. Offering: Financials Functional Area: Payables Task: Manage Payment Options In the Escheatment section, enter the Minimum days to initiate escheatment field. Click Save . How You Add Escheatment to a Custom Accounting Method An accounting event class named \"Escheated Payments\" with event type \"Payment Escheated\" is available in Subledger Accounting. If you\u2019re using a configured accounting method, you must include the escheatment event class in the configured accounting method. Here\u2019s how you do this: Go to Navigator > My Enterprise > Setup and Maintenance . From the Setup and Maintenance work area, go to the Manage Accounting Methods task for Payables. Offering: Financials Functional Area: Payables Task: Manage Accounting Methods Select the custom method that\u2019s assigned to the primary and secondary ledgers. In the Journal Entry Rule Set Assignments section, go to the Payables tab. Click the Add Row icon. Select the following values. Event Class: Escheated Payments Event Type: All Rule Set: Escheated Payments Accrual Basis Click Activate . Save the configuration. Go to Tools > Scheduled Processes > Schedule New Process . Search for Update Subledger Application Option . Select it from the results and click OK . Select the Subledger Application option as Payables and click Submit . ACCESS REQUIREMENTS To use the escheatment feature, you must have the Escheat Unclaimed Payments (AP_ESCHEAT_UNCLAIMED_PAYMENT_PRIV) privilege.",
+  "chapter_title": "Configure Escheatment Options",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/faipp/configure-escheatment-options.html",
+  "guide_title": "Implementing Payables Invoice to Pay",
+  "product": "Payables",
+  "pillar": "Financials"
+}

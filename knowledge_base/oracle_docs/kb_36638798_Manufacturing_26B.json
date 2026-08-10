@@ -1,0 +1,35 @@
+{
+  "kb_id": "36638798-f0a2-46e4-83b3-fdcff268451f",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T22:55:49.764455+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T22:55:49.764455+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Manufacturing",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "faims",
+    "guide_title": "Implementing Manufacturing and Supply Chain Materials Management",
+    "chapter_title": "Set Up Back-to-Back Fulfillment",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faims/how-you-set-up-back-to-back-fulfillment.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faims",
+    "how order management orchestration works in back-to-back\nfulfillment",
+    "manufacturing",
+    "oracle_docs",
+    "scm"
+  ],
+  "content": "Oracle SCM \u2014 Manufacturing: Implementing Manufacturing and Supply Chain Materials Management. Chapter: Set Up Back-to-Back Fulfillment. Sections: How Order Management Orchestration Works in Back-to-Back\nFulfillment. Learn how to set up an Oracle application so it supports your back-to-back fulfillment. You can set up back-to-back so it works with your predefined standard or drop ship fulfillment flows. Here's a summary to help you get started. Set Up Details Enable your item for back-to-back fulfillment. This is a required step. Enable Your Item for Back-to-Back Fulfillment If you want to build the item, then you must set up a sourcing rule in Oracle Global Order Promising so your factory can use a make recommendation. Set Up Promising to Support Your Back-to-Back Flow If you want to make a standard item or an assemble-to-order (ATO) item, then you must create a work definition for it Oracle Manufacturing. The work definition provides the operation, resource, and component details that Manufacturing needs to create the work order. You must enable the Used in Planning option on the work definition. How You Configure Manufacturing to Support Back-to-Back Fulfillment How You Set Up Manufacturing If you want to use a purchase order instead of a transfer order to fulfill the back-to-back sales order, then you must do some set up in Oracle Supply Chain Orchestration. Global Order Promising sends a transfer recommendation to Supply Chain Orchestration, then Supply Chain Orchestration creates a transfer order. As an option, you can set up a rule that specifies to use a purchase order instead of a transfer order. For example, you might have a financial incentive to use a purchase order. Set Up Supply Chain Orchestration for Back-to-Back Fulfillment If you want to use a buy recommendation, or if you want to use a purchase order with an internal material transfer, then you must enable the Customer Sales Order Fulfillment feature in the Procurement offering. Enable Procurement to Support Back-to-Back Fulfillment If you want your flow to automatically create a purchase order, then you must set up Oracle Procurement so it can create a blanket purchase agreement for each item in your back-to-back flow. How You Automate Purchase Order Creation for Back-to-Back Items If you want to outsource your manufacturing process, then you must set up contract manufacturing. How You Configure Manufacturing to Support Back-to-Back Fulfillment Overview of Contract Manufacturing How Order Management Orchestration Works in Back-to-Back\nFulfillment You don't need to do any special set up for Oracle Order Management. Order Management comes predefined with the DOO_OrderFulfillmentGenericProcess orchestration process to fulfill a back-to-back item. Order Management orchestrates three different types (branches) for the standard, back-to-back, and drop ship shipment flows. The back-to-back branch in Order Management is selected after the sales order line is scheduled for shipment from a warehouse. If the scheduled warehouse has the indicator Enable Back-to-Back Fulfillment set to Yes for the ordered item (enabled in Product Model), Order Management automatically routes the order line to the back-",
+  "chapter_title": "Set Up Back-to-Back Fulfillment",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faims/how-you-set-up-back-to-back-fulfillment.html",
+  "guide_title": "Implementing Manufacturing and Supply Chain Materials Management",
+  "product": "Manufacturing",
+  "pillar": "SCM"
+}

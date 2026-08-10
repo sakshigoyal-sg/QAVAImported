@@ -1,0 +1,36 @@
+{
+  "kb_id": "e864a30d-ed43-44b0-9041-5e7b2953713d",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T22:32:07.239205+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T22:32:07.239205+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Fixed Assets",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "faalm",
+    "guide_title": "Using Assets",
+    "chapter_title": "How Posted Mass Additions Are Processed",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/faalm/how-posted-mass-additions-are-processed.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faalm",
+    "financials",
+    "fixed assets",
+    "how mass additions\nlines  are posted",
+    "oracle_docs",
+    "settings that affect the posting process"
+  ],
+  "content": "Oracle Financials \u2014 Fixed Assets: Using Assets. Chapter: How Posted Mass Additions Are Processed. Sections: Settings That Affect the Posting Process, How Mass Additions\nLines  Are Posted. Run the Post Mass Additions process to create\nassets from mass addition lines. You can run this process as often\nas necessary during a period. Settings That Affect the Posting Process To submit the Post Mass Additions process, select\nthe corporate book for which you want to post your mass additions.\nIf your corporate book isn't listed in the list of values, then one\nof the following errors may have occurred: Error Solution No mass additions lines in the post queue. Change the queue to Post for the mass additions that are ready to be posted. The corporate book isn't effective for these mass\nadditions lines. Check the effective date range of the corporate book\non the Edit Book page. The Calculate Depreciation process has been run with\nerrors. Fix the errors and resubmit the Calculate Depreciation\nprocess. When the Calculate Depreciation process completes successfully,\nresubmit the Post Mass Additions process. The Calculate Depreciation process is currently running\nfor the corporate book. Wait until The Calculate Depreciation process completes\nsuccessfully. Then resubmit the Post Mass Additions process. When you run the Post Mass Additions process, mass additions lines are processed according to the mass addition queue they're assigned to. Queue Name Before Post Effect of Post Mass Additions Queue Name After Post Post Creates new asset from mass addition line. Posted Cost Adjustment Adds mass addition line to existing asset. Posted Merged Indicates mass addition line already merged. Posted Split Indicates mass addition line already split; no effect\non posting. Split New Indicates new mass addition line; no effect on posting. New On Hold or user-defined queue name Indicates mass addition line on hold; no effect on\nposting. On Hold Delete Indicates mass addition line awaiting deletion; no\neffect on posting. Delete How Mass Additions\nLines Are Posted The Post Mass Additions program creates assets from\nmass addition lines in the Post queue. The program also adds mass additions in the Cost Adjustment queue to existing assets.",
+  "chapter_title": "How Posted Mass Additions Are Processed",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/faalm/how-posted-mass-additions-are-processed.html",
+  "guide_title": "Using Assets",
+  "product": "Fixed Assets",
+  "pillar": "Financials"
+}

@@ -1,0 +1,34 @@
+{
+  "kb_id": "e505c1ed-07e1-4abb-9b0e-2447c64aa91c",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T23:05:59.128595+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T23:05:59.128595+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Project Costing",
+    "oracle_release": "26B",
+    "pillar": "Projects",
+    "guide_code": "oapjc",
+    "guide_title": "Using Project Costing",
+    "chapter_title": "Time Card Adjustments for Projects",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/oapjc/time-card-adjustments-for-projects.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "oapjc",
+    "oracle_docs",
+    "project costing",
+    "projects"
+  ],
+  "content": "Oracle Projects \u2014 Project Costing: Using Project Costing. Chapter: Time Card Adjustments for Projects. Sections: . Team members of a project can adjust their\ntime cards in Oracle Fusion Time and Labor. Project accountants and project managers can modify\ntime cards in Oracle Fusion Project Costing after importing them. Project accountants or project managers import and\nprocess cost transactions in Oracle Fusion Project Costing, thereby\nautomatically importing the revised version of time cards into Oracle\nFusion Project Costing from Oracle Fusion Time and Labor. Adjustments\nin Oracle Fusion Time and Labor override any existing adjustments\nin Oracle Fusion Project Costing. The following table describes various time card adjustments,\nthe location of the adjustment, and implications. Adjustment Location Impact Project accountants and project managers adjust project-related information, such as billable, capitalizable, or utilization statuses of expenditure items directly in the time card. Oracle Fusion Project Costing No impact to the associated time card in Oracle Fusion Time and Labor. Employees and contingent workers update their time cards to modify their project effort related details such as hours, project, or task. Oracle Fusion Time and Labor Two transactions are imported into Oracle Fusion Project Costing: one transaction for the revised time card, and the other negative entry to nullify the existing time card. Employees, contingent workers, or their managers delete their time cards. Oracle Fusion Time and Labor When time cards are next imported into Project Costing, an adjustment is created to reverse the expenditure item and maintain a record of deletion in Project Costing. Note: If employees and contingent workers no longer have an active status in Oracle Fusion Cloud Human Resources, you cannot change their time card entries or create new ones. You can only reverse (or delete) their existing entries, if required.",
+  "chapter_title": "Time Card Adjustments for Projects",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/oapjc/time-card-adjustments-for-projects.html",
+  "guide_title": "Using Project Costing",
+  "product": "Project Costing",
+  "pillar": "Projects"
+}

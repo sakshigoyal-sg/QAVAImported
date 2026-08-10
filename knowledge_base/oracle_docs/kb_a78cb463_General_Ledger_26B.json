@@ -1,0 +1,37 @@
+{
+  "kb_id": "a78cb463-363a-46d2-8e2d-0a06c0be0144",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T22:34:03.784128+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T22:34:03.784128+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "General Ledger",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "faigl",
+    "guide_title": "Implementing Enterprise Structures and General Ledger",
+    "chapter_title": "How You Establish Enterprise Structures Using the Enterprise Structures Configurator",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/faigl/how-you-establish-enterprise-structures-using-the-enterprise.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "establish enterprise structures",
+    "establish job and position structures",
+    "faigl",
+    "financials",
+    "general ledger",
+    "oracle_docs",
+    "review configuration"
+  ],
+  "content": "Oracle Financials \u2014 General Ledger: Implementing Enterprise Structures and General Ledger. Chapter: How You Establish Enterprise Structures Using the Enterprise Structures Configurator. Sections: Establish Enterprise Structures, Establish Job and Position Structures, Review Configuration, Load Configuration. The Enterprise Structures Configurator is an interview-based tool that guides you through the process of setting up a basic enterprise structure. By answering questions about your enterprise, the tool creates a structure of divisions, legal entities, business units, and reference data sets that reflects your enterprise structure. After you create your enterprise structure, you also follow a guided process to determine whether to use positions, and whether to set up additional attributes for jobs and positions. After you define your enterprise structure and your job and position structures, you can review them, make any necessary changes, and then load the final configuration. This figure illustrates the process\nto configure your enterprise using the Enterprise Structures Configurator. To be able to use the Enterprise Structures Configurator,\nyou must select the Enterprise Structures Guided Flow feature for\nyour offerings on the Configure Offerings page in the Setup and Maintenance\nwork area. If you don't select this feature, then you must set up\nyour enterprise structure using individual tasks provided elsewhere\nin the offerings, and you can't create multiple configurations to\ncompare different scenarios. Establish Enterprise Structures To define your enterprise structures, use the guided\nflow within the Establish Enterprise Structures task to enter basic\ninformation about your enterprise, such as the primary industry. You\nthen create divisions, legal entities, business units, and reference\ndata sets. The Establish Enterprise Structures task enables\nyou to create multiple enterprise configurations so that you can compare\ndifferent scenarios. Until you load a configuration, you can continue\nto create and edit multiple configurations until you arrive at one\nthat best suits your enterprise. Establish Job and Position Structures You also use a guided process to determine whether\nyou want to use jobs only,\nor jobs and positions. The primary industry that you select in the Establish Enterprise\nStructures task provides the application with enough information to\nmake an initial recommendation. You can either accept the recommendation,\nor you can answer additional questions about how you manage people\nin your enterprise, and then make a selection. After you select whether\nto use jobs or positions, you're prompted to set up a descriptive\nflexfield structure for jobs, and for positions if applicable. Descriptive\nflexfields enable you to get more information when you create jobs\nand positions. Review Configuration You can view a result of the interview process prior\nto loading the configuration. The review results, show the divisions,\nlegal entities, business units, reference data sets, and the management\nreporting structure that the application will create when you load\nthe configuration. Load Configuration You can load only one configuration. When you load a configuration, the application creates the divisions, legal entities, business units, and so on. Af",
+  "chapter_title": "How You Establish Enterprise Structures Using the Enterprise Structures Configurator",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/faigl/how-you-establish-enterprise-structures-using-the-enterprise.html",
+  "guide_title": "Implementing Enterprise Structures and General Ledger",
+  "product": "General Ledger",
+  "pillar": "Financials"
+}

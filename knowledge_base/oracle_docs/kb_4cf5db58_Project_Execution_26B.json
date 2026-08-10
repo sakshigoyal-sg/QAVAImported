@@ -1,0 +1,37 @@
+{
+  "kb_id": "4cf5db58-8ba5-451e-8d24-1be23a302d06",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T23:09:15.895912+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T23:09:15.895912+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Project Execution",
+    "oracle_release": "26B",
+    "pillar": "Projects",
+    "guide_code": "oapex",
+    "guide_title": "Implementing Project Execution Management",
+    "chapter_title": "Calendars",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/oapex/calendars.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "assign calendars to projects",
+    "assign calendars to resources",
+    "chapter",
+    "oapex",
+    "oracle_docs",
+    "project execution",
+    "projects",
+    "set up default calendar assignments"
+  ],
+  "content": "Oracle Projects \u2014 Project Execution: Implementing Project Execution Management. Chapter: Calendars. Sections: Assign Calendars to Projects, Assign Calendars to Resources, Set up Default Calendar Assignments. Calendars, also known as schedules, define the standard working and nonworking time for projects and resources to which they're assigned. Working times are the days and total hours in a calendar during which work can occur. Nonworking times in a calendar are days and total hours for which work isn't scheduled, such as weekends and holidays. Project application administrators can create calendars\nfrom the Manage Project Schedules page. Keep in mind that projects\nand resources can use only calendars with the Elapsed schedule type with one\nworkday pattern of 7 days and one project shift. A calendar consists of the following components: Shifts: A shift is a period of\ntime that can be defined by a start and end time, or duration. Only\none shift per day is supported in Project Execution Management or\nProject Resource Management. Workday Patterns: A workday pattern\nis a collection of one or more shifts for a specific number of days.\nA pattern repeats itself for a date range to define the complete schedule. Schedule Exceptions: A schedule\nexception is a deviation from the schedule. The two types of exceptions\nare off period exceptions and work period exceptions. Off period exceptions\nconvert working days to nonworking days. And, work period exceptions\nconvert nonworking days to working days. Also, keep in mind that only\nfull day exceptions are supported. Assign Calendars to Projects A project manager can assign a calendar to a project\nduring project creation or when managing the project plan. The working\ndays and total hours in the calendar are used to schedule the project\nplan. Project managers can also create events on the project calendar\nsuch as PTO, training, and team building activities. Assign Calendars to Resources Project application administrators can select a resource\ncalendar when creating or editing a project enterprise resource. The\nworking days and total working hours in a resource calendar are used\nto determine resource availability. The Project Resources work area uses the resource\ncalendar to determine a resource's available hours for a project.\nThe Update Resource Utilization Data process calculates the resource's projected utilization with the available hours. Set up Default Calendar Assignments Project application administrators can select a default\nproject calendar and resource calendar on the Define Project Management\nImplementation Options page. The default project calendar is automatically\nassigned to new projects, and the default resource calendar is automatically\nassigned to new project enterprise labor resources. If you don't set up a default project or resource\ncalendar, a predefined calendar with 8 hours per day, 5 days per week\nwill be assigned. In the predefined calendar, working days are from\nMonday to Friday. Note: The standard calendar is predefined and you can't\nmodify it.",
+  "chapter_title": "Calendars",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/oapex/calendars.html",
+  "guide_title": "Implementing Project Execution Management",
+  "product": "Project Execution",
+  "pillar": "Projects"
+}

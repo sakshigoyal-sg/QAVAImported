@@ -1,0 +1,37 @@
+{
+  "kb_id": "addfea53-5099-42df-8761-dbd38cf35e05",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T23:02:07.004207+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T23:02:07.004207+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Replenishment Planning",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "faurp",
+    "guide_title": "Using Replenishment Planning",
+    "chapter_title": "Work with Page Layouts in Replenishment Planning",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faurp/work-with-page-layouts-in-replenishment-planning.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "create a page layout",
+    "edit a page layout",
+    "faurp",
+    "oracle_docs",
+    "predefined page layouts for replenishment planning",
+    "replenishment planning",
+    "scm"
+  ],
+  "content": "Oracle SCM \u2014 Replenishment Planning: Using Replenishment Planning. Chapter: Work with Page Layouts in Replenishment Planning. Sections: Create a Page Layout, Edit a Page Layout, Predefined Page Layouts for Replenishment Planning. In the Replenishment Planning work area,\nyou can create and edit page layouts. Create a Page Layout To create a page layout: In the Replenishment Planning work\narea, open the replenishment plan for which you want to create a page\nlayout. In the header, select Page Layout > Create . The Create\nPage Layout dialog box opens. Specify the following details: Enter the page layout name and\ndescription. Select Public to make the page layout accessible to all users,\nor select Private to restrict\nthe page layout to yourself. In the Enable in Work Area field, ensure that Replenishment Planning is selected. Click Save and Close . The page layout is\ncreated with an empty pane. Click the Change drop-down button to select a pane layout (for\nexample, Two Pane, Horizontal Split) for your page layout. To add content to a pane, click\nthe Open drop-down button, and\nselect the pane. The Open Table, Graph, or Tile\nSet dialog box opens. Select a table, graph, or tile\nset from the displayed list, and click OK . Add content to the other panes\nof the page layout. Click the Save Layout drop-down button. Edit a Page Layout You can edit a user-defined page layout using the Save Layout drop-down button in the header\nor the Manage Page Layouts dialog box that's opened from the Page Layout field. You can't save your changes\nto a predefined page layout or a page layout that belongs to another\nuser. If you modify a predefined page layout or a page layout that\nbelongs to another user, you can save it as a new, user-defined page\nlayout that belongs to you. After making changes to the page layout, click the Save Layout drop-down button to save your\nchanges. To save your changes to a new page layout, click Save Layout > Save As . The Save Layout As dialog box\nopens, and you can specify the name, description, access, and work\narea for the new page layout. In the Manage Page Layouts dialog box, you can: Change the name, description, work\narea, and access for the page layout. Duplicate or delete the page layout. Note: You can't delete the page layout if it's presently\nbeing used by the displayed replenishment plan. Make the page layout your default\npage layout. Add tables, graphs, or tile sets\nto the page layout. Remove tables, graphs, or tile\nsets from the page layout. Predefined Page Layouts for Replenishment Planning The Replenishment Planning work area has the following\npredefined page layouts: Demand and Replenishment Plan Summary:\nThis page layout provides infotiles for policy execution, policy effectiveness,\nsegment analysis, total inventory value, and shipment forecast mean\nabsolute percentage error (MAPE). By clicking the bar at the bottom\nof each infotile, you can view the associated graphs and tables. Use\nthis page layout for integrated replenishment plans for which you\nselect the Generate forecast , Calculate policy parameters , and Calculate replenishments check boxes on\nthe Plan Options page. Product Lifecycle Management: This page layout displays the predefined Manage Pro",
+  "chapter_title": "Work with Page Layouts in Replenishment Planning",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faurp/work-with-page-layouts-in-replenishment-planning.html",
+  "guide_title": "Using Replenishment Planning",
+  "product": "Replenishment Planning",
+  "pillar": "SCM"
+}

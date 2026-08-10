@@ -1,0 +1,36 @@
+{
+  "kb_id": "c4eaf77c-f3f0-4dbe-aa19-6546c18660d9",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T22:57:30.097769+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T22:57:30.097769+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Supply Chain Planning",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "faivc",
+    "guide_title": "Implementing Supply Chain Planning",
+    "chapter_title": "Overview of Data Collections for Supply Chain Planning",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faivc/overview-of-data-collections-for-supply-chain-planning.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "collect planning data",
+    "faivc",
+    "load planning data from flat files",
+    "oracle_docs",
+    "scm",
+    "supply chain planning"
+  ],
+  "content": "Oracle SCM \u2014 Supply Chain Planning: Implementing Supply Chain Planning. Chapter: Overview of Data Collections for Supply Chain Planning. Sections: Collect Planning Data, Load Planning Data from Flat Files. Before running plans from one of the Oracle Fusion Cloud Supply Chain Planning work areas, you must collect data into the planning data repository. Order promising and order management processes also use the planning data repository to promise and manage orders. To collect data into the planning data repository from one of the Supply Chain Planning work areas, you can do one of the following: Collect Planning Data: Use this page when you collect data from the source system for Fusion Applications. Load Planning Data from Flat Files: Use this scheduled process when you collect data from a completely external source system. Depending on your security privileges, you might need to manually add these tasks. In the Setup and Maintenance work area, use the following: Offering: Supply Chain Planning Functional Area: Supply Chain Planning\nConfiguration Task: Collect Planning Data In the collections process flow, when you begin data collections from the Fusion Applications source system, the staging table pulls data from the source system. Similarly, when you begin data collections from comma-separated values (CSV) files, the data is pushed from files to the staging table. Then, the data from the staging table is loaded into the planning repository with the use of scheduled processes. The following figure illustrates the collections processes that you can use to populate the planning data repository. Collect Planning Data There are two steps involved in the data collection process. The Collect Planning Data process first pulls data from the Fusion Applications source system into staging tables. The process then loads data from the staging tables into the planning data repository. On the Collect Planning Data page, use the following\ntabs to select what data you want to collect: Reference Data Demand Planning Data Supply Planning Data Most of the reference data are global entities. Global entities are common for all source systems. For example, Units of Measure (UOM) is common for all source systems. The supply planning and demand planning data are transactional data. Most of the transactional data are local entities. Local entities are specific to each source system. For example, on-hand quantity is specific for each source system. Note: You must have the Run Plan with Snapshot privilege to collect the item relationships preference data. You can also select collection filters to further\nrefine what data you want to collect. You can save your selections\nto collection templates. Note: If you're collecting information at the Customer Site level for a demand plan that uses a planning level profile, you must run the Aggregate Collected Planning Data scheduled process after data collection is over. Then, you must run the Create Trees for Dimensions scheduled process in the net change mode for the Customer dimension. Load Planning Data from Flat Files When you submit the Load Planning Data from Flat Files scheduled process, data from the CSV files is first pushed",
+  "chapter_title": "Overview of Data Collections for Supply Chain Planning",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faivc/overview-of-data-collections-for-supply-chain-planning.html",
+  "guide_title": "Implementing Supply Chain Planning",
+  "product": "Supply Chain Planning",
+  "pillar": "SCM"
+}

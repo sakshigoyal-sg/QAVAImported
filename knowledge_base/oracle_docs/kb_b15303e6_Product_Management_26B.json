@@ -1,0 +1,34 @@
+{
+  "kb_id": "b15303e6-1861-49db-996c-63e1b9797316",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T23:00:48.827450+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T23:00:48.827450+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Product Management",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "fapim",
+    "guide_title": "Using Product Master Data Management",
+    "chapter_title": "Access the Product Management Landing Page",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fapim/access-the-product-management-landing-page.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "fapim",
+    "oracle_docs",
+    "product management",
+    "scm"
+  ],
+  "content": "Oracle SCM \u2014 Product Management: Using Product Master Data Management. Chapter: Access the Product Management Landing Page. Sections: . When you access the Product Management work area, the Product Management tab displays the Product Management landing page by default. You can access the Product Management Landing page in any of the following ways: On the News Feed Home page, go to the Product Management tab > APPS section, and then click the Product Management icon On the News Feed Home page, click the Product Management tab. In Quick Actions , click Product Management Overview . The Product Management Landing Page is displayed. On this page, you can: View the pinned items Use Search to find an item Select a view for the search Select a saved search Edit the Product Management landing page layout Access tasks from the Actions region",
+  "chapter_title": "Access the Product Management Landing Page",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fapim/access-the-product-management-landing-page.html",
+  "guide_title": "Using Product Master Data Management",
+  "product": "Product Management",
+  "pillar": "SCM"
+}

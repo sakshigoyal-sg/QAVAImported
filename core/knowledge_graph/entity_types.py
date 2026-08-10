@@ -12,3 +12,4 @@ class EntityType(str, Enum):
     INTEGRATION  = "integration"   # System integration point (OIC flow, REST API)
     KB_ENTRY     = "kb_entry"      # Knowledge base entry
     E2E_SCENARIO = "e2e_scenario"  # End-to-end test scenario
+    EXECUTION_RUN = "execution_run"  # One automated test-execution run (Phase 4)

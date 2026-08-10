@@ -1,0 +1,34 @@
+{
+  "kb_id": "1f233e5e-7a94-4777-9e8c-29a10ccd9578",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-08-02T23:08:34.082590+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-08-02T23:08:34.082590+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Project Management",
+    "oracle_release": "26B",
+    "pillar": "Projects",
+    "guide_code": "oapfm",
+    "guide_title": "Implementing Project Financial Management and Grants Management",
+    "chapter_title": "Load Project Organizations Using HCM Data Loader",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/oapfm/load-project-organizations-using-hcm-data-loader.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "oapfm",
+    "oracle_docs",
+    "project management",
+    "projects"
+  ],
+  "content": "Oracle Projects \u2014 Project Management: Implementing Project Financial Management and Grants Management. Chapter: Load Project Organizations Using HCM Data Loader. Sections: . In this example, you will understand how you can use the HCM Data Loader to load project organizations. There are three classifications of project organization: Project Unit Project Expenditure Organization (PEO) Project Task Owning Organization (PTO) You can either use the Setup and Maintenance UI or HCM Data Loader (DL) to load project organizations. Use the Setup and Maintenance UI in the following scenarios: When you create or modify a small number of project organizations. Requiring immediate organizational updates. Preferring a user-friendly interface. Use the HCM Data Loader in the following scenarios: When you create or manage many project organizations, for example, during the implementation of Project Management Cloud or to build an integration. Requiring efficient bulk data processing. To load project organizations using HCM DL, perform the following steps: Familiarize yourself with HCM DL, and perform the prerequisite HCM DL setup steps. For more information on loading data using HCM DL, see the Oracle Fusion Cloud HCM, HCM Data Loader guide. Prepare Organization.dat and OrganizationTreeNode.dat files as required. An organization has to have at least one classification. You can add a Project Unit classification to an organization at the same time it's created. Conversely, you can add PEO and PTO classifications only to an existing organization with at least one other classification, for example, an organization classified as a Department, Division, and so on. You can optionally add Project Units, PEOs, and PTOs to trees. Pay careful attention to date formats and ensure they match your HCM DL environment. Zip the Organization.dat and OrganizationTreeNode.dat files and load them using HCM DL. Run HCM DL post-load processes. For more information, see the section Postload Processing in the Oracle Fusion Cloud HCM, HCM Data Loader guide. The following is a sample Organization.dat HCM DL file for creating or updating an organization classified as a project unit : METADATA|Organization|SourceSystemOwner|SourceSystemId|EffectiveStartDate|EffectiveEndDate|Name|ClassificationCode\nMERGE|Organization|SOURCE_SYSTEM_OWNER|PU1|01/01/0001||My Project Unit Name|PRJ_PROJECT_UNIT\nMETADATA|OrgInformation|SourceSystemOwner|SourceSystemId|EffectiveStartDate|EffectiveEndDate|OrganizationId(SourceSystemId)|FLEX:PER_ORGANIZATION_INFORMATION_EFF|EFF_CATEGORY_CODE|OrgInformationContext|projectUnitCode(PER_ORGANIZATION_INFORMATION_EFF=PRJ_PU_ATTRIBUTES)\nMERGE|OrgInformation|SOURCE_SYSTEM_OWNER|PU1_INFO|01/01/0001||PU1|PRJ_PU_ATTRIBUTES|PRJ_PU_ATTRIBUTES|PRJ_PROJECT_UNIT|PU1_CODE\nMETADATA|OrgUnitClassification|SourceSystemOwner|SourceSystemId|EffectiveStartDate|EffectiveEndDate|OrganizationId(SourceSystemId)|ClassificationCode|SetCode|Status\nMERGE|OrgUnitClassification|SOURCE_SYSTEM_OWNER|PU1_CLASS|01/01/0001||PU1|PRJ_PROJECT_UNIT|COMMON|A The following is a sample Organization.dat HCM DL file for loading an organization ('My Organization Name') classified as a d",
+  "chapter_title": "Load Project Organizations Using HCM Data Loader",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/oapfm/load-project-organizations-using-hcm-data-loader.html",
+  "guide_title": "Implementing Project Financial Management and Grants Management",
+  "product": "Project Management",
+  "pillar": "Projects"
+}
