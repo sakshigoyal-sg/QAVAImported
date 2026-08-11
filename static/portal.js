@@ -2036,7 +2036,7 @@ function iaOnFileSelected(event) {
 }
 
 function iaHandleFiles(files) {
-  const allowed = ['.pdf', '.docx', '.doc', '.xlsx', '.xls'];
+  const allowed = ['.pdf', '.docx', '.doc', '.xlsx', '.xls', '.xlsm'];
   const valid = []; const errors = [];
   files.forEach(file => {
     const ext = '.' + file.name.split('.').pop().toLowerCase();
