@@ -31,7 +31,7 @@ def parse_document(file_path: str, doc_type_hint: str = "AUTO") -> ParsedDocumen
         parsed = _parse_pdf(file_path)
     elif ext in (".docx", ".doc"):
         parsed = _parse_docx(file_path)
-    elif ext in (".xlsx", ".xls"):
+    elif ext in (".xlsx", ".xls", ".xlsm"):
         parsed = _parse_excel(file_path)
     elif ext == ".csv":
         parsed = _parse_csv(file_path)

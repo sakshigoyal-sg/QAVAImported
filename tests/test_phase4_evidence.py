@@ -5,13 +5,12 @@ no LLM calls. Uses automation/mock_adapter.py for the execution-loop test.
 
 Run with: python -m pytest tests/test_phase4_evidence.py -v
 """
-import os
 import sys
 import time
 
 import pytest
 
-sys.path.insert(0, os.path.dirname(os.path.dirname(__file__)))
+# repo root is on sys.path via tests/conftest.py
 
 from automation.executable_step import ExecutableStep, ExecutableTest, InvalidActionError, validate_steps
 from automation.mock_adapter import MockAdapter

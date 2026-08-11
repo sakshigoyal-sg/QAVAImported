@@ -18,6 +18,42 @@ python3 run_agent.py --mode manager   # autonomous agent (separate terminal)
 
 ---
 
+## Running Tests
+
+```bash
+./dev/verify.py     # the completion gate — must exit 0 before any change is "done"
+```
+
+Wraps `pytest tests/` (`test_excel_counts.py` + `test_phase4_evidence.py` +
+`test_project_isolation.py`; `tests/live/` self-skips without Oracle Fusion
+env vars) and `tests/sample_run.py` (mock-pipeline smoke test), using
+`.venv/bin/python3` explicitly — system `python3`/`python` are not guaranteed
+to be the right interpreter. **Before considering any change complete, run
+`./dev/verify` — it must exit 0.** See `docs/ENGINEERING_BASELINE.md` for the
+real baseline (55 passed, 0 failed, 2 skipped as of 2026-08-11) this
+reproduces/beats, and its own docstring for what's deliberately not wired in
+(`scripts/audit_test_suite.py`, `scripts/build_module_registry.py` — neither
+fits a zero-argument repo-wide gate; see the reasoning there).
+
+---
+
+## Definition of Done
+
+A development task is not complete until:
+
+1. Requested behavior is implemented.
+2. `./dev/verify` passes (exit 0).
+3. Relevant tests are added or updated.
+4. Any API/schema/architecture change is reflected in CLAUDE.md (and, for
+   `core/knowledge_graph/`, in `docs/architecture/knowledge-graph.md`).
+5. No unrelated changes are bundled into the diff.
+6. Known limitations are stated explicitly, not silently accepted.
+
+This is the canonical definition — every `.claude/skills/*.md` file that
+mentions "Definition of Done" points back here rather than restating it.
+
+---
+
 ## Branch Strategy
 
 | Branch | Role | Rule |
@@ -53,7 +89,24 @@ oracle_test_framework/
 │       ├── run-agent.md
 │       ├── impact-analysis.md
 │       ├── test-generation.md
-│       └── evaluate-quality.md
+│       ├── evaluate-quality.md
+│       ├── kb-ingestion.md
+│       ├── debate-engine.md
+│       ├── providers-models.md
+│       ├── copilot-rag.md
+│       ├── cost-monitoring.md
+│       ├── config-workbook.md
+│       ├── fdd-generation.md
+│       ├── frontend-portal.md
+│       ├── release-ingestion.md
+│       ├── estimation.md
+│       ├── video-analysis.md
+│       ├── workflow-engine.md
+│       ├── feature-development.md  # process skill: how to sequence any new feature
+│       ├── frontend-change.md      # process skill: safe static/ changes
+│       ├── backend-api-change.md   # process skill: safe app.py route changes
+│       ├── knowledge-graph-change.md  # process skill: safe core/knowledge_graph/ changes
+│       └── database-change.md      # process skill: safe core/database.py migrations
 │
 ├── core/                           # Pure business logic — no HTTP, no agents
 │   ├── impact_analyzer.py          ★ Release impact analysis (main workhorse)
@@ -161,8 +214,24 @@ oracle_test_framework/
 │   └── landing-v2.html
 │
 ├── tests/
-│   ├── sample_run.py               # End-to-end smoke test
-│   └── test_excel_counts.py        # Excel output row count assertions
+│   ├── conftest.py                 # Shared sys.path setup for pytest
+│   ├── sample_run.py               # Mock-pipeline smoke test (run via ./dev/verify)
+│   ├── test_excel_counts.py        # Excel output row count assertions
+│   ├── test_phase4_evidence.py     # Execution/evidence layer unit + integration tests
+│   ├── test_project_isolation.py   # Cross-tenant data leakage regression test (v1)
+│   └── live/
+│       └── test_fusion_execution.py  # Real Oracle Fusion integration (env-gated, skipped by default)
+│
+├── dev/
+│   └── verify.py                   # Unified verification gate — ./dev/verify, must exit 0
+│
+├── docs/
+│   ├── DECISIONS.md                # Architecture decision log (running ADR table)
+│   ├── KNOWLEDGE_SOURCES.md        # Approved knowledge-ingestion source tiers
+│   ├── ACCEPTANCE_CHECKLIST.md     # Verified-claim audit of platform capabilities
+│   ├── ENGINEERING_BASELINE.md     # Point-in-time test/tooling baseline (2026-08-11)
+│   └── architecture/
+│       └── knowledge-graph.md      # core/knowledge_graph/ — entities, producers, invariants
 │
 ├── outputs/                        # Generated files (gitignored)
 └── uploads/                        # User uploads (gitignored)
