@@ -1,0 +1,194 @@
+# Architecture: Knowledge Graph (`core/knowledge_graph/`)
+
+Not covered by CLAUDE.md's existing Data Flows section — this fills that one
+confirmed gap (see `docs/ENGINEERING_BASELINE.md`). Everything else about
+this repo (impact analysis, debate engine, autonomous agent cycle, RAG
+copilot) stays documented in CLAUDE.md itself; don't fork that content here.
+
+## What it's for
+
+A project-scoped graph of business entities (modules, processes, test cases,
+requirements, releases, changes, executions) and the relationships between
+them, built incrementally as every feature runs. It's the thing that answers
+"has this test case ever actually passed" or "which processes have no
+requirements-derived coverage" without re-deriving it from raw job outputs
+each time.
+
+## Entity types (`entity_types.py`)
+
+`EntityType`: `MODULE`, `PROCESS`, `TEST_CASE`, `REQUIREMENT`, `RELEASE`,
+`CHANGE`, `AI_AGENT`, `INTEGRATION`, `KB_ENTRY`, `E2E_SCENARIO`,
+`EXECUTION_RUN` (added Phase 4 — one automated test-execution run).
+
+## Relation types (`relations.py`)
+
+`Relation`: `BELONGS_TO` (test_case/process → module), `TESTS` (test_case →
+process/requirement), `AFFECTED_BY` (test_case/module → change), `REQUIRES`,
+`TRIGGERS`, `DEPRECATED_BY`, `REPLACED_BY`, `PART_OF` (process/test_case →
+e2e_scenario), `INTRODUCED_IN` (change/ai_agent → release), `USES`
+(process/test_case → integration/ai_agent), `TRAINED_FROM` (kb_entry →
+test_case, few-shot source), `PRECEDES` (process → process, document order),
+`EXECUTED` (execution_run → test_case, Phase 4).
+
+## The producer pattern
+
+The intended shape for every write into the graph: **job completion → a
+producer function in `core/knowledge_graph/producers/` builds an
+`ObservationBatch` → `core/knowledge_graph/ingestion.py::submit_observations()`
+writes it via `graph.py`**. This is the pattern to follow for new code — see
+Invariant 2 below for the current, real exceptions to it (a small number of
+direct `add_entity`/`add_edge` call sites that predate or bypass this
+pattern; not something to replicate).
+
+Four producers exist today:
+- `producers/test_generation.py` — wired into `run_generation_job()` and
+  `run_process_map_generate_job()` in `app.py` (two call sites: the main
+  test-generation job path and a second path).
+- `producers/video_discovery.py` — wired into `run_video_job()` in `app.py`.
+- `producers/execution_run.py` — wired into `run_execution_job()` in `app.py`
+  (imported as `build_run_batch` to disambiguate from the sibling import at
+  the same call site). Creates a first-class `EXECUTION_RUN` entity and an
+  `EXECUTED` edge to the test case it ran, so a run is independently
+  traceable — not just folded into a process-level rollup.
+- `producers/execution_feedback.py` — wired into `run_execution_job()` and
+  `copilot_create_execution()` in `app.py`. Merges an execution rollup onto
+  an *existing* `PROCESS` entity's evidence. Callers run this **and**
+  `execution_run.py` after a completed automated run, not one instead of the
+  other — they serve different aggregation levels.
+
+(Anchor these by function name, not line number, when re-locating them —
+`app.py` is large and frequently edited; grep the producer import statement,
+e.g. `from core.knowledge_graph.producers.execution_run import`.)
+
+Adding a new entity type or producer: see
+`.claude/skills/knowledge-graph-change.md`.
+
+## Identity (`identity.py`)
+
+`resolve_identity(kg, entity_type, name, project_id)` answers "is this the
+same entity I've already seen" — whitespace-collapsed, lowercased exact-match
+normalization (`normalize_name()`), the same discipline already used for
+scenario dedup in `core/test_generator.py`. Deliberately **not**
+embeddings/semantic matching — a standing decision, not an oversight.
+Read-only: callers decide whether to create new or merge an observation into
+what's found; this function never writes.
+
+## Atomic upsert (`graph.py`)
+
+`KnowledgeGraph.add_entity()` upserts via a single SQL statement using
+SQLite's `json_patch`/`json_set` — no read-modify-write race. On conflict:
+`props` merge (RFC 7396 JSON merge patch), a `_meta` block
+(`observation_count`, `first_observed_at`, `last_observed_at`, `confidence`)
+updates atomically in the same statement, and `confidence` is the running
+**max**, not the latest value, so a lower-confidence re-observation can't
+erode an already-corroborated fact. `verified` is untouched unless the
+observation's origin is `"manual_correction"` — JSON-patch's "absent key =
+unchanged" semantics make it sticky once true. `add_edge()` follows the same
+atomic-upsert pattern for edge `weight`.
+
+## Evidence: two-layer split
+
+- **`evidence_queries.py`** — reads the graph. Pure query functions:
+  `find_requirements_without_tests`, `find_tests_never_executed`,
+  `find_tests_with_only_failed_results`, `find_stale_evidence`,
+  `find_conflicting_observations`, `find_release_impacted_without_evidence`,
+  etc. Each returns entities matching one gap/condition — no aggregation, no
+  status computation.
+- **`core/evidence_engine.py`** — aggregates status. `compute_test_case_evidence_status`,
+  `compute_requirement_evidence_status`, `compute_process_evidence_status`,
+  and `_aggregate_child_statuses` roll evidence up the
+  test_case → requirement → process hierarchy. `get_project_attention_queue`
+  is the entry point the Project Dashboard's attention queue actually calls —
+  it combines multiple `evidence_queries.py` functions, sorted by severity.
+
+Query and aggregation are separate modules on purpose: `evidence_queries.py`
+has no opinion about what a gap *means*; `evidence_engine.py` is the only
+place that decides.
+
+## Process Map integration (`project_process_map.py`)
+
+The graph-native counterpart to `core/process_map.py` (which builds a map
+from one job's in-memory requirements/test_cases). This module aggregates
+`PROCESS`/`REQUIREMENT`/`TEST_CASE` entities already in the graph across
+*every* job tied to one project. It reuses `process_map.py`'s coverage math
+(`_node_coverage`, `_coverage_color_bucket`) directly rather than
+reimplementing it — reshapes graph entities into the same shape those
+functions already expect. Same output contract, so the existing frontend
+renderer (`pmRender()` in `static/portal.js`) works unmodified against
+either source.
+
+## Global vs. project-scoped entities
+
+`graph.py::find_entities`/`traverse` accept `project_id` as an *optional*
+filter (`project_id: str = ""` default), and the underlying query is
+`WHERE ... AND (project_id=? OR project_id='')` — so an entity saved with
+`project_id=""` is visible from every project's queries, always, by design.
+This is deliberate for entities meant to be shared reference data (e.g.
+`MODULE` entities, which represent Oracle Fusion modules generically, not a
+client's implementation of one) — not a loophole. It does mean a producer
+that accidentally writes a project-scoped entity type (`TEST_CASE`,
+`REQUIREMENT`, `PROCESS`, `EXECUTION_RUN`) with an empty `project_id` makes
+it globally visible with no error or warning. There is currently no
+type-level guard distinguishing "this EntityType is allowed to be global"
+from "this one must always carry a real project_id" — that distinction lives
+only in producer discipline. New producers for project-scoped entity types
+must always pass a real `project_id`; treat a missing one as a bug, not a
+default.
+
+## Architectural invariants
+
+These are rules, not all-mechanically-enforced today — status noted per rule:
+
+1. **Client/project isolation** *(partially enforced)* — no entity or query
+   result should cross project boundaries. `evidence_queries.py`'s functions
+   all take `project_id` and filter by it. `graph.py`'s lower-level
+   `find_entities`/`traverse` do **not** enforce this themselves — the
+   `project_id` filter is opt-in per caller (see "Global vs. project-scoped
+   entities" above), so this invariant currently depends on every caller
+   passing it correctly, not on a structural guarantee.
+   `tests/test_project_isolation.py` (v1) covers this at the HTTP-route
+   layer for 3 routes, including one KG-backed route (`process-map`); it
+   does not yet test `graph.py`'s query functions directly.
+2. **Producers own KG writes** *(intended pattern, not yet fully enforced)*
+   — new code should never call `add_entity`/`add_edge` directly outside a
+   producer; always go through a producer + `graph.py`. Known, pre-existing
+   exceptions as of this writing: `app.py`'s `execution_webhook()` handler,
+   and `core/scenario_builder.py` (both call `add_entity`/`add_edge`
+   directly). These are existing call sites, not something to replicate in
+   new code — flagged here so the invariant isn't presented as universally
+   true when it isn't yet.
+3. **Execution evidence is not retroactively rewritten** *(implemented, as
+   scoped)* — each `execution_run` row is created once (`RUNNING`) and
+   completed exactly once (`complete_execution_run()` sets its terminal
+   status, page URL, failure classification, etc.) — that single
+   RUNNING→terminal transition is the row's only legitimate mutation.
+   Historical runs are never edited after completion; new evidence always
+   arrives as a new `run_id`. (`core/database.py::complete_execution_run`'s
+   own docstring states this precisely: "`execution_runs` stays append-only
+   across DIFFERENT runs... but each run's own row is legitimately mutated
+   exactly once here to record its outcome.")
+4. **Derived status comes from evidence** *(implemented)* —
+   `core/evidence_engine.py`'s aggregation functions compute status from
+   stored evidence; nothing hardcodes or short-circuits a status independent
+   of the evidence it's derived from. Caveat: `graph.py::add_entity` catches
+   write failures and only logs a warning (`except Exception as e:
+   logger.warning(...)`) rather than raising — a silently failed write means
+   evidence that was supposed to exist doesn't, with no signal to the
+   caller. Aggregation is correct given the evidence actually stored; it has
+   no way to know if evidence silently failed to be stored.
+5. **Client-specific truth must not leak across projects** *(partially
+   enforced — same status as #1)* — the same rule as #1, stated from the
+   product side: one client's implementation data (FDD facts, config
+   workbook findings, SME corrections) must never become another client's
+   inferred truth.
+
+## Self-test
+
+Once this doc exists, a fresh session should be able to correctly answer
+*"Explain exactly how automated execution updates project status, with file
+references"* using only CLAUDE.md and this doc — no further explanation
+needed. (Answer shape: `automation/runner.py` completes a run →
+`producers/execution_run.py` + `producers/execution_feedback.py` build
+observation batches → `ingestion.py::submit_observations()` writes via
+`graph.py` → `core/evidence_engine.py` aggregates status on next read →
+surfaced via `get_project_attention_queue()` / Project Dashboard.)

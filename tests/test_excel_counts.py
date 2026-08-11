@@ -3,8 +3,8 @@ Excel Count Verification Tests
 Verifies that row counts in each downloaded Excel file match the stats shown on the portal.
 Run with: python -m pytest tests/test_excel_counts.py -v
 """
-import sys, os, tempfile, pytest
-sys.path.insert(0, os.path.dirname(os.path.dirname(__file__)))
+import sys, tempfile, pytest
+# repo root is on sys.path via tests/conftest.py
 
 
 # ─── Shared helpers ──────────────────────────────────────────────────────────

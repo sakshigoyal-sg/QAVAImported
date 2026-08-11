@@ -9,6 +9,7 @@ dist/
 build/
 .eggs/
 .pytest_cache/
+.dev_verify_last_run
 .mypy_cache/
 .ruff_cache/
 htmlcov/

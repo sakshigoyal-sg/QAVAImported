@@ -1990,7 +1990,7 @@ async def analyze_impact(
 
             file_path = await _write_temp_file(uploaded.filename, contents)
             try:
-                if ext in (".xlsx", ".xls"):
+                if ext in (".xlsx", ".xls", ".xlsm"):
                     try:
                         from agent.config_workbook_reviewer import ConfigWorkbookReviewer
                         reviewer = ConfigWorkbookReviewer()
@@ -2231,7 +2231,7 @@ async def enterprise_impact(
                 raise HTTPException(413, f"File too large ({size_mb:.1f}MB).")
             file_path = await _write_temp_file(uploaded.filename, contents)
             try:
-                if ext in (".xlsx", ".xls"):
+                if ext in (".xlsx", ".xls", ".xlsm"):
                     try:
                         from agent.config_workbook_reviewer import ConfigWorkbookReviewer
                         reviewer = ConfigWorkbookReviewer()
@@ -3914,8 +3914,8 @@ async def review_config_workbook(
     row, since this route is synchronous/stateless by design.
     """
     ext = Path(file.filename).suffix.lower()
-    if ext not in (".xlsx", ".xls"):
-        raise HTTPException(422, "Config Review requires an Excel file (.xlsx or .xls).")
+    if ext not in (".xlsx", ".xls", ".xlsm"):
+        raise HTTPException(422, "Config Review requires an Excel file (.xlsx, .xls, or .xlsm).")
 
     contents = await file.read()
     size_mb = len(contents) / (1024 * 1024)
@@ -3933,7 +3933,7 @@ async def review_config_workbook(
     prev_tmp_path = None
     if previous_file is not None and previous_file.filename:
         prev_ext = Path(previous_file.filename).suffix.lower()
-        if prev_ext in (".xlsx", ".xls"):
+        if prev_ext in (".xlsx", ".xls", ".xlsm"):
             prev_contents = await previous_file.read()
             if prev_contents and len(prev_contents) / (1024 * 1024) <= MAX_FILE_SIZE_MB:
                 with tempfile.NamedTemporaryFile(delete=False, suffix=prev_ext) as ptmp:
