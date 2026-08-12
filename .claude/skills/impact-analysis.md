@@ -10,7 +10,7 @@ Use this skill when the user asks about release impact, Oracle release notes, 26
 3. LLM analysis         → structured JSON prompt → Anthropic/OpenAI/OCI
 4. Post-processing (pure Python, no LLM):
    ├── _detect_ai_capabilities()      → 2-tier: LLM flags + KNOWN_AI_AGENTS_BY_RELEASE
-   ├── _validate_module_coverage()    → diffs against 51-module canonical list
+   ├── _validate_module_coverage()    → diffs against canonical module list
    ├── _check_severity_calibration()  → warn if >60% High severity
    ├── _build_opt_in_tracker()        → all features needing explicit activation
    └── _build_redwood_impacts()       → UI migration checklist
@@ -21,7 +21,7 @@ Use this skill when the user asks about release impact, Oracle release notes, 26
 
 ## Key Constants
 
-- **`ORACLE_CANONICAL_MODULES`** — 51 modules (ground truth for coverage gap detection)
+- **`ORACLE_CANONICAL_MODULES`** — loaded from `data/oracle_module_registry.json` (118 functional modules as of 2026-08; falls back to the older `data/entity_registry.json` if that file is absent). Ground truth for coverage gap detection — see `core/impact_analyzer.py::_load_canonical_modules()`.
 - **`KNOWN_AI_AGENTS_BY_RELEASE`** — 26A: 17 confirmed AI agents (authoritative registry)
 - **Severity calibration** — fires if >60% modules flagged High (LLMs over-inflate)
 - **Coverage matching** — 3 rules: exact / canonical-in-analyzed / multi-word-only (no single-word fuzzy)
@@ -56,7 +56,17 @@ New metadata fields (P1): `oracle_version`, `confidence`, `verified_by_human`, `
 ## API Endpoint
 
 ```
-POST /api/jobs/impact-analysis
+POST /impact/analyze
 Content-Type: multipart/form-data
 Fields: file, module, oracle_release, provider, model
 ```
+(Enterprise-provider variant at `POST /enterprise/impact`.)
+
+## Related: Release "What's New" Catalog
+
+`core/release_whats_new.py` is a second, independent consumer of the same
+`data/release_features/{release}.json` this analysis produces structural
+diffs from — it backs `GET /api/releases/{release}/whats-new` (a per-release
+opt-in/mandatory/AI-capability catalog surfaced on the portal, not derived
+per-job). See `release-ingestion.md` for how that file gets its structured
+`effort`/`how_to_enable`/`how_to_use`/`benefits` fields populated.

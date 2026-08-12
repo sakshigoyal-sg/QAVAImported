@@ -113,23 +113,69 @@ oracle_test_framework/
 │   ├── test_generator.py           ★ AI test-case generation
 │   ├── video_analyzer.py           ★ Video-to-test-case extraction
 │   ├── knowledge_base.py           ★ KB CRUD (file-based JSON + SQLite metadata)
+│   ├── knowledge_service.py        # Shared cross-feature grounding lookups
 │   ├── cost_tracker.py             # P0: token + daily cost + RPM tracking singleton
 │   ├── debate_engine.py            # P1: multi-model debate (parallel gen → critique → synthesis)
 │   ├── document_parser.py          # PDF/Word/text extraction
 │   ├── database.py                 # SQLAlchemy models + session factory
 │   ├── auth.py                     # JWT helpers
-│   ├── settings.py                 # Pydantic settings (reads .env) — all feature flags here
+│   ├── rbac.py                     # 5 roles, permission checks (79 lines, deliberately simple)
+│   ├── audit.py                    # Audit-log writes for mutating/sensitive actions
+│   ├── settings.py                 # Pydantic settings (reads .env) — most feature flags here (a few RAG flags are read directly via os.environ in their own modules — see Feature Flags table)
 │   ├── logging_config.py           # Structured JSON logging
 │   ├── enterprise_provider.py      # OCI GenAI / multi-provider cascade
 │   ├── project_config.py           # Per-project config persistence
 │   ├── estimation_engine.py        # Effort estimation from requirements
 │   ├── jira_exporter.py            # Jira ticket creation
+│   ├── batch_processor.py          # Concurrent job batching (max 3 parallel)
+│   ├── call_trace.py               # Per-job LLM call trace binding (diagnostics)
+│   ├── chat_router.py              # Test Chat: classify_intent()
+│   ├── chat_test_generator.py      # Test Chat: generate_for_scope()
+│   ├── cross_feature_signals.py    # Impact-analysis findings ↔ existing test-case mapping
+│   ├── evidence_engine.py          # Aggregates KG evidence → test/requirement/process status
+│   ├── l3_gap_closer.py            # Taxonomy L3 coverage gap-closing generation
+│   ├── nav_resolver.py             # ENABLE_NAV_RESOLVER — retrieval-grounded Redwood navigation
+│   ├── process_map.py              # Per-job requirements/test-case process map
+│   ├── readiness_engine.py         # 5-dimension 0–100 readiness score
+│   ├── regression_predictor.py     # KG traversal + semantic regression-impact prediction
+│   ├── release_diff.py             # Release-over-release structural diff (older path)
+│   ├── release_whats_new.py        # Per-release "What's New" catalog reader — see Data Flows
+│   ├── scenario_builder.py         # P2P/H2R/O2C/R2R/S2P/CUSTOM end-to-end scenario builder
+│   ├── seed_accounts.py            # Fixed internal-account provisioning (super_admin, demo1/2)
+│   ├── source_catalog.py           # Governed Oracle-docs source catalog (SourceCatalog)
+│   ├── taxonomy_coverage.py        # L0/L1/L2/L3 taxonomy coverage engine
+│   ├── tc_semantic_index.py        # Semantic test-case index (embedding-based KB-first match)
 │   │
 │   ├── output_builder.py           # Test-case → Excel/Word/JSON
 │   ├── impact_output_builder.py    # Impact → Excel/Word/JSON
 │   ├── video_output_builder.py     # Video → Excel/JSON
 │   ├── config_output_builder.py    # Config workbook → Excel/Word
 │   ├── estimation_output_builder.py
+│   │
+│   ├── knowledge_graph/            # Project-scoped entity graph — see docs/architecture/knowledge-graph.md
+│   │   ├── graph.py                # Atomic upsert (add_entity/add_edge), traverse/find_entities
+│   │   ├── entity_types.py / relations.py
+│   │   ├── identity.py             # resolve_identity() — dedup, read-only
+│   │   ├── ingestion.py            # submit_observations() — the one write path producers use
+│   │   ├── evidence_queries.py     # Pure gap-finding query functions
+│   │   ├── project_process_map.py  # Graph-native cross-job process map
+│   │   └── producers/              # test_generation, execution_run, execution_feedback, video_discovery
+│   │
+│   ├── oracle_intelligence/        # Release Intelligence (compare_releases, feature taxonomy)
+│   │   ├── release_engine.py       # OracleReleaseIntelligence.compare_releases()
+│   │   ├── feature_taxonomy.py     # FeatureTaxonomy — register()/match() feature_id resolution
+│   │   └── release_delta.py
+│   │
+│   ├── model_router/               # Task-type → model routing policy (wired into app.py, not CLAUDE.md-documented before 2026-08-12)
+│   │   ├── router.py               # ModelRouter
+│   │   ├── policy.py               # DEFAULT_POLICIES per TaskType
+│   │   ├── registry.py / task_types.py
+│   │
+│   ├── prompt_store/                # Versioned system-prompt storage
+│   │   └── store.py                # PromptStore, seed_default_prompts()
+│   │
+│   ├── evaluation/                  # Rule-based job-completion evaluators (P1, distinct from top-level evaluation/)
+│   │   └── engine.py
 │   │
 │   └── copilot/                    # RAG AI Copilot
 │       ├── embeddings.py
@@ -141,10 +187,11 @@ oracle_test_framework/
 │       │   ├── reranker.py         # P2: cross-encoder reranking (ENABLE_RERANKING)
 │       │   ├── intent_classifier.py
 │       │   ├── navigation_extractor.py
-│       │   └── role_prompts.py
+│       │   └── role_prompts.py     # 5 roles: finance_user, functional_consultant, technical_consultant, project_manager, c_suite
 │       └── ingestion/
 │           ├── oracle_doc_scraper.py
 │           ├── youtube_ingester.py
+│           ├── release_ingester.py # Oracle release readiness-doc ingestion + structured feature extraction
 │           └── scheduler.py
 │
 ├── agent/                          # Autonomous agent system
@@ -161,12 +208,26 @@ oracle_test_framework/
 │   ├── knowledge_ingester.py       # URL fetch → KB storage pipeline
 │   ├── report_builder.py           # Markdown insights report generator
 │   ├── config_diff_engine.py       # Config workbook diff/change detection
-│   └── config_workbook_reviewer.py # AI review of config workbooks
+│   ├── config_workbook_reviewer.py # AI review of config workbooks
+│   ├── document_memory_agent.py    # Cross-session document-context memory agent
+│   ├── kb_review_agent.py          # Weekly automated KB quality review agent
+│   └── mesh/                       # AgentMesh — capability-index peer-to-peer agent dispatch (wired into app.py, not CLAUDE.md-documented before 2026-08-12)
+│       ├── mesh.py                 # AgentMesh, get_default_mesh()
+│       ├── base_agent.py           # MeshAgent ABC
+│       ├── protocol.py             # AgentCapability, AgentMessage
+│       ├── knowledge_mesh_agent.py / quality_mesh_agent.py / release_intelligence_agent.py
+│
+├── plugins/                        # External-integration plugin pattern (Jira, Slack) — wired into app.py
+│   ├── base.py                     # Capability ABC
+│   ├── registry.py                 # PluginRegistry, plugin_registry, load_builtin_plugins()
+│   ├── jira/
+│   └── slack/
 │
 ├── validation/                     # P0: AI Output Validation layer
 │   ├── __init__.py
 │   ├── validator.py                # Schema + confidence gate (threshold 0.7)
-│   └── hallucination_detector.py   # Rule-based hallucination signals (zero LLM)
+│   ├── hallucination_detector.py   # Rule-based hallucination signals (zero LLM)
+│   └── applicability_quality_gate.py # Filters findings not applicable to the client's active modules
 │
 ├── orchestration/                  # P2: Workflow Engine (DAG)
 │   ├── __init__.py
@@ -187,20 +248,28 @@ oracle_test_framework/
 │   ├── fdd_docx_export.py
 │   └── fdd_pdf_export.py
 │
-├── scripts/                        # CLI utilities
+├── scripts/                        # CLI utilities — 29 scripts as of 2026-08-12, not enumerated
+│   │                                here (they churn often); representative ones:
 │   ├── add_kb_metadata.py          # P1 migration: patches all KB JSON with new fields
-│   └── run_benchmark.py            # P2 CLI: runs evaluation framework
+│   ├── run_benchmark.py            # P2 CLI: runs evaluation framework
+│   ├── build_module_registry.py    # Builds data/oracle_module_registry.json (impact-analysis's canonical module list)
+│   ├── backfill_release_feature_fields.py # Enriches existing release_features/*.json with effort/how-to/benefits — never adds net-new features
+│   ├── migrate_kb_to_graph.py      # One-time KB → Knowledge Graph backfill
+│   └── seed_*.py / reset_demo_presentation.py # Demo/presentation data seeding (client-facing branch use only — see feedback memory on develop/demo session split)
 │
 ├── data/                           # Static reference data + database
-│   ├── oracle_modules.json         # 51 canonical modules (moved from config/ — do not move again)
+│   ├── oracle_modules.json         # test_generator.py's module context (nav paths/roles/test-data notes per pillar) — a DIFFERENT, older file from oracle_module_registry.json below; the two were never reconciled
+│   ├── oracle_module_registry.json # impact_analyzer.py's canonical module→pillar map (118 functional modules as of 2026-08; reconciled from the older entity_registry.json — see core/impact_analyzer.py::_load_canonical_modules())
 │   ├── oracle_taxonomy.json        # L1/L2/L3 process taxonomy
+│   ├── release_features/{release}.json # Structured per-release feature catalog — backs release_whats_new.py
 │   ├── portal.db                   # SQLite DB (runtime — gitignored)
-│   └── .fernet_key                 # Encryption key (runtime — gitignored, NEVER commit)
+│   └── .fernet_key                 # Encryption key (runtime — gitignored, NEVER commit — a PRIOR version of this file was committed to git history and is still unpurged, see project memory)
 │
 ├── knowledge_base/                 # Generated KB entries (committed — persists training)
-│   ├── impact_analysis/            # 31 JSON entries
-│   ├── test_generation/            # 54 JSON entries
-│   └── video_analysis/             # 2 JSON entries
+│   ├── impact_analysis/            # ~97 JSON entries
+│   ├── test_generation/            # ~438 JSON entries
+│   ├── video_analysis/             # 2 JSON entries
+│   ├── e2e_flows/ / test_steps/ / review_queue/ / oracle_readiness/ / oracle_docs/ # newer subdirs, not yet individually documented here
 │
 ├── agent_memory/
 │   ├── agent_state.json            # Persistent agent memory (committed)
@@ -258,8 +327,17 @@ oracle_test_framework/
 | `ENABLE_RERANKING` | false | P2 | Cross-encoder post-reranking |
 | `RERANKER_MODEL` | cross-encoder/ms-marco-MiniLM-L-6-v2 | P2 | Reranker model |
 | `ENABLE_NAV_RESOLVER` | false | P2 | Resolve+verify Oracle Fusion Redwood navigation via retrieval (`core/nav_resolver.py`) before test-case generation, instead of letting the generator invent it |
+| `ENABLE_EVIDENCE_ENGINE` | **true** | P4 | `core/evidence_engine.py` aggregation — Project Dashboard's attention queue depends on this |
+| `ENABLE_FUSION_EXECUTION` | false | P4 | Real Oracle Fusion browser execution vs `automation/mock_adapter.py` |
+| `ENABLE_EVIDENCE_AI_SUMMARY` | false | P4 | LLM-generated summary layered on top of evidence-engine aggregation |
 
-**Currently active (develop branch):** Flags 1–8 all ON.
+Not centralized in `core/settings.py` — read directly via `os.environ` in their
+own modules instead: `ENABLE_QUERY_REWRITING` (`hybrid_retriever.py`... actually
+`query_rewriter.py`), `ENABLE_HYBRID_RETRIEVAL` (`hybrid_retriever.py`),
+`ENABLE_RERANKING` (`reranker.py`). Functionally identical to the others —
+just don't assume every flag lives in `settings.py` when grepping for one.
+
+**Currently active (develop branch):** most P0/P1 flags ON, plus `ENABLE_EVIDENCE_ENGINE` (defaults true). Verify against `.env` for the exact current set rather than trusting this line — it drifts.
 
 ---
 
@@ -292,28 +370,82 @@ All agents share: `PortalClient` · `AgentMemory` · `ToolExecutor` · AI client
 
 ---
 
+## Platform Services Layer
+
+**Undocumented here until 2026-08-12** — a fresh drift audit found this whole
+layer was added (commit `3ef7152`, 2026-07-08, "platform services scaffolding")
+and genuinely wired into `app.py`'s startup and live routes, but never made it
+into this file. It predates/parallels the simpler per-feature architecture
+documented elsewhere in this file; treat both as real and current.
+
+- **`core/model_router/`** — `ModelRouter` (`router.py`) routes by `TaskType`
+  against `policy.py`'s `DEFAULT_POLICIES`. Routes: `/api/model-router/*`.
+- **`core/prompt_store/`** — `PromptStore` (`store.py`), versioned system
+  prompts, seeded via `seed_default_prompts()` at startup. Routes: `/api/prompts/*`.
+- **`plugins/`** (top-level, not under `core/`) — `PluginRegistry`
+  (`registry.py`), `Capability` ABC (`base.py`), built-in `jira/` and `slack/`
+  plugins loaded via `load_builtin_plugins()` at startup. Routes: `/api/plugins/*`.
+- **`agent/mesh/`** — `AgentMesh` (`mesh.py`, `get_default_mesh()`),
+  `MeshAgent` ABC (`base_agent.py`), capability-index peer-to-peer dispatch
+  (`protocol.py`'s `AgentCapability`/`AgentMessage`). Built-in agents:
+  `knowledge_mesh_agent.py`, `quality_mesh_agent.py`,
+  `release_intelligence_agent.py`. Routes: `/api/agents/mesh*`.
+- **`core/audit.py`** / **`core/rbac.py`** — audit-log writes and the 5-role
+  permission model (`viewer < analyst < project_admin < org_admin <
+  super_admin`, see `core/rbac.py`, 79 lines). Routes: `/api/audit`.
+
+If you're extending this layer, check for an existing capability/route first —
+`grep -rn "class.*Capability\|@app\..*model-router\|@app\..*plugins" app.py core/model_router core/prompt_store plugins agent/mesh` —
+this file's own drift here is exactly the kind of gap that makes rediscovery
+via grep necessary rather than trusting a doc.
+
+---
+
 ## API Routes
+
+**This table is illustrative, not exhaustive** — `app.py` has ~150 routes as of
+2026-08-12 across many feature areas. When you need the exact current set for
+an area, `grep -n "@app.\(get\|post\|put\|delete\)" app.py` rather than trusting
+this table for anything beyond the routes each row names. Verified against a
+fresh grep on 2026-08-12; the paths below (no stale `/api/jobs/*` or `/api/activity`
+guesses) are correct as of that date.
 
 | Method | Path | Description |
 |---|---|---|
-| `POST` | `/api/auth/register` | Register user |
-| `POST` | `/api/auth/login` | Login → JWT |
-| `POST` | `/api/jobs/test-generation` | Start test generation |
-| `POST` | `/api/jobs/impact-analysis` | Start impact analysis |
-| `POST` | `/api/jobs/video-analysis` | Start video analysis |
-| `GET` | `/api/jobs/{job_id}` | Poll job status |
-| `GET` | `/api/jobs/{job_id}/download/{format}` | Download output |
-| `GET` | `/api/activity` | Current user's job history |
-| `GET` | `/api/activity/all` | All users' jobs (agent use) |
-| `POST` | `/api/knowledge-base` | Add KB entry |
-| `GET` | `/api/knowledge-base` | Search KB |
-| `POST` | `/api/copilot/query` | RAG copilot |
+| `POST` | `/auth/register` | Register user (self-registration is closed for this internal deployment) |
+| `POST` | `/auth/login` | Login → JWT |
+| `POST` | `/upload` | Start test generation (multipart: file, module, oracle_release, provider, model, doc_type) |
+| `POST` | `/scenario/generate` | Start end-to-end scenario generation (P2P/H2R/O2C/etc.) |
+| `POST` | `/impact/analyze` | Start release impact analysis |
+| `POST` | `/enterprise/impact` | Enterprise-provider variant of impact analysis |
+| `POST` | `/video/upload` | Start video-to-test-case analysis |
+| `GET` | `/status/{job_id}` | Poll job status |
+| `GET` | `/download/{job_id}` | Download job output (format via query param) |
+| `GET` | `/history` | Current user's job history |
+| `GET` | `/agent/activity` | All users' jobs (agent use) |
+| `GET` | `/kb/entries`, `/kb/upload`, `/kb/stats` | KB CRUD/search (not `/api/knowledge-base` — that route does not exist) |
+| `POST` | `/api/copilot/sessions` | Create/resume a copilot chat session |
+| `POST` | `/api/copilot/chat` | RAG copilot query (session-based; not `/api/copilot/query` — that route does not exist) |
 | `GET` | `/api/cost-stats` | Live cost + rate telemetry (auth required) |
 | `POST` | `/api/v1/workflows/run` | Execute named workflow |
 | `GET` | `/api/v1/workflows` | List available workflows |
-| `GET` | `/api/copilot/projects/{id}/jobs` | Project-scoped analysis-job history (Analysis History tab) |
+| `GET` | `/api/copilot/projects` | Org-visibility-aware project list (`get_visible_projects`) |
+| `GET`/`POST` | `/api/copilot/projects/{id}/...` | Large route family — process-map, executions, test-cases, automation-suites, upload, jobs (Analysis History tab); see `backend-api-change.md` skill and `docs/architecture/knowledge-graph.md` before adding to it |
+| `GET` | `/api/releases` | List release codes with a What's New catalog on disk |
 | `GET` | `/api/releases/{release}/whats-new` | Canonical per-release "What's New" catalog (opt-in/mandatory, AI highlights, effort/how-to/benefits) |
-| `GET` | `/api/health` | Health check |
+| `GET`/`POST` | `/api/knowledge-graph/*` | Entity/edge queries, coverage heatmap |
+| `GET` | `/api/intelligence/releases`, `/api/intelligence/compare`, `/api/intelligence/download` | Release Intelligence (`core/oracle_intelligence/`) |
+| `GET`/`POST` | `/api/scenarios/*` | End-to-end scenario builder |
+| `GET`/`POST` | `/api/taxonomy/*` | L0-L3 taxonomy coverage engine |
+| `GET`/`POST` | `/api/agents/mesh*` | AgentMesh capability dispatch (`agent/mesh/`) |
+| `GET`/`POST` | `/api/audit`, `/api/telemetry/*` | Audit log, telemetry span queries |
+| `GET`/`POST` | `/api/prompts/*` | PromptStore CRUD (`core/prompt_store/`) |
+| `GET`/`POST` | `/api/model-router/*` | ModelRouter policy queries (`core/model_router/`) |
+| `GET`/`POST` | `/api/plugins/*` | PluginRegistry — Jira/Slack (`plugins/`) |
+| `GET`/`POST` | `/api/readiness/*`, `/api/regression/*` | ReadinessEngine, RegressionPredictor |
+| `POST` | `/fdd/generate` | FDD generation |
+| `POST` | `/batch/*` | Batch job processing |
+| `GET` | `/health` | Health check (not `/api/health`) |
 
 ---
 
@@ -343,7 +475,7 @@ Migration: `python3 scripts/add_kb_metadata.py` (idempotent).
 ### Release Impact Analysis
 
 ```
-Upload PDF → POST /api/jobs/impact-analysis → BackgroundTask
+Upload PDF → POST /impact/analyze → BackgroundTask
   → document_parser.py → raw text
   → impact_analyzer.analyze_release_impact()
       ├── [ENABLE_DEBATE_MODE=false] single LLM call
@@ -352,13 +484,32 @@ Upload PDF → POST /api/jobs/impact-analysis → BackgroundTask
       │     Phase 2: cross-critique (severity inflation, missing AI capabilities, module gaps)
       │     Phase 3: primary model synthesizes → final output + _debate_metadata
       ├── _detect_ai_capabilities()    ← KNOWN_AI_AGENTS_BY_RELEASE fallback
-      ├── _validate_module_coverage()  ← 51-module canonical diff
+      ├── _validate_module_coverage()  ← canonical module diff (data/oracle_module_registry.json)
       ├── _check_severity_calibration()
       ├── _build_opt_in_tracker()
       └── _build_redwood_impacts()
   → validate_impact_output()           ← P0 gate
   → impact_output_builder.py → Excel + Word + JSON
   → knowledge_base.save_impact_analysis() → validate_kb_entry() → write JSON
+```
+
+### Release "What's New" Catalog (`core/release_whats_new.py`)
+
+```
+GET /api/releases/{release}/whats-new
+  → get_release_catalog(release, module, opt_in_only, ai_only)
+      → _load_release_file()  ← data/release_features/{release}.json
+                                 (built once at ingestion time by
+                                  release_ingester.py::_extract_structured_features(),
+                                  never re-derived per impact-analysis job)
+      → filters by module/opt_in/ai_only
+      → get_release_ai_summary()  ← merges KNOWN_AI_AGENTS_BY_RELEASE + is_ai_related features
+  → frontend modal (whatsNewOpen/whatsNewOpenLatest in portal.js)
+
+Grounding rule: effort/how_to_enable/how_to_use/benefits are null unless the
+source Oracle readiness doc actually stated them — never fabricated from
+general LLM knowledge. See data/release_features/{release}.json's own
+_meta.extension_policy.
 ```
 
 ### Multi-Model Debate Flow (`core/debate_engine.py`)
@@ -399,7 +550,7 @@ run_agent.py --mode manager → ManagerAgent.run_once()
 ### RAG Copilot Query
 
 ```
-POST /api/copilot/query
+POST /api/copilot/chat  (session-based — create/resume via POST /api/copilot/sessions)
   → query_rewriter.rewrite()        ← ENABLE_QUERY_REWRITING
   → hybrid_retriever.retrieve()     ← ENABLE_HYBRID_RETRIEVAL (vector + BM25 RRF)
   → reranker.rerank()               ← ENABLE_RERANKING (cross-encoder)
@@ -424,10 +575,20 @@ POST /api/copilot/query
 
 **Target: Python 3.9+**
 
-- Use `Optional[X]` not `X | None` (union syntax requires 3.10+)
+- Use `Optional[X]` not `X | None` (union syntax requires 3.10+ to evaluate at
+  runtime — see the one sanctioned exception below)
 - Use `Union[X, Y]` not `X | Y` in type aliases
 - Use `List[X]`, `Dict[K, V]` from `typing`
 - `asyncio.to_thread()` available from 3.9 ✓
+- **Exception:** `core/logging_config.py` uses `X | None` PEP 604 syntax but
+  is safe on 3.9 because it has `from __future__ import annotations` (PEP 563)
+  at the top of the file, which defers all annotation evaluation to strings —
+  confirmed by direct test (`def f(x: str | None = None)` fails with
+  `TypeError` on this repo's actual `.venv` 3.9.6 interpreter *without* that
+  import, succeeds with it). Don't copy the `X | None` style into a new file
+  unless it also carries `from __future__ import annotations` — prefer
+  `Optional[X]` for new code regardless, to stay consistent with the rest of
+  the codebase.
 
 ---
 

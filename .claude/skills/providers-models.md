@@ -34,11 +34,16 @@ Provider discovery: `get_enterprise_providers()` in `core/enterprise_provider.py
 
 ## Model Recommendations per Task
 
+Updated 2026-08-12 — a 2026-07-11 perf finding moved schema-constrained JSON
+generation (test generation, impact analysis) off Opus and onto Sonnet: see
+the comment above `DEFAULT_MODELS` in `core/test_generator.py`
+("Sonnet is 2-3x faster [than Opus for this workload]").
+
 | Task | Recommended | Reason |
 |---|---|---|
-| Test generation (full) | `claude-opus-4-8` | Best structured JSON + Oracle knowledge |
-| Impact analysis | `claude-opus-4-8` | Complex multi-module reasoning |
-| Video analysis (vision) | `claude-opus-4-8` or `gpt-4o` | Vision quality |
+| Test generation (full) | `claude-sonnet-4-6` | Structured JSON + Oracle knowledge, 2-3x faster than Opus for this workload |
+| Impact analysis | `claude-sonnet-4-6` | Same finding — multi-module reasoning doesn't need Opus here |
+| Video analysis (vision) | `claude-opus-4-8` or `gpt-4o` | Vision quality — Opus stays the default for vision-specific tasks |
 | Document extraction | `claude-haiku-4-5-20251001` | Fast, cheap, good enough |
 | Copilot queries | Primary provider default | Context-dependent |
 | Agent monitoring | `claude-haiku-4-5-20251001` | Cost-efficient, simple tasks |
@@ -83,17 +88,21 @@ Transient errors (network timeout, 500) are retried 2× with backoff via `_call_
 ## Default Models per Provider (if user doesn't specify)
 
 ```python
-# In core/test_generator.py
+# In core/test_generator.py (verified 2026-08-12)
 DEFAULT_MODELS = {
-    "anthropic":  "claude-opus-4-8",
+    "anthropic":  "claude-sonnet-4-6",
     "openai":     "gpt-4o",
     "groq":       "llama-3.3-70b-versatile",
-    "gemini":     "gemini-2.0-flash",
-    "openrouter": "anthropic/claude-opus-4-8",
-    "togetherai": "meta-llama/Llama-3-70b-chat-hf",
-    "cerebras":   "llama3.3-70b",
+    "openrouter": "google/gemma-4-31b-it:free",
+    "gemini":     "gemini-2.5-flash",
+    "oci":        "cohere.command-r-plus",
+    "cerebras":   "gpt-oss-120b",
+    "togetherai": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
 }
 ```
+`core/enterprise_provider.py` has its own separate `_DEFAULT_MODELS` for the
+enterprise call path — check both if debugging a model-selection mismatch,
+they are not guaranteed to be kept in sync with each other by convention.
 
 ---
 
