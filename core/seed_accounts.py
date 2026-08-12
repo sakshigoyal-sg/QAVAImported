@@ -82,6 +82,17 @@ CORE_ACCOUNTS = [
         "org_name": "InfoBeans Internal",
     },
     {
+        # Second admin account (2026-08-11) — unscoped super_admin, same
+        # provisioning pattern as the owner account above.
+        "email": "oracleadmin@infobeans.com",
+        "username": "Oracle Admin",
+        "role": "super_admin",
+        "password_env": "ORACLEADMIN_PASSWORD",
+        "default_password": "Oracle@2026",
+        "allowed_features": "",
+        "theme_variant": "",
+    },
+    {
         # Presented client-facing as "Sarah Mitchell, Test Manager" (Phase 5)
         # — the login email stays demo1@infobeans.com, but the username field
         # (rendered wherever the UI shows the logged-in user's name) is the
