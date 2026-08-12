@@ -121,7 +121,7 @@ oracle_test_framework/
 │   ├── auth.py                     # JWT helpers
 │   ├── rbac.py                     # 5 roles, permission checks (79 lines, deliberately simple)
 │   ├── audit.py                    # Audit-log writes for mutating/sensitive actions
-│   ├── settings.py                 # Pydantic settings (reads .env) — most feature flags here (a few RAG flags are read directly via os.environ in their own modules — see Feature Flags table)
+│   ├── settings.py                 # Plain `_Settings` class (os.environ.get, deliberately not pydantic-settings — see the file's own comment) reading .env — most feature flags here (a few RAG flags are read directly via os.environ in their own modules — see Feature Flags table)
 │   ├── logging_config.py           # Structured JSON logging
 │   ├── enterprise_provider.py      # OCI GenAI / multi-provider cascade
 │   ├── project_config.py           # Per-project config persistence
