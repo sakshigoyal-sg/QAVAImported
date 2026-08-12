@@ -4724,7 +4724,7 @@ async def _get_session_or_404(session_id: int, user_id: int) -> dict:
 @app.get("/api/copilot/projects")
 async def copilot_list_projects(current_user: dict = Depends(get_current_user)):
     """List all copilot projects for the authenticated user."""
-    return await _db.get_projects(current_user["id"])
+    return await _db.get_visible_projects(current_user)
 
 
 @app.post("/api/copilot/projects", status_code=201)
@@ -4739,6 +4739,7 @@ async def copilot_create_project(
         client_name=body.client_name,
         modules_scope=body.modules_scope,
         go_live_date=body.go_live_date,
+        org_id=current_user.get("org_id"),
     )
     return project
 
@@ -4753,7 +4754,7 @@ async def copilot_get_project(
     latest_release_assessment_job_id) if any have been saved for it — see
     core/project_config.py's per-project JSON store. Additive: projects with
     no presentation config saved simply omit these keys, unaffected."""
-    project = await _db.get_project(project_id, current_user["id"])
+    project = await _db.get_project_for_user(project_id, current_user)
     if not project:
         raise HTTPException(404, "Project not found")
     from core.project_config import load_presentation_config
@@ -4771,12 +4772,61 @@ async def copilot_project_process_map(
     """Graph-native Process Map aggregated across every job ingested into this
     project's knowledge graph — the project-scoped counterpart to
     GET /api/jobs/{job_id}/process-map (which stays job-scoped, unchanged)."""
-    project = await _db.get_project(project_id, current_user["id"])
+    project = await _db.get_project_for_user(project_id, current_user)
     if not project:
         raise HTTPException(404, "Project not found")
     from core.knowledge_graph import KnowledgeGraph
     from core.knowledge_graph.project_process_map import build_project_process_map
     return build_project_process_map(KnowledgeGraph(), str(project_id))
+
+
+@app.get("/api/releases")
+async def list_releases(current_user: dict = Depends(get_current_user)):
+    """Release codes with a What's New catalog on disk, newest first. Backs
+    the release picker so 'What's New' is reachable without any project
+    having already run an Impact Analysis job for that release — the catalog
+    is release-level reference data, not project-scoped output."""
+    from core.release_whats_new import list_available_releases
+    return {"releases": list_available_releases()}
+
+
+@app.get("/api/releases/{release}/whats-new")
+async def release_whats_new(
+    release: str,
+    module: str = "",
+    opt_in_only: bool = False,
+    ai_only: bool = False,
+    current_user: dict = Depends(get_current_user),
+):
+    """Canonical per-release 'What's New' catalog — new/enhanced features,
+    opt-in vs. mandatory, AI-capability highlights, and (where the source doc
+    stated them) effort / how-to-enable / how-to-use / benefits. Release-level,
+    not project-scoped: requires auth like every other route, but this data
+    isn't owned by any tenant, so there is no project-ownership check. Reads
+    the one canonical data/release_features/{release}.json (never re-derived
+    per job). See core/release_whats_new.py."""
+    from core.release_whats_new import get_release_catalog
+    return get_release_catalog(release, module=module, opt_in_only=opt_in_only, ai_only=ai_only)
+
+
+@app.get("/api/copilot/projects/{project_id}/jobs")
+async def copilot_project_jobs(
+    project_id: int,
+    job_type: str = "",
+    limit: int = 100,
+    current_user: dict = Depends(get_current_user),
+):
+    """Durable, browsable job history for one project — every test-generation /
+    release-impact-analysis / config-review job ever linked to it, newest first.
+    Reads job_history.project_id (written on every job, previously never read
+    by project). Download of any listed job's output reuses the existing
+    /download/{job_id}?format=... route unchanged. Same row shape as GET
+    /history so the frontend renders it identically."""
+    project = await _db.get_project_for_user(project_id, current_user)
+    if not project:
+        raise HTTPException(404, "Project not found")
+    rows = await _db.get_jobs_for_project(project_id, job_type=job_type or None, limit=limit)
+    return {"project_id": project_id, "jobs": rows, "total": len(rows)}
 
 
 @app.get("/api/copilot/projects/{project_id}/executions")
@@ -4799,7 +4849,7 @@ async def copilot_list_executions(
     is unaffected (default limit=500 matches the prior hardcoded behavior).
     Phase 7: `limit`/`offset` + the new `total` field support the dedicated,
     paginated Run History page."""
-    project = await _db.get_project(project_id, current_user["id"])
+    project = await _db.get_project_for_user(project_id, current_user)
     if not project:
         raise HTTPException(404, "Project not found")
     records = await _db.get_execution_records(
@@ -4983,7 +5033,7 @@ async def copilot_attention_queue(
 ):
     """Deterministic project attention queue (core/evidence_engine.py) —
     fixed severity ordering, no scoring, every item traces to real rows."""
-    project = await _db.get_project(project_id, current_user["id"])
+    project = await _db.get_project_for_user(project_id, current_user)
     if not project:
         raise HTTPException(404, "Project not found")
     if not settings.enable_evidence_engine:
@@ -5001,7 +5051,7 @@ async def copilot_execution_run_detail(
 ):
     """Full evidence detail for one automated run — steps, screenshots,
     trace/log references — for the execution evidence viewer modal."""
-    project = await _db.get_project(project_id, current_user["id"])
+    project = await _db.get_project_for_user(project_id, current_user)
     if not project:
         raise HTTPException(404, "Project not found")
     run = await _db.get_execution_run(run_id)
@@ -5036,7 +5086,7 @@ async def copilot_list_test_cases(
     that only needs summary numbers (e.g. the Command Center's stat tiles)
     can pass `limit=1` and read those two fields without paying to
     transfer 1,000+ rows."""
-    project = await _db.get_project(project_id, current_user["id"])
+    project = await _db.get_project_for_user(project_id, current_user)
     if not project:
         raise HTTPException(404, "Project not found")
 
@@ -5100,7 +5150,7 @@ async def copilot_release_assurance(
     latest_release_assessment_job_id / latest_config_review against this
     project's real KG test cases and execution history — joins, not a new
     pipeline."""
-    project = await _db.get_project(project_id, current_user["id"])
+    project = await _db.get_project_for_user(project_id, current_user)
     if not project:
         raise HTTPException(404, "Project not found")
 
@@ -5212,7 +5262,7 @@ async def copilot_list_automation_suites(
     execution semantics. Each suite carries a live member count and, once
     run at least once, a real pass/fail/blocked rollup for its most recent
     run (core.database.get_automation_suites)."""
-    project = await _db.get_project(project_id, current_user["id"])
+    project = await _db.get_project_for_user(project_id, current_user)
     if not project:
         raise HTTPException(404, "Project not found")
     return await _db.get_automation_suites(project_id)

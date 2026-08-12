@@ -1802,5 +1802,192 @@
     "risk_level": "Medium",
     "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/hcm/26c/recr-26c/26C-recruiting-wn-f46559.htm",
     "discovered_from": "release_ingester"
+  },
+  {
+    "agent_name": "Billing Agent Customer Billing Agent",
+    "module": "Finance",
+    "description": "configure. 03 AUG 2026 Payment Processing Postal Address Validation for Cross-Border Payments Added feature. 03 AUG 2026 Budgetary Control Budget Adjustment Assistant Revised Description. 27 JUL 2026 Billing Agent Customer Billing Agent Added feature. 27 JUL 2026 Expenses Agent Expenses Agent for Co",
+    "enablement": "Auto-enabled",
+    "config_required": "See Oracle Cloud Readiness for configuration steps",
+    "automation_conflict": "Validate against existing customisations and integrations",
+    "risk_level": "Medium",
+    "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26c/fins26c/26C-fin-wn-t74312.htm",
+    "discovered_from": "release_ingester"
+  },
+  {
+    "agent_name": "Ledger Agent",
+    "module": "Finance",
+    "description": "l Information Revised Description and Steps to enable and configure. 27 JUL 2026 Local Compliance & Reporting JPK Accounting Books Extract for Poland Revised feature name and description. 27 JUL 2026 Ledger Agent Ledger Agentic Application Added feature. 27 JUL 2026 Expenses Agent Expenses Agent for",
+    "enablement": "Auto-enabled",
+    "config_required": "See Oracle Cloud Readiness for configuration steps",
+    "automation_conflict": "Validate against existing customisations and integrations",
+    "risk_level": "Medium",
+    "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26c/fins26c/26C-fin-wn-t74312.htm",
+    "discovered_from": "release_ingester"
+  },
+  {
+    "agent_name": "Cash Processing Agent",
+    "module": "Finance",
+    "description": "27 JUL 2026 Ledger Agent Ledger Agentic Application Added feature. 27 JUL 2026 Expenses Agent Expenses Agent for Cash Advance Application Revised Description and Tips and considerations. 27 JUL 2026 Cash Processing Agent Cash Processing Agent for Cash Positioning and Improved Liquidity Added feature",
+    "enablement": "Auto-enabled",
+    "config_required": "See Oracle Cloud Readiness for configuration steps",
+    "automation_conflict": "Validate against existing customisations and integrations",
+    "risk_level": "Medium",
+    "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26c/fins26c/26C-fin-wn-t74312.htm",
+    "discovered_from": "release_ingester"
+  },
+  {
+    "agent_name": "None Billing Agent",
+    "module": "Finance",
+    "description": "igration Balances by Representation Small scale None Assets Fixed Asset Inquiry Assistant Small scale None Assets Retirement Assistant Small scale None Assets Retirement Request Assistant Small scale None Billing Agent Customer Billing Agent None Setup Required Budgetary Control Budget Adjustment As",
+    "enablement": "Auto-enabled",
+    "config_required": "See Oracle Cloud Readiness for configuration steps",
+    "automation_conflict": "Validate against existing customisations and integrations",
+    "risk_level": "Medium",
+    "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26c/fins26c/26C-fin-wn-t76222.htm",
+    "discovered_from": "release_ingester"
+  },
+  {
+    "agent_name": "Customer Billing Agent",
+    "module": "Finance",
+    "description": "y Representation Small scale None Assets Fixed Asset Inquiry Assistant Small scale None Assets Retirement Assistant Small scale None Assets Retirement Request Assistant Small scale None Billing Agent Customer Billing Agent None Setup Required Budgetary Control Budget Adjustment Assistant None Setup ",
+    "enablement": "Auto-enabled",
+    "config_required": "See Oracle Cloud Readiness for configuration steps",
+    "automation_conflict": "Validate against existing customisations and integrations",
+    "risk_level": "Medium",
+    "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26c/fins26c/26C-fin-wn-t76222.htm",
+    "discovered_from": "release_ingester"
+  },
+  {
+    "agent_name": "Setup Required Cash Processing Agent",
+    "module": "Finance",
+    "description": "Retirement Assistant Small scale None Assets Retirement Request Assistant Small scale None Billing Agent Customer Billing Agent None Setup Required Budgetary Control Budget Adjustment Assistant None Setup Required Cash Processing Agent Cash Processing Agent for Cash Positioning and Improved Liquidit",
+    "enablement": "Auto-enabled",
+    "config_required": "See Oracle Cloud Readiness for configuration steps",
+    "automation_conflict": "Validate against existing customisations and integrations",
+    "risk_level": "Medium",
+    "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26c/fins26c/26C-fin-wn-t76222.htm",
+    "discovered_from": "release_ingester"
+  },
+  {
+    "agent_name": "Cash Processing Agent",
+    "module": "Finance",
+    "description": "e Assets Retirement Request Assistant Small scale None Billing Agent Customer Billing Agent None Setup Required Budgetary Control Budget Adjustment Assistant None Setup Required Cash Processing Agent Cash Processing Agent for Cash Positioning and Improved Liquidity None Setup Required Cash Processin",
+    "enablement": "Auto-enabled",
+    "config_required": "See Oracle Cloud Readiness for configuration steps",
+    "automation_conflict": "Validate against existing customisations and integrations",
+    "risk_level": "Medium",
+    "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26c/fins26c/26C-fin-wn-t76222.htm",
+    "discovered_from": "release_ingester"
+  },
+  {
+    "agent_name": "None Ledger Agent",
+    "module": "Finance",
+    "description": "redit Memos None Opt In plus Setup Joint Venture Settlement Carried Interest Payout Processing Small scale Potential Setup Joint Venture Settlement Active Ownership Definition Corrections Small scale None Ledger Agent Ledger Agentic Application None Setup Required Local Compliance & Reporting Brazil",
+    "enablement": "Opt-in Required",
+    "config_required": "See Oracle Cloud Readiness for configuration steps",
+    "automation_conflict": "Validate against existing customisations and integrations",
+    "risk_level": "Medium",
+    "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26c/fins26c/26C-fin-wn-t76222.htm",
+    "discovered_from": "release_ingester"
+  },
+  {
+    "agent_name": "Ledger Agent",
+    "module": "Finance",
+    "description": "Ledger Agent What is Ledger Agentic Application Ledger Agentic Application is the next evolution of Ledger Agent, providing a unified accounting workspace for day-to-day accounting activities. It combines conversational inquiry, proactive financial monitoring, contextual insights, and deeper account",
+    "enablement": "Auto-enabled",
+    "config_required": "See Oracle Cloud Readiness for configuration steps",
+    "automation_conflict": "Validate against existing customisations and integrations",
+    "risk_level": "Medium",
+    "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26c/fins26c/26C-fin-wn-t77607.htm",
+    "discovered_from": "release_ingester"
+  },
+  {
+    "agent_name": "Ledger Agent",
+    "module": "Finance",
+    "description": "Ledger Agentic Application modernizes accounting operations by evolving the capabilities of Ledger Agent into a unified workspace for day-to-day accounting activities. Leveraging agentic application capabilities, it combines conversational intelligence, deeper financial reasoning, policy-driven reco",
+    "enablement": "Auto-enabled",
+    "config_required": "See Oracle Cloud Readiness for configuration steps",
+    "automation_conflict": "Validate against existing customisations and integrations",
+    "risk_level": "Medium",
+    "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26c/fins26c/26C-fin-wn-f50687.htm",
+    "discovered_from": "release_ingester"
+  },
+  {
+    "agent_name": "Existing Ledger Agent",
+    "module": "Finance",
+    "description": "y from within the Ledger Workspace. Use natural language prompts with flexibility. Refer to the Practical Tips and Examples guide and other Key Resources for sample prompts and recommended practices. Existing Ledger Agent customers can begin exploring the Ledger Agentic App in 26C while continuing t",
+    "enablement": "Auto-enabled",
+    "config_required": "See Oracle Cloud Readiness for configuration steps",
+    "automation_conflict": "Validate against existing customisations and integrations",
+    "risk_level": "Medium",
+    "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26c/fins26c/26C-fin-wn-f50687.htm",
+    "discovered_from": "release_ingester"
+  },
+  {
+    "agent_name": "Examples Ledger Agent",
+    "module": "Finance",
+    "description": "s and budget balances, and subledger supporting details beyond Accounts Payable and Accounts Receivable will be introduced in future releases. Key resources Ledger Agentic App: FAQ Practical Tips and Examples Ledger Agent Customer Connect Forum Customer Connect Event \u2013 Ledger Agent Has Become Ledger",
+    "enablement": "Auto-enabled",
+    "config_required": "See Oracle Cloud Readiness for configuration steps",
+    "automation_conflict": "Validate against existing customisations and integrations",
+    "risk_level": "Medium",
+    "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26c/fins26c/26C-fin-wn-f50687.htm",
+    "discovered_from": "release_ingester"
+  },
+  {
+    "agent_name": "Page Yes Na Payables Agent",
+    "module": "Finance",
+    "description": "Yes No Payables Invoice Processing Duty Invoice List Yes Yes (Limited actions) Invoice (Classic Page) Yes Yes Payables Invoice Inquiry Duty Invoice List Yes No Invoice (Classic Page) Yes No Overview Page Yes NA Payables Agent Insights Duty Insights Yes NA Payables Agent Monitoring Prompt Management ",
+    "enablement": "Auto-enabled",
+    "config_required": "See Oracle Cloud Readiness for configuration steps",
+    "automation_conflict": "Validate against existing customisations and integrations",
+    "risk_level": "Medium",
+    "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26c/fins26c/26C-fin-wn-f49574.htm",
+    "discovered_from": "release_ingester"
+  },
+  {
+    "agent_name": "Insights Yes Na Payables Agent",
+    "module": "Finance",
+    "description": "Invoice List Yes Yes (Limited actions) Invoice (Classic Page) Yes Yes Payables Invoice Inquiry Duty Invoice List Yes No Invoice (Classic Page) Yes No Overview Page Yes NA Payables Agent Insights Duty Insights Yes NA Payables Agent Monitoring Prompt Management Duty Insights Monitoring Prompts Yes Yes",
+    "enablement": "Auto-enabled",
+    "config_required": "See Oracle Cloud Readiness for configuration steps",
+    "automation_conflict": "Validate against existing customisations and integrations",
+    "risk_level": "Medium",
+    "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26c/fins26c/26C-fin-wn-f49574.htm",
+    "discovered_from": "release_ingester"
+  },
+  {
+    "agent_name": "Enable Expenses Agent",
+    "module": "Finance",
+    "description": "requisite or optional configuration to consider. This may change the feature's impact to your business processes. Download feature summary table. Module Feature Impact to Existing Processes Action to Enable Expenses Agent Expense Completion Using Email with Any User Experience None Setup Required Ex",
+    "enablement": "Auto-enabled",
+    "config_required": "See Oracle Cloud Readiness for configuration steps",
+    "automation_conflict": "Validate against existing customisations and integrations",
+    "risk_level": "Medium",
+    "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26c/ssfin26c/26C-ssfin-wn-t76081.htm",
+    "discovered_from": "release_ingester"
+  },
+  {
+    "agent_name": "Using Email The Expenses Agent",
+    "module": "Finance",
+    "description": "vance and provide justification. When an expense report is rejected, returned, or withdrawn, employees receive a notification indicating that the applied cash advance was removed. Apply Cash Advances Using Email The Expenses Agent applies a default cash advance to an expense report and notifies the ",
+    "enablement": "Auto-enabled",
+    "config_required": "See Oracle Cloud Readiness for configuration steps",
+    "automation_conflict": "Validate against existing customisations and integrations",
+    "risk_level": "Medium",
+    "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26c/ssfin26c/26C-ssfin-wn-f49974.htm",
+    "discovered_from": "release_ingester"
+  },
+  {
+    "agent_name": "Cash Advance Application Assistant",
+    "module": "Finance",
+    "description": "Use the Expenses Agent to apply cash advances using email or manually when submitting expense reports. When applying cash advances using email the Expenses Agent uses the Cash Advance Application Assistant. Apply Cash Advances Manually Each cash advance has a due date, and employees are recommended ",
+    "enablement": "Auto-enabled",
+    "config_required": "See Oracle Cloud Readiness for configuration steps",
+    "automation_conflict": "Validate against existing customisations and integrations",
+    "risk_level": "Medium",
+    "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26c/ssfin26c/26C-ssfin-wn-f49974.htm",
+    "discovered_from": "release_ingester"
   }
 ]

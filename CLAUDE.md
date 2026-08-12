@@ -311,6 +311,8 @@ All agents share: `PortalClient` · `AgentMemory` · `ToolExecutor` · AI client
 | `GET` | `/api/cost-stats` | Live cost + rate telemetry (auth required) |
 | `POST` | `/api/v1/workflows/run` | Execute named workflow |
 | `GET` | `/api/v1/workflows` | List available workflows |
+| `GET` | `/api/copilot/projects/{id}/jobs` | Project-scoped analysis-job history (Analysis History tab) |
+| `GET` | `/api/releases/{release}/whats-new` | Canonical per-release "What's New" catalog (opt-in/mandatory, AI highlights, effort/how-to/benefits) |
 | `GET` | `/api/health` | Health check |
 
 ---

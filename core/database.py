@@ -536,6 +536,43 @@ async def init_db() -> None:
         except Exception:
             pass
 
+        # Safe migration: organizations (Part A, 2026-08-11) — org-level project
+        # visibility for org_admin/super_admin, replacing the flat single-owner-only
+        # rule. users.org_id and copilot_projects.org_id are both nullable: a user/
+        # project with no org keeps today's owner-only behavior exactly. See
+        # docs/DECISIONS.md for the org-level-grouping-over-project_members choice.
+        try:
+            await conn.execute("""
+                CREATE TABLE IF NOT EXISTS organizations (
+                    id          INTEGER PRIMARY KEY AUTOINCREMENT,
+                    name        TEXT    NOT NULL UNIQUE,
+                    created_at  REAL    NOT NULL
+                )
+            """)
+            await conn.commit()
+        except Exception:
+            pass
+        try:
+            await conn.execute("ALTER TABLE users ADD COLUMN org_id INTEGER REFERENCES organizations(id)")
+            await conn.commit()
+        except Exception:
+            pass
+        try:
+            await conn.execute("ALTER TABLE copilot_projects ADD COLUMN org_id INTEGER REFERENCES organizations(id)")
+            await conn.commit()
+        except Exception:
+            pass
+        try:
+            await conn.execute("CREATE INDEX IF NOT EXISTS idx_cp_org ON copilot_projects(org_id)")
+            await conn.commit()
+        except Exception:
+            pass
+        try:
+            await conn.execute("CREATE INDEX IF NOT EXISTS idx_users_org ON users(org_id)")
+            await conn.commit()
+        except Exception:
+            pass
+
         # REMOVED (2026-07-27): "first registered user becomes super_admin" auto-
         # promotion. This silently handed super_admin to whoever ended up with the
         # lowest user id — on a fresh DB that's the first self-registration, and
@@ -549,6 +586,25 @@ async def init_db() -> None:
 
         await asyncio.to_thread(init_kb_index)
     logger.info("Database initialised at %s", DB_PATH)
+
+
+# ── Organization operations ───────────────────────────────────────────────────
+
+async def ensure_organization(name: str) -> int:
+    """Idempotent lookup-or-insert of an org by name. Returns its id. Used by
+    seeding (core/seed_accounts.py) to resolve a stable org_id per boot."""
+    name = name.strip()
+    async with aiosqlite.connect(DB_PATH) as conn:
+        conn.row_factory = aiosqlite.Row
+        async with conn.execute("SELECT id FROM organizations WHERE name=?", (name,)) as cur:
+            row = await cur.fetchone()
+            if row:
+                return row["id"]
+        cur = await conn.execute(
+            "INSERT INTO organizations (name, created_at) VALUES (?,?)", (name, time.time())
+        )
+        await conn.commit()
+        return cur.lastrowid
 
 
 # ── User operations ───────────────────────────────────────────────────────────
@@ -571,7 +627,8 @@ async def create_user(email: str, username: str, hashed_pw: str,
 
 
 async def create_user_with_role(email: str, username: str, hashed_pw: str, role: str,
-                                 allowed_features: str = "", theme_variant: str = "") -> dict:
+                                 allowed_features: str = "", theme_variant: str = "",
+                                 org_id: Optional[int] = None) -> dict:
     """Internal-only account provisioning — deliberately a separate function
     from create_user() rather than an optional `role` param there, so the
     public /auth/register path (which calls create_user()) has no code path
@@ -585,21 +642,21 @@ async def create_user_with_role(email: str, username: str, hashed_pw: str, role:
         row = await existing.fetchone()
         if row:
             await conn.execute(
-                "UPDATE users SET username=?, hashed_pw=?, role=?, allowed_features=?, theme_variant=? WHERE id=?",
-                (username.strip(), hashed_pw, role, allowed_features.strip(), theme_variant.strip(), row["id"]),
+                "UPDATE users SET username=?, hashed_pw=?, role=?, allowed_features=?, theme_variant=?, org_id=? WHERE id=?",
+                (username.strip(), hashed_pw, role, allowed_features.strip(), theme_variant.strip(), org_id, row["id"]),
             )
             await conn.commit()
             user_id = row["id"]
         else:
             cur = await conn.execute(
-                "INSERT INTO users (email, username, hashed_pw, role, created_at, client_name, allowed_features, theme_variant) "
-                "VALUES (?,?,?,?,?,?,?,?)",
-                (email.lower().strip(), username.strip(), hashed_pw, role, now, "", allowed_features.strip(), theme_variant.strip()),
+                "INSERT INTO users (email, username, hashed_pw, role, created_at, client_name, allowed_features, theme_variant, org_id) "
+                "VALUES (?,?,?,?,?,?,?,?,?)",
+                (email.lower().strip(), username.strip(), hashed_pw, role, now, "", allowed_features.strip(), theme_variant.strip(), org_id),
             )
             await conn.commit()
             user_id = cur.lastrowid
     return {"id": user_id, "email": email.lower().strip(), "username": username, "role": role,
-            "allowed_features": allowed_features, "theme_variant": theme_variant}
+            "allowed_features": allowed_features, "theme_variant": theme_variant, "org_id": org_id}
 
 
 async def get_user_by_email(email: str) -> Optional[dict]:
@@ -607,7 +664,7 @@ async def get_user_by_email(email: str) -> Optional[dict]:
         conn.row_factory = aiosqlite.Row
         async with conn.execute(
             "SELECT id, email, username, hashed_pw, role, created_at, last_login, "
-            "client_name, allowed_features, theme_variant FROM users WHERE email=?",
+            "client_name, allowed_features, theme_variant, org_id FROM users WHERE email=?",
             (email.lower().strip(),)
         ) as cur:
             row = await cur.fetchone()
@@ -619,7 +676,7 @@ async def get_user_by_id(user_id: int) -> Optional[dict]:
         conn.row_factory = aiosqlite.Row
         async with conn.execute(
             "SELECT id, email, username, role, created_at, last_login, "
-            "client_name, allowed_features, theme_variant FROM users WHERE id=?",
+            "client_name, allowed_features, theme_variant, org_id FROM users WHERE id=?",
             (user_id,)
         ) as cur:
             row = await cur.fetchone()
@@ -1158,6 +1215,57 @@ def retrain_from_kb_json_dirs(kb_dirs: list) -> int:
     return total_new
 
 
+async def get_jobs_for_project(project_id: int, job_type: Optional[str] = None,
+                               limit: int = 100) -> list:
+    """Project-scoped job history. Reads job_history by project_id (via the
+    existing idx_jh_project index, written on every job but never read by
+    project_id until now). Same row shape as get_history_for_user so the
+    frontend can reuse its rendering."""
+    q = ["""
+        SELECT job_id, job_type, status, progress, message, error,
+               created_at, completed_at, params_json, stats_json,
+               output_excel_path, output_json_path, output_word_path, output_pdf_path
+        FROM job_history
+        WHERE project_id = ?
+    """]
+    params: list = [project_id]
+    if job_type:
+        q.append("AND job_type = ?")
+        params.append(job_type)
+    q.append("ORDER BY created_at DESC LIMIT ?")
+    params.append(limit)
+    async with aiosqlite.connect(DB_PATH) as conn:
+        conn.row_factory = aiosqlite.Row
+        async with conn.execute(" ".join(q), tuple(params)) as cur:
+            rows = await cur.fetchall()
+
+    import os as _os
+    result = []
+    for r in rows:
+        params_d = json.loads(r["params_json"] or "{}")
+        stats = json.loads(r["stats_json"] or "{}")
+        completed_at = r["completed_at"] or time.time()
+        elapsed = round(completed_at - r["created_at"], 1)
+        result.append({
+            "job_id":          r["job_id"],
+            "job_type":        r["job_type"],
+            "status":          r["status"],
+            "progress":        r["progress"],
+            "message":         r["message"],
+            "error":           r["error"],
+            "created_at":      r["created_at"],
+            "completed_at":    r["completed_at"],
+            "elapsed_seconds": elapsed,
+            "stats":           stats,
+            "params":          params_d,
+            "has_excel": bool(r["output_excel_path"] and _os.path.exists(r["output_excel_path"])),
+            "has_json":  bool(r["output_json_path"]  and _os.path.exists(r["output_json_path"])),
+            "has_word":  bool(r["output_word_path"]  and _os.path.exists(r["output_word_path"])),
+            "has_pdf":   bool(r["output_pdf_path"]    and _os.path.exists(r["output_pdf_path"])),
+        })
+    return result
+
+
 async def get_history_for_user(user_id: int, limit: int = 200) -> list:
     async with aiosqlite.connect(DB_PATH) as conn:
         conn.row_factory = aiosqlite.Row
@@ -1201,16 +1309,18 @@ async def get_history_for_user(user_id: int, limit: int = 200) -> list:
 
 # ── Copilot: project operations ───────────────────────────────────────────────
 
-async def create_project(user_id: int, name: str, client_name: str, modules_scope: list, go_live_date: str = None) -> dict:
+async def create_project(user_id: int, name: str, client_name: str, modules_scope: list,
+                         go_live_date: str = None, org_id: Optional[int] = None) -> dict:
     now = time.time()
     async with aiosqlite.connect(DB_PATH) as conn:
         conn.row_factory = aiosqlite.Row
         cur = await conn.execute(
-            "INSERT INTO copilot_projects (user_id, name, client_name, modules_scope, go_live_date, created_at) VALUES (?,?,?,?,?,?)",
-            (user_id, name, client_name, json.dumps(modules_scope), go_live_date, now)
+            "INSERT INTO copilot_projects (user_id, name, client_name, modules_scope, go_live_date, created_at, org_id) VALUES (?,?,?,?,?,?,?)",
+            (user_id, name, client_name, json.dumps(modules_scope), go_live_date, now, org_id)
         )
         await conn.commit()
-        return {"id": cur.lastrowid, "name": name, "client_name": client_name, "modules_scope": modules_scope}
+        return {"id": cur.lastrowid, "name": name, "client_name": client_name,
+                "modules_scope": modules_scope, "org_id": org_id}
 
 
 async def get_projects(user_id: int) -> list:
@@ -1240,6 +1350,74 @@ async def get_project(project_id: int, user_id: int) -> Optional[dict]:
             d = dict(row)
             d["modules_scope"] = json.loads(d.get("modules_scope") or "[]")
             return d
+
+
+def _project_visibility_where(current_user: dict):
+    """Shared visibility rule for get_project_for_user / get_visible_projects,
+    so the two never drift. Returns (extra_where_sql, params_tuple) to append
+    after a base WHERE, or ('', ()) meaning owner-only via user_id.
+
+    - super_admin: everything, org-independent.
+    - org_admin WITH a real org_id: owner OR same-org.
+    - everyone else (incl. org_admin whose org_id IS NULL): owner-only.
+
+    The org_id-is-None check happens here in Python, before any SQL runs, so
+    two NULL-org rows can never match each other by accident (no COALESCE)."""
+    role = current_user.get("role", "user")
+    user_id = current_user["id"]
+    org_id = current_user.get("org_id")
+    if role == "super_admin":
+        return "super_admin", ()
+    if role == "org_admin" and org_id is not None:
+        return "org", (user_id, org_id)
+    return "owner", (user_id,)
+
+
+async def get_project_for_user(project_id: int, current_user: dict) -> Optional[dict]:
+    """Visibility-aware single-project read for GET routes. Supplements
+    get_project() (which stays owner-only for mutating routes). See
+    _project_visibility_where for the rule."""
+    mode, extra = _project_visibility_where(current_user)
+    if mode == "super_admin":
+        query, params = "SELECT * FROM copilot_projects WHERE id=?", (project_id,)
+    elif mode == "org":
+        query = "SELECT * FROM copilot_projects WHERE id=? AND (user_id=? OR org_id=?)"
+        params = (project_id, extra[0], extra[1])
+    else:  # owner
+        query, params = "SELECT * FROM copilot_projects WHERE id=? AND user_id=?", (project_id, extra[0])
+    async with aiosqlite.connect(DB_PATH) as conn:
+        conn.row_factory = aiosqlite.Row
+        async with conn.execute(query, params) as cur:
+            row = await cur.fetchone()
+            if not row:
+                return None
+            d = dict(row)
+            d["modules_scope"] = json.loads(d.get("modules_scope") or "[]")
+            return d
+
+
+async def get_visible_projects(current_user: dict) -> list:
+    """List variant of get_project_for_user — identical visibility rule."""
+    mode, extra = _project_visibility_where(current_user)
+    if mode == "super_admin":
+        query, params = "SELECT * FROM copilot_projects ORDER BY created_at DESC", ()
+    elif mode == "org":
+        query = ("SELECT * FROM copilot_projects WHERE (user_id=? OR org_id=?) "
+                 "ORDER BY created_at DESC")
+        params = (extra[0], extra[1])
+    else:  # owner
+        query, params = ("SELECT * FROM copilot_projects WHERE user_id=? ORDER BY created_at DESC",
+                         (extra[0],))
+    async with aiosqlite.connect(DB_PATH) as conn:
+        conn.row_factory = aiosqlite.Row
+        async with conn.execute(query, params) as cur:
+            rows = await cur.fetchall()
+            result = []
+            for r in rows:
+                d = dict(r)
+                d["modules_scope"] = json.loads(d.get("modules_scope") or "[]")
+                result.append(d)
+            return result
 
 
 # ── Manual test execution records ───────────────────────────────────────────

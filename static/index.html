@@ -49,7 +49,14 @@
 
   <div class="sidebar-divider"></div>
 
-  <div class="sidebar-section-label">TOOLS</div>
+  <div class="sidebar-section-label">WORKSPACE</div>
+  <a class="nav-item" onclick="navigateTo('projects'); pdInit();" data-page="projects">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 7v13h18V7"/><path d="M3 7l2-4h14l2 4"/><path d="M9 11h6"/></svg>
+    Projects
+  </a>
+
+  <div class="sidebar-divider"></div>
+  <div class="sidebar-section-label">GENERATE</div>
   <a class="nav-item active" onclick="navigateTo('testgen')" data-page="testgen">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/></svg>
     Generate Test Cases
@@ -57,16 +64,10 @@
   <a class="nav-item" onclick="navigateTo('test-chat'); testChatInit();" data-page="test-chat">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h1M12 9h4M8 13h6"/></svg>
     Test Chat
-    <span class="ng-nav-badge">NEW</span>
-  </a>
-  <a class="nav-item" onclick="navigateTo('impact')" data-page="impact">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-    Oracle Release Analysis
   </a>
   <a class="nav-item" onclick="navigateTo('config')" data-page="config">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
     Config Review
-    <span class="ng-nav-badge">NEW</span>
   </a>
   <a class="nav-item" onclick="navigateTo('video')" data-page="video">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
@@ -76,80 +77,63 @@
   <a class="nav-item" onclick="navigateTo('nextgen')" data-page="nextgen">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
     Next Gen Analysis
-    <span class="ng-nav-badge">NEW</span>
   </a>
   -->
   <a class="nav-item" onclick="navigateTo('fdd')" data-page="fdd">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
     FDD Generator
-    <span class="ng-nav-badge">NEW</span>
   </a>
   <a class="nav-item" onclick="navigateTo('est'); estInit();" data-page="est">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/><line x1="7" y1="8" x2="7" y2="13"/><line x1="12" y1="6" x2="12" y2="13"/><line x1="17" y1="10" x2="17" y2="13"/></svg>
     Test Estimation
-    <span class="ng-nav-badge">NEW</span>
   </a>
 
   <div class="sidebar-divider"></div>
-  <div class="sidebar-section-label">COPILOT</div>
+  <div class="sidebar-section-label">RELEASE</div>
+  <a class="nav-item" onclick="navigateTo('impact')" data-page="impact">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+    Oracle Release Analysis
+  </a>
+  <a class="nav-item" onclick="navigateTo('platform-intel'); platformIntelInit();" data-page="platform-intel">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+    Release Intelligence
+  </a>
+
+  <div class="sidebar-divider"></div>
+  <div class="sidebar-section-label">KNOWLEDGE</div>
   <a class="nav-item" onclick="navigateTo('copilot'); copilotInit();" data-page="copilot">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><line x1="9" y1="10" x2="15" y2="10"/><line x1="12" y1="7" x2="12" y2="13"/></svg>
     Implementation Copilot
-    <span class="ng-nav-badge">NEW</span>
   </a>
   <a class="nav-item" onclick="navigateTo('copilot-admin'); copilotAdminInit();" data-page="copilot-admin">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/></svg>
     Copilot Admin
   </a>
-
-  <div class="sidebar-divider"></div>
-  <div class="sidebar-section-label">LEARN</div>
   <a class="nav-item" onclick="navigateTo('kb')" data-page="kb">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
     Knowledge Base
-  </a>
-
-  <div class="sidebar-divider"></div>
-  <div class="sidebar-section-label">QUALITY ENGINEERING</div>
-  <a class="nav-item" onclick="navigateTo('automation'); automationInit();" data-page="automation">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
-    Test Automation &amp; Regression
-    <span class="ng-nav-badge">NEW</span>
-  </a>
-
-  <div class="sidebar-divider"></div>
-  <div class="sidebar-section-label">PLATFORM</div>
-  <a class="nav-item" onclick="navigateTo('platform-dash'); platformDashInit();" data-page="platform-dash">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
-    Platform Dashboard
-    <span class="ng-nav-badge">NEW</span>
   </a>
   <a class="nav-item" onclick="navigateTo('platform-kg'); platformKgInit();" data-page="platform-kg">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="M12 7v4M8.5 17l3.5-6M15.5 17l-3.5-6"/></svg>
     Knowledge Graph
   </a>
-  <a class="nav-item" onclick="navigateTo('projects'); pdInit();" data-page="projects">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 7v13h18V7"/><path d="M3 7l2-4h14l2 4"/><path d="M9 11h6"/></svg>
-    Projects
-    <span class="ng-nav-badge">NEW</span>
-  </a>
-  <a class="nav-item" onclick="navigateTo('test-mgmt')" data-page="test-mgmt">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-    Test Management
-  </a>
-  <a class="nav-item" onclick="navigateTo('run-history')" data-page="run-history">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-    Run History
-  </a>
   <a class="nav-item" onclick="navigateTo('taxonomy-coverage'); platformTaxonomyCoverageInit();" data-page="taxonomy-coverage">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3v18h18"/><path d="M18.7 8l-5.1 5.2-2.8-2.7L7 14.3"/></svg>
     Taxonomy Coverage
-    <span class="ng-nav-badge">NEW</span>
   </a>
-  <a class="nav-item" onclick="navigateTo('platform-intel'); platformIntelInit();" data-page="platform-intel">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-    Release Intelligence
-    <span class="ng-nav-badge">NEW</span>
+
+  <div class="sidebar-divider"></div>
+  <div class="sidebar-section-label">AUTOMATION</div>
+  <a class="nav-item" onclick="navigateTo('automation'); automationInit();" data-page="automation">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+    Test Automation &amp; Regression
+  </a>
+
+  <div class="sidebar-divider"></div>
+  <div class="sidebar-section-label">ADMIN</div>
+  <a class="nav-item" onclick="navigateTo('platform-dash'); platformDashInit();" data-page="platform-dash">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+    Platform Dashboard
   </a>
   <a class="nav-item" onclick="navigateTo('platform-review'); platformReviewInit();" data-page="platform-review">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
@@ -160,9 +144,6 @@
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>
     Agent Mesh
   </a>
-
-  <div class="sidebar-divider"></div>
-  <div class="sidebar-section-label">HISTORY</div>
   <a class="nav-item" onclick="navigateTo('history')" data-page="history">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
     Job History
@@ -676,6 +657,7 @@
         <p class="page-subtitle">See what changed in an Oracle release and exactly how it affects your implementation.</p>
       </div>
       <div style="display:flex;gap:10px;align-items:center">
+        <button class="btn-outline" onclick="whatsNewOpenLatest()">&#10024; What's New</button>
         <button class="btn-outline" onclick="releaseDiffToggle()" id="release-diff-toggle-btn">&#8646; Release Diff</button>
         <div class="header-badge impact-badge" id="ia-risk-badge" style="display:none"></div>
       </div>
@@ -2698,7 +2680,17 @@
       <div id="pd-feature-strip" class="pd-feature-strip"></div>
     </div>
 
-    <div id="pd-detail-panel-overview">
+    <!-- Project workspace tabs (Part D) — Test Management & Run History moved
+         in from top-level nav (they already keyed off this project's context
+         via window._pdCurrentProjectId), plus the new Analysis History tab. -->
+    <div class="input-toggle" id="pd-tabbar" style="margin-bottom:14px;flex-wrap:wrap">
+      <button class="toggle-btn active" data-pdtab="overview"         onclick="pdShowTab('overview')">Overview</button>
+      <button class="toggle-btn"        data-pdtab="testmgmt"         onclick="pdShowTab('testmgmt')">Test Management</button>
+      <button class="toggle-btn"        data-pdtab="runhistory"       onclick="pdShowTab('runhistory')">Run History</button>
+      <button class="toggle-btn"        data-pdtab="analysishistory"  onclick="pdShowTab('analysishistory')">Analysis History</button>
+    </div>
+
+    <div id="pd-detail-panel-overview" class="pd-tabpanel">
       <div id="pd-detail-meta" class="hidden"></div>
 
       <div class="card">
@@ -2710,112 +2702,123 @@
       <div class="card" style="margin-top:14px">
         <div style="display:flex;align-items:center;justify-content:space-between">
           <div class="card-title">Recent Activity</div>
-          <a href="javascript:void(0)" onclick="navigateTo('run-history')" style="font-size:12px;color:var(--ib-red);font-weight:600">View all &rarr;</a>
+          <a href="javascript:void(0)" onclick="pdShowTab('runhistory')" style="font-size:12px;color:var(--ib-red);font-weight:600">View all &rarr;</a>
         </div>
         <div id="pd-executions-list"><div style="color:var(--ib-text-2);font-size:13px;padding:8px">Loading executions…</div></div>
       </div>
     </div>
+
+    <!-- Test Management panel (moved from the former top-level page-test-mgmt;
+         all element IDs preserved so tmLoad()/tmApplyFilters() work unchanged). -->
+    <div id="pd-detail-panel-testmgmt" class="pd-tabpanel hidden">
+      <div class="card">
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px">
+          <input type="text" id="tm-search" class="field-input" placeholder="Search test cases…" style="max-width:220px" oninput="tmApplyFilters()" />
+          <select id="tm-filter-module" class="field-input" style="max-width:170px" onchange="tmApplyFilters()"><option value="">All Modules</option></select>
+          <select id="tm-filter-type" class="field-input" style="max-width:170px" onchange="tmApplyFilters()"><option value="">All Test Types</option></select>
+          <select id="tm-filter-automation" class="field-input" style="max-width:170px" onchange="tmApplyFilters()">
+            <option value="">All Automation Status</option>
+            <option value="Automated">Automated</option>
+            <option value="Manual">Manual</option>
+          </select>
+          <select id="tm-filter-result" class="field-input" style="max-width:170px" onchange="tmApplyFilters()">
+            <option value="">All Latest Results</option>
+            <option value="pass">Passed</option>
+            <option value="fail">Failed</option>
+            <option value="blocked">Blocked</option>
+            <option value="not_run">Not Run</option>
+          </select>
+          <button class="btn-outline" onclick="tmClearFilters()">Clear Filters</button>
+        </div>
+        <div id="tm-count" style="font-size:12px;color:var(--ib-text-2);margin-bottom:8px"></div>
+        <div style="overflow:auto;max-height:640px;border:1px solid var(--border);border-radius:6px">
+          <table class="data-table">
+            <thead><tr>
+              <th>Test ID</th><th>Test Case Name</th><th>Module</th><th>Test Type</th>
+              <th>Automation Status</th><th>Latest Result</th><th>Last Executed</th><th>Record Result</th>
+            </tr></thead>
+            <tbody id="tm-tbody"><tr><td colspan="8" style="padding:10px;color:var(--ib-text-2)">Loading…</td></tr></tbody>
+          </table>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-top:14px">
+          <div id="tm-page-label" style="font-size:12px;color:var(--ib-text-2)"></div>
+          <div style="display:flex;gap:8px">
+            <button class="btn-outline" id="tm-prev" onclick="tmGoPage(-1)">&larr; Prev</button>
+            <button class="btn-outline" id="tm-next" onclick="tmGoPage(1)">Next &rarr;</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Run History panel (moved from the former top-level page-run-history;
+         element IDs preserved so rhLoad()/rhApplyFilters() work unchanged). -->
+    <div id="pd-detail-panel-runhistory" class="pd-tabpanel hidden">
+      <div class="card">
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px">
+          <input type="text" id="rh-search" class="field-input" placeholder="Search by test case…" style="max-width:220px" oninput="rhApplyFilters()" />
+          <select id="rh-filter-source" class="field-input" style="max-width:170px" onchange="rhApplyFilters()">
+            <option value="">All Sources</option>
+            <option value="manual">Manual</option>
+            <option value="automated">Automated</option>
+          </select>
+          <select id="rh-filter-result" class="field-input" style="max-width:170px" onchange="rhApplyFilters()">
+            <option value="">All Results</option>
+            <option value="pass">Passed</option>
+            <option value="fail">Failed</option>
+            <option value="blocked">Blocked</option>
+          </select>
+          <button class="btn-outline" onclick="rhClearFilters()">Clear Filters</button>
+        </div>
+        <div id="rh-count" style="font-size:12px;color:var(--ib-text-2);margin-bottom:8px"></div>
+        <div style="overflow:auto;max-height:640px;border:1px solid var(--border);border-radius:6px">
+          <table class="data-table">
+            <thead><tr>
+              <th>Date</th><th>Test Case</th><th>Release</th><th>Source</th>
+              <th>Result</th><th>Executed By</th><th>Evidence</th>
+            </tr></thead>
+            <tbody id="rh-tbody"><tr><td colspan="7" style="padding:10px;color:var(--ib-text-2)">Loading…</td></tr></tbody>
+          </table>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-top:14px">
+          <div id="rh-page-label" style="font-size:12px;color:var(--ib-text-2)"></div>
+          <div style="display:flex;gap:8px">
+            <button class="btn-outline" id="rh-prev" onclick="rhGoPage(-1)">&larr; Prev</button>
+            <button class="btn-outline" id="rh-next" onclick="rhGoPage(1)">Next &rarr;</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Analysis History panel (Part B) — durable, browsable list of every
+         test-generation / release-analysis / config-review job run for this
+         project, with download links to the existing /download route. -->
+    <div id="pd-detail-panel-analysishistory" class="pd-tabpanel hidden">
+      <div class="card">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+          <div class="card-title" style="margin:0">Analysis History</div>
+          <select id="ah-filter-type" class="field-input" style="max-width:200px" onchange="ahLoad()">
+            <option value="">All Job Types</option>
+            <option value="test_generation">Test Generation</option>
+            <option value="impact_analysis">Release Impact Analysis</option>
+            <option value="config_review">Config Review</option>
+            <option value="video_analysis">Video Analysis</option>
+            <option value="fdd">FDD Generation</option>
+          </select>
+        </div>
+        <div style="font-size:12px;color:var(--ib-text-2);margin-bottom:10px">Every analysis this project has run — newest first. Re-download any output; nothing is lost once a job completes.</div>
+        <div id="ah-count" style="font-size:12px;color:var(--ib-text-2);margin-bottom:8px"></div>
+        <div style="overflow:auto;max-height:640px;border:1px solid var(--border);border-radius:6px">
+          <table class="data-table">
+            <thead><tr>
+              <th>Date</th><th>Type</th><th>Status</th><th>Summary</th><th>Downloads</th>
+            </tr></thead>
+            <tbody id="ah-tbody"><tr><td colspan="5" style="padding:10px;color:var(--ib-text-2)">Loading…</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
   </div>
 </div><!-- /page-projects -->
-
-<!-- Test Management (Phase 7) — dedicated, paginated page for the project's
-     full test-case set (promoted out of the Command Center's old Test
-     Repository tab, which didn't scale past a few dozen rows). -->
-<div id="page-test-mgmt" class="page hidden">
-  <div class="page-header">
-    <div>
-      <div class="page-eyebrow">Quality Engineering</div>
-      <h1 class="page-title">Test Management</h1>
-      <p class="page-subtitle">Every test case in this project's Knowledge Graph — searchable, filterable, and traceable to its module and requirement.</p>
-    </div>
-  </div>
-
-  <div class="card">
-    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px">
-      <input type="text" id="tm-search" class="field-input" placeholder="Search test cases…" style="max-width:220px" oninput="tmApplyFilters()" />
-      <select id="tm-filter-module" class="field-input" style="max-width:170px" onchange="tmApplyFilters()"><option value="">All Modules</option></select>
-      <select id="tm-filter-type" class="field-input" style="max-width:170px" onchange="tmApplyFilters()"><option value="">All Test Types</option></select>
-      <select id="tm-filter-automation" class="field-input" style="max-width:170px" onchange="tmApplyFilters()">
-        <option value="">All Automation Status</option>
-        <option value="Automated">Automated</option>
-        <option value="Manual">Manual</option>
-      </select>
-      <select id="tm-filter-result" class="field-input" style="max-width:170px" onchange="tmApplyFilters()">
-        <option value="">All Latest Results</option>
-        <option value="pass">Passed</option>
-        <option value="fail">Failed</option>
-        <option value="blocked">Blocked</option>
-        <option value="not_run">Not Run</option>
-      </select>
-      <button class="btn-outline" onclick="tmClearFilters()">Clear Filters</button>
-    </div>
-    <div id="tm-count" style="font-size:12px;color:var(--ib-text-2);margin-bottom:8px"></div>
-    <div style="overflow:auto;max-height:640px;border:1px solid var(--border);border-radius:6px">
-      <table class="data-table">
-        <thead><tr>
-          <th>Test ID</th><th>Test Case Name</th><th>Module</th><th>Test Type</th>
-          <th>Automation Status</th><th>Latest Result</th><th>Last Executed</th><th>Record Result</th>
-        </tr></thead>
-        <tbody id="tm-tbody"><tr><td colspan="8" style="padding:10px;color:var(--ib-text-2)">Loading…</td></tr></tbody>
-      </table>
-    </div>
-    <div style="display:flex;align-items:center;justify-content:space-between;margin-top:14px">
-      <div id="tm-page-label" style="font-size:12px;color:var(--ib-text-2)"></div>
-      <div style="display:flex;gap:8px">
-        <button class="btn-outline" id="tm-prev" onclick="tmGoPage(-1)">&larr; Prev</button>
-        <button class="btn-outline" id="tm-next" onclick="tmGoPage(1)">Next &rarr;</button>
-      </div>
-    </div>
-  </div>
-</div><!-- /page-test-mgmt -->
-
-<!-- Run History (Phase 7) — dedicated, paginated past-executions view
-     (manual + automated), promoted out of the Command Center's capped
-     "Recent Activity" list. Real records only, no fabricated trend data. -->
-<div id="page-run-history" class="page hidden">
-  <div class="page-header">
-    <div>
-      <div class="page-eyebrow">Quality Engineering</div>
-      <h1 class="page-title">Run History</h1>
-      <p class="page-subtitle">Every recorded execution for this project — manual and automated — newest first.</p>
-    </div>
-  </div>
-
-  <div class="card">
-    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px">
-      <input type="text" id="rh-search" class="field-input" placeholder="Search by test case…" style="max-width:220px" oninput="rhApplyFilters()" />
-      <select id="rh-filter-source" class="field-input" style="max-width:170px" onchange="rhApplyFilters()">
-        <option value="">All Sources</option>
-        <option value="manual">Manual</option>
-        <option value="automated">Automated</option>
-      </select>
-      <select id="rh-filter-result" class="field-input" style="max-width:170px" onchange="rhApplyFilters()">
-        <option value="">All Results</option>
-        <option value="pass">Passed</option>
-        <option value="fail">Failed</option>
-        <option value="blocked">Blocked</option>
-      </select>
-      <button class="btn-outline" onclick="rhClearFilters()">Clear Filters</button>
-    </div>
-    <div id="rh-count" style="font-size:12px;color:var(--ib-text-2);margin-bottom:8px"></div>
-    <div style="overflow:auto;max-height:640px;border:1px solid var(--border);border-radius:6px">
-      <table class="data-table">
-        <thead><tr>
-          <th>Date</th><th>Test Case</th><th>Release</th><th>Source</th>
-          <th>Result</th><th>Executed By</th><th>Evidence</th>
-        </tr></thead>
-        <tbody id="rh-tbody"><tr><td colspan="7" style="padding:10px;color:var(--ib-text-2)">Loading…</td></tr></tbody>
-      </table>
-    </div>
-    <div style="display:flex;align-items:center;justify-content:space-between;margin-top:14px">
-      <div id="rh-page-label" style="font-size:12px;color:var(--ib-text-2)"></div>
-      <div style="display:flex;gap:8px">
-        <button class="btn-outline" id="rh-prev" onclick="rhGoPage(-1)">&larr; Prev</button>
-        <button class="btn-outline" id="rh-next" onclick="rhGoPage(1)">Next &rarr;</button>
-      </div>
-    </div>
-  </div>
-</div><!-- /page-run-history -->
 
 <!-- Execution Run Detail Modal (Phase 4) -->
 <div id="exec-run-modal" class="modal-overlay hidden">
@@ -2829,6 +2832,21 @@
     </div>
   </div>
 </div><!-- /exec-run-modal -->
+
+<!-- What's New in Release Modal (Part C) — the canonical per-release feature
+     catalog: new/enhanced, opt-in vs mandatory, AI highlights, and (where the
+     source doc stated them) effort / how-to-enable / how-to-use / benefits. -->
+<div id="whats-new-modal" class="modal-overlay hidden">
+  <div class="modal-box" style="max-width:900px">
+    <div class="modal-header">
+      <div class="card-title" style="margin:0" id="whats-new-title">What's New</div>
+      <button class="modal-close" onclick="whatsNewClose()">&times;</button>
+    </div>
+    <div class="modal-body" id="whats-new-body" style="max-height:78vh;overflow-y:auto">
+      <div style="color:var(--ib-text-2);font-size:13px;padding:8px">Loading…</div>
+    </div>
+  </div>
+</div><!-- /whats-new-modal -->
 
 
 <!-- ─────────────── PAGE: TAXONOMY COVERAGE ─────────────── -->

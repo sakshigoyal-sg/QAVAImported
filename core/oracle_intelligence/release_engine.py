@@ -313,7 +313,13 @@ class OracleReleaseIntelligence:
         if not path.exists():
             return {}
         try:
-            return json.loads(path.read_text())
+            data = json.loads(path.read_text())
+            # Tolerate both shapes: the newer {"_meta": ..., "modules": {...}}
+            # and the older flat {module: [features]}. If a "modules" key is
+            # present, unwrap it; otherwise treat the whole dict as the flat map.
+            if isinstance(data, dict) and "modules" in data:
+                return data.get("modules", {})
+            return data
         except Exception as exc:
             logger.debug("Could not load structural features for %s: %s", release, exc)
             return {}
