@@ -286,8 +286,18 @@ Return ONLY a JSON array (no prose, no markdown fences). Each element:
   "feature_name": "short canonical name of the feature, e.g. 'Invoice Approval Rules'",
   "change_type": "new | enhanced | deprecated | removed",
   "description": "1-2 sentence description of what changed and why it matters for testing",
-  "opt_in_required": true or false
+  "opt_in_required": true or false,
+  "is_ai_related": true or false,
+  "effort": "Low | Medium | High, ONLY if the page states or clearly implies the setup/adoption effort, otherwise null",
+  "how_to_enable": "concise steps to enable the feature, ONLY if the page describes them, otherwise null",
+  "how_to_use": "concise description of how to use the feature, ONLY if the page describes it, otherwise null",
+  "benefits": "concise business/user benefit, ONLY if the page states it, otherwise null"
 }
+GROUNDING RULE (critical): effort, how_to_enable, how_to_use, and benefits must come ONLY from
+what this page actually says. If the page does not state one of them, return null for that field —
+never guess, never fill it from general Oracle knowledge. A null is correct and expected; a
+plausible-sounding fabrication is a defect. is_ai_related is your judgment of whether the feature
+is an AI/GenAI/agent capability.
 Extract every distinct feature mentioned — do not merge unrelated features into one record.
 If the page has no distinct features (e.g. it is a navigation/index page), return []."""
 
@@ -364,15 +374,35 @@ def _extract_structured_features(text: str, module: str, release: str) -> list[d
         records = json.loads(raw)
         if not isinstance(records, list):
             return []
+        def _opt_str(val, cap):
+            # Preserve null per the grounding rule — do NOT coerce a missing/None
+            # field into "" (which would read as "the page said nothing" vs. a real
+            # empty answer identically, but "" also loses the "unknown" signal the
+            # frontend renders as "—"). Only real, non-empty text survives.
+            if val is None:
+                return None
+            s = str(val).strip()
+            return s[:cap] if s else None
+
         cleaned = []
         for r in records:
             if not isinstance(r, dict) or not r.get("feature_name"):
                 continue
+            effort = _opt_str(r.get("effort"), 20)
+            if effort:
+                effort = effort.capitalize()
+                if effort not in ("Low", "Medium", "High"):
+                    effort = None  # only the grounded enum survives
             cleaned.append({
                 "feature_name":    str(r.get("feature_name", "")).strip()[:150],
                 "change_type":     str(r.get("change_type", "enhanced")).strip().lower(),
                 "description":     str(r.get("description", "")).strip()[:500],
                 "opt_in_required": bool(r.get("opt_in_required", False)),
+                "is_ai_related":   bool(r.get("is_ai_related", False)),
+                "effort":          effort,
+                "how_to_enable":   _opt_str(r.get("how_to_enable"), 800),
+                "how_to_use":      _opt_str(r.get("how_to_use"), 800),
+                "benefits":        _opt_str(r.get("benefits"), 500),
             })
         return cleaned
     except Exception as exc:
@@ -383,7 +413,15 @@ def _extract_structured_features(text: str, module: str, release: str) -> list[d
 
 def _save_structural_features(release: str, module_features: dict[str, list[dict]]) -> None:
     """Persist tagged structural feature records to data/release_features/{release}.json
-    so release_engine.compare_releases() can set-diff two releases deterministically."""
+    so release_engine.compare_releases() can set-diff two releases deterministically.
+
+    File shape (2026-08-11): {"_meta": {...}, "modules": {module: [features]}}.
+    The _meta.extension_policy is a guardrail against the effort/how_to_enable/
+    how_to_use/benefits fields ever being back-filled from general LLM knowledge
+    — they may only come from real ingested Oracle readiness-doc text via
+    _extract_structured_features(). Readers tolerate the older flat
+    {module: [features]} shape too (see release_engine._load_structural_features)."""
+    import time as _time
     from core.oracle_intelligence.feature_taxonomy import FeatureTaxonomy
 
     out_dir = Path(__file__).parent.parent.parent.parent / "data" / "release_features"
@@ -402,7 +440,21 @@ def _save_structural_features(release: str, module_features: dict[str, list[dict
         if rows:
             tagged[module] = rows
 
-    out_path.write_text(json.dumps(tagged, indent=2))
+    payload = {
+        "_meta": {
+            "release": release.upper(),
+            "generated_at": _time.strftime("%Y-%m-%dT%H:%M:%SZ", _time.gmtime()),
+            "source": "release_ingester._extract_structured_features",
+            "extension_policy": (
+                "Do NOT add or edit effort / how_to_enable / how_to_use / benefits "
+                "from general or training LLM knowledge — only from the real ingested "
+                "Oracle readiness-doc text via _extract_structured_features(). A null "
+                "field is correct when the source doc did not state it."
+            ),
+        },
+        "modules": tagged,
+    }
+    out_path.write_text(json.dumps(payload, indent=2))
     logger.info("[ReleaseIngester] Structural features saved: %s (%d modules)", out_path.name, len(tagged))
 
 

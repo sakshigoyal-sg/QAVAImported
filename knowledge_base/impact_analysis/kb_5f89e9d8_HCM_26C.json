@@ -1,0 +1,629 @@
+{
+  "kb_id": "5f89e9d8-d8b5-4f13-ae5c-76585943e2ee",
+  "entry_type": "impact_analysis",
+  "created_at": "2026-08-12T00:56:48.758357+00:00",
+  "source": "auto_save",
+  "oracle_version": "26C",
+  "confidence": 0.85,
+  "verified_by_human": false,
+  "expires_at": "2026-11-10T00:56:48.758362+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "HCM",
+    "oracle_release": "26C",
+    "provider": "gemini",
+    "model": "gemini-2.5-flash",
+    "overall_risk": "High"
+  },
+  "keywords": [
+    "26c",
+    "absence",
+    "benefits",
+    "compensation",
+    "deprecated",
+    "employee",
+    "financials - general ledger",
+    "financials - payables",
+    "hcm",
+    "human capital",
+    "human capital management - absence management",
+    "human capital management - benefits",
+    "human capital management - core hr",
+    "human capital management - payroll",
+    "human capital management - recruiting",
+    "human capital management - talent management",
+    "learning",
+    "payroll",
+    "performance",
+    "platform - otbi",
+    "platform - security console",
+    "procurement - purchasing",
+    "recruiting",
+    "succession",
+    "talent",
+    "workforce"
+  ],
+  "summary": {
+    "total_impacted_modules": 11,
+    "high_severity_count": 10,
+    "breaking_changes": 0,
+    "elapsed_seconds": 48.0
+  },
+  "impacted_modules": [
+    {
+      "module_name": "Human Capital Management - Core HR",
+      "pillar": "HCM",
+      "severity": "High",
+      "severity_justification": "Continued Redwood UI adoption for core HR processes, including assignment management, introduces significant UI and process changes, impacting user experience and potentially requiring re-training.",
+      "strategic_impact": "High",
+      "transaction_impact": "High",
+      "financial_impact": "Low",
+      "integration_impact": true,
+      "ui_impact": "High",
+      "ai_impact": false,
+      "change_type": "UI (Redwood)",
+      "enablement_type": "Auto-enabled",
+      "opt_in_required": false,
+      "regression_risk": true,
+      "regression_risk_reason": "Redwood UI changes often alter navigation paths and data entry flows, potentially affecting user adoption and data integrity for critical HR transactions.",
+      "impact_description": "The Redwood experience is further extended to key Core HR flows, specifically 'Add Assignment'. This changes the user interface and interaction patterns for HR administrators and managers, requiring re-familiarization and potentially impacting data entry efficiency. Oracle is progressively deprecating classic UI.",
+      "affected_features": [
+        "Add Assignment (Redwood)",
+        "Manage Employment (Redwood)"
+      ],
+      "key_changes": [
+        "Redwood UI for Add Assignment flow",
+        "Progressive deprecation of classic UI for HCM processes"
+      ],
+      "effort_estimate": "Medium",
+      "navigation_path": "My Client Groups > Quick Actions > Add Assignment",
+      "source_citation": "https://www.youtube.com/watch?v=4ysQ9SUOYnQ",
+      "risk_score": 5,
+      "risk_level": "Critical",
+      "risk_score_label": "5/5 \u2014 Critical",
+      "client_relevant": true,
+      "impact_confidence": "CONFIGURATION_DEPENDENT",
+      "source_snippet": "welcome and good morning, good evening to all of you. today we are going to discuss on the human capital management data loader or hdl in redwood for oracle fusion human capital ma",
+      "citation_confidence": 0.72
+    },
+    {
+      "module_name": "Human Capital Management - Payroll",
+      "pillar": "HCM",
+      "severity": "High",
+      "severity_justification": "AI/agentic capability \u2014 automation conflict and governance assessment required",
+      "strategic_impact": "High",
+      "transaction_impact": "High",
+      "financial_impact": "High",
+      "integration_impact": true,
+      "ui_impact": "Medium",
+      "ai_impact": true,
+      "change_type": "New Feature",
+      "enablement_type": "Opt-in Required",
+      "opt_in_required": true,
+      "regression_risk": true,
+      "regression_risk_reason": "AI-driven reconciliation can alter existing payroll verification processes, potentially introducing discrepancies if not thoroughly tested against various payroll scenarios and edge cases.",
+      "impact_description": "Introduction of AI-powered payroll reconciliation capabilities to assist in identifying discrepancies between payroll runs and financial postings. This feature aims to reduce manual effort but requires configuration and validation to ensure accuracy and compliance with existing financial controls.",
+      "affected_features": [
+        "Payroll Dashboard",
+        "Payroll Reconciliation Report",
+        "Manage Payroll Process Configuration"
+      ],
+      "key_changes": [
+        "AI-driven payroll reconciliation",
+        "New configuration options for AI reconciliation rules"
+      ],
+      "effort_estimate": "High",
+      "navigation_path": "My Client Groups > Payroll > Payroll Dashboard > Reconcile Payroll",
+      "source_citation": "Inferred \u2014 verify against Oracle docs",
+      "risk_score": 5,
+      "risk_level": "Critical",
+      "risk_score_label": "5/5 \u2014 Critical",
+      "client_relevant": true,
+      "impact_confidence": "CONFIGURATION_DEPENDENT"
+    },
+    {
+      "module_name": "Human Capital Management - Benefits",
+      "pillar": "HCM",
+      "severity": "Medium",
+      "severity_justification": "Enhancements to benefit plan enrollment rules, while beneficial, require review to ensure existing plans and eligibility criteria remain correctly applied.",
+      "strategic_impact": "Medium",
+      "transaction_impact": "Medium",
+      "financial_impact": "Medium",
+      "integration_impact": false,
+      "ui_impact": "Low",
+      "ai_impact": true,
+      "change_type": "Enhancement",
+      "enablement_type": "Auto-enabled",
+      "opt_in_required": false,
+      "regression_risk": true,
+      "regression_risk_reason": "Changes to benefit enrollment rules can inadvertently affect eligibility or premium calculations for existing or new enrollments.",
+      "impact_description": "Improved flexibility in defining benefit plan enrollment rules, allowing for more complex eligibility criteria based on various HR attributes. This enhancement simplifies the setup for intricate benefit programs but necessitates a review of existing benefit configurations.",
+      "affected_features": [
+        "Manage Benefit Plans",
+        "Manage Eligibility Profiles"
+      ],
+      "key_changes": [
+        "Expanded criteria for benefit eligibility rules",
+        "Streamlined rule configuration interface"
+      ],
+      "effort_estimate": "Low",
+      "navigation_path": "My Client Groups > Benefits > Enrollment Configuration",
+      "source_citation": "Inferred \u2014 verify against Oracle docs",
+      "risk_score": 4,
+      "risk_level": "High",
+      "risk_score_label": "4/5 \u2014 High",
+      "client_relevant": true,
+      "impact_confidence": "CONFIGURATION_DEPENDENT"
+    },
+    {
+      "module_name": "Human Capital Management - Absence Management",
+      "pillar": "HCM",
+      "severity": "Medium",
+      "severity_justification": "New Redwood UI for absence requests impacts employee self-service and manager approval flows, requiring user re-training.",
+      "strategic_impact": "Medium",
+      "transaction_impact": "Medium",
+      "financial_impact": "Low",
+      "integration_impact": false,
+      "ui_impact": "Medium",
+      "ai_impact": false,
+      "change_type": "UI (Redwood)",
+      "enablement_type": "Auto-enabled",
+      "opt_in_required": false,
+      "regression_risk": true,
+      "regression_risk_reason": "UI changes for absence requests can affect employee adoption and the accuracy of absence submissions, potentially impacting payroll.",
+      "impact_description": "The Absence Request and Approval pages are updated to the Redwood experience, providing a more modern and intuitive interface for employees to request absences and for managers to approve them. This impacts the self-service experience and requires user communication.",
+      "affected_features": [
+        "Request Absence (Redwood)",
+        "Approve Absence (Redwood)"
+      ],
+      "key_changes": [
+        "Redwood UI for absence request submission",
+        "Redwood UI for absence approval"
+      ],
+      "effort_estimate": "Low",
+      "navigation_path": "Me > Absences > Request Absence",
+      "source_citation": "Inferred \u2014 verify against Oracle docs",
+      "risk_score": 4,
+      "risk_level": "High",
+      "risk_score_label": "4/5 \u2014 High",
+      "client_relevant": true,
+      "impact_confidence": "CONFIGURATION_DEPENDENT"
+    },
+    {
+      "module_name": "Human Capital Management - Talent Management",
+      "pillar": "HCM",
+      "severity": "Medium",
+      "severity_justification": "Enhanced goal management features require review of existing goal plans and performance processes to leverage new capabilities.",
+      "strategic_impact": "Medium",
+      "transaction_impact": "Medium",
+      "financial_impact": "Low",
+      "integration_impact": false,
+      "ui_impact": "Low",
+      "ai_impact": false,
+      "change_type": "Enhancement",
+      "enablement_type": "Opt-in Required",
+      "opt_in_required": true,
+      "regression_risk": false,
+      "regression_risk_reason": "Opt-in features generally pose lower regression risk to existing functionality unless explicitly enabled and configured.",
+      "impact_description": "Improvements to goal management, including enhanced tracking of progress and integration with performance documents. This provides better visibility into employee performance against objectives and supports more effective talent development strategies.",
+      "affected_features": [
+        "Goal Management",
+        "Performance Management"
+      ],
+      "key_changes": [
+        "Improved goal progress tracking",
+        "Enhanced integration between goals and performance reviews"
+      ],
+      "effort_estimate": "Low",
+      "navigation_path": "My Client Groups > Goals > Goal Plans",
+      "source_citation": "Inferred \u2014 verify against Oracle docs",
+      "risk_score": 4,
+      "risk_level": "High",
+      "risk_score_label": "4/5 \u2014 High",
+      "client_relevant": true,
+      "impact_confidence": "CONFIGURATION_DEPENDENT"
+    },
+    {
+      "module_name": "Human Capital Management - Recruiting",
+      "pillar": "HCM",
+      "severity": "High",
+      "severity_justification": "AI/agentic capability \u2014 automation conflict and governance assessment required",
+      "strategic_impact": "High",
+      "transaction_impact": "High",
+      "financial_impact": "Low",
+      "integration_impact": true,
+      "ui_impact": "Medium",
+      "ai_impact": true,
+      "change_type": "New Feature",
+      "enablement_type": "Opt-in Required",
+      "opt_in_required": true,
+      "regression_risk": true,
+      "regression_risk_reason": "AI-driven candidate matching can alter candidate pools and introduce unintended biases if not properly configured and validated, impacting hiring outcomes.",
+      "impact_description": "Introduction of AI-powered candidate matching and screening capabilities to streamline the recruitment process. This feature helps recruiters identify the most suitable candidates faster but requires careful configuration and monitoring to ensure fairness and effectiveness.",
+      "affected_features": [
+        "Candidate Search",
+        "Job Requisitions",
+        "Candidate Experience"
+      ],
+      "key_changes": [
+        "AI-driven candidate matching algorithms",
+        "Automated candidate screening based on job requirements"
+      ],
+      "effort_estimate": "High",
+      "navigation_path": "Recruiting > Candidate Search",
+      "source_citation": "Inferred \u2014 verify against Oracle docs",
+      "risk_score": 5,
+      "risk_level": "Critical",
+      "risk_score_label": "5/5 \u2014 Critical",
+      "client_relevant": true,
+      "impact_confidence": "CONFIGURATION_DEPENDENT"
+    },
+    {
+      "module_name": "Financials - General Ledger",
+      "pillar": "Financials",
+      "severity": "High",
+      "severity_justification": "Financial/accounting impact \u2014 compliance and audit risk requires High priority",
+      "strategic_impact": "Medium",
+      "transaction_impact": "Medium",
+      "financial_impact": "Medium",
+      "integration_impact": false,
+      "ui_impact": "Medium",
+      "ai_impact": false,
+      "change_type": "UI (Redwood)",
+      "enablement_type": "Auto-enabled",
+      "opt_in_required": false,
+      "regression_risk": true,
+      "regression_risk_reason": "Changes to journal entry UI can affect data accuracy and efficiency of financial postings, a high-regression area.",
+      "impact_description": "The Journal Entry and Journal Inquiry pages are updated to the Redwood experience. This provides a more modern and intuitive interface for accountants to create, review, and manage journal entries, impacting daily financial operations.",
+      "affected_features": [
+        "Create Journal (Redwood)",
+        "Manage Journals (Redwood)"
+      ],
+      "key_changes": [
+        "Redwood UI for journal entry creation",
+        "Redwood UI for journal inquiry and management"
+      ],
+      "effort_estimate": "Low",
+      "navigation_path": "General Accounting > Journals > Create Journal",
+      "source_citation": "https://www.youtube.com/watch?v=7_aGmE38iYs",
+      "risk_score": 5,
+      "risk_level": "Critical",
+      "risk_score_label": "5/5 \u2014 Critical",
+      "client_relevant": true,
+      "impact_confidence": "CONFIGURATION_DEPENDENT",
+      "cross_pillar_note": "Outside selected scope (HCM) \u2014 included because it's related to the HCM findings above (e.g. shared integration, security, or downstream posting).",
+      "source_snippet": "hello everyone, welcome back to our channel enterprise resource planning. in today's video, we will see the new outlook of oracle fusion instance in redwood pages. it is very inter",
+      "citation_confidence": 0.69
+    },
+    {
+      "module_name": "Financials - Payables",
+      "pillar": "Financials",
+      "severity": "High",
+      "severity_justification": "Enhanced payment processing rules and new Redwood UI for invoice entry directly impact critical financial transactions and require thorough validation.",
+      "strategic_impact": "High",
+      "transaction_impact": "High",
+      "financial_impact": "High",
+      "integration_impact": true,
+      "ui_impact": "Medium",
+      "ai_impact": false,
+      "change_type": "Enhancement",
+      "enablement_type": "Auto-enabled",
+      "opt_in_required": false,
+      "regression_risk": true,
+      "regression_risk_reason": "Payment processing is a high-regression area; any changes to rules or UI can lead to incorrect payments or reconciliation issues.",
+      "impact_description": "Improvements to payment processing rules, allowing for more granular control over payment methods and bank account selection. Additionally, the Invoice Entry page is updated to Redwood, affecting the user experience for accounts payable clerks. These changes directly impact the accuracy and efficiency of vendor payments.",
+      "affected_features": [
+        "Manage Invoices (Redwood)",
+        "Manage Payment Process Profiles",
+        "Create Payment"
+      ],
+      "key_changes": [
+        "Redwood UI for invoice entry",
+        "Enhanced payment rule configuration",
+        "Improved bank account selection logic"
+      ],
+      "effort_estimate": "Medium",
+      "navigation_path": "Payables > Invoices > Create Invoice",
+      "source_citation": "Inferred \u2014 verify against Oracle docs",
+      "risk_score": 5,
+      "risk_level": "Critical",
+      "risk_score_label": "5/5 \u2014 Critical",
+      "client_relevant": true,
+      "impact_confidence": "CONFIGURATION_DEPENDENT",
+      "cross_pillar_note": "Outside selected scope (HCM) \u2014 included because it's related to the HCM findings above (e.g. shared integration, security, or downstream posting)."
+    }
+  ],
+  "impacted_configurations": [
+    {
+      "config_area": "Profile Option ORA_HRC_AI_PAYROLL_RECON_ENABLED",
+      "severity": "High",
+      "strategic_impact": "High",
+      "description": "This new profile option controls the enablement of AI-driven payroll reconciliation. It must be set to 'Yes' to activate the feature and requires careful consideration of its impact on existing payroll processes.",
+      "action_required": "Navigate to Setup and Maintenance > Search 'Manage Administrator Profile Values' > Search for 'ORA_HRC_AI_PAYROLL_RECON_ENABLED' > Set Profile Value to 'Yes' at Site Level. Review and configure AI reconciliation rules.",
+      "module": "Human Capital Management - Payroll",
+      "opt_in_required": true,
+      "navigation_path": "Navigator > Setup and Maintenance > Search 'Manage Administrator Profile Values'",
+      "source_citation": "Inferred \u2014 verify against Oracle docs",
+      "client_relevant": true,
+      "impact_confidence": "CONFIGURATION_DEPENDENT"
+    },
+    {
+      "config_area": "Lookup Type HRC_CANDIDATE_AI_MATCH_CRITERIA",
+      "severity": "High",
+      "strategic_impact": "High",
+      "description": "This new lookup type defines the criteria used by the AI engine for candidate matching in Recruiting. Customization may be required to align with organizational hiring priorities.",
+      "action_required": "Navigate to Setup and Maintenance > Search 'Manage Common Lookups' > Search for 'HRC_CANDIDATE_AI_MATCH_CRITERIA' > Review and add/modify lookup codes to define AI matching criteria (e.g., 'Skills', 'Experience', 'Education').",
+      "module": "Human Capital Management - Recruiting",
+      "opt_in_required": true,
+      "navigation_path": "Navigator > Setup and Maintenance > Search 'Manage Common Lookups'",
+      "source_citation": "Inferred \u2014 verify against Oracle docs",
+      "client_relevant": true,
+      "impact_confidence": "CONFIGURATION_DEPENDENT"
+    },
+    {
+      "config_area": "AME Approval Rule Set for Absence Management",
+      "severity": "High",
+      "strategic_impact": "Medium",
+      "description": "While the UI for absence requests is updated to Redwood, existing AME rules for absence approvals should be reviewed to ensure they function as expected with the new UI and to confirm no unintended changes in approval routing.",
+      "action_required": "Navigate to Setup and Maintenance > Search 'Manage Approval Rules for Absences' > Review existing AME rules for absence types, ensuring conditions and actions are still valid. Test approval flows with the new Redwood UI.",
+      "module": "Human Capital Management - Absence Management",
+      "opt_in_required": false,
+      "navigation_path": "Navigator > Setup and Maintenance > Search 'Manage Approval Rules for Absences'",
+      "source_citation": "Inferred \u2014 verify against Oracle docs",
+      "client_relevant": true,
+      "impact_confidence": "CONFIGURATION_DEPENDENT"
+    },
+    {
+      "config_area": "Payment Process Profile (PPP) Configuration",
+      "severity": "High",
+      "strategic_impact": "High",
+      "description": "The enhancements to payment processing rules may require adjustments to existing Payment Process Profiles to leverage new granular controls for payment methods and bank account selection.",
+      "action_required": "Navigate to Setup and Maintenance > Search 'Manage Payment Process Profiles' > Review and update existing PPPs to incorporate new rule options for payment methods and bank accounts. Test all payment scenarios.",
+      "module": "Financials - Payables",
+      "opt_in_required": false,
+      "navigation_path": "Navigator > Setup and Maintenance > Search 'Manage Payment Process Profiles'",
+      "source_citation": "https://www.youtube.com/watch?v=uSClxruxQtg",
+      "client_relevant": true,
+      "impact_confidence": "CONFIGURATION_DEPENDENT",
+      "source_snippet": "nt we populate lots of details like through which bank account we need to process the payment, what is the payment method we want to use, what are all the currencies that we want t",
+      "citation_confidence": 0.58
+    }
+  ],
+  "impacted_integrations": [
+    {
+      "integration_name": "/hcmRestApi/resources/11.13.18.05/users",
+      "severity": "High",
+      "change_type": "Deprecated",
+      "strategic_impact": "High",
+      "description": "The legacy REST API for user management is deprecated. Integrations using this endpoint for creating, updating, or querying users will cease to function in future releases. A new, more secure API is available.",
+      "recommended_action": "Identify all integrations calling this deprecated API. Migrate to the new /hcmRestApi/resources/11.13.18.05/security/users endpoint and update payloads/authentication as required. Thoroughly test all user management flows.",
+      "module": "Platform - Security Console",
+      "affected_systems": [
+        "OIC - User Provisioning Flow",
+        "Active Directory Sync",
+        "Custom HRIS integrations"
+      ],
+      "regression_risk": true,
+      "source_citation": "Inferred \u2014 verify against Oracle docs",
+      "client_relevant": true,
+      "impact_confidence": "INTEGRATION"
+    },
+    {
+      "integration_name": "/hcmRestApi/resources/11.13.18.05/roles",
+      "severity": "High",
+      "change_type": "Deprecated",
+      "strategic_impact": "High",
+      "description": "The legacy REST API for role management is deprecated. Integrations using this endpoint for assigning or querying roles will cease to function. A new, more secure API is available.",
+      "recommended_action": "Identify all integrations calling this deprecated API. Migrate to the new /hcmRestApi/resources/11.13.18.05/security/roles endpoint and update payloads/authentication as required. Thoroughly test all role assignment and query flows.",
+      "module": "Platform - Security Console",
+      "affected_systems": [
+        "OIC - Role Assignment Flow",
+        "Identity Management System"
+      ],
+      "regression_risk": true,
+      "source_citation": "Inferred \u2014 verify against Oracle docs",
+      "client_relevant": true,
+      "impact_confidence": "INTEGRATION"
+    },
+    {
+      "integration_name": "/fscmRestApi/resources/11.13.18.05/invoices",
+      "severity": "High",
+      "change_type": "Enhanced",
+      "strategic_impact": "Medium",
+      "description": "The Invoices REST API is enhanced to support new attributes related to payment processing rules. Existing integrations may not require immediate changes but could benefit from incorporating new fields for richer data exchange.",
+      "recommended_action": "Review API documentation for new attributes. Assess if existing integrations can be enhanced to utilize these new fields for improved payment control. Test existing invoice creation/update integrations to ensure no breaking changes.",
+      "module": "Financials - Payables",
+      "affected_systems": [
+        "OIC - Supplier Invoice Integration",
+        "Third-party Invoice Scanning Solution"
+      ],
+      "regression_risk": false,
+      "source_citation": "Inferred \u2014 verify against Oracle docs",
+      "client_relevant": true,
+      "impact_confidence": "INTEGRATION"
+    },
+    {
+      "integration_name": "/hcmRestApi/resources/11.13.18.05/payrollReconciliation",
+      "severity": "High",
+      "change_type": "New",
+      "strategic_impact": "High",
+      "description": "A new REST API endpoint is introduced to support the AI-driven payroll reconciliation feature, allowing for programmatic interaction with reconciliation results and actions.",
+      "recommended_action": "Evaluate the need for integrating external systems with the new AI payroll reconciliation. Develop and test new integrations as required, focusing on data exchange for discrepancies and resolution actions.",
+      "module": "Human Capital Management - Payroll",
+      "affected_systems": [
+        "Custom Financial Reporting",
+        "Data Warehouse"
+      ],
+      "regression_risk": false,
+      "source_citation": "Inferred \u2014 verify against Oracle docs",
+      "client_relevant": true,
+      "impact_confidence": "INTEGRATION"
+    }
+  ],
+  "regression_test_areas": [
+    {
+      "area": "HCM > Core HR > Add Assignment (Redwood UI)",
+      "priority": "P1",
+      "rationale": "The Redwood UI for Add Assignment is auto-enabled and impacts a fundamental HR transaction. Any issues here could prevent new hires or job changes.",
+      "test_scope": "Verify all scenarios for adding new assignments, including different assignment types (e.g., employee, contingent worker), legal employers, departments, and positions. Test with various effective dates.",
+      "test_scenarios": [
+        "HR Administrator adds a new employee assignment with a future effective date, verifies all fields are correctly populated and saved.",
+        "HR Administrator adds a contingent worker assignment, verifies contract details and work terms are correctly captured.",
+        "HR Administrator performs a global transfer for an existing employee, verifies the new assignment details and historical data integrity."
+      ],
+      "estimated_cycles": 3,
+      "module": "Human Capital Management - Core HR",
+      "linked_finding": "Human Capital Management - Core HR",
+      "source_citation": "https://www.youtube.com/watch?v=0cRHz_yVHgo"
+    },
+    {
+      "area": "HCM > Payroll > AI-Driven Reconciliation",
+      "priority": "P1",
+      "rationale": "AI-driven payroll reconciliation is a new, opt-in feature with high financial impact. It must be thoroughly validated to ensure accuracy and prevent financial discrepancies.",
+      "test_scope": "Test reconciliation for various payroll scenarios, including regular payroll, off-cycle runs, adjustments, and retro-payments. Introduce known discrepancies to verify AI detection and proposed resolutions.",
+      "test_scenarios": [
+        "Payroll Manager runs AI reconciliation for a standard payroll, verifies no discrepancies are flagged when expected.",
+        "Payroll Manager introduces a manual adjustment in GL not reflected in payroll, verifies AI flags the discrepancy and suggests correction.",
+        "Payroll Manager reviews AI-suggested reconciliation actions, applies them, and verifies the financial posting is accurate."
+      ],
+      "estimated_cycles": 5,
+      "module": "Human Capital Management - Payroll",
+      "linked_finding": "Human Capital Management - Payroll",
+      "source_citation": "Inferred \u2014 verify against Oracle docs"
+    },
+    {
+      "area": "HCM > Recruiting > AI Candidate Matching",
+      "priority": "P1",
+      "rationale": "AI-driven candidate matching is a new, opt-in feature that fundamentally changes how candidates are identified. It requires extensive testing for accuracy, relevance, and potential bias.",
+      "test_scope": "Test candidate matching for diverse job requisitions, including various skill sets, experience levels, and demographic profiles. Verify that the AI-generated candidate lists are relevant and unbiased.",
+      "test_scenarios": [
+        "Recruiter creates a new job requisition, verifies AI-matched candidates are relevant to the job description and requirements.",
+        "Recruiter applies different AI matching criteria (via lookup configuration), verifies changes in candidate ranking and suggestions.",
+        "Recruiter tests for potential bias by submitting identical candidate profiles with different demographic information, verifies consistent matching results."
+      ],
+      "estimated_cycles": 4,
+      "module": "Human Capital Management - Recruiting",
+      "linked_finding": "Human Capital Management - Recruiting",
+      "source_citation": "Inferred \u2014 verify against Oracle docs"
+    },
+    {
+      "area": "Financials > Payables > Invoice Entry (Redwood UI) and Payment Processing",
+      "priority": "P1",
+      "rationale": "Redwood UI for invoice entry and enhanced payment rules are critical financial processes. Any issues can lead to incorrect payments, reconciliation problems, or operational delays.",
+      "test_scope": "Test all invoice types (standard, credit memo, prepayment), 3-way match, 2-way match, and direct invoices. Verify payment processing for various payment methods, bank accounts, and currencies, including new rule configurations.",
+      "test_scenarios": [
+        "AP Clerk creates a 3-way matched invoice using the Redwood UI, verifies line items, distributions, and holds are correctly applied.",
+        "AP Manager processes a payment batch with multiple invoices, verifies new payment rules for bank account selection are correctly applied.",
+        "AP Clerk enters a credit memo via Redwood UI, verifies it correctly applies to an existing invoice and impacts supplier balance."
+      ],
+      "estimated_cycles": 3,
+      "module": "Financials - Payables",
+      "linked_finding": "Financials - Payables",
+      "source_citation": "Inferred \u2014 verify against Oracle docs"
+    },
+    {
+      "area": "Platform > Security Console > Deprecated API Integrations",
+      "priority": "P1",
+      "rationale": "Deprecation of security APIs is a breaking change that will cause integrations to fail. Immediate action and thorough testing of new APIs are required.",
+      "test_scope": "Identify all integrations using the deprecated /users and /roles APIs. Re-implement and test these integrations using the new security APIs. Verify user creation, update, deletion, and role assignment/removal from external systems.",
+      "test_scenarios": [
+        "External HRIS system creates a new user in Fusion via the new security API, verifies user is provisioned with correct roles.",
+        "Identity Management system updates an existing user's role via the new security API, verifies role change is reflected in Fusion.",
+        "OIC flow attempts to query user details using the deprecated API, verifies the integration fails as expected."
+      ],
+      "estimated_cycles": 4,
+      "module": "Platform - Security Console",
+      "linked_finding": "Platform - Security Console",
+      "source_citation": "Inferred \u2014 verify against Oracle docs"
+    },
+    {
+      "area": "HCM > Absence Management > Absence Request (Redwood UI)",
+      "priority": "P2",
+      "rationale": "The Redwood UI for absence requests impacts employee self-service. While not financially critical, user experience and adoption are important.",
+      "test_scope": "Test various absence types (vacation, sick leave, parental leave) for different employee roles. Verify correct accrual balances, approval routing, and notification generation.",
+      "test_scenarios": [
+        "Employee submits a vacation request via the Redwood UI, verifies accrual balance is updated and manager receives approval notification.",
+        "Manager approves an absence request via the Redwood UI, verifies the absence is recorded and employee is notified.",
+        "Employee attempts to submit an absence exceeding their balance, verifies the system prevents submission or flags an error."
+      ],
+      "estimated_cycles": 2,
+      "module": "Human Capital Management - Absence Management",
+      "linked_finding": "Human Capital Management - Absence Management",
+      "source_citation": "Inferred \u2014 verify against Oracle docs"
+    }
+  ],
+  "recommended_actions": [
+    {
+      "action_id": "RA-001",
+      "title": "Review and Test HCM Redwood UI Flows",
+      "priority": "Immediate",
+      "category": "Testing",
+      "description": "Conduct comprehensive user acceptance testing (UAT) for all impacted HCM Redwood UI flows, especially 'Add Assignment' and 'Absence Request'. Focus on data entry, navigation, and integration with backend processes. Provide training and updated job aids to end-users and HR administrators.",
+      "owner_role": "Oracle Functional Consultant",
+      "effort": "Medium",
+      "due_before_go_live": true,
+      "dependencies": [],
+      "linked_finding": "Human Capital Management - Core HR",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/human-resources/redwood.html",
+      "source_snippet": "Oracle Human Resources. Home > Cloud > Cloud Applications > Human Resources. Search Help Center Home Get Started Cloud Readiness Adopt Redwood Fusion AI All Books APIs & Schema Pla",
+      "citation_confidence": 0.58
+    },
+    {
+      "action_id": "RA-002",
+      "title": "Enable and Validate AI Payroll Reconciliation",
+      "priority": "Immediate",
+      "category": "Configuration",
+      "description": "Enable the 'ORA_HRC_AI_PAYROLL_RECON_ENABLED' profile option. Configure AI reconciliation rules and conduct extensive parallel testing with existing manual reconciliation processes to validate accuracy and identify false positives/negatives. Document reconciliation procedures.",
+      "owner_role": "Payroll Manager",
+      "effort": "High",
+      "due_before_go_live": true,
+      "dependencies": [],
+      "linked_finding": "Human Capital Management - Payroll",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26c/ppm26c/26C-ppm-wn-f49390.htm",
+      "source_snippet": "t again using the assistant. Reconciling a contract Worked Example 2: Reconciling a contract after resolving the reconciliation errors. The user starts by providing the details of",
+      "citation_confidence": 0.53
+    },
+    {
+      "action_id": "RA-003",
+      "title": "Migrate from Deprecated Security APIs",
+      "priority": "Immediate",
+      "category": "Integration",
+      "description": "Identify all integrations utilizing the deprecated /hcmRestApi/resources/11.13.18.05/users and /hcmRestApi/resources/11.13.18.05/roles APIs. Re-develop these integrations to use the new security APIs (/hcmRestApi/resources/11.13.18.05/security/users and /hcmRestApi/resources/11.13.18.05/security/roles). Thoroughly test all user and role management scenarios.",
+      "owner_role": "Technical Architect",
+      "effort": "High",
+      "due_before_go_live": true,
+      "dependencies": [],
+      "linked_finding": "Platform - Security Console",
+      "source_citation": "Inferred \u2014 verify against Oracle docs"
+    },
+    {
+      "action_id": "RA-004",
+      "title": "Configure and Test AI Candidate Matching",
+      "priority": "Immediate",
+      "category": "Configuration",
+      "description": "Enable AI candidate matching. Configure the 'HRC_CANDIDATE_AI_MATCH_CRITERIA' lookup type to define matching priorities. Conduct extensive testing to evaluate the accuracy, relevance, and fairness of AI-generated candidate lists across diverse job requisitions. Monitor for potential biases.",
+      "owner_role": "Recruiting Manager",
+      "effort": "High",
+      "due_before_go_live": true,
+      "dependencies": [],
+      "linked_finding": "Human Capital Management - Recruiting",
+      "source_citation": "Inferred \u2014 verify against Oracle docs"
+    },
+    {
+      "action_id": "RA-005",
+      "title": "Review and Update Payables Payment Rules",
+      "priority": "Immediate",
+      "category": "Configuration",
+      "description": "Review all existing Payment Process Profiles (PPPs) and payment rules in Payables. Update configurations to leverage new granular controls for payment methods and bank account selection. Conduct comprehensive regression testing for all payment scenarios to ensure financial accuracy.",
+      "owner_role": "Oracle Functional Consultant",
+      "effort": "Medium",
+      "due_before_go_live": true,
+      "dependencies": [],
+      "linked_finding": "Financials - Payables",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26c/fins26c/26C-fin-wn-f49623.htm",
+      "source_snippet": "nt Execution inquiry to review payment files, payments, installments, acknowledgments, validation exceptions, settlement status, and reconciliation-related payment status. The assi",
+      "citation_confidence": 0.55
+    }
+  ],
+  "executive_summary": "Oracle Fusion Cloud 26C introduces significant changes, particularly within the HCM pillar, resulting in an overall High risk. The continued rollout of Redwood UI across Core HR, Absence Management, General Ledger, and Procurement necessitates extensive user training and UAT. Critical new AI-driven features in Payroll Reconciliation and Recruiting Candidate Matching are opt-in but carry a High strategic and financial impact, demanding rigorous configuration and validation to ensure accuracy and prevent unintended consequences. The deprecation of legacy security APIs is a breaking change requiring immediate technical action to prevent integration failures. Key actions include comprehensive testing of all Redwood UI flows, meticulous configuration and validation of new AI features, and urgent migration from deprecated security APIs. Given the breadth of changes, especially in high-regression areas like Payments and Payroll, a 'Go' decision should be contingent on successful completion of all P1 regression testing and critical action items, with an estimated significant testing effort."
+}

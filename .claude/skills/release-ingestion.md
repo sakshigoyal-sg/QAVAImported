@@ -28,7 +28,7 @@ Weekly cron (Monday 6am UTC, INGESTION_CRON_RELEASE_CHECK)
       → same loop — picks up new releases or re-runs incomplete ones
 ```
 
-**Currently configured:** `AUTO_INGEST_RELEASES=26B` (env var, comma-separated)
+**Currently configured:** `AUTO_INGEST_RELEASES=26B,26C` (env var, comma-separated — default per `core/copilot/ingestion/scheduler.py`)
 
 ---
 
@@ -159,7 +159,9 @@ rm data/release_ingestion_state.json
 | `core/impact_analyzer.py` → `_load_discovered_agents()` | Loads `discovered_agents_<release>.json` at runtime |
 | `data/release_ingestion_state.json` | Tracks ingested releases + URL hashes |
 | `data/discovered_agents_26B.json` | AI agents found by ingester (auto-generated) |
-| `knowledge_base/impact_analysis/kb_*_26B.json` | 5 module KB entries (Finance, HCM, Procurement, SCM, Projects) |
+| `knowledge_base/impact_analysis/kb_*_26B.json` | Module KB entries (Finance, HCM, Procurement, SCM, Projects) |
+| `core/release_whats_new.py` | Reads `data/release_features/{release}.json` to back `GET /api/releases/{release}/whats-new` — see `impact-analysis.md` |
+| `data/release_features/{release}.json` | Structured feature catalog (`_extract_structured_features()` in `release_ingester.py`) — opt-in/mandatory, `effort`/`how_to_enable`/`how_to_use`/`benefits` (grounded-or-null, never fabricated) |
 
 ---
 

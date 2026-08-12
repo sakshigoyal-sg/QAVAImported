@@ -2781,7 +2781,12 @@ def analyze_release_impact(
         "low_severity_count":      sum(1 for m in all_findings if m.get("severity") == "Low"),
         "total_regression_areas":  len(final_regression),
         "total_actions":           len(final_actions),
-        "breaking_changes":        sum(1 for i in final_integrations
+        # Scans every finding bucket (modules + configs + integrations), not just
+        # integrations — a Breaking/Removed change_type shows up just as often on
+        # a module-level finding (e.g. a deprecated security API) as it does on an
+        # integration record, and the old integrations-only scan undercounted to 0
+        # whenever no integration happened to carry that change_type.
+        "breaking_changes":        sum(1 for i in all_findings + final_integrations
                                        if i.get("change_type") in ("Breaking", "Removed")),
         "deprecated_items":        sum(1 for i in final_integrations
                                        if i.get("change_type") == "Deprecated") +

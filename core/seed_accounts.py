@@ -49,6 +49,15 @@ DEMO1_ALLOWED_FEATURES = ",".join([
 # separately — see scripts/reset_demo_presentation.py --account demo2).
 DEMO2_ALLOWED_FEATURES = DEMO1_ALLOWED_FEATURES
 
+# Org-level project visibility (Part A, 2026-08-11). Each account carries an
+# `org_name`; ensure_core_accounts() resolves it to a real organizations.id
+# once per boot (idempotent lookup-or-insert) and stamps it on the user row,
+# so org_admin/super_admin can later see every project in their own org while
+# non-admins stay owner-only. CRITICAL: demo1 and demo2 are two deliberately-
+# isolated client demo stories (different personas, themes, project data) —
+# they MUST stay in different orgs, or one demo account would start seeing the
+# other's projects. The two super_admins bypass org scoping entirely, but keep
+# a populated org for consistency.
 CORE_ACCOUNTS = [
     {
         "email": "shailesh.goyal@infobeans.com",
@@ -58,6 +67,19 @@ CORE_ACCOUNTS = [
         "default_password": "AHFr0cks!!",
         "allowed_features": "",
         "theme_variant": "",
+        "org_name": "InfoBeans Internal",
+    },
+    {
+        # Second admin account (2026-08-11) — unscoped super_admin, same
+        # provisioning pattern as the owner account above.
+        "email": "oracleadmin@infobeans.com",
+        "username": "Oracle Admin",
+        "role": "super_admin",
+        "password_env": "ORACLEADMIN_PASSWORD",
+        "default_password": "Oracle@2026",
+        "allowed_features": "",
+        "theme_variant": "",
+        "org_name": "InfoBeans Internal",
     },
     {
         # Second admin account (2026-08-11) — unscoped super_admin, same
@@ -82,6 +104,7 @@ CORE_ACCOUNTS = [
         "default_password": "Oracle@2026",
         "allowed_features": DEMO1_ALLOWED_FEATURES,
         "theme_variant": "",
+        "org_name": "Acme Manufacturing",
     },
     {
         # Second scoped client-demo persona (Phase 8) — "Marcus Chen, QA
@@ -97,6 +120,7 @@ CORE_ACCOUNTS = [
         "default_password": "Oracle@2026",
         "allowed_features": DEMO2_ALLOWED_FEATURES,
         "theme_variant": "opkey",
+        "org_name": "InfoBeans GBU",
     },
 ]
 
@@ -112,14 +136,22 @@ async def ensure_core_accounts() -> None:
     """
     import asyncio
     from core.auth import hash_password
-    from core.database import create_user_with_role
+    from core.database import create_user_with_role, ensure_organization
 
+    org_ids: dict = {}  # org_name -> id, resolved once, reused across accounts
     for acct in CORE_ACCOUNTS:
         try:
             password = os.environ.get(acct["password_env"], "").strip() or acct["default_password"]
             hashed = await asyncio.to_thread(hash_password, password)
+            org_name = acct.get("org_name", "").strip()
+            org_id = None
+            if org_name:
+                if org_name not in org_ids:
+                    org_ids[org_name] = await ensure_organization(org_name)
+                org_id = org_ids[org_name]
             await create_user_with_role(acct["email"], acct["username"], hashed, acct["role"],
-                                         acct.get("allowed_features", ""), acct.get("theme_variant", ""))
+                                         acct.get("allowed_features", ""), acct.get("theme_variant", ""),
+                                         org_id=org_id)
         except Exception as exc:
             logger.warning("[seed_accounts] Could not provision %s: %s", acct["email"], exc)
     logger.info("[seed_accounts] Core accounts ensured: %s", ", ".join(a["email"] for a in CORE_ACCOUNTS))
