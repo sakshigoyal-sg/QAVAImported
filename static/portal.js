@@ -558,8 +558,14 @@ function _doNavigate(page) {
   if (page === 'fdd')     { if (typeof fddResetToIdle === 'function') fddResetToIdle(); }
   if (page === 'history') loadHistory();
   if (page === 'kb')      { if (typeof kbLoad === 'function') kbLoad(); }
-  if (page === 'test-mgmt')  { if (typeof tmLoad === 'function') tmLoad(); }
-  if (page === 'run-history') { if (typeof rhLoad === 'function') rhLoad(); }
+  // Test Management / Run History are no longer top-level pages — they are tabs
+  // inside the Projects workspace (see pdShowTab). Any legacy call to navigate
+  // there lands on Projects instead of a now-deleted blank page.
+  if (page === 'test-mgmt' || page === 'run-history') {
+    _doNavigate('projects');
+    if (typeof pdInit === 'function') pdInit();
+    return;
+  }
 }
 
 // ── Provider config hints ─────────────────────────────────────────────────────
@@ -2290,11 +2296,14 @@ async function iaShowResults(data) {
     riskBadge.style.display = '';
   }
 
+  // Breaking Changes folded into the Critical tile as a sub-count rather than
+  // its own box — a breaking/removed change is a kind of critical finding, not
+  // a separate dimension, and a standalone tile was one box too many.
   const statCards = [
     { value: stats.total_impacted_modules  || 0, label: 'Modules Impacted',  color: '#ea1b3d' },
-    { value: stats.critical_count          || 0, label: 'Critical',          color: '#7f1d1d' },
+    { value: stats.critical_count          || 0, label: 'Critical',          color: '#7f1d1d',
+      sub: stats.breaking_changes ? `${stats.breaking_changes} breaking` : '' },
     { value: stats.high_severity_count     || 0, label: 'High Severity',     color: '#b91c1c' },
-    { value: stats.breaking_changes        || 0, label: 'Breaking Changes',  color: '#92400e' },
     { value: stats.total_regression_areas  || 0, label: 'Regression Areas',  color: '#15803d' },
     { value: stats.total_actions           || 0, label: 'Actions Required',  color: '#7c1fa8' },
     { value: stats.deprecated_items        || 0, label: 'Deprecated',        color: '#b45309' },
@@ -2303,7 +2312,7 @@ async function iaShowResults(data) {
     { value: stats.redwood_changes_count   || 0, label: 'Redwood Changes',   color: '#1e40af' },
   ];
   document.getElementById('ia-stats-grid').innerHTML = statCards.map(s =>
-    `<div class="stat-card" style="--color:${s.color}"><div class="stat-value">${s.value}</div><div class="stat-label">${s.label}</div></div>`
+    `<div class="stat-card" style="--color:${s.color}"><div class="stat-value">${s.value}</div><div class="stat-label">${s.label}</div>${s.sub ? `<div class="stat-sub">${escapeHtml(s.sub)}</div>` : ''}</div>`
   ).join('');
 
   const summary = stats.executive_summary;
@@ -7637,11 +7646,18 @@ function _iaRenderCycleStages(d) {
   const pre = d.pre_release || {};
   const post = d.post_release || {};
 
+  // Always shown — the What's New catalog is release-level reference data,
+  // not derived from this project's Impact Analysis job, so it must not wait
+  // on that job existing. Uses the project's known release when available,
+  // otherwise opens the most recently ingested release.
+  const whatsNewLink = ia.release
+    ? `<div style="margin-top:6px"><a href="javascript:void(0)" onclick="event.stopPropagation(); whatsNewOpen('${escapeHtml(ia.release)}')" style="font-size:11px;color:var(--ib-red);font-weight:700">View What's New in ${escapeHtml(ia.release)} &rarr;</a></div>`
+    : `<div style="margin-top:6px"><a href="javascript:void(0)" onclick="event.stopPropagation(); whatsNewOpenLatest()" style="font-size:11px;color:var(--ib-red);font-weight:700">View What's New in the latest release &rarr;</a></div>`;
   const stage1 = stageCard('1. Release Impact Analysis',
     'What changed in this Oracle release and what it touches.', s.impact_analysis,
     ia.available
-      ? `<div style="font-size:12px"><strong>${escapeHtml(ia.release || '—')}</strong> &middot; ${ia.impacted_module_count} module${ia.impacted_module_count === 1 ? '' : 's'} impacted &middot; risk: ${escapeHtml(ia.overall_risk || '—')}</div>`
-      : `<div style="font-size:12px;color:var(--ib-text-2)">Run an Oracle Release Analysis below to establish this stage.</div>`,
+      ? `<div style="font-size:12px"><strong>${escapeHtml(ia.release || '—')}</strong> &middot; ${ia.impacted_module_count} module${ia.impacted_module_count === 1 ? '' : 's'} impacted &middot; risk: ${escapeHtml(ia.overall_risk || '—')}</div>${whatsNewLink}`
+      : `<div style="font-size:12px;color:var(--ib-text-2)">Run an Oracle Release Analysis below to establish this stage.</div>${whatsNewLink}`,
     "navigateTo('impact')");
 
   const stage2 = stageCard('2. Config Book Cross-Check',
@@ -7673,6 +7689,149 @@ function _iaRenderCycleStages(d) {
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px">
       ${stage1}${stage2}${stage3}${stage4}
     </div>${goLive}`;
+}
+
+// ── What's New in Release modal (Part C) ─────────────────────────────────────
+// Canonical per-release feature catalog, opened from the Release Assurance
+// Stage 1 tile. Reads GET /api/releases/{release}/whats-new. Fields the source
+// doc didn't state come back null and render as "—" — never fabricated.
+let _whatsNewRelease = '';
+let _whatsNewReleaseListCache = null;
+
+// Reachable regardless of any project's job state — the catalog is
+// release-level reference data, not derived from a specific analysis job.
+async function whatsNewOpenLatest() {
+  if (!_whatsNewReleaseListCache) {
+    try {
+      const res = await _apiFetch('/api/releases');
+      const data = await res.json();
+      _whatsNewReleaseListCache = data.releases || [];
+    } catch (e) {
+      _whatsNewReleaseListCache = [];
+    }
+  }
+  if (!_whatsNewReleaseListCache.length) {
+    alert("No release catalog has been ingested yet.");
+    return;
+  }
+  whatsNewOpen(_whatsNewReleaseListCache[0]);
+}
+
+function whatsNewOpen(release) {
+  _whatsNewRelease = (release || '').trim();
+  window._whatsNewAllModules = null;  // reset cached module list per release
+  const modal = document.getElementById('whats-new-modal');
+  const titleEl = document.getElementById('whats-new-title');
+  if (titleEl) titleEl.textContent = `What's New in ${_whatsNewRelease}`;
+  if (modal) modal.classList.remove('hidden');
+  _whatsNewLoad();
+}
+
+function whatsNewClose() {
+  const modal = document.getElementById('whats-new-modal');
+  if (modal) modal.classList.add('hidden');
+}
+
+async function _whatsNewLoad() {
+  const body = document.getElementById('whats-new-body');
+  if (!body || !_whatsNewRelease) return;
+  const optInOnly = document.getElementById('wn-opt-in-only')?.checked || false;
+  const aiOnly = document.getElementById('wn-ai-only')?.checked || false;
+  const moduleFilter = document.getElementById('wn-module')?.value || '';
+  body.innerHTML = '<div style="color:var(--ib-text-2);font-size:13px;padding:8px">Loading…</div>';
+  try {
+    const params = new URLSearchParams();
+    if (optInOnly) params.set('opt_in_only', 'true');
+    if (aiOnly) params.set('ai_only', 'true');
+    if (moduleFilter) params.set('module', moduleFilter);
+    const qs = params.toString() ? `?${params.toString()}` : '';
+    const res = await _apiFetch(`/api/releases/${encodeURIComponent(_whatsNewRelease)}/whats-new${qs}`);
+    if (!res.ok) throw new Error(`Failed to load What's New (${res.status})`);
+    const data = await res.json();
+    body.innerHTML = _whatsNewRender(data, { optInOnly, aiOnly, moduleFilter });
+  } catch (e) {
+    body.innerHTML = `<div style="color:#991b1b;font-size:13px;padding:8px">${escapeHtml(e.message)}</div>`;
+  }
+}
+
+function _whatsNewRender(data, filters) {
+  if (!data.available) {
+    return `<div style="color:var(--ib-text-2);font-size:13px;padding:8px">No feature catalog has been ingested for ${escapeHtml(data.release)} yet. Ingest this release's Oracle readiness sources to populate it.</div>`;
+  }
+  const modules = data.modules || {};
+  const moduleNames = Object.keys(modules).sort();
+  const ai = data.ai_summary || {};
+  const c = data.counts || {};
+
+  // AI-capability summary strip.
+  const aiStrip = `
+    <div class="card" style="margin-bottom:12px;background:var(--gray-bg);border-color:var(--border)">
+      <div style="display:flex;flex-wrap:wrap;gap:18px;font-size:12px">
+        <div><strong style="font-size:16px">${c.total || 0}</strong><br>features</div>
+        <div><strong style="font-size:16px">${c.opt_in || 0}</strong><br>opt-in</div>
+        <div><strong style="font-size:16px">${c.mandatory || 0}</strong><br>mandatory</div>
+        <div><strong style="font-size:16px">${ai.agent_count || 0}</strong><br>AI agents</div>
+        <div><strong style="font-size:16px">${ai.ai_related_feature_count || 0}</strong><br>AI-related features</div>
+      </div>
+    </div>`;
+
+  // Filter controls (all modules always offered, even when a filter is active).
+  const allModuleOptions = (window._whatsNewAllModules && window._whatsNewAllModules.length)
+    ? window._whatsNewAllModules : moduleNames;
+  if (!filters.moduleFilter) window._whatsNewAllModules = moduleNames;
+  const moduleOpts = ['<option value="">All Modules</option>']
+    .concat(allModuleOptions.map(m => `<option value="${escapeHtml(m)}" ${filters.moduleFilter === m ? 'selected' : ''}>${escapeHtml(m)}</option>`))
+    .join('');
+  const controls = `
+    <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-bottom:12px">
+      <select id="wn-module" class="field-input" style="max-width:200px" onchange="_whatsNewLoad()">${moduleOpts}</select>
+      <label style="font-size:12px;display:flex;align-items:center;gap:6px;cursor:pointer">
+        <input type="checkbox" id="wn-opt-in-only" ${filters.optInOnly ? 'checked' : ''} onchange="_whatsNewLoad()"> Opt-in only
+      </label>
+      <label style="font-size:12px;display:flex;align-items:center;gap:6px;cursor:pointer">
+        <input type="checkbox" id="wn-ai-only" ${filters.aiOnly ? 'checked' : ''} onchange="_whatsNewLoad()"> AI-related only
+      </label>
+    </div>`;
+
+  if (!moduleNames.length) {
+    return aiStrip + controls + '<div style="color:var(--ib-text-2);font-size:13px;padding:8px">No features match the current filters.</div>';
+  }
+
+  const dash = (v) => (v == null || v === '') ? '<span style="color:var(--ib-text-2)">—</span>' : escapeHtml(v);
+  const rows = [];
+  moduleNames.forEach(mod => {
+    (modules[mod] || []).forEach(f => {
+      const optIn = f.opt_in_required
+        ? '<span class="pd-pill pd-pill-blocked">Opt-in</span>'
+        : '<span class="pd-pill pd-pill-neutral">Mandatory</span>';
+      const aiTag = f.is_ai_related ? ' <span class="pd-pill pd-pill-pass">AI</span>' : '';
+      const change = escapeHtml(f.change_type || '—');
+      const detailBits = [];
+      detailBits.push(`<div><strong>Effort:</strong> ${dash(f.effort)}</div>`);
+      detailBits.push(`<div><strong>How to enable:</strong> ${dash(f.how_to_enable)}</div>`);
+      detailBits.push(`<div><strong>How to use:</strong> ${dash(f.how_to_use)}</div>`);
+      detailBits.push(`<div><strong>Benefits:</strong> ${dash(f.benefits)}</div>`);
+      rows.push(`
+        <tr>
+          <td>${escapeHtml(mod)}</td>
+          <td><strong>${escapeHtml(f.feature_name || '—')}</strong>${aiTag}<div style="font-size:11px;color:var(--ib-text-2);margin-top:2px">${escapeHtml(f.description || '')}</div></td>
+          <td>${change}</td>
+          <td>${optIn}</td>
+          <td style="font-size:11px;line-height:1.6">${detailBits.join('')}</td>
+        </tr>`);
+    });
+  });
+
+  const table = `
+    <div style="overflow:auto;max-height:52vh;border:1px solid var(--border);border-radius:6px">
+      <table class="data-table">
+        <thead><tr><th>Module</th><th>Feature</th><th>Change</th><th>Adoption</th><th>Details</th></tr></thead>
+        <tbody>${rows.join('')}</tbody>
+      </table>
+    </div>
+    <div style="font-size:11px;color:var(--ib-text-2);margin-top:8px">"—" means the source Oracle readiness document did not state that detail — it is never inferred.</div>`;
+
+  return aiStrip + controls + table;
 }
 
 // ── Automation Suites — real run/progress/results (Phase 5) ──────────────────
@@ -8441,9 +8600,113 @@ async function pdOpenDetail(projectId) {
     metaEl.innerHTML = `<div style="color:#991b1b;font-size:13px;padding:8px">${escapeHtml(e.message)}</div>`;
   }
 
+  pdShowTab('overview');  // always reset to Overview when opening a project
   await _pdLoadAttentionQueue(projectId);
   await _pdLoadExecutions(projectId);
   await _pdRenderCommandCenter(project);
+}
+
+// Project workspace tabs (Part D). Test Management / Run History / Analysis
+// History are project-scoped views folded in from the old top-level nav — they
+// already keyed off window._pdCurrentProjectId, so switching tabs just shows
+// the right panel and lazily loads it. Overview is always safe to show.
+function pdShowTab(tab) {
+  const panels = {
+    overview:        'pd-detail-panel-overview',
+    testmgmt:        'pd-detail-panel-testmgmt',
+    runhistory:      'pd-detail-panel-runhistory',
+    analysishistory: 'pd-detail-panel-analysishistory',
+  };
+  Object.values(panels).forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.classList.add('hidden');
+  });
+  const active = document.getElementById(panels[tab] || panels.overview);
+  if (active) active.classList.remove('hidden');
+
+  document.querySelectorAll('#pd-tabbar .toggle-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.getAttribute('data-pdtab') === tab);
+  });
+
+  if (tab === 'testmgmt' && typeof tmLoad === 'function') tmLoad();
+  else if (tab === 'runhistory' && typeof rhLoad === 'function') rhLoad();
+  else if (tab === 'analysishistory') ahLoad();
+}
+
+// Analysis History (Part B) — durable per-project job list via the new
+// GET /api/copilot/projects/{id}/jobs route. Download links reuse the existing
+// /download/{job_id}?format=... route unchanged.
+const _AH_TYPE_LABELS = {
+  test_generation: 'Test Generation',
+  impact_analysis: 'Release Impact Analysis',
+  config_review:   'Config Review',
+  video_analysis:  'Video Analysis',
+  fdd:             'FDD Generation',
+};
+
+async function ahLoad() {
+  const projectId = window._pdCurrentProjectId;
+  const tbody = document.getElementById('ah-tbody');
+  const countEl = document.getElementById('ah-count');
+  if (!tbody) return;
+  if (!projectId) {
+    tbody.innerHTML = '<tr><td colspan="5" style="padding:10px;color:var(--ib-text-2)">Open a project to see its analysis history.</td></tr>';
+    return;
+  }
+  const jobType = document.getElementById('ah-filter-type')?.value || '';
+  tbody.innerHTML = '<tr><td colspan="5" style="padding:10px;color:var(--ib-text-2)">Loading…</td></tr>';
+  try {
+    // Fetch a wide window so analysis jobs aren't hidden under many execution
+    // rows before the client-side filter below runs (execution-heavy projects).
+    const params = new URLSearchParams({ limit: '500' });
+    if (jobType) params.set('job_type', jobType);
+    const res = await _apiFetch(`/api/copilot/projects/${projectId}/jobs?${params.toString()}`);
+    if (!res.ok) throw new Error(`Failed to load jobs (${res.status})`);
+    const data = await res.json();
+    // Analysis History is about document-analysis jobs (test generation,
+    // release/impact analysis, config review, video, FDD) — NOT the per-test
+    // automated/manual execution runs, which already have their own Run History
+    // tab. When no explicit type filter is set, hide those execution rows.
+    const _EXEC_TYPES = new Set(['automated_execution', 'manual_execution', 'execution']);
+    let jobs = data.jobs || [];
+    if (!jobType) jobs = jobs.filter(j => !_EXEC_TYPES.has(j.job_type));
+    if (countEl) countEl.textContent = `${jobs.length} analysis job${jobs.length === 1 ? '' : 's'}`;
+    if (!jobs.length) {
+      tbody.innerHTML = '<tr><td colspan="5" style="padding:10px;color:var(--ib-text-2)">No analyses recorded for this project yet.</td></tr>';
+      return;
+    }
+    tbody.innerHTML = jobs.map(j => {
+      const when = j.created_at ? new Date(j.created_at * 1000).toLocaleString() : '—';
+      const type = _AH_TYPE_LABELS[j.job_type] || j.job_type || '—';
+      const rawStatus = j.status || '';
+      const statusLabel = rawStatus ? rawStatus.charAt(0).toUpperCase() + rawStatus.slice(1) : '—';
+      const isDone = rawStatus === 'completed' || rawStatus === 'complete';
+      const statusColor = isDone ? '#166534' : (rawStatus === 'failed' ? '#991b1b' : 'var(--ib-text-2)');
+      const stats = j.stats || {};
+      const summaryBits = [];
+      if (stats.total_test_cases != null) summaryBits.push(`${stats.total_test_cases} cases`);
+      if (stats.total_impacts != null) summaryBits.push(`${stats.total_impacts} impacts`);
+      if (j.message) summaryBits.push(escapeHtml(j.message));
+      const summary = summaryBits.length ? summaryBits.join(' · ') : '—';
+      // Same direct download-link pattern as the Job History page (token in
+      // the query string — the /download route accepts it).
+      const tok = _authToken || '';
+      const dl = [];
+      if (j.has_excel) dl.push(`<a href="/download/${j.job_id}?format=excel&token=${tok}" class="dl-link">Excel</a>`);
+      if (j.has_word)  dl.push(`<a href="/download/${j.job_id}?format=word&token=${tok}" class="dl-link">Word</a>`);
+      if (j.has_pdf)   dl.push(`<a href="/download/${j.job_id}?format=pdf&token=${tok}" class="dl-link">PDF</a>`);
+      if (j.has_json)  dl.push(`<a href="/download/${j.job_id}?format=json&token=${tok}" class="dl-link">JSON</a>`);
+      return `<tr>
+        <td style="white-space:nowrap">${escapeHtml(when)}</td>
+        <td>${escapeHtml(type)}</td>
+        <td style="color:${statusColor};font-weight:600">${escapeHtml(statusLabel)}</td>
+        <td>${summary}</td>
+        <td>${dl.join(' · ') || '<span style="color:var(--ib-text-2)">—</span>'}</td>
+      </tr>`;
+    }).join('');
+  } catch (e) {
+    tbody.innerHTML = `<tr><td colspan="5" style="padding:10px;color:#991b1b">${escapeHtml(e.message)}</td></tr>`;
+  }
 }
 
 // Command Center header/status/cards. Phase 7: the project's real test-case

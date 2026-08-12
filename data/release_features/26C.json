@@ -1,371 +1,407 @@
 {
-  "Procurement": [
-    {
-      "feature_name": "Initiate Procurement Activities with Intake Requests",
-      "change_type": "new",
-      "description": "Adds the ability for users to start procurement processes directly from intake request records, streamlining the request\u2011to\u2011procurement flow.",
-      "opt_in_required": false,
-      "feature_id": "procurement::initiate_procurement_activities_with_intake_requests"
-    },
-    {
-      "feature_name": "Supplier Qualification Workspace",
-      "change_type": "new",
-      "description": "Introduces an AI\u2011driven Supplier Qualification Management app where users can review, assess, and approve supplier qualifications in a dedicated workspace.",
-      "opt_in_required": false,
-      "feature_id": "procurement::supplier_qualification_workspace"
-    },
-    {
-      "feature_name": "Validate Taxpayer ID in Supplier Registration",
-      "change_type": "enhanced",
-      "description": "Updates the Supplier Model Redwood to integrate TINCheck by Sovos, providing automated validation of Taxpayer IDs during supplier registration.",
-      "opt_in_required": false,
-      "feature_id": "procurement::validate_taxpayer_id_in_supplier_registration"
-    },
-    {
-      "feature_name": "Work Orders with Find Numbers for Substituted Components",
-      "change_type": "enhanced",
-      "description": "Enhances Supply Chain Orchestration to carry find numbers for substituted components from planning to manufacturing, preserving component\u2011specific details in work orders.",
-      "opt_in_required": false,
-      "feature_id": "procurement::work_orders_with_find_numbers_for_substituted_components"
-    },
-    {
-      "feature_name": "Transfer Orders with Header Level Descriptive Flexfields",
-      "change_type": "enhanced",
-      "description": "Enables the Supply Requests REST API and the Transfer Order Import FBDI template to include header\u2011level descriptive flexfield values, which are passed to Inventory Management when creating transfer orders.",
-      "opt_in_required": false,
-      "feature_id": "procurement::transfer_orders_with_header_level_descriptive_flexfields"
-    },
-    {
-      "feature_name": "Migrate B2B Location Codes to Customer B2B Properties",
-      "change_type": "new",
-      "description": "Provides a Redwood page for defining and maintaining location codes that map to ship\u2011to and bill\u2011to sites, reducing address maintenance and payload size in B2B messages.",
-      "opt_in_required": false,
-      "feature_id": "procurement::migrate_b2b_location_codes_to_customer_b2b_properties"
-    },
-    {
-      "feature_name": "Manage B2B Certificates",
-      "change_type": "new",
-      "description": "Adds a Redwood interface for creating, managing, and maintaining digital certificates used for AS2 encryption and decryption of B2B collaboration messages.",
-      "opt_in_required": false,
-      "feature_id": "procurement::manage_b2b_certificates"
-    }
-  ],
-  "Projects": [
-    {
-      "feature_name": "Project Cost Exceptions Assistant",
-      "change_type": "enhanced",
-      "description": "Access requirements for the Project Cost Exceptions Assistant have been revised, allowing updated security controls while preserving existing functionality.",
-      "opt_in_required": false,
-      "feature_id": "projects::project_cost_exceptions_assistant"
-    },
-    {
-      "feature_name": "Project Contract Validation Assistant",
-      "change_type": "enhanced",
-      "description": "The Project Contract Validation Assistant now has revised access requirements, enhancing compliance and governance for contract validation tasks.",
-      "opt_in_required": false,
-      "feature_id": "projects::project_contract_validation_assistant"
-    },
-    {
-      "feature_name": "Project Contract and Sales Order Reconciliation Assistant",
-      "change_type": "enhanced",
-      "description": "Access requirements for the Contract and Sales Order Reconciliation Assistant have been updated to improve role\u2011based access and auditability.",
-      "opt_in_required": false,
-      "feature_id": "projects::project_contract_and_sales_order_reconciliation_assistant"
-    },
-    {
-      "feature_name": "Project Contract and Customer Purchase Order Reconciliation Assistant",
-      "change_type": "enhanced",
-      "description": "The assistant that reconciles contracts with customer purchase orders now includes revised access settings to align with updated security policies.",
-      "opt_in_required": false,
-      "feature_id": "projects::project_contract_and_sales_order_reconciliation_assistant"
-    },
-    {
-      "feature_name": "Project Change Order Initiation Assistant",
-      "change_type": "new",
-      "description": "Generative AI can now create a change order directly from a project issue, automatically extracting budget impacts and updating the project budget with minimal manual effort.",
-      "opt_in_required": false,
-      "feature_id": "projects::project_change_order_initiation_assistant"
-    },
-    {
-      "feature_name": "Project Change Summary Generation Assistant",
-      "change_type": "new",
-      "description": "A single\u2011click AI\u2011generated summary of a change order is provided, highlighting financial impact to streamline stakeholder alignment and accelerate approvals.",
-      "opt_in_required": false,
-      "feature_id": "projects::project_change_summary_generation_assistant"
-    },
-    {
-      "feature_name": "Project Proposal Generation Assistant",
-      "change_type": "new",
-      "description": "AI assists in drafting comprehensive project proposals\u2014including objectives, scope, timeline, budget, and staffing\u2014reducing manual effort and improving proposal accuracy.",
-      "opt_in_required": false,
-      "feature_id": "projects::project_proposal_generation_assistant"
-    },
-    {
-      "feature_name": "Project Cost Adjustment Assistant",
-      "change_type": "new",
-      "description": "Natural\u2011language prompts enable users to perform project cost transfer adjustments for individual transactions, simplifying cost management workflows.",
-      "opt_in_required": false,
-      "feature_id": "projects::project_cost_exceptions_assistant"
-    }
-  ],
-  "HCM": [
-    {
-      "feature_name": "Payroll for Canada Dynamic Federal and Provincial Tax Exemption",
-      "change_type": "new",
-      "description": "Introduces a new dynamic tax exemption feature for Canadian payroll, allowing automatic calculation of federal and provincial exemptions; important for testing tax calculations.",
-      "opt_in_required": false,
-      "feature_id": "hcm::payroll_for_canada_dynamic_federal_and_provincial_tax_exemption"
-    },
-    {
-      "feature_name": "Payroll for Mexico Global Uptake: Retroactive Overpayment and Recovery for Absence Elements",
-      "change_type": "enhanced",
-      "description": "Updates the capability to retroactively process overpayment recoveries for absence elements in Mexico, requiring validation of prior payroll runs.",
-      "opt_in_required": false,
-      "feature_id": "hcm::payroll_for_mexico_global_uptake_retroactive_overpayment_and_recovery_for_absence_elements"
-    },
-    {
-      "feature_name": "ISO 20022 (2019) International EFT Payment Template",
-      "change_type": "enhanced",
-      "description": "Enhances the Make EFT process with an ISO\u202f20022 version\u202f2019 compliant template for international employee payments, affecting the generated file format.",
-      "opt_in_required": false,
-      "feature_id": "hcm::iso_20022_2019_international_eft_payment_template"
-    },
-    {
-      "feature_name": "P45 Document Type in Document of Record (DoR)",
-      "change_type": "new",
-      "description": "Adds a P45 document type that publishes termination documents directly to an employee\u2019s document of record, reducing paper handling and improving traceability.",
-      "opt_in_required": false,
-      "feature_id": "hcm::p45_document_type_in_document_of_record_dor"
-    },
-    {
-      "feature_name": "LGPS Stringer Days",
-      "change_type": "new",
-      "description": "Provides a configurable UK Stringer Days absence plan, enabling accrual, statutory sick\u2011pay pausing, and payroll processing of stringer\u2011day payments.",
-      "opt_in_required": false,
-      "feature_id": "hcm::lgps_stringer_days"
-    },
-    {
-      "feature_name": "Real Time Information Encryption for Security Compliance",
-      "change_type": "enhanced",
-      "description": "Implements the latest encryption method for RTI authentication data, requiring a feature\u2011upgrade process to re\u2011encrypt existing records.",
-      "opt_in_required": true,
-      "feature_id": "hcm::real_time_information_encryption_for_security_compliance"
-    },
-    {
-      "feature_name": "Redwood Enabled by Default for UK Payroll",
-      "change_type": "enhanced",
-      "description": "Enables Redwood profile options by default on UK payroll pages such as Pension Enrollment and New Starter Declaration, simplifying user navigation.",
-      "opt_in_required": false,
-      "feature_id": "hcm::redwood_enabled_by_default_for_uk_payroll"
-    },
-    {
-      "feature_name": "Download Payslips Flow Enhancement",
-      "change_type": "enhanced",
-      "description": "Provides flexible execution options for the Download Payslips flow, allowing runs as a system\u2011elevated user or as a logged\u2011in user with data\u2011level security enforcement.",
-      "opt_in_required": false,
-      "feature_id": "hcm::download_payslips_flow_enhancement"
-    },
-    {
-      "feature_name": "Audit Functionality for Costing Setup Pages",
-      "change_type": "new",
-      "description": "Introduces audit tracking for creation, update, and deletion of costing\u2011related business objects across multiple payroll levels.",
-      "opt_in_required": false,
-      "feature_id": "hcm::audit_functionality_for_costing_setup_pages"
-    },
-    {
-      "feature_name": "Consolidated Costing Configuration View on Redwood Costing Setup Pages",
-      "change_type": "enhanced",
-      "description": "Displays costing segment enablement and debit/credit settings directly on Redwood costing setup pages for quicker validation.",
-      "opt_in_required": false,
-      "feature_id": "hcm::consolidated_costing_configuration_view_on_redwood_costing_setup_pages"
-    }
-  ],
-  "SCM": [
-    {
-      "feature_name": "Inventory Reservation Assistant AI Agent",
-      "change_type": "new",
-      "description": "Adds proactive recommendation view to the Inventory Reservation Assistant, helping users anticipate reservation issues.",
-      "opt_in_required": false,
-      "feature_id": "scm::inventory_reservation_assistant_ai_agent"
-    },
-    {
-      "feature_name": "Goods Return Assistant AI Agent",
-      "change_type": "new",
-      "description": "Introduces an AI-driven assistant for handling goods returns, streamlining return processing.",
-      "opt_in_required": false,
-      "feature_id": "scm::goods_return_assistant_ai_agent"
-    },
-    {
-      "feature_name": "Enable Receipt Accounting Periods",
-      "change_type": "enhanced",
-      "description": "Updates the description and provides tips for receipt accounting periods, affecting cost management reporting.",
-      "opt_in_required": false,
-      "feature_id": "scm::enable_receipt_accounting_periods"
-    },
-    {
-      "feature_name": "Work Orders with Find Numbers for Substituted Components",
-      "change_type": "new",
-      "description": "Supply Chain Orchestration now preserves find numbers for substituted components when creating work orders, maintaining component-specific details.",
-      "opt_in_required": false,
-      "feature_id": "scm::work_orders_with_find_numbers_for_substituted_components"
-    },
-    {
-      "feature_name": "Transfer Orders with Header Level Descriptive Flexfields",
-      "change_type": "new",
-      "description": "Adds support for header-level descriptive flexfields in transfer orders via REST API and FBDI import templates.",
-      "opt_in_required": false,
-      "feature_id": "scm::transfer_orders_with_header_level_descriptive_flexfields"
-    },
-    {
-      "feature_name": "Migrate B2B Location Codes to Customer B2B Properties",
-      "change_type": "new",
-      "description": "Provides a Redwood page to define and maintain location codes for ship\u2011to and bill\u2011to addresses across order\u2011to\u2011cash messages.",
-      "opt_in_required": false,
-      "feature_id": "scm::migrate_b2b_location_codes_to_customer_b2b_properties"
-    },
-    {
-      "feature_name": "Manage B2B Certificates",
-      "change_type": "new",
-      "description": "Enables creation, management, and maintenance of digital certificates for AS2 encrypted messaging with trading partners.",
-      "opt_in_required": false,
-      "feature_id": "scm::manage_b2b_certificates"
-    },
-    {
-      "feature_name": "Purge Expired Outbound and Inbound Message Files",
-      "change_type": "new",
-      "description": "Adds a data lifecycle job to remove outdated message files from the Content Repository, improving storage and performance.",
-      "opt_in_required": false,
-      "feature_id": "scm::purge_expired_outbound_and_inbound_message_files"
-    },
-    {
-      "feature_name": "Report Sales Order Import Errors",
-      "change_type": "new",
-      "description": "Allows viewing of order management error notifications for inbound purchase order messages after the import process runs.",
-      "opt_in_required": false,
-      "feature_id": "scm::report_sales_order_import_errors"
-    },
-    {
-      "feature_name": "Message Converter Service for Outbound Flows",
-      "change_type": "new",
-      "description": "Enables outbound flows like ASN and PO to use the Message Converter Service when a mapping file mode is configured.",
-      "opt_in_required": false,
-      "feature_id": "scm::message_converter_service_for_outbound_flows"
-    }
-  ],
-  "Finance": [
-    {
-      "feature_name": "Oracle Cloud Fusion Expenses iOS and Android Apps",
-      "change_type": "removed",
-      "description": "The mobile expense applications for iOS and Android are retired, so they are no longer supported and must be removed from testing plans.",
-      "opt_in_required": false,
-      "feature_id": "finance::oracle_cloud_fusion_expenses_ios_and_android_apps"
-    },
-    {
-      "feature_name": "Expenses Agent",
-      "change_type": "enhanced",
-      "description": "The module description for the Expenses Agent has been revised, requiring updates to documentation and related validation tests.",
-      "opt_in_required": false,
-      "feature_id": "finance::expenses_agent"
-    },
-    {
-      "feature_name": "Revenue Contract Realignment",
-      "change_type": "new",
-      "description": "Introduces new functionality to realign revenue contracts, impacting revenue management processes and acceptance testing.",
-      "opt_in_required": false,
-      "feature_id": "finance::revenue_contract_realignment"
-    },
-    {
-      "feature_name": "Migrate B2B Location Codes",
-      "change_type": "new",
-      "description": "Provides a Redwood page to define and maintain B2B location codes for ship\u2011to and bill\u2011to addresses, reducing maintenance effort during order\u2011to\u2011cash processing.",
-      "opt_in_required": false,
-      "feature_id": "finance::migrate_b2b_location_codes"
-    },
-    {
-      "feature_name": "Manage B2B Certificates",
-      "change_type": "new",
-      "description": "Adds a Redwood page for creating, managing, and maintaining digital certificates used for AS2 encryption, enhancing data\u2011in\u2011transit security.",
-      "opt_in_required": false,
-      "feature_id": "finance::manage_b2b_certificates"
-    },
-    {
-      "feature_name": "Purge Expired Message Files",
-      "change_type": "new",
-      "description": "Introduces a job to purge outdated outbound and inbound message files from the Oracle Content Repository, improving storage usage and query performance.",
-      "opt_in_required": false,
-      "feature_id": "finance::purge_expired_message_files"
-    },
-    {
-      "feature_name": "Report Sales Order Import Errors",
-      "change_type": "new",
-      "description": "Allows users to view error notifications for inbound purchase order messages after the Import Sales Orders process runs, giving better end\u2011to\u2011end status visibility.",
-      "opt_in_required": false,
-      "feature_id": "finance::report_sales_order_import_errors"
-    },
-    {
-      "feature_name": "Message Converter Service for Outbound Flows",
-      "change_type": "enhanced",
-      "description": "Enables outbound ASN and PO flows to use the Message Converter Service with JSON mapping files, adding flexibility to integration payload transformations.",
-      "opt_in_required": false,
-      "feature_id": "finance::message_converter_service_for_outbound_flows"
-    },
-    {
-      "feature_name": "Import and Export of Messaging Setup Data",
-      "change_type": "new",
-      "description": "Provides the ability to export and import Collaboration Messaging setup data across pods, speeding environment provisioning and configuration replication.",
-      "opt_in_required": false,
-      "feature_id": "finance::import_and_export_of_messaging_setup_data"
-    },
-    {
-      "feature_name": "Payables Agent for Invoice Ingestion, Compliance and Control",
-      "change_type": "new",
-      "description": "Delivers automation across the invoice lifecycle, reducing manual intervention and errors while improving processing efficiency.",
-      "opt_in_required": false,
-      "feature_id": "finance::payables_agent_for_invoice_ingestion_compliance_and_control"
-    },
-    {
-      "feature_name": "Payments Agent for Payment Options, Offers, and Execution",
-      "change_type": "new",
-      "description": "Adds a new page to the Payments Agent that enhances conversational, insight\u2011driven experiences for payment options, supplier offers, and execution.",
-      "opt_in_required": false,
-      "feature_id": "finance::payments_agent_for_payment_options_offers_and_execution"
-    }
-  ],
-  "Manufacturing": [
-    {
-      "feature_name": "Manufacturing AI Agentic App: Production Shift Operations Workspace",
-      "change_type": "new",
-      "description": "Introduces an enhanced advisors capability in the Production Shift Operations Workspace, allowing users to receive AI\u2011driven recommendations when planning shifts. This addition expands the AI Agentic App portfolio and requires testing of the new advisor UI and integration points.",
-      "opt_in_required": false,
-      "feature_id": "manufacturing::ai_agentic_app_production_shift_operations_workspace"
-    },
-    {
-      "feature_name": "Flow Manufacturing AI Agentic App: Kanban Administration Workspace",
-      "change_type": "enhanced",
-      "description": "Adds visual imagery to the Kanban Administration Workspace, improving the user experience and making Kanban statuses easier to interpret. Testers should verify the new images render correctly across browsers and devices.",
-      "opt_in_required": false,
-      "feature_id": "manufacturing::flow_manufacturing_ai_agentic_app_kanban_administration_workspace"
-    },
-    {
-      "feature_name": "Create Work Orders with Find Numbers for Substituted Components",
-      "change_type": "enhanced",
-      "description": "Enables Supply Chain Orchestration to pass find numbers for substituted components from Planning to Manufacturing during work\u2011order creation, preserving component\u2011specific details. Validate that the find numbers are retained and displayed correctly on the work order screen.",
-      "opt_in_required": false,
-      "feature_id": "manufacturing::create_work_orders_with_find_numbers_for_substituted_components"
-    },
-    {
-      "feature_name": "Create Transfer Orders with Header Level Descriptive Flexfields",
-      "change_type": "enhanced",
-      "description": "Extends the Supply Requests REST API and the Supply Order Import FBDI template to accept header\u2011level descriptive flexfield values for transfer orders, which are then propagated to Inventory Management. Test the end\u2011to\u2011end flow to ensure flexfield data is transmitted and stored without errors.",
-      "opt_in_required": false,
-      "feature_id": "manufacturing::create_transfer_orders_with_header_level_descriptive_flexfields"
-    },
-    {
-      "feature_name": "Redwood Build Expression for Inspection Result",
-      "change_type": "new",
-      "description": "Provides a new expression builder that lets quality engineers define calculated expressions for numeric inspection characteristics, automatically deriving inspection results during execution. Testing should cover expression creation, execution, and correct result calculation across characteristic sets.",
-      "opt_in_required": false,
-      "feature_id": "manufacturing::redwood_build_expression_for_inspection_result"
-    }
-  ]
+  "_meta": {
+    "release": "26C",
+    "generated_at": "2026-08-11T18:59:05Z",
+    "source": "scripts/backfill_release_feature_fields.py",
+    "extension_policy": "Do NOT add or edit effort / how_to_enable / how_to_use / benefits from general or training LLM knowledge \u2014 only from the real ingested Oracle readiness-doc text. A null field is correct when the source doc did not state it."
+  },
+  "modules": {
+    "Procurement": [
+      {
+        "feature_name": "Initiate Procurement Activities with Intake Requests",
+        "change_type": "new",
+        "description": "Adds the ability for users to start procurement processes directly from intake request records, streamlining the request\u2011to\u2011procurement flow.",
+        "opt_in_required": false,
+        "feature_id": "procurement::initiate_procurement_activities_with_intake_requests",
+        "is_ai_related": false
+      },
+      {
+        "feature_name": "Supplier Qualification Workspace",
+        "change_type": "new",
+        "description": "Introduces an AI\u2011driven Supplier Qualification Management app where users can review, assess, and approve supplier qualifications in a dedicated workspace.",
+        "opt_in_required": false,
+        "feature_id": "procurement::supplier_qualification_workspace",
+        "is_ai_related": true
+      },
+      {
+        "feature_name": "Validate Taxpayer ID in Supplier Registration",
+        "change_type": "enhanced",
+        "description": "Updates the Supplier Model Redwood to integrate TINCheck by Sovos, providing automated validation of Taxpayer IDs during supplier registration.",
+        "opt_in_required": false,
+        "feature_id": "procurement::validate_taxpayer_id_in_supplier_registration",
+        "is_ai_related": false
+      },
+      {
+        "feature_name": "Work Orders with Find Numbers for Substituted Components",
+        "change_type": "enhanced",
+        "description": "Enhances Supply Chain Orchestration to carry find numbers for substituted components from planning to manufacturing, preserving component\u2011specific details in work orders.",
+        "opt_in_required": false,
+        "feature_id": "procurement::work_orders_with_find_numbers_for_substituted_components"
+      },
+      {
+        "feature_name": "Transfer Orders with Header Level Descriptive Flexfields",
+        "change_type": "enhanced",
+        "description": "Enables the Supply Requests REST API and the Transfer Order Import FBDI template to include header\u2011level descriptive flexfield values, which are passed to Inventory Management when creating transfer orders.",
+        "opt_in_required": false,
+        "feature_id": "procurement::transfer_orders_with_header_level_descriptive_flexfields"
+      },
+      {
+        "feature_name": "Migrate B2B Location Codes to Customer B2B Properties",
+        "change_type": "new",
+        "description": "Provides a Redwood page for defining and maintaining location codes that map to ship\u2011to and bill\u2011to sites, reducing address maintenance and payload size in B2B messages.",
+        "opt_in_required": false,
+        "feature_id": "procurement::migrate_b2b_location_codes_to_customer_b2b_properties",
+        "how_to_enable": "Setup Required",
+        "is_ai_related": false
+      },
+      {
+        "feature_name": "Manage B2B Certificates",
+        "change_type": "new",
+        "description": "Adds a Redwood interface for creating, managing, and maintaining digital certificates used for AS2 encryption and decryption of B2B collaboration messages.",
+        "opt_in_required": false,
+        "feature_id": "procurement::manage_b2b_certificates",
+        "how_to_enable": "Setup Required",
+        "is_ai_related": false
+      }
+    ],
+    "Projects": [
+      {
+        "feature_name": "Project Cost Exceptions Assistant",
+        "change_type": "enhanced",
+        "description": "Access requirements for the Project Cost Exceptions Assistant have been revised, allowing updated security controls while preserving existing functionality.",
+        "opt_in_required": false,
+        "feature_id": "projects::project_cost_exceptions_assistant",
+        "is_ai_related": false
+      },
+      {
+        "feature_name": "Project Contract Validation Assistant",
+        "change_type": "enhanced",
+        "description": "The Project Contract Validation Assistant now has revised access requirements, enhancing compliance and governance for contract validation tasks.",
+        "opt_in_required": false,
+        "feature_id": "projects::project_contract_validation_assistant",
+        "is_ai_related": false
+      },
+      {
+        "feature_name": "Project Contract and Sales Order Reconciliation Assistant",
+        "change_type": "enhanced",
+        "description": "Access requirements for the Contract and Sales Order Reconciliation Assistant have been updated to improve role\u2011based access and auditability.",
+        "opt_in_required": false,
+        "feature_id": "projects::project_contract_and_sales_order_reconciliation_assistant",
+        "is_ai_related": false
+      },
+      {
+        "feature_name": "Project Contract and Customer Purchase Order Reconciliation Assistant",
+        "change_type": "enhanced",
+        "description": "The assistant that reconciles contracts with customer purchase orders now includes revised access settings to align with updated security policies.",
+        "opt_in_required": false,
+        "feature_id": "projects::project_contract_and_sales_order_reconciliation_assistant",
+        "is_ai_related": false
+      },
+      {
+        "feature_name": "Project Change Order Initiation Assistant",
+        "change_type": "new",
+        "description": "Generative AI can now create a change order directly from a project issue, automatically extracting budget impacts and updating the project budget with minimal manual effort.",
+        "opt_in_required": false,
+        "feature_id": "projects::project_change_order_initiation_assistant"
+      },
+      {
+        "feature_name": "Project Change Summary Generation Assistant",
+        "change_type": "new",
+        "description": "A single\u2011click AI\u2011generated summary of a change order is provided, highlighting financial impact to streamline stakeholder alignment and accelerate approvals.",
+        "opt_in_required": false,
+        "feature_id": "projects::project_change_summary_generation_assistant"
+      },
+      {
+        "feature_name": "Project Proposal Generation Assistant",
+        "change_type": "new",
+        "description": "AI assists in drafting comprehensive project proposals\u2014including objectives, scope, timeline, budget, and staffing\u2014reducing manual effort and improving proposal accuracy.",
+        "opt_in_required": false,
+        "feature_id": "projects::project_proposal_generation_assistant"
+      },
+      {
+        "feature_name": "Project Cost Adjustment Assistant",
+        "change_type": "new",
+        "description": "Natural\u2011language prompts enable users to perform project cost transfer adjustments for individual transactions, simplifying cost management workflows.",
+        "opt_in_required": false,
+        "feature_id": "projects::project_cost_exceptions_assistant",
+        "is_ai_related": false
+      }
+    ],
+    "HCM": [
+      {
+        "feature_name": "Payroll for Canada Dynamic Federal and Provincial Tax Exemption",
+        "change_type": "new",
+        "description": "Introduces a new dynamic tax exemption feature for Canadian payroll, allowing automatic calculation of federal and provincial exemptions; important for testing tax calculations.",
+        "opt_in_required": false,
+        "feature_id": "hcm::payroll_for_canada_dynamic_federal_and_provincial_tax_exemption",
+        "is_ai_related": false
+      },
+      {
+        "feature_name": "Payroll for Mexico Global Uptake: Retroactive Overpayment and Recovery for Absence Elements",
+        "change_type": "enhanced",
+        "description": "Updates the capability to retroactively process overpayment recoveries for absence elements in Mexico, requiring validation of prior payroll runs.",
+        "opt_in_required": false,
+        "feature_id": "hcm::payroll_for_mexico_global_uptake_retroactive_overpayment_and_recovery_for_absence_elements"
+      },
+      {
+        "feature_name": "ISO 20022 (2019) International EFT Payment Template",
+        "change_type": "enhanced",
+        "description": "Enhances the Make EFT process with an ISO\u202f20022 version\u202f2019 compliant template for international employee payments, affecting the generated file format.",
+        "opt_in_required": false,
+        "feature_id": "hcm::iso_20022_2019_international_eft_payment_template"
+      },
+      {
+        "feature_name": "P45 Document Type in Document of Record (DoR)",
+        "change_type": "new",
+        "description": "Adds a P45 document type that publishes termination documents directly to an employee\u2019s document of record, reducing paper handling and improving traceability.",
+        "opt_in_required": false,
+        "feature_id": "hcm::p45_document_type_in_document_of_record_dor"
+      },
+      {
+        "feature_name": "LGPS Stringer Days",
+        "change_type": "new",
+        "description": "Provides a configurable UK Stringer Days absence plan, enabling accrual, statutory sick\u2011pay pausing, and payroll processing of stringer\u2011day payments.",
+        "opt_in_required": false,
+        "feature_id": "hcm::lgps_stringer_days"
+      },
+      {
+        "feature_name": "Real Time Information Encryption for Security Compliance",
+        "change_type": "enhanced",
+        "description": "Implements the latest encryption method for RTI authentication data, requiring a feature\u2011upgrade process to re\u2011encrypt existing records.",
+        "opt_in_required": true,
+        "feature_id": "hcm::real_time_information_encryption_for_security_compliance"
+      },
+      {
+        "feature_name": "Redwood Enabled by Default for UK Payroll",
+        "change_type": "enhanced",
+        "description": "Enables Redwood profile options by default on UK payroll pages such as Pension Enrollment and New Starter Declaration, simplifying user navigation.",
+        "opt_in_required": false,
+        "feature_id": "hcm::redwood_enabled_by_default_for_uk_payroll"
+      },
+      {
+        "feature_name": "Download Payslips Flow Enhancement",
+        "change_type": "enhanced",
+        "description": "Provides flexible execution options for the Download Payslips flow, allowing runs as a system\u2011elevated user or as a logged\u2011in user with data\u2011level security enforcement.",
+        "opt_in_required": false,
+        "feature_id": "hcm::download_payslips_flow_enhancement",
+        "effort": "Low",
+        "how_to_enable": "Potential setup required",
+        "is_ai_related": false
+      },
+      {
+        "feature_name": "Audit Functionality for Costing Setup Pages",
+        "change_type": "new",
+        "description": "Introduces audit tracking for creation, update, and deletion of costing\u2011related business objects across multiple payroll levels.",
+        "opt_in_required": false,
+        "feature_id": "hcm::audit_functionality_for_costing_setup_pages",
+        "is_ai_related": false
+      },
+      {
+        "feature_name": "Consolidated Costing Configuration View on Redwood Costing Setup Pages",
+        "change_type": "enhanced",
+        "description": "Displays costing segment enablement and debit/credit settings directly on Redwood costing setup pages for quicker validation.",
+        "opt_in_required": false,
+        "feature_id": "hcm::consolidated_costing_configuration_view_on_redwood_costing_setup_pages",
+        "is_ai_related": false
+      }
+    ],
+    "SCM": [
+      {
+        "feature_name": "Inventory Reservation Assistant AI Agent",
+        "change_type": "new",
+        "description": "Adds proactive recommendation view to the Inventory Reservation Assistant, helping users anticipate reservation issues.",
+        "opt_in_required": false,
+        "feature_id": "scm::inventory_reservation_assistant_ai_agent",
+        "is_ai_related": true
+      },
+      {
+        "feature_name": "Goods Return Assistant AI Agent",
+        "change_type": "new",
+        "description": "Introduces an AI-driven assistant for handling goods returns, streamlining return processing.",
+        "opt_in_required": false,
+        "feature_id": "scm::goods_return_assistant_ai_agent",
+        "is_ai_related": true
+      },
+      {
+        "feature_name": "Enable Receipt Accounting Periods",
+        "change_type": "enhanced",
+        "description": "Updates the description and provides tips for receipt accounting periods, affecting cost management reporting.",
+        "opt_in_required": false,
+        "feature_id": "scm::enable_receipt_accounting_periods",
+        "is_ai_related": false
+      },
+      {
+        "feature_name": "Work Orders with Find Numbers for Substituted Components",
+        "change_type": "new",
+        "description": "Supply Chain Orchestration now preserves find numbers for substituted components when creating work orders, maintaining component-specific details.",
+        "opt_in_required": false,
+        "feature_id": "scm::work_orders_with_find_numbers_for_substituted_components"
+      },
+      {
+        "feature_name": "Transfer Orders with Header Level Descriptive Flexfields",
+        "change_type": "new",
+        "description": "Adds support for header-level descriptive flexfields in transfer orders via REST API and FBDI import templates.",
+        "opt_in_required": false,
+        "feature_id": "scm::transfer_orders_with_header_level_descriptive_flexfields"
+      },
+      {
+        "feature_name": "Migrate B2B Location Codes to Customer B2B Properties",
+        "change_type": "new",
+        "description": "Provides a Redwood page to define and maintain location codes for ship\u2011to and bill\u2011to addresses across order\u2011to\u2011cash messages.",
+        "opt_in_required": false,
+        "feature_id": "scm::migrate_b2b_location_codes_to_customer_b2b_properties"
+      },
+      {
+        "feature_name": "Manage B2B Certificates",
+        "change_type": "new",
+        "description": "Enables creation, management, and maintenance of digital certificates for AS2 encrypted messaging with trading partners.",
+        "opt_in_required": false,
+        "feature_id": "scm::manage_b2b_certificates"
+      },
+      {
+        "feature_name": "Purge Expired Outbound and Inbound Message Files",
+        "change_type": "new",
+        "description": "Adds a data lifecycle job to remove outdated message files from the Content Repository, improving storage and performance.",
+        "opt_in_required": false,
+        "feature_id": "scm::purge_expired_outbound_and_inbound_message_files"
+      },
+      {
+        "feature_name": "Report Sales Order Import Errors",
+        "change_type": "new",
+        "description": "Allows viewing of order management error notifications for inbound purchase order messages after the import process runs.",
+        "opt_in_required": false,
+        "feature_id": "scm::report_sales_order_import_errors"
+      },
+      {
+        "feature_name": "Message Converter Service for Outbound Flows",
+        "change_type": "new",
+        "description": "Enables outbound flows like ASN and PO to use the Message Converter Service when a mapping file mode is configured.",
+        "opt_in_required": false,
+        "feature_id": "scm::message_converter_service_for_outbound_flows"
+      }
+    ],
+    "Finance": [
+      {
+        "feature_name": "Oracle Cloud Fusion Expenses iOS and Android Apps",
+        "change_type": "removed",
+        "description": "The mobile expense applications for iOS and Android are retired, so they are no longer supported and must be removed from testing plans.",
+        "opt_in_required": false,
+        "feature_id": "finance::oracle_cloud_fusion_expenses_ios_and_android_apps",
+        "is_ai_related": false
+      },
+      {
+        "feature_name": "Expenses Agent",
+        "change_type": "enhanced",
+        "description": "The module description for the Expenses Agent has been revised, requiring updates to documentation and related validation tests.",
+        "opt_in_required": false,
+        "feature_id": "finance::expenses_agent",
+        "is_ai_related": true
+      },
+      {
+        "feature_name": "Revenue Contract Realignment",
+        "change_type": "new",
+        "description": "Introduces new functionality to realign revenue contracts, impacting revenue management processes and acceptance testing.",
+        "opt_in_required": false,
+        "feature_id": "finance::revenue_contract_realignment",
+        "is_ai_related": false
+      },
+      {
+        "feature_name": "Migrate B2B Location Codes",
+        "change_type": "new",
+        "description": "Provides a Redwood page to define and maintain B2B location codes for ship\u2011to and bill\u2011to addresses, reducing maintenance effort during order\u2011to\u2011cash processing.",
+        "opt_in_required": false,
+        "feature_id": "finance::migrate_b2b_location_codes"
+      },
+      {
+        "feature_name": "Manage B2B Certificates",
+        "change_type": "new",
+        "description": "Adds a Redwood page for creating, managing, and maintaining digital certificates used for AS2 encryption, enhancing data\u2011in\u2011transit security.",
+        "opt_in_required": false,
+        "feature_id": "finance::manage_b2b_certificates"
+      },
+      {
+        "feature_name": "Purge Expired Message Files",
+        "change_type": "new",
+        "description": "Introduces a job to purge outdated outbound and inbound message files from the Oracle Content Repository, improving storage usage and query performance.",
+        "opt_in_required": false,
+        "feature_id": "finance::purge_expired_message_files"
+      },
+      {
+        "feature_name": "Report Sales Order Import Errors",
+        "change_type": "new",
+        "description": "Allows users to view error notifications for inbound purchase order messages after the Import Sales Orders process runs, giving better end\u2011to\u2011end status visibility.",
+        "opt_in_required": false,
+        "feature_id": "finance::report_sales_order_import_errors"
+      },
+      {
+        "feature_name": "Message Converter Service for Outbound Flows",
+        "change_type": "enhanced",
+        "description": "Enables outbound ASN and PO flows to use the Message Converter Service with JSON mapping files, adding flexibility to integration payload transformations.",
+        "opt_in_required": false,
+        "feature_id": "finance::message_converter_service_for_outbound_flows"
+      },
+      {
+        "feature_name": "Import and Export of Messaging Setup Data",
+        "change_type": "new",
+        "description": "Provides the ability to export and import Collaboration Messaging setup data across pods, speeding environment provisioning and configuration replication.",
+        "opt_in_required": false,
+        "feature_id": "finance::import_and_export_of_messaging_setup_data"
+      },
+      {
+        "feature_name": "Payables Agent for Invoice Ingestion, Compliance and Control",
+        "change_type": "new",
+        "description": "Delivers automation across the invoice lifecycle, reducing manual intervention and errors while improving processing efficiency.",
+        "opt_in_required": false,
+        "feature_id": "finance::payables_agent_for_invoice_ingestion_compliance_and_control",
+        "is_ai_related": true
+      },
+      {
+        "feature_name": "Payments Agent for Payment Options, Offers, and Execution",
+        "change_type": "new",
+        "description": "Adds a new page to the Payments Agent that enhances conversational, insight\u2011driven experiences for payment options, supplier offers, and execution.",
+        "opt_in_required": false,
+        "feature_id": "finance::payments_agent_for_payment_options_offers_and_execution",
+        "is_ai_related": true
+      }
+    ],
+    "Manufacturing": [
+      {
+        "feature_name": "Manufacturing AI Agentic App: Production Shift Operations Workspace",
+        "change_type": "new",
+        "description": "Introduces an enhanced advisors capability in the Production Shift Operations Workspace, allowing users to receive AI\u2011driven recommendations when planning shifts. This addition expands the AI Agentic App portfolio and requires testing of the new advisor UI and integration points.",
+        "opt_in_required": false,
+        "feature_id": "manufacturing::ai_agentic_app_production_shift_operations_workspace",
+        "is_ai_related": true
+      },
+      {
+        "feature_name": "Flow Manufacturing AI Agentic App: Kanban Administration Workspace",
+        "change_type": "enhanced",
+        "description": "Adds visual imagery to the Kanban Administration Workspace, improving the user experience and making Kanban statuses easier to interpret. Testers should verify the new images render correctly across browsers and devices.",
+        "opt_in_required": false,
+        "feature_id": "manufacturing::flow_manufacturing_ai_agentic_app_kanban_administration_workspace",
+        "is_ai_related": true
+      },
+      {
+        "feature_name": "Create Work Orders with Find Numbers for Substituted Components",
+        "change_type": "enhanced",
+        "description": "Enables Supply Chain Orchestration to pass find numbers for substituted components from Planning to Manufacturing during work\u2011order creation, preserving component\u2011specific details. Validate that the find numbers are retained and displayed correctly on the work order screen.",
+        "opt_in_required": false,
+        "feature_id": "manufacturing::create_work_orders_with_find_numbers_for_substituted_components"
+      },
+      {
+        "feature_name": "Create Transfer Orders with Header Level Descriptive Flexfields",
+        "change_type": "enhanced",
+        "description": "Extends the Supply Requests REST API and the Supply Order Import FBDI template to accept header\u2011level descriptive flexfield values for transfer orders, which are then propagated to Inventory Management. Test the end\u2011to\u2011end flow to ensure flexfield data is transmitted and stored without errors.",
+        "opt_in_required": false,
+        "feature_id": "manufacturing::create_transfer_orders_with_header_level_descriptive_flexfields"
+      },
+      {
+        "feature_name": "Redwood Build Expression for Inspection Result",
+        "change_type": "new",
+        "description": "Provides a new expression builder that lets quality engineers define calculated expressions for numeric inspection characteristics, automatically deriving inspection results during execution. Testing should cover expression creation, execution, and correct result calculation across characteristic sets.",
+        "opt_in_required": false,
+        "feature_id": "manufacturing::redwood_build_expression_for_inspection_result"
+      }
+    ]
+  }
 }

@@ -7,7 +7,7 @@ Use this skill when the user asks about the Copilot chat feature, RAG retrieval,
 ## Architecture
 
 ```
-POST /api/copilot/query
+POST /api/copilot/chat  (session-based; create a session first via POST /api/copilot/sessions)
   → intent_classifier.classify()        ← navigation | configuration | concept | best_practice | troubleshooting
   → [ENABLE_QUERY_REWRITING] query_rewriter.rewrite()   ← 3 query variants for better recall
   → [ENABLE_HYBRID_RETRIEVAL] hybrid_retriever.retrieve()   ← vector + BM25 RRF fusion
@@ -46,15 +46,12 @@ Enable all three in `.env` for best quality — adds ~1–2s latency.
 
 ## Roles & System Prompts
 
-Role is passed in the API request. Affects tone, depth, and max_tokens:
-
-| Role | Style | max_tokens |
-|---|---|---|
-| `executive` / `c_suite` | Brief, business impact, no jargon | 600 |
-| `consultant` | Practical, structured steps | 1200 |
-| `developer` | Technical detail, code/config examples | 2000 |
-| `tester` | Test case patterns, navigator paths | 1500 |
-| (default) | Balanced | 1000 |
+Role is passed in the API request. Affects tone and depth — see
+`core/copilot/rag/role_prompts.py` for the actual prompt bodies. The 5 roles
+(as of 2026-08) are: `finance_user`, `functional_consultant`,
+`technical_consultant`, `project_manager`, `c_suite` — this is a different
+taxonomy from an earlier `executive`/`consultant`/`developer`/`tester` set
+that no longer exists; don't reference those old names.
 
 ---
 
@@ -67,7 +64,7 @@ Full ingestion:    cron INGESTION_CRON_FULL (default: "0 2 * * 0" → Sunday 2am
   YouTube:         yt-dlp search + youtube-transcript-api → embed → ChromaDB
   Oracle Docs:     oracle_doc_scraper → HTML parse → embed → ChromaDB
 
-Incremental:       cron INGESTION_CRON_INCREMENTAL (default: "0 */6 * * *" → every 6h)
+Incremental:       cron INGESTION_CRON_INCREMENTAL (default: "0 3 * * *" → daily 3am)
   YouTube:         only new videos (5 per query)
 ```
 
@@ -89,12 +86,12 @@ curl -H "Authorization: Bearer <token>" http://localhost:8000/api/copilot/admin/
 ## API — Querying the Copilot
 
 ```
-POST /api/copilot/query
+POST /api/copilot/sessions        → create/resume a chat session (optional project_id)
+POST /api/copilot/chat
 {
-  "query": "How do I create a 3-way match in Oracle Payables?",
-  "role": "tester",             // optional — affects system prompt
-  "project_id": "proj_abc",    // optional — includes client collection
-  "provider": "anthropic"      // optional — defaults to primary
+  "session_id": "...",
+  "message": "How do I create a 3-way match in Oracle Payables?",
+  "role": "functional_consultant"   // optional — affects system prompt, see role_prompts.py
 }
 ```
 

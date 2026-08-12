@@ -1,9 +1,9 @@
 {
   "_meta": {
     "description": "Oracle Fusion Cloud module context \u2014 nav paths, roles, test data, and notes per pillar.",
-    "last_updated": "2026-03",
+    "last_updated": "2026-08-12",
     "release": "26A",
-    "total_modules": 110
+    "total_modules": 48
   },
   "Finance": {
     "nav_base": "Navigator > Financials",
