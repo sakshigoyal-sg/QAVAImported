@@ -119,11 +119,21 @@ either source.
 
 ## Global vs. project-scoped entities
 
-`graph.py::find_entities`/`traverse` accept `project_id` as an *optional*
-filter (`project_id: str = ""` default), and the underlying query is
-`WHERE ... AND (project_id=? OR project_id='')` — so an entity saved with
-`project_id=""` is visible from every project's queries, always, by design.
-This is deliberate for entities meant to be shared reference data (e.g.
+**These two functions behave differently — verified 2026-08-12, a prior
+version of this doc claimed they matched.** `graph.py::find_entities` accepts
+`project_id` as an *optional* filter (`project_id: str = ""` default), and
+the underlying query is `WHERE ... AND (project_id=? OR project_id='')` — so
+an entity saved with `project_id=""` is visible from every project's
+queries, always, by design. `traverse()` has **no `project_id` parameter at
+all** (`graph.py::traverse(self, start_id, relation, direction, depth,
+entity_type_filter)`) — its `_get_neighbors()` helper's three SQL branches
+never reference `project_id` in any way, so a traversal crosses project
+boundaries unconditionally. This isn't "opt-in like find_entities," it's
+simply unfiltered — a caller cannot scope a `traverse()` call to one project
+even if it wanted to.
+
+The `find_entities` behavior above is deliberate for entities meant to be
+shared reference data (e.g.
 `MODULE` entities, which represent Oracle Fusion modules generically, not a
 client's implementation of one) — not a loophole. It does mean a producer
 that accidentally writes a project-scoped entity type (`TEST_CASE`,
@@ -142,10 +152,14 @@ These are rules, not all-mechanically-enforced today — status noted per rule:
 1. **Client/project isolation** *(partially enforced)* — no entity or query
    result should cross project boundaries. `evidence_queries.py`'s functions
    all take `project_id` and filter by it. `graph.py`'s lower-level
-   `find_entities`/`traverse` do **not** enforce this themselves — the
-   `project_id` filter is opt-in per caller (see "Global vs. project-scoped
-   entities" above), so this invariant currently depends on every caller
-   passing it correctly, not on a structural guarantee.
+   `find_entities` does **not** enforce this itself — the `project_id`
+   filter is opt-in per caller (see "Global vs. project-scoped entities"
+   above). `traverse()` is stricter to worry about: it has no `project_id`
+   parameter at all, so it is unconditionally unfiltered, not merely
+   opt-in — a caller has no way to scope a traversal to one project even if
+   it tried. This invariant currently depends on every caller of both
+   functions applying its own project check on the results, not on a
+   structural guarantee.
    `tests/test_project_isolation.py` (v1) covers this at the HTTP-route
    layer for 3 routes, including one KG-backed route (`process-map`); it
    does not yet test `graph.py`'s query functions directly.
