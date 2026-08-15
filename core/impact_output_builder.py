@@ -103,6 +103,25 @@ def build_impact_excel(analysis: dict, params: dict, job_id: str, output_dir: st
         c = SEVERITY_COLORS.get(sev, ("CCCCCC", "000000"))
         return Font(bold=True, size=9, color=c[1])
 
+    # Citation trust tier — set on findings by core/impact_analyzer.py's
+    # _ground_citations_from_kb (VERIFIED/SUPPORTED, real KB match) and
+    # _enforce_source_citations (INFERRED, no match — LLM guess only).
+    # Older entries predating this field render as INFERRED, which is the
+    # correct default: unmatched-until-proven-otherwise, not an error state.
+    TIER_COLORS = {
+        "VERIFIED":  ("1A7A3C", "FFFFFF"),  # green — same-module, high-confidence KB match
+        "SUPPORTED": ("E8520A", "FFFFFF"),  # amber — weaker or cross-module KB match
+        "INFERRED":  ("888888", "FFFFFF"),  # grey — no KB match, verify manually
+    }
+
+    def tier_fill(tier: str) -> PatternFill:
+        c = TIER_COLORS.get(tier, TIER_COLORS["INFERRED"])
+        return PatternFill("solid", fgColor=c[0])
+
+    def tier_font(tier: str):
+        c = TIER_COLORS.get(tier, TIER_COLORS["INFERRED"])
+        return Font(bold=True, size=9, color=c[1])
+
     def set_widths(ws, widths: dict):
         for col, w in widths.items():
             ws.column_dimensions[get_column_letter(col)].width = w
@@ -149,6 +168,24 @@ def build_impact_excel(analysis: dict, params: dict, job_id: str, output_dir: st
     c.font = Font(size=10, color=ORACLE_BLUE)
     c.alignment = Alignment(horizontal="center", vertical="center")
     ws1.row_dimensions[2].height = 20
+
+    # AI output validation banner — row 3 is otherwise blank whitespace between
+    # the subtitle and the risk banner, so this never displaces existing rows.
+    # Only rendered when validate_impact_output() (validation/validator.py,
+    # only active with ENABLE_AI_VALIDATION=true) flagged this specific result.
+    validation_summary = analysis.get("validation_summary") or {}
+    if validation_summary and not validation_summary.get("valid", True):
+        ws1.merge_cells("A3:G3")
+        vcell = ws1["A3"]
+        errs = "; ".join(validation_summary.get("errors", [])) or "See job logs for details"
+        vcell.value = (
+            f"⚠ AI OUTPUT VALIDATION FLAGGED THIS REPORT — "
+            f"Confidence {validation_summary.get('confidence', 0):.2f}. Review before acting: {errs}"
+        )
+        vcell.fill = PatternFill("solid", fgColor="C50034")
+        vcell.font = Font(bold=True, size=10, color="FFFFFF")
+        vcell.alignment = Alignment(horizontal="center", vertical="center", wrap_text=True)
+        ws1.row_dimensions[3].height = 26
 
     # Overall risk banner
     ws1.merge_cells("A4:G4")
@@ -316,6 +353,10 @@ def build_impact_excel(analysis: dict, params: dict, job_id: str, output_dir: st
         m_headers.append("Impact Confidence")
         m_widths[next_col] = 20
         next_col += 1
+    m_headers += ["Source Citation", "Evidence"]
+    m_widths[next_col] = 45
+    m_widths[next_col + 1] = 14
+    m_citation_col, m_evidence_col = next_col, next_col + 1
     for col_idx, h in enumerate(m_headers, 1):
         hdr(ws2.cell(row=1, column=col_idx, value=h))
     ws2.row_dimensions[1].height = 28
@@ -329,6 +370,7 @@ def build_impact_excel(analysis: dict, params: dict, job_id: str, output_dir: st
             impact_desc = mod.get("impact_description", "")
             if mod.get("cross_pillar_note"):
                 impact_desc = f"{impact_desc}\n\n⚠ {mod['cross_pillar_note']}"
+            tier = mod.get("citation_tier", "INFERRED")
             row_data = [
                 mod.get("module_name", ""),
                 sev,
@@ -341,11 +383,17 @@ def build_impact_excel(analysis: dict, params: dict, job_id: str, output_dir: st
                 row_data.append("✅ Yes" if mod.get("client_relevant") else "— No")
             if has_confidence:
                 row_data.append(_confidence_label(mod.get("impact_confidence", "")))
+            row_data += [mod.get("source_citation", ""), tier]
             for col_idx, val in enumerate(row_data, 1):
                 cell = ws2.cell(row=row_idx, column=col_idx, value=val)
                 if col_idx == 2:  # Severity column — color coded
                     cell.fill = severity_fill(sev)
                     cell.font = severity_font(sev)
+                    cell.alignment = Alignment(horizontal="center", vertical="top", wrap_text=True)
+                    cell.border = thin
+                elif col_idx == m_evidence_col:
+                    cell.fill = tier_fill(tier)
+                    cell.font = tier_font(tier)
                     cell.alignment = Alignment(horizontal="center", vertical="top", wrap_text=True)
                     cell.border = thin
                 else:
@@ -360,8 +408,10 @@ def build_impact_excel(analysis: dict, params: dict, job_id: str, output_dir: st
     ws3 = wb.create_sheet("Configurations")
     ws3.freeze_panes = "A2"
 
-    c_headers = ["Config Area", "Module", "Severity", "Description", "Action Required", "Navigation Path"]
-    c_widths = {1: 28, 2: 20, 3: 12, 4: 50, 5: 45, 6: 45}
+    c_headers = ["Config Area", "Module", "Severity", "Description", "Action Required", "Navigation Path",
+                 "Source Citation", "Evidence"]
+    c_widths = {1: 28, 2: 20, 3: 12, 4: 50, 5: 45, 6: 45, 7: 45, 8: 14}
+    c_evidence_col = 8
     for col_idx, h in enumerate(c_headers, 1):
         hdr(ws3.cell(row=1, column=col_idx, value=h), fill=blue_fill)
     ws3.row_dimensions[1].height = 28
@@ -370,6 +420,7 @@ def build_impact_excel(analysis: dict, params: dict, job_id: str, output_dir: st
     if configs:
         for row_idx, cfg in enumerate(configs, 2):
             sev = cfg.get("severity", "Medium")
+            tier = cfg.get("citation_tier", "INFERRED")
             row_fill = white_fill if row_idx % 2 == 0 else pink_fill
             row_data = [
                 cfg.get("config_area", ""),
@@ -378,12 +429,19 @@ def build_impact_excel(analysis: dict, params: dict, job_id: str, output_dir: st
                 cfg.get("description", ""),
                 cfg.get("action_required", ""),
                 cfg.get("navigation_path", ""),
+                cfg.get("source_citation", ""),
+                tier,
             ]
             for col_idx, val in enumerate(row_data, 1):
                 cell = ws3.cell(row=row_idx, column=col_idx, value=val)
                 if col_idx == 3:
                     cell.fill = severity_fill(sev)
                     cell.font = severity_font(sev)
+                    cell.alignment = Alignment(horizontal="center", vertical="top", wrap_text=True)
+                    cell.border = thin
+                elif col_idx == c_evidence_col:
+                    cell.fill = tier_fill(tier)
+                    cell.font = tier_font(tier)
                     cell.alignment = Alignment(horizontal="center", vertical="top", wrap_text=True)
                     cell.border = thin
                 else:
@@ -398,8 +456,10 @@ def build_impact_excel(analysis: dict, params: dict, job_id: str, output_dir: st
     ws4 = wb.create_sheet("Integrations")
     ws4.freeze_panes = "A2"
 
-    i_headers = ["Integration / API", "Module", "Change Type", "Severity", "Description", "Recommended Action"]
-    i_widths = {1: 30, 2: 20, 3: 14, 4: 12, 5: 50, 6: 45}
+    i_headers = ["Integration / API", "Module", "Change Type", "Severity", "Description", "Recommended Action",
+                 "Source Citation", "Evidence"]
+    i_widths = {1: 30, 2: 20, 3: 14, 4: 12, 5: 50, 6: 45, 7: 45, 8: 14}
+    i_evidence_col = 8
     for col_idx, h in enumerate(i_headers, 1):
         hdr(ws4.cell(row=1, column=col_idx, value=h), fill=orange_fill)
     ws4.row_dimensions[1].height = 28
@@ -410,6 +470,7 @@ def build_impact_excel(analysis: dict, params: dict, job_id: str, output_dir: st
             sev = intg.get("severity", "Medium")
             change_type = intg.get("change_type", "Enhanced")
             ct_color = CHANGE_TYPE_COLORS.get(change_type, "888888")
+            tier = intg.get("citation_tier", "INFERRED")
             row_fill = white_fill if row_idx % 2 == 0 else PatternFill("solid", fgColor="FFF3E8")
             row_data = [
                 intg.get("integration_name", ""),
@@ -418,6 +479,8 @@ def build_impact_excel(analysis: dict, params: dict, job_id: str, output_dir: st
                 sev,
                 intg.get("description", ""),
                 intg.get("recommended_action", ""),
+                intg.get("source_citation", ""),
+                tier,
             ]
             for col_idx, val in enumerate(row_data, 1):
                 cell = ws4.cell(row=row_idx, column=col_idx, value=val)
@@ -429,6 +492,11 @@ def build_impact_excel(analysis: dict, params: dict, job_id: str, output_dir: st
                 elif col_idx == 4:  # Severity
                     cell.fill = severity_fill(sev)
                     cell.font = severity_font(sev)
+                    cell.alignment = Alignment(horizontal="center", vertical="top", wrap_text=True)
+                    cell.border = thin
+                elif col_idx == i_evidence_col:
+                    cell.fill = tier_fill(tier)
+                    cell.font = tier_font(tier)
                     cell.alignment = Alignment(horizontal="center", vertical="top", wrap_text=True)
                     cell.border = thin
                 else:
@@ -531,8 +599,9 @@ def build_impact_excel(analysis: dict, params: dict, job_id: str, output_dir: st
     ws_ai.sheet_properties.tabColor = "7C3AED"  # purple tab
 
     ai_headers = ["Agent / Feature", "Module", "Enablement", "Config Required",
-                  "Automation Conflict", "Risk Level", "Source Citation"]
-    ai_widths = {1: 30, 2: 20, 3: 18, 4: 40, 5: 45, 6: 12, 7: 50}
+                  "Automation Conflict", "Risk Level", "Source Citation", "Evidence"]
+    ai_widths = {1: 30, 2: 20, 3: 18, 4: 40, 5: 45, 6: 12, 7: 50, 8: 14}
+    ai_evidence_col = 8
     purple_fill = PatternFill("solid", fgColor="7C3AED")
     for col_idx, h in enumerate(ai_headers, 1):
         hdr(ws_ai.cell(row=1, column=col_idx, value=h), fill=purple_fill)
@@ -542,6 +611,7 @@ def build_impact_excel(analysis: dict, params: dict, job_id: str, output_dir: st
     if ai_capabilities:
         for row_idx, ai in enumerate(ai_capabilities, 2):
             risk = ai.get("risk_level", "High")
+            tier = ai.get("citation_tier", "INFERRED")
             row_fill = PatternFill("solid", fgColor="F5F0FF") if row_idx % 2 == 0 else white_fill
             row_data = [
                 ai.get("agent_name", ""),
@@ -551,12 +621,18 @@ def build_impact_excel(analysis: dict, params: dict, job_id: str, output_dir: st
                 ai.get("automation_conflict", ""),
                 risk,
                 ai.get("source_citation", "Inferred — verify against Oracle docs"),
+                tier,
             ]
             for col_idx, val in enumerate(row_data, 1):
                 cell = ws_ai.cell(row=row_idx, column=col_idx, value=val)
                 if col_idx == 6:
                     cell.fill = severity_fill(risk)
                     cell.font = severity_font(risk)
+                    cell.alignment = Alignment(horizontal="center", vertical="top", wrap_text=True)
+                    cell.border = thin
+                elif col_idx == ai_evidence_col:
+                    cell.fill = tier_fill(tier)
+                    cell.font = tier_font(tier)
                     cell.alignment = Alignment(horizontal="center", vertical="top", wrap_text=True)
                     cell.border = thin
                 else:
@@ -574,8 +650,9 @@ def build_impact_excel(analysis: dict, params: dict, job_id: str, output_dir: st
     ws_oi.sheet_properties.tabColor = "E8520A"
 
     oi_headers = ["Feature", "Module", "Opt-In Required", "Business Impact",
-                  "Action Required", "Effort", "Upgrade Dependency", "Source Citation"]
-    oi_widths = {1: 30, 2: 20, 3: 14, 4: 45, 5: 45, 6: 10, 7: 35, 8: 50}
+                  "Action Required", "Effort", "Upgrade Dependency", "Source Citation", "Evidence"]
+    oi_widths = {1: 30, 2: 20, 3: 14, 4: 45, 5: 45, 6: 10, 7: 35, 8: 50, 9: 14}
+    oi_evidence_col = 9
     for col_idx, h in enumerate(oi_headers, 1):
         hdr(ws_oi.cell(row=1, column=col_idx, value=h), fill=orange_fill)
     ws_oi.row_dimensions[1].height = 28
@@ -584,6 +661,7 @@ def build_impact_excel(analysis: dict, params: dict, job_id: str, output_dir: st
     if opt_in_tracker:
         for row_idx, oi in enumerate(opt_in_tracker, 2):
             row_fill = PatternFill("solid", fgColor="FFF3E8") if row_idx % 2 == 0 else white_fill
+            tier = oi.get("citation_tier", "INFERRED")
             row_data = [
                 oi.get("feature", ""),
                 oi.get("module", ""),
@@ -593,6 +671,7 @@ def build_impact_excel(analysis: dict, params: dict, job_id: str, output_dir: st
                 oi.get("effort", "Medium"),
                 oi.get("upgrade_dependency", ""),
                 oi.get("source_citation", "Inferred — verify against Oracle docs"),
+                tier,
             ]
             for col_idx, val in enumerate(row_data, 1):
                 cell = ws_oi.cell(row=row_idx, column=col_idx, value=val)
@@ -600,6 +679,11 @@ def build_impact_excel(analysis: dict, params: dict, job_id: str, output_dir: st
                     cell.fill = PatternFill("solid", fgColor="C50034") if val.startswith("✓") else PatternFill("solid", fgColor="1A7A3C")
                     cell.font = Font(bold=True, size=9, color="FFFFFF")
                     cell.alignment = Alignment(horizontal="center", vertical="top")
+                    cell.border = thin
+                elif col_idx == oi_evidence_col:
+                    cell.fill = tier_fill(tier)
+                    cell.font = tier_font(tier)
+                    cell.alignment = Alignment(horizontal="center", vertical="top", wrap_text=True)
                     cell.border = thin
                 else:
                     dat(cell, fill=row_fill)
@@ -616,8 +700,9 @@ def build_impact_excel(analysis: dict, params: dict, job_id: str, output_dir: st
     ws_rw.sheet_properties.tabColor = "1E3C78"
 
     rw_headers = ["Feature", "Module", "UI Change Type", "Navigation Change",
-                  "Impacted Roles", "Training Required", "Productivity Impact", "Source Citation"]
-    rw_widths = {1: 30, 2: 20, 3: 22, 4: 40, 5: 35, 6: 16, 7: 18, 8: 50}
+                  "Impacted Roles", "Training Required", "Productivity Impact", "Source Citation", "Evidence"]
+    rw_widths = {1: 30, 2: 20, 3: 22, 4: 40, 5: 35, 6: 16, 7: 18, 8: 50, 9: 14}
+    rw_evidence_col = 9
     for col_idx, h in enumerate(rw_headers, 1):
         hdr(ws_rw.cell(row=1, column=col_idx, value=h), fill=blue_fill)
     ws_rw.row_dimensions[1].height = 28
@@ -630,6 +715,7 @@ def build_impact_excel(analysis: dict, params: dict, job_id: str, output_dir: st
             roles_str = "\n".join(f"• {r}" for r in roles) if isinstance(roles, list) else str(roles)
             training = rw.get("training_required", "Yes")
             prod_impact = rw.get("productivity_impact", "Medium")
+            tier = rw.get("citation_tier", "INFERRED")
             row_data = [
                 rw.get("feature", ""),
                 rw.get("module", ""),
@@ -639,6 +725,7 @@ def build_impact_excel(analysis: dict, params: dict, job_id: str, output_dir: st
                 training,
                 prod_impact,
                 rw.get("source_citation", "Inferred — verify against Oracle docs"),
+                tier,
             ]
             for col_idx, val in enumerate(row_data, 1):
                 cell = ws_rw.cell(row=row_idx, column=col_idx, value=val)
@@ -652,6 +739,11 @@ def build_impact_excel(analysis: dict, params: dict, job_id: str, output_dir: st
                     cell.fill = PatternFill("solid", fgColor=color_map.get(prod_impact, "888888"))
                     cell.font = Font(bold=True, size=9, color="FFFFFF")
                     cell.alignment = Alignment(horizontal="center", vertical="top")
+                    cell.border = thin
+                elif col_idx == rw_evidence_col:
+                    cell.fill = tier_fill(tier)
+                    cell.font = tier_font(tier)
+                    cell.alignment = Alignment(horizontal="center", vertical="top", wrap_text=True)
                     cell.border = thin
                 else:
                     dat(cell, fill=row_fill)
