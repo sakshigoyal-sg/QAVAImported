@@ -22,7 +22,7 @@
   },
   "test_cases": [
     {
-      "tc_name": "Create and Submit Financial Control with Valid Data — Advanced Financial Controls",
+      "tc_name": "Create and Submit Financial Control with Valid Data \u2014 Advanced Financial Controls",
       "test_type": "Positive",
       "priority": "P2",
       "preconditions": [
@@ -72,10 +72,12 @@
           "expected_result": "Financial Control status changes to Active, Submitted, or Approved as expected"
         }
       ],
-      "expected_final_outcome": "Financial Control is successfully created and submitted in Advanced Financial Controls. Status reflects successful processing and record is visible in the Advanced Financial Controls list view."
+      "expected_final_outcome": "Financial Control is successfully created and submitted in Advanced Financial Controls. Status reflects successful processing and record is visible in the Advanced Financial Controls list view.",
+      "tc_id": "kb_a8916-001",
+      "lifecycle_status": "Generated"
     },
     {
-      "tc_name": "Submit Financial Control Without Required Risk Category — Advanced Financial Controls",
+      "tc_name": "Submit Financial Control Without Required Risk Category \u2014 Advanced Financial Controls",
       "test_type": "Negative",
       "priority": "P2",
       "preconditions": [
@@ -125,10 +127,12 @@
           "expected_result": "System displays validation error: 'Risk Category is required.' Record is NOT saved. User remains on the form."
         }
       ],
-      "expected_final_outcome": "Oracle Fusion prevents submission of Financial Control without the required Risk Category. An inline or banner validation error is shown and the record is not persisted."
+      "expected_final_outcome": "Oracle Fusion prevents submission of Financial Control without the required Risk Category. An inline or banner validation error is shown and the record is not persisted.",
+      "tc_id": "kb_a8916-002",
+      "lifecycle_status": "Generated"
     },
     {
-      "tc_name": "Monitor Financial Control with Maximum Transaction Volume (10,000 Transactions) — Advanced Financial Controls",
+      "tc_name": "Monitor Financial Control with Maximum Transaction Volume (10,000 Transactions) \u2014 Advanced Financial Controls",
       "test_type": "Boundary",
       "priority": "P3",
       "preconditions": [
@@ -178,7 +182,9 @@
           "expected_result": "System either accepts the boundary input with correct record creation, or displays a clear, user-friendly error indicating the boundary limit"
         }
       ],
-      "expected_final_outcome": "Oracle Fusion handles the boundary condition for Financial Control gracefully — either persisting valid boundary data or returning a descriptive validation message without crashing or losing data."
+      "expected_final_outcome": "Oracle Fusion handles the boundary condition for Financial Control gracefully \u2014 either persisting valid boundary data or returning a descriptive validation message without crashing or losing data.",
+      "tc_id": "kb_a8916-003",
+      "lifecycle_status": "Generated"
     }
   ]
 }

@@ -171,7 +171,7 @@
         }
       ],
       "expected_final_outcome": "Supplier negotiation is created successfully with all header, participant, item, and evaluation details saved, and its status transitions from Draft to Pending as expected",
-      "tc_id": "GAP-002",
+      "tc_id": "e068f02c-001",
       "scenario_id": "GAP-2",
       "requirement_id": "GAP-2",
       "l2_process": "Sourcing > Manage Supplier Negotiations > Create Negotiation",
@@ -179,7 +179,8 @@
         "Source to Pay > Sourcing > Manage Supplier Negotiations > Create Negotiation"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create New Procurement Catalog Content",
@@ -248,7 +249,7 @@
         }
       ],
       "expected_final_outcome": "A new procurement catalog content record is successfully created and visible in the Manage Procurement Content grid, confirming that the catalog can be populated with supplier items.",
-      "tc_id": "GAP-012",
+      "tc_id": "e068f02c-002",
       "scenario_id": "GAP-12",
       "requirement_id": "GAP-12",
       "l2_process": "Sourcing > Manage Procurement Catalog > Manage Procurement Content",
@@ -256,7 +257,8 @@
         "Source to Pay > Sourcing > Manage Procurement Catalog > Manage Procurement Content"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

@@ -149,7 +149,7 @@
         }
       ],
       "expected_final_outcome": "Order Promising Input is successfully created and visible in the Manage Order Promising Inputs list, ready for use in order promising calculations",
-      "tc_id": "GAP-001",
+      "tc_id": "164c2af0-001",
       "scenario_id": "GAP-1",
       "requirement_id": "GAP-1",
       "l2_process": "Supply Chain Planning > Manage Order Promising > Manage Order Promising Inputs",
@@ -157,7 +157,8 @@
         "Plan to Produce > Supply Chain Planning > Manage Order Promising > Manage Order Promising Inputs"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Define ETO Environment - Positive Flow",
@@ -236,7 +237,7 @@
         }
       ],
       "expected_final_outcome": "ETO manufacturing environment is successfully defined, saved, and visible in the system with all entered data correctly stored",
-      "tc_id": "GAP-012",
+      "tc_id": "164c2af0-002",
       "scenario_id": "GAP-12",
       "requirement_id": "GAP-12",
       "l2_process": "Production > Define Manufacturing Environment > Define ETO Environment",
@@ -244,7 +245,8 @@
         "Plan to Produce > Production > Define Manufacturing Environment > Define ETO Environment"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

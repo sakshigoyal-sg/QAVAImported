@@ -14,8 +14,8 @@
     "doc_type": "l3_gap_closure",
     "provider": "groq",
     "model": "meta-llama/llama-4-scout-17b-16e-instruct",
-    "source_filename": "Plan to Produce — Bulk Coverage Gap Closure",
-    "process_name": "Plan to Produce — Coverage Gap Closure"
+    "source_filename": "Plan to Produce \u2014 Bulk Coverage Gap Closure",
+    "process_name": "Plan to Produce \u2014 Coverage Gap Closure"
   },
   "keywords": [
     "plan to produce",
@@ -24,7 +24,7 @@
   ],
   "summary": "Baseline test cases closing L3 taxonomy coverage gaps for Plan to Produce.",
   "requirements": {
-    "process_name": "Plan to Produce — Coverage Gap Closure",
+    "process_name": "Plan to Produce \u2014 Coverage Gap Closure",
     "module": "Plan to Produce",
     "release": "AUTO",
     "functional_requirements": [
@@ -114,7 +114,8 @@
       "l2_process": "Production > Execute Production > Execute Production Subcontracting",
       "taxonomy_l3": [
         "Plan to Produce > Production > Execute Production > Execute Production Subcontracting"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Close Production",
@@ -174,7 +175,8 @@
       "l2_process": "Production > Execute Production > Close Production",
       "taxonomy_l3": [
         "Plan to Produce > Production > Execute Production > Close Production"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Define Manufacturing Costs",
@@ -233,7 +235,8 @@
       "l2_process": "Production > Manage Production Costs > Define Manufacturing Costs",
       "taxonomy_l3": [
         "Plan to Produce > Production > Manage Production Costs > Define Manufacturing Costs"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Collect Production Costs",
@@ -293,7 +296,8 @@
       "l2_process": "Production > Manage Production Costs > Collect Production Costs",
       "taxonomy_l3": [
         "Plan to Produce > Production > Manage Production Costs > Collect Production Costs"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Collect Project Costs",
@@ -353,7 +357,8 @@
       "l2_process": "Production > Manage Production Costs > Collect Project Costs",
       "taxonomy_l3": [
         "Plan to Produce > Production > Manage Production Costs > Collect Project Costs"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Analyze Production Performance",
@@ -413,7 +418,8 @@
       "l2_process": "Production > Analyze Production > Analyze Production Performance",
       "taxonomy_l3": [
         "Plan to Produce > Production > Analyze Production > Analyze Production Performance"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     }
   ]
 }

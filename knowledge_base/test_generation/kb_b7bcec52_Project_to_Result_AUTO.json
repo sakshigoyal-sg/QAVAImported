@@ -168,7 +168,7 @@
         }
       ],
       "expected_final_outcome": "Capital asset cost is successfully recorded for project PRJ-0010 and is visible in the project's cost summary with correct details",
-      "tc_id": "GAP-011",
+      "tc_id": "b7bcec52-001",
       "scenario_id": "GAP-11",
       "requirement_id": "GAP-11",
       "l2_process": "Project Management > Manage Project Costs > Record Capital Asset Costs",
@@ -176,7 +176,8 @@
         "Project to Result > Project Management > Manage Project Costs > Record Capital Asset Costs"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

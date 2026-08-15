@@ -175,7 +175,7 @@
         }
       ],
       "expected_final_outcome": "Load001 and Load002 are successfully consolidated into a single inbound load with correct aggregated quantities, and the new load is visible and accurate in the system",
-      "tc_id": "GAP-001",
+      "tc_id": "095de503-001",
       "scenario_id": "GAP-1",
       "requirement_id": "GAP-1",
       "l2_process": "Materials Management and Logistics > Manage Inbound Materials Management > Consolidate or Deconsolidate Loads",
@@ -183,7 +183,8 @@
         "Order to Cash > Materials Management and Logistics > Manage Inbound Materials Management > Consolidate or Deconsolidate Loads"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Put Away Load - Successful Completion",
@@ -261,7 +262,7 @@
         }
       ],
       "expected_final_outcome": "Load L12345 is successfully put away to the specified location and its status updates to 'Put Away Completed' without errors.",
-      "tc_id": "GAP-002",
+      "tc_id": "095de503-002",
       "scenario_id": "GAP-2",
       "requirement_id": "GAP-2",
       "l2_process": "Materials Management and Logistics > Manage Inbound Materials Management > Put Away Loads",
@@ -269,7 +270,8 @@
         "Order to Cash > Materials Management and Logistics > Manage Inbound Materials Management > Put Away Loads"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create and Submit Supplier Return for Received PO",
@@ -355,7 +357,7 @@
         }
       ],
       "expected_final_outcome": "Supplier Return is successfully created and submitted, reflecting correct supplier, purchase order reference, return quantity, and status 'Submitted' in the Manage Supplier Returns list.",
-      "tc_id": "GAP-003",
+      "tc_id": "095de503-003",
       "scenario_id": "GAP-3",
       "requirement_id": "GAP-3",
       "l2_process": "Materials Management and Logistics > Manage Inbound Materials Management > Manage Supplier Returns",
@@ -363,7 +365,8 @@
         "Order to Cash > Materials Management and Logistics > Manage Inbound Materials Management > Manage Supplier Returns"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create and Post Receipt for Approved PO",
@@ -466,7 +469,7 @@
         }
       ],
       "expected_final_outcome": "Receipt is successfully created and posted; inventory quantity for item ABC-001 in organization US-Inventory at location WH-01 is increased by 100 units.",
-      "tc_id": "GAP-004",
+      "tc_id": "095de503-004",
       "scenario_id": "GAP-4",
       "requirement_id": "GAP-4",
       "l2_process": "Materials Management and Logistics > Manage Inbound Materials Management > Manage Receipts of Goods into Inventory",
@@ -474,7 +477,8 @@
         "Order to Cash > Materials Management and Logistics > Manage Inbound Materials Management > Manage Receipts of Goods into Inventory"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create and Verify Cross Dock Plan for Inbound Shipments",
@@ -552,7 +556,7 @@
         }
       ],
       "expected_final_outcome": "Cross dock plan is successfully created with correct details and selected inbound shipments reflect the new status, confirming the Plan Cross Docks process functions as expected.",
-      "tc_id": "GAP-005",
+      "tc_id": "095de503-005",
       "scenario_id": "GAP-5",
       "requirement_id": "GAP-5",
       "l2_process": "Materials Management and Logistics > Manage Cross Docking > Plan Cross Docks",
@@ -560,7 +564,8 @@
         "Order to Cash > Materials Management and Logistics > Manage Cross Docking > Plan Cross Docks"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Execute Cross Dock - Positive Flow",
@@ -630,7 +635,7 @@
         }
       ],
       "expected_final_outcome": "Cross Dock CD12345 is successfully executed, its status changes to Executed, and all associated inbound and outbound shipments are processed and marked Completed, confirming end\u2011to\u2011end functionality.",
-      "tc_id": "GAP-006",
+      "tc_id": "095de503-006",
       "scenario_id": "GAP-6",
       "requirement_id": "GAP-6",
       "l2_process": "Materials Management and Logistics > Manage Cross Docking > Execute Cross Docks",
@@ -638,7 +643,8 @@
         "Order to Cash > Materials Management and Logistics > Manage Cross Docking > Execute Cross Docks"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Pick Load - Successful Completion",
@@ -717,7 +723,7 @@
         }
       ],
       "expected_final_outcome": "The selected outbound load is successfully picked, all quantities are recorded accurately, and the load status updates to 'Picked' confirming end\u2011to\u2011end functionality of the Pick Loads process.",
-      "tc_id": "GAP-007",
+      "tc_id": "095de503-007",
       "scenario_id": "GAP-7",
       "requirement_id": "GAP-7",
       "l2_process": "Materials Management and Logistics > Manage Outbound Materials Management > Pick Loads",
@@ -725,7 +731,8 @@
         "Order to Cash > Materials Management and Logistics > Manage Outbound Materials Management > Pick Loads"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Consolidate Multiple Orders into Single Shipment",
@@ -795,7 +802,7 @@
         }
       ],
       "expected_final_outcome": "Selected orders are successfully consolidated into a single outbound shipment, a shipment number is generated, and both orders display status 'Consolidated' with the shipment linked.",
-      "tc_id": "GAP-008",
+      "tc_id": "095de503-008",
       "scenario_id": "GAP-8",
       "requirement_id": "GAP-8",
       "l2_process": "Materials Management and Logistics > Manage Outbound Materials Management > Consolidate Orders",
@@ -803,7 +810,8 @@
         "Order to Cash > Materials Management and Logistics > Manage Outbound Materials Management > Consolidate Orders"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Label Product and Packages for Outbound Shipment",
@@ -897,7 +905,7 @@
         }
       ],
       "expected_final_outcome": "Package PKG001 is successfully labeled with the correct label information and the system records the labeling operation",
-      "tc_id": "GAP-009",
+      "tc_id": "095de503-009",
       "scenario_id": "GAP-9",
       "requirement_id": "GAP-9",
       "l2_process": "Materials Management and Logistics > Manage Outbound Materials Management > Label Product and Packages",
@@ -905,7 +913,8 @@
         "Order to Cash > Materials Management and Logistics > Manage Outbound Materials Management > Label Product and Packages"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Capture Shipping Costs and Cost to Charge for Outbound Shipment",
@@ -1000,7 +1009,7 @@
         }
       ],
       "expected_final_outcome": "Shipping cost and cost to charge are successfully captured for the outbound shipment, reflected on the Costs tab with correct values and status",
-      "tc_id": "GAP-010",
+      "tc_id": "095de503-010",
       "scenario_id": "GAP-10",
       "requirement_id": "GAP-10",
       "l2_process": "Materials Management and Logistics > Manage Outbound Materials Management > Capture Shipping Costs and Cost to Charge",
@@ -1008,7 +1017,8 @@
         "Order to Cash > Materials Management and Logistics > Manage Outbound Materials Management > Capture Shipping Costs and Cost to Charge"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

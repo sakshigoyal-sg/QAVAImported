@@ -137,7 +137,7 @@
         }
       ],
       "expected_final_outcome": "The user is able to successfully report and analyze absence data for employees, and the system displays the absence data in a usable format",
-      "tc_id": "GAP-001",
+      "tc_id": "5d4c248b-001",
       "scenario_id": "GAP-1",
       "requirement_id": "GAP-1",
       "l2_process": "Employee Lifecycle > Manage Absences > Report and Analyze Absence Data",
@@ -145,7 +145,8 @@
         "Hire to Retire > Employee Lifecycle > Manage Absences > Report and Analyze Absence Data"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Manage Leave of Absence",
@@ -214,7 +215,7 @@
         }
       ],
       "expected_final_outcome": "A Leave of Absence request is successfully created, submitted, approved, and the employee's leave details are updated",
-      "tc_id": "GAP-002",
+      "tc_id": "5d4c248b-002",
       "scenario_id": "GAP-2",
       "requirement_id": "GAP-2",
       "l2_process": "Employee Lifecycle > Manage Absences > Manage Leave of Absence",
@@ -222,7 +223,8 @@
         "Hire to Retire > Employee Lifecycle > Manage Absences > Manage Leave of Absence"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Verify Absence Donation",
@@ -291,7 +293,7 @@
         }
       ],
       "expected_final_outcome": "The absence donation is successfully processed and the donor's and recipient's absence balances are updated accordingly",
-      "tc_id": "GAP-003",
+      "tc_id": "5d4c248b-003",
       "scenario_id": "GAP-3",
       "requirement_id": "GAP-3",
       "l2_process": "Employee Lifecycle > Manage Absences > Manage Absence Donation",
@@ -299,7 +301,8 @@
         "Hire to Retire > Employee Lifecycle > Manage Absences > Manage Absence Donation"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Update Employee Demographic Information",
@@ -352,7 +355,7 @@
         }
       ],
       "expected_final_outcome": "Employee demographic information is updated successfully and reflected in the system",
-      "tc_id": "GAP-004",
+      "tc_id": "5d4c248b-004",
       "scenario_id": "GAP-4",
       "requirement_id": "GAP-4",
       "l2_process": "Employee Lifecycle > Manage Personal Information > Manage Demographic and Disability Information",
@@ -360,7 +363,8 @@
         "Hire to Retire > Employee Lifecycle > Manage Personal Information > Manage Demographic and Disability Information"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Update Family and Emergency Contacts",
@@ -413,7 +417,7 @@
         }
       ],
       "expected_final_outcome": "The employee's family and emergency contacts are updated successfully in the system",
-      "tc_id": "GAP-005",
+      "tc_id": "5d4c248b-005",
       "scenario_id": "GAP-5",
       "requirement_id": "GAP-5",
       "l2_process": "Employee Lifecycle > Manage Personal Information > Manage Family and Emergency Contacts",
@@ -421,7 +425,8 @@
         "Hire to Retire > Employee Lifecycle > Manage Personal Information > Manage Family and Emergency Contacts"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Update Employee Identification Information",
@@ -474,7 +479,7 @@
         }
       ],
       "expected_final_outcome": "Employee identification information is updated successfully and reflected in the system",
-      "tc_id": "GAP-006",
+      "tc_id": "5d4c248b-006",
       "scenario_id": "GAP-6",
       "requirement_id": "GAP-6",
       "l2_process": "Employee Lifecycle > Manage Personal Information > Manage Identification Information",
@@ -482,7 +487,8 @@
         "Hire to Retire > Employee Lifecycle > Manage Personal Information > Manage Identification Information"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Update Employee Contact Information",
@@ -535,7 +541,7 @@
         }
       ],
       "expected_final_outcome": "Employee contact information is updated successfully and reflected in the system",
-      "tc_id": "GAP-007",
+      "tc_id": "5d4c248b-007",
       "scenario_id": "GAP-7",
       "requirement_id": "GAP-7",
       "l2_process": "Employee Lifecycle > Manage Personal Information > Manage Contact Information",
@@ -543,7 +549,8 @@
         "Hire to Retire > Employee Lifecycle > Manage Personal Information > Manage Contact Information"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Route and Assign Employee Help Desk Issue",
@@ -604,7 +611,7 @@
         }
       ],
       "expected_final_outcome": "The employee help desk issue is successfully routed and assigned to a help desk agent for resolution",
-      "tc_id": "GAP-008",
+      "tc_id": "5d4c248b-008",
       "scenario_id": "GAP-8",
       "requirement_id": "GAP-8",
       "l2_process": "Employee Lifecycle > Provide Employee Help Desk Support > Route and Assign Issue",
@@ -612,7 +619,8 @@
         "Hire to Retire > Employee Lifecycle > Provide Employee Help Desk Support > Route and Assign Issue"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Employee Help Desk Support Issue Resolution",
@@ -674,7 +682,7 @@
         }
       ],
       "expected_final_outcome": "Employee issue successfully diagnosed and resolved by HR Help Desk Agent",
-      "tc_id": "GAP-009",
+      "tc_id": "5d4c248b-009",
       "scenario_id": "GAP-9",
       "requirement_id": "GAP-9",
       "l2_process": "Employee Lifecycle > Provide Employee Help Desk Support > Diagnose and Resolve Issue",
@@ -682,7 +690,8 @@
         "Hire to Retire > Employee Lifecycle > Provide Employee Help Desk Support > Diagnose and Resolve Issue"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Manage Help Desk Knowledge Base Article",
@@ -735,7 +744,7 @@
         }
       ],
       "expected_final_outcome": "The help desk knowledge base article is successfully updated and verified, demonstrating the ability to manage help desk knowledge base articles",
-      "tc_id": "GAP-010",
+      "tc_id": "5d4c248b-010",
       "scenario_id": "GAP-10",
       "requirement_id": "GAP-10",
       "l2_process": "Employee Lifecycle > Provide Employee Help Desk Support > Manage Help Desk Knowledge",
@@ -743,7 +752,8 @@
         "Hire to Retire > Employee Lifecycle > Provide Employee Help Desk Support > Manage Help Desk Knowledge"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

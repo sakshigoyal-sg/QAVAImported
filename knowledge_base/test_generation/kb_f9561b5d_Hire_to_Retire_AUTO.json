@@ -155,7 +155,7 @@
         }
       ],
       "expected_final_outcome": "The new dependent is successfully added to the employee's benefits plan, and the life event completes with an Approved status",
-      "tc_id": "GAP-011",
+      "tc_id": "f9561b5d-001",
       "scenario_id": "GAP-11",
       "requirement_id": "GAP-11",
       "l2_process": "Rewards Lifecycle > Manage Benefits Administration > Processing Life Events",
@@ -163,7 +163,8 @@
         "Hire to Retire > Rewards Lifecycle > Manage Benefits Administration > Processing Life Events"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

@@ -178,7 +178,7 @@
         }
       ],
       "expected_final_outcome": "Asset is successfully revalued to the new fair value, book value updated, and corresponding journal entry posted correctly",
-      "tc_id": "GAP-007",
+      "tc_id": "d76a81c0-001",
       "scenario_id": "GAP-7",
       "requirement_id": "GAP-7",
       "l2_process": "Asset Lifecycle Management > Utilize Assets > Revalue Assets",
@@ -186,7 +186,8 @@
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Revalue Assets"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

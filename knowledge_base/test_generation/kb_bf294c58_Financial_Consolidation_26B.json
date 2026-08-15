@@ -80,7 +80,8 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Maintain Asset Financial and Reporting Attributes",
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage BI Analytics and Reporting updates"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     }
   ]
 }

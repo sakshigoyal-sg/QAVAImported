@@ -188,7 +188,7 @@
         }
       ],
       "expected_final_outcome": "Payments for promotion 'Promo123' are authorized and a new claim is successfully created and visible in the Claims list",
-      "tc_id": "GAP-005",
+      "tc_id": "6342d84f-001",
       "scenario_id": "GAP-5",
       "requirement_id": "GAP-5",
       "l2_process": "Marketing > Manage Trade Promotions > Authorize Payments and Create Claims",
@@ -196,7 +196,8 @@
         "Target to Lead > Marketing > Manage Trade Promotions > Authorize Payments and Create Claims"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

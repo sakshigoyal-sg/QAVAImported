@@ -148,7 +148,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Report and Reconcile Asset Activities",
         "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Maintenance Work Orders"
-      ]
+      ],
+      "tc_id": "0255cf12-001",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create Supplier Manually and Add Active Address",
@@ -182,7 +184,9 @@
       "taxonomy_l3": [
         "Source to Pay > Sourcing > Manage Supplier Agreements > Create Supplier Agreement",
         "Source to Pay > Sourcing > Manage Supplier Contracts > Create Supplier Contract"
-      ]
+      ],
+      "tc_id": "0255cf12-002",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Electronic Payment Rejection When Bank Account Missing",
@@ -212,7 +216,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Administer Cloud Services > Administer Oracle Cloud Account & Services",
         "Hire to Retire > Rewards Lifecycle - Payroll > Manage Off-Cycle Payroll > Payment Reissue Request"
-      ]
+      ],
+      "tc_id": "0255cf12-003",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Self\u2011Service Supplier Registration via iSupplier Portal",
@@ -242,7 +248,9 @@
       "taxonomy_l3": [
         "Order to Cash > Materials Management and Logistics > Manage Inventory Operations > Manage Consigned Inventory from Supplier",
         "Order to Cash > Materials Management and Logistics > Manage Inventory Operations > Manage Supplier Managed Inventory from Supplier"
-      ]
+      ],
+      "tc_id": "0255cf12-004",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Change Supplier Qualification from Prospective to Spend Authorized",
@@ -272,7 +280,9 @@
       "taxonomy_l3": [
         "Order to Cash > Materials Management and Logistics > Manage Inventory Operations > Manage Consigned Inventory from Supplier",
         "Order to Cash > Materials Management and Logistics > Manage Inventory Operations > Manage Supplier Managed Inventory from Supplier"
-      ]
+      ],
+      "tc_id": "0255cf12-005",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Upload Supplier Contract Attachment",
@@ -306,7 +316,9 @@
       "taxonomy_l3": [
         "Source to Pay > Sourcing > Manage Supplier Contracts > Manage Supplier Contract Policy and Standards",
         "Source to Pay > Sourcing > Manage Supplier Contracts > Create Supplier Contract"
-      ]
+      ],
+      "tc_id": "0255cf12-006",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Capture Supplier Business Classification",
@@ -336,7 +348,9 @@
       "taxonomy_l3": [
         "Source to Pay > Sourcing > Manage Supplier Negotiations > Capture Supplier Response",
         "Source to Pay > Sourcing > Manage Supplier Agreements > Manage Supplier Agreement Standards and Business Rules"
-      ]
+      ],
+      "tc_id": "0255cf12-007",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Tag Supplier Products and Service Categories",
@@ -370,7 +384,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Establish Service Level Agreements",
         "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Portfolio > Conduct Feasibility Study for Each New, Changed or Decommissioned Service"
-      ]
+      ],
+      "tc_id": "0255cf12-008",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Edit Supplier Hierarchy Elements",
@@ -404,7 +420,9 @@
       "taxonomy_l3": [
         "Lead to Order > Sales > Manage Trading Community Information > Manage Hierarchy Information",
         "Order to Cash > Materials Management and Logistics > Manage Inventory Operations > Manage Consigned Inventory from Supplier"
-      ]
+      ],
+      "tc_id": "0255cf12-009",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Finance Role Assigns Bank Account to Supplier Site",
@@ -438,7 +456,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Financial Framework > Implement Finance Policies, Procedures & Regulations",
         "Cloud Service Management > Manage Cloud Service > Administer Cloud Services > Administer Oracle Cloud Account & Services"
-      ]
+      ],
+      "tc_id": "0255cf12-010",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "External Supplier Registration Pending Approval Workflow",
@@ -472,7 +492,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Employee Lifecycle > Add Resources > Manage Pending Worker",
         "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Manage Person Identifiers for External Applications"
-      ]
+      ],
+      "tc_id": "0255cf12-011",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Supplier Inventory Manager Uploads Production Report",
@@ -506,7 +528,9 @@
       "taxonomy_l3": [
         "Plan to Produce > Supply Chain Planning > Manage Planning Collaboration > Manage Contract Manufacturing Collaboration",
         "Order to Cash > Materials Management and Logistics > Manage Inventory Operations > Manage Consigned Inventory from Supplier"
-      ]
+      ],
+      "tc_id": "0255cf12-012",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Supply Chain Operations Manager Views Supplier Updates",
@@ -540,7 +564,9 @@
       "taxonomy_l3": [
         "Plan to Produce > Supply Chain Planning > Manage Planning Collaboration > Manage Contract Manufacturing Collaboration",
         "Plan to Produce > Supply Chain Planning > Manage Planning Collaboration > Manage Supply Collaboration Process"
-      ]
+      ],
+      "tc_id": "0255cf12-013",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "File\u2011Based Bulk Import Creates Incomplete Suppliers",
@@ -570,7 +596,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Secure Cloud Applications and Data > Manage Data",
         "Hire to Retire > Employee Lifecycle > Manage Workforce Records > Share Data Access"
-      ]
+      ],
+      "tc_id": "0255cf12-014",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Role\u2011Based Access: Buyer Can Request Supplier Creation but Cannot Approve",
@@ -600,7 +628,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Acquire Assets > Approve Asset Acquisition Request",
         "Source to Pay > Sourcing > Manage Supplier Agreements > Approve Supplier Agreement"
-      ]
+      ],
+      "tc_id": "0255cf12-015",
+      "lifecycle_status": "Generated"
     }
   ],
   "review_status": "approved",

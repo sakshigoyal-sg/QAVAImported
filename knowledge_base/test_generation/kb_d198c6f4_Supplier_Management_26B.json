@@ -80,7 +80,8 @@
       "taxonomy_l3": [
         "Target to Lead > Marketing > Manage Leads > Collect & Manage Contact Details",
         "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Background Checks with Partner Integration"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_id": "SUPP-002",
@@ -112,7 +113,8 @@
       "taxonomy_l3": [
         "Source to Pay > Sourcing > Manage Supplier Agreements > Create Supplier Agreement",
         "Source to Pay > Sourcing > Manage Supplier Contracts > Create Supplier Contract"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     }
   ]
 }

@@ -140,7 +140,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Skills and Knowledge > Manage Super User Network",
         "Risk and Compliance > Risk and Compliance > Manage Risks and Controls > Manage User Access Certification"
-      ]
+      ],
+      "tc_id": "5e27bc46-001",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Add Custom Property to Transcript",
@@ -171,7 +173,9 @@
       "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
       "source": "module_seed",
       "feature_tags": [],
-      "taxonomy_l3": []
+      "taxonomy_l3": [],
+      "tc_id": "5e27bc46-002",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Prevent Duplicate Custom Property on Transcript",
@@ -197,7 +201,9 @@
       "taxonomy_l3": [
         "Lead to Order > Sales > Manage Trading Community Data Quality > Identify Duplicate Trading Community Information",
         "Lead to Order > Sales > Manage Trading Community Data Quality > Resolve Duplicate Trading Community Information"
-      ]
+      ],
+      "tc_id": "5e27bc46-003",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Validate Deter Inclusion Overwrite Flag",
@@ -227,7 +233,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Establish Service Level Agreements",
         "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Portfolio > Conduct Feasibility Study for Each New, Changed or Decommissioned Service"
-      ]
+      ],
+      "tc_id": "5e27bc46-004",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Reject Invalid Deter Inclusion Overwrite Configuration",
@@ -253,7 +261,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Establish Service Level Agreements",
         "Cloud Service Management > Establish Cloud Service Governance > Generate Cloud Service Strategy > Approve/ Reject Business Case"
-      ]
+      ],
+      "tc_id": "5e27bc46-005",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create Project with Unique Namespace",
@@ -283,7 +293,9 @@
       "taxonomy_l3": [
         "Plan to Perform > Planning, Budgeting and Forecasting > Create and Distribute Plans and Budgets > Create Project Portfolio Plans",
         "Plan to Perform > Planning, Budgeting and Forecasting > Create and Update Financial Forecasts > Create Project Portfolio Forecasts"
-      ]
+      ],
+      "tc_id": "5e27bc46-006",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Reject Project Creation with Invalid Namespace Characters",
@@ -309,7 +321,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Establish Cloud Service Governance > Generate Cloud Service Strategy > Approve/ Reject Business Case",
         "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Portfolio > Approve/ Reject Change Request"
-      ]
+      ],
+      "tc_id": "5e27bc46-007",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Deploy Decision Service within Specific Namespace",
@@ -339,7 +353,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Accept Asset Custody and Deploy",
         "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Establish Service Level Agreements"
-      ]
+      ],
+      "tc_id": "5e27bc46-008",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Prevent Deployment to Conflicting Namespace",
@@ -364,7 +380,9 @@
       "feature_tags": [],
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Manage Asset Deployment"
-      ]
+      ],
+      "tc_id": "5e27bc46-009",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Reference Input Resolved in Decision Service Contract",
@@ -394,7 +412,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Establish Service Level Agreements",
         "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Contract Maintenance"
-      ]
+      ],
+      "tc_id": "5e27bc46-010",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Error When Required Reference Input Missing",
@@ -420,7 +440,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Establish Service Level Agreements",
         "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Complete Required Maintenance"
-      ]
+      ],
+      "tc_id": "5e27bc46-011",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Maximum Length Validation for Custom Property Name",
@@ -443,7 +465,9 @@
       "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
       "source": "module_seed",
       "feature_tags": [],
-      "taxonomy_l3": []
+      "taxonomy_l3": [],
+      "tc_id": "5e27bc46-012",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Enable Arabic UI via User Preference (No Opt\u2011In Required)",
@@ -473,7 +497,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Configuration Updates",
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Skills and Knowledge > Manage Super User Network"
-      ]
+      ],
+      "tc_id": "5e27bc46-013",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Integrate Decision Service with External REST Data Source",
@@ -503,7 +529,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Background Checks with Partner Integration",
         "Plan to Produce > Production > Define Manufacturing Environment > Integrate with Third-Party Systems"
-      ]
+      ],
+      "tc_id": "5e27bc46-014",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Reconcile Transcript Data Before and After Custom Property Update",
@@ -537,7 +565,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Report and Reconcile Asset Activities",
         "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Portfolio > Prioritise and Update OCA Services Roadmap"
-      ]
+      ],
+      "tc_id": "5e27bc46-015",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Decision Service Execution Time Within SLA",
@@ -567,7 +597,9 @@
       "taxonomy_l3": [
         "Request to Resolution > Customer Service > Analyze Customer Service > Analyze Customer Service Performance",
         "Request to Resolution > Customer Service > Analyze Customer Service > Analyze Field Service Performance"
-      ]
+      ],
+      "tc_id": "5e27bc46-016",
+      "lifecycle_status": "Generated"
     }
   ],
   "review_status": "approved",

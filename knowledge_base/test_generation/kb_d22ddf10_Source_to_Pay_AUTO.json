@@ -178,7 +178,7 @@
         }
       ],
       "expected_final_outcome": "Negotiation NEG-2023-001 is successfully awarded to Acme Corp with correct award details and status updated to 'Awarded'",
-      "tc_id": "GAP-009",
+      "tc_id": "d22ddf10-001",
       "scenario_id": "GAP-9",
       "requirement_id": "GAP-9",
       "l2_process": "Sourcing > Manage Supplier Negotiations > Award Negotiation",
@@ -186,7 +186,8 @@
         "Source to Pay > Sourcing > Manage Supplier Negotiations > Award Negotiation"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

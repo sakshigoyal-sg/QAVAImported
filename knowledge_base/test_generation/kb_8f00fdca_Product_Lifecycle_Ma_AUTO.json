@@ -151,7 +151,7 @@
         }
       ],
       "expected_final_outcome": "A new product concept 'EcoSmart Water Bottle' is created, attached with supporting document, submitted for review, and appears in the concepts list with status 'Submitted'",
-      "tc_id": "GAP-007",
+      "tc_id": "8f00fdca-001",
       "scenario_id": "GAP-7",
       "requirement_id": "GAP-7",
       "l2_process": "Product Management > Manage Product Innovation > Manage Product Concepts and Proposals",
@@ -159,7 +159,8 @@
         "Product Lifecycle Management > Product Management > Manage Product Innovation > Manage Product Concepts and Proposals"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

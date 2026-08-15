@@ -149,7 +149,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Configuration Updates",
         "Hire to Retire > Employee Lifecycle > Add Resources > Manage Employment Start Dates"
-      ]
+      ],
+      "tc_id": "09087eec-001",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Verify Termination Page is Redwood Enabled",
@@ -179,7 +181,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Employee Lifecycle > Add Resources > Manage Employment Start Dates",
         "Hire to Retire > Employee Lifecycle > Manage Labor Relations > Manage Employment Contracts"
-      ]
+      ],
+      "tc_id": "09087eec-002",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Access Termination Page When Disabled",
@@ -205,7 +209,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Secure Cloud Applications and Data > Manage Access",
         "Hire to Retire > Employee Lifecycle > Add Resources > Manage Employment Start Dates"
-      ]
+      ],
+      "tc_id": "09087eec-003",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Add New Assignment to Employee",
@@ -247,7 +253,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Track Asset Assignment and Location",
         "Hire to Retire > Employee Lifecycle > Add Resources > Hire or Rehire an Employee"
-      ]
+      ],
+      "tc_id": "09087eec-004",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Add Assignment with Overlapping Dates",
@@ -273,7 +281,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Employee Lifecycle > Add Resources > Manage Employment Start Dates",
         "Hire to Retire > Rewards Lifecycle > Manage Employee Benefits Enrollment > Manage Life Events with Employee Enrollment Opportunity"
-      ]
+      ],
+      "tc_id": "09087eec-005",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Boundary Test: Assignment Start Date Equals Existing Assignment End Date",
@@ -299,7 +309,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Employee Lifecycle > Add Resources > Manage Employment Start Dates",
         "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Manage Existing Assignment"
-      ]
+      ],
+      "tc_id": "09087eec-006",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Validate Mandatory Business Unit on Employee Creation",
@@ -333,7 +345,9 @@
       "taxonomy_l3": [
         "Record to Report > Financial Control > Maintain Accounting Master Data > Maintain Business Unit Data",
         "Cloud Service Management > Establish Cloud Service Governance > Generate Cloud Service Strategy > Approve/ Reject Business Case"
-      ]
+      ],
+      "tc_id": "09087eec-007",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create Employee Without Business Unit \u2013 Expect Failure",
@@ -359,7 +373,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Optimise Business Adoption of Cloud Services > Evaluate Proposed Cloud Service Updates > Create Proposal in Response to Business event/ Opportunity",
         "Record to Report > Financial Control > Maintain Accounting Master Data > Maintain Business Unit Data"
-      ]
+      ],
+      "tc_id": "09087eec-008",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "RBAC Access \u2013 Verify Manager Can View Direct Report",
@@ -393,7 +409,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Report and Reconcile Asset Activities",
         "Cloud Service Management > Manage Cloud Service > Secure Cloud Applications and Data > Manage Access"
-      ]
+      ],
+      "tc_id": "09087eec-009",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "RBAC Access \u2013 Verify Unauthorized User Cannot View Employee",
@@ -419,7 +437,9 @@
       "taxonomy_l3": [
         "Risk and Compliance > Risk and Compliance > Manage Risks and Controls > Manage User Access Certification",
         "Cloud Service Management > Manage Cloud Service > Secure Cloud Applications and Data > Manage Access"
-      ]
+      ],
+      "tc_id": "09087eec-010",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Terminate Employee and Verify Employment Status Update",
@@ -461,7 +481,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Employee Lifecycle > Manage Separations > Terminate Employee Work Relationship",
         "Acquire to Retire > Asset Lifecycle Management > Analyze Asset Lifecycle Management > Generate Asset Lifecycle Management Intelligence"
-      ]
+      ],
+      "tc_id": "09087eec-011",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Benefits Eligibility Based on Primary Assignment per Legal Entity",
@@ -491,7 +513,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Transfer Worker within the Same Legal Entity",
         "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Transfer Worker to a Different Legal Entity"
-      ]
+      ],
+      "tc_id": "09087eec-012",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Invalid Benefits Relationship \u2013 Expect Processing Error",
@@ -517,7 +541,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Employee Lifecycle > Add Resources > Manage Employment Start Dates",
         "Hire to Retire > Employee Lifecycle > Manage Labor Relations > Manage Employment Contracts"
-      ]
+      ],
+      "tc_id": "09087eec-013",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Enable Resign from Employment Page via Profile Values",
@@ -555,7 +581,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Configuration Updates",
         "Hire to Retire > Employee Lifecycle > Add Resources > Manage Employment Start Dates"
-      ]
+      ],
+      "tc_id": "09087eec-014",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Integration \u2013 Verify Payroll Excludes Terminated Employee",
@@ -585,7 +613,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Integration Updates",
         "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Background Checks with Partner Integration"
-      ]
+      ],
+      "tc_id": "09087eec-015",
+      "lifecycle_status": "Generated"
     }
   ],
   "review_status": "approved",

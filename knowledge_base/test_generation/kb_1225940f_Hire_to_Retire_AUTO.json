@@ -186,7 +186,7 @@
         }
       ],
       "expected_final_outcome": "Total Compensation Statement for Employee ID 1001 is successfully generated, appears in the Job Monitor as Completed, and the downloadable PDF contains accurate compensation data",
-      "tc_id": "GAP-001",
+      "tc_id": "1225940f-001",
       "scenario_id": "GAP-1",
       "requirement_id": "GAP-1",
       "l2_process": "Rewards Lifecycle > Manage Total Compensation > Generate Total Compensation Statements",
@@ -194,7 +194,8 @@
         "Hire to Retire > Rewards Lifecycle > Manage Total Compensation > Generate Total Compensation Statements"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create and Activate Team Wellness Goal",
@@ -264,7 +265,7 @@
         }
       ],
       "expected_final_outcome": "A new team wellness goal is successfully created, activated, and displayed in the Manage Team Wellness Goals list with correct details",
-      "tc_id": "GAP-012",
+      "tc_id": "1225940f-002",
       "scenario_id": "GAP-12",
       "requirement_id": "GAP-12",
       "l2_process": "Rewards Lifecycle > Manage Wellness > Manage Team Wellness Goals",
@@ -272,7 +273,8 @@
         "Hire to Retire > Rewards Lifecycle > Manage Wellness > Manage Team Wellness Goals"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

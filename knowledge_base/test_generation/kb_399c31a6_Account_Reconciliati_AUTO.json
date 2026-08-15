@@ -145,7 +145,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Administer Cloud Services > Administer Oracle Cloud Account & Services",
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Configuration Updates"
-      ]
+      ],
+      "tc_id": "399c31a6-001",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Bank Statement Reconciliation with Amount Mismatch",
@@ -179,7 +181,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Administer Cloud Services > Administer Oracle Cloud Account & Services",
         "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Background Checks with Partner Integration"
-      ]
+      ],
+      "tc_id": "399c31a6-002",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Prepare Receivable to GL Reconciliation Program Execution",
@@ -217,7 +221,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Administer Cloud Services > Administer Oracle Cloud Account & Services",
         "Hire to Retire > Employee Lifecycle > Manage Workforce Records > Manage Records Retention Program"
-      ]
+      ],
+      "tc_id": "399c31a6-003",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Run Receivable to GL Reconciliation After Preparation",
@@ -259,7 +265,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Administer Cloud Services > Administer Oracle Cloud Account & Services",
         "Lead to Order > Sales > Manage Sales Accounts > Create Account Plan"
-      ]
+      ],
+      "tc_id": "399c31a6-004",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Attempt Reconciliation Without Prior Data Preparation",
@@ -289,7 +297,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Administer Cloud Services > Administer Oracle Cloud Account & Services",
         "Cloud Service Management > Manage Cloud Service > Secure Cloud Applications and Data > Manage Data"
-      ]
+      ],
+      "tc_id": "399c31a6-005",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Large\u2011Volume Receivable to GL Reconciliation Performance",
@@ -319,7 +329,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Analyze Asset Lifecycle Management > Analyze Asset Lifecycle Management Performance",
         "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Financial Framework > Review Performance against Financial KPIs"
-      ]
+      ],
+      "tc_id": "399c31a6-006",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Reconciliation Failure Due to Missing GL Account Mapping",
@@ -349,7 +361,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Administer Cloud Services > Administer Oracle Cloud Account & Services",
         "Lead to Order > Sales > Manage Sales Accounts > Create Account Plan"
-      ]
+      ],
+      "tc_id": "399c31a6-007",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "InvOracle Integration Cloud Installments Appear in Reconciliation Report",
@@ -383,7 +397,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Report and Reconcile Asset Activities",
         "Cloud Service Management > Manage Cloud Service > Administer Cloud Services > Administer Oracle Cloud Account & Services"
-      ]
+      ],
+      "tc_id": "399c31a6-008",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Bank Account Assigned to Both Payables and Receivables Reconciles Correctly",
@@ -417,7 +433,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Administer Cloud Services > Administer Oracle Cloud Account & Services",
         "Lead to Order > Sales > Manage Sales Accounts > Create Account Plan"
-      ]
+      ],
+      "tc_id": "399c31a6-009",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Different Bank Accounts for Payables and Receivables Cause Mismatch",
@@ -451,7 +469,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Administer Cloud Services > Administer Oracle Cloud Account & Services",
         "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Transfer Worker to a Different Legal Entity"
-      ]
+      ],
+      "tc_id": "399c31a6-010",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Accrual Clearing After Receipt and Subsequent Reversal",
@@ -489,7 +509,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Administer Cloud Services > Administer Oracle Cloud Account & Services",
         "Lead to Order > Sales > Manage Sales Accounts > Create Account Plan"
-      ]
+      ],
+      "tc_id": "399c31a6-011",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Attempt Accrual Clearing Without Reversal After New Receipt",
@@ -515,7 +537,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Administer Cloud Services > Administer Oracle Cloud Account & Services",
         "Lead to Order > Sales > Manage Sales Accounts > Create Account Plan"
-      ]
+      ],
+      "tc_id": "399c31a6-012",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Data Access Change Sync Followed by JV Posting",
@@ -557,7 +581,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Employee Lifecycle > Manage Workforce Records > Share Data Access",
         "Record to Report > Financial Control > Maintain Accounting Master Data > Maintain Data Access Set Data"
-      ]
+      ],
+      "tc_id": "399c31a6-013",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Run Retrieval Latest Changes with Invalid Program Name",
@@ -587,7 +613,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Employee Lifecycle > Manage Workforce Records > Share Data Access",
         "Record to Report > Financial Control > Maintain Accounting Master Data > Maintain Data Access Set Data"
-      ]
+      ],
+      "tc_id": "399c31a6-014",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Intercompany Segment Values Influence Account Reconciliation",
@@ -621,7 +649,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Administer Cloud Services > Administer Oracle Cloud Account & Services",
         "Lead to Order > Sales > Manage Sales Accounts > Create Account Plan"
-      ]
+      ],
+      "tc_id": "399c31a6-015",
+      "lifecycle_status": "Generated"
     }
   ],
   "review_status": "approved",

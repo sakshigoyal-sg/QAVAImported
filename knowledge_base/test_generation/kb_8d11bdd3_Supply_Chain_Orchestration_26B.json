@@ -22,7 +22,7 @@
   },
   "test_cases": [
     {
-      "tc_name": "Create and Submit Supply Order with Valid Data — Supply Chain Orchestration",
+      "tc_name": "Create and Submit Supply Order with Valid Data \u2014 Supply Chain Orchestration",
       "test_type": "Positive",
       "priority": "P2",
       "preconditions": [
@@ -72,10 +72,12 @@
           "expected_result": "Supply Order status changes to Active, Submitted, or Approved as expected"
         }
       ],
-      "expected_final_outcome": "Supply Order is successfully created and submitted in Supply Chain Orchestration. Status reflects successful processing and record is visible in the Supply Chain Orchestration list view."
+      "expected_final_outcome": "Supply Order is successfully created and submitted in Supply Chain Orchestration. Status reflects successful processing and record is visible in the Supply Chain Orchestration list view.",
+      "tc_id": "kb_8d11b-001",
+      "lifecycle_status": "Generated"
     },
     {
-      "tc_name": "Submit Supply Order Without Required Demand Signal Source — Supply Chain Orchestration",
+      "tc_name": "Submit Supply Order Without Required Demand Signal Source \u2014 Supply Chain Orchestration",
       "test_type": "Negative",
       "priority": "P2",
       "preconditions": [
@@ -125,10 +127,12 @@
           "expected_result": "System displays validation error: 'Demand Signal Source is required.' Record is NOT saved. User remains on the form."
         }
       ],
-      "expected_final_outcome": "Oracle Fusion prevents submission of Supply Order without the required Demand Signal Source. An inline or banner validation error is shown and the record is not persisted."
+      "expected_final_outcome": "Oracle Fusion prevents submission of Supply Order without the required Demand Signal Source. An inline or banner validation error is shown and the record is not persisted.",
+      "tc_id": "kb_8d11b-002",
+      "lifecycle_status": "Generated"
     },
     {
-      "tc_name": "Orchestrate Supply for Item with Multi-Source Policy (Manufacturing + Purchase) — Supply Chain Orchestration",
+      "tc_name": "Orchestrate Supply for Item with Multi-Source Policy (Manufacturing + Purchase) \u2014 Supply Chain Orchestration",
       "test_type": "Boundary",
       "priority": "P3",
       "preconditions": [
@@ -178,7 +182,9 @@
           "expected_result": "System either accepts the boundary input with correct record creation, or displays a clear, user-friendly error indicating the boundary limit"
         }
       ],
-      "expected_final_outcome": "Oracle Fusion handles the boundary condition for Supply Order gracefully — either persisting valid boundary data or returning a descriptive validation message without crashing or losing data."
+      "expected_final_outcome": "Oracle Fusion handles the boundary condition for Supply Order gracefully \u2014 either persisting valid boundary data or returning a descriptive validation message without crashing or losing data.",
+      "tc_id": "kb_8d11b-003",
+      "lifecycle_status": "Generated"
     }
   ]
 }

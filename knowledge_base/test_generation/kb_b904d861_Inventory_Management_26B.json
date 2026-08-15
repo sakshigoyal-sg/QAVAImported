@@ -108,7 +108,9 @@
       "client_specific": "NO",
       "tpl_applicable": "NO",
       "coverage_status": "OK",
-      "feature_tags": []
+      "feature_tags": [],
+      "tc_id": "b904d861-001",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Receive against PO - Negative",
@@ -140,7 +142,9 @@
       "client_specific": "NO",
       "tpl_applicable": "NO",
       "coverage_status": "OK",
-      "feature_tags": []
+      "feature_tags": [],
+      "tc_id": "b904d861-002",
+      "lifecycle_status": "Generated"
     }
   ],
   "review_status": "approved",

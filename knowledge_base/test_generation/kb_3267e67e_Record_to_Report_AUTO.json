@@ -155,7 +155,7 @@
         }
       ],
       "expected_final_outcome": "The budget is successfully entered, saved, and visible in the Manage Budgets list without errors",
-      "tc_id": "GAP-001",
+      "tc_id": "3267e67e-001",
       "scenario_id": "GAP-1",
       "requirement_id": "GAP-1",
       "l2_process": "Financial Control > Manage Budgets > Enter Budgets",
@@ -163,7 +163,8 @@
         "Record to Report > Financial Control > Manage Budgets > Enter Budgets"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Monitor Existing Budget - Verify Budget Details",
@@ -241,7 +242,7 @@
         }
       ],
       "expected_final_outcome": "The specified budget is successfully located, its details match the expected values, and the monitor functionality operates correctly",
-      "tc_id": "GAP-002",
+      "tc_id": "3267e67e-002",
       "scenario_id": "GAP-2",
       "requirement_id": "GAP-2",
       "l2_process": "Financial Control > Manage Budgets > Monitor Budgets",
@@ -249,7 +250,8 @@
         "Record to Report > Financial Control > Manage Budgets > Monitor Budgets"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Close an Open Budget Successfully",
@@ -327,7 +329,7 @@
         }
       ],
       "expected_final_outcome": "The selected open budget 'FY2025 Budget' is successfully closed, its status updates to Closed, and no error messages are shown",
-      "tc_id": "GAP-003",
+      "tc_id": "3267e67e-003",
       "scenario_id": "GAP-3",
       "requirement_id": "GAP-3",
       "l2_process": "Financial Control > Manage Budgets > Close Budgets",
@@ -335,7 +337,8 @@
         "Record to Report > Financial Control > Manage Budgets > Close Budgets"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create and Verify Funds Reservation",
@@ -406,7 +409,7 @@
         }
       ],
       "expected_final_outcome": "A new funds reservation is created, approved, and correctly reflected in the budget, confirming that the Manage Funds Reservations process works as expected",
-      "tc_id": "GAP-004",
+      "tc_id": "3267e67e-004",
       "scenario_id": "GAP-4",
       "requirement_id": "GAP-4",
       "l2_process": "Financial Control > Manage Budgets > Manage Funds Reservations",
@@ -414,7 +417,8 @@
         "Record to Report > Financial Control > Manage Budgets > Manage Funds Reservations"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create Allocation and Periodic Entry for Sales Revenue",
@@ -523,7 +527,7 @@
         }
       ],
       "expected_final_outcome": "Allocation and linked periodic entry are successfully created, saved, and visible in their respective listings without errors, ready for the next posting cycle",
-      "tc_id": "GAP-005",
+      "tc_id": "3267e67e-005",
       "scenario_id": "GAP-5",
       "requirement_id": "GAP-5",
       "l2_process": "Financial Control > Capture Transactions > Define Allocations and Periodic Entries",
@@ -531,7 +535,8 @@
         "Record to Report > Financial Control > Capture Transactions > Define Allocations and Periodic Entries"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create and Verify New Subledger in Manage Subledger",
@@ -602,7 +607,7 @@
         }
       ],
       "expected_final_outcome": "A new subledger is created, appears in the Manage Subledger list with Status 'Active', and passes validation without errors",
-      "tc_id": "GAP-006",
+      "tc_id": "3267e67e-006",
       "scenario_id": "GAP-6",
       "requirement_id": "GAP-6",
       "l2_process": "Financial Control > Capture Transactions > Manage Subledgers",
@@ -610,7 +615,8 @@
         "Record to Report > Financial Control > Capture Transactions > Manage Subledgers"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

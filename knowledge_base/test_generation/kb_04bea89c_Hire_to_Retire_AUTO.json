@@ -170,7 +170,7 @@
         }
       ],
       "expected_final_outcome": "Dependent Jane Doe is certified for benefits participation without any suspension, and the certification is recorded correctly in the audit trail",
-      "tc_id": "GAP-003",
+      "tc_id": "04bea89c-001",
       "scenario_id": "GAP-3",
       "requirement_id": "GAP-3",
       "l2_process": "Rewards Lifecycle > Manage Benefits Certification > Manage Dependent/Participation Certification W/O Suspension",
@@ -178,7 +178,8 @@
         "Hire to Retire > Rewards Lifecycle > Manage Benefits Certification > Manage Dependent/Participation Certification W/O Suspension"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create New Benefits Billing Record for Active Employee",
@@ -232,7 +233,7 @@
         }
       ],
       "expected_final_outcome": "Benefits billing record is successfully created for the active employee and is visible in the Manage Benefits Billing list with correct information and an 'Active' status",
-      "tc_id": "GAP-014",
+      "tc_id": "04bea89c-002",
       "scenario_id": "GAP-14",
       "requirement_id": "GAP-14",
       "l2_process": "Rewards Lifecycle > Manage Benefits Administration > Manage Benefits Billing",
@@ -240,7 +241,8 @@
         "Hire to Retire > Rewards Lifecycle > Manage Benefits Administration > Manage Benefits Billing"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

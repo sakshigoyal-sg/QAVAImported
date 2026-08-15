@@ -186,7 +186,9 @@
         "Lead to Order > Sales > Pursue Leads and Opportunities > Optimize All Automated Lead to Order Campaigns"
       ],
       "source": "e2e_flow_seed",
-      "feature_tags": []
+      "feature_tags": [],
+      "tc_id": "68373f82-001",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "E2E: Freight Sourcing and Rate Generation for New Lane",
@@ -263,7 +265,9 @@
         "Hire to Retire > Applicant Lifecycle > Source and Manage Candidates > Manage Agency Sourcing"
       ],
       "source": "e2e_flow_seed",
-      "feature_tags": []
+      "feature_tags": [],
+      "tc_id": "68373f82-002",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "E2E: 3PL Outbound Shipment Request and Confirmation",
@@ -339,7 +343,9 @@
         "Lead to Order > Sales > Pursue Leads and Opportunities > Optimize All Automated Lead to Order Campaigns"
       ],
       "source": "e2e_flow_seed",
-      "feature_tags": []
+      "feature_tags": [],
+      "tc_id": "68373f82-003",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "E2E: Freight Invoice Matching and Payment",
@@ -412,7 +418,9 @@
         "Acquire to Retire > Lease Management > Manage Leased Assets > Manage Lease Payments"
       ],
       "source": "e2e_flow_seed",
-      "feature_tags": []
+      "feature_tags": [],
+      "tc_id": "68373f82-004",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "E2E: Change Transportation Order and Re-plan Shipment",
@@ -482,7 +490,9 @@
         "Lead to Order > Sales > Pursue Leads and Opportunities > Optimize All Automated Lead to Order Campaigns"
       ],
       "source": "e2e_flow_seed",
-      "feature_tags": []
+      "feature_tags": [],
+      "tc_id": "68373f82-005",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "E2E: Inbound Sales Order with Third-Party Freight Rate Shopping",
@@ -553,7 +563,9 @@
         "Lead to Order > Sales > Manage Sales Planning and Forecasting > Establish Sales Plan"
       ],
       "source": "e2e_flow_seed",
-      "feature_tags": []
+      "feature_tags": [],
+      "tc_id": "68373f82-006",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "E2E: Manage Fleet Capacity and Availability for Planning",
@@ -618,7 +630,9 @@
         "Order to Cash > Materials Management and Logistics > Manage Outbound Materials Management > Plan and Manage Shipments and Loads"
       ],
       "source": "e2e_flow_seed",
-      "feature_tags": []
+      "feature_tags": [],
+      "tc_id": "68373f82-007",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "E2E: Shipment Appointment Scheduling and Management",
@@ -688,7 +702,9 @@
         "Order to Cash > Transportation Management > Manage Booking / Tendering > Manage Shipment Appointments"
       ],
       "source": "e2e_flow_seed",
-      "feature_tags": []
+      "feature_tags": [],
+      "tc_id": "68373f82-008",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "E2E: Analyze Transportation Performance and Costs",
@@ -758,7 +774,9 @@
         "Order to Cash > Order Fulfillment > Analyze Order Fulfillment > Analyze Order Fulfillment Performance"
       ],
       "source": "e2e_flow_seed",
-      "feature_tags": []
+      "feature_tags": [],
+      "tc_id": "68373f82-009",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "E2E: Set Up Transportation Workflow and Rules",
@@ -836,7 +854,9 @@
         "Plan to Produce > Supply Chain Planning > Manage Order Promising > Manage Order Promising Rules"
       ],
       "source": "e2e_flow_seed",
-      "feature_tags": []
+      "feature_tags": [],
+      "tc_id": "68373f82-010",
+      "lifecycle_status": "Generated"
     }
   ],
   "review_status": "approved",

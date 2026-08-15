@@ -158,7 +158,7 @@
         }
       ],
       "expected_final_outcome": "The quality inspection results are successfully recorded and the inspection status updates to Completed",
-      "tc_id": "GAP-005",
+      "tc_id": "e1450a4d-001",
       "scenario_id": "GAP-5",
       "requirement_id": "GAP-5",
       "l2_process": "Supply Chain Planning > Manage Enterprise Quality > Collect Quality Inspection Results",
@@ -166,7 +166,8 @@
         "Plan to Produce > Supply Chain Planning > Manage Enterprise Quality > Collect Quality Inspection Results"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

@@ -149,7 +149,7 @@
         }
       ],
       "expected_final_outcome": "A new manufacturing process named 'TestProcess1' is successfully defined within the 'TestEnv1' environment and is visible in the process list without any validation or system errors",
-      "tc_id": "GAP-005",
+      "tc_id": "0c03df72-001",
       "scenario_id": "GAP-5",
       "requirement_id": "GAP-5",
       "l2_process": "Production > Define Manufacturing Environment > Define Manufacturing Processes",
@@ -157,7 +157,8 @@
         "Plan to Produce > Production > Define Manufacturing Environment > Define Manufacturing Processes"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

@@ -148,7 +148,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Rewards Lifecycle - Payroll > Manage On-Cycle Post Payroll Processing > Manage Outbound Interfaces",
         "Order to Cash > Order Fulfillment > Manage Fulfilment > Fulfill via Drop Shipment"
-      ]
+      ],
+      "tc_id": "bc701d17-001",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Outbound Message Not Stored When Message Storage Disabled",
@@ -178,7 +180,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Configuration Updates",
         "Hire to Retire > Rewards Lifecycle - Payroll > Manage On-Cycle Post Payroll Processing > Manage Outbound Interfaces"
-      ]
+      ],
+      "tc_id": "bc701d17-002",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Payload Logging At Maximum Size Boundary",
@@ -208,7 +212,9 @@
       "taxonomy_l3": [
         "Plan to Produce > Supply Chain Planning > Manage Planning Collaboration > Maintain Planning Collaboration Process",
         "Plan to Produce > Supply Chain Planning > Manage Planning Collaboration > Manage Planning Collaboration Inputs"
-      ]
+      ],
+      "tc_id": "bc701d17-003",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Payload Not Logged When Exceeding Maximum Size",
@@ -238,7 +244,9 @@
       "taxonomy_l3": [
         "Plan to Produce > Supply Chain Planning > Manage Planning Collaboration > Maintain Planning Collaboration Process",
         "Plan to Produce > Supply Chain Planning > Manage Planning Collaboration > Manage Planning Collaboration Inputs"
-      ]
+      ],
+      "tc_id": "bc701d17-004",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Update Global Sender ID and Verify Outbound Messages",
@@ -272,7 +280,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Portfolio > Prioritise and Update OCA Services Roadmap",
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Testing > Update Testing Strategy and Procedures to Incorporate Cloud Solution Architecture"
-      ]
+      ],
+      "tc_id": "bc701d17-005",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Send B2B Message Using OAuth 2.0 Authorization",
@@ -306,7 +316,9 @@
       "taxonomy_l3": [
         "Plan to Produce > Supply Chain Planning > Manage Planning Collaboration > Maintain Planning Collaboration Process",
         "Plan to Produce > Supply Chain Planning > Manage Planning Collaboration > Manage Planning Collaboration Inputs"
-      ]
+      ],
+      "tc_id": "bc701d17-006",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Process Inbound Change Purchase Order Message",
@@ -340,7 +352,9 @@
       "taxonomy_l3": [
         "Source to Pay > Purchasing > Manage Purchase Orders > Create Purchase Order",
         "Source to Pay > Purchasing > Manage Purchase Orders > Approve Purchase Order"
-      ]
+      ],
+      "tc_id": "bc701d17-007",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Reject Unsupported Inbound Message Type",
@@ -370,7 +384,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Establish Cloud Service Governance > Generate Cloud Service Strategy > Approve/ Reject Business Case",
         "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Portfolio > Approve/ Reject Change Request"
-      ]
+      ],
+      "tc_id": "bc701d17-008",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Default Service Provider Populates Trading Partner Dialog",
@@ -396,7 +412,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Establish Service Level Agreements",
         "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Portfolio > Conduct Feasibility Study for Each New, Changed or Decommissioned Service"
-      ]
+      ],
+      "tc_id": "bc701d17-009",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Attachment Size Exceeds Maximum Limit",
@@ -426,7 +444,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Rewards Lifecycle - Payroll > Manage On-Cycle Post Payroll Processing > Manage Outbound Interfaces",
         "Order to Cash > Order Fulfillment > Manage Fulfilment > Manage Outbound Logistics"
-      ]
+      ],
+      "tc_id": "bc701d17-010",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Immediate Processing with Minimum In\u2011Process Duration Set to Zero",
@@ -456,7 +476,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Background Checks with Partner Integration",
         "Hire to Retire > Employee Lifecycle > Manage Absences > Manage Absence Processing"
-      ]
+      ],
+      "tc_id": "bc701d17-011",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Delayed Outbound Processing Due to High Minimum In\u2011Process Duration",
@@ -490,7 +512,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Employee Lifecycle > Manage Absences > Manage Absence Processing",
         "Hire to Retire > Rewards Lifecycle > Manage Benefits Administration > Processing Life Events"
-      ]
+      ],
+      "tc_id": "bc701d17-012",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Include User\u2011Defined Shipment Attributes via REST Resource",
@@ -524,7 +548,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Maintain Asset Attributes",
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Maintain Asset Financial and Reporting Attributes"
-      ]
+      ],
+      "tc_id": "bc701d17-013",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Send Brazil Tax Authority Notification Using Redwood Setup",
@@ -558,7 +584,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Rewards Lifecycle - Payroll > Manage On-Cycle Post Payroll Processing > Manage Outbound Interfaces",
         "Order to Cash > Order Fulfillment > Manage Fulfilment > Manage Outbound Logistics"
-      ]
+      ],
+      "tc_id": "bc701d17-014",
+      "lifecycle_status": "Generated"
     }
   ],
   "review_status": "approved",

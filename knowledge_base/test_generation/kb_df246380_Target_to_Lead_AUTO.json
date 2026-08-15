@@ -171,7 +171,7 @@
         }
       ],
       "expected_final_outcome": "High-level objective, its initiative, and the allocated budget are successfully created, linked, and budget is submitted for approval within the selected Marketing Strategy.",
-      "tc_id": "GAP-003",
+      "tc_id": "df246380-001",
       "scenario_id": "GAP-3",
       "requirement_id": "GAP-3",
       "l2_process": "Marketing > Define Marketing Strategy, Plan and Budget > Define High-Level Objectives and Initiatives and Establish Budgets",
@@ -179,7 +179,8 @@
         "Target to Lead > Marketing > Define Marketing Strategy, Plan and Budget > Define High-Level Objectives and Initiatives and Establish Budgets"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Connect Tactical Campaign to Journey",
@@ -265,7 +266,7 @@
         }
       ],
       "expected_final_outcome": "The tactical campaign \"Spring Promo Campaign\" is successfully linked to the \"Customer Acquisition Journey\" and visible in the campaign's Journeys tab",
-      "tc_id": "GAP-014",
+      "tc_id": "df246380-002",
       "scenario_id": "GAP-14",
       "requirement_id": "GAP-14",
       "l2_process": "Marketing > Develop Tactical Campaigns > Connect Campaigns into Journeys",
@@ -273,7 +274,8 @@
         "Target to Lead > Marketing > Develop Tactical Campaigns > Connect Campaigns into Journeys"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

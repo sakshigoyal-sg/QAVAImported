@@ -148,7 +148,9 @@
       "taxonomy_l3": [
         "Risk and Compliance > Risk and Compliance > Manage Risks and Controls > Create and Monitor Application Configuration Controls",
         "Acquire to Retire > Lease Management > Manage Leased Assets > Create Lease"
-      ]
+      ],
+      "tc_id": "bad4e64e-001",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Associate Absence Category to Existing Absence Type",
@@ -182,7 +184,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Configuration Updates",
         "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Manage Existing Assignment"
-      ]
+      ],
+      "tc_id": "bad4e64e-002",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Enforce Absence Certification Requirement",
@@ -212,7 +216,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Employee Lifecycle > Manage Absences > Maintain Absence Enrollments",
         "Hire to Retire > Employee Lifecycle > Manage Absences > Manage Absence Processing"
-      ]
+      ],
+      "tc_id": "bad4e64e-003",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create Absence Plan with Accrual Rules",
@@ -246,7 +252,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Employee Lifecycle > Determine Staffing Strategy > Create and Maintain Workload Plans",
         "Lead to Order > Sales > Manage Sales Accounts > Create Account Plan"
-      ]
+      ],
+      "tc_id": "bad4e64e-004",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Validate Rate Definition Integration with Payroll",
@@ -276,7 +284,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Background Checks with Partner Integration",
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Integration Updates"
-      ]
+      ],
+      "tc_id": "bad4e64e-005",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Eligibility Profile Restricts Plan Enrollment",
@@ -306,7 +316,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Plan Capital Assets > Establish Capital Plan",
         "Cloud Service Management > Manage Cloud Service > Plan Cloud Service Updates > Maintain 52 Week Rolling Plan"
-      ]
+      ],
+      "tc_id": "bad4e64e-006",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Record Absence for Active Future Assignment",
@@ -340,7 +352,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Acquire Assets > Record Asset Acquisition",
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Track Asset Assignment and Location"
-      ]
+      ],
+      "tc_id": "bad4e64e-007",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Prevent Future Assignment Absence When Flag Disabled",
@@ -374,7 +388,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Track Asset Assignment and Location",
         "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Manage Temporary Assignment"
-      ]
+      ],
+      "tc_id": "bad4e64e-008",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Restrict Past Assignment Absence Beyond Effective Days",
@@ -408,7 +424,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Track Asset Assignment and Location",
         "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Manage Temporary Assignment"
-      ]
+      ],
+      "tc_id": "bad4e64e-009",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Automatic Evaluate Absences on Entry",
@@ -438,7 +456,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Employee Lifecycle > Manage Absences > Manage Absence Processing",
         "Acquire to Retire > Asset Lifecycle Management > Plan Capital Assets > Evaluate Buy, Build, Lease Alternatives"
-      ]
+      ],
+      "tc_id": "bad4e64e-010",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Manual Evaluate Absences for Special Condition",
@@ -468,7 +488,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Employee Lifecycle > Manage Absences > Manage Absence Processing",
         "Acquire to Retire > Asset Lifecycle Management > Plan Capital Assets > Evaluate Buy, Build, Lease Alternatives"
-      ]
+      ],
+      "tc_id": "bad4e64e-011",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Bulk Withdraw Accruals and Verify Balance Adjustments",
@@ -502,7 +524,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Determine Maintenance Requirements",
         "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Forecast Maintenance Requirements"
-      ]
+      ],
+      "tc_id": "bad4e64e-012",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Generate Daily Breakdown Report for Specific Absence Type",
@@ -532,7 +556,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Employee Lifecycle > Manage Absences > Report and Analyze Absence Data",
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Maintain Asset Financial and Reporting Attributes"
-      ]
+      ],
+      "tc_id": "bad4e64e-013",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Load Mass Absence Entries via HCM Data Loader",
@@ -566,7 +592,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Employee Lifecycle > Manage Absences > Report and Analyze Absence Data",
         "Cloud Service Management > Manage Cloud Service > Secure Cloud Applications and Data > Manage Data"
-      ]
+      ],
+      "tc_id": "bad4e64e-014",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "HR Specialist Can Record Absence Despite Future Assignment Restrictions",
@@ -600,7 +628,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Acquire Assets > Record Asset Acquisition",
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Track Asset Assignment and Location"
-      ]
+      ],
+      "tc_id": "bad4e64e-015",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Validate Absence Plan Rate Definition Absence When Rate Missing",
@@ -630,7 +660,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Plan Capital Assets > Establish Capital Plan",
         "Cloud Service Management > Manage Cloud Service > Plan Cloud Service Updates > Maintain 52 Week Rolling Plan"
-      ]
+      ],
+      "tc_id": "bad4e64e-016",
+      "lifecycle_status": "Generated"
     }
   ],
   "review_status": "approved",

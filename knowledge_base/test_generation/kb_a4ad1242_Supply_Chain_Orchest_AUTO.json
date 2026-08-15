@@ -141,7 +141,9 @@
       "taxonomy_l3": [
         "Plan to Produce > Supply Chain Planning > Analyze Supply Chain Planning > Generate Supply Chain Planning Intelligence",
         "Plan to Produce > Supply Chain Planning > Analyze Supply Chain Planning > Analyze Supply Chain Planning Performance"
-      ]
+      ],
+      "tc_id": "a4ad1242-001",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Supplier Commit Update by Planner",
@@ -171,7 +173,9 @@
       "taxonomy_l3": [
         "Plan to Produce > Supply Chain Planning > Analyze Supply Chain Planning > Generate Supply Chain Planning Intelligence",
         "Plan to Produce > Supply Chain Planning > Analyze Supply Chain Planning > Analyze Supply Chain Planning Performance"
-      ]
+      ],
+      "tc_id": "a4ad1242-002",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Negative: Publish Forecast with Missing Supplier Site",
@@ -197,7 +201,9 @@
       "taxonomy_l3": [
         "Plan to Produce > Supply Chain Planning > Analyze Supply Chain Planning > Generate Supply Chain Planning Intelligence",
         "Plan to Produce > Supply Chain Planning > Analyze Supply Chain Planning > Analyze Supply Chain Planning Performance"
-      ]
+      ],
+      "tc_id": "a4ad1242-003",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Back-to-Back Orchestration Assignment",
@@ -227,7 +233,9 @@
       "taxonomy_l3": [
         "Plan to Produce > Supply Chain Planning > Analyze Supply Chain Planning > Generate Supply Chain Planning Intelligence",
         "Plan to Produce > Supply Chain Planning > Analyze Supply Chain Planning > Analyze Supply Chain Planning Performance"
-      ]
+      ],
+      "tc_id": "a4ad1242-004",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Boundary: Zero Quantity Forecast Publish",
@@ -253,7 +261,9 @@
       "taxonomy_l3": [
         "Plan to Produce > Supply Chain Planning > Analyze Supply Chain Planning > Generate Supply Chain Planning Intelligence",
         "Plan to Produce > Supply Chain Planning > Analyze Supply Chain Planning > Analyze Supply Chain Planning Performance"
-      ]
+      ],
+      "tc_id": "a4ad1242-005",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Exception: Decomposition Failure Handling",
@@ -283,7 +293,9 @@
       "taxonomy_l3": [
         "Plan to Produce > Supply Chain Planning > Analyze Supply Chain Planning > Generate Supply Chain Planning Intelligence",
         "Plan to Produce > Supply Chain Planning > Analyze Supply Chain Planning > Analyze Supply Chain Planning Performance"
-      ]
+      ],
+      "tc_id": "a4ad1242-006",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Integration: Supply Plan Transfer to Collaboration Interface",
@@ -313,7 +325,9 @@
       "taxonomy_l3": [
         "Plan to Produce > Supply Chain Planning > Manage Supply Planning > Simulate Supply Plan Changes",
         "Plan to Produce > Supply Chain Planning > Manage Supply Planning > Analyze Supply Plan"
-      ]
+      ],
+      "tc_id": "a4ad1242-007",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Contract Manufacturing Work Order Creation",
@@ -343,7 +357,9 @@
       "taxonomy_l3": [
         "Plan to Produce > Supply Chain Planning > Manage Planning Collaboration > Manage Contract Manufacturing Collaboration",
         "Plan to Produce > Supply Chain Planning > Manage Planning Collaboration > Manage Supply Collaboration Process"
-      ]
+      ],
+      "tc_id": "a4ad1242-008",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Negative: Work Order Creation with Missing Pricing",
@@ -369,7 +385,9 @@
       "taxonomy_l3": [
         "Plan to Produce > Supply Chain Planning > Manage Planning Collaboration > Manage Contract Manufacturing Collaboration",
         "Plan to Produce > Supply Chain Planning > Manage Planning Collaboration > Manage Supply Collaboration Process"
-      ]
+      ],
+      "tc_id": "a4ad1242-009",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Real\u2011Time Progress Tracking Update",
@@ -399,7 +417,9 @@
       "taxonomy_l3": [
         "Plan to Produce > Supply Chain Planning > Analyze Supply Chain Planning > Generate Supply Chain Planning Intelligence",
         "Plan to Produce > Supply Chain Planning > Analyze Supply Chain Planning > Analyze Supply Chain Planning Performance"
-      ]
+      ],
+      "tc_id": "a4ad1242-010",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Exception: Supplier Commit Rejection",
@@ -429,7 +449,9 @@
       "taxonomy_l3": [
         "Plan to Produce > Supply Chain Planning > Analyze Supply Chain Planning > Generate Supply Chain Planning Intelligence",
         "Plan to Produce > Supply Chain Planning > Analyze Supply Chain Planning > Analyze Supply Chain Planning Performance"
-      ]
+      ],
+      "tc_id": "a4ad1242-011",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Configuration: Enable Purchase Order Instead of Transfer Order",
@@ -459,7 +481,9 @@
       "taxonomy_l3": [
         "Plan to Produce > Supply Chain Planning > Analyze Supply Chain Planning > Generate Supply Chain Planning Intelligence",
         "Plan to Produce > Supply Chain Planning > Analyze Supply Chain Planning > Analyze Supply Chain Planning Performance"
-      ]
+      ],
+      "tc_id": "a4ad1242-012",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Reconciliation: Supplier Commit Pull into Supply Planning",
@@ -489,7 +513,9 @@
       "taxonomy_l3": [
         "Plan to Produce > Supply Chain Planning > Analyze Supply Chain Planning > Generate Supply Chain Planning Intelligence",
         "Plan to Produce > Supply Chain Planning > Analyze Supply Chain Planning > Analyze Supply Chain Planning Performance"
-      ]
+      ],
+      "tc_id": "a4ad1242-013",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Negative: Orchestration Process Assignment Failure",
@@ -519,7 +545,9 @@
       "taxonomy_l3": [
         "Plan to Produce > Supply Chain Planning > Analyze Supply Chain Planning > Generate Supply Chain Planning Intelligence",
         "Plan to Produce > Supply Chain Planning > Analyze Supply Chain Planning > Analyze Supply Chain Planning Performance"
-      ]
+      ],
+      "tc_id": "a4ad1242-014",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Boundary: Maximum Forecast Quantity Publish",
@@ -545,7 +573,9 @@
       "taxonomy_l3": [
         "Plan to Produce > Supply Chain Planning > Analyze Supply Chain Planning > Generate Supply Chain Planning Intelligence",
         "Plan to Produce > Supply Chain Planning > Analyze Supply Chain Planning > Analyze Supply Chain Planning Performance"
-      ]
+      ],
+      "tc_id": "a4ad1242-015",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Integration: B2B Messaging of Forecast to Supplier",
@@ -575,7 +605,9 @@
       "taxonomy_l3": [
         "Plan to Produce > Supply Chain Planning > Analyze Supply Chain Planning > Generate Supply Chain Planning Intelligence",
         "Plan to Produce > Supply Chain Planning > Analyze Supply Chain Planning > Analyze Supply Chain Planning Performance"
-      ]
+      ],
+      "tc_id": "a4ad1242-016",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Exception: Automatic Submission Failure Handling for OEM Report",
@@ -605,7 +637,9 @@
       "taxonomy_l3": [
         "Plan to Produce > Supply Chain Planning > Manage Planning Collaboration > Manage Contract Manufacturing Collaboration",
         "Plan to Produce > Supply Chain Planning > Analyze Supply Chain Planning > Generate Supply Chain Planning Intelligence"
-      ]
+      ],
+      "tc_id": "a4ad1242-017",
+      "lifecycle_status": "Generated"
     }
   ],
   "review_status": "approved",

@@ -161,7 +161,7 @@
         }
       ],
       "expected_final_outcome": "Supplier negotiation transitions from 'Pending Approval' to 'Approved' and audit records reflect the approval action",
-      "tc_id": "GAP-003",
+      "tc_id": "730bd195-001",
       "scenario_id": "GAP-3",
       "requirement_id": "GAP-3",
       "l2_process": "Sourcing > Manage Supplier Negotiations > Approve Negotiation",
@@ -169,7 +169,8 @@
         "Source to Pay > Sourcing > Manage Supplier Negotiations > Approve Negotiation"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create Supplier Qualification Positive Flow",
@@ -255,7 +256,7 @@
         }
       ],
       "expected_final_outcome": "Supplier qualification is successfully created and displayed, confirming the Manage Supplier Qualifications process works as intended",
-      "tc_id": "GAP-014",
+      "tc_id": "730bd195-002",
       "scenario_id": "GAP-14",
       "requirement_id": "GAP-14",
       "l2_process": "Sourcing > Manage Supplier Information > Manage Supplier Qualifications",
@@ -263,7 +264,8 @@
         "Source to Pay > Sourcing > Manage Supplier Information > Manage Supplier Qualifications"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

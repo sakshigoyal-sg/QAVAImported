@@ -81,7 +81,8 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Complete Required Maintenance",
         "Hire to Retire > Applicant Lifecycle > Onboard Resources > Complete New Hire Onboarding"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_id": "AP-002",
@@ -125,7 +126,8 @@
       "taxonomy_l3": [
         "Source to Pay > Sourcing > Manage Supplier Agreements > Create Supplier Agreement",
         "Source to Pay > Sourcing > Manage Supplier Contracts > Create Supplier Contract"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_id": "AP-003",
@@ -157,7 +159,8 @@
       "taxonomy_l3": [
         "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Background Checks with Partner Integration",
         "Hire to Retire > Rewards Lifecycle > Manage Employee Benefits Enrollment > Manage Life Events with Employee Enrollment Opportunity"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     }
   ]
 }

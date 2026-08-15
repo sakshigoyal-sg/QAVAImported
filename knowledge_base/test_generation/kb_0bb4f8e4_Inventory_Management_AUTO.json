@@ -478,7 +478,8 @@
       "summary": "SCM - Inventory Management - Capture Serial Number - Boundary",
       "l2_process": "Inventory Management",
       "tpl_applicable": "YES",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "SCM - Inventory Management - Capture Serial Number - Negative",
@@ -546,7 +547,8 @@
       "summary": "SCM - Inventory Management - Capture Serial Number - Negative",
       "l2_process": "Inventory Management",
       "tpl_applicable": "YES",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "SCM - Inventory Management - Capture Serial Number - Positive",
@@ -620,7 +622,8 @@
       "summary": "SCM - Inventory Management - Capture Serial Number - Positive",
       "l2_process": "Inventory Management",
       "tpl_applicable": "YES",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "SCM - Inventory Management - Create Purchase Order - Boundary",
@@ -688,7 +691,8 @@
       "summary": "SCM - Inventory Management - Create Purchase Order - Boundary",
       "l2_process": "Inventory Management",
       "tpl_applicable": "YES",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "SCM - Inventory Management - Create Purchase Order - Negative",
@@ -756,7 +760,8 @@
       "summary": "SCM - Inventory Management - Create Purchase Order - Negative",
       "l2_process": "Inventory Management",
       "tpl_applicable": "YES",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "SCM - Inventory Management - Create Purchase Order - Positive",
@@ -830,7 +835,8 @@
       "summary": "SCM - Inventory Management - Create Purchase Order - Positive",
       "l2_process": "Inventory Management",
       "tpl_applicable": "YES",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "SCM - Inventory Management - Create Purchase Order and Receive Inventory - Boundary",
@@ -898,7 +904,8 @@
       "summary": "SCM - Inventory Management - Create Purchase Order and Receive Inventory - Boundary",
       "l2_process": "Inventory Management",
       "tpl_applicable": "YES",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "SCM - Inventory Management - Create Purchase Order and Receive Inventory - Negative",
@@ -966,7 +973,8 @@
       "summary": "SCM - Inventory Management - Create Purchase Order and Receive Inventory - Negative",
       "l2_process": "Inventory Management",
       "tpl_applicable": "YES",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "SCM - Inventory Management - Create Purchase Order and Receive Inventory - Positive",
@@ -1040,7 +1048,8 @@
       "summary": "SCM - Inventory Management - Create Purchase Order and Receive Inventory - Positive",
       "l2_process": "Inventory Management",
       "tpl_applicable": "YES",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "SCM - Inventory Management - Create Subinventory - Boundary",
@@ -1108,7 +1117,8 @@
       "summary": "SCM - Inventory Management - Create Subinventory - Boundary",
       "l2_process": "Inventory Management",
       "tpl_applicable": "YES",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "SCM - Inventory Management - Create Subinventory - Negative",
@@ -1176,7 +1186,8 @@
       "summary": "SCM - Inventory Management - Create Subinventory - Negative",
       "l2_process": "Inventory Management",
       "tpl_applicable": "YES",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "SCM - Inventory Management - Create Subinventory - Positive",
@@ -1250,7 +1261,8 @@
       "summary": "SCM - Inventory Management - Create Subinventory - Positive",
       "l2_process": "Inventory Management",
       "tpl_applicable": "YES",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "SCM - Inventory Management - Create Subinventory - Security",
@@ -1324,7 +1336,8 @@
       "summary": "SCM - Inventory Management - Create Subinventory - Security",
       "l2_process": "Inventory Management",
       "tpl_applicable": "YES",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "SCM - Inventory Management - Define ABC Classification - Negative",
@@ -1392,7 +1405,8 @@
       "summary": "SCM - Inventory Management - Define ABC Classification - Negative",
       "l2_process": "Inventory Management",
       "tpl_applicable": "YES",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "SCM - Inventory Management - Define ABC Classification - Positive",
@@ -1466,7 +1480,8 @@
       "summary": "SCM - Inventory Management - Define ABC Classification - Positive",
       "l2_process": "Inventory Management",
       "tpl_applicable": "YES",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "SCM - Inventory Management - Inbound Materials Management - Positive",
@@ -1540,7 +1555,8 @@
       "summary": "SCM - Inventory Management - Inbound Materials Management - Positive",
       "l2_process": "Inventory Management",
       "tpl_applicable": "YES",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "SCM - Inventory Management - Inspect Material - Boundary",
@@ -1608,7 +1624,8 @@
       "summary": "SCM - Inventory Management - Inspect Material - Boundary",
       "l2_process": "Inventory Management",
       "tpl_applicable": "YES",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "SCM - Inventory Management - Inspect Material - Negative",
@@ -1676,7 +1693,8 @@
       "summary": "SCM - Inventory Management - Inspect Material - Negative",
       "l2_process": "Inventory Management",
       "tpl_applicable": "YES",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "SCM - Inventory Management - Inspect Material - Positive",
@@ -1750,7 +1768,8 @@
       "summary": "SCM - Inventory Management - Inspect Material - Positive",
       "l2_process": "Inventory Management",
       "tpl_applicable": "YES",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "SCM - Inventory Management - Manage Inventory - Boundary",
@@ -1818,7 +1837,8 @@
       "summary": "SCM - Inventory Management - Manage Inventory - Boundary",
       "l2_process": "Inventory Management",
       "tpl_applicable": "YES",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "SCM - Inventory Management - Manage Inventory - Negative",
@@ -1886,7 +1906,8 @@
       "summary": "SCM - Inventory Management - Manage Inventory - Negative",
       "l2_process": "Inventory Management",
       "tpl_applicable": "YES",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "SCM - Inventory Management - Manage Inventory - Positive",
@@ -1960,7 +1981,8 @@
       "summary": "SCM - Inventory Management - Manage Inventory - Positive",
       "l2_process": "Inventory Management",
       "tpl_applicable": "YES",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "SCM - Inventory Management - Manage Inventory Transaction - Positive",
@@ -2034,7 +2056,8 @@
       "summary": "SCM - Inventory Management - Manage Inventory Transaction - Positive",
       "l2_process": "Inventory Management",
       "tpl_applicable": "YES",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "SCM - Inventory Management - Perform Cycle Count - Boundary",
@@ -2102,7 +2125,8 @@
       "summary": "SCM - Inventory Management - Perform Cycle Count - Boundary",
       "l2_process": "Inventory Management",
       "tpl_applicable": "YES",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "SCM - Inventory Management - Perform Cycle Count - Negative",
@@ -2170,7 +2194,8 @@
       "summary": "SCM - Inventory Management - Perform Cycle Count - Negative",
       "l2_process": "Inventory Management",
       "tpl_applicable": "YES",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "SCM - Inventory Management - Perform Cycle Count - Positive",
@@ -2244,7 +2269,8 @@
       "summary": "SCM - Inventory Management - Perform Cycle Count - Positive",
       "l2_process": "Inventory Management",
       "tpl_applicable": "YES",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "SCM - Inventory Management - Receive Inventory - Boundary",
@@ -2312,7 +2338,8 @@
       "summary": "SCM - Inventory Management - Receive Inventory - Boundary",
       "l2_process": "Inventory Management",
       "tpl_applicable": "YES",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "SCM - Inventory Management - Receive Inventory - Negative",
@@ -2380,7 +2407,8 @@
       "summary": "SCM - Inventory Management - Receive Inventory - Negative",
       "l2_process": "Inventory Management",
       "tpl_applicable": "YES",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "SCM - Inventory Management - Receive Inventory - Positive",
@@ -2448,7 +2476,8 @@
       "summary": "SCM - Inventory Management - Receive Inventory - Positive",
       "l2_process": "Inventory Management",
       "tpl_applicable": "YES",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "SCM - Inventory Management - Receive Load - Boundary",
@@ -2516,7 +2545,8 @@
       "summary": "SCM - Inventory Management - Receive Load - Boundary",
       "l2_process": "Inventory Management",
       "tpl_applicable": "YES",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "SCM - Inventory Management - Receive Load - Negative",
@@ -2584,7 +2614,8 @@
       "summary": "SCM - Inventory Management - Receive Load - Negative",
       "l2_process": "Inventory Management",
       "tpl_applicable": "YES",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "SCM - Inventory Management - Receive Load - Positive",
@@ -2652,7 +2683,8 @@
       "summary": "SCM - Inventory Management - Receive Load - Positive",
       "l2_process": "Inventory Management",
       "tpl_applicable": "YES",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ],
   "review_status": "approved",

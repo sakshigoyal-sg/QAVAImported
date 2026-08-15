@@ -146,7 +146,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Lease Management > Manage Leased Assets > Create Lease",
         "Cloud Service Management > Optimise Business Adoption of Cloud Services > Evaluate Proposed Cloud Service Updates > Create Proposal in Response to Business event/ Opportunity"
-      ]
+      ],
+      "tc_id": "c39c6c94-001",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Add Project to Existing Program",
@@ -180,7 +182,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Innovation Project",
         "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Manage Existing Assignment"
-      ]
+      ],
+      "tc_id": "c39c6c94-002",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Assign Employee Resource to Program",
@@ -214,7 +218,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Assign Asset to Custodian",
         "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Resource Pools and Schedules"
-      ]
+      ],
+      "tc_id": "c39c6c94-003",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Import Legacy Program Data via File Import",
@@ -248,7 +254,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Secure Cloud Applications and Data > Manage Data",
         "Hire to Retire > Employee Lifecycle > Manage Workforce Records > Manage Records Retention Program"
-      ]
+      ],
+      "tc_id": "c39c6c94-004",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Reject Import When Duplicate Program Code Exists",
@@ -278,7 +286,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Establish Cloud Service Governance > Generate Cloud Service Strategy > Approve/ Reject Business Case",
         "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Portfolio > Approve/ Reject Change Request"
-      ]
+      ],
+      "tc_id": "c39c6c94-005",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Schedule Program Status Update Process",
@@ -316,7 +326,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Establish Preventive Maintenance Schedule",
         "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Schedule Maintenance and Repair"
-      ]
+      ],
+      "tc_id": "c39c6c94-006",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Prevent Unauthorized User from Editing Program",
@@ -346,7 +358,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Skills and Knowledge > Manage Super User Network",
         "Hire to Retire > Employee Lifecycle > Manage Workforce Records > Manage Records Retention Program"
-      ]
+      ],
+      "tc_id": "c39c6c94-007",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Validate Program Budget Exceeds Project Budgets",
@@ -376,7 +390,9 @@
       "taxonomy_l3": [
         "Project to Result > Project Management > Manage Grants > Manage Grants Project Budgets",
         "Project to Result > Project Management > Initiate Project > Define Project Budget"
-      ]
+      ],
+      "tc_id": "c39c6c94-008",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create Public Event for Program Milestone",
@@ -406,7 +422,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Employee Lifecycle > Manage Schedules > Manage Public Holidays and Other Events",
         "Acquire to Retire > Lease Management > Manage Leased Assets > Create Lease"
-      ]
+      ],
+      "tc_id": "c39c6c94-009",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Maximum Number of Projects per Program Constraint",
@@ -432,7 +450,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Employee Lifecycle > Manage Workforce Records > Manage Records Retention Program",
         "Project to Result > Project Management > Manage Project Portfolio > Select and Approve Projects"
-      ]
+      ],
+      "tc_id": "c39c6c94-010",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Configure Custom Field Label for Program Description",
@@ -466,7 +486,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Set Up and Configure Asset",
         "Acquire to Retire > Asset Lifecycle Management > Manage Customer Asset Information > Configure Customer Asset"
-      ]
+      ],
+      "tc_id": "c39c6c94-011",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Run Journey Approval for Program Creation",
@@ -496,7 +518,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Applicant Lifecycle > Onboard Resources > Manage Onboarding Journeys",
         "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Manage Role and Approval Delegation"
-      ]
+      ],
+      "tc_id": "c39c6c94-012",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Reconcile Program Financials with Actual Costs",
@@ -526,7 +550,9 @@
       "taxonomy_l3": [
         "Order to Cash > Order Fulfillment > Manage Landed Costs > Manage Actual Landed Costs",
         "Order to Cash > Order Fulfillment > Manage Landed Costs > Reconcile Landed Costs"
-      ]
+      ],
+      "tc_id": "c39c6c94-013",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Delete Program with Active Projects",
@@ -556,7 +582,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Background Checks with Partner Integration",
         "Hire to Retire > Employee Lifecycle > Manage Workforce Records > Manage Records Retention Program"
-      ]
+      ],
+      "tc_id": "c39c6c94-014",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Assign Contingent Worker to Program Resource Pool",
@@ -590,7 +618,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Employee Lifecycle > Add Resources > Place or Renew Placement of a Contingent Worker",
         "Hire to Retire > Employee Lifecycle > Manage Separations > End Contingent Worker Placement"
-      ]
+      ],
+      "tc_id": "c39c6c94-015",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Validate Program Hierarchy Creation (Parent-Child Programs)",
@@ -624,7 +654,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Employee Lifecycle > Manage Workforce Records > Manage Records Retention Program",
         "Lead to Order > Sales > Manage Subscriptions > Validate and Approve Subscription"
-      ]
+      ],
+      "tc_id": "c39c6c94-016",
+      "lifecycle_status": "Generated"
     }
   ],
   "review_status": "approved",

@@ -140,7 +140,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Manage Asset Records",
         "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Maintenance Records"
-      ]
+      ],
+      "tc_id": "2f49c88a-001",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "View Year-End Documents via Pay Navigation",
@@ -170,7 +172,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Manage Asset Records",
         "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Maintenance Records"
-      ]
+      ],
+      "tc_id": "2f49c88a-002",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Filter Year-End Documents by Date Range",
@@ -200,7 +204,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Manage Asset Records",
         "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Maintenance Records"
-      ]
+      ],
+      "tc_id": "2f49c88a-003",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Open PDF Version of a Year-End Document",
@@ -230,7 +236,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Manage Asset Records",
         "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Maintenance Records"
-      ]
+      ],
+      "tc_id": "2f49c88a-004",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Preview Year-End Document without Download",
@@ -260,7 +268,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Manage Asset Records",
         "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Maintenance Records"
-      ]
+      ],
+      "tc_id": "2f49c88a-005",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Attempt to Delete a Completed Year-End Document",
@@ -290,7 +300,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Manage Asset Records",
         "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Maintenance Records"
-      ]
+      ],
+      "tc_id": "2f49c88a-006",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Attempt to Upload a New Year-End Document",
@@ -320,7 +332,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Manage Asset Records",
         "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Maintenance Records"
-      ]
+      ],
+      "tc_id": "2f49c88a-007",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Display Documents for Multiple Payroll Relationships",
@@ -350,7 +364,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Manage Asset Records",
         "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Maintenance Records"
-      ]
+      ],
+      "tc_id": "2f49c88a-008",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Validate Document Delivery Preference Restricts Updates",
@@ -380,7 +396,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Configuration Updates",
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Manage Asset Records"
-      ]
+      ],
+      "tc_id": "2f49c88a-009",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Assign Separate Document Sequences per Legal Entity",
@@ -414,7 +432,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Transfer Worker within the Same Legal Entity",
         "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Transfer Worker to a Different Legal Entity"
-      ]
+      ],
+      "tc_id": "2f49c88a-010",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Chronological Document Number Assignment with Enforced Order",
@@ -448,7 +468,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Manage Asset Records",
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Track Asset Assignment and Location"
-      ]
+      ],
+      "tc_id": "2f49c88a-011",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Document Number Audit Report \u2013 Status Entered",
@@ -482,7 +504,9 @@
       "taxonomy_l3": [
         "Source to Pay > Payables > Manage Expenses > Audit Expense Report",
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Manage Asset Records"
-      ]
+      ],
+      "tc_id": "2f49c88a-012",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Document Number Audit Report \u2013 Status Not Entered",
@@ -508,7 +532,9 @@
       "taxonomy_l3": [
         "Source to Pay > Payables > Manage Expenses > Audit Expense Report",
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Manage Asset Records"
-      ]
+      ],
+      "tc_id": "2f49c88a-013",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Document Number Audit Report \u2013 Status Deleted",
@@ -534,7 +560,9 @@
       "taxonomy_l3": [
         "Source to Pay > Payables > Manage Expenses > Audit Expense Report",
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Manage Asset Records"
-      ]
+      ],
+      "tc_id": "2f49c88a-014",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Assign Document Sequence Without Ledger\u2011Level Enablement",
@@ -564,7 +592,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Assign Asset to Custodian",
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Manage Asset Records"
-      ]
+      ],
+      "tc_id": "2f49c88a-015",
+      "lifecycle_status": "Generated"
     }
   ],
   "review_status": "approved",

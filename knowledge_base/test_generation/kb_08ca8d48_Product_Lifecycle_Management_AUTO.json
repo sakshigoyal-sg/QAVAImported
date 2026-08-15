@@ -14,8 +14,8 @@
     "doc_type": "l3_gap_closure",
     "provider": "groq",
     "model": "llama-3.1-8b-instant",
-    "source_filename": "Product Lifecycle Management — Bulk Coverage Gap Closure",
-    "process_name": "Product Lifecycle Management — Coverage Gap Closure"
+    "source_filename": "Product Lifecycle Management \u2014 Bulk Coverage Gap Closure",
+    "process_name": "Product Lifecycle Management \u2014 Coverage Gap Closure"
   },
   "keywords": [
     "product lifecycle management",
@@ -24,7 +24,7 @@
   ],
   "summary": "Baseline test cases closing L3 taxonomy coverage gaps for Product Lifecycle Management.",
   "requirements": {
-    "process_name": "Product Lifecycle Management — Coverage Gap Closure",
+    "process_name": "Product Lifecycle Management \u2014 Coverage Gap Closure",
     "module": "Product Lifecycle Management",
     "release": "AUTO",
     "functional_requirements": [
@@ -173,7 +173,8 @@
       "l2_process": "Product Management > Manage Product Development > Manage Development Items",
       "taxonomy_l3": [
         "Product Lifecycle Management > Product Management > Manage Product Development > Manage Development Items"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Verify Third Party Collaboration",
@@ -224,7 +225,8 @@
       "l2_process": "Product Management > Manage Product Development > Manage Third Party Collaboration",
       "taxonomy_l3": [
         "Product Lifecycle Management > Product Management > Manage Product Development > Manage Third Party Collaboration"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Verify Product Documents & Designs CRUD",
@@ -283,7 +285,8 @@
       "l2_process": "Product Management > Manage Product Development > Manage Product Documents & Designs",
       "taxonomy_l3": [
         "Product Lifecycle Management > Product Management > Manage Product Development > Manage Product Documents & Designs"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Verify Design Structures CRUD",
@@ -342,7 +345,8 @@
       "l2_process": "Product Management > Manage Product Development > Manage Design Structures",
       "taxonomy_l3": [
         "Product Lifecycle Management > Product Management > Manage Product Development > Manage Design Structures"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Verify Prototyping CRUD",
@@ -401,7 +405,8 @@
       "l2_process": "Product Management > Manage Product Development > Manage Prototyping",
       "taxonomy_l3": [
         "Product Lifecycle Management > Product Management > Manage Product Development > Manage Prototyping"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create Product Definition",
@@ -461,7 +466,8 @@
       "l2_process": "Product Management > Manage Product Commercialization > Manage Product Definition",
       "taxonomy_l3": [
         "Product Lifecycle Management > Product Management > Manage Product Commercialization > Manage Product Definition"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Configure Product Readiness",
@@ -521,7 +527,8 @@
       "l2_process": "Product Management > Manage Product Commercialization > Manage Product Readiness",
       "taxonomy_l3": [
         "Product Lifecycle Management > Product Management > Manage Product Commercialization > Manage Product Readiness"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Plan Product Launch",
@@ -581,7 +588,8 @@
       "l2_process": "Product Management > Manage Product Commercialization > Manage Product Launch",
       "taxonomy_l3": [
         "Product Lifecycle Management > Product Management > Manage Product Commercialization > Manage Product Launch"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Configure Quality Control Requirements",
@@ -641,7 +649,8 @@
       "l2_process": "Product Management > Manage Product Quality > Establish Quality Control Requirements",
       "taxonomy_l3": [
         "Product Lifecycle Management > Product Management > Manage Product Quality > Establish Quality Control Requirements"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create Product Inspection",
@@ -701,7 +710,8 @@
       "l2_process": "Product Management > Manage Product Quality > Manage Product Inspection",
       "taxonomy_l3": [
         "Product Lifecycle Management > Product Management > Manage Product Quality > Manage Product Inspection"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "TC_COLLECT_QUALITY_DATA_POSITIVE",
@@ -745,7 +755,8 @@
       "l2_process": "Product Management > Manage Product Quality > Collect Quality Data",
       "taxonomy_l3": [
         "Product Lifecycle Management > Product Management > Manage Product Quality > Collect Quality Data"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "TC_DETERMINE_DISPOSITION_CORRECTIVE_ACTION_POSITIVE",
@@ -789,7 +800,8 @@
       "l2_process": "Product Management > Manage Product Quality > Determine Disposition & Corrective Action",
       "taxonomy_l3": [
         "Product Lifecycle Management > Product Management > Manage Product Quality > Determine Disposition & Corrective Action"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "TC_ISSUE_RESOLUTION_POSITIVE",
@@ -833,7 +845,8 @@
       "l2_process": "Product Management > Manage Product Quality > Issue Resolution",
       "taxonomy_l3": [
         "Product Lifecycle Management > Product Management > Manage Product Quality > Issue Resolution"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "TC_MANAGE_PRODUCT_CHANGE_REQUESTS_POSITIVE",
@@ -877,7 +890,8 @@
       "l2_process": "Product Management > Manage Product Data Governance > Manage Product Change Requests",
       "taxonomy_l3": [
         "Product Lifecycle Management > Product Management > Manage Product Data Governance > Manage Product Change Requests"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "TC_MANAGE_PRODUCT_CHANGE_ORDERS_POSITIVE",
@@ -921,7 +935,8 @@
       "l2_process": "Product Management > Manage Product Data Governance > Manage Product Change Orders",
       "taxonomy_l3": [
         "Product Lifecycle Management > Product Management > Manage Product Data Governance > Manage Product Change Orders"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Publish Product Change",
@@ -965,7 +980,8 @@
       "l2_process": "Product Management > Manage Product Data Governance > Publish Change",
       "taxonomy_l3": [
         "Product Lifecycle Management > Product Management > Manage Product Data Governance > Publish Change"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Perform Cross-Functional Impact Assessment",
@@ -1009,7 +1025,8 @@
       "l2_process": "Product Management > Manage Product Retirement > Perform Cross-Functional Impact Assessment",
       "taxonomy_l3": [
         "Product Lifecycle Management > Product Management > Manage Product Retirement > Perform Cross-Functional Impact Assessment"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Establish Product Retirement Plan",
@@ -1053,7 +1070,8 @@
       "l2_process": "Product Management > Manage Product Retirement > Establish Retirement Plan",
       "taxonomy_l3": [
         "Product Lifecycle Management > Product Management > Manage Product Retirement > Establish Retirement Plan"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Execute Product Retirement Plan",
@@ -1097,7 +1115,8 @@
       "l2_process": "Product Management > Manage Product Retirement > Execute Retirement Plan",
       "taxonomy_l3": [
         "Product Lifecycle Management > Product Management > Manage Product Retirement > Execute Retirement Plan"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Generate Product Intelligence Report",
@@ -1141,7 +1160,8 @@
       "l2_process": "Product Management > Analyze Product Lifecycle > Generate Product Intelligence",
       "taxonomy_l3": [
         "Product Lifecycle Management > Product Management > Analyze Product Lifecycle > Generate Product Intelligence"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Verify Product Performance Dashboard",
@@ -1201,7 +1221,8 @@
       "l2_process": "/Product-Lifecycle-Management/Product-Management/Analyze-Product-Lifecycle/Monitor-Product-Performance-Drive-Improvements",
       "taxonomy_l3": [
         "Product Lifecycle Management > /Product-Lifecycle-Management/Product-Management/Analyze-Product-Lifecycle/Monitor-Product-Performance-Drive-Improvements"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     }
   ]
 }

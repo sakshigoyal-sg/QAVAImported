@@ -162,7 +162,7 @@
         }
       ],
       "expected_final_outcome": "A new negotiation request is successfully created for the draft supplier contract, the contract status updates to Pending Approval, and the designated approver is notified via email.",
-      "tc_id": "GAP-001",
+      "tc_id": "73b2ac15-001",
       "scenario_id": "GAP-1",
       "requirement_id": "GAP-1",
       "l2_process": "Sourcing > Manage Supplier Contracts > Negotiate Supplier Contract",
@@ -170,7 +170,8 @@
         "Source to Pay > Sourcing > Manage Supplier Contracts > Negotiate Supplier Contract"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Approve Supplier Contract - Positive Flow",
@@ -248,7 +249,7 @@
         }
       ],
       "expected_final_outcome": "The supplier contract SC12345 is successfully approved and its status changes from Pending Approval to Approved",
-      "tc_id": "GAP-002",
+      "tc_id": "73b2ac15-002",
       "scenario_id": "GAP-2",
       "requirement_id": "GAP-2",
       "l2_process": "Sourcing > Manage Supplier Contracts > Approve Supplier Contract",
@@ -256,7 +257,8 @@
         "Source to Pay > Sourcing > Manage Supplier Contracts > Approve Supplier Contract"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Monitor Supplier Contract - Verify Contract Details Visibility",
@@ -318,7 +320,7 @@
         }
       ],
       "expected_final_outcome": "The user successfully monitors the supplier contract, viewing accurate contract details and status without errors",
-      "tc_id": "GAP-003",
+      "tc_id": "73b2ac15-003",
       "scenario_id": "GAP-3",
       "requirement_id": "GAP-3",
       "l2_process": "Sourcing > Manage Supplier Contracts > Monitor Supplier Contract",
@@ -326,7 +328,8 @@
         "Source to Pay > Sourcing > Manage Supplier Contracts > Monitor Supplier Contract"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create and Activate Supplier Contract Release",
@@ -412,7 +415,7 @@
         }
       ],
       "expected_final_outcome": "A new supplier contract release 'REL-001' is created and activated, appearing in the Releases list with status 'Active' and correct effective/expiration dates",
-      "tc_id": "GAP-004",
+      "tc_id": "73b2ac15-004",
       "scenario_id": "GAP-4",
       "requirement_id": "GAP-4",
       "l2_process": "Sourcing > Manage Supplier Contracts > Manage Supplier Contract Releases",
@@ -420,7 +423,8 @@
         "Source to Pay > Sourcing > Manage Supplier Contracts > Manage Supplier Contract Releases"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Amend Active Supplier Contract - Positive Flow",
@@ -506,7 +510,7 @@
         }
       ],
       "expected_final_outcome": "The supplier contract SC-100045 is successfully amended with the new effective dates, revised amount, and amendment reason; the contract status updates to 'Amended' and all changes persist in the system.",
-      "tc_id": "GAP-005",
+      "tc_id": "73b2ac15-005",
       "scenario_id": "GAP-5",
       "requirement_id": "GAP-5",
       "l2_process": "Sourcing > Manage Supplier Contracts > Amend Supplier Contract",
@@ -514,7 +518,8 @@
         "Source to Pay > Sourcing > Manage Supplier Contracts > Amend Supplier Contract"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Renew Active Supplier Contract",
@@ -608,7 +613,7 @@
         }
       ],
       "expected_final_outcome": "Supplier contract CT-2023-001 is successfully renewed, status updated to Active - Renewed with the new end date, and all entered renewal data is persisted",
-      "tc_id": "GAP-006",
+      "tc_id": "73b2ac15-006",
       "scenario_id": "GAP-6",
       "requirement_id": "GAP-6",
       "l2_process": "Sourcing > Manage Supplier Contracts > Renew Supplier Contract",
@@ -616,7 +621,8 @@
         "Source to Pay > Sourcing > Manage Supplier Contracts > Renew Supplier Contract"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Close Active Supplier Contract",
@@ -694,7 +700,7 @@
         }
       ],
       "expected_final_outcome": "Supplier contract CT-001234 is successfully closed and reflected as Closed in the system",
-      "tc_id": "GAP-007",
+      "tc_id": "73b2ac15-007",
       "scenario_id": "GAP-7",
       "requirement_id": "GAP-7",
       "l2_process": "Sourcing > Manage Supplier Contracts > Close Supplier Contract",
@@ -702,7 +708,8 @@
         "Source to Pay > Sourcing > Manage Supplier Contracts > Close Supplier Contract"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Approve Pending Requisition",
@@ -772,7 +779,7 @@
         }
       ],
       "expected_final_outcome": "The requisition REQ-00123 is successfully approved, its status changes to 'Approved', and the approver information is recorded.",
-      "tc_id": "GAP-008",
+      "tc_id": "73b2ac15-008",
       "scenario_id": "GAP-8",
       "requirement_id": "GAP-8",
       "l2_process": "Purchasing > Manage Requisitions > Approve Requisition",
@@ -780,7 +787,8 @@
         "Source to Pay > Purchasing > Manage Requisitions > Approve Requisition"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Process a single requisition line successfully",
@@ -859,7 +867,7 @@
         }
       ],
       "expected_final_outcome": "The selected requisition line is processed successfully and its status changes to Approved",
-      "tc_id": "GAP-009",
+      "tc_id": "73b2ac15-009",
       "scenario_id": "GAP-9",
       "requirement_id": "GAP-9",
       "l2_process": "Purchasing > Manage Requisitions > Process Requisition Lines",
@@ -867,7 +875,8 @@
         "Source to Pay > Purchasing > Manage Requisitions > Process Requisition Lines"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create and Complete Requisition Lifecycle - Draft to Closed",
@@ -954,7 +963,7 @@
         }
       ],
       "expected_final_outcome": "Requisition successfully progresses through Draft \u2192 Submitted \u2192 Approved \u2192 Closed lifecycle without errors, and the final status displayed is \u201cClosed\u201d",
-      "tc_id": "GAP-010",
+      "tc_id": "73b2ac15-010",
       "scenario_id": "GAP-10",
       "requirement_id": "GAP-10",
       "l2_process": "Purchasing > Manage Requisitions > Manage Requisition Lifecycle",
@@ -962,7 +971,8 @@
         "Source to Pay > Purchasing > Manage Requisitions > Manage Requisition Lifecycle"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

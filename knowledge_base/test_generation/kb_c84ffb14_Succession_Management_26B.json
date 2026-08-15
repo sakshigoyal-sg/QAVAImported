@@ -22,7 +22,7 @@
   },
   "test_cases": [
     {
-      "tc_name": "Create and Submit Succession Plan with Valid Data — Succession Management",
+      "tc_name": "Create and Submit Succession Plan with Valid Data \u2014 Succession Management",
       "test_type": "Positive",
       "priority": "P2",
       "preconditions": [
@@ -72,10 +72,12 @@
           "expected_result": "Succession Plan status changes to Active, Submitted, or Approved as expected"
         }
       ],
-      "expected_final_outcome": "Succession Plan is successfully created and submitted in Succession Management. Status reflects successful processing and record is visible in the Succession Management list view."
+      "expected_final_outcome": "Succession Plan is successfully created and submitted in Succession Management. Status reflects successful processing and record is visible in the Succession Management list view.",
+      "tc_id": "kb_c84ff-001",
+      "lifecycle_status": "Generated"
     },
     {
-      "tc_name": "Submit Succession Plan Without Required Job Position — Succession Management",
+      "tc_name": "Submit Succession Plan Without Required Job Position \u2014 Succession Management",
       "test_type": "Negative",
       "priority": "P2",
       "preconditions": [
@@ -125,10 +127,12 @@
           "expected_result": "System displays validation error: 'Job Position is required.' Record is NOT saved. User remains on the form."
         }
       ],
-      "expected_final_outcome": "Oracle Fusion prevents submission of Succession Plan without the required Job Position. An inline or banner validation error is shown and the record is not persisted."
+      "expected_final_outcome": "Oracle Fusion prevents submission of Succession Plan without the required Job Position. An inline or banner validation error is shown and the record is not persisted.",
+      "tc_id": "kb_c84ff-002",
+      "lifecycle_status": "Generated"
     },
     {
-      "tc_name": "Create Succession Plan for Position with No Current Incumbent — Succession Management",
+      "tc_name": "Create Succession Plan for Position with No Current Incumbent \u2014 Succession Management",
       "test_type": "Boundary",
       "priority": "P3",
       "preconditions": [
@@ -178,7 +182,9 @@
           "expected_result": "System either accepts the boundary input with correct record creation, or displays a clear, user-friendly error indicating the boundary limit"
         }
       ],
-      "expected_final_outcome": "Oracle Fusion handles the boundary condition for Succession Plan gracefully — either persisting valid boundary data or returning a descriptive validation message without crashing or losing data."
+      "expected_final_outcome": "Oracle Fusion handles the boundary condition for Succession Plan gracefully \u2014 either persisting valid boundary data or returning a descriptive validation message without crashing or losing data.",
+      "tc_id": "kb_c84ff-003",
+      "lifecycle_status": "Generated"
     }
   ]
 }

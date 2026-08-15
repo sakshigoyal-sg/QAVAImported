@@ -147,7 +147,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Assign Asset to Custodian",
         "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Manage Role and Approval Delegation"
-      ]
+      ],
+      "tc_id": "e0eafbb3-001",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Receiving Transaction Without Role",
@@ -177,7 +179,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Manage Role and Approval Delegation",
         "Order to Cash > Materials Management and Logistics > Manage Inbound Materials Management > Communicate Receiving Messages and Updates with Trading Partners"
-      ]
+      ],
+      "tc_id": "e0eafbb3-002",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Warehouse Manager Cycle Count Execution",
@@ -211,7 +215,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Add or Change Manager",
         "Order to Cash > Materials Management and Logistics > Manage Inventory Operations > Perform Cycle Counting"
-      ]
+      ],
+      "tc_id": "e0eafbb3-003",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Warehouse Operator Restricted from Manager Tasks",
@@ -237,7 +243,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Applicant Lifecycle > Onboard Resources > Complete Crossboarding Tasks",
         "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Add or Change Manager"
-      ]
+      ],
+      "tc_id": "e0eafbb3-004",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Enable AI Agentic App: Warehouse Operations Workspace",
@@ -271,7 +279,9 @@
       "taxonomy_l3": [
         "Plan to Produce > Supply Chain Planning > Manage Sales and Operations Planning > Maintain Sales and Operations Planning Process",
         "Plan to Produce > Supply Chain Planning > Manage Sales and Operations Planning > Manage Sales and Operations Planning Inputs"
-      ]
+      ],
+      "tc_id": "e0eafbb3-005",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Cancel Carton Action for Packed OBLPN",
@@ -305,7 +315,9 @@
       "taxonomy_l3": [
         "Request to Resolution > Field Service > Manage Spare Parts Logistics > Plan Warehouse Inventory",
         "Request to Resolution > Field Service > Manage Spare Parts Logistics > Replenish Warehouse Inventory"
-      ]
+      ],
+      "tc_id": "e0eafbb3-006",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Location Prompt on Split LPN Completion",
@@ -335,7 +347,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Track Asset Assignment and Location",
         "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Change Location"
-      ]
+      ],
+      "tc_id": "e0eafbb3-007",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Capture Reason for Scrap via Direct Work Order Integration",
@@ -365,7 +379,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Maintenance Work Orders",
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Integration Updates"
-      ]
+      ],
+      "tc_id": "e0eafbb3-008",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Intra\u2011Org Transfer Order Mapping Validation",
@@ -399,7 +415,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Integration Updates",
         "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Background Checks with Partner Integration"
-      ]
+      ],
+      "tc_id": "e0eafbb3-009",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "SCM Reconciliation Workbench Data Refresh",
@@ -429,7 +447,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Secure Cloud Applications and Data > Manage Data",
         "Hire to Retire > Employee Lifecycle > Manage Workforce Records > Share Data Access"
-      ]
+      ],
+      "tc_id": "e0eafbb3-010",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Opt\u2011In Feature Disabled by Default",
@@ -459,7 +479,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Configuration Updates",
         "Lead to Order > Sales > Manage Sales Operations > Manage Configuration for Sales Planning & Forecasting"
-      ]
+      ],
+      "tc_id": "e0eafbb3-011",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Replenishment Wave with Zero Items Boundary Test",
@@ -489,7 +511,9 @@
       "taxonomy_l3": [
         "Order to Cash > Materials Management and Logistics > Manage Inventory Operations > Plan Inventory Replenishment",
         "Request to Resolution > Field Service > Manage Spare Parts Logistics > Plan Warehouse Inventory"
-      ]
+      ],
+      "tc_id": "e0eafbb3-012",
+      "lifecycle_status": "Generated"
     }
   ],
   "review_status": "approved",

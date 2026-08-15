@@ -146,7 +146,9 @@
       "taxonomy_l3": [
         "Record to Report > Financial Control > Capture Transactions > Record and Edit Standard Journal Entries",
         "Record to Report > Financial Control > Manage Cost Accounting > Manage Standard Costs"
-      ]
+      ],
+      "tc_id": "ae397131-001",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Invoice Matched to Purchase Order Tax Consistency",
@@ -180,7 +182,9 @@
       "taxonomy_l3": [
         "Source to Pay > Purchasing > Manage Purchase Orders > Create Purchase Order",
         "Source to Pay > Purchasing > Manage Purchase Orders > Approve Purchase Order"
-      ]
+      ],
+      "tc_id": "ae397131-002",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Prepayment Invoice Tax Calculation",
@@ -207,7 +211,9 @@
       "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
       "source": "module_seed",
       "feature_tags": [],
-      "taxonomy_l3": []
+      "taxonomy_l3": [],
+      "tc_id": "ae397131-003",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Missing Tax Jurisdiction Error",
@@ -234,7 +240,9 @@
       "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
       "source": "module_seed",
       "feature_tags": [],
-      "taxonomy_l3": []
+      "taxonomy_l3": [],
+      "tc_id": "ae397131-004",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Invalid Negative Tax Rate Validation",
@@ -264,7 +272,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Configuration Updates",
         "Hire to Retire > Rewards Lifecycle > Define and Manage Compensation > Grade Rate Synchronization"
-      ]
+      ],
+      "tc_id": "ae397131-005",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Zero Amount Transaction Tax Handling",
@@ -294,7 +304,9 @@
       "taxonomy_l3": [
         "Order to Cash > Materials Management and Logistics > Manage Warehouse Administration > Maintain Material Handling Equipment and Functions",
         "Plan to Produce > Supply Chain Planning > Manage Order Promising > Collect Order Promising Reference and Transaction Data"
-      ]
+      ],
+      "tc_id": "ae397131-006",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "High Value Transaction Tax Calculation",
@@ -324,7 +336,9 @@
       "taxonomy_l3": [
         "Plan to Produce > Supply Chain Planning > Manage Order Promising > Collect Order Promising Reference and Transaction Data",
         "Record to Report > Financial Control > Manage Indirect Taxes > Manage Transaction Taxes"
-      ]
+      ],
+      "tc_id": "ae397131-007",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Party\u2011Specific Tax Content Subscription Override",
@@ -354,7 +368,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Configuration Updates",
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Skills and Knowledge > Manage Training Content"
-      ]
+      ],
+      "tc_id": "ae397131-008",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "First\u2011Party Legal Entity Determines Tax Regime",
@@ -384,7 +400,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Transfer Worker within the Same Legal Entity",
         "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Transfer Worker to a Different Legal Entity"
-      ]
+      ],
+      "tc_id": "ae397131-009",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Tax Recovery Distribution Creation on Line Save",
@@ -413,7 +431,9 @@
       "feature_tags": [],
       "taxonomy_l3": [
         "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Financial Framework > Determine Cost Center vs Cost Recovery Strategy (e.g. uplift for capex amortization)"
-      ]
+      ],
+      "tc_id": "ae397131-010",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Unauthorized Update of Tax Recovery Rate",
@@ -443,7 +463,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Portfolio > Prioritise and Update OCA Services Roadmap",
         "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Financial Framework > Determine Cost Center vs Cost Recovery Strategy (e.g. uplift for capex amortization)"
-      ]
+      ],
+      "tc_id": "ae397131-011",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Tax Calculation with Inactive Tax Status",
@@ -473,7 +495,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Background Checks with Partner Integration",
         "Hire to Retire > Rewards Lifecycle > Manage Employee Benefits Enrollment > Manage Life Events with Employee Enrollment Opportunity"
-      ]
+      ],
+      "tc_id": "ae397131-012",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Reconciliation of Tax Lines Post\u2011Validation",
@@ -503,7 +527,9 @@
       "taxonomy_l3": [
         "Plan to Perform > Planning, Budgeting and Forecasting > Create Strategic Plans > Allocate Goals Across Organizations and Lines of Business",
         "Record to Report > Financial Control > Close Accounting Period > Reconciliation Compliance"
-      ]
+      ],
+      "tc_id": "ae397131-013",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Self\u2011Assessed Tax Line Entry",
@@ -536,7 +562,9 @@
       "feature_tags": [],
       "taxonomy_l3": [
         "Record to Report > Financial Control > Manage Direct Taxes > Prepare Tax Journal Entry"
-      ]
+      ],
+      "tc_id": "ae397131-014",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Duplicate Tax Jurisdiction Creation Prevention",
@@ -566,7 +594,9 @@
       "taxonomy_l3": [
         "Lead to Order > Sales > Manage Trading Community Data Quality > Identify Duplicate Trading Community Information",
         "Lead to Order > Sales > Manage Trading Community Data Quality > Resolve Duplicate Trading Community Information"
-      ]
+      ],
+      "tc_id": "ae397131-015",
+      "lifecycle_status": "Generated"
     }
   ],
   "review_status": "approved",

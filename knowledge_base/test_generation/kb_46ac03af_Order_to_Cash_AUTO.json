@@ -142,7 +142,7 @@
         }
       ],
       "expected_final_outcome": "The new Cost Group CG001 is created, saved, and appears in the Cost Groups list with the correct description, confirming that the Define and Maintain Cost Groups process works as intended",
-      "tc_id": "GAP-001",
+      "tc_id": "46ac03af-001",
       "scenario_id": "GAP-1",
       "requirement_id": "GAP-1",
       "l2_process": "Materials Management and Logistics > Manage Inventory Operations > Define and Maintain Cost Groups",
@@ -150,7 +150,8 @@
         "Order to Cash > Materials Management and Logistics > Manage Inventory Operations > Define and Maintain Cost Groups"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create Supplier Managed Inventory to Customer - Positive Flow",
@@ -213,7 +214,7 @@
         }
       ],
       "expected_final_outcome": "Supplier Managed Inventory record is successfully created, appears as active in the search results, and inventory balances are updated to reflect the new SMI quantity.",
-      "tc_id": "GAP-002",
+      "tc_id": "46ac03af-002",
       "scenario_id": "GAP-2",
       "requirement_id": "GAP-2",
       "l2_process": "Materials Management and Logistics > Manage Inventory Operations > Manage Supplier Managed Inventory to Customer",
@@ -221,7 +222,8 @@
         "Order to Cash > Materials Management and Logistics > Manage Inventory Operations > Manage Supplier Managed Inventory to Customer"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create Inventory Transaction - Receipt",
@@ -308,7 +310,7 @@
         }
       ],
       "expected_final_outcome": "The receipt inventory transaction is created successfully, inventory quantity for Item 'ITEM001' at Location 'LOC001' is increased by 100, and the transaction appears in the list with a Completed status.",
-      "tc_id": "GAP-003",
+      "tc_id": "46ac03af-003",
       "scenario_id": "GAP-3",
       "requirement_id": "GAP-3",
       "l2_process": "Materials Management and Logistics > Manage Inventory Operations > Manage Inventory Transactions",
@@ -316,7 +318,8 @@
         "Order to Cash > Materials Management and Logistics > Manage Inventory Operations > Manage Inventory Transactions"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Review Inventory Balances for Specific Item",
@@ -378,7 +381,7 @@
         }
       ],
       "expected_final_outcome": "The user can successfully retrieve and view accurate inventory balance information for the specified item and organization, confirming that the Review Inventory Balances functionality works as expected.",
-      "tc_id": "GAP-004",
+      "tc_id": "46ac03af-004",
       "scenario_id": "GAP-4",
       "requirement_id": "GAP-4",
       "l2_process": "Materials Management and Logistics > Manage Inventory Operations > Review Inventory Balances",
@@ -386,7 +389,8 @@
         "Order to Cash > Materials Management and Logistics > Manage Inventory Operations > Review Inventory Balances"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create ABC Classification - Positive Flow",
@@ -456,7 +460,7 @@
         }
       ],
       "expected_final_outcome": "ABC Classification 'Test_ABC_Class_01' is created, saved, and displayed correctly in the Define ABC Classifications list without errors",
-      "tc_id": "GAP-005",
+      "tc_id": "46ac03af-005",
       "scenario_id": "GAP-5",
       "requirement_id": "GAP-5",
       "l2_process": "Materials Management and Logistics > Manage Inventory Operations > Define ABC Classifications",
@@ -464,7 +468,8 @@
         "Order to Cash > Materials Management and Logistics > Manage Inventory Operations > Define ABC Classifications"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Perform Cycle Counting for a Single Item",
@@ -535,7 +540,7 @@
         }
       ],
       "expected_final_outcome": "Cycle count for item SKU12345 is successfully completed, inventory quantity is updated to the counted value, and no error messages are displayed",
-      "tc_id": "GAP-006",
+      "tc_id": "46ac03af-006",
       "scenario_id": "GAP-6",
       "requirement_id": "GAP-6",
       "l2_process": "Materials Management and Logistics > Manage Inventory Operations > Perform Cycle Counting",
@@ -543,7 +548,8 @@
         "Order to Cash > Materials Management and Logistics > Manage Inventory Operations > Perform Cycle Counting"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Plan Inventory Replenishment for Single Item",
@@ -637,7 +643,7 @@
         }
       ],
       "expected_final_outcome": "Replenishment plan is successfully generated, shows the correct suggested order quantity, and is saved without errors.",
-      "tc_id": "GAP-007",
+      "tc_id": "46ac03af-007",
       "scenario_id": "GAP-7",
       "requirement_id": "GAP-7",
       "l2_process": "Materials Management and Logistics > Manage Inventory Operations > Plan Inventory Replenishment",
@@ -645,7 +651,8 @@
         "Order to Cash > Materials Management and Logistics > Manage Inventory Operations > Plan Inventory Replenishment"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Perform Yard Management for Inbound Shipment",
@@ -731,7 +738,7 @@
         }
       ],
       "expected_final_outcome": "Inbound shipment is successfully assigned to the selected yard and displayed in the yard schedule, confirming that the Perform Yard Management process works end\u2011to\u2011end.",
-      "tc_id": "GAP-008",
+      "tc_id": "46ac03af-008",
       "scenario_id": "GAP-8",
       "requirement_id": "GAP-8",
       "l2_process": "Materials Management and Logistics > Manage Inbound Materials Management > Perform Yard Management",
@@ -739,7 +746,8 @@
         "Order to Cash > Materials Management and Logistics > Manage Inbound Materials Management > Perform Yard Management"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Communicate Receiving Message to Trading Partner for Inbound Shipment",
@@ -810,7 +818,7 @@
         }
       ],
       "expected_final_outcome": "The receiving message is successfully communicated to the selected trading partner and the system reflects the sent status with a corresponding log entry.",
-      "tc_id": "GAP-009",
+      "tc_id": "46ac03af-009",
       "scenario_id": "GAP-9",
       "requirement_id": "GAP-9",
       "l2_process": "Materials Management and Logistics > Manage Inbound Materials Management > Communicate Receiving Messages and Updates with Trading Partners",
@@ -818,7 +826,8 @@
         "Order to Cash > Materials Management and Logistics > Manage Inbound Materials Management > Communicate Receiving Messages and Updates with Trading Partners"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create, Receive, and Putaway Inventory Return",
@@ -913,7 +922,7 @@
         }
       ],
       "expected_final_outcome": "The inventory return is successfully created, received, and putaway; inventory quantities are updated correctly at the source and target locations, and the return record is closed with status \"Closed\"",
-      "tc_id": "GAP-010",
+      "tc_id": "46ac03af-010",
       "scenario_id": "GAP-10",
       "requirement_id": "GAP-10",
       "l2_process": "Materials Management and Logistics > Manage Inbound Materials Management > Manage and Disposition Inventory Returns",
@@ -921,7 +930,8 @@
         "Order to Cash > Materials Management and Logistics > Manage Inbound Materials Management > Manage and Disposition Inventory Returns"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

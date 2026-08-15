@@ -180,7 +180,7 @@
         }
       ],
       "expected_final_outcome": "Revenue receipt with adjustment is successfully created, posted, and reflected correctly in the revenue journal, confirming end\u2011to\u2011end functionality of 'Receive Revenue and Adjustment Information'",
-      "tc_id": "GAP-001",
+      "tc_id": "f956c9c1-001",
       "scenario_id": "GAP-1",
       "requirement_id": "GAP-1",
       "l2_process": "Financial Control > Manage Revenue > Receive Revenue and Adjustment Information",
@@ -188,7 +188,8 @@
         "Record to Report > Financial Control > Manage Revenue > Receive Revenue and Adjustment Information"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Process Revenue and Adjustments - Positive Flow",
@@ -283,7 +284,7 @@
         }
       ],
       "expected_final_outcome": "Revenue is processed and the adjustment is applied successfully, resulting in correct net revenue and posted accounting entries in the journal",
-      "tc_id": "GAP-002",
+      "tc_id": "f956c9c1-002",
       "scenario_id": "GAP-2",
       "requirement_id": "GAP-2",
       "l2_process": "Financial Control > Manage Revenue > Process Revenue and Adjustments",
@@ -291,7 +292,8 @@
         "Record to Report > Financial Control > Manage Revenue > Process Revenue and Adjustments"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Record Accounting for Revenue Transaction - Positive Flow",
@@ -378,7 +380,7 @@
         }
       ],
       "expected_final_outcome": "Revenue transaction REV12345 is successfully accounted, corresponding journal entries are posted to General Ledger, and the transaction status is updated to 'Accounted'",
-      "tc_id": "GAP-003",
+      "tc_id": "f956c9c1-003",
       "scenario_id": "GAP-3",
       "requirement_id": "GAP-3",
       "l2_process": "Financial Control > Manage Revenue > Record Accounting for Revenue Transactions",
@@ -386,7 +388,8 @@
         "Record to Report > Financial Control > Manage Revenue > Record Accounting for Revenue Transactions"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Validate Revenue Compliance for a New Revenue Transaction",
@@ -456,7 +459,7 @@
         }
       ],
       "expected_final_outcome": "Revenue transaction REV-2023-00123 is validated, approved as compliant, and recorded in the audit history with appropriate status and timestamps",
-      "tc_id": "GAP-004",
+      "tc_id": "f956c9c1-004",
       "scenario_id": "GAP-4",
       "requirement_id": "GAP-4",
       "l2_process": "Financial Control > Manage Revenue > Manage Revenue Compliance",
@@ -464,7 +467,8 @@
         "Record to Report > Financial Control > Manage Revenue > Manage Revenue Compliance"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create, Approve and Post Customer Revenue Record",
@@ -542,7 +546,7 @@
         }
       ],
       "expected_final_outcome": "Customer revenue record is successfully created, approved, and posted, with correct status transitions and corresponding GL entries generated",
-      "tc_id": "GAP-005",
+      "tc_id": "f956c9c1-005",
       "scenario_id": "GAP-5",
       "requirement_id": "GAP-5",
       "l2_process": "Financial Control > Manage Revenue > Manage Customer Revenue Lifecycle",
@@ -550,7 +554,8 @@
         "Record to Report > Financial Control > Manage Revenue > Manage Customer Revenue Lifecycle"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create and Verify New Business Unit",
@@ -603,7 +608,7 @@
         }
       ],
       "expected_final_outcome": "Business Unit QA_Business_Unit is successfully created and visible in the Manage Business Units list with accurate master data",
-      "tc_id": "GAP-006",
+      "tc_id": "f956c9c1-006",
       "scenario_id": "GAP-6",
       "requirement_id": "GAP-6",
       "l2_process": "Financial Control > Maintain Accounting Master Data > Maintain Business Unit Data",
@@ -611,7 +616,8 @@
         "Record to Report > Financial Control > Maintain Accounting Master Data > Maintain Business Unit Data"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create New Legal Entity - Positive",
@@ -705,7 +711,7 @@
         }
       ],
       "expected_final_outcome": "A new legal entity 'TestLegalEntity' is created successfully, visible in the legal entity list with correct data, confirming that the Maintain Legal Entity process works as expected.",
-      "tc_id": "GAP-007",
+      "tc_id": "f956c9c1-007",
       "scenario_id": "GAP-7",
       "requirement_id": "GAP-7",
       "l2_process": "Financial Control > Maintain Accounting Master Data > Maintain Legal Entity Data",
@@ -713,7 +719,8 @@
         "Record to Report > Financial Control > Maintain Accounting Master Data > Maintain Legal Entity Data"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create New Data Access Set in Financial Control",
@@ -799,7 +806,7 @@
         }
       ],
       "expected_final_outcome": "A new Data Access Set named TEST_DAS_01 is successfully created, saved, and visible in the Data Access Set list for further assignment.",
-      "tc_id": "GAP-008",
+      "tc_id": "f956c9c1-008",
       "scenario_id": "GAP-8",
       "requirement_id": "GAP-8",
       "l2_process": "Financial Control > Maintain Accounting Master Data > Maintain Data Access Set Data",
@@ -807,7 +814,8 @@
         "Record to Report > Financial Control > Maintain Accounting Master Data > Maintain Data Access Set Data"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create New Cost Organization Record",
@@ -869,7 +877,7 @@
         }
       ],
       "expected_final_outcome": "The new Cost Organization 'TEST_COST_ORG' is successfully created, saved, and visible in the Cost Organizations list with all entered attributes correctly stored.",
-      "tc_id": "GAP-009",
+      "tc_id": "f956c9c1-009",
       "scenario_id": "GAP-9",
       "requirement_id": "GAP-9",
       "l2_process": "Financial Control > Maintain Accounting Master Data > Maintain Cost Organization Data",
@@ -877,7 +885,8 @@
         "Record to Report > Financial Control > Maintain Accounting Master Data > Maintain Cost Organization Data"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Define New Budget Component for Existing Budget",
@@ -947,7 +956,7 @@
         }
       ],
       "expected_final_outcome": "The new budget component is successfully created, stored, and displayed under the selected budget, confirming that the Define Budget Components process works as intended.",
-      "tc_id": "GAP-010",
+      "tc_id": "f956c9c1-010",
       "scenario_id": "GAP-10",
       "requirement_id": "GAP-10",
       "l2_process": "Financial Control > Manage Budgets > Define Budget Components",
@@ -955,7 +964,8 @@
         "Record to Report > Financial Control > Manage Budgets > Define Budget Components"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

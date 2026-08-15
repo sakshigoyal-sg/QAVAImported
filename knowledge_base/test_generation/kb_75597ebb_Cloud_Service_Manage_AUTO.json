@@ -168,7 +168,7 @@
         }
       ],
       "expected_final_outcome": "The user successfully reviews the selected financial KPI, confirms that performance meets the governance threshold, and exports the KPI report without errors",
-      "tc_id": "GAP-010",
+      "tc_id": "75597ebb-001",
       "scenario_id": "GAP-10",
       "requirement_id": "GAP-10",
       "l2_process": "Establish Cloud Service Governance > Manage Cloud Service Financial Framework > Review Performance against Financial KPIs",
@@ -176,7 +176,8 @@
         "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Financial Framework > Review Performance against Financial KPIs"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

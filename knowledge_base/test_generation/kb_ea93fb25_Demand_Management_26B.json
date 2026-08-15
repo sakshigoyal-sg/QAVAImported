@@ -22,7 +22,7 @@
   },
   "test_cases": [
     {
-      "tc_name": "Create and Submit Demand Plan with Valid Data — Demand Management",
+      "tc_name": "Create and Submit Demand Plan with Valid Data \u2014 Demand Management",
       "test_type": "Positive",
       "priority": "P2",
       "preconditions": [
@@ -72,10 +72,12 @@
           "expected_result": "Demand Plan status changes to Active, Submitted, or Approved as expected"
         }
       ],
-      "expected_final_outcome": "Demand Plan is successfully created and submitted in Demand Management. Status reflects successful processing and record is visible in the Demand Management list view."
+      "expected_final_outcome": "Demand Plan is successfully created and submitted in Demand Management. Status reflects successful processing and record is visible in the Demand Management list view.",
+      "tc_id": "kb_ea93f-001",
+      "lifecycle_status": "Generated"
     },
     {
-      "tc_name": "Submit Demand Plan Without Required Plan Name — Demand Management",
+      "tc_name": "Submit Demand Plan Without Required Plan Name \u2014 Demand Management",
       "test_type": "Negative",
       "priority": "P2",
       "preconditions": [
@@ -125,10 +127,12 @@
           "expected_result": "System displays validation error: 'Plan Name is required.' Record is NOT saved. User remains on the form."
         }
       ],
-      "expected_final_outcome": "Oracle Fusion prevents submission of Demand Plan without the required Plan Name. An inline or banner validation error is shown and the record is not persisted."
+      "expected_final_outcome": "Oracle Fusion prevents submission of Demand Plan without the required Plan Name. An inline or banner validation error is shown and the record is not persisted.",
+      "tc_id": "kb_ea93f-002",
+      "lifecycle_status": "Generated"
     },
     {
-      "tc_name": "Generate Demand Forecast for Item with Intermittent Demand (Sporadic Sales Pattern) — Demand Management",
+      "tc_name": "Generate Demand Forecast for Item with Intermittent Demand (Sporadic Sales Pattern) \u2014 Demand Management",
       "test_type": "Boundary",
       "priority": "P3",
       "preconditions": [
@@ -178,7 +182,9 @@
           "expected_result": "System either accepts the boundary input with correct record creation, or displays a clear, user-friendly error indicating the boundary limit"
         }
       ],
-      "expected_final_outcome": "Oracle Fusion handles the boundary condition for Demand Plan gracefully — either persisting valid boundary data or returning a descriptive validation message without crashing or losing data."
+      "expected_final_outcome": "Oracle Fusion handles the boundary condition for Demand Plan gracefully \u2014 either persisting valid boundary data or returning a descriptive validation message without crashing or losing data.",
+      "tc_id": "kb_ea93f-003",
+      "lifecycle_status": "Generated"
     }
   ]
 }

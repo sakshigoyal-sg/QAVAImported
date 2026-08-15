@@ -130,7 +130,9 @@
       "taxonomy_l3": [
         "Order to Cash > Order Fulfillment > Manage Sales Orders > Create Sales Orders",
         "Source to Pay > Purchasing > Manage Purchase Orders > Create Purchase Order"
-      ]
+      ],
+      "tc_id": "d02dc9e7-001",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Cancel Sales Order",
@@ -164,7 +166,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Rewards Lifecycle > Plan Compensation Strategy > Analyze Sales Compensation Incentive Plans",
         "Lead to Order > Sales > Manage Sales Planning and Forecasting > Establish Sales Plan"
-      ]
+      ],
+      "tc_id": "d02dc9e7-002",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Return Sales Order",
@@ -198,7 +202,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Rewards Lifecycle > Plan Compensation Strategy > Analyze Sales Compensation Incentive Plans",
         "Lead to Order > Sales > Manage Sales Planning and Forecasting > Establish Sales Plan"
-      ]
+      ],
+      "tc_id": "d02dc9e7-003",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Split Order Line",
@@ -228,7 +234,9 @@
       "taxonomy_l3": [
         "Lead to Order > Sales > Pursue Leads and Opportunities > Optimize All Automated Lead to Order Campaigns",
         "Order to Cash > Order Fulfillment > Analyze Order Fulfillment > Generate Order Fulfillment Intelligence"
-      ]
+      ],
+      "tc_id": "d02dc9e7-004",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Change Order",
@@ -262,7 +270,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Portfolio > Approve/ Reject Change Request",
         "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Change Location"
-      ]
+      ],
+      "tc_id": "d02dc9e7-005",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Transfer Order",
@@ -296,7 +306,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Transfer Worker within the Same Legal Entity",
         "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Transfer Worker to a Different Legal Entity"
-      ]
+      ],
+      "tc_id": "d02dc9e7-006",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Drop Shipment",
@@ -330,7 +342,9 @@
       "taxonomy_l3": [
         "Order to Cash > Order Fulfillment > Manage Fulfilment > Fulfill via Drop Shipment",
         "Hire to Retire > Rewards Lifecycle > Manage Benefits Certification > Drop Dependent with Certification"
-      ]
+      ],
+      "tc_id": "d02dc9e7-007",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Back-to-Back Order",
@@ -364,7 +378,9 @@
       "taxonomy_l3": [
         "Lead to Order > Sales > Pursue Leads and Opportunities > Optimize All Automated Lead to Order Campaigns",
         "Order to Cash > Order Fulfillment > Analyze Order Fulfillment > Generate Order Fulfillment Intelligence"
-      ]
+      ],
+      "tc_id": "d02dc9e7-008",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Order Promising",
@@ -398,7 +414,9 @@
       "taxonomy_l3": [
         "Plan to Produce > Supply Chain Planning > Manage Order Promising > Collect Order Promising Reference and Transaction Data",
         "Plan to Produce > Supply Chain Planning > Manage Order Promising > Manage Order Promising Inputs"
-      ]
+      ],
+      "tc_id": "d02dc9e7-009",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Order Capture System Integration",
@@ -428,7 +446,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Integration Updates",
         "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Background Checks with Partner Integration"
-      ]
+      ],
+      "tc_id": "d02dc9e7-010",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "AI Agent Configuration",
@@ -458,7 +478,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Configuration Updates",
         "Lead to Order > Sales > Manage Sales Operations > Manage Configuration for Sales Planning & Forecasting"
-      ]
+      ],
+      "tc_id": "d02dc9e7-011",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Order Management Work Area Navigation",
@@ -488,7 +510,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Maintenance Work Orders",
         "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Manage Work Relationships"
-      ]
+      ],
+      "tc_id": "d02dc9e7-012",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Sales Order Search",
@@ -518,7 +542,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Applicant Lifecycle > Manage Candidate Experience > Search Jobs",
         "Hire to Retire > Rewards Lifecycle > Plan Compensation Strategy > Analyze Sales Compensation Incentive Plans"
-      ]
+      ],
+      "tc_id": "d02dc9e7-013",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Order Status Update",
@@ -548,7 +574,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Portfolio > Prioritise and Update OCA Services Roadmap",
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Testing > Update Testing Strategy and Procedures to Incorporate Cloud Solution Architecture"
-      ]
+      ],
+      "tc_id": "d02dc9e7-014",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Error Handling and Recovery",
@@ -578,7 +606,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Financial Framework > Determine Cost Center vs Cost Recovery Strategy (e.g. uplift for capex amortization)",
         "Lead to Order > Sales > Pursue Leads and Opportunities > Optimize All Automated Lead to Order Campaigns"
-      ]
+      ],
+      "tc_id": "d02dc9e7-015",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Security and Access Control",
@@ -608,7 +638,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Secure Cloud Applications and Data > Manage Access",
         "Hire to Retire > Employee Lifecycle > Manage Workforce Records > Share Data Access"
-      ]
+      ],
+      "tc_id": "d02dc9e7-016",
+      "lifecycle_status": "Generated"
     }
   ],
   "review_status": "approved",

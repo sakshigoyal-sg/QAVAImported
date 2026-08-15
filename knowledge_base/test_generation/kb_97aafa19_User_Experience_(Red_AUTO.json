@@ -144,7 +144,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Skills and Knowledge > Manage Super User Network",
         "Risk and Compliance > Risk and Compliance > Manage Risks and Controls > Manage User Access Certification"
-      ]
+      ],
+      "tc_id": "97aafa19-001",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Validate consistent navigation across modules",
@@ -174,7 +176,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Skills and Knowledge > Manage Super User Network",
         "Lead to Order > Sales > Manage Subscriptions > Validate and Approve Subscription"
-      ]
+      ],
+      "tc_id": "97aafa19-002",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Check responsiveness on mobile device",
@@ -200,7 +204,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Skills and Knowledge > Manage Super User Network",
         "Hire to Retire > Talent Lifecycle > Manage Worker Performance > Performance Check Ins"
-      ]
+      ],
+      "tc_id": "97aafa19-003",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Validate accessibility compliance (keyboard navigation)",
@@ -226,7 +232,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Skills and Knowledge > Manage Super User Network",
         "Lead to Order > Sales > Manage Subscriptions > Validate and Approve Subscription"
-      ]
+      ],
+      "tc_id": "97aafa19-004",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Telemetry data capture on page load",
@@ -252,7 +260,9 @@
       "taxonomy_l3": [
         "Order to Cash > Materials Management and Logistics > Manage Value-Added Services > Capture Genealogy Data",
         "Cloud Service Management > Manage Cloud Service > Secure Cloud Applications and Data > Manage Data"
-      ]
+      ],
+      "tc_id": "97aafa19-005",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "AI assistance suggestion appears on form entry",
@@ -278,7 +288,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Skills and Knowledge > Manage Super User Network",
         "Record to Report > Financial Control > Manage Direct Taxes > Prepare Tax Journal Entry"
-      ]
+      ],
+      "tc_id": "97aafa19-006",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create custom Redwood page using Visual Builder Studio",
@@ -308,7 +320,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Lease Management > Manage Leased Assets > Create Lease",
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Skills and Knowledge > Manage Super User Network"
-      ]
+      ],
+      "tc_id": "97aafa19-007",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Attempt to use a deprecated classic component in a Redwood page",
@@ -334,7 +348,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Skills and Knowledge > Manage Super User Network",
         "Risk and Compliance > Risk and Compliance > Manage Risks and Controls > Manage User Access Certification"
-      ]
+      ],
+      "tc_id": "97aafa19-008",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Validate component rendering limit (maximum components per page)",
@@ -360,7 +376,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Skills and Knowledge > Manage Super User Network",
         "Lead to Order > Sales > Manage Subscriptions > Validate and Approve Subscription"
-      ]
+      ],
+      "tc_id": "97aafa19-009",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Verify upgrade safety after quarterly Redwood update",
@@ -386,7 +404,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Portfolio > Prioritise and Update OCA Services Roadmap",
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Mandatory Quarterly Release"
-      ]
+      ],
+      "tc_id": "97aafa19-010",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Check error handling when telemetry service is unavailable",
@@ -412,7 +432,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Establish Service Level Agreements",
         "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Portfolio > Conduct Feasibility Study for Each New, Changed or Decommissioned Service"
-      ]
+      ],
+      "tc_id": "97aafa19-011",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Validate that Redwood UI reduces training steps for a new user",
@@ -438,7 +460,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Skills and Knowledge > Manage Training Tools",
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Skills and Knowledge > Manage Training Content"
-      ]
+      ],
+      "tc_id": "97aafa19-012",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Test integration of Redwood page with classic UI navigation",
@@ -468,7 +492,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Background Checks with Partner Integration",
         "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Test and Accept Asset"
-      ]
+      ],
+      "tc_id": "97aafa19-013",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Verify that Redwood UI enforces role\u2011based visibility of components",
@@ -498,7 +524,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Skills and Knowledge > Manage Super User Network",
         "Record to Report > Financial Control > Manage Budgets > Define Budget Components"
-      ]
+      ],
+      "tc_id": "97aafa19-014",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Assess impact of Redwood UI on error rate during data entry",
@@ -524,7 +552,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Plan Capital Assets > Assess Risks",
         "Cloud Service Management > Manage Cloud Service > Secure Cloud Applications and Data > Manage Data"
-      ]
+      ],
+      "tc_id": "97aafa19-015",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Confirm that Redwood UI supports multi\u2011language localization",
@@ -550,7 +580,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Skills and Knowledge > Manage Super User Network",
         "Order to Cash > Materials Management and Logistics > Manage Outbound Materials Management > Process and Confirm Shipments"
-      ]
+      ],
+      "tc_id": "97aafa19-016",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Validate that low\u2011code Visual Builder Studio respects Redwood component versioning",
@@ -576,7 +608,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Configuration Updates",
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Skills and Knowledge > Manage Super User Network"
-      ]
+      ],
+      "tc_id": "97aafa19-017",
+      "lifecycle_status": "Generated"
     }
   ],
   "review_status": "approved",

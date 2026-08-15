@@ -47,7 +47,7 @@
   "test_cases": [
     {
       "s_no": 1,
-      "tc_id": "ORA-001",
+      "tc_id": "731f2ccf-001",
       "scenario_id": "TS-001",
       "requirement_id": "FR-001",
       "pillar": "Functional",
@@ -151,11 +151,12 @@
       "taxonomy_l3": [
         "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Portfolio > Prioritise and Update OCA Services Roadmap",
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Testing > Update Testing Strategy and Procedures to Incorporate Cloud Solution Architecture"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "s_no": 2,
-      "tc_id": "ORA-002",
+      "tc_id": "731f2ccf-002",
       "scenario_id": "TS-001",
       "requirement_id": "FR-001",
       "pillar": "Functional",
@@ -259,11 +260,12 @@
       "taxonomy_l3": [
         "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Portfolio > Prioritise and Update OCA Services Roadmap",
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Testing > Update Testing Strategy and Procedures to Incorporate Cloud Solution Architecture"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "s_no": 4,
-      "tc_id": "ORA-004",
+      "tc_id": "731f2ccf-003",
       "scenario_id": "TS-001",
       "requirement_id": "FR-001",
       "pillar": "Functional",
@@ -367,11 +369,12 @@
       "taxonomy_l3": [
         "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Portfolio > Prioritise and Update OCA Services Roadmap",
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Testing > Update Testing Strategy and Procedures to Incorporate Cloud Solution Architecture"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "s_no": 5,
-      "tc_id": "ORA-005",
+      "tc_id": "731f2ccf-004",
       "scenario_id": "TS-001",
       "requirement_id": "FR-001",
       "pillar": "Security",
@@ -435,7 +438,8 @@
       "taxonomy_l3": [
         "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Portfolio > Prioritise and Update OCA Services Roadmap",
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Testing > Update Testing Strategy and Procedures to Incorporate Cloud Solution Architecture"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     }
   ],
   "oracle_version": "26A",

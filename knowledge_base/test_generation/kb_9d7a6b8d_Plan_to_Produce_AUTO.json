@@ -166,7 +166,7 @@
         }
       ],
       "expected_final_outcome": "Sales order SO12345 is successfully promised using Available to Promise, order line status changes to 'Promised' with correct quantity, and ATP is decremented accordingly",
-      "tc_id": "GAP-005",
+      "tc_id": "9d7a6b8d-001",
       "scenario_id": "GAP-5",
       "requirement_id": "GAP-5",
       "l2_process": "Supply Chain Planning > Manage Order Promising > Promise Orders Based Upon Available to Promise",
@@ -174,7 +174,8 @@
         "Plan to Produce > Supply Chain Planning > Manage Order Promising > Promise Orders Based Upon Available to Promise"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create New General Master Data Record for Production",
@@ -236,7 +237,7 @@
         }
       ],
       "expected_final_outcome": "A new General Master Data record is successfully created and visible in the Manage General Master Data list",
-      "tc_id": "GAP-015",
+      "tc_id": "9d7a6b8d-002",
       "scenario_id": "GAP-15",
       "requirement_id": "GAP-15",
       "l2_process": "Production > Manage Production Master Data > Manage General Master Data for Production",
@@ -244,7 +245,8 @@
         "Plan to Produce > Production > Manage Production Master Data > Manage General Master Data for Production"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

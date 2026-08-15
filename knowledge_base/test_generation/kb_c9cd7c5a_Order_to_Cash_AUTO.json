@@ -177,7 +177,7 @@
         }
       ],
       "expected_final_outcome": "The overdue invoice for customer \"ABC Corp\" now has a documented phone call interaction recorded, visible in the interaction history, confirming successful end\u2011to\u2011end functionality of Document Customer Interactions.",
-      "tc_id": "GAP-007",
+      "tc_id": "c9cd7c5a-001",
       "scenario_id": "GAP-7",
       "requirement_id": "GAP-7",
       "l2_process": "Receivables > Manage Collections > Document Customer Interactions",
@@ -185,7 +185,8 @@
         "Order to Cash > Receivables > Manage Collections > Document Customer Interactions"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

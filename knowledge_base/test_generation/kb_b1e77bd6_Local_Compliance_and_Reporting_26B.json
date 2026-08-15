@@ -22,7 +22,7 @@
   },
   "test_cases": [
     {
-      "tc_name": "Create and Submit Compliance Report with Valid Data — Local Compliance and Reporting",
+      "tc_name": "Create and Submit Compliance Report with Valid Data \u2014 Local Compliance and Reporting",
       "test_type": "Positive",
       "priority": "P2",
       "preconditions": [
@@ -72,10 +72,12 @@
           "expected_result": "Compliance Report status changes to Active, Submitted, or Approved as expected"
         }
       ],
-      "expected_final_outcome": "Compliance Report is successfully created and submitted in Local Compliance and Reporting. Status reflects successful processing and record is visible in the Local Compliance and Reporting list view."
+      "expected_final_outcome": "Compliance Report is successfully created and submitted in Local Compliance and Reporting. Status reflects successful processing and record is visible in the Local Compliance and Reporting list view.",
+      "tc_id": "kb_b1e77-001",
+      "lifecycle_status": "Generated"
     },
     {
-      "tc_name": "Submit Compliance Report Without Required Reporting Period — Local Compliance and Reporting",
+      "tc_name": "Submit Compliance Report Without Required Reporting Period \u2014 Local Compliance and Reporting",
       "test_type": "Negative",
       "priority": "P2",
       "preconditions": [
@@ -125,10 +127,12 @@
           "expected_result": "System displays validation error: 'Reporting Period is required.' Record is NOT saved. User remains on the form."
         }
       ],
-      "expected_final_outcome": "Oracle Fusion prevents submission of Compliance Report without the required Reporting Period. An inline or banner validation error is shown and the record is not persisted."
+      "expected_final_outcome": "Oracle Fusion prevents submission of Compliance Report without the required Reporting Period. An inline or banner validation error is shown and the record is not persisted.",
+      "tc_id": "kb_b1e77-002",
+      "lifecycle_status": "Generated"
     },
     {
-      "tc_name": "Generate Compliance Report for Reporting Period Spanning Two Fiscal Years — Local Compliance and Reporting",
+      "tc_name": "Generate Compliance Report for Reporting Period Spanning Two Fiscal Years \u2014 Local Compliance and Reporting",
       "test_type": "Boundary",
       "priority": "P3",
       "preconditions": [
@@ -178,7 +182,9 @@
           "expected_result": "System either accepts the boundary input with correct record creation, or displays a clear, user-friendly error indicating the boundary limit"
         }
       ],
-      "expected_final_outcome": "Oracle Fusion handles the boundary condition for Compliance Report gracefully — either persisting valid boundary data or returning a descriptive validation message without crashing or losing data."
+      "expected_final_outcome": "Oracle Fusion handles the boundary condition for Compliance Report gracefully \u2014 either persisting valid boundary data or returning a descriptive validation message without crashing or losing data.",
+      "tc_id": "kb_b1e77-003",
+      "lifecycle_status": "Generated"
     }
   ]
 }

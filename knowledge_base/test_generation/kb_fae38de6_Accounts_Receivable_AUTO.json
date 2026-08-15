@@ -155,7 +155,9 @@
       "taxonomy_l3": [
         "Order to Cash > Receivables > Process Customer Payments > Clear Accounts Receivable Transactions",
         "Order to Cash > Receivables > Manage Accounts Receivable Balances > Archive and Purge Accounts Receivable"
-      ]
+      ],
+      "tc_id": "fae38de6-001",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Validate Missing Reference Accounts for No Sales Credit",
@@ -181,7 +183,9 @@
       "taxonomy_l3": [
         "Order to Cash > Receivables > Process Customer Payments > Clear Accounts Receivable Transactions",
         "Order to Cash > Receivables > Manage Accounts Receivable Balances > Archive and Purge Accounts Receivable"
-      ]
+      ],
+      "tc_id": "fae38de6-002",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Enable Require Salesperson Option and Verify Default Population",
@@ -211,7 +215,9 @@
       "taxonomy_l3": [
         "Order to Cash > Receivables > Process Customer Payments > Clear Accounts Receivable Transactions",
         "Order to Cash > Receivables > Manage Accounts Receivable Balances > Archive and Purge Accounts Receivable"
-      ]
+      ],
+      "tc_id": "fae38de6-003",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create Immediate Payment Term and Assign to Customer",
@@ -249,7 +255,9 @@
       "taxonomy_l3": [
         "Lead to Order > Sales > Manage Customer Contracts > Create Customer Contract",
         "Order to Cash > Receivables > Process Customer Payments > Clear Accounts Receivable Transactions"
-      ]
+      ],
+      "tc_id": "fae38de6-004",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Prevent Duplicate Payment Term Creation",
@@ -279,7 +287,9 @@
       "taxonomy_l3": [
         "Order to Cash > Receivables > Process Customer Payments > Clear Accounts Receivable Transactions",
         "Order to Cash > Receivables > Manage Accounts Receivable Balances > Archive and Purge Accounts Receivable"
-      ]
+      ],
+      "tc_id": "fae38de6-005",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create Payment Term with Maximum Description Length",
@@ -309,7 +319,9 @@
       "taxonomy_l3": [
         "Order to Cash > Receivables > Process Customer Payments > Clear Accounts Receivable Transactions",
         "Order to Cash > Receivables > Manage Accounts Receivable Balances > Archive and Purge Accounts Receivable"
-      ]
+      ],
+      "tc_id": "fae38de6-006",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Define Receipt Class and Method and Process Customer Payment",
@@ -343,7 +355,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Manage Customer Asset Information > Define Customer Asset",
         "Order to Cash > Order Fulfillment > Manage Customers > Define Customer Account"
-      ]
+      ],
+      "tc_id": "fae38de6-007",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Reject Receipt Creation When Remit-to Address Missing",
@@ -369,7 +383,9 @@
       "taxonomy_l3": [
         "Order to Cash > Receivables > Process Customer Payments > Clear Accounts Receivable Transactions",
         "Order to Cash > Receivables > Manage Accounts Receivable Balances > Archive and Purge Accounts Receivable"
-      ]
+      ],
+      "tc_id": "fae38de6-008",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Apply Receipt with Unconfirmed Confirmation Step",
@@ -395,7 +411,9 @@
       "taxonomy_l3": [
         "Order to Cash > Receivables > Process Customer Payments > Clear Accounts Receivable Transactions",
         "Order to Cash > Receivables > Manage Accounts Receivable Balances > Archive and Purge Accounts Receivable"
-      ]
+      ],
+      "tc_id": "fae38de6-009",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "AutoAccounting Derives Default Revenue Account on Invoice Entry",
@@ -425,7 +443,9 @@
       "taxonomy_l3": [
         "Order to Cash > Receivables > Process Customer Payments > Clear Accounts Receivable Transactions",
         "Order to Cash > Receivables > Manage Accounts Receivable Balances > Archive and Purge Accounts Receivable"
-      ]
+      ],
+      "tc_id": "fae38de6-010",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Attempt to Edit Distributions for Project-Related Invoice",
@@ -451,7 +471,9 @@
       "taxonomy_l3": [
         "Order to Cash > Receivables > Process Customer Payments > Clear Accounts Receivable Transactions",
         "Order to Cash > Receivables > Manage Accounts Receivable Balances > Archive and Purge Accounts Receivable"
-      ]
+      ],
+      "tc_id": "fae38de6-011",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create Receivables Accounting and Verify Subledger Uses Default Accounts",
@@ -481,7 +503,9 @@
       "taxonomy_l3": [
         "Order to Cash > Receivables > Process Customer Payments > Clear Accounts Receivable Transactions",
         "Order to Cash > Receivables > Manage Accounts Receivable Balances > Close Receivables Accounting Period"
-      ]
+      ],
+      "tc_id": "fae38de6-012",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Reconcile Subledger to General Ledger After Receipt Posting",
@@ -511,7 +535,9 @@
       "taxonomy_l3": [
         "Order to Cash > Receivables > Process Customer Payments > Clear Accounts Receivable Transactions",
         "Order to Cash > Receivables > Manage Accounts Receivable Balances > Archive and Purge Accounts Receivable"
-      ]
+      ],
+      "tc_id": "fae38de6-013",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Revenue Scheduling Over Multiple Periods",
@@ -545,7 +571,9 @@
       "taxonomy_l3": [
         "Order to Cash > Receivables > Process Customer Payments > Clear Accounts Receivable Transactions",
         "Order to Cash > Receivables > Manage Accounts Receivable Balances > Archive and Purge Accounts Receivable"
-      ]
+      ],
+      "tc_id": "fae38de6-014",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Debit Memo Reversal Failure When No Sales Credit Lacks Required GLs",
@@ -571,7 +599,9 @@
       "taxonomy_l3": [
         "Order to Cash > Receivables > Process Customer Payments > Clear Accounts Receivable Transactions",
         "Order to Cash > Receivables > Manage Accounts Receivable Balances > Archive and Purge Accounts Receivable"
-      ]
+      ],
+      "tc_id": "fae38de6-015",
+      "lifecycle_status": "Generated"
     }
   ],
   "review_status": "approved",

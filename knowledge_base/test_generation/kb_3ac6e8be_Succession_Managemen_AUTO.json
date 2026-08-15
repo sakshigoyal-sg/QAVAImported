@@ -143,7 +143,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Configuration Updates",
         "Hire to Retire > Employee Lifecycle > Manage Separations > Reverse or Correct Termination"
-      ]
+      ],
+      "tc_id": "3ac6e8be-001",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Verify Termination Page Appearance After Enabling",
@@ -177,7 +179,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Skills and Knowledge > Manage Super User Network",
         "Hire to Retire > Employee Lifecycle > Manage Separations > Reverse or Correct Termination"
-      ]
+      ],
+      "tc_id": "3ac6e8be-002",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Attempt Access to Termination Page When Disabled",
@@ -207,7 +211,9 @@
       "taxonomy_l3": [
         "Risk and Compliance > Risk and Compliance > Manage Risks and Controls > Manage User Access Certification",
         "Cloud Service Management > Manage Cloud Service > Secure Cloud Applications and Data > Manage Access"
-      ]
+      ],
+      "tc_id": "3ac6e8be-003",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Run Talent Review Integrity Validation Test - All Valid Data",
@@ -241,7 +247,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Talent Lifecycle > Plan Organizational Development Needs > Manage Talent Review",
         "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Test and Accept Asset"
-      ]
+      ],
+      "tc_id": "3ac6e8be-004",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Run Talent Review Integrity Validation Test - Missing Business Group",
@@ -275,7 +283,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Talent Lifecycle > Plan Organizational Development Needs > Manage Talent Review",
         "Record to Report > Financial Control > Maintain Accounting Master Data > Maintain Business Unit Data"
-      ]
+      ],
+      "tc_id": "3ac6e8be-005",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Navigate to Talent Review Meeting via Deep Link",
@@ -309,7 +319,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Talent Lifecycle > Plan Organizational Development Needs > Manage Talent Review",
         "Cloud Service Management > Establish Cloud Service Governance > Generate Cloud Service Strategy > Review strategies and identify Cloud Enablers"
-      ]
+      ],
+      "tc_id": "3ac6e8be-006",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Attempt Navigation with Malformed Deep Link",
@@ -339,7 +351,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Background Checks with Partner Integration",
         "Hire to Retire > Rewards Lifecycle > Manage Employee Benefits Enrollment > Manage Life Events with Employee Enrollment Opportunity"
-      ]
+      ],
+      "tc_id": "3ac6e8be-007",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Verify Privilege Restriction for Succession Management Lookups",
@@ -365,7 +379,9 @@
       "taxonomy_l3": [
         "Request to Resolution > Customer Service > Manage Customer Self-Service Users > Manage Security and Permissions",
         "Source to Pay > Purchasing > Manage Procurement Cards > Verify Procurement Card Transactions"
-      ]
+      ],
+      "tc_id": "3ac6e8be-008",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create Checklist Template for Succession Readiness Event",
@@ -399,7 +415,9 @@
       "taxonomy_l3": [
         "Risk and Compliance > Risk and Compliance > Manage Risks and Controls > Create and Monitor Application Configuration Controls",
         "Acquire to Retire > Lease Management > Manage Leased Assets > Create Lease"
-      ]
+      ],
+      "tc_id": "3ac6e8be-009",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create Talent Review Meeting with Facilitator and Participants",
@@ -437,7 +455,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Talent Lifecycle > Plan Organizational Development Needs > Manage Talent Review",
         "Acquire to Retire > Lease Management > Manage Leased Assets > Create Lease"
-      ]
+      ],
+      "tc_id": "3ac6e8be-010",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Attempt Talent Review Meeting Creation Without Required Stakeholder Roles",
@@ -471,7 +491,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Talent Lifecycle > Plan Organizational Development Needs > Manage Talent Review",
         "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Complete Required Maintenance"
-      ]
+      ],
+      "tc_id": "3ac6e8be-011",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Compare Two Person Items and Verify Difference Highlighting",
@@ -513,7 +535,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Manage Person Identifiers for External Applications",
         "Lead to Order > Sales > Manage Trading Community Information > Manage Person Information"
-      ]
+      ],
+      "tc_id": "3ac6e8be-012",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Attempt Item Comparison Without Selecting Required Data Set",
@@ -543,7 +567,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Complete Required Maintenance",
         "Cloud Service Management > Manage Cloud Service > Secure Cloud Applications and Data > Manage Data"
-      ]
+      ],
+      "tc_id": "3ac6e8be-013",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Line Manager Comparison of Direct Reports with Security Restrictions",
@@ -577,7 +603,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Manage Direct Reports",
         "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Background Checks with Partner Integration"
-      ]
+      ],
+      "tc_id": "3ac6e8be-014",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Add Assignment to Employee via HR Admin Transaction",
@@ -615,7 +643,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Track Asset Assignment and Location",
         "Hire to Retire > Employee Lifecycle > Add Resources > Hire or Rehire an Employee"
-      ]
+      ],
+      "tc_id": "3ac6e8be-015",
+      "lifecycle_status": "Generated"
     }
   ],
   "review_status": "approved",

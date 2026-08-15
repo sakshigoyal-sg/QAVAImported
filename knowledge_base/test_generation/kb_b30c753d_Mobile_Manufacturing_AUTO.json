@@ -141,7 +141,9 @@
       "taxonomy_l3": [
         "Plan to Produce > Production > Define Manufacturing Environment > Define Manufacturing Materials",
         "Plan to Produce > Production > Execute Production > Issue and Dispense Materials"
-      ]
+      ],
+      "tc_id": "b30c753d-001",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Return Materials Using Handheld Device",
@@ -175,7 +177,9 @@
       "taxonomy_l3": [
         "Plan to Produce > Production > Define Manufacturing Environment > Define Manufacturing Materials",
         "Order to Cash > Order Fulfillment > Manage Returns > Authorize Return"
-      ]
+      ],
+      "tc_id": "b30c753d-002",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Report Operation Completion with Variance",
@@ -209,7 +213,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Maintain Asset Financial and Reporting Attributes",
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Report and Reconcile Asset Activities"
-      ]
+      ],
+      "tc_id": "b30c753d-003",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Report Operation Rejection (Rejects) via Handheld",
@@ -243,7 +249,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Report and Reconcile Asset Activities",
         "Cloud Service Management > Establish Cloud Service Governance > Generate Cloud Service Strategy > Approve/ Reject Business Case"
-      ]
+      ],
+      "tc_id": "b30c753d-004",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Report Scrap Quantity Using Handheld",
@@ -277,7 +285,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Maintain Asset Financial and Reporting Attributes",
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Report and Reconcile Asset Activities"
-      ]
+      ],
+      "tc_id": "b30c753d-005",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Charge Resource (Labor) via Handheld",
@@ -311,7 +321,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Resource Pools and Schedules",
         "Lead to Order > Sales > Manage Enterprise Resource Information > Manage Resource Information"
-      ]
+      ],
+      "tc_id": "b30c753d-006",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Reverse Charge Resource via Handheld",
@@ -345,7 +357,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Resource Pools and Schedules",
         "Hire to Retire > Employee Lifecycle > Manage Separations > Reverse or Correct Termination"
-      ]
+      ],
+      "tc_id": "b30c753d-007",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Attempt Material Issue with Insufficient Inventory",
@@ -375,7 +389,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Perform Asset Physical Inventory",
         "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Background Checks with Partner Integration"
-      ]
+      ],
+      "tc_id": "b30c753d-008",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Attempt Return of Material Not Previously Issued",
@@ -405,7 +421,9 @@
       "taxonomy_l3": [
         "Order to Cash > Order Fulfillment > Manage Returns > Authorize Return",
         "Order to Cash > Order Fulfillment > Manage Returns > Analyze Return"
-      ]
+      ],
+      "tc_id": "b30c753d-009",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Issue Maximum Integer Quantity (Boundary Test)",
@@ -435,7 +453,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Employee Lifecycle > Provide Employee Help Desk Support > Capture Issue",
         "Hire to Retire > Employee Lifecycle > Provide Employee Help Desk Support > Route and Assign Issue"
-      ]
+      ],
+      "tc_id": "b30c753d-010",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Report Operation Completion While Device Offline",
@@ -469,7 +489,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Maintain Asset Financial and Reporting Attributes",
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Report and Reconcile Asset Activities"
-      ]
+      ],
+      "tc_id": "b30c753d-011",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Feature Disabled When Opt\u2011In Not Configured",
@@ -499,7 +521,9 @@
       "taxonomy_l3": [
         "Order to Cash > Materials Management and Logistics > Manage Value-Added Services > Put Away Manufacturing Finished Goods",
         "Plan to Produce > Supply Chain Planning > Manage Planning Collaboration > Manage Contract Manufacturing Collaboration"
-      ]
+      ],
+      "tc_id": "b30c753d-012",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Inventory Update After Material Issue Integration Test",
@@ -533,7 +557,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Test and Accept Asset",
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Perform Asset Physical Inventory"
-      ]
+      ],
+      "tc_id": "b30c753d-013",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Finished Goods Inventory Reconciliation After Operation Completion",
@@ -567,7 +593,9 @@
       "taxonomy_l3": [
         "Order to Cash > Materials Management and Logistics > Manage Value-Added Services > Put Away Manufacturing Finished Goods",
         "Order to Cash > Materials Management and Logistics > Manage Inbound Materials Management > Manage Receipts of Goods into Inventory"
-      ]
+      ],
+      "tc_id": "b30c753d-014",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Bulk Issue of 100 Materials Within Performance Threshold",
@@ -597,7 +625,9 @@
       "taxonomy_l3": [
         "Order to Cash > Materials Management and Logistics > Analyze Materials Management and Logistics > Analyze Materials Management and Logistics Performance",
         "Plan to Produce > Production > Define Manufacturing Environment > Define Manufacturing Materials"
-      ]
+      ],
+      "tc_id": "b30c753d-015",
+      "lifecycle_status": "Generated"
     }
   ],
   "review_status": "approved",

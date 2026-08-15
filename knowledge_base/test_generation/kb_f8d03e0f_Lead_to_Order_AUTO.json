@@ -168,7 +168,7 @@
         }
       ],
       "expected_final_outcome": "The Sales Qualified Lead is successfully analyzed, its status updated to Qualified, converted into an Opportunity, and the new Opportunity is visible in the Opportunities list with correct linkage and details",
-      "tc_id": "GAP-009",
+      "tc_id": "f8d03e0f-001",
       "scenario_id": "GAP-9",
       "requirement_id": "GAP-9",
       "l2_process": "Sales > Pursue Leads and Opportunities > Analyze Sales Qualified Leads",
@@ -176,7 +176,8 @@
         "Lead to Order > Sales > Pursue Leads and Opportunities > Analyze Sales Qualified Leads"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

@@ -142,7 +142,9 @@
       "taxonomy_l3": [
         "Source to Pay > Purchasing > Manage Purchase Orders > Create Purchase Order",
         "Source to Pay > Purchasing > Manage Requisitions > Create Requisition"
-      ]
+      ],
+      "tc_id": "cb10c3eb-001",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Purchase Order Approval Workflow - Amount Thresholds",
@@ -172,7 +174,9 @@
       "taxonomy_l3": [
         "Source to Pay > Purchasing > Manage Purchase Orders > Create Purchase Order",
         "Source to Pay > Purchasing > Manage Purchase Orders > Approve Purchase Order"
-      ]
+      ],
+      "tc_id": "cb10c3eb-002",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Purchase Order Approval Workflow - Boundary at $1,000",
@@ -202,7 +206,9 @@
       "taxonomy_l3": [
         "Source to Pay > Purchasing > Manage Purchase Orders > Create Purchase Order",
         "Source to Pay > Purchasing > Manage Purchase Orders > Approve Purchase Order"
-      ]
+      ],
+      "tc_id": "cb10c3eb-003",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Attempt PO Creation Without Spend\u2011Authorized Supplier",
@@ -228,7 +234,9 @@
       "taxonomy_l3": [
         "Order to Cash > Materials Management and Logistics > Manage Inventory Operations > Manage Consigned Inventory from Supplier",
         "Order to Cash > Materials Management and Logistics > Manage Inventory Operations > Manage Supplier Managed Inventory from Supplier"
-      ]
+      ],
+      "tc_id": "cb10c3eb-004",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Validate Favorites Shortcut to Open PO",
@@ -258,7 +266,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Skills and Knowledge > Manage Super User Network",
         "Hire to Retire > Rewards Lifecycle > Manage Benefits Administration > Mange Open Enrollment"
-      ]
+      ],
+      "tc_id": "cb10c3eb-005",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Search Functionality When Editing a Purchase Order",
@@ -288,7 +298,9 @@
       "taxonomy_l3": [
         "Source to Pay > Purchasing > Manage Purchase Orders > Create Purchase Order",
         "Source to Pay > Purchasing > Manage Purchase Orders > Approve Purchase Order"
-      ]
+      ],
+      "tc_id": "cb10c3eb-006",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Register New Supplier Using Trusted Data Source",
@@ -318,7 +330,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Secure Cloud Applications and Data > Manage Data",
         "Hire to Retire > Applicant Lifecycle > Source and Manage Candidates > Source Candidates"
-      ]
+      ],
+      "tc_id": "cb10c3eb-007",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create Purchase Order via REST API",
@@ -348,7 +362,9 @@
       "taxonomy_l3": [
         "Source to Pay > Purchasing > Manage Purchase Orders > Create Purchase Order",
         "Source to Pay > Purchasing > Manage Purchase Orders > Approve Purchase Order"
-      ]
+      ],
+      "tc_id": "cb10c3eb-008",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "PO Creation Triggers ASN Generation in Accounts Receivable",
@@ -378,7 +394,9 @@
       "taxonomy_l3": [
         "Order to Cash > Receivables > Process Customer Payments > Clear Accounts Receivable Transactions",
         "Order to Cash > Receivables > Manage Accounts Receivable Balances > Archive and Purge Accounts Receivable"
-      ]
+      ],
+      "tc_id": "cb10c3eb-009",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Negative Test: PO Creation with Missing Mandatory Field",
@@ -404,7 +422,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Secure Cloud Applications and Data > Manage Data",
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Mandatory Quarterly Release"
-      ]
+      ],
+      "tc_id": "cb10c3eb-010",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Boundary Test: PO Quantity at System Maximum",
@@ -431,7 +451,9 @@
       "oracle_source_reference": "retrieved via core.knowledge_service.get_context",
       "source": "module_seed",
       "feature_tags": [],
-      "taxonomy_l3": []
+      "taxonomy_l3": [],
+      "tc_id": "cb10c3eb-011",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Configuration Change: Update Approval Matrix and Verify Effect",
@@ -461,7 +483,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Portfolio > Prioritise and Update OCA Services Roadmap",
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Configuration Updates"
-      ]
+      ],
+      "tc_id": "cb10c3eb-012",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Reconciliation: Verify PO Total Matches Processed Requisition Total",
@@ -491,7 +515,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Applicant Lifecycle > Create and Manage Job Requisitions > Manage Job Requisition Lifecycle",
         "Hire to Retire > Rewards Lifecycle > Manage Total Compensation > Generate Total Compensation Statements"
-      ]
+      ],
+      "tc_id": "cb10c3eb-013",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Process Requisition Lines to PO When Financial Approver is Different Role",
@@ -521,7 +547,9 @@
       "taxonomy_l3": [
         "Source to Pay > Purchasing > Manage Requisitions > Process Requisition Lines",
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Maintain Asset Financial and Reporting Attributes"
-      ]
+      ],
+      "tc_id": "cb10c3eb-014",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Validate Supplier Portal Link Appears After Spend Authorization",
@@ -551,7 +579,9 @@
       "taxonomy_l3": [
         "Lead to Order > Sales > Manage Subscriptions > Validate and Approve Subscription",
         "Order to Cash > Materials Management and Logistics > Manage Inventory Operations > Manage Consigned Inventory from Supplier"
-      ]
+      ],
+      "tc_id": "cb10c3eb-015",
+      "lifecycle_status": "Generated"
     }
   ],
   "review_status": "approved",

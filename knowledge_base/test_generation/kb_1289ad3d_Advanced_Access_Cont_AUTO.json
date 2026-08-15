@@ -144,7 +144,9 @@
       "taxonomy_l3": [
         "Risk and Compliance > Risk and Compliance > Manage Risks and Controls > Create and Monitor Application Access Controls",
         "Cloud Service Management > Optimise Business Adoption of Cloud Services > Evaluate Proposed Cloud Service Updates > Create Proposal in Response to Business event/ Opportunity"
-      ]
+      ],
+      "tc_id": "1289ad3d-001",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Attempt Employee User Creation Without Business Unit",
@@ -178,7 +180,9 @@
       "taxonomy_l3": [
         "Record to Report > Financial Control > Maintain Accounting Master Data > Maintain Business Unit Data",
         "Risk and Compliance > Risk and Compliance > Manage Risks and Controls > Establish Business Process Controls"
-      ]
+      ],
+      "tc_id": "1289ad3d-002",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Assign General Accountant Role and Verify GL Access",
@@ -212,7 +216,9 @@
       "taxonomy_l3": [
         "Risk and Compliance > Risk and Compliance > Manage Risks and Controls > Create and Monitor Application Access Controls",
         "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Assign Asset to Custodian"
-      ]
+      ],
+      "tc_id": "1289ad3d-003",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Detect Segregation of Duties Conflict When Assigning Conflicting Roles",
@@ -246,7 +252,9 @@
       "taxonomy_l3": [
         "Risk and Compliance > Risk and Compliance > Manage Risks and Controls > Create and Monitor Application Access Controls",
         "Cloud Service Management > Manage Cloud Service > Secure Cloud Applications and Data > Manage Access"
-      ]
+      ],
+      "tc_id": "1289ad3d-004",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Verify Planning Data Security Enforcement When Disabled",
@@ -276,7 +284,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Employee Lifecycle > Manage Workforce Records > Share Data Access",
         "Record to Report > Financial Control > Maintain Accounting Master Data > Maintain Data Access Set Data"
-      ]
+      ],
+      "tc_id": "1289ad3d-005",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create Data Access Set with Business Unit Condition and Assign to Role",
@@ -314,7 +324,9 @@
       "taxonomy_l3": [
         "Record to Report > Financial Control > Maintain Accounting Master Data > Maintain Business Unit Data",
         "Risk and Compliance > Risk and Compliance > Manage Risks and Controls > Create and Monitor Application Access Controls"
-      ]
+      ],
+      "tc_id": "1289ad3d-006",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Enable Planning Data Security and Verify Restricted Visibility",
@@ -344,7 +356,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Employee Lifecycle > Manage Workforce Records > Share Data Access",
         "Record to Report > Financial Control > Maintain Accounting Master Data > Maintain Data Access Set Data"
-      ]
+      ],
+      "tc_id": "1289ad3d-007",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Analyze Combined Fusion and EBS User Access",
@@ -378,7 +392,9 @@
       "taxonomy_l3": [
         "Risk and Compliance > Risk and Compliance > Manage Risks and Controls > Create and Monitor Application Access Controls",
         "Risk and Compliance > Risk and Compliance > Manage Risks and Controls > Manage User Access Certification"
-      ]
+      ],
+      "tc_id": "1289ad3d-008",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Ingest ARCS Data Source and Verify Access Records Creation",
@@ -412,7 +428,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Employee Lifecycle > Manage Workforce Records > Share Data Access",
         "Record to Report > Financial Control > Maintain Accounting Master Data > Maintain Data Access Set Data"
-      ]
+      ],
+      "tc_id": "1289ad3d-009",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Ingest FCCS Data Source with Missing Mandatory Fields",
@@ -446,7 +464,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Employee Lifecycle > Manage Workforce Records > Share Data Access",
         "Record to Report > Financial Control > Maintain Accounting Master Data > Maintain Data Access Set Data"
-      ]
+      ],
+      "tc_id": "1289ad3d-010",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Access Certification Report Includes Newly Ingested ARCS Records",
@@ -480,7 +500,9 @@
       "taxonomy_l3": [
         "Risk and Compliance > Risk and Compliance > Manage Risks and Controls > Create and Monitor Application Access Controls",
         "Risk and Compliance > Risk and Compliance > Manage Risks and Controls > Manage User Access Certification"
-      ]
+      ],
+      "tc_id": "1289ad3d-011",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Assign Maximum Number of Roles to a Single User",
@@ -518,7 +540,9 @@
       "taxonomy_l3": [
         "Risk and Compliance > Risk and Compliance > Manage Risks and Controls > Create and Monitor Application Access Controls",
         "Risk and Compliance > Risk and Compliance > Manage Risks and Controls > Manage User Access Certification"
-      ]
+      ],
+      "tc_id": "1289ad3d-012",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Toggle Enhanced Access Data Ingestion Feature On/Off",
@@ -560,7 +584,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Employee Lifecycle > Manage Workforce Records > Share Data Access",
         "Record to Report > Financial Control > Maintain Accounting Master Data > Maintain Data Access Set Data"
-      ]
+      ],
+      "tc_id": "1289ad3d-013",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Assign Data Access Set to Role Without Required Security Privilege",
@@ -594,7 +620,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Employee Lifecycle > Manage Workforce Records > Share Data Access",
         "Record to Report > Financial Control > Maintain Accounting Master Data > Maintain Data Access Set Data"
-      ]
+      ],
+      "tc_id": "1289ad3d-014",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Validate Person Type Restriction on Role Assignment",
@@ -628,7 +656,9 @@
       "taxonomy_l3": [
         "Risk and Compliance > Risk and Compliance > Manage Risks and Controls > Create and Monitor Application Access Controls",
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Track Asset Assignment and Location"
-      ]
+      ],
+      "tc_id": "1289ad3d-015",
+      "lifecycle_status": "Generated"
     }
   ],
   "review_status": "approved",

@@ -169,7 +169,7 @@
         }
       ],
       "expected_final_outcome": "The participant enrollment certification is successfully completed, the status changes to 'Certified', and no error messages are displayed",
-      "tc_id": "GAP-002",
+      "tc_id": "8fd6d29b-001",
       "scenario_id": "GAP-2",
       "requirement_id": "GAP-2",
       "l2_process": "Rewards Lifecycle > Manage Benefits Certification > Manage Participant Enrollment Certification (EOI)",
@@ -177,7 +177,8 @@
         "Hire to Retire > Rewards Lifecycle > Manage Benefits Certification > Manage Participant Enrollment Certification (EOI)"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Employee enrolls in health benefits during open enrollment",
@@ -256,7 +257,7 @@
         }
       ],
       "expected_final_outcome": "Employee successfully enrolls in the selected health benefit during open enrollment, and the enrollment is reflected in the My Benefits summary with correct coverage details.",
-      "tc_id": "GAP-010",
+      "tc_id": "8fd6d29b-002",
       "scenario_id": "GAP-10",
       "requirement_id": "GAP-10",
       "l2_process": "Rewards Lifecycle > Manage Benefits Administration > Mange Open Enrollment",
@@ -264,7 +265,8 @@
         "Hire to Retire > Rewards Lifecycle > Manage Benefits Administration > Mange Open Enrollment"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create GTL Imputed Income Record - Positive Flow",
@@ -350,7 +352,7 @@
         }
       ],
       "expected_final_outcome": "A GTL imputed income record is successfully created for employee 12345 and appears in the Manage GTL Imputed Income work area with status 'Pending Approval' and accurate data.",
-      "tc_id": "GAP-012",
+      "tc_id": "8fd6d29b-003",
       "scenario_id": "GAP-12",
       "requirement_id": "GAP-12",
       "l2_process": "Rewards Lifecycle > Manage Benefits Administration > Manage GTL Imputed Income",
@@ -358,7 +360,8 @@
         "Hire to Retire > Rewards Lifecycle > Manage Benefits Administration > Manage GTL Imputed Income"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create Retiree Benefit for Retired Employee",
@@ -420,7 +423,7 @@
         }
       ],
       "expected_final_outcome": "Retiree benefit is successfully created and visible in the Manage Retiree Benefits list with accurate information",
-      "tc_id": "GAP-013",
+      "tc_id": "8fd6d29b-004",
       "scenario_id": "GAP-13",
       "requirement_id": "GAP-13",
       "l2_process": "Rewards Lifecycle > Manage Non-Employee Benefits > Manage Retiree Benefits",
@@ -428,7 +431,8 @@
         "Hire to Retire > Rewards Lifecycle > Manage Non-Employee Benefits > Manage Retiree Benefits"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create New Cobra Benefit for Non-Employee",
@@ -498,7 +502,7 @@
         }
       ],
       "expected_final_outcome": "A new Cobra benefit for a non\u2011employee is created successfully and appears as an active record in the Manage Non\u2011Employee Benefits \u2013 Cobra Management list",
-      "tc_id": "GAP-014",
+      "tc_id": "8fd6d29b-005",
       "scenario_id": "GAP-14",
       "requirement_id": "GAP-14",
       "l2_process": "Rewards Lifecycle > Manage Non-Employee Benefits > Manage Cobra",
@@ -506,7 +510,8 @@
         "Hire to Retire > Rewards Lifecycle > Manage Non-Employee Benefits > Manage Cobra"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Generate Benefits & Compensation Management Intelligence \u2013 Positive Flow",
@@ -584,7 +589,7 @@
         }
       ],
       "expected_final_outcome": "Benefits & Compensation Management intelligence is successfully generated, displayed on the Intelligence Results page, and downloadable as a PDF, reflecting accurate data for the specified parameters.",
-      "tc_id": "GAP-015",
+      "tc_id": "8fd6d29b-006",
       "scenario_id": "GAP-15",
       "requirement_id": "GAP-15",
       "l2_process": "Rewards Lifecycle > Analyze Benefits & Compensation Management > Generate Benefits & Compensation Management Intelligence",
@@ -592,7 +597,8 @@
         "Hire to Retire > Rewards Lifecycle > Analyze Benefits & Compensation Management > Generate Benefits & Compensation Management Intelligence"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

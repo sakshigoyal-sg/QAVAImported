@@ -145,7 +145,7 @@
         }
       ],
       "expected_final_outcome": "A new product record (TEST001) is created successfully and is visible in the Product Catalog with accurate master data.",
-      "tc_id": "GAP-004",
+      "tc_id": "16df3b6e-001",
       "scenario_id": "GAP-4",
       "requirement_id": "GAP-4",
       "l2_process": "Product Management > Administer Product Master Data > Manage Product Data Tools",
@@ -153,7 +153,8 @@
         "Product Lifecycle Management > Product Management > Administer Product Master Data > Manage Product Data Tools"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

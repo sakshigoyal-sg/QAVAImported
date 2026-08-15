@@ -182,7 +182,7 @@
         }
       ],
       "expected_final_outcome": "The AP dispute is successfully created, resolved with a credit memo, and the invoice balance updates accordingly, confirming proper functionality of Manage Accounts Payable Disputes",
-      "tc_id": "GAP-011",
+      "tc_id": "4caf381d-001",
       "scenario_id": "GAP-11",
       "requirement_id": "GAP-11",
       "l2_process": "Payables > Manage Accounts Payable Balances > Manage Accounts Payable Disputes",
@@ -190,7 +190,8 @@
         "Source to Pay > Payables > Manage Accounts Payable Balances > Manage Accounts Payable Disputes"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

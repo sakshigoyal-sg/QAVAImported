@@ -14,8 +14,8 @@
     "doc_type": "l3_gap_closure",
     "provider": "groq",
     "model": "llama-3.3-70b-versatile",
-    "source_filename": "Cloud Service Management — Bulk Coverage Gap Closure",
-    "process_name": "Cloud Service Management — Coverage Gap Closure"
+    "source_filename": "Cloud Service Management \u2014 Bulk Coverage Gap Closure",
+    "process_name": "Cloud Service Management \u2014 Coverage Gap Closure"
   },
   "keywords": [
     "cloud service management",
@@ -24,7 +24,7 @@
   ],
   "summary": "Baseline test cases closing L3 taxonomy coverage gaps for Cloud Service Management.",
   "requirements": {
-    "process_name": "Cloud Service Management — Coverage Gap Closure",
+    "process_name": "Cloud Service Management \u2014 Coverage Gap Closure",
     "module": "Cloud Service Management",
     "release": "AUTO",
     "functional_requirements": [
@@ -194,7 +194,8 @@
       "l2_process": "Establish Cloud Service Governance > Manage Cloud Service Portfolio > Identify and Define New/ Changed Services and Solution Architecture to Meet Cloud Strategy",
       "taxonomy_l3": [
         "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Portfolio > Identify and Define New/ Changed Services and Solution Architecture to Meet Cloud Strategy"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Conduct Feasibility Study for New Service",
@@ -254,7 +255,8 @@
       "l2_process": "Establish Cloud Service Governance > Manage Cloud Service Portfolio > Conduct Feasibility Study for Each New, Changed or Decommissioned Service",
       "taxonomy_l3": [
         "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Portfolio > Conduct Feasibility Study for Each New, Changed or Decommissioned Service"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Determine Cost Center and Recovery Strategy",
@@ -314,7 +316,8 @@
       "l2_process": "Establish Cloud Service Governance > Manage Cloud Service Financial Framework > Determine Cost Center vs Cost Recovery Strategy (e.g. uplift for capex amortization)",
       "taxonomy_l3": [
         "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Financial Framework > Determine Cost Center vs Cost Recovery Strategy (e.g. uplift for capex amortization)"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Implement Finance Policies and Procedures",
@@ -374,7 +377,8 @@
       "l2_process": "Establish Cloud Service Governance > Manage Cloud Service Financial Framework > Implement Finance Policies, Procedures & Regulations",
       "taxonomy_l3": [
         "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Financial Framework > Implement Finance Policies, Procedures & Regulations"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Administer Oracle Cloud Account and Services",
@@ -434,7 +438,8 @@
       "l2_process": "Manage Cloud Service > Administer Cloud Services > Administer Oracle Cloud Account & Services",
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Administer Cloud Services > Administer Oracle Cloud Account & Services"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Verify Service Availability",
@@ -486,7 +491,8 @@
       "l2_process": "Manage Cloud Service > Administer Cloud Services > Manage Availability",
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Administer Cloud Services > Manage Availability"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create and Resolve Incident",
@@ -538,7 +544,8 @@
       "l2_process": "Manage Cloud Service > Provide Cloud Service Support > Manage Incidents",
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Provide Cloud Service Support > Manage Incidents"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Verify Data Security",
@@ -590,7 +597,8 @@
       "l2_process": "Manage Cloud Service > Secure Cloud Applications and Data > Manage Data",
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Secure Cloud Applications and Data > Manage Data"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Update 52 Week Rolling Plan",
@@ -642,7 +650,8 @@
       "l2_process": "Manage Cloud Service > Plan Cloud Service Updates > Maintain 52 Week Rolling Plan",
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Plan Cloud Service Updates > Maintain 52 Week Rolling Plan"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Refresh Environment",
@@ -694,7 +703,8 @@
       "l2_process": "Manage Cloud Service > Manage Environments > Manage Environment Refreshes",
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Manage Environments > Manage Environment Refreshes"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create Innovation Project",
@@ -754,7 +764,8 @@
       "l2_process": "Manage Cloud Service > Manage Cloud Service Updates > Manage Innovation Project",
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Innovation Project"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Apply Configuration Update",
@@ -814,7 +825,8 @@
       "l2_process": "Manage Cloud Service > Manage Cloud Service Updates > Manage Configuration Updates",
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Configuration Updates"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Apply Integration Update",
@@ -874,7 +886,8 @@
       "l2_process": "Manage Cloud Service > Manage Cloud Service Updates > Manage Integration Updates",
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Integration Updates"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Apply PaaS Extension Update",
@@ -934,7 +947,8 @@
       "l2_process": "Manage Cloud Service > Manage Cloud Service Updates > Manage PaaS Extension updates",
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage PaaS Extension updates"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Update Testing Strategy",
@@ -994,7 +1008,8 @@
       "l2_process": "Manage Cloud Service > Manage Cloud Service Testing > Update Testing Strategy and Procedures to Incorporate Cloud Solution Architecture",
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Testing > Update Testing Strategy and Procedures to Incorporate Cloud Solution Architecture"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create Testing Tool",
@@ -1054,7 +1069,8 @@
       "l2_process": "Manage Cloud Service > Manage Cloud Service Testing > Manage Testing Tools",
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Testing > Manage Testing Tools"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create Test Script",
@@ -1114,7 +1130,8 @@
       "l2_process": "Manage Cloud Service > Manage Cloud Service Testing > Manage Test Scripts",
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Testing > Manage Test Scripts"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create Training Tool",
@@ -1174,7 +1191,8 @@
       "l2_process": "Manage Cloud Service > Manage Cloud Service Skills and Knowledge > Manage Training Tools",
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Skills and Knowledge > Manage Training Tools"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create Training Content",
@@ -1234,7 +1252,8 @@
       "l2_process": "Manage Cloud Service > Manage Cloud Service Skills and Knowledge > Manage Training Content",
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Skills and Knowledge > Manage Training Content"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create Training Delivery",
@@ -1295,7 +1314,8 @@
       "l2_process": "Manage Cloud Service > Manage Cloud Service Skills and Knowledge > Manage Training Delivery",
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Skills and Knowledge > Manage Training Delivery"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Manage Super User Network",
@@ -1355,7 +1375,8 @@
       "l2_process": "Manage Cloud Service > Manage Cloud Service Skills and Knowledge > Manage Super User Network",
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Skills and Knowledge > Manage Super User Network"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Assess New Functionality",
@@ -1415,7 +1436,8 @@
       "l2_process": "Optimise Business Adoption of Cloud Services > Evaluate Proposed Cloud Service Updates > Assess Usefulness/ Applicability of New Functionality",
       "taxonomy_l3": [
         "Cloud Service Management > Optimise Business Adoption of Cloud Services > Evaluate Proposed Cloud Service Updates > Assess Usefulness/ Applicability of New Functionality"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Review OCA Service Performance",
@@ -1475,7 +1497,8 @@
       "l2_process": "Optimise Business Adoption of Cloud Services > Evaluate Proposed Cloud Service Updates > Review performance of In-flight OCA Services and Programmed Against KPIs/ budget",
       "taxonomy_l3": [
         "Cloud Service Management > Optimise Business Adoption of Cloud Services > Evaluate Proposed Cloud Service Updates > Review performance of In-flight OCA Services and Programmed Against KPIs/ budget"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Update Cloud Services Roadmap",
@@ -1535,7 +1558,8 @@
       "l2_process": "Optimise Business Adoption of Cloud Services > Evaluate Proposed Cloud Service Updates > Update Cloud Services Roadmap",
       "taxonomy_l3": [
         "Cloud Service Management > Optimise Business Adoption of Cloud Services > Evaluate Proposed Cloud Service Updates > Update Cloud Services Roadmap"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Conduct OCA Service Impact Assessment",
@@ -1595,7 +1619,8 @@
       "l2_process": "Optimise Business Adoption of Cloud Services > Confirm Impact of Adopting Cloud Services > Conduct OCA Service Impact Assessment",
       "taxonomy_l3": [
         "Cloud Service Management > Optimise Business Adoption of Cloud Services > Confirm Impact of Adopting Cloud Services > Conduct OCA Service Impact Assessment"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Update Cloud Solution Roadmap",
@@ -1655,7 +1680,8 @@
       "l2_process": "Optimise Business Adoption of Cloud Services > Confirm Impact of Adopting Cloud Services > Update Cloud Solution Roadmap",
       "taxonomy_l3": [
         "Cloud Service Management > Optimise Business Adoption of Cloud Services > Confirm Impact of Adopting Cloud Services > Update Cloud Solution Roadmap"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     }
   ]
 }

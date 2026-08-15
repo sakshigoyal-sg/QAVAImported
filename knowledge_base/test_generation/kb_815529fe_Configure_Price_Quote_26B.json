@@ -22,7 +22,7 @@
   },
   "test_cases": [
     {
-      "tc_name": "Create and Submit Quote with Valid Data — Configure Price Quote",
+      "tc_name": "Create and Submit Quote with Valid Data \u2014 Configure Price Quote",
       "test_type": "Positive",
       "priority": "P2",
       "preconditions": [
@@ -72,10 +72,12 @@
           "expected_result": "Quote status changes to Active, Submitted, or Approved as expected"
         }
       ],
-      "expected_final_outcome": "Quote is successfully created and submitted in Configure Price Quote. Status reflects successful processing and record is visible in the Configure Price Quote list view."
+      "expected_final_outcome": "Quote is successfully created and submitted in Configure Price Quote. Status reflects successful processing and record is visible in the Configure Price Quote list view.",
+      "tc_id": "kb_81552-001",
+      "lifecycle_status": "Generated"
     },
     {
-      "tc_name": "Submit Quote Without Required Account — Configure Price Quote",
+      "tc_name": "Submit Quote Without Required Account \u2014 Configure Price Quote",
       "test_type": "Negative",
       "priority": "P2",
       "preconditions": [
@@ -125,10 +127,12 @@
           "expected_result": "System displays validation error: 'Account is required.' Record is NOT saved. User remains on the form."
         }
       ],
-      "expected_final_outcome": "Oracle Fusion prevents submission of Quote without the required Account. An inline or banner validation error is shown and the record is not persisted."
+      "expected_final_outcome": "Oracle Fusion prevents submission of Quote without the required Account. An inline or banner validation error is shown and the record is not persisted.",
+      "tc_id": "kb_81552-002",
+      "lifecycle_status": "Generated"
     },
     {
-      "tc_name": "Generate Quote with Discount Exceeding Maximum Allowed Discount (40%) — Configure Price Quote",
+      "tc_name": "Generate Quote with Discount Exceeding Maximum Allowed Discount (40%) \u2014 Configure Price Quote",
       "test_type": "Boundary",
       "priority": "P3",
       "preconditions": [
@@ -178,7 +182,9 @@
           "expected_result": "System either accepts the boundary input with correct record creation, or displays a clear, user-friendly error indicating the boundary limit"
         }
       ],
-      "expected_final_outcome": "Oracle Fusion handles the boundary condition for Quote gracefully — either persisting valid boundary data or returning a descriptive validation message without crashing or losing data."
+      "expected_final_outcome": "Oracle Fusion handles the boundary condition for Quote gracefully \u2014 either persisting valid boundary data or returning a descriptive validation message without crashing or losing data.",
+      "tc_id": "kb_81552-003",
+      "lifecycle_status": "Generated"
     }
   ]
 }

@@ -138,7 +138,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage BI Analytics and Reporting updates",
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Maintain Asset Financial and Reporting Attributes"
-      ]
+      ],
+      "tc_id": "1c4e3498-001",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Remove Favorite Analytic from Analytics Page",
@@ -168,7 +170,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage BI Analytics and Reporting updates",
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Maintain Asset Financial and Reporting Attributes"
-      ]
+      ],
+      "tc_id": "1c4e3498-002",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "View Analysis via Infolet and Drill to Detail Transactions",
@@ -198,7 +202,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage BI Analytics and Reporting updates",
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Maintain Asset Financial and Reporting Attributes"
-      ]
+      ],
+      "tc_id": "1c4e3498-003",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Attempt to Access Analytics Page in Unsupported Product Family",
@@ -224,7 +230,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage BI Analytics and Reporting updates",
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Maintain Asset Financial and Reporting Attributes"
-      ]
+      ],
+      "tc_id": "1c4e3498-004",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Search for a Report in Reports and Analytics Work Area",
@@ -258,7 +266,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage BI Analytics and Reporting updates",
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Maintain Asset Financial and Reporting Attributes"
-      ]
+      ],
+      "tc_id": "1c4e3498-005",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Run Transaction Details Report and Verify Output Formats",
@@ -292,7 +302,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage BI Analytics and Reporting updates",
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Maintain Asset Financial and Reporting Attributes"
-      ]
+      ],
+      "tc_id": "1c4e3498-006",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Schedule Transaction Details Report for Daily Run",
@@ -326,7 +338,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage BI Analytics and Reporting updates",
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Maintain Asset Financial and Reporting Attributes"
-      ]
+      ],
+      "tc_id": "1c4e3498-007",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Attempt to Run Transaction Details Report without Required Permissions",
@@ -352,7 +366,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage BI Analytics and Reporting updates",
         "Request to Resolution > Customer Service > Manage Customer Self-Service Users > Manage Security and Permissions"
-      ]
+      ],
+      "tc_id": "1c4e3498-008",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Drill\u2011Down from Financial Reporting Center to Subledger Transactions",
@@ -382,7 +398,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Maintain Asset Financial and Reporting Attributes",
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage BI Analytics and Reporting updates"
-      ]
+      ],
+      "tc_id": "1c4e3498-009",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Validate Real\u2011Time Refresh of Account Monitor Dashboard",
@@ -412,7 +430,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage BI Analytics and Reporting updates",
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Maintain Asset Financial and Reporting Attributes"
-      ]
+      ],
+      "tc_id": "1c4e3498-010",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Export Financial Report to Excel Query\u2011Ready Mode via Smart View",
@@ -446,7 +466,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Maintain Asset Financial and Reporting Attributes",
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage BI Analytics and Reporting updates"
-      ]
+      ],
+      "tc_id": "1c4e3498-011",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Attempt Smart View Export without Proper Configuration",
@@ -472,7 +494,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage BI Analytics and Reporting updates",
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Maintain Asset Financial and Reporting Attributes"
-      ]
+      ],
+      "tc_id": "1c4e3498-012",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create a New Analysis Using Oracle Business Intelligence Enterprise Edition",
@@ -506,7 +530,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage BI Analytics and Reporting updates",
         "Cloud Service Management > Optimise Business Adoption of Cloud Services > Evaluate Proposed Cloud Service Updates > Create Proposal in Response to Business event/ Opportunity"
-      ]
+      ],
+      "tc_id": "1c4e3498-013",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Verify Favorite Analyses Persist Across Sessions",
@@ -540,7 +566,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage BI Analytics and Reporting updates",
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Maintain Asset Financial and Reporting Attributes"
-      ]
+      ],
+      "tc_id": "1c4e3498-014",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Validate Access Control for Shared Reports Folder",
@@ -570,7 +598,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage BI Analytics and Reporting updates",
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Maintain Asset Financial and Reporting Attributes"
-      ]
+      ],
+      "tc_id": "1c4e3498-015",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Run Multidimensional Analysis with Drill\u2011Down Across Chart of Accounts and Currency",
@@ -600,7 +630,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage BI Analytics and Reporting updates",
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Maintain Asset Financial and Reporting Attributes"
-      ]
+      ],
+      "tc_id": "1c4e3498-016",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Handle Empty Result Set Gracefully in an Analysis",
@@ -626,7 +658,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage BI Analytics and Reporting updates",
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Maintain Asset Financial and Reporting Attributes"
-      ]
+      ],
+      "tc_id": "1c4e3498-017",
+      "lifecycle_status": "Generated"
     }
   ],
   "review_status": "approved",

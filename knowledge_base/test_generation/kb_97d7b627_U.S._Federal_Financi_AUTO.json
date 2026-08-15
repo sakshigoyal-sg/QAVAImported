@@ -154,7 +154,9 @@
       "taxonomy_l3": [
         "Target to Lead > Marketing > Manage Trade Promotions > Authorize Payments and Create Claims",
         "Acquire to Retire > Lease Management > Manage Leased Assets > Create Lease"
-      ]
+      ],
+      "tc_id": "97d7b627-001",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Reject Payment Justification Missing Program Record",
@@ -188,7 +190,9 @@
       "taxonomy_l3": [
         "Order to Cash > Receivables > Process Customer Payments > Record Accounting for Customer Payments",
         "Source to Pay > Payables > Manage Payments > Prepare and Record Payments"
-      ]
+      ],
+      "tc_id": "97d7b627-002",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create Receivables Invoice Installment via REST API",
@@ -218,7 +222,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Lease Management > Manage Leased Assets > Create Lease",
         "Cloud Service Management > Optimise Business Adoption of Cloud Services > Evaluate Proposed Cloud Service Updates > Create Proposal in Response to Business event/ Opportunity"
-      ]
+      ],
+      "tc_id": "97d7b627-003",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Configure Supplier Default Trading Partner and Validate Inheritance",
@@ -256,7 +262,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Set Up and Configure Asset",
         "Acquire to Retire > Asset Lifecycle Management > Manage Customer Asset Information > Configure Customer Asset"
-      ]
+      ],
+      "tc_id": "97d7b627-004",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Import Customer Data from SAM with Missing Mandatory Fields",
@@ -290,7 +298,9 @@
       "taxonomy_l3": [
         "Order to Cash > Order Fulfillment > Manage Customers > Manage Customer Data Uploads",
         "Order to Cash > Receivables > Manage Collections > Manage Customer Data"
-      ]
+      ],
+      "tc_id": "97d7b627-005",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Process Maximum Size Treasury Reporting File",
@@ -324,7 +334,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Maintain Asset Financial and Reporting Attributes",
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage BI Analytics and Reporting updates"
-      ]
+      ],
+      "tc_id": "97d7b627-006",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Virtual Card Reconciliation with Multiple Settlements",
@@ -358,7 +370,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Background Checks with Partner Integration",
         "Hire to Retire > Rewards Lifecycle > Manage Employee Benefits Enrollment > Manage Life Events with Employee Enrollment Opportunity"
-      ]
+      ],
+      "tc_id": "97d7b627-007",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Generate Treasury Reporting File for Specified Period",
@@ -392,7 +406,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Maintain Asset Financial and Reporting Attributes",
         "Acquire to Retire > Asset Lifecycle Management > Analyze Asset Lifecycle Management > Generate Asset Lifecycle Management Intelligence"
-      ]
+      ],
+      "tc_id": "97d7b627-008",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Prevent Treasury Reporting Generation for Future Period",
@@ -422,7 +438,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Maintain Asset Financial and Reporting Attributes",
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage BI Analytics and Reporting updates"
-      ]
+      ],
+      "tc_id": "97d7b627-009",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Enable Virtual Card Profile Option and Verify UI Availability",
@@ -460,7 +478,9 @@
       "taxonomy_l3": [
         "Source to Pay > Purchasing > Manage Procurement Cards > Verify Procurement Card Transactions",
         "Cloud Service Management > Manage Cloud Service > Administer Cloud Services > Manage Availability"
-      ]
+      ],
+      "tc_id": "97d7b627-010",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Submit TAS Update via REST API",
@@ -490,7 +510,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Maintain Asset Financial and Reporting Attributes",
         "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Portfolio > Prioritise and Update OCA Services Roadmap"
-      ]
+      ],
+      "tc_id": "97d7b627-011",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Reject Payment File with Invalid Program Record",
@@ -524,7 +546,9 @@
       "taxonomy_l3": [
         "Order to Cash > Receivables > Process Customer Payments > Record Accounting for Customer Payments",
         "Source to Pay > Payables > Manage Payments > Prepare and Record Payments"
-      ]
+      ],
+      "tc_id": "97d7b627-012",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create Joint Venture Entry for Federal Award",
@@ -562,7 +586,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Lease Management > Manage Leased Assets > Create Lease",
         "Cloud Service Management > Optimise Business Adoption of Cloud Services > Evaluate Proposed Cloud Service Updates > Create Proposal in Response to Business event/ Opportunity"
-      ]
+      ],
+      "tc_id": "97d7b627-013",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create Journal Entry with Maximum Line Items",
@@ -596,7 +622,9 @@
       "taxonomy_l3": [
         "Record to Report > Financial Control > Capture Transactions > Post Journal Entries and Update Ledger Balances",
         "Record to Report > Financial Control > Manage Direct Taxes > Prepare Tax Journal Entry"
-      ]
+      ],
+      "tc_id": "97d7b627-014",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Run Cash Management Reconciliation After Virtual Card Payments",
@@ -634,7 +662,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Lease Management > Manage Leased Assets > Manage Lease Payments",
         "Acquire to Retire > Lease Management > Manage Leased Assets > Process Lease Payments and Accruals"
-      ]
+      ],
+      "tc_id": "97d7b627-015",
+      "lifecycle_status": "Generated"
     }
   ],
   "review_status": "approved",

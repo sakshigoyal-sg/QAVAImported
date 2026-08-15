@@ -152,7 +152,7 @@
         }
       ],
       "expected_final_outcome": "Product Master Data is successfully updated with the new description and the change persists across subsequent searches",
-      "tc_id": "GAP-003",
+      "tc_id": "fe864938-001",
       "scenario_id": "GAP-3",
       "requirement_id": "GAP-3",
       "l2_process": "Product Management > Administer Product Master Data > Manage Master Data",
@@ -160,7 +160,8 @@
         "Product Lifecycle Management > Product Management > Administer Product Master Data > Manage Master Data"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create and Submit Product Introduction for New Product",
@@ -222,7 +223,7 @@
         }
       ],
       "expected_final_outcome": "Product introduction for SKU TEST-001 is successfully created, submitted, and visible in the Manage Product Introduction list with proper status and details",
-      "tc_id": "GAP-014",
+      "tc_id": "fe864938-002",
       "scenario_id": "GAP-14",
       "requirement_id": "GAP-14",
       "l2_process": "Product Management > Manage Product Commercialization > Manage Product Introduction",
@@ -230,7 +231,8 @@
         "Product Lifecycle Management > Product Management > Manage Product Commercialization > Manage Product Introduction"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

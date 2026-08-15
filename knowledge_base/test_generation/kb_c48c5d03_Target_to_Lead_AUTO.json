@@ -135,7 +135,7 @@
         }
       ],
       "expected_final_outcome": "Marketing calendar entry is successfully created and visible in the calendar overview with accurate details",
-      "tc_id": "GAP-005",
+      "tc_id": "c48c5d03-001",
       "scenario_id": "GAP-5",
       "requirement_id": "GAP-5",
       "l2_process": "Marketing > Define Marketing Strategy, Plan and Budget > Establish Marketing Calendar",
@@ -143,7 +143,8 @@
         "Target to Lead > Marketing > Define Marketing Strategy, Plan and Budget > Establish Marketing Calendar"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

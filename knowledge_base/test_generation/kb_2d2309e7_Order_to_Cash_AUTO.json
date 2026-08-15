@@ -156,7 +156,7 @@
         }
       ],
       "expected_final_outcome": "Collector assignments are correctly determined for all qualifying customers and the task completes without errors",
-      "tc_id": "GAP-003",
+      "tc_id": "2d2309e7-001",
       "scenario_id": "GAP-3",
       "requirement_id": "GAP-3",
       "l2_process": "Receivables > Manage Collections > Determine Collector Assignments",
@@ -164,7 +164,8 @@
         "Order to Cash > Receivables > Manage Collections > Determine Collector Assignments"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create New Material Handling Equipment",
@@ -234,7 +235,7 @@
         }
       ],
       "expected_final_outcome": "Material handling equipment record is created successfully and visible in the Material Handling Equipment list",
-      "tc_id": "GAP-013",
+      "tc_id": "2d2309e7-002",
       "scenario_id": "GAP-13",
       "requirement_id": "GAP-13",
       "l2_process": "Materials Management and Logistics > Manage Warehouse Administration > Maintain Material Handling Equipment and Functions",
@@ -242,7 +243,8 @@
         "Order to Cash > Materials Management and Logistics > Manage Warehouse Administration > Maintain Material Handling Equipment and Functions"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

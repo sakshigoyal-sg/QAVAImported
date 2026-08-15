@@ -155,7 +155,7 @@
         }
       ],
       "expected_final_outcome": "Ledger US-GL is successfully closed for accounting period 2023-12, and the close job completes without errors",
-      "tc_id": "GAP-004",
+      "tc_id": "e4367255-001",
       "scenario_id": "GAP-4",
       "requirement_id": "GAP-4",
       "l2_process": "Financial Control > Close Accounting Period > Close Ledgers",
@@ -163,7 +163,8 @@
         "Record to Report > Financial Control > Close Accounting Period > Close Ledgers"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create In-House Bank and Verify Listing",
@@ -218,7 +219,7 @@
         }
       ],
       "expected_final_outcome": "In\u2011House Bank IHB001 is created without errors and is visible in the Manage In\u2011House Banking list with all entered attributes correctly stored",
-      "tc_id": "GAP-015",
+      "tc_id": "e4367255-002",
       "scenario_id": "GAP-15",
       "requirement_id": "GAP-15",
       "l2_process": "Cash and Treasury Management > Manage Cash > Manage In-House Banking",
@@ -226,7 +227,8 @@
         "Record to Report > Cash and Treasury Management > Manage Cash > Manage In-House Banking"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

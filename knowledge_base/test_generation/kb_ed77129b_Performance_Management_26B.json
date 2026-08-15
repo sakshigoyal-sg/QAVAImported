@@ -22,7 +22,7 @@
   },
   "test_cases": [
     {
-      "tc_name": "Create and Submit Performance Document with Valid Data — Performance Management",
+      "tc_name": "Create and Submit Performance Document with Valid Data \u2014 Performance Management",
       "test_type": "Positive",
       "priority": "P2",
       "preconditions": [
@@ -72,10 +72,12 @@
           "expected_result": "Performance Document status changes to Active, Submitted, or Approved as expected"
         }
       ],
-      "expected_final_outcome": "Performance Document is successfully created and submitted in Performance Management. Status reflects successful processing and record is visible in the Performance Management list view."
+      "expected_final_outcome": "Performance Document is successfully created and submitted in Performance Management. Status reflects successful processing and record is visible in the Performance Management list view.",
+      "tc_id": "kb_ed771-001",
+      "lifecycle_status": "Generated"
     },
     {
-      "tc_name": "Submit Performance Document Without Required Evaluation Period — Performance Management",
+      "tc_name": "Submit Performance Document Without Required Evaluation Period \u2014 Performance Management",
       "test_type": "Negative",
       "priority": "P2",
       "preconditions": [
@@ -125,10 +127,12 @@
           "expected_result": "System displays validation error: 'Evaluation Period is required.' Record is NOT saved. User remains on the form."
         }
       ],
-      "expected_final_outcome": "Oracle Fusion prevents submission of Performance Document without the required Evaluation Period. An inline or banner validation error is shown and the record is not persisted."
+      "expected_final_outcome": "Oracle Fusion prevents submission of Performance Document without the required Evaluation Period. An inline or banner validation error is shown and the record is not persisted.",
+      "tc_id": "kb_ed771-002",
+      "lifecycle_status": "Generated"
     },
     {
-      "tc_name": "Submit Performance Document After Official Review Period End Date — Performance Management",
+      "tc_name": "Submit Performance Document After Official Review Period End Date \u2014 Performance Management",
       "test_type": "Boundary",
       "priority": "P3",
       "preconditions": [
@@ -178,7 +182,9 @@
           "expected_result": "System either accepts the boundary input with correct record creation, or displays a clear, user-friendly error indicating the boundary limit"
         }
       ],
-      "expected_final_outcome": "Oracle Fusion handles the boundary condition for Performance Document gracefully — either persisting valid boundary data or returning a descriptive validation message without crashing or losing data."
+      "expected_final_outcome": "Oracle Fusion handles the boundary condition for Performance Document gracefully \u2014 either persisting valid boundary data or returning a descriptive validation message without crashing or losing data.",
+      "tc_id": "kb_ed771-003",
+      "lifecycle_status": "Generated"
     }
   ]
 }

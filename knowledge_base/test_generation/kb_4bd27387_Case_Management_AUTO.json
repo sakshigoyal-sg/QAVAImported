@@ -142,7 +142,9 @@
       "taxonomy_l3": [
         "Lead to Order > Sales > Manage Customer Contracts > Create Customer Contract",
         "Request to Resolution > Customer Service > Manage Customer Service > Manage Customer Service Resources"
-      ]
+      ],
+      "tc_id": "4bd27387-001",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Assign Case to Specific Agent",
@@ -176,7 +178,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Assign Asset to Custodian",
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Track Asset Assignment and Location"
-      ]
+      ],
+      "tc_id": "4bd27387-002",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Prevent Assignment Without Proper Role",
@@ -202,7 +206,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Track Asset Assignment and Location",
         "Cloud Service Management > Establish Cloud Service Governance > Generate Cloud Service Strategy > Approve/ Reject Business Case"
-      ]
+      ],
+      "tc_id": "4bd27387-003",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Update Case Status to Resolved",
@@ -236,7 +242,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Establish Cloud Service Governance > Generate Cloud Service Strategy > Approve/ Reject Business Case",
         "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Portfolio > Prioritise and Update OCA Services Roadmap"
-      ]
+      ],
+      "tc_id": "4bd27387-004",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Reject Invalid Status Transition",
@@ -262,7 +270,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Establish Cloud Service Governance > Generate Cloud Service Strategy > Approve/ Reject Business Case",
         "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Portfolio > Approve/ Reject Change Request"
-      ]
+      ],
+      "tc_id": "4bd27387-005",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Attach Document to Case",
@@ -296,7 +306,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Establish Cloud Service Governance > Generate Cloud Service Strategy > Approve/ Reject Business Case",
         "Hire to Retire > Rewards Lifecycle - Payroll > Manage Employee Payroll Data > Process Wage Attachments"
-      ]
+      ],
+      "tc_id": "4bd27387-006",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Reject Oversized Attachment",
@@ -322,7 +334,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Establish Cloud Service Governance > Generate Cloud Service Strategy > Approve/ Reject Business Case",
         "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Portfolio > Approve/ Reject Change Request"
-      ]
+      ],
+      "tc_id": "4bd27387-007",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "SLA Breach Notification",
@@ -351,7 +365,9 @@
       "feature_tags": [],
       "taxonomy_l3": [
         "Cloud Service Management > Establish Cloud Service Governance > Generate Cloud Service Strategy > Approve/ Reject Business Case"
-      ]
+      ],
+      "tc_id": "4bd27387-008",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Escalate Case to Supervisor",
@@ -380,7 +396,9 @@
       "feature_tags": [],
       "taxonomy_l3": [
         "Cloud Service Management > Establish Cloud Service Governance > Generate Cloud Service Strategy > Approve/ Reject Business Case"
-      ]
+      ],
+      "tc_id": "4bd27387-009",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Prevent Escalation Without Reason",
@@ -405,7 +423,9 @@
       "feature_tags": [],
       "taxonomy_l3": [
         "Cloud Service Management > Establish Cloud Service Governance > Generate Cloud Service Strategy > Approve/ Reject Business Case"
-      ]
+      ],
+      "tc_id": "4bd27387-010",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Case Closure with Mandatory Survey",
@@ -435,7 +455,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Establish Cloud Service Governance > Generate Cloud Service Strategy > Approve/ Reject Business Case",
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Mandatory Quarterly Release"
-      ]
+      ],
+      "tc_id": "4bd27387-011",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Reject Closure When Survey Not Completed",
@@ -461,7 +483,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Establish Cloud Service Governance > Generate Cloud Service Strategy > Approve/ Reject Business Case",
         "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Portfolio > Approve/ Reject Change Request"
-      ]
+      ],
+      "tc_id": "4bd27387-012",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Integration: Create Case from Email",
@@ -491,7 +515,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Lease Management > Manage Leased Assets > Create Lease",
         "Cloud Service Management > Establish Cloud Service Governance > Generate Cloud Service Strategy > Approve/ Reject Business Case"
-      ]
+      ],
+      "tc_id": "4bd27387-013",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Outbound Notification on Case Resolution",
@@ -521,7 +547,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Establish Cloud Service Governance > Generate Cloud Service Strategy > Approve/ Reject Business Case",
         "Hire to Retire > Rewards Lifecycle - Payroll > Manage On-Cycle Post Payroll Processing > Manage Outbound Interfaces"
-      ]
+      ],
+      "tc_id": "4bd27387-014",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Reconcile Case Count with Reporting Dashboard",
@@ -551,7 +579,9 @@
       "taxonomy_l3": [
         "Record to Report > Financial Control > Manage Revenue > Reconcile Revenue with Billing Information",
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Maintain Asset Financial and Reporting Attributes"
-      ]
+      ],
+      "tc_id": "4bd27387-015",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Configure Case Type Visibility by Role",
@@ -585,7 +615,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Set Up and Configure Asset",
         "Acquire to Retire > Asset Lifecycle Management > Manage Customer Asset Information > Configure Customer Asset"
-      ]
+      ],
+      "tc_id": "4bd27387-016",
+      "lifecycle_status": "Generated"
     }
   ],
   "review_status": "approved",

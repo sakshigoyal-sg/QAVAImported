@@ -501,7 +501,7 @@
   "test_cases": [
     {
       "s_no": 134,
-      "tc_id": "INV-134",
+      "tc_id": "893b3ab0-001",
       "scenario_id": "TS-001",
       "requirement_id": "FR-002",
       "pillar": "Functional",
@@ -650,11 +650,12 @@
       "automation_notes": "Standard Oracle page flow with predictable UI elements. All fields have consistent labels and the workflow follows standard Oracle receiving pattern.",
       "oracle_notes": "Oracle Fusion Inventory Management uses standard receiving workflow. Inspection Status field is optional but recommended for quality control tracking.",
       "created_date": "2026-07-09",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "s_no": 135,
-      "tc_id": "INV-135",
+      "tc_id": "893b3ab0-002",
       "scenario_id": "TS-001",
       "requirement_id": "FR-002",
       "pillar": "Functional",
@@ -790,11 +791,12 @@
       "automation_notes": "Simple negative test with predictable validation error message. Clear error handling makes automation straightforward.",
       "oracle_notes": "Oracle Fusion validates mandatory fields on Save. Received Quantity is marked as mandatory in field definitions per FR-002.",
       "created_date": "2026-07-09",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "s_no": 136,
-      "tc_id": "INV-136",
+      "tc_id": "893b3ab0-003",
       "scenario_id": "TS-001",
       "requirement_id": "FR-002",
       "pillar": "Functional",
@@ -932,11 +934,12 @@
       "automation_notes": "Business rule validation test with clear error message. Tolerance settings can be configured in test setup.",
       "oracle_notes": "Over-receipt tolerance is controlled at organization and supplier level. Validation rule per FR-002 states quantity received cannot exceed expected quantity without override.",
       "created_date": "2026-07-09",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "s_no": 137,
-      "tc_id": "INV-137",
+      "tc_id": "893b3ab0-004",
       "scenario_id": "TS-001",
       "requirement_id": "FR-002",
       "pillar": "Functional",
@@ -1072,11 +1075,12 @@
       "automation_notes": "Boundary test with zero value. Clear validation message expected. Simple to automate with consistent behavior.",
       "oracle_notes": "Oracle Fusion validates quantity fields to ensure positive values for receiving transactions. Zero quantity receipts are not allowed in standard receiving flow.",
       "created_date": "2026-07-09",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "s_no": 138,
-      "tc_id": "INV-138",
+      "tc_id": "893b3ab0-005",
       "scenario_id": "TS-001",
       "requirement_id": "FR-002",
       "pillar": "Functional",
@@ -1216,11 +1220,12 @@
       "automation_notes": "Standard form-based workflow with predictable UI elements. Search and select pattern is automatable. Receipt confirmation message can be validated via API.",
       "oracle_notes": "Oracle Fusion SCM Inventory Management module. Receipt numbers are auto-generated. Inspection status updates trigger quality management integration if configured.",
       "created_date": "2026-07-09",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "s_no": 139,
-      "tc_id": "INV-139",
+      "tc_id": "893b3ab0-006",
       "scenario_id": "TS-001",
       "requirement_id": "FR-002",
       "pillar": "Functional",
@@ -1338,11 +1343,12 @@
       "automation_notes": "Negative validation test with predictable error message. Error message text can be captured and validated against expected string.",
       "oracle_notes": "Oracle Fusion Cloud displays inline validation errors for mandatory fields. Error appears as red text below the field and in the error dialog.",
       "created_date": "2026-07-09",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "s_no": 140,
-      "tc_id": "INV-140",
+      "tc_id": "893b3ab0-007",
       "scenario_id": "TS-001",
       "requirement_id": "FR-002",
       "pillar": "Functional",
@@ -1472,11 +1478,12 @@
       "automation_notes": "Business rule validation test with specific quantity comparison. Error message includes dynamic values that need parameterized validation.",
       "oracle_notes": "Over-receipt tolerance is configured in Setup and Maintenance > Manage Receiving Parameters. Different tolerances can be set at item, supplier, or organization level.",
       "created_date": "2026-07-09",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "s_no": 141,
-      "tc_id": "INV-141",
+      "tc_id": "893b3ab0-008",
       "scenario_id": "TS-001",
       "requirement_id": "FR-002",
       "pillar": "Functional",
@@ -1605,11 +1612,12 @@
       "automation_notes": "Boundary value test with zero quantity input. Validation error is predictable and can be captured via UI automation.",
       "oracle_notes": "Oracle Fusion validates numeric fields for boundary conditions. Zero quantity is typically rejected at the application level before database insert.",
       "created_date": "2026-07-09",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "s_no": 142,
-      "tc_id": "INV-142",
+      "tc_id": "893b3ab0-009",
       "scenario_id": "TS-001",
       "requirement_id": "FR-002",
       "pillar": "Security",
@@ -1693,11 +1701,12 @@
       "automation_notes": "Security test requires role switching between test executions. Direct URL access test requires browser URL manipulation. Error message validation is straightforward.",
       "oracle_notes": "Oracle Fusion implements function security through duty roles and privileges. Receiving Agent role includes ORA_INV_RECEIVE_EXPECTED_SHIPMENTS_PRIV privilege. Unauthorized access attempts are logged in Security Audit.",
       "created_date": "2026-07-09",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "s_no": 143,
-      "tc_id": "INV-143",
+      "tc_id": "893b3ab0-010",
       "scenario_id": "TS-001",
       "requirement_id": "FR-003",
       "pillar": "Functional",
@@ -1826,11 +1835,12 @@
       "automation_notes": "Standard form entry with predictable field sequence; LOV selections can be automated via Selenium or Oracle VBCS testing",
       "oracle_notes": "Transaction balancing is validated automatically by Oracle Fusion; ensure inventory period is open for transaction date",
       "created_date": "2026-07-09",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "s_no": 144,
-      "tc_id": "INV-144",
+      "tc_id": "893b3ab0-011",
       "scenario_id": "TS-001",
       "requirement_id": "FR-003",
       "pillar": "Functional",
@@ -1947,11 +1957,12 @@
       "automation_notes": "Error message validation straightforward with standard UI automation; capture exact error text from popup",
       "oracle_notes": "Oracle Fusion validates mandatory fields client-side before server submission",
       "created_date": "2026-07-09",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "s_no": 145,
-      "tc_id": "INV-145",
+      "tc_id": "893b3ab0-012",
       "scenario_id": "TS-001",
       "requirement_id": "FR-003",
       "pillar": "Functional",
@@ -2078,11 +2089,12 @@
       "automation_notes": "Requires setup script to ensure specific on-hand quantity before test execution; error message validation standard",
       "oracle_notes": "Oracle Fusion enforces inventory balance rules at transaction time; all inventory movements must balance per business rule",
       "created_date": "2026-07-09",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "s_no": 146,
-      "tc_id": "INV-146",
+      "tc_id": "893b3ab0-013",
       "scenario_id": "TS-001",
       "requirement_id": "FR-003",
       "pillar": "Functional",
@@ -2208,11 +2220,12 @@
       "automation_notes": "Simple boundary test with predictable validation; automate with standard field entry and error capture",
       "oracle_notes": "Oracle Fusion inventory transactions require positive quantity values; zero is not valid for any transaction type",
       "created_date": "2026-07-09",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "s_no": 147,
-      "tc_id": "INV-147",
+      "tc_id": "893b3ab0-014",
       "scenario_id": "TS-001",
       "requirement_id": "FR-003",
       "pillar": "Security",
@@ -2295,7 +2308,8 @@
       "automation_notes": "Requires role switching capability; direct URL test straightforward but UI visibility check needs element absence verification",
       "oracle_notes": "Oracle Fusion security controls both UI visibility and function access; always test both navigation and direct URL access for security validation",
       "created_date": "2026-07-09",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ],
   "review_status": "approved",

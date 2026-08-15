@@ -154,7 +154,7 @@
         }
       ],
       "expected_final_outcome": "Cloud Service Strategy is successfully generated and the new KPI reflecting the strategy's goal is created and visible in the KPI dashboard",
-      "tc_id": "GAP-003",
+      "tc_id": "d4f8b892-001",
       "scenario_id": "GAP-3",
       "requirement_id": "GAP-3",
       "l2_process": "Establish Cloud Service Governance > Generate Cloud Service Strategy > Manage KPIs to Reflect New Strategy and Goals",
@@ -162,7 +162,8 @@
         "Cloud Service Management > Establish Cloud Service Governance > Generate Cloud Service Strategy > Manage KPIs to Reflect New Strategy and Goals"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create and Resolve Cloud Service Support Request",
@@ -224,7 +225,7 @@
         }
       ],
       "expected_final_outcome": "A cloud service support request is successfully created, assigned, and resolved, confirming that the Manage Requests process functions end\u2011to\u2011end",
-      "tc_id": "GAP-014",
+      "tc_id": "d4f8b892-002",
       "scenario_id": "GAP-14",
       "requirement_id": "GAP-14",
       "l2_process": "Manage Cloud Service > Provide Cloud Service Support > Manage Requests",
@@ -232,7 +233,8 @@
         "Cloud Service Management > Manage Cloud Service > Provide Cloud Service Support > Manage Requests"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

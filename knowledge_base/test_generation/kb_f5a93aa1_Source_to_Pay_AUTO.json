@@ -178,7 +178,7 @@
         }
       ],
       "expected_final_outcome": "The supplier agreement is successfully created, approved, and activated, ending with status 'Active' and all entered data correctly stored",
-      "tc_id": "GAP-007",
+      "tc_id": "f5a93aa1-001",
       "scenario_id": "GAP-7",
       "requirement_id": "GAP-7",
       "l2_process": "Sourcing > Manage Supplier Agreements > Manage Supplier Agreement Lifecycle",
@@ -186,7 +186,8 @@
         "Source to Pay > Sourcing > Manage Supplier Agreements > Manage Supplier Agreement Lifecycle"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

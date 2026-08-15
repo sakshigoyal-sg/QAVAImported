@@ -151,7 +151,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Analyze Asset Lifecycle Management > Generate Asset Lifecycle Management Intelligence",
         "Acquire to Retire > Lease Management > Manage Leased Assets > Create Lease"
-      ]
+      ],
+      "tc_id": "a08ea453-001",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Add Renewal Option to Existing Lease",
@@ -185,7 +187,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Plan Capital Assets > Evaluate Buy, Build, Lease Alternatives",
         "Acquire to Retire > Lease Management > Manage Leased Assets > Create Lease"
-      ]
+      ],
+      "tc_id": "a08ea453-002",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Amend Lease Term and Verify Schedule Update",
@@ -223,7 +227,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Plan Capital Assets > Evaluate Buy, Build, Lease Alternatives",
         "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Establish Preventive Maintenance Schedule"
-      ]
+      ],
+      "tc_id": "a08ea453-003",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Mass Activation of Draft Lease Contracts",
@@ -257,7 +263,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Plan Capital Assets > Evaluate Buy, Build, Lease Alternatives",
         "Acquire to Retire > Lease Management > Manage Leased Assets > Create Lease"
-      ]
+      ],
+      "tc_id": "a08ea453-004",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Mass Cancellation of Lease Contracts and Amendments",
@@ -291,7 +299,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Plan Capital Assets > Evaluate Buy, Build, Lease Alternatives",
         "Acquire to Retire > Lease Management > Manage Leased Assets > Create Lease"
-      ]
+      ],
+      "tc_id": "a08ea453-005",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Generate Prior Period Lease Report",
@@ -325,7 +335,9 @@
       "taxonomy_l3": [
         "Order to Cash > Receivables > Manage Accounts Receivable Balances > Close Receivables Accounting Period",
         "Record to Report > Financial Control > Manage Revenue > Close Revenue Accounting Period"
-      ]
+      ],
+      "tc_id": "a08ea453-006",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Extract Lease Data via BICC View Object",
@@ -355,7 +367,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Plan Capital Assets > Evaluate Buy, Build, Lease Alternatives",
         "Acquire to Retire > Lease Management > Manage Leased Assets > Create Lease"
-      ]
+      ],
+      "tc_id": "a08ea453-007",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Post Lease Journal Entries Using Ledger Derivation",
@@ -389,7 +403,9 @@
       "taxonomy_l3": [
         "Record to Report > Financial Control > Capture Transactions > Post Journal Entries and Update Ledger Balances",
         "Record to Report > Financial Control > Capture Transactions > Record and Edit Standard Journal Entries"
-      ]
+      ],
+      "tc_id": "a08ea453-008",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Validate Encumbrance Accounting Method for Lease Transactions",
@@ -423,7 +439,9 @@
       "taxonomy_l3": [
         "Order to Cash > Receivables > Bill Customers > Record Accounting for Billing Transactions",
         "Record to Report > Financial Control > Manage Revenue > Record Accounting for Revenue Transactions"
-      ]
+      ],
+      "tc_id": "a08ea453-009",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Reject Lease Creation with End Date Earlier Than Start Date",
@@ -449,7 +467,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Plan Capital Assets > Evaluate Buy, Build, Lease Alternatives",
         "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Contract Maintenance"
-      ]
+      ],
+      "tc_id": "a08ea453-010",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Partial Success on Mass Activation When a Lease Lacks Payment Terms",
@@ -479,7 +499,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Plan Capital Assets > Evaluate Buy, Build, Lease Alternatives",
         "Acquire to Retire > Lease Management > Manage Leased Assets > Create Lease"
-      ]
+      ],
+      "tc_id": "a08ea453-011",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create Lease with Maximum Allowed Term Length",
@@ -509,7 +531,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Lease Management > Manage Leased Assets > Create Lease",
         "Lead to Order > Sales > Manage Customer Contracts > Create Customer Contract"
-      ]
+      ],
+      "tc_id": "a08ea453-012",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Configure Lease Accounting Rule Mapping for Charge Account",
@@ -543,7 +567,9 @@
       "taxonomy_l3": [
         "Lead to Order > Sales > Manage Incentive Compensation > Configure Credit and Rollup Rules",
         "Acquire to Retire > Asset Lifecycle Management > Plan Capital Assets > Evaluate Buy, Build, Lease Alternatives"
-      ]
+      ],
+      "tc_id": "a08ea453-013",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Lease Payment Triggers Automatic Cash Receipt Creation",
@@ -577,7 +603,9 @@
       "taxonomy_l3": [
         "Record to Report > Financial Control > Manage Receipt Accounting > Record Receipt Accounting",
         "Record to Report > Financial Control > Manage Receipt Accounting > Review Receipt Accounting"
-      ]
+      ],
+      "tc_id": "a08ea453-014",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Reconcile Lease Liability Between Lease Accounting and General Ledger",
@@ -611,7 +639,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Plan Capital Assets > Evaluate Buy, Build, Lease Alternatives",
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Report and Reconcile Asset Activities"
-      ]
+      ],
+      "tc_id": "a08ea453-015",
+      "lifecycle_status": "Generated"
     }
   ],
   "review_status": "approved",

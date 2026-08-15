@@ -195,7 +195,7 @@
         }
       ],
       "expected_final_outcome": "Archive and Purge request completes successfully and ledger data prior to the specified purge date is removed, confirming that the Close Accounting Period > Archive and Purge Ledger Information process works as intended.",
-      "tc_id": "GAP-006",
+      "tc_id": "ad0b25fc-001",
       "scenario_id": "GAP-6",
       "requirement_id": "GAP-6",
       "l2_process": "Financial Control > Close Accounting Period > Archive and Purge Ledger Information",
@@ -203,7 +203,8 @@
         "Record to Report > Financial Control > Close Accounting Period > Archive and Purge Ledger Information"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Prepare Financial Report - Standard Income Statement",
@@ -297,7 +298,7 @@
         }
       ],
       "expected_final_outcome": "Financial report 'Standard Income Statement' for FY2025 Q2 is successfully generated, displayed, and exportable to PDF without errors",
-      "tc_id": "GAP-015",
+      "tc_id": "ad0b25fc-002",
       "scenario_id": "GAP-15",
       "requirement_id": "GAP-15",
       "l2_process": "Financial Consolidation and Reporting > Manage Financial Reporting and Analysis > Prepare Financial Reports",
@@ -305,7 +306,8 @@
         "Record to Report > Financial Consolidation and Reporting > Manage Financial Reporting and Analysis > Prepare Financial Reports"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

@@ -75,7 +75,8 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Assign Asset to Custodian",
         "Hire to Retire > Employee Lifecycle > Plan Workforce Deployment > Manage Grades (Grades, Grade Ladders, Grade Rates)"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_id": "COMP-002",
@@ -113,7 +114,8 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Acquire Assets > Approve Asset Acquisition Request",
         "Hire to Retire > Employee Lifecycle > Add Resources > Hire or Rehire an Employee"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     }
   ]
 }

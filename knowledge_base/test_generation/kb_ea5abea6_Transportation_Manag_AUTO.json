@@ -125,7 +125,9 @@
       "taxonomy_l3": [
         "Order to Cash > Order Fulfillment > Manage Global Trade > Manage International Freight Settlement",
         "Order to Cash > Transportation Management > Manage Transportation Network > Manage Transportation Master Data"
-      ]
+      ],
+      "tc_id": "ea5abea6-001",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Rate Validation - Exact Match",
@@ -156,7 +158,9 @@
       "taxonomy_l3": [
         "Order to Cash > Order Fulfillment > Manage Global Trade > Manage International Freight Settlement",
         "Order to Cash > Transportation Management > Manage Transportation Network > Manage Transportation Master Data"
-      ]
+      ],
+      "tc_id": "ea5abea6-002",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Variance Detection - Base Rate Overcharge",
@@ -191,7 +195,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Rewards Lifecycle > Define and Manage Compensation > Manage Base Pay",
         "Order to Cash > Order Fulfillment > Manage Global Trade > Manage International Freight Settlement"
-      ]
+      ],
+      "tc_id": "ea5abea6-003",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Freight Cost Accrual - Successful",
@@ -222,7 +228,9 @@
       "taxonomy_l3": [
         "Order to Cash > Order Fulfillment > Manage Landed Costs > Manage Landed Cost Estimates",
         "Order to Cash > Order Fulfillment > Manage Global Trade > Manage International Freight Settlement"
-      ]
+      ],
+      "tc_id": "ea5abea6-004",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Payables Integration - Successful Settlement",
@@ -253,7 +261,9 @@
       "taxonomy_l3": [
         "Order to Cash > Order Fulfillment > Manage Global Trade > Manage International Freight Settlement",
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Integration Updates"
-      ]
+      ],
+      "tc_id": "ea5abea6-005",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Financial Reconciliation - Accrual vs. Actual (Undercharge)",
@@ -284,7 +294,9 @@
       "taxonomy_l3": [
         "Order to Cash > Order Fulfillment > Manage Landed Costs > Manage Actual Landed Costs",
         "Order to Cash > Order Fulfillment > Manage Global Trade > Manage International Freight Settlement"
-      ]
+      ],
+      "tc_id": "ea5abea6-006",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Payables Integration - Failed Transmission (Connectivity Issue)",
@@ -319,7 +331,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Integration Updates",
         "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Background Checks with Partner Integration"
-      ]
+      ],
+      "tc_id": "ea5abea6-007",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Manual Invoice Receipt - Missing Shipment Reference",
@@ -350,7 +364,9 @@
       "taxonomy_l3": [
         "Order to Cash > Order Fulfillment > Manage Global Trade > Manage International Freight Settlement",
         "Order to Cash > Transportation Management > Manage Transportation Network > Manage Transportation Master Data"
-      ]
+      ],
+      "tc_id": "ea5abea6-008",
+      "lifecycle_status": "Generated"
     }
   ],
   "review_status": "approved",

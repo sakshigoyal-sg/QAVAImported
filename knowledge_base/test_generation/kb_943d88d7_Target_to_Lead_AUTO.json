@@ -148,7 +148,7 @@
         }
       ],
       "expected_final_outcome": "A new loyalty program 'SummerRewards2026' is successfully defined, saved, and visible in the Loyalty Programs list with correct details",
-      "tc_id": "GAP-013",
+      "tc_id": "943d88d7-001",
       "scenario_id": "GAP-13",
       "requirement_id": "GAP-13",
       "l2_process": "Marketing > Manage Loyalty Programs > Define Loyalty Programs",
@@ -156,7 +156,8 @@
         "Target to Lead > Marketing > Manage Loyalty Programs > Define Loyalty Programs"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

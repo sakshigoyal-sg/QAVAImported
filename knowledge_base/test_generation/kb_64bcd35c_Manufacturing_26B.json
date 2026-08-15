@@ -72,7 +72,9 @@
           "expected_result": "Work Order status changes to Active, Submitted, or Approved as expected"
         }
       ],
-      "expected_final_outcome": "Work Order is successfully created and submitted in Manufacturing. Status reflects successful processing and record is visible in the Manufacturing list view."
+      "expected_final_outcome": "Work Order is successfully created and submitted in Manufacturing. Status reflects successful processing and record is visible in the Manufacturing list view.",
+      "tc_id": "kb_64bcd-001",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Submit Work Order Without Required Item Number \u2014 Manufacturing",
@@ -125,7 +127,9 @@
           "expected_result": "System displays validation error: 'Item Number is required.' Record is NOT saved. User remains on the form."
         }
       ],
-      "expected_final_outcome": "Oracle Fusion prevents submission of Work Order without the required Item Number. An inline or banner validation error is shown and the record is not persisted."
+      "expected_final_outcome": "Oracle Fusion prevents submission of Work Order without the required Item Number. An inline or banner validation error is shown and the record is not persisted.",
+      "tc_id": "kb_64bcd-002",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Release Work Order When Component Has Insufficient On-Hand Quantity \u2014 Manufacturing",
@@ -178,7 +182,9 @@
           "expected_result": "System either accepts the boundary input with correct record creation, or displays a clear, user-friendly error indicating the boundary limit"
         }
       ],
-      "expected_final_outcome": "Oracle Fusion handles the boundary condition for Work Order gracefully \u2014 either persisting valid boundary data or returning a descriptive validation message without crashing or losing data."
+      "expected_final_outcome": "Oracle Fusion handles the boundary condition for Work Order gracefully \u2014 either persisting valid boundary data or returning a descriptive validation message without crashing or losing data.",
+      "tc_id": "kb_64bcd-003",
+      "lifecycle_status": "Generated"
     }
   ]
 }

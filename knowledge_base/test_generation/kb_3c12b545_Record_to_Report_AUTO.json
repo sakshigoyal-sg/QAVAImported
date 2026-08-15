@@ -164,7 +164,7 @@
         }
       ],
       "expected_final_outcome": "Pillar 2 filing for Tax Year 2024, Jurisdiction CountryX is successfully calculated and submitted, appearing in the Filings list with status 'Submitted' and correct tax amount",
-      "tc_id": "GAP-007",
+      "tc_id": "3c12b545-001",
       "scenario_id": "GAP-7",
       "requirement_id": "GAP-7",
       "l2_process": "Financial Control > Manage Direct Taxes > Calculate and Manage Pillar 2 Filings",
@@ -172,7 +172,8 @@
         "Record to Report > Financial Control > Manage Direct Taxes > Calculate and Manage Pillar 2 Filings"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

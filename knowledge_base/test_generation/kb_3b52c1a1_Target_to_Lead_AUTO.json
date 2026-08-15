@@ -185,7 +185,7 @@
         }
       ],
       "expected_final_outcome": "The marketing expense is successfully created, submitted for approval, approved by the approver, and the approved amount is reflected in the associated campaign's expense tracking",
-      "tc_id": "GAP-001",
+      "tc_id": "3b52c1a1-001",
       "scenario_id": "GAP-1",
       "requirement_id": "GAP-1",
       "l2_process": "Marketing > Execute Campaigns > Manage and Track Marketing Expenses",
@@ -193,7 +193,8 @@
         "Target to Lead > Marketing > Execute Campaigns > Manage and Track Marketing Expenses"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Register and Approve Lead - Positive Flow",
@@ -271,7 +272,7 @@
         }
       ],
       "expected_final_outcome": "Lead is successfully registered and approved, appearing in the Approved Leads list with correct status",
-      "tc_id": "GAP-002",
+      "tc_id": "3b52c1a1-002",
       "scenario_id": "GAP-2",
       "requirement_id": "GAP-2",
       "l2_process": "Marketing > Manage Leads > Register and Approve Leads",
@@ -279,7 +280,8 @@
         "Target to Lead > Marketing > Manage Leads > Register and Approve Leads"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Process a lead successfully in Marketing",
@@ -365,7 +367,7 @@
         }
       ],
       "expected_final_outcome": "The selected lead is successfully processed: status updated to Qualified, assigned to a sales rep, converted to an Opportunity, and all changes are persisted.",
-      "tc_id": "GAP-003",
+      "tc_id": "3b52c1a1-003",
       "scenario_id": "GAP-3",
       "requirement_id": "GAP-3",
       "l2_process": "Marketing > Manage Leads > Process Leads",
@@ -373,7 +375,8 @@
         "Target to Lead > Marketing > Manage Leads > Process Leads"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Follow Up a Lead from Manage Leads",
@@ -451,7 +454,7 @@
         }
       ],
       "expected_final_outcome": "Lead follow\u2011up is successfully scheduled, the activity is recorded in the Activities tab, and the lead status updates to 'Follow\u2011Up Scheduled'",
-      "tc_id": "GAP-004",
+      "tc_id": "3b52c1a1-004",
       "scenario_id": "GAP-4",
       "requirement_id": "GAP-4",
       "l2_process": "Marketing > Manage Leads > Follow Up Leads",
@@ -459,7 +462,8 @@
         "Target to Lead > Marketing > Manage Leads > Follow Up Leads"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create and Save Consent for Existing Lead",
@@ -530,7 +534,7 @@
         }
       ],
       "expected_final_outcome": "The lead record now contains a valid consent entry for Email Marketing, confirming that the Collect & Manage Consent process works as expected for existing leads",
-      "tc_id": "GAP-005",
+      "tc_id": "3b52c1a1-005",
       "scenario_id": "GAP-5",
       "requirement_id": "GAP-5",
       "l2_process": "Marketing > Manage Leads > Collect & Manage Consent",
@@ -538,7 +542,8 @@
         "Target to Lead > Marketing > Manage Leads > Collect & Manage Consent"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Collect and Manage Interest for Existing Lead",
@@ -608,7 +613,7 @@
         }
       ],
       "expected_final_outcome": "The lead record now contains the newly added interest and it is visible in the Interests tab",
-      "tc_id": "GAP-006",
+      "tc_id": "3b52c1a1-006",
       "scenario_id": "GAP-6",
       "requirement_id": "GAP-6",
       "l2_process": "Marketing > Manage Leads > Collect & Manage Interests",
@@ -616,7 +621,8 @@
         "Target to Lead > Marketing > Manage Leads > Collect & Manage Interests"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create Lead Preference and Verify Persistence",
@@ -702,7 +708,7 @@
         }
       ],
       "expected_final_outcome": "The lead's preference is successfully created, saved, and displayed correctly in the Preferences tab, confirming that the Collect & Manage Preferences process works end\u2011to\u2011end.",
-      "tc_id": "GAP-007",
+      "tc_id": "3b52c1a1-007",
       "scenario_id": "GAP-7",
       "requirement_id": "GAP-7",
       "l2_process": "Marketing > Manage Leads > Collect & Manage Preferences",
@@ -710,7 +716,8 @@
         "Target to Lead > Marketing > Manage Leads > Collect & Manage Preferences"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Add Behavioral Data to Existing Lead",
@@ -795,7 +802,7 @@
         }
       ],
       "expected_final_outcome": "Behavioral data is successfully added to the lead and visible in the Behavioral Data tab with accurate details",
-      "tc_id": "GAP-008",
+      "tc_id": "3b52c1a1-008",
       "scenario_id": "GAP-8",
       "requirement_id": "GAP-8",
       "l2_process": "Marketing > Manage Leads > Collect & Manage Behavioral Data",
@@ -803,7 +810,8 @@
         "Target to Lead > Marketing > Manage Leads > Collect & Manage Behavioral Data"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create and Verify Lead Transactional Data",
@@ -865,7 +873,7 @@
         }
       ],
       "expected_final_outcome": "Lead transactional data is successfully created, saved, and displayed with accurate details, confirming the Collect & Manage Transactional Data process works as intended.",
-      "tc_id": "GAP-009",
+      "tc_id": "3b52c1a1-009",
       "scenario_id": "GAP-9",
       "requirement_id": "GAP-9",
       "l2_process": "Marketing > Manage Leads > Collect & Manage Transactional Data",
@@ -873,7 +881,8 @@
         "Target to Lead > Marketing > Manage Leads > Collect & Manage Transactional Data"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create New Signup Form for Lead Capture",
@@ -950,7 +959,7 @@
         }
       ],
       "expected_final_outcome": "A new signup form named 'WebLead Capture' is successfully created, validated, activated, and visible in the Manage Signup Forms list, ready for lead capture.",
-      "tc_id": "GAP-010",
+      "tc_id": "3b52c1a1-010",
       "scenario_id": "GAP-10",
       "requirement_id": "GAP-10",
       "l2_process": "Marketing > Manage Leads > Develop & Manage Signup Forms",
@@ -958,7 +967,8 @@
         "Target to Lead > Marketing > Manage Leads > Develop & Manage Signup Forms"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

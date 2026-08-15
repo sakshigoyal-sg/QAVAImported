@@ -160,7 +160,7 @@
         }
       ],
       "expected_final_outcome": "The new project requirement is successfully created, saved, and visible in the project's Requirements list with accurate data",
-      "tc_id": "GAP-001",
+      "tc_id": "e1f150e5-001",
       "scenario_id": "GAP-1",
       "requirement_id": "GAP-1",
       "l2_process": "Project Management > Manage Project Portfolio > Define Project Requirements",
@@ -168,7 +168,8 @@
         "Project to Result > Project Management > Manage Project Portfolio > Define Project Requirements"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Estimate Project Cost and Timeline for Existing Project",
@@ -255,7 +256,7 @@
         }
       ],
       "expected_final_outcome": "Project cost and timeline are estimated, saved, and displayed correctly for the selected project",
-      "tc_id": "GAP-002",
+      "tc_id": "e1f150e5-002",
       "scenario_id": "GAP-2",
       "requirement_id": "GAP-2",
       "l2_process": "Project Management > Manage Project Portfolio > Estimate Project Cost and Timeline",
@@ -263,7 +264,8 @@
         "Project to Result > Project Management > Manage Project Portfolio > Estimate Project Cost and Timeline"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Submit New Project Request - Positive Flow",
@@ -333,7 +335,7 @@
         }
       ],
       "expected_final_outcome": "The new project request is successfully created, saved, and submitted, and appears in the user's My Requests list with a status of 'Submitted', confirming end\u2011to\u2011end functionality of the Submit Project Request process.",
-      "tc_id": "GAP-003",
+      "tc_id": "e1f150e5-003",
       "scenario_id": "GAP-3",
       "requirement_id": "GAP-3",
       "l2_process": "Project Management > Manage Project Portfolio > Submit Project Request",
@@ -341,7 +343,8 @@
         "Project to Result > Project Management > Manage Project Portfolio > Submit Project Request"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Receive Project Request - Happy Path",
@@ -435,7 +438,7 @@
         }
       ],
       "expected_final_outcome": "Project request is successfully received, status changes to 'Received', and the project is added to the portfolio with correct details",
-      "tc_id": "GAP-004",
+      "tc_id": "e1f150e5-004",
       "scenario_id": "GAP-4",
       "requirement_id": "GAP-4",
       "l2_process": "Project Management > Manage Project Portfolio > Receive Project Requests",
@@ -443,7 +446,8 @@
         "Project to Result > Project Management > Manage Project Portfolio > Receive Project Requests"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Evaluate and Prioritize Project Portfolio - Positive Flow",
@@ -530,7 +534,7 @@
         }
       ],
       "expected_final_outcome": "The project portfolio is successfully evaluated, prioritized, and balanced according to the defined criteria and weights; the results are saved as a named scenario and can be retrieved later.",
-      "tc_id": "GAP-005",
+      "tc_id": "e1f150e5-005",
       "scenario_id": "GAP-5",
       "requirement_id": "GAP-5",
       "l2_process": "Project Management > Manage Project Portfolio > Evaluate, Prioritize and Balance Project Portfolio",
@@ -538,7 +542,8 @@
         "Project to Result > Project Management > Manage Project Portfolio > Evaluate, Prioritize and Balance Project Portfolio"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Approve Submitted Project in Portfolio",
@@ -608,7 +613,7 @@
         }
       ],
       "expected_final_outcome": "The selected project is successfully approved, its status changes to 'Approved', and it appears in the Approved Projects view without errors",
-      "tc_id": "GAP-006",
+      "tc_id": "e1f150e5-006",
       "scenario_id": "GAP-6",
       "requirement_id": "GAP-6",
       "l2_process": "Project Management > Manage Project Portfolio > Select and Approve Projects",
@@ -616,7 +621,8 @@
         "Project to Result > Project Management > Manage Project Portfolio > Select and Approve Projects"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Allocate Funds and Resources to Existing Project",
@@ -695,7 +701,7 @@
         }
       ],
       "expected_final_outcome": "Funds and resources are successfully allocated to Project Alpha and appear correctly in the project\u2019s Funding and Resource Allocation summaries",
-      "tc_id": "GAP-007",
+      "tc_id": "e1f150e5-007",
       "scenario_id": "GAP-7",
       "requirement_id": "GAP-7",
       "l2_process": "Project Management > Manage Project Portfolio > Allocate Funds and Resources",
@@ -703,7 +709,8 @@
         "Project to Result > Project Management > Manage Project Portfolio > Allocate Funds and Resources"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create New Program in Manage Programs",
@@ -757,7 +764,7 @@
         }
       ],
       "expected_final_outcome": "Program 'Q4 Expansion' is successfully created, stored in the system, and displayed correctly in the Manage Programs list.",
-      "tc_id": "GAP-009",
+      "tc_id": "e1f150e5-008",
       "scenario_id": "GAP-9",
       "requirement_id": "GAP-9",
       "l2_process": "Project Management > Manage Project Portfolio > Manage Programs",
@@ -765,7 +772,8 @@
         "Project to Result > Project Management > Manage Project Portfolio > Manage Programs"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create Project Budget for Existing Grant",
@@ -842,7 +850,7 @@
         }
       ],
       "expected_final_outcome": "A new project budget record is successfully created for Grant GRANT-001 and displayed in the Project Budgets list, with the grant's total budget reflecting the addition",
-      "tc_id": "GAP-010",
+      "tc_id": "e1f150e5-009",
       "scenario_id": "GAP-10",
       "requirement_id": "GAP-10",
       "l2_process": "Project Management > Manage Grants > Manage Grants Project Budgets",
@@ -850,7 +858,8 @@
         "Project to Result > Project Management > Manage Grants > Manage Grants Project Budgets"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Close Award Grant - Positive Flow",
@@ -928,7 +937,7 @@
         }
       ],
       "expected_final_outcome": "Award Grant AG-2023-001 is successfully closed, status is set to 'Closed', and no error messages are displayed",
-      "tc_id": "GAP-011",
+      "tc_id": "e1f150e5-010",
       "scenario_id": "GAP-11",
       "requirement_id": "GAP-11",
       "l2_process": "Project Management > Manage Grants > Manage Award Grants Close Process",
@@ -936,7 +945,8 @@
         "Project to Result > Project Management > Manage Grants > Manage Award Grants Close Process"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

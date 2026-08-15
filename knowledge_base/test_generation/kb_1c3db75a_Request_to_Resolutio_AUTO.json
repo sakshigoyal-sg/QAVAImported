@@ -161,7 +161,7 @@
         }
       ],
       "expected_final_outcome": "Remote fulfilment request is created successfully, appears in the request list with status 'Submitted', and all entered data is accurate",
-      "tc_id": "GAP-011",
+      "tc_id": "1c3db75a-001",
       "scenario_id": "GAP-11",
       "requirement_id": "GAP-11",
       "l2_process": "Customer Service > Deliver Customer Care > Perform Remote Fulfilment Requests",
@@ -169,7 +169,8 @@
         "Request to Resolution > Customer Service > Deliver Customer Care > Perform Remote Fulfilment Requests"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

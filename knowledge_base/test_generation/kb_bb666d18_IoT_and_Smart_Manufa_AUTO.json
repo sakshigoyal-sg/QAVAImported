@@ -148,7 +148,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Lease Management > Manage Leased Assets > Create Lease",
         "Cloud Service Management > Optimise Business Adoption of Cloud Services > Evaluate Proposed Cloud Service Updates > Create Proposal in Response to Business event/ Opportunity"
-      ]
+      ],
+      "tc_id": "bb666d18-001",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Enforce Integer Quantities When Issuing Material",
@@ -178,7 +180,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Employee Lifecycle > Provide Employee Help Desk Support > Capture Issue",
         "Hire to Retire > Employee Lifecycle > Provide Employee Help Desk Support > Route and Assign Issue"
-      ]
+      ],
+      "tc_id": "bb666d18-002",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "AI Disposition Assistant for Rejects",
@@ -208,7 +212,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Establish Cloud Service Governance > Generate Cloud Service Strategy > Approve/ Reject Business Case",
         "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Portfolio > Approve/ Reject Change Request"
-      ]
+      ],
+      "tc_id": "bb666d18-003",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Pause and Resume Operation During Production Execution",
@@ -238,7 +244,9 @@
       "taxonomy_l3": [
         "Order to Cash > Materials Management and Logistics > Manage Value-Added Services > Pick Production Components/Ingredients",
         "Order to Cash > Materials Management and Logistics > Manage Value-Added Services > Put Away Manufacturing Finished Goods"
-      ]
+      ],
+      "tc_id": "bb666d18-004",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Split Work Order Into Multiple Execution Runs",
@@ -268,7 +276,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Maintenance Work Orders",
         "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Manage Work Relationships"
-      ]
+      ],
+      "tc_id": "bb666d18-005",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Report Material Scrap in Discrete Manufacturing Work Order",
@@ -298,7 +308,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Maintain Asset Financial and Reporting Attributes",
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Report and Reconcile Asset Activities"
-      ]
+      ],
+      "tc_id": "bb666d18-006",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Issue and Return Materials Using Industrial Handheld Device",
@@ -332,7 +344,9 @@
       "taxonomy_l3": [
         "Plan to Produce > Production > Define Manufacturing Environment > Define Manufacturing Materials",
         "Plan to Produce > Production > Execute Production > Issue and Dispense Materials"
-      ]
+      ],
+      "tc_id": "bb666d18-007",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Complete Operation with Variance in Process Manufacturing",
@@ -362,7 +376,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Complete Required Maintenance",
         "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Background Checks with Partner Integration"
-      ]
+      ],
+      "tc_id": "bb666d18-008",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Kanban Planning for Just\u2011In\u2011Time Material Replenishment",
@@ -392,7 +408,9 @@
       "taxonomy_l3": [
         "Plan to Produce > Supply Chain Planning > Manage Replenishment Planning > Maintain Replenishment Planning Process",
         "Plan to Produce > Supply Chain Planning > Manage Replenishment Planning > Manage Replenishment Planning Inputs"
-      ]
+      ],
+      "tc_id": "bb666d18-009",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Assign and Sync Global Work Definitions via FBDI",
@@ -422,7 +440,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Employee Lifecycle > Manage Schedules > Manage and Assign Work Patterns",
         "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Assign Asset to Custodian"
-      ]
+      ],
+      "tc_id": "bb666d18-010",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "AI Work Order Completion Assistant",
@@ -452,7 +472,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Maintenance Work Orders",
         "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Manage Work Relationships"
-      ]
+      ],
+      "tc_id": "bb666d18-011",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Enforce Integer Quantities for Orderless Transactions",
@@ -478,7 +500,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Manage Customer Asset Information > Process Customer Asset Transactions",
         "Hire to Retire > Rewards Lifecycle - Payroll > Manage Employee Payroll Data > Manage Payroll Transactions"
-      ]
+      ],
+      "tc_id": "bb666d18-012",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "AI Operations Assignment Assistant",
@@ -508,7 +532,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Track Asset Assignment and Location",
         "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Manage Temporary Assignment"
-      ]
+      ],
+      "tc_id": "bb666d18-013",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Track Parent and Child Lots for Multi\u2011Run Batches",
@@ -542,7 +568,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Track Asset Assignment and Location",
         "Lead to Order > Sales > Pursue Leads and Opportunities > Track Live Lead Behavior"
-      ]
+      ],
+      "tc_id": "bb666d18-014",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Control Access to Reopen Closed Work Orders",
@@ -568,7 +596,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Maintenance Work Orders",
         "Cloud Service Management > Manage Cloud Service > Secure Cloud Applications and Data > Manage Access"
-      ]
+      ],
+      "tc_id": "bb666d18-015",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Use Built\u2011in KPIs to Filter Work Execution Objects",
@@ -594,7 +624,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Maintenance Work Orders",
         "Cloud Service Management > Establish Cloud Service Governance > Generate Cloud Service Strategy > Manage KPIs to Reflect New Strategy and Goals"
-      ]
+      ],
+      "tc_id": "bb666d18-016",
+      "lifecycle_status": "Generated"
     }
   ],
   "review_status": "approved",

@@ -22,7 +22,7 @@
   },
   "test_cases": [
     {
-      "tc_name": "Create and Submit Project Asset with Valid Data — Project Asset Management",
+      "tc_name": "Create and Submit Project Asset with Valid Data \u2014 Project Asset Management",
       "test_type": "Positive",
       "priority": "P2",
       "preconditions": [
@@ -72,10 +72,12 @@
           "expected_result": "Project Asset status changes to Active, Submitted, or Approved as expected"
         }
       ],
-      "expected_final_outcome": "Project Asset is successfully created and submitted in Project Asset Management. Status reflects successful processing and record is visible in the Project Asset Management list view."
+      "expected_final_outcome": "Project Asset is successfully created and submitted in Project Asset Management. Status reflects successful processing and record is visible in the Project Asset Management list view.",
+      "tc_id": "kb_e3f6e-001",
+      "lifecycle_status": "Generated"
     },
     {
-      "tc_name": "Submit Project Asset Without Required Asset Category — Project Asset Management",
+      "tc_name": "Submit Project Asset Without Required Asset Category \u2014 Project Asset Management",
       "test_type": "Negative",
       "priority": "P2",
       "preconditions": [
@@ -125,10 +127,12 @@
           "expected_result": "System displays validation error: 'Asset Category is required.' Record is NOT saved. User remains on the form."
         }
       ],
-      "expected_final_outcome": "Oracle Fusion prevents submission of Project Asset without the required Asset Category. An inline or banner validation error is shown and the record is not persisted."
+      "expected_final_outcome": "Oracle Fusion prevents submission of Project Asset without the required Asset Category. An inline or banner validation error is shown and the record is not persisted.",
+      "tc_id": "kb_e3f6e-002",
+      "lifecycle_status": "Generated"
     },
     {
-      "tc_name": "Capitalize Project Asset Before Project Completion Date — Project Asset Management",
+      "tc_name": "Capitalize Project Asset Before Project Completion Date \u2014 Project Asset Management",
       "test_type": "Boundary",
       "priority": "P3",
       "preconditions": [
@@ -178,7 +182,9 @@
           "expected_result": "System either accepts the boundary input with correct record creation, or displays a clear, user-friendly error indicating the boundary limit"
         }
       ],
-      "expected_final_outcome": "Oracle Fusion handles the boundary condition for Project Asset gracefully — either persisting valid boundary data or returning a descriptive validation message without crashing or losing data."
+      "expected_final_outcome": "Oracle Fusion handles the boundary condition for Project Asset gracefully \u2014 either persisting valid boundary data or returning a descriptive validation message without crashing or losing data.",
+      "tc_id": "kb_e3f6e-003",
+      "lifecycle_status": "Generated"
     }
   ]
 }

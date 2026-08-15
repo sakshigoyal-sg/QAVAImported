@@ -22,7 +22,7 @@
   },
   "test_cases": [
     {
-      "tc_name": "Create and Submit Work Order with Valid Data — Field Service",
+      "tc_name": "Create and Submit Work Order with Valid Data \u2014 Field Service",
       "test_type": "Positive",
       "priority": "P2",
       "preconditions": [
@@ -72,10 +72,12 @@
           "expected_result": "Work Order status changes to Active, Submitted, or Approved as expected"
         }
       ],
-      "expected_final_outcome": "Work Order is successfully created and submitted in Field Service. Status reflects successful processing and record is visible in the Field Service list view."
+      "expected_final_outcome": "Work Order is successfully created and submitted in Field Service. Status reflects successful processing and record is visible in the Field Service list view.",
+      "tc_id": "kb_46e45-001",
+      "lifecycle_status": "Generated"
     },
     {
-      "tc_name": "Submit Work Order Without Required Service Request — Field Service",
+      "tc_name": "Submit Work Order Without Required Service Request \u2014 Field Service",
       "test_type": "Negative",
       "priority": "P2",
       "preconditions": [
@@ -125,10 +127,12 @@
           "expected_result": "System displays validation error: 'Service Request is required.' Record is NOT saved. User remains on the form."
         }
       ],
-      "expected_final_outcome": "Oracle Fusion prevents submission of Work Order without the required Service Request. An inline or banner validation error is shown and the record is not persisted."
+      "expected_final_outcome": "Oracle Fusion prevents submission of Work Order without the required Service Request. An inline or banner validation error is shown and the record is not persisted.",
+      "tc_id": "kb_46e45-002",
+      "lifecycle_status": "Generated"
     },
     {
-      "tc_name": "Schedule Field Service Work Order When Technician Has Conflicting Appointment — Field Service",
+      "tc_name": "Schedule Field Service Work Order When Technician Has Conflicting Appointment \u2014 Field Service",
       "test_type": "Boundary",
       "priority": "P3",
       "preconditions": [
@@ -178,7 +182,9 @@
           "expected_result": "System either accepts the boundary input with correct record creation, or displays a clear, user-friendly error indicating the boundary limit"
         }
       ],
-      "expected_final_outcome": "Oracle Fusion handles the boundary condition for Work Order gracefully — either persisting valid boundary data or returning a descriptive validation message without crashing or losing data."
+      "expected_final_outcome": "Oracle Fusion handles the boundary condition for Work Order gracefully \u2014 either persisting valid boundary data or returning a descriptive validation message without crashing or losing data.",
+      "tc_id": "kb_46e45-003",
+      "lifecycle_status": "Generated"
     }
   ]
 }

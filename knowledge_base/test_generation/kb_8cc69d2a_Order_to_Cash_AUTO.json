@@ -151,7 +151,7 @@
         }
       ],
       "expected_final_outcome": "A later stage delinquency record is successfully created for the overdue invoice, appears in the list with correct details and status, and no system errors are encountered",
-      "tc_id": "GAP-009",
+      "tc_id": "8cc69d2a-001",
       "scenario_id": "GAP-9",
       "requirement_id": "GAP-9",
       "l2_process": "Receivables > Manage Collections > Manage Later Stage Delinquencies",
@@ -159,7 +159,8 @@
         "Order to Cash > Receivables > Manage Collections > Manage Later Stage Delinquencies"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

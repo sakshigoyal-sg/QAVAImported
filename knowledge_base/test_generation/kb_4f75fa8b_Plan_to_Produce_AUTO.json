@@ -152,7 +152,7 @@
         }
       ],
       "expected_final_outcome": "Supply plan is created, executed successfully, and displays completed status with valid supply recommendations",
-      "tc_id": "GAP-001",
+      "tc_id": "4f75fa8b-001",
       "scenario_id": "GAP-1",
       "requirement_id": "GAP-1",
       "l2_process": "Supply Chain Planning > Manage Supply Planning > Manage Supply Plans",
@@ -160,7 +160,8 @@
         "Plan to Produce > Supply Chain Planning > Manage Supply Planning > Manage Supply Plans"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Simulate Supply Plan Changes - Positive Scenario",
@@ -246,7 +247,7 @@
         }
       ],
       "expected_final_outcome": "Supply plan simulation completes successfully, results accurately reflect the entered parameters, and the simulation is saved for future reference without any errors",
-      "tc_id": "GAP-002",
+      "tc_id": "4f75fa8b-002",
       "scenario_id": "GAP-2",
       "requirement_id": "GAP-2",
       "l2_process": "Supply Chain Planning > Manage Supply Planning > Simulate Supply Plan Changes",
@@ -254,7 +255,8 @@
         "Plan to Produce > Supply Chain Planning > Manage Supply Planning > Simulate Supply Plan Changes"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Implement Planning Recommendations - Positive Flow",
@@ -340,7 +342,7 @@
         }
       ],
       "expected_final_outcome": "Selected planning recommendation is successfully implemented, status updated to 'Implemented', and subsequent supply plan execution reflects the changes",
-      "tc_id": "GAP-003",
+      "tc_id": "4f75fa8b-003",
       "scenario_id": "GAP-3",
       "requirement_id": "GAP-3",
       "l2_process": "Supply Chain Planning > Manage Supply Planning > Implement Planning Recommendations",
@@ -348,7 +350,8 @@
         "Plan to Produce > Supply Chain Planning > Manage Supply Planning > Implement Planning Recommendations"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create and Verify Integrated Demand Input",
@@ -411,7 +414,7 @@
         }
       ],
       "expected_final_outcome": "The demand input is successfully created and visible in the integrated planning inputs, ready for use in demand and supply planning runs",
-      "tc_id": "GAP-004",
+      "tc_id": "4f75fa8b-004",
       "scenario_id": "GAP-4",
       "requirement_id": "GAP-4",
       "l2_process": "Supply Chain Planning > Manage Integrated Demand and Supply Planning > Manage Integrated Demand and Supply Planning Inputs",
@@ -419,7 +422,8 @@
         "Plan to Produce > Supply Chain Planning > Manage Integrated Demand and Supply Planning > Manage Integrated Demand and Supply Planning Inputs"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Simulate Integrated Demand and Supply Plan - Positive Scenario",
@@ -506,7 +510,7 @@
         }
       ],
       "expected_final_outcome": "The integrated demand and supply simulation runs successfully, completes with status \"Completed\", and the result tables accurately reflect the applied demand change while preserving the original supply values.",
-      "tc_id": "GAP-005",
+      "tc_id": "4f75fa8b-005",
       "scenario_id": "GAP-5",
       "requirement_id": "GAP-5",
       "l2_process": "Supply Chain Planning > Manage Integrated Demand and Supply Planning > Simulate Integrated Demand and Supply Plan Changes",
@@ -514,7 +518,8 @@
         "Plan to Produce > Supply Chain Planning > Manage Integrated Demand and Supply Planning > Simulate Integrated Demand and Supply Plan Changes"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create and Verify Planning Collaboration Process",
@@ -576,7 +581,7 @@
         }
       ],
       "expected_final_outcome": "A new Planning Collaboration Process named 'AutoTestCollabProc1' is successfully created, appears in the list, and is activated, confirming end\u2011to\u2011end functionality of the Maintain Planning Collaboration Process screen.",
-      "tc_id": "GAP-006",
+      "tc_id": "4f75fa8b-006",
       "scenario_id": "GAP-6",
       "requirement_id": "GAP-6",
       "l2_process": "Supply Chain Planning > Manage Planning Collaboration > Maintain Planning Collaboration Process",
@@ -584,7 +589,8 @@
         "Plan to Produce > Supply Chain Planning > Manage Planning Collaboration > Maintain Planning Collaboration Process"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create Planning Collaboration Input for Forecast",
@@ -670,7 +676,7 @@
         }
       ],
       "expected_final_outcome": "Planning Collaboration Input 'TestCollabInput1' is successfully created, saved, and visible in the Manage Planning Collaboration Inputs list with accurate details and an Active status.",
-      "tc_id": "GAP-007",
+      "tc_id": "4f75fa8b-007",
       "scenario_id": "GAP-7",
       "requirement_id": "GAP-7",
       "l2_process": "Supply Chain Planning > Manage Planning Collaboration > Manage Planning Collaboration Inputs",
@@ -678,7 +684,8 @@
         "Plan to Produce > Supply Chain Planning > Manage Planning Collaboration > Manage Planning Collaboration Inputs"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create Supply Collaboration Request",
@@ -748,7 +755,7 @@
         }
       ],
       "expected_final_outcome": "Supply Collaboration request is created, saved, and successfully submitted, appearing in the list with status 'Submitted' and ready for downstream planning collaboration activities",
-      "tc_id": "GAP-008",
+      "tc_id": "4f75fa8b-008",
       "scenario_id": "GAP-8",
       "requirement_id": "GAP-8",
       "l2_process": "Supply Chain Planning > Manage Planning Collaboration > Manage Supply Collaboration Process",
@@ -756,7 +763,8 @@
         "Plan to Produce > Supply Chain Planning > Manage Planning Collaboration > Manage Supply Collaboration Process"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create and Activate Replenishment Planning Process",
@@ -843,7 +851,7 @@
         }
       ],
       "expected_final_outcome": "A new Replenishment Planning Process is successfully created and activated, appearing with status 'Active' and ready for execution",
-      "tc_id": "GAP-009",
+      "tc_id": "4f75fa8b-009",
       "scenario_id": "GAP-9",
       "requirement_id": "GAP-9",
       "l2_process": "Supply Chain Planning > Manage Replenishment Planning > Maintain Replenishment Planning Process",
@@ -851,7 +859,8 @@
         "Plan to Produce > Supply Chain Planning > Manage Replenishment Planning > Maintain Replenishment Planning Process"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create and Execute Replenishment Plan",
@@ -929,7 +938,7 @@
         }
       ],
       "expected_final_outcome": "A replenishment plan is successfully created, executed, and produces expected replenishment recommendations without errors",
-      "tc_id": "GAP-010",
+      "tc_id": "4f75fa8b-010",
       "scenario_id": "GAP-10",
       "requirement_id": "GAP-10",
       "l2_process": "Supply Chain Planning > Manage Replenishment Planning > Manage Replenishment Plans",
@@ -937,7 +946,8 @@
         "Plan to Produce > Supply Chain Planning > Manage Replenishment Planning > Manage Replenishment Plans"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

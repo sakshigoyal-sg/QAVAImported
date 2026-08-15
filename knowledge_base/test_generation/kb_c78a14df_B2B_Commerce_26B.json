@@ -22,7 +22,7 @@
   },
   "test_cases": [
     {
-      "tc_name": "Create and Submit Product Catalog with Valid Data — B2B Commerce",
+      "tc_name": "Create and Submit Product Catalog with Valid Data \u2014 B2B Commerce",
       "test_type": "Positive",
       "priority": "P2",
       "preconditions": [
@@ -72,10 +72,12 @@
           "expected_result": "Product Catalog status changes to Active, Submitted, or Approved as expected"
         }
       ],
-      "expected_final_outcome": "Product Catalog is successfully created and submitted in B2B Commerce. Status reflects successful processing and record is visible in the B2B Commerce list view."
+      "expected_final_outcome": "Product Catalog is successfully created and submitted in B2B Commerce. Status reflects successful processing and record is visible in the B2B Commerce list view.",
+      "tc_id": "kb_c78a1-001",
+      "lifecycle_status": "Generated"
     },
     {
-      "tc_name": "Submit Product Catalog Without Required Price List — B2B Commerce",
+      "tc_name": "Submit Product Catalog Without Required Price List \u2014 B2B Commerce",
       "test_type": "Negative",
       "priority": "P2",
       "preconditions": [
@@ -125,10 +127,12 @@
           "expected_result": "System displays validation error: 'Price List is required.' Record is NOT saved. User remains on the form."
         }
       ],
-      "expected_final_outcome": "Oracle Fusion prevents submission of Product Catalog without the required Price List. An inline or banner validation error is shown and the record is not persisted."
+      "expected_final_outcome": "Oracle Fusion prevents submission of Product Catalog without the required Price List. An inline or banner validation error is shown and the record is not persisted.",
+      "tc_id": "kb_c78a1-002",
+      "lifecycle_status": "Generated"
     },
     {
-      "tc_name": "Create Catalog with 1,000 Product SKUs — B2B Commerce",
+      "tc_name": "Create Catalog with 1,000 Product SKUs \u2014 B2B Commerce",
       "test_type": "Boundary",
       "priority": "P3",
       "preconditions": [
@@ -178,7 +182,9 @@
           "expected_result": "System either accepts the boundary input with correct record creation, or displays a clear, user-friendly error indicating the boundary limit"
         }
       ],
-      "expected_final_outcome": "Oracle Fusion handles the boundary condition for Product Catalog gracefully — either persisting valid boundary data or returning a descriptive validation message without crashing or losing data."
+      "expected_final_outcome": "Oracle Fusion handles the boundary condition for Product Catalog gracefully \u2014 either persisting valid boundary data or returning a descriptive validation message without crashing or losing data.",
+      "tc_id": "kb_c78a1-003",
+      "lifecycle_status": "Generated"
     }
   ]
 }

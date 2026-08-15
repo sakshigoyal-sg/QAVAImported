@@ -145,7 +145,7 @@
         }
       ],
       "expected_final_outcome": "An employment contract is successfully created, updated, and ended for an employee in the system",
-      "tc_id": "GAP-001",
+      "tc_id": "8197b668-001",
       "scenario_id": "GAP-1",
       "requirement_id": "GAP-1",
       "l2_process": "Employee Lifecycle > Manage Labor Relations > Manage Employment Contracts",
@@ -153,7 +153,8 @@
         "Hire to Retire > Employee Lifecycle > Manage Labor Relations > Manage Employment Contracts"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Manage Employee Grievance",
@@ -214,7 +215,7 @@
         }
       ],
       "expected_final_outcome": "A new grievance is successfully created, assigned to a manager, and its status is updated",
-      "tc_id": "GAP-002",
+      "tc_id": "8197b668-002",
       "scenario_id": "GAP-2",
       "requirement_id": "GAP-2",
       "l2_process": "Employee Lifecycle > Manage Employee Relations > Manage Grievances",
@@ -222,7 +223,8 @@
         "Hire to Retire > Employee Lifecycle > Manage Employee Relations > Manage Grievances"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create and Manage Disciplinary Action",
@@ -283,7 +285,7 @@
         }
       ],
       "expected_final_outcome": "Disciplinary action is created, updated, and verified successfully, and the employee's record is updated accordingly",
-      "tc_id": "GAP-003",
+      "tc_id": "8197b668-003",
       "scenario_id": "GAP-3",
       "requirement_id": "GAP-3",
       "l2_process": "Employee Lifecycle > Manage Employee Relations > Manage Disciplinary Actions",
@@ -291,7 +293,8 @@
         "Hire to Retire > Employee Lifecycle > Manage Employee Relations > Manage Disciplinary Actions"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create Work Pattern Structure",
@@ -344,7 +347,7 @@
         }
       ],
       "expected_final_outcome": "A new work pattern structure is successfully created and displayed in the Manage Work Pattern Structures table",
-      "tc_id": "GAP-004",
+      "tc_id": "8197b668-004",
       "scenario_id": "GAP-4",
       "requirement_id": "GAP-4",
       "l2_process": "Employee Lifecycle > Manage Schedules > Manage Work Pattern Structures",
@@ -352,7 +355,8 @@
         "Hire to Retire > Employee Lifecycle > Manage Schedules > Manage Work Pattern Structures"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Manage Work Patterns for Employees",
@@ -405,7 +409,7 @@
         }
       ],
       "expected_final_outcome": "A work pattern is successfully created and assigned to an employee",
-      "tc_id": "GAP-005",
+      "tc_id": "8197b668-005",
       "scenario_id": "GAP-5",
       "requirement_id": "GAP-5",
       "l2_process": "Employee Lifecycle > Manage Schedules > Manage and Assign Work Patterns",
@@ -413,7 +417,8 @@
         "Hire to Retire > Employee Lifecycle > Manage Schedules > Manage and Assign Work Patterns"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "View Employee Calendar",
@@ -466,7 +471,7 @@
         }
       ],
       "expected_final_outcome": "The employee calendar is successfully viewed with accurate schedule information",
-      "tc_id": "GAP-006",
+      "tc_id": "8197b668-006",
       "scenario_id": "GAP-6",
       "requirement_id": "GAP-6",
       "l2_process": "Employee Lifecycle > Manage Schedules > View Calendar",
@@ -474,7 +479,8 @@
         "Hire to Retire > Employee Lifecycle > Manage Schedules > View Calendar"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Manage Public Holidays and Other Events",
@@ -527,7 +533,7 @@
         }
       ],
       "expected_final_outcome": "Public holidays and other events are successfully managed, including creation, update, and deletion, and the changes are reflected in the system",
-      "tc_id": "GAP-007",
+      "tc_id": "8197b668-007",
       "scenario_id": "GAP-7",
       "requirement_id": "GAP-7",
       "l2_process": "Employee Lifecycle > Manage Schedules > Manage Public Holidays and Other Events",
@@ -535,7 +541,8 @@
         "Hire to Retire > Employee Lifecycle > Manage Schedules > Manage Public Holidays and Other Events"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Maintain Absence Enrollments",
@@ -604,7 +611,7 @@
         }
       ],
       "expected_final_outcome": "An employee is successfully enrolled in an absence plan and the enrollment details are verified",
-      "tc_id": "GAP-008",
+      "tc_id": "8197b668-008",
       "scenario_id": "GAP-8",
       "requirement_id": "GAP-8",
       "l2_process": "Employee Lifecycle > Manage Absences > Maintain Absence Enrollments",
@@ -612,7 +619,8 @@
         "Hire to Retire > Employee Lifecycle > Manage Absences > Maintain Absence Enrollments"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Schedule and Record Employee Absence",
@@ -673,7 +681,7 @@
         }
       ],
       "expected_final_outcome": "Absence is successfully scheduled and recorded for employee, and reflected in employee record",
-      "tc_id": "GAP-009",
+      "tc_id": "8197b668-009",
       "scenario_id": "GAP-9",
       "requirement_id": "GAP-9",
       "l2_process": "Employee Lifecycle > Manage Absences > Schedule and Record Absences",
@@ -681,7 +689,8 @@
         "Hire to Retire > Employee Lifecycle > Manage Absences > Schedule and Record Absences"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Absence Processing for an Employee",
@@ -734,7 +743,7 @@
         }
       ],
       "expected_final_outcome": "Absence is processed correctly for the employee, and the balance is updated",
-      "tc_id": "GAP-010",
+      "tc_id": "8197b668-010",
       "scenario_id": "GAP-10",
       "requirement_id": "GAP-10",
       "l2_process": "Employee Lifecycle > Manage Absences > Manage Absence Processing",
@@ -742,7 +751,8 @@
         "Hire to Retire > Employee Lifecycle > Manage Absences > Manage Absence Processing"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

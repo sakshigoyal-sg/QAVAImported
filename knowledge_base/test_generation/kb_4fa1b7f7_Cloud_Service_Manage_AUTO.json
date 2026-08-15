@@ -170,7 +170,7 @@
       "integration_touchpoints_used": [
         "none"
       ],
-      "tc_id": "E2E-001",
+      "tc_id": "4fa1b7f7-001",
       "scenario_id": "E2E-1",
       "requirement_id": "E2E-1",
       "l2_process": "Establish Cloud Service Governance > Generate Cloud Service Strategy > Review strategies and identify Cloud Enablers, Establish Cloud Service Governance > Generate Cloud Service Strategy > Define Cloud Strategy and Goals, Establish Cloud Service Governance > Generate Cloud Service Strategy > Manage KPIs to Reflect New Strategy and Goals",
@@ -187,7 +187,8 @@
       ],
       "flow_type": "e2e",
       "source": "e2e_flow_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "E2E: Cloud Service Governance and Financial Framework Setup",
@@ -284,7 +285,7 @@
       "integration_touchpoints_used": [
         "none"
       ],
-      "tc_id": "E2E-002",
+      "tc_id": "4fa1b7f7-002",
       "scenario_id": "E2E-2",
       "requirement_id": "E2E-2",
       "l2_process": "Establish Cloud Service Governance > Generate Cloud Service Strategy > Define Cloud Strategy and Goals, Establish Cloud Service Governance > Generate Cloud Service Strategy > Manage KPIs to Reflect New Strategy and Goals, Establish Cloud Service Governance > Manage Cloud Service Financial Framework > Determine Cost Center vs Cost Recovery Strategy",
@@ -298,7 +299,8 @@
       ],
       "flow_type": "e2e",
       "source": "e2e_flow_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "E2E: Cloud Service Governance and Financial Framework Establishment",
@@ -409,7 +411,8 @@
       ],
       "flow_type": "e2e",
       "source": "e2e_flow_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "E2E: Cloud Service Strategy and Portfolio Management",
@@ -529,7 +532,8 @@
       ],
       "flow_type": "e2e",
       "source": "e2e_flow_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "E2E: Cloud Service Strategy and Portfolio Management",
@@ -639,7 +643,8 @@
       ],
       "flow_type": "e2e",
       "source": "e2e_flow_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ],
   "review_status": "approved",

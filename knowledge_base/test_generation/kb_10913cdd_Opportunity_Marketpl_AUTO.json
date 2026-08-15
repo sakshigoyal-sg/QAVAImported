@@ -148,7 +148,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Talent Lifecycle > Manage Worker Development > Plan Career Paths & Training Requirements",
         "Cloud Service Management > Optimise Business Adoption of Cloud Services > Evaluate Proposed Cloud Service Updates > Create Proposal in Response to Business event/ Opportunity"
-      ]
+      ],
+      "tc_id": "10913cdd-001",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Browse Career Paths Hidden When Opt\u2011In Disabled",
@@ -174,7 +176,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Talent Lifecycle > Manage Worker Development > Plan Career Paths & Training Requirements",
         "Cloud Service Management > Optimise Business Adoption of Cloud Services > Evaluate Proposed Cloud Service Updates > Create Proposal in Response to Business event/ Opportunity"
-      ]
+      ],
+      "tc_id": "10913cdd-002",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Control Display of Job Code Field",
@@ -212,7 +216,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Optimise Business Adoption of Cloud Services > Evaluate Proposed Cloud Service Updates > Create Proposal in Response to Business event/ Opportunity",
         "Hire to Retire > Rewards Lifecycle > Manage Employee Benefits Enrollment > Manage Life Events W/O Employee Enrollment Opportunity"
-      ]
+      ],
+      "tc_id": "10913cdd-003",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Favorite Career Roles Visibility Based on Permission",
@@ -246,7 +252,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Establish Condition Based Maintenance Requirements",
         "Cloud Service Management > Optimise Business Adoption of Cloud Services > Evaluate Proposed Cloud Service Updates > Create Proposal in Response to Business event/ Opportunity"
-      ]
+      ],
+      "tc_id": "10913cdd-004",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create and Publish Internal Hiring Event",
@@ -280,7 +288,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Optimise Business Adoption of Cloud Services > Evaluate Proposed Cloud Service Updates > Create Proposal in Response to Business event/ Opportunity",
         "Hire to Retire > Rewards Lifecycle > Manage Employee Benefits Enrollment > Manage Life Events W/O Employee Enrollment Opportunity"
-      ]
+      ],
+      "tc_id": "10913cdd-005",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Career Recommendations Generated for Employee",
@@ -310,7 +320,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Rewards Lifecycle > Manage Employee Benefits Enrollment > Manage Life Events W/O Employee Enrollment Opportunity",
         "Hire to Retire > Rewards Lifecycle > Manage Employee Benefits Enrollment > Manage Life Events with Employee Enrollment Opportunity"
-      ]
+      ],
+      "tc_id": "10913cdd-006",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Manually Recommend a Career Role to an Employee",
@@ -340,7 +352,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Rewards Lifecycle > Manage Employee Benefits Enrollment > Manage Life Events W/O Employee Enrollment Opportunity",
         "Hire to Retire > Rewards Lifecycle > Manage Employee Benefits Enrollment > Manage Life Events with Employee Enrollment Opportunity"
-      ]
+      ],
+      "tc_id": "10913cdd-007",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Apply Custom Career Role Filter Using Search Views",
@@ -374,7 +388,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Apply Emergency Maintenance",
         "Cloud Service Management > Optimise Business Adoption of Cloud Services > Evaluate Proposed Cloud Service Updates > Create Proposal in Response to Business event/ Opportunity"
-      ]
+      ],
+      "tc_id": "10913cdd-008",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Toggle Hiring Manager Details Visibility",
@@ -408,7 +424,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Optimise Business Adoption of Cloud Services > Evaluate Proposed Cloud Service Updates > Create Proposal in Response to Business event/ Opportunity",
         "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Add or Change Manager"
-      ]
+      ],
+      "tc_id": "10913cdd-009",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Prevent Setting Gig Start Date to Past Date",
@@ -434,7 +452,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Optimise Business Adoption of Cloud Services > Evaluate Proposed Cloud Service Updates > Create Proposal in Response to Business event/ Opportunity",
         "Hire to Retire > Employee Lifecycle > Add Resources > Manage Employment Start Dates"
-      ]
+      ],
+      "tc_id": "10913cdd-010",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Allow Changing Gig Start Date to Future Date",
@@ -460,7 +480,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Optimise Business Adoption of Cloud Services > Evaluate Proposed Cloud Service Updates > Create Proposal in Response to Business event/ Opportunity",
         "Hire to Retire > Employee Lifecycle > Add Resources > Manage Employment Start Dates"
-      ]
+      ],
+      "tc_id": "10913cdd-011",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Configure Synonyms Improves Keyword Search Results",
@@ -486,7 +508,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Set Up and Configure Asset",
         "Acquire to Retire > Asset Lifecycle Management > Manage Customer Asset Information > Configure Customer Asset"
-      ]
+      ],
+      "tc_id": "10913cdd-012",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Unified Interests Page Aggregates Roles, Jobs, Gigs",
@@ -516,7 +540,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Optimise Business Adoption of Cloud Services > Evaluate Proposed Cloud Service Updates > Create Proposal in Response to Business event/ Opportunity",
         "Hire to Retire > Rewards Lifecycle > Manage Employee Benefits Enrollment > Manage Life Events W/O Employee Enrollment Opportunity"
-      ]
+      ],
+      "tc_id": "10913cdd-013",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Restrict Business Unit Admins from Managing Gigs Outside Assigned Units",
@@ -546,7 +572,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Optimise Business Adoption of Cloud Services > Evaluate Proposed Cloud Service Updates > Create Proposal in Response to Business event/ Opportunity",
         "Record to Report > Financial Control > Maintain Accounting Master Data > Maintain Business Unit Data"
-      ]
+      ],
+      "tc_id": "10913cdd-014",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Hierarchy Menu Reflects Visual Builder Studio Updates",
@@ -576,7 +604,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Configuration Updates",
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Integration Updates"
-      ]
+      ],
+      "tc_id": "10913cdd-015",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Career Advancement Command Center Displays Personalized Dashboard",
@@ -602,7 +632,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Financial Framework > Determine Cost Center vs Cost Recovery Strategy (e.g. uplift for capex amortization)",
         "Cloud Service Management > Optimise Business Adoption of Cloud Services > Evaluate Proposed Cloud Service Updates > Create Proposal in Response to Business event/ Opportunity"
-      ]
+      ],
+      "tc_id": "10913cdd-016",
+      "lifecycle_status": "Generated"
     }
   ],
   "review_status": "approved",

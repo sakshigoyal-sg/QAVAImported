@@ -180,7 +180,7 @@
         }
       ],
       "expected_final_outcome": "The selected procurement card transaction is successfully verified, its status changes to Verified, and the system reflects the updated status without errors",
-      "tc_id": "GAP-001",
+      "tc_id": "c06ded5b-001",
       "scenario_id": "GAP-1",
       "requirement_id": "GAP-1",
       "l2_process": "Purchasing > Manage Procurement Cards > Verify Procurement Card Transactions",
@@ -188,7 +188,8 @@
         "Source to Pay > Purchasing > Manage Procurement Cards > Verify Procurement Card Transactions"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

@@ -118,7 +118,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Skills and Knowledge > Manage Super User Network",
         "Lead to Order > Sales > Manage Trading Community Information > Manage Location Information"
-      ]
+      ],
+      "tc_id": "90a40090-001",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Validate rate offering with overlapping effective dates",
@@ -153,7 +155,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Skills and Knowledge > Manage Super User Network",
         "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Background Checks with Partner Integration"
-      ]
+      ],
+      "tc_id": "90a40090-002",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Configure and activate a new equipment group and type",
@@ -200,7 +204,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Skills and Knowledge > Manage Super User Network",
         "Lead to Order > Sales > Manage Trading Community Information > Manage Group Information"
-      ]
+      ],
+      "tc_id": "90a40090-003",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Verify facility operating hours calendar setup",
@@ -251,7 +257,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Skills and Knowledge > Manage Super User Network",
         "Order to Cash > Transportation Management > Manage Transportation Network > Manage Transportation Master Data"
-      ]
+      ],
+      "tc_id": "90a40090-004",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Validate creation of an itinerary with invalid location",
@@ -290,7 +298,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Skills and Knowledge > Manage Super User Network",
         "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Background Checks with Partner Integration"
-      ]
+      ],
+      "tc_id": "90a40090-005",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Configure a BPA agent for tendering trigger",
@@ -345,7 +355,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Skills and Knowledge > Manage Super User Network",
         "Order to Cash > Transportation Management > Manage Transportation Network > Manage Transportation Master Data"
-      ]
+      ],
+      "tc_id": "90a40090-006",
+      "lifecycle_status": "Generated"
     }
   ],
   "review_status": "approved",

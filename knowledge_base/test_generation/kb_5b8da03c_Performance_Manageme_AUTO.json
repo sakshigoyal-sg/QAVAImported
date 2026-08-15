@@ -146,7 +146,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Analyze Asset Lifecycle Management > Analyze Asset Lifecycle Management Performance",
         "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Financial Framework > Review Performance against Financial KPIs"
-      ]
+      ],
+      "tc_id": "5b8da03c-001",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "HR Specialist creates anytime performance document for contingent worker",
@@ -180,7 +182,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Employee Lifecycle > Add Resources > Place or Renew Placement of a Contingent Worker",
         "Hire to Retire > Employee Lifecycle > Manage Separations > End Contingent Worker Placement"
-      ]
+      ],
+      "tc_id": "5b8da03c-002",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Attempt to create performance document for worker lacking manager record",
@@ -210,7 +214,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Talent Lifecycle > Manage Worker Performance > Evaluate Worker Performance",
         "Acquire to Retire > Asset Lifecycle Management > Acquire Assets > Record Asset Acquisition"
-      ]
+      ],
+      "tc_id": "5b8da03c-003",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Evaluate competencies and verify profile competency proficiency update",
@@ -248,7 +254,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Talent Lifecycle > Manage Worker Performance > Evaluate Worker Performance",
         "Source to Pay > Payables > Analyze Procurement > Evaluate Procurement Performance"
-      ]
+      ],
+      "tc_id": "5b8da03c-004",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Calculate total score for questionnaire with scoring enabled",
@@ -282,7 +290,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Analyze Asset Lifecycle Management > Analyze Asset Lifecycle Management Performance",
         "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Financial Framework > Review Performance against Financial KPIs"
-      ]
+      ],
+      "tc_id": "5b8da03c-005",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Submit performance document missing required rating field",
@@ -312,7 +322,9 @@
       "taxonomy_l3": [
         "Request to Resolution > Customer Service > Analyze Customer Service > Analyze Field Service Performance",
         "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Complete Required Maintenance"
-      ]
+      ],
+      "tc_id": "5b8da03c-006",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create performance document with maximum allowed sections",
@@ -342,7 +354,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Analyze Asset Lifecycle Management > Analyze Asset Lifecycle Management Performance",
         "Acquire to Retire > Lease Management > Manage Leased Assets > Create Lease"
-      ]
+      ],
+      "tc_id": "5b8da03c-007",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Verify autosave interval triggers automatic save",
@@ -376,7 +390,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Analyze Asset Lifecycle Management > Analyze Asset Lifecycle Management Performance",
         "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Financial Framework > Review Performance against Financial KPIs"
-      ]
+      ],
+      "tc_id": "5b8da03c-008",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Analytics display respects performance document end date range",
@@ -410,7 +426,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Analyze Asset Lifecycle Management > Analyze Asset Lifecycle Management Performance",
         "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Financial Framework > Review Performance against Financial KPIs"
-      ]
+      ],
+      "tc_id": "5b8da03c-009",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Rating distribution percentages sum to 100% after edit",
@@ -444,7 +462,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Analyze Asset Lifecycle Management > Analyze Asset Lifecycle Management Performance",
         "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Financial Framework > Review Performance against Financial KPIs"
-      ]
+      ],
+      "tc_id": "5b8da03c-010",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create performance document for suspended worker",
@@ -474,7 +494,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Talent Lifecycle > Manage Worker Performance > Evaluate Worker Performance",
         "Acquire to Retire > Asset Lifecycle Management > Analyze Asset Lifecycle Management > Analyze Asset Lifecycle Management Performance"
-      ]
+      ],
+      "tc_id": "5b8da03c-011",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Manager attempts evaluation without sufficient security",
@@ -504,7 +526,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Analyze Asset Lifecycle Management > Analyze Asset Lifecycle Management Performance",
         "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Financial Framework > Review Performance against Financial KPIs"
-      ]
+      ],
+      "tc_id": "5b8da03c-012",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Link SMART goal to performance document and verify tracking",
@@ -542,7 +566,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Analyze Asset Lifecycle Management > Analyze Asset Lifecycle Management Performance",
         "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Financial Framework > Review Performance against Financial KPIs"
-      ]
+      ],
+      "tc_id": "5b8da03c-013",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Descriptive flexfield validation prevents invalid data entry",
@@ -572,7 +598,9 @@
       "taxonomy_l3": [
         "Lead to Order > Sales > Manage Incentive Compensation > Collect Transactions and Performance Data",
         "Acquire to Retire > Asset Lifecycle Management > Analyze Asset Lifecycle Management > Analyze Asset Lifecycle Management Performance"
-      ]
+      ],
+      "tc_id": "5b8da03c-014",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Eligibility batch process includes correct workers based on profile",
@@ -602,7 +630,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Establish Condition Based Maintenance Requirements",
         "Acquire to Retire > Asset Lifecycle Management > Analyze Asset Lifecycle Management > Analyze Asset Lifecycle Management Performance"
-      ]
+      ],
+      "tc_id": "5b8da03c-015",
+      "lifecycle_status": "Generated"
     }
   ],
   "review_status": "approved",

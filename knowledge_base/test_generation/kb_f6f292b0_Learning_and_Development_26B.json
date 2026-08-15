@@ -22,7 +22,7 @@
   },
   "test_cases": [
     {
-      "tc_name": "Create and Submit Learning Assignment with Valid Data — Learning and Development",
+      "tc_name": "Create and Submit Learning Assignment with Valid Data \u2014 Learning and Development",
       "test_type": "Positive",
       "priority": "P2",
       "preconditions": [
@@ -72,10 +72,12 @@
           "expected_result": "Learning Assignment status changes to Active, Submitted, or Approved as expected"
         }
       ],
-      "expected_final_outcome": "Learning Assignment is successfully created and submitted in Learning and Development. Status reflects successful processing and record is visible in the Learning and Development list view."
+      "expected_final_outcome": "Learning Assignment is successfully created and submitted in Learning and Development. Status reflects successful processing and record is visible in the Learning and Development list view.",
+      "tc_id": "kb_f6f29-001",
+      "lifecycle_status": "Generated"
     },
     {
-      "tc_name": "Submit Learning Assignment Without Required Course — Learning and Development",
+      "tc_name": "Submit Learning Assignment Without Required Course \u2014 Learning and Development",
       "test_type": "Negative",
       "priority": "P2",
       "preconditions": [
@@ -125,10 +127,12 @@
           "expected_result": "System displays validation error: 'Course is required.' Record is NOT saved. User remains on the form."
         }
       ],
-      "expected_final_outcome": "Oracle Fusion prevents submission of Learning Assignment without the required Course. An inline or banner validation error is shown and the record is not persisted."
+      "expected_final_outcome": "Oracle Fusion prevents submission of Learning Assignment without the required Course. An inline or banner validation error is shown and the record is not persisted.",
+      "tc_id": "kb_f6f29-002",
+      "lifecycle_status": "Generated"
     },
     {
-      "tc_name": "Assign Learning Course to Worker Already at 100% Completion — Learning and Development",
+      "tc_name": "Assign Learning Course to Worker Already at 100% Completion \u2014 Learning and Development",
       "test_type": "Boundary",
       "priority": "P3",
       "preconditions": [
@@ -178,7 +182,9 @@
           "expected_result": "System either accepts the boundary input with correct record creation, or displays a clear, user-friendly error indicating the boundary limit"
         }
       ],
-      "expected_final_outcome": "Oracle Fusion handles the boundary condition for Learning Assignment gracefully — either persisting valid boundary data or returning a descriptive validation message without crashing or losing data."
+      "expected_final_outcome": "Oracle Fusion handles the boundary condition for Learning Assignment gracefully \u2014 either persisting valid boundary data or returning a descriptive validation message without crashing or losing data.",
+      "tc_id": "kb_f6f29-003",
+      "lifecycle_status": "Generated"
     }
   ]
 }

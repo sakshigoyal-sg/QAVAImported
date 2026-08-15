@@ -144,7 +144,7 @@
         }
       ],
       "expected_final_outcome": "The marketing measurement criteria is successfully created, saved, and listed, ready to be used for campaign performance tracking",
-      "tc_id": "GAP-006",
+      "tc_id": "c653db67-001",
       "scenario_id": "GAP-6",
       "requirement_id": "GAP-6",
       "l2_process": "Marketing > Define Marketing Strategy, Plan and Budget > Establish Marketing Measurement Criteria",
@@ -152,7 +152,8 @@
         "Target to Lead > Marketing > Define Marketing Strategy, Plan and Budget > Establish Marketing Measurement Criteria"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

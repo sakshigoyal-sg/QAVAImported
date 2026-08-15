@@ -133,7 +133,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Perform Asset Physical Inventory",
         "Hire to Retire > Applicant Lifecycle > Onboard Resources > Complete Crossboarding Tasks"
-      ]
+      ],
+      "tc_id": "372226d8-001",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Manage Item Quantities",
@@ -163,7 +165,9 @@
       "taxonomy_l3": [
         "Order to Cash > Materials Management and Logistics > Manage Inventory Operations > Manage Consigned Inventory from Supplier",
         "Order to Cash > Materials Management and Logistics > Manage Inventory Operations > Manage Consigned Inventory to Customer"
-      ]
+      ],
+      "tc_id": "372226d8-002",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create Miscellaneous Transaction",
@@ -193,7 +197,9 @@
       "taxonomy_l3": [
         "Risk and Compliance > Risk and Compliance > Manage Risks and Controls > Create and Monitor Transaction Controls",
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Perform Asset Physical Inventory"
-      ]
+      ],
+      "tc_id": "372226d8-003",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Replenishment Planning",
@@ -223,7 +229,9 @@
       "taxonomy_l3": [
         "Order to Cash > Materials Management and Logistics > Manage Inventory Operations > Plan Inventory Replenishment",
         "Plan to Produce > Supply Chain Planning > Manage Replenishment Planning > Maintain Replenishment Planning Process"
-      ]
+      ],
+      "tc_id": "372226d8-004",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Manage Reservations and Picks",
@@ -253,7 +261,9 @@
       "taxonomy_l3": [
         "Order to Cash > Materials Management and Logistics > Manage Inventory Operations > Manage Consigned Inventory from Supplier",
         "Order to Cash > Materials Management and Logistics > Manage Inventory Operations > Manage Consigned Inventory to Customer"
-      ]
+      ],
+      "tc_id": "372226d8-005",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Manage Movement Requests",
@@ -283,7 +293,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Provide Cloud Service Support > Manage Requests",
         "Order to Cash > Materials Management and Logistics > Manage Inventory Operations > Manage Consigned Inventory from Supplier"
-      ]
+      ],
+      "tc_id": "372226d8-006",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Manage Transfer Orders",
@@ -313,7 +325,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Maintenance Work Orders",
         "Hire to Retire > Rewards Lifecycle > Manage Benefits Administration > Manage Court Orders"
-      ]
+      ],
+      "tc_id": "372226d8-007",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Manage Pending Transactions",
@@ -343,7 +357,9 @@
       "taxonomy_l3": [
         "Order to Cash > Materials Management and Logistics > Manage Inventory Operations > Manage Inventory Transactions",
         "Hire to Retire > Employee Lifecycle > Add Resources > Manage Pending Worker"
-      ]
+      ],
+      "tc_id": "372226d8-008",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Review Completed Transactions",
@@ -373,7 +389,9 @@
       "taxonomy_l3": [
         "Order to Cash > Materials Management and Logistics > Manage Inventory Operations > Manage Inventory Transactions",
         "Order to Cash > Materials Management and Logistics > Manage Inventory Operations > Review Inventory Balances"
-      ]
+      ],
+      "tc_id": "372226d8-009",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Manage Lots",
@@ -403,7 +421,9 @@
       "taxonomy_l3": [
         "Order to Cash > Materials Management and Logistics > Manage Inventory Operations > Manage Consigned Inventory from Supplier",
         "Order to Cash > Materials Management and Logistics > Manage Inventory Operations > Manage Consigned Inventory to Customer"
-      ]
+      ],
+      "tc_id": "372226d8-010",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Manage Serial Numbers",
@@ -433,7 +453,9 @@
       "taxonomy_l3": [
         "Order to Cash > Materials Management and Logistics > Manage Inventory Operations > Manage Consigned Inventory from Supplier",
         "Order to Cash > Materials Management and Logistics > Manage Inventory Operations > Manage Consigned Inventory to Customer"
-      ]
+      ],
+      "tc_id": "372226d8-011",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Confirm Pick Slips",
@@ -463,7 +485,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Perform Asset Physical Inventory",
         "Order to Cash > Order Fulfillment > Manage Fulfilment > Fulfill From Inventory"
-      ]
+      ],
+      "tc_id": "372226d8-012",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Invalid Item Quantity",
@@ -489,7 +513,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Perform Asset Physical Inventory",
         "Order to Cash > Order Fulfillment > Manage Fulfilment > Fulfill From Inventory"
-      ]
+      ],
+      "tc_id": "372226d8-013",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Missing Replenishment Planning Data",
@@ -515,7 +541,9 @@
       "taxonomy_l3": [
         "Order to Cash > Materials Management and Logistics > Manage Inventory Operations > Plan Inventory Replenishment",
         "Plan to Produce > Supply Chain Planning > Manage Replenishment Planning > Maintain Replenishment Planning Process"
-      ]
+      ],
+      "tc_id": "372226d8-014",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Invalid Movement Request",
@@ -541,7 +569,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Acquire Assets > Initiate Asset Acquisition Request",
         "Acquire to Retire > Asset Lifecycle Management > Acquire Assets > Approve Asset Acquisition Request"
-      ]
+      ],
+      "tc_id": "372226d8-015",
+      "lifecycle_status": "Generated"
     }
   ],
   "review_status": "approved",

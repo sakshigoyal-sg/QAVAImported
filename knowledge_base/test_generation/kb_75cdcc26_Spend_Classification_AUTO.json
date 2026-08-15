@@ -137,7 +137,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Lease Management > Manage Leased Assets > Create Lease",
         "Cloud Service Management > Optimise Business Adoption of Cloud Services > Evaluate Proposed Cloud Service Updates > Create Proposal in Response to Business event/ Opportunity"
-      ]
+      ],
+      "tc_id": "75cdcc26-001",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Attempt to Edit Immutable Expenditure Category after Save",
@@ -171,7 +173,9 @@
       "taxonomy_l3": [
         "Record to Report > Financial Control > Capture Transactions > Record and Edit Standard Journal Entries",
         "Source to Pay > Payables > Analyze Procurement > Analyze Spend"
-      ]
+      ],
+      "tc_id": "75cdcc26-002",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create Expenditure Type with Rate Required = No and Post Expense without Rate",
@@ -201,7 +205,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Complete Required Maintenance",
         "Acquire to Retire > Lease Management > Manage Leased Assets > Create Lease"
-      ]
+      ],
+      "tc_id": "75cdcc26-003",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create Expenditure Type Marked as Proceeds of Sale and Verify Tracking",
@@ -231,7 +237,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Lease Management > Manage Leased Assets > Create Lease",
         "Cloud Service Management > Optimise Business Adoption of Cloud Services > Evaluate Proposed Cloud Service Updates > Create Proposal in Response to Business event/ Opportunity"
-      ]
+      ],
+      "tc_id": "75cdcc26-004",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create Expenditure Type with Invalid Unit of Measure for Labor",
@@ -265,7 +273,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Lease Management > Manage Leased Assets > Create Lease",
         "Cloud Service Management > Optimise Business Adoption of Cloud Services > Evaluate Proposed Cloud Service Updates > Create Proposal in Response to Business event/ Opportunity"
-      ]
+      ],
+      "tc_id": "75cdcc26-005",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Assign Valid Usage Expenditure Type to Nonlabor Resource",
@@ -299,7 +309,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Assign Asset to Custodian",
         "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Resource Pools and Schedules"
-      ]
+      ],
+      "tc_id": "75cdcc26-006",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Attempt to Assign Non\u2011Usage Expenditure Type to Nonlabor Resource",
@@ -333,7 +345,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Assign Asset to Custodian",
         "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Resource Pools and Schedules"
-      ]
+      ],
+      "tc_id": "75cdcc26-007",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Detect Duplicate Expense When Uploading Corporate Card Charges",
@@ -367,7 +381,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Rewards Lifecycle > Manage Wellness > Manage Corporate Wellness Goals",
         "Lead to Order > Sales > Manage Trading Community Data Quality > Identify Duplicate Trading Community Information"
-      ]
+      ],
+      "tc_id": "75cdcc26-008",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Detect Duplicate Expense on Manual Entry",
@@ -401,7 +417,9 @@
       "taxonomy_l3": [
         "Lead to Order > Sales > Manage Trading Community Data Quality > Identify Duplicate Trading Community Information",
         "Lead to Order > Sales > Manage Trading Community Data Quality > Resolve Duplicate Trading Community Information"
-      ]
+      ],
+      "tc_id": "75cdcc26-009",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Withdraw Pending Expense Report via Actionable Card",
@@ -435,7 +453,9 @@
       "taxonomy_l3": [
         "Source to Pay > Payables > Manage Expenses > Enter Expense Report",
         "Source to Pay > Payables > Manage Expenses > Approve Expense Report"
-      ]
+      ],
+      "tc_id": "75cdcc26-010",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Submit Draft Expense Report via Actionable Card",
@@ -469,7 +489,9 @@
       "taxonomy_l3": [
         "Source to Pay > Payables > Manage Expenses > Enter Expense Report",
         "Source to Pay > Payables > Manage Expenses > Approve Expense Report"
-      ]
+      ],
+      "tc_id": "75cdcc26-011",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Global Search Retrieves Correct Expense Report",
@@ -499,7 +521,9 @@
       "taxonomy_l3": [
         "Source to Pay > Payables > Manage Expenses > Enter Expense Report",
         "Source to Pay > Payables > Manage Expenses > Approve Expense Report"
-      ]
+      ],
+      "tc_id": "75cdcc26-012",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create Expenditure Type with Far Future Effective Date",
@@ -533,7 +557,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Lease Management > Manage Leased Assets > Create Lease",
         "Cloud Service Management > Optimise Business Adoption of Cloud Services > Evaluate Proposed Cloud Service Updates > Create Proposal in Response to Business event/ Opportunity"
-      ]
+      ],
+      "tc_id": "75cdcc26-013",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Modify Duplicate Detection Configuration and Verify New Criteria",
@@ -571,7 +597,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Configuration Updates",
         "Lead to Order > Sales > Manage Sales Operations > Manage Configuration for Sales Planning & Forecasting"
-      ]
+      ],
+      "tc_id": "75cdcc26-014",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Reconcile Expenditure Type Classification with Financial Reporting",
@@ -605,7 +633,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Maintain Asset Financial and Reporting Attributes",
         "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Background Checks with Partner Integration"
-      ]
+      ],
+      "tc_id": "75cdcc26-015",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create Expenditure Type with Rate Required = Yes and Submit Expense Without Rate",
@@ -635,7 +665,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Complete Required Maintenance",
         "Acquire to Retire > Lease Management > Manage Leased Assets > Create Lease"
-      ]
+      ],
+      "tc_id": "75cdcc26-016",
+      "lifecycle_status": "Generated"
     }
   ],
   "review_status": "approved",

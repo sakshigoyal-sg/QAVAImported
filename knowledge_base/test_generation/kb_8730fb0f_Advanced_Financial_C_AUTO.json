@@ -147,7 +147,9 @@
       "taxonomy_l3": [
         "Risk and Compliance > Risk and Compliance > Manage Risks and Controls > Create and Monitor Application Configuration Controls",
         "Risk and Compliance > Risk and Compliance > Manage Risks and Controls > Assess and Adjust Business Process Controls"
-      ]
+      ],
+      "tc_id": "8730fb0f-001",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Edit Infolet Title",
@@ -181,7 +183,9 @@
       "taxonomy_l3": [
         "Risk and Compliance > Risk and Compliance > Manage Risks and Controls > Create and Monitor Application Configuration Controls",
         "Risk and Compliance > Risk and Compliance > Manage Risks and Controls > Attest to Financial Statements and Internal Controls"
-      ]
+      ],
+      "tc_id": "8730fb0f-002",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Toggle Infolet View Modes",
@@ -211,7 +215,9 @@
       "taxonomy_l3": [
         "Risk and Compliance > Risk and Compliance > Manage Risks and Controls > Create and Monitor Application Configuration Controls",
         "Risk and Compliance > Risk and Compliance > Manage Risks and Controls > Attest to Financial Statements and Internal Controls"
-      ]
+      ],
+      "tc_id": "8730fb0f-003",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Infolet Threshold Validation Error",
@@ -237,7 +243,9 @@
       "taxonomy_l3": [
         "Risk and Compliance > Risk and Compliance > Manage Risks and Controls > Create and Monitor Application Configuration Controls",
         "Risk and Compliance > Risk and Compliance > Manage Risks and Controls > Attest to Financial Statements and Internal Controls"
-      ]
+      ],
+      "tc_id": "8730fb0f-004",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Generate Enterprise Structures Setup Report",
@@ -271,7 +279,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Employee Lifecycle > Plan Workforce Deployment > Manage Enterprise Structures",
         "Plan to Perform > Reporting and Analysis > Manage Enterprise Performance > Generate Enterprise Performance Intelligence"
-      ]
+      ],
+      "tc_id": "8730fb0f-005",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Report Access Denied for Unauthorized User",
@@ -297,7 +307,9 @@
       "taxonomy_l3": [
         "Risk and Compliance > Risk and Compliance > Manage Risks and Controls > Create and Monitor Application Access Controls",
         "Risk and Compliance > Risk and Compliance > Manage Risks and Controls > Manage User Access Certification"
-      ]
+      ],
+      "tc_id": "8730fb0f-006",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Enforce Segment Value Security for GL Write Access",
@@ -327,7 +339,9 @@
       "taxonomy_l3": [
         "Risk and Compliance > Risk and Compliance > Manage Risks and Controls > Create and Monitor Application Access Controls",
         "Risk and Compliance > Risk and Compliance > Manage Risks and Controls > Attest to Financial Statements and Internal Controls"
-      ]
+      ],
+      "tc_id": "8730fb0f-007",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Read\u2011Only Segment Value Security Violation",
@@ -357,7 +371,9 @@
       "taxonomy_l3": [
         "Risk and Compliance > Risk and Compliance > Manage Risks and Controls > Attest to Financial Statements and Internal Controls",
         "Risk and Compliance > Risk and Compliance > Manage Risks and Controls > Certify Financial Statements and Internal Controls"
-      ]
+      ],
+      "tc_id": "8730fb0f-008",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Non\u2011Enforced Modules Access to All Accounts",
@@ -383,7 +399,9 @@
       "taxonomy_l3": [
         "Risk and Compliance > Risk and Compliance > Manage Risks and Controls > Create and Monitor Application Access Controls",
         "Risk and Compliance > Risk and Compliance > Manage Risks and Controls > Attest to Financial Statements and Internal Controls"
-      ]
+      ],
+      "tc_id": "8730fb0f-009",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Rapid Implementation Load Chart of Accounts",
@@ -417,7 +435,9 @@
       "taxonomy_l3": [
         "Risk and Compliance > Risk and Compliance > Manage Risks and Controls > Attest to Financial Statements and Internal Controls",
         "Risk and Compliance > Risk and Compliance > Manage Risks and Controls > Certify Financial Statements and Internal Controls"
-      ]
+      ],
+      "tc_id": "8730fb0f-010",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Rapid Implementation Validation Failure",
@@ -447,7 +467,9 @@
       "taxonomy_l3": [
         "Risk and Compliance > Risk and Compliance > Manage Risks and Controls > Attest to Financial Statements and Internal Controls",
         "Risk and Compliance > Risk and Compliance > Manage Risks and Controls > Certify Financial Statements and Internal Controls"
-      ]
+      ],
+      "tc_id": "8730fb0f-011",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create Encumbrance Within Budget Limit",
@@ -477,7 +499,9 @@
       "taxonomy_l3": [
         "Plan to Perform > Planning, Budgeting and Forecasting > Create and Distribute Plans and Budgets > Create Financial Plans",
         "Plan to Perform > Planning, Budgeting and Forecasting > Create and Update Financial Forecasts > Create Financial Forecasts"
-      ]
+      ],
+      "tc_id": "8730fb0f-012",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Encumbrance Exceeds Available Budget",
@@ -503,7 +527,9 @@
       "taxonomy_l3": [
         "Risk and Compliance > Risk and Compliance > Manage Risks and Controls > Attest to Financial Statements and Internal Controls",
         "Risk and Compliance > Risk and Compliance > Manage Risks and Controls > Certify Financial Statements and Internal Controls"
-      ]
+      ],
+      "tc_id": "8730fb0f-013",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Generate Budgetary Control Report in PDF",
@@ -537,7 +563,9 @@
       "taxonomy_l3": [
         "Risk and Compliance > Risk and Compliance > Manage Risks and Controls > Attest to Financial Statements and Internal Controls",
         "Risk and Compliance > Risk and Compliance > Manage Risks and Controls > Certify Financial Statements and Internal Controls"
-      ]
+      ],
+      "tc_id": "8730fb0f-014",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Infolet Real\u2011Time Data Refresh After Posting Transaction",
@@ -567,7 +595,9 @@
       "taxonomy_l3": [
         "Plan to Produce > Supply Chain Planning > Manage Order Promising > Collect Order Promising Reference and Transaction Data",
         "Record to Report > Financial Consolidation and Reporting > Consolidate Financial Information > Manage Financial Data Collection"
-      ]
+      ],
+      "tc_id": "8730fb0f-015",
+      "lifecycle_status": "Generated"
     }
   ],
   "review_status": "approved",

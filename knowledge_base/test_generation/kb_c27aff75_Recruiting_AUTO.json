@@ -148,7 +148,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Applicant Lifecycle > Create and Manage Job Requisitions > Create Job Requisitions",
         "Source to Pay > Purchasing > Manage Requisitions > Create Requisition"
-      ]
+      ],
+      "tc_id": "c27aff75-001",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Publish Requisition to Specific Career Site with Branding",
@@ -178,7 +180,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Applicant Lifecycle > Manage Candidate Experience > Manage Career Sites",
         "Hire to Retire > Applicant Lifecycle > Plan Recruiting > Define Recruiting Strategy"
-      ]
+      ],
+      "tc_id": "c27aff75-002",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "External Candidate Applies from Allowed Domain",
@@ -212,7 +216,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Applicant Lifecycle > Plan Recruiting > Define Recruiting Strategy",
         "Hire to Retire > Applicant Lifecycle > Plan Recruiting > Define Recruiting Goals and Measurements"
-      ]
+      ],
+      "tc_id": "c27aff75-003",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Reject Application from Disallowed External Domain",
@@ -242,7 +248,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Establish Cloud Service Governance > Generate Cloud Service Strategy > Approve/ Reject Business Case",
         "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Portfolio > Approve/ Reject Change Request"
-      ]
+      ],
+      "tc_id": "c27aff75-004",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Candidate Application Flow with Repeating Information Block",
@@ -276,7 +284,9 @@
       "taxonomy_l3": [
         "Record to Report > Financial Control > Manage Revenue > Reconcile Revenue with Billing Information",
         "Acquire to Retire > Asset Lifecycle Management > Manage Customer Asset Information > Manage Customer Asset Meter Information"
-      ]
+      ],
+      "tc_id": "c27aff75-005",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Capture Diversity Data in Application Flow",
@@ -306,7 +316,9 @@
       "taxonomy_l3": [
         "Order to Cash > Materials Management and Logistics > Manage Value-Added Services > Capture Genealogy Data",
         "Cloud Service Management > Manage Cloud Service > Secure Cloud Applications and Data > Manage Data"
-      ]
+      ],
+      "tc_id": "c27aff75-006",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Shortlist Candidates via Hiring Event with Prescreening Filter",
@@ -344,7 +356,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Rewards Lifecycle > Manage Employee Benefits Enrollment > Manage Life Events with Employee Enrollment Opportunity",
         "Hire to Retire > Applicant Lifecycle > Plan Recruiting > Define Recruiting Strategy"
-      ]
+      ],
+      "tc_id": "c27aff75-007",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Send Candidate Email Using Applied Design Template",
@@ -378,7 +392,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Applicant Lifecycle > Plan Recruiting > Define Recruiting Strategy",
         "Hire to Retire > Applicant Lifecycle > Plan Recruiting > Define Recruiting Goals and Measurements"
-      ]
+      ],
+      "tc_id": "c27aff75-008",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create and Accept Job Offer",
@@ -412,7 +428,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Create Job Offer",
         "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Extend and Accept Offers"
-      ]
+      ],
+      "tc_id": "c27aff75-009",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Generate Onboarding Tasks After Offer Acceptance",
@@ -442,7 +460,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Applicant Lifecycle > Analyze Recruiting > Generate Recruiting Intelligence",
         "Acquire to Retire > Asset Lifecycle Management > Analyze Asset Lifecycle Management > Generate Asset Lifecycle Management Intelligence"
-      ]
+      ],
+      "tc_id": "c27aff75-010",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Submit Candidate via Agency and Verify Agency Tracking",
@@ -472,7 +492,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Applicant Lifecycle > Plan Recruiting > Define Recruiting Strategy",
         "Hire to Retire > Applicant Lifecycle > Plan Recruiting > Define Recruiting Goals and Measurements"
-      ]
+      ],
+      "tc_id": "c27aff75-011",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Intelligent Matching Recommends Candidates for Requisition",
@@ -502,7 +524,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Applicant Lifecycle > Plan Recruiting > Define Recruiting Strategy",
         "Hire to Retire > Applicant Lifecycle > Plan Recruiting > Define Recruiting Goals and Measurements"
-      ]
+      ],
+      "tc_id": "c27aff75-012",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Preview Job Application via Activity Center Extensibility",
@@ -532,7 +556,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Financial Framework > Determine Cost Center vs Cost Recovery Strategy (e.g. uplift for capex amortization)",
         "Hire to Retire > Applicant Lifecycle > Plan Recruiting > Define Recruiting Strategy"
-      ]
+      ],
+      "tc_id": "c27aff75-013",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Attempt to Publish Requisition to Inactive Career Site",
@@ -562,7 +588,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Applicant Lifecycle > Manage Candidate Experience > Manage Career Sites",
         "Hire to Retire > Applicant Lifecycle > Plan Recruiting > Define Recruiting Strategy"
-      ]
+      ],
+      "tc_id": "c27aff75-014",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Configure and Verify Multiple Career Sites with Contextual Branding",
@@ -600,7 +628,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Applicant Lifecycle > Manage Candidate Experience > Manage Career Sites",
         "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Set Up and Configure Asset"
-      ]
+      ],
+      "tc_id": "c27aff75-015",
+      "lifecycle_status": "Generated"
     }
   ],
   "review_status": "approved",

@@ -146,7 +146,7 @@
         }
       ],
       "expected_final_outcome": "A new Transportation Carrier master record (FastLogistics Inc., FL001) is successfully created and visible in the Transportation Master Data list",
-      "tc_id": "GAP-009",
+      "tc_id": "bca78eb0-001",
       "scenario_id": "GAP-9",
       "requirement_id": "GAP-9",
       "l2_process": "Transportation Management > Manage Transportation Network > Manage Transportation Master Data",
@@ -154,7 +154,8 @@
         "Order to Cash > Transportation Management > Manage Transportation Network > Manage Transportation Master Data"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

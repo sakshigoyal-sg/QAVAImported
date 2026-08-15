@@ -161,7 +161,7 @@
         }
       ],
       "expected_final_outcome": "The pending supplier agreement is approved successfully, its status updates to 'Approved', and the approver receives a confirmation message",
-      "tc_id": "GAP-010",
+      "tc_id": "fd9eeebe-001",
       "scenario_id": "GAP-10",
       "requirement_id": "GAP-10",
       "l2_process": "Sourcing > Manage Supplier Agreements > Approve Supplier Agreement",
@@ -169,7 +169,8 @@
         "Source to Pay > Sourcing > Manage Supplier Agreements > Approve Supplier Agreement"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

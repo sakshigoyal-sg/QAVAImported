@@ -22,7 +22,7 @@
   },
   "test_cases": [
     {
-      "tc_name": "Create and Submit Trade Transaction with Valid Data — Global Trade Management",
+      "tc_name": "Create and Submit Trade Transaction with Valid Data \u2014 Global Trade Management",
       "test_type": "Positive",
       "priority": "P2",
       "preconditions": [
@@ -72,10 +72,12 @@
           "expected_result": "Trade Transaction status changes to Active, Submitted, or Approved as expected"
         }
       ],
-      "expected_final_outcome": "Trade Transaction is successfully created and submitted in Global Trade Management. Status reflects successful processing and record is visible in the Global Trade Management list view."
+      "expected_final_outcome": "Trade Transaction is successfully created and submitted in Global Trade Management. Status reflects successful processing and record is visible in the Global Trade Management list view.",
+      "tc_id": "kb_fb7a2-001",
+      "lifecycle_status": "Generated"
     },
     {
-      "tc_name": "Submit Trade Transaction Without Required HS Code — Global Trade Management",
+      "tc_name": "Submit Trade Transaction Without Required HS Code \u2014 Global Trade Management",
       "test_type": "Negative",
       "priority": "P2",
       "preconditions": [
@@ -125,10 +127,12 @@
           "expected_result": "System displays validation error: 'HS Code is required.' Record is NOT saved. User remains on the form."
         }
       ],
-      "expected_final_outcome": "Oracle Fusion prevents submission of Trade Transaction without the required HS Code. An inline or banner validation error is shown and the record is not persisted."
+      "expected_final_outcome": "Oracle Fusion prevents submission of Trade Transaction without the required HS Code. An inline or banner validation error is shown and the record is not persisted.",
+      "tc_id": "kb_fb7a2-002",
+      "lifecycle_status": "Generated"
     },
     {
-      "tc_name": "Process Controlled Item Requiring Export License with License at Quantity Limit — Global Trade Management",
+      "tc_name": "Process Controlled Item Requiring Export License with License at Quantity Limit \u2014 Global Trade Management",
       "test_type": "Boundary",
       "priority": "P3",
       "preconditions": [
@@ -178,7 +182,9 @@
           "expected_result": "System either accepts the boundary input with correct record creation, or displays a clear, user-friendly error indicating the boundary limit"
         }
       ],
-      "expected_final_outcome": "Oracle Fusion handles the boundary condition for Trade Transaction gracefully — either persisting valid boundary data or returning a descriptive validation message without crashing or losing data."
+      "expected_final_outcome": "Oracle Fusion handles the boundary condition for Trade Transaction gracefully \u2014 either persisting valid boundary data or returning a descriptive validation message without crashing or losing data.",
+      "tc_id": "kb_fb7a2-003",
+      "lifecycle_status": "Generated"
     }
   ]
 }

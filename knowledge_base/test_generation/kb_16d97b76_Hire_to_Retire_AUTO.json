@@ -178,7 +178,7 @@
         }
       ],
       "expected_final_outcome": "Benefits Plan 'Test Plan 2026' is successfully created with an associated Health Insurance Program and an Open Enrollment 2026 event, all visible and correctly linked in the Manage Benefits Plans UI",
-      "tc_id": "GAP-009",
+      "tc_id": "16d97b76-001",
       "scenario_id": "GAP-9",
       "requirement_id": "GAP-9",
       "l2_process": "Rewards Lifecycle > Manage Benefits Administration > Manage Benefits Plans, Programs, and Events",
@@ -186,7 +186,8 @@
         "Hire to Retire > Rewards Lifecycle > Manage Benefits Administration > Manage Benefits Plans, Programs, and Events"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

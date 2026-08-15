@@ -163,7 +163,7 @@
         }
       ],
       "expected_final_outcome": "Overhead cost of 100,000 USD is successfully distributed to Project A (60%) and Project B (40%) with the distribution record created and processed without errors",
-      "tc_id": "GAP-008",
+      "tc_id": "05dc3f5d-001",
       "scenario_id": "GAP-8",
       "requirement_id": "GAP-8",
       "l2_process": "Project Management > Manage Project Costs > Distribute Overhead Costs to Projects",
@@ -171,7 +171,8 @@
         "Project to Result > Project Management > Manage Project Costs > Distribute Overhead Costs to Projects"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

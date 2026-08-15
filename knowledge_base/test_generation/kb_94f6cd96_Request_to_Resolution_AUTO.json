@@ -14,8 +14,8 @@
     "doc_type": "l3_gap_closure",
     "provider": "groq",
     "model": "meta-llama/llama-4-scout-17b-16e-instruct",
-    "source_filename": "Request to Resolution — Bulk Coverage Gap Closure",
-    "process_name": "Request to Resolution — Coverage Gap Closure"
+    "source_filename": "Request to Resolution \u2014 Bulk Coverage Gap Closure",
+    "process_name": "Request to Resolution \u2014 Coverage Gap Closure"
   },
   "keywords": [
     "request to resolution",
@@ -24,7 +24,7 @@
   ],
   "summary": "Baseline test cases closing L3 taxonomy coverage gaps for Request to Resolution.",
   "requirements": {
-    "process_name": "Request to Resolution — Coverage Gap Closure",
+    "process_name": "Request to Resolution \u2014 Coverage Gap Closure",
     "module": "Request to Resolution",
     "release": "AUTO",
     "functional_requirements": [
@@ -194,7 +194,8 @@
       "l2_process": "Customer Service > Manage Customer Self-Service Users > Manage Security and Permissions",
       "taxonomy_l3": [
         "Request to Resolution > Customer Service > Manage Customer Self-Service Users > Manage Security and Permissions"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Define Service Coverage Template for Customer Self-Service Users",
@@ -254,7 +255,8 @@
       "l2_process": "Customer Service > Manage Customer Self-Service Users > Define Service Coverage Template",
       "taxonomy_l3": [
         "Request to Resolution > Customer Service > Manage Customer Self-Service Users > Define Service Coverage Template"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Facilitate Live Chat for Customer Care",
@@ -314,7 +316,8 @@
       "l2_process": "Customer Service > Deliver Customer Care > Facilitate Live Chat",
       "taxonomy_l3": [
         "Request to Resolution > Customer Service > Deliver Customer Care > Facilitate Live Chat"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "View Customer Self Service Activity",
@@ -374,7 +377,8 @@
       "l2_process": "Customer Service > Deliver Customer Care > Customer Self Service Activity",
       "taxonomy_l3": [
         "Request to Resolution > Customer Service > Deliver Customer Care > Customer Self Service Activity"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Raise Service Request for Customer Care",
@@ -434,7 +438,8 @@
       "l2_process": "Customer Service > Deliver Customer Care > Raise Service Request",
       "taxonomy_l3": [
         "Request to Resolution > Customer Service > Deliver Customer Care > Raise Service Request"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Update Customer Contact Information",
@@ -494,7 +499,8 @@
       "l2_process": "Customer Service > Deliver Customer Care > Maintain Customer Contact Information",
       "taxonomy_l3": [
         "Request to Resolution > Customer Service > Deliver Customer Care > Maintain Customer Contact Information"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Review Customer Service Request",
@@ -554,7 +560,8 @@
       "l2_process": "Customer Service > Deliver Customer Care > Review Customer Service Request",
       "taxonomy_l3": [
         "Request to Resolution > Customer Service > Deliver Customer Care > Review Customer Service Request"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Diagnose Incident",
@@ -614,7 +621,8 @@
       "l2_process": "Customer Service > Deliver Customer Care > Diagnose Incident",
       "taxonomy_l3": [
         "Request to Resolution > Customer Service > Deliver Customer Care > Diagnose Incident"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Escalate Incident",
@@ -674,7 +682,8 @@
       "l2_process": "Customer Service > Deliver Customer Care > Manage Escalations",
       "taxonomy_l3": [
         "Request to Resolution > Customer Service > Deliver Customer Care > Manage Escalations"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Update Knowledge Base Article",
@@ -734,7 +743,8 @@
       "l2_process": "Customer Service > Deliver Customer Care > Update Knowledge Base",
       "taxonomy_l3": [
         "Request to Resolution > Customer Service > Deliver Customer Care > Update Knowledge Base"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Request Customer Feedback",
@@ -794,7 +804,8 @@
       "l2_process": "Customer Service > Deliver Customer Care > Request Customer Feedback",
       "taxonomy_l3": [
         "Request to Resolution > Customer Service > Deliver Customer Care > Request Customer Feedback"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Generate Customer Service Intelligence",
@@ -854,7 +865,8 @@
       "l2_process": "Customer Service > Analyze Customer Service > Generate Customer Service Intelligence",
       "taxonomy_l3": [
         "Request to Resolution > Customer Service > Analyze Customer Service > Generate Customer Service Intelligence"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Analyze Field Service Performance",
@@ -914,7 +926,8 @@
       "l2_process": "Customer Service > Analyze Customer Service > Analyze Field Service Performance",
       "taxonomy_l3": [
         "Request to Resolution > Customer Service > Analyze Customer Service > Analyze Field Service Performance"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Plan Technician Inventory",
@@ -974,7 +987,8 @@
       "l2_process": "Field Service > Manage Spare Parts Logistics > Plan Technician Inventory",
       "taxonomy_l3": [
         "Request to Resolution > Field Service > Manage Spare Parts Logistics > Plan Technician Inventory"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Plan Warehouse Inventory",
@@ -1034,7 +1048,8 @@
       "l2_process": "Field Service > Manage Spare Parts Logistics > Plan Warehouse Inventory",
       "taxonomy_l3": [
         "Request to Resolution > Field Service > Manage Spare Parts Logistics > Plan Warehouse Inventory"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Replenish Technician Inventory",
@@ -1094,7 +1109,8 @@
       "l2_process": "Field Service > Manage Spare Parts Logistics > Replenish Technician Inventory",
       "taxonomy_l3": [
         "Request to Resolution > Field Service > Manage Spare Parts Logistics > Replenish Technician Inventory"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Replenish Warehouse Inventory",
@@ -1154,7 +1170,8 @@
       "l2_process": "Field Service > Manage Spare Parts Logistics > Replenish Warehouse Inventory",
       "taxonomy_l3": [
         "Request to Resolution > Field Service > Manage Spare Parts Logistics > Replenish Warehouse Inventory"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Process Excess Returns",
@@ -1214,7 +1231,8 @@
       "l2_process": "Field Service > Manage Spare Parts Logistics > Process Excess Returns",
       "taxonomy_l3": [
         "Request to Resolution > Field Service > Manage Spare Parts Logistics > Process Excess Returns"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Expedite Priority Orders",
@@ -1274,7 +1292,8 @@
       "l2_process": "Field Service > Manage Spare Parts Logistics > Expedite Priority Orders for Service Technicians",
       "taxonomy_l3": [
         "Request to Resolution > Field Service > Manage Spare Parts Logistics > Expedite Priority Orders for Service Technicians"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Recover and Consolidate Defectives",
@@ -1334,7 +1353,8 @@
       "l2_process": "Field Service > Manage Spare Parts Logistics > Recover and Consolidate Defectives",
       "taxonomy_l3": [
         "Request to Resolution > Field Service > Manage Spare Parts Logistics > Recover and Consolidate Defectives"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Repair Defective Return",
@@ -1394,7 +1414,8 @@
       "l2_process": "Field Service > Manage Spare Parts Logistics > Repair Defective Returns",
       "taxonomy_l3": [
         "Request to Resolution > Field Service > Manage Spare Parts Logistics > Repair Defective Returns"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Schedule Onsite Field Service",
@@ -1454,7 +1475,8 @@
       "l2_process": "Field Service > Deliver Field Service > Schedule and Dispatch Onsite Field Service",
       "taxonomy_l3": [
         "Request to Resolution > Field Service > Deliver Field Service > Schedule and Dispatch Onsite Field Service"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Source and Ship Spare Parts",
@@ -1514,7 +1536,8 @@
       "l2_process": "Field Service > Deliver Field Service > Source and Ship Spare Parts",
       "taxonomy_l3": [
         "Request to Resolution > Field Service > Deliver Field Service > Source and Ship Spare Parts"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Manage Depot Repair",
@@ -1574,7 +1597,8 @@
       "l2_process": "Field Service > Deliver Field Service > Manage Depot Repair",
       "taxonomy_l3": [
         "Request to Resolution > Field Service > Deliver Field Service > Manage Depot Repair"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Deliver In-Moment Cross-/Up-Sell Action",
@@ -1634,7 +1658,8 @@
       "l2_process": "Field Service > Deliver Field Service > Deliver In-Moment Cross-/Up-Sell Action",
       "taxonomy_l3": [
         "Request to Resolution > Field Service > Deliver Field Service > Deliver In-Moment Cross-/Up-Sell Action"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Process Debrief with Valid Data",
@@ -1694,7 +1719,8 @@
       "l2_process": "Field Service > Manage Field Stock > Process Debrief",
       "taxonomy_l3": [
         "Request to Resolution > Field Service > Manage Field Stock > Process Debrief"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     }
   ]
 }

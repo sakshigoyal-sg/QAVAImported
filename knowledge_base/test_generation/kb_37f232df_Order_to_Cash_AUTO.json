@@ -157,7 +157,7 @@
         }
       ],
       "expected_final_outcome": "Compliance label HAZ001 is successfully created for warehouse WH01 and is visible in the compliance labeling list with correct attributes.",
-      "tc_id": "GAP-009",
+      "tc_id": "37f232df-001",
       "scenario_id": "GAP-9",
       "requirement_id": "GAP-9",
       "l2_process": "Materials Management and Logistics > Manage Warehouse Administration > Maintain Compliance Labeling",
@@ -165,7 +165,8 @@
         "Order to Cash > Materials Management and Logistics > Manage Warehouse Administration > Maintain Compliance Labeling"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

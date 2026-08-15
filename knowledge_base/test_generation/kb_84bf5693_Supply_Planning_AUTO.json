@@ -146,7 +146,9 @@
       "taxonomy_l3": [
         "Plan to Produce > Supply Chain Planning > Manage Supply Planning > Maintain Supply Planning Process",
         "Plan to Produce > Supply Chain Planning > Manage Supply Planning > Manage Supply Planning Inputs"
-      ]
+      ],
+      "tc_id": "84bf5693-001",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Global Order Promising yields no recommendation when supply insufficient before infinite fence",
@@ -180,7 +182,9 @@
       "taxonomy_l3": [
         "Plan to Produce > Supply Chain Planning > Manage Supply Planning > Maintain Supply Planning Process",
         "Plan to Produce > Supply Chain Planning > Manage Supply Planning > Manage Supply Planning Inputs"
-      ]
+      ],
+      "tc_id": "84bf5693-002",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create and run a Demand Plan successfully",
@@ -218,7 +222,9 @@
       "taxonomy_l3": [
         "Plan to Produce > Supply Chain Planning > Manage Integrated Demand and Supply Planning > Maintain Integrated Demand and Supply Planning Process",
         "Plan to Produce > Supply Chain Planning > Manage Integrated Demand and Supply Planning > Manage Integrated Demand and Supply Planning Inputs"
-      ]
+      ],
+      "tc_id": "84bf5693-003",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Attempt to edit Plan Type after plan execution is prohibited",
@@ -248,7 +254,9 @@
       "taxonomy_l3": [
         "Plan to Produce > Supply Chain Planning > Manage Supply Planning > Maintain Supply Planning Process",
         "Plan to Produce > Supply Chain Planning > Manage Supply Planning > Manage Supply Planning Inputs"
-      ]
+      ],
+      "tc_id": "84bf5693-004",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Run Supply Plan with zero demand items (boundary condition)",
@@ -278,7 +286,9 @@
       "taxonomy_l3": [
         "Plan to Produce > Supply Chain Planning > Manage Integrated Demand and Supply Planning > Maintain Integrated Demand and Supply Planning Process",
         "Plan to Produce > Supply Chain Planning > Manage Integrated Demand and Supply Planning > Manage Integrated Demand and Supply Planning Inputs"
-      ]
+      ],
+      "tc_id": "84bf5693-005",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Publish Order Forecast and verify data in Supply Collaboration interface tables",
@@ -308,7 +318,9 @@
       "taxonomy_l3": [
         "Source to Pay > Purchasing > Manage Purchase Orders > Manage Purchase Order Lifecycle Electronic Data Interface (EDI)",
         "Plan to Perform > Planning, Budgeting and Forecasting > Create and Update Financial Forecasts > Manage Actual Data in Forecast"
-      ]
+      ],
+      "tc_id": "84bf5693-006",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Enable and validate Wildcard Search feature in Supply Planning UI",
@@ -338,7 +350,9 @@
       "taxonomy_l3": [
         "Plan to Produce > Supply Chain Planning > Manage Supply Planning > Maintain Supply Planning Process",
         "Plan to Produce > Supply Chain Planning > Manage Supply Planning > Manage Supply Planning Inputs"
-      ]
+      ],
+      "tc_id": "84bf5693-007",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "AI Agent Planning Order Release Assistant provides root\u2011cause for a rejected order",
@@ -368,7 +382,9 @@
       "taxonomy_l3": [
         "Plan to Produce > Supply Chain Planning > Manage Supply Planning > Maintain Supply Planning Process",
         "Plan to Produce > Supply Chain Planning > Manage Supply Planning > Manage Supply Planning Inputs"
-      ]
+      ],
+      "tc_id": "84bf5693-008",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Back\u2011to\u2011Back fulfillment early supply triggers notification to Order Management",
@@ -398,7 +414,9 @@
       "taxonomy_l3": [
         "Order to Cash > Order Fulfillment > Analyze Order Fulfillment > Generate Order Fulfillment Intelligence",
         "Order to Cash > Order Fulfillment > Analyze Order Fulfillment > Analyze Order Fulfillment Performance"
-      ]
+      ],
+      "tc_id": "84bf5693-009",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Inventory Planning consumes demand from a single forecast per demand order",
@@ -428,7 +446,9 @@
       "taxonomy_l3": [
         "Plan to Produce > Supply Chain Planning > Manage Integrated Demand and Supply Planning > Maintain Integrated Demand and Supply Planning Process",
         "Plan to Produce > Supply Chain Planning > Manage Integrated Demand and Supply Planning > Manage Integrated Demand and Supply Planning Inputs"
-      ]
+      ],
+      "tc_id": "84bf5693-010",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Sourcing rule with past effective dates is ignored in Global Order Promising",
@@ -462,7 +482,9 @@
       "taxonomy_l3": [
         "Plan to Produce > Supply Chain Planning > Manage Order Promising > Manage Order Promising Rules",
         "Plan to Produce > Supply Chain Planning > Manage Supply Planning > Maintain Supply Planning Process"
-      ]
+      ],
+      "tc_id": "84bf5693-011",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create Transfer Order with header\u2011level descriptive flexfields",
@@ -496,7 +518,9 @@
       "taxonomy_l3": [
         "Plan to Produce > Supply Chain Planning > Analyze Supply Chain Planning > Generate Supply Chain Planning Intelligence",
         "Plan to Produce > Supply Chain Planning > Analyze Supply Chain Planning > Analyze Supply Chain Planning Performance"
-      ]
+      ],
+      "tc_id": "84bf5693-012",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Production Scheduling respects optional Item Lead Time constraint when disabled",
@@ -526,7 +550,9 @@
       "taxonomy_l3": [
         "Plan to Produce > Supply Chain Planning > Manage Supply Planning > Maintain Supply Planning Process",
         "Plan to Produce > Supply Chain Planning > Manage Supply Planning > Manage Supply Planning Inputs"
-      ]
+      ],
+      "tc_id": "84bf5693-013",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Add lines to existing Transfer Order via REST API",
@@ -556,7 +582,9 @@
       "taxonomy_l3": [
         "Plan to Produce > Supply Chain Planning > Analyze Supply Chain Planning > Generate Supply Chain Planning Intelligence",
         "Plan to Produce > Supply Chain Planning > Analyze Supply Chain Planning > Analyze Supply Chain Planning Performance"
-      ]
+      ],
+      "tc_id": "84bf5693-014",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Reconcile archived supply plan data with execution logs",
@@ -590,7 +618,9 @@
       "taxonomy_l3": [
         "Plan to Produce > Supply Chain Planning > Manage Supply Planning > Maintain Supply Planning Process",
         "Plan to Produce > Supply Chain Planning > Manage Supply Planning > Manage Supply Planning Inputs"
-      ]
+      ],
+      "tc_id": "84bf5693-015",
+      "lifecycle_status": "Generated"
     }
   ],
   "review_status": "approved",

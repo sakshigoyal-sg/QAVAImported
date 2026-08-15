@@ -154,7 +154,7 @@
         }
       ],
       "expected_final_outcome": "Competitive information is successfully added to the opportunity and is visible in the Competitive Information list with accurate details.",
-      "tc_id": "GAP-001",
+      "tc_id": "71d1e44c-001",
       "scenario_id": "GAP-1",
       "requirement_id": "GAP-1",
       "l2_process": "Sales > Pursue Leads and Opportunities > Manage Sales Competitive Information",
@@ -162,7 +162,8 @@
         "Lead to Order > Sales > Pursue Leads and Opportunities > Manage Sales Competitive Information"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Add Sales Reference to Opportunity",
@@ -248,7 +249,7 @@
         }
       ],
       "expected_final_outcome": "Sales reference is successfully added to the opportunity and is visible in the References tab and reporting output",
-      "tc_id": "GAP-002",
+      "tc_id": "71d1e44c-002",
       "scenario_id": "GAP-2",
       "requirement_id": "GAP-2",
       "l2_process": "Sales > Pursue Leads and Opportunities > Leverage Sales References",
@@ -256,7 +257,8 @@
         "Lead to Order > Sales > Pursue Leads and Opportunities > Leverage Sales References"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create and Execute Retargeting Program from Qualified Opportunity",
@@ -335,7 +337,7 @@
         }
       ],
       "expected_final_outcome": "Retargeting program is created, activated, and executed successfully, resulting in new Lead records linked to the program and originating from the qualified Opportunity",
-      "tc_id": "GAP-003",
+      "tc_id": "71d1e44c-003",
       "scenario_id": "GAP-3",
       "requirement_id": "GAP-3",
       "l2_process": "Sales > Pursue Leads and Opportunities > Realize Retargeting Programs",
@@ -343,7 +345,8 @@
         "Lead to Order > Sales > Pursue Leads and Opportunities > Realize Retargeting Programs"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Verify Live Lead Behavior Tracking for a Specific Lead",
@@ -420,7 +423,7 @@
         }
       ],
       "expected_final_outcome": "User can successfully view and verify all live behavior data (web visits, email opens, form submissions) for the selected lead, confirming that the Track Live Lead Behavior process captures and displays real\u2011time lead activity",
-      "tc_id": "GAP-004",
+      "tc_id": "71d1e44c-004",
       "scenario_id": "GAP-4",
       "requirement_id": "GAP-4",
       "l2_process": "Sales > Pursue Leads and Opportunities > Track Live Lead Behavior",
@@ -428,7 +431,8 @@
         "Lead to Order > Sales > Pursue Leads and Opportunities > Track Live Lead Behavior"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Handover Marketing Qualified Lead to Sales - Successful Transfer",
@@ -506,7 +510,7 @@
         }
       ],
       "expected_final_outcome": "Marketing Qualified Lead is successfully handed over to Sales, status updates to 'Handover Completed', and the lead appears in the assigned Sales Representative's opportunity pipeline",
-      "tc_id": "GAP-005",
+      "tc_id": "71d1e44c-005",
       "scenario_id": "GAP-5",
       "requirement_id": "GAP-5",
       "l2_process": "Sales > Pursue Leads and Opportunities > Handover Marketing Qualified Leads to Sales",
@@ -514,7 +518,8 @@
         "Lead to Order > Sales > Pursue Leads and Opportunities > Handover Marketing Qualified Leads to Sales"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Validate Optimize All Automated Lead to Order Campaign",
@@ -593,7 +598,7 @@
         }
       ],
       "expected_final_outcome": "The automated Lead to Order campaign is successfully optimized, leads are reprioritized, and corresponding orders are generated without errors",
-      "tc_id": "GAP-006",
+      "tc_id": "71d1e44c-006",
       "scenario_id": "GAP-6",
       "requirement_id": "GAP-6",
       "l2_process": "Sales > Pursue Leads and Opportunities > Optimize All Automated Lead to Order Campaigns",
@@ -601,7 +606,8 @@
         "Lead to Order > Sales > Pursue Leads and Opportunities > Optimize All Automated Lead to Order Campaigns"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Approve Customer Contract - Positive Flow",
@@ -680,7 +686,7 @@
         }
       ],
       "expected_final_outcome": "Customer contract CUST-00123 is approved, status updated to 'Approved', and no error messages are displayed",
-      "tc_id": "GAP-007",
+      "tc_id": "71d1e44c-007",
       "scenario_id": "GAP-7",
       "requirement_id": "GAP-7",
       "l2_process": "Sales > Manage Customer Contracts > Approve Customer Contract",
@@ -688,7 +694,8 @@
         "Lead to Order > Sales > Manage Customer Contracts > Approve Customer Contract"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Monitor Active Customer Contract",
@@ -766,7 +773,7 @@
         }
       ],
       "expected_final_outcome": "User successfully monitors the active customer contract C-001234 and all contract details, line items, and audit information are displayed accurately",
-      "tc_id": "GAP-008",
+      "tc_id": "71d1e44c-008",
       "scenario_id": "GAP-8",
       "requirement_id": "GAP-8",
       "l2_process": "Sales > Manage Customer Contracts > Monitor Customer Contract",
@@ -774,7 +781,8 @@
         "Lead to Order > Sales > Manage Customer Contracts > Monitor Customer Contract"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create Customer Contract Release - Positive Flow",
@@ -853,7 +861,7 @@
         }
       ],
       "expected_final_outcome": "A new customer contract release is successfully created and visible in the Contract Releases list with correct details and active status",
-      "tc_id": "GAP-009",
+      "tc_id": "71d1e44c-009",
       "scenario_id": "GAP-9",
       "requirement_id": "GAP-9",
       "l2_process": "Sales > Manage Customer Contracts > Manage Customer Contract Releases",
@@ -861,7 +869,8 @@
         "Lead to Order > Sales > Manage Customer Contracts > Manage Customer Contract Releases"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create Customer Contract Billing for Existing Contract",
@@ -947,7 +956,7 @@
         }
       ],
       "expected_final_outcome": "A billing record is successfully created for the selected customer contract and appears in the Billing History",
-      "tc_id": "GAP-010",
+      "tc_id": "71d1e44c-010",
       "scenario_id": "GAP-10",
       "requirement_id": "GAP-10",
       "l2_process": "Sales > Manage Customer Contracts > Manage Customer Contract Billing",
@@ -955,7 +964,8 @@
         "Lead to Order > Sales > Manage Customer Contracts > Manage Customer Contract Billing"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }
