@@ -826,7 +826,8 @@
       "taxonomy_l3": [
         "Source to Pay > Purchasing > Manage Purchase Orders > Create Purchase Order",
         "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Maintenance Work Orders"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "s_no": 2,
@@ -948,7 +949,8 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Maintenance Work Orders",
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Mandatory Quarterly Release"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "s_no": 3,
@@ -1079,7 +1081,8 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Maintenance Work Orders",
         "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Manage Work Relationships"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "s_no": 4,
@@ -1202,7 +1205,8 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Maintenance Work Orders",
         "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Background Checks with Partner Integration"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "s_no": 5,
@@ -1306,7 +1310,8 @@
       "taxonomy_l3": [
         "Plan to Produce > Supply Chain Planning > Manage Supply Planning > Maintain Supply Planning Process",
         "Plan to Produce > Supply Chain Planning > Manage Supply Planning > Manage Supply Planning Inputs"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "s_no": 6,
@@ -1390,11 +1395,12 @@
       "taxonomy_l3": [
         "Plan to Produce > Supply Chain Planning > Manage Supply Planning > Maintain Supply Planning Process",
         "Plan to Produce > Supply Chain Planning > Manage Supply Planning > Manage Supply Planning Inputs"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "s_no": 7,
-      "tc_id": "MAN-007",
+      "tc_id": "f3e3d1e2-007",
       "scenario_id": "TS-002",
       "requirement_id": "FR-02",
       "pillar": "Integration",
@@ -1485,11 +1491,12 @@
       "taxonomy_l3": [
         "Plan to Produce > Supply Chain Planning > Manage Supply Planning > Maintain Supply Planning Process",
         "Plan to Produce > Supply Chain Planning > Manage Supply Planning > Manage Supply Planning Inputs"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "s_no": 8,
-      "tc_id": "MAN-008",
+      "tc_id": "f3e3d1e2-008",
       "scenario_id": "TS-002",
       "requirement_id": "FR-02",
       "pillar": "Integration",
@@ -1588,11 +1595,12 @@
       "taxonomy_l3": [
         "Plan to Produce > Supply Chain Planning > Manage Supply Planning > Maintain Supply Planning Process",
         "Plan to Produce > Supply Chain Planning > Manage Supply Planning > Manage Supply Planning Inputs"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "s_no": 9,
-      "tc_id": "MAN-009",
+      "tc_id": "f3e3d1e2-009",
       "scenario_id": "TS-003",
       "requirement_id": "FR-02",
       "pillar": "Integration",
@@ -1721,11 +1729,12 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Report and Reconcile Asset Activities",
         "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Maintenance Work Orders"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "s_no": 10,
-      "tc_id": "MAN-010",
+      "tc_id": "f3e3d1e2-010",
       "scenario_id": "TS-003",
       "requirement_id": "FR-02",
       "pillar": "Integration",
@@ -1821,11 +1830,12 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Maintenance Work Orders",
         "Cloud Service Management > Establish Cloud Service Governance > Generate Cloud Service Strategy > Approve/ Reject Business Case"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "s_no": 11,
-      "tc_id": "MAN-011",
+      "tc_id": "f3e3d1e2-011",
       "scenario_id": "TS-003",
       "requirement_id": "FR-02",
       "pillar": "Integration",
@@ -1953,11 +1963,12 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Maintenance Work Orders",
         "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Background Checks with Partner Integration"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "s_no": 12,
-      "tc_id": "MAN-012",
+      "tc_id": "f3e3d1e2-012",
       "scenario_id": "TS-003",
       "requirement_id": "FR-02",
       "pillar": "Integration",
@@ -2061,7 +2072,8 @@
       "taxonomy_l3": [
         "Plan to Produce > Supply Chain Planning > Manage Order Promising > Collect Order Promising Reference and Transaction Data",
         "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Maintenance Work Orders"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "s_no": 13,
@@ -2209,7 +2221,8 @@
       "taxonomy_l3": [
         "Plan to Produce > Supply Chain Planning > Manage Order Promising > Collect Order Promising Reference and Transaction Data",
         "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Maintenance Work Orders"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "s_no": 14,
@@ -2337,7 +2350,8 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Report and Reconcile Asset Activities",
         "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Maintenance Work Orders"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "s_no": 15,
@@ -2524,7 +2538,8 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Perform Asset Physical Inventory",
         "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Maintenance Work Orders"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "s_no": 16,
@@ -2619,7 +2634,8 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Perform Asset Physical Inventory",
         "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Maintenance Work Orders"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "s_no": 17,
@@ -2745,7 +2761,8 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Perform Asset Physical Inventory",
         "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Maintenance Work Orders"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "s_no": 18,
@@ -2878,7 +2895,8 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Maintenance Work Orders",
         "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Manage Work Relationships"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "s_no": 19,
@@ -3018,7 +3036,8 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Maintenance Work Orders",
         "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Manage Work Relationships"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "s_no": 20,
@@ -3187,7 +3206,8 @@
       "taxonomy_l3": [
         "Order to Cash > Materials Management and Logistics > Manage Inventory Operations > Review Inventory Balances",
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Perform Asset Physical Inventory"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "s_no": 21,
@@ -3317,7 +3337,8 @@
       "taxonomy_l3": [
         "Product Lifecycle Management > Product Management > Manage Product Commercialization > Manage Product Definition",
         "Source to Pay > Purchasing > Manage Purchase Orders > Create Purchase Order"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "s_no": 22,
@@ -3439,7 +3460,8 @@
       "taxonomy_l3": [
         "Product Lifecycle Management > Product Management > Manage Product Commercialization > Manage Product Definition",
         "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Maintenance Work Orders"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "s_no": 23,
@@ -3577,7 +3599,8 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Maintenance Work Orders",
         "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Background Checks with Partner Integration"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "s_no": 24,
@@ -3793,7 +3816,8 @@
       "taxonomy_l3": [
         "Source to Pay > Purchasing > Manage Purchase Orders > Create Purchase Order",
         "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Maintenance Work Orders"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "s_no": 25,
@@ -4008,7 +4032,8 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Maintenance Work Orders",
         "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Manage Work Relationships"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "s_no": 26,
@@ -4152,7 +4177,8 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Maintain Asset Financial and Reporting Attributes",
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Report and Reconcile Asset Activities"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "s_no": 27,
@@ -4296,7 +4322,8 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Maintain Asset Financial and Reporting Attributes",
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage BI Analytics and Reporting updates"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "s_no": 28,
@@ -4440,7 +4467,8 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Maintain Asset Financial and Reporting Attributes",
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage BI Analytics and Reporting updates"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "s_no": 31,
@@ -4586,7 +4614,8 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Maintain Asset Financial and Reporting Attributes",
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage BI Analytics and Reporting updates"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "s_no": 32,
@@ -4730,7 +4759,8 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Maintain Asset Financial and Reporting Attributes",
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Report and Reconcile Asset Activities"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "s_no": 33,
@@ -4874,7 +4904,8 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Maintain Asset Financial and Reporting Attributes",
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Mandatory Quarterly Release"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "s_no": 34,
@@ -4998,7 +5029,8 @@
       "taxonomy_l3": [
         "Plan to Produce > Supply Chain Planning > Manage Order Promising > Collect Order Promising Reference and Transaction Data",
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Maintain Asset Financial and Reporting Attributes"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "s_no": 35,
@@ -5110,7 +5142,8 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Maintain Asset Financial and Reporting Attributes",
         "Cloud Service Management > Establish Cloud Service Governance > Generate Cloud Service Strategy > Approve/ Reject Business Case"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "s_no": 36,
@@ -5226,7 +5259,8 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Maintain Asset Financial and Reporting Attributes",
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage BI Analytics and Reporting updates"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "s_no": 37,
@@ -5339,7 +5373,8 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Maintain Asset Financial and Reporting Attributes",
         "Cloud Service Management > Establish Cloud Service Governance > Generate Cloud Service Strategy > Approve/ Reject Business Case"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "s_no": 41,
@@ -5501,7 +5536,8 @@
       "taxonomy_l3": [
         "Cloud Service Management > Optimise Business Adoption of Cloud Services > Evaluate Proposed Cloud Service Updates > Create Proposal in Response to Business event/ Opportunity",
         "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Background Checks with Partner Integration"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "s_no": 42,
@@ -5671,7 +5707,8 @@
       "taxonomy_l3": [
         "Hire to Retire > Employee Lifecycle > Manage Absences > Manage Absence Processing",
         "Hire to Retire > Employee Lifecycle > Determine Staffing Strategy > Determine Demand"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "s_no": 43,
@@ -5831,7 +5868,8 @@
       "taxonomy_l3": [
         "Hire to Retire > Employee Lifecycle > Manage Absences > Manage Absence Processing",
         "Hire to Retire > Rewards Lifecycle > Manage Benefits Administration > Processing Life Events"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "s_no": 44,
@@ -5999,7 +6037,8 @@
       "taxonomy_l3": [
         "Hire to Retire > Employee Lifecycle > Manage Absences > Manage Absence Processing",
         "Hire to Retire > Rewards Lifecycle > Manage Benefits Administration > Processing Life Events"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "s_no": 45,
@@ -6150,7 +6189,8 @@
       "taxonomy_l3": [
         "Order to Cash > Materials Management and Logistics > Manage Value-Added Services > Put Away Manufacturing Finished Goods",
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Perform Asset Physical Inventory"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "s_no": 46,
@@ -6293,7 +6333,8 @@
       "taxonomy_l3": [
         "Order to Cash > Materials Management and Logistics > Manage Value-Added Services > Put Away Manufacturing Finished Goods",
         "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Maintenance Work Orders"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "s_no": 47,
@@ -6453,7 +6494,8 @@
       "taxonomy_l3": [
         "Order to Cash > Materials Management and Logistics > Manage Value-Added Services > Put Away Manufacturing Finished Goods",
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Perform Asset Physical Inventory"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "s_no": 48,
@@ -6576,7 +6618,8 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Maintenance Work Orders",
         "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Background Checks with Partner Integration"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "s_no": 49,
@@ -6699,7 +6742,8 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Maintenance Work Orders",
         "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Manage Work Relationships"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     }
   ],
   "review_status": "approved",

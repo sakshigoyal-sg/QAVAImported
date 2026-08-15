@@ -154,7 +154,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Lease Management > Manage Leased Assets > Create Lease",
         "Cloud Service Management > Optimise Business Adoption of Cloud Services > Evaluate Proposed Cloud Service Updates > Create Proposal in Response to Business event/ Opportunity"
-      ]
+      ],
+      "tc_id": "511f49b9-001",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Validate Transfer Price Derivation Failure when Source Document Missing",
@@ -184,7 +186,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Applicant Lifecycle > Source and Manage Candidates > Source Candidates",
         "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Transfer Worker within the Same Legal Entity"
-      ]
+      ],
+      "tc_id": "511f49b9-002",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Generate Intercompany Event for Transportation Management Integration",
@@ -218,7 +222,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Analyze Asset Lifecycle Management > Generate Asset Lifecycle Management Intelligence",
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Integration Updates"
-      ]
+      ],
+      "tc_id": "511f49b9-003",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Reject Intercompany Event Generation when OTM Interface Disabled",
@@ -248,7 +254,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Establish Cloud Service Governance > Generate Cloud Service Strategy > Approve/ Reject Business Case",
         "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Portfolio > Approve/ Reject Change Request"
-      ]
+      ],
+      "tc_id": "511f49b9-004",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Reconcile Intercompany Receivable and Payable Balances",
@@ -278,7 +286,9 @@
       "taxonomy_l3": [
         "Record to Report > Financial Consolidation and Reporting > Consolidate Financial Information > Reconcile Intercompany",
         "Source to Pay > Payables > Manage Accounts Payable Balances > Analyze Accounts Payable Balances"
-      ]
+      ],
+      "tc_id": "511f49b9-005",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Prevent Reconciliation when Amount Mismatch Exists",
@@ -308,7 +318,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Employee Lifecycle > Manage Absences > Manage Absence Processing",
         "Hire to Retire > Rewards Lifecycle > Manage Benefits Administration > Processing Life Events"
-      ]
+      ],
+      "tc_id": "511f49b9-006",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Configure Transfer Pricing Rule to Use Source Document Basis",
@@ -342,7 +354,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Set Up and Configure Asset",
         "Acquire to Retire > Asset Lifecycle Management > Manage Customer Asset Information > Configure Customer Asset"
-      ]
+      ],
+      "tc_id": "511f49b9-007",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Verify Transfer Creation Fails When Transfer Pricing Rule Disabled",
@@ -368,7 +382,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Transfer Worker within the Same Legal Entity",
         "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Transfer Worker to a Different Legal Entity"
-      ]
+      ],
+      "tc_id": "511f49b9-008",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Boundary Test: Maximum Quantity Allowed on Intercompany Transfer",
@@ -398,7 +414,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Transfer Worker within the Same Legal Entity",
         "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Transfer Worker to a Different Legal Entity"
-      ]
+      ],
+      "tc_id": "511f49b9-009",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Exception Handling: Intercompany Transfer Submission with Inactive Receiving Entity",
@@ -424,7 +442,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Transfer Worker within the Same Legal Entity",
         "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Transfer Worker to a Different Legal Entity"
-      ]
+      ],
+      "tc_id": "511f49b9-010",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Integration Test: Intercompany Transfer Triggers Purchase Order Creation in Receiving Entity",
@@ -454,7 +474,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Transfer Worker within the Same Legal Entity",
         "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Transfer Worker to a Different Legal Entity"
-      ]
+      ],
+      "tc_id": "511f49b9-011",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Negative Test: Transfer Creation Fails When Currency Mismatch Exists",
@@ -480,7 +502,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Transfer Worker within the Same Legal Entity",
         "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Transfer Worker to a Different Legal Entity"
-      ]
+      ],
+      "tc_id": "511f49b9-012",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Boundary Test: Transfer Price Zero Value Handling",
@@ -510,7 +534,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Transfer Worker within the Same Legal Entity",
         "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Transfer Worker to a Different Legal Entity"
-      ]
+      ],
+      "tc_id": "511f49b9-013",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Exception Test: Intercompany Transfer Cancellation After Posting",
@@ -536,7 +562,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Analyze Asset Lifecycle Management > Generate Asset Lifecycle Management Intelligence",
         "Acquire to Retire > Asset Lifecycle Management > Analyze Asset Lifecycle Management > Analyze Asset Lifecycle Management Performance"
-      ]
+      ],
+      "tc_id": "511f49b9-014",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Positive Test: Reverse Posted Intercompany Transfer",
@@ -570,7 +598,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Transfer Worker within the Same Legal Entity",
         "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Transfer Worker to a Different Legal Entity"
-      ]
+      ],
+      "tc_id": "511f49b9-015",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Configuration Test: Disable Automatic Intercompany Event Generation",
@@ -604,7 +634,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Configuration Updates",
         "Hire to Retire > Employee Lifecycle > Manage Absences > Manage Absence Processing"
-      ]
+      ],
+      "tc_id": "511f49b9-016",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Integration Test: Intercompany Transfer Data Flow Through Order Management Interface",
@@ -638,7 +670,9 @@
       "taxonomy_l3": [
         "Source to Pay > Purchasing > Manage Purchase Orders > Manage Purchase Order Lifecycle Electronic Data Interface (EDI)",
         "Hire to Retire > Rewards Lifecycle > Define and Manage Compensation > Transfer Data to HR / Payroll"
-      ]
+      ],
+      "tc_id": "511f49b9-017",
+      "lifecycle_status": "Generated"
     }
   ],
   "review_status": "approved",

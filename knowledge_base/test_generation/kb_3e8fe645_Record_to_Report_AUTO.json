@@ -156,7 +156,7 @@
         }
       ],
       "expected_final_outcome": "CBCR filing for FY2025 Q4 United States is created, attachment is uploaded, and the filing is successfully submitted with status 'Submitted' displayed in the Manage CBCR Filings list.",
-      "tc_id": "GAP-007",
+      "tc_id": "3e8fe645-001",
       "scenario_id": "GAP-7",
       "requirement_id": "GAP-7",
       "l2_process": "Financial Control > Manage Direct Taxes > Manage CBCR Filings (Country by Country)",
@@ -164,7 +164,8 @@
         "Record to Report > Financial Control > Manage Direct Taxes > Manage CBCR Filings (Country by Country)"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

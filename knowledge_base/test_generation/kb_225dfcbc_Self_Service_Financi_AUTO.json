@@ -135,7 +135,9 @@
       "taxonomy_l3": [
         "Request to Resolution > Customer Service > Deliver Customer Care > Customer Self Service Activity",
         "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Establish Service Level Agreements"
-      ]
+      ],
+      "tc_id": "225dfcbc-001",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Expense Policy Inquiry - Missing Policy Configuration",
@@ -161,7 +163,9 @@
       "taxonomy_l3": [
         "Request to Resolution > Customer Service > Deliver Customer Care > Customer Self Service Activity",
         "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Establish Service Level Agreements"
-      ]
+      ],
+      "tc_id": "225dfcbc-002",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Receipt Capture and Matching - Successful OCR",
@@ -191,7 +195,9 @@
       "taxonomy_l3": [
         "Request to Resolution > Customer Service > Deliver Customer Care > Customer Self Service Activity",
         "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Establish Service Level Agreements"
-      ]
+      ],
+      "tc_id": "225dfcbc-003",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Receipt Capture - Unsupported File Type",
@@ -217,7 +223,9 @@
       "taxonomy_l3": [
         "Request to Resolution > Customer Service > Deliver Customer Care > Customer Self Service Activity",
         "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Establish Service Level Agreements"
-      ]
+      ],
+      "tc_id": "225dfcbc-004",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Email\u2011Based Expense Completion - Successful Flow",
@@ -247,7 +255,9 @@
       "taxonomy_l3": [
         "Request to Resolution > Customer Service > Deliver Customer Care > Customer Self Service Activity",
         "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Establish Service Level Agreements"
-      ]
+      ],
+      "tc_id": "225dfcbc-005",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Email\u2011Based Expense Completion - Malformed Email",
@@ -273,7 +283,9 @@
       "taxonomy_l3": [
         "Request to Resolution > Customer Service > Deliver Customer Care > Customer Self Service Activity",
         "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Establish Service Level Agreements"
-      ]
+      ],
+      "tc_id": "225dfcbc-006",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Cash Advance Application - Approved",
@@ -303,7 +315,9 @@
       "taxonomy_l3": [
         "Request to Resolution > Customer Service > Deliver Customer Care > Customer Self Service Activity",
         "Source to Pay > Payables > Manage Expenses > Request Travel Authorization or Cash Advance"
-      ]
+      ],
+      "tc_id": "225dfcbc-007",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Cash Advance Application - Exceeds Limit",
@@ -329,7 +343,9 @@
       "taxonomy_l3": [
         "Request to Resolution > Customer Service > Deliver Customer Care > Customer Self Service Activity",
         "Source to Pay > Payables > Manage Expenses > Request Travel Authorization or Cash Advance"
-      ]
+      ],
+      "tc_id": "225dfcbc-008",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Cost Allocation - Valid Percentages",
@@ -359,7 +375,9 @@
       "taxonomy_l3": [
         "Request to Resolution > Customer Service > Deliver Customer Care > Customer Self Service Activity",
         "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Establish Service Level Agreements"
-      ]
+      ],
+      "tc_id": "225dfcbc-009",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Cost Allocation - Invalid Percentage Total",
@@ -385,7 +403,9 @@
       "taxonomy_l3": [
         "Request to Resolution > Customer Service > Deliver Customer Care > Customer Self Service Activity",
         "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Establish Service Level Agreements"
-      ]
+      ],
+      "tc_id": "225dfcbc-010",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Feature Usage Without Opt\u2011In - Expenses Agent Enhancements",
@@ -411,7 +431,9 @@
       "taxonomy_l3": [
         "Request to Resolution > Customer Service > Deliver Customer Care > Customer Self Service Activity",
         "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Establish Service Level Agreements"
-      ]
+      ],
+      "tc_id": "225dfcbc-011",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Enable Opt\u2011In for Expenses Agent Enhancements",
@@ -441,7 +463,9 @@
       "taxonomy_l3": [
         "Request to Resolution > Customer Service > Deliver Customer Care > Customer Self Service Activity",
         "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Establish Service Level Agreements"
-      ]
+      ],
+      "tc_id": "225dfcbc-012",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Integration with J.P. Morgan Corporate Cards - Successful Sync",
@@ -471,7 +495,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Background Checks with Partner Integration",
         "Request to Resolution > Customer Service > Deliver Customer Care > Customer Self Service Activity"
-      ]
+      ],
+      "tc_id": "225dfcbc-013",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Integration Failure - Card Service Unavailable",
@@ -501,7 +527,9 @@
       "taxonomy_l3": [
         "Request to Resolution > Customer Service > Deliver Customer Care > Customer Self Service Activity",
         "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Establish Service Level Agreements"
-      ]
+      ],
+      "tc_id": "225dfcbc-014",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Reconciliation After Policy Change",
@@ -531,7 +559,9 @@
       "taxonomy_l3": [
         "Request to Resolution > Customer Service > Deliver Customer Care > Customer Self Service Activity",
         "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Establish Service Level Agreements"
-      ]
+      ],
+      "tc_id": "225dfcbc-015",
+      "lifecycle_status": "Generated"
     }
   ],
   "review_status": "approved",

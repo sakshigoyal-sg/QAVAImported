@@ -171,7 +171,7 @@
         }
       ],
       "expected_final_outcome": "The dependent is successfully certified and subsequently suspended with accurate suspension information reflected in the system",
-      "tc_id": "GAP-001",
+      "tc_id": "c40b9051-001",
       "scenario_id": "GAP-1",
       "requirement_id": "GAP-1",
       "l2_process": "Rewards Lifecycle > Manage Benefits Certification > Manage Dependent Certification with Suspension",
@@ -179,7 +179,8 @@
         "Hire to Retire > Rewards Lifecycle > Manage Benefits Certification > Manage Dependent Certification with Suspension"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Drop Dependent with Certification - Positive Flow",
@@ -265,7 +266,7 @@
         }
       ],
       "expected_final_outcome": "The dependent with certification is successfully dropped, the employee\u2019s benefits certification is updated, a success message is displayed, and no errors occur.",
-      "tc_id": "GAP-002",
+      "tc_id": "c40b9051-002",
       "scenario_id": "GAP-2",
       "requirement_id": "GAP-2",
       "l2_process": "Rewards Lifecycle > Manage Benefits Certification > Drop Dependent with Certification",
@@ -273,7 +274,8 @@
         "Hire to Retire > Rewards Lifecycle > Manage Benefits Certification > Drop Dependent with Certification"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Manage DOR Approval for Benefits Certification",
@@ -368,7 +370,7 @@
         }
       ],
       "expected_final_outcome": "The employee's Benefits Certification is successfully approved by the DOR approver, status changes to 'Approved by DOR', and all related DOR approval tasks are closed",
-      "tc_id": "GAP-003",
+      "tc_id": "c40b9051-003",
       "scenario_id": "GAP-3",
       "requirement_id": "GAP-3",
       "l2_process": "Rewards Lifecycle > Manage Benefits Certification > Manage DOR Approval",
@@ -376,7 +378,8 @@
         "Hire to Retire > Rewards Lifecycle > Manage Benefits Certification > Manage DOR Approval"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create New Wellness Competition - Positive",
@@ -438,7 +441,7 @@
         }
       ],
       "expected_final_outcome": "New wellness competition is successfully created and appears in the competition list with correct details and active status",
-      "tc_id": "GAP-004",
+      "tc_id": "c40b9051-004",
       "scenario_id": "GAP-4",
       "requirement_id": "GAP-4",
       "l2_process": "Rewards Lifecycle > Manage Wellness > Manage Wellness Competitions",
@@ -446,7 +449,8 @@
         "Hire to Retire > Rewards Lifecycle > Manage Wellness > Manage Wellness Competitions"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create Corporate Wellness Goal - Positive Flow",
@@ -532,7 +536,7 @@
         }
       ],
       "expected_final_outcome": "A new corporate wellness goal named 'Annual Fitness Challenge' is successfully created, saved, and appears in the Corporate Wellness Goals list with correct details and an Active status",
-      "tc_id": "GAP-005",
+      "tc_id": "c40b9051-005",
       "scenario_id": "GAP-5",
       "requirement_id": "GAP-5",
       "l2_process": "Rewards Lifecycle > Manage Wellness > Manage Corporate Wellness Goals",
@@ -540,7 +544,8 @@
         "Hire to Retire > Rewards Lifecycle > Manage Wellness > Manage Corporate Wellness Goals"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create Personal Wellness Goal - Positive Flow",
@@ -602,7 +607,7 @@
         }
       ],
       "expected_final_outcome": "Personal wellness goal is successfully created, displayed correctly in the Manage Personal Wellness Goals page, and the user can log out without errors",
-      "tc_id": "GAP-006",
+      "tc_id": "c40b9051-006",
       "scenario_id": "GAP-6",
       "requirement_id": "GAP-6",
       "l2_process": "Rewards Lifecycle > Manage Wellness > Manage Personal Wellness Goals",
@@ -610,7 +615,8 @@
         "Hire to Retire > Rewards Lifecycle > Manage Wellness > Manage Personal Wellness Goals"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create New Court Order for Employee Benefits",
@@ -664,7 +670,7 @@
         }
       ],
       "expected_final_outcome": "A new court order is successfully created, appears in the Manage Court Orders list with correct details, and the employee\u2019s benefit coverage reflects the court order adjustments",
-      "tc_id": "GAP-007",
+      "tc_id": "c40b9051-007",
       "scenario_id": "GAP-7",
       "requirement_id": "GAP-7",
       "l2_process": "Rewards Lifecycle > Manage Benefits Administration > Manage Court Orders",
@@ -672,7 +678,8 @@
         "Hire to Retire > Rewards Lifecycle > Manage Benefits Administration > Manage Court Orders"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Add and Remove Life Event in Benefits Administration",
@@ -758,7 +765,7 @@
         }
       ],
       "expected_final_outcome": "The administrator successfully adds a new life event (Marriage) and then removes it, confirming full CRUD capability for life events in Benefits Administration.",
-      "tc_id": "GAP-008",
+      "tc_id": "c40b9051-008",
       "scenario_id": "GAP-8",
       "requirement_id": "GAP-8",
       "l2_process": "Rewards Lifecycle > Manage Benefits Administration > Adding/Removing Life Events (Admin)",
@@ -766,7 +773,8 @@
         "Hire to Retire > Rewards Lifecycle > Manage Benefits Administration > Adding/Removing Life Events (Admin)"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create ACA Benefit Record for Employee",
@@ -853,7 +861,7 @@
         }
       ],
       "expected_final_outcome": "A new ACA benefit record is created for Employee ID 100123, status is set to Active, contribution calculations are applied per the Standard ACA plan, and the record is visible in the ACA Administration work area.",
-      "tc_id": "GAP-009",
+      "tc_id": "c40b9051-009",
       "scenario_id": "GAP-9",
       "requirement_id": "GAP-9",
       "l2_process": "Rewards Lifecycle > Manage Benefits Administration > ACA Administration",
@@ -861,7 +869,8 @@
         "Hire to Retire > Rewards Lifecycle > Manage Benefits Administration > ACA Administration"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Analyze Benefits & Compensation Management Performance for Employee",
@@ -939,7 +948,7 @@
         }
       ],
       "expected_final_outcome": "Benefits and compensation performance analysis for employee EMP00123 is successfully executed, the calculated values are correct, and the results can be exported without errors",
-      "tc_id": "GAP-010",
+      "tc_id": "c40b9051-010",
       "scenario_id": "GAP-10",
       "requirement_id": "GAP-10",
       "l2_process": "Rewards Lifecycle > Analyze Benefits & Compensation Management > Analyze Benefits & Compensation Management Performance",
@@ -947,7 +956,8 @@
         "Hire to Retire > Rewards Lifecycle > Analyze Benefits & Compensation Management > Analyze Benefits & Compensation Management Performance"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

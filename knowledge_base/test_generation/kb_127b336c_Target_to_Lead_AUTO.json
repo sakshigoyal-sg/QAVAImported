@@ -190,7 +190,7 @@
         }
       ],
       "expected_final_outcome": "High-level segment 'North America High Revenue' and its 'Weekly Contact' planning rule are created, saved, activated, and visible in the active segments list, ready for downstream marketing execution.",
-      "tc_id": "GAP-006",
+      "tc_id": "127b336c-001",
       "scenario_id": "GAP-6",
       "requirement_id": "GAP-6",
       "l2_process": "Marketing > Define Marketing Strategy, Plan and Budget > Establish High-Level Segments and Contact Planning Rules",
@@ -198,7 +198,8 @@
         "Target to Lead > Marketing > Define Marketing Strategy, Plan and Budget > Establish High-Level Segments and Contact Planning Rules"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

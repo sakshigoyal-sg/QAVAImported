@@ -22,7 +22,7 @@
   },
   "test_cases": [
     {
-      "tc_name": "Create and Submit Batch with Valid Data — Process Manufacturing",
+      "tc_name": "Create and Submit Batch with Valid Data \u2014 Process Manufacturing",
       "test_type": "Positive",
       "priority": "P2",
       "preconditions": [
@@ -72,10 +72,12 @@
           "expected_result": "Batch status changes to Active, Submitted, or Approved as expected"
         }
       ],
-      "expected_final_outcome": "Batch is successfully created and submitted in Process Manufacturing. Status reflects successful processing and record is visible in the Process Manufacturing list view."
+      "expected_final_outcome": "Batch is successfully created and submitted in Process Manufacturing. Status reflects successful processing and record is visible in the Process Manufacturing list view.",
+      "tc_id": "kb_12006-001",
+      "lifecycle_status": "Generated"
     },
     {
-      "tc_name": "Submit Batch Without Required Formula — Process Manufacturing",
+      "tc_name": "Submit Batch Without Required Formula \u2014 Process Manufacturing",
       "test_type": "Negative",
       "priority": "P2",
       "preconditions": [
@@ -125,10 +127,12 @@
           "expected_result": "System displays validation error: 'Formula is required.' Record is NOT saved. User remains on the form."
         }
       ],
-      "expected_final_outcome": "Oracle Fusion prevents submission of Batch without the required Formula. An inline or banner validation error is shown and the record is not persisted."
+      "expected_final_outcome": "Oracle Fusion prevents submission of Batch without the required Formula. An inline or banner validation error is shown and the record is not persisted.",
+      "tc_id": "kb_12006-002",
+      "lifecycle_status": "Generated"
     },
     {
-      "tc_name": "Create Process Batch with Ingredient at Exactly Minimum Specification Limit — Process Manufacturing",
+      "tc_name": "Create Process Batch with Ingredient at Exactly Minimum Specification Limit \u2014 Process Manufacturing",
       "test_type": "Boundary",
       "priority": "P3",
       "preconditions": [
@@ -178,7 +182,9 @@
           "expected_result": "System either accepts the boundary input with correct record creation, or displays a clear, user-friendly error indicating the boundary limit"
         }
       ],
-      "expected_final_outcome": "Oracle Fusion handles the boundary condition for Batch gracefully — either persisting valid boundary data or returning a descriptive validation message without crashing or losing data."
+      "expected_final_outcome": "Oracle Fusion handles the boundary condition for Batch gracefully \u2014 either persisting valid boundary data or returning a descriptive validation message without crashing or losing data.",
+      "tc_id": "kb_12006-003",
+      "lifecycle_status": "Generated"
     }
   ]
 }

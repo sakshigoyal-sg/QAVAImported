@@ -153,7 +153,7 @@
         }
       ],
       "expected_final_outcome": "Product data from the source product is successfully merged into the target product without errors, and the target product reflects the consolidated sales attributes and BOM as confirmed on its detail page",
-      "tc_id": "GAP-012",
+      "tc_id": "20b6b4b7-001",
       "scenario_id": "GAP-12",
       "requirement_id": "GAP-12",
       "l2_process": "Product Management > Manage Product Commercialization > Consolidate Product Data",
@@ -161,7 +161,8 @@
         "Product Lifecycle Management > Product Management > Manage Product Commercialization > Consolidate Product Data"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

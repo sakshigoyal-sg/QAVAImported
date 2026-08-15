@@ -173,7 +173,7 @@
         }
       ],
       "expected_final_outcome": "Seller negotiation is successfully created, approved, and closed with correct data; no errors are encountered and the final status is 'Closed'.",
-      "tc_id": "GAP-002",
+      "tc_id": "a34c083d-001",
       "scenario_id": "GAP-2",
       "requirement_id": "GAP-2",
       "l2_process": "Sales > Manage Seller Negotiations > Manage Seller Negotiation Lifecycle",
@@ -181,7 +181,8 @@
         "Lead to Order > Sales > Manage Seller Negotiations > Manage Seller Negotiation Lifecycle"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Import Trading Community Information - Positive Flow",
@@ -259,7 +260,7 @@
         }
       ],
       "expected_final_outcome": "Trading Community Information is imported without errors, the new party record is created and visible in the system with all data matching the source CSV file",
-      "tc_id": "GAP-013",
+      "tc_id": "a34c083d-002",
       "scenario_id": "GAP-13",
       "requirement_id": "GAP-13",
       "l2_process": "Sales > Acquire Trading Community Information > Import Trading Community Information",
@@ -267,7 +268,8 @@
         "Lead to Order > Sales > Acquire Trading Community Information > Import Trading Community Information"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

@@ -604,7 +604,8 @@
       "taxonomy_l3": [
         "Hire to Retire > Rewards Lifecycle - Payroll > Manage On-Cycle Payroll Pre-Processing > Manage Inbound Interfaces",
         "Order to Cash > Materials Management and Logistics > Analyze Materials Management and Logistics > Generate Materials Management and Logistics Intelligence"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "s_no": 3,
@@ -694,7 +695,8 @@
       "taxonomy_l3": [
         "Hire to Retire > Rewards Lifecycle - Payroll > Manage On-Cycle Payroll Pre-Processing > Manage Inbound Interfaces",
         "Lead to Order > Sales > Manage Trading Community Data Quality > Identify Duplicate Trading Community Information"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "s_no": 4,
@@ -784,7 +786,8 @@
       "taxonomy_l3": [
         "Hire to Retire > Rewards Lifecycle - Payroll > Manage On-Cycle Payroll Pre-Processing > Manage Inbound Interfaces",
         "Order to Cash > Materials Management and Logistics > Analyze Materials Management and Logistics > Generate Materials Management and Logistics Intelligence"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "s_no": 5,
@@ -874,7 +877,8 @@
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Secure Cloud Applications and Data > Manage Access",
         "Hire to Retire > Employee Lifecycle > Manage Workforce Records > Share Data Access"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "s_no": 6,
@@ -964,7 +968,8 @@
       "taxonomy_l3": [
         "Order to Cash > Materials Management and Logistics > Manage Inventory Operations > Manage Consigned Inventory from Supplier",
         "Order to Cash > Materials Management and Logistics > Manage Inventory Operations > Manage Supplier Managed Inventory from Supplier"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "s_no": 7,
@@ -1054,7 +1059,8 @@
       "taxonomy_l3": [
         "Hire to Retire > Rewards Lifecycle - Payroll > Manage On-Cycle Payroll Pre-Processing > Manage Inbound Interfaces",
         "Order to Cash > Materials Management and Logistics > Analyze Materials Management and Logistics > Generate Materials Management and Logistics Intelligence"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "s_no": 8,
@@ -1144,7 +1150,8 @@
       "taxonomy_l3": [
         "Hire to Retire > Rewards Lifecycle - Payroll > Manage On-Cycle Payroll Pre-Processing > Manage Inbound Interfaces",
         "Lead to Order > Sales > Manage Trading Community Data Quality > Identify Duplicate Trading Community Information"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "s_no": 9,
@@ -1234,7 +1241,8 @@
       "taxonomy_l3": [
         "Hire to Retire > Rewards Lifecycle - Payroll > Manage On-Cycle Payroll Pre-Processing > Manage Inbound Interfaces",
         "Order to Cash > Materials Management and Logistics > Analyze Materials Management and Logistics > Generate Materials Management and Logistics Intelligence"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "s_no": 10,
@@ -1324,7 +1332,8 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Perform Asset Physical Inventory",
         "Cloud Service Management > Manage Cloud Service > Secure Cloud Applications and Data > Manage Access"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "s_no": 11,
@@ -1414,7 +1423,8 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Acquire Assets > Initiate Asset Acquisition Request",
         "Acquire to Retire > Asset Lifecycle Management > Acquire Assets > Approve Asset Acquisition Request"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create New Warehouse with Maximum Length Description",
@@ -1500,7 +1510,8 @@
       "taxonomy_l3": [
         "Acquire to Retire > Lease Management > Manage Leased Assets > Create Lease",
         "Cloud Service Management > Optimise Business Adoption of Cloud Services > Evaluate Proposed Cloud Service Updates > Create Proposal in Response to Business event/ Opportunity"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Attempt to Create Warehouse with Empty Required Field",
@@ -1572,7 +1583,8 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Complete Required Maintenance",
         "Acquire to Retire > Lease Management > Manage Leased Assets > Create Lease"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create New Inventory Item with Valid Parameters",
@@ -1658,7 +1670,8 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Perform Asset Physical Inventory",
         "Acquire to Retire > Lease Management > Manage Leased Assets > Create Lease"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     }
   ],
   "review_status": "approved",

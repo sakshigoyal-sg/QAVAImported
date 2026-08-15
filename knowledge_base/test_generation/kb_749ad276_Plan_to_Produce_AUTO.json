@@ -152,7 +152,7 @@
         }
       ],
       "expected_final_outcome": "Supply plan analysis completes successfully and displays accurate supply, forecast, actual, and variance values for Item-001 at Warehouse A across the 12\u2011week horizon",
-      "tc_id": "GAP-004",
+      "tc_id": "749ad276-001",
       "scenario_id": "GAP-4",
       "requirement_id": "GAP-4",
       "l2_process": "Supply Chain Planning > Manage Supply Planning > Analyze Supply Plan",
@@ -160,7 +160,8 @@
         "Plan to Produce > Supply Chain Planning > Manage Supply Planning > Analyze Supply Plan"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

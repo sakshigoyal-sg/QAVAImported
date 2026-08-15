@@ -75,7 +75,8 @@
       "taxonomy_l3": [
         "Lead to Order > Sales > Analyze Sales > Generate Sales Intelligence",
         "Order to Cash > Order Fulfillment > Analyze Order Fulfillment > Generate Order Fulfillment Intelligence"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_id": "AR-002",
@@ -119,7 +120,8 @@
       "taxonomy_l3": [
         "Order to Cash > Receivables > Process Customer Payments > Apply Customer Payments",
         "Acquire to Retire > Asset Lifecycle Management > Manage Customer Asset Information > Define Customer Asset"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_id": "AR-003",
@@ -151,7 +153,8 @@
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Apply Emergency Maintenance",
         "Hire to Retire > Applicant Lifecycle > Manage Candidate Experience > Apply for Jobs"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     }
   ]
 }

@@ -22,7 +22,7 @@
   },
   "test_cases": [
     {
-      "tc_name": "Create and Submit Spend Transaction with Valid Data — Spend Classification",
+      "tc_name": "Create and Submit Spend Transaction with Valid Data \u2014 Spend Classification",
       "test_type": "Positive",
       "priority": "P2",
       "preconditions": [
@@ -72,10 +72,12 @@
           "expected_result": "Spend Transaction status changes to Active, Submitted, or Approved as expected"
         }
       ],
-      "expected_final_outcome": "Spend Transaction is successfully created and submitted in Spend Classification. Status reflects successful processing and record is visible in the Spend Classification list view."
+      "expected_final_outcome": "Spend Transaction is successfully created and submitted in Spend Classification. Status reflects successful processing and record is visible in the Spend Classification list view.",
+      "tc_id": "kb_e1eb4-001",
+      "lifecycle_status": "Generated"
     },
     {
-      "tc_name": "Submit Spend Transaction Without Required Transaction Amount — Spend Classification",
+      "tc_name": "Submit Spend Transaction Without Required Transaction Amount \u2014 Spend Classification",
       "test_type": "Negative",
       "priority": "P2",
       "preconditions": [
@@ -125,10 +127,12 @@
           "expected_result": "System displays validation error: 'Transaction Amount is required.' Record is NOT saved. User remains on the form."
         }
       ],
-      "expected_final_outcome": "Oracle Fusion prevents submission of Spend Transaction without the required Transaction Amount. An inline or banner validation error is shown and the record is not persisted."
+      "expected_final_outcome": "Oracle Fusion prevents submission of Spend Transaction without the required Transaction Amount. An inline or banner validation error is shown and the record is not persisted.",
+      "tc_id": "kb_e1eb4-002",
+      "lifecycle_status": "Generated"
     },
     {
-      "tc_name": "Classify Transaction with Low Confidence Score Requiring Manual Review (< 0.50) — Spend Classification",
+      "tc_name": "Classify Transaction with Low Confidence Score Requiring Manual Review (< 0.50) \u2014 Spend Classification",
       "test_type": "Boundary",
       "priority": "P3",
       "preconditions": [
@@ -178,7 +182,9 @@
           "expected_result": "System either accepts the boundary input with correct record creation, or displays a clear, user-friendly error indicating the boundary limit"
         }
       ],
-      "expected_final_outcome": "Oracle Fusion handles the boundary condition for Spend Transaction gracefully — either persisting valid boundary data or returning a descriptive validation message without crashing or losing data."
+      "expected_final_outcome": "Oracle Fusion handles the boundary condition for Spend Transaction gracefully \u2014 either persisting valid boundary data or returning a descriptive validation message without crashing or losing data.",
+      "tc_id": "kb_e1eb4-003",
+      "lifecycle_status": "Generated"
     }
   ]
 }

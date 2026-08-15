@@ -14,8 +14,8 @@
     "doc_type": "l3_gap_closure",
     "provider": "groq",
     "model": "llama-3.3-70b-versatile",
-    "source_filename": "Lead to Order — Bulk Coverage Gap Closure",
-    "process_name": "Lead to Order — Coverage Gap Closure"
+    "source_filename": "Lead to Order \u2014 Bulk Coverage Gap Closure",
+    "process_name": "Lead to Order \u2014 Coverage Gap Closure"
   },
   "keywords": [
     "lead to order",
@@ -24,7 +24,7 @@
   ],
   "summary": "Baseline test cases closing L3 taxonomy coverage gaps for Lead to Order.",
   "requirements": {
-    "process_name": "Lead to Order — Coverage Gap Closure",
+    "process_name": "Lead to Order \u2014 Coverage Gap Closure",
     "module": "Lead to Order",
     "release": "AUTO",
     "functional_requirements": [
@@ -194,7 +194,8 @@
       "l2_process": "Sales > Manage Seller Negotiations > Evaluate Seller Negotiation",
       "taxonomy_l3": [
         "Lead to Order > Sales > Manage Seller Negotiations > Evaluate Seller Negotiation"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Resolve Incentive Dispute",
@@ -254,7 +255,8 @@
       "l2_process": "Sales > Manage Incentive Compensation > Manage Incentive Disputes",
       "taxonomy_l3": [
         "Lead to Order > Sales > Manage Incentive Compensation > Manage Incentive Disputes"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Analyze Sales Performance",
@@ -314,7 +316,8 @@
       "l2_process": "Sales > Analyze Sales > Analyze Sales Performance",
       "taxonomy_l3": [
         "Lead to Order > Sales > Analyze Sales > Analyze Sales Performance"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create New Subscription",
@@ -374,7 +377,8 @@
       "l2_process": "Sales > Manage Subscriptions > Create Subscription",
       "taxonomy_l3": [
         "Lead to Order > Sales > Manage Subscriptions > Create Subscription"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Validate and Approve Subscription",
@@ -434,7 +438,8 @@
       "l2_process": "Sales > Manage Subscriptions > Validate and Approve Subscription",
       "taxonomy_l3": [
         "Lead to Order > Sales > Manage Subscriptions > Validate and Approve Subscription"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Activate Existing Subscription",
@@ -494,7 +499,8 @@
       "l2_process": "Sales > Manage Subscriptions > Activate Subscription",
       "taxonomy_l3": [
         "Lead to Order > Sales > Manage Subscriptions > Activate Subscription"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Amend Existing Subscription",
@@ -554,7 +560,8 @@
       "l2_process": "Sales > Manage Subscriptions > Amend Subscription",
       "taxonomy_l3": [
         "Lead to Order > Sales > Manage Subscriptions > Amend Subscription"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Renew Existing Subscription",
@@ -615,7 +622,8 @@
       "l2_process": "Sales > Manage Subscriptions > Renew Subscription",
       "taxonomy_l3": [
         "Lead to Order > Sales > Manage Subscriptions > Renew Subscription"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Update Subscription Usage",
@@ -675,7 +683,8 @@
       "l2_process": "Sales > Manage Subscriptions > Update Subscription Usage",
       "taxonomy_l3": [
         "Lead to Order > Sales > Manage Subscriptions > Update Subscription Usage"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Terminate Existing Subscription",
@@ -735,7 +744,8 @@
       "l2_process": "Sales > Manage Subscriptions > Terminate Subscription",
       "taxonomy_l3": [
         "Lead to Order > Sales > Manage Subscriptions > Terminate Subscription"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Purchase Trading Community Information",
@@ -795,7 +805,8 @@
       "l2_process": "Sales > Acquire Trading Community Information > Purchase Trading Community Information",
       "taxonomy_l3": [
         "Lead to Order > Sales > Acquire Trading Community Information > Purchase Trading Community Information"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Manage Person Information",
@@ -855,7 +866,8 @@
       "l2_process": "Sales > Manage Trading Community Information > Manage Person Information",
       "taxonomy_l3": [
         "Lead to Order > Sales > Manage Trading Community Information > Manage Person Information"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Manage Organization Information",
@@ -915,7 +927,8 @@
       "l2_process": "Sales > Manage Trading Community Information > Manage Organization Information",
       "taxonomy_l3": [
         "Lead to Order > Sales > Manage Trading Community Information > Manage Organization Information"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Manage Group Information",
@@ -975,7 +988,8 @@
       "l2_process": "Sales > Manage Trading Community Information > Manage Group Information",
       "taxonomy_l3": [
         "Lead to Order > Sales > Manage Trading Community Information > Manage Group Information"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Manage Hierarchy Information",
@@ -1035,7 +1049,8 @@
       "l2_process": "Sales > Manage Trading Community Information > Manage Hierarchy Information",
       "taxonomy_l3": [
         "Lead to Order > Sales > Manage Trading Community Information > Manage Hierarchy Information"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create and Update Customer Account",
@@ -1095,7 +1110,8 @@
       "l2_process": "Sales > Manage Trading Community Information > Manage Customer Account Information",
       "taxonomy_l3": [
         "Lead to Order > Sales > Manage Trading Community Information > Manage Customer Account Information"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create and Update Location Information",
@@ -1155,7 +1171,8 @@
       "l2_process": "Sales > Manage Trading Community Information > Manage Location Information",
       "taxonomy_l3": [
         "Lead to Order > Sales > Manage Trading Community Information > Manage Location Information"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Purge Trading Community Information",
@@ -1216,7 +1233,8 @@
       "l2_process": "Sales > Manage Trading Community Information > Purge Trading Community Information",
       "taxonomy_l3": [
         "Lead to Order > Sales > Manage Trading Community Information > Purge Trading Community Information"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Cleanse Trading Community Information",
@@ -1277,7 +1295,8 @@
       "l2_process": "Sales > Manage Trading Community Data Quality > Cleanse Trading Community Information",
       "taxonomy_l3": [
         "Lead to Order > Sales > Manage Trading Community Data Quality > Cleanse Trading Community Information"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Resolve Duplicate Trading Community Information",
@@ -1338,7 +1357,8 @@
       "l2_process": "Sales > Manage Trading Community Data Quality > Resolve Duplicate Trading Community Information",
       "taxonomy_l3": [
         "Lead to Order > Sales > Manage Trading Community Data Quality > Resolve Duplicate Trading Community Information"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Analyze Data Quality Report",
@@ -1398,7 +1418,8 @@
       "l2_process": "Sales > Analyze Trading Community Information > Analyze Data Quality",
       "taxonomy_l3": [
         "Lead to Order > Sales > Analyze Trading Community Information > Analyze Data Quality"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create and Verify Resource Information",
@@ -1458,7 +1479,8 @@
       "l2_process": "Sales > Manage Enterprise Resource Information > Manage Resource Information",
       "taxonomy_l3": [
         "Lead to Order > Sales > Manage Enterprise Resource Information > Manage Resource Information"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create and Verify Resource Organization Information",
@@ -1518,7 +1540,8 @@
       "l2_process": "Sales > Manage Enterprise Resource Information > Manage Resource Organization Information",
       "taxonomy_l3": [
         "Lead to Order > Sales > Manage Enterprise Resource Information > Manage Resource Organization Information"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create and Verify Resource Team Information",
@@ -1578,7 +1601,8 @@
       "l2_process": "Sales > Manage Enterprise Resource Information > Manage Resource Team Information",
       "taxonomy_l3": [
         "Lead to Order > Sales > Manage Enterprise Resource Information > Manage Resource Team Information"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create and Verify Group Membership",
@@ -1638,7 +1662,8 @@
       "l2_process": "Sales > Manage Enterprise Resource Information > Manage Group Membership",
       "taxonomy_l3": [
         "Lead to Order > Sales > Manage Enterprise Resource Information > Manage Group Membership"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Verify Compliance Policy Creation",
@@ -1698,7 +1723,8 @@
       "l2_process": "Sales > Manage Trading Community Policies > Manage Compliance",
       "taxonomy_l3": [
         "Lead to Order > Sales > Manage Trading Community Policies > Manage Compliance"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     }
   ]
 }

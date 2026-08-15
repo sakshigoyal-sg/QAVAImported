@@ -139,7 +139,9 @@
       "taxonomy_l3": [
         "Lead to Order > Sales > Manage Subscriptions > Validate and Approve Subscription",
         "Lead to Order > Sales > Manage Subscriptions > Create Subscription"
-      ]
+      ],
+      "tc_id": "b0413676-001",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Reject activation when required fields missing on large subscription",
@@ -165,7 +167,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Complete Required Maintenance",
         "Cloud Service Management > Establish Cloud Service Governance > Generate Cloud Service Strategy > Approve/ Reject Business Case"
-      ]
+      ],
+      "tc_id": "b0413676-002",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Ingest high volume usage events within SLA",
@@ -195,7 +199,9 @@
       "taxonomy_l3": [
         "Lead to Order > Sales > Manage Subscriptions > Update Subscription Usage",
         "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Transfer Worker within the Same Legal Entity"
-      ]
+      ],
+      "tc_id": "b0413676-003",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Fail ingestion of usage events with invalid subscription reference",
@@ -225,7 +231,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Rewards Lifecycle > Manage Employee Benefits Enrollment > Manage Life Events with Employee Enrollment Opportunity",
         "Lead to Order > Sales > Manage Subscriptions > Update Subscription Usage"
-      ]
+      ],
+      "tc_id": "b0413676-004",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Apply additional adjustment option at service agreement level pricing",
@@ -255,7 +263,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Establish Service Level Agreements",
         "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Portfolio > Conduct Feasibility Study for Each New, Changed or Decommissioned Service"
-      ]
+      ],
+      "tc_id": "b0413676-005",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Reject adjustment when adjustment value exceeds allowed limit",
@@ -281,7 +291,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Establish Cloud Service Governance > Generate Cloud Service Strategy > Approve/ Reject Business Case",
         "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Portfolio > Approve/ Reject Change Request"
-      ]
+      ],
+      "tc_id": "b0413676-006",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Automatic renewal of a subscription with opt\u2011in disabled",
@@ -311,7 +323,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Background Checks with Partner Integration",
         "Hire to Retire > Rewards Lifecycle > Manage Employee Benefits Enrollment > Manage Life Events with Employee Enrollment Opportunity"
-      ]
+      ],
+      "tc_id": "b0413676-007",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Fail to generate combined invoice when sales order is in 'Cancelled' status",
@@ -337,7 +351,9 @@
       "taxonomy_l3": [
         "Lead to Order > Sales > Analyze Sales > Generate Sales Intelligence",
         "Order to Cash > Order Fulfillment > Analyze Order Fulfillment > Generate Order Fulfillment Intelligence"
-      ]
+      ],
+      "tc_id": "b0413676-008",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Subscription Advisor AI Agent provides recommendation",
@@ -367,7 +383,9 @@
       "taxonomy_l3": [
         "Lead to Order > Sales > Manage Subscriptions > Create Subscription",
         "Lead to Order > Sales > Manage Subscriptions > Validate and Approve Subscription"
-      ]
+      ],
+      "tc_id": "b0413676-009",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "AI Advisor returns no recommendation when insufficient data",
@@ -393,7 +411,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Secure Cloud Applications and Data > Manage Data",
         "Hire to Retire > Employee Lifecycle > Manage Workforce Records > Share Data Access"
-      ]
+      ],
+      "tc_id": "b0413676-010",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Track allowances for prorated events",
@@ -423,7 +443,9 @@
       "taxonomy_l3": [
         "Order to Cash > Transportation Management > Track Shipments and Manage Events > Manage Tracking and Events",
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Track Asset Assignment and Location"
-      ]
+      ],
+      "tc_id": "b0413676-011",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Billing coverage on ATO model fails when coverage type unsupported",
@@ -449,7 +471,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Employee Lifecycle > Analyze Workforce Deployment > Model Workforce Changes",
         "Hire to Retire > Rewards Lifecycle > Manage Benefits Administration > Manage Benefits Billing"
-      ]
+      ],
+      "tc_id": "b0413676-012",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Amend subscription using REST API with invalid payload",
@@ -475,7 +499,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Background Checks with Partner Integration",
         "Lead to Order > Sales > Manage Subscriptions > Amend Subscription"
-      ]
+      ],
+      "tc_id": "b0413676-013",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Automated batch processing of usage events processes all pending records",
@@ -505,7 +531,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Rewards Lifecycle > Manage Benefits Administration > Processing Life Events",
         "Lead to Order > Sales > Manage Subscriptions > Update Subscription Usage"
-      ]
+      ],
+      "tc_id": "b0413676-014",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Enable opt\u2011in for 'Invoice Subscription and Sales Order Together' feature",
@@ -539,7 +567,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Rewards Lifecycle > Plan Compensation Strategy > Analyze Sales Compensation Incentive Plans",
         "Lead to Order > Sales > Manage Sales Planning and Forecasting > Establish Sales Plan"
-      ]
+      ],
+      "tc_id": "b0413676-015",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Attempt to use 'Track Allowances for Prerated Events' without opt\u2011in",
@@ -565,7 +595,9 @@
       "taxonomy_l3": [
         "Lead to Order > Sales > Manage Subscriptions > Create Subscription",
         "Lead to Order > Sales > Manage Subscriptions > Validate and Approve Subscription"
-      ]
+      ],
+      "tc_id": "b0413676-016",
+      "lifecycle_status": "Generated"
     }
   ],
   "review_status": "approved",

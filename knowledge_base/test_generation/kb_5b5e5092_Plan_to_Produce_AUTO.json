@@ -181,7 +181,7 @@
         }
       ],
       "expected_final_outcome": "User successfully runs the Analyze Supply Chain Planning Performance analysis with selected parameters and views accurate results, confirming that the performance analysis functionality works as expected",
-      "tc_id": "GAP-003",
+      "tc_id": "5b5e5092-001",
       "scenario_id": "GAP-3",
       "requirement_id": "GAP-3",
       "l2_process": "Supply Chain Planning > Analyze Supply Chain Planning > Analyze Supply Chain Planning Performance",
@@ -189,7 +189,8 @@
         "Plan to Produce > Supply Chain Planning > Analyze Supply Chain Planning > Analyze Supply Chain Planning Performance"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Issue and Dispense Materials for Production Order - Positive Flow",
@@ -276,7 +277,7 @@
         }
       ],
       "expected_final_outcome": "Materials are successfully issued and dispensed for the production order, inventory quantities are reduced accordingly, and the production order moves to 'In Execution' status without errors",
-      "tc_id": "GAP-013",
+      "tc_id": "5b5e5092-002",
       "scenario_id": "GAP-13",
       "requirement_id": "GAP-13",
       "l2_process": "Production > Execute Production > Issue and Dispense Materials",
@@ -284,7 +285,8 @@
         "Plan to Produce > Production > Execute Production > Issue and Dispense Materials"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

@@ -172,7 +172,7 @@
         }
       ],
       "expected_final_outcome": "Loyalty Partnership Strategy is successfully created and visible in the list with correct details and an Active status",
-      "tc_id": "GAP-010",
+      "tc_id": "550c8ee8-001",
       "scenario_id": "GAP-10",
       "requirement_id": "GAP-10",
       "l2_process": "Marketing > Define Loyalty Strategy > Define Loyalty Partnership Strategy",
@@ -180,7 +180,8 @@
         "Target to Lead > Marketing > Define Loyalty Strategy > Define Loyalty Partnership Strategy"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

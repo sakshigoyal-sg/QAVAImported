@@ -79,7 +79,8 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Perform Asset Physical Inventory",
         "Hire to Retire > Rewards Lifecycle - Payroll > Manage On-Cycle Payroll Pre-Processing > Perform Pre-Payroll Processes"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_id": "CM-002",
@@ -111,7 +112,8 @@
       "taxonomy_l3": [
         "Order to Cash > Receivables > Process Customer Payments > Process Bank Deposits",
         "Plan to Produce > Supply Chain Planning > Manage Order Promising > Collect Order Promising Reference and Transaction Data"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     }
   ]
 }

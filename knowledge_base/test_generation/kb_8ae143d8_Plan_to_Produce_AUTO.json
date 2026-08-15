@@ -160,7 +160,7 @@
         }
       ],
       "expected_final_outcome": "Demand plan analysis completes successfully and the analysis results show forecast variance within the acceptable \u00b15% threshold",
-      "tc_id": "GAP-002",
+      "tc_id": "8ae143d8-001",
       "scenario_id": "GAP-2",
       "requirement_id": "GAP-2",
       "l2_process": "Supply Chain Planning > Manage Demand Planning > Analyze Demand Plan",
@@ -168,7 +168,8 @@
         "Plan to Produce > Supply Chain Planning > Manage Demand Planning > Analyze Demand Plan"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Send Collaboration Message to Trading Partner",
@@ -246,7 +247,7 @@
         }
       ],
       "expected_final_outcome": "A collaboration message is successfully sent to the selected trading partner and appears in the Sent communications list, confirming end\u2011to\u2011end functionality of the Communicate with Trading Partners process.",
-      "tc_id": "GAP-012",
+      "tc_id": "8ae143d8-002",
       "scenario_id": "GAP-12",
       "requirement_id": "GAP-12",
       "l2_process": "Supply Chain Planning > Manage Planning Collaboration > Communicate with Trading Partners",
@@ -254,7 +255,8 @@
         "Plan to Produce > Supply Chain Planning > Manage Planning Collaboration > Communicate with Trading Partners"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

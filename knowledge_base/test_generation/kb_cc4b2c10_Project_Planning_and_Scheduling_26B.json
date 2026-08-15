@@ -22,7 +22,7 @@
   },
   "test_cases": [
     {
-      "tc_name": "Create and Submit Project Plan with Valid Data — Project Planning and Scheduling",
+      "tc_name": "Create and Submit Project Plan with Valid Data \u2014 Project Planning and Scheduling",
       "test_type": "Positive",
       "priority": "P2",
       "preconditions": [
@@ -72,10 +72,12 @@
           "expected_result": "Project Plan status changes to Active, Submitted, or Approved as expected"
         }
       ],
-      "expected_final_outcome": "Project Plan is successfully created and submitted in Project Planning and Scheduling. Status reflects successful processing and record is visible in the Project Planning and Scheduling list view."
+      "expected_final_outcome": "Project Plan is successfully created and submitted in Project Planning and Scheduling. Status reflects successful processing and record is visible in the Project Planning and Scheduling list view.",
+      "tc_id": "kb_cc4b2-001",
+      "lifecycle_status": "Generated"
     },
     {
-      "tc_name": "Submit Project Plan Without Required Project Start Date — Project Planning and Scheduling",
+      "tc_name": "Submit Project Plan Without Required Project Start Date \u2014 Project Planning and Scheduling",
       "test_type": "Negative",
       "priority": "P2",
       "preconditions": [
@@ -125,10 +127,12 @@
           "expected_result": "System displays validation error: 'Project Start Date is required.' Record is NOT saved. User remains on the form."
         }
       ],
-      "expected_final_outcome": "Oracle Fusion prevents submission of Project Plan without the required Project Start Date. An inline or banner validation error is shown and the record is not persisted."
+      "expected_final_outcome": "Oracle Fusion prevents submission of Project Plan without the required Project Start Date. An inline or banner validation error is shown and the record is not persisted.",
+      "tc_id": "kb_cc4b2-002",
+      "lifecycle_status": "Generated"
     },
     {
-      "tc_name": "Create Milestone Task That Depends on a Future Task (Circular Dependency) — Project Planning and Scheduling",
+      "tc_name": "Create Milestone Task That Depends on a Future Task (Circular Dependency) \u2014 Project Planning and Scheduling",
       "test_type": "Boundary",
       "priority": "P3",
       "preconditions": [
@@ -178,7 +182,9 @@
           "expected_result": "System either accepts the boundary input with correct record creation, or displays a clear, user-friendly error indicating the boundary limit"
         }
       ],
-      "expected_final_outcome": "Oracle Fusion handles the boundary condition for Project Plan gracefully — either persisting valid boundary data or returning a descriptive validation message without crashing or losing data."
+      "expected_final_outcome": "Oracle Fusion handles the boundary condition for Project Plan gracefully \u2014 either persisting valid boundary data or returning a descriptive validation message without crashing or losing data.",
+      "tc_id": "kb_cc4b2-003",
+      "lifecycle_status": "Generated"
     }
   ]
 }

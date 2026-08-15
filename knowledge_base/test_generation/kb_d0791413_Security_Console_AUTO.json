@@ -132,7 +132,9 @@
       "taxonomy_l3": [
         "Product Lifecycle Management > Product Management > Manage Product Commercialization > Manage Product Launch",
         "Project to Result > Project Management > Execute Project > Launch Project"
-      ]
+      ],
+      "tc_id": "d0791413-001",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create User Account",
@@ -162,7 +164,9 @@
       "taxonomy_l3": [
         "Lead to Order > Sales > Manage Sales Accounts > Create Account Plan",
         "Acquire to Retire > Lease Management > Manage Leased Assets > Create Lease"
-      ]
+      ],
+      "tc_id": "d0791413-002",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Edit Security Settings",
@@ -188,7 +192,9 @@
       "taxonomy_l3": [
         "Record to Report > Financial Control > Capture Transactions > Record and Edit Standard Journal Entries",
         "Request to Resolution > Customer Service > Manage Customer Self-Service Users > Manage Security and Permissions"
-      ]
+      ],
+      "tc_id": "d0791413-003",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "View Security Analytics",
@@ -214,7 +220,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage BI Analytics and Reporting updates",
         "Hire to Retire > Employee Lifecycle > Manage Schedules > View Calendar"
-      ]
+      ],
+      "tc_id": "d0791413-004",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Invalid Username or Password",
@@ -240,7 +248,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Skills and Knowledge > Manage Super User Network",
         "Request to Resolution > Customer Service > Manage Customer Self-Service Users > Manage Security and Permissions"
-      ]
+      ],
+      "tc_id": "d0791413-005",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Session Expiration",
@@ -265,7 +275,9 @@
       "feature_tags": [],
       "taxonomy_l3": [
         "Request to Resolution > Customer Service > Manage Customer Self-Service Users > Manage Security and Permissions"
-      ]
+      ],
+      "tc_id": "d0791413-006",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Re-enter Password after Session Expiration",
@@ -290,7 +302,9 @@
       "feature_tags": [],
       "taxonomy_l3": [
         "Request to Resolution > Customer Service > Manage Customer Self-Service Users > Manage Security and Permissions"
-      ]
+      ],
+      "tc_id": "d0791413-007",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Lockout after Multiple Incorrect Password Attempts",
@@ -316,7 +330,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Skills and Knowledge > Manage Super User Network",
         "Record to Report > Financial Control > Close Accounting Period > Translate Multiple Currency Balances"
-      ]
+      ],
+      "tc_id": "d0791413-008",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Single Sign-On (SSO) Login",
@@ -342,7 +358,9 @@
       "taxonomy_l3": [
         "Request to Resolution > Customer Service > Manage Customer Self-Service Users > Manage Registration, Authentication and Login",
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Skills and Knowledge > Manage Super User Network"
-      ]
+      ],
+      "tc_id": "d0791413-009",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "User Role Assignment",
@@ -368,7 +386,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Track Asset Assignment and Location",
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Skills and Knowledge > Manage Super User Network"
-      ]
+      ],
+      "tc_id": "d0791413-010",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Security Settings Configuration",
@@ -394,7 +414,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Configuration Updates",
         "Lead to Order > Sales > Manage Sales Operations > Manage Configuration for Sales Planning & Forecasting"
-      ]
+      ],
+      "tc_id": "d0791413-011",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "API Authentication Setup",
@@ -420,7 +442,9 @@
       "taxonomy_l3": [
         "Request to Resolution > Customer Service > Manage Customer Self-Service Users > Manage Security and Permissions",
         "Request to Resolution > Customer Service > Manage Customer Self-Service Users > Manage Registration, Authentication and Login"
-      ]
+      ],
+      "tc_id": "d0791413-012",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Certificate Management",
@@ -445,7 +469,9 @@
       "feature_tags": [],
       "taxonomy_l3": [
         "Request to Resolution > Customer Service > Manage Customer Self-Service Users > Manage Security and Permissions"
-      ]
+      ],
+      "tc_id": "d0791413-013",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Security Console Navigation",
@@ -470,7 +496,9 @@
       "feature_tags": [],
       "taxonomy_l3": [
         "Request to Resolution > Customer Service > Manage Customer Self-Service Users > Manage Security and Permissions"
-      ]
+      ],
+      "tc_id": "d0791413-014",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "User Account Deletion",
@@ -496,7 +524,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Administer Cloud Services > Administer Oracle Cloud Account & Services",
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Skills and Knowledge > Manage Super User Network"
-      ]
+      ],
+      "tc_id": "d0791413-015",
+      "lifecycle_status": "Generated"
     }
   ],
   "review_status": "approved",

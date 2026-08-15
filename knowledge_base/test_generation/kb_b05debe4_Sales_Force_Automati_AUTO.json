@@ -151,7 +151,9 @@
       "taxonomy_l3": [
         "Lead to Order > Sales > Manage Sales Incentive Programs > Manage Sales Force Incentive Programs",
         "Cloud Service Management > Manage Cloud Service > Administer Cloud Services > Administer Oracle Cloud Account & Services"
-      ]
+      ],
+      "tc_id": "b05debe4-001",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Global Action Shows Agent Team Drawer",
@@ -185,7 +187,9 @@
       "taxonomy_l3": [
         "Lead to Order > Sales > Manage Sales Incentive Programs > Manage Sales Force Incentive Programs",
         "Hire to Retire > Rewards Lifecycle > Plan Compensation Strategy > Analyze Sales Compensation Incentive Plans"
-      ]
+      ],
+      "tc_id": "b05debe4-002",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "REST\u2011Based Smart Action Event Raised",
@@ -215,7 +219,9 @@
       "taxonomy_l3": [
         "Lead to Order > Sales > Manage Sales Incentive Programs > Manage Sales Force Incentive Programs",
         "Hire to Retire > Rewards Lifecycle > Plan Compensation Strategy > Analyze Sales Compensation Incentive Plans"
-      ]
+      ],
+      "tc_id": "b05debe4-003",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create Record via Mobile Global Action",
@@ -249,7 +255,9 @@
       "taxonomy_l3": [
         "Lead to Order > Sales > Manage Sales Incentive Programs > Manage Sales Force Incentive Programs",
         "Order to Cash > Order Fulfillment > Manage Sales Orders > Create Sales Orders"
-      ]
+      ],
+      "tc_id": "b05debe4-004",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "AI Agent Invocation via REST Smart Action",
@@ -279,7 +287,9 @@
       "taxonomy_l3": [
         "Lead to Order > Sales > Manage Sales Incentive Programs > Manage Sales Force Incentive Programs",
         "Hire to Retire > Rewards Lifecycle > Plan Compensation Strategy > Analyze Sales Compensation Incentive Plans"
-      ]
+      ],
+      "tc_id": "b05debe4-005",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Disable Subview Refresh After Edit",
@@ -313,7 +323,9 @@
       "taxonomy_l3": [
         "Lead to Order > Sales > Manage Sales Incentive Programs > Manage Sales Force Incentive Programs",
         "Hire to Retire > Rewards Lifecycle > Plan Compensation Strategy > Analyze Sales Compensation Incentive Plans"
-      ]
+      ],
+      "tc_id": "b05debe4-006",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Account Address Picker on Mobile",
@@ -347,7 +359,9 @@
       "taxonomy_l3": [
         "Lead to Order > Sales > Manage Sales Incentive Programs > Manage Sales Force Incentive Programs",
         "Cloud Service Management > Manage Cloud Service > Administer Cloud Services > Administer Oracle Cloud Account & Services"
-      ]
+      ],
+      "tc_id": "b05debe4-007",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "GenAI Business Plan Summary Opt\u2011In Required",
@@ -373,7 +387,9 @@
       "taxonomy_l3": [
         "Lead to Order > Sales > Manage Sales Planning and Forecasting > Establish Sales Plan",
         "Lead to Order > Sales > Manage Sales Incentive Programs > Manage Sales Force Incentive Programs"
-      ]
+      ],
+      "tc_id": "b05debe4-008",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "AI\u2011Powered Word Add\u2011In Author Contract Terms",
@@ -407,7 +423,9 @@
       "taxonomy_l3": [
         "Lead to Order > Sales > Manage Sales Incentive Programs > Manage Sales Force Incentive Programs",
         "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Contract Maintenance"
-      ]
+      ],
+      "tc_id": "b05debe4-009",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Access Groups Restrict Contract Visibility",
@@ -437,7 +455,9 @@
       "taxonomy_l3": [
         "Lead to Order > Sales > Manage Sales Incentive Programs > Manage Sales Force Incentive Programs",
         "Lead to Order > Sales > Manage Sales Operations > Manage Sales System/User Access"
-      ]
+      ],
+      "tc_id": "b05debe4-010",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Dirty Data Warning Enabled on Redwood Sales Edit",
@@ -471,7 +491,9 @@
       "taxonomy_l3": [
         "Lead to Order > Sales > Manage Sales Incentive Programs > Manage Sales Force Incentive Programs",
         "Cloud Service Management > Manage Cloud Service > Secure Cloud Applications and Data > Manage Data"
-      ]
+      ],
+      "tc_id": "b05debe4-011",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "AI Agent for Order Management Integrated with SFA",
@@ -505,7 +527,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Background Checks with Partner Integration",
         "Lead to Order > Sales > Manage Sales Incentive Programs > Manage Sales Force Incentive Programs"
-      ]
+      ],
+      "tc_id": "b05debe4-012",
+      "lifecycle_status": "Generated"
     }
   ],
   "review_status": "approved",

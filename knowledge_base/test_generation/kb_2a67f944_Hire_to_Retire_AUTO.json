@@ -145,7 +145,7 @@
         }
       ],
       "expected_final_outcome": "Compensation management goal \"Increase Sales Revenue\" is successfully defined, saved, and visible in the goals list, ready to be used in the compensation strategy",
-      "tc_id": "GAP-001",
+      "tc_id": "2a67f944-001",
       "scenario_id": "GAP-1",
       "requirement_id": "GAP-1",
       "l2_process": "Rewards Lifecycle > Plan Compensation Strategy > Define Compensation Management Goals and Measurements",
@@ -153,7 +153,8 @@
         "Hire to Retire > Rewards Lifecycle > Plan Compensation Strategy > Define Compensation Management Goals and Measurements"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Define and Activate New Compensation Policy",
@@ -232,7 +233,7 @@
         }
       ],
       "expected_final_outcome": "A new compensation policy named 'Annual Bonus Policy' is defined, saved, and activated, making it available for eligible employees under the Annual Bonus Plan",
-      "tc_id": "GAP-002",
+      "tc_id": "2a67f944-002",
       "scenario_id": "GAP-2",
       "requirement_id": "GAP-2",
       "l2_process": "Rewards Lifecycle > Plan Compensation Strategy > Define Compensation Policies",
@@ -240,7 +241,8 @@
         "Hire to Retire > Rewards Lifecycle > Plan Compensation Strategy > Define Compensation Policies"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Establish Compensation Budget for Fiscal Year",
@@ -319,7 +321,7 @@
         }
       ],
       "expected_final_outcome": "Compensation budget for FY 2025 is successfully created and appears in the budget list with correct details and status, ready for approval",
-      "tc_id": "GAP-003",
+      "tc_id": "2a67f944-003",
       "scenario_id": "GAP-3",
       "requirement_id": "GAP-3",
       "l2_process": "Rewards Lifecycle > Plan Compensation Strategy > Establish Compensation Budgets",
@@ -327,7 +329,8 @@
         "Hire to Retire > Rewards Lifecycle > Plan Compensation Strategy > Establish Compensation Budgets"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create Compensation Budget for FY2025",
@@ -389,7 +392,7 @@
         }
       ],
       "expected_final_outcome": "A new compensation budget for FY2025 Sales is successfully created, saved, and displayed with correct details in the Manage Compensation Budgets list",
-      "tc_id": "GAP-004",
+      "tc_id": "2a67f944-004",
       "scenario_id": "GAP-4",
       "requirement_id": "GAP-4",
       "l2_process": "Rewards Lifecycle > Define and Manage Compensation > Manage Compensation Budgets",
@@ -397,7 +400,8 @@
         "Hire to Retire > Rewards Lifecycle > Define and Manage Compensation > Manage Compensation Budgets"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create and Assign New Base Pay Grade",
@@ -459,7 +463,7 @@
         }
       ],
       "expected_final_outcome": "New base pay grade is successfully created and correctly assigned to the designated employee, reflecting the correct salary amount and effective date in the employee's compensation details",
-      "tc_id": "GAP-005",
+      "tc_id": "2a67f944-005",
       "scenario_id": "GAP-5",
       "requirement_id": "GAP-5",
       "l2_process": "Rewards Lifecycle > Define and Manage Compensation > Manage Base Pay",
@@ -467,7 +471,8 @@
         "Hire to Retire > Rewards Lifecycle > Define and Manage Compensation > Manage Base Pay"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create Individual Compensation for Employee",
@@ -546,7 +551,7 @@
         }
       ],
       "expected_final_outcome": "A new individual compensation record is successfully created for Employee ID 12345 with the specified details and appears in the Manage Individual Compensation list.",
-      "tc_id": "GAP-006",
+      "tc_id": "2a67f944-006",
       "scenario_id": "GAP-6",
       "requirement_id": "GAP-6",
       "l2_process": "Rewards Lifecycle > Define and Manage Compensation > Manage Individual Compensation",
@@ -554,7 +559,8 @@
         "Hire to Retire > Rewards Lifecycle > Define and Manage Compensation > Manage Individual Compensation"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create and Approve Workforce Compensation for Employee",
@@ -648,7 +654,7 @@
         }
       ],
       "expected_final_outcome": "Compensation record for Employee ID 100001 is created, approved, and correctly displayed in the employee's compensation profile with the specified salary and effective date.",
-      "tc_id": "GAP-007",
+      "tc_id": "2a67f944-007",
       "scenario_id": "GAP-7",
       "requirement_id": "GAP-7",
       "l2_process": "Rewards Lifecycle > Define and Manage Compensation > Manage Workforce Compensation",
@@ -656,7 +662,8 @@
         "Hire to Retire > Rewards Lifecycle > Define and Manage Compensation > Manage Workforce Compensation"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create and Assign New Compensation Plan to Employee",
@@ -734,7 +741,7 @@
         }
       ],
       "expected_final_outcome": "The new bonus compensation plan is successfully created, activated, and assigned to employee John Doe, visible in the Compensation Plans list without errors",
-      "tc_id": "GAP-008",
+      "tc_id": "2a67f944-008",
       "scenario_id": "GAP-8",
       "requirement_id": "GAP-8",
       "l2_process": "Rewards Lifecycle > Define and Manage Compensation > Administer Workforce Compensation",
@@ -742,7 +749,8 @@
         "Hire to Retire > Rewards Lifecycle > Define and Manage Compensation > Administer Workforce Compensation"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create Personal Contribution Record",
@@ -828,7 +836,7 @@
         }
       ],
       "expected_final_outcome": "Personal contribution record is created successfully and visible in the contributions list, confirming accurate data entry and system processing",
-      "tc_id": "GAP-009",
+      "tc_id": "2a67f944-009",
       "scenario_id": "GAP-9",
       "requirement_id": "GAP-9",
       "l2_process": "Rewards Lifecycle > Define and Manage Compensation > Manage Personal Contributions",
@@ -836,7 +844,8 @@
         "Hire to Retire > Rewards Lifecycle > Define and Manage Compensation > Manage Personal Contributions"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create and Activate Compensation Survey",
@@ -914,7 +923,7 @@
         }
       ],
       "expected_final_outcome": "The new compensation survey is successfully created, validated, and activated, ready for respondents to submit their data",
-      "tc_id": "GAP-010",
+      "tc_id": "2a67f944-010",
       "scenario_id": "GAP-10",
       "requirement_id": "GAP-10",
       "l2_process": "Rewards Lifecycle > Define and Manage Compensation > Manage Compensation Survey",
@@ -922,7 +931,8 @@
         "Hire to Retire > Rewards Lifecycle > Define and Manage Compensation > Manage Compensation Survey"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

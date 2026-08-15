@@ -146,7 +146,9 @@
       "taxonomy_l3": [
         "Source to Pay > Purchasing > Manage Requisitions > Create Requisition",
         "Source to Pay > Purchasing > Manage Procurement Cards > Verify Procurement Card Transactions"
-      ]
+      ],
+      "tc_id": "35f6cef7-001",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Attempt Requisition Creation by Non\u2011Agent User",
@@ -176,7 +178,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Skills and Knowledge > Manage Super User Network",
         "Hire to Retire > Applicant Lifecycle > Create and Manage Job Requisitions > Manage Job Requisition Lifecycle"
-      ]
+      ],
+      "tc_id": "35f6cef7-002",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Configure Basic Enterprise Structure for Procurement",
@@ -218,7 +222,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Set Up and Configure Asset",
         "Acquire to Retire > Asset Lifecycle Management > Manage Customer Asset Information > Configure Customer Asset"
-      ]
+      ],
+      "tc_id": "35f6cef7-003",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create Unit of Measure with Extreme Conversion Factor",
@@ -248,7 +254,9 @@
       "taxonomy_l3": [
         "Risk and Compliance > Risk and Compliance > Manage Risks and Controls > Create and Monitor Application Configuration Controls",
         "Acquire to Retire > Lease Management > Manage Leased Assets > Create Lease"
-      ]
+      ],
+      "tc_id": "35f6cef7-004",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Mark Purchase Order as Favorite and Access via Favorites Icon",
@@ -286,7 +294,9 @@
       "taxonomy_l3": [
         "Source to Pay > Purchasing > Manage Purchase Orders > Create Purchase Order",
         "Source to Pay > Purchasing > Manage Purchase Orders > Approve Purchase Order"
-      ]
+      ],
+      "tc_id": "35f6cef7-005",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Attempt to Mark Purchase Order as Favorite without Sufficient Permission",
@@ -316,7 +326,9 @@
       "taxonomy_l3": [
         "Source to Pay > Purchasing > Manage Purchase Orders > Create Purchase Order",
         "Source to Pay > Purchasing > Manage Purchase Orders > Approve Purchase Order"
-      ]
+      ],
+      "tc_id": "35f6cef7-006",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Configure Supplier Portal Privileges \u2013 View\u2011Only vs Full Access",
@@ -354,7 +366,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Set Up and Configure Asset",
         "Acquire to Retire > Asset Lifecycle Management > Manage Customer Asset Information > Configure Customer Asset"
-      ]
+      ],
+      "tc_id": "35f6cef7-007",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Supplier Attempts Unauthorized Purchase Order Creation",
@@ -384,7 +398,9 @@
       "taxonomy_l3": [
         "Source to Pay > Purchasing > Manage Purchase Orders > Create Purchase Order",
         "Source to Pay > Purchasing > Manage Purchase Orders > Approve Purchase Order"
-      ]
+      ],
+      "tc_id": "35f6cef7-008",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create RFQ Negotiation and Receive Supplier Quotations",
@@ -422,7 +438,9 @@
       "taxonomy_l3": [
         "Lead to Order > Sales > Manage Seller Negotiations > Create Seller Negotiation",
         "Source to Pay > Sourcing > Manage Supplier Negotiations > Create Negotiation"
-      ]
+      ],
+      "tc_id": "35f6cef7-009",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create RFQ with Missing Mandatory Fields",
@@ -452,7 +470,9 @@
       "taxonomy_l3": [
         "Lead to Order > Sales > Manage Seller Negotiations > Create Seller Negotiation",
         "Source to Pay > Sourcing > Manage Supplier Negotiations > Create Negotiation"
-      ]
+      ],
+      "tc_id": "35f6cef7-010",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Draft Procurement Contract Using AI\u2011Powered Word Add\u2011In",
@@ -490,7 +510,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Contract Maintenance",
         "Hire to Retire > Employee Lifecycle > Manage Labor Relations > Manage Employment Contracts"
-      ]
+      ],
+      "tc_id": "35f6cef7-011",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "AI Word Add\u2011In Failure Due to Network Outage",
@@ -524,7 +546,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Skills and Knowledge > Manage Super User Network",
         "Hire to Retire > Employee Lifecycle > Manage Labor Relations > Manage Employment Contracts"
-      ]
+      ],
+      "tc_id": "35f6cef7-012",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Search and Replace Line Item While Editing Purchase Order",
@@ -562,7 +586,9 @@
       "taxonomy_l3": [
         "Source to Pay > Purchasing > Manage Purchase Orders > Create Purchase Order",
         "Source to Pay > Purchasing > Manage Purchase Orders > Approve Purchase Order"
-      ]
+      ],
+      "tc_id": "35f6cef7-013",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create Purchase Order via REST API and Verify UI Presence",
@@ -596,7 +622,9 @@
       "taxonomy_l3": [
         "Source to Pay > Purchasing > Manage Purchase Orders > Create Purchase Order",
         "Source to Pay > Purchasing > Manage Purchase Orders > Approve Purchase Order"
-      ]
+      ],
+      "tc_id": "35f6cef7-014",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Register New Supplier Using Moody's Trusted Data Feed",
@@ -630,7 +658,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Secure Cloud Applications and Data > Manage Data",
         "Hire to Retire > Employee Lifecycle > Manage Workforce Records > Share Data Access"
-      ]
+      ],
+      "tc_id": "35f6cef7-015",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Attempt Supplier Registration Without Access to Trusted Data Service",
@@ -664,7 +694,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Employee Lifecycle > Manage Workforce Records > Share Data Access",
         "Record to Report > Financial Control > Maintain Accounting Master Data > Maintain Data Access Set Data"
-      ]
+      ],
+      "tc_id": "35f6cef7-016",
+      "lifecycle_status": "Generated"
     }
   ],
   "review_status": "approved",

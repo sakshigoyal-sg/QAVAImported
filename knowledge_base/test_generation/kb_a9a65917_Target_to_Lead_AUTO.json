@@ -148,7 +148,7 @@
         }
       ],
       "expected_final_outcome": "A new loyalty plan named 'Gold Loyalty Plan' is successfully created, appears in the Loyalty Plans list, and its details match the input data without any errors",
-      "tc_id": "GAP-009",
+      "tc_id": "a9a65917-001",
       "scenario_id": "GAP-9",
       "requirement_id": "GAP-9",
       "l2_process": "Marketing > Define Loyalty Strategy > Establish Loyalty Plans",
@@ -156,7 +156,8 @@
         "Target to Lead > Marketing > Define Loyalty Strategy > Establish Loyalty Plans"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

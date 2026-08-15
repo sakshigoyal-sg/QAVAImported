@@ -441,7 +441,7 @@
   "test_cases": [
     {
       "s_no": 1,
-      "tc_id": "MAN-007",
+      "tc_id": "500b9ba2-001",
       "scenario_id": "TS-001",
       "requirement_id": "FR-04",
       "pillar": "Functional",
@@ -599,11 +599,12 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Perform Asset Physical Inventory",
         "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Maintenance Work Orders"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "s_no": 2,
-      "tc_id": "MAN-008",
+      "tc_id": "500b9ba2-002",
       "scenario_id": "TS-001",
       "requirement_id": "FR-04",
       "pillar": "Functional",
@@ -752,11 +753,12 @@
       "taxonomy_l3": [
         "Hire to Retire > Employee Lifecycle > Provide Employee Help Desk Support > Capture Issue",
         "Hire to Retire > Employee Lifecycle > Provide Employee Help Desk Support > Route and Assign Issue"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "s_no": 3,
-      "tc_id": "MAN-009",
+      "tc_id": "500b9ba2-003",
       "scenario_id": "TS-001",
       "requirement_id": "FR-04",
       "pillar": "Functional",
@@ -913,11 +915,12 @@
       "taxonomy_l3": [
         "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Background Checks with Partner Integration",
         "Hire to Retire > Employee Lifecycle > Provide Employee Help Desk Support > Capture Issue"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "s_no": 4,
-      "tc_id": "MAN-010",
+      "tc_id": "500b9ba2-004",
       "scenario_id": "TS-002",
       "requirement_id": "FR-05",
       "pillar": "Functional",
@@ -1076,11 +1079,12 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Report and Reconcile Asset Activities",
         "Cloud Service Management > Manage Cloud Service > Administer Cloud Services > Administer Oracle Cloud Account & Services"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "s_no": 5,
-      "tc_id": "MAN-011",
+      "tc_id": "500b9ba2-005",
       "scenario_id": "TS-002",
       "requirement_id": "FR-05",
       "pillar": "Functional",
@@ -1230,11 +1234,12 @@
       "taxonomy_l3": [
         "Order to Cash > Materials Management and Logistics > Manage Value-Added Services > Put Away Manufacturing Finished Goods",
         "Plan to Perform > Planning, Budgeting and Forecasting > Create and Distribute Plans and Budgets > Monitor and Manage Budgets Submission Process"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "s_no": 6,
-      "tc_id": "MAN-012",
+      "tc_id": "500b9ba2-006",
       "scenario_id": "TS-002",
       "requirement_id": "FR-05",
       "pillar": "Functional",
@@ -1384,7 +1389,8 @@
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Administer Cloud Services > Administer Oracle Cloud Account & Services",
         "Lead to Order > Sales > Manage Sales Accounts > Create Account Plan"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     }
   ],
   "review_status": "approved",

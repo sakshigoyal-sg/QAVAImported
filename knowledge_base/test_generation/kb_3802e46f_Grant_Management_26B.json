@@ -22,7 +22,7 @@
   },
   "test_cases": [
     {
-      "tc_name": "Create and Submit Grant Award with Valid Data — Grant Management",
+      "tc_name": "Create and Submit Grant Award with Valid Data \u2014 Grant Management",
       "test_type": "Positive",
       "priority": "P2",
       "preconditions": [
@@ -72,10 +72,12 @@
           "expected_result": "Grant Award status changes to Active, Submitted, or Approved as expected"
         }
       ],
-      "expected_final_outcome": "Grant Award is successfully created and submitted in Grant Management. Status reflects successful processing and record is visible in the Grant Management list view."
+      "expected_final_outcome": "Grant Award is successfully created and submitted in Grant Management. Status reflects successful processing and record is visible in the Grant Management list view.",
+      "tc_id": "kb_3802e-001",
+      "lifecycle_status": "Generated"
     },
     {
-      "tc_name": "Submit Grant Award Without Required Sponsor — Grant Management",
+      "tc_name": "Submit Grant Award Without Required Sponsor \u2014 Grant Management",
       "test_type": "Negative",
       "priority": "P2",
       "preconditions": [
@@ -125,10 +127,12 @@
           "expected_result": "System displays validation error: 'Sponsor is required.' Record is NOT saved. User remains on the form."
         }
       ],
-      "expected_final_outcome": "Oracle Fusion prevents submission of Grant Award without the required Sponsor. An inline or banner validation error is shown and the record is not persisted."
+      "expected_final_outcome": "Oracle Fusion prevents submission of Grant Award without the required Sponsor. An inline or banner validation error is shown and the record is not persisted.",
+      "tc_id": "kb_3802e-002",
+      "lifecycle_status": "Generated"
     },
     {
-      "tc_name": "Create Grant Award Where Funding Exceeds Budget Ceiling by 1 Dollar — Grant Management",
+      "tc_name": "Create Grant Award Where Funding Exceeds Budget Ceiling by 1 Dollar \u2014 Grant Management",
       "test_type": "Boundary",
       "priority": "P3",
       "preconditions": [
@@ -178,7 +182,9 @@
           "expected_result": "System either accepts the boundary input with correct record creation, or displays a clear, user-friendly error indicating the boundary limit"
         }
       ],
-      "expected_final_outcome": "Oracle Fusion handles the boundary condition for Grant Award gracefully — either persisting valid boundary data or returning a descriptive validation message without crashing or losing data."
+      "expected_final_outcome": "Oracle Fusion handles the boundary condition for Grant Award gracefully \u2014 either persisting valid boundary data or returning a descriptive validation message without crashing or losing data.",
+      "tc_id": "kb_3802e-003",
+      "lifecycle_status": "Generated"
     }
   ]
 }

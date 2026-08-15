@@ -73,7 +73,8 @@
       "taxonomy_l3": [
         "Source to Pay > Purchasing > Manage Purchase Orders > Create Purchase Order",
         "Source to Pay > Purchasing > Manage Purchase Orders > Approve Purchase Order"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_id": "RECV-002",
@@ -111,7 +112,8 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Acquire Assets > Receive and Accept Asset",
         "Acquire to Retire > Lease Management > Manage Leased Assets > Create Lease"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_id": "RECV-003",
@@ -143,7 +145,8 @@
       "taxonomy_l3": [
         "Source to Pay > Purchasing > Manage Purchase Orders > Create Purchase Order",
         "Source to Pay > Purchasing > Manage Purchase Orders > Approve Purchase Order"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     }
   ]
 }

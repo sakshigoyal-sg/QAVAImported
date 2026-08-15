@@ -12,6 +12,7 @@ No hardcoded module lists. No LLM-guessed severity. No silently skipped pillars.
 import json
 import logging
 import re
+from collections import Counter
 from datetime import date
 from pathlib import Path
 from typing import Optional
@@ -1530,6 +1531,15 @@ def _ground_citations_from_kb(items: list, oracle_release: str) -> int:
                 item["source_citation"] = url
                 item["source_snippet"] = (hit.get("text", "") or "")[:180].strip()
                 item["citation_confidence"] = round(similarity, 2)
+                # A bare pass of the same-module bar is a real but weak match;
+                # comfortably clearing it is what should read as "verified" to a
+                # human. Cross-module hits are never VERIFIED — a strong semantic
+                # match to a different module's doc chunk is still a module
+                # mismatch worth a sanity check.
+                item["citation_tier"] = (
+                    "VERIFIED" if (same_module and similarity >= _GROUND_MIN_SIMILARITY + 0.15)
+                    else "SUPPORTED"
+                )
                 grounded += 1
                 break
         except Exception as e:
@@ -1665,6 +1675,11 @@ def _enforce_source_citations(items: list, fallback_release: str) -> list[dict]:
     for item in items:
         if not item.get("source_citation"):
             item["source_citation"] = f"Inferred — verify against {base_url}"
+            item["citation_tier"] = "INFERRED"
+        elif not item.get("citation_tier"):
+            # LLM-supplied citation that grounding never confirmed — still an
+            # unverified guess, not a tier-less exception.
+            item["citation_tier"] = "INFERRED"
     return items
 
 
@@ -2730,6 +2745,19 @@ def analyze_release_impact(
     for collection in citation_collections:
         _enforce_source_citations(collection, oracle_release)
 
+    # Aggregate citation trust tiers — the real, computed number behind any
+    # "N% of findings verified against Oracle documentation" claim, not an
+    # estimate. Every item is guaranteed a citation_tier by this point via
+    # _enforce_source_citations' fallback above.
+    _all_cited_items = [it for c in citation_collections for it in c]
+    _tier_counts = Counter(it.get("citation_tier", "INFERRED") for it in _all_cited_items)
+    result["citation_tier_summary"] = {
+        "verified": _tier_counts.get("VERIFIED", 0),
+        "supported": _tier_counts.get("SUPPORTED", 0),
+        "inferred": _tier_counts.get("INFERRED", 0),
+        "total": len(_all_cited_items),
+    }
+
     # ── Severity calibration: actively downgrade when everything is inflated ─────
     # LLMs systematically over-rate. If ALL modules are High/Critical, downgrade
     # non-breaking, non-opt-in ones to Medium so the signal stays meaningful.
@@ -2850,7 +2878,15 @@ def analyze_release_impact(
         logger.info("[ImpactAnalyzer] Validation warnings: %s", _vr.warnings)
     if not _vr.valid:
         logger.warning("[ImpactAnalyzer] Output failed validation: %s", _vr.errors)
-        result["_validation_errors"] = _vr.errors  # surface in result, never crash
+    # Always attach a consistent summary (not just on failure) so Excel/Word/JSON
+    # builders and the frontend have one field to check regardless of outcome —
+    # never crashes, mirrors validate_impact_output's own never-raise contract.
+    result["validation_summary"] = {
+        "valid": _vr.valid,
+        "confidence": _vr.confidence,
+        "errors": _vr.errors,
+        "warnings": _vr.warnings,
+    }
 
     # P1: attach debate metadata when debate mode was active
     if _DEBATE_AVAILABLE and _effective_call_ai is not call_ai:

@@ -125,7 +125,9 @@
       "taxonomy_l3": [
         "Plan to Produce > Supply Chain Planning > Manage Production Scheduling > Maintain Production Scheduling Process",
         "Plan to Produce > Supply Chain Planning > Manage Production Scheduling > Manage Production Scheduling Inputs"
-      ]
+      ],
+      "tc_id": "076ef0d9-001",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create Work Order with Insufficient Components",
@@ -155,7 +157,9 @@
       "taxonomy_l3": [
         "Plan to Produce > Supply Chain Planning > Manage Production Scheduling > Maintain Production Scheduling Process",
         "Plan to Produce > Supply Chain Planning > Manage Production Scheduling > Manage Production Scheduling Inputs"
-      ]
+      ],
+      "tc_id": "076ef0d9-002",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Schedule Work Order with Resource Allocation",
@@ -185,7 +189,9 @@
       "taxonomy_l3": [
         "Plan to Produce > Supply Chain Planning > Manage Production Scheduling > Maintain Production Scheduling Process",
         "Plan to Produce > Supply Chain Planning > Manage Production Scheduling > Manage Production Scheduling Inputs"
-      ]
+      ],
+      "tc_id": "076ef0d9-003",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Schedule Work Order without Resource Allocation",
@@ -215,7 +221,9 @@
       "taxonomy_l3": [
         "Plan to Produce > Supply Chain Planning > Manage Production Scheduling > Maintain Production Scheduling Process",
         "Plan to Produce > Supply Chain Planning > Manage Production Scheduling > Manage Production Scheduling Inputs"
-      ]
+      ],
+      "tc_id": "076ef0d9-004",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Update Work Order with Changed Component Quantities",
@@ -241,7 +249,9 @@
       "taxonomy_l3": [
         "Plan to Produce > Supply Chain Planning > Manage Production Scheduling > Maintain Production Scheduling Process",
         "Plan to Produce > Supply Chain Planning > Manage Production Scheduling > Manage Production Scheduling Inputs"
-      ]
+      ],
+      "tc_id": "076ef0d9-005",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Update Work Order with Insufficient Component Quantities",
@@ -267,7 +277,9 @@
       "taxonomy_l3": [
         "Plan to Produce > Supply Chain Planning > Manage Production Scheduling > Maintain Production Scheduling Process",
         "Plan to Produce > Supply Chain Planning > Manage Production Scheduling > Manage Production Scheduling Inputs"
-      ]
+      ],
+      "tc_id": "076ef0d9-006",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create Work Order with Back-to-Back Scheduling",
@@ -293,7 +305,9 @@
       "taxonomy_l3": [
         "Plan to Produce > Supply Chain Planning > Manage Production Scheduling > Maintain Production Scheduling Process",
         "Plan to Produce > Supply Chain Planning > Manage Production Scheduling > Manage Production Scheduling Inputs"
-      ]
+      ],
+      "tc_id": "076ef0d9-007",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create Work Order without Back-to-Back Scheduling",
@@ -319,7 +333,9 @@
       "taxonomy_l3": [
         "Plan to Produce > Supply Chain Planning > Manage Production Scheduling > Maintain Production Scheduling Process",
         "Plan to Produce > Supply Chain Planning > Manage Production Scheduling > Manage Production Scheduling Inputs"
-      ]
+      ],
+      "tc_id": "076ef0d9-008",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Manage Resources for Work Order",
@@ -345,7 +361,9 @@
       "taxonomy_l3": [
         "Plan to Produce > Supply Chain Planning > Manage Production Scheduling > Manage Production Scheduling Inputs",
         "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Maintenance Work Orders"
-      ]
+      ],
+      "tc_id": "076ef0d9-009",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Manage Resources without Allocation",
@@ -371,7 +389,9 @@
       "taxonomy_l3": [
         "Plan to Produce > Supply Chain Planning > Manage Production Scheduling > Manage Production Scheduling Inputs",
         "Hire to Retire > Talent Lifecycle > Manage Learning Programs > Manage Catalog Resources"
-      ]
+      ],
+      "tc_id": "076ef0d9-010",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Set Up Manufacturing Plant Data",
@@ -397,7 +417,9 @@
       "taxonomy_l3": [
         "Plan to Produce > Supply Chain Planning > Manage Production Scheduling > Maintain Production Scheduling Process",
         "Plan to Produce > Supply Chain Planning > Manage Production Scheduling > Manage Production Scheduling Inputs"
-      ]
+      ],
+      "tc_id": "076ef0d9-011",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Set Up Work Center with Resource Allocation",
@@ -423,7 +445,9 @@
       "taxonomy_l3": [
         "Plan to Produce > Supply Chain Planning > Manage Production Scheduling > Maintain Production Scheduling Process",
         "Plan to Produce > Supply Chain Planning > Manage Production Scheduling > Manage Production Scheduling Inputs"
-      ]
+      ],
+      "tc_id": "076ef0d9-012",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Use Different Components, Materials, and Resources",
@@ -449,7 +473,9 @@
       "taxonomy_l3": [
         "Plan to Produce > Supply Chain Planning > Manage Production Scheduling > Maintain Production Scheduling Process",
         "Plan to Produce > Supply Chain Planning > Manage Production Scheduling > Manage Production Scheduling Inputs"
-      ]
+      ],
+      "tc_id": "076ef0d9-013",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Vary Type and Rate of Consumption for Components, Materials, and Resources",
@@ -475,7 +501,9 @@
       "taxonomy_l3": [
         "Plan to Produce > Supply Chain Planning > Manage Production Scheduling > Maintain Production Scheduling Process",
         "Plan to Produce > Supply Chain Planning > Manage Production Scheduling > Manage Production Scheduling Inputs"
-      ]
+      ],
+      "tc_id": "076ef0d9-014",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Add Lead Time to Pick and Pack",
@@ -501,7 +529,9 @@
       "taxonomy_l3": [
         "Order to Cash > Materials Management and Logistics > Manage Value-Added Services > Pick Production Components/Ingredients",
         "Plan to Produce > Supply Chain Planning > Manage Production Scheduling > Maintain Production Scheduling Process"
-      ]
+      ],
+      "tc_id": "076ef0d9-015",
+      "lifecycle_status": "Generated"
     }
   ],
   "review_status": "approved",

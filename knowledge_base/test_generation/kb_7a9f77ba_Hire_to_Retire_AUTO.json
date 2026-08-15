@@ -219,7 +219,7 @@
         }
       ],
       "expected_final_outcome": "A new recruiting strategy is successfully defined, saved, and displayed in the 'Recruiting Strategies' list, associating specific activities with a job requisition.",
-      "tc_id": "GAP-001",
+      "tc_id": "7a9f77ba-001",
       "scenario_id": "GAP-1",
       "requirement_id": "GAP-1",
       "l2_process": "Applicant Lifecycle > Plan Recruiting > Define Recruiting Strategy",
@@ -227,7 +227,8 @@
         "Hire to Retire > Applicant Lifecycle > Plan Recruiting > Define Recruiting Strategy"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Verify Define Recruiting Goals and Measurements",
@@ -345,7 +346,7 @@
         }
       ],
       "expected_final_outcome": "A new recruiting goal ('Time to Offer Goal') is successfully defined, saved, and viewable within the 'Manage Recruiting Goals and Measurements' configuration.",
-      "tc_id": "GAP-002",
+      "tc_id": "7a9f77ba-002",
       "scenario_id": "GAP-2",
       "requirement_id": "GAP-2",
       "l2_process": "Applicant Lifecycle > Plan Recruiting > Define Recruiting Goals and Measurements",
@@ -353,7 +354,8 @@
         "Hire to Retire > Applicant Lifecycle > Plan Recruiting > Define Recruiting Goals and Measurements"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Verify Creation of Standard Job Requisition",
@@ -470,7 +472,7 @@
         }
       ],
       "expected_final_outcome": "A new standard job requisition is successfully created and its details are viewable in the system with an appropriate initial status.",
-      "tc_id": "GAP-003",
+      "tc_id": "7a9f77ba-003",
       "scenario_id": "GAP-3",
       "requirement_id": "GAP-3",
       "l2_process": "Applicant Lifecycle > Create and Manage Job Requisitions > Create Job Requisitions",
@@ -478,7 +480,8 @@
         "Hire to Retire > Applicant Lifecycle > Create and Manage Job Requisitions > Create Job Requisitions"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

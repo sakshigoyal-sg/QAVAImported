@@ -130,7 +130,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Analyze Asset Lifecycle Management > Generate Asset Lifecycle Management Intelligence",
         "Acquire to Retire > Asset Lifecycle Management > Analyze Asset Lifecycle Management > Analyze Asset Lifecycle Management Performance"
-      ]
+      ],
+      "tc_id": "5866ca9b-001",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Saved Search",
@@ -160,7 +162,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Analyze Asset Lifecycle Management > Generate Asset Lifecycle Management Intelligence",
         "Acquire to Retire > Asset Lifecycle Management > Analyze Asset Lifecycle Management > Analyze Asset Lifecycle Management Performance"
-      ]
+      ],
+      "tc_id": "5866ca9b-002",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Tagging",
@@ -190,7 +194,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Analyze Asset Lifecycle Management > Generate Asset Lifecycle Management Intelligence",
         "Acquire to Retire > Asset Lifecycle Management > Analyze Asset Lifecycle Management > Analyze Asset Lifecycle Management Performance"
-      ]
+      ],
+      "tc_id": "5866ca9b-003",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Clipboard Functionality",
@@ -220,7 +226,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Analyze Asset Lifecycle Management > Generate Asset Lifecycle Management Intelligence",
         "Acquire to Retire > Asset Lifecycle Management > Analyze Asset Lifecycle Management > Analyze Asset Lifecycle Management Performance"
-      ]
+      ],
+      "tc_id": "5866ca9b-004",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Scheduled Processes",
@@ -250,7 +258,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Analyze Asset Lifecycle Management > Generate Asset Lifecycle Management Intelligence",
         "Acquire to Retire > Asset Lifecycle Management > Analyze Asset Lifecycle Management > Analyze Asset Lifecycle Management Performance"
-      ]
+      ],
+      "tc_id": "5866ca9b-005",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Redwood: Create and Edit Formulas",
@@ -280,7 +290,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Analyze Asset Lifecycle Management > Generate Asset Lifecycle Management Intelligence",
         "Acquire to Retire > Asset Lifecycle Management > Analyze Asset Lifecycle Management > Analyze Asset Lifecycle Management Performance"
-      ]
+      ],
+      "tc_id": "5866ca9b-006",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Redwood: Secure Workflows Using Access Control Lists",
@@ -310,7 +322,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Analyze Asset Lifecycle Management > Generate Asset Lifecycle Management Intelligence",
         "Acquire to Retire > Asset Lifecycle Management > Analyze Asset Lifecycle Management > Analyze Asset Lifecycle Management Performance"
-      ]
+      ],
+      "tc_id": "5866ca9b-007",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Invalid Tag Assignment",
@@ -336,7 +350,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Track Asset Assignment and Location",
         "Acquire to Retire > Asset Lifecycle Management > Analyze Asset Lifecycle Management > Generate Asset Lifecycle Management Intelligence"
-      ]
+      ],
+      "tc_id": "5866ca9b-008",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Missing Scheduled Process Details",
@@ -362,7 +378,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Analyze Asset Lifecycle Management > Generate Asset Lifecycle Management Intelligence",
         "Acquire to Retire > Asset Lifecycle Management > Analyze Asset Lifecycle Management > Analyze Asset Lifecycle Management Performance"
-      ]
+      ],
+      "tc_id": "5866ca9b-009",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "AI Agent: Product 360 Advisor Error",
@@ -388,7 +406,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Analyze Asset Lifecycle Management > Generate Asset Lifecycle Management Intelligence",
         "Acquire to Retire > Asset Lifecycle Management > Analyze Asset Lifecycle Management > Analyze Asset Lifecycle Management Performance"
-      ]
+      ],
+      "tc_id": "5866ca9b-010",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Redwood: Create and Edit Formulas Error",
@@ -414,7 +434,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Analyze Asset Lifecycle Management > Generate Asset Lifecycle Management Intelligence",
         "Acquire to Retire > Asset Lifecycle Management > Analyze Asset Lifecycle Management > Analyze Asset Lifecycle Management Performance"
-      ]
+      ],
+      "tc_id": "5866ca9b-011",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Opt-in/Setup Requirement",
@@ -440,7 +462,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Analyze Asset Lifecycle Management > Generate Asset Lifecycle Management Intelligence",
         "Acquire to Retire > Asset Lifecycle Management > Analyze Asset Lifecycle Management > Analyze Asset Lifecycle Management Performance"
-      ]
+      ],
+      "tc_id": "5866ca9b-012",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Integration with Other Modules",
@@ -466,7 +490,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Background Checks with Partner Integration",
         "Acquire to Retire > Asset Lifecycle Management > Analyze Asset Lifecycle Management > Generate Asset Lifecycle Management Intelligence"
-      ]
+      ],
+      "tc_id": "5866ca9b-013",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Boundary Case: Maximum Number of Saved Searches",
@@ -492,7 +518,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Analyze Asset Lifecycle Management > Generate Asset Lifecycle Management Intelligence",
         "Acquire to Retire > Asset Lifecycle Management > Analyze Asset Lifecycle Management > Analyze Asset Lifecycle Management Performance"
-      ]
+      ],
+      "tc_id": "5866ca9b-014",
+      "lifecycle_status": "Generated"
     }
   ],
   "review_status": "approved",

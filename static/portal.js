@@ -2350,8 +2350,14 @@ function iaRenderDetailedView(analysis) {
   const badge = (text, color) =>
     `<span style="display:inline-block;padding:2px 8px;border-radius:2px;font-size:10px;font-weight:700;background:${color}20;color:${color};border:1px solid ${color}40;letter-spacing:0.04em;white-space:nowrap;">${escapeHtml(String(text || ''))}</span>`;
 
-  const citation = (url) => url
-    ? `<div class="ia-detail-citation">&#128279; <a href="${url.startsWith('http') ? escapeHtml(url) : '#'}" target="_blank" style="color:var(--ib-text-2);font-size:10px;">${escapeHtml(url)}</a></div>`
+  // citation_tier: VERIFIED (real KB match, high confidence), SUPPORTED (weaker
+  // or cross-module KB match), INFERRED (LLM guess, never grounded — default
+  // for findings from before this field existed). Set by core/impact_analyzer.py's
+  // _ground_citations_from_kb / _enforce_source_citations.
+  const TIER_COLOR = { VERIFIED: '#15803d', SUPPORTED: '#b45309', INFERRED: '#6b7280' };
+  const TIER_LABEL = { VERIFIED: 'Verified', SUPPORTED: 'Supported', INFERRED: 'Inferred' };
+  const citation = (url, tier) => url
+    ? `<div class="ia-detail-citation">${badge(TIER_LABEL[tier] || 'Inferred', TIER_COLOR[tier] || TIER_COLOR.INFERRED)} &#128279; <a href="${url.startsWith('http') ? escapeHtml(url) : '#'}" target="_blank" style="color:var(--ib-text-2);font-size:10px;">${escapeHtml(url)}</a></div>`
     : '';
 
   const section = (title, html, icon) =>
@@ -2362,6 +2368,18 @@ function iaRenderDetailedView(analysis) {
     : '';
 
   let html = '';
+
+  // ── AI output validation banner ─────────────────────────────────────────────
+  // validation_summary is set by core/impact_analyzer.py whenever
+  // ENABLE_AI_VALIDATION=true (validation/validator.py); only rendered when it
+  // actually flagged this result, so the common case adds nothing to the DOM.
+  const vs = analysis.validation_summary;
+  if (vs && vs.valid === false) {
+    const errs = (vs.errors || []).join('; ') || 'See job logs for details';
+    html += `<div class="ia-detail-action" style="background:#fef2f2;border:1px solid #fecaca;border-radius:4px;padding:10px 14px;margin-bottom:12px;color:#b91c1c;font-weight:600;">
+      &#9888; AI Output Validation Flagged This Report — Confidence ${(vs.confidence ?? 0).toFixed(2)}. Review before acting: ${escapeHtml(errs)}
+    </div>`;
+  }
 
   // ── AI Capabilities (new — shown first as most strategic) ──────────────────
   const aiCaps = analysis.ai_capabilities || [];
@@ -2377,7 +2395,7 @@ function iaRenderDetailedView(analysis) {
         <p class="ia-detail-desc">${escapeHtml(a.description || '')}</p>
         ${a.config_required ? `<div class="ia-detail-action">&#9881; ${escapeHtml(a.config_required)}</div>` : ''}
         ${a.automation_conflict ? `<div class="ia-detail-action" style="color:#b45309;">&#9888; ${escapeHtml(a.automation_conflict)}</div>` : ''}
-        ${citation(a.source_citation)}
+        ${citation(a.source_citation, a.citation_tier)}
       </div>`).join('');
     html += section(`AI Capabilities Detected (${aiCaps.length})`, rows, '🤖');
   }
@@ -2405,7 +2423,7 @@ function iaRenderDetailedView(analysis) {
         ${m.regression_risk ? `<div class="ia-detail-action" style="color:#b91c1c;">&#9888; Regression Risk: ${escapeHtml(m.regression_risk_reason || 'High-risk area')}</div>` : ''}
         ${m.navigation_path ? `<div class="ia-detail-nav">&#9657; ${escapeHtml(m.navigation_path)}</div>` : ''}
         ${m.affected_features?.length ? `<div class="ia-detail-tags">${m.affected_features.map(f => `<span class="ia-tag">${escapeHtml(f)}</span>`).join('')}</div>` : ''}
-        ${citation(m.source_citation)}
+        ${citation(m.source_citation, m.citation_tier)}
       </div>`).join('');
     html += section(`Impacted Modules (${modules.length})`, rows, '📋');
   }
@@ -2424,7 +2442,7 @@ function iaRenderDetailedView(analysis) {
         <p class="ia-detail-desc">${escapeHtml(c.description || '')}</p>
         ${c.action_required ? `<div class="ia-detail-action">&#10003; ${escapeHtml(c.action_required)}</div>` : ''}
         ${c.navigation_path ? `<div class="ia-detail-nav">&#9657; ${escapeHtml(c.navigation_path)}</div>` : ''}
-        ${citation(c.source_citation)}
+        ${citation(c.source_citation, c.citation_tier)}
       </div>`).join('');
     html += section(`Configuration Changes (${configs.length})`, rows, '⚙️');
   }
@@ -2442,7 +2460,7 @@ function iaRenderDetailedView(analysis) {
         <p class="ia-detail-desc">${escapeHtml(i.description || '')}</p>
         ${i.recommended_action ? `<div class="ia-detail-action">&#10003; ${escapeHtml(i.recommended_action)}</div>` : ''}
         ${i.affected_systems?.length ? `<div class="ia-detail-tags">${i.affected_systems.map(s => `<span class="ia-tag">&#128279; ${escapeHtml(s)}</span>`).join('')}</div>` : ''}
-        ${citation(i.source_citation)}
+        ${citation(i.source_citation, i.citation_tier)}
       </div>`).join('');
     html += section(`Integration & API Changes (${ints.length})`, rows, '🔌');
   }
@@ -2460,7 +2478,7 @@ function iaRenderDetailedView(analysis) {
         <p class="ia-detail-desc">${escapeHtml(d.description || '')}</p>
         ${d.replacement ? `<div class="ia-detail-action">&#8594; ${escapeHtml(d.replacement)}</div>` : ''}
         ${d.deadline ? `<div class="ia-detail-meta" style="color:#b45309;">&#8987; ${escapeHtml(d.deadline)}</div>` : ''}
-        ${citation(d.source_citation)}
+        ${citation(d.source_citation, d.citation_tier)}
       </div>`).join('');
     html += section(`Deprecated / Removed Features (${depr.length})`, rows, '🚫');
   }
@@ -2479,7 +2497,7 @@ function iaRenderDetailedView(analysis) {
         </div>
         <p class="ia-detail-desc">${escapeHtml(a.description || '')}</p>
         <div class="ia-detail-meta">&#128100; ${escapeHtml(a.owner_role || '')} &middot; Effort: ${escapeHtml(a.effort || '')} &middot; ${a.due_before_go_live ? '<strong style="color:#b91c1c">&#9888; Due before go-live</strong>' : 'Can defer'}</div>
-        ${citation(a.source_citation)}
+        ${citation(a.source_citation, a.citation_tier)}
       </div>`).join('');
     html += section(`Recommended Actions (${actions.length})`, rows, '✅');
   }
@@ -2498,7 +2516,7 @@ function iaRenderDetailedView(analysis) {
         <p class="ia-detail-desc">${escapeHtml(r.rationale || '')}</p>
         ${r.test_scope ? `<div class="ia-detail-action">&#128203; ${escapeHtml(r.test_scope)}</div>` : ''}
         ${r.test_scenarios?.length ? `<ul style="margin:4px 0 0 16px;font-size:11px;color:var(--ib-text-2);">${r.test_scenarios.map(s => `<li>${escapeHtml(s)}</li>`).join('')}</ul>` : ''}
-        ${citation(r.source_citation)}
+        ${citation(r.source_citation, r.citation_tier)}
       </div>`).join('');
     html += section(`Regression Test Areas (${regs.length})`, rows, '🧪');
   }
@@ -2532,7 +2550,7 @@ function iaRenderDetailedView(analysis) {
         </div>
         ${r.navigation_change ? `<div class="ia-detail-nav">&#9657; ${escapeHtml(r.navigation_change)}</div>` : ''}
         ${r.impacted_roles?.length ? `<div class="ia-detail-tags">${r.impacted_roles.map(role => `<span class="ia-tag">&#128100; ${escapeHtml(role)}</span>`).join('')}</div>` : ''}
-        ${citation(r.source_citation)}
+        ${citation(r.source_citation, r.citation_tier)}
       </div>`).join('');
     html += section(`Redwood UI Changes (${redwood.length})`, rows, '🎨');
   }

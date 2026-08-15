@@ -169,7 +169,7 @@
         }
       ],
       "expected_final_outcome": "Asset ASSET1001 is successfully insured; status updates to 'Insured' and all insurance information is recorded and visible in the asset record.",
-      "tc_id": "GAP-002",
+      "tc_id": "05330730-001",
       "scenario_id": "GAP-2",
       "requirement_id": "GAP-2",
       "l2_process": "Asset Lifecycle Management > Prepare and Deploy Assets > Insure Asset",
@@ -177,7 +177,8 @@
         "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Insure Asset"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Establish Maintenance Budget for Existing Asset",
@@ -256,7 +257,7 @@
         }
       ],
       "expected_final_outcome": "A maintenance budget is successfully created for the selected asset, visible in the budget list, and ready for further processing (e.g., approval) without any errors",
-      "tc_id": "GAP-012",
+      "tc_id": "05330730-002",
       "scenario_id": "GAP-12",
       "requirement_id": "GAP-12",
       "l2_process": "Asset Lifecycle Management > Maintain Assets > Establish Maintenance Budget",
@@ -264,7 +265,8 @@
         "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Establish Maintenance Budget"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

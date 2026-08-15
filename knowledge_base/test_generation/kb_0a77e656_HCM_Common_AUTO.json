@@ -137,7 +137,9 @@
       "taxonomy_l3": [
         "Lead to Order > Sales > Manage Subscriptions > Validate and Approve Subscription",
         "Plan to Perform > Planning, Budgeting and Forecasting > Create and Distribute Plans and Budgets > Validate and Reconcile Plans"
-      ]
+      ],
+      "tc_id": "0a77e656-001",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create flexible report in Redwood Dashboard",
@@ -171,7 +173,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Maintain Asset Financial and Reporting Attributes",
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Report and Reconcile Asset Activities"
-      ]
+      ],
+      "tc_id": "0a77e656-002",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Employee Self\u2011Service with AI assistance \u2013 positive flow",
@@ -205,7 +209,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Rewards Lifecycle > Manage Employee Benefits Enrollment > Manage Life Events with Employee Enrollment Opportunity",
         "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Background Checks with Partner Integration"
-      ]
+      ],
+      "tc_id": "0a77e656-003",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Employee Self\u2011Service with AI assistance \u2013 negative AI suggestion",
@@ -239,7 +245,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Rewards Lifecycle > Manage Employee Benefits Enrollment > Manage Life Events with Employee Enrollment Opportunity",
         "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Background Checks with Partner Integration"
-      ]
+      ],
+      "tc_id": "0a77e656-004",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Team Management with AI assistance \u2013 add team member",
@@ -273,7 +281,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Background Checks with Partner Integration",
         "Hire to Retire > Rewards Lifecycle > Manage Employee Benefits Enrollment > Manage Life Events with Employee Enrollment Opportunity"
-      ]
+      ],
+      "tc_id": "0a77e656-005",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Team Management with AI assistance \u2013 invalid member addition",
@@ -303,7 +313,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Background Checks with Partner Integration",
         "Hire to Retire > Rewards Lifecycle > Manage Employee Benefits Enrollment > Manage Life Events with Employee Enrollment Opportunity"
-      ]
+      ],
+      "tc_id": "0a77e656-006",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Redwood enabled by default for Payroll processing",
@@ -333,7 +345,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Employee Lifecycle > Manage Absences > Manage Absence Processing",
         "Hire to Retire > Rewards Lifecycle > Define and Manage Compensation > Transfer Data to HR / Payroll"
-      ]
+      ],
+      "tc_id": "0a77e656-007",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Configure roles and delegations \u2013 create delegation",
@@ -367,7 +381,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Set Up and Configure Asset",
         "Acquire to Retire > Asset Lifecycle Management > Manage Customer Asset Information > Configure Customer Asset"
-      ]
+      ],
+      "tc_id": "0a77e656-008",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Configure roles and delegations \u2013 invalid delegation period",
@@ -393,7 +409,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Set Up and Configure Asset",
         "Acquire to Retire > Asset Lifecycle Management > Manage Customer Asset Information > Configure Customer Asset"
-      ]
+      ],
+      "tc_id": "0a77e656-009",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Manage User Account Quick Action Pages \u2013 customize page",
@@ -427,7 +445,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Skills and Knowledge > Manage Super User Network",
         "Lead to Order > Sales > Manage Trading Community Information > Manage Customer Account Information"
-      ]
+      ],
+      "tc_id": "0a77e656-010",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Resolve HCM Data Security Access using AI assistance \u2013 access denied scenario",
@@ -461,7 +481,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Employee Lifecycle > Manage Workforce Records > Share Data Access",
         "Record to Report > Financial Control > Maintain Accounting Master Data > Maintain Data Access Set Data"
-      ]
+      ],
+      "tc_id": "0a77e656-011",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Redwood Experience: Alerts Composer \u2013 create alert",
@@ -495,7 +517,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Lease Management > Manage Leased Assets > Create Lease",
         "Cloud Service Management > Optimise Business Adoption of Cloud Services > Evaluate Proposed Cloud Service Updates > Create Proposal in Response to Business event/ Opportunity"
-      ]
+      ],
+      "tc_id": "0a77e656-012",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "External Identifiers in Empupdate Atom Feed \u2013 verify presence",
@@ -525,7 +549,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Manage Person Identifiers for External Applications",
         "Record to Report > Financial Control > Manage Indirect Taxes > External Tax Partner Integration"
-      ]
+      ],
+      "tc_id": "0a77e656-013",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Nonworkers in Empassignment Atom Feed \u2013 verify inclusion",
@@ -555,7 +581,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Integration Updates",
         "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Background Checks with Partner Integration"
-      ]
+      ],
+      "tc_id": "0a77e656-014",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Remove Person Information REST support \u2013 verify deprecation",
@@ -581,7 +609,9 @@
       "taxonomy_l3": [
         "Lead to Order > Sales > Manage Trading Community Information > Manage Person Information",
         "Acquire to Retire > Asset Lifecycle Management > Manage Customer Asset Information > Manage Customer Asset Meter Information"
-      ]
+      ],
+      "tc_id": "0a77e656-015",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Business Object Enhancements \u2013 validate new attribute presence",
@@ -611,7 +641,9 @@
       "taxonomy_l3": [
         "Record to Report > Financial Control > Maintain Accounting Master Data > Maintain Business Unit Data",
         "Cloud Service Management > Establish Cloud Service Governance > Generate Cloud Service Strategy > Approve/ Reject Business Case"
-      ]
+      ],
+      "tc_id": "0a77e656-016",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "AI Agent: Spreadsheet Data Loader Advisor \u2013 suggestion validation",
@@ -645,7 +677,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Secure Cloud Applications and Data > Manage Data",
         "Hire to Retire > Employee Lifecycle > Manage Workforce Records > Share Data Access"
-      ]
+      ],
+      "tc_id": "0a77e656-017",
+      "lifecycle_status": "Generated"
     }
   ],
   "review_status": "approved",

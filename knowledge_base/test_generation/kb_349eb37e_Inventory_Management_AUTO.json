@@ -320,7 +320,7 @@
   "test_cases": [
     {
       "s_no": 134,
-      "tc_id": "INV-134",
+      "tc_id": "349eb37e-001",
       "scenario_id": "TS-INV-001",
       "requirement_id": "FR-074",
       "pillar": "Functional",
@@ -425,11 +425,12 @@
       "client_specific": "NO",
       "tpl_applicable": "NO",
       "coverage_status": "OK",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "s_no": 135,
-      "tc_id": "INV-135",
+      "tc_id": "349eb37e-002",
       "scenario_id": "TS-INV-001",
       "requirement_id": "FR-074",
       "pillar": "Functional",
@@ -527,11 +528,12 @@
       "client_specific": "NO",
       "tpl_applicable": "NO",
       "coverage_status": "OK",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "s_no": 136,
-      "tc_id": "INV-136",
+      "tc_id": "349eb37e-003",
       "scenario_id": "TS-INV-001",
       "requirement_id": "FR-074",
       "pillar": "Functional",
@@ -653,11 +655,12 @@
       "client_specific": "NO",
       "tpl_applicable": "NO",
       "coverage_status": "OK",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "s_no": 137,
-      "tc_id": "INV-137",
+      "tc_id": "349eb37e-004",
       "scenario_id": "TS-INV-001",
       "requirement_id": "FR-074",
       "pillar": "Functional",
@@ -754,11 +757,12 @@
       "client_specific": "NO",
       "tpl_applicable": "NO",
       "coverage_status": "OK",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "s_no": 138,
-      "tc_id": "INV-138",
+      "tc_id": "349eb37e-005",
       "scenario_id": "TS-INV-001",
       "requirement_id": "FR-074",
       "pillar": "Security",
@@ -836,11 +840,12 @@
       "client_specific": "NO",
       "tpl_applicable": "NO",
       "coverage_status": "OK",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "s_no": 139,
-      "tc_id": "INV-139",
+      "tc_id": "349eb37e-006",
       "scenario_id": "TS-INV-002",
       "requirement_id": "FR-094",
       "pillar": "Functional",
@@ -971,11 +976,12 @@
       "client_specific": "NO",
       "tpl_applicable": "NO",
       "coverage_status": "OK",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "s_no": 140,
-      "tc_id": "INV-140",
+      "tc_id": "349eb37e-007",
       "scenario_id": "TS-INV-002",
       "requirement_id": "FR-094",
       "pillar": "Functional",
@@ -1087,11 +1093,12 @@
       "client_specific": "NO",
       "tpl_applicable": "NO",
       "coverage_status": "OK",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "s_no": 141,
-      "tc_id": "INV-141",
+      "tc_id": "349eb37e-008",
       "scenario_id": "TS-INV-002",
       "requirement_id": "FR-094",
       "pillar": "Functional",
@@ -1221,11 +1228,12 @@
       "client_specific": "NO",
       "tpl_applicable": "NO",
       "coverage_status": "OK",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "s_no": 142,
-      "tc_id": "INV-142",
+      "tc_id": "349eb37e-009",
       "scenario_id": "TS-INV-002",
       "requirement_id": "FR-094",
       "pillar": "Functional",
@@ -1364,11 +1372,12 @@
       "client_specific": "NO",
       "tpl_applicable": "NO",
       "coverage_status": "OK",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "s_no": 143,
-      "tc_id": "INV-143",
+      "tc_id": "349eb37e-010",
       "scenario_id": "TS-INV-002",
       "requirement_id": "FR-094",
       "pillar": "Security",
@@ -1446,11 +1455,12 @@
       "client_specific": "NO",
       "tpl_applicable": "NO",
       "coverage_status": "OK",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "s_no": 144,
-      "tc_id": "INV-144",
+      "tc_id": "349eb37e-011",
       "scenario_id": "TS-INV-003",
       "requirement_id": "FR-095",
       "pillar": "Functional",
@@ -1570,11 +1580,12 @@
       "client_specific": "NO",
       "tpl_applicable": "NO",
       "coverage_status": "OK",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "s_no": 145,
-      "tc_id": "INV-145",
+      "tc_id": "349eb37e-012",
       "scenario_id": "TS-INV-003",
       "requirement_id": "FR-095",
       "pillar": "Functional",
@@ -1688,11 +1699,12 @@
       "client_specific": "NO",
       "tpl_applicable": "NO",
       "coverage_status": "OK",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "s_no": 146,
-      "tc_id": "INV-146",
+      "tc_id": "349eb37e-013",
       "scenario_id": "TS-INV-003",
       "requirement_id": "FR-095",
       "pillar": "Functional",
@@ -1806,11 +1818,12 @@
       "client_specific": "NO",
       "tpl_applicable": "NO",
       "coverage_status": "OK",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "s_no": 147,
-      "tc_id": "INV-147",
+      "tc_id": "349eb37e-014",
       "scenario_id": "TS-INV-003",
       "requirement_id": "FR-095",
       "pillar": "Functional",
@@ -1925,11 +1938,12 @@
       "client_specific": "NO",
       "tpl_applicable": "NO",
       "coverage_status": "OK",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "s_no": 148,
-      "tc_id": "INV-148",
+      "tc_id": "349eb37e-015",
       "scenario_id": "TS-INV-003",
       "requirement_id": "FR-095",
       "pillar": "Security",
@@ -2007,11 +2021,12 @@
       "client_specific": "NO",
       "tpl_applicable": "NO",
       "coverage_status": "OK",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "s_no": 149,
-      "tc_id": "INV-149",
+      "tc_id": "349eb37e-016",
       "scenario_id": "TS-INV-CC-001",
       "requirement_id": "FR-096",
       "pillar": "Functional",
@@ -2152,11 +2167,12 @@
       "client_specific": "NO",
       "tpl_applicable": "NO",
       "coverage_status": "OK",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "s_no": 150,
-      "tc_id": "INV-150",
+      "tc_id": "349eb37e-017",
       "scenario_id": "TS-INV-CC-001",
       "requirement_id": "FR-096",
       "pillar": "Functional",
@@ -2264,11 +2280,12 @@
       "client_specific": "NO",
       "tpl_applicable": "NO",
       "coverage_status": "OK",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "s_no": 151,
-      "tc_id": "INV-151",
+      "tc_id": "349eb37e-018",
       "scenario_id": "TS-INV-CC-001",
       "requirement_id": "FR-096",
       "pillar": "Functional",
@@ -2385,11 +2402,12 @@
       "client_specific": "NO",
       "tpl_applicable": "NO",
       "coverage_status": "OK",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "s_no": 152,
-      "tc_id": "INV-152",
+      "tc_id": "349eb37e-019",
       "scenario_id": "TS-INV-CC-001",
       "requirement_id": "FR-096",
       "pillar": "Functional",
@@ -2505,11 +2523,12 @@
       "client_specific": "NO",
       "tpl_applicable": "NO",
       "coverage_status": "OK",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "s_no": 153,
-      "tc_id": "INV-153",
+      "tc_id": "349eb37e-020",
       "scenario_id": "TS-INV-CC-001",
       "requirement_id": "FR-096",
       "pillar": "Security",
@@ -2587,11 +2606,12 @@
       "client_specific": "NO",
       "tpl_applicable": "NO",
       "coverage_status": "OK",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "s_no": 154,
-      "tc_id": "INV-154",
+      "tc_id": "349eb37e-021",
       "scenario_id": "TS-INV-CC-002",
       "requirement_id": "FR-097",
       "pillar": "Functional",
@@ -2742,11 +2762,12 @@
       "client_specific": "NO",
       "tpl_applicable": "NO",
       "coverage_status": "OK",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "s_no": 155,
-      "tc_id": "INV-155",
+      "tc_id": "349eb37e-022",
       "scenario_id": "TS-INV-CC-002",
       "requirement_id": "FR-097",
       "pillar": "Functional",
@@ -2880,11 +2901,12 @@
       "client_specific": "NO",
       "tpl_applicable": "NO",
       "coverage_status": "OK",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "s_no": 156,
-      "tc_id": "INV-156",
+      "tc_id": "349eb37e-023",
       "scenario_id": "TS-INV-CC-002",
       "requirement_id": "FR-097",
       "pillar": "Functional",
@@ -3027,11 +3049,12 @@
       "client_specific": "NO",
       "tpl_applicable": "NO",
       "coverage_status": "OK",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "s_no": 157,
-      "tc_id": "INV-157",
+      "tc_id": "349eb37e-024",
       "scenario_id": "TS-INV-CC-002",
       "requirement_id": "FR-097",
       "pillar": "Functional",
@@ -3174,11 +3197,12 @@
       "client_specific": "NO",
       "tpl_applicable": "NO",
       "coverage_status": "OK",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "s_no": 158,
-      "tc_id": "INV-158",
+      "tc_id": "349eb37e-025",
       "scenario_id": "TS-INV-CC-002",
       "requirement_id": "FR-097",
       "pillar": "Security",
@@ -3256,11 +3280,12 @@
       "client_specific": "NO",
       "tpl_applicable": "NO",
       "coverage_status": "OK",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "s_no": 159,
-      "tc_id": "INV-159",
+      "tc_id": "349eb37e-026",
       "scenario_id": "TS-INV-CC-003",
       "requirement_id": "FR-106",
       "pillar": "Functional",
@@ -3412,11 +3437,12 @@
       "client_specific": "NO",
       "tpl_applicable": "NO",
       "coverage_status": "OK",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "s_no": 160,
-      "tc_id": "INV-160",
+      "tc_id": "349eb37e-027",
       "scenario_id": "TS-INV-CC-003",
       "requirement_id": "FR-106",
       "pillar": "Functional",
@@ -3549,11 +3575,12 @@
       "client_specific": "NO",
       "tpl_applicable": "NO",
       "coverage_status": "OK",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "s_no": 161,
-      "tc_id": "INV-161",
+      "tc_id": "349eb37e-028",
       "scenario_id": "TS-INV-CC-003",
       "requirement_id": "FR-106",
       "pillar": "Functional",
@@ -3697,11 +3724,12 @@
       "client_specific": "NO",
       "tpl_applicable": "NO",
       "coverage_status": "OK",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "s_no": 162,
-      "tc_id": "INV-162",
+      "tc_id": "349eb37e-029",
       "scenario_id": "TS-INV-CC-003",
       "requirement_id": "FR-106",
       "pillar": "Functional",
@@ -3844,11 +3872,12 @@
       "client_specific": "NO",
       "tpl_applicable": "NO",
       "coverage_status": "OK",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "s_no": 163,
-      "tc_id": "INV-163",
+      "tc_id": "349eb37e-030",
       "scenario_id": "TS-INV-CC-003",
       "requirement_id": "FR-106",
       "pillar": "Security",
@@ -3926,7 +3955,8 @@
       "client_specific": "NO",
       "tpl_applicable": "NO",
       "coverage_status": "OK",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ],
   "review_status": "approved",

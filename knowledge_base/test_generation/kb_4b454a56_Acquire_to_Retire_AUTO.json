@@ -155,7 +155,7 @@
         "Asset Lifecycle Management > Utilize Assets > Capitalize Assets"
       ],
       "integration_touchpoints_used": "none",
-      "tc_id": "E2E-001",
+      "tc_id": "4b454a56-001",
       "scenario_id": "E2E-1",
       "requirement_id": "E2E-1",
       "l2_process": "Asset Lifecycle Management > Acquire Assets > Initiate Asset Acquisition Request, Asset Lifecycle Management > Acquire Assets > Approve Asset Acquisition Request, Asset Lifecycle Management > Acquire Assets > Initiate Asset Acquisition",
@@ -170,7 +170,8 @@
       ],
       "flow_type": "e2e",
       "source": "e2e_flow_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "E2E: Capital Asset Acquisition, Deployment, and Initial Capitalization",
@@ -275,7 +276,7 @@
         "Asset Lifecycle Management > Utilize Assets > Capitalize Assets"
       ],
       "integration_touchpoints_used": "none",
-      "tc_id": "E2E-002",
+      "tc_id": "4b454a56-002",
       "scenario_id": "E2E-2",
       "requirement_id": "E2E-2",
       "l2_process": "Asset Lifecycle Management > Acquire Assets > Initiate Asset Acquisition Request, Asset Lifecycle Management > Acquire Assets > Approve Asset Acquisition Request, Asset Lifecycle Management > Acquire Assets > Initiate Asset Acquisition",
@@ -290,7 +291,8 @@
       ],
       "flow_type": "e2e",
       "source": "e2e_flow_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ],
   "review_status": "approved",

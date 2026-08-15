@@ -141,7 +141,9 @@
       "taxonomy_l3": [
         "Plan to Produce > Supply Chain Planning > Manage Planning Collaboration > Manage Contract Manufacturing Collaboration",
         "Plan to Produce > Supply Chain Planning > Manage Planning Collaboration > Manage Supply Collaboration Process"
-      ]
+      ],
+      "tc_id": "d370ff74-001",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Resubmit failed manufacturing report by OEM",
@@ -179,7 +181,9 @@
       "taxonomy_l3": [
         "Plan to Produce > Supply Chain Planning > Manage Planning Collaboration > Manage Contract Manufacturing Collaboration",
         "Plan to Produce > Supply Chain Planning > Manage Planning Collaboration > Manage Supply Collaboration Process"
-      ]
+      ],
+      "tc_id": "d370ff74-002",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Supply Chain Planner publishes order forecasts",
@@ -217,7 +221,9 @@
       "taxonomy_l3": [
         "Plan to Produce > Supply Chain Planning > Manage Planning Collaboration > Manage Supply Collaboration Process",
         "Plan to Produce > Supply Chain Planning > Analyze Supply Chain Planning > Generate Supply Chain Planning Intelligence"
-      ]
+      ],
+      "tc_id": "d370ff74-003",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Supplier Demand Planner views and commits to order forecasts",
@@ -251,7 +257,9 @@
       "taxonomy_l3": [
         "Plan to Produce > Supply Chain Planning > Manage Integrated Demand and Supply Planning > Maintain Integrated Demand and Supply Planning Process",
         "Plan to Produce > Supply Chain Planning > Manage Integrated Demand and Supply Planning > Manage Integrated Demand and Supply Planning Inputs"
-      ]
+      ],
+      "tc_id": "d370ff74-004",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Supply Chain Collaboration Planner reviews and adjusts supplier commits",
@@ -289,7 +297,9 @@
       "taxonomy_l3": [
         "Plan to Produce > Supply Chain Planning > Manage Planning Collaboration > Manage Supply Collaboration Process",
         "Plan to Produce > Supply Chain Planning > Analyze Supply Chain Planning > Generate Supply Chain Planning Intelligence"
-      ]
+      ],
+      "tc_id": "d370ff74-005",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Contract Manufacturer uploads production reports",
@@ -327,7 +337,9 @@
       "taxonomy_l3": [
         "Plan to Produce > Supply Chain Planning > Manage Planning Collaboration > Manage Contract Manufacturing Collaboration",
         "Plan to Produce > Supply Chain Planning > Manage Planning Collaboration > Manage Supply Collaboration Process"
-      ]
+      ],
+      "tc_id": "d370ff74-006",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Contract Manufacturer views previously submitted production reports",
@@ -361,7 +373,9 @@
       "taxonomy_l3": [
         "Plan to Produce > Supply Chain Planning > Manage Planning Collaboration > Manage Contract Manufacturing Collaboration",
         "Plan to Produce > Supply Chain Planning > Manage Planning Collaboration > Manage Supply Collaboration Process"
-      ]
+      ],
+      "tc_id": "d370ff74-007",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Supply Chain Operations Manager views production reports and jeopardized orders",
@@ -399,7 +413,9 @@
       "taxonomy_l3": [
         "Plan to Produce > Supply Chain Planning > Manage Planning Collaboration > Manage Contract Manufacturing Collaboration",
         "Plan to Produce > Supply Chain Planning > Manage Planning Collaboration > Manage Supply Collaboration Process"
-      ]
+      ],
+      "tc_id": "d370ff74-008",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Supply Chain Application Administrator manages collaboration network",
@@ -437,7 +453,9 @@
       "taxonomy_l3": [
         "Plan to Produce > Supply Chain Planning > Manage Planning Collaboration > Manage Supply Collaboration Process",
         "Plan to Produce > Supply Chain Planning > Analyze Supply Chain Planning > Generate Supply Chain Planning Intelligence"
-      ]
+      ],
+      "tc_id": "d370ff74-009",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Supply Chain Application Administrator enables B2B messaging for supplier site",
@@ -471,7 +489,9 @@
       "taxonomy_l3": [
         "Plan to Produce > Supply Chain Planning > Manage Planning Collaboration > Manage Supply Collaboration Process",
         "Plan to Produce > Supply Chain Planning > Analyze Supply Chain Planning > Generate Supply Chain Planning Intelligence"
-      ]
+      ],
+      "tc_id": "d370ff74-010",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "B2B Only collaboration data not included in SCC exceptions",
@@ -509,7 +529,9 @@
       "taxonomy_l3": [
         "Plan to Produce > Supply Chain Planning > Manage Planning Collaboration > Manage Supply Collaboration Process",
         "Plan to Produce > Supply Chain Planning > Analyze Supply Chain Planning > Generate Supply Chain Planning Intelligence"
-      ]
+      ],
+      "tc_id": "d370ff74-011",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Supply Chain Integration Specialist exports collaboration order forecasts",
@@ -543,7 +565,9 @@
       "taxonomy_l3": [
         "Plan to Produce > Supply Chain Planning > Manage Planning Collaboration > Manage Supply Collaboration Process",
         "Plan to Produce > Supply Chain Planning > Analyze Supply Chain Planning > Generate Supply Chain Planning Intelligence"
-      ]
+      ],
+      "tc_id": "d370ff74-012",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Supply Chain Collaboration Planner views open collaboration tasks",
@@ -573,7 +597,9 @@
       "taxonomy_l3": [
         "Plan to Produce > Supply Chain Planning > Manage Planning Collaboration > Manage Supply Collaboration Process",
         "Plan to Produce > Supply Chain Planning > Analyze Supply Chain Planning > Generate Supply Chain Planning Intelligence"
-      ]
+      ],
+      "tc_id": "d370ff74-013",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Supplier Demand Planner views open collaboration tasks",
@@ -603,7 +629,9 @@
       "taxonomy_l3": [
         "Plan to Produce > Supply Chain Planning > Manage Integrated Demand and Supply Planning > Maintain Integrated Demand and Supply Planning Process",
         "Plan to Produce > Supply Chain Planning > Manage Integrated Demand and Supply Planning > Manage Integrated Demand and Supply Planning Inputs"
-      ]
+      ],
+      "tc_id": "d370ff74-014",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Unsupported: Supply plan partly defined in Oracle and external system",
@@ -629,7 +657,9 @@
       "taxonomy_l3": [
         "Plan to Produce > Supply Chain Planning > Manage Supply Planning > Simulate Supply Plan Changes",
         "Plan to Produce > Supply Chain Planning > Manage Supply Planning > Analyze Supply Plan"
-      ]
+      ],
+      "tc_id": "d370ff74-015",
+      "lifecycle_status": "Generated"
     }
   ],
   "review_status": "approved",

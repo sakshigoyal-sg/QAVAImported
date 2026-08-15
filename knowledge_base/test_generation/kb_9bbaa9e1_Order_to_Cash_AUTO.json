@@ -169,7 +169,7 @@
         }
       ],
       "expected_final_outcome": "The selected bid is successfully executed, its status updates to 'Executed', and the transportation tender is awarded to the carrier, confirming proper completion of the Execute Bid functionality",
-      "tc_id": "GAP-013",
+      "tc_id": "9bbaa9e1-001",
       "scenario_id": "GAP-13",
       "requirement_id": "GAP-13",
       "l2_process": "Transportation Management > Manage Transportation Sourcing > Execute Bid",
@@ -177,7 +177,8 @@
         "Order to Cash > Transportation Management > Manage Transportation Sourcing > Execute Bid"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

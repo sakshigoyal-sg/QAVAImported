@@ -146,7 +146,9 @@
       "taxonomy_l3": [
         "Record to Report > Financial Consolidation and Reporting > Consolidate Financial Information > Manage Financial Data Collection",
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Maintain Asset Financial and Reporting Attributes"
-      ]
+      ],
+      "tc_id": "0b72f56d-001",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Validate Data Mapping Errors",
@@ -176,7 +178,9 @@
       "taxonomy_l3": [
         "Record to Report > Financial Consolidation and Reporting > Consolidate Financial Information > Manage Financial Data Collection",
         "Record to Report > Financial Consolidation and Reporting > Consolidate Financial Information > Validate Financial Consolidations"
-      ]
+      ],
+      "tc_id": "0b72f56d-002",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Execute Consolidation Run",
@@ -206,7 +210,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Maintain Asset Financial and Reporting Attributes",
         "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Financial Framework > Review Performance against Financial KPIs"
-      ]
+      ],
+      "tc_id": "0b72f56d-003",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Verify Intercompany Eliminations",
@@ -236,7 +242,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Maintain Asset Financial and Reporting Attributes",
         "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Financial Framework > Review Performance against Financial KPIs"
-      ]
+      ],
+      "tc_id": "0b72f56d-004",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Currency Conversion Accuracy",
@@ -266,7 +274,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Maintain Asset Financial and Reporting Attributes",
         "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Financial Framework > Review Performance against Financial KPIs"
-      ]
+      ],
+      "tc_id": "0b72f56d-005",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Apply Custom Consolidation Rules",
@@ -300,7 +310,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Maintain Asset Financial and Reporting Attributes",
         "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Financial Framework > Review Performance against Financial KPIs"
-      ]
+      ],
+      "tc_id": "0b72f56d-006",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Reject Invalid File Format",
@@ -330,7 +342,9 @@
       "taxonomy_l3": [
         "Record to Report > Financial Consolidation and Reporting > Consolidate Financial Information > Manage Financial Data Collection",
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Maintain Asset Financial and Reporting Attributes"
-      ]
+      ],
+      "tc_id": "0b72f56d-007",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Prevent Duplicate Entity Load",
@@ -360,7 +374,9 @@
       "taxonomy_l3": [
         "Record to Report > Financial Control > Maintain Accounting Master Data > Maintain Legal Entity Data",
         "Record to Report > Financial Consolidation and Reporting > Consolidate Financial Information > Manage Financial Data Collection"
-      ]
+      ],
+      "tc_id": "0b72f56d-008",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Consolidate Large Entity Set",
@@ -390,7 +406,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Financial Framework > Review Performance against Financial KPIs",
         "Plan to Perform > Planning, Budgeting and Forecasting > Create and Distribute Plans and Budgets > Consolidate Financial Plans"
-      ]
+      ],
+      "tc_id": "0b72f56d-009",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Missing Required Dimension Error",
@@ -416,7 +434,9 @@
       "taxonomy_l3": [
         "Record to Report > Financial Consolidation and Reporting > Consolidate Financial Information > Manage Financial Data Collection",
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Maintain Asset Financial and Reporting Attributes"
-      ]
+      ],
+      "tc_id": "0b72f56d-010",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Change Consolidation Method to Equity Method",
@@ -450,7 +470,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Acquire Assets > Determine Method of Asset Acquisition",
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Maintain Asset Financial and Reporting Attributes"
-      ]
+      ],
+      "tc_id": "0b72f56d-011",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Export Consolidated Statements to General Ledger",
@@ -484,7 +506,9 @@
       "taxonomy_l3": [
         "Risk and Compliance > Risk and Compliance > Manage Risks and Controls > Attest to Financial Statements and Internal Controls",
         "Risk and Compliance > Risk and Compliance > Manage Risks and Controls > Certify Financial Statements and Internal Controls"
-      ]
+      ],
+      "tc_id": "0b72f56d-012",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Reconcile Consolidated Balances with Source Data",
@@ -514,7 +538,9 @@
       "taxonomy_l3": [
         "Record to Report > Financial Control > Manage Revenue > Reconcile Revenue with Billing Information",
         "Record to Report > Financial Consolidation and Reporting > Consolidate Financial Information > Manage Financial Data Collection"
-      ]
+      ],
+      "tc_id": "0b72f56d-013",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Unauthorized User Attempt to Run Consolidation",
@@ -544,7 +570,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Maintain Asset Financial and Reporting Attributes",
         "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Financial Framework > Review Performance against Financial KPIs"
-      ]
+      ],
+      "tc_id": "0b72f56d-014",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Consolidation Job Completes Within SLA",
@@ -578,7 +606,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Financial Framework > Review Performance against Financial KPIs",
         "Record to Report > Financial Consolidation and Reporting > Manage Financial Reporting and Analysis > Analyze Financial Performance"
-      ]
+      ],
+      "tc_id": "0b72f56d-015",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Handle Zero\u2011Balance Entities",
@@ -612,7 +642,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Maintain Asset Financial and Reporting Attributes",
         "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Financial Framework > Review Performance against Financial KPIs"
-      ]
+      ],
+      "tc_id": "0b72f56d-016",
+      "lifecycle_status": "Generated"
     }
   ],
   "review_status": "approved",

@@ -3,11 +3,12 @@
     "description": "Category 9 (S07 Oracle GitHub) discovery record \u2014 per the governance rule 'do not ingest every Oracle repository', this file evaluates every repo found under the github.com/topics/oraclefusionapps discovery root, and records whether each is worth ingesting.",
     "discovery_root": "https://github.com/topics/oraclefusionapps",
     "discovery_method": "GitHub Search API: q=topic:oraclefusionapps, verified live 2026-07-08. 20 repos found, all real (not fabricated).",
-    "total_count": 20,
-    "should_ingest_count": 12,
+    "total_count": 21,
+    "should_ingest_count": 13,
     "scoring_method": "quality_score = min(stars*4,40) + (20 if not archived) + (15 if has description) + (15 if updated>=2025, 8 if updated>=2024) + (10 if >2 topics), capped at 100. should_ingest = oracle_official AND quality_score>=35 AND has description.",
-    "last_reviewed": "2026-07-08",
-    "note_on_user_supplied_urls": "Two roots given in the original request did not resolve: github.com/oracle-samples/oracle-integration-samples (404) and github.com/oracle/vbcs-samples (404). Neither exists under those exact names. This topic-based discovery root was used instead and found the real equivalents, ranked #1 and #4 below."
+    "last_reviewed": "2026-08-15",
+    "note_on_user_supplied_urls": "Two roots given in the original request did not resolve: github.com/oracle-samples/oracle-integration-samples (404) and github.com/oracle/vbcs-samples (404). Neither exists under those exact names. This topic-based discovery root was used instead and found the real equivalents, ranked #1 and #4 below.",
+    "note_2026_08_15": "Added oracle/fusion-ai-studio (1 repo) via a targeted, named addition \u2014 not a re-run of the topic-search discovery method. See docs/DECISIONS.md ADR-037. total_count/should_ingest_count now 21/13 (was 20/12)."
   },
   "repositories": [
     {
@@ -409,6 +410,30 @@
       "quality_score": 8,
       "should_ingest": false,
       "ingest_rationale": "Archived and/or undocumented and/or third-party \u2014 low confidence signal, do not auto-ingest."
+    },
+    {
+      "repository_name": "oracle/fusion-ai-studio",
+      "owner": "oracle",
+      "html_url": "https://github.com/oracle/fusion-ai-studio",
+      "stars": 640,
+      "last_updated": "2026-08-13",
+      "archived": false,
+      "oracle_official": true,
+      "description": "Oracle Fusion AI Agent Studio \u2014 templates, sample agentic applications, and the ATLAS (Agentic Testing and Lifecycle Automation Suite) framework for building and validating agentic applications on Oracle Fusion Applications (HCM, Finance, Supply Chain, Procurement domains). Developer workflow uses VS Code + a Fusion AI Studio extension, CLI-based workspace/artifact management, and supports AI coding assistants including Claude Code.",
+      "modules_covered": [
+        "Cross-pillar / Platform",
+        "HCM",
+        "ERP/Finance",
+        "SCM"
+      ],
+      "ai": true,
+      "redwood": false,
+      "apis": true,
+      "sample_apps": true,
+      "quality_score": 90,
+      "should_ingest": true,
+      "ingest_rationale": "Oracle-official (github.com/oracle), actively maintained (last push 2026-08-13), 640 stars, real substantive README content \u2014 the launch repo for Oracle's own native Fusion AI Agent Studio, including the ATLAS agent-testing framework. High strategic relevance for understanding how Oracle's own agentic tooling for Fusion Applications works.",
+      "discovery_note": "Found via general web research 2026-08-15, not the 2026-07-08 topic:oraclefusionapps search that produced the other 20 repos (this repo did not exist yet on that date \u2014 created 2026-06-26, most content pushed after). Added as a single named entry to the fixed Tier 2 list per the existing governance pattern (ADR-021); does not reopen live/general GitHub search. Logged in docs/DECISIONS.md as ADR-037."
     }
   ]
 }

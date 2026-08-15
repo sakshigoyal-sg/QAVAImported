@@ -155,7 +155,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Background Checks with Partner Integration",
         "Hire to Retire > Rewards Lifecycle > Manage Employee Benefits Enrollment > Manage Life Events with Employee Enrollment Opportunity"
-      ]
+      ],
+      "tc_id": "ef7717e3-001",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Multi-modal planning: Truck to Rail to Truck",
@@ -194,7 +196,9 @@
       "taxonomy_l3": [
         "Lead to Order > Sales > Manage Sales Operations > Manage Configuration for Sales Planning & Forecasting",
         "Order to Cash > Transportation Management > Manage Transportation Network > Manage Transportation Master Data"
-      ]
+      ],
+      "tc_id": "ef7717e3-002",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Consolidation of multiple orders into FTL",
@@ -233,7 +237,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Maintenance Work Orders",
         "Hire to Retire > Rewards Lifecycle > Manage Benefits Administration > Manage Court Orders"
-      ]
+      ],
+      "tc_id": "ef7717e3-003",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Load building with equipment constraints (pallet count)",
@@ -272,7 +278,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Background Checks with Partner Integration",
         "Hire to Retire > Rewards Lifecycle > Manage Employee Benefits Enrollment > Manage Life Events with Employee Enrollment Opportunity"
-      ]
+      ],
+      "tc_id": "ef7717e3-004",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Planning with cost-based objective",
@@ -311,7 +319,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Background Checks with Partner Integration",
         "Hire to Retire > Rewards Lifecycle > Manage Employee Benefits Enrollment > Manage Life Events with Employee Enrollment Opportunity"
-      ]
+      ],
+      "tc_id": "ef7717e3-005",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Capacity constraint violation (weight)",
@@ -350,7 +360,9 @@
       "taxonomy_l3": [
         "Lead to Order > Sales > Manage Sales Operations > Manage Configuration for Sales Planning & Forecasting",
         "Order to Cash > Transportation Management > Manage Transportation Network > Manage Transportation Master Data"
-      ]
+      ],
+      "tc_id": "ef7717e3-006",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Time window constraint conflict (impossible delivery)",
@@ -389,7 +401,9 @@
       "taxonomy_l3": [
         "Lead to Order > Sales > Manage Sales Operations > Manage Configuration for Sales Planning & Forecasting",
         "Order to Cash > Transportation Management > Manage Transportation Network > Manage Transportation Master Data"
-      ]
+      ],
+      "tc_id": "ef7717e3-007",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Geographic constraint (carrier service area)",
@@ -428,7 +442,9 @@
       "taxonomy_l3": [
         "Lead to Order > Sales > Manage Sales Operations > Manage Configuration for Sales Planning & Forecasting",
         "Order to Cash > Transportation Management > Manage Transportation Network > Manage Transportation Master Data"
-      ]
+      ],
+      "tc_id": "ef7717e3-008",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Manual planning of a single shipment",
@@ -475,7 +491,9 @@
       "taxonomy_l3": [
         "Lead to Order > Sales > Manage Sales Operations > Manage Configuration for Sales Planning & Forecasting",
         "Order to Cash > Transportation Management > Manage Transportation Network > Manage Transportation Master Data"
-      ]
+      ],
+      "tc_id": "ef7717e3-009",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Automated planning of multiple orders (Bulk Plan)",
@@ -514,7 +532,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Maintenance Work Orders",
         "Hire to Retire > Rewards Lifecycle > Manage Benefits Administration > Manage Court Orders"
-      ]
+      ],
+      "tc_id": "ef7717e3-010",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Replanning after carrier cancellation",
@@ -557,7 +577,9 @@
       "taxonomy_l3": [
         "Lead to Order > Sales > Manage Sales Operations > Manage Configuration for Sales Planning & Forecasting",
         "Order to Cash > Transportation Management > Manage Transportation Network > Manage Transportation Master Data"
-      ]
+      ],
+      "tc_id": "ef7717e3-011",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Plan modification due to increased order quantity",
@@ -600,7 +622,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Talent Lifecycle > Manage Worker Performance > Manage Performance Improvement Plan",
         "Hire to Retire > Talent Lifecycle > Manage Worker Development > Manage Individual Development Plan"
-      ]
+      ],
+      "tc_id": "ef7717e3-012",
+      "lifecycle_status": "Generated"
     }
   ],
   "review_status": "approved",

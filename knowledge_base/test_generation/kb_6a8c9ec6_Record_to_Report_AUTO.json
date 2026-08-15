@@ -154,7 +154,7 @@
         }
       ],
       "expected_final_outcome": "Journal 100001 is approved, status updates to 'Approved', and an audit trail entry records the approval action",
-      "tc_id": "GAP-003",
+      "tc_id": "6a8c9ec6-001",
       "scenario_id": "GAP-3",
       "requirement_id": "GAP-3",
       "l2_process": "Financial Control > Capture Transactions > Approve Journals",
@@ -162,7 +162,8 @@
         "Record to Report > Financial Control > Capture Transactions > Approve Journals"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create New Withholding Tax and Verify Presence",
@@ -223,7 +224,7 @@
         }
       ],
       "expected_final_outcome": "A new withholding tax (Tax Code TWT001) is successfully created, saved, and displayed correctly in the Manage Withholding Taxes list.",
-      "tc_id": "GAP-014",
+      "tc_id": "6a8c9ec6-002",
       "scenario_id": "GAP-14",
       "requirement_id": "GAP-14",
       "l2_process": "Financial Control > Manage Indirect Taxes > Manage Withholding Taxes",
@@ -231,7 +232,8 @@
         "Record to Report > Financial Control > Manage Indirect Taxes > Manage Withholding Taxes"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

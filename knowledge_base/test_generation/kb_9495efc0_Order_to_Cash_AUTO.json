@@ -167,7 +167,7 @@
         }
       ],
       "expected_final_outcome": "A new credit review for Customer CUST1001 is successfully created, appears in the Manage Credit Reviews list with a Pending status, confirming that the Manage Credit Review process works as expected",
-      "tc_id": "GAP-001",
+      "tc_id": "9495efc0-001",
       "scenario_id": "GAP-1",
       "requirement_id": "GAP-1",
       "l2_process": "Receivables > Manage Credit > Manage Credit Reviews",
@@ -175,7 +175,8 @@
         "Order to Cash > Receivables > Manage Credit > Manage Credit Reviews"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create and Send Email Correspondence for Customer",
@@ -245,7 +246,7 @@
         }
       ],
       "expected_final_outcome": "Customer correspondence is successfully created, emailed, and appears in the Manage Customer Correspondence list with correct status and details",
-      "tc_id": "GAP-011",
+      "tc_id": "9495efc0-002",
       "scenario_id": "GAP-11",
       "requirement_id": "GAP-11",
       "l2_process": "Receivables > Manage Collections > Manage Customer Correspondence",
@@ -253,7 +254,8 @@
         "Order to Cash > Receivables > Manage Collections > Manage Customer Correspondence"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

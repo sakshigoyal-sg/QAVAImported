@@ -146,7 +146,9 @@
       "taxonomy_l3": [
         "Order to Cash > Transportation Management > Manage Booking / Tendering > Manage Shipment Booking / Tendering",
         "Order to Cash > Transportation Management > Manage Transportation Network > Manage Transportation Master Data"
-      ]
+      ],
+      "tc_id": "65495167-001",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Carrier Rejects Tender",
@@ -177,7 +179,9 @@
       "taxonomy_l3": [
         "Order to Cash > Transportation Management > Manage Booking / Tendering > Manage Shipment Booking / Tendering",
         "Order to Cash > Transportation Management > Manage Transportation Network > Manage Transportation Master Data"
-      ]
+      ],
+      "tc_id": "65495167-002",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Tender Timeout and Auto Re-tender to Next Carrier",
@@ -208,7 +212,9 @@
       "taxonomy_l3": [
         "Order to Cash > Transportation Management > Manage Booking / Tendering > Manage Shipment Booking / Tendering",
         "Order to Cash > Transportation Management > Manage Transportation Network > Manage Transportation Master Data"
-      ]
+      ],
+      "tc_id": "65495167-003",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Manual Re-tender to Alternate Carrier After Rejection",
@@ -243,7 +249,9 @@
       "taxonomy_l3": [
         "Order to Cash > Transportation Management > Manage Booking / Tendering > Manage Shipment Booking / Tendering",
         "Order to Cash > Transportation Management > Manage Transportation Network > Manage Transportation Master Data"
-      ]
+      ],
+      "tc_id": "65495167-004",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Carrier Ranking Drives Tender Sequencing",
@@ -282,7 +290,9 @@
       "taxonomy_l3": [
         "Order to Cash > Transportation Management > Manage Booking / Tendering > Manage Shipment Booking / Tendering",
         "Order to Cash > Transportation Management > Manage Transportation Network > Manage Transportation Master Data"
-      ]
+      ],
+      "tc_id": "65495167-005",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Successful Pickup Appointment Scheduling",
@@ -317,7 +327,9 @@
       "taxonomy_l3": [
         "Order to Cash > Transportation Management > Manage Booking / Tendering > Manage Shipment Booking / Tendering",
         "Order to Cash > Transportation Management > Manage Transportation Network > Manage Transportation Master Data"
-      ]
+      ],
+      "tc_id": "65495167-006",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Dock Slot Management Prevents Overbooking",
@@ -348,7 +360,9 @@
       "taxonomy_l3": [
         "Order to Cash > Transportation Management > Manage Booking / Tendering > Manage Shipment Booking / Tendering",
         "Order to Cash > Transportation Management > Manage Transportation Network > Manage Transportation Master Data"
-      ]
+      ],
+      "tc_id": "65495167-007",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "EDI 204 Outbound Tender Transmission",
@@ -379,7 +393,9 @@
       "taxonomy_l3": [
         "Order to Cash > Transportation Management > Manage Booking / Tendering > Manage Shipment Booking / Tendering",
         "Hire to Retire > Rewards Lifecycle - Payroll > Manage On-Cycle Post Payroll Processing > Manage Outbound Interfaces"
-      ]
+      ],
+      "tc_id": "65495167-008",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "REST API Shipment Export to Carrier Portal",
@@ -414,7 +430,9 @@
       "taxonomy_l3": [
         "Order to Cash > Transportation Management > Manage Booking / Tendering > Manage Shipment Booking / Tendering",
         "Order to Cash > Order Fulfillment > Manage Global Trade > Manage Export Process"
-      ]
+      ],
+      "tc_id": "65495167-009",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Tender Rejection by Carrier Due to Capacity",
@@ -445,7 +463,9 @@
       "taxonomy_l3": [
         "Order to Cash > Transportation Management > Manage Booking / Tendering > Manage Shipment Booking / Tendering",
         "Order to Cash > Transportation Management > Manage Transportation Network > Manage Transportation Master Data"
-      ]
+      ],
+      "tc_id": "65495167-010",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Manual Re-tender to a Previously Rejected Carrier (Override)",
@@ -480,7 +500,9 @@
       "taxonomy_l3": [
         "Order to Cash > Transportation Management > Manage Booking / Tendering > Manage Shipment Booking / Tendering",
         "Order to Cash > Transportation Management > Manage Transportation Network > Manage Transportation Master Data"
-      ]
+      ],
+      "tc_id": "65495167-011",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "EDI 214 Outbound Status Update on Tender Acceptance",
@@ -515,7 +537,9 @@
       "taxonomy_l3": [
         "Order to Cash > Transportation Management > Manage Booking / Tendering > Manage Shipment Booking / Tendering",
         "Hire to Retire > Rewards Lifecycle - Payroll > Manage On-Cycle Post Payroll Processing > Manage Outbound Interfaces"
-      ]
+      ],
+      "tc_id": "65495167-012",
+      "lifecycle_status": "Generated"
     }
   ],
   "review_status": "approved",

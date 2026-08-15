@@ -14,8 +14,8 @@
     "doc_type": "l3_gap_closure",
     "provider": "groq",
     "model": "llama-3.3-70b-versatile",
-    "source_filename": "Order to Cash — Bulk Coverage Gap Closure",
-    "process_name": "Order to Cash — Coverage Gap Closure"
+    "source_filename": "Order to Cash \u2014 Bulk Coverage Gap Closure",
+    "process_name": "Order to Cash \u2014 Coverage Gap Closure"
   },
   "keywords": [
     "order to cash",
@@ -24,7 +24,7 @@
   ],
   "summary": "Baseline test cases closing L3 taxonomy coverage gaps for Order to Cash.",
   "requirements": {
-    "process_name": "Order to Cash — Coverage Gap Closure",
+    "process_name": "Order to Cash \u2014 Coverage Gap Closure",
     "module": "Order to Cash",
     "release": "AUTO",
     "functional_requirements": [
@@ -194,7 +194,8 @@
       "l2_process": "Materials Management and Logistics > Manage Outbound Materials Management > Process and Confirm Shipments",
       "taxonomy_l3": [
         "Order to Cash > Materials Management and Logistics > Manage Outbound Materials Management > Process and Confirm Shipments"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create Shipment",
@@ -254,7 +255,8 @@
       "l2_process": "Materials Management and Logistics > Manage Outbound Materials Management > Plan and Manage Shipments and Loads",
       "taxonomy_l3": [
         "Order to Cash > Materials Management and Logistics > Manage Outbound Materials Management > Plan and Manage Shipments and Loads"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Send Shipping Notification",
@@ -314,7 +316,8 @@
       "l2_process": "Materials Management and Logistics > Manage Outbound Materials Management > Communicate Shipping Messages and Updates with Trading Partners",
       "taxonomy_l3": [
         "Order to Cash > Materials Management and Logistics > Manage Outbound Materials Management > Communicate Shipping Messages and Updates with Trading Partners"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create International Shipment",
@@ -374,7 +377,8 @@
       "l2_process": "Materials Management and Logistics > Manage Outbound Materials Management > Manage International Trade Orders and Shipments",
       "taxonomy_l3": [
         "Order to Cash > Materials Management and Logistics > Manage Outbound Materials Management > Manage International Trade Orders and Shipments"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Monitor Shipment Status",
@@ -434,7 +438,8 @@
       "l2_process": "Materials Management and Logistics > Manage Outbound Materials Management > Monitor Fulfillment Status",
       "taxonomy_l3": [
         "Order to Cash > Materials Management and Logistics > Manage Outbound Materials Management > Monitor Fulfillment Status"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Pick Production Components",
@@ -494,7 +499,8 @@
       "l2_process": "Materials Management and Logistics > Manage Value-Added Services > Pick Production Components/Ingredients",
       "taxonomy_l3": [
         "Order to Cash > Materials Management and Logistics > Manage Value-Added Services > Pick Production Components/Ingredients"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Capture Genealogy Data",
@@ -554,7 +560,8 @@
       "l2_process": "Materials Management and Logistics > Manage Value-Added Services > Capture Genealogy Data",
       "taxonomy_l3": [
         "Order to Cash > Materials Management and Logistics > Manage Value-Added Services > Capture Genealogy Data"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Analyze MML Performance",
@@ -613,7 +620,8 @@
       "l2_process": "Materials Management and Logistics > Analyze Materials Management and Logistics > Analyze Materials Management and Logistics Performance",
       "taxonomy_l3": [
         "Order to Cash > Materials Management and Logistics > Analyze Materials Management and Logistics > Analyze Materials Management and Logistics Performance"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Set Up Transportation Workflow",
@@ -672,7 +680,8 @@
       "l2_process": "Transportation Management > Manage Transportation Network > Set Up Workflow",
       "taxonomy_l3": [
         "Order to Cash > Transportation Management > Manage Transportation Network > Set Up Workflow"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Prepare for Transportation Bid",
@@ -731,7 +740,8 @@
       "l2_process": "Transportation Management > Manage Transportation Sourcing > Prepare for Bid",
       "taxonomy_l3": [
         "Order to Cash > Transportation Management > Manage Transportation Sourcing > Prepare for Bid"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create Transportation Bid",
@@ -791,7 +801,8 @@
       "l2_process": "Transportation Management > Manage Transportation Sourcing > Create Bid",
       "taxonomy_l3": [
         "Order to Cash > Transportation Management > Manage Transportation Sourcing > Create Bid"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Analyze Transportation Bid",
@@ -851,7 +862,8 @@
       "l2_process": "Transportation Management > Manage Transportation Sourcing > Analyze Bid",
       "taxonomy_l3": [
         "Order to Cash > Transportation Management > Manage Transportation Sourcing > Analyze Bid"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Award Transportation Bid",
@@ -911,7 +923,8 @@
       "l2_process": "Transportation Management > Manage Transportation Sourcing > Award Bid",
       "taxonomy_l3": [
         "Order to Cash > Transportation Management > Manage Transportation Sourcing > Award Bid"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Generate Transportation Rates",
@@ -971,7 +984,8 @@
       "l2_process": "Transportation Management > Manage Transportation Sourcing > Generate Rates",
       "taxonomy_l3": [
         "Order to Cash > Transportation Management > Manage Transportation Sourcing > Generate Rates"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Capture Transportation Order",
@@ -1031,7 +1045,8 @@
       "l2_process": "Transportation Management > Manage Transportation Orders > Capture Transportation Orders",
       "taxonomy_l3": [
         "Order to Cash > Transportation Management > Manage Transportation Orders > Capture Transportation Orders"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Process Transportation Order",
@@ -1091,7 +1106,8 @@
       "l2_process": "Transportation Management > Manage Transportation Orders > Process Transportation Orders",
       "taxonomy_l3": [
         "Order to Cash > Transportation Management > Manage Transportation Orders > Process Transportation Orders"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Change Transportation Order",
@@ -1151,7 +1167,8 @@
       "l2_process": "Transportation Management > Manage Transportation Orders > Change Transportation Orders",
       "taxonomy_l3": [
         "Order to Cash > Transportation Management > Manage Transportation Orders > Change Transportation Orders"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Plan and Optimize Shipments",
@@ -1211,7 +1228,8 @@
       "l2_process": "Transportation Management > Manage Shipment Planning and Optimization > Plan and Optimize Shipments",
       "taxonomy_l3": [
         "Order to Cash > Transportation Management > Manage Shipment Planning and Optimization > Plan and Optimize Shipments"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Manage Shipment Booking",
@@ -1271,7 +1289,8 @@
       "l2_process": "Transportation Management > Manage Booking / Tendering > Manage Shipment Booking / Tendering",
       "taxonomy_l3": [
         "Order to Cash > Transportation Management > Manage Booking / Tendering > Manage Shipment Booking / Tendering"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Manage Shipment Appointment",
@@ -1331,7 +1350,8 @@
       "l2_process": "Transportation Management > Manage Booking / Tendering > Manage Shipment Appointments",
       "taxonomy_l3": [
         "Order to Cash > Transportation Management > Manage Booking / Tendering > Manage Shipment Appointments"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Export Shipments to External System",
@@ -1391,7 +1411,8 @@
       "l2_process": "Order to Cash > Transportation Management > Manage Booking / Tendering > Export Shipments Information to Eernal Systems",
       "taxonomy_l3": [
         "Order to Cash > Transportation Management > Manage Booking / Tendering > Export Shipments Information to Eernal Systems"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Track Shipment and Manage Events",
@@ -1451,7 +1472,8 @@
       "l2_process": "Order to Cash > Transportation Management > Track Shipments and Manage Events > Manage Tracking and Events",
       "taxonomy_l3": [
         "Order to Cash > Transportation Management > Track Shipments and Manage Events > Manage Tracking and Events"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Manage Fleet Trucks and Capacity",
@@ -1511,7 +1533,8 @@
       "l2_process": "Order to Cash > Transportation Management > Manage Fleet > Manage Fleet Trucks, Capacity and Availability",
       "taxonomy_l3": [
         "Order to Cash > Transportation Management > Manage Fleet > Manage Fleet Trucks, Capacity and Availability"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Manage Freight Invoices",
@@ -1571,7 +1594,8 @@
       "l2_process": "Order to Cash > Transportation Management > Manage Freight Payment and Audit > Manage Freight Invoices",
       "taxonomy_l3": [
         "Order to Cash > Transportation Management > Manage Freight Payment and Audit > Manage Freight Invoices"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Manage Freight Payments",
@@ -1631,7 +1655,8 @@
       "l2_process": "Order to Cash > Transportation Management > Manage Freight Payment and Audit > Manage Freight Payments",
       "taxonomy_l3": [
         "Order to Cash > Transportation Management > Manage Freight Payment and Audit > Manage Freight Payments"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Analyze Transportation Management",
@@ -1691,7 +1716,8 @@
       "l2_process": "Order to Cash > Transportation Management > Analyze Transportation Management",
       "taxonomy_l3": [
         "Order to Cash > Transportation Management > Analyze Transportation Management"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     }
   ]
 }

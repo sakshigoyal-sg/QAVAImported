@@ -22,7 +22,7 @@
   },
   "test_cases": [
     {
-      "tc_name": "Create and Submit Talent Profile with Valid Data — Profile Management",
+      "tc_name": "Create and Submit Talent Profile with Valid Data \u2014 Profile Management",
       "test_type": "Positive",
       "priority": "P2",
       "preconditions": [
@@ -72,10 +72,12 @@
           "expected_result": "Talent Profile status changes to Active, Submitted, or Approved as expected"
         }
       ],
-      "expected_final_outcome": "Talent Profile is successfully created and submitted in Profile Management. Status reflects successful processing and record is visible in the Profile Management list view."
+      "expected_final_outcome": "Talent Profile is successfully created and submitted in Profile Management. Status reflects successful processing and record is visible in the Profile Management list view.",
+      "tc_id": "kb_a404c-001",
+      "lifecycle_status": "Generated"
     },
     {
-      "tc_name": "Submit Talent Profile Without Required Profile Type — Profile Management",
+      "tc_name": "Submit Talent Profile Without Required Profile Type \u2014 Profile Management",
       "test_type": "Negative",
       "priority": "P2",
       "preconditions": [
@@ -125,10 +127,12 @@
           "expected_result": "System displays validation error: 'Profile Type is required.' Record is NOT saved. User remains on the form."
         }
       ],
-      "expected_final_outcome": "Oracle Fusion prevents submission of Talent Profile without the required Profile Type. An inline or banner validation error is shown and the record is not persisted."
+      "expected_final_outcome": "Oracle Fusion prevents submission of Talent Profile without the required Profile Type. An inline or banner validation error is shown and the record is not persisted.",
+      "tc_id": "kb_a404c-002",
+      "lifecycle_status": "Generated"
     },
     {
-      "tc_name": "Create Profile with 30 Competencies at Maximum Rating — Profile Management",
+      "tc_name": "Create Profile with 30 Competencies at Maximum Rating \u2014 Profile Management",
       "test_type": "Boundary",
       "priority": "P3",
       "preconditions": [
@@ -178,7 +182,9 @@
           "expected_result": "System either accepts the boundary input with correct record creation, or displays a clear, user-friendly error indicating the boundary limit"
         }
       ],
-      "expected_final_outcome": "Oracle Fusion handles the boundary condition for Talent Profile gracefully — either persisting valid boundary data or returning a descriptive validation message without crashing or losing data."
+      "expected_final_outcome": "Oracle Fusion handles the boundary condition for Talent Profile gracefully \u2014 either persisting valid boundary data or returning a descriptive validation message without crashing or losing data.",
+      "tc_id": "kb_a404c-003",
+      "lifecycle_status": "Generated"
     }
   ]
 }

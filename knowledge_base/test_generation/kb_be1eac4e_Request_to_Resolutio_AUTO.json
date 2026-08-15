@@ -176,7 +176,7 @@
         }
       ],
       "expected_final_outcome": "The new self\u2011service user is successfully registered, activated, and can log in to the Oracle Fusion Cloud Self\u2011Service portal using the temporary password",
-      "tc_id": "GAP-002",
+      "tc_id": "be1eac4e-001",
       "scenario_id": "GAP-2",
       "requirement_id": "GAP-2",
       "l2_process": "Customer Service > Manage Customer Self-Service Users > Manage Registration, Authentication and Login",
@@ -184,7 +184,8 @@
         "Request to Resolution > Customer Service > Manage Customer Self-Service Users > Manage Registration, Authentication and Login"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create and Resolve Customer Service Activity",
@@ -278,7 +279,7 @@
         }
       ],
       "expected_final_outcome": "Customer Service Activity is successfully created, resolved, and recorded with correct status and resolution details, demonstrating end-to-end functionality of the Manage Customer Service Activities process",
-      "tc_id": "GAP-012",
+      "tc_id": "be1eac4e-002",
       "scenario_id": "GAP-12",
       "requirement_id": "GAP-12",
       "l2_process": "Customer Service > Deliver Customer Care > Manage Customer Service Activities",
@@ -286,7 +287,8 @@
         "Request to Resolution > Customer Service > Deliver Customer Care > Manage Customer Service Activities"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

@@ -82,7 +82,8 @@
       "taxonomy_l3": [
         "Record to Report > Financial Control > Manage Revenue > Reconcile Revenue with Billing Information",
         "Acquire to Retire > Asset Lifecycle Management > Acquire Assets > Record Asset Acquisition"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_id": "GHR-002",
@@ -126,7 +127,8 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Track Asset Assignment and Location",
         "Hire to Retire > Employee Lifecycle > Add Resources > Hire or Rehire an Employee"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_id": "GHR-003",
@@ -152,7 +154,8 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Acquire Assets > Record Asset Acquisition",
         "Acquire to Retire > Asset Lifecycle Management > Retire Assets > Record Asset Retirement"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     }
   ]
 }

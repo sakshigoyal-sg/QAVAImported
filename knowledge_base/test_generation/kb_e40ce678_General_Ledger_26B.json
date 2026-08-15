@@ -75,7 +75,8 @@
       "taxonomy_l3": [
         "Record to Report > Financial Control > Capture Transactions > Post Journal Entries and Update Ledger Balances",
         "Record to Report > Financial Control > Manage Direct Taxes > Prepare Tax Journal Entry"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_id": "GL-002",
@@ -113,7 +114,8 @@
       "taxonomy_l3": [
         "Order to Cash > Receivables > Manage Accounts Receivable Balances > Close Receivables Accounting Period",
         "Record to Report > Financial Control > Manage Revenue > Close Revenue Accounting Period"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_id": "GL-003",
@@ -139,7 +141,8 @@
       "taxonomy_l3": [
         "Record to Report > Financial Control > Capture Transactions > Post Journal Entries and Update Ledger Balances",
         "Hire to Retire > Applicant Lifecycle > Create and Manage Job Requisitions > Post Job Requisitions"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     }
   ]
 }

@@ -148,7 +148,7 @@
         }
       ],
       "expected_final_outcome": "Loyalty objective is successfully defined, saved, and displayed in the objectives list for the selected Loyalty Strategy",
-      "tc_id": "GAP-007",
+      "tc_id": "b92c6c4e-001",
       "scenario_id": "GAP-7",
       "requirement_id": "GAP-7",
       "l2_process": "Marketing > Define Loyalty Strategy > Define Loyalty Objectives",
@@ -156,7 +156,8 @@
         "Target to Lead > Marketing > Define Loyalty Strategy > Define Loyalty Objectives"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

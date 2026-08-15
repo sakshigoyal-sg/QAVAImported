@@ -141,7 +141,9 @@
       "taxonomy_l3": [
         "Source to Pay > Purchasing > Manage Purchase Orders > Create Purchase Order",
         "Acquire to Retire > Lease Management > Manage Leased Assets > Create Lease"
-      ]
+      ],
+      "tc_id": "6e3218be-001",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Back-to-Back Supply Creation Failure due to Insufficient On\u2011Hand Inventory",
@@ -171,7 +173,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Perform Asset Physical Inventory",
         "Order to Cash > Order Fulfillment > Manage Fulfilment > Fulfill From Inventory"
-      ]
+      ],
+      "tc_id": "6e3218be-002",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Forward Flow Supply Order Generation for Contract Manufacturing",
@@ -205,7 +209,9 @@
       "taxonomy_l3": [
         "Plan to Produce > Supply Chain Planning > Manage Planning Collaboration > Manage Contract Manufacturing Collaboration",
         "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Contract Maintenance"
-      ]
+      ],
+      "tc_id": "6e3218be-003",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Forward Flow Failure when Work Method Mismatch",
@@ -235,7 +241,9 @@
       "taxonomy_l3": [
         "Plan to Produce > Supply Chain Planning > Manage Planning Collaboration > Manage Contract Manufacturing Collaboration",
         "Acquire to Retire > Asset Lifecycle Management > Acquire Assets > Determine Method of Asset Acquisition"
-      ]
+      ],
+      "tc_id": "6e3218be-004",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Kanban Pull Sequence \u2013 Automatic Replenishment Trigger",
@@ -269,7 +277,9 @@
       "taxonomy_l3": [
         "Plan to Produce > Supply Chain Planning > Manage Replenishment Planning > Maintain Replenishment Planning Process",
         "Plan to Produce > Supply Chain Planning > Manage Replenishment Planning > Manage Replenishment Planning Inputs"
-      ]
+      ],
+      "tc_id": "6e3218be-005",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Kanban Pull Sequence \u2013 No Replenishment When Inventory Above Minimum",
@@ -299,7 +309,9 @@
       "taxonomy_l3": [
         "Order to Cash > Materials Management and Logistics > Manage Inventory Operations > Plan Inventory Replenishment",
         "Plan to Produce > Supply Chain Planning > Manage Replenishment Planning > Maintain Replenishment Planning Process"
-      ]
+      ],
+      "tc_id": "6e3218be-006",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Backflush Component Entry via Handheld Device",
@@ -333,7 +345,9 @@
       "taxonomy_l3": [
         "Order to Cash > Materials Management and Logistics > Manage Value-Added Services > Put Away Manufacturing Finished Goods",
         "Plan to Produce > Supply Chain Planning > Manage Planning Collaboration > Manage Contract Manufacturing Collaboration"
-      ]
+      ],
+      "tc_id": "6e3218be-007",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Backflush Component Entry Failure \u2013 Invalid Lot Number",
@@ -363,7 +377,9 @@
       "taxonomy_l3": [
         "Order to Cash > Materials Management and Logistics > Manage Value-Added Services > Put Away Manufacturing Finished Goods",
         "Plan to Produce > Supply Chain Planning > Manage Planning Collaboration > Manage Contract Manufacturing Collaboration"
-      ]
+      ],
+      "tc_id": "6e3218be-008",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Track Parent and Child Lots for Multi\u2011Run Batch Production",
@@ -397,7 +413,9 @@
       "taxonomy_l3": [
         "Plan to Produce > Production > Manage Production > Sequence and Manage Flow Based Production",
         "Plan to Produce > Production > Execute Production > Execute Flow Based Production"
-      ]
+      ],
+      "tc_id": "6e3218be-009",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Lot Tracking Exception \u2013 Missing Parent Lot Reference",
@@ -427,7 +445,9 @@
       "taxonomy_l3": [
         "Order to Cash > Materials Management and Logistics > Manage Value-Added Services > Put Away Manufacturing Finished Goods",
         "Order to Cash > Transportation Management > Track Shipments and Manage Events > Manage Tracking and Events"
-      ]
+      ],
+      "tc_id": "6e3218be-010",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Mixed\u2011Mode Manufacturing \u2013 Discrete and Process Operations in Same Plant",
@@ -465,7 +485,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Transfer Worker within the Same Legal Entity",
         "Order to Cash > Materials Management and Logistics > Manage Value-Added Services > Put Away Manufacturing Finished Goods"
-      ]
+      ],
+      "tc_id": "6e3218be-011",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Mixed\u2011Mode Manufacturing Configuration Error \u2013 Missing Process Definition",
@@ -495,7 +517,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Configuration Updates",
         "Lead to Order > Sales > Manage Sales Operations > Manage Configuration for Sales Planning & Forecasting"
-      ]
+      ],
+      "tc_id": "6e3218be-012",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Integration Test \u2013 Supply Order Sent from Supply Planning to SCO",
@@ -529,7 +553,9 @@
       "taxonomy_l3": [
         "Plan to Produce > Supply Chain Planning > Analyze Supply Chain Planning > Generate Supply Chain Planning Intelligence",
         "Plan to Produce > Supply Chain Planning > Analyze Supply Chain Planning > Analyze Supply Chain Planning Performance"
-      ]
+      ],
+      "tc_id": "6e3218be-013",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Integration Failure \u2013 SCO Unavailable During Supply Order Creation",
@@ -563,7 +589,9 @@
       "taxonomy_l3": [
         "Plan to Produce > Supply Chain Planning > Analyze Supply Chain Planning > Generate Supply Chain Planning Intelligence",
         "Plan to Produce > Supply Chain Planning > Analyze Supply Chain Planning > Analyze Supply Chain Planning Performance"
-      ]
+      ],
+      "tc_id": "6e3218be-014",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Reconciliation \u2013 Verify Inventory Adjustment After Back-to-Back Supply Completion",
@@ -593,7 +621,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Perform Asset Physical Inventory",
         "Order to Cash > Order Fulfillment > Manage Fulfilment > Fulfill From Inventory"
-      ]
+      ],
+      "tc_id": "6e3218be-015",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Reconciliation Exception \u2013 Negative Inventory Detected After Supply Order",
@@ -623,7 +653,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Perform Asset Physical Inventory",
         "Lead to Order > Sales > Pursue Leads and Opportunities > Optimize All Automated Lead to Order Campaigns"
-      ]
+      ],
+      "tc_id": "6e3218be-016",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Configuration \u2013 Enable Global Work Definitions for Multi\u2011Plant Operations",
@@ -661,7 +693,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Maintenance Work Orders",
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Configuration Updates"
-      ]
+      ],
+      "tc_id": "6e3218be-017",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Configuration Error \u2013 Duplicate Global Work Definition ID",
@@ -691,7 +725,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Maintenance Work Orders",
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Configuration Updates"
-      ]
+      ],
+      "tc_id": "6e3218be-018",
+      "lifecycle_status": "Generated"
     }
   ],
   "review_status": "approved",

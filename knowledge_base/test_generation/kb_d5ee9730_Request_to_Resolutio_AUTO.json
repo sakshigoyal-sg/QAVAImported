@@ -169,7 +169,7 @@
         }
       ],
       "expected_final_outcome": "The hierarchy relationship is successfully created and displayed under the self\u2011service user's 'Hierarchy Relationships' tab, confirming correct linkage between the user and the parent account.",
-      "tc_id": "GAP-004",
+      "tc_id": "d5ee9730-001",
       "scenario_id": "GAP-4",
       "requirement_id": "GAP-4",
       "l2_process": "Customer Service > Manage Customer Self-Service Users > Manage Hierarchy Relationships",
@@ -177,7 +177,8 @@
         "Request to Resolution > Customer Service > Manage Customer Self-Service Users > Manage Hierarchy Relationships"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Offer Cross-Sell/Upsell to Customer after Service Request",
@@ -263,7 +264,7 @@
         }
       ],
       "expected_final_outcome": "Cross-sell/upsell offer is successfully created, an opportunity appears with correct details, and the original service request status is updated to 'Offered'",
-      "tc_id": "GAP-014",
+      "tc_id": "d5ee9730-002",
       "scenario_id": "GAP-14",
       "requirement_id": "GAP-14",
       "l2_process": "Customer Service > Deliver Customer Care > Offer Cross-Sell or Upsell",
@@ -271,7 +272,8 @@
         "Request to Resolution > Customer Service > Deliver Customer Care > Offer Cross-Sell or Upsell"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

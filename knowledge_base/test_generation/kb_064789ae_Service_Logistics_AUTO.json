@@ -137,7 +137,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Establish Service Level Agreements",
         "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Portfolio > Conduct Feasibility Study for Each New, Changed or Decommissioned Service"
-      ]
+      ],
+      "tc_id": "064789ae-001",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Service Logistics Part Receipt",
@@ -171,7 +173,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Establish Service Level Agreements",
         "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Portfolio > Conduct Feasibility Study for Each New, Changed or Decommissioned Service"
-      ]
+      ],
+      "tc_id": "064789ae-002",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Service Logistics Field Service Billing",
@@ -205,7 +209,9 @@
       "taxonomy_l3": [
         "Request to Resolution > Customer Service > Analyze Customer Service > Analyze Field Service Performance",
         "Request to Resolution > Field Service > Deliver Field Service > Schedule and Dispatch Onsite Field Service"
-      ]
+      ],
+      "tc_id": "064789ae-003",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Invalid Part Number",
@@ -235,7 +241,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Establish Service Level Agreements",
         "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Portfolio > Conduct Feasibility Study for Each New, Changed or Decommissioned Service"
-      ]
+      ],
+      "tc_id": "064789ae-004",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Pick Wave Creation",
@@ -269,7 +277,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Establish Service Level Agreements",
         "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Portfolio > Conduct Feasibility Study for Each New, Changed or Decommissioned Service"
-      ]
+      ],
+      "tc_id": "064789ae-005",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Pick Wave Optimization",
@@ -303,7 +313,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Establish Service Level Agreements",
         "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Portfolio > Conduct Feasibility Study for Each New, Changed or Decommissioned Service"
-      ]
+      ],
+      "tc_id": "064789ae-006",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Invalid Shipment Line",
@@ -333,7 +345,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Establish Service Level Agreements",
         "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Portfolio > Conduct Feasibility Study for Each New, Changed or Decommissioned Service"
-      ]
+      ],
+      "tc_id": "064789ae-007",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Service Estimate Approval",
@@ -367,7 +381,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Establish Service Level Agreements",
         "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Portfolio > Conduct Feasibility Study for Each New, Changed or Decommissioned Service"
-      ]
+      ],
+      "tc_id": "064789ae-008",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Trunk Stock Management",
@@ -401,7 +417,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Establish Service Level Agreements",
         "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Portfolio > Conduct Feasibility Study for Each New, Changed or Decommissioned Service"
-      ]
+      ],
+      "tc_id": "064789ae-009",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Stocking Location Assignment",
@@ -435,7 +453,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Track Asset Assignment and Location",
         "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Establish Service Level Agreements"
-      ]
+      ],
+      "tc_id": "064789ae-010",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Invalid Stocking Location",
@@ -465,7 +485,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Track Asset Assignment and Location",
         "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Establish Service Level Agreements"
-      ]
+      ],
+      "tc_id": "064789ae-011",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Credit Card Payment Method",
@@ -499,7 +521,9 @@
       "taxonomy_l3": [
         "Source to Pay > Payables > Manage Expenses > Manage Credit Card Data",
         "Acquire to Retire > Asset Lifecycle Management > Acquire Assets > Determine Method of Asset Acquisition"
-      ]
+      ],
+      "tc_id": "064789ae-012",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Serial Number Validation",
@@ -533,7 +557,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Establish Service Level Agreements",
         "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Portfolio > Conduct Feasibility Study for Each New, Changed or Decommissioned Service"
-      ]
+      ],
+      "tc_id": "064789ae-013",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Ship Method Schedules",
@@ -567,7 +593,9 @@
       "taxonomy_l3": [
         "Request to Resolution > Customer Service > Manage Customer Service > Manage Customer Service Schedules",
         "Acquire to Retire > Asset Lifecycle Management > Acquire Assets > Determine Method of Asset Acquisition"
-      ]
+      ],
+      "tc_id": "064789ae-014",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Receive Part UI",
@@ -601,7 +629,9 @@
       "taxonomy_l3": [
         "Source to Pay > Purchasing > Track and Manage Delivery of Goods and Services > Receive Goods or Service",
         "Acquire to Retire > Asset Lifecycle Management > Acquire Assets > Receive and Accept Asset"
-      ]
+      ],
+      "tc_id": "064789ae-015",
+      "lifecycle_status": "Generated"
     }
   ],
   "review_status": "approved",

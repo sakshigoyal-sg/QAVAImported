@@ -162,7 +162,7 @@
         }
       ],
       "expected_final_outcome": "The collections dispute D12345 is successfully approved, status updates to Approved, and no errors are encountered throughout the process",
-      "tc_id": "GAP-007",
+      "tc_id": "9ff4537e-001",
       "scenario_id": "GAP-7",
       "requirement_id": "GAP-7",
       "l2_process": "Receivables > Manage Collections > Process Collections Disputes",
@@ -170,7 +170,8 @@
         "Order to Cash > Receivables > Manage Collections > Process Collections Disputes"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

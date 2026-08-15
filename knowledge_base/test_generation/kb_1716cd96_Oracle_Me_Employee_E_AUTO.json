@@ -149,7 +149,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Employee Lifecycle > Add Resources > Hire or Rehire an Employee",
         "Hire to Retire > Employee Lifecycle > Manage Labor Relations > Manage Mass Employee Communications"
-      ]
+      ],
+      "tc_id": "1716cd96-001",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Cash Spot Award Minimum/Maximum Limit Enforcement",
@@ -183,7 +185,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Employee Lifecycle > Add Resources > Hire or Rehire an Employee",
         "Hire to Retire > Employee Lifecycle > Manage Labor Relations > Manage Mass Employee Communications"
-      ]
+      ],
+      "tc_id": "1716cd96-002",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Cash Awards for Service Anniversaries",
@@ -217,7 +221,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Establish Service Level Agreements",
         "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Portfolio > Conduct Feasibility Study for Each New, Changed or Decommissioned Service"
-      ]
+      ],
+      "tc_id": "1716cd96-003",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Configurable Seniority Date for Anniversary Awards",
@@ -251,7 +257,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Employee Lifecycle > Add Resources > Hire or Rehire an Employee",
         "Hire to Retire > Employee Lifecycle > Manage Workforce Records > Manage Seniority Dates"
-      ]
+      ],
+      "tc_id": "1716cd96-004",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Manager Alert on Employee Self\u2011Rating of Skill",
@@ -285,7 +293,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Employee Lifecycle > Add Resources > Hire or Rehire an Employee",
         "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Add or Change Manager"
-      ]
+      ],
+      "tc_id": "1716cd96-005",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Display Business Driver, Capability, and Domain on Rating Guidance",
@@ -315,7 +325,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Establish Cloud Service Governance > Generate Cloud Service Strategy > Approve/ Reject Business Case",
         "Cloud Service Management > Optimise Business Adoption of Cloud Services > Evaluate Proposed Cloud Service Updates > Create Proposal in Response to Business event/ Opportunity"
-      ]
+      ],
+      "tc_id": "1716cd96-006",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Personalized Learning Guidance via Grow Coach",
@@ -345,7 +357,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Employee Lifecycle > Add Resources > Hire or Rehire an Employee",
         "Hire to Retire > Employee Lifecycle > Manage Labor Relations > Manage Mass Employee Communications"
-      ]
+      ],
+      "tc_id": "1716cd96-007",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Express Communication Teams Integration",
@@ -379,7 +393,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Portfolio > Communicate to Governance Board",
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Integration Updates"
-      ]
+      ],
+      "tc_id": "1716cd96-008",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "AI Recommendations for Key Communications (Redwood)",
@@ -413,7 +429,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Employee Lifecycle > Manage Labor Relations > Manage Mass Employee Communications",
         "Hire to Retire > Employee Lifecycle > Add Resources > Hire or Rehire an Employee"
-      ]
+      ],
+      "tc_id": "1716cd96-009",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Reporting on Celebrate Posted Recognitions Columns",
@@ -443,7 +461,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Maintain Asset Financial and Reporting Attributes",
         "Acquire to Retire > Asset Lifecycle Management > Analyze Asset Lifecycle Management > Generate Asset Lifecycle Management Intelligence"
-      ]
+      ],
+      "tc_id": "1716cd96-010",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Journey Workflow Completion for Employee Onboarding",
@@ -477,7 +497,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Applicant Lifecycle > Onboard Resources > Manage Onboarding Journeys",
         "Hire to Retire > Applicant Lifecycle > Onboard Resources > Complete New Hire Onboarding"
-      ]
+      ],
+      "tc_id": "1716cd96-011",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Capture Employee Sentiment via Touchpoints",
@@ -511,7 +533,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Employee Lifecycle > Add Resources > Hire or Rehire an Employee",
         "Hire to Retire > Employee Lifecycle > Manage Labor Relations > Manage Mass Employee Communications"
-      ]
+      ],
+      "tc_id": "1716cd96-012",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Search and View Employee Profile in Connections Directory",
@@ -541,7 +565,9 @@
       "taxonomy_l3": [
         "Source to Pay > Payables > Manage Expenses > Maintain Employee Profile",
         "Hire to Retire > Applicant Lifecycle > Manage Candidate Experience > Search Jobs"
-      ]
+      ],
+      "tc_id": "1716cd96-013",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Redwood Experience: Custom Questions for Employee Event Invitations",
@@ -575,7 +601,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Portfolio > Communicate to Governance Board",
         "Hire to Retire > Employee Lifecycle > Add Resources > Hire or Rehire an Employee"
-      ]
+      ],
+      "tc_id": "1716cd96-014",
+      "lifecycle_status": "Generated"
     }
   ],
   "review_status": "approved",

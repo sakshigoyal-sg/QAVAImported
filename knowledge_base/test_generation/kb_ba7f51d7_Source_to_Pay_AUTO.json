@@ -154,7 +154,7 @@
         }
       ],
       "expected_final_outcome": "Supplier item ITEM98765 is successfully created for supplier SUP12345 and is displayed in the Manage Supplier Item Information list with accurate details.",
-      "tc_id": "GAP-010",
+      "tc_id": "ba7f51d7-001",
       "scenario_id": "GAP-10",
       "requirement_id": "GAP-10",
       "l2_process": "Sourcing > Manage Supplier Information > Manage Supplier Item Information",
@@ -162,7 +162,8 @@
         "Source to Pay > Sourcing > Manage Supplier Information > Manage Supplier Item Information"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

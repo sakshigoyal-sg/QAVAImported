@@ -149,7 +149,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Rewards Lifecycle > Plan Compensation Strategy > Analyze Compensation Market Data",
         "Hire to Retire > Rewards Lifecycle > Plan Compensation Strategy > Analyze Sales Compensation Incentive Plans"
-      ]
+      ],
+      "tc_id": "5493debd-001",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Assign Individual Compensation Plan via Transfer HR action",
@@ -183,7 +185,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Rewards Lifecycle > Plan Compensation Strategy > Analyze Sales Compensation Incentive Plans",
         "Hire to Retire > Rewards Lifecycle > Define and Manage Compensation > Manage Individual Compensation"
-      ]
+      ],
+      "tc_id": "5493debd-002",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Allocate off\u2011cycle bonus award and verify compensation history",
@@ -217,7 +221,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Rewards Lifecycle > Plan Compensation Strategy > Analyze Sales Compensation Incentive Plans",
         "Hire to Retire > Rewards Lifecycle > Define and Manage Compensation > Manage Individual Compensation"
-      ]
+      ],
+      "tc_id": "5493debd-003",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Eligibility criteria enforcement \u2013 performance rating threshold",
@@ -243,7 +249,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Rewards Lifecycle > Plan Compensation Strategy > Analyze Performance Incentive Plans",
         "Hire to Retire > Rewards Lifecycle > Plan Compensation Strategy > Analyze Sales Compensation Incentive Plans"
-      ]
+      ],
+      "tc_id": "5493debd-004",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Approval hierarchy processing for individual award",
@@ -277,7 +285,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Rewards Lifecycle > Plan Compensation Strategy > Analyze Sales Compensation Incentive Plans",
         "Hire to Retire > Rewards Lifecycle > Define and Manage Compensation > Manage Individual Compensation"
-      ]
+      ],
+      "tc_id": "5493debd-005",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Formula\u2011driven start and end dates for allocation",
@@ -307,7 +317,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Employee Lifecycle > Add Resources > Manage Employment Start Dates",
         "Hire to Retire > Rewards Lifecycle > Plan Compensation Strategy > Analyze Sales Compensation Incentive Plans"
-      ]
+      ],
+      "tc_id": "5493debd-006",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create non\u2011recurring voluntary deduction for one\u2011time charitable contribution",
@@ -337,7 +349,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Rewards Lifecycle > Plan Compensation Strategy > Analyze Sales Compensation Incentive Plans",
         "Lead to Order > Sales > Manage Incentive Compensation > Manage Incentive Compensation Processes and Workload"
-      ]
+      ],
+      "tc_id": "5493debd-007",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Configure reward points program and verify monthly credit",
@@ -367,7 +381,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Rewards Lifecycle > Plan Compensation Strategy > Analyze Sales Compensation Incentive Plans",
         "Lead to Order > Sales > Manage Incentive Compensation > Model and Configure Incentive Plans"
-      ]
+      ],
+      "tc_id": "5493debd-008",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Redeem points to cash and verify payroll conversion",
@@ -401,7 +417,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Rewards Lifecycle > Plan Compensation Strategy > Analyze Sales Compensation Incentive Plans",
         "Lead to Order > Sales > Manage Incentive Compensation > Manage Incentive Compensation Processes and Workload"
-      ]
+      ],
+      "tc_id": "5493debd-009",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Change base pay using Change Salary quick action",
@@ -435,7 +453,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Rewards Lifecycle > Plan Compensation Strategy > Analyze Sales Compensation Incentive Plans",
         "Hire to Retire > Rewards Lifecycle > Define and Manage Compensation > Compensation Change Statements"
-      ]
+      ],
+      "tc_id": "5493debd-010",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Generate Total Compensation Statement including fringe benefits",
@@ -469,7 +489,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Rewards Lifecycle > Manage Total Compensation > Generate Total Compensation Statements",
         "Hire to Retire > Rewards Lifecycle > Analyze Benefits & Compensation Management > Generate Benefits & Compensation Management Intelligence"
-      ]
+      ],
+      "tc_id": "5493debd-011",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Budget limit enforcement for workforce compensation plan",
@@ -495,7 +517,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Rewards Lifecycle > Plan Compensation Strategy > Analyze Sales Compensation Incentive Plans",
         "Hire to Retire > Rewards Lifecycle > Define and Manage Compensation > Manage Workforce Compensation"
-      ]
+      ],
+      "tc_id": "5493debd-012",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Integration of individual award to payroll processing",
@@ -525,7 +549,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Rewards Lifecycle > Plan Compensation Strategy > Analyze Sales Compensation Incentive Plans",
         "Hire to Retire > Rewards Lifecycle > Define and Manage Compensation > Manage Individual Compensation"
-      ]
+      ],
+      "tc_id": "5493debd-013",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Security restriction \u2013 user without consultant role cannot enable Compensation Management",
@@ -555,7 +581,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Rewards Lifecycle > Plan Compensation Strategy > Analyze Sales Compensation Incentive Plans",
         "Lead to Order > Sales > Manage Incentive Compensation > Manage Incentive Compensation Processes and Workload"
-      ]
+      ],
+      "tc_id": "5493debd-014",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Zero\u2011duration compensation plan (start date equals end date)",
@@ -589,7 +617,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Rewards Lifecycle > Plan Compensation Strategy > Analyze Sales Compensation Incentive Plans",
         "Lead to Order > Sales > Manage Incentive Compensation > Manage Incentive Compensation Processes and Workload"
-      ]
+      ],
+      "tc_id": "5493debd-015",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Validation error on duplicate Legislative Data Group creation",
@@ -619,7 +649,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Rewards Lifecycle > Plan Compensation Strategy > Analyze Compensation Market Data",
         "Hire to Retire > Rewards Lifecycle > Plan Compensation Strategy > Analyze Sales Compensation Incentive Plans"
-      ]
+      ],
+      "tc_id": "5493debd-016",
+      "lifecycle_status": "Generated"
     }
   ],
   "review_status": "approved",

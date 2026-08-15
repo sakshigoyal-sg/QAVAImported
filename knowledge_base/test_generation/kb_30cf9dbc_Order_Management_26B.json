@@ -124,7 +124,8 @@
       "taxonomy_l3": [
         "Hire to Retire > Rewards Lifecycle > Manage Benefits Administration > Manage Claim Reimbursements",
         "Lead to Order > Sales > Pursue Leads and Opportunities > Optimize All Automated Lead to Order Campaigns"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "s_no": 2,
@@ -201,7 +202,8 @@
       "taxonomy_l3": [
         "Hire to Retire > Rewards Lifecycle > Plan Compensation Strategy > Analyze Sales Compensation Incentive Plans",
         "Lead to Order > Sales > Manage Sales Planning and Forecasting > Establish Sales Plan"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "s_no": 3,
@@ -278,7 +280,8 @@
       "taxonomy_l3": [
         "Hire to Retire > Rewards Lifecycle > Plan Compensation Strategy > Analyze Sales Compensation Incentive Plans",
         "Lead to Order > Sales > Manage Sales Planning and Forecasting > Establish Sales Plan"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "s_no": 4,
@@ -355,7 +358,8 @@
       "taxonomy_l3": [
         "Lead to Order > Sales > Pursue Leads and Opportunities > Optimize All Automated Lead to Order Campaigns",
         "Order to Cash > Order Fulfillment > Analyze Order Fulfillment > Generate Order Fulfillment Intelligence"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "s_no": 5,
@@ -432,7 +436,8 @@
       "taxonomy_l3": [
         "Request to Resolution > Customer Service > Manage Customer Service > Manage Customer Service Work",
         "Request to Resolution > Customer Service > Analyze Customer Service > Analyze Field Service Performance"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "s_no": 6,
@@ -497,7 +502,8 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Maintenance Work Orders",
         "Request to Resolution > Customer Service > Manage Customer Service > Manage Customer Service Work"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "s_no": 7,
@@ -568,7 +574,8 @@
       "taxonomy_l3": [
         "Hire to Retire > Rewards Lifecycle > Define and Manage Compensation > Manage Base Pay",
         "Lead to Order > Sales > Pursue Leads and Opportunities > Optimize All Automated Lead to Order Campaigns"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "s_no": 8,
@@ -645,7 +652,8 @@
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Skills and Knowledge > Manage Super User Network",
         "Lead to Order > Sales > Pursue Leads and Opportunities > Optimize All Automated Lead to Order Campaigns"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "s_no": 9,
@@ -710,7 +718,8 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Plan Capital Assets > Forecast Asset Requirements",
         "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Determine Maintenance Requirements"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "s_no": 10,
@@ -787,7 +796,8 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Define Maintainable Asset",
         "Acquire to Retire > Asset Lifecycle Management > Manage Customer Asset Information > Define Customer Asset"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     }
   ]
 }

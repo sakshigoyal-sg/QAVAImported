@@ -22,7 +22,7 @@
   },
   "test_cases": [
     {
-      "tc_name": "Create and Submit Service Channel Session with Valid Data — Digital Customer Service",
+      "tc_name": "Create and Submit Service Channel Session with Valid Data \u2014 Digital Customer Service",
       "test_type": "Positive",
       "priority": "P2",
       "preconditions": [
@@ -72,10 +72,12 @@
           "expected_result": "Service Channel Session status changes to Active, Submitted, or Approved as expected"
         }
       ],
-      "expected_final_outcome": "Service Channel Session is successfully created and submitted in Digital Customer Service. Status reflects successful processing and record is visible in the Digital Customer Service list view."
+      "expected_final_outcome": "Service Channel Session is successfully created and submitted in Digital Customer Service. Status reflects successful processing and record is visible in the Digital Customer Service list view.",
+      "tc_id": "kb_e87b4-001",
+      "lifecycle_status": "Generated"
     },
     {
-      "tc_name": "Submit Service Channel Session Without Required Channel Type — Digital Customer Service",
+      "tc_name": "Submit Service Channel Session Without Required Channel Type \u2014 Digital Customer Service",
       "test_type": "Negative",
       "priority": "P2",
       "preconditions": [
@@ -125,10 +127,12 @@
           "expected_result": "System displays validation error: 'Channel Type is required.' Record is NOT saved. User remains on the form."
         }
       ],
-      "expected_final_outcome": "Oracle Fusion prevents submission of Service Channel Session without the required Channel Type. An inline or banner validation error is shown and the record is not persisted."
+      "expected_final_outcome": "Oracle Fusion prevents submission of Service Channel Session without the required Channel Type. An inline or banner validation error is shown and the record is not persisted.",
+      "tc_id": "kb_e87b4-002",
+      "lifecycle_status": "Generated"
     },
     {
-      "tc_name": "Initiate Chat Session When All Agents Are at Maximum Capacity — Digital Customer Service",
+      "tc_name": "Initiate Chat Session When All Agents Are at Maximum Capacity \u2014 Digital Customer Service",
       "test_type": "Boundary",
       "priority": "P3",
       "preconditions": [
@@ -178,7 +182,9 @@
           "expected_result": "System either accepts the boundary input with correct record creation, or displays a clear, user-friendly error indicating the boundary limit"
         }
       ],
-      "expected_final_outcome": "Oracle Fusion handles the boundary condition for Service Channel Session gracefully — either persisting valid boundary data or returning a descriptive validation message without crashing or losing data."
+      "expected_final_outcome": "Oracle Fusion handles the boundary condition for Service Channel Session gracefully \u2014 either persisting valid boundary data or returning a descriptive validation message without crashing or losing data.",
+      "tc_id": "kb_e87b4-003",
+      "lifecycle_status": "Generated"
     }
   ]
 }

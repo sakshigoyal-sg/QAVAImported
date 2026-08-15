@@ -134,7 +134,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Assign Asset to Custodian",
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Track Asset Assignment and Location"
-      ]
+      ],
+      "tc_id": "3190116d-001",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Assign Goal without Manager Permission",
@@ -164,7 +166,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Assign Asset to Custodian",
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Track Asset Assignment and Location"
-      ]
+      ],
+      "tc_id": "3190116d-002",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Share Goal with Organization and Verify Visibility",
@@ -194,7 +198,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Background Checks with Partner Integration",
         "Hire to Retire > Employee Lifecycle > Manage Workforce Records > Share Data Access"
-      ]
+      ],
+      "tc_id": "3190116d-003",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Copy Manager Goal to Worker and Verify Independent Editing",
@@ -224,7 +230,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Employee Lifecycle > Add Resources > Manage Pending Worker",
         "Hire to Retire > Employee Lifecycle > Add Resources > Place or Renew Placement of a Contingent Worker"
-      ]
+      ],
+      "tc_id": "3190116d-004",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Attempt to Delete Goal with Existing Progress",
@@ -254,7 +262,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Background Checks with Partner Integration",
         "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Manage Existing Assignment"
-      ]
+      ],
+      "tc_id": "3190116d-005",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Add Target Outcomes When Feature Enabled",
@@ -284,7 +294,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Talent Lifecycle > Manage Learning Assignments > Define Target Audience",
         "Target to Lead > Marketing > Develop Tactical Campaigns > Identify Sales Prospects and Target Products"
-      ]
+      ],
+      "tc_id": "3190116d-006",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Add Target Outcomes When Feature Disabled",
@@ -314,7 +326,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Talent Lifecycle > Manage Learning Assignments > Define Target Audience",
         "Target to Lead > Marketing > Develop Tactical Campaigns > Identify Sales Prospects and Target Products"
-      ]
+      ],
+      "tc_id": "3190116d-007",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Mass Assignment of Goal Plan Set to Multiple Workers",
@@ -344,7 +358,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Plan Capital Assets > Establish Capital Plan",
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Track Asset Assignment and Location"
-      ]
+      ],
+      "tc_id": "3190116d-008",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Assign Goal Plan Set Outside Defined Review Period",
@@ -374,7 +390,9 @@
       "taxonomy_l3": [
         "Lead to Order > Sales > Manage Incentive Compensation > Review and Accept Incentive Plan",
         "Acquire to Retire > Asset Lifecycle Management > Plan Capital Assets > Establish Capital Plan"
-      ]
+      ],
+      "tc_id": "3190116d-009",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Worker Updates Goal During Active Review Period",
@@ -404,7 +422,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Establish Cloud Service Governance > Generate Cloud Service Strategy > Review strategies and identify Cloud Enablers",
         "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Financial Framework > Review Performance against Financial KPIs"
-      ]
+      ],
+      "tc_id": "3190116d-010",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Worker Attempts to Edit Completed Goal When Editing Disabled",
@@ -434,7 +454,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Employee Lifecycle > Add Resources > Manage Pending Worker",
         "Hire to Retire > Employee Lifecycle > Add Resources > Place or Renew Placement of a Contingent Worker"
-      ]
+      ],
+      "tc_id": "3190116d-011",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Manager Approves Direct Report's Submitted Goal",
@@ -464,7 +486,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Manage Direct Reports",
         "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Add or Change Manager"
-      ]
+      ],
+      "tc_id": "3190116d-012",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Manager Without Approval Privilege Attempts to Approve Goal",
@@ -494,7 +518,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Acquire Assets > Approve Asset Acquisition Request",
         "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Add or Change Manager"
-      ]
+      ],
+      "tc_id": "3190116d-013",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Checklist Task Routes to Correct Goals Page",
@@ -524,7 +550,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Establish Cloud Service Governance > Generate Cloud Service Strategy > Define Cloud Strategy and Goals",
         "Cloud Service Management > Establish Cloud Service Governance > Generate Cloud Service Strategy > Manage KPIs to Reflect New Strategy and Goals"
-      ]
+      ],
+      "tc_id": "3190116d-014",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Disable Goal Alignment Feature and Verify UI Hide",
@@ -554,7 +582,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Rewards Lifecycle > Manage Stock Plans > Manage Stock Options",
         "Hire to Retire > Talent Lifecycle > Plan Organizational Development Needs > Manage Model Profile"
-      ]
+      ],
+      "tc_id": "3190116d-015",
+      "lifecycle_status": "Generated"
     }
   ],
   "review_status": "approved",

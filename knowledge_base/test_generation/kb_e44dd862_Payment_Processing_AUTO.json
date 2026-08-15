@@ -157,7 +157,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Lease Management > Manage Leased Assets > Create Lease",
         "Cloud Service Management > Optimise Business Adoption of Cloud Services > Evaluate Proposed Cloud Service Updates > Create Proposal in Response to Business event/ Opportunity"
-      ]
+      ],
+      "tc_id": "e44dd862-001",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Process Payment with Mandatory Payment Process Profile",
@@ -195,7 +197,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Mandatory Quarterly Release",
         "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Background Checks with Partner Integration"
-      ]
+      ],
+      "tc_id": "e44dd862-002",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Reject Payment Submission Missing Process Profile",
@@ -229,7 +233,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Establish Cloud Service Governance > Generate Cloud Service Strategy > Approve/ Reject Business Case",
         "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Portfolio > Approve/ Reject Change Request"
-      ]
+      ],
+      "tc_id": "e44dd862-003",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Check Number Sequence Reaches Upper Limit",
@@ -259,7 +265,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Employee Lifecycle > Manage Absences > Manage Absence Processing",
         "Hire to Retire > Rewards Lifecycle > Manage Benefits Administration > Processing Life Events"
-      ]
+      ],
+      "tc_id": "e44dd862-004",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Handle Payment File Validation Exception via Payments Agent",
@@ -293,7 +301,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Lease Management > Manage Leased Assets > Manage Lease Payments",
         "Acquire to Retire > Lease Management > Manage Leased Assets > Process Lease Payments and Accruals"
-      ]
+      ],
+      "tc_id": "e44dd862-005",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Retrieve Payments Flagged with Errors Using Natural Language Query",
@@ -323,7 +333,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Lease Management > Manage Leased Assets > Manage Lease Payments",
         "Acquire to Retire > Lease Management > Manage Leased Assets > Process Lease Payments and Accruals"
-      ]
+      ],
+      "tc_id": "e44dd862-006",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Access Restriction: User Without Supplier Offer Privilege Sees Narrowed Results",
@@ -349,7 +361,9 @@
       "taxonomy_l3": [
         "Risk and Compliance > Risk and Compliance > Manage Risks and Controls > Manage User Access Certification",
         "Cloud Service Management > Manage Cloud Service > Secure Cloud Applications and Data > Manage Access"
-      ]
+      ],
+      "tc_id": "e44dd862-007",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Configure Dynamic Discounting Program and Verify Supplier Candidate Identification",
@@ -379,7 +393,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Set Up and Configure Asset",
         "Acquire to Retire > Asset Lifecycle Management > Manage Customer Asset Information > Configure Customer Asset"
-      ]
+      ],
+      "tc_id": "e44dd862-008",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Submit Payment File via REST API and Verify Acknowledgment",
@@ -409,7 +425,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Integration Updates",
         "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Background Checks with Partner Integration"
-      ]
+      ],
+      "tc_id": "e44dd862-009",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Reconcile Electronic Fund Transfer After Successful Settlement",
@@ -439,7 +457,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Report and Reconcile Asset Activities",
         "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Transfer Worker within the Same Legal Entity"
-      ]
+      ],
+      "tc_id": "e44dd862-010",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Run Historical Supplier Spend Analysis with Default Period",
@@ -465,7 +485,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Background Checks with Partner Integration",
         "Hire to Retire > Employee Lifecycle > Manage Absences > Manage Absence Processing"
-      ]
+      ],
+      "tc_id": "e44dd862-011",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Spend Analysis with Zero and High Spend Thresholds",
@@ -495,7 +517,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Background Checks with Partner Integration",
         "Hire to Retire > Employee Lifecycle > Manage Absences > Manage Absence Processing"
-      ]
+      ],
+      "tc_id": "e44dd862-012",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Assistant Suggests Next Steps for Payment Validation Issue",
@@ -529,7 +553,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Employee Lifecycle > Manage Absences > Manage Absence Processing",
         "Hire to Retire > Employee Lifecycle > Provide Employee Help Desk Support > Capture Issue"
-      ]
+      ],
+      "tc_id": "e44dd862-013",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Configure Virtual Card Payment Format and Verify Document Creation",
@@ -559,7 +585,9 @@
       "taxonomy_l3": [
         "Source to Pay > Purchasing > Manage Procurement Cards > Verify Procurement Card Transactions",
         "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Set Up and Configure Asset"
-      ]
+      ],
+      "tc_id": "e44dd862-014",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Reject Custom Payment Format Not Supported by System",
@@ -585,7 +613,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Establish Cloud Service Governance > Generate Cloud Service Strategy > Approve/ Reject Business Case",
         "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Portfolio > Approve/ Reject Change Request"
-      ]
+      ],
+      "tc_id": "e44dd862-015",
+      "lifecycle_status": "Generated"
     }
   ],
   "review_status": "approved",

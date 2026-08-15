@@ -14,8 +14,8 @@
     "doc_type": "l3_gap_closure",
     "provider": "groq",
     "model": "llama-3.3-70b-versatile",
-    "source_filename": "Hire to Retire — Bulk Coverage Gap Closure",
-    "process_name": "Hire to Retire — Coverage Gap Closure"
+    "source_filename": "Hire to Retire \u2014 Bulk Coverage Gap Closure",
+    "process_name": "Hire to Retire \u2014 Coverage Gap Closure"
   },
   "keywords": [
     "hire to retire",
@@ -24,7 +24,7 @@
   ],
   "summary": "Baseline test cases closing L3 taxonomy coverage gaps for Hire to Retire.",
   "requirements": {
-    "process_name": "Hire to Retire — Coverage Gap Closure",
+    "process_name": "Hire to Retire \u2014 Coverage Gap Closure",
     "module": "Hire to Retire",
     "release": "AUTO",
     "functional_requirements": [
@@ -195,7 +195,8 @@
       "l2_process": "Talent Lifecycle > Manage Worker Performance > Performance Check Ins",
       "taxonomy_l3": [
         "Hire to Retire > Talent Lifecycle > Manage Worker Performance > Performance Check Ins"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Plan Career Path",
@@ -255,7 +256,8 @@
       "l2_process": "Talent Lifecycle > Manage Worker Development > Plan Career Paths & Training Requirements",
       "taxonomy_l3": [
         "Hire to Retire > Talent Lifecycle > Manage Worker Development > Plan Career Paths & Training Requirements"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create Individual Development Plan",
@@ -314,7 +316,8 @@
       "l2_process": "Talent Lifecycle > Manage Worker Development > Manage Individual Development Plan",
       "taxonomy_l3": [
         "Hire to Retire > Talent Lifecycle > Manage Worker Development > Manage Individual Development Plan"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create Catalog Resource",
@@ -373,7 +376,8 @@
       "l2_process": "Talent Lifecycle > Manage Learning Programs > Manage Catalog Resources",
       "taxonomy_l3": [
         "Hire to Retire > Talent Lifecycle > Manage Learning Programs > Manage Catalog Resources"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create Learning Catalog",
@@ -432,7 +436,8 @@
       "l2_process": "Talent Lifecycle > Manage Learning Programs > Manage Learning Catalog",
       "taxonomy_l3": [
         "Hire to Retire > Talent Lifecycle > Manage Learning Programs > Manage Learning Catalog"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Review Learner Participation Test",
@@ -492,7 +497,8 @@
       "l2_process": "Talent Lifecycle > Manage Learning Assignments > Review Learner Participation",
       "taxonomy_l3": [
         "Hire to Retire > Talent Lifecycle > Manage Learning Assignments > Review Learner Participation"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Manage My Team's Learning Assignments Test",
@@ -552,7 +558,8 @@
       "l2_process": "Talent Lifecycle > Manage Learning Assignments > Manage My Team's Learning Assignments",
       "taxonomy_l3": [
         "Hire to Retire > Talent Lifecycle > Manage Learning Assignments > Manage My Team's Learning Assignments"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Manage My Learning Assignments Test",
@@ -612,7 +619,8 @@
       "l2_process": "Talent Lifecycle > Manage Learning Assignments > Manage My Learning Assignments",
       "taxonomy_l3": [
         "Hire to Retire > Talent Lifecycle > Manage Learning Assignments > Manage My Learning Assignments"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create and Manage Video Test",
@@ -672,7 +680,8 @@
       "l2_process": "Talent Lifecycle > Manage Collaborative Learning > Create and Manage Video",
       "taxonomy_l3": [
         "Hire to Retire > Talent Lifecycle > Manage Collaborative Learning > Create and Manage Video"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create and Manage Learning Journey Test",
@@ -732,7 +741,8 @@
       "l2_process": "Talent Lifecycle > Manage Collaborative Learning > Create and Manage Learning Journey",
       "taxonomy_l3": [
         "Hire to Retire > Talent Lifecycle > Manage Collaborative Learning > Create and Manage Learning Journey"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Generate Workforce Development Intelligence Report",
@@ -792,7 +802,8 @@
       "l2_process": "Talent Lifecycle > Analyze Workforce Development > Generate Workforce Development Intelligence",
       "taxonomy_l3": [
         "Hire to Retire > Talent Lifecycle > Analyze Workforce Development > Generate Workforce Development Intelligence"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Analyze Workforce Development Performance Metrics",
@@ -852,7 +863,8 @@
       "l2_process": "Talent Lifecycle > Analyze Workforce Development > Analyze Workforce Development Performance",
       "taxonomy_l3": [
         "Hire to Retire > Talent Lifecycle > Analyze Workforce Development > Analyze Workforce Development Performance"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create and Approve Payroll Transaction",
@@ -912,7 +924,8 @@
       "l2_process": "Rewards Lifecycle - Payroll > Manage Employee Payroll Data > Manage Payroll Transactions",
       "taxonomy_l3": [
         "Hire to Retire > Rewards Lifecycle - Payroll > Manage Employee Payroll Data > Manage Payroll Transactions"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Process Wage Attachment",
@@ -972,7 +985,8 @@
       "l2_process": "Rewards Lifecycle - Payroll > Manage Employee Payroll Data > Process Wage Attachments",
       "taxonomy_l3": [
         "Hire to Retire > Rewards Lifecycle - Payroll > Manage Employee Payroll Data > Process Wage Attachments"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Produce and Distribute On-Cycle Payroll",
@@ -1032,7 +1046,8 @@
       "l2_process": "Rewards Lifecycle - Payroll > Manage On-Cycle Payroll Processing > Produce & Distribute On-Cycle Payroll",
       "taxonomy_l3": [
         "Hire to Retire > Rewards Lifecycle - Payroll > Manage On-Cycle Payroll Processing > Produce & Distribute On-Cycle Payroll"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Validate Cost Distribution Calculation",
@@ -1091,7 +1106,8 @@
       "l2_process": "Rewards Lifecycle - Payroll > Manage On-Cycle Payroll Processing > Calculate Cost Distributions",
       "taxonomy_l3": [
         "Hire to Retire > Rewards Lifecycle - Payroll > Manage On-Cycle Payroll Processing > Calculate Cost Distributions"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Validate Payroll Payment Distribution",
@@ -1150,7 +1166,8 @@
       "l2_process": "Rewards Lifecycle - Payroll > Manage On-Cycle Post Payroll Processing > Distribute Payroll Payments",
       "taxonomy_l3": [
         "Hire to Retire > Rewards Lifecycle - Payroll > Manage On-Cycle Post Payroll Processing > Distribute Payroll Payments"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Validate Third Party Payment Distribution",
@@ -1209,7 +1226,8 @@
       "l2_process": "Rewards Lifecycle - Payroll > Manage On-Cycle Post Payroll Processing > Distribute Third Party Payments",
       "taxonomy_l3": [
         "Hire to Retire > Rewards Lifecycle - Payroll > Manage On-Cycle Post Payroll Processing > Distribute Third Party Payments"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Validate Payroll Accounting Information Distribution",
@@ -1268,7 +1286,8 @@
       "l2_process": "Rewards Lifecycle - Payroll > Manage On-Cycle Post Payroll Processing > Distribute Payroll Accounting Information",
       "taxonomy_l3": [
         "Hire to Retire > Rewards Lifecycle - Payroll > Manage On-Cycle Post Payroll Processing > Distribute Payroll Accounting Information"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Validate Outbound Interface Management",
@@ -1327,7 +1346,8 @@
       "l2_process": "Rewards Lifecycle - Payroll > Manage On-Cycle Post Payroll Processing > Manage Outbound Interfaces",
       "taxonomy_l3": [
         "Hire to Retire > Rewards Lifecycle - Payroll > Manage On-Cycle Post Payroll Processing > Manage Outbound Interfaces"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Off-Cycle Payment Production",
@@ -1395,7 +1415,8 @@
       "l2_process": "Rewards Lifecycle - Payroll > Manage Off-Cycle Payroll > Produce and Distribute Off-Cycle Payments",
       "taxonomy_l3": [
         "Hire to Retire > Rewards Lifecycle - Payroll > Manage Off-Cycle Payroll > Produce and Distribute Off-Cycle Payments"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Payment Reissue Request",
@@ -1463,7 +1484,8 @@
       "l2_process": "Rewards Lifecycle - Payroll > Manage Off-Cycle Payroll > Payment Reissue Request",
       "taxonomy_l3": [
         "Hire to Retire > Rewards Lifecycle - Payroll > Manage Off-Cycle Payroll > Payment Reissue Request"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Payroll Replacement and Reversal",
@@ -1531,7 +1553,8 @@
       "l2_process": "Rewards Lifecycle - Payroll > Manage Off-Cycle Payroll > Process Payroll Replacements and Reversals",
       "taxonomy_l3": [
         "Hire to Retire > Rewards Lifecycle - Payroll > Manage Off-Cycle Payroll > Process Payroll Replacements and Reversals"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Regulatory and Tax Reporting",
@@ -1599,7 +1622,8 @@
       "l2_process": "Rewards Lifecycle - Payroll > Manage Payroll Statutory Reporting > Manage Regulatory and Tax Reporting",
       "taxonomy_l3": [
         "Hire to Retire > Rewards Lifecycle - Payroll > Manage Payroll Statutory Reporting > Manage Regulatory and Tax Reporting"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Year End Reporting",
@@ -1667,7 +1691,8 @@
       "l2_process": "Rewards Lifecycle - Payroll > Manage Payroll Statutory Reporting > Manage Year End Reporting",
       "taxonomy_l3": [
         "Hire to Retire > Rewards Lifecycle - Payroll > Manage Payroll Statutory Reporting > Manage Year End Reporting"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Year End Corrections Submission",
@@ -1735,7 +1760,8 @@
       "l2_process": "Rewards Lifecycle - Payroll > Manage Payroll Statutory Reporting > Manage Year End Corrections",
       "taxonomy_l3": [
         "Hire to Retire > Rewards Lifecycle - Payroll > Manage Payroll Statutory Reporting > Manage Year End Corrections"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     }
   ]
 }

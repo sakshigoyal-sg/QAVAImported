@@ -163,7 +163,7 @@
         }
       ],
       "expected_final_outcome": "The cash receipt is posted, the invoice is marked as paid, and the customer's outstanding balance is updated correctly",
-      "tc_id": "GAP-001",
+      "tc_id": "7346bbed-001",
       "scenario_id": "GAP-1",
       "requirement_id": "GAP-1",
       "l2_process": "Receivables > Process Customer Payments > Process Receipts",
@@ -171,7 +171,8 @@
         "Order to Cash > Receivables > Process Customer Payments > Process Receipts"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Capture Funds for Pending Customer Payment",
@@ -249,7 +250,7 @@
         }
       ],
       "expected_final_outcome": "Customer payment is successfully captured, status changes to 'Captured', and the captured amount is recorded correctly",
-      "tc_id": "GAP-002",
+      "tc_id": "7346bbed-002",
       "scenario_id": "GAP-2",
       "requirement_id": "GAP-2",
       "l2_process": "Receivables > Process Customer Payments > Manage Funds Capture",
@@ -257,7 +258,8 @@
         "Order to Cash > Receivables > Process Customer Payments > Manage Funds Capture"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Process Customer Payment for Bills Receivable - Positive Flow",
@@ -328,7 +330,7 @@
         }
       ],
       "expected_final_outcome": "Payment is successfully recorded, applied to invoice INV1001, the invoice status changes to 'Paid', and the financial ledger reflects the transaction against the selected bank account.",
-      "tc_id": "GAP-003",
+      "tc_id": "7346bbed-003",
       "scenario_id": "GAP-3",
       "requirement_id": "GAP-3",
       "l2_process": "Receivables > Process Customer Payments > Process Bills Receivable",
@@ -336,7 +338,8 @@
         "Order to Cash > Receivables > Process Customer Payments > Process Bills Receivable"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create New Cash Discount Deduction",
@@ -390,7 +393,7 @@
         }
       ],
       "expected_final_outcome": "A new cash discount deduction (code DISC001) is created and visible in the Manage Deductions list, ready for application to customer payments.",
-      "tc_id": "GAP-004",
+      "tc_id": "7346bbed-004",
       "scenario_id": "GAP-4",
       "requirement_id": "GAP-4",
       "l2_process": "Receivables > Process Customer Payments > Manage Deductions",
@@ -398,7 +401,8 @@
         "Order to Cash > Receivables > Process Customer Payments > Manage Deductions"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Process Refund for Paid Invoice",
@@ -476,7 +480,7 @@
         }
       ],
       "expected_final_outcome": "Refund of $200 is successfully processed for Invoice INV1001, linked to Customer CUST001, and appears in the Receivables ledger with the correct status",
-      "tc_id": "GAP-005",
+      "tc_id": "7346bbed-005",
       "scenario_id": "GAP-5",
       "requirement_id": "GAP-5",
       "l2_process": "Receivables > Process Customer Payments > Process Refunds",
@@ -484,7 +488,8 @@
         "Order to Cash > Receivables > Process Customer Payments > Process Refunds"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Record Accounting for Posted Customer Payment",
@@ -563,7 +568,7 @@
         }
       ],
       "expected_final_outcome": "Customer payment PMT1001 is successfully accounted for, generating the appropriate GL entries without errors.",
-      "tc_id": "GAP-006",
+      "tc_id": "7346bbed-006",
       "scenario_id": "GAP-6",
       "requirement_id": "GAP-6",
       "l2_process": "Receivables > Process Customer Payments > Record Accounting for Customer Payments",
@@ -571,7 +576,8 @@
         "Order to Cash > Receivables > Process Customer Payments > Record Accounting for Customer Payments"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Clear AR Transaction with Customer Payment",
@@ -658,7 +664,7 @@
         }
       ],
       "expected_final_outcome": "Customer payment PAY12345 is fully applied, the corresponding AR transaction (invoice INV98765) is cleared, invoice status changes to Paid, and system reflects zero outstanding balance for that invoice",
-      "tc_id": "GAP-007",
+      "tc_id": "7346bbed-007",
       "scenario_id": "GAP-7",
       "requirement_id": "GAP-7",
       "l2_process": "Receivables > Process Customer Payments > Clear Accounts Receivable Transactions",
@@ -666,7 +672,8 @@
         "Order to Cash > Receivables > Process Customer Payments > Clear Accounts Receivable Transactions"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create and Activate New Credit Policy",
@@ -736,7 +743,7 @@
         }
       ],
       "expected_final_outcome": "A new credit policy named AUTOMATION_CREDIT_POLICY_01 is created, saved, activated, and correctly displayed in the Manage Credit Policies list with all entered details",
-      "tc_id": "GAP-008",
+      "tc_id": "7346bbed-008",
       "scenario_id": "GAP-8",
       "requirement_id": "GAP-8",
       "l2_process": "Receivables > Manage Credit > Manage Credit Policies",
@@ -744,7 +751,8 @@
         "Order to Cash > Receivables > Manage Credit > Manage Credit Policies"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create and Approve Credit Note for Existing Invoice",
@@ -846,7 +854,7 @@
         }
       ],
       "expected_final_outcome": "Credit note is created, approved, and applied to the target invoice, resulting in the invoice's open balance decreasing by the credit amount and the credit status showing as 'Approved'.",
-      "tc_id": "GAP-009",
+      "tc_id": "7346bbed-009",
       "scenario_id": "GAP-9",
       "requirement_id": "GAP-9",
       "l2_process": "Receivables > Manage Credit > Manage Credit Actions",
@@ -854,7 +862,8 @@
         "Order to Cash > Receivables > Manage Credit > Manage Credit Actions"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create and Verify Credit Authorization for Customer",
@@ -924,7 +933,7 @@
         }
       ],
       "expected_final_outcome": "A new credit authorization for Acme Corp is successfully created, saved, and appears in the Manage Credit Authorizations list with the correct details and an Approved status.",
-      "tc_id": "GAP-010",
+      "tc_id": "7346bbed-010",
       "scenario_id": "GAP-10",
       "requirement_id": "GAP-10",
       "l2_process": "Receivables > Manage Credit > Manage Credit Authorizations",
@@ -932,7 +941,8 @@
         "Order to Cash > Receivables > Manage Credit > Manage Credit Authorizations"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

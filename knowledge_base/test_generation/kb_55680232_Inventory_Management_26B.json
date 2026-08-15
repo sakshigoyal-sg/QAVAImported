@@ -68,7 +68,8 @@
       "taxonomy_l3": [
         "Order to Cash > Materials Management and Logistics > Manage Outbound Materials Management > Reserve Inventory",
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Perform Asset Physical Inventory"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_id": "INV-002",
@@ -106,7 +107,8 @@
       "taxonomy_l3": [
         "Order to Cash > Materials Management and Logistics > Manage Outbound Materials Management > Manage and Release Pick Waves",
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Mandatory Quarterly Release"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_id": "INV-003",
@@ -144,7 +146,8 @@
       "taxonomy_l3": [
         "Hire to Retire > Rewards Lifecycle > Manage Stock Plans > Manage Stock Option Plans",
         "Hire to Retire > Rewards Lifecycle > Manage Stock Plans > Administer Stock Purchase Plans"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     }
   ]
 }

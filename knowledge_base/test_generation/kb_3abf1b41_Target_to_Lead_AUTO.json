@@ -14,8 +14,8 @@
     "doc_type": "l3_gap_closure",
     "provider": "groq",
     "model": "meta-llama/llama-4-scout-17b-16e-instruct",
-    "source_filename": "Target to Lead — Bulk Coverage Gap Closure",
-    "process_name": "Target to Lead — Coverage Gap Closure"
+    "source_filename": "Target to Lead \u2014 Bulk Coverage Gap Closure",
+    "process_name": "Target to Lead \u2014 Coverage Gap Closure"
   },
   "keywords": [
     "target to lead",
@@ -24,7 +24,7 @@
   ],
   "summary": "Baseline test cases closing L3 taxonomy coverage gaps for Target to Lead.",
   "requirements": {
-    "process_name": "Target to Lead — Coverage Gap Closure",
+    "process_name": "Target to Lead \u2014 Coverage Gap Closure",
     "module": "Target to Lead",
     "release": "AUTO",
     "functional_requirements": [
@@ -194,7 +194,8 @@
       "l2_process": "Marketing > Manage Trade Promotions > Establish Promotions",
       "taxonomy_l3": [
         "Target to Lead > Marketing > Manage Trade Promotions > Establish Promotions"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Define New Trade Promotion Campaign",
@@ -258,7 +259,8 @@
       "l2_process": "Marketing > Manage Trade Promotions > Define Trade Promotion Campaigns",
       "taxonomy_l3": [
         "Target to Lead > Marketing > Manage Trade Promotions > Define Trade Promotion Campaigns"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Execute Trade Promotion Campaign",
@@ -321,7 +323,8 @@
       "l2_process": "Marketing > Manage Trade Promotions > Execute Trade Promotion Campaigns",
       "taxonomy_l3": [
         "Target to Lead > Marketing > Manage Trade Promotions > Execute Trade Promotion Campaigns"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Record Promotion Liability Entry",
@@ -386,7 +389,8 @@
       "l2_process": "Marketing > Manage Trade Promotions > Record Promotion Liability Entries",
       "taxonomy_l3": [
         "Target to Lead > Marketing > Manage Trade Promotions > Record Promotion Liability Entries"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Define Loyalty Program Structure",
@@ -450,7 +454,8 @@
       "l2_process": "Marketing > Define Loyalty Strategy > Define Loyalty Program Structure",
       "taxonomy_l3": [
         "Target to Lead > Marketing > Define Loyalty Strategy > Define Loyalty Program Structure"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Define Loyalty Member Acquisition Strategy",
@@ -510,7 +515,8 @@
       "l2_process": "Marketing > Define Loyalty Strategy > Define Loyalty Member Acquisition Strategy",
       "taxonomy_l3": [
         "Target to Lead > Marketing > Define Loyalty Strategy > Define Loyalty Member Acquisition Strategy"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Define Loyalty Product Portfolio",
@@ -570,7 +576,8 @@
       "l2_process": "Marketing > Define Loyalty Strategy > Define Loyalty Product Portfolio",
       "taxonomy_l3": [
         "Target to Lead > Marketing > Define Loyalty Strategy > Define Loyalty Product Portfolio"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Define Advocacy & Referral Strategy",
@@ -630,7 +637,8 @@
       "l2_process": "Marketing > Define Loyalty Strategy > Define Advocacy & Referral Strategy",
       "taxonomy_l3": [
         "Target to Lead > Marketing > Define Loyalty Strategy > Define Advocacy & Referral Strategy"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Generate Marketing Intelligence",
@@ -690,7 +698,8 @@
       "l2_process": "Marketing > Analyze Marketing > Generate Marketing Intelligence",
       "taxonomy_l3": [
         "Target to Lead > Marketing > Analyze Marketing > Generate Marketing Intelligence"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Analyze Marketing Performance",
@@ -750,7 +759,8 @@
       "l2_process": "Marketing > Analyze Marketing > Analyze Marketing Performance",
       "taxonomy_l3": [
         "Target to Lead > Marketing > Analyze Marketing > Analyze Marketing Performance"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Evaluate Promotions and Pricing Effectiveness",
@@ -810,7 +820,8 @@
       "l2_process": "Marketing > Analyze Marketing > Evaluate Promotions and Pricing Effectiveness",
       "taxonomy_l3": [
         "Target to Lead > Marketing > Analyze Marketing > Evaluate Promotions and Pricing Effectiveness"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Evaluate Loyalty Program Effectiveness",
@@ -870,7 +881,8 @@
       "l2_process": "Marketing > Analyze Marketing > Evaluate Loyalty Program Effectiveness",
       "taxonomy_l3": [
         "Target to Lead > Marketing > Analyze Marketing > Evaluate Loyalty Program Effectiveness"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Enroll Loyalty Partners",
@@ -930,7 +942,8 @@
       "l2_process": "Marketing > Manage Loyalty Programs > Enroll Loyalty Partners",
       "taxonomy_l3": [
         "Target to Lead > Marketing > Manage Loyalty Programs > Enroll Loyalty Partners"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Manage Loyalty Partnerships",
@@ -990,7 +1003,8 @@
       "l2_process": "Marketing > Manage Loyalty Programs > Manage Loyalty Partnerships",
       "taxonomy_l3": [
         "Target to Lead > Marketing > Manage Loyalty Programs > Manage Loyalty Partnerships"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Define Loyalty Promotions",
@@ -1050,7 +1064,8 @@
       "l2_process": "Marketing > Manage Loyalty Programs > Define Loyalty Promotions",
       "taxonomy_l3": [
         "Target to Lead > Marketing > Manage Loyalty Programs > Define Loyalty Promotions"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create Loyalty Product",
@@ -1110,7 +1125,8 @@
       "l2_process": "Marketing > Manage Loyalty Programs > Manage Loyalty Product Portfolio",
       "taxonomy_l3": [
         "Target to Lead > Marketing > Manage Loyalty Programs > Manage Loyalty Product Portfolio"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Enroll Customer in Loyalty Program",
@@ -1171,7 +1187,8 @@
       "l2_process": "Marketing > Manage Loyalty Programs > Manage Loyalty Memberships",
       "taxonomy_l3": [
         "Target to Lead > Marketing > Manage Loyalty Programs > Manage Loyalty Memberships"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create Loyalty Promotion",
@@ -1231,7 +1248,8 @@
       "l2_process": "Marketing > Manage Loyalty Programs > Execute Loyalty Promotions",
       "taxonomy_l3": [
         "Target to Lead > Marketing > Manage Loyalty Programs > Execute Loyalty Promotions"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create Referral Program",
@@ -1291,7 +1309,8 @@
       "l2_process": "Marketing > Manage Loyalty Programs > Execute Advocacy & Referral Strategy",
       "taxonomy_l3": [
         "Target to Lead > Marketing > Manage Loyalty Programs > Execute Advocacy & Referral Strategy"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create Pricing Segment",
@@ -1350,7 +1369,8 @@
       "l2_process": "Marketing > Plan Pricing > Establish Pricing Segments and Strategies",
       "taxonomy_l3": [
         "Target to Lead > Marketing > Plan Pricing > Establish Pricing Segments and Strategies"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Establish Pricing Rules Happy Path",
@@ -1410,7 +1430,8 @@
       "l2_process": "Marketing > Plan Pricing > Establish Pricing Rules",
       "taxonomy_l3": [
         "Target to Lead > Marketing > Plan Pricing > Establish Pricing Rules"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create Pricing Rules Happy Path",
@@ -1470,7 +1491,8 @@
       "l2_process": "Marketing > Manage Pricing > Create Pricing Rules",
       "taxonomy_l3": [
         "Target to Lead > Marketing > Manage Pricing > Create Pricing Rules"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Run Pricing Rules Happy Path",
@@ -1531,7 +1553,8 @@
       "l2_process": "Marketing > Manage Pricing > Run Pricing Rules",
       "taxonomy_l3": [
         "Target to Lead > Marketing > Manage Pricing > Run Pricing Rules"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Enforce Pricing Rules Happy Path",
@@ -1592,7 +1615,8 @@
       "l2_process": "Marketing > Manage Pricing > Enforce Pricing Rules",
       "taxonomy_l3": [
         "Target to Lead > Marketing > Manage Pricing > Enforce Pricing Rules"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Analyze Pricing Performance Happy Path",
@@ -1653,7 +1677,8 @@
       "l2_process": "Marketing > Analyze Pricing > Analyze Pricing Performance",
       "taxonomy_l3": [
         "Target to Lead > Marketing > Analyze Pricing > Analyze Pricing Performance"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     }
   ]
 }

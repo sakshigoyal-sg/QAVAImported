@@ -178,7 +178,7 @@
         }
       ],
       "expected_final_outcome": "Financial data collection is created, submitted, processed, and marked as Completed, making the data ready for consolidation without errors",
-      "tc_id": "GAP-009",
+      "tc_id": "9be1f71a-001",
       "scenario_id": "GAP-9",
       "requirement_id": "GAP-9",
       "l2_process": "Financial Consolidation and Reporting > Consolidate Financial Information > Manage Financial Data Collection",
@@ -186,7 +186,8 @@
         "Record to Report > Financial Consolidation and Reporting > Consolidate Financial Information > Manage Financial Data Collection"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

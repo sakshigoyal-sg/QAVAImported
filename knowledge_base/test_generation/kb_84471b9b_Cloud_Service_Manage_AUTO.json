@@ -171,7 +171,7 @@
         }
       ],
       "expected_final_outcome": "OCA Services Roadmap is updated with the specified priority levels for the selected services and the changes persist after page refresh",
-      "tc_id": "GAP-006",
+      "tc_id": "84471b9b-001",
       "scenario_id": "GAP-6",
       "requirement_id": "GAP-6",
       "l2_process": "Establish Cloud Service Governance > Manage Cloud Service Portfolio > Prioritise and Update OCA Services Roadmap",
@@ -179,7 +179,8 @@
         "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Portfolio > Prioritise and Update OCA Services Roadmap"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

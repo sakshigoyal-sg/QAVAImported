@@ -155,7 +155,7 @@
         }
       ],
       "expected_final_outcome": "The staffing schedule 'Week 42 Schedule' is successfully published and visible to employees, with status set to 'Published' and no errors encountered",
-      "tc_id": "GAP-001",
+      "tc_id": "12ada040-001",
       "scenario_id": "GAP-1",
       "requirement_id": "GAP-1",
       "l2_process": "Employee Lifecycle > Create and Manage Staffing Schedules > Publish Schedule",
@@ -163,7 +163,8 @@
         "Hire to Retire > Employee Lifecycle > Create and Manage Staffing Schedules > Publish Schedule"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create and Update Employee Schedule - Positive Flow",
@@ -257,7 +258,7 @@
         }
       ],
       "expected_final_outcome": "Employee schedule is created and subsequently updated successfully, reflecting the new Evening Shift details and maintaining correct audit information.",
-      "tc_id": "GAP-002",
+      "tc_id": "12ada040-002",
       "scenario_id": "GAP-2",
       "requirement_id": "GAP-2",
       "l2_process": "Employee Lifecycle > Create and Manage Staffing Schedules > Employee Schedule Updates",
@@ -265,7 +266,8 @@
         "Hire to Retire > Employee Lifecycle > Create and Manage Staffing Schedules > Employee Schedule Updates"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Define New Compensation Strategy - Base Salary & Variable Pay",
@@ -351,7 +353,7 @@
         }
       ],
       "expected_final_outcome": "A new compensation strategy named 'Annual Salary 2025' is created, contains Base Salary and Variable Pay elements, is linked to the specified eligibility criteria, and is successfully activated with status 'Active' visible in the strategy list",
-      "tc_id": "GAP-003",
+      "tc_id": "12ada040-003",
       "scenario_id": "GAP-3",
       "requirement_id": "GAP-3",
       "l2_process": "Rewards Lifecycle > Plan Compensation Strategy > Define Compensation Strategy",
@@ -359,7 +361,8 @@
         "Hire to Retire > Rewards Lifecycle > Plan Compensation Strategy > Define Compensation Strategy"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Analyze Compensation Market Data - Positive Flow",
@@ -438,7 +441,7 @@
         }
       ],
       "expected_final_outcome": "Compensation market data is successfully analyzed for the selected plan, the results are displayed accurately, and the user can export the analysis without errors",
-      "tc_id": "GAP-004",
+      "tc_id": "12ada040-004",
       "scenario_id": "GAP-4",
       "requirement_id": "GAP-4",
       "l2_process": "Rewards Lifecycle > Plan Compensation Strategy > Analyze Compensation Market Data",
@@ -446,7 +449,8 @@
         "Hire to Retire > Rewards Lifecycle > Plan Compensation Strategy > Analyze Compensation Market Data"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Analyze Compensation Plan for FY2025",
@@ -532,7 +536,7 @@
         }
       ],
       "expected_final_outcome": "The compensation plan analysis for FY2025 runs successfully, displays correct calculation results, and the exported report contains accurate data for all employees",
-      "tc_id": "GAP-005",
+      "tc_id": "12ada040-005",
       "scenario_id": "GAP-5",
       "requirement_id": "GAP-5",
       "l2_process": "Rewards Lifecycle > Plan Compensation Strategy > Analyze Compensation Plans",
@@ -540,7 +544,8 @@
         "Hire to Retire > Rewards Lifecycle > Plan Compensation Strategy > Analyze Compensation Plans"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Analyze Performance Incentive Plan - Valid Data",
@@ -610,7 +615,7 @@
         }
       ],
       "expected_final_outcome": "Performance incentive plan analysis completes successfully, showing correct incentive amounts for qualified employees and allowing export of the results",
-      "tc_id": "GAP-006",
+      "tc_id": "12ada040-006",
       "scenario_id": "GAP-6",
       "requirement_id": "GAP-6",
       "l2_process": "Rewards Lifecycle > Plan Compensation Strategy > Analyze Performance Incentive Plans",
@@ -618,7 +623,8 @@
         "Hire to Retire > Rewards Lifecycle > Plan Compensation Strategy > Analyze Performance Incentive Plans"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Analyze Sales Compensation Incentive Plan - Positive Flow",
@@ -704,7 +710,7 @@
         }
       ],
       "expected_final_outcome": "The sales compensation incentive plan is successfully analyzed for FY 2024 North America region, the results grid displays correct incentive calculations, and the report can be exported without error.",
-      "tc_id": "GAP-007",
+      "tc_id": "12ada040-007",
       "scenario_id": "GAP-7",
       "requirement_id": "GAP-7",
       "l2_process": "Rewards Lifecycle > Plan Compensation Strategy > Analyze Sales Compensation Incentive Plans",
@@ -712,7 +718,8 @@
         "Hire to Retire > Rewards Lifecycle > Plan Compensation Strategy > Analyze Sales Compensation Incentive Plans"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Analyze Benefit Plan - Health Insurance 2025",
@@ -766,7 +773,7 @@
         }
       ],
       "expected_final_outcome": "Benefit plan analysis completes successfully and displays accurate summary metrics for 'Health Insurance 2025' as per the entered parameters",
-      "tc_id": "GAP-008",
+      "tc_id": "12ada040-008",
       "scenario_id": "GAP-8",
       "requirement_id": "GAP-8",
       "l2_process": "Rewards Lifecycle > Plan Compensation Strategy > Analyze Benefit Plans",
@@ -774,7 +781,8 @@
         "Hire to Retire > Rewards Lifecycle > Plan Compensation Strategy > Analyze Benefit Plans"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Analyze Pension Plan - Positive Scenario",
@@ -853,7 +861,7 @@
         }
       ],
       "expected_final_outcome": "Pension plan 'RetirementPlan2025' is successfully analyzed, accurate contribution calculations are displayed, and the PDF report is generated without errors.",
-      "tc_id": "GAP-009",
+      "tc_id": "12ada040-009",
       "scenario_id": "GAP-9",
       "requirement_id": "GAP-9",
       "l2_process": "Rewards Lifecycle > Plan Compensation Strategy > Analyze Pension Plans",
@@ -861,7 +869,8 @@
         "Hire to Retire > Rewards Lifecycle > Plan Compensation Strategy > Analyze Pension Plans"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Analyze Compensation Strategy for Annual Salary Increase Plan",
@@ -948,7 +957,7 @@
         }
       ],
       "expected_final_outcome": "The Analyze Compensation Strategy page accurately reflects the compensation plan metrics, the distribution chart displays correct data, and the export functionality provides a matching CSV file",
-      "tc_id": "GAP-010",
+      "tc_id": "12ada040-010",
       "scenario_id": "GAP-10",
       "requirement_id": "GAP-10",
       "l2_process": "Rewards Lifecycle > Plan Compensation Strategy > Analyze Compensation Strategy",
@@ -956,7 +965,8 @@
         "Hire to Retire > Rewards Lifecycle > Plan Compensation Strategy > Analyze Compensation Strategy"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

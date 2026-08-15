@@ -163,7 +163,7 @@
         }
       ],
       "expected_final_outcome": "The Monitor Close Process page correctly displays the real\u2011time status of the FY2026 Q2 close, all entities show expected phases, no unexpected errors appear, and the dashboard refresh functionality works, confirming that the financial close can be monitored successfully.",
-      "tc_id": "GAP-005",
+      "tc_id": "67b69c52-001",
       "scenario_id": "GAP-5",
       "requirement_id": "GAP-5",
       "l2_process": "Financial Consolidation and Reporting > Financial Close Orchestration > Monitor Close Process",
@@ -171,7 +171,8 @@
         "Record to Report > Financial Consolidation and Reporting > Financial Close Orchestration > Monitor Close Process"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

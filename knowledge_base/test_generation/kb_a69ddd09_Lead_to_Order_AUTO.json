@@ -151,7 +151,7 @@
         }
       ],
       "expected_final_outcome": "Opportunity OPP001 is successfully assessed, status updates to 'Assessed', and assessment data is recorded correctly.",
-      "tc_id": "GAP-001",
+      "tc_id": "a69ddd09-001",
       "scenario_id": "GAP-1",
       "requirement_id": "GAP-1",
       "l2_process": "Sales > Pursue Leads and Opportunities > Assess Opportunity",
@@ -159,7 +159,8 @@
         "Lead to Order > Sales > Pursue Leads and Opportunities > Assess Opportunity"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Negotiate Draft Customer Contract - Positive Flow",
@@ -245,7 +246,7 @@
         }
       ],
       "expected_final_outcome": "The draft customer contract CUST-00123 is successfully moved to Negotiation status with the updated price, discount, and negotiation notes persisted.",
-      "tc_id": "GAP-012",
+      "tc_id": "a69ddd09-002",
       "scenario_id": "GAP-12",
       "requirement_id": "GAP-12",
       "l2_process": "Sales > Manage Customer Contracts > Negotiate Customer Contract",
@@ -253,7 +254,8 @@
         "Lead to Order > Sales > Manage Customer Contracts > Negotiate Customer Contract"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

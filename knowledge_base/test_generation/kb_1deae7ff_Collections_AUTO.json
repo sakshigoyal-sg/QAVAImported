@@ -143,7 +143,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Lease Management > Manage Leased Assets > Create Lease",
         "Cloud Service Management > Optimise Business Adoption of Cloud Services > Evaluate Proposed Cloud Service Updates > Create Proposal in Response to Business event/ Opportunity"
-      ]
+      ],
+      "tc_id": "1deae7ff-001",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Assign Collection Activity to Collector",
@@ -177,7 +179,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Assign Asset to Custodian",
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Track Asset Assignment and Location"
-      ]
+      ],
+      "tc_id": "1deae7ff-002",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Update Collection Status to Closed",
@@ -211,7 +215,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Portfolio > Prioritise and Update OCA Services Roadmap",
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Testing > Update Testing Strategy and Procedures to Incorporate Cloud Solution Architecture"
-      ]
+      ],
+      "tc_id": "1deae7ff-003",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Attempt to Close Activity with Unpaid Invoices",
@@ -245,7 +251,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Background Checks with Partner Integration",
         "Hire to Retire > Employee Lifecycle > Manage Environment, Health and Safety > Close Environment, Health and Safety Incident"
-      ]
+      ],
+      "tc_id": "1deae7ff-004",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Search Collections by Customer Name",
@@ -275,7 +283,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Manage Customer Asset Information > Define Customer Asset",
         "Acquire to Retire > Asset Lifecycle Management > Manage Customer Asset Information > Configure Customer Asset"
-      ]
+      ],
+      "tc_id": "1deae7ff-005",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Search Collections with No Matching Records",
@@ -305,7 +315,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Manage Asset Records",
         "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Maintenance Records"
-      ]
+      ],
+      "tc_id": "1deae7ff-006",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Generate Collection Letter Template",
@@ -339,7 +351,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Analyze Asset Lifecycle Management > Generate Asset Lifecycle Management Intelligence",
         "Hire to Retire > Applicant Lifecycle > Analyze Recruiting > Generate Recruiting Intelligence"
-      ]
+      ],
+      "tc_id": "1deae7ff-007",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Apply Payment to Collection Activity",
@@ -373,7 +387,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Apply Emergency Maintenance",
         "Hire to Retire > Applicant Lifecycle > Manage Candidate Experience > Apply for Jobs"
-      ]
+      ],
+      "tc_id": "1deae7ff-008",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Over\u2011apply Payment Amount",
@@ -407,7 +423,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Rewards Lifecycle - Payroll > Manage Off-Cycle Payroll > Payment Reissue Request",
         "Order to Cash > Receivables > Process Customer Payments > Receive Payment Information"
-      ]
+      ],
+      "tc_id": "1deae7ff-009",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Configure Collection Rule for High\u2011Risk Customers",
@@ -441,7 +459,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Set Up and Configure Asset",
         "Acquire to Retire > Asset Lifecycle Management > Manage Customer Asset Information > Configure Customer Asset"
-      ]
+      ],
+      "tc_id": "1deae7ff-010",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Deactivate Existing Collection Rule",
@@ -475,7 +495,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Configuration Updates",
         "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Manage Existing Assignment"
-      ]
+      ],
+      "tc_id": "1deae7ff-011",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Integration: Export Closed Collections to Receivables",
@@ -509,7 +531,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Integration Updates",
         "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Background Checks with Partner Integration"
-      ]
+      ],
+      "tc_id": "1deae7ff-012",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Integration Failure Handling \u2013 Missing Required Fields",
@@ -543,7 +567,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Complete Required Maintenance",
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Integration Updates"
-      ]
+      ],
+      "tc_id": "1deae7ff-013",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Boundary: Create Collection Activity with Maximum Allowed Invoices",
@@ -577,7 +603,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Lease Management > Manage Leased Assets > Create Lease",
         "Cloud Service Management > Optimise Business Adoption of Cloud Services > Evaluate Proposed Cloud Service Updates > Create Proposal in Response to Business event/ Opportunity"
-      ]
+      ],
+      "tc_id": "1deae7ff-014",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Boundary: Exceed Maximum Invoices per Collection Activity",
@@ -607,7 +635,9 @@
       "taxonomy_l3": [
         "Order to Cash > Receivables > Manage Collections > Manage Collections Policies",
         "Order to Cash > Receivables > Manage Collections > Manage Collections Work"
-      ]
+      ],
+      "tc_id": "1deae7ff-015",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Reconciliation: Verify Collection Activity Totals Match Invoice Balances",
@@ -641,7 +671,9 @@
       "taxonomy_l3": [
         "Order to Cash > Receivables > Manage Collections > Manage Collections Policies",
         "Order to Cash > Receivables > Manage Collections > Manage Collections Work"
-      ]
+      ],
+      "tc_id": "1deae7ff-016",
+      "lifecycle_status": "Generated"
     }
   ],
   "review_status": "approved",

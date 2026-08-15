@@ -153,7 +153,7 @@
         }
       ],
       "expected_final_outcome": "Asset ASSET12345 transitions from 'Ready for Certification' to 'Certified' without errors, and an audit log entry for the certification action is created",
-      "tc_id": "GAP-003",
+      "tc_id": "11c17231-001",
       "scenario_id": "GAP-3",
       "requirement_id": "GAP-3",
       "l2_process": "Asset Lifecycle Management > Prepare and Deploy Assets > Certify Asset",
@@ -161,7 +161,8 @@
         "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Certify Asset"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Update Asset Attributes - Location and Owner",
@@ -255,7 +256,7 @@
         }
       ],
       "expected_final_outcome": "Asset A12345 attributes are updated with new location and owner, and changes are persisted",
-      "tc_id": "GAP-007",
+      "tc_id": "11c17231-002",
       "scenario_id": "GAP-7",
       "requirement_id": "GAP-7",
       "l2_process": "Asset Lifecycle Management > Utilize Assets > Maintain Asset Attributes",
@@ -263,7 +264,8 @@
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Maintain Asset Attributes"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

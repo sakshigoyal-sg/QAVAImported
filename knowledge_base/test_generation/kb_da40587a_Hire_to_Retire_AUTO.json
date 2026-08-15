@@ -170,7 +170,7 @@
         }
       ],
       "expected_final_outcome": "A new organizational goal 'Improve Workforce Skill Set' is successfully created, saved in Draft status, and listed on the Organizational Goals page with all entered details correctly displayed",
-      "tc_id": "GAP-001",
+      "tc_id": "da40587a-001",
       "scenario_id": "GAP-1",
       "requirement_id": "GAP-1",
       "l2_process": "Talent Lifecycle > Plan Organizational Development Needs > Define Organizational Goals",
@@ -178,7 +178,8 @@
         "Hire to Retire > Talent Lifecycle > Plan Organizational Development Needs > Define Organizational Goals"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Define Organizational Talent Requirement - Positive Flow",
@@ -281,7 +282,7 @@
         }
       ],
       "expected_final_outcome": "The organization talent requirement is successfully created, stored, and visible in the requirements list with status \"Submitted\", ready for downstream approval and fulfillment processes.",
-      "tc_id": "GAP-002",
+      "tc_id": "da40587a-002",
       "scenario_id": "GAP-2",
       "requirement_id": "GAP-2",
       "l2_process": "Talent Lifecycle > Plan Organizational Development Needs > Define Organization Talent Requirements",
@@ -289,7 +290,8 @@
         "Hire to Retire > Talent Lifecycle > Plan Organizational Development Needs > Define Organization Talent Requirements"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create New Model Profile for Organizational Development",
@@ -351,7 +353,7 @@
         }
       ],
       "expected_final_outcome": "The Leadership Development Model profile is successfully created and visible in the Manage Model Profile list with all entered attributes correctly stored",
-      "tc_id": "GAP-003",
+      "tc_id": "da40587a-003",
       "scenario_id": "GAP-3",
       "requirement_id": "GAP-3",
       "l2_process": "Talent Lifecycle > Plan Organizational Development Needs > Manage Model Profile",
@@ -359,7 +361,8 @@
         "Hire to Retire > Talent Lifecycle > Plan Organizational Development Needs > Manage Model Profile"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Analyze Competency Gaps for a Selected Business Unit",
@@ -447,7 +450,7 @@
         }
       ],
       "expected_final_outcome": "The HR Analyst can successfully analyze competency gaps for the selected business unit and job role, view accurate gap calculations, and export the results, confirming end\u2011to\u2011end functionality of the 'Analyze Competency Gaps' process.",
-      "tc_id": "GAP-004",
+      "tc_id": "da40587a-004",
       "scenario_id": "GAP-4",
       "requirement_id": "GAP-4",
       "l2_process": "Talent Lifecycle > Plan Organizational Development Needs > Analyze Competency Gaps",
@@ -455,7 +458,8 @@
         "Hire to Retire > Talent Lifecycle > Plan Organizational Development Needs > Analyze Competency Gaps"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create and Submit Talent Review for Organizational Development",
@@ -541,7 +545,7 @@
         }
       ],
       "expected_final_outcome": "Talent review is successfully created, participants are added, criteria and ratings are entered, and the review is submitted, moving the status to 'Submitted' and triggering the approval workflow",
-      "tc_id": "GAP-005",
+      "tc_id": "da40587a-005",
       "scenario_id": "GAP-5",
       "requirement_id": "GAP-5",
       "l2_process": "Talent Lifecycle > Plan Organizational Development Needs > Manage Talent Review",
@@ -549,7 +553,8 @@
         "Hire to Retire > Talent Lifecycle > Plan Organizational Development Needs > Manage Talent Review"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create and Submit Succession Plan in Talent Lifecycle",
@@ -643,7 +648,7 @@
         }
       ],
       "expected_final_outcome": "A new succession plan named '2026 Leadership Development' is created, saved as draft, submitted for approval, and appears in the Plan Successions list with status 'Submitted'.",
-      "tc_id": "GAP-006",
+      "tc_id": "da40587a-006",
       "scenario_id": "GAP-6",
       "requirement_id": "GAP-6",
       "l2_process": "Talent Lifecycle > Plan Organizational Development Needs > Plan Successions",
@@ -651,7 +656,8 @@
         "Hire to Retire > Talent Lifecycle > Plan Organizational Development Needs > Plan Successions"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create and Publish a Talent Pool for Leadership Development",
@@ -729,7 +735,7 @@
         }
       ],
       "expected_final_outcome": "Talent pool \u2018Leadership Development Pool\u2019 is successfully created, saved, and published; eligible employees are listed in the pool and the pool status is Active, ready for use in organizational development planning",
-      "tc_id": "GAP-007",
+      "tc_id": "da40587a-007",
       "scenario_id": "GAP-7",
       "requirement_id": "GAP-7",
       "l2_process": "Talent Lifecycle > Plan Organizational Development Needs > Manage Talent Pools",
@@ -737,7 +743,8 @@
         "Hire to Retire > Talent Lifecycle > Plan Organizational Development Needs > Manage Talent Pools"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create Worker Goal - Positive",
@@ -798,7 +805,7 @@
         }
       ],
       "expected_final_outcome": "The new worker goal is created, saved, and submitted for approval, appearing in the worker's goal list with the correct details and status",
-      "tc_id": "GAP-008",
+      "tc_id": "da40587a-008",
       "scenario_id": "GAP-8",
       "requirement_id": "GAP-8",
       "l2_process": "Talent Lifecycle > Manage Worker Performance > Manage Worker Goals",
@@ -806,7 +813,8 @@
         "Hire to Retire > Talent Lifecycle > Manage Worker Performance > Manage Worker Goals"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Evaluate Worker Performance - Manager Submit Rating",
@@ -901,7 +909,7 @@
         }
       ],
       "expected_final_outcome": "Manager successfully completes and submits the worker performance evaluation, the evaluation status updates to 'Submitted', and the employee receives a notification confirming the submission.",
-      "tc_id": "GAP-009",
+      "tc_id": "da40587a-009",
       "scenario_id": "GAP-9",
       "requirement_id": "GAP-9",
       "l2_process": "Talent Lifecycle > Manage Worker Performance > Evaluate Worker Performance",
@@ -909,7 +917,8 @@
         "Hire to Retire > Talent Lifecycle > Manage Worker Performance > Evaluate Worker Performance"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create and Submit Performance Improvement Plan for Employee",
@@ -1011,7 +1020,7 @@
         }
       ],
       "expected_final_outcome": "Performance Improvement Plan for John Doe is successfully created, saved as Draft, submitted for approval, and an approval workflow is initiated with the PIP status set to 'Submitted'",
-      "tc_id": "GAP-010",
+      "tc_id": "da40587a-010",
       "scenario_id": "GAP-10",
       "requirement_id": "GAP-10",
       "l2_process": "Talent Lifecycle > Manage Worker Performance > Manage Performance Improvement Plan",
@@ -1019,7 +1028,8 @@
         "Hire to Retire > Talent Lifecycle > Manage Worker Performance > Manage Performance Improvement Plan"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

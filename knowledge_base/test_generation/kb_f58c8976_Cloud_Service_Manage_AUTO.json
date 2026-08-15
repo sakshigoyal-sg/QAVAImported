@@ -165,7 +165,7 @@
         }
       ],
       "expected_final_outcome": "System performance metrics are displayed correctly for the specified date range, and the export functionality produces an accurate CSV file reflecting the filtered data",
-      "tc_id": "GAP-006",
+      "tc_id": "f58c8976-001",
       "scenario_id": "GAP-6",
       "requirement_id": "GAP-6",
       "l2_process": "Manage Cloud Service > Administer Cloud Services > Manage System Performance",
@@ -173,7 +173,8 @@
         "Cloud Service Management > Manage Cloud Service > Administer Cloud Services > Manage System Performance"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

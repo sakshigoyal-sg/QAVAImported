@@ -144,7 +144,9 @@
       "taxonomy_l3": [
         "Lead to Order > Sales > Manage Customer Contracts > Create Customer Contract",
         "Lead to Order > Sales > Manage Customer Contracts > Manage Customer Contract Revenue"
-      ]
+      ],
+      "tc_id": "9aca594c-001",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Contract Creation Fails with Missing Mandatory Fields",
@@ -174,7 +176,9 @@
       "taxonomy_l3": [
         "Lead to Order > Sales > Manage Customer Contracts > Manage Customer Contract Revenue",
         "Project to Result > Project Management > Manage Project Contracts > Manage Project Contract Revenue"
-      ]
+      ],
+      "tc_id": "9aca594c-002",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Import Revenue Basis Data Using Template",
@@ -208,7 +212,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Secure Cloud Applications and Data > Manage Data",
         "Hire to Retire > Employee Lifecycle > Plan Workforce Deployment > Manage Salary Basis"
-      ]
+      ],
+      "tc_id": "9aca594c-003",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Import Fails with Invalid Date Format",
@@ -234,7 +240,9 @@
       "taxonomy_l3": [
         "Record to Report > Financial Control > Manage Revenue > Reconcile Revenue with Billing Information",
         "Cloud Service Management > Manage Cloud Service > Secure Cloud Applications and Data > Manage Data"
-      ]
+      ],
+      "tc_id": "9aca594c-004",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Define Additional Satisfaction Event Rule \u2013 Customer Acceptance",
@@ -268,7 +276,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Manage Customer Asset Information > Define Customer Asset",
         "Lead to Order > Sales > Manage Customer Contracts > Manage Customer Contract Revenue"
-      ]
+      ],
+      "tc_id": "9aca594c-005",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create Additional Satisfaction Event Rule with Unsupported Event Type",
@@ -294,7 +304,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Rewards Lifecycle > Manage Employee Benefits Enrollment > Manage Life Events with Employee Enrollment Opportunity",
         "Record to Report > Financial Control > Manage Revenue > Reconcile Revenue with Billing Information"
-      ]
+      ],
+      "tc_id": "9aca594c-006",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Revenue Scheduling Rule Calculates Daily Rate Correctly",
@@ -324,7 +336,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Employee Lifecycle > Create and Manage Staffing Schedules > Employee Self Scheduling",
         "Hire to Retire > Rewards Lifecycle > Define and Manage Compensation > Grade Rate Synchronization"
-      ]
+      ],
+      "tc_id": "9aca594c-007",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Revenue Scheduling Rule Rejects Zero-Day Duration",
@@ -350,7 +364,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Employee Lifecycle > Create and Manage Staffing Schedules > Employee Self Scheduling",
         "Lead to Order > Sales > Pursue Leads and Opportunities > Manage Sales Revenue"
-      ]
+      ],
+      "tc_id": "9aca594c-008",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Recognize Revenue After Primary and Additional Events Satisfied",
@@ -380,7 +396,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Employee Lifecycle > Manage Schedules > Manage Public Holidays and Other Events",
         "Hire to Retire > Employee Lifecycle > Manage Environment, Health and Safety > Manage Environment, Health and Safety Incident Events"
-      ]
+      ],
+      "tc_id": "9aca594c-009",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Revenue Not Recognized When Additional Event Pending",
@@ -410,7 +428,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Employee Lifecycle > Add Resources > Manage Pending Worker",
         "Hire to Retire > Rewards Lifecycle > Manage Employee Benefits Enrollment > Manage Self-Assigned Life Event"
-      ]
+      ],
+      "tc_id": "9aca594c-010",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "GL Reconciliation After Revenue Recognition",
@@ -440,7 +460,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Integration Updates",
         "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Background Checks with Partner Integration"
-      ]
+      ],
+      "tc_id": "9aca594c-011",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create Standalone Selling Price Using Residual Method",
@@ -470,7 +492,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Acquire Assets > Determine Method of Asset Acquisition",
         "Acquire to Retire > Lease Management > Manage Leased Assets > Create Lease"
-      ]
+      ],
+      "tc_id": "9aca594c-012",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Manual Upload of Standalone Selling Prices Fails with Mismatched Pricing Dimensions",
@@ -496,7 +520,9 @@
       "taxonomy_l3": [
         "Record to Report > Financial Control > Manage Revenue > Reconcile Revenue with Billing Information",
         "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Background Checks with Partner Integration"
-      ]
+      ],
+      "tc_id": "9aca594c-013",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Assign Sales Credits Summing to 100% Revenue",
@@ -526,7 +552,9 @@
       "taxonomy_l3": [
         "Lead to Order > Sales > Pursue Leads and Opportunities > Manage Sales Revenue",
         "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Assign Asset to Custodian"
-      ]
+      ],
+      "tc_id": "9aca594c-014",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Sales Credit Assignment Rejected When Percentages Exceed 100%",
@@ -552,7 +580,9 @@
       "taxonomy_l3": [
         "Lead to Order > Sales > Pursue Leads and Opportunities > Manage Sales Revenue",
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Track Asset Assignment and Location"
-      ]
+      ],
+      "tc_id": "9aca594c-015",
+      "lifecycle_status": "Generated"
     }
   ],
   "review_status": "approved",

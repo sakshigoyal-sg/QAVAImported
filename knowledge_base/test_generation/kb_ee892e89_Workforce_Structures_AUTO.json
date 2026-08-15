@@ -133,7 +133,9 @@
       "taxonomy_l3": [
         "Plan to Perform > Planning, Budgeting and Forecasting > Create and Distribute Plans and Budgets > Create Workforce Plans",
         "Plan to Perform > Planning, Budgeting and Forecasting > Create and Update Financial Forecasts > Create Workforce Forecasts"
-      ]
+      ],
+      "tc_id": "ee892e89-001",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Prevent Duplicate Division Code",
@@ -159,7 +161,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Employee Lifecycle > Plan Workforce Deployment > Manage Enterprise Structures",
         "Hire to Retire > Employee Lifecycle > Plan Workforce Deployment > Manage Organizational Structures"
-      ]
+      ],
+      "tc_id": "ee892e89-002",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create Department under Division",
@@ -189,7 +193,9 @@
       "taxonomy_l3": [
         "Plan to Perform > Planning, Budgeting and Forecasting > Create and Distribute Plans and Budgets > Create Workforce Plans",
         "Plan to Perform > Planning, Budgeting and Forecasting > Create and Update Financial Forecasts > Create Workforce Forecasts"
-      ]
+      ],
+      "tc_id": "ee892e89-003",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Reject Department Creation with Invalid Parent Division",
@@ -215,7 +221,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Establish Cloud Service Governance > Generate Cloud Service Strategy > Approve/ Reject Business Case",
         "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Portfolio > Approve/ Reject Change Request"
-      ]
+      ],
+      "tc_id": "ee892e89-004",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create Job with Grade Association",
@@ -245,7 +253,9 @@
       "taxonomy_l3": [
         "Plan to Perform > Planning, Budgeting and Forecasting > Create and Distribute Plans and Budgets > Create Workforce Plans",
         "Plan to Perform > Planning, Budgeting and Forecasting > Create and Update Financial Forecasts > Create Workforce Forecasts"
-      ]
+      ],
+      "tc_id": "ee892e89-005",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Validate Job Code Length Boundary",
@@ -275,7 +285,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Employee Lifecycle > Plan Workforce Deployment > Manage Enterprise Structures",
         "Hire to Retire > Employee Lifecycle > Plan Workforce Deployment > Manage Organizational Structures"
-      ]
+      ],
+      "tc_id": "ee892e89-006",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create Position and Assign to Job",
@@ -305,7 +317,9 @@
       "taxonomy_l3": [
         "Plan to Perform > Planning, Budgeting and Forecasting > Create and Distribute Plans and Budgets > Create Workforce Plans",
         "Plan to Perform > Planning, Budgeting and Forecasting > Create and Update Financial Forecasts > Create Workforce Forecasts"
-      ]
+      ],
+      "tc_id": "ee892e89-007",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Prevent Position Creation without Job",
@@ -331,7 +345,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Employee Lifecycle > Plan Workforce Deployment > Manage Enterprise Structures",
         "Hire to Retire > Employee Lifecycle > Plan Workforce Deployment > Manage Organizational Structures"
-      ]
+      ],
+      "tc_id": "ee892e89-008",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Add Assignment to Employee",
@@ -361,7 +377,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Track Asset Assignment and Location",
         "Hire to Retire > Employee Lifecycle > Plan Workforce Deployment > Manage Enterprise Structures"
-      ]
+      ],
+      "tc_id": "ee892e89-009",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Reject Assignment with Past Effective Date",
@@ -387,7 +405,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Track Asset Assignment and Location",
         "Cloud Service Management > Establish Cloud Service Governance > Generate Cloud Service Strategy > Approve/ Reject Business Case"
-      ]
+      ],
+      "tc_id": "ee892e89-010",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Validate Manager Approval Workflow on New Hire",
@@ -417,7 +437,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Applicant Lifecycle > Onboard Resources > Complete New Hire Onboarding",
         "Hire to Retire > Employee Lifecycle > Plan Workforce Deployment > Manage Enterprise Structures"
-      ]
+      ],
+      "tc_id": "ee892e89-011",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Reject Hire Request without Manager Approval",
@@ -443,7 +465,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Portfolio > Approve/ Reject Change Request",
         "Acquire to Retire > Asset Lifecycle Management > Acquire Assets > Initiate Asset Acquisition Request"
-      ]
+      ],
+      "tc_id": "ee892e89-012",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Update Grade Hierarchy Configuration",
@@ -473,7 +497,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Portfolio > Prioritise and Update OCA Services Roadmap",
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Configuration Updates"
-      ]
+      ],
+      "tc_id": "ee892e89-013",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Integration: Assignment Triggers Payroll Element Generation",
@@ -503,7 +529,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Track Asset Assignment and Location",
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Integration Updates"
-      ]
+      ],
+      "tc_id": "ee892e89-014",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Delete Department with Active Positions",
@@ -529,7 +557,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Background Checks with Partner Integration",
         "Hire to Retire > Employee Lifecycle > Plan Workforce Deployment > Manage Enterprise Structures"
-      ]
+      ],
+      "tc_id": "ee892e89-015",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Reassign Position to Different Department",
@@ -555,7 +585,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Employee Lifecycle > Plan Workforce Deployment > Manage Enterprise Structures",
         "Hire to Retire > Employee Lifecycle > Plan Workforce Deployment > Manage Organizational Structures"
-      ]
+      ],
+      "tc_id": "ee892e89-016",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Bulk Upload of Workforce Structures via File Import",
@@ -585,7 +617,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Employee Lifecycle > Plan Workforce Deployment > Manage Enterprise Structures",
         "Hire to Retire > Employee Lifecycle > Plan Workforce Deployment > Manage Organizational Structures"
-      ]
+      ],
+      "tc_id": "ee892e89-017",
+      "lifecycle_status": "Generated"
     }
   ],
   "review_status": "approved",

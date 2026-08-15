@@ -152,7 +152,7 @@
         }
       ],
       "expected_final_outcome": "Integrated Demand and Supply Planning process is created, runs without errors, and the completed plan appears in the Planning Workbench with correct demand and supply figures",
-      "tc_id": "GAP-010",
+      "tc_id": "e4179e09-001",
       "scenario_id": "GAP-10",
       "requirement_id": "GAP-10",
       "l2_process": "Supply Chain Planning > Manage Integrated Demand and Supply Planning > Maintain Integrated Demand and Supply Planning Process",
@@ -160,7 +160,8 @@
         "Plan to Produce > Supply Chain Planning > Manage Integrated Demand and Supply Planning > Maintain Integrated Demand and Supply Planning Process"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

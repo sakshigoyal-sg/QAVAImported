@@ -169,7 +169,7 @@
         }
       ],
       "expected_final_outcome": "The selected employee receives the training assignment with correct dates, and the assignment is visible in both the manager's view and the employee's My Assigned Learning page",
-      "tc_id": "GAP-010",
+      "tc_id": "a05f0e58-001",
       "scenario_id": "GAP-10",
       "requirement_id": "GAP-10",
       "l2_process": "Talent Lifecycle > Manage Learning Assignments > Assign Training",
@@ -177,7 +177,8 @@
         "Hire to Retire > Talent Lifecycle > Manage Learning Assignments > Assign Training"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

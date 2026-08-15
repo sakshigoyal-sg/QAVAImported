@@ -154,7 +154,7 @@
         }
       ],
       "expected_final_outcome": "The new wellness activity is created, assigned to the employee, and appears in the Manage Employee Wellness Activities list with correct details.",
-      "tc_id": "GAP-006",
+      "tc_id": "f4653cb5-001",
       "scenario_id": "GAP-6",
       "requirement_id": "GAP-6",
       "l2_process": "Rewards Lifecycle > Manage Wellness > Manage Employee Wellness Activities",
@@ -162,7 +162,8 @@
         "Hire to Retire > Rewards Lifecycle > Manage Wellness > Manage Employee Wellness Activities"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

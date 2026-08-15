@@ -22,7 +22,7 @@
   },
   "test_cases": [
     {
-      "tc_name": "Create and Submit Integration with Valid Data — Data Integration",
+      "tc_name": "Create and Submit Integration with Valid Data \u2014 Data Integration",
       "test_type": "Positive",
       "priority": "P2",
       "preconditions": [
@@ -72,10 +72,12 @@
           "expected_result": "Integration status changes to Active, Submitted, or Approved as expected"
         }
       ],
-      "expected_final_outcome": "Integration is successfully created and submitted in Data Integration. Status reflects successful processing and record is visible in the Data Integration list view."
+      "expected_final_outcome": "Integration is successfully created and submitted in Data Integration. Status reflects successful processing and record is visible in the Data Integration list view.",
+      "tc_id": "kb_23129-001",
+      "lifecycle_status": "Generated"
     },
     {
-      "tc_name": "Submit Integration Without Required Source Connection — Data Integration",
+      "tc_name": "Submit Integration Without Required Source Connection \u2014 Data Integration",
       "test_type": "Negative",
       "priority": "P2",
       "preconditions": [
@@ -125,10 +127,12 @@
           "expected_result": "System displays validation error: 'Source Connection is required.' Record is NOT saved. User remains on the form."
         }
       ],
-      "expected_final_outcome": "Oracle Fusion prevents submission of Integration without the required Source Connection. An inline or banner validation error is shown and the record is not persisted."
+      "expected_final_outcome": "Oracle Fusion prevents submission of Integration without the required Source Connection. An inline or banner validation error is shown and the record is not persisted.",
+      "tc_id": "kb_23129-002",
+      "lifecycle_status": "Generated"
     },
     {
-      "tc_name": "Run Data Integration When Source System Returns 0 Records — Data Integration",
+      "tc_name": "Run Data Integration When Source System Returns 0 Records \u2014 Data Integration",
       "test_type": "Boundary",
       "priority": "P3",
       "preconditions": [
@@ -178,7 +182,9 @@
           "expected_result": "System either accepts the boundary input with correct record creation, or displays a clear, user-friendly error indicating the boundary limit"
         }
       ],
-      "expected_final_outcome": "Oracle Fusion handles the boundary condition for Integration gracefully — either persisting valid boundary data or returning a descriptive validation message without crashing or losing data."
+      "expected_final_outcome": "Oracle Fusion handles the boundary condition for Integration gracefully \u2014 either persisting valid boundary data or returning a descriptive validation message without crashing or losing data.",
+      "tc_id": "kb_23129-003",
+      "lifecycle_status": "Generated"
     }
   ]
 }

@@ -146,7 +146,7 @@
         }
       ],
       "expected_final_outcome": "Learning program catalog option is successfully created and visible in the Manage Catalog Options list with correct details and active status",
-      "tc_id": "GAP-007",
+      "tc_id": "d2d7a4a3-001",
       "scenario_id": "GAP-7",
       "requirement_id": "GAP-7",
       "l2_process": "Talent Lifecycle > Manage Learning Programs > Manage Catalog Options",
@@ -154,7 +154,8 @@
         "Hire to Retire > Talent Lifecycle > Manage Learning Programs > Manage Catalog Options"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

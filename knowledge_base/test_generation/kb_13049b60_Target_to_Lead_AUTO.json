@@ -162,7 +162,7 @@
         }
       ],
       "expected_final_outcome": "The tactical campaign has a fully defined Communication Strategy saved without errors, and the strategy details are visible in the campaign summary.",
-      "tc_id": "GAP-008",
+      "tc_id": "13049b60-001",
       "scenario_id": "GAP-8",
       "requirement_id": "GAP-8",
       "l2_process": "Marketing > Develop Tactical Campaigns > Define Communication Strategy",
@@ -170,7 +170,8 @@
         "Target to Lead > Marketing > Develop Tactical Campaigns > Define Communication Strategy"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

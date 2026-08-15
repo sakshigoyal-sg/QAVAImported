@@ -123,7 +123,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Resource Pools and Schedules",
         "Lead to Order > Sales > Manage Enterprise Resource Information > Manage Resource Information"
-      ]
+      ],
+      "tc_id": "263a0231-001",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Verify Driver HOS Constraint Application in Planning",
@@ -169,7 +171,9 @@
       "taxonomy_l3": [
         "Lead to Order > Sales > Manage Sales Operations > Manage Configuration for Sales Planning & Forecasting",
         "Order to Cash > Transportation Management > Manage Transportation Network > Manage Transportation Master Data"
-      ]
+      ],
+      "tc_id": "263a0231-002",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Verify Fleet Capacity Blending with For-Hire for Optimal Cost",
@@ -234,7 +238,9 @@
       "taxonomy_l3": [
         "Order to Cash > Transportation Management > Manage Fleet > Manage Fleet Trucks, Capacity and Availability",
         "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Background Checks with Partner Integration"
-      ]
+      ],
+      "tc_id": "263a0231-003",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Verify Private Fleet Trailer Resource Setup",
@@ -289,7 +295,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Resource Pools and Schedules",
         "Lead to Order > Sales > Manage Enterprise Resource Information > Manage Resource Information"
-      ]
+      ],
+      "tc_id": "263a0231-004",
+      "lifecycle_status": "Generated"
     }
   ],
   "review_status": "approved",

@@ -14,8 +14,8 @@
     "doc_type": "l3_gap_closure",
     "provider": "groq",
     "model": "meta-llama/llama-4-scout-17b-16e-instruct",
-    "source_filename": "Source to Pay — Bulk Coverage Gap Closure",
-    "process_name": "Source to Pay — Coverage Gap Closure"
+    "source_filename": "Source to Pay \u2014 Bulk Coverage Gap Closure",
+    "process_name": "Source to Pay \u2014 Coverage Gap Closure"
   },
   "keywords": [
     "source to pay",
@@ -24,7 +24,7 @@
   ],
   "summary": "Baseline test cases closing L3 taxonomy coverage gaps for Source to Pay.",
   "requirements": {
-    "process_name": "Source to Pay — Coverage Gap Closure",
+    "process_name": "Source to Pay \u2014 Coverage Gap Closure",
     "module": "Source to Pay",
     "release": "AUTO",
     "functional_requirements": [
@@ -193,7 +193,8 @@
       "l2_process": "Purchasing > Manage Procurement Cards > Process Procurement Card Transactions",
       "taxonomy_l3": [
         "Source to Pay > Purchasing > Manage Procurement Cards > Process Procurement Card Transactions"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Submit Invoice",
@@ -252,7 +253,8 @@
       "l2_process": "Payables > Manage Invoices > Submit Invoices",
       "taxonomy_l3": [
         "Source to Pay > Payables > Manage Invoices > Submit Invoices"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Receive and Process Invoice",
@@ -311,7 +313,8 @@
       "l2_process": "Payables > Manage Invoices > Receive and Process Invoices",
       "taxonomy_l3": [
         "Source to Pay > Payables > Manage Invoices > Receive and Process Invoices"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Audit Invoice",
@@ -370,7 +373,8 @@
       "l2_process": "Payables > Manage Invoices > Audit Invoices",
       "taxonomy_l3": [
         "Source to Pay > Payables > Manage Invoices > Audit Invoices"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Record Accounting for Invoice",
@@ -429,7 +433,8 @@
       "l2_process": "Payables > Manage Invoices > Record Accounting for Invoices",
       "taxonomy_l3": [
         "Source to Pay > Payables > Manage Invoices > Record Accounting for Invoices"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Process Invoice for Rebate Claim",
@@ -489,7 +494,8 @@
       "l2_process": "Payables > Manage Invoices > Process Invoices for Rebate Claims",
       "taxonomy_l3": [
         "Source to Pay > Payables > Manage Invoices > Process Invoices for Rebate Claims"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Prepare and Record Payment",
@@ -549,7 +555,8 @@
       "l2_process": "Payables > Manage Payments > Prepare and Record Payments",
       "taxonomy_l3": [
         "Source to Pay > Payables > Manage Payments > Prepare and Record Payments"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Process Payment File",
@@ -609,7 +616,8 @@
       "l2_process": "Payables > Manage Payments > Process Payment Files",
       "taxonomy_l3": [
         "Source to Pay > Payables > Manage Payments > Process Payment Files"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Record Accounting for Payment",
@@ -669,7 +677,8 @@
       "l2_process": "Payables > Manage Payments > Record Accounting for Payments",
       "taxonomy_l3": [
         "Source to Pay > Payables > Manage Payments > Record Accounting for Payments"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Analyze Accounts Payable Balances",
@@ -728,7 +737,8 @@
       "l2_process": "Payables > Manage Accounts Payable Balances > Analyze Accounts Payable Balances",
       "taxonomy_l3": [
         "Source to Pay > Payables > Manage Accounts Payable Balances > Analyze Accounts Payable Balances"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Close Payables Period",
@@ -788,7 +798,8 @@
       "l2_process": "Payables > Manage Accounts Payable Balances > Close Payables Period",
       "taxonomy_l3": [
         "Source to Pay > Payables > Manage Accounts Payable Balances > Close Payables Period"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Evaluate Procurement Performance",
@@ -848,7 +859,8 @@
       "l2_process": "Payables > Analyze Procurement > Evaluate Procurement Performance",
       "taxonomy_l3": [
         "Source to Pay > Payables > Analyze Procurement > Evaluate Procurement Performance"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Analyze Spend",
@@ -908,7 +920,8 @@
       "l2_process": "Payables > Analyze Procurement > Analyze Spend",
       "taxonomy_l3": [
         "Source to Pay > Payables > Analyze Procurement > Analyze Spend"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Maintain Expense Policies and Rules",
@@ -968,7 +981,8 @@
       "l2_process": "Payables > Manage Expenses > Maintain Expense Policies and Rules",
       "taxonomy_l3": [
         "Source to Pay > Payables > Manage Expenses > Maintain Expense Policies and Rules"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Maintain Employee Profile",
@@ -1028,7 +1042,8 @@
       "l2_process": "Payables > Manage Expenses > Maintain Employee Profile",
       "taxonomy_l3": [
         "Source to Pay > Payables > Manage Expenses > Maintain Employee Profile"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Request Travel Authorization",
@@ -1091,7 +1106,8 @@
       "l2_process": "Payables > Manage Expenses > Request Travel Authorization or Cash Advance",
       "taxonomy_l3": [
         "Source to Pay > Payables > Manage Expenses > Request Travel Authorization or Cash Advance"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Approve Travel Authorization",
@@ -1153,7 +1169,8 @@
       "l2_process": "Payables > Manage Expenses > Process Travel Authorization or Cash Advance",
       "taxonomy_l3": [
         "Source to Pay > Payables > Manage Expenses > Process Travel Authorization or Cash Advance"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create Trip",
@@ -1220,7 +1237,8 @@
       "l2_process": "Payables > Manage Expenses > Manage Trips",
       "taxonomy_l3": [
         "Source to Pay > Payables > Manage Expenses > Manage Trips"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create Offline Expense",
@@ -1286,7 +1304,8 @@
       "l2_process": "Payables > Manage Expenses > Incur Expenses (Offline)",
       "taxonomy_l3": [
         "Source to Pay > Payables > Manage Expenses > Incur Expenses (Offline)"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Add Credit Card",
@@ -1349,7 +1368,8 @@
       "l2_process": "Payables > Manage Expenses > Manage Credit Card Data",
       "taxonomy_l3": [
         "Source to Pay > Payables > Manage Expenses > Manage Credit Card Data"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Enter Expense Report with Valid Data",
@@ -1413,7 +1433,8 @@
       "l2_process": "Payables > Manage Expenses > Enter Expense Report",
       "taxonomy_l3": [
         "Source to Pay > Payables > Manage Expenses > Enter Expense Report"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Approve Expense Report with Valid Data",
@@ -1476,7 +1497,8 @@
       "l2_process": "Payables > Manage Expenses > Approve Expense Report",
       "taxonomy_l3": [
         "Source to Pay > Payables > Manage Expenses > Approve Expense Report"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Audit Expense Report with Valid Data",
@@ -1539,7 +1561,8 @@
       "l2_process": "Payables > Manage Expenses > Audit Expense Report",
       "taxonomy_l3": [
         "Source to Pay > Payables > Manage Expenses > Audit Expense Report"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Process Expense Reimbursement with Valid Data",
@@ -1602,7 +1625,8 @@
       "l2_process": "Payables > Manage Expenses > Process Expense Reimbursements",
       "taxonomy_l3": [
         "Source to Pay > Payables > Manage Expenses > Process Expense Reimbursements"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Analyze Expenses with Valid Data",
@@ -1664,7 +1688,8 @@
       "l2_process": "Payables > Manage Expenses > Analyze Expenses",
       "taxonomy_l3": [
         "Source to Pay > Payables > Manage Expenses > Analyze Expenses"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Provide Expense Employee Help Desk Support",
@@ -1724,7 +1749,8 @@
       "l2_process": "Payables > Manage Expenses > Provide Expense Employee Help Desk Support",
       "taxonomy_l3": [
         "Source to Pay > Payables > Manage Expenses > Provide Expense Employee Help Desk Support"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     }
   ]
 }

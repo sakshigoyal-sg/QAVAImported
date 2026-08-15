@@ -211,7 +211,7 @@
         }
       ],
       "expected_final_outcome": "Standard journal entry is created, edited, and posted successfully; all ledger balances reflect the posted amounts",
-      "tc_id": "GAP-001",
+      "tc_id": "3578fb6f-001",
       "scenario_id": "GAP-1",
       "requirement_id": "GAP-1",
       "l2_process": "Financial Control > Capture Transactions > Record and Edit Standard Journal Entries",
@@ -219,7 +219,8 @@
         "Record to Report > Financial Control > Capture Transactions > Record and Edit Standard Journal Entries"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create and Post Allocation and Periodic Entry",
@@ -313,7 +314,7 @@
         }
       ],
       "expected_final_outcome": "Allocation journal and periodic entry are successfully created and posted, balances reflect allocated amounts, and no errors are reported",
-      "tc_id": "GAP-002",
+      "tc_id": "3578fb6f-002",
       "scenario_id": "GAP-2",
       "requirement_id": "GAP-2",
       "l2_process": "Financial Control > Capture Transactions > Record Allocations and Periodic Entries",
@@ -321,7 +322,8 @@
         "Record to Report > Financial Control > Capture Transactions > Record Allocations and Periodic Entries"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Update Return to Accrual Amount - Positive Flow",
@@ -400,7 +402,7 @@
         }
       ],
       "expected_final_outcome": "Return to Accrual amount is updated successfully and the new amount is reflected in subsequent tax reporting runs",
-      "tc_id": "GAP-003",
+      "tc_id": "3578fb6f-003",
       "scenario_id": "GAP-3",
       "requirement_id": "GAP-3",
       "l2_process": "Financial Control > Manage Direct Taxes > Update Return to Accrual Amounts",
@@ -408,7 +410,8 @@
         "Record to Report > Financial Control > Manage Direct Taxes > Update Return to Accrual Amounts"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create and Submit Cost Estimate - Q2 2025",
@@ -542,7 +545,7 @@
         }
       ],
       "expected_final_outcome": "The cost estimate 'Q2_2025_Estimate' is created, saved as Draft, successfully submitted, and its status updates to 'Pending Approval' (ready for approval).",
-      "tc_id": "GAP-012",
+      "tc_id": "3578fb6f-004",
       "scenario_id": "GAP-12",
       "requirement_id": "GAP-12",
       "l2_process": "Financial Control > Manage Cost and Profit Planning > Manage Cost Estimates",
@@ -550,7 +553,8 @@
         "Record to Report > Financial Control > Manage Cost and Profit Planning > Manage Cost Estimates"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

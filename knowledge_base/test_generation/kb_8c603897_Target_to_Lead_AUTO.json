@@ -170,7 +170,7 @@
         }
       ],
       "expected_final_outcome": "The campaign budget request is successfully approved, status is updated to 'Approved', and the approved budget is recorded in the system",
-      "tc_id": "GAP-004",
+      "tc_id": "8c603897-001",
       "scenario_id": "GAP-4",
       "requirement_id": "GAP-4",
       "l2_process": "Marketing > Define Marketing Strategy, Plan and Budget > Approve Campaigns and Budget Requests",
@@ -178,7 +178,8 @@
         "Target to Lead > Marketing > Define Marketing Strategy, Plan and Budget > Approve Campaigns and Budget Requests"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create Tactical Campaign Calendar Entry",
@@ -256,7 +257,7 @@
         }
       ],
       "expected_final_outcome": "The tactical campaign \"Summer Promo 2024\" is successfully added to the Campaign Calendar with correct dates and appears in the calendar view",
-      "tc_id": "GAP-015",
+      "tc_id": "8c603897-002",
       "scenario_id": "GAP-15",
       "requirement_id": "GAP-15",
       "l2_process": "Marketing > Develop Tactical Campaigns > Establish Campaign Calendar",
@@ -264,7 +265,8 @@
         "Target to Lead > Marketing > Develop Tactical Campaigns > Establish Campaign Calendar"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

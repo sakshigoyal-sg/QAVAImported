@@ -176,7 +176,7 @@
         }
       ],
       "expected_final_outcome": "Demand forecast CSV is successfully uploaded as a replenishment planning input, appears in the inputs list with a processed status, and is ready for use in subsequent replenishment planning runs",
-      "tc_id": "GAP-012",
+      "tc_id": "fcea7a85-001",
       "scenario_id": "GAP-12",
       "requirement_id": "GAP-12",
       "l2_process": "Supply Chain Planning > Manage Replenishment Planning > Manage Replenishment Planning Inputs",
@@ -184,7 +184,8 @@
         "Plan to Produce > Supply Chain Planning > Manage Replenishment Planning > Manage Replenishment Planning Inputs"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

@@ -152,7 +152,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Lease Management > Manage Leased Assets > Create Lease",
         "Cloud Service Management > Optimise Business Adoption of Cloud Services > Evaluate Proposed Cloud Service Updates > Create Proposal in Response to Business event/ Opportunity"
-      ]
+      ],
+      "tc_id": "1648dd78-001",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Configure Plant Parameters to Enable Work Order Auto\u2011Release",
@@ -186,7 +188,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Set Up and Configure Asset",
         "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Maintenance Work Orders"
-      ]
+      ],
+      "tc_id": "1648dd78-002",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create Process Work Definition with Specific Work Method",
@@ -220,7 +224,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Acquire Assets > Determine Method of Asset Acquisition",
         "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Maintenance Work Orders"
-      ]
+      ],
+      "tc_id": "1648dd78-003",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Plan\u2011to\u2011Produce Flow: Generate Planned Order and Release to Shop Floor",
@@ -258,7 +264,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Employee Lifecycle > Create and Manage Staffing Schedules > Generate Draft and Planned Schedules",
         "Order to Cash > Order Fulfillment > Analyze Order Fulfillment > Generate Order Fulfillment Intelligence"
-      ]
+      ],
+      "tc_id": "1648dd78-004",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Complete Work Order and Verify Finished Goods Inventory Update",
@@ -292,7 +300,9 @@
       "taxonomy_l3": [
         "Order to Cash > Materials Management and Logistics > Manage Value-Added Services > Put Away Manufacturing Finished Goods",
         "Order to Cash > Materials Management and Logistics > Manage Inbound Materials Management > Manage Receipts of Goods into Inventory"
-      ]
+      ],
+      "tc_id": "1648dd78-005",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Contract Manufacturing: Pre\u2011Position Ingredients at Supplier Facility",
@@ -326,7 +336,9 @@
       "taxonomy_l3": [
         "Plan to Produce > Supply Chain Planning > Manage Planning Collaboration > Manage Contract Manufacturing Collaboration",
         "Source to Pay > Sourcing > Manage Supplier Contracts > Manage Supplier Contract Policy and Standards"
-      ]
+      ],
+      "tc_id": "1648dd78-006",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Supply Chain Orchestration Generates Supply Order for Contract Manufacturing Request",
@@ -360,7 +372,9 @@
       "taxonomy_l3": [
         "Plan to Produce > Supply Chain Planning > Manage Planning Collaboration > Manage Contract Manufacturing Collaboration",
         "Plan to Produce > Supply Chain Planning > Analyze Supply Chain Planning > Generate Supply Chain Planning Intelligence"
-      ]
+      ],
+      "tc_id": "1648dd78-007",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Mixed\u2011Mode Batch Production with Co\u2011Product and By\u2011Product Generation",
@@ -394,7 +408,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Background Checks with Partner Integration",
         "Hire to Retire > Employee Lifecycle > Identify Scheduling Criteria > Create Schedule Generation Profiles"
-      ]
+      ],
+      "tc_id": "1648dd78-008",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Kanban Planning Triggers Material Replenishment for Process Manufacturing",
@@ -428,7 +444,9 @@
       "taxonomy_l3": [
         "Plan to Produce > Supply Chain Planning > Manage Replenishment Planning > Maintain Replenishment Planning Process",
         "Plan to Produce > Supply Chain Planning > Manage Replenishment Planning > Manage Replenishment Planning Inputs"
-      ]
+      ],
+      "tc_id": "1648dd78-009",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "AI Advisor Suggests Production Shift Adjustments Based on Workload",
@@ -462,7 +480,9 @@
       "taxonomy_l3": [
         "Plan to Produce > Production > Manage Production > Manage Lot Based Production",
         "Plan to Produce > Production > Manage Production > Optimize and Manage Process Based Production"
-      ]
+      ],
+      "tc_id": "1648dd78-010",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Scan Lot Number for Backflush Component during Work Order Completion",
@@ -492,7 +512,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Maintenance Work Orders",
         "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Manage Work Relationships"
-      ]
+      ],
+      "tc_id": "1648dd78-011",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Specify Preferred Material Grade in Recipe and Verify Selection at Execution",
@@ -526,7 +548,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Employee Lifecycle > Plan Workforce Deployment > Manage Grades (Grades, Grade Ladders, Grade Rates)",
         "Hire to Retire > Rewards Lifecycle > Define and Manage Compensation > Grade Step Progression"
-      ]
+      ],
+      "tc_id": "1648dd78-012",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Negative: Attempt to Release Work Order when Plant Calendar is Closed",
@@ -552,7 +576,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Maintenance Work Orders",
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Mandatory Quarterly Release"
-      ]
+      ],
+      "tc_id": "1648dd78-013",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Boundary: Create Work Definition with Maximum Allowed Operations",
@@ -582,7 +608,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Maintenance Work Orders",
         "Acquire to Retire > Lease Management > Manage Leased Assets > Create Lease"
-      ]
+      ],
+      "tc_id": "1648dd78-014",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Reconciliation: Verify Inventory Balance after Work Order Closure",
@@ -616,7 +644,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Perform Asset Physical Inventory",
         "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Maintenance Work Orders"
-      ]
+      ],
+      "tc_id": "1648dd78-015",
+      "lifecycle_status": "Generated"
     }
   ],
   "review_status": "approved",

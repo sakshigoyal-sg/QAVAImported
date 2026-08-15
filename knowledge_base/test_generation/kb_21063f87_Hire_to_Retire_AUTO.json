@@ -185,7 +185,7 @@
         }
       ],
       "expected_final_outcome": "Target audience is successfully defined and displayed for the learning assignment, confirming that the Define Target Audience functionality works as expected",
-      "tc_id": "GAP-008",
+      "tc_id": "21063f87-001",
       "scenario_id": "GAP-8",
       "requirement_id": "GAP-8",
       "l2_process": "Talent Lifecycle > Manage Learning Assignments > Define Target Audience",
@@ -193,7 +193,8 @@
         "Hire to Retire > Talent Lifecycle > Manage Learning Assignments > Define Target Audience"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

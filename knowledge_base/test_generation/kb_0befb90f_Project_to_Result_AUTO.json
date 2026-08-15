@@ -160,7 +160,7 @@
         }
       ],
       "expected_final_outcome": "Project PRJ1001 is successfully launched and its status is updated to 'In Progress'",
-      "tc_id": "GAP-004",
+      "tc_id": "0befb90f-001",
       "scenario_id": "GAP-4",
       "requirement_id": "GAP-4",
       "l2_process": "Project Management > Execute Project > Launch Project",
@@ -168,7 +168,8 @@
         "Project to Result > Project Management > Execute Project > Launch Project"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

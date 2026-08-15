@@ -140,7 +140,9 @@
       "taxonomy_l3": [
         "Order to Cash > Order Fulfillment > Manage Global Trade > Manage Global Trade Financing",
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Maintain Asset Financial and Reporting Attributes"
-      ]
+      ],
+      "tc_id": "ba27d981-001",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Data Export API Deletes",
@@ -170,7 +172,9 @@
       "taxonomy_l3": [
         "Order to Cash > Order Fulfillment > Manage Global Trade > Manage Global Trade Financing",
         "Cloud Service Management > Manage Cloud Service > Secure Cloud Applications and Data > Manage Data"
-      ]
+      ],
+      "tc_id": "ba27d981-002",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Enhanced Workbench Improvements",
@@ -200,7 +204,9 @@
       "taxonomy_l3": [
         "Order to Cash > Order Fulfillment > Manage Global Trade > Manage Global Trade Financing",
         "Order to Cash > Order Fulfillment > Manage Global Trade > Manage Global VAT"
-      ]
+      ],
+      "tc_id": "ba27d981-003",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Get Items Without Prod Class Code GID",
@@ -230,7 +236,9 @@
       "taxonomy_l3": [
         "Order to Cash > Order Fulfillment > Manage Global Trade > Manage Global Trade Financing",
         "Order to Cash > Order Fulfillment > Manage Customers > Manage Receivables Customer Profile Class"
-      ]
+      ],
+      "tc_id": "ba27d981-004",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Inline Edit and Mass Update for Dates",
@@ -260,7 +268,9 @@
       "taxonomy_l3": [
         "Order to Cash > Order Fulfillment > Manage Global Trade > Manage Global Trade Financing",
         "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Portfolio > Prioritise and Update OCA Services Roadmap"
-      ]
+      ],
+      "tc_id": "ba27d981-005",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Work Queue Support for Add",
@@ -290,7 +300,9 @@
       "taxonomy_l3": [
         "Order to Cash > Order Fulfillment > Manage Global Trade > Manage Global Trade Financing",
         "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Maintenance Work Orders"
-      ]
+      ],
+      "tc_id": "ba27d981-006",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "AES Filing Enhancements",
@@ -320,7 +332,9 @@
       "taxonomy_l3": [
         "Order to Cash > Order Fulfillment > Manage Global Trade > Manage Global Trade Financing",
         "Order to Cash > Order Fulfillment > Manage Global Trade > Manage Global VAT"
-      ]
+      ],
+      "tc_id": "ba27d981-007",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Fusion AI Agent Studio Support",
@@ -350,7 +364,9 @@
       "taxonomy_l3": [
         "Order to Cash > Order Fulfillment > Manage Global Trade > Manage Global Trade Financing",
         "Order to Cash > Order Fulfillment > Manage Global Trade > Manage Global VAT"
-      ]
+      ],
+      "tc_id": "ba27d981-008",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Analyze SQL Using AI",
@@ -380,7 +396,9 @@
       "taxonomy_l3": [
         "Order to Cash > Order Fulfillment > Manage Global Trade > Manage Global Trade Financing",
         "Acquire to Retire > Asset Lifecycle Management > Analyze Asset Lifecycle Management > Analyze Asset Lifecycle Management Performance"
-      ]
+      ],
+      "tc_id": "ba27d981-009",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Product Classification",
@@ -410,7 +428,9 @@
       "taxonomy_l3": [
         "Order to Cash > Order Fulfillment > Manage Global Trade > Manage Global Trade Financing",
         "Order to Cash > Order Fulfillment > Manage Global Trade > Manage Global VAT"
-      ]
+      ],
+      "tc_id": "ba27d981-010",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "REST Services",
@@ -440,7 +460,9 @@
       "taxonomy_l3": [
         "Order to Cash > Order Fulfillment > Manage Global Trade > Manage Global Trade Financing",
         "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Portfolio > Identify and Define New/ Changed Services and Solution Architecture to Meet Cloud Strategy"
-      ]
+      ],
+      "tc_id": "ba27d981-011",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Try the New Redwood Experience",
@@ -470,7 +492,9 @@
       "taxonomy_l3": [
         "Order to Cash > Order Fulfillment > Manage Global Trade > Manage Global Trade Financing",
         "Order to Cash > Order Fulfillment > Manage Global Trade > Manage Global VAT"
-      ]
+      ],
+      "tc_id": "ba27d981-012",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Enhancements to Restricted Party Screening",
@@ -500,7 +524,9 @@
       "taxonomy_l3": [
         "Order to Cash > Order Fulfillment > Manage Global Trade > Manage Global Trade Financing",
         "Hire to Retire > Rewards Lifecycle - Payroll > Manage On-Cycle Post Payroll Processing > Distribute Third Party Payments"
-      ]
+      ],
+      "tc_id": "ba27d981-013",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Error Handling for Data Export API",
@@ -530,7 +556,9 @@
       "taxonomy_l3": [
         "Order to Cash > Order Fulfillment > Manage Global Trade > Manage Global Trade Financing",
         "Cloud Service Management > Manage Cloud Service > Secure Cloud Applications and Data > Manage Data"
-      ]
+      ],
+      "tc_id": "ba27d981-014",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Invalid Product Classification",
@@ -560,7 +588,9 @@
       "taxonomy_l3": [
         "Order to Cash > Order Fulfillment > Manage Global Trade > Manage Global Trade Financing",
         "Order to Cash > Order Fulfillment > Manage Global Trade > Manage Global VAT"
-      ]
+      ],
+      "tc_id": "ba27d981-015",
+      "lifecycle_status": "Generated"
     }
   ],
   "review_status": "approved",

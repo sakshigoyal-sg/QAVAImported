@@ -163,7 +163,7 @@
         }
       ],
       "expected_final_outcome": "Domestic partner is successfully enrolled with the specified imputed income, and the enrollment is reflected correctly in the employee's benefits and tax calculations without errors.",
-      "tc_id": "GAP-001",
+      "tc_id": "2b9a03fb-001",
       "scenario_id": "GAP-1",
       "requirement_id": "GAP-1",
       "l2_process": "Rewards Lifecycle > Manage Employee Benefits Enrollment > Manage Domestic Partner with Imputed Income",
@@ -171,7 +171,8 @@
         "Hire to Retire > Rewards Lifecycle > Manage Employee Benefits Enrollment > Manage Domestic Partner with Imputed Income"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create and Verify Stock Grant for Employee",
@@ -266,7 +267,7 @@
         }
       ],
       "expected_final_outcome": "Stock grant is successfully created for the employee, appears correctly in Maintain Stock Grants list, and all entered values are persisted with appropriate status and audit information.",
-      "tc_id": "GAP-002",
+      "tc_id": "2b9a03fb-002",
       "scenario_id": "GAP-2",
       "requirement_id": "GAP-2",
       "l2_process": "Rewards Lifecycle > Manage Stock Plans > Maintain Stock Grants",
@@ -274,7 +275,8 @@
         "Hire to Retire > Rewards Lifecycle > Manage Stock Plans > Maintain Stock Grants"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create Stock Option Grant for Employee",
@@ -360,7 +362,7 @@
         }
       ],
       "expected_final_outcome": "Stock option grant is successfully created for Employee ID 12345, appears in the Manage Stock Options list with status \"Pending Approval\", and all entered details are saved correctly.",
-      "tc_id": "GAP-003",
+      "tc_id": "2b9a03fb-003",
       "scenario_id": "GAP-3",
       "requirement_id": "GAP-3",
       "l2_process": "Rewards Lifecycle > Manage Stock Plans > Manage Stock Options",
@@ -368,7 +370,8 @@
         "Hire to Retire > Rewards Lifecycle > Manage Stock Plans > Manage Stock Options"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create Stock Purchase for Eligible Employee",
@@ -446,7 +449,7 @@
         }
       ],
       "expected_final_outcome": "Stock purchase record is created successfully and is visible in the Manage Stock Purchases list with correct employee, plan, amount, and date details",
-      "tc_id": "GAP-004",
+      "tc_id": "2b9a03fb-004",
       "scenario_id": "GAP-4",
       "requirement_id": "GAP-4",
       "l2_process": "Rewards Lifecycle > Manage Stock Plans > Manage Stock Purchases",
@@ -454,7 +457,8 @@
         "Hire to Retire > Rewards Lifecycle > Manage Stock Plans > Manage Stock Purchases"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Request Stock Grant Action for Eligible Employee",
@@ -524,7 +528,7 @@
         }
       ],
       "expected_final_outcome": "Stock grant action request is successfully created for Employee 1000123 and appears in the Worklist awaiting approval",
-      "tc_id": "GAP-005",
+      "tc_id": "2b9a03fb-005",
       "scenario_id": "GAP-5",
       "requirement_id": "GAP-5",
       "l2_process": "Rewards Lifecycle > Manage Stock Plans > Request Stock Action",
@@ -532,7 +536,8 @@
         "Hire to Retire > Rewards Lifecycle > Manage Stock Plans > Request Stock Action"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Process Stock Grant Action for Eligible Employee",
@@ -610,7 +615,7 @@
         }
       ],
       "expected_final_outcome": "Stock Grant action is successfully created, submitted, and appears in the Submitted status for the selected employee's Stock Plan",
-      "tc_id": "GAP-006",
+      "tc_id": "2b9a03fb-006",
       "scenario_id": "GAP-6",
       "requirement_id": "GAP-6",
       "l2_process": "Rewards Lifecycle > Manage Stock Plans > Process Stock Actions",
@@ -618,7 +623,8 @@
         "Hire to Retire > Rewards Lifecycle > Manage Stock Plans > Process Stock Actions"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Report Earnings for Active Stock Plan",
@@ -696,7 +702,7 @@
         }
       ],
       "expected_final_outcome": "Earnings for the selected stock plan and period are successfully reported and appear in the earnings report list without errors",
-      "tc_id": "GAP-007",
+      "tc_id": "2b9a03fb-007",
       "scenario_id": "GAP-7",
       "requirement_id": "GAP-7",
       "l2_process": "Rewards Lifecycle > Manage Stock Plans > Report Earnings",
@@ -704,7 +710,8 @@
         "Hire to Retire > Rewards Lifecycle > Manage Stock Plans > Report Earnings"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create New Stock History Record for Existing Stock Plan",
@@ -782,7 +789,7 @@
         }
       ],
       "expected_final_outcome": "The new stock history record is created and persisted correctly, visible in the Maintain Stock History view for the selected stock plan",
-      "tc_id": "GAP-008",
+      "tc_id": "2b9a03fb-008",
       "scenario_id": "GAP-8",
       "requirement_id": "GAP-8",
       "l2_process": "Rewards Lifecycle > Manage Stock Plans > Maintain Stock History",
@@ -790,7 +797,8 @@
         "Hire to Retire > Rewards Lifecycle > Manage Stock Plans > Maintain Stock History"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create and Submit Defined Benefit Plan",
@@ -876,7 +884,7 @@
         }
       ],
       "expected_final_outcome": "A new Defined Benefit plan is successfully created and submitted for approval, appearing in the Managed Defined Benefits list with a Submitted status.",
-      "tc_id": "GAP-009",
+      "tc_id": "2b9a03fb-009",
       "scenario_id": "GAP-9",
       "requirement_id": "GAP-9",
       "l2_process": "Rewards Lifecycle > Manage Pensions & Retirement Plans > Manage Defined Benefits",
@@ -884,7 +892,8 @@
         "Hire to Retire > Rewards Lifecycle > Manage Pensions & Retirement Plans > Manage Defined Benefits"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create New Defined Contribution Plan",
@@ -954,7 +963,7 @@
         }
       ],
       "expected_final_outcome": "A new defined contribution plan is successfully created, saved, and displayed with correct details, confirming the Manage Defined Contributions functionality works as intended",
-      "tc_id": "GAP-010",
+      "tc_id": "2b9a03fb-010",
       "scenario_id": "GAP-10",
       "requirement_id": "GAP-10",
       "l2_process": "Rewards Lifecycle > Manage Pensions & Retirement Plans > Managed Defined Contribution",
@@ -962,7 +971,8 @@
         "Hire to Retire > Rewards Lifecycle > Manage Pensions & Retirement Plans > Managed Defined Contribution"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

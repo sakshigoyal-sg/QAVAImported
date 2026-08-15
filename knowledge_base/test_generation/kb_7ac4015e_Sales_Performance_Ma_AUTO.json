@@ -142,7 +142,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Rewards Lifecycle > Plan Compensation Strategy > Analyze Sales Compensation Incentive Plans",
         "Hire to Retire > Rewards Lifecycle > Plan Compensation Strategy > Analyze Performance Incentive Plans"
-      ]
+      ],
+      "tc_id": "7ac4015e-001",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Attempt AI Agent for Multiplan Migration without Opt\u2011In",
@@ -168,7 +170,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Rewards Lifecycle > Plan Compensation Strategy > Analyze Sales Compensation Incentive Plans",
         "Hire to Retire > Rewards Lifecycle > Plan Compensation Strategy > Analyze Performance Incentive Plans"
-      ]
+      ],
+      "tc_id": "7ac4015e-002",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Assign Sales Credits with 100% Revenue Distribution",
@@ -198,7 +202,9 @@
       "taxonomy_l3": [
         "Lead to Order > Sales > Pursue Leads and Opportunities > Manage Sales Revenue",
         "Lead to Order > Sales > Analyze Sales > Analyze Sales Performance"
-      ]
+      ],
+      "tc_id": "7ac4015e-003",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Reject Sales Credits when Revenue Percentages Do Not Sum to 100%",
@@ -228,7 +234,9 @@
       "taxonomy_l3": [
         "Lead to Order > Sales > Pursue Leads and Opportunities > Manage Sales Revenue",
         "Lead to Order > Sales > Analyze Sales > Analyze Sales Performance"
-      ]
+      ],
+      "tc_id": "7ac4015e-004",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Boundary Test: 0% and 100% Revenue Allocation",
@@ -258,7 +266,9 @@
       "taxonomy_l3": [
         "Lead to Order > Sales > Pursue Leads and Opportunities > Manage Sales Revenue",
         "Lead to Order > Sales > Analyze Sales > Analyze Sales Performance"
-      ]
+      ],
+      "tc_id": "7ac4015e-005",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Use Incentive Compensation Credits Investigation Advisor",
@@ -288,7 +298,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Rewards Lifecycle > Plan Compensation Strategy > Analyze Sales Compensation Incentive Plans",
         "Hire to Retire > Rewards Lifecycle > Plan Compensation Strategy > Analyze Performance Incentive Plans"
-      ]
+      ],
+      "tc_id": "7ac4015e-006",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Validate Incentive Dispute Research Assistant Workflow",
@@ -318,7 +330,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Rewards Lifecycle > Plan Compensation Strategy > Analyze Sales Compensation Incentive Plans",
         "Hire to Retire > Rewards Lifecycle > Plan Compensation Strategy > Analyze Performance Incentive Plans"
-      ]
+      ],
+      "tc_id": "7ac4015e-007",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Submit Incentive Process Using Process Submitter Assistant",
@@ -348,7 +362,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Rewards Lifecycle > Plan Compensation Strategy > Analyze Sales Compensation Incentive Plans",
         "Hire to Retire > Rewards Lifecycle > Plan Compensation Strategy > Analyze Performance Incentive Plans"
-      ]
+      ],
+      "tc_id": "7ac4015e-008",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Calculate Specific Participants Within Pay Group",
@@ -378,7 +394,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Rewards Lifecycle > Plan Compensation Strategy > Analyze Sales Compensation Incentive Plans",
         "Hire to Retire > Rewards Lifecycle > Plan Compensation Strategy > Analyze Performance Incentive Plans"
-      ]
+      ],
+      "tc_id": "7ac4015e-009",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create Multi\u2011Measure Plan Component via Redwood Administration",
@@ -408,7 +426,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Rewards Lifecycle > Plan Compensation Strategy > Analyze Sales Compensation Incentive Plans",
         "Hire to Retire > Rewards Lifecycle > Plan Compensation Strategy > Analyze Performance Incentive Plans"
-      ]
+      ],
+      "tc_id": "7ac4015e-010",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Run Enhanced Index Creation and Reindexing via ESS Job",
@@ -438,7 +458,9 @@
       "taxonomy_l3": [
         "Lead to Order > Sales > Analyze Sales > Analyze Sales Performance",
         "Acquire to Retire > Asset Lifecycle Management > Analyze Asset Lifecycle Management > Analyze Asset Lifecycle Management Performance"
-      ]
+      ],
+      "tc_id": "7ac4015e-011",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Drill Into Rollup Field to Inspect Components and Values",
@@ -468,7 +490,9 @@
       "taxonomy_l3": [
         "Lead to Order > Sales > Analyze Sales > Analyze Sales Performance",
         "Request to Resolution > Customer Service > Analyze Customer Service > Analyze Field Service Performance"
-      ]
+      ],
+      "tc_id": "7ac4015e-012",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Get Plan Insights for Administrator",
@@ -498,7 +522,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Rewards Lifecycle > Plan Compensation Strategy > Analyze Sales Compensation Incentive Plans",
         "Hire to Retire > Rewards Lifecycle > Plan Compensation Strategy > Analyze Performance Incentive Plans"
-      ]
+      ],
+      "tc_id": "7ac4015e-013",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Retire Old Rule Hierarchies",
@@ -528,7 +554,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Rewards Lifecycle > Plan Compensation Strategy > Analyze Sales Compensation Incentive Plans",
         "Hire to Retire > Rewards Lifecycle > Plan Compensation Strategy > Analyze Performance Incentive Plans"
-      ]
+      ],
+      "tc_id": "7ac4015e-014",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Maintain Credit and Rollup Rule Assignments via AI Agent",
@@ -558,7 +586,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Rewards Lifecycle > Plan Compensation Strategy > Analyze Sales Compensation Incentive Plans",
         "Hire to Retire > Rewards Lifecycle > Plan Compensation Strategy > Analyze Performance Incentive Plans"
-      ]
+      ],
+      "tc_id": "7ac4015e-015",
+      "lifecycle_status": "Generated"
     }
   ],
   "review_status": "approved",

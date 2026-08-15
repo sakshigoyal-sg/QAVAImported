@@ -22,7 +22,7 @@
   },
   "test_cases": [
     {
-      "tc_name": "Create and Submit Procurement Policy with Valid Data — Common Procurement",
+      "tc_name": "Create and Submit Procurement Policy with Valid Data \u2014 Common Procurement",
       "test_type": "Positive",
       "priority": "P2",
       "preconditions": [
@@ -72,10 +72,12 @@
           "expected_result": "Procurement Policy status changes to Active, Submitted, or Approved as expected"
         }
       ],
-      "expected_final_outcome": "Procurement Policy is successfully created and submitted in Common Procurement. Status reflects successful processing and record is visible in the Common Procurement list view."
+      "expected_final_outcome": "Procurement Policy is successfully created and submitted in Common Procurement. Status reflects successful processing and record is visible in the Common Procurement list view.",
+      "tc_id": "kb_241d4-001",
+      "lifecycle_status": "Generated"
     },
     {
-      "tc_name": "Submit Procurement Policy Without Required Business Unit — Common Procurement",
+      "tc_name": "Submit Procurement Policy Without Required Business Unit \u2014 Common Procurement",
       "test_type": "Negative",
       "priority": "P2",
       "preconditions": [
@@ -125,10 +127,12 @@
           "expected_result": "System displays validation error: 'Business Unit is required.' Record is NOT saved. User remains on the form."
         }
       ],
-      "expected_final_outcome": "Oracle Fusion prevents submission of Procurement Policy without the required Business Unit. An inline or banner validation error is shown and the record is not persisted."
+      "expected_final_outcome": "Oracle Fusion prevents submission of Procurement Policy without the required Business Unit. An inline or banner validation error is shown and the record is not persisted.",
+      "tc_id": "kb_241d4-002",
+      "lifecycle_status": "Generated"
     },
     {
-      "tc_name": "Create Policy with Same Name as Existing Active Policy — Common Procurement",
+      "tc_name": "Create Policy with Same Name as Existing Active Policy \u2014 Common Procurement",
       "test_type": "Boundary",
       "priority": "P3",
       "preconditions": [
@@ -178,7 +182,9 @@
           "expected_result": "System either accepts the boundary input with correct record creation, or displays a clear, user-friendly error indicating the boundary limit"
         }
       ],
-      "expected_final_outcome": "Oracle Fusion handles the boundary condition for Procurement Policy gracefully — either persisting valid boundary data or returning a descriptive validation message without crashing or losing data."
+      "expected_final_outcome": "Oracle Fusion handles the boundary condition for Procurement Policy gracefully \u2014 either persisting valid boundary data or returning a descriptive validation message without crashing or losing data.",
+      "tc_id": "kb_241d4-003",
+      "lifecycle_status": "Generated"
     }
   ]
 }

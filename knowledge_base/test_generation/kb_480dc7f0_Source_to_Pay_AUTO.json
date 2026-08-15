@@ -162,7 +162,7 @@
         }
       ],
       "expected_final_outcome": "The selected invoice is approved successfully and its status is updated to reflect the approval, making it available for subsequent payment processing",
-      "tc_id": "GAP-006",
+      "tc_id": "480dc7f0-001",
       "scenario_id": "GAP-6",
       "requirement_id": "GAP-6",
       "l2_process": "Payables > Manage Invoices > Approve Invoices",
@@ -170,7 +170,8 @@
         "Source to Pay > Payables > Manage Invoices > Approve Invoices"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

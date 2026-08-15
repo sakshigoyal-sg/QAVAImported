@@ -22,7 +22,7 @@
   },
   "test_cases": [
     {
-      "tc_name": "Create and Submit Warehouse Task with Valid Data — Warehouse Management",
+      "tc_name": "Create and Submit Warehouse Task with Valid Data \u2014 Warehouse Management",
       "test_type": "Positive",
       "priority": "P2",
       "preconditions": [
@@ -72,10 +72,12 @@
           "expected_result": "Warehouse Task status changes to Active, Submitted, or Approved as expected"
         }
       ],
-      "expected_final_outcome": "Warehouse Task is successfully created and submitted in Warehouse Management. Status reflects successful processing and record is visible in the Warehouse Management list view."
+      "expected_final_outcome": "Warehouse Task is successfully created and submitted in Warehouse Management. Status reflects successful processing and record is visible in the Warehouse Management list view.",
+      "tc_id": "kb_7ce5e-001",
+      "lifecycle_status": "Generated"
     },
     {
-      "tc_name": "Submit Warehouse Task Without Required Warehouse — Warehouse Management",
+      "tc_name": "Submit Warehouse Task Without Required Warehouse \u2014 Warehouse Management",
       "test_type": "Negative",
       "priority": "P2",
       "preconditions": [
@@ -125,10 +127,12 @@
           "expected_result": "System displays validation error: 'Warehouse is required.' Record is NOT saved. User remains on the form."
         }
       ],
-      "expected_final_outcome": "Oracle Fusion prevents submission of Warehouse Task without the required Warehouse. An inline or banner validation error is shown and the record is not persisted."
+      "expected_final_outcome": "Oracle Fusion prevents submission of Warehouse Task without the required Warehouse. An inline or banner validation error is shown and the record is not persisted.",
+      "tc_id": "kb_7ce5e-002",
+      "lifecycle_status": "Generated"
     },
     {
-      "tc_name": "Assign Put-Away Task to Location at Maximum Capacity — Warehouse Management",
+      "tc_name": "Assign Put-Away Task to Location at Maximum Capacity \u2014 Warehouse Management",
       "test_type": "Boundary",
       "priority": "P3",
       "preconditions": [
@@ -178,7 +182,9 @@
           "expected_result": "System either accepts the boundary input with correct record creation, or displays a clear, user-friendly error indicating the boundary limit"
         }
       ],
-      "expected_final_outcome": "Oracle Fusion handles the boundary condition for Warehouse Task gracefully — either persisting valid boundary data or returning a descriptive validation message without crashing or losing data."
+      "expected_final_outcome": "Oracle Fusion handles the boundary condition for Warehouse Task gracefully \u2014 either persisting valid boundary data or returning a descriptive validation message without crashing or losing data.",
+      "tc_id": "kb_7ce5e-003",
+      "lifecycle_status": "Generated"
     }
   ]
 }

@@ -147,7 +147,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Employee Lifecycle > Determine Staffing Strategy > Create and Maintain Workload Plans",
         "Lead to Order > Sales > Manage Sales Accounts > Create Account Plan"
-      ]
+      ],
+      "tc_id": "d111be3c-001",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create Work\u2011in\u2011Process Inspection Plan with Sampling (10%)",
@@ -189,7 +191,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Employee Lifecycle > Determine Staffing Strategy > Create and Maintain Workload Plans",
         "Lead to Order > Sales > Manage Sales Accounts > Create Account Plan"
-      ]
+      ],
+      "tc_id": "d111be3c-002",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Attempt to Create Inspection Plan Without Target Values",
@@ -223,7 +227,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Employee Lifecycle > Determine Staffing Strategy > Create and Maintain Workload Plans",
         "Lead to Order > Sales > Manage Sales Accounts > Create Account Plan"
-      ]
+      ],
+      "tc_id": "d111be3c-003",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Boundary Test: Zero\u2011Range Characteristic Limits",
@@ -261,7 +267,9 @@
       "taxonomy_l3": [
         "Plan to Produce > Supply Chain Planning > Manage Enterprise Quality > Collect Quality Inspection Results",
         "Lead to Order > Sales > Analyze Trading Community Information > Analyze Data Quality"
-      ]
+      ],
+      "tc_id": "d111be3c-004",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Automatic Quality Issue Creation on Out\u2011of\u2011Limits Result",
@@ -295,7 +303,9 @@
       "taxonomy_l3": [
         "Plan to Produce > Production > Manage Production Quality > Take Action Based on Quality Results",
         "Hire to Retire > Employee Lifecycle > Provide Employee Help Desk Support > Capture Issue"
-      ]
+      ],
+      "tc_id": "d111be3c-005",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Access Denied for Non\u2011Engineer Creating Inspection Plan",
@@ -325,7 +335,9 @@
       "taxonomy_l3": [
         "Plan to Produce > Supply Chain Planning > Manage Enterprise Quality > Collect Quality Inspection Results",
         "Acquire to Retire > Asset Lifecycle Management > Plan Capital Assets > Establish Capital Plan"
-      ]
+      ],
+      "tc_id": "d111be3c-006",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create Custom Role with Inspection Characteristic Privileges",
@@ -363,7 +375,9 @@
       "taxonomy_l3": [
         "Plan to Produce > Supply Chain Planning > Manage Enterprise Quality > Collect Quality Inspection Results",
         "Acquire to Retire > Lease Management > Manage Leased Assets > Create Lease"
-      ]
+      ],
+      "tc_id": "d111be3c-007",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Link Quality Issue to Corrective Action Updating Change Order",
@@ -397,7 +411,9 @@
       "taxonomy_l3": [
         "Plan to Produce > Production > Manage Production Quality > Take Action Based on Quality Results",
         "Product Lifecycle Management > Product Management > Manage Product Quality > Determine Disposition & Corrective Action"
-      ]
+      ],
+      "tc_id": "d111be3c-008",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Infolet Reflects New Receiving Inspection Failure",
@@ -427,7 +443,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage BI Analytics and Reporting updates",
         "Plan to Produce > Supply Chain Planning > Manage Enterprise Quality > Collect Quality Inspection Results"
-      ]
+      ],
+      "tc_id": "d111be3c-009",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Ad\u2011hoc Inspection by Production Operator Within Limits",
@@ -461,7 +479,9 @@
       "taxonomy_l3": [
         "Plan to Produce > Supply Chain Planning > Manage Enterprise Quality > Collect Quality Inspection Results",
         "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Transfer Worker within the Same Legal Entity"
-      ]
+      ],
+      "tc_id": "d111be3c-010",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Warehouse Operator Attempts Resource Inspection on Item",
@@ -495,7 +515,9 @@
       "taxonomy_l3": [
         "Plan to Produce > Supply Chain Planning > Manage Enterprise Quality > Collect Quality Inspection Results",
         "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Resource Pools and Schedules"
-      ]
+      ],
+      "tc_id": "d111be3c-011",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Set Receiving Inspection Level to 0% (Skip All)",
@@ -525,7 +547,9 @@
       "taxonomy_l3": [
         "Plan to Produce > Supply Chain Planning > Manage Enterprise Quality > Collect Quality Inspection Results",
         "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Establish Service Level Agreements"
-      ]
+      ],
+      "tc_id": "d111be3c-012",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Duplicate Inspection Plan Name Rejection",
@@ -559,7 +583,9 @@
       "taxonomy_l3": [
         "Plan to Produce > Supply Chain Planning > Manage Enterprise Quality > Collect Quality Inspection Results",
         "Acquire to Retire > Asset Lifecycle Management > Plan Capital Assets > Establish Capital Plan"
-      ]
+      ],
+      "tc_id": "d111be3c-013",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Skip Lots Inspection Level on Receiving Plan",
@@ -593,7 +619,9 @@
       "taxonomy_l3": [
         "Plan to Produce > Supply Chain Planning > Manage Enterprise Quality > Collect Quality Inspection Results",
         "Acquire to Retire > Asset Lifecycle Management > Plan Capital Assets > Establish Capital Plan"
-      ]
+      ],
+      "tc_id": "d111be3c-014",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "OTBI Report Retrieves Inspection Failures Matching Issues",
@@ -623,7 +651,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage BI Analytics and Reporting updates",
         "Plan to Produce > Supply Chain Planning > Manage Enterprise Quality > Collect Quality Inspection Results"
-      ]
+      ],
+      "tc_id": "d111be3c-015",
+      "lifecycle_status": "Generated"
     }
   ],
   "review_status": "approved",

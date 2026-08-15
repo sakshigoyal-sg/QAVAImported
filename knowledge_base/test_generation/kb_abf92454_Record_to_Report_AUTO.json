@@ -178,7 +178,7 @@
         }
       ],
       "expected_final_outcome": "Corporate close process is created, approved, executed, and the accounting period status changes to Closed without errors",
-      "tc_id": "GAP-001",
+      "tc_id": "abf92454-001",
       "scenario_id": "GAP-1",
       "requirement_id": "GAP-1",
       "l2_process": "Financial Control > Close Accounting Period > Manage Corporate Close Process",
@@ -186,7 +186,8 @@
         "Record to Report > Financial Control > Close Accounting Period > Manage Corporate Close Process"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create and Run Foreign Currency Translation Set",
@@ -281,7 +282,7 @@
         }
       ],
       "expected_final_outcome": "Foreign currency translation set is created, executed successfully, and resulting translated financial data matches the defined conversion rate",
-      "tc_id": "GAP-011",
+      "tc_id": "abf92454-002",
       "scenario_id": "GAP-11",
       "requirement_id": "GAP-11",
       "l2_process": "Financial Consolidation and Reporting > Consolidate Financial Information > Manage Foreign Currency Translations",
@@ -289,7 +290,8 @@
         "Record to Report > Financial Consolidation and Reporting > Consolidate Financial Information > Manage Foreign Currency Translations"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

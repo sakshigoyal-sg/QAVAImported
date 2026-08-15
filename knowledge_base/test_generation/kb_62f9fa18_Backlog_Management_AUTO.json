@@ -133,7 +133,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Lease Management > Manage Leased Assets > Create Lease",
         "Cloud Service Management > Optimise Business Adoption of Cloud Services > Evaluate Proposed Cloud Service Updates > Create Proposal in Response to Business event/ Opportunity"
-      ]
+      ],
+      "tc_id": "62f9fa18-001",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Rank and Prioritize Backlog Items",
@@ -167,7 +169,9 @@
       "taxonomy_l3": [
         "Plan to Produce > Supply Chain Planning > Manage Backlog Planning > Maintain Backlog Planning Process",
         "Plan to Produce > Supply Chain Planning > Manage Backlog Planning > Execute Backlog Planning"
-      ]
+      ],
+      "tc_id": "62f9fa18-002",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Associate Project with Backlog Item",
@@ -201,7 +205,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Innovation Project",
         "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Background Checks with Partner Integration"
-      ]
+      ],
+      "tc_id": "62f9fa18-003",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create Task for Backlog Item",
@@ -235,7 +241,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Lease Management > Manage Leased Assets > Create Lease",
         "Cloud Service Management > Optimise Business Adoption of Cloud Services > Evaluate Proposed Cloud Service Updates > Create Proposal in Response to Business event/ Opportunity"
-      ]
+      ],
+      "tc_id": "62f9fa18-004",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Upload Backlog Items from Spreadsheet",
@@ -273,7 +281,9 @@
       "taxonomy_l3": [
         "Order to Cash > Order Fulfillment > Manage Fulfilment > Fulfill From Inventory",
         "Order to Cash > Materials Management and Logistics > Manage Inventory Operations > Manage Consigned Inventory from Supplier"
-      ]
+      ],
+      "tc_id": "62f9fa18-005",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Invalid Project Association",
@@ -307,7 +317,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Innovation Project",
         "Plan to Perform > Planning, Budgeting and Forecasting > Create and Distribute Plans and Budgets > Create Project Portfolio Plans"
-      ]
+      ],
+      "tc_id": "62f9fa18-006",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Duplicate Backlog Item",
@@ -337,7 +349,9 @@
       "taxonomy_l3": [
         "Lead to Order > Sales > Manage Trading Community Data Quality > Identify Duplicate Trading Community Information",
         "Lead to Order > Sales > Manage Trading Community Data Quality > Resolve Duplicate Trading Community Information"
-      ]
+      ],
+      "tc_id": "62f9fa18-007",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Backlog Item without Project",
@@ -367,7 +381,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Innovation Project",
         "Plan to Perform > Planning, Budgeting and Forecasting > Create and Distribute Plans and Budgets > Create Project Portfolio Plans"
-      ]
+      ],
+      "tc_id": "62f9fa18-008",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Backlog Item with Invalid Task",
@@ -401,7 +417,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Background Checks with Partner Integration",
         "Hire to Retire > Rewards Lifecycle > Manage Employee Benefits Enrollment > Manage Life Events with Employee Enrollment Opportunity"
-      ]
+      ],
+      "tc_id": "62f9fa18-009",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Backlog Item with Missing Details",
@@ -431,7 +449,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Background Checks with Partner Integration",
         "Hire to Retire > Rewards Lifecycle > Manage Employee Benefits Enrollment > Manage Life Events with Employee Enrollment Opportunity"
-      ]
+      ],
+      "tc_id": "62f9fa18-010",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Backlog Item Search",
@@ -461,7 +481,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Applicant Lifecycle > Manage Candidate Experience > Search Jobs",
         "Plan to Produce > Supply Chain Planning > Manage Backlog Planning > Maintain Backlog Planning Process"
-      ]
+      ],
+      "tc_id": "62f9fa18-011",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Backlog Item Filter",
@@ -491,7 +513,9 @@
       "taxonomy_l3": [
         "Plan to Produce > Supply Chain Planning > Manage Backlog Planning > Maintain Backlog Planning Process",
         "Plan to Produce > Supply Chain Planning > Manage Backlog Planning > Execute Backlog Planning"
-      ]
+      ],
+      "tc_id": "62f9fa18-012",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Backlog Item Sort",
@@ -521,7 +545,9 @@
       "taxonomy_l3": [
         "Plan to Produce > Supply Chain Planning > Manage Backlog Planning > Maintain Backlog Planning Process",
         "Plan to Produce > Supply Chain Planning > Manage Backlog Planning > Execute Backlog Planning"
-      ]
+      ],
+      "tc_id": "62f9fa18-013",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Backlog Item Export",
@@ -551,7 +577,9 @@
       "taxonomy_l3": [
         "Order to Cash > Order Fulfillment > Manage Global Trade > Manage Export Process",
         "Order to Cash > Order Fulfillment > Manage Global Trade > Maintain Automated Export System Certification"
-      ]
+      ],
+      "tc_id": "62f9fa18-014",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Backlog Item Import",
@@ -581,7 +609,9 @@
       "taxonomy_l3": [
         "Lead to Order > Sales > Acquire Trading Community Information > Import Trading Community Information",
         "Order to Cash > Order Fulfillment > Manage Global Trade > Manage Import Process"
-      ]
+      ],
+      "tc_id": "62f9fa18-015",
+      "lifecycle_status": "Generated"
     }
   ],
   "review_status": "approved",

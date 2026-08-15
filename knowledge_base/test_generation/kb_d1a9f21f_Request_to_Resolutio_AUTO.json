@@ -144,7 +144,7 @@
         }
       ],
       "expected_final_outcome": "A new self\u2011service user account is successfully created and visible in the Maintain Account list",
-      "tc_id": "GAP-002",
+      "tc_id": "d1a9f21f-001",
       "scenario_id": "GAP-2",
       "requirement_id": "GAP-2",
       "l2_process": "Customer Service > Manage Customer Self-Service Users > Maintain Account",
@@ -152,7 +152,8 @@
         "Request to Resolution > Customer Service > Manage Customer Self-Service Users > Maintain Account"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

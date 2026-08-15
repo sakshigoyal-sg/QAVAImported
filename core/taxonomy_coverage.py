@@ -24,6 +24,7 @@ _TAXONOMY_PATH = _DATA_DIR / "oracle_taxonomy.json"
 _KB_TG_DIR = Path(__file__).parent.parent / "knowledge_base" / "test_generation"
 
 _taxonomy_cache: Optional[dict] = None
+_all_l3_paths_cache: Optional[dict] = None
 
 
 def _load_taxonomy() -> dict:
@@ -32,6 +33,25 @@ def _load_taxonomy() -> dict:
         with open(_TAXONOMY_PATH, "r", encoding="utf-8") as f:
             _taxonomy_cache = json.load(f)
     return _taxonomy_cache
+
+
+def _all_l3_paths() -> dict:
+    """Every real 'L0 > L1 > L2 > L3' path in the canonical taxonomy, mapped
+    to its L0 pillar — the full universe (not just covered), used to validate
+    a tag string rather than compute coverage against it."""
+    global _all_l3_paths_cache
+    if _all_l3_paths_cache is not None:
+        return _all_l3_paths_cache
+    taxonomy = _load_taxonomy()
+    paths = {}
+    for pillar_name, pillar in taxonomy.items():
+        for l1_name, l2s in (pillar.get("l1s") or {}).items():
+            for l2_name, l3_list in (l2s or {}).items():
+                for l3_name in (l3_list or []):
+                    key = f"{pillar_name} > {l1_name} > {l2_name} > {l3_name}"
+                    paths[key] = pillar_name
+    _all_l3_paths_cache = paths
+    return paths
 
 
 def _covered_l3_set() -> set:
@@ -154,3 +174,21 @@ def uncovered_l3_for_pillar(l0_name: str) -> list:
                 if key not in covered_set:
                     gaps.append({"l1": l1_name, "l2": l2_name, "l3": l3_name})
     return gaps
+
+
+def validate_taxonomy_l3_path(path: str) -> bool:
+    """True if `path` (an 'L0 > L1 > L2 > L3' string, the exact format
+    core/knowledge_service.py::resolve_taxonomy_l3 writes to tc['taxonomy_l3'])
+    is a real leaf in data/oracle_taxonomy.json. Used by the KB remediation
+    audit (scripts/audit_kb_test_library.py) to flag invalid taxonomy tags —
+    this is a pure membership check, no semantic judgment about whether the
+    test case actually exercises that process."""
+    return path in _all_l3_paths()
+
+
+def taxonomy_pillar_for_path(path: str) -> Optional[str]:
+    """The L0 pillar name for a valid taxonomy_l3 path, or None if the path
+    isn't valid. Used to detect cross-pillar mismatches: a test case whose
+    module clearly belongs to one pillar but is tagged with an L3 path from
+    a different pillar."""
+    return _all_l3_paths().get(path)

@@ -195,7 +195,7 @@
         }
       ],
       "expected_final_outcome": "Lead \"TestLead_001\" is successfully associated with Marketing Campaign \"Summer Promo 2026\", converted to Opportunity \"TestOpp_001\", and a Sales Order is created and linked to both the Opportunity and the Campaign, confirming end\u2011to\u2011end connectivity of the Marketing & Sales funnel.",
-      "tc_id": "GAP-003",
+      "tc_id": "8c59b8a3-001",
       "scenario_id": "GAP-3",
       "requirement_id": "GAP-3",
       "l2_process": "Sales > Pursue Leads and Opportunities > Connect Marketing & Sales Funnel",
@@ -203,7 +203,8 @@
         "Lead to Order > Sales > Pursue Leads and Opportunities > Connect Marketing & Sales Funnel"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Close Active Customer Contract",
@@ -281,7 +282,7 @@
         }
       ],
       "expected_final_outcome": "The active customer contract CUST12345 is successfully closed, its status changes to 'Closed', no further edits are permitted, and an audit entry records the closure details",
-      "tc_id": "GAP-014",
+      "tc_id": "8c59b8a3-002",
       "scenario_id": "GAP-14",
       "requirement_id": "GAP-14",
       "l2_process": "Sales > Manage Customer Contracts > Close Customer Contract",
@@ -289,7 +290,8 @@
         "Lead to Order > Sales > Manage Customer Contracts > Close Customer Contract"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

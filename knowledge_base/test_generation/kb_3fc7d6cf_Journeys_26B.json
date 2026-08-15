@@ -22,7 +22,7 @@
   },
   "test_cases": [
     {
-      "tc_name": "Create and Submit Journey Assignment with Valid Data — Journeys",
+      "tc_name": "Create and Submit Journey Assignment with Valid Data \u2014 Journeys",
       "test_type": "Positive",
       "priority": "P2",
       "preconditions": [
@@ -72,10 +72,12 @@
           "expected_result": "Journey Assignment status changes to Active, Submitted, or Approved as expected"
         }
       ],
-      "expected_final_outcome": "Journey Assignment is successfully created and submitted in Journeys. Status reflects successful processing and record is visible in the Journeys list view."
+      "expected_final_outcome": "Journey Assignment is successfully created and submitted in Journeys. Status reflects successful processing and record is visible in the Journeys list view.",
+      "tc_id": "kb_3fc7d-001",
+      "lifecycle_status": "Generated"
     },
     {
-      "tc_name": "Submit Journey Assignment Without Required Journey Name — Journeys",
+      "tc_name": "Submit Journey Assignment Without Required Journey Name \u2014 Journeys",
       "test_type": "Negative",
       "priority": "P2",
       "preconditions": [
@@ -125,10 +127,12 @@
           "expected_result": "System displays validation error: 'Journey Name is required.' Record is NOT saved. User remains on the form."
         }
       ],
-      "expected_final_outcome": "Oracle Fusion prevents submission of Journey Assignment without the required Journey Name. An inline or banner validation error is shown and the record is not persisted."
+      "expected_final_outcome": "Oracle Fusion prevents submission of Journey Assignment without the required Journey Name. An inline or banner validation error is shown and the record is not persisted.",
+      "tc_id": "kb_3fc7d-002",
+      "lifecycle_status": "Generated"
     },
     {
-      "tc_name": "Assign Journey to 100 Workers Simultaneously via Bulk Assignment — Journeys",
+      "tc_name": "Assign Journey to 100 Workers Simultaneously via Bulk Assignment \u2014 Journeys",
       "test_type": "Boundary",
       "priority": "P3",
       "preconditions": [
@@ -178,7 +182,9 @@
           "expected_result": "System either accepts the boundary input with correct record creation, or displays a clear, user-friendly error indicating the boundary limit"
         }
       ],
-      "expected_final_outcome": "Oracle Fusion handles the boundary condition for Journey Assignment gracefully — either persisting valid boundary data or returning a descriptive validation message without crashing or losing data."
+      "expected_final_outcome": "Oracle Fusion handles the boundary condition for Journey Assignment gracefully \u2014 either persisting valid boundary data or returning a descriptive validation message without crashing or losing data.",
+      "tc_id": "kb_3fc7d-003",
+      "lifecycle_status": "Generated"
     }
   ]
 }

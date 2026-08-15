@@ -146,7 +146,9 @@
       "taxonomy_l3": [
         "Product Lifecycle Management > Product Management > Administer Product Master Data > Manage Product Data Tools",
         "Product Lifecycle Management > Product Management > Manage Product Commercialization > Consolidate Product Data"
-      ]
+      ],
+      "tc_id": "31a30b3d-001",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Upload Customers via Oracle Trading Community Model",
@@ -184,7 +186,9 @@
       "taxonomy_l3": [
         "Lead to Order > Sales > Acquire Trading Community Information > Import Trading Community Information",
         "Lead to Order > Sales > Acquire Trading Community Information > Purchase Trading Community Information"
-      ]
+      ],
+      "tc_id": "31a30b3d-002",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Upload Sales Orders to Fusion Order Management",
@@ -222,7 +226,9 @@
       "taxonomy_l3": [
         "Order to Cash > Order Fulfillment > Manage Sales Orders > Create Sales Orders",
         "Order to Cash > Order Fulfillment > Manage Sales Orders > Process Sales Orders"
-      ]
+      ],
+      "tc_id": "31a30b3d-003",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "File-Based Import of Payables Payment Requests \u2013 Valid Template",
@@ -260,7 +266,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Rewards Lifecycle - Payroll > Manage Off-Cycle Payroll > Payment Reissue Request",
         "Acquire to Retire > Asset Lifecycle Management > Acquire Assets > Initiate Asset Acquisition Request"
-      ]
+      ],
+      "tc_id": "31a30b3d-004",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "File-Based Import of Payables Payment Requests \u2013 Missing Required Column",
@@ -286,7 +294,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Rewards Lifecycle - Payroll > Manage Off-Cycle Payroll > Payment Reissue Request",
         "Acquire to Retire > Asset Lifecycle Management > Acquire Assets > Initiate Asset Acquisition Request"
-      ]
+      ],
+      "tc_id": "31a30b3d-005",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Bulk Data Load Using Java Utility \u2013 Successful Load",
@@ -320,7 +330,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Secure Cloud Applications and Data > Manage Data",
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Integration Updates"
-      ]
+      ],
+      "tc_id": "31a30b3d-006",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Bulk Data Load Using Java Utility \u2013 Invalid Authentication",
@@ -346,7 +358,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Secure Cloud Applications and Data > Manage Data",
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Integration Updates"
-      ]
+      ],
+      "tc_id": "31a30b3d-007",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Extract Copy and Modify \u2013 Worker Extract Filter by Location",
@@ -380,7 +394,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Track Asset Assignment and Location",
         "Cloud Service Management > Manage Cloud Service > Secure Cloud Applications and Data > Manage Data"
-      ]
+      ],
+      "tc_id": "31a30b3d-008",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Extract Copy \u2013 Remove Unnecessary Data Group (Positions)",
@@ -414,7 +430,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Secure Cloud Applications and Data > Manage Data",
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Integration Updates"
-      ]
+      ],
+      "tc_id": "31a30b3d-009",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Boundary Test \u2013 Maximum Rows per File for Item Import",
@@ -444,7 +462,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Test and Accept Asset",
         "Cloud Service Management > Manage Cloud Service > Secure Cloud Applications and Data > Manage Data"
-      ]
+      ],
+      "tc_id": "31a30b3d-010",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Boundary Test \u2013 Exceed Maximum Rows for Item Import",
@@ -470,7 +490,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Test and Accept Asset",
         "Cloud Service Management > Manage Cloud Service > Secure Cloud Applications and Data > Manage Data"
-      ]
+      ],
+      "tc_id": "31a30b3d-011",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Exception Handling \u2013 Invalid Data Type in Customer Import",
@@ -500,7 +522,9 @@
       "taxonomy_l3": [
         "Order to Cash > Order Fulfillment > Manage Customers > Manage Customer Data Uploads",
         "Order to Cash > Receivables > Manage Collections > Manage Customer Data"
-      ]
+      ],
+      "tc_id": "31a30b3d-012",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Reconciliation \u2013 Verify Item Data Consistency After Import",
@@ -530,7 +554,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Secure Cloud Applications and Data > Manage Data",
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Integration Updates"
-      ]
+      ],
+      "tc_id": "31a30b3d-013",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Integration \u2013 Load Customer Sites via External Data Integration Service (EDI)",
@@ -564,7 +590,9 @@
       "taxonomy_l3": [
         "Order to Cash > Order Fulfillment > Manage Customers > Manage Customer Data Uploads",
         "Order to Cash > Receivables > Manage Collections > Manage Customer Data"
-      ]
+      ],
+      "tc_id": "31a30b3d-014",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Integration \u2013 Export Configuration from One Environment and Import into Another",
@@ -598,7 +626,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Secure Cloud Applications and Data > Manage Data",
         "Cloud Service Management > Manage Cloud Service > Manage Environments > Manage Environment Lifecycle"
-      ]
+      ],
+      "tc_id": "31a30b3d-015",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Negative \u2013 Attempt to Import Duplicate Sales Order Numbers",
@@ -628,7 +658,9 @@
       "taxonomy_l3": [
         "Plan to Produce > Supply Chain Planning > Manage Order Promising > Collect Order Promising Reference and Transaction Data",
         "Source to Pay > Purchasing > Manage Purchase Orders > Manage Purchase Order Lifecycle Electronic Data Interface (EDI)"
-      ]
+      ],
+      "tc_id": "31a30b3d-016",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Exception \u2013 Interface Table Constraint Violation for Payables Payment Request",
@@ -658,7 +690,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Rewards Lifecycle - Payroll > Manage Off-Cycle Payroll > Payment Reissue Request",
         "Source to Pay > Purchasing > Manage Purchase Orders > Manage Purchase Order Lifecycle Electronic Data Interface (EDI)"
-      ]
+      ],
+      "tc_id": "31a30b3d-017",
+      "lifecycle_status": "Generated"
     }
   ],
   "review_status": "approved",

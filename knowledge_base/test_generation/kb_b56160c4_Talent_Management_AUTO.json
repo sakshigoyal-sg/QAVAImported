@@ -142,7 +142,9 @@
       "taxonomy_l3": [
         "Source to Pay > Payables > Manage Expenses > Maintain Employee Profile",
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Maintain Asset Financial and Reporting Attributes"
-      ]
+      ],
+      "tc_id": "b56160c4-001",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Print Multiple Employees Talent Profiles from Talent Review Dashboard",
@@ -180,7 +182,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Talent Lifecycle > Plan Organizational Development Needs > Manage Talent Review",
         "Hire to Retire > Talent Lifecycle > Manage Worker Development > Manage Talent Profiles"
-      ]
+      ],
+      "tc_id": "b56160c4-002",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create Enhanced Talent Profile for an Individual",
@@ -218,7 +222,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Employee Lifecycle > Identify Scheduling Criteria > Create Schedule Generation Profiles",
         "Hire to Retire > Talent Lifecycle > Manage Worker Development > Manage Talent Profiles"
-      ]
+      ],
+      "tc_id": "b56160c4-003",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create Enhanced Talent Profile for a Job Position",
@@ -256,7 +262,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Employee Lifecycle > Identify Scheduling Criteria > Create Schedule Generation Profiles",
         "Hire to Retire > Talent Lifecycle > Manage Worker Development > Manage Talent Profiles"
-      ]
+      ],
+      "tc_id": "b56160c4-004",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Include Custom Rating from Profiles in Talent Review Template",
@@ -294,7 +302,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Talent Lifecycle > Plan Organizational Development Needs > Manage Talent Review",
         "Hire to Retire > Talent Lifecycle > Manage Worker Development > Manage Talent Profiles"
-      ]
+      ],
+      "tc_id": "b56160c4-005",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Configure Talent Review Template with Specific Rating Models",
@@ -332,7 +342,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Talent Lifecycle > Plan Organizational Development Needs > Manage Talent Review",
         "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Set Up and Configure Asset"
-      ]
+      ],
+      "tc_id": "b56160c4-006",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Attempt to Print Talent Profile Without Print Permission",
@@ -362,7 +374,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Maintain Asset Financial and Reporting Attributes",
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage BI Analytics and Reporting updates"
-      ]
+      ],
+      "tc_id": "b56160c4-007",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create Enhanced Talent Profile When Feature Not Opted\u2011In",
@@ -392,7 +406,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Employee Lifecycle > Identify Scheduling Criteria > Create Schedule Generation Profiles",
         "Hire to Retire > Talent Lifecycle > Manage Worker Development > Manage Talent Profiles"
-      ]
+      ],
+      "tc_id": "b56160c4-008",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Print Talent Profiles Exceeding Batch Limit",
@@ -426,7 +442,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Talent Lifecycle > Manage Worker Development > Manage Talent Profiles",
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Maintain Asset Financial and Reporting Attributes"
-      ]
+      ],
+      "tc_id": "b56160c4-009",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Generate Talent Profile Report with Missing Mandatory Data",
@@ -460,7 +478,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Employee Lifecycle > Manage Absences > Report and Analyze Absence Data",
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Maintain Asset Financial and Reporting Attributes"
-      ]
+      ],
+      "tc_id": "b56160c4-010",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Enable Enhanced Talent Profiles Feature (Opt\u2011In)",
@@ -494,7 +514,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Talent Lifecycle > Manage Worker Development > Manage Talent Profiles",
         "Hire to Retire > Employee Lifecycle > Manage Time and Labor > Maintain Time and Labor Profiles and Rules"
-      ]
+      ],
+      "tc_id": "b56160c4-011",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Validate Integration of Profile Ratings into Talent Review Meeting",
@@ -524,7 +546,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Talent Lifecycle > Plan Organizational Development Needs > Manage Talent Review",
         "Cloud Service Management > Establish Cloud Service Governance > Generate Cloud Service Strategy > Review strategies and identify Cloud Enablers"
-      ]
+      ],
+      "tc_id": "b56160c4-012",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Reconcile Talent Profile Data with Underlying Profile Management Records",
@@ -562,7 +586,9 @@
       "taxonomy_l3": [
         "Record to Report > Financial Control > Manage Revenue > Reconcile Revenue with Billing Information",
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Manage Asset Records"
-      ]
+      ],
+      "tc_id": "b56160c4-013",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Attempt to Add Invalid Custom Rating to Talent Review Template",
@@ -592,7 +618,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Talent Lifecycle > Plan Organizational Development Needs > Manage Talent Review",
         "Cloud Service Management > Establish Cloud Service Governance > Generate Cloud Service Strategy > Review strategies and identify Cloud Enablers"
-      ]
+      ],
+      "tc_id": "b56160c4-014",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Rate Employees Using Talent Review Template and Persist Scores",
@@ -626,7 +654,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Talent Lifecycle > Plan Organizational Development Needs > Manage Talent Review",
         "Cloud Service Management > Establish Cloud Service Governance > Generate Cloud Service Strategy > Review strategies and identify Cloud Enablers"
-      ]
+      ],
+      "tc_id": "b56160c4-015",
+      "lifecycle_status": "Generated"
     }
   ],
   "review_status": "approved",

@@ -113,7 +113,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Analyze Asset Lifecycle Management > Analyze Asset Lifecycle Management Performance",
         "Hire to Retire > Rewards Lifecycle > Plan Compensation Strategy > Analyze Performance Incentive Plans"
-      ]
+      ],
+      "tc_id": "a816d089-001",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Validate OTBI Transportation Analytics Dashboard Data Consistency",
@@ -152,7 +154,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Employee Lifecycle > Manage Absences > Report and Analyze Absence Data",
         "Hire to Retire > Rewards Lifecycle > Plan Compensation Strategy > Analyze Compensation Market Data"
-      ]
+      ],
+      "tc_id": "a816d089-002",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Generate and Verify Cost-Per-Mile Report for a Lane",
@@ -191,7 +195,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Employee Lifecycle > Manage Absences > Report and Analyze Absence Data",
         "Order to Cash > Transportation Management > Analyze Transportation Management > Analyze Transportation Management"
-      ]
+      ],
+      "tc_id": "a816d089-003",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Verify OTBI Dashboard Filters and Drill-Down Functionality",
@@ -234,7 +240,9 @@
       "taxonomy_l3": [
         "Order to Cash > Transportation Management > Analyze Transportation Management > Analyze Transportation Management",
         "Acquire to Retire > Asset Lifecycle Management > Analyze Asset Lifecycle Management > Analyze Asset Lifecycle Management Performance"
-      ]
+      ],
+      "tc_id": "a816d089-004",
+      "lifecycle_status": "Generated"
     }
   ],
   "review_status": "approved",

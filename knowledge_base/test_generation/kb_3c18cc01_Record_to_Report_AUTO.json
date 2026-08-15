@@ -155,7 +155,7 @@
         }
       ],
       "expected_final_outcome": "Accounting period FY2025 Q4 is successfully closed with reconciliation compliance passed; no compliance exceptions remain, and the period status is 'Closed \u2013 Reconciled'.",
-      "tc_id": "GAP-007",
+      "tc_id": "3c18cc01-001",
       "scenario_id": "GAP-7",
       "requirement_id": "GAP-7",
       "l2_process": "Financial Control > Close Accounting Period > Reconciliation Compliance",
@@ -163,7 +163,8 @@
         "Record to Report > Financial Control > Close Accounting Period > Reconciliation Compliance"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }
