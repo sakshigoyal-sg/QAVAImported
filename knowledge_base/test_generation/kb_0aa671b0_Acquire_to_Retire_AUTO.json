@@ -154,7 +154,7 @@
         }
       ],
       "expected_final_outcome": "Maintenance requirements are successfully determined, saved, and linked to asset A-10001, with the asset status updated to 'Maintenance Planned' and a maintenance schedule displayed in the system",
-      "tc_id": "GAP-002",
+      "tc_id": "0aa671b0-001",
       "scenario_id": "GAP-2",
       "requirement_id": "GAP-2",
       "l2_process": "Asset Lifecycle Management > Prepare and Deploy Assets > Determine Maintenance Requirements",
@@ -162,7 +162,8 @@
         "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Determine Maintenance Requirements"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

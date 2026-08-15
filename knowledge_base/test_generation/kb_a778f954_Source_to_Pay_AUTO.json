@@ -169,7 +169,7 @@
         }
       ],
       "expected_final_outcome": "The selected award line is successfully approved, its status updates to 'Approved', and the negotiation reflects the approved award",
-      "tc_id": "GAP-008",
+      "tc_id": "a778f954-001",
       "scenario_id": "GAP-8",
       "requirement_id": "GAP-8",
       "l2_process": "Sourcing > Manage Supplier Negotiations > Approve Award",
@@ -177,7 +177,8 @@
         "Source to Pay > Sourcing > Manage Supplier Negotiations > Approve Award"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

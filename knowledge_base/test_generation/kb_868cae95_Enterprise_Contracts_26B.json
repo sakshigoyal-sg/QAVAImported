@@ -22,7 +22,7 @@
   },
   "test_cases": [
     {
-      "tc_name": "Create and Submit Contract with Valid Data — Enterprise Contracts",
+      "tc_name": "Create and Submit Contract with Valid Data \u2014 Enterprise Contracts",
       "test_type": "Positive",
       "priority": "P2",
       "preconditions": [
@@ -72,10 +72,12 @@
           "expected_result": "Contract status changes to Active, Submitted, or Approved as expected"
         }
       ],
-      "expected_final_outcome": "Contract is successfully created and submitted in Enterprise Contracts. Status reflects successful processing and record is visible in the Enterprise Contracts list view."
+      "expected_final_outcome": "Contract is successfully created and submitted in Enterprise Contracts. Status reflects successful processing and record is visible in the Enterprise Contracts list view.",
+      "tc_id": "kb_868ca-001",
+      "lifecycle_status": "Generated"
     },
     {
-      "tc_name": "Submit Contract Without Required Contract Type — Enterprise Contracts",
+      "tc_name": "Submit Contract Without Required Contract Type \u2014 Enterprise Contracts",
       "test_type": "Negative",
       "priority": "P2",
       "preconditions": [
@@ -125,10 +127,12 @@
           "expected_result": "System displays validation error: 'Contract Type is required.' Record is NOT saved. User remains on the form."
         }
       ],
-      "expected_final_outcome": "Oracle Fusion prevents submission of Contract without the required Contract Type. An inline or banner validation error is shown and the record is not persisted."
+      "expected_final_outcome": "Oracle Fusion prevents submission of Contract without the required Contract Type. An inline or banner validation error is shown and the record is not persisted.",
+      "tc_id": "kb_868ca-002",
+      "lifecycle_status": "Generated"
     },
     {
-      "tc_name": "Amend Active Contract to Reduce Total Value Below Already-Invoiced Amount — Enterprise Contracts",
+      "tc_name": "Amend Active Contract to Reduce Total Value Below Already-Invoiced Amount \u2014 Enterprise Contracts",
       "test_type": "Boundary",
       "priority": "P3",
       "preconditions": [
@@ -178,7 +182,9 @@
           "expected_result": "System either accepts the boundary input with correct record creation, or displays a clear, user-friendly error indicating the boundary limit"
         }
       ],
-      "expected_final_outcome": "Oracle Fusion handles the boundary condition for Contract gracefully — either persisting valid boundary data or returning a descriptive validation message without crashing or losing data."
+      "expected_final_outcome": "Oracle Fusion handles the boundary condition for Contract gracefully \u2014 either persisting valid boundary data or returning a descriptive validation message without crashing or losing data.",
+      "tc_id": "kb_868ca-003",
+      "lifecycle_status": "Generated"
     }
   ]
 }

@@ -22,7 +22,7 @@
   },
   "test_cases": [
     {
-      "tc_name": "Create and Submit Supply Plan with Valid Data — Supply Planning",
+      "tc_name": "Create and Submit Supply Plan with Valid Data \u2014 Supply Planning",
       "test_type": "Positive",
       "priority": "P2",
       "preconditions": [
@@ -72,10 +72,12 @@
           "expected_result": "Supply Plan status changes to Active, Submitted, or Approved as expected"
         }
       ],
-      "expected_final_outcome": "Supply Plan is successfully created and submitted in Supply Planning. Status reflects successful processing and record is visible in the Supply Planning list view."
+      "expected_final_outcome": "Supply Plan is successfully created and submitted in Supply Planning. Status reflects successful processing and record is visible in the Supply Planning list view.",
+      "tc_id": "kb_54b38-001",
+      "lifecycle_status": "Generated"
     },
     {
-      "tc_name": "Submit Supply Plan Without Required Planning Organization — Supply Planning",
+      "tc_name": "Submit Supply Plan Without Required Planning Organization \u2014 Supply Planning",
       "test_type": "Negative",
       "priority": "P2",
       "preconditions": [
@@ -125,10 +127,12 @@
           "expected_result": "System displays validation error: 'Planning Organization is required.' Record is NOT saved. User remains on the form."
         }
       ],
-      "expected_final_outcome": "Oracle Fusion prevents submission of Supply Plan without the required Planning Organization. An inline or banner validation error is shown and the record is not persisted."
+      "expected_final_outcome": "Oracle Fusion prevents submission of Supply Plan without the required Planning Organization. An inline or banner validation error is shown and the record is not persisted.",
+      "tc_id": "kb_54b38-002",
+      "lifecycle_status": "Generated"
     },
     {
-      "tc_name": "Run Supply Plan When Net Change Results in No Recommendations — Supply Planning",
+      "tc_name": "Run Supply Plan When Net Change Results in No Recommendations \u2014 Supply Planning",
       "test_type": "Boundary",
       "priority": "P3",
       "preconditions": [
@@ -178,7 +182,9 @@
           "expected_result": "System either accepts the boundary input with correct record creation, or displays a clear, user-friendly error indicating the boundary limit"
         }
       ],
-      "expected_final_outcome": "Oracle Fusion handles the boundary condition for Supply Plan gracefully — either persisting valid boundary data or returning a descriptive validation message without crashing or losing data."
+      "expected_final_outcome": "Oracle Fusion handles the boundary condition for Supply Plan gracefully \u2014 either persisting valid boundary data or returning a descriptive validation message without crashing or losing data.",
+      "tc_id": "kb_54b38-003",
+      "lifecycle_status": "Generated"
     }
   ]
 }

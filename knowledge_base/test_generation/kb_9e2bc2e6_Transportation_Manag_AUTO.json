@@ -142,7 +142,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Applicant Lifecycle > Source and Manage Candidates > Manage Agency Sourcing",
         "Order to Cash > Transportation Management > Manage Transportation Network > Manage Transportation Master Data"
-      ]
+      ],
+      "tc_id": "9e2bc2e6-001",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create RFP with Multiple Lane Structures",
@@ -185,7 +187,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Applicant Lifecycle > Source and Manage Candidates > Manage Agency Sourcing",
         "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Background Checks with Partner Integration"
-      ]
+      ],
+      "tc_id": "9e2bc2e6-002",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Carrier Submits Invalid Rate for a Lane",
@@ -228,7 +232,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Applicant Lifecycle > Source and Manage Candidates > Manage Agency Sourcing",
         "Order to Cash > Transportation Management > Manage Transportation Network > Manage Transportation Master Data"
-      ]
+      ],
+      "tc_id": "9e2bc2e6-003",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Analyze Bid with Cost and Service Scoring",
@@ -267,7 +273,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Applicant Lifecycle > Source and Manage Candidates > Manage Agency Sourcing",
         "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Background Checks with Partner Integration"
-      ]
+      ],
+      "tc_id": "9e2bc2e6-004",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Award Bid to Multiple Carriers per Lane",
@@ -306,7 +314,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Applicant Lifecycle > Source and Manage Candidates > Manage Agency Sourcing",
         "Order to Cash > Transportation Management > Manage Transportation Network > Manage Transportation Master Data"
-      ]
+      ],
+      "tc_id": "9e2bc2e6-005",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Reconcile Awarded Bid with Generated Rate Records",
@@ -345,7 +355,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Manage Asset Records",
         "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Maintenance Records"
-      ]
+      ],
+      "tc_id": "9e2bc2e6-006",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Generate Effective-Dated Rate Versions",
@@ -388,7 +400,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Applicant Lifecycle > Source and Manage Candidates > Manage Agency Sourcing",
         "Order to Cash > Transportation Management > Manage Transportation Network > Manage Transportation Master Data"
-      ]
+      ],
+      "tc_id": "9e2bc2e6-007",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Define Accessorials and Fuel Surcharge in Bid",
@@ -431,7 +445,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Applicant Lifecycle > Source and Manage Candidates > Manage Agency Sourcing",
         "Order to Cash > Transportation Management > Manage Transportation Network > Manage Transportation Master Data"
-      ]
+      ],
+      "tc_id": "9e2bc2e6-008",
+      "lifecycle_status": "Generated"
     }
   ],
   "review_status": "approved",

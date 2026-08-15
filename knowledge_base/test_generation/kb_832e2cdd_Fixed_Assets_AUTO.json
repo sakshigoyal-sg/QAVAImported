@@ -151,7 +151,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Plan Capital Assets > Forecast Asset Requirements",
         "Acquire to Retire > Asset Lifecycle Management > Plan Capital Assets > Establish Asset Budget"
-      ]
+      ],
+      "tc_id": "832e2cdd-001",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Mass Addition via Spreadsheet Upload",
@@ -185,7 +187,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Capitalize Assets",
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Depreciate Assets"
-      ]
+      ],
+      "tc_id": "832e2cdd-002",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Asset Creation from Payables Invoice Distribution",
@@ -219,7 +223,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Plan Capital Assets > Forecast Asset Requirements",
         "Acquire to Retire > Asset Lifecycle Management > Plan Capital Assets > Establish Asset Budget"
-      ]
+      ],
+      "tc_id": "832e2cdd-003",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Construction-in-Progress (CIP) Asset Conversion",
@@ -253,7 +259,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Plan Capital Assets > Forecast Asset Requirements",
         "Acquire to Retire > Asset Lifecycle Management > Plan Capital Assets > Establish Asset Budget"
-      ]
+      ],
+      "tc_id": "832e2cdd-004",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Posting Additions with Exceptions Handling",
@@ -287,7 +295,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Capitalize Assets",
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Depreciate Assets"
-      ]
+      ],
+      "tc_id": "832e2cdd-005",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Review Journal Entries Generated for Asset Addition",
@@ -317,7 +327,9 @@
       "taxonomy_l3": [
         "Record to Report > Financial Control > Capture Transactions > Record and Edit Standard Journal Entries",
         "Record to Report > Financial Control > Capture Transactions > Post Journal Entries and Update Ledger Balances"
-      ]
+      ],
+      "tc_id": "832e2cdd-006",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Run Depreciation for Posted Assets",
@@ -351,7 +363,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Capitalize Assets",
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Depreciate Assets"
-      ]
+      ],
+      "tc_id": "832e2cdd-007",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Asset Retirement \u2013 Sale Transaction",
@@ -385,7 +399,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Retire Assets > Initiate Asset Retirement",
         "Acquire to Retire > Asset Lifecycle Management > Retire Assets > Record Asset Retirement"
-      ]
+      ],
+      "tc_id": "832e2cdd-008",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Asset Retirement \u2013 Theft and Reinstatement",
@@ -419,7 +435,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Retire Assets > Initiate Asset Retirement",
         "Acquire to Retire > Asset Lifecycle Management > Retire Assets > Record Asset Retirement"
-      ]
+      ],
+      "tc_id": "832e2cdd-009",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Asset Transfer Between Asset Books",
@@ -453,7 +471,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Plan Capital Assets > Forecast Asset Requirements",
         "Acquire to Retire > Asset Lifecycle Management > Plan Capital Assets > Establish Asset Budget"
-      ]
+      ],
+      "tc_id": "832e2cdd-010",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Financial Adjustment to Asset Cost",
@@ -487,7 +507,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Maintain Asset Financial and Reporting Attributes",
         "Acquire to Retire > Asset Lifecycle Management > Plan Capital Assets > Forecast Asset Requirements"
-      ]
+      ],
+      "tc_id": "832e2cdd-011",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Edit Asset Attributes via Edit Asset UI",
@@ -521,7 +543,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Maintain Asset Attributes",
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Maintain Asset Financial and Reporting Attributes"
-      ]
+      ],
+      "tc_id": "832e2cdd-012",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Role\u2011Based Access Control \u2013 Unauthorized Edit Attempt",
@@ -551,7 +575,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Capitalize Assets",
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Depreciate Assets"
-      ]
+      ],
+      "tc_id": "832e2cdd-013",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Import Assets from External Feeder System via Mass Addition Interface",
@@ -585,7 +611,9 @@
       "taxonomy_l3": [
         "Record to Report > Financial Control > Manage Indirect Taxes > External Tax Partner Integration",
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Capitalize Assets"
-      ]
+      ],
+      "tc_id": "832e2cdd-014",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Validate Asset Lifecycle Status Counts on Landing Page",
@@ -615,7 +643,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Analyze Asset Lifecycle Management > Generate Asset Lifecycle Management Intelligence",
         "Acquire to Retire > Asset Lifecycle Management > Analyze Asset Lifecycle Management > Analyze Asset Lifecycle Management Performance"
-      ]
+      ],
+      "tc_id": "832e2cdd-015",
+      "lifecycle_status": "Generated"
     }
   ],
   "review_status": "approved",

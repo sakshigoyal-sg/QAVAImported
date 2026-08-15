@@ -158,7 +158,9 @@
       "taxonomy_l3": [
         "Request to Resolution > Customer Service > Analyze Customer Service > Analyze Field Service Performance",
         "Request to Resolution > Field Service > Deliver Field Service > Schedule and Dispatch Onsite Field Service"
-      ]
+      ],
+      "tc_id": "d606d2e2-001",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Upload inventory photo attachment using OCI Object Storage",
@@ -196,7 +198,9 @@
       "taxonomy_l3": [
         "Request to Resolution > Customer Service > Analyze Customer Service > Analyze Field Service Performance",
         "Request to Resolution > Field Service > Deliver Field Service > Schedule and Dispatch Onsite Field Service"
-      ]
+      ],
+      "tc_id": "d606d2e2-002",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Field Assist AI Agent suggests next best action",
@@ -234,7 +238,9 @@
       "taxonomy_l3": [
         "Request to Resolution > Customer Service > Analyze Customer Service > Analyze Field Service Performance",
         "Request to Resolution > Field Service > Deliver Field Service > Schedule and Dispatch Onsite Field Service"
-      ]
+      ],
+      "tc_id": "d606d2e2-003",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Initiate Microsoft Teams meeting from Collaboration",
@@ -272,7 +278,9 @@
       "taxonomy_l3": [
         "Request to Resolution > Customer Service > Analyze Customer Service > Analyze Field Service Performance",
         "Request to Resolution > Field Service > Deliver Field Service > Schedule and Dispatch Onsite Field Service"
-      ]
+      ],
+      "tc_id": "d606d2e2-004",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create and assign dispatch activity via Dispatch Console",
@@ -310,7 +318,9 @@
       "taxonomy_l3": [
         "Request to Resolution > Field Service > Deliver Field Service > Schedule and Dispatch Onsite Field Service",
         "Request to Resolution > Customer Service > Deliver Customer Care > Customer Self Service Activity"
-      ]
+      ],
+      "tc_id": "d606d2e2-005",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Routing assignment respects skill set and location",
@@ -348,7 +358,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Track Asset Assignment and Location",
         "Request to Resolution > Customer Service > Analyze Customer Service > Analyze Field Service Performance"
-      ]
+      ],
+      "tc_id": "d606d2e2-006",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Generate weekly forecast using Smart Forecasting",
@@ -382,7 +394,9 @@
       "taxonomy_l3": [
         "Request to Resolution > Customer Service > Analyze Customer Service > Generate Customer Service Intelligence",
         "Request to Resolution > Customer Service > Analyze Customer Service > Analyze Field Service Performance"
-      ]
+      ],
+      "tc_id": "d606d2e2-007",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Allocate capacity quota for high\u2011demand resource",
@@ -420,7 +434,9 @@
       "taxonomy_l3": [
         "Request to Resolution > Customer Service > Analyze Customer Service > Analyze Field Service Performance",
         "Request to Resolution > Field Service > Deliver Field Service > Schedule and Dispatch Onsite Field Service"
-      ]
+      ],
+      "tc_id": "d606d2e2-008",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Track resource travel pattern using Smart Location",
@@ -454,7 +470,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Track Asset Assignment and Location",
         "Request to Resolution > Customer Service > Analyze Customer Service > Analyze Field Service Performance"
-      ]
+      ],
+      "tc_id": "d606d2e2-009",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Prevent assignment to resource lacking required skill",
@@ -484,7 +502,9 @@
       "taxonomy_l3": [
         "Request to Resolution > Customer Service > Analyze Customer Service > Analyze Field Service Performance",
         "Request to Resolution > Field Service > Deliver Field Service > Schedule and Dispatch Onsite Field Service"
-      ]
+      ],
+      "tc_id": "d606d2e2-010",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Upload inventory photo without OCI bucket permission",
@@ -514,7 +534,9 @@
       "taxonomy_l3": [
         "Request to Resolution > Customer Service > Analyze Customer Service > Analyze Field Service Performance",
         "Request to Resolution > Field Service > Deliver Field Service > Schedule and Dispatch Onsite Field Service"
-      ]
+      ],
+      "tc_id": "d606d2e2-011",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Configure maximum allowed multi\u2011image watermark",
@@ -548,7 +570,9 @@
       "taxonomy_l3": [
         "Request to Resolution > Customer Service > Analyze Customer Service > Analyze Field Service Performance",
         "Request to Resolution > Field Service > Deliver Field Service > Schedule and Dispatch Onsite Field Service"
-      ]
+      ],
+      "tc_id": "d606d2e2-012",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Object Storage Attachments API call missing required header",
@@ -578,7 +602,9 @@
       "taxonomy_l3": [
         "Request to Resolution > Customer Service > Analyze Customer Service > Analyze Field Service Performance",
         "Request to Resolution > Field Service > Deliver Field Service > Schedule and Dispatch Onsite Field Service"
-      ]
+      ],
+      "tc_id": "d606d2e2-013",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Enable opt\u2011in feature: Extend Cloud Maintenance Work into Scheduling",
@@ -612,7 +638,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Maintenance Work Orders",
         "Request to Resolution > Customer Service > Manage Customer Service > Manage Customer Service Work"
-      ]
+      ],
+      "tc_id": "d606d2e2-014",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Filter inventory via REST API returns correct subset",
@@ -642,7 +670,9 @@
       "taxonomy_l3": [
         "Order to Cash > Materials Management and Logistics > Manage Inbound Materials Management > Manage and Disposition Inventory Returns",
         "Request to Resolution > Customer Service > Analyze Customer Service > Analyze Field Service Performance"
-      ]
+      ],
+      "tc_id": "d606d2e2-015",
+      "lifecycle_status": "Generated"
     }
   ],
   "review_status": "approved",

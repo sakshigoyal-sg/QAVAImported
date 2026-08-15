@@ -138,7 +138,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Employee Lifecycle > Add Resources > Manage Employment Start Dates",
         "Hire to Retire > Employee Lifecycle > Manage Workforce Records > Manage Seniority Dates"
-      ]
+      ],
+      "tc_id": "6ee0b898-001",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Buy Configurable Subscription via Self-Service",
@@ -168,7 +170,9 @@
       "taxonomy_l3": [
         "Lead to Order > Sales > Manage Subscriptions > Create Subscription",
         "Lead to Order > Sales > Manage Subscriptions > Validate and Approve Subscription"
-      ]
+      ],
+      "tc_id": "6ee0b898-002",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Change Contact for Existing Active Subscription",
@@ -198,7 +202,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Portfolio > Approve/ Reject Change Request",
         "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Manage Existing Assignment"
-      ]
+      ],
+      "tc_id": "6ee0b898-003",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Change Payment Method for Existing Active Subscription",
@@ -228,7 +234,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Acquire Assets > Determine Method of Asset Acquisition",
         "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Portfolio > Approve/ Reject Change Request"
-      ]
+      ],
+      "tc_id": "6ee0b898-004",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Merge Multiple Subscriptions",
@@ -258,7 +266,9 @@
       "taxonomy_l3": [
         "Lead to Order > Sales > Manage Subscriptions > Create Subscription",
         "Lead to Order > Sales > Manage Subscriptions > Validate and Approve Subscription"
-      ]
+      ],
+      "tc_id": "6ee0b898-005",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Allow Designated IDs for Organization",
@@ -288,7 +298,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Talent Lifecycle > Plan Organizational Development Needs > Define Organization Talent Requirements",
         "Lead to Order > Sales > Manage Trading Community Information > Manage Organization Information"
-      ]
+      ],
+      "tc_id": "6ee0b898-006",
+      "lifecycle_status": "Generated"
     }
   ],
   "review_status": "approved",

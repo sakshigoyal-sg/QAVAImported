@@ -150,7 +150,9 @@
       "taxonomy_l3": [
         "Request to Resolution > Customer Service > Analyze Customer Service > Analyze Field Service Performance",
         "Request to Resolution > Field Service > Deliver Field Service > Schedule and Dispatch Onsite Field Service"
-      ]
+      ],
+      "tc_id": "ca45e37e-001",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Remove Employee Picker Field from Case Page",
@@ -180,7 +182,9 @@
       "taxonomy_l3": [
         "Request to Resolution > Customer Service > Analyze Customer Service > Analyze Field Service Performance",
         "Request to Resolution > Field Service > Deliver Field Service > Schedule and Dispatch Onsite Field Service"
-      ]
+      ],
+      "tc_id": "ca45e37e-002",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Custom Starter Questions for Case Analyzer AI",
@@ -214,7 +218,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Establish Service Level Agreements",
         "Cloud Service Management > Establish Cloud Service Governance > Generate Cloud Service Strategy > Approve/ Reject Business Case"
-      ]
+      ],
+      "tc_id": "ca45e37e-003",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Generate AI Usage Effectiveness Report",
@@ -244,7 +250,9 @@
       "taxonomy_l3": [
         "Request to Resolution > Customer Service > Analyze Customer Service > Generate Customer Service Intelligence",
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Report and Reconcile Asset Activities"
-      ]
+      ],
+      "tc_id": "ca45e37e-004",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Standalone Duty Role Access to Interactions",
@@ -278,7 +286,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Establish Service Level Agreements",
         "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Portfolio > Conduct Feasibility Study for Each New, Changed or Decommissioned Service"
-      ]
+      ],
+      "tc_id": "ca45e37e-005",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Automatic Response to New Inbound Email Request",
@@ -312,7 +322,9 @@
       "taxonomy_l3": [
         "Request to Resolution > Customer Service > Deliver Customer Care > Raise Service Request",
         "Request to Resolution > Customer Service > Deliver Customer Care > Review Customer Service Request"
-      ]
+      ],
+      "tc_id": "ca45e37e-006",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Store Problem and Solution per Chat Session",
@@ -350,7 +362,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Establish Service Level Agreements",
         "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Portfolio > Identify and Define New/ Changed Services and Solution Architecture to Meet Cloud Strategy"
-      ]
+      ],
+      "tc_id": "ca45e37e-007",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "AI\u2011Powered Action Suggestions in Action Bar",
@@ -384,7 +398,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Rewards Lifecycle > Manage Stock Plans > Request Stock Action",
         "Request to Resolution > Customer Service > Deliver Customer Care > Raise Service Request"
-      ]
+      ],
+      "tc_id": "ca45e37e-008",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Drag\u2011and\u2011Drop Relation Object Table for Service Request",
@@ -418,7 +434,9 @@
       "taxonomy_l3": [
         "Request to Resolution > Customer Service > Deliver Customer Care > Raise Service Request",
         "Request to Resolution > Customer Service > Deliver Customer Care > Review Customer Service Request"
-      ]
+      ],
+      "tc_id": "ca45e37e-009",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Duplicate Contact Detection on Inbound Email",
@@ -452,7 +470,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Establish Service Level Agreements",
         "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Portfolio > Conduct Feasibility Study for Each New, Changed or Decommissioned Service"
-      ]
+      ],
+      "tc_id": "ca45e37e-010",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Reschedule Field Service Activity from Service Work Order",
@@ -486,7 +506,9 @@
       "taxonomy_l3": [
         "Request to Resolution > Customer Service > Manage Customer Service > Manage Customer Service Work",
         "Request to Resolution > Customer Service > Deliver Customer Care > Customer Self Service Activity"
-      ]
+      ],
+      "tc_id": "ca45e37e-011",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Manage Technician Preferences and Access Schedules",
@@ -520,7 +542,9 @@
       "taxonomy_l3": [
         "Request to Resolution > Customer Service > Manage Customer Service > Manage Customer Service Schedules",
         "Request to Resolution > Customer Service > Manage Customer Service > Manage Customer Service Work"
-      ]
+      ],
+      "tc_id": "ca45e37e-012",
+      "lifecycle_status": "Generated"
     }
   ],
   "review_status": "approved",

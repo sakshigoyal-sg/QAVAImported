@@ -171,7 +171,7 @@
         }
       ],
       "expected_final_outcome": "A marketing collateral plan is created, linked to a supplier, submitted, and approved, with the final plan status set to 'Approved' and total cost remaining within the allocated budget",
-      "tc_id": "GAP-006",
+      "tc_id": "f1792f1f-001",
       "scenario_id": "GAP-6",
       "requirement_id": "GAP-6",
       "l2_process": "Marketing > Define Marketing Strategy, Plan and Budget > Plan and Source Marketing Collateral",
@@ -179,7 +179,8 @@
         "Target to Lead > Marketing > Define Marketing Strategy, Plan and Budget > Plan and Source Marketing Collateral"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

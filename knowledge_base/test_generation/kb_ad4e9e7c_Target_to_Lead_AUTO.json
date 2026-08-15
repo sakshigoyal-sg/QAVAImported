@@ -178,7 +178,7 @@
         }
       ],
       "expected_final_outcome": "Marketing content (image and copy) is created, published, and linked to the 'Q3 Promo' tactical campaign without errors",
-      "tc_id": "GAP-010",
+      "tc_id": "ad4e9e7c-001",
       "scenario_id": "GAP-10",
       "requirement_id": "GAP-10",
       "l2_process": "Marketing > Develop Tactical Campaigns > Design and Develop Marketing Content",
@@ -186,7 +186,8 @@
         "Target to Lead > Marketing > Develop Tactical Campaigns > Design and Develop Marketing Content"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

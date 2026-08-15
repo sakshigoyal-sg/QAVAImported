@@ -166,7 +166,7 @@
         }
       ],
       "expected_final_outcome": "The system displays a list of only active projects and the detailed information for the selected project matches the data stored in the system.",
-      "tc_id": "GAP-007",
+      "tc_id": "9f09aa3d-001",
       "scenario_id": "GAP-7",
       "requirement_id": "GAP-7",
       "l2_process": "Project Management > Manage Project Portfolio > Collect Current Active Project Information",
@@ -174,7 +174,8 @@
         "Project to Result > Project Management > Manage Project Portfolio > Collect Current Active Project Information"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

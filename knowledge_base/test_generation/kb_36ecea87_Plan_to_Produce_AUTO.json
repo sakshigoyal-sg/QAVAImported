@@ -176,7 +176,7 @@
         }
       ],
       "expected_final_outcome": "The demand plan simulation runs successfully and displays accurate updated demand quantities reflecting the entered changes, confirming that the Simulate Demand Plan Changes functionality works as expected.",
-      "tc_id": "GAP-001",
+      "tc_id": "36ecea87-001",
       "scenario_id": "GAP-1",
       "requirement_id": "GAP-1",
       "l2_process": "Supply Chain Planning > Manage Demand Planning > Simulate Demand Plan Changes",
@@ -184,7 +184,8 @@
         "Plan to Produce > Supply Chain Planning > Manage Demand Planning > Simulate Demand Plan Changes"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Analyze Replenishment Plan - Positive Flow",
@@ -270,7 +271,7 @@
         }
       ],
       "expected_final_outcome": "Replenishment plan analysis is successfully executed, filtered results and KPIs are displayed correctly, and the data can be exported without errors",
-      "tc_id": "GAP-012",
+      "tc_id": "36ecea87-002",
       "scenario_id": "GAP-12",
       "requirement_id": "GAP-12",
       "l2_process": "Supply Chain Planning > Manage Replenishment Planning > Analyze Replenishment Plan",
@@ -278,7 +279,8 @@
         "Plan to Produce > Supply Chain Planning > Manage Replenishment Planning > Analyze Replenishment Plan"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

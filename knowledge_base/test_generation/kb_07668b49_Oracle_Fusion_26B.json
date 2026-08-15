@@ -112,7 +112,7 @@
   "test_cases": [
     {
       "s_no": 1,
-      "tc_id": "ORA-001",
+      "tc_id": "07668b49-001",
       "scenario_id": "TS-001",
       "requirement_id": "FR-001",
       "pillar": "Functional",
@@ -280,11 +280,12 @@
       "taxonomy_l3": [
         "Order to Cash > Order Fulfillment > Manage Sales Orders > Create Sales Orders",
         "Lead to Order > Sales > Analyze Sales > Generate Sales Intelligence"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "s_no": 2,
-      "tc_id": "ORA-002",
+      "tc_id": "07668b49-002",
       "scenario_id": "TS-001",
       "requirement_id": "FR-001",
       "pillar": "Functional",
@@ -419,11 +420,12 @@
       "taxonomy_l3": [
         "Order to Cash > Order Fulfillment > Manage Sales Orders > Create Sales Orders",
         "Order to Cash > Order Fulfillment > Manage Sales Orders > Process Sales Orders"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "s_no": 3,
-      "tc_id": "ORA-003",
+      "tc_id": "07668b49-003",
       "scenario_id": "TS-001",
       "requirement_id": "FR-001",
       "pillar": "Functional",
@@ -543,11 +545,12 @@
       "taxonomy_l3": [
         "Order to Cash > Order Fulfillment > Manage Sales Orders > Create Sales Orders",
         "Order to Cash > Order Fulfillment > Manage Sales Orders > Process Sales Orders"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "s_no": 4,
-      "tc_id": "ORA-004",
+      "tc_id": "07668b49-004",
       "scenario_id": "TS-001",
       "requirement_id": "FR-001",
       "pillar": "Functional",
@@ -676,11 +679,12 @@
       "taxonomy_l3": [
         "Order to Cash > Order Fulfillment > Manage Sales Orders > Create Sales Orders",
         "Order to Cash > Order Fulfillment > Manage Sales Orders > Process Sales Orders"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "s_no": 5,
-      "tc_id": "ORA-005",
+      "tc_id": "07668b49-005",
       "scenario_id": "TS-001",
       "requirement_id": "FR-001",
       "pillar": "Security",
@@ -744,11 +748,12 @@
       "taxonomy_l3": [
         "Order to Cash > Order Fulfillment > Manage Sales Orders > Create Sales Orders",
         "Order to Cash > Order Fulfillment > Manage Sales Orders > Process Sales Orders"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "s_no": 6,
-      "tc_id": "ORA-006",
+      "tc_id": "07668b49-006",
       "scenario_id": "TS-001",
       "requirement_id": "FR-002",
       "pillar": "Functional",
@@ -893,11 +898,12 @@
       "taxonomy_l3": [
         "Order to Cash > Order Fulfillment > Manage Sales Orders > Create Sales Orders",
         "Order to Cash > Order Fulfillment > Manage Sales Orders > Process Sales Orders"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "s_no": 7,
-      "tc_id": "ORA-007",
+      "tc_id": "07668b49-007",
       "scenario_id": "TS-001",
       "requirement_id": "FR-002",
       "pillar": "Functional",
@@ -1016,11 +1022,12 @@
       "taxonomy_l3": [
         "Order to Cash > Order Fulfillment > Manage Sales Orders > Create Sales Orders",
         "Order to Cash > Order Fulfillment > Manage Sales Orders > Process Sales Orders"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "s_no": 8,
-      "tc_id": "ORA-008",
+      "tc_id": "07668b49-008",
       "scenario_id": "TS-001",
       "requirement_id": "FR-002",
       "pillar": "Functional",
@@ -1139,11 +1146,12 @@
       "taxonomy_l3": [
         "Order to Cash > Order Fulfillment > Manage Sales Orders > Create Sales Orders",
         "Order to Cash > Order Fulfillment > Manage Sales Orders > Process Sales Orders"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "s_no": 9,
-      "tc_id": "ORA-009",
+      "tc_id": "07668b49-009",
       "scenario_id": "TS-001",
       "requirement_id": "FR-002",
       "pillar": "Functional",
@@ -1263,11 +1271,12 @@
       "taxonomy_l3": [
         "Order to Cash > Order Fulfillment > Manage Sales Orders > Create Sales Orders",
         "Order to Cash > Order Fulfillment > Manage Sales Orders > Process Sales Orders"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "s_no": 10,
-      "tc_id": "ORA-010",
+      "tc_id": "07668b49-010",
       "scenario_id": "TS-001",
       "requirement_id": "FR-002",
       "pillar": "Security",
@@ -1347,7 +1356,8 @@
       "taxonomy_l3": [
         "Order to Cash > Order Fulfillment > Manage Sales Orders > Create Sales Orders",
         "Order to Cash > Order Fulfillment > Manage Sales Orders > Process Sales Orders"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     }
   ]
 }

@@ -14,8 +14,8 @@
     "doc_type": "l3_gap_closure",
     "provider": "groq",
     "model": "llama-3.3-70b-versatile",
-    "source_filename": "Plan to Produce — Bulk Coverage Gap Closure",
-    "process_name": "Plan to Produce — Coverage Gap Closure"
+    "source_filename": "Plan to Produce \u2014 Bulk Coverage Gap Closure",
+    "process_name": "Plan to Produce \u2014 Coverage Gap Closure"
   },
   "keywords": [
     "plan to produce",
@@ -24,7 +24,7 @@
   ],
   "summary": "Baseline test cases closing L3 taxonomy coverage gaps for Plan to Produce.",
   "requirements": {
-    "process_name": "Plan to Produce — Coverage Gap Closure",
+    "process_name": "Plan to Produce \u2014 Coverage Gap Closure",
     "module": "Plan to Produce",
     "release": "AUTO",
     "functional_requirements": [
@@ -130,7 +130,8 @@
       "l2_process": "Supply Chain Planning > Manage Order Promising > Promise Orders",
       "taxonomy_l3": [
         "Plan to Produce > Supply Chain Planning > Manage Order Promising > Promise Orders"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Generate Supply Chain Planning Intelligence Report",
@@ -190,7 +191,8 @@
       "l2_process": "Supply Chain Planning > Analyze Supply Chain Planning > Generate Supply Chain Planning Intelligence",
       "taxonomy_l3": [
         "Plan to Produce > Supply Chain Planning > Analyze Supply Chain Planning > Generate Supply Chain Planning Intelligence"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create and Resolve Quality Event",
@@ -250,7 +252,8 @@
       "l2_process": "Supply Chain Planning > Manage Enterprise Quality > Manage Quality Events",
       "taxonomy_l3": [
         "Plan to Produce > Supply Chain Planning > Manage Enterprise Quality > Manage Quality Events"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create Manufacturing Setup",
@@ -310,7 +313,8 @@
       "l2_process": "Production > Define Manufacturing Environment > Define Manufacturing Setups",
       "taxonomy_l3": [
         "Plan to Produce > Production > Define Manufacturing Environment > Define Manufacturing Setups"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create Manufacturing Material",
@@ -370,7 +374,8 @@
       "l2_process": "Production > Define Manufacturing Environment > Define Manufacturing Materials",
       "taxonomy_l3": [
         "Plan to Produce > Production > Define Manufacturing Environment > Define Manufacturing Materials"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create Discrete Production Order",
@@ -430,7 +435,8 @@
       "l2_process": "Production > Manage Production > Manage Discrete Production",
       "taxonomy_l3": [
         "Plan to Produce > Production > Manage Production > Manage Discrete Production"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Manage Lot Based Production Order",
@@ -490,7 +496,8 @@
       "l2_process": "Production > Manage Production > Manage Lot Based Production",
       "taxonomy_l3": [
         "Plan to Produce > Production > Manage Production > Manage Lot Based Production"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Optimize Process Based Production Order",
@@ -550,7 +557,8 @@
       "l2_process": "Production > Manage Production > Optimize and Manage Process Based Production",
       "taxonomy_l3": [
         "Plan to Produce > Production > Manage Production > Optimize and Manage Process Based Production"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Process Supply Order",
@@ -610,7 +618,8 @@
       "l2_process": "Production > Manage Production > Process Supply Orders",
       "taxonomy_l3": [
         "Plan to Produce > Production > Manage Production > Process Supply Orders"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Manage Supply Order",
@@ -670,7 +679,8 @@
       "l2_process": "Production > Manage Production > Manage Supply Orders",
       "taxonomy_l3": [
         "Plan to Produce > Production > Manage Production > Manage Supply Orders"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     }
   ]
 }

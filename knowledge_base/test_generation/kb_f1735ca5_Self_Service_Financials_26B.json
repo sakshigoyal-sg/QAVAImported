@@ -22,7 +22,7 @@
   },
   "test_cases": [
     {
-      "tc_name": "Create and Submit Expense Claim with Valid Data — Self Service Financials",
+      "tc_name": "Create and Submit Expense Claim with Valid Data \u2014 Self Service Financials",
       "test_type": "Positive",
       "priority": "P2",
       "preconditions": [
@@ -72,10 +72,12 @@
           "expected_result": "Expense Claim status changes to Active, Submitted, or Approved as expected"
         }
       ],
-      "expected_final_outcome": "Expense Claim is successfully created and submitted in Self Service Financials. Status reflects successful processing and record is visible in the Self Service Financials list view."
+      "expected_final_outcome": "Expense Claim is successfully created and submitted in Self Service Financials. Status reflects successful processing and record is visible in the Self Service Financials list view.",
+      "tc_id": "kb_f1735-001",
+      "lifecycle_status": "Generated"
     },
     {
-      "tc_name": "Submit Expense Claim Without Required Expense Category — Self Service Financials",
+      "tc_name": "Submit Expense Claim Without Required Expense Category \u2014 Self Service Financials",
       "test_type": "Negative",
       "priority": "P2",
       "preconditions": [
@@ -125,10 +127,12 @@
           "expected_result": "System displays validation error: 'Expense Category is required.' Record is NOT saved. User remains on the form."
         }
       ],
-      "expected_final_outcome": "Oracle Fusion prevents submission of Expense Claim without the required Expense Category. An inline or banner validation error is shown and the record is not persisted."
+      "expected_final_outcome": "Oracle Fusion prevents submission of Expense Claim without the required Expense Category. An inline or banner validation error is shown and the record is not persisted.",
+      "tc_id": "kb_f1735-002",
+      "lifecycle_status": "Generated"
     },
     {
-      "tc_name": "Submit Expense Claim with Maximum Allowed Amount Without Pre-Approval (4,999.99 USD) — Self Service Financials",
+      "tc_name": "Submit Expense Claim with Maximum Allowed Amount Without Pre-Approval (4,999.99 USD) \u2014 Self Service Financials",
       "test_type": "Boundary",
       "priority": "P3",
       "preconditions": [
@@ -178,7 +182,9 @@
           "expected_result": "System either accepts the boundary input with correct record creation, or displays a clear, user-friendly error indicating the boundary limit"
         }
       ],
-      "expected_final_outcome": "Oracle Fusion handles the boundary condition for Expense Claim gracefully — either persisting valid boundary data or returning a descriptive validation message without crashing or losing data."
+      "expected_final_outcome": "Oracle Fusion handles the boundary condition for Expense Claim gracefully \u2014 either persisting valid boundary data or returning a descriptive validation message without crashing or losing data.",
+      "tc_id": "kb_f1735-003",
+      "lifecycle_status": "Generated"
     }
   ]
 }

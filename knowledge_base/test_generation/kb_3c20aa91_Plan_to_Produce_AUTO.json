@@ -152,7 +152,7 @@
         }
       ],
       "expected_final_outcome": "Demand planning input is successfully created, saved, and displayed with accurate data in the Manage Demand Planning Inputs list",
-      "tc_id": "GAP-002",
+      "tc_id": "3c20aa91-001",
       "scenario_id": "GAP-2",
       "requirement_id": "GAP-2",
       "l2_process": "Supply Chain Planning > Manage Demand Planning > Manage Demand Planning Inputs",
@@ -160,7 +160,8 @@
         "Plan to Produce > Supply Chain Planning > Manage Demand Planning > Manage Demand Planning Inputs"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create and Run Integrated Demand and Supply Plan",
@@ -247,7 +248,7 @@
         }
       ],
       "expected_final_outcome": "Integrated Demand and Supply Plan is created, runs successfully to completion, and displays supply and demand quantities that align with the predefined forecast data",
-      "tc_id": "GAP-013",
+      "tc_id": "3c20aa91-002",
       "scenario_id": "GAP-13",
       "requirement_id": "GAP-13",
       "l2_process": "Supply Chain Planning > Manage Integrated Demand and Supply Planning > Manage Integrated Demand and Supply Plans",
@@ -255,7 +256,8 @@
         "Plan to Produce > Supply Chain Planning > Manage Integrated Demand and Supply Planning > Manage Integrated Demand and Supply Plans"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

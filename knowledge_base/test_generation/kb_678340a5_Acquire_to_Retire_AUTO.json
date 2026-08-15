@@ -141,7 +141,7 @@
         }
       ],
       "expected_final_outcome": "A new capital asset risk, including its assessment (probability, impact) and mitigation plan, is successfully created and associated with the selected capital project.",
-      "tc_id": "GAP-001",
+      "tc_id": "678340a5-001",
       "scenario_id": "GAP-1",
       "requirement_id": "GAP-1",
       "l2_process": "Asset Lifecycle Management > Plan Capital Assets > Assess Risks",
@@ -149,7 +149,8 @@
         "Acquire to Retire > Asset Lifecycle Management > Plan Capital Assets > Assess Risks"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Verify Capital Plan Creation and Submission",
@@ -258,7 +259,7 @@
         }
       ],
       "expected_final_outcome": "A new capital plan is successfully created with multiple asset lines, saved, and submitted for approval, with its status updated accordingly.",
-      "tc_id": "GAP-002",
+      "tc_id": "678340a5-002",
       "scenario_id": "GAP-2",
       "requirement_id": "GAP-2",
       "l2_process": "Asset Lifecycle Management > Plan Capital Assets > Establish Capital Plan",
@@ -266,7 +267,8 @@
         "Acquire to Retire > Asset Lifecycle Management > Plan Capital Assets > Establish Capital Plan"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Verify Manual Asset Creation and Capitalization",
@@ -407,7 +409,7 @@
         }
       ],
       "expected_final_outcome": "A new asset is successfully manually created, its details are verified, and it is capitalized in the selected corporate book, transitioning its status from 'New' to 'Capitalized'.",
-      "tc_id": "GAP-003",
+      "tc_id": "678340a5-003",
       "scenario_id": "GAP-3",
       "requirement_id": "GAP-3",
       "l2_process": "Asset Lifecycle Management > Acquire Assets > Determine Method of Asset Acquisition",
@@ -415,7 +417,8 @@
         "Acquire to Retire > Asset Lifecycle Management > Acquire Assets > Determine Method of Asset Acquisition"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Verify Manual Asset Creation and Acquisition",
@@ -485,7 +488,7 @@
         }
       ],
       "expected_final_outcome": "A new asset is manually created and successfully recorded in the system with all specified acquisition details, awaiting depreciation and accounting processes.",
-      "tc_id": "GAP-004",
+      "tc_id": "678340a5-004",
       "scenario_id": "GAP-4",
       "requirement_id": "GAP-4",
       "l2_process": "Asset Lifecycle Management > Acquire Assets > Initiate Asset Acquisition",
@@ -493,7 +496,8 @@
         "Acquire to Retire > Asset Lifecycle Management > Acquire Assets > Initiate Asset Acquisition"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Verify Asset Book Setup for Corporate Assets",
@@ -602,7 +606,7 @@
         }
       ],
       "expected_final_outcome": "A new Corporate Asset Book 'CORP_BOOK_US' is successfully created, configured with default rules and accounts, and its setup can be verified in Oracle Fusion Assets.",
-      "tc_id": "GAP-005",
+      "tc_id": "678340a5-005",
       "scenario_id": "GAP-5",
       "requirement_id": "GAP-5",
       "l2_process": "Asset Lifecycle Management > Prepare and Deploy Assets > Set Up and Configure Asset",
@@ -610,7 +614,8 @@
         "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Set Up and Configure Asset"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ],
   "review_status": "approved",

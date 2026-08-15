@@ -159,7 +159,7 @@
         }
       ],
       "expected_final_outcome": "Customer Service Performance metrics are displayed accurately for the selected organization and date range, and the export functionality successfully downloads the report",
-      "tc_id": "GAP-014",
+      "tc_id": "2e5e4d61-001",
       "scenario_id": "GAP-14",
       "requirement_id": "GAP-14",
       "l2_process": "Customer Service > Analyze Customer Service > Analyze Customer Service Performance",
@@ -167,7 +167,8 @@
         "Request to Resolution > Customer Service > Analyze Customer Service > Analyze Customer Service Performance"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

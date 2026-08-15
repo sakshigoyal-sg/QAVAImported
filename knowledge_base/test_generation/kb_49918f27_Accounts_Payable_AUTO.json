@@ -144,7 +144,9 @@
       "taxonomy_l3": [
         "Source to Pay > Payables > Manage Accounts Payable Balances > Analyze Accounts Payable Balances",
         "Source to Pay > Payables > Manage Accounts Payable Balances > Manage Accounts Payable Disputes"
-      ]
+      ],
+      "tc_id": "49918f27-001",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Process Payment and Verify AP Clearance",
@@ -178,7 +180,9 @@
       "taxonomy_l3": [
         "Source to Pay > Payables > Manage Accounts Payable Balances > Analyze Accounts Payable Balances",
         "Source to Pay > Payables > Manage Accounts Payable Balances > Manage Accounts Payable Disputes"
-      ]
+      ],
+      "tc_id": "49918f27-002",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Three\u2011Way Match Success",
@@ -212,7 +216,9 @@
       "taxonomy_l3": [
         "Source to Pay > Payables > Manage Accounts Payable Balances > Analyze Accounts Payable Balances",
         "Source to Pay > Payables > Manage Accounts Payable Balances > Manage Accounts Payable Disputes"
-      ]
+      ],
+      "tc_id": "49918f27-003",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Three\u2011Way Match Failure \u2013 Overcharged Invoice",
@@ -246,7 +252,9 @@
       "taxonomy_l3": [
         "Source to Pay > Payables > Manage Accounts Payable Balances > Analyze Accounts Payable Balances",
         "Source to Pay > Payables > Manage Accounts Payable Balances > Manage Accounts Payable Disputes"
-      ]
+      ],
+      "tc_id": "49918f27-004",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Run Automated Payment Batch for Multiple Invoices",
@@ -280,7 +288,9 @@
       "taxonomy_l3": [
         "Source to Pay > Payables > Manage Accounts Payable Balances > Analyze Accounts Payable Balances",
         "Source to Pay > Payables > Manage Accounts Payable Balances > Manage Accounts Payable Disputes"
-      ]
+      ],
+      "tc_id": "49918f27-005",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Configure Escheatment Options \u2013 Unclaimed Fund Account",
@@ -318,7 +328,9 @@
       "taxonomy_l3": [
         "Source to Pay > Payables > Manage Accounts Payable Balances > Analyze Accounts Payable Balances",
         "Source to Pay > Payables > Manage Accounts Payable Balances > Manage Accounts Payable Disputes"
-      ]
+      ],
+      "tc_id": "49918f27-006",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Escheatment Execution \u2013 Transfer of Stale Payments",
@@ -348,7 +360,9 @@
       "taxonomy_l3": [
         "Source to Pay > Payables > Manage Accounts Payable Balances > Analyze Accounts Payable Balances",
         "Source to Pay > Payables > Manage Accounts Payable Balances > Manage Accounts Payable Disputes"
-      ]
+      ],
+      "tc_id": "49918f27-007",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "AP Manager Role Grants Access to Payables Application",
@@ -382,7 +396,9 @@
       "taxonomy_l3": [
         "Risk and Compliance > Risk and Compliance > Manage Risks and Controls > Create and Monitor Application Access Controls",
         "Source to Pay > Payables > Manage Accounts Payable Balances > Analyze Accounts Payable Balances"
-      ]
+      ],
+      "tc_id": "49918f27-008",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Access Denied for User Without AP Role",
@@ -412,7 +428,9 @@
       "taxonomy_l3": [
         "Risk and Compliance > Risk and Compliance > Manage Risks and Controls > Manage User Access Certification",
         "Source to Pay > Payables > Manage Accounts Payable Balances > Analyze Accounts Payable Balances"
-      ]
+      ],
+      "tc_id": "49918f27-009",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create Supplier Site with Business Unit and Default Liability Account",
@@ -446,7 +464,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Optimise Business Adoption of Cloud Services > Evaluate Proposed Cloud Service Updates > Create Proposal in Response to Business event/ Opportunity",
         "Lead to Order > Sales > Manage Sales Accounts > Create Account Plan"
-      ]
+      ],
+      "tc_id": "49918f27-010",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Invoice Validation Fails When Supplier Site Lacks Liability Account",
@@ -480,7 +500,9 @@
       "taxonomy_l3": [
         "Source to Pay > Payables > Manage Accounts Payable Balances > Analyze Accounts Payable Balances",
         "Source to Pay > Payables > Manage Accounts Payable Balances > Manage Accounts Payable Disputes"
-      ]
+      ],
+      "tc_id": "49918f27-011",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Prevent Invoice Entry in Closed Payable Period",
@@ -510,7 +532,9 @@
       "taxonomy_l3": [
         "Source to Pay > Payables > Manage Accounts Payable Balances > Analyze Accounts Payable Balances",
         "Source to Pay > Payables > Manage Accounts Payable Balances > Manage Accounts Payable Disputes"
-      ]
+      ],
+      "tc_id": "49918f27-012",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Electronic Payment Requires Supplier Bank Account",
@@ -544,7 +568,9 @@
       "taxonomy_l3": [
         "Source to Pay > Payables > Manage Accounts Payable Balances > Analyze Accounts Payable Balances",
         "Source to Pay > Payables > Manage Accounts Payable Balances > Manage Accounts Payable Disputes"
-      ]
+      ],
+      "tc_id": "49918f27-013",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Check Payment Without Supplier Bank Account",
@@ -578,7 +604,9 @@
       "taxonomy_l3": [
         "Source to Pay > Payables > Manage Accounts Payable Balances > Analyze Accounts Payable Balances",
         "Source to Pay > Payables > Manage Accounts Payable Balances > Manage Accounts Payable Disputes"
-      ]
+      ],
+      "tc_id": "49918f27-014",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Restrict Supplier Bank Account Visibility Based on Role",
@@ -612,7 +640,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Employee Lifecycle > Manage Workforce Records > Share Data Access",
         "Record to Report > Financial Control > Maintain Accounting Master Data > Maintain Data Access Set Data"
-      ]
+      ],
+      "tc_id": "49918f27-015",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Capture Invoice via Scan and Verify Automatic Posting",
@@ -646,7 +676,9 @@
       "taxonomy_l3": [
         "Source to Pay > Payables > Manage Accounts Payable Balances > Analyze Accounts Payable Balances",
         "Source to Pay > Payables > Manage Accounts Payable Balances > Manage Accounts Payable Disputes"
-      ]
+      ],
+      "tc_id": "49918f27-016",
+      "lifecycle_status": "Generated"
     }
   ],
   "review_status": "approved",

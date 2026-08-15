@@ -161,7 +161,7 @@
         }
       ],
       "expected_final_outcome": "A new Partner Program \"Elite Reseller Program\" is successfully created, appears in the Manage Partner Programs list with correct details, and is ready for partner enrollment",
-      "tc_id": "GAP-001",
+      "tc_id": "4ab06233-001",
       "scenario_id": "GAP-1",
       "requirement_id": "GAP-1",
       "l2_process": "Sales > Manage Partners > Manage Partner Programs",
@@ -169,7 +169,8 @@
         "Lead to Order > Sales > Manage Partners > Manage Partner Programs"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create New Partner Enrollment",
@@ -240,7 +241,7 @@
         }
       ],
       "expected_final_outcome": "Partner enrollment is successfully created, saved, and appears in the Manage Partner Enrollment list with correct status and all entered details.",
-      "tc_id": "GAP-002",
+      "tc_id": "4ab06233-002",
       "scenario_id": "GAP-2",
       "requirement_id": "GAP-2",
       "l2_process": "Sales > Manage Partners > Manage Partner Enrollment",
@@ -248,7 +249,8 @@
         "Lead to Order > Sales > Manage Partners > Manage Partner Enrollment"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create New Partner Budget - Positive Flow",
@@ -318,7 +320,7 @@
         }
       ],
       "expected_final_outcome": "A new partner budget is successfully created and displayed in the Budgets tab with all entered values correctly saved",
-      "tc_id": "GAP-003",
+      "tc_id": "4ab06233-003",
       "scenario_id": "GAP-3",
       "requirement_id": "GAP-3",
       "l2_process": "Sales > Manage Partners > Manage Partner Budgets",
@@ -326,7 +328,8 @@
         "Lead to Order > Sales > Manage Partners > Manage Partner Budgets"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create and Submit Partner Claim",
@@ -404,7 +407,7 @@
         }
       ],
       "expected_final_outcome": "Partner claim is successfully created, saved, and submitted, and appears in the claim list with status 'Submitted'",
-      "tc_id": "GAP-004",
+      "tc_id": "4ab06233-004",
       "scenario_id": "GAP-4",
       "requirement_id": "GAP-4",
       "l2_process": "Sales > Manage Partners > Manage Partner Claims",
@@ -412,7 +415,8 @@
         "Lead to Order > Sales > Manage Partners > Manage Partner Claims"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create New Partner Account - Positive Flow",
@@ -474,7 +478,7 @@
         }
       ],
       "expected_final_outcome": "Partner account 'ACME Supplies Inc.' is successfully created and listed in Manage Partner Accounts with correct information",
-      "tc_id": "GAP-005",
+      "tc_id": "4ab06233-005",
       "scenario_id": "GAP-5",
       "requirement_id": "GAP-5",
       "l2_process": "Sales > Manage Partners > Manage Partner Accounts",
@@ -482,7 +486,8 @@
         "Lead to Order > Sales > Manage Partners > Manage Partner Accounts"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Analyze Partner Performance - Positive Path",
@@ -552,7 +557,7 @@
         }
       ],
       "expected_final_outcome": "Partner performance analytics are displayed correctly for the selected partner and date range, and the data can be successfully exported",
-      "tc_id": "GAP-006",
+      "tc_id": "4ab06233-006",
       "scenario_id": "GAP-6",
       "requirement_id": "GAP-6",
       "l2_process": "Sales > Manage Partners > Analyze Partner Performance",
@@ -560,7 +565,8 @@
         "Lead to Order > Sales > Manage Partners > Analyze Partner Performance"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create Partner Marketing Development Fund",
@@ -638,7 +644,7 @@
         }
       ],
       "expected_final_outcome": "Partner Marketing Development Fund record is created successfully and appears in the list with correct Fund Name, Amount, Fiscal Year, and Active status.",
-      "tc_id": "GAP-007",
+      "tc_id": "4ab06233-007",
       "scenario_id": "GAP-7",
       "requirement_id": "GAP-7",
       "l2_process": "Sales > Manage Partners > Manage Partner Marketing Development Funds",
@@ -646,7 +652,8 @@
         "Lead to Order > Sales > Manage Partners > Manage Partner Marketing Development Funds"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Collect Marketplace Data for a Sales Territory",
@@ -732,7 +739,7 @@
         }
       ],
       "expected_final_outcome": "Marketplace data for the selected sales territory is successfully collected, stored, and visible in the Territory Detail view without errors",
-      "tc_id": "GAP-008",
+      "tc_id": "4ab06233-008",
       "scenario_id": "GAP-8",
       "requirement_id": "GAP-8",
       "l2_process": "Sales > Manage Sales Territories > Collect Marketplace Data",
@@ -740,7 +747,8 @@
         "Lead to Order > Sales > Manage Sales Territories > Collect Marketplace Data"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create New Sales Territory and Verify",
@@ -810,7 +818,7 @@
         }
       ],
       "expected_final_outcome": "A new sales territory 'NorthEast Territory' is successfully created, saved, and visible in the Maintain Sales Territories list with correct details",
-      "tc_id": "GAP-009",
+      "tc_id": "4ab06233-009",
       "scenario_id": "GAP-9",
       "requirement_id": "GAP-9",
       "l2_process": "Sales > Manage Sales Territories > Maintain Sales Territories",
@@ -818,7 +826,8 @@
         "Lead to Order > Sales > Manage Sales Territories > Maintain Sales Territories"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create Account Plan for Existing Sales Account",
@@ -904,7 +913,7 @@
         }
       ],
       "expected_final_outcome": "A new Account Plan for 'XYZ Corp' is created successfully and is visible in the Account Plans list with all entered details accurate",
-      "tc_id": "GAP-010",
+      "tc_id": "4ab06233-010",
       "scenario_id": "GAP-10",
       "requirement_id": "GAP-10",
       "l2_process": "Sales > Manage Sales Accounts > Create Account Plan",
@@ -912,7 +921,8 @@
         "Lead to Order > Sales > Manage Sales Accounts > Create Account Plan"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

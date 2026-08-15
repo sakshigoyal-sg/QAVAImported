@@ -137,7 +137,9 @@
       "taxonomy_l3": [
         "Order to Cash > Transportation Management > Track Shipments and Manage Events > Manage Tracking and Events",
         "Hire to Retire > Employee Lifecycle > Manage Schedules > Manage Public Holidays and Other Events"
-      ]
+      ],
+      "tc_id": "105a858a-001",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Late Delivery Exception Event Generation",
@@ -181,7 +183,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Skills and Knowledge > Manage Training Delivery",
         "Hire to Retire > Employee Lifecycle > Manage Schedules > Manage Public Holidays and Other Events"
-      ]
+      ],
+      "tc_id": "105a858a-002",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "ETA Recalculation on Significant Delay Event",
@@ -226,7 +230,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Employee Lifecycle > Manage Schedules > Manage Public Holidays and Other Events",
         "Hire to Retire > Employee Lifecycle > Manage Environment, Health and Safety > Manage Environment, Health and Safety Incident Events"
-      ]
+      ],
+      "tc_id": "105a858a-003",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Ingest Carrier GPS Event for Location Update",
@@ -270,7 +276,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Track Asset Assignment and Location",
         "Hire to Retire > Employee Lifecycle > Manage Schedules > Manage Public Holidays and Other Events"
-      ]
+      ],
+      "tc_id": "105a858a-004",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Capture Damaged Shipment Event and Status Update",
@@ -318,7 +326,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Employee Lifecycle > Manage Schedules > Manage Public Holidays and Other Events",
         "Hire to Retire > Employee Lifecycle > Manage Environment, Health and Safety > Manage Environment, Health and Safety Incident Events"
-      ]
+      ],
+      "tc_id": "105a858a-005",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Missed Pickup Exception and Follow-up",
@@ -362,7 +372,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Employee Lifecycle > Manage Schedules > Manage Public Holidays and Other Events",
         "Hire to Retire > Employee Lifecycle > Manage Environment, Health and Safety > Manage Environment, Health and Safety Incident Events"
-      ]
+      ],
+      "tc_id": "105a858a-006",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Early Delivery Exception Event Generation",
@@ -402,7 +414,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Skills and Knowledge > Manage Training Delivery",
         "Hire to Retire > Employee Lifecycle > Manage Schedules > Manage Public Holidays and Other Events"
-      ]
+      ],
+      "tc_id": "105a858a-007",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Lost Shipment Event Capture and Status Update",
@@ -450,7 +464,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Employee Lifecycle > Manage Schedules > Manage Public Holidays and Other Events",
         "Hire to Retire > Employee Lifecycle > Manage Environment, Health and Safety > Manage Environment, Health and Safety Incident Events"
-      ]
+      ],
+      "tc_id": "105a858a-008",
+      "lifecycle_status": "Generated"
     }
   ],
   "review_status": "approved",

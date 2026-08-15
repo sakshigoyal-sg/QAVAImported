@@ -163,7 +163,7 @@
         }
       ],
       "expected_final_outcome": "Withholding Tax Report is generated successfully, downloaded, and the totals match the expected values.",
-      "tc_id": "GAP-001",
+      "tc_id": "1d4eef8e-001",
       "scenario_id": "GAP-1",
       "requirement_id": "GAP-1",
       "l2_process": "Financial Control > Manage Indirect Taxes > Prepare Withholding Tax Reports",
@@ -171,7 +171,8 @@
         "Record to Report > Financial Control > Manage Indirect Taxes > Prepare Withholding Tax Reports"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create and Verify a New Cost Definition",
@@ -233,7 +234,7 @@
         }
       ],
       "expected_final_outcome": "The cost definition is created successfully and is visible in the Define Costs list, confirming that the system records the cost data accurately.",
-      "tc_id": "GAP-002",
+      "tc_id": "1d4eef8e-002",
       "scenario_id": "GAP-2",
       "requirement_id": "GAP-2",
       "l2_process": "Financial Control > Manage Cost Accounting > Define Costs",
@@ -241,7 +242,8 @@
         "Record to Report > Financial Control > Manage Cost Accounting > Define Costs"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create Standard Cost for Inventory Item",
@@ -303,7 +305,7 @@
         }
       ],
       "expected_final_outcome": "Standard cost of $125.00 for item 1001 effective 01/01/2025 is successfully created and visible in the Manage Standard Costs list",
-      "tc_id": "GAP-003",
+      "tc_id": "1d4eef8e-003",
       "scenario_id": "GAP-3",
       "requirement_id": "GAP-3",
       "l2_process": "Financial Control > Manage Cost Accounting > Manage Standard Costs",
@@ -311,7 +313,8 @@
         "Record to Report > Financial Control > Manage Cost Accounting > Manage Standard Costs"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Record Cost Accounting Transaction - Positive Flow",
@@ -382,7 +385,7 @@
         }
       ],
       "expected_final_outcome": "Cost accounting transaction is successfully recorded, posted, and visible in the Record Cost Accounting work area with accurate header and line details.",
-      "tc_id": "GAP-004",
+      "tc_id": "1d4eef8e-004",
       "scenario_id": "GAP-4",
       "requirement_id": "GAP-4",
       "l2_process": "Financial Control > Manage Cost Accounting > Record Cost Accounting",
@@ -390,7 +393,8 @@
         "Record to Report > Financial Control > Manage Cost Accounting > Record Cost Accounting"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Review Cost Accounting for a Specific Period and Cost Center",
@@ -468,7 +472,7 @@
         }
       ],
       "expected_final_outcome": "Cost accounting data for Period 2024-01 and Cost Center CC100 is successfully reviewed, totals are verified, and the report is exported to PDF without errors.",
-      "tc_id": "GAP-005",
+      "tc_id": "1d4eef8e-005",
       "scenario_id": "GAP-5",
       "requirement_id": "GAP-5",
       "l2_process": "Financial Control > Manage Cost Accounting > Review Cost Accounting",
@@ -476,7 +480,8 @@
         "Record to Report > Financial Control > Manage Cost Accounting > Review Cost Accounting"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create and Verify Inventory Valuation",
@@ -563,7 +568,7 @@
         }
       ],
       "expected_final_outcome": "Inventory valuation is successfully created, processed, and the inventory balances reflect the new valuation cost accurately",
-      "tc_id": "GAP-006",
+      "tc_id": "1d4eef8e-006",
       "scenario_id": "GAP-6",
       "requirement_id": "GAP-6",
       "l2_process": "Financial Control > Manage Cost Accounting > Manage Inventory Valuation",
@@ -571,7 +576,8 @@
         "Record to Report > Financial Control > Manage Cost Accounting > Manage Inventory Valuation"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Close Cost Accounting Period End Successfully",
@@ -650,7 +656,7 @@
         }
       ],
       "expected_final_outcome": "Fiscal Year 2025 Period 09 is successfully closed; status is 'Closed', close date is recorded, and no error notifications appear",
-      "tc_id": "GAP-007",
+      "tc_id": "1d4eef8e-007",
       "scenario_id": "GAP-7",
       "requirement_id": "GAP-7",
       "l2_process": "Financial Control > Manage Cost Accounting > Manage Period End",
@@ -658,7 +664,8 @@
         "Record to Report > Financial Control > Manage Cost Accounting > Manage Period End"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Audit Cost Accounting - Successful Run",
@@ -720,7 +727,7 @@
         }
       ],
       "expected_final_outcome": "Audit Cost Accounting runs without errors and returns a completed status with no discrepancies for the specified Cost Center, Period, and Cost Type",
-      "tc_id": "GAP-008",
+      "tc_id": "1d4eef8e-008",
       "scenario_id": "GAP-8",
       "requirement_id": "GAP-8",
       "l2_process": "Financial Control > Manage Cost Accounting > Audit Cost Accounting",
@@ -728,7 +735,8 @@
         "Record to Report > Financial Control > Manage Cost Accounting > Audit Cost Accounting"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Analyze Product Costs and Profitability - Positive Flow",
@@ -798,7 +806,7 @@
         }
       ],
       "expected_final_outcome": "Product cost and profitability information is accurately retrieved, displayed, and exportable for the selected product and period",
-      "tc_id": "GAP-009",
+      "tc_id": "1d4eef8e-009",
       "scenario_id": "GAP-9",
       "requirement_id": "GAP-9",
       "l2_process": "Financial Control > Manage Cost Accounting > Analyze Product Costs and Profitability",
@@ -806,7 +814,8 @@
         "Record to Report > Financial Control > Manage Cost Accounting > Analyze Product Costs and Profitability"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Define Currency Revaluation for Open Accounting Period",
@@ -877,7 +886,7 @@
         }
       ],
       "expected_final_outcome": "Currency revaluation USD_Q2_2026 is successfully defined, validated, and saved with status 'Validated' for the selected accounting period",
-      "tc_id": "GAP-010",
+      "tc_id": "1d4eef8e-010",
       "scenario_id": "GAP-10",
       "requirement_id": "GAP-10",
       "l2_process": "Financial Control > Close Accounting Period > Define Revaluations",
@@ -885,7 +894,8 @@
         "Record to Report > Financial Control > Close Accounting Period > Define Revaluations"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

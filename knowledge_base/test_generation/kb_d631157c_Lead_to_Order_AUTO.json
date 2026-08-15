@@ -187,7 +187,7 @@
         }
       ],
       "expected_final_outcome": "Customer contract C123456 is successfully amended with updated quantity, pricing, and effective start date; the contract status reflects 'Amended' and all changes are persisted.",
-      "tc_id": "GAP-001",
+      "tc_id": "d631157c-001",
       "scenario_id": "GAP-1",
       "requirement_id": "GAP-1",
       "l2_process": "Sales > Manage Customer Contracts > Amend Customer Contract",
@@ -195,7 +195,8 @@
         "Lead to Order > Sales > Manage Customer Contracts > Amend Customer Contract"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Renew Customer Contract - Positive Flow",
@@ -290,7 +291,7 @@
         }
       ],
       "expected_final_outcome": "Customer contract C12345 is renewed successfully, a new contract version is created with start date 2025-01-01, end date 2025-12-31, status 'Active', and renewal details are captured in the contract history.",
-      "tc_id": "GAP-002",
+      "tc_id": "d631157c-002",
       "scenario_id": "GAP-2",
       "requirement_id": "GAP-2",
       "l2_process": "Sales > Manage Customer Contracts > Renew Customer Contract",
@@ -298,7 +299,8 @@
         "Lead to Order > Sales > Manage Customer Contracts > Renew Customer Contract"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create Subcontract under Existing Customer Contract",
@@ -383,7 +385,7 @@
         }
       ],
       "expected_final_outcome": "Subcontract S12345 is successfully created under parent contract C12345 and all entered information is persisted and visible in the Manage Subcontracts view",
-      "tc_id": "GAP-003",
+      "tc_id": "d631157c-003",
       "scenario_id": "GAP-3",
       "requirement_id": "GAP-3",
       "l2_process": "Sales > Manage Customer Contracts > Manage Subcontracts",
@@ -391,7 +393,8 @@
         "Lead to Order > Sales > Manage Customer Contracts > Manage Subcontracts"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create Quote with Valid Customer and Line Items",
@@ -510,7 +513,7 @@
         }
       ],
       "expected_final_outcome": "Quote QT-00123 is created successfully with the specified customer, validity dates, and line item details, and is listed in Manage Quotes with status Draft",
-      "tc_id": "GAP-004",
+      "tc_id": "d631157c-004",
       "scenario_id": "GAP-4",
       "requirement_id": "GAP-4",
       "l2_process": "Sales > Manage Quotes > Create Quote",
@@ -518,7 +521,8 @@
         "Lead to Order > Sales > Manage Quotes > Create Quote"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create Proposal from Quote - Positive Flow",
@@ -621,7 +625,7 @@
         }
       ],
       "expected_final_outcome": "Proposal is successfully created from the quoted quote with correct header and line details, saved in Draft status, and a unique Proposal Number is generated.",
-      "tc_id": "GAP-005",
+      "tc_id": "d631157c-005",
       "scenario_id": "GAP-5",
       "requirement_id": "GAP-5",
       "l2_process": "Sales > Manage Quotes > Create Proposal",
@@ -629,7 +633,8 @@
         "Lead to Order > Sales > Manage Quotes > Create Proposal"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Approve Quote Proposal from Manage Quotes",
@@ -699,7 +704,7 @@
         }
       ],
       "expected_final_outcome": "Quote proposal is successfully approved, the quote status updates to Approved, and appropriate success messages are shown to the user",
-      "tc_id": "GAP-006",
+      "tc_id": "d631157c-006",
       "scenario_id": "GAP-6",
       "requirement_id": "GAP-6",
       "l2_process": "Sales > Manage Quotes > Approve Proposal",
@@ -707,7 +712,8 @@
         "Lead to Order > Sales > Manage Quotes > Approve Proposal"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Award Seller Negotiation and Verify Order Creation",
@@ -801,7 +807,7 @@
         }
       ],
       "expected_final_outcome": "Seller negotiation SN-00123 is successfully awarded and an associated order is created with status 'Created'",
-      "tc_id": "GAP-007",
+      "tc_id": "d631157c-007",
       "scenario_id": "GAP-7",
       "requirement_id": "GAP-7",
       "l2_process": "Sales > Manage Seller Negotiations > Award Seller Negotiation",
@@ -809,7 +815,8 @@
         "Lead to Order > Sales > Manage Seller Negotiations > Award Seller Negotiation"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Capture Bidder Response for Existing Seller Negotiation",
@@ -896,7 +903,7 @@
         }
       ],
       "expected_final_outcome": "Bidder response is successfully captured for negotiation N1001, all details are saved, and the negotiation status reflects 'Response Received'",
-      "tc_id": "GAP-008",
+      "tc_id": "d631157c-008",
       "scenario_id": "GAP-8",
       "requirement_id": "GAP-8",
       "l2_process": "Sales > Manage Seller Negotiations > Capture Bidder Response",
@@ -904,7 +911,8 @@
         "Lead to Order > Sales > Manage Seller Negotiations > Capture Bidder Response"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create Seller Negotiation - Positive Flow",
@@ -1022,7 +1030,7 @@
         }
       ],
       "expected_final_outcome": "Seller Negotiation 'AutoNeg_2024_07_15' is created successfully and listed in Manage Seller Negotiations with status 'In Progress'",
-      "tc_id": "GAP-009",
+      "tc_id": "d631157c-009",
       "scenario_id": "GAP-9",
       "requirement_id": "GAP-9",
       "l2_process": "Sales > Manage Seller Negotiations > Create Seller Negotiation",
@@ -1030,7 +1038,8 @@
         "Lead to Order > Sales > Manage Seller Negotiations > Create Seller Negotiation"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Determine Seller Requirements - Positive Flow",
@@ -1107,7 +1116,7 @@
         }
       ],
       "expected_final_outcome": "Seller requirements are successfully captured, saved, and the negotiation status reflects 'Requirements Determined' with accurate data displayed",
-      "tc_id": "GAP-010",
+      "tc_id": "d631157c-010",
       "scenario_id": "GAP-10",
       "requirement_id": "GAP-10",
       "l2_process": "Sales > Manage Seller Negotiations > Determine Seller Requirements",
@@ -1115,7 +1124,8 @@
         "Lead to Order > Sales > Manage Seller Negotiations > Determine Seller Requirements"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

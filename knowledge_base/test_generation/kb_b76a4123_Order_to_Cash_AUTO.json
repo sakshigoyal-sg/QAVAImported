@@ -171,7 +171,7 @@
         }
       ],
       "expected_final_outcome": "The selected Sales Order moves from 'Pending' to 'Processed' status, indicating successful order processing and readiness for fulfillment.",
-      "tc_id": "GAP-001",
+      "tc_id": "b76a4123-001",
       "scenario_id": "GAP-1",
       "requirement_id": "GAP-1",
       "l2_process": "Order Fulfillment > Manage Sales Orders > Process Sales Orders",
@@ -179,7 +179,8 @@
         "Order to Cash > Order Fulfillment > Manage Sales Orders > Process Sales Orders"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Authorize Return - Positive Flow",
@@ -264,7 +265,7 @@
         }
       ],
       "expected_final_outcome": "The return is successfully authorized, status changes to 'Authorized', and no errors are displayed",
-      "tc_id": "GAP-002",
+      "tc_id": "b76a4123-002",
       "scenario_id": "GAP-2",
       "requirement_id": "GAP-2",
       "l2_process": "Order Fulfillment > Manage Returns > Authorize Return",
@@ -272,7 +273,8 @@
         "Order to Cash > Order Fulfillment > Manage Returns > Authorize Return"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Analyze Return \u2013 Verify Return Analysis Details",
@@ -342,7 +344,7 @@
         }
       ],
       "expected_final_outcome": "Return analysis is displayed correctly with accurate data and can be exported, confirming that the Analyze Return functionality works as intended for a valid return record",
-      "tc_id": "GAP-003",
+      "tc_id": "b76a4123-003",
       "scenario_id": "GAP-3",
       "requirement_id": "GAP-3",
       "l2_process": "Order Fulfillment > Manage Returns > Analyze Return",
@@ -350,7 +352,8 @@
         "Order to Cash > Order Fulfillment > Manage Returns > Analyze Return"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create New Customer Account - Positive Flow",
@@ -420,7 +423,7 @@
         }
       ],
       "expected_final_outcome": "A new customer account for Acme Corp is created successfully and is searchable in the customer list with all entered details correctly stored",
-      "tc_id": "GAP-004",
+      "tc_id": "b76a4123-004",
       "scenario_id": "GAP-4",
       "requirement_id": "GAP-4",
       "l2_process": "Order Fulfillment > Manage Customers > Define Customer Account",
@@ -428,7 +431,8 @@
         "Order to Cash > Order Fulfillment > Manage Customers > Define Customer Account"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create and Assign Receivables Customer Profile Class",
@@ -515,7 +519,7 @@
         }
       ],
       "expected_final_outcome": "Receivables Customer Profile Class RC001 is successfully created and assigned to the selected customer, confirming that the Manage Receivables Customer Profile Class functionality works as intended",
-      "tc_id": "GAP-005",
+      "tc_id": "b76a4123-005",
       "scenario_id": "GAP-5",
       "requirement_id": "GAP-5",
       "l2_process": "Order Fulfillment > Manage Customers > Manage Receivables Customer Profile Class",
@@ -523,7 +527,8 @@
         "Order to Cash > Order Fulfillment > Manage Customers > Manage Receivables Customer Profile Class"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create New Customer - Positive Scenario",
@@ -584,7 +589,7 @@
         }
       ],
       "expected_final_outcome": "New customer is successfully created, visible in Manage Customers list with Active status and can be used in subsequent Order to Cash processes",
-      "tc_id": "GAP-006",
+      "tc_id": "b76a4123-006",
       "scenario_id": "GAP-6",
       "requirement_id": "GAP-6",
       "l2_process": "Order Fulfillment > Manage Customers > Manage Customers",
@@ -592,7 +597,8 @@
         "Order to Cash > Order Fulfillment > Manage Customers > Manage Customers"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Upload Valid Customer Data File",
@@ -686,7 +692,7 @@
         }
       ],
       "expected_final_outcome": "Customer data file is uploaded, validated, and processed without errors; all customer records become available in the system",
-      "tc_id": "GAP-007",
+      "tc_id": "b76a4123-007",
       "scenario_id": "GAP-7",
       "requirement_id": "GAP-7",
       "l2_process": "Order Fulfillment > Manage Customers > Manage Customer Data Uploads",
@@ -694,7 +700,8 @@
         "Order to Cash > Order Fulfillment > Manage Customers > Manage Customer Data Uploads"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Import New Customers via Manage Data Imports",
@@ -788,7 +795,7 @@
         }
       ],
       "expected_final_outcome": "Customer data import completes without errors and the new customers are available in the Manage Customers list",
-      "tc_id": "GAP-008",
+      "tc_id": "b76a4123-008",
       "scenario_id": "GAP-8",
       "requirement_id": "GAP-8",
       "l2_process": "Order Fulfillment > Manage Customers > Manage Data Imports",
@@ -796,7 +803,8 @@
         "Order to Cash > Order Fulfillment > Manage Customers > Manage Data Imports"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create and Submit Landed Cost Estimate",
@@ -866,7 +874,7 @@
         }
       ],
       "expected_final_outcome": "A new landed cost estimate is successfully created, submitted, and visible in the Manage Landed Cost Estimates list with accurate data and correct status.",
-      "tc_id": "GAP-009",
+      "tc_id": "b76a4123-009",
       "scenario_id": "GAP-9",
       "requirement_id": "GAP-9",
       "l2_process": "Order Fulfillment > Manage Landed Costs > Manage Landed Cost Estimates",
@@ -874,7 +882,8 @@
         "Order to Cash > Order Fulfillment > Manage Landed Costs > Manage Landed Cost Estimates"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create Actual Landed Cost for Purchase Order",
@@ -960,7 +969,7 @@
         }
       ],
       "expected_final_outcome": "Actual landed cost is recorded for PO12345, the landed cost status changes to Completed, and the entered cost values are persisted in the system",
-      "tc_id": "GAP-010",
+      "tc_id": "b76a4123-010",
       "scenario_id": "GAP-10",
       "requirement_id": "GAP-10",
       "l2_process": "Order Fulfillment > Manage Landed Costs > Manage Actual Landed Costs",
@@ -968,7 +977,8 @@
         "Order to Cash > Order Fulfillment > Manage Landed Costs > Manage Actual Landed Costs"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

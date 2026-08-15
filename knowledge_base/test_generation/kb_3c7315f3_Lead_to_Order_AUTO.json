@@ -194,7 +194,7 @@
         }
       ],
       "expected_final_outcome": "Lead is successfully created, added to a newly created nurture program, the program is activated, and the lead status updates to \"In Nurture Program\" confirming end\u2011to\u2011end functionality of the Realize Nurture Programs process",
-      "tc_id": "GAP-005",
+      "tc_id": "3c7315f3-001",
       "scenario_id": "GAP-5",
       "requirement_id": "GAP-5",
       "l2_process": "Sales > Pursue Leads and Opportunities > Realize Nurture Programs",
@@ -202,7 +202,8 @@
         "Lead to Order > Sales > Pursue Leads and Opportunities > Realize Nurture Programs"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

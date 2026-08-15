@@ -154,7 +154,7 @@
         }
       ],
       "expected_final_outcome": "The selected Cloud Service Portfolio is successfully communicated to the Governance Board and appears in the board's pending communications list for review and approval",
-      "tc_id": "GAP-005",
+      "tc_id": "89bbdb86-001",
       "scenario_id": "GAP-5",
       "requirement_id": "GAP-5",
       "l2_process": "Establish Cloud Service Governance > Manage Cloud Service Portfolio > Communicate to Governance Board",
@@ -162,7 +162,8 @@
         "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Portfolio > Communicate to Governance Board"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Respond to Audit Finding in Secure Cloud Applications and Data",
@@ -240,7 +241,7 @@
         }
       ],
       "expected_final_outcome": "The audit record 'AUD-2023-00123' is successfully updated with a submitted remediation response, status changes to 'Response Submitted', and all response details are accurately recorded in the system",
-      "tc_id": "GAP-014",
+      "tc_id": "89bbdb86-002",
       "scenario_id": "GAP-14",
       "requirement_id": "GAP-14",
       "l2_process": "Manage Cloud Service > Secure Cloud Applications and Data > Respond to Audit",
@@ -248,7 +249,8 @@
         "Cloud Service Management > Manage Cloud Service > Secure Cloud Applications and Data > Respond to Audit"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

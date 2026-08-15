@@ -156,7 +156,7 @@
         }
       ],
       "expected_final_outcome": "User successfully views, validates, and exports incentive compensation results for the selected period and sales rep, confirming that the Monitor Performance functionality works as intended.",
-      "tc_id": "GAP-002",
+      "tc_id": "7981cd3e-001",
       "scenario_id": "GAP-2",
       "requirement_id": "GAP-2",
       "l2_process": "Sales > Manage Incentive Compensation > Monitor Performance and Review Incentive Results",
@@ -164,7 +164,8 @@
         "Lead to Order > Sales > Manage Incentive Compensation > Monitor Performance and Review Incentive Results"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

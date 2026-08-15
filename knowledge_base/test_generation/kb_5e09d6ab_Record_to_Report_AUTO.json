@@ -155,7 +155,7 @@
         }
       ],
       "expected_final_outcome": "The direct tax report for FY2024 Q1 is created, validated, submitted, and appears in the Tax Reporting Preparations list with status 'Submitted', confirming successful end\u2011to\u2011end processing",
-      "tc_id": "GAP-005",
+      "tc_id": "5e09d6ab-001",
       "scenario_id": "GAP-5",
       "requirement_id": "GAP-5",
       "l2_process": "Financial Control > Manage Direct Taxes > Tax Reporting Preparations",
@@ -163,7 +163,8 @@
         "Record to Report > Financial Control > Manage Direct Taxes > Tax Reporting Preparations"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create and Verify a New Transaction Tax",
@@ -233,7 +234,7 @@
         }
       ],
       "expected_final_outcome": "A new transaction tax is successfully created, saved, and visible in the Manage Transaction Taxes list with accurate data",
-      "tc_id": "GAP-015",
+      "tc_id": "5e09d6ab-002",
       "scenario_id": "GAP-15",
       "requirement_id": "GAP-15",
       "l2_process": "Financial Control > Manage Indirect Taxes > Manage Transaction Taxes",
@@ -241,7 +242,8 @@
         "Record to Report > Financial Control > Manage Indirect Taxes > Manage Transaction Taxes"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

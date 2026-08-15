@@ -156,7 +156,7 @@
         }
       ],
       "expected_final_outcome": "Direct tax adjustment is successfully posted, the system reflects the correct adjustment amount in the tax ledger, and the adjustment appears in the adjustments list with status 'Posted'",
-      "tc_id": "GAP-001",
+      "tc_id": "18b94476-001",
       "scenario_id": "GAP-1",
       "requirement_id": "GAP-1",
       "l2_process": "Financial Control > Manage Direct Taxes > Book to Tax Adjustments",
@@ -164,7 +164,8 @@
         "Record to Report > Financial Control > Manage Direct Taxes > Book to Tax Adjustments"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Calculate Deferred Tax for FY2024 Q1",
@@ -274,7 +275,7 @@
         }
       ],
       "expected_final_outcome": "Deferred tax calculation completes successfully and displays the correct tax amount of $5,000 for FY2024 Q1.",
-      "tc_id": "GAP-002",
+      "tc_id": "18b94476-002",
       "scenario_id": "GAP-2",
       "requirement_id": "GAP-2",
       "l2_process": "Financial Control > Manage Direct Taxes > Calculate Deferred Tax",
@@ -282,7 +283,8 @@
         "Record to Report > Financial Control > Manage Direct Taxes > Calculate Deferred Tax"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create, Approve and Run Consolidated Tax Provision for FY2025 Q1",
@@ -378,7 +380,7 @@
         }
       ],
       "expected_final_outcome": "Consolidated tax provision for FY2025 Q1 is created, approved, and executed successfully, with correct journal entries posted and the provision status set to Completed",
-      "tc_id": "GAP-003",
+      "tc_id": "18b94476-003",
       "scenario_id": "GAP-3",
       "requirement_id": "GAP-3",
       "l2_process": "Financial Control > Manage Direct Taxes > Manage Consolidated Tax Provision",
@@ -386,7 +388,8 @@
         "Record to Report > Financial Control > Manage Direct Taxes > Manage Consolidated Tax Provision"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create and Submit Direct Tax Filing",
@@ -449,7 +452,7 @@
         }
       ],
       "expected_final_outcome": "A direct tax filing is created and successfully submitted, appearing in the Manage Tax Filing list with status 'Submitted' and all entered data correctly recorded.",
-      "tc_id": "GAP-004",
+      "tc_id": "18b94476-004",
       "scenario_id": "GAP-4",
       "requirement_id": "GAP-4",
       "l2_process": "Financial Control > Manage Direct Taxes > Manage Tax Filing",
@@ -457,7 +460,8 @@
         "Record to Report > Financial Control > Manage Direct Taxes > Manage Tax Filing"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create and Post External Taxable Transaction",
@@ -544,7 +548,7 @@
         }
       ],
       "expected_final_outcome": "External taxable transaction is created, validated, posted successfully, and is reflected correctly in tax reporting",
-      "tc_id": "GAP-005",
+      "tc_id": "18b94476-005",
       "scenario_id": "GAP-5",
       "requirement_id": "GAP-5",
       "l2_process": "Financial Control > Manage Indirect Taxes > Manage External Taxable Transactions",
@@ -552,7 +556,8 @@
         "Record to Report > Financial Control > Manage Indirect Taxes > Manage External Taxable Transactions"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Calculate Transaction Taxes - Positive Flow",
@@ -638,7 +643,7 @@
         }
       ],
       "expected_final_outcome": "The transaction tax is successfully calculated, status updates to 'Calculated', the correct tax amount is shown, and tax details can be reviewed without errors",
-      "tc_id": "GAP-006",
+      "tc_id": "18b94476-006",
       "scenario_id": "GAP-6",
       "requirement_id": "GAP-6",
       "l2_process": "Financial Control > Manage Indirect Taxes > Calculate Transaction Taxes",
@@ -646,7 +651,8 @@
         "Record to Report > Financial Control > Manage Indirect Taxes > Calculate Transaction Taxes"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Generate Transaction Tax Report for US Sales Tax Q2 2024",
@@ -733,7 +739,7 @@
         }
       ],
       "expected_final_outcome": "Transaction tax report for US Sales Tax for Q2 2024 is generated, appears with status Completed, and is downloadable as a PDF without errors",
-      "tc_id": "GAP-007",
+      "tc_id": "18b94476-007",
       "scenario_id": "GAP-7",
       "requirement_id": "GAP-7",
       "l2_process": "Financial Control > Manage Indirect Taxes > Prepare Transaction Tax Reports",
@@ -741,7 +747,8 @@
         "Record to Report > Financial Control > Manage Indirect Taxes > Prepare Transaction Tax Reports"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Analyze Product Costs - Verify Standard Cost Retrieval",
@@ -820,7 +827,7 @@
         }
       ],
       "expected_final_outcome": "Product cost analysis runs successfully for product P1001 using the Standard costing version, displaying correct cost figures and allowing successful export of the results",
-      "tc_id": "GAP-009",
+      "tc_id": "18b94476-008",
       "scenario_id": "GAP-9",
       "requirement_id": "GAP-9",
       "l2_process": "Financial Control > Manage Cost and Profit Planning > Analyze Product Costs",
@@ -828,7 +835,8 @@
         "Record to Report > Financial Control > Manage Cost and Profit Planning > Analyze Product Costs"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Record Receipt Accounting - Positive Flow",
@@ -915,7 +923,7 @@
         }
       ],
       "expected_final_outcome": "Receipt RCV12345 is successfully accounted; its status changes to 'Accounted' and corresponding journal entries are created in General Ledger with accurate amounts and account distributions",
-      "tc_id": "GAP-010",
+      "tc_id": "18b94476-009",
       "scenario_id": "GAP-10",
       "requirement_id": "GAP-10",
       "l2_process": "Financial Control > Manage Receipt Accounting > Record Receipt Accounting",
@@ -923,7 +931,8 @@
         "Record to Report > Financial Control > Manage Receipt Accounting > Record Receipt Accounting"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Review Receipt Accounting - Verify Correct Posting",
@@ -1010,7 +1019,7 @@
         }
       ],
       "expected_final_outcome": "The receipt accounting record is successfully reviewed, all accounting entries are verified as correct, receipt status updates to 'Reviewed', and no errors occur during the process",
-      "tc_id": "GAP-011",
+      "tc_id": "18b94476-010",
       "scenario_id": "GAP-11",
       "requirement_id": "GAP-11",
       "l2_process": "Financial Control > Manage Receipt Accounting > Review Receipt Accounting",
@@ -1018,7 +1027,8 @@
         "Record to Report > Financial Control > Manage Receipt Accounting > Review Receipt Accounting"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

@@ -208,7 +208,7 @@
         }
       ],
       "expected_final_outcome": "A new demand plan is successfully created, forecast data is uploaded, the plan runs to completion, and the resulting forecast values are viewable, confirming that the Manage Demand Plans process functions correctly.",
-      "tc_id": "GAP-001",
+      "tc_id": "71388414-001",
       "scenario_id": "GAP-1",
       "requirement_id": "GAP-1",
       "l2_process": "Supply Chain Planning > Manage Demand Planning > Manage Demand Plans",
@@ -216,7 +216,8 @@
         "Plan to Produce > Supply Chain Planning > Manage Demand Planning > Manage Demand Plans"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create Contract Manufacturing Collaboration",
@@ -287,7 +288,7 @@
         }
       ],
       "expected_final_outcome": "A new contract manufacturing collaboration is successfully created, appears in the collaboration list with status Active, and all entered details are correctly stored",
-      "tc_id": "GAP-012",
+      "tc_id": "71388414-002",
       "scenario_id": "GAP-12",
       "requirement_id": "GAP-12",
       "l2_process": "Supply Chain Planning > Manage Planning Collaboration > Manage Contract Manufacturing Collaboration",
@@ -295,7 +296,8 @@
         "Plan to Produce > Supply Chain Planning > Manage Planning Collaboration > Manage Contract Manufacturing Collaboration"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

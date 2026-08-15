@@ -154,7 +154,7 @@
         }
       ],
       "expected_final_outcome": "The FY2025_Q4_Close process is successfully published, status changes to 'Published', and subsequent reporting shows the consolidated financial data",
-      "tc_id": "GAP-008",
+      "tc_id": "c942205e-001",
       "scenario_id": "GAP-8",
       "requirement_id": "GAP-8",
       "l2_process": "Financial Consolidation and Reporting > Financial Close Orchestration > Publish Close Process",
@@ -162,7 +162,8 @@
         "Record to Report > Financial Consolidation and Reporting > Financial Close Orchestration > Publish Close Process"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

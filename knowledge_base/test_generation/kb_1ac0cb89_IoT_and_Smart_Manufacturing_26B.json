@@ -22,7 +22,7 @@
   },
   "test_cases": [
     {
-      "tc_name": "Create and Submit IoT Alert with Valid Data — IoT and Smart Manufacturing",
+      "tc_name": "Create and Submit IoT Alert with Valid Data \u2014 IoT and Smart Manufacturing",
       "test_type": "Positive",
       "priority": "P2",
       "preconditions": [
@@ -72,10 +72,12 @@
           "expected_result": "IoT Alert status changes to Active, Submitted, or Approved as expected"
         }
       ],
-      "expected_final_outcome": "IoT Alert is successfully created and submitted in IoT and Smart Manufacturing. Status reflects successful processing and record is visible in the IoT and Smart Manufacturing list view."
+      "expected_final_outcome": "IoT Alert is successfully created and submitted in IoT and Smart Manufacturing. Status reflects successful processing and record is visible in the IoT and Smart Manufacturing list view.",
+      "tc_id": "kb_1ac0c-001",
+      "lifecycle_status": "Generated"
     },
     {
-      "tc_name": "Submit IoT Alert Without Required Asset or Machine — IoT and Smart Manufacturing",
+      "tc_name": "Submit IoT Alert Without Required Asset or Machine \u2014 IoT and Smart Manufacturing",
       "test_type": "Negative",
       "priority": "P2",
       "preconditions": [
@@ -125,10 +127,12 @@
           "expected_result": "System displays validation error: 'Asset or Machine is required.' Record is NOT saved. User remains on the form."
         }
       ],
-      "expected_final_outcome": "Oracle Fusion prevents submission of IoT Alert without the required Asset or Machine. An inline or banner validation error is shown and the record is not persisted."
+      "expected_final_outcome": "Oracle Fusion prevents submission of IoT Alert without the required Asset or Machine. An inline or banner validation error is shown and the record is not persisted.",
+      "tc_id": "kb_1ac0c-002",
+      "lifecycle_status": "Generated"
     },
     {
-      "tc_name": "Configure IoT Alert When Sensor Data Stream Is Offline — IoT and Smart Manufacturing",
+      "tc_name": "Configure IoT Alert When Sensor Data Stream Is Offline \u2014 IoT and Smart Manufacturing",
       "test_type": "Boundary",
       "priority": "P3",
       "preconditions": [
@@ -178,7 +182,9 @@
           "expected_result": "System either accepts the boundary input with correct record creation, or displays a clear, user-friendly error indicating the boundary limit"
         }
       ],
-      "expected_final_outcome": "Oracle Fusion handles the boundary condition for IoT Alert gracefully — either persisting valid boundary data or returning a descriptive validation message without crashing or losing data."
+      "expected_final_outcome": "Oracle Fusion handles the boundary condition for IoT Alert gracefully \u2014 either persisting valid boundary data or returning a descriptive validation message without crashing or losing data.",
+      "tc_id": "kb_1ac0c-003",
+      "lifecycle_status": "Generated"
     }
   ]
 }

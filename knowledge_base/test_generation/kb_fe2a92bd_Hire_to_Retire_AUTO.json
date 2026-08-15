@@ -185,7 +185,7 @@
         }
       ],
       "expected_final_outcome": "The active employee 100123 is successfully processed with a voluntary resignation; the system records the separation with the correct effective date, reason, and status updates to 'Resigned', and the separation can be reported in HR analytics.",
-      "tc_id": "GAP-001",
+      "tc_id": "fe2a92bd-001",
       "scenario_id": "GAP-1",
       "requirement_id": "GAP-1",
       "l2_process": "Employee Lifecycle > Manage Separations > Voluntary Resignation",
@@ -193,7 +193,8 @@
         "Hire to Retire > Employee Lifecycle > Manage Separations > Voluntary Resignation"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Terminate Employee Work Relationship - Valid Termination",
@@ -279,7 +280,7 @@
         }
       ],
       "expected_final_outcome": "Employee work relationship is successfully terminated, status updated to 'Terminated' with correct termination details recorded, and all pending HR tasks for the employee are closed",
-      "tc_id": "GAP-002",
+      "tc_id": "fe2a92bd-002",
       "scenario_id": "GAP-2",
       "requirement_id": "GAP-2",
       "l2_process": "Employee Lifecycle > Manage Separations > Terminate Employee Work Relationship",
@@ -287,7 +288,8 @@
         "Hire to Retire > Employee Lifecycle > Manage Separations > Terminate Employee Work Relationship"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create Retirement Separation for Active Employee",
@@ -397,7 +399,7 @@
         }
       ],
       "expected_final_outcome": "Retirement separation is successfully created for employee E12345, employee status updates to Retired, and all related HR processes (e.g., benefits termination) are triggered.",
-      "tc_id": "GAP-003",
+      "tc_id": "fe2a92bd-003",
       "scenario_id": "GAP-3",
       "requirement_id": "GAP-3",
       "l2_process": "Employee Lifecycle > Manage Separations > Retirement",
@@ -405,7 +407,8 @@
         "Hire to Retire > Employee Lifecycle > Manage Separations > Retirement"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "End Contingent Worker Placement - Positive Flow",
@@ -475,7 +478,7 @@
         }
       ],
       "expected_final_outcome": "The contingent worker placement is successfully ended with status updated to \"Ended\" and all related termination data stored correctly",
-      "tc_id": "GAP-004",
+      "tc_id": "fe2a92bd-004",
       "scenario_id": "GAP-4",
       "requirement_id": "GAP-4",
       "l2_process": "Employee Lifecycle > Manage Separations > End Contingent Worker Placement",
@@ -483,7 +486,8 @@
         "Hire to Retire > Employee Lifecycle > Manage Separations > End Contingent Worker Placement"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "End Nonworker Relationship - Positive Flow",
@@ -553,7 +557,7 @@
         }
       ],
       "expected_final_outcome": "The nonworker employee\u2019s relationship is terminated, a separation record is created, and the employee status changes to 'Terminated' with no active nonworker relationships remaining",
-      "tc_id": "GAP-005",
+      "tc_id": "fe2a92bd-005",
       "scenario_id": "GAP-5",
       "requirement_id": "GAP-5",
       "l2_process": "Employee Lifecycle > Manage Separations > End Nonworker Relationship",
@@ -561,7 +565,8 @@
         "Hire to Retire > Employee Lifecycle > Manage Separations > End Nonworker Relationship"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Reverse Termination for an Employee",
@@ -655,7 +660,7 @@
         }
       ],
       "expected_final_outcome": "The termination for employee E12345 is successfully reversed, the termination record is removed, and the employee's status is updated to Active with no pending termination transactions.",
-      "tc_id": "GAP-006",
+      "tc_id": "fe2a92bd-006",
       "scenario_id": "GAP-6",
       "requirement_id": "GAP-6",
       "l2_process": "Employee Lifecycle > Manage Separations > Reverse or Correct Termination",
@@ -663,7 +668,8 @@
         "Hire to Retire > Employee Lifecycle > Manage Separations > Reverse or Correct Termination"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create and Validate Time and Labor Profile with Rule",
@@ -757,7 +763,7 @@
         }
       ],
       "expected_final_outcome": "A new Time and Labor profile with the defined rule is successfully created, activated, and visible in the profile list, confirming that the Manage Time and Labor Profiles and Rules process works as expected.",
-      "tc_id": "GAP-007",
+      "tc_id": "fe2a92bd-007",
       "scenario_id": "GAP-7",
       "requirement_id": "GAP-7",
       "l2_process": "Employee Lifecycle > Manage Time and Labor > Maintain Time and Labor Profiles and Rules",
@@ -765,7 +771,8 @@
         "Hire to Retire > Employee Lifecycle > Manage Time and Labor > Maintain Time and Labor Profiles and Rules"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Report Weekly Time Card",
@@ -844,7 +851,7 @@
         }
       ],
       "expected_final_outcome": "The employee successfully records and submits a weekly time card, which is stored with status 'Submitted' and ready for manager approval",
-      "tc_id": "GAP-008",
+      "tc_id": "fe2a92bd-008",
       "scenario_id": "GAP-8",
       "requirement_id": "GAP-8",
       "l2_process": "Employee Lifecycle > Manage Time and Labor > Report Time",
@@ -852,7 +859,8 @@
         "Hire to Retire > Employee Lifecycle > Manage Time and Labor > Report Time"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Transfer Time for Employee between Open Periods",
@@ -946,7 +954,7 @@
         }
       ],
       "expected_final_outcome": "The specified hours are successfully transferred from the source period to the target period, source and target timecards reflect the correct hour balances, and a success confirmation is logged in the audit trail.",
-      "tc_id": "GAP-009",
+      "tc_id": "fe2a92bd-009",
       "scenario_id": "GAP-9",
       "requirement_id": "GAP-9",
       "l2_process": "Employee Lifecycle > Manage Time and Labor > Transfer Time",
@@ -954,7 +962,8 @@
         "Hire to Retire > Employee Lifecycle > Manage Time and Labor > Transfer Time"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Approve Employee Time Entry - Manager Approval",
@@ -1040,7 +1049,7 @@
         }
       ],
       "expected_final_outcome": "The selected employee's time entry is successfully approved, status changes to 'Approved', and no errors are encountered throughout the process",
-      "tc_id": "GAP-010",
+      "tc_id": "fe2a92bd-010",
       "scenario_id": "GAP-10",
       "requirement_id": "GAP-10",
       "l2_process": "Employee Lifecycle > Manage Time and Labor > Approve Time",
@@ -1048,7 +1057,8 @@
         "Hire to Retire > Employee Lifecycle > Manage Time and Labor > Approve Time"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

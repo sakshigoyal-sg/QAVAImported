@@ -171,7 +171,7 @@
         }
       ],
       "expected_final_outcome": "Supplier negotiation is successfully created with two accurate sourcing requirements, and the requirements are persisted and visible when revisiting the negotiation",
-      "tc_id": "GAP-001",
+      "tc_id": "4f4efced-001",
       "scenario_id": "GAP-1",
       "requirement_id": "GAP-1",
       "l2_process": "Sourcing > Manage Supplier Negotiations > Determine Sourcing Requirements",
@@ -179,7 +179,8 @@
         "Source to Pay > Sourcing > Manage Supplier Negotiations > Determine Sourcing Requirements"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Capture Supplier Response - Positive Flow",
@@ -250,7 +251,7 @@
         }
       ],
       "expected_final_outcome": "Supplier response is successfully captured, stored, and the negotiation status reflects the new response without errors",
-      "tc_id": "GAP-002",
+      "tc_id": "4f4efced-002",
       "scenario_id": "GAP-2",
       "requirement_id": "GAP-2",
       "l2_process": "Sourcing > Manage Supplier Negotiations > Capture Supplier Response",
@@ -258,7 +259,8 @@
         "Source to Pay > Sourcing > Manage Supplier Negotiations > Capture Supplier Response"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create and Close Supplier Negotiation \u2013 Positive Flow",
@@ -369,7 +371,7 @@
         }
       ],
       "expected_final_outcome": "Negotiation TC_Neg_001 is successfully created, moves from Draft to Active, records a supplier bid, and is closed with a winning supplier identified, confirming that the Manage Negotiation Lifecycle functionality works as intended.",
-      "tc_id": "GAP-003",
+      "tc_id": "4f4efced-003",
       "scenario_id": "GAP-3",
       "requirement_id": "GAP-3",
       "l2_process": "Sourcing > Manage Supplier Negotiations > Manage Negotiation Lifecycle",
@@ -377,7 +379,8 @@
         "Source to Pay > Sourcing > Manage Supplier Negotiations > Manage Negotiation Lifecycle"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Evaluate Supplier Negotiation Successfully",
@@ -463,7 +466,7 @@
         }
       ],
       "expected_final_outcome": "Negotiation NEG-12345 is evaluated with the supplied ratings, decision 'Award' is recorded, and the negotiation status updates to 'Evaluated' showing the awarded supplier",
-      "tc_id": "GAP-004",
+      "tc_id": "4f4efced-004",
       "scenario_id": "GAP-4",
       "requirement_id": "GAP-4",
       "l2_process": "Sourcing > Manage Supplier Negotiations > Evaluate Negotiation",
@@ -471,7 +474,8 @@
         "Source to Pay > Sourcing > Manage Supplier Negotiations > Evaluate Negotiation"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Amend Existing Supplier Negotiation",
@@ -556,7 +560,7 @@
         }
       ],
       "expected_final_outcome": "The negotiation is successfully amended with updated header information and new supplier line, and the system reflects the changes without errors.",
-      "tc_id": "GAP-005",
+      "tc_id": "4f4efced-005",
       "scenario_id": "GAP-5",
       "requirement_id": "GAP-5",
       "l2_process": "Sourcing > Manage Supplier Negotiations > Amend Negotiation",
@@ -564,7 +568,8 @@
         "Source to Pay > Sourcing > Manage Supplier Negotiations > Amend Negotiation"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Dispatch Approved Supplier Agreement",
@@ -651,7 +656,7 @@
         }
       ],
       "expected_final_outcome": "The approved supplier agreement is successfully dispatched, its status updates to Dispatched, and the supplier is notified of the dispatch",
-      "tc_id": "GAP-006",
+      "tc_id": "4f4efced-006",
       "scenario_id": "GAP-6",
       "requirement_id": "GAP-6",
       "l2_process": "Sourcing > Manage Supplier Agreements > Dispatch Supplier Agreement",
@@ -659,7 +664,8 @@
         "Source to Pay > Sourcing > Manage Supplier Agreements > Dispatch Supplier Agreement"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Amend Existing Supplier Agreement Successfully",
@@ -745,7 +751,7 @@
         }
       ],
       "expected_final_outcome": "Supplier Agreement SUPAGR-001 is successfully amended with the new effective date and term, saved as a draft, submitted for approval, and reflects a 'Pending Approval' status pending further workflow actions.",
-      "tc_id": "GAP-007",
+      "tc_id": "4f4efced-007",
       "scenario_id": "GAP-7",
       "requirement_id": "GAP-7",
       "l2_process": "Sourcing > Manage Supplier Agreements > Amend Supplier Agreement",
@@ -753,7 +759,8 @@
         "Source to Pay > Sourcing > Manage Supplier Agreements > Amend Supplier Agreement"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create and Submit New Supplier Registration",
@@ -830,7 +837,7 @@
         }
       ],
       "expected_final_outcome": "The supplier registration for Acme Corp is successfully created, submitted, and visible in the Manage Supplier Registrations work area with status 'Submitted'",
-      "tc_id": "GAP-008",
+      "tc_id": "4f4efced-008",
       "scenario_id": "GAP-8",
       "requirement_id": "GAP-8",
       "l2_process": "Sourcing > Manage Supplier Information > Manage Supplier Registrations",
@@ -838,7 +845,8 @@
         "Source to Pay > Sourcing > Manage Supplier Information > Manage Supplier Registrations"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create New Supplier Profile - Positive",
@@ -900,7 +908,7 @@
         }
       ],
       "expected_final_outcome": "New supplier profile is successfully created, saved, and visible in the Manage Supplier Profiles list with accurate details",
-      "tc_id": "GAP-009",
+      "tc_id": "4f4efced-009",
       "scenario_id": "GAP-9",
       "requirement_id": "GAP-9",
       "l2_process": "Sourcing > Manage Supplier Information > Manage Supplier Profiles",
@@ -908,7 +916,8 @@
         "Source to Pay > Sourcing > Manage Supplier Information > Manage Supplier Profiles"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create Supplier Contract Policy and Standard",
@@ -1002,7 +1011,7 @@
         }
       ],
       "expected_final_outcome": "Supplier contract policy and standard 'Test Policy 001' is successfully created, displayed in the contract's Policy and Standards tab, and persisted after saving the contract",
-      "tc_id": "GAP-010",
+      "tc_id": "4f4efced-010",
       "scenario_id": "GAP-10",
       "requirement_id": "GAP-10",
       "l2_process": "Sourcing > Manage Supplier Contracts > Manage Supplier Contract Policy and Standards",
@@ -1010,7 +1019,8 @@
         "Source to Pay > Sourcing > Manage Supplier Contracts > Manage Supplier Contract Policy and Standards"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

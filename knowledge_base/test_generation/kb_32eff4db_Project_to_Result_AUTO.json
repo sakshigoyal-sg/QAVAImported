@@ -151,7 +151,7 @@
         }
       ],
       "expected_final_outcome": "A new project requirement is successfully created for the selected project and is displayed correctly in the Requirements list with the entered details.",
-      "tc_id": "GAP-003",
+      "tc_id": "32eff4db-001",
       "scenario_id": "GAP-3",
       "requirement_id": "GAP-3",
       "l2_process": "Project Management > Manage Project Portfolio > Track and Manage project Requirements",
@@ -159,7 +159,8 @@
         "Project to Result > Project Management > Manage Project Portfolio > Track and Manage project Requirements"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create and Validate Grant Oversight Report",
@@ -253,7 +254,7 @@
         }
       ],
       "expected_final_outcome": "Grant Oversight report is successfully created, displays accurate data for the selected period and status, can be exported, and the exported file matches the on\u2011screen report",
-      "tc_id": "GAP-014",
+      "tc_id": "32eff4db-002",
       "scenario_id": "GAP-14",
       "requirement_id": "GAP-14",
       "l2_process": "Project Management > Manage Grants > Manage Grants Oversight & Reporting",
@@ -261,7 +262,8 @@
         "Project to Result > Project Management > Manage Grants > Manage Grants Oversight & Reporting"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

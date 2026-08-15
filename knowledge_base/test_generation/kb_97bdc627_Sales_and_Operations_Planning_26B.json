@@ -22,7 +22,7 @@
   },
   "test_cases": [
     {
-      "tc_name": "Create and Submit S&OP Plan with Valid Data — Sales and Operations Planning",
+      "tc_name": "Create and Submit S&OP Plan with Valid Data \u2014 Sales and Operations Planning",
       "test_type": "Positive",
       "priority": "P2",
       "preconditions": [
@@ -72,10 +72,12 @@
           "expected_result": "S&OP Plan status changes to Active, Submitted, or Approved as expected"
         }
       ],
-      "expected_final_outcome": "S&OP Plan is successfully created and submitted in Sales and Operations Planning. Status reflects successful processing and record is visible in the Sales and Operations Planning list view."
+      "expected_final_outcome": "S&OP Plan is successfully created and submitted in Sales and Operations Planning. Status reflects successful processing and record is visible in the Sales and Operations Planning list view.",
+      "tc_id": "kb_97bdc-001",
+      "lifecycle_status": "Generated"
     },
     {
-      "tc_name": "Submit S&OP Plan Without Required Plan Horizon — Sales and Operations Planning",
+      "tc_name": "Submit S&OP Plan Without Required Plan Horizon \u2014 Sales and Operations Planning",
       "test_type": "Negative",
       "priority": "P2",
       "preconditions": [
@@ -125,10 +127,12 @@
           "expected_result": "System displays validation error: 'Plan Horizon is required.' Record is NOT saved. User remains on the form."
         }
       ],
-      "expected_final_outcome": "Oracle Fusion prevents submission of S&OP Plan without the required Plan Horizon. An inline or banner validation error is shown and the record is not persisted."
+      "expected_final_outcome": "Oracle Fusion prevents submission of S&OP Plan without the required Plan Horizon. An inline or banner validation error is shown and the record is not persisted.",
+      "tc_id": "kb_97bdc-002",
+      "lifecycle_status": "Generated"
     },
     {
-      "tc_name": "Run S&OP Consensus Meeting with Conflicting Demand and Supply Signals — Sales and Operations Planning",
+      "tc_name": "Run S&OP Consensus Meeting with Conflicting Demand and Supply Signals \u2014 Sales and Operations Planning",
       "test_type": "Boundary",
       "priority": "P3",
       "preconditions": [
@@ -178,7 +182,9 @@
           "expected_result": "System either accepts the boundary input with correct record creation, or displays a clear, user-friendly error indicating the boundary limit"
         }
       ],
-      "expected_final_outcome": "Oracle Fusion handles the boundary condition for S&OP Plan gracefully — either persisting valid boundary data or returning a descriptive validation message without crashing or losing data."
+      "expected_final_outcome": "Oracle Fusion handles the boundary condition for S&OP Plan gracefully \u2014 either persisting valid boundary data or returning a descriptive validation message without crashing or losing data.",
+      "tc_id": "kb_97bdc-003",
+      "lifecycle_status": "Generated"
     }
   ]
 }

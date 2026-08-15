@@ -191,7 +191,7 @@
         }
       ],
       "expected_final_outcome": "A cloud service strategy named \"Q3 Cloud Optimization\" with defined goals is created, saved, submitted for approval, and appears in the strategy list with status Pending Approval",
-      "tc_id": "GAP-001",
+      "tc_id": "e75f5e21-001",
       "scenario_id": "GAP-1",
       "requirement_id": "GAP-1",
       "l2_process": "Establish Cloud Service Governance > Generate Cloud Service Strategy > Define Cloud Strategy and Goals",
@@ -199,7 +199,8 @@
         "Cloud Service Management > Establish Cloud Service Governance > Generate Cloud Service Strategy > Define Cloud Strategy and Goals"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Start, Stop, and Delete Cloud Environment",
@@ -293,7 +294,7 @@
         }
       ],
       "expected_final_outcome": "The environment lifecycle actions (Create, Start, Stop, Delete) are executed successfully and the system reflects the correct status at each stage",
-      "tc_id": "GAP-012",
+      "tc_id": "e75f5e21-002",
       "scenario_id": "GAP-12",
       "requirement_id": "GAP-12",
       "l2_process": "Manage Cloud Service > Manage Environments > Manage Environment Lifecycle",
@@ -301,7 +302,8 @@
         "Cloud Service Management > Manage Cloud Service > Manage Environments > Manage Environment Lifecycle"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

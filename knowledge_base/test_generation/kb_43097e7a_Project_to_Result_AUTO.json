@@ -151,7 +151,7 @@
         }
       ],
       "expected_final_outcome": "Investment Criteria 'ROI Threshold' is successfully created, saved, and visible in the Define Investment Criteria list.",
-      "tc_id": "GAP-001",
+      "tc_id": "43097e7a-001",
       "scenario_id": "GAP-1",
       "requirement_id": "GAP-1",
       "l2_process": "Project Management > Manage Project Portfolio > Define Investment Criteria",
@@ -159,7 +159,8 @@
         "Project to Result > Project Management > Manage Project Portfolio > Define Investment Criteria"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create Award with Contact and Budget for Grant",
@@ -253,7 +254,7 @@
         }
       ],
       "expected_final_outcome": "Award is successfully created with associated contact and budget, appears in the awards list, and no system errors are encountered",
-      "tc_id": "GAP-011",
+      "tc_id": "43097e7a-002",
       "scenario_id": "GAP-11",
       "requirement_id": "GAP-11",
       "l2_process": "Project Management > Manage Grants > Create Award, Contact and Budgets",
@@ -261,7 +262,8 @@
         "Project to Result > Project Management > Manage Grants > Create Award, Contact and Budgets"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

@@ -217,7 +217,7 @@
         }
       ],
       "expected_final_outcome": "Supplier agreement 'Test_Agreement_001' contains the newly created standard and business rule, both saved correctly, confirming that the Manage Supplier Agreement Standards and Business Rules functionality works as expected.",
-      "tc_id": "GAP-010",
+      "tc_id": "62d69ddf-001",
       "scenario_id": "GAP-10",
       "requirement_id": "GAP-10",
       "l2_process": "Sourcing > Manage Supplier Agreements > Manage Supplier Agreement Standards and Business Rules",
@@ -225,7 +225,8 @@
         "Source to Pay > Sourcing > Manage Supplier Agreements > Manage Supplier Agreement Standards and Business Rules"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

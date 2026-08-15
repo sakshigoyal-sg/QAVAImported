@@ -153,7 +153,7 @@
         }
       ],
       "expected_final_outcome": "The user can successfully monitor a project portfolio, apply status filters, drill into a project to view detailed KPIs, and return to the dashboard with expected data displayed throughout",
-      "tc_id": "GAP-001",
+      "tc_id": "2c2051e5-001",
       "scenario_id": "GAP-1",
       "requirement_id": "GAP-1",
       "l2_process": "Project Management > Manage Project Portfolio > Monitor and Control Project Portfolio",
@@ -161,7 +161,8 @@
         "Project to Result > Project Management > Manage Project Portfolio > Monitor and Control Project Portfolio"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Define and Save New Project",
@@ -222,7 +223,7 @@
         }
       ],
       "expected_final_outcome": "The new project is successfully defined, saved, and visible in the Projects list with accurate information and an 'Approved' status",
-      "tc_id": "GAP-002",
+      "tc_id": "2c2051e5-002",
       "scenario_id": "GAP-2",
       "requirement_id": "GAP-2",
       "l2_process": "Project Management > Initiate Project > Define Project",
@@ -230,7 +231,8 @@
         "Project to Result > Project Management > Initiate Project > Define Project"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Define Project Budget for New Project",
@@ -329,7 +331,7 @@
         }
       ],
       "expected_final_outcome": "A new project is successfully created with a defined total budget of 100,000 USD and correct cost breakdown, and the project appears in the Initiate Project list with the expected budget information",
-      "tc_id": "GAP-003",
+      "tc_id": "2c2051e5-003",
       "scenario_id": "GAP-3",
       "requirement_id": "GAP-3",
       "l2_process": "Project Management > Initiate Project > Define Project Budget",
@@ -337,7 +339,8 @@
         "Project to Result > Project Management > Initiate Project > Define Project Budget"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create and Verify Project Rate Schedule",
@@ -423,7 +426,7 @@
         }
       ],
       "expected_final_outcome": "Project 'Test Project 001' has a new active rate schedule 'Standard Labor Rate' correctly displayed in the Rate Schedule tab",
-      "tc_id": "GAP-004",
+      "tc_id": "2c2051e5-004",
       "scenario_id": "GAP-4",
       "requirement_id": "GAP-4",
       "l2_process": "Project Management > Initiate Project > Manage Project Rate Schedule",
@@ -431,7 +434,8 @@
         "Project to Result > Project Management > Initiate Project > Manage Project Rate Schedule"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Define Project Scope and Deliverables - Positive Flow",
@@ -518,7 +522,7 @@
         }
       ],
       "expected_final_outcome": "Project 'Apollo' has its scope defined and at least one deliverable recorded, with the task marked as Completed and no errors.",
-      "tc_id": "GAP-005",
+      "tc_id": "2c2051e5-005",
       "scenario_id": "GAP-5",
       "requirement_id": "GAP-5",
       "l2_process": "Project Management > Plan Project > Define Project Scope and Deliverables",
@@ -526,7 +530,8 @@
         "Project to Result > Project Management > Plan Project > Define Project Scope and Deliverables"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Define Project Plan Tasks and Schedule for New Project",
@@ -620,7 +625,7 @@
         }
       ],
       "expected_final_outcome": "Both tasks are successfully defined, linked, and scheduled within the project plan; the plan is saved without errors and the project status reflects the updated plan",
-      "tc_id": "GAP-006",
+      "tc_id": "2c2051e5-006",
       "scenario_id": "GAP-6",
       "requirement_id": "GAP-6",
       "l2_process": "Project Management > Plan Project > Define Project Plan Tasks and Schedule",
@@ -628,7 +633,8 @@
         "Project to Result > Project Management > Plan Project > Define Project Plan Tasks and Schedule"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Define Project Staffing Plan - Positive Flow",
@@ -715,7 +721,7 @@
         }
       ],
       "expected_final_outcome": "Project staffing plan is successfully defined and saved; the new resource appears correctly in the staffing summary.",
-      "tc_id": "GAP-007",
+      "tc_id": "2c2051e5-007",
       "scenario_id": "GAP-7",
       "requirement_id": "GAP-7",
       "l2_process": "Project Management > Plan Project > Define Project Staffing Plan",
@@ -723,7 +729,8 @@
         "Project to Result > Project Management > Plan Project > Define Project Staffing Plan"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Define Project Subcontract Plan - Positive Flow",
@@ -809,7 +816,7 @@
         }
       ],
       "expected_final_outcome": "Project PROJ001 has a successfully defined Subcontract Plan with the new subcontract entry visible and correctly saved",
-      "tc_id": "GAP-008",
+      "tc_id": "2c2051e5-008",
       "scenario_id": "GAP-8",
       "requirement_id": "GAP-8",
       "l2_process": "Project Management > Plan Project > Define Project Subcontract Plan",
@@ -817,7 +824,8 @@
         "Project to Result > Project Management > Plan Project > Define Project Subcontract Plan"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Define Project Equipment Plan - Positive Flow",
@@ -896,7 +904,7 @@
         }
       ],
       "expected_final_outcome": "Project Equipment Plan is created successfully and appears in the project's Equipment Plans tab.",
-      "tc_id": "GAP-009",
+      "tc_id": "2c2051e5-009",
       "scenario_id": "GAP-9",
       "requirement_id": "GAP-9",
       "l2_process": "Project Management > Plan Project > Define Project Equipment Plan",
@@ -904,7 +912,8 @@
         "Project to Result > Project Management > Plan Project > Define Project Equipment Plan"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create Project Material Plan for Existing Project",
@@ -974,7 +983,7 @@
         }
       ],
       "expected_final_outcome": "A project material plan is successfully created for project PRJ-001 with the specified item and quantities, and the plan is visible and saved in the system",
-      "tc_id": "GAP-010",
+      "tc_id": "2c2051e5-010",
       "scenario_id": "GAP-10",
       "requirement_id": "GAP-10",
       "l2_process": "Project Management > Plan Project > Define Project Material Plan",
@@ -982,7 +991,8 @@
         "Project to Result > Project Management > Plan Project > Define Project Material Plan"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

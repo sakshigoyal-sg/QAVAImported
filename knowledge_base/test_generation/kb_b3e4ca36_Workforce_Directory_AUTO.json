@@ -137,7 +137,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Secure Cloud Applications and Data > Manage Access",
         "Hire to Retire > Employee Lifecycle > Manage Workforce Records > Share Data Access"
-      ]
+      ],
+      "tc_id": "b3e4ca36-001",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "RBAC Access - Non\u2011HR User Cannot View Directory",
@@ -163,7 +165,9 @@
       "taxonomy_l3": [
         "Risk and Compliance > Risk and Compliance > Manage Risks and Controls > Manage User Access Certification",
         "Cloud Service Management > Manage Cloud Service > Secure Cloud Applications and Data > Manage Access"
-      ]
+      ],
+      "tc_id": "b3e4ca36-002",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create Person Record \u2013 Required Fields",
@@ -203,7 +207,9 @@
       "taxonomy_l3": [
         "Plan to Perform > Planning, Budgeting and Forecasting > Create and Distribute Plans and Budgets > Create Workforce Plans",
         "Plan to Perform > Planning, Budgeting and Forecasting > Create and Update Financial Forecasts > Create Workforce Forecasts"
-      ]
+      ],
+      "tc_id": "b3e4ca36-003",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create Person Record \u2013 Missing Business Unit",
@@ -239,7 +245,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Optimise Business Adoption of Cloud Services > Evaluate Proposed Cloud Service Updates > Create Proposal in Response to Business event/ Opportunity",
         "Plan to Perform > Planning, Budgeting and Forecasting > Create and Distribute Plans and Budgets > Create Workforce Plans"
-      ]
+      ],
+      "tc_id": "b3e4ca36-004",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Add Assignment to Existing Employee",
@@ -277,7 +285,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Employee Lifecycle > Manage Separations > Terminate Employee Work Relationship",
         "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Manage Existing Assignment"
-      ]
+      ],
+      "tc_id": "b3e4ca36-005",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Add Assignment Effective Today (Boundary Date)",
@@ -311,7 +321,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Employee Lifecycle > Manage Separations > Terminate Employee Work Relationship",
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Track Asset Assignment and Location"
-      ]
+      ],
+      "tc_id": "b3e4ca36-006",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Add Assignment with Overlapping Past Dates",
@@ -341,7 +353,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Employee Lifecycle > Manage Separations > Terminate Employee Work Relationship",
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Track Asset Assignment and Location"
-      ]
+      ],
+      "tc_id": "b3e4ca36-007",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Hire Workflow \u2013 Manager Approval Approved",
@@ -378,7 +392,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Applicant Lifecycle > Onboard Resources > Complete New Hire Onboarding",
         "Hire to Retire > Employee Lifecycle > Add Resources > Hire or Rehire an Employee"
-      ]
+      ],
+      "tc_id": "b3e4ca36-008",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Hire Workflow \u2013 Manager Approval Rejected",
@@ -415,7 +431,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Applicant Lifecycle > Onboard Resources > Complete New Hire Onboarding",
         "Hire to Retire > Employee Lifecycle > Add Resources > Hire or Rehire an Employee"
-      ]
+      ],
+      "tc_id": "b3e4ca36-009",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Directory Integration \u2013 Compensation View",
@@ -448,7 +466,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Rewards Lifecycle > Define and Manage Compensation > Manage Workforce Compensation",
         "Hire to Retire > Rewards Lifecycle > Define and Manage Compensation > Administer Workforce Compensation"
-      ]
+      ],
+      "tc_id": "b3e4ca36-010",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Business Unit Mandatory Enforcement",
@@ -477,7 +497,9 @@
       "taxonomy_l3": [
         "Record to Report > Financial Control > Maintain Accounting Master Data > Maintain Business Unit Data",
         "Cloud Service Management > Establish Cloud Service Governance > Generate Cloud Service Strategy > Approve/ Reject Business Case"
-      ]
+      ],
+      "tc_id": "b3e4ca36-011",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Duplicate Employee ID Handling",
@@ -507,7 +529,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Employee Lifecycle > Add Resources > Hire or Rehire an Employee",
         "Hire to Retire > Employee Lifecycle > Manage Workforce Records > Use the Worker Directory"
-      ]
+      ],
+      "tc_id": "b3e4ca36-012",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Search Employee by Name \u2013 Positive Result",
@@ -535,7 +559,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Applicant Lifecycle > Manage Candidate Experience > Search Jobs",
         "Hire to Retire > Employee Lifecycle > Add Resources > Hire or Rehire an Employee"
-      ]
+      ],
+      "tc_id": "b3e4ca36-013",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Search Employee by Name \u2013 No Match",
@@ -563,7 +589,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Applicant Lifecycle > Manage Candidate Experience > Search Jobs",
         "Hire to Retire > Employee Lifecycle > Add Resources > Hire or Rehire an Employee"
-      ]
+      ],
+      "tc_id": "b3e4ca36-014",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Directory Data Export \u2013 Excel Reconciliation",
@@ -596,7 +624,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Secure Cloud Applications and Data > Manage Data",
         "Hire to Retire > Employee Lifecycle > Manage Workforce Records > Share Data Access"
-      ]
+      ],
+      "tc_id": "b3e4ca36-015",
+      "lifecycle_status": "Generated"
     }
   ],
   "review_status": "approved",

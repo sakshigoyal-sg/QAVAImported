@@ -154,7 +154,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Mandatory Quarterly Release",
         "Hire to Retire > Rewards Lifecycle > Plan Compensation Strategy > Analyze Sales Compensation Incentive Plans"
-      ]
+      ],
+      "tc_id": "5ec90afe-001",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create and Ship Confirm OTM Shipment to Trigger Inventory Ship Confirm",
@@ -212,7 +214,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Perform Asset Physical Inventory",
         "Acquire to Retire > Lease Management > Manage Leased Assets > Create Lease"
-      ]
+      ],
+      "tc_id": "5ec90afe-002",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Inbound PO Transportation Order Creation - Procurement to OTM",
@@ -284,7 +288,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Rewards Lifecycle - Payroll > Manage On-Cycle Payroll Pre-Processing > Manage Inbound Interfaces",
         "Lead to Order > Sales > Pursue Leads and Opportunities > Optimize All Automated Lead to Order Campaigns"
-      ]
+      ],
+      "tc_id": "5ec90afe-003",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create and Submit Shipment Order with Dock Appointment Sync to WMS",
@@ -364,7 +370,9 @@
       "taxonomy_l3": [
         "Source to Pay > Purchasing > Manage Purchase Orders > Create Purchase Order",
         "Acquire to Retire > Lease Management > Manage Leased Assets > Create Lease"
-      ]
+      ],
+      "tc_id": "5ec90afe-004",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create and Submit Shipment Order with Freight Accrual to Payables/GL",
@@ -436,7 +444,9 @@
       "taxonomy_l3": [
         "Source to Pay > Purchasing > Manage Purchase Orders > Create Purchase Order",
         "Acquire to Retire > Lease Management > Manage Leased Assets > Create Lease"
-      ]
+      ],
+      "tc_id": "5ec90afe-005",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create and Submit Shipment Order with Carrier EDI Tender (204)",
@@ -508,7 +518,9 @@
       "taxonomy_l3": [
         "Source to Pay > Purchasing > Manage Purchase Orders > Create Purchase Order",
         "Acquire to Retire > Lease Management > Manage Leased Assets > Create Lease"
-      ]
+      ],
+      "tc_id": "5ec90afe-006",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create and Submit Shipment Order with 3PL Execution Handoff and Status Sync",
@@ -580,7 +592,9 @@
       "taxonomy_l3": [
         "Source to Pay > Purchasing > Manage Purchase Orders > Create Purchase Order",
         "Acquire to Retire > Lease Management > Manage Leased Assets > Create Lease"
-      ]
+      ],
+      "tc_id": "5ec90afe-007",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create and Submit Shipment Order with Valid Data - Inbound Freight Invoice Receipt (EDI 210)",
@@ -638,7 +652,9 @@
       "taxonomy_l3": [
         "Plan to Produce > Supply Chain Planning > Manage Order Promising > Collect Order Promising Reference and Transaction Data",
         "Source to Pay > Purchasing > Manage Purchase Orders > Create Purchase Order"
-      ]
+      ],
+      "tc_id": "5ec90afe-008",
+      "lifecycle_status": "Generated"
     }
   ],
   "review_status": "approved",

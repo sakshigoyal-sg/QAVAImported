@@ -22,7 +22,7 @@
   },
   "test_cases": [
     {
-      "tc_name": "Create and Submit Production Schedule with Valid Data — Production Scheduling",
+      "tc_name": "Create and Submit Production Schedule with Valid Data \u2014 Production Scheduling",
       "test_type": "Positive",
       "priority": "P2",
       "preconditions": [
@@ -72,10 +72,12 @@
           "expected_result": "Production Schedule status changes to Active, Submitted, or Approved as expected"
         }
       ],
-      "expected_final_outcome": "Production Schedule is successfully created and submitted in Production Scheduling. Status reflects successful processing and record is visible in the Production Scheduling list view."
+      "expected_final_outcome": "Production Schedule is successfully created and submitted in Production Scheduling. Status reflects successful processing and record is visible in the Production Scheduling list view.",
+      "tc_id": "kb_888b4-001",
+      "lifecycle_status": "Generated"
     },
     {
-      "tc_name": "Submit Production Schedule Without Required Work Center — Production Scheduling",
+      "tc_name": "Submit Production Schedule Without Required Work Center \u2014 Production Scheduling",
       "test_type": "Negative",
       "priority": "P2",
       "preconditions": [
@@ -125,10 +127,12 @@
           "expected_result": "System displays validation error: 'Work Center is required.' Record is NOT saved. User remains on the form."
         }
       ],
-      "expected_final_outcome": "Oracle Fusion prevents submission of Production Schedule without the required Work Center. An inline or banner validation error is shown and the record is not persisted."
+      "expected_final_outcome": "Oracle Fusion prevents submission of Production Schedule without the required Work Center. An inline or banner validation error is shown and the record is not persisted.",
+      "tc_id": "kb_888b4-002",
+      "lifecycle_status": "Generated"
     },
     {
-      "tc_name": "Schedule Production with Work Center at 100% Capacity (No Available Slots) — Production Scheduling",
+      "tc_name": "Schedule Production with Work Center at 100% Capacity (No Available Slots) \u2014 Production Scheduling",
       "test_type": "Boundary",
       "priority": "P3",
       "preconditions": [
@@ -178,7 +182,9 @@
           "expected_result": "System either accepts the boundary input with correct record creation, or displays a clear, user-friendly error indicating the boundary limit"
         }
       ],
-      "expected_final_outcome": "Oracle Fusion handles the boundary condition for Production Schedule gracefully — either persisting valid boundary data or returning a descriptive validation message without crashing or losing data."
+      "expected_final_outcome": "Oracle Fusion handles the boundary condition for Production Schedule gracefully \u2014 either persisting valid boundary data or returning a descriptive validation message without crashing or losing data.",
+      "tc_id": "kb_888b4-003",
+      "lifecycle_status": "Generated"
     }
   ]
 }

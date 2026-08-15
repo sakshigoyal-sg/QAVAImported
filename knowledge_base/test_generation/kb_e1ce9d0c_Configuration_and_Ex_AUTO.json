@@ -142,7 +142,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Configuration Updates",
         "Hire to Retire > Employee Lifecycle > Plan Workforce Deployment > Manage Enterprise Structures"
-      ]
+      ],
+      "tc_id": "e1ce9d0c-001",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Prevent Duplicate Configuration Load - Negative",
@@ -172,7 +174,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Configuration Updates",
         "Lead to Order > Sales > Manage Sales Operations > Manage Configuration for Sales Planning & Forecasting"
-      ]
+      ],
+      "tc_id": "e1ce9d0c-002",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Opt\u2011In to Help Desk Feature - Positive",
@@ -210,7 +214,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Employee Lifecycle > Provide Employee Help Desk Support > Manage Help Desk Knowledge",
         "Source to Pay > Payables > Manage Expenses > Provide Expense Employee Help Desk Support"
-      ]
+      ],
+      "tc_id": "e1ce9d0c-003",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Attempt Use of Non\u2011Opted\u2011In Feature - Negative",
@@ -240,7 +246,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Configuration Updates",
         "Lead to Order > Sales > Manage Sales Operations > Manage Configuration for Sales Planning & Forecasting"
-      ]
+      ],
+      "tc_id": "e1ce9d0c-004",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Load Configuration with Maximum Divisions - Boundary",
@@ -270,7 +278,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Configuration Updates",
         "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Background Checks with Partner Integration"
-      ]
+      ],
+      "tc_id": "e1ce9d0c-005",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Load Configuration Missing Mandatory Legal Entity Name - Exception",
@@ -300,7 +310,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Transfer Worker within the Same Legal Entity",
         "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Transfer Worker to a Different Legal Entity"
-      ]
+      ],
+      "tc_id": "e1ce9d0c-006",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Verify Enterprise Structure Propagation to Supply Planning - Integration",
@@ -334,7 +346,9 @@
       "taxonomy_l3": [
         "Lead to Order > Sales > Manage Sales Operations > Manage Configuration for Sales Planning & Forecasting",
         "Plan to Produce > Supply Chain Planning > Manage Supply Planning > Maintain Supply Planning Process"
-      ]
+      ],
+      "tc_id": "e1ce9d0c-007",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Persist Opt\u2011In Settings After System Restart - Configuration",
@@ -368,7 +382,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Configuration Updates",
         "Lead to Order > Sales > Manage Sales Operations > Manage Configuration for Sales Planning & Forecasting"
-      ]
+      ],
+      "tc_id": "e1ce9d0c-008",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Deactivate Previously Opt\u2011In Feature - Positive",
@@ -406,7 +422,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Configuration Updates",
         "Lead to Order > Sales > Manage Sales Operations > Manage Configuration for Sales Planning & Forecasting"
-      ]
+      ],
+      "tc_id": "e1ce9d0c-009",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Prevent Deactivation of Dependent Feature - Negative",
@@ -436,7 +454,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Configuration Updates",
         "Hire to Retire > Rewards Lifecycle > Manage Employee Benefits Enrollment > Manage Dependent Age Out"
-      ]
+      ],
+      "tc_id": "e1ce9d0c-010",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Validate Management Reporting Structure After Load",
@@ -466,7 +486,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Maintain Asset Financial and Reporting Attributes",
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Configuration Updates"
-      ]
+      ],
+      "tc_id": "e1ce9d0c-011",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Load Minimal Configuration - Boundary",
@@ -496,7 +518,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Configuration Updates",
         "Lead to Order > Sales > Manage Sales Operations > Manage Configuration for Sales Planning & Forecasting"
-      ]
+      ],
+      "tc_id": "e1ce9d0c-012",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Reject Duplicate Legal Entity Identifiers - Exception",
@@ -526,7 +550,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Transfer Worker within the Same Legal Entity",
         "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Transfer Worker to a Different Legal Entity"
-      ]
+      ],
+      "tc_id": "e1ce9d0c-013",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Rollback Configuration Load on Validation Failure - Integration",
@@ -556,7 +582,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Configuration Updates",
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Integration Updates"
-      ]
+      ],
+      "tc_id": "e1ce9d0c-014",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Enforce Single Configuration Load Restriction - UI Validation",
@@ -586,7 +614,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Configuration Updates",
         "Lead to Order > Sales > Manage Sales Operations > Manage Configuration for Sales Planning & Forecasting"
-      ]
+      ],
+      "tc_id": "e1ce9d0c-015",
+      "lifecycle_status": "Generated"
     }
   ],
   "review_status": "approved",

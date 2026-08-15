@@ -154,7 +154,7 @@
         }
       ],
       "expected_final_outcome": "A new Incentive Plan is created, compensation elements are configured, the plan is activated, and it appears correctly in the Active Plans list",
-      "tc_id": "GAP-003",
+      "tc_id": "4e23a3d8-001",
       "scenario_id": "GAP-3",
       "requirement_id": "GAP-3",
       "l2_process": "Sales > Manage Incentive Compensation > Model and Configure Incentive Plans",
@@ -162,7 +162,8 @@
         "Lead to Order > Sales > Manage Incentive Compensation > Model and Configure Incentive Plans"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create Incentive Compensation Process and Assign Workload",
@@ -231,7 +232,7 @@
         }
       ],
       "expected_final_outcome": "The incentive compensation process 'TC_IncentiveProc_01' is successfully created, activated, and visible in the Manage Incentive Compensation Processes list with the specified workload criteria",
-      "tc_id": "GAP-004",
+      "tc_id": "4e23a3d8-002",
       "scenario_id": "GAP-4",
       "requirement_id": "GAP-4",
       "l2_process": "Sales > Manage Incentive Compensation > Manage Incentive Compensation Processes and Workload",
@@ -239,7 +240,8 @@
         "Lead to Order > Sales > Manage Incentive Compensation > Manage Incentive Compensation Processes and Workload"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Configure Credit and Rollup Rule - Positive Flow",
@@ -317,7 +319,7 @@
         }
       ],
       "expected_final_outcome": "A new Credit and Rollup Rule named 'CreditRule_01' is successfully created, saved, and visible in the Credit and Rollup Rules list with the correct configuration and active status.",
-      "tc_id": "GAP-005",
+      "tc_id": "4e23a3d8-003",
       "scenario_id": "GAP-5",
       "requirement_id": "GAP-5",
       "l2_process": "Sales > Manage Incentive Compensation > Configure Credit and Rollup Rules",
@@ -325,7 +327,8 @@
         "Lead to Order > Sales > Manage Incentive Compensation > Configure Credit and Rollup Rules"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Assign Incentive and Draw Plan to Sales Representative",
@@ -412,7 +415,7 @@
         }
       ],
       "expected_final_outcome": "The Incentive and Draw plans are successfully assigned to the sales representative and appear correctly in the assignment list",
-      "tc_id": "GAP-006",
+      "tc_id": "4e23a3d8-004",
       "scenario_id": "GAP-6",
       "requirement_id": "GAP-6",
       "l2_process": "Sales > Manage Incentive Compensation > Assign Incentive and Draw Plans",
@@ -420,7 +423,8 @@
         "Lead to Order > Sales > Manage Incentive Compensation > Assign Incentive and Draw Plans"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Review and Accept Incentive Plan - Positive Flow",
@@ -499,7 +503,7 @@
         }
       ],
       "expected_final_outcome": "The selected incentive plan is successfully reviewed, accepted, and its status is updated to \"Accepted\" with appropriate confirmation messages; the plan no longer appears in the pending review queue.",
-      "tc_id": "GAP-007",
+      "tc_id": "4e23a3d8-005",
       "scenario_id": "GAP-7",
       "requirement_id": "GAP-7",
       "l2_process": "Sales > Manage Incentive Compensation > Review and Accept Incentive Plan",
@@ -507,7 +511,8 @@
         "Lead to Order > Sales > Manage Incentive Compensation > Review and Accept Incentive Plan"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Collect Transactions for Incentive Compensation Plan",
@@ -585,7 +590,7 @@
         }
       ],
       "expected_final_outcome": "Transaction data for the selected incentive compensation plan and date range is successfully collected and a collection job completes without errors",
-      "tc_id": "GAP-008",
+      "tc_id": "4e23a3d8-006",
       "scenario_id": "GAP-8",
       "requirement_id": "GAP-8",
       "l2_process": "Sales > Manage Incentive Compensation > Collect Transactions and Performance Data",
@@ -593,7 +598,8 @@
         "Lead to Order > Sales > Manage Incentive Compensation > Collect Transactions and Performance Data"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Credit Participant Positive Flow",
@@ -671,7 +677,7 @@
         }
       ],
       "expected_final_outcome": "Participant P12345 is credited $500 successfully, the credit transaction is recorded, and the participant's credit balance is updated accordingly",
-      "tc_id": "GAP-009",
+      "tc_id": "4e23a3d8-007",
       "scenario_id": "GAP-9",
       "requirement_id": "GAP-9",
       "l2_process": "Sales > Manage Incentive Compensation > Credit Participants",
@@ -679,7 +685,8 @@
         "Lead to Order > Sales > Manage Incentive Compensation > Credit Participants"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Calculate Incentive Earnings for Sales Rep",
@@ -773,7 +780,7 @@
         }
       ],
       "expected_final_outcome": "Incentive earnings for Sales Rep John Doe for July 2024 are calculated accurately and posted successfully, with appropriate confirmation messages displayed and records created in the incentive earnings data store.",
-      "tc_id": "GAP-010",
+      "tc_id": "4e23a3d8-008",
       "scenario_id": "GAP-10",
       "requirement_id": "GAP-10",
       "l2_process": "Sales > Manage Incentive Compensation > Calculate Incentive Earnings",
@@ -781,7 +788,8 @@
         "Lead to Order > Sales > Manage Incentive Compensation > Calculate Incentive Earnings"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Determine Incentive Payments - Positive Flow",
@@ -867,7 +875,7 @@
         }
       ],
       "expected_final_outcome": "Incentive payments for the selected plan and period are successfully calculated and approved, with payment records visible in the Incentive Payments grid",
-      "tc_id": "GAP-011",
+      "tc_id": "4e23a3d8-009",
       "scenario_id": "GAP-11",
       "requirement_id": "GAP-11",
       "l2_process": "Sales > Manage Incentive Compensation > Determine Incentive Payments",
@@ -875,7 +883,8 @@
         "Lead to Order > Sales > Manage Incentive Compensation > Determine Incentive Payments"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Approve and Distribute Incentive Compensation Payment",
@@ -969,7 +978,7 @@
         }
       ],
       "expected_final_outcome": "The selected incentive compensation payment is approved and successfully distributed, with status updated to 'Distributed' and appropriate confirmation messages displayed",
-      "tc_id": "GAP-012",
+      "tc_id": "4e23a3d8-010",
       "scenario_id": "GAP-12",
       "requirement_id": "GAP-12",
       "l2_process": "Sales > Manage Incentive Compensation > Approve and Distribute Payments",
@@ -977,7 +986,8 @@
         "Lead to Order > Sales > Manage Incentive Compensation > Approve and Distribute Payments"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

@@ -153,7 +153,7 @@
         }
       ],
       "expected_final_outcome": "The Analyze Landed Costs feature successfully retrieves and displays accurate landed cost details for the specified order, and the export function preserves the data integrity.",
-      "tc_id": "GAP-001",
+      "tc_id": "e7e496a1-001",
       "scenario_id": "GAP-1",
       "requirement_id": "GAP-1",
       "l2_process": "Order Fulfillment > Manage Landed Costs > Analyze Landed Costs",
@@ -161,7 +161,8 @@
         "Order to Cash > Order Fulfillment > Manage Landed Costs > Analyze Landed Costs"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Reconcile Landed Cost for Purchase Order",
@@ -239,7 +240,7 @@
         }
       ],
       "expected_final_outcome": "Landed cost record for PO12345 is successfully reconciled and its status is updated to 'Reconciled', confirming correct functionality of the Reconcile Landed Costs process.",
-      "tc_id": "GAP-002",
+      "tc_id": "e7e496a1-002",
       "scenario_id": "GAP-2",
       "requirement_id": "GAP-2",
       "l2_process": "Order Fulfillment > Manage Landed Costs > Reconcile Landed Costs",
@@ -247,7 +248,8 @@
         "Order to Cash > Order Fulfillment > Manage Landed Costs > Reconcile Landed Costs"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create and Verify International Freight Settlement",
@@ -350,7 +352,7 @@
         }
       ],
       "expected_final_outcome": "International freight settlement for order SO12345 is created successfully with status 'Submitted', correct freight cost, carrier, and currency, and is visible in the settlement list.",
-      "tc_id": "GAP-003",
+      "tc_id": "e7e496a1-003",
       "scenario_id": "GAP-3",
       "requirement_id": "GAP-3",
       "l2_process": "Order Fulfillment > Manage Global Trade > Manage International Freight Settlement",
@@ -358,7 +360,8 @@
         "Order to Cash > Order Fulfillment > Manage Global Trade > Manage International Freight Settlement"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create and Submit Export Process for Released Sales Order",
@@ -437,7 +440,7 @@
         }
       ],
       "expected_final_outcome": "Export process for sales order SO12345 is successfully created, all required export information is captured, the supporting document is attached, and the process status is set to 'Submitted' ready for compliance review.",
-      "tc_id": "GAP-004",
+      "tc_id": "e7e496a1-004",
       "scenario_id": "GAP-4",
       "requirement_id": "GAP-4",
       "l2_process": "Order Fulfillment > Manage Global Trade > Manage Export Process",
@@ -445,7 +448,8 @@
         "Order to Cash > Order Fulfillment > Manage Global Trade > Manage Export Process"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create and Approve Import Process for Purchase Order",
@@ -532,7 +536,7 @@
         }
       ],
       "expected_final_outcome": "An import transaction is successfully created, submitted, and approved, resulting in the corresponding purchase order line reflecting an approved import status and calculated customs duty.",
-      "tc_id": "GAP-005",
+      "tc_id": "e7e496a1-005",
       "scenario_id": "GAP-5",
       "requirement_id": "GAP-5",
       "l2_process": "Order Fulfillment > Manage Global Trade > Manage Import Process",
@@ -540,7 +544,8 @@
         "Order to Cash > Order Fulfillment > Manage Global Trade > Manage Import Process"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create New Tariff Record in Manage Tariff Data",
@@ -602,7 +607,7 @@
         }
       ],
       "expected_final_outcome": "New tariff record 'TEST001' is successfully created, saved, and visible in the Manage Tariff Data list with accurate details",
-      "tc_id": "GAP-006",
+      "tc_id": "e7e496a1-006",
       "scenario_id": "GAP-6",
       "requirement_id": "GAP-6",
       "l2_process": "Order Fulfillment > Manage Global Trade > Manage Tariff Data",
@@ -610,7 +615,8 @@
         "Order to Cash > Order Fulfillment > Manage Global Trade > Manage Tariff Data"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create and Deliver Export Documentation for Shipped Order",
@@ -689,7 +695,7 @@
         }
       ],
       "expected_final_outcome": "Export documentation (Commercial Invoice) is successfully created, attached, and delivered via email, and the order's documentation delivery status shows Delivered.",
-      "tc_id": "GAP-007",
+      "tc_id": "e7e496a1-007",
       "scenario_id": "GAP-7",
       "requirement_id": "GAP-7",
       "l2_process": "Order Fulfillment > Manage Global Trade > Manage Documentation Delivery",
@@ -697,7 +703,8 @@
         "Order to Cash > Order Fulfillment > Manage Global Trade > Manage Documentation Delivery"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create Automated Export System Certification",
@@ -766,7 +773,7 @@
         }
       ],
       "expected_final_outcome": "Automated Export System Certification AES-001 is successfully created, saved, and displayed in the certification list, ready for use in export compliance processes.",
-      "tc_id": "GAP-008",
+      "tc_id": "e7e496a1-008",
       "scenario_id": "GAP-8",
       "requirement_id": "GAP-8",
       "l2_process": "Order Fulfillment > Manage Global Trade > Maintain Automated Export System Certification",
@@ -774,7 +781,8 @@
         "Order to Cash > Order Fulfillment > Manage Global Trade > Maintain Automated Export System Certification"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create and Attach Tariff License with Documentation for an Order",
@@ -853,7 +861,7 @@
         }
       ],
       "expected_final_outcome": "The order SO12345 now has a valid Import License (IL-2023-001) attached along with required documentation, confirming successful execution of the Manage Tariff License and Documentation Compliance process.",
-      "tc_id": "GAP-009",
+      "tc_id": "e7e496a1-009",
       "scenario_id": "GAP-9",
       "requirement_id": "GAP-9",
       "l2_process": "Order Fulfillment > Manage Global Trade > Manage Tariff License and Documentation Compliance",
@@ -861,7 +869,8 @@
         "Order to Cash > Order Fulfillment > Manage Global Trade > Manage Tariff License and Documentation Compliance"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Enforce International Commercial Terms on Sales Order",
@@ -955,7 +964,7 @@
         }
       ],
       "expected_final_outcome": "International Commercial Terms (CIF) are successfully enforced on the sales order SO12345, displayed on the order line, and a confirmation message confirms the action",
-      "tc_id": "GAP-010",
+      "tc_id": "e7e496a1-010",
       "scenario_id": "GAP-10",
       "requirement_id": "GAP-10",
       "l2_process": "Order Fulfillment > Manage Global Trade > Enforce International Commercial Terms",
@@ -963,7 +972,8 @@
         "Order to Cash > Order Fulfillment > Manage Global Trade > Enforce International Commercial Terms"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

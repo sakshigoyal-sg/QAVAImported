@@ -153,7 +153,7 @@
         }
       ],
       "expected_final_outcome": "Job requisition is created, approved, and posted to the career site successfully",
-      "tc_id": "GAP-001",
+      "tc_id": "e47b9364-001",
       "scenario_id": "GAP-1",
       "requirement_id": "GAP-1",
       "l2_process": "Applicant Lifecycle > Create and Manage Job Requisitions > Manage Job Requisition Lifecycle",
@@ -161,7 +161,8 @@
         "Hire to Retire > Applicant Lifecycle > Create and Manage Job Requisitions > Manage Job Requisition Lifecycle"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Source Candidates",
@@ -222,7 +223,7 @@
         }
       ],
       "expected_final_outcome": "A candidate source is successfully created and associated with a job requisition, allowing recruiters to manage candidates from various sources",
-      "tc_id": "GAP-002",
+      "tc_id": "e47b9364-002",
       "scenario_id": "GAP-2",
       "requirement_id": "GAP-2",
       "l2_process": "Applicant Lifecycle > Source and Manage Candidates > Source Candidates",
@@ -230,7 +231,8 @@
         "Hire to Retire > Applicant Lifecycle > Source and Manage Candidates > Source Candidates"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Manage Candidate Application",
@@ -284,7 +286,7 @@
         }
       ],
       "expected_final_outcome": "The candidate's application is successfully managed, including status update and recruiter assignment, and the changes are reflected in the candidate's details page.",
-      "tc_id": "GAP-003",
+      "tc_id": "e47b9364-003",
       "scenario_id": "GAP-3",
       "requirement_id": "GAP-3",
       "l2_process": "Applicant Lifecycle > Source and Manage Candidates > Manage Candidates",
@@ -292,7 +294,8 @@
         "Hire to Retire > Applicant Lifecycle > Source and Manage Candidates > Manage Candidates"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Manage Candidate Pools",
@@ -345,7 +348,7 @@
         }
       ],
       "expected_final_outcome": "Candidate pool is created and managed successfully, with candidates added and details verified",
-      "tc_id": "GAP-004",
+      "tc_id": "e47b9364-004",
       "scenario_id": "GAP-4",
       "requirement_id": "GAP-4",
       "l2_process": "Applicant Lifecycle > Source and Manage Candidates > Manage Candidate Pools",
@@ -353,7 +356,8 @@
         "Hire to Retire > Applicant Lifecycle > Source and Manage Candidates > Manage Candidate Pools"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create and Manage Recruitment Campaign",
@@ -414,7 +418,7 @@
         }
       ],
       "expected_final_outcome": "A recruitment campaign is created, managed, and published successfully",
-      "tc_id": "GAP-005",
+      "tc_id": "e47b9364-005",
       "scenario_id": "GAP-5",
       "requirement_id": "GAP-5",
       "l2_process": "Applicant Lifecycle > Source and Manage Candidates > Manage Recruitment Campaigns",
@@ -422,7 +426,8 @@
         "Hire to Retire > Applicant Lifecycle > Source and Manage Candidates > Manage Recruitment Campaigns"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create and Manage Agency Sourcing",
@@ -474,7 +479,7 @@
         }
       ],
       "expected_final_outcome": "Agency sourcing is successfully created and managed, with the ability to assign job requisitions and manage responses from agencies",
-      "tc_id": "GAP-006",
+      "tc_id": "e47b9364-006",
       "scenario_id": "GAP-6",
       "requirement_id": "GAP-6",
       "l2_process": "Applicant Lifecycle > Source and Manage Candidates > Manage Agency Sourcing",
@@ -482,7 +487,8 @@
         "Hire to Retire > Applicant Lifecycle > Source and Manage Candidates > Manage Agency Sourcing"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Manage Career Sites",
@@ -535,7 +541,7 @@
         }
       ],
       "expected_final_outcome": "Career site is successfully edited and activated, and changes are reflected on the Manage Career Sites page",
-      "tc_id": "GAP-007",
+      "tc_id": "e47b9364-007",
       "scenario_id": "GAP-7",
       "requirement_id": "GAP-7",
       "l2_process": "Applicant Lifecycle > Manage Candidate Experience > Manage Career Sites",
@@ -543,7 +549,8 @@
         "Hire to Retire > Applicant Lifecycle > Manage Candidate Experience > Manage Career Sites"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Search Jobs by Keyword and Location",
@@ -596,7 +603,7 @@
         }
       ],
       "expected_final_outcome": "Candidate is able to successfully search for jobs by keyword and location, apply filters, and view job details",
-      "tc_id": "GAP-008",
+      "tc_id": "e47b9364-008",
       "scenario_id": "GAP-8",
       "requirement_id": "GAP-8",
       "l2_process": "Applicant Lifecycle > Manage Candidate Experience > Search Jobs",
@@ -604,7 +611,8 @@
         "Hire to Retire > Applicant Lifecycle > Manage Candidate Experience > Search Jobs"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Refer a Job to a Contact",
@@ -659,7 +667,7 @@
         }
       ],
       "expected_final_outcome": "A job is successfully referred to a contact",
-      "tc_id": "GAP-009",
+      "tc_id": "e47b9364-009",
       "scenario_id": "GAP-9",
       "requirement_id": "GAP-9",
       "l2_process": "Applicant Lifecycle > Manage Candidate Experience > Refer Jobs",
@@ -667,7 +675,8 @@
         "Hire to Retire > Applicant Lifecycle > Manage Candidate Experience > Refer Jobs"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Manage Candidate Job Application Lifecycle",
@@ -728,7 +737,7 @@
         }
       ],
       "expected_final_outcome": "The candidate job application lifecycle is managed successfully, with the ability to update the status of job applications",
-      "tc_id": "GAP-010",
+      "tc_id": "e47b9364-010",
       "scenario_id": "GAP-10",
       "requirement_id": "GAP-10",
       "l2_process": "Applicant Lifecycle > Manage Candidate Lifecycle > Manage Candidate Job Applications",
@@ -736,7 +745,8 @@
         "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Candidate Job Applications"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

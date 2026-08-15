@@ -146,7 +146,7 @@
         }
       ],
       "expected_final_outcome": "Marketing strategy 'Q3_Product_Launch' is created, saved, and visible in the strategy list with accurate details",
-      "tc_id": "GAP-001",
+      "tc_id": "16795abb-001",
       "scenario_id": "GAP-1",
       "requirement_id": "GAP-1",
       "l2_process": "Marketing > Define Marketing Strategy, Plan and Budget > Define Marketing Strategy",
@@ -154,7 +154,8 @@
         "Target to Lead > Marketing > Define Marketing Strategy, Plan and Budget > Define Marketing Strategy"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create Enterprise Contact Strategy - Positive Flow",
@@ -232,7 +233,7 @@
         }
       ],
       "expected_final_outcome": "Enterprise Contact Strategy 'Q3_Lead_Engagement' is successfully created, active, and displayed in the strategy list with all entered attributes correctly saved",
-      "tc_id": "GAP-002",
+      "tc_id": "16795abb-002",
       "scenario_id": "GAP-2",
       "requirement_id": "GAP-2",
       "l2_process": "Marketing > Define Marketing Strategy, Plan and Budget > Define Enterprise Contact Strategy",
@@ -240,7 +241,8 @@
         "Target to Lead > Marketing > Define Marketing Strategy, Plan and Budget > Define Enterprise Contact Strategy"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create and Submit Marketing Plan - Q3 Product Launch",
@@ -302,7 +304,7 @@
         }
       ],
       "expected_final_outcome": "The marketing plan 'Q3_Product_Launch' is successfully defined, saved as a draft, and submitted for approval with all entered data persisted correctly and the approval process initiated.",
-      "tc_id": "GAP-003",
+      "tc_id": "16795abb-003",
       "scenario_id": "GAP-3",
       "requirement_id": "GAP-3",
       "l2_process": "Marketing > Define Marketing Strategy, Plan and Budget > Define Marketing Plans",
@@ -310,7 +312,8 @@
         "Target to Lead > Marketing > Define Marketing Strategy, Plan and Budget > Define Marketing Plans"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create Partner Business Plan - Marketing Strategy",
@@ -372,7 +375,7 @@
         }
       ],
       "expected_final_outcome": "Partner Business Plan is successfully created, saved as Draft, and visible in the Partner Business Plans list with correct details",
-      "tc_id": "GAP-004",
+      "tc_id": "16795abb-004",
       "scenario_id": "GAP-4",
       "requirement_id": "GAP-4",
       "l2_process": "Marketing > Define Marketing Strategy, Plan and Budget > Define Partner Business Plans",
@@ -380,7 +383,8 @@
         "Target to Lead > Marketing > Define Marketing Strategy, Plan and Budget > Define Partner Business Plans"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create End-to-End Customer Experience Strategy",
@@ -495,7 +499,7 @@
         }
       ],
       "expected_final_outcome": "End-to-End Customer Experience Strategy 'CX Strategy AutoTest' is created, activated, and correctly displayed in the strategy list with all entered data.",
-      "tc_id": "GAP-005",
+      "tc_id": "16795abb-005",
       "scenario_id": "GAP-5",
       "requirement_id": "GAP-5",
       "l2_process": "Marketing > Define Marketing Strategy, Plan and Budget > Define End-to-End Customer Experience Strategy",
@@ -503,7 +507,8 @@
         "Target to Lead > Marketing > Define Marketing Strategy, Plan and Budget > Define End-to-End Customer Experience Strategy"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

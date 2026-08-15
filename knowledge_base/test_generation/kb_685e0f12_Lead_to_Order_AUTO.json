@@ -167,7 +167,7 @@
         }
       ],
       "expected_final_outcome": "Lead is successfully created, a sales activity is logged, and the activity is marked completed; all changes persist and are visible in the Leads work area.",
-      "tc_id": "GAP-002",
+      "tc_id": "685e0f12-001",
       "scenario_id": "GAP-2",
       "requirement_id": "GAP-2",
       "l2_process": "Sales > Pursue Leads and Opportunities > Manage Sales Activities",
@@ -175,7 +175,8 @@
         "Lead to Order > Sales > Pursue Leads and Opportunities > Manage Sales Activities"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create Customer Contract Policy and Standards - Positive Flow",
@@ -261,7 +262,7 @@
         }
       ],
       "expected_final_outcome": "Customer contract policy and standards successfully created and visible in the contract's Policy and Standards tab",
-      "tc_id": "GAP-013",
+      "tc_id": "685e0f12-002",
       "scenario_id": "GAP-13",
       "requirement_id": "GAP-13",
       "l2_process": "Sales > Manage Customer Contracts > Manage Customer Contract Policy and Standards",
@@ -269,7 +270,8 @@
         "Lead to Order > Sales > Manage Customer Contracts > Manage Customer Contract Policy and Standards"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

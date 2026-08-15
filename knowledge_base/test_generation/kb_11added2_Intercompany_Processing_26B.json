@@ -68,7 +68,8 @@
       "taxonomy_l3": [
         "Acquire to Retire > Lease Management > Manage Leased Assets > Create Lease",
         "Cloud Service Management > Optimise Business Adoption of Cloud Services > Evaluate Proposed Cloud Service Updates > Create Proposal in Response to Business event/ Opportunity"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_id": "IC-002",
@@ -100,7 +101,8 @@
       "taxonomy_l3": [
         "Record to Report > Financial Control > Capture Transactions > Post Journal Entries and Update Ledger Balances",
         "Record to Report > Financial Consolidation and Reporting > Consolidate Financial Information > Reconcile Intercompany"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     }
   ]
 }

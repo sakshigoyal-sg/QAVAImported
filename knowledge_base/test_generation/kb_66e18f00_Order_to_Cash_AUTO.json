@@ -228,7 +228,7 @@
         }
       ],
       "expected_final_outcome": "Warehouse 'Test Warehouse', Zone 'Zone A', and Stock Location 'Location 1' are successfully defined and visible in their respective lists with correct associations.",
-      "tc_id": "GAP-008",
+      "tc_id": "66e18f00-001",
       "scenario_id": "GAP-8",
       "requirement_id": "GAP-8",
       "l2_process": "Materials Management and Logistics > Manage Warehouse Administration > Define Warehouses, Zones and Stock Locations",
@@ -236,7 +236,8 @@
         "Order to Cash > Materials Management and Logistics > Manage Warehouse Administration > Define Warehouses, Zones and Stock Locations"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

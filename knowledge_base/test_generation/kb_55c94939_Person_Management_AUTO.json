@@ -143,7 +143,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Applicant Lifecycle > Manage Candidate Experience > Search Jobs",
         "Hire to Retire > Employee Lifecycle > Add Resources > Hire or Rehire an Employee"
-      ]
+      ],
+      "tc_id": "55c94939-001",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Edit Employee Basic Information",
@@ -181,7 +183,9 @@
       "taxonomy_l3": [
         "Lead to Order > Sales > Manage Trading Community Information > Manage Person Information",
         "Record to Report > Financial Control > Capture Transactions > Record and Edit Standard Journal Entries"
-      ]
+      ],
+      "tc_id": "55c94939-002",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Add New Assignment with Valid Start Date",
@@ -223,7 +227,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Track Asset Assignment and Location",
         "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Background Checks with Partner Integration"
-      ]
+      ],
+      "tc_id": "55c94939-003",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Add Assignment Missing Required Reason",
@@ -257,7 +263,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Track Asset Assignment and Location",
         "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Complete Required Maintenance"
-      ]
+      ],
+      "tc_id": "55c94939-004",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Add Assignment with Overlapping Dates",
@@ -291,7 +299,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Track Asset Assignment and Location",
         "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Background Checks with Partner Integration"
-      ]
+      ],
+      "tc_id": "55c94939-005",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Verify Assignment Tabs Appear After Adding Assignment",
@@ -321,7 +331,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Track Asset Assignment and Location",
         "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Manage Temporary Assignment"
-      ]
+      ],
+      "tc_id": "55c94939-006",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Unauthorized User Attempts to Add Assignment",
@@ -351,7 +363,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Track Asset Assignment and Location",
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Skills and Knowledge > Manage Super User Network"
-      ]
+      ],
+      "tc_id": "55c94939-007",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Manager Approval Workflow for New Hire",
@@ -385,7 +399,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Applicant Lifecycle > Onboard Resources > Complete New Hire Onboarding",
         "Hire to Retire > Employee Lifecycle > Add Resources > Hire or Rehire an Employee"
-      ]
+      ],
+      "tc_id": "55c94939-008",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create Person Record as HR Specialist",
@@ -419,7 +435,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Acquire Assets > Record Asset Acquisition",
         "Acquire to Retire > Asset Lifecycle Management > Retire Assets > Record Asset Retirement"
-      ]
+      ],
+      "tc_id": "55c94939-009",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Transfer Employee to New Department",
@@ -457,7 +475,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Track Asset Assignment and Location",
         "Hire to Retire > Employee Lifecycle > Add Resources > Hire or Rehire an Employee"
-      ]
+      ],
+      "tc_id": "55c94939-010",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Terminate Employee Assignment",
@@ -495,7 +515,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Employee Lifecycle > Manage Separations > Terminate Employee Work Relationship",
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Track Asset Assignment and Location"
-      ]
+      ],
+      "tc_id": "55c94939-011",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create Performance Document for Suspended Worker",
@@ -533,7 +555,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Talent Lifecycle > Manage Worker Performance > Evaluate Worker Performance",
         "Acquire to Retire > Asset Lifecycle Management > Analyze Asset Lifecycle Management > Analyze Asset Lifecycle Management Performance"
-      ]
+      ],
+      "tc_id": "55c94939-012",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Performance Document Updates Person Profile Competency",
@@ -567,7 +591,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Analyze Asset Lifecycle Management > Analyze Asset Lifecycle Management Performance",
         "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Portfolio > Prioritise and Update OCA Services Roadmap"
-      ]
+      ],
+      "tc_id": "55c94939-013",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Reconcile Assignment Count After Bulk Add",
@@ -597,7 +623,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Track Asset Assignment and Location",
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Report and Reconcile Asset Activities"
-      ]
+      ],
+      "tc_id": "55c94939-014",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Validate Business Unit Requirement for Employee Type",
@@ -627,7 +655,9 @@
       "taxonomy_l3": [
         "Record to Report > Financial Control > Maintain Accounting Master Data > Maintain Business Unit Data",
         "Acquire to Retire > Asset Lifecycle Management > Acquire Assets > Record Asset Acquisition"
-      ]
+      ],
+      "tc_id": "55c94939-015",
+      "lifecycle_status": "Generated"
     }
   ],
   "review_status": "approved",

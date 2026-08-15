@@ -169,7 +169,7 @@
         }
       ],
       "expected_final_outcome": "External provider is successfully created, verified, edited, and deactivated, demonstrating full functional coverage of the Manage External Providers process",
-      "tc_id": "GAP-006",
+      "tc_id": "10d889ee-001",
       "scenario_id": "GAP-6",
       "requirement_id": "GAP-6",
       "l2_process": "Talent Lifecycle > Manage Learning Programs > Manage External Providers",
@@ -177,7 +177,8 @@
         "Hire to Retire > Talent Lifecycle > Manage Learning Programs > Manage External Providers"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

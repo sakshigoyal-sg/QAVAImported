@@ -80,7 +80,8 @@
       "taxonomy_l3": [
         "Source to Pay > Purchasing > Manage Requisitions > Create Requisition",
         "Source to Pay > Purchasing > Manage Purchase Orders > Create Purchase Order"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_id": "PURCH-002",
@@ -136,7 +137,8 @@
       "taxonomy_l3": [
         "Source to Pay > Purchasing > Manage Purchase Orders > Create Purchase Order",
         "Source to Pay > Purchasing > Manage Requisitions > Create Requisition"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_id": "PURCH-003",
@@ -168,7 +170,8 @@
       "taxonomy_l3": [
         "Source to Pay > Purchasing > Manage Purchase Orders > Create Purchase Order",
         "Source to Pay > Purchasing > Manage Purchase Orders > Approve Purchase Order"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     }
   ]
 }

@@ -153,7 +153,7 @@
         }
       ],
       "expected_final_outcome": "Manufacturing finished goods are successfully put away, inventory on\u2011hand is updated, and the receipt status reflects \"Put Away\"",
-      "tc_id": "GAP-008",
+      "tc_id": "338123f4-001",
       "scenario_id": "GAP-8",
       "requirement_id": "GAP-8",
       "l2_process": "Materials Management and Logistics > Manage Value-Added Services > Put Away Manufacturing Finished Goods",
@@ -161,7 +161,8 @@
         "Order to Cash > Materials Management and Logistics > Manage Value-Added Services > Put Away Manufacturing Finished Goods"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

@@ -22,7 +22,7 @@
   },
   "test_cases": [
     {
-      "tc_name": "Create and Submit Configured Item with Valid Data — Configure to Order",
+      "tc_name": "Create and Submit Configured Item with Valid Data \u2014 Configure to Order",
       "test_type": "Positive",
       "priority": "P2",
       "preconditions": [
@@ -72,10 +72,12 @@
           "expected_result": "Configured Item status changes to Active, Submitted, or Approved as expected"
         }
       ],
-      "expected_final_outcome": "Configured Item is successfully created and submitted in Configure to Order. Status reflects successful processing and record is visible in the Configure to Order list view."
+      "expected_final_outcome": "Configured Item is successfully created and submitted in Configure to Order. Status reflects successful processing and record is visible in the Configure to Order list view.",
+      "tc_id": "kb_110c4-001",
+      "lifecycle_status": "Generated"
     },
     {
-      "tc_name": "Submit Configured Item Without Required Model Item — Configure to Order",
+      "tc_name": "Submit Configured Item Without Required Model Item \u2014 Configure to Order",
       "test_type": "Negative",
       "priority": "P2",
       "preconditions": [
@@ -125,10 +127,12 @@
           "expected_result": "System displays validation error: 'Model Item is required.' Record is NOT saved. User remains on the form."
         }
       ],
-      "expected_final_outcome": "Oracle Fusion prevents submission of Configured Item without the required Model Item. An inline or banner validation error is shown and the record is not persisted."
+      "expected_final_outcome": "Oracle Fusion prevents submission of Configured Item without the required Model Item. An inline or banner validation error is shown and the record is not persisted.",
+      "tc_id": "kb_110c4-002",
+      "lifecycle_status": "Generated"
     },
     {
-      "tc_name": "Configure Item with All Optional Components Selected (Maximum Configuration) — Configure to Order",
+      "tc_name": "Configure Item with All Optional Components Selected (Maximum Configuration) \u2014 Configure to Order",
       "test_type": "Boundary",
       "priority": "P3",
       "preconditions": [
@@ -178,7 +182,9 @@
           "expected_result": "System either accepts the boundary input with correct record creation, or displays a clear, user-friendly error indicating the boundary limit"
         }
       ],
-      "expected_final_outcome": "Oracle Fusion handles the boundary condition for Configured Item gracefully — either persisting valid boundary data or returning a descriptive validation message without crashing or losing data."
+      "expected_final_outcome": "Oracle Fusion handles the boundary condition for Configured Item gracefully \u2014 either persisting valid boundary data or returning a descriptive validation message without crashing or losing data.",
+      "tc_id": "kb_110c4-003",
+      "lifecycle_status": "Generated"
     }
   ]
 }

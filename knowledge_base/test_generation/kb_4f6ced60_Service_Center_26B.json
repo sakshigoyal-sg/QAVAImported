@@ -22,7 +22,7 @@
   },
   "test_cases": [
     {
-      "tc_name": "Create and Submit Service Request with Valid Data — Service Center",
+      "tc_name": "Create and Submit Service Request with Valid Data \u2014 Service Center",
       "test_type": "Positive",
       "priority": "P2",
       "preconditions": [
@@ -72,10 +72,12 @@
           "expected_result": "Service Request status changes to Active, Submitted, or Approved as expected"
         }
       ],
-      "expected_final_outcome": "Service Request is successfully created and submitted in Service Center. Status reflects successful processing and record is visible in the Service Center list view."
+      "expected_final_outcome": "Service Request is successfully created and submitted in Service Center. Status reflects successful processing and record is visible in the Service Center list view.",
+      "tc_id": "kb_4f6ce-001",
+      "lifecycle_status": "Generated"
     },
     {
-      "tc_name": "Submit Service Request Without Required Problem Description — Service Center",
+      "tc_name": "Submit Service Request Without Required Problem Description \u2014 Service Center",
       "test_type": "Negative",
       "priority": "P2",
       "preconditions": [
@@ -125,10 +127,12 @@
           "expected_result": "System displays validation error: 'Problem Description is required.' Record is NOT saved. User remains on the form."
         }
       ],
-      "expected_final_outcome": "Oracle Fusion prevents submission of Service Request without the required Problem Description. An inline or banner validation error is shown and the record is not persisted."
+      "expected_final_outcome": "Oracle Fusion prevents submission of Service Request without the required Problem Description. An inline or banner validation error is shown and the record is not persisted.",
+      "tc_id": "kb_4f6ce-002",
+      "lifecycle_status": "Generated"
     },
     {
-      "tc_name": "Create Service Request and Immediately Merge with Existing Duplicate Request — Service Center",
+      "tc_name": "Create Service Request and Immediately Merge with Existing Duplicate Request \u2014 Service Center",
       "test_type": "Boundary",
       "priority": "P3",
       "preconditions": [
@@ -178,7 +182,9 @@
           "expected_result": "System either accepts the boundary input with correct record creation, or displays a clear, user-friendly error indicating the boundary limit"
         }
       ],
-      "expected_final_outcome": "Oracle Fusion handles the boundary condition for Service Request gracefully — either persisting valid boundary data or returning a descriptive validation message without crashing or losing data."
+      "expected_final_outcome": "Oracle Fusion handles the boundary condition for Service Request gracefully \u2014 either persisting valid boundary data or returning a descriptive validation message without crashing or losing data.",
+      "tc_id": "kb_4f6ce-003",
+      "lifecycle_status": "Generated"
     }
   ]
 }

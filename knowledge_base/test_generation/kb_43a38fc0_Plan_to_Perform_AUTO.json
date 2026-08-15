@@ -14,8 +14,8 @@
     "doc_type": "l3_gap_closure",
     "provider": "groq",
     "model": "llama-3.3-70b-versatile",
-    "source_filename": "Plan to Perform — Bulk Coverage Gap Closure",
-    "process_name": "Plan to Perform — Coverage Gap Closure"
+    "source_filename": "Plan to Perform \u2014 Bulk Coverage Gap Closure",
+    "process_name": "Plan to Perform \u2014 Coverage Gap Closure"
   },
   "keywords": [
     "plan to perform",
@@ -24,7 +24,7 @@
   ],
   "summary": "Baseline test cases closing L3 taxonomy coverage gaps for Plan to Perform.",
   "requirements": {
-    "process_name": "Plan to Perform — Coverage Gap Closure",
+    "process_name": "Plan to Perform \u2014 Coverage Gap Closure",
     "module": "Plan to Perform",
     "release": "AUTO",
     "functional_requirements": [
@@ -194,7 +194,8 @@
       "l2_process": "Planning, Budgeting and Forecasting > Define Business Strategy > Establish Business Goals and Objectives (Offline)",
       "taxonomy_l3": [
         "Plan to Perform > Planning, Budgeting and Forecasting > Define Business Strategy > Establish Business Goals and Objectives (Offline)"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Define Enterprise Performance Measurements",
@@ -254,7 +255,8 @@
       "l2_process": "Planning, Budgeting and Forecasting > Define Business Strategy > Define Enterprise Performance Measurements (Offline)",
       "taxonomy_l3": [
         "Plan to Perform > Planning, Budgeting and Forecasting > Define Business Strategy > Define Enterprise Performance Measurements (Offline)"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Formulate Planning Model",
@@ -314,7 +316,8 @@
       "l2_process": "Planning, Budgeting and Forecasting > Define Business Strategy > Formulate Planning Model",
       "taxonomy_l3": [
         "Plan to Perform > Planning, Budgeting and Forecasting > Define Business Strategy > Formulate Planning Model"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Define Strategic Goals",
@@ -374,7 +377,8 @@
       "l2_process": "Planning, Budgeting and Forecasting > Create Strategic Plans > Define Strategic Goals",
       "taxonomy_l3": [
         "Plan to Perform > Planning, Budgeting and Forecasting > Create Strategic Plans > Define Strategic Goals"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Perform Scenario Modeling and Impact Analysis",
@@ -434,7 +438,8 @@
       "l2_process": "Planning, Budgeting and Forecasting > Create Strategic Plans > Perform Scenario Modeling and Impact Analysis",
       "taxonomy_l3": [
         "Plan to Perform > Planning, Budgeting and Forecasting > Create Strategic Plans > Perform Scenario Modeling and Impact Analysis"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Allocate Strategic Goals Across Orgs",
@@ -494,7 +499,8 @@
       "l2_process": "Planning, Budgeting and Forecasting > Create Strategic Plans > Allocate Goals Across Organizations and Lines of Business",
       "taxonomy_l3": [
         "Plan to Perform > Planning, Budgeting and Forecasting > Create Strategic Plans > Allocate Goals Across Organizations and Lines of Business"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Manage Plans and Determine KPIs",
@@ -554,7 +560,8 @@
       "l2_process": "Planning, Budgeting and Forecasting > Create and Distribute Plans and Budgets > Manage Plans and Determine Main KPIs",
       "taxonomy_l3": [
         "Plan to Perform > Planning, Budgeting and Forecasting > Create and Distribute Plans and Budgets > Manage Plans and Determine Main KPIs"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create Workforce Plan",
@@ -614,7 +621,8 @@
       "l2_process": "Planning, Budgeting and Forecasting > Create and Distribute Plans and Budgets > Create Workforce Plans",
       "taxonomy_l3": [
         "Plan to Perform > Planning, Budgeting and Forecasting > Create and Distribute Plans and Budgets > Create Workforce Plans"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create Project Portfolio Plan",
@@ -674,7 +682,8 @@
       "l2_process": "Planning, Budgeting and Forecasting > Create and Distribute Plans and Budgets > Create Project Portfolio Plans",
       "taxonomy_l3": [
         "Plan to Perform > Planning, Budgeting and Forecasting > Create and Distribute Plans and Budgets > Create Project Portfolio Plans"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create Capital Plan",
@@ -734,7 +743,8 @@
       "l2_process": "Planning, Budgeting and Forecasting > Create and Distribute Plans and Budgets > Create Capital Plans",
       "taxonomy_l3": [
         "Plan to Perform > Planning, Budgeting and Forecasting > Create and Distribute Plans and Budgets > Create Capital Plans"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create Operational Plan",
@@ -794,7 +804,8 @@
       "l2_process": "Planning, Budgeting and Forecasting > Create and Distribute Plans and Budgets > Create Operational Plans",
       "taxonomy_l3": [
         "Plan to Perform > Planning, Budgeting and Forecasting > Create and Distribute Plans and Budgets > Create Operational Plans"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create Financial Plan",
@@ -854,7 +865,8 @@
       "l2_process": "Planning, Budgeting and Forecasting > Create and Distribute Plans and Budgets > Create Financial Plans",
       "taxonomy_l3": [
         "Plan to Perform > Planning, Budgeting and Forecasting > Create and Distribute Plans and Budgets > Create Financial Plans"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Validate and Reconcile Plan",
@@ -915,7 +927,8 @@
       "l2_process": "Planning, Budgeting and Forecasting > Create and Distribute Plans and Budgets > Validate and Reconcile Plans",
       "taxonomy_l3": [
         "Plan to Perform > Planning, Budgeting and Forecasting > Create and Distribute Plans and Budgets > Validate and Reconcile Plans"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Monitor and Manage Budgets Submission",
@@ -976,7 +989,8 @@
       "l2_process": "Planning, Budgeting and Forecasting > Create and Distribute Plans and Budgets > Monitor and Manage Budgets Submission Process",
       "taxonomy_l3": [
         "Plan to Perform > Planning, Budgeting and Forecasting > Create and Distribute Plans and Budgets > Monitor and Manage Budgets Submission Process"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Consolidate Financial Plans",
@@ -1037,7 +1051,8 @@
       "l2_process": "Planning, Budgeting and Forecasting > Create and Distribute Plans and Budgets > Consolidate Financial Plans",
       "taxonomy_l3": [
         "Plan to Perform > Planning, Budgeting and Forecasting > Create and Distribute Plans and Budgets > Consolidate Financial Plans"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Manage Actual Data in Forecast Test",
@@ -1097,7 +1112,8 @@
       "l2_process": "Planning, Budgeting and Forecasting > Create and Update Financial Forecasts > Manage Actual Data in Forecast",
       "taxonomy_l3": [
         "Plan to Perform > Planning, Budgeting and Forecasting > Create and Update Financial Forecasts > Manage Actual Data in Forecast"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create Workforce Forecast Test",
@@ -1157,7 +1173,8 @@
       "l2_process": "Planning, Budgeting and Forecasting > Create and Update Financial Forecasts > Create Workforce Forecasts",
       "taxonomy_l3": [
         "Plan to Perform > Planning, Budgeting and Forecasting > Create and Update Financial Forecasts > Create Workforce Forecasts"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create Project Portfolio Forecast Test",
@@ -1217,7 +1234,8 @@
       "l2_process": "Planning, Budgeting and Forecasting > Create and Update Financial Forecasts > Create Project Portfolio Forecasts",
       "taxonomy_l3": [
         "Plan to Perform > Planning, Budgeting and Forecasting > Create and Update Financial Forecasts > Create Project Portfolio Forecasts"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create Capital Forecast Test",
@@ -1277,7 +1295,8 @@
       "l2_process": "Planning, Budgeting and Forecasting > Create and Update Financial Forecasts > Create Capital Forecasts",
       "taxonomy_l3": [
         "Plan to Perform > Planning, Budgeting and Forecasting > Create and Update Financial Forecasts > Create Capital Forecasts"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create Operational Forecast Test",
@@ -1337,7 +1356,8 @@
       "l2_process": "Planning, Budgeting and Forecasting > Create and Update Financial Forecasts > Create Operational Forecasts",
       "taxonomy_l3": [
         "Plan to Perform > Planning, Budgeting and Forecasting > Create and Update Financial Forecasts > Create Operational Forecasts"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create Financial Forecast",
@@ -1397,7 +1417,8 @@
       "l2_process": "Planning, Budgeting and Forecasting > Create and Update Financial Forecasts > Create Financial Forecasts",
       "taxonomy_l3": [
         "Plan to Perform > Planning, Budgeting and Forecasting > Create and Update Financial Forecasts > Create Financial Forecasts"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Analyze Forecast Trends",
@@ -1458,7 +1479,8 @@
       "l2_process": "Planning, Budgeting and Forecasting > Create and Update Financial Forecasts > Analyze Forecast Trends",
       "taxonomy_l3": [
         "Plan to Perform > Planning, Budgeting and Forecasting > Create and Update Financial Forecasts > Analyze Forecast Trends"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Consolidate Financial Forecasts",
@@ -1519,7 +1541,8 @@
       "l2_process": "Planning, Budgeting and Forecasting > Create and Update Financial Forecasts > Consolidate Financial Forecasts",
       "taxonomy_l3": [
         "Plan to Perform > Planning, Budgeting and Forecasting > Create and Update Financial Forecasts > Consolidate Financial Forecasts"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Monitor Enterprise Performance KPIs",
@@ -1579,7 +1602,8 @@
       "l2_process": "Reporting and Analysis > Manage Enterprise Performance > Monitor Enterprise Performance KPIs",
       "taxonomy_l3": [
         "Plan to Perform > Reporting and Analysis > Manage Enterprise Performance > Monitor Enterprise Performance KPIs"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Generate Enterprise Performance Intelligence",
@@ -1639,7 +1663,8 @@
       "l2_process": "Reporting and Analysis > Manage Enterprise Performance > Generate Enterprise Performance Intelligence",
       "taxonomy_l3": [
         "Plan to Perform > Reporting and Analysis > Manage Enterprise Performance > Generate Enterprise Performance Intelligence"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create New Business Decision",
@@ -1699,7 +1724,8 @@
       "l2_process": "Reporting and Analysis > Manage Enterprise Performance > Manage Business Decisions (Offline)",
       "taxonomy_l3": [
         "Plan to Perform > Reporting and Analysis > Manage Enterprise Performance > Manage Business Decisions (Offline)"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     }
   ]
 }

@@ -172,7 +172,7 @@
         }
       ],
       "expected_final_outcome": "Requisition REQ-001234 is successfully amended with updated quantity and remains in In Process status",
-      "tc_id": "GAP-001",
+      "tc_id": "2ae3f685-001",
       "scenario_id": "GAP-1",
       "requirement_id": "GAP-1",
       "l2_process": "Purchasing > Manage Requisitions > Amend Requisition",
@@ -180,7 +180,8 @@
         "Source to Pay > Purchasing > Manage Requisitions > Amend Requisition"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create Internal Material Transfer Requisition - Positive Flow",
@@ -268,7 +269,7 @@
         }
       ],
       "expected_final_outcome": "Internal Material Transfer Requisition is successfully created, approved, and its details (item, quantity, source and destination locations) are recorded correctly in the system",
-      "tc_id": "GAP-002",
+      "tc_id": "2ae3f685-002",
       "scenario_id": "GAP-2",
       "requirement_id": "GAP-2",
       "l2_process": "Purchasing > Manage Requisitions > Internal Material Transfer Requisition",
@@ -276,7 +277,8 @@
         "Source to Pay > Purchasing > Manage Requisitions > Internal Material Transfer Requisition"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Receive Goods for Approved Purchase Order",
@@ -363,7 +365,7 @@
         }
       ],
       "expected_final_outcome": "Goods are successfully received against the approved purchase order, inventory is updated accordingly, and the PO status reflects the receipt without any errors.",
-      "tc_id": "GAP-003",
+      "tc_id": "2ae3f685-003",
       "scenario_id": "GAP-3",
       "requirement_id": "GAP-3",
       "l2_process": "Purchasing > Track and Manage Delivery of Goods and Services > Receive Goods or Service",
@@ -371,7 +373,8 @@
         "Source to Pay > Purchasing > Track and Manage Delivery of Goods and Services > Receive Goods or Service"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create and Verify Receipt for PO",
@@ -457,7 +460,7 @@
         }
       ],
       "expected_final_outcome": "Receipt is successfully created for PO #PO12345, line items show correct received quantities, and PO status updates to reflect the receipt",
-      "tc_id": "GAP-004",
+      "tc_id": "2ae3f685-004",
       "scenario_id": "GAP-4",
       "requirement_id": "GAP-4",
       "l2_process": "Purchasing > Track and Manage Delivery of Goods and Services > Manage Receipts",
@@ -465,7 +468,8 @@
         "Source to Pay > Purchasing > Track and Manage Delivery of Goods and Services > Manage Receipts"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Dispatch Purchase Order - Positive Flow",
@@ -535,7 +539,7 @@
         }
       ],
       "expected_final_outcome": "Purchase order PO123456 is successfully dispatched; inventory is reduced by 100 units, and the PO status reflects the completed dispatch.",
-      "tc_id": "GAP-005",
+      "tc_id": "2ae3f685-005",
       "scenario_id": "GAP-5",
       "requirement_id": "GAP-5",
       "l2_process": "Purchasing > Manage Purchase Orders > Dispatch Purchase Order",
@@ -543,7 +547,8 @@
         "Source to Pay > Purchasing > Manage Purchase Orders > Dispatch Purchase Order"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create and Complete Purchase Order Lifecycle",
@@ -630,7 +635,7 @@
         }
       ],
       "expected_final_outcome": "Purchase order is successfully created, approved, receipt recorded, invoiced, and closed, confirming the complete PO lifecycle functions as expected",
-      "tc_id": "GAP-006",
+      "tc_id": "2ae3f685-006",
       "scenario_id": "GAP-6",
       "requirement_id": "GAP-6",
       "l2_process": "Purchasing > Manage Purchase Orders > Manage Purchase Order Lifecycle",
@@ -638,7 +643,8 @@
         "Source to Pay > Purchasing > Manage Purchase Orders > Manage Purchase Order Lifecycle"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Amend Purchase Order - Update Quantity and Add Line Item",
@@ -724,7 +730,7 @@
         }
       ],
       "expected_final_outcome": "Purchase order PO12345 is successfully amended: quantity of existing line updated to 150, new line item for Office Chair added, total amount reflected accordingly, and the PO remains in 'Open' status ready for further processing",
-      "tc_id": "GAP-007",
+      "tc_id": "2ae3f685-007",
       "scenario_id": "GAP-7",
       "requirement_id": "GAP-7",
       "l2_process": "Purchasing > Manage Purchase Orders > Amend Purchase Order",
@@ -732,7 +738,8 @@
         "Source to Pay > Purchasing > Manage Purchase Orders > Amend Purchase Order"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create and EDI\u2011Transmit Purchase Order for EDI\u2011Enabled Supplier",
@@ -835,7 +842,7 @@
         }
       ],
       "expected_final_outcome": "Purchase order is created, approved, successfully transmitted via EDI to the supplier, and the system records a Completed EDI status, providing full end\u2011to\u2011end coverage of the Manage Purchase Order Lifecycle EDI interface",
-      "tc_id": "GAP-008",
+      "tc_id": "2ae3f685-008",
       "scenario_id": "GAP-8",
       "requirement_id": "GAP-8",
       "l2_process": "Purchasing > Manage Purchase Orders > Manage Purchase Order Lifecycle Electronic Data Interface (EDI)",
@@ -843,7 +850,8 @@
         "Source to Pay > Purchasing > Manage Purchase Orders > Manage Purchase Order Lifecycle Electronic Data Interface (EDI)"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Approve Purchase Order in Manage Purchase Order Lifecycle",
@@ -929,7 +937,7 @@
         }
       ],
       "expected_final_outcome": "Purchase order PO12345 is successfully moved from Draft to Approved status, confirming that the Manage Purchase Order Lifecycle process works as expected for non\u2011EDI orders.",
-      "tc_id": "GAP-009",
+      "tc_id": "2ae3f685-009",
       "scenario_id": "GAP-9",
       "requirement_id": "GAP-9",
       "l2_process": "Purchasing > Manage Purchase Orders > Manage Purchase Order Lifecycle (Non-EDI)",
@@ -937,7 +945,8 @@
         "Source to Pay > Purchasing > Manage Purchase Orders > Manage Purchase Order Lifecycle (Non-EDI)"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Issue New Procurement Card to Employee",
@@ -1016,7 +1025,7 @@
         }
       ],
       "expected_final_outcome": "Procurement card is successfully issued to the employee, appears as active in the system with the correct limit and program assignment",
-      "tc_id": "GAP-010",
+      "tc_id": "2ae3f685-010",
       "scenario_id": "GAP-10",
       "requirement_id": "GAP-10",
       "l2_process": "Purchasing > Manage Procurement Cards > Issue Procurement Cards",
@@ -1024,7 +1033,8 @@
         "Source to Pay > Purchasing > Manage Procurement Cards > Issue Procurement Cards"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

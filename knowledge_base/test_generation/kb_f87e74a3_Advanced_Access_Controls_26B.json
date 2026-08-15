@@ -22,7 +22,7 @@
   },
   "test_cases": [
     {
-      "tc_name": "Create and Submit Access Control Point with Valid Data — Advanced Access Controls",
+      "tc_name": "Create and Submit Access Control Point with Valid Data \u2014 Advanced Access Controls",
       "test_type": "Positive",
       "priority": "P2",
       "preconditions": [
@@ -72,10 +72,12 @@
           "expected_result": "Access Control Point status changes to Active, Submitted, or Approved as expected"
         }
       ],
-      "expected_final_outcome": "Access Control Point is successfully created and submitted in Advanced Access Controls. Status reflects successful processing and record is visible in the Advanced Access Controls list view."
+      "expected_final_outcome": "Access Control Point is successfully created and submitted in Advanced Access Controls. Status reflects successful processing and record is visible in the Advanced Access Controls list view.",
+      "tc_id": "kb_f87e7-001",
+      "lifecycle_status": "Generated"
     },
     {
-      "tc_name": "Submit Access Control Point Without Required Business Object — Advanced Access Controls",
+      "tc_name": "Submit Access Control Point Without Required Business Object \u2014 Advanced Access Controls",
       "test_type": "Negative",
       "priority": "P2",
       "preconditions": [
@@ -125,10 +127,12 @@
           "expected_result": "System displays validation error: 'Business Object is required.' Record is NOT saved. User remains on the form."
         }
       ],
-      "expected_final_outcome": "Oracle Fusion prevents submission of Access Control Point without the required Business Object. An inline or banner validation error is shown and the record is not persisted."
+      "expected_final_outcome": "Oracle Fusion prevents submission of Access Control Point without the required Business Object. An inline or banner validation error is shown and the record is not persisted.",
+      "tc_id": "kb_f87e7-002",
+      "lifecycle_status": "Generated"
     },
     {
-      "tc_name": "Create Access Control Point with Maximum Number of Conditions (20 Conditions) — Advanced Access Controls",
+      "tc_name": "Create Access Control Point with Maximum Number of Conditions (20 Conditions) \u2014 Advanced Access Controls",
       "test_type": "Boundary",
       "priority": "P3",
       "preconditions": [
@@ -178,7 +182,9 @@
           "expected_result": "System either accepts the boundary input with correct record creation, or displays a clear, user-friendly error indicating the boundary limit"
         }
       ],
-      "expected_final_outcome": "Oracle Fusion handles the boundary condition for Access Control Point gracefully — either persisting valid boundary data or returning a descriptive validation message without crashing or losing data."
+      "expected_final_outcome": "Oracle Fusion handles the boundary condition for Access Control Point gracefully \u2014 either persisting valid boundary data or returning a descriptive validation message without crashing or losing data.",
+      "tc_id": "kb_f87e7-003",
+      "lifecycle_status": "Generated"
     }
   ]
 }

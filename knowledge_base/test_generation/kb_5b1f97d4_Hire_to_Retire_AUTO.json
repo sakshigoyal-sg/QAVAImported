@@ -169,7 +169,7 @@
         }
       ],
       "expected_final_outcome": "A new curriculum \"New Hire Orientation 2024\" is successfully created, populated with the selected learning modules, activated, and visible as an active curriculum in the Manage Curriculum list",
-      "tc_id": "GAP-009",
+      "tc_id": "5b1f97d4-001",
       "scenario_id": "GAP-9",
       "requirement_id": "GAP-9",
       "l2_process": "Talent Lifecycle > Manage Learning Programs > Manage Curriculum",
@@ -177,7 +177,8 @@
         "Hire to Retire > Talent Lifecycle > Manage Learning Programs > Manage Curriculum"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

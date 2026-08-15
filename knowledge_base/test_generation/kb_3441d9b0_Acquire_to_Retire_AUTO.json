@@ -101,7 +101,8 @@
         "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Define Maintainable Asset"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Define Maintainable Asset with Missing Asset Name",
@@ -154,7 +155,8 @@
         "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Define Maintainable Asset"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Define Duplicate Maintainable Asset",
@@ -208,7 +210,8 @@
         "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Define Maintainable Asset"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Define Maintainable Asset with Maximum Asset Description Length",
@@ -261,7 +264,8 @@
         "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Define Maintainable Asset"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Define Maintainable Asset as Inventory Manager",
@@ -306,7 +310,8 @@
         "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Define Maintainable Asset"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ],
   "review_status": "approved",

@@ -143,7 +143,7 @@
         }
       ],
       "expected_final_outcome": "The interview is successfully managed and the candidate's lifecycle is updated",
-      "tc_id": "GAP-001",
+      "tc_id": "e452d222-001",
       "scenario_id": "GAP-1",
       "requirement_id": "GAP-1",
       "l2_process": "Applicant Lifecycle > Manage Candidate Lifecycle > Manage Interviews",
@@ -151,7 +151,8 @@
         "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Interviews"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Extend and Accept Job Offer",
@@ -221,7 +222,7 @@
         }
       ],
       "expected_final_outcome": "The job offer is extended and accepted successfully, and the candidate's new hire information is updated correctly",
-      "tc_id": "GAP-002",
+      "tc_id": "e452d222-002",
       "scenario_id": "GAP-2",
       "requirement_id": "GAP-2",
       "l2_process": "Applicant Lifecycle > Manage Candidate Lifecycle > Extend and Accept Offers",
@@ -229,7 +230,8 @@
         "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Extend and Accept Offers"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Onboard Resource Move to HR",
@@ -283,7 +285,7 @@
         }
       ],
       "expected_final_outcome": "The new hire is successfully onboarded and moved to HR with an active status",
-      "tc_id": "GAP-003",
+      "tc_id": "e452d222-003",
       "scenario_id": "GAP-3",
       "requirement_id": "GAP-3",
       "l2_process": "Applicant Lifecycle > Onboard Resources > Move to HR",
@@ -291,7 +293,8 @@
         "Hire to Retire > Applicant Lifecycle > Onboard Resources > Move to HR"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Onboard Resource Onboarding Journey",
@@ -344,7 +347,7 @@
         }
       ],
       "expected_final_outcome": "Onboarding journey is successfully created and assigned to the new hire, with the status updated to 'In Progress'",
-      "tc_id": "GAP-004",
+      "tc_id": "e452d222-004",
       "scenario_id": "GAP-4",
       "requirement_id": "GAP-4",
       "l2_process": "Applicant Lifecycle > Onboard Resources > Manage Onboarding Journeys",
@@ -352,7 +355,8 @@
         "Hire to Retire > Applicant Lifecycle > Onboard Resources > Manage Onboarding Journeys"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Complete Crossboarding Tasks for New Hire",
@@ -414,7 +418,7 @@
         }
       ],
       "expected_final_outcome": "Crossboarding tasks are completed successfully for the new hire, and the onboarding workflow is updated to reflect the completion of these tasks",
-      "tc_id": "GAP-005",
+      "tc_id": "e452d222-005",
       "scenario_id": "GAP-5",
       "requirement_id": "GAP-5",
       "l2_process": "Applicant Lifecycle > Onboard Resources > Complete Crossboarding Tasks",
@@ -422,7 +426,8 @@
         "Hire to Retire > Applicant Lifecycle > Onboard Resources > Complete Crossboarding Tasks"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Analyze Recruiting Effectiveness",
@@ -483,7 +488,7 @@
         }
       ],
       "expected_final_outcome": "The system successfully displays the recruiting effectiveness metrics and allows the user to analyze the data",
-      "tc_id": "GAP-006",
+      "tc_id": "e452d222-006",
       "scenario_id": "GAP-6",
       "requirement_id": "GAP-6",
       "l2_process": "Applicant Lifecycle > Analyze Recruiting > Analyze Recruiting Effectiveness",
@@ -491,7 +496,8 @@
         "Hire to Retire > Applicant Lifecycle > Analyze Recruiting > Analyze Recruiting Effectiveness"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Manage Enterprise Structures Test",
@@ -543,7 +549,7 @@
         }
       ],
       "expected_final_outcome": "The user is able to successfully create, edit, and delete an Enterprise Structure",
-      "tc_id": "GAP-007",
+      "tc_id": "e452d222-007",
       "scenario_id": "GAP-7",
       "requirement_id": "GAP-7",
       "l2_process": "Employee Lifecycle > Plan Workforce Deployment > Manage Enterprise Structures",
@@ -551,7 +557,8 @@
         "Hire to Retire > Employee Lifecycle > Plan Workforce Deployment > Manage Enterprise Structures"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create and Manage Organizational Structure",
@@ -612,7 +619,7 @@
         }
       ],
       "expected_final_outcome": "A new organizational structure is created and deployed with a department and assigned jobs",
-      "tc_id": "GAP-008",
+      "tc_id": "e452d222-008",
       "scenario_id": "GAP-8",
       "requirement_id": "GAP-8",
       "l2_process": "Employee Lifecycle > Plan Workforce Deployment > Manage Organizational Structures",
@@ -620,7 +627,8 @@
         "Hire to Retire > Employee Lifecycle > Plan Workforce Deployment > Manage Organizational Structures"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create and Manage Division",
@@ -673,7 +681,7 @@
         }
       ],
       "expected_final_outcome": "A new division is created and updated successfully, and the updated division details are displayed correctly",
-      "tc_id": "GAP-009",
+      "tc_id": "e452d222-009",
       "scenario_id": "GAP-9",
       "requirement_id": "GAP-9",
       "l2_process": "Employee Lifecycle > Plan Workforce Deployment > Manage Divisions",
@@ -681,7 +689,8 @@
         "Hire to Retire > Employee Lifecycle > Plan Workforce Deployment > Manage Divisions"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create and Manage Department",
@@ -734,7 +743,7 @@
         }
       ],
       "expected_final_outcome": "The user is able to successfully create, update, and delete departments, and the changes are reflected in the list of departments.",
-      "tc_id": "GAP-010",
+      "tc_id": "e452d222-010",
       "scenario_id": "GAP-10",
       "requirement_id": "GAP-10",
       "l2_process": "Employee Lifecycle > Plan Workforce Deployment > Manage Departments",
@@ -742,7 +751,8 @@
         "Hire to Retire > Employee Lifecycle > Plan Workforce Deployment > Manage Departments"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

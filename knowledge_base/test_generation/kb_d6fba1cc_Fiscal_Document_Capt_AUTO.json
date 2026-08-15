@@ -129,7 +129,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Applicant Lifecycle > Manage Candidate Experience > Search Jobs",
         "Hire to Retire > Employee Lifecycle > Provide Employee Help Desk Support > Capture Issue"
-      ]
+      ],
+      "tc_id": "d6fba1cc-001",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "File Capture Status",
@@ -155,7 +157,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Employee Lifecycle > Provide Employee Help Desk Support > Capture Issue",
         "Lead to Order > Sales > Manage Seller Negotiations > Capture Bidder Response"
-      ]
+      ],
+      "tc_id": "d6fba1cc-002",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Status Summary",
@@ -181,7 +185,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Employee Lifecycle > Provide Employee Help Desk Support > Capture Issue",
         "Lead to Order > Sales > Manage Seller Negotiations > Capture Bidder Response"
-      ]
+      ],
+      "tc_id": "d6fba1cc-003",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Invoice Ingestion Failure",
@@ -207,7 +213,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Employee Lifecycle > Provide Employee Help Desk Support > Capture Issue",
         "Lead to Order > Sales > Manage Seller Negotiations > Capture Bidder Response"
-      ]
+      ],
+      "tc_id": "d6fba1cc-004",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Document Sequencing",
@@ -233,7 +241,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Employee Lifecycle > Provide Employee Help Desk Support > Capture Issue",
         "Lead to Order > Sales > Manage Seller Negotiations > Capture Bidder Response"
-      ]
+      ],
+      "tc_id": "d6fba1cc-005",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Year-End Documents",
@@ -259,7 +269,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Employee Lifecycle > Manage Workforce Records > Manage Documents of Record",
         "Hire to Retire > Employee Lifecycle > Provide Employee Help Desk Support > Capture Issue"
-      ]
+      ],
+      "tc_id": "d6fba1cc-006",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Capture Configuration",
@@ -285,7 +297,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Configuration Updates",
         "Hire to Retire > Employee Lifecycle > Provide Employee Help Desk Support > Capture Issue"
-      ]
+      ],
+      "tc_id": "d6fba1cc-007",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Stream Setup",
@@ -311,7 +325,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Employee Lifecycle > Provide Employee Help Desk Support > Capture Issue",
         "Lead to Order > Sales > Manage Seller Negotiations > Capture Bidder Response"
-      ]
+      ],
+      "tc_id": "d6fba1cc-008",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Invoice Processing",
@@ -337,7 +353,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Employee Lifecycle > Manage Absences > Manage Absence Processing",
         "Hire to Retire > Employee Lifecycle > Provide Employee Help Desk Support > Capture Issue"
-      ]
+      ],
+      "tc_id": "d6fba1cc-009",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Error Handling",
@@ -363,7 +381,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Employee Lifecycle > Provide Employee Help Desk Support > Capture Issue",
         "Lead to Order > Sales > Manage Seller Negotiations > Capture Bidder Response"
-      ]
+      ],
+      "tc_id": "d6fba1cc-010",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Document Receiving End Points",
@@ -389,7 +409,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Employee Lifecycle > Provide Employee Help Desk Support > Capture Issue",
         "Lead to Order > Sales > Manage Seller Negotiations > Capture Bidder Response"
-      ]
+      ],
+      "tc_id": "d6fba1cc-011",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Auto-Invoice Processing",
@@ -415,7 +437,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Employee Lifecycle > Manage Absences > Manage Absence Processing",
         "Hire to Retire > Employee Lifecycle > Provide Employee Help Desk Support > Capture Issue"
-      ]
+      ],
+      "tc_id": "d6fba1cc-012",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Touchless Payables",
@@ -441,7 +465,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Employee Lifecycle > Provide Employee Help Desk Support > Capture Issue",
         "Lead to Order > Sales > Manage Seller Negotiations > Capture Bidder Response"
-      ]
+      ],
+      "tc_id": "d6fba1cc-013",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Payables Agent",
@@ -467,7 +493,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Employee Lifecycle > Provide Employee Help Desk Support > Capture Issue",
         "Lead to Order > Sales > Manage Seller Negotiations > Capture Bidder Response"
-      ]
+      ],
+      "tc_id": "d6fba1cc-014",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Invalid Stream Setup",
@@ -493,7 +521,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Employee Lifecycle > Provide Employee Help Desk Support > Capture Issue",
         "Lead to Order > Sales > Manage Seller Negotiations > Capture Bidder Response"
-      ]
+      ],
+      "tc_id": "d6fba1cc-015",
+      "lifecycle_status": "Generated"
     }
   ],
   "review_status": "approved",

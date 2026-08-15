@@ -152,7 +152,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Secure Cloud Applications and Data > Manage Data",
         "Hire to Retire > Employee Lifecycle > Add Resources > Manage Pending Worker"
-      ]
+      ],
+      "tc_id": "6c180973-001",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Incremental Update of Existing Workers",
@@ -194,7 +196,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Portfolio > Prioritise and Update OCA Services Roadmap",
         "Cloud Service Management > Manage Cloud Service > Secure Cloud Applications and Data > Manage Data"
-      ]
+      ],
+      "tc_id": "6c180973-002",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Load of Binary Attachments via BlobFiles Folder",
@@ -228,7 +232,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Secure Cloud Applications and Data > Manage Data",
         "Hire to Retire > Employee Lifecycle > Manage Workforce Records > Share Data Access"
-      ]
+      ],
+      "tc_id": "6c180973-003",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Reject ZIP with Encrypted Individual .dat File",
@@ -258,7 +264,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Establish Cloud Service Governance > Generate Cloud Service Strategy > Approve/ Reject Business Case",
         "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Portfolio > Approve/ Reject Change Request"
-      ]
+      ],
+      "tc_id": "6c180973-004",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "ZIP File Name Validation \u2013 Special Characters",
@@ -284,7 +292,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Secure Cloud Applications and Data > Manage Data",
         "Hire to Retire > Employee Lifecycle > Manage Workforce Records > Share Data Access"
-      ]
+      ],
+      "tc_id": "6c180973-005",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Performance Test \u2013 Large ZIP with Multithreaded Processing",
@@ -318,7 +328,9 @@
       "taxonomy_l3": [
         "Lead to Order > Sales > Manage Incentive Compensation > Collect Transactions and Performance Data",
         "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Test and Accept Asset"
-      ]
+      ],
+      "tc_id": "6c180973-006",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Missing Mandatory Attribute in Worker.dat",
@@ -348,7 +360,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Secure Cloud Applications and Data > Manage Data",
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Mandatory Quarterly Release"
-      ]
+      ],
+      "tc_id": "6c180973-007",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Configure Thread Count Parameter and Verify Impact",
@@ -382,7 +396,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Set Up and Configure Asset",
         "Acquire to Retire > Asset Lifecycle Management > Manage Customer Asset Information > Configure Customer Asset"
-      ]
+      ],
+      "tc_id": "6c180973-008",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Load via HcmCommonDataLoader Web Service",
@@ -416,7 +432,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Establish Service Level Agreements",
         "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Portfolio > Conduct Feasibility Study for Each New, Changed or Decommissioned Service"
-      ]
+      ],
+      "tc_id": "6c180973-009",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Access Denied for Role Without HCM Data Load Duty",
@@ -446,7 +464,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Employee Lifecycle > Manage Workforce Records > Share Data Access",
         "Record to Report > Financial Control > Maintain Accounting Master Data > Maintain Data Access Set Data"
-      ]
+      ],
+      "tc_id": "6c180973-010",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Reject Unsupported Business Object",
@@ -472,7 +492,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Establish Cloud Service Governance > Generate Cloud Service Strategy > Approve/ Reject Business Case",
         "Record to Report > Financial Control > Maintain Accounting Master Data > Maintain Business Unit Data"
-      ]
+      ],
+      "tc_id": "6c180973-011",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Load Using Spreadsheet Template Converted to .dat",
@@ -502,7 +524,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Secure Cloud Applications and Data > Manage Data",
         "Hire to Retire > Employee Lifecycle > Manage Workforce Records > Share Data Access"
-      ]
+      ],
+      "tc_id": "6c180973-012",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Process ZIP Containing Both BlobFiles and ClobFiles",
@@ -536,7 +560,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Secure Cloud Applications and Data > Manage Data",
         "Hire to Retire > Employee Lifecycle > Manage Workforce Records > Share Data Access"
-      ]
+      ],
+      "tc_id": "6c180973-013",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Partial Load with Mixed Success and Failure",
@@ -570,7 +596,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Secure Cloud Applications and Data > Manage Data",
         "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Background Checks with Partner Integration"
-      ]
+      ],
+      "tc_id": "6c180973-014",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Reconciliation via View Business Objects Task",
@@ -604,7 +632,9 @@
       "taxonomy_l3": [
         "Record to Report > Financial Control > Maintain Accounting Master Data > Maintain Business Unit Data",
         "Cloud Service Management > Establish Cloud Service Governance > Generate Cloud Service Strategy > Approve/ Reject Business Case"
-      ]
+      ],
+      "tc_id": "6c180973-015",
+      "lifecycle_status": "Generated"
     }
   ],
   "review_status": "approved",

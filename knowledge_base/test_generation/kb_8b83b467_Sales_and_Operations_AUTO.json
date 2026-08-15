@@ -140,7 +140,9 @@
       "taxonomy_l3": [
         "Plan to Produce > Supply Chain Planning > Manage Sales and Operations Planning > Manage Sales and Operations Planning Inputs",
         "Lead to Order > Sales > Manage Sales Operations > Manage Configuration for Sales Planning & Forecasting"
-      ]
+      ],
+      "tc_id": "8b83b467-001",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "AI Agent Planning Advisor for Notes",
@@ -174,7 +176,9 @@
       "taxonomy_l3": [
         "Plan to Produce > Supply Chain Planning > Manage Sales and Operations Planning > Maintain Sales and Operations Planning Process",
         "Plan to Produce > Supply Chain Planning > Manage Sales and Operations Planning > Manage Sales and Operations Planning Inputs"
-      ]
+      ],
+      "tc_id": "8b83b467-002",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Purge Plan Messages Automatically",
@@ -208,7 +212,9 @@
       "taxonomy_l3": [
         "Plan to Produce > Supply Chain Planning > Manage Sales and Operations Planning > Maintain Sales and Operations Planning Process",
         "Plan to Produce > Supply Chain Planning > Manage Sales and Operations Planning > Manage Sales and Operations Planning Inputs"
-      ]
+      ],
+      "tc_id": "8b83b467-003",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Manage Product Launches",
@@ -242,7 +248,9 @@
       "taxonomy_l3": [
         "Plan to Produce > Supply Chain Planning > Manage Sales and Operations Planning > Manage Sales and Operations Planning Inputs",
         "Lead to Order > Sales > Manage Sales Operations > Manage Configuration for Sales Planning & Forecasting"
-      ]
+      ],
+      "tc_id": "8b83b467-004",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Redwood-Style FYI Notifications",
@@ -276,7 +284,9 @@
       "taxonomy_l3": [
         "Plan to Produce > Supply Chain Planning > Manage Sales and Operations Planning > Maintain Sales and Operations Planning Process",
         "Plan to Produce > Supply Chain Planning > Manage Sales and Operations Planning > Manage Sales and Operations Planning Inputs"
-      ]
+      ],
+      "tc_id": "8b83b467-005",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Invalid Measure Creation",
@@ -306,7 +316,9 @@
       "taxonomy_l3": [
         "Plan to Produce > Supply Chain Planning > Manage Sales and Operations Planning > Maintain Sales and Operations Planning Process",
         "Plan to Produce > Supply Chain Planning > Manage Sales and Operations Planning > Manage Sales and Operations Planning Inputs"
-      ]
+      ],
+      "tc_id": "8b83b467-006",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Plan-to-Produce Process",
@@ -340,7 +352,9 @@
       "taxonomy_l3": [
         "Plan to Produce > Supply Chain Planning > Manage Sales and Operations Planning > Maintain Sales and Operations Planning Process",
         "Plan to Produce > Supply Chain Planning > Manage Sales and Operations Planning > Manage Sales and Operations Planning Inputs"
-      ]
+      ],
+      "tc_id": "8b83b467-007",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Supply Chain Orchestration",
@@ -374,7 +388,9 @@
       "taxonomy_l3": [
         "Plan to Produce > Supply Chain Planning > Manage Sales and Operations Planning > Maintain Sales and Operations Planning Process",
         "Plan to Produce > Supply Chain Planning > Manage Sales and Operations Planning > Manage Sales and Operations Planning Inputs"
-      ]
+      ],
+      "tc_id": "8b83b467-008",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Backlog Management",
@@ -408,7 +424,9 @@
       "taxonomy_l3": [
         "Plan to Produce > Supply Chain Planning > Manage Sales and Operations Planning > Maintain Sales and Operations Planning Process",
         "Plan to Produce > Supply Chain Planning > Manage Sales and Operations Planning > Manage Sales and Operations Planning Inputs"
-      ]
+      ],
+      "tc_id": "8b83b467-009",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Production Scheduling",
@@ -442,7 +460,9 @@
       "taxonomy_l3": [
         "Plan to Produce > Supply Chain Planning > Manage Sales and Operations Planning > Maintain Sales and Operations Planning Process",
         "Plan to Produce > Supply Chain Planning > Manage Sales and Operations Planning > Manage Sales and Operations Planning Inputs"
-      ]
+      ],
+      "tc_id": "8b83b467-010",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Demand Management",
@@ -476,7 +496,9 @@
       "taxonomy_l3": [
         "Plan to Produce > Supply Chain Planning > Manage Sales and Operations Planning > Maintain Sales and Operations Planning Process",
         "Plan to Produce > Supply Chain Planning > Manage Sales and Operations Planning > Manage Sales and Operations Planning Inputs"
-      ]
+      ],
+      "tc_id": "8b83b467-011",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Supply Planning",
@@ -510,7 +532,9 @@
       "taxonomy_l3": [
         "Plan to Produce > Supply Chain Planning > Manage Sales and Operations Planning > Maintain Sales and Operations Planning Process",
         "Plan to Produce > Supply Chain Planning > Manage Sales and Operations Planning > Manage Sales and Operations Planning Inputs"
-      ]
+      ],
+      "tc_id": "8b83b467-012",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Invalid Supply Plan Creation",
@@ -540,7 +564,9 @@
       "taxonomy_l3": [
         "Plan to Produce > Supply Chain Planning > Manage Sales and Operations Planning > Maintain Sales and Operations Planning Process",
         "Plan to Produce > Supply Chain Planning > Manage Sales and Operations Planning > Manage Sales and Operations Planning Inputs"
-      ]
+      ],
+      "tc_id": "8b83b467-013",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "AI Agent Planning Measure Expression Assistant",
@@ -574,7 +600,9 @@
       "taxonomy_l3": [
         "Plan to Produce > Supply Chain Planning > Manage Sales and Operations Planning > Maintain Sales and Operations Planning Process",
         "Plan to Produce > Supply Chain Planning > Manage Sales and Operations Planning > Manage Sales and Operations Planning Inputs"
-      ]
+      ],
+      "tc_id": "8b83b467-014",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Plan-to-Produce Process with Invalid Data",
@@ -608,7 +636,9 @@
       "taxonomy_l3": [
         "Plan to Produce > Supply Chain Planning > Manage Sales and Operations Planning > Maintain Sales and Operations Planning Process",
         "Plan to Produce > Supply Chain Planning > Manage Sales and Operations Planning > Manage Sales and Operations Planning Inputs"
-      ]
+      ],
+      "tc_id": "8b83b467-015",
+      "lifecycle_status": "Generated"
     }
   ],
   "review_status": "approved",

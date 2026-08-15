@@ -180,7 +180,7 @@
         }
       ],
       "expected_final_outcome": "The selected trade promotion claim TP-CLAIM-001 is successfully processed for payment, its status changes to 'Paid', and a payment reference is recorded in the system",
-      "tc_id": "GAP-006",
+      "tc_id": "12f94f98-001",
       "scenario_id": "GAP-6",
       "requirement_id": "GAP-6",
       "l2_process": "Marketing > Manage Trade Promotions > Process Claims for Payment",
@@ -188,7 +188,8 @@
         "Target to Lead > Marketing > Manage Trade Promotions > Process Claims for Payment"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

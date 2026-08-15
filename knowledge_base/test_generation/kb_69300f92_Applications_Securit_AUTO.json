@@ -142,7 +142,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Financial Framework > Determine Cost Center vs Cost Recovery Strategy (e.g. uplift for capex amortization)",
         "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Candidate Job Applications"
-      ]
+      ],
+      "tc_id": "69300f92-001",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Top 5 Roles with Intra\u2011role Violations Panel Accuracy",
@@ -168,7 +170,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Financial Framework > Determine Cost Center vs Cost Recovery Strategy (e.g. uplift for capex amortization)",
         "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Candidate Job Applications"
-      ]
+      ],
+      "tc_id": "69300f92-002",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Top 5 Users with Access Violations Panel Ranking",
@@ -194,7 +198,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Financial Framework > Determine Cost Center vs Cost Recovery Strategy (e.g. uplift for capex amortization)",
         "Cloud Service Management > Manage Cloud Service > Secure Cloud Applications and Data > Manage Access"
-      ]
+      ],
+      "tc_id": "69300f92-003",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Transaction Activity Panel Shows High\u2011Risk Users",
@@ -220,7 +226,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Financial Framework > Determine Cost Center vs Cost Recovery Strategy (e.g. uplift for capex amortization)",
         "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Candidate Job Applications"
-      ]
+      ],
+      "tc_id": "69300f92-004",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Business Process Compliance Health Indicator",
@@ -246,7 +254,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Establish Cloud Service Governance > Generate Cloud Service Strategy > Approve/ Reject Business Case",
         "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Financial Framework > Determine Cost Center vs Cost Recovery Strategy (e.g. uplift for capex amortization)"
-      ]
+      ],
+      "tc_id": "69300f92-005",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Access to Manage Applications Security Preferences Task",
@@ -272,7 +282,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Secure Cloud Applications and Data > Manage Access",
         "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Candidate Job Applications"
-      ]
+      ],
+      "tc_id": "69300f92-006",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create User and Assign Multiple Roles",
@@ -309,7 +321,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Assign Asset to Custodian",
         "Acquire to Retire > Lease Management > Manage Leased Assets > Create Lease"
-      ]
+      ],
+      "tc_id": "69300f92-007",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Prevent Duplicate Role Assignment to a User",
@@ -338,7 +352,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Track Asset Assignment and Location",
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Skills and Knowledge > Manage Super User Network"
-      ]
+      ],
+      "tc_id": "69300f92-008",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Role\u2011Based Access to Financials Screens",
@@ -371,7 +387,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Secure Cloud Applications and Data > Manage Access",
         "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Candidate Job Applications"
-      ]
+      ],
+      "tc_id": "69300f92-009",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Segment Value Security Enforces Read\u2011Only Access",
@@ -401,7 +419,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Manage Cloud Service > Secure Cloud Applications and Data > Manage Access",
         "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Candidate Job Applications"
-      ]
+      ],
+      "tc_id": "69300f92-010",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Segment Value Security Does Not Restrict Non\u2011Financial Modules",
@@ -430,7 +450,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Candidate Job Applications",
         "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Manage Person Identifiers for External Applications"
-      ]
+      ],
+      "tc_id": "69300f92-011",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create Job Role Without Over\u2011Provisioning Access",
@@ -462,7 +484,9 @@
       "taxonomy_l3": [
         "Risk and Compliance > Risk and Compliance > Manage Risks and Controls > Create and Monitor Application Access Controls",
         "Acquire to Retire > Lease Management > Manage Leased Assets > Create Lease"
-      ]
+      ],
+      "tc_id": "69300f92-012",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Assign Segment Value Security Role to User Group",
@@ -491,7 +515,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Assign Asset to Custodian",
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Skills and Knowledge > Manage Super User Network"
-      ]
+      ],
+      "tc_id": "69300f92-013",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "User Creation Fails When Business Unit Is Missing",
@@ -521,7 +547,9 @@
       "taxonomy_l3": [
         "Record to Report > Financial Control > Maintain Accounting Master Data > Maintain Business Unit Data",
         "Cloud Service Management > Establish Cloud Service Governance > Generate Cloud Service Strategy > Approve/ Reject Business Case"
-      ]
+      ],
+      "tc_id": "69300f92-014",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Security Command Center Receives Real\u2011Time Feed from Risk Management Cloud",
@@ -557,7 +585,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Financial Framework > Determine Cost Center vs Cost Recovery Strategy (e.g. uplift for capex amortization)",
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Integration Updates"
-      ]
+      ],
+      "tc_id": "69300f92-015",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Prioritized Actions Panel Generates Correct Remediation Recommendations",
@@ -586,7 +616,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Financial Framework > Determine Cost Center vs Cost Recovery Strategy (e.g. uplift for capex amortization)",
         "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Candidate Job Applications"
-      ]
+      ],
+      "tc_id": "69300f92-016",
+      "lifecycle_status": "Generated"
     }
   ],
   "review_status": "approved",

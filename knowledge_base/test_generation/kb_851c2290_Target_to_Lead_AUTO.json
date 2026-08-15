@@ -143,7 +143,7 @@
         }
       ],
       "expected_final_outcome": "The marketing campaign 'Q3 Product Launch' is successfully created, appears in the campaign list with accurate information, and is ready for further planning activities",
-      "tc_id": "GAP-006",
+      "tc_id": "851c2290-001",
       "scenario_id": "GAP-6",
       "requirement_id": "GAP-6",
       "l2_process": "Marketing > Define Marketing Strategy, Plan and Budget > Define Marketing Campaigns",
@@ -151,7 +151,8 @@
         "Target to Lead > Marketing > Define Marketing Strategy, Plan and Budget > Define Marketing Campaigns"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

@@ -147,7 +147,7 @@
         }
       ],
       "expected_final_outcome": "Volunteering record is successfully created, saved, and visible in the Manage Volunteering list with accurate information",
-      "tc_id": "GAP-001",
+      "tc_id": "dc5bbb2d-001",
       "scenario_id": "GAP-1",
       "requirement_id": "GAP-1",
       "l2_process": "Employee Lifecycle > Manage Corporate Social Responsibilities > Manage Volunteering",
@@ -155,7 +155,8 @@
         "Hire to Retire > Employee Lifecycle > Manage Corporate Social Responsibilities > Manage Volunteering"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Register for Volunteering Event - Positive Flow",
@@ -226,7 +227,7 @@
         }
       ],
       "expected_final_outcome": "Employee is successfully registered for the selected volunteering event and the participation record is visible in My Volunteering History with correct details",
-      "tc_id": "GAP-002",
+      "tc_id": "dc5bbb2d-002",
       "scenario_id": "GAP-2",
       "requirement_id": "GAP-2",
       "l2_process": "Employee Lifecycle > Manage Corporate Social Responsibilities > Participate in Volunteering",
@@ -234,7 +235,8 @@
         "Hire to Retire > Employee Lifecycle > Manage Corporate Social Responsibilities > Participate in Volunteering"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create and Run Workforce Change Model - Add Positions",
@@ -360,7 +362,7 @@
         }
       ],
       "expected_final_outcome": "The workforce change model 'TestModel_2024Q3' is successfully created, the 'Add New Positions' scenario is defined with five new Software Engineer I positions, the model runs to completion, and the resulting headcount forecast reflects the added positions.",
-      "tc_id": "GAP-003",
+      "tc_id": "dc5bbb2d-003",
       "scenario_id": "GAP-3",
       "requirement_id": "GAP-3",
       "l2_process": "Employee Lifecycle > Analyze Workforce Deployment > Model Workforce Changes",
@@ -368,7 +370,8 @@
         "Hire to Retire > Employee Lifecycle > Analyze Workforce Deployment > Model Workforce Changes"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Analyze Workforce Modeling Changes - Positive Flow",
@@ -462,7 +465,7 @@
         }
       ],
       "expected_final_outcome": "The system successfully analyzes workforce modeling changes for the selected model and period, displays accurate results, and allows export of the data without errors",
-      "tc_id": "GAP-004",
+      "tc_id": "dc5bbb2d-004",
       "scenario_id": "GAP-4",
       "requirement_id": "GAP-4",
       "l2_process": "Employee Lifecycle > Analyze Workforce Deployment > Analyze Workforce Modeling Changes",
@@ -470,7 +473,8 @@
         "Hire to Retire > Employee Lifecycle > Analyze Workforce Deployment > Analyze Workforce Modeling Changes"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create EHS Incident - Positive Flow",
@@ -564,7 +568,7 @@
         }
       ],
       "expected_final_outcome": "The EHS incident is created, saved, and submitted successfully, and is visible in the Manage Incidents list with the correct details and a status of 'Submitted'.",
-      "tc_id": "GAP-005",
+      "tc_id": "dc5bbb2d-005",
       "scenario_id": "GAP-5",
       "requirement_id": "GAP-5",
       "l2_process": "Employee Lifecycle > Manage Environment, Health and Safety > Manage Environment, Health and Safety Incident",
@@ -572,7 +576,8 @@
         "Hire to Retire > Employee Lifecycle > Manage Environment, Health and Safety > Manage Environment, Health and Safety Incident"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create Environment, Health and Safety Incident - Positive",
@@ -634,7 +639,7 @@
         }
       ],
       "expected_final_outcome": "Environment, Health and Safety incident is created successfully, saved with status 'Submitted', and is visible in the Incident List for reporting and further processing.",
-      "tc_id": "GAP-006",
+      "tc_id": "dc5bbb2d-006",
       "scenario_id": "GAP-6",
       "requirement_id": "GAP-6",
       "l2_process": "Employee Lifecycle > Manage Environment, Health and Safety > Create Environment, Health and Safety Incident",
@@ -642,7 +647,8 @@
         "Hire to Retire > Employee Lifecycle > Manage Environment, Health and Safety > Create Environment, Health and Safety Incident"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create and Submit New EHS Incident Investigation Record",
@@ -728,7 +734,7 @@
         }
       ],
       "expected_final_outcome": "A new Environment, Health & Safety Incident Investigation record is successfully created, saved as Draft, submitted for approval, and appears in the incident list with the correct status and assigned owner.",
-      "tc_id": "GAP-007",
+      "tc_id": "dc5bbb2d-007",
       "scenario_id": "GAP-7",
       "requirement_id": "GAP-7",
       "l2_process": "Employee Lifecycle > Manage Environment, Health and Safety > Manage Environment, Health and Safety Incident Investigation",
@@ -736,7 +742,8 @@
         "Hire to Retire > Employee Lifecycle > Manage Environment, Health and Safety > Manage Environment, Health and Safety Incident Investigation"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create Incident Action for Existing EHS Incident",
@@ -814,7 +821,7 @@
         }
       ],
       "expected_final_outcome": "The Incident Action is successfully created, saved, and displayed under the selected incident with status 'Open'",
-      "tc_id": "GAP-008",
+      "tc_id": "dc5bbb2d-008",
       "scenario_id": "GAP-8",
       "requirement_id": "GAP-8",
       "l2_process": "Employee Lifecycle > Manage Environment, Health and Safety > Manage Environment, Health and Safety Incident Actions",
@@ -822,7 +829,8 @@
         "Hire to Retire > Employee Lifecycle > Manage Environment, Health and Safety > Manage Environment, Health and Safety Incident Actions"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create and Submit Environment Health & Safety Incident Event",
@@ -925,7 +933,7 @@
         }
       ],
       "expected_final_outcome": "Incident event is created, submitted, and visible in the Incident Events list with accurate data and a status of Submitted",
-      "tc_id": "GAP-009",
+      "tc_id": "dc5bbb2d-009",
       "scenario_id": "GAP-9",
       "requirement_id": "GAP-9",
       "l2_process": "Employee Lifecycle > Manage Environment, Health and Safety > Manage Environment, Health and Safety Incident Events",
@@ -933,7 +941,8 @@
         "Hire to Retire > Employee Lifecycle > Manage Environment, Health and Safety > Manage Environment, Health and Safety Incident Events"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Close Environment, Health and Safety Incident - Positive Flow",
@@ -1010,7 +1019,7 @@
         }
       ],
       "expected_final_outcome": "The selected Environment, Health and Safety incident is successfully closed, status updates to Closed, and a confirmation message is displayed.",
-      "tc_id": "GAP-010",
+      "tc_id": "dc5bbb2d-010",
       "scenario_id": "GAP-10",
       "requirement_id": "GAP-10",
       "l2_process": "Employee Lifecycle > Manage Environment, Health and Safety > Close Environment, Health and Safety Incident",
@@ -1018,7 +1027,8 @@
         "Hire to Retire > Employee Lifecycle > Manage Environment, Health and Safety > Close Environment, Health and Safety Incident"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

@@ -163,7 +163,7 @@
         }
       ],
       "expected_final_outcome": "Sales Order SO12345 is successfully released, its status changes from Open to Released, and it no longer appears in the Manage Open Sales Orders list",
-      "tc_id": "GAP-002",
+      "tc_id": "44e543bf-001",
       "scenario_id": "GAP-2",
       "requirement_id": "GAP-2",
       "l2_process": "Order Fulfillment > Manage Sales Orders > Manage Open Sales Orders",
@@ -171,7 +171,8 @@
         "Order to Cash > Order Fulfillment > Manage Sales Orders > Manage Open Sales Orders"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Forecast Scheduled Demand Requirements for a Demand Release",
@@ -242,7 +243,7 @@
         }
       ],
       "expected_final_outcome": "Forecasted scheduled demand for SKU-001 is saved and reflected in the demand release, confirming that the 'Forecast Scheduled Demand Requirements' functionality works as intended",
-      "tc_id": "GAP-003",
+      "tc_id": "44e543bf-002",
       "scenario_id": "GAP-3",
       "requirement_id": "GAP-3",
       "l2_process": "Order Fulfillment > Manage Demand Releases > Forecast Scheduled Demand Requirements",
@@ -250,7 +251,8 @@
         "Order to Cash > Order Fulfillment > Manage Demand Releases > Forecast Scheduled Demand Requirements"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create and Schedule Demand Release for a Sales Order",
@@ -344,7 +346,7 @@
         }
       ],
       "expected_final_outcome": "Demand release is successfully created and a demand schedule line is added and saved, resulting in the demand release status updating to reflect the scheduled quantity",
-      "tc_id": "GAP-004",
+      "tc_id": "44e543bf-003",
       "scenario_id": "GAP-4",
       "requirement_id": "GAP-4",
       "l2_process": "Order Fulfillment > Manage Demand Releases > Manage Demand Schedule",
@@ -352,7 +354,8 @@
         "Order to Cash > Order Fulfillment > Manage Demand Releases > Manage Demand Schedule"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Release Demand Orders - Valid Demand Release",
@@ -438,7 +441,7 @@
         }
       ],
       "expected_final_outcome": "The demand release DR-2023-001 is successfully released, its status updates to 'Released', and corresponding demand orders are created and visible in Manage Demand Orders.",
-      "tc_id": "GAP-005",
+      "tc_id": "44e543bf-004",
       "scenario_id": "GAP-5",
       "requirement_id": "GAP-5",
       "l2_process": "Order Fulfillment > Manage Demand Releases > Release Demand Orders",
@@ -446,7 +449,8 @@
         "Order to Cash > Order Fulfillment > Manage Demand Releases > Release Demand Orders"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Track Cumulative Demand Releases - Verify Display of Cumulative Quantities",
@@ -532,7 +536,7 @@
         }
       ],
       "expected_final_outcome": "Cumulative demand release information is correctly displayed throughout the process and matches the expected values for the given demand release",
-      "tc_id": "GAP-006",
+      "tc_id": "44e543bf-005",
       "scenario_id": "GAP-6",
       "requirement_id": "GAP-6",
       "l2_process": "Order Fulfillment > Manage Demand Releases > Track Cumulative Demand Releases",
@@ -540,7 +544,8 @@
         "Order to Cash > Order Fulfillment > Manage Demand Releases > Track Cumulative Demand Releases"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Monitor and Adjust Demand Forecast - Positive Flow",
@@ -618,7 +623,7 @@
         }
       ],
       "expected_final_outcome": "Demand forecast for Item 1001-ABC in Q3 2026 is successfully adjusted to the new quantity and saved without errors",
-      "tc_id": "GAP-007",
+      "tc_id": "44e543bf-006",
       "scenario_id": "GAP-7",
       "requirement_id": "GAP-7",
       "l2_process": "Order Fulfillment > Manage Demand Releases > Monitor, Analyze and Adjust Demand Forecast",
@@ -626,7 +631,8 @@
         "Order to Cash > Order Fulfillment > Manage Demand Releases > Monitor, Analyze and Adjust Demand Forecast"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Validate Order Fulfillment Performance Metrics",
@@ -704,7 +710,7 @@
         }
       ],
       "expected_final_outcome": "The Analyze Order Fulfillment Performance task correctly displays and exports accurate performance metrics for the selected order, confirming the functionality works as expected.",
-      "tc_id": "GAP-008",
+      "tc_id": "44e543bf-007",
       "scenario_id": "GAP-8",
       "requirement_id": "GAP-8",
       "l2_process": "Order Fulfillment > Analyze Order Fulfillment > Analyze Order Fulfillment Performance",
@@ -712,7 +718,8 @@
         "Order to Cash > Order Fulfillment > Analyze Order Fulfillment > Analyze Order Fulfillment Performance"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Fulfill Order via Drop Shipment - Positive Flow",
@@ -800,7 +807,7 @@
         }
       ],
       "expected_final_outcome": "The order SO12345 is successfully fulfilled via drop shipment, its status updates to 'Shipped', and a corresponding drop\u2011shipment transaction is recorded in the system.",
-      "tc_id": "GAP-009",
+      "tc_id": "44e543bf-008",
       "scenario_id": "GAP-9",
       "requirement_id": "GAP-9",
       "l2_process": "Order Fulfillment > Manage Fulfilment > Fulfill via Drop Shipment",
@@ -808,7 +815,8 @@
         "Order to Cash > Order Fulfillment > Manage Fulfilment > Fulfill via Drop Shipment"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Fulfill Approved Order From Inventory",
@@ -895,7 +903,7 @@
         }
       ],
       "expected_final_outcome": "The approved order is successfully fulfilled from inventory, a shipment is generated, order status updates to 'Fulfilled', and inventory quantities are decremented accordingly.",
-      "tc_id": "GAP-010",
+      "tc_id": "44e543bf-009",
       "scenario_id": "GAP-10",
       "requirement_id": "GAP-10",
       "l2_process": "Order Fulfillment > Manage Fulfilment > Fulfill From Inventory",
@@ -903,7 +911,8 @@
         "Order to Cash > Order Fulfillment > Manage Fulfilment > Fulfill From Inventory"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create and Release Outbound Shipment for Ready-to-Ship Sales Order",
@@ -981,7 +990,7 @@
         }
       ],
       "expected_final_outcome": "Outbound shipment is created, released, ASN is generated, and the related Sales Order status transitions to 'Shipped' confirming successful order fulfillment",
-      "tc_id": "GAP-011",
+      "tc_id": "44e543bf-010",
       "scenario_id": "GAP-11",
       "requirement_id": "GAP-11",
       "l2_process": "Order Fulfillment > Manage Fulfilment > Manage Outbound Logistics",
@@ -989,7 +998,8 @@
         "Order to Cash > Order Fulfillment > Manage Fulfilment > Manage Outbound Logistics"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

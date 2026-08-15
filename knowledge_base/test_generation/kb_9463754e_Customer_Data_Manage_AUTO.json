@@ -157,7 +157,9 @@
       "taxonomy_l3": [
         "Lead to Order > Sales > Manage Customer Contracts > Create Customer Contract",
         "Order to Cash > Order Fulfillment > Manage Customers > Manage Customer Data Uploads"
-      ]
+      ],
+      "tc_id": "9463754e-001",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Configure Title Field on Edit Page",
@@ -195,7 +197,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Manage Customer Asset Information > Configure Customer Asset",
         "Order to Cash > Order Fulfillment > Manage Customers > Manage Customer Data Uploads"
-      ]
+      ],
+      "tc_id": "9463754e-002",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Verify REST Event Raised for Global Action Post\u2011Processing",
@@ -225,7 +229,9 @@
       "taxonomy_l3": [
         "Order to Cash > Order Fulfillment > Manage Customers > Manage Customer Data Uploads",
         "Order to Cash > Receivables > Manage Collections > Manage Customer Data"
-      ]
+      ],
+      "tc_id": "9463754e-003",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Global Action Visibility on Mobile UI",
@@ -259,7 +265,9 @@
       "taxonomy_l3": [
         "Order to Cash > Order Fulfillment > Manage Customers > Manage Customer Data Uploads",
         "Order to Cash > Receivables > Manage Collections > Manage Customer Data"
-      ]
+      ],
+      "tc_id": "9463754e-004",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Display Descriptive Flexfield Values in CX Picker",
@@ -289,7 +297,9 @@
       "taxonomy_l3": [
         "Lead to Order > Sales > Analyze Trading Community Information > Analyze Data Quality",
         "Order to Cash > Order Fulfillment > Manage Customers > Manage Customer Data Uploads"
-      ]
+      ],
+      "tc_id": "9463754e-005",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Duplicate Check Includes Matching Suppliers and Partners",
@@ -323,7 +333,9 @@
       "taxonomy_l3": [
         "Lead to Order > Sales > Analyze Trading Community Information > Analyze Data Quality",
         "Order to Cash > Order Fulfillment > Manage Customers > Manage Customer Data Uploads"
-      ]
+      ],
+      "tc_id": "9463754e-006",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Adaptive Search Filtering on Descriptive Flexfields",
@@ -357,7 +369,9 @@
       "taxonomy_l3": [
         "Order to Cash > Order Fulfillment > Manage Customers > Manage Customer Data Uploads",
         "Order to Cash > Receivables > Manage Collections > Manage Customer Data"
-      ]
+      ],
+      "tc_id": "9463754e-007",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Partial Term Search Returns Correct Subset",
@@ -387,7 +401,9 @@
       "taxonomy_l3": [
         "Order to Cash > Order Fulfillment > Manage Customers > Manage Customer Data Uploads",
         "Order to Cash > Receivables > Manage Collections > Manage Customer Data"
-      ]
+      ],
+      "tc_id": "9463754e-008",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Generate Business Plan Summary Using GenAI",
@@ -421,7 +437,9 @@
       "taxonomy_l3": [
         "Order to Cash > Order Fulfillment > Manage Customers > Manage Customer Data Uploads",
         "Order to Cash > Receivables > Manage Collections > Manage Customer Data"
-      ]
+      ],
+      "tc_id": "9463754e-009",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "AI Account Advisor Provides Recommendations",
@@ -451,7 +469,9 @@
       "taxonomy_l3": [
         "Lead to Order > Sales > Manage Trading Community Information > Manage Customer Account Information",
         "Order to Cash > Order Fulfillment > Manage Customers > Define Customer Account"
-      ]
+      ],
+      "tc_id": "9463754e-010",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Sales Machine Learning Enhancements Suggest Next Best Action",
@@ -481,7 +501,9 @@
       "taxonomy_l3": [
         "Order to Cash > Order Fulfillment > Manage Customers > Manage Customer Data Uploads",
         "Order to Cash > Receivables > Manage Collections > Manage Customer Data"
-      ]
+      ],
+      "tc_id": "9463754e-011",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "LinkedIn Sales Navigator Integration Displays Contact Info",
@@ -511,7 +533,9 @@
       "taxonomy_l3": [
         "Order to Cash > Order Fulfillment > Manage Customers > Manage Customer Data Uploads",
         "Order to Cash > Receivables > Manage Collections > Manage Customer Data"
-      ]
+      ],
+      "tc_id": "9463754e-012",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Writing Assistant Suggests Content for Long Text Field",
@@ -541,7 +565,9 @@
       "taxonomy_l3": [
         "Order to Cash > Order Fulfillment > Manage Customers > Manage Customer Data Uploads",
         "Order to Cash > Receivables > Manage Collections > Manage Customer Data"
-      ]
+      ],
+      "tc_id": "9463754e-013",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Opt\u2011In Required Feature Disabled Shows Configuration Warning",
@@ -571,7 +597,9 @@
       "taxonomy_l3": [
         "Order to Cash > Order Fulfillment > Manage Customers > Manage Customer Data Uploads",
         "Order to Cash > Receivables > Manage Collections > Manage Customer Data"
-      ]
+      ],
+      "tc_id": "9463754e-014",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Enable Opt\u2011In Feature and Verify Functionality Restored",
@@ -605,7 +633,9 @@
       "taxonomy_l3": [
         "Order to Cash > Order Fulfillment > Manage Customers > Manage Customer Data Uploads",
         "Order to Cash > Receivables > Manage Collections > Manage Customer Data"
-      ]
+      ],
+      "tc_id": "9463754e-015",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Adaptive Search REST Endpoint Returns OpenAPI 3.0 Specification",
@@ -635,7 +665,9 @@
       "taxonomy_l3": [
         "Order to Cash > Order Fulfillment > Manage Customers > Manage Customer Data Uploads",
         "Order to Cash > Receivables > Manage Collections > Manage Customer Data"
-      ]
+      ],
+      "tc_id": "9463754e-016",
+      "lifecycle_status": "Generated"
     }
   ],
   "review_status": "approved",

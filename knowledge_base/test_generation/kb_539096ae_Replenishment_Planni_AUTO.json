@@ -139,7 +139,9 @@
       "taxonomy_l3": [
         "Plan to Produce > Supply Chain Planning > Manage Replenishment Planning > Maintain Replenishment Planning Process",
         "Plan to Produce > Supply Chain Planning > Manage Replenishment Planning > Manage Replenishment Planning Inputs"
-      ]
+      ],
+      "tc_id": "539096ae-001",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create Replenishment Plan",
@@ -169,7 +171,9 @@
       "taxonomy_l3": [
         "Lead to Order > Sales > Manage Sales Accounts > Create Account Plan",
         "Order to Cash > Materials Management and Logistics > Manage Inventory Operations > Plan Inventory Replenishment"
-      ]
+      ],
+      "tc_id": "539096ae-002",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "View Replenishment Plan",
@@ -199,7 +203,9 @@
       "taxonomy_l3": [
         "Order to Cash > Materials Management and Logistics > Manage Inventory Operations > Plan Inventory Replenishment",
         "Plan to Produce > Supply Chain Planning > Manage Replenishment Planning > Maintain Replenishment Planning Process"
-      ]
+      ],
+      "tc_id": "539096ae-003",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Dynamic Demand Segmentation",
@@ -229,7 +235,9 @@
       "taxonomy_l3": [
         "Plan to Produce > Supply Chain Planning > Manage Demand Planning > Maintain Demand Planning Process",
         "Plan to Produce > Supply Chain Planning > Manage Demand Planning > Manage Demand Planning Inputs"
-      ]
+      ],
+      "tc_id": "539096ae-004",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Economic Order Quantity (EOQ) Calculation",
@@ -259,7 +267,9 @@
       "taxonomy_l3": [
         "Plan to Produce > Supply Chain Planning > Manage Replenishment Planning > Maintain Replenishment Planning Process",
         "Plan to Produce > Supply Chain Planning > Manage Replenishment Planning > Manage Replenishment Planning Inputs"
-      ]
+      ],
+      "tc_id": "539096ae-005",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Replenishment Planning with Invalid Data",
@@ -289,7 +299,9 @@
       "taxonomy_l3": [
         "Plan to Produce > Supply Chain Planning > Manage Replenishment Planning > Maintain Replenishment Planning Process",
         "Plan to Produce > Supply Chain Planning > Manage Replenishment Planning > Manage Replenishment Planning Inputs"
-      ]
+      ],
+      "tc_id": "539096ae-006",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Page Layout Creation",
@@ -319,7 +331,9 @@
       "taxonomy_l3": [
         "Plan to Produce > Supply Chain Planning > Manage Replenishment Planning > Maintain Replenishment Planning Process",
         "Plan to Produce > Supply Chain Planning > Manage Replenishment Planning > Manage Replenishment Planning Inputs"
-      ]
+      ],
+      "tc_id": "539096ae-007",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Replenishment Planning with Missing Privileges",
@@ -349,7 +363,9 @@
       "taxonomy_l3": [
         "Plan to Produce > Supply Chain Planning > Manage Replenishment Planning > Maintain Replenishment Planning Process",
         "Plan to Produce > Supply Chain Planning > Manage Replenishment Planning > Manage Replenishment Planning Inputs"
-      ]
+      ],
+      "tc_id": "539096ae-008",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Vendor-Managed Inventory (VMI) Replenishment",
@@ -379,7 +395,9 @@
       "taxonomy_l3": [
         "Order to Cash > Materials Management and Logistics > Manage Inventory Operations > Plan Inventory Replenishment",
         "Plan to Produce > Supply Chain Planning > Manage Replenishment Planning > Maintain Replenishment Planning Process"
-      ]
+      ],
+      "tc_id": "539096ae-009",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Replenishment Planning with Multiple Echelons",
@@ -409,7 +427,9 @@
       "taxonomy_l3": [
         "Plan to Produce > Supply Chain Planning > Manage Replenishment Planning > Maintain Replenishment Planning Process",
         "Plan to Produce > Supply Chain Planning > Manage Replenishment Planning > Manage Replenishment Planning Inputs"
-      ]
+      ],
+      "tc_id": "539096ae-010",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Replenishment Planning with Invalid Echelon Details",
@@ -439,7 +459,9 @@
       "taxonomy_l3": [
         "Plan to Produce > Supply Chain Planning > Manage Replenishment Planning > Maintain Replenishment Planning Process",
         "Plan to Produce > Supply Chain Planning > Manage Replenishment Planning > Manage Replenishment Planning Inputs"
-      ]
+      ],
+      "tc_id": "539096ae-011",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Replenishment Planning with Demand Segmentation",
@@ -469,7 +491,9 @@
       "taxonomy_l3": [
         "Plan to Produce > Supply Chain Planning > Manage Demand Planning > Maintain Demand Planning Process",
         "Plan to Produce > Supply Chain Planning > Manage Demand Planning > Manage Demand Planning Inputs"
-      ]
+      ],
+      "tc_id": "539096ae-012",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Replenishment Planning with Service Level-Based Inventory Policies",
@@ -499,7 +523,9 @@
       "taxonomy_l3": [
         "Order to Cash > Materials Management and Logistics > Manage Inventory Operations > Plan Inventory Replenishment",
         "Plan to Produce > Supply Chain Planning > Manage Replenishment Planning > Maintain Replenishment Planning Process"
-      ]
+      ],
+      "tc_id": "539096ae-013",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Replenishment Planning with Time-Phased Inventory Replenishment",
@@ -529,7 +555,9 @@
       "taxonomy_l3": [
         "Order to Cash > Materials Management and Logistics > Manage Inventory Operations > Plan Inventory Replenishment",
         "Plan to Produce > Supply Chain Planning > Manage Replenishment Planning > Maintain Replenishment Planning Process"
-      ]
+      ],
+      "tc_id": "539096ae-014",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Replenishment Planning with End Item Substitution",
@@ -559,7 +587,9 @@
       "taxonomy_l3": [
         "Plan to Produce > Supply Chain Planning > Manage Replenishment Planning > Maintain Replenishment Planning Process",
         "Plan to Produce > Supply Chain Planning > Manage Replenishment Planning > Manage Replenishment Planning Inputs"
-      ]
+      ],
+      "tc_id": "539096ae-015",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Replenishment Planning with Supersession",
@@ -589,7 +619,9 @@
       "taxonomy_l3": [
         "Plan to Produce > Supply Chain Planning > Manage Replenishment Planning > Maintain Replenishment Planning Process",
         "Plan to Produce > Supply Chain Planning > Manage Replenishment Planning > Manage Replenishment Planning Inputs"
-      ]
+      ],
+      "tc_id": "539096ae-016",
+      "lifecycle_status": "Generated"
     }
   ],
   "review_status": "approved",

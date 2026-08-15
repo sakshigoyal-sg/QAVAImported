@@ -14,8 +14,8 @@
     "doc_type": "l3_gap_closure",
     "provider": "groq",
     "model": "llama-3.1-8b-instant",
-    "source_filename": "Plan to Produce — Bulk Coverage Gap Closure",
-    "process_name": "Plan to Produce — Coverage Gap Closure"
+    "source_filename": "Plan to Produce \u2014 Bulk Coverage Gap Closure",
+    "process_name": "Plan to Produce \u2014 Coverage Gap Closure"
   },
   "keywords": [
     "plan to produce",
@@ -24,7 +24,7 @@
   ],
   "summary": "Baseline test cases closing L3 taxonomy coverage gaps for Plan to Produce.",
   "requirements": {
-    "process_name": "Plan to Produce — Coverage Gap Closure",
+    "process_name": "Plan to Produce \u2014 Coverage Gap Closure",
     "module": "Plan to Produce",
     "release": "AUTO",
     "functional_requirements": [
@@ -130,7 +130,8 @@
       "l2_process": "Production > Execute Production > Execute Discrete Production",
       "taxonomy_l3": [
         "Plan to Produce > Production > Execute Production > Execute Discrete Production"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Execute Operation Outsourcing by Outsourcing Operation",
@@ -190,7 +191,8 @@
       "l2_process": "Production > Execute Production > Execute Operation Outsourcing",
       "taxonomy_l3": [
         "Plan to Produce > Production > Execute Production > Execute Operation Outsourcing"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Execute Lot Based Production with Sample Material",
@@ -250,7 +252,8 @@
       "l2_process": "Production > Execute Production > Execute Lot Based Production",
       "taxonomy_l3": [
         "Plan to Produce > Production > Execute Production > Execute Lot Based Production"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Execute Process Based Production with Sample Material",
@@ -310,7 +313,8 @@
       "l2_process": "Production > Execute Production > Execute Process Based Production",
       "taxonomy_l3": [
         "Plan to Produce > Production > Execute Production > Execute Process Based Production"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Execute Flow Based Production with Sample Material",
@@ -370,7 +374,8 @@
       "l2_process": "Production > Execute Production > Execute Flow Based Production",
       "taxonomy_l3": [
         "Plan to Produce > Production > Execute Production > Execute Flow Based Production"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Establish Manufacturing Quality Requirements Positive Test",
@@ -414,7 +419,8 @@
       "l2_process": "Production > Manage Production Quality > Establish Manufacturing Quality Requirements",
       "taxonomy_l3": [
         "Plan to Produce > Production > Manage Production Quality > Establish Manufacturing Quality Requirements"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Collect Manufacturing Quality Data Positive Test",
@@ -458,7 +464,8 @@
       "l2_process": "Production > Manage Production Quality > Collect Manufacturing Quality Data",
       "taxonomy_l3": [
         "Plan to Produce > Production > Manage Production Quality > Collect Manufacturing Quality Data"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Manage Outside Processing Quality Positive Test",
@@ -510,7 +517,8 @@
       "l2_process": "Production > Manage Production Quality > Manage Outside Processing Quality",
       "taxonomy_l3": [
         "Plan to Produce > Production > Manage Production Quality > Manage Outside Processing Quality"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Take Action Based on Quality Results Positive Test",
@@ -554,7 +562,8 @@
       "l2_process": "Production > Manage Production Quality > Take Action Based on Quality Results",
       "taxonomy_l3": [
         "Plan to Produce > Production > Manage Production Quality > Take Action Based on Quality Results"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Generate Production Intelligence Positive Test",
@@ -598,7 +607,8 @@
       "l2_process": "Production > Analyze Production > Generate Production Intelligence",
       "taxonomy_l3": [
         "Plan to Produce > Production > Analyze Production > Generate Production Intelligence"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     }
   ]
 }

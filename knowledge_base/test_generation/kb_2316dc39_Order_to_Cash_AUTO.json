@@ -156,7 +156,7 @@
         }
       ],
       "expected_final_outcome": "The collection promise for invoice INV1001 is successfully recorded, the invoice status updates to 'Promise Recorded', and the promise details are visible in the Manage Collections view",
-      "tc_id": "GAP-005",
+      "tc_id": "2316dc39-001",
       "scenario_id": "GAP-5",
       "requirement_id": "GAP-5",
       "l2_process": "Receivables > Manage Collections > Process Collections Promises",
@@ -164,7 +164,8 @@
         "Order to Cash > Receivables > Manage Collections > Process Collections Promises"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

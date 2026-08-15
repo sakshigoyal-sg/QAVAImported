@@ -76,7 +76,9 @@
       "client_specific": "NO",
       "tpl_applicable": "NO",
       "coverage_status": "OK",
-      "feature_tags": []
+      "feature_tags": [],
+      "tc_id": "f69fef19-001",
+      "lifecycle_status": "Generated"
     }
   ],
   "review_status": "approved",

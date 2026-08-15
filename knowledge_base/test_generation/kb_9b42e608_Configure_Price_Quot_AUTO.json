@@ -145,7 +145,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Set Up and Configure Asset",
         "Acquire to Retire > Asset Lifecycle Management > Manage Customer Asset Information > Configure Customer Asset"
-      ]
+      ],
+      "tc_id": "9b42e608-001",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Verify AI\u2011Generated Product Recommendations are displayed",
@@ -179,7 +181,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Set Up and Configure Asset",
         "Acquire to Retire > Asset Lifecycle Management > Manage Customer Asset Information > Configure Customer Asset"
-      ]
+      ],
+      "tc_id": "9b42e608-002",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Test BOM Synchronization Options \u2013 Add New Component",
@@ -213,7 +217,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Set Up and Configure Asset",
         "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Test and Accept Asset"
-      ]
+      ],
+      "tc_id": "9b42e608-003",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Negative: Attempt to use AI\u2011Powered Quote Assistance Agent when feature is disabled",
@@ -243,7 +249,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Set Up and Configure Asset",
         "Acquire to Retire > Asset Lifecycle Management > Manage Customer Asset Information > Configure Customer Asset"
-      ]
+      ],
+      "tc_id": "9b42e608-004",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Boundary: Maximum number of AI\u2011Generated Recommendations",
@@ -273,7 +281,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Set Up and Configure Asset",
         "Acquire to Retire > Asset Lifecycle Management > Manage Customer Asset Information > Configure Customer Asset"
-      ]
+      ],
+      "tc_id": "9b42e608-005",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Integration: Verify Concurrent Synchronization of Fusion and Salesforce Products",
@@ -307,7 +317,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Set Up and Configure Asset",
         "Acquire to Retire > Asset Lifecycle Management > Manage Customer Asset Information > Configure Customer Asset"
-      ]
+      ],
+      "tc_id": "9b42e608-006",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Configuration: Validate Support Linked Quantity Attributes affect pricing",
@@ -341,7 +353,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Set Up and Configure Asset",
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Maintain Asset Attributes"
-      ]
+      ],
+      "tc_id": "9b42e608-007",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Negative: Attempt to export price model fields without proper access",
@@ -371,7 +385,9 @@
       "taxonomy_l3": [
         "Lead to Order > Sales > Manage Incentive Compensation > Model and Configure Incentive Plans",
         "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Set Up and Configure Asset"
-      ]
+      ],
+      "tc_id": "9b42e608-008",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Boundary: Asset\u2011Based Ordering \u2013 Partial Fulfillment Status handling",
@@ -401,7 +417,9 @@
       "taxonomy_l3": [
         "Order to Cash > Materials Management and Logistics > Manage Outbound Materials Management > Monitor Fulfillment Status",
         "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Set Up and Configure Asset"
-      ]
+      ],
+      "tc_id": "9b42e608-009",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Integration: Self\u2011Service Cart to CPQ Transaction Synchronization",
@@ -435,7 +453,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Set Up and Configure Asset",
         "Acquire to Retire > Asset Lifecycle Management > Manage Customer Asset Information > Configure Customer Asset"
-      ]
+      ],
+      "tc_id": "9b42e608-010",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Positive: Redwood Quote UI Preview Price Waterfall displays charge breakdown",
@@ -469,7 +489,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Set Up and Configure Asset",
         "Acquire to Retire > Asset Lifecycle Management > Manage Customer Asset Information > Configure Customer Asset"
-      ]
+      ],
+      "tc_id": "9b42e608-011",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Negative: Attempt to generate CPQ Implementation Report without required setup",
@@ -499,7 +521,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Set Up and Configure Asset",
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Report and Reconcile Asset Activities"
-      ]
+      ],
+      "tc_id": "9b42e608-012",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Configuration: Validate Auto\u2011Generation Enhancements create default configurations",
@@ -533,7 +557,9 @@
       "taxonomy_l3": [
         "Lead to Order > Sales > Manage Quotes > Create Quote",
         "Risk and Compliance > Risk and Compliance > Manage Risks and Controls > Create and Monitor Application Configuration Controls"
-      ]
+      ],
+      "tc_id": "9b42e608-013",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Integration: Verify ESignature Enhancements work for Commerce Cloud self\u2011service orders",
@@ -567,7 +593,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Maintenance Work Orders",
         "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Set Up and Configure Asset"
-      ]
+      ],
+      "tc_id": "9b42e608-014",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Positive: Redwood Administration Preview displays configuration changes",
@@ -601,7 +629,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Set Up and Configure Asset",
         "Acquire to Retire > Asset Lifecycle Management > Manage Customer Asset Information > Configure Customer Asset"
-      ]
+      ],
+      "tc_id": "9b42e608-015",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Boundary: Export Only Relevant Fields for Price Model with maximum field count",
@@ -635,7 +665,9 @@
       "taxonomy_l3": [
         "Lead to Order > Sales > Manage Incentive Compensation > Model and Configure Incentive Plans",
         "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Set Up and Configure Asset"
-      ]
+      ],
+      "tc_id": "9b42e608-016",
+      "lifecycle_status": "Generated"
     }
   ],
   "review_status": "approved",

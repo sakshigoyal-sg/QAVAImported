@@ -165,7 +165,7 @@
         }
       ],
       "expected_final_outcome": "Lead is successfully scored with the entered values, and the updated score and rating are visible on the Lead Detail page",
-      "tc_id": "GAP-001",
+      "tc_id": "b827e557-001",
       "scenario_id": "GAP-1",
       "requirement_id": "GAP-1",
       "l2_process": "Marketing > Manage Leads > Manage Lead Scored",
@@ -173,7 +173,8 @@
         "Target to Lead > Marketing > Manage Leads > Manage Lead Scored"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Validate Evaluate Marketing Effectiveness Report Generation",
@@ -251,7 +252,7 @@
         }
       ],
       "expected_final_outcome": "The Evaluate Marketing Effectiveness report is generated with correct KPI data for the selected campaign and date range, and can be successfully exported to Excel.",
-      "tc_id": "GAP-012",
+      "tc_id": "b827e557-002",
       "scenario_id": "GAP-12",
       "requirement_id": "GAP-12",
       "l2_process": "Marketing > Analyze Marketing > Evaluate Marketing Effectiveness",
@@ -259,7 +260,8 @@
         "Target to Lead > Marketing > Analyze Marketing > Evaluate Marketing Effectiveness"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

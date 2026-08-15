@@ -14,8 +14,8 @@
     "doc_type": "l3_gap_closure",
     "provider": "groq",
     "model": "llama-3.3-70b-versatile",
-    "source_filename": "Target to Lead — Bulk Coverage Gap Closure",
-    "process_name": "Target to Lead — Coverage Gap Closure"
+    "source_filename": "Target to Lead \u2014 Bulk Coverage Gap Closure",
+    "process_name": "Target to Lead \u2014 Coverage Gap Closure"
   },
   "keywords": [
     "target to lead",
@@ -24,7 +24,7 @@
   ],
   "summary": "Baseline test cases closing L3 taxonomy coverage gaps for Target to Lead.",
   "requirements": {
-    "process_name": "Target to Lead — Coverage Gap Closure",
+    "process_name": "Target to Lead \u2014 Coverage Gap Closure",
     "module": "Target to Lead",
     "release": "AUTO",
     "functional_requirements": [
@@ -94,7 +94,8 @@
       "l2_process": "Marketing > Analyze Pricing > Generate Pricing Intelligence",
       "taxonomy_l3": [
         "Target to Lead > Marketing > Analyze Pricing > Generate Pricing Intelligence"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     }
   ]
 }

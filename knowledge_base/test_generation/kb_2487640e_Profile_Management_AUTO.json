@@ -142,7 +142,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Employee Lifecycle > Identify Scheduling Criteria > Create Schedule Generation Profiles",
         "Acquire to Retire > Lease Management > Manage Leased Assets > Create Lease"
-      ]
+      ],
+      "tc_id": "2487640e-001",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Duplicate Scheduler Profile Does Not Copy Resource Requirements",
@@ -176,7 +178,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Plan Capital Assets > Forecast Asset Requirements",
         "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Determine Maintenance Requirements"
-      ]
+      ],
+      "tc_id": "2487640e-002",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create Scheduler Profile with >50 People Group \u2013 Expect Validation Error",
@@ -210,7 +214,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Employee Lifecycle > Identify Scheduling Criteria > Create Schedule Generation Profiles",
         "Acquire to Retire > Lease Management > Manage Leased Assets > Create Lease"
-      ]
+      ],
+      "tc_id": "2487640e-003",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Edit Own Time Entry Profile via Time Management Work Area",
@@ -248,7 +254,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Employee Lifecycle > Manage Time and Labor > Maintain Time and Labor Profiles and Rules",
         "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Maintenance Work Orders"
-      ]
+      ],
+      "tc_id": "2487640e-004",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create Time Entry Profile with Specific Cost Override Options",
@@ -286,7 +294,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Employee Lifecycle > Manage Time and Labor > Maintain Time and Labor Profiles and Rules",
         "Hire to Retire > Employee Lifecycle > Identify Scheduling Criteria > Create Schedule Generation Profiles"
-      ]
+      ],
+      "tc_id": "2487640e-005",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Link Multiple HCM Groups to a Single Time Entry Profile",
@@ -320,7 +330,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Employee Lifecycle > Manage Time and Labor > Maintain Time and Labor Profiles and Rules",
         "Hire to Retire > Employee Lifecycle > Manage Time and Labor > Report Time"
-      ]
+      ],
+      "tc_id": "2487640e-006",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Add Assignment to Employee via HR Admin UI",
@@ -358,7 +370,9 @@
       "taxonomy_l3": [
         "Source to Pay > Payables > Manage Expenses > Maintain Employee Profile",
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Track Asset Assignment and Location"
-      ]
+      ],
+      "tc_id": "2487640e-007",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Assign Navigation Set to Profile and Verify Staff Account Access",
@@ -392,7 +406,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Assign Asset to Custodian",
         "Cloud Service Management > Manage Cloud Service > Administer Cloud Services > Administer Oracle Cloud Account & Services"
-      ]
+      ],
+      "tc_id": "2487640e-008",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Update Profile with Custom Workspace After Profile Creation",
@@ -426,7 +442,9 @@
       "taxonomy_l3": [
         "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Portfolio > Prioritise and Update OCA Services Roadmap",
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Testing > Update Testing Strategy and Procedures to Incorporate Cloud Solution Architecture"
-      ]
+      ],
+      "tc_id": "2487640e-009",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Performance Document Updates Competency Proficiency in Person Profile",
@@ -460,7 +478,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Analyze Asset Lifecycle Management > Analyze Asset Lifecycle Management Performance",
         "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Financial Framework > Review Performance against Financial KPIs"
-      ]
+      ],
+      "tc_id": "2487640e-010",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create Enhanced Talent Profile Summarizing Qualifications",
@@ -494,7 +514,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Employee Lifecycle > Identify Scheduling Criteria > Create Schedule Generation Profiles",
         "Hire to Retire > Talent Lifecycle > Manage Worker Development > Manage Talent Profiles"
-      ]
+      ],
+      "tc_id": "2487640e-011",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Set Administrator Profile Option to 'Y' and Save",
@@ -528,7 +550,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Rewards Lifecycle > Manage Stock Plans > Manage Stock Option Plans",
         "Hire to Retire > Rewards Lifecycle > Manage Stock Plans > Manage Stock Options"
-      ]
+      ],
+      "tc_id": "2487640e-012",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Attempt to Save Scheduler Profile Without Selecting HCM Group \u2013 Expect Error",
@@ -558,7 +582,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Employee Lifecycle > Manage Time and Labor > Maintain Time and Labor Profiles and Rules",
         "Hire to Retire > Employee Lifecycle > Identify Scheduling Criteria > Create Schedule Generation Profiles"
-      ]
+      ],
+      "tc_id": "2487640e-013",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Negative: Unauthorized User Tries to Edit Another User's Time Entry Profile",
@@ -588,7 +614,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Employee Lifecycle > Manage Time and Labor > Maintain Time and Labor Profiles and Rules",
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Skills and Knowledge > Manage Super User Network"
-      ]
+      ],
+      "tc_id": "2487640e-014",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Integration: Scheduler Profile Change Reflected on Schedule Page",
@@ -622,7 +650,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Employee Lifecycle > Identify Scheduling Criteria > Create Schedule Generation Profiles",
         "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Establish Preventive Maintenance Schedule"
-      ]
+      ],
+      "tc_id": "2487640e-015",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Boundary: Create Time Entry Profile with Maximum Allowed Linked HCM Groups",
@@ -652,7 +682,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Employee Lifecycle > Manage Time and Labor > Maintain Time and Labor Profiles and Rules",
         "Hire to Retire > Employee Lifecycle > Identify Scheduling Criteria > Create Schedule Generation Profiles"
-      ]
+      ],
+      "tc_id": "2487640e-016",
+      "lifecycle_status": "Generated"
     }
   ],
   "review_status": "approved",

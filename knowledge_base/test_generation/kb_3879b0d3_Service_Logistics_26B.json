@@ -22,7 +22,7 @@
   },
   "test_cases": [
     {
-      "tc_name": "Create and Submit Parts Order with Valid Data — Service Logistics",
+      "tc_name": "Create and Submit Parts Order with Valid Data \u2014 Service Logistics",
       "test_type": "Positive",
       "priority": "P2",
       "preconditions": [
@@ -72,10 +72,12 @@
           "expected_result": "Parts Order status changes to Active, Submitted, or Approved as expected"
         }
       ],
-      "expected_final_outcome": "Parts Order is successfully created and submitted in Service Logistics. Status reflects successful processing and record is visible in the Service Logistics list view."
+      "expected_final_outcome": "Parts Order is successfully created and submitted in Service Logistics. Status reflects successful processing and record is visible in the Service Logistics list view.",
+      "tc_id": "kb_3879b-001",
+      "lifecycle_status": "Generated"
     },
     {
-      "tc_name": "Submit Parts Order Without Required Service Request Number — Service Logistics",
+      "tc_name": "Submit Parts Order Without Required Service Request Number \u2014 Service Logistics",
       "test_type": "Negative",
       "priority": "P2",
       "preconditions": [
@@ -125,10 +127,12 @@
           "expected_result": "System displays validation error: 'Service Request Number is required.' Record is NOT saved. User remains on the form."
         }
       ],
-      "expected_final_outcome": "Oracle Fusion prevents submission of Parts Order without the required Service Request Number. An inline or banner validation error is shown and the record is not persisted."
+      "expected_final_outcome": "Oracle Fusion prevents submission of Parts Order without the required Service Request Number. An inline or banner validation error is shown and the record is not persisted.",
+      "tc_id": "kb_3879b-002",
+      "lifecycle_status": "Generated"
     },
     {
-      "tc_name": "Order Part for Service Request When Part Has Zero On-Hand Inventory — Service Logistics",
+      "tc_name": "Order Part for Service Request When Part Has Zero On-Hand Inventory \u2014 Service Logistics",
       "test_type": "Boundary",
       "priority": "P3",
       "preconditions": [
@@ -178,7 +182,9 @@
           "expected_result": "System either accepts the boundary input with correct record creation, or displays a clear, user-friendly error indicating the boundary limit"
         }
       ],
-      "expected_final_outcome": "Oracle Fusion handles the boundary condition for Parts Order gracefully — either persisting valid boundary data or returning a descriptive validation message without crashing or losing data."
+      "expected_final_outcome": "Oracle Fusion handles the boundary condition for Parts Order gracefully \u2014 either persisting valid boundary data or returning a descriptive validation message without crashing or losing data.",
+      "tc_id": "kb_3879b-003",
+      "lifecycle_status": "Generated"
     }
   ]
 }

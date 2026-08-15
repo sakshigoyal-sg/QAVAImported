@@ -22,7 +22,7 @@
   },
   "test_cases": [
     {
-      "tc_name": "Create and Submit Help Desk Request with Valid Data — Help Desk",
+      "tc_name": "Create and Submit Help Desk Request with Valid Data \u2014 Help Desk",
       "test_type": "Positive",
       "priority": "P2",
       "preconditions": [
@@ -72,10 +72,12 @@
           "expected_result": "Help Desk Request status changes to Active, Submitted, or Approved as expected"
         }
       ],
-      "expected_final_outcome": "Help Desk Request is successfully created and submitted in Help Desk. Status reflects successful processing and record is visible in the Help Desk list view."
+      "expected_final_outcome": "Help Desk Request is successfully created and submitted in Help Desk. Status reflects successful processing and record is visible in the Help Desk list view.",
+      "tc_id": "kb_6f567-001",
+      "lifecycle_status": "Generated"
     },
     {
-      "tc_name": "Submit Help Desk Request Without Required Category — Help Desk",
+      "tc_name": "Submit Help Desk Request Without Required Category \u2014 Help Desk",
       "test_type": "Negative",
       "priority": "P2",
       "preconditions": [
@@ -125,10 +127,12 @@
           "expected_result": "System displays validation error: 'Category is required.' Record is NOT saved. User remains on the form."
         }
       ],
-      "expected_final_outcome": "Oracle Fusion prevents submission of Help Desk Request without the required Category. An inline or banner validation error is shown and the record is not persisted."
+      "expected_final_outcome": "Oracle Fusion prevents submission of Help Desk Request without the required Category. An inline or banner validation error is shown and the record is not persisted.",
+      "tc_id": "kb_6f567-002",
+      "lifecycle_status": "Generated"
     },
     {
-      "tc_name": "Submit Help Desk Request on Behalf of Another Employee Without Proxy Access — Help Desk",
+      "tc_name": "Submit Help Desk Request on Behalf of Another Employee Without Proxy Access \u2014 Help Desk",
       "test_type": "Boundary",
       "priority": "P3",
       "preconditions": [
@@ -178,7 +182,9 @@
           "expected_result": "System either accepts the boundary input with correct record creation, or displays a clear, user-friendly error indicating the boundary limit"
         }
       ],
-      "expected_final_outcome": "Oracle Fusion handles the boundary condition for Help Desk Request gracefully — either persisting valid boundary data or returning a descriptive validation message without crashing or losing data."
+      "expected_final_outcome": "Oracle Fusion handles the boundary condition for Help Desk Request gracefully \u2014 either persisting valid boundary data or returning a descriptive validation message without crashing or losing data.",
+      "tc_id": "kb_6f567-003",
+      "lifecycle_status": "Generated"
     }
   ]
 }

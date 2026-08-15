@@ -121,7 +121,8 @@
       "tpl_applicable": "NO",
       "coverage_status": "OK",
       "created_date": "2026-07-09",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ],
   "review_status": "approved",

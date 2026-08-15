@@ -145,7 +145,7 @@
         }
       ],
       "expected_final_outcome": "Supply planning input is successfully created and visible in the Manage Supply Planning Inputs work area, ready for subsequent planning runs.",
-      "tc_id": "GAP-004",
+      "tc_id": "715360e9-001",
       "scenario_id": "GAP-4",
       "requirement_id": "GAP-4",
       "l2_process": "Supply Chain Planning > Manage Supply Planning > Manage Supply Planning Inputs",
@@ -153,7 +153,8 @@
         "Plan to Produce > Supply Chain Planning > Manage Supply Planning > Manage Supply Planning Inputs"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Analyze Collaboration Information - Verify Display of Collaboration Summary",
@@ -223,7 +224,7 @@
         }
       ],
       "expected_final_outcome": "User can successfully analyze a planning collaboration, view accurate summary information, and export the data, confirming that the Analyze Collaboration Information process functions correctly",
-      "tc_id": "GAP-014",
+      "tc_id": "715360e9-002",
       "scenario_id": "GAP-14",
       "requirement_id": "GAP-14",
       "l2_process": "Supply Chain Planning > Manage Planning Collaboration > Analyze Collaboration Information",
@@ -231,7 +232,8 @@
         "Plan to Produce > Supply Chain Planning > Manage Planning Collaboration > Analyze Collaboration Information"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

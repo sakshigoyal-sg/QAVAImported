@@ -154,7 +154,7 @@
         }
       ],
       "expected_final_outcome": "The pending Account Plan for the selected sales account is successfully approved, status is updated to Approved, and appropriate confirmation messages are displayed",
-      "tc_id": "GAP-001",
+      "tc_id": "0c54fe36-001",
       "scenario_id": "GAP-1",
       "requirement_id": "GAP-1",
       "l2_process": "Sales > Manage Sales Accounts > Approve Account Plan",
@@ -162,7 +162,8 @@
         "Lead to Order > Sales > Manage Sales Accounts > Approve Account Plan"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create Prospect and Convert to Customer",
@@ -239,7 +240,7 @@
         }
       ],
       "expected_final_outcome": "A new prospect is created successfully and then converted to a Business customer; the final record reflects correct customer details and status in the Manage Customers and Prospects page",
-      "tc_id": "GAP-002",
+      "tc_id": "0c54fe36-002",
       "scenario_id": "GAP-2",
       "requirement_id": "GAP-2",
       "l2_process": "Sales > Manage Sales Accounts > Manage Customers and Prospects",
@@ -247,7 +248,8 @@
         "Lead to Order > Sales > Manage Sales Accounts > Manage Customers and Prospects"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Update Contact Phone Number for Existing Sales Account",
@@ -332,7 +334,7 @@
         }
       ],
       "expected_final_outcome": "Contact information for John Doe is updated with the new phone number and the change is reflected in the Manage Contacts view",
-      "tc_id": "GAP-003",
+      "tc_id": "0c54fe36-003",
       "scenario_id": "GAP-3",
       "requirement_id": "GAP-3",
       "l2_process": "Sales > Manage Sales Accounts > Manage Contacts",
@@ -340,7 +342,8 @@
         "Lead to Order > Sales > Manage Sales Accounts > Manage Contacts"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create and Verify New Sales Competitor",
@@ -409,7 +412,7 @@
         }
       ],
       "expected_final_outcome": "A new sales competitor named 'Acme Corp' is successfully created, saved, and visible in the Manage Sales Competitors list, confirming that the competitor creation process works as expected.",
-      "tc_id": "GAP-004",
+      "tc_id": "0c54fe36-004",
       "scenario_id": "GAP-4",
       "requirement_id": "GAP-4",
       "l2_process": "Sales > Manage Sales Accounts > Manage Sales Competitors",
@@ -417,7 +420,8 @@
         "Lead to Order > Sales > Manage Sales Accounts > Manage Sales Competitors"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create New Sales Reference for Existing Sales Account",
@@ -479,7 +483,7 @@
         }
       ],
       "expected_final_outcome": "The new Sales Reference is successfully created, saved, and visible in the Manage Sales References list for the selected Sales Account",
-      "tc_id": "GAP-005",
+      "tc_id": "0c54fe36-005",
       "scenario_id": "GAP-5",
       "requirement_id": "GAP-5",
       "l2_process": "Sales > Manage Sales Accounts > Manage Sales References",
@@ -487,7 +491,8 @@
         "Lead to Order > Sales > Manage Sales Accounts > Manage Sales References"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Configure Sales Planning & Forecasting Settings",
@@ -573,7 +578,7 @@
         }
       ],
       "expected_final_outcome": "Sales Planning & Forecasting configuration is successfully created and persisted for the selected sales organization, enabling downstream forecasting and planning processes",
-      "tc_id": "GAP-006",
+      "tc_id": "0c54fe36-006",
       "scenario_id": "GAP-6",
       "requirement_id": "GAP-6",
       "l2_process": "Sales > Manage Sales Operations > Manage Configuration for Sales Planning & Forecasting",
@@ -581,7 +586,8 @@
         "Lead to Order > Sales > Manage Sales Operations > Manage Configuration for Sales Planning & Forecasting"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Assign Sales System Access to New User",
@@ -666,7 +672,7 @@
         }
       ],
       "expected_final_outcome": "John Doe is granted Sales System access with the Sales Representative role, and the access is visible and active in the Manage Sales System/User Access page",
-      "tc_id": "GAP-007",
+      "tc_id": "0c54fe36-007",
       "scenario_id": "GAP-7",
       "requirement_id": "GAP-7",
       "l2_process": "Sales > Manage Sales Operations > Manage Sales System/User Access",
@@ -674,7 +680,8 @@
         "Lead to Order > Sales > Manage Sales Operations > Manage Sales System/User Access"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create and Activate Sales System Configuration",
@@ -752,7 +759,7 @@
         }
       ],
       "expected_final_outcome": "A new Sales System Configuration named 'AutoTestConfig01' is created, saved, and visible as Active in the Manage Sales System Configurations list, confirming that the configuration process works end\u2011to\u2011end.",
-      "tc_id": "GAP-008",
+      "tc_id": "0c54fe36-008",
       "scenario_id": "GAP-8",
       "requirement_id": "GAP-8",
       "l2_process": "Sales > Manage Sales Operations > Manage Sales System Configurations",
@@ -760,7 +767,8 @@
         "Lead to Order > Sales > Manage Sales Operations > Manage Sales System Configurations"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create Export Job and Verify Listing",
@@ -822,7 +830,7 @@
         }
       ],
       "expected_final_outcome": "Export job is successfully created and visible in the Manage Export/Import Jobs list with correct details",
-      "tc_id": "GAP-009",
+      "tc_id": "0c54fe36-009",
       "scenario_id": "GAP-9",
       "requirement_id": "GAP-9",
       "l2_process": "Sales > Manage Sales Operations > Manage Export/Import Jobs",
@@ -830,7 +838,8 @@
         "Lead to Order > Sales > Manage Sales Operations > Manage Export/Import Jobs"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create Opportunity from Qualified Lead",
@@ -899,7 +908,7 @@
         }
       ],
       "expected_final_outcome": "Opportunity is successfully created from the qualified lead with all entered details persisted, and it appears in the Manage Opportunities list with status 'Open'",
-      "tc_id": "GAP-010",
+      "tc_id": "0c54fe36-010",
       "scenario_id": "GAP-10",
       "requirement_id": "GAP-10",
       "l2_process": "Sales > Pursue Leads and Opportunities > Manage Opportunities",
@@ -907,7 +916,8 @@
         "Lead to Order > Sales > Pursue Leads and Opportunities > Manage Opportunities"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

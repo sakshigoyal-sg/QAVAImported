@@ -161,7 +161,7 @@
         }
       ],
       "expected_final_outcome": "Grade G01 now has a valid, active step progression rule that will move employees from step 5 to step 6 effective 01-JAN-2025",
-      "tc_id": "GAP-001",
+      "tc_id": "ed704879-001",
       "scenario_id": "GAP-1",
       "requirement_id": "GAP-1",
       "l2_process": "Rewards Lifecycle > Define and Manage Compensation > Grade Step Progression",
@@ -169,7 +169,8 @@
         "Hire to Retire > Rewards Lifecycle > Define and Manage Compensation > Grade Step Progression"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Grade Rate Synchronization - Positive Path",
@@ -239,7 +240,7 @@
         }
       ],
       "expected_final_outcome": "Grade rate G5 with $50,000 effective 01-May-2024 is successfully created, synchronized, and visible in the Payroll compensation elements without errors",
-      "tc_id": "GAP-002",
+      "tc_id": "ed704879-002",
       "scenario_id": "GAP-2",
       "requirement_id": "GAP-2",
       "l2_process": "Rewards Lifecycle > Define and Manage Compensation > Grade Rate Synchronization",
@@ -247,7 +248,8 @@
         "Hire to Retire > Rewards Lifecycle > Define and Manage Compensation > Grade Rate Synchronization"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "View Compensation History for Existing Employee",
@@ -317,7 +319,7 @@
         }
       ],
       "expected_final_outcome": "User successfully views the compensation history for employee 100123, confirming that the system records and displays all compensation changes accurately",
-      "tc_id": "GAP-003",
+      "tc_id": "ed704879-003",
       "scenario_id": "GAP-3",
       "requirement_id": "GAP-3",
       "l2_process": "Rewards Lifecycle > Define and Manage Compensation > View Compensation History",
@@ -325,7 +327,8 @@
         "Hire to Retire > Rewards Lifecycle > Define and Manage Compensation > View Compensation History"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create and Verify Compensation Change Statement for New Hire",
@@ -411,7 +414,7 @@
         }
       ],
       "expected_final_outcome": "Compensation Change Statement is created, approved, and the employee's compensation details are updated correctly in the system",
-      "tc_id": "GAP-004",
+      "tc_id": "ed704879-004",
       "scenario_id": "GAP-4",
       "requirement_id": "GAP-4",
       "l2_process": "Rewards Lifecycle > Define and Manage Compensation > Compensation Change Statements",
@@ -419,7 +422,8 @@
         "Hire to Retire > Rewards Lifecycle > Define and Manage Compensation > Compensation Change Statements"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Elect Benefits for Active Employee",
@@ -505,7 +509,7 @@
         }
       ],
       "expected_final_outcome": "Employee EMP12345 is successfully enrolled in the selected medical, dental, and vision plans; the system records reflect an 'Enrolled' status for each benefit without errors",
-      "tc_id": "GAP-005",
+      "tc_id": "ed704879-005",
       "scenario_id": "GAP-5",
       "requirement_id": "GAP-5",
       "l2_process": "Rewards Lifecycle > Manage Employee Benefits Enrollment > Elect Benefits",
@@ -513,7 +517,8 @@
         "Hire to Retire > Rewards Lifecycle > Manage Employee Benefits Enrollment > Elect Benefits"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Maintain Employee Benefits Enrollment - Edit and Save",
@@ -591,7 +596,7 @@
         }
       ],
       "expected_final_outcome": "Employee 001234's benefits enrollment is successfully modified and saved, with the new plan selections reflected in the system",
-      "tc_id": "GAP-006",
+      "tc_id": "ed704879-006",
       "scenario_id": "GAP-6",
       "requirement_id": "GAP-6",
       "l2_process": "Rewards Lifecycle > Manage Employee Benefits Enrollment > Maintain Benefits Enrollments",
@@ -599,7 +604,8 @@
         "Hire to Retire > Rewards Lifecycle > Manage Employee Benefits Enrollment > Maintain Benefits Enrollments"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Verify employee receives benefits enrollment communication",
@@ -662,7 +668,7 @@
         }
       ],
       "expected_final_outcome": "The employee receives the benefits enrollment communication and the system records a successful send status in the audit trail",
-      "tc_id": "GAP-007",
+      "tc_id": "ed704879-007",
       "scenario_id": "GAP-7",
       "requirement_id": "GAP-7",
       "l2_process": "Rewards Lifecycle > Manage Employee Benefits Enrollment > Manage Benefits Communications",
@@ -670,7 +676,8 @@
         "Hire to Retire > Rewards Lifecycle > Manage Employee Benefits Enrollment > Manage Benefits Communications"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Update Employee Age Band and Verify Benefit Eligibility",
@@ -749,7 +756,7 @@
         }
       ],
       "expected_final_outcome": "Employee age band is updated to '26-35', the change is saved and submitted for approval, and the employee's benefits eligibility is recalculated to reflect the new age band",
-      "tc_id": "GAP-008",
+      "tc_id": "ed704879-008",
       "scenario_id": "GAP-8",
       "requirement_id": "GAP-8",
       "l2_process": "Rewards Lifecycle > Manage Employee Benefits Enrollment > Manage Employee Age Band Changes",
@@ -757,7 +764,8 @@
         "Hire to Retire > Rewards Lifecycle > Manage Employee Benefits Enrollment > Manage Employee Age Band Changes"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Enroll Employee in New Benefit Plan via Manage People to Cover",
@@ -836,7 +844,7 @@
         }
       ],
       "expected_final_outcome": "Employee John Doe is successfully enrolled in the Health Plus 2025 benefit plan with the specified coverage dates, and the enrollment is reflected in the employee's benefit summary.",
-      "tc_id": "GAP-009",
+      "tc_id": "ed704879-009",
       "scenario_id": "GAP-9",
       "requirement_id": "GAP-9",
       "l2_process": "Rewards Lifecycle > Manage Employee Benefits Enrollment > Manage People to Cover",
@@ -844,7 +852,8 @@
         "Hire to Retire > Rewards Lifecycle > Manage Employee Benefits Enrollment > Manage People to Cover"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Age Out Dependent - Verify Removal from Benefits Enrollment",
@@ -931,7 +940,7 @@
         }
       ],
       "expected_final_outcome": "The selected dependent is successfully aged out, removed from the employee's active benefits enrollment, and a confirmation message is displayed confirming the operation",
-      "tc_id": "GAP-010",
+      "tc_id": "ed704879-010",
       "scenario_id": "GAP-10",
       "requirement_id": "GAP-10",
       "l2_process": "Rewards Lifecycle > Manage Employee Benefits Enrollment > Manage Dependent Age Out",
@@ -939,7 +948,8 @@
         "Hire to Retire > Rewards Lifecycle > Manage Employee Benefits Enrollment > Manage Dependent Age Out"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

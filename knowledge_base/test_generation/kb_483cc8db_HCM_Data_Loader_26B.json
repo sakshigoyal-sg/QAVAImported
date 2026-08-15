@@ -22,7 +22,7 @@
   },
   "test_cases": [
     {
-      "tc_name": "Create and Submit Data Load with Valid Data — HCM Data Loader",
+      "tc_name": "Create and Submit Data Load with Valid Data \u2014 HCM Data Loader",
       "test_type": "Positive",
       "priority": "P2",
       "preconditions": [
@@ -72,10 +72,12 @@
           "expected_result": "Data Load status changes to Active, Submitted, or Approved as expected"
         }
       ],
-      "expected_final_outcome": "Data Load is successfully created and submitted in HCM Data Loader. Status reflects successful processing and record is visible in the HCM Data Loader list view."
+      "expected_final_outcome": "Data Load is successfully created and submitted in HCM Data Loader. Status reflects successful processing and record is visible in the HCM Data Loader list view.",
+      "tc_id": "kb_483cc-001",
+      "lifecycle_status": "Generated"
     },
     {
-      "tc_name": "Submit Data Load Without Required Business Object — HCM Data Loader",
+      "tc_name": "Submit Data Load Without Required Business Object \u2014 HCM Data Loader",
       "test_type": "Negative",
       "priority": "P2",
       "preconditions": [
@@ -125,10 +127,12 @@
           "expected_result": "System displays validation error: 'Business Object is required.' Record is NOT saved. User remains on the form."
         }
       ],
-      "expected_final_outcome": "Oracle Fusion prevents submission of Data Load without the required Business Object. An inline or banner validation error is shown and the record is not persisted."
+      "expected_final_outcome": "Oracle Fusion prevents submission of Data Load without the required Business Object. An inline or banner validation error is shown and the record is not persisted.",
+      "tc_id": "kb_483cc-002",
+      "lifecycle_status": "Generated"
     },
     {
-      "tc_name": "Load Data File with Maximum Allowed Records (10,000 Records) — HCM Data Loader",
+      "tc_name": "Load Data File with Maximum Allowed Records (10,000 Records) \u2014 HCM Data Loader",
       "test_type": "Boundary",
       "priority": "P3",
       "preconditions": [
@@ -178,7 +182,9 @@
           "expected_result": "System either accepts the boundary input with correct record creation, or displays a clear, user-friendly error indicating the boundary limit"
         }
       ],
-      "expected_final_outcome": "Oracle Fusion handles the boundary condition for Data Load gracefully — either persisting valid boundary data or returning a descriptive validation message without crashing or losing data."
+      "expected_final_outcome": "Oracle Fusion handles the boundary condition for Data Load gracefully \u2014 either persisting valid boundary data or returning a descriptive validation message without crashing or losing data.",
+      "tc_id": "kb_483cc-003",
+      "lifecycle_status": "Generated"
     }
   ]
 }

@@ -180,7 +180,7 @@
         }
       ],
       "expected_final_outcome": "New Collections Policy 'TestPolicy01' is successfully created, saved, and listed as Active in the Manage Collections Policies page",
-      "tc_id": "GAP-001",
+      "tc_id": "b01b059a-001",
       "scenario_id": "GAP-1",
       "requirement_id": "GAP-1",
       "l2_process": "Receivables > Manage Collections > Manage Collections Policies",
@@ -188,7 +188,8 @@
         "Order to Cash > Receivables > Manage Collections > Manage Collections Policies"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Identify Delinquent Receivables \u2013 Positive Flow",
@@ -282,7 +283,7 @@
         }
       ],
       "expected_final_outcome": "The system successfully identifies delinquent receivables based on the specified criteria, displays the correct invoices, allows detailed view and export, confirming end\u2011to\u2011end functionality of the Identify Delinquencies process.",
-      "tc_id": "GAP-002",
+      "tc_id": "b01b059a-002",
       "scenario_id": "GAP-2",
       "requirement_id": "GAP-2",
       "l2_process": "Receivables > Manage Collections > Identify Delinquencies",
@@ -290,7 +291,8 @@
         "Order to Cash > Receivables > Manage Collections > Identify Delinquencies"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create and Verify New Customer in Manage Collections",
@@ -360,7 +362,7 @@
         }
       ],
       "expected_final_outcome": "New customer 'Acme Corp' is created successfully, appears in the Customers list, and all entered data is stored correctly",
-      "tc_id": "GAP-003",
+      "tc_id": "b01b059a-003",
       "scenario_id": "GAP-3",
       "requirement_id": "GAP-3",
       "l2_process": "Receivables > Manage Collections > Manage Customer Data",
@@ -368,7 +370,8 @@
         "Order to Cash > Receivables > Manage Collections > Manage Customer Data"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Process Collections Payment - Positive Flow",
@@ -446,7 +449,7 @@
         }
       ],
       "expected_final_outcome": "The collection payment is recorded, the collection status changes to Closed, and the financial ledger reflects the posted payment amount",
-      "tc_id": "GAP-004",
+      "tc_id": "b01b059a-004",
       "scenario_id": "GAP-4",
       "requirement_id": "GAP-4",
       "l2_process": "Receivables > Manage Collections > Process Collections Payments",
@@ -454,7 +457,8 @@
         "Order to Cash > Receivables > Manage Collections > Process Collections Payments"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Validate AR Balance Inquiry for a Specific Customer",
@@ -540,7 +544,7 @@
         }
       ],
       "expected_final_outcome": "The AR balance inquiry for account 123456 displays correct total balance and aging details, confirming that the Manage Inquiries functionality works as expected.",
-      "tc_id": "GAP-005",
+      "tc_id": "b01b059a-005",
       "scenario_id": "GAP-5",
       "requirement_id": "GAP-5",
       "l2_process": "Receivables > Manage Accounts Receivable Balances > Manage Inquiries",
@@ -548,7 +552,8 @@
         "Order to Cash > Receivables > Manage Accounts Receivable Balances > Manage Inquiries"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Archive and Purge AR Balances - Positive",
@@ -626,7 +631,7 @@
         }
       ],
       "expected_final_outcome": "AR balances for period ending 31-Dec-2022 are successfully archived and then purged, with system reflecting removal and appropriate audit entries.",
-      "tc_id": "GAP-006",
+      "tc_id": "b01b059a-006",
       "scenario_id": "GAP-6",
       "requirement_id": "GAP-6",
       "l2_process": "Receivables > Manage Accounts Receivable Balances > Archive and Purge Accounts Receivable",
@@ -634,7 +639,8 @@
         "Order to Cash > Receivables > Manage Accounts Receivable Balances > Archive and Purge Accounts Receivable"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Define New Picking and Storage Location Logic",
@@ -697,7 +703,7 @@
         }
       ],
       "expected_final_outcome": "The new picking and storage location logic is successfully created, saved, and visible in the Define Picking and Storage Location Logic list with all entered attributes correctly recorded",
-      "tc_id": "GAP-007",
+      "tc_id": "b01b059a-007",
       "scenario_id": "GAP-7",
       "requirement_id": "GAP-7",
       "l2_process": "Materials Management and Logistics > Manage Warehouse Administration > Define Picking and Storage Location Logic",
@@ -705,7 +711,8 @@
         "Order to Cash > Materials Management and Logistics > Manage Warehouse Administration > Define Picking and Storage Location Logic"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create Labor Resource and Assign to New Task Type",
@@ -783,7 +790,7 @@
         }
       ],
       "expected_final_outcome": "A new labor resource is successfully created and correctly linked to a newly defined task type, confirming that the Define Labor Resources and Define Task Types functionality works as intended.",
-      "tc_id": "GAP-008",
+      "tc_id": "b01b059a-008",
       "scenario_id": "GAP-8",
       "requirement_id": "GAP-8",
       "l2_process": "Materials Management and Logistics > Manage Warehouse Administration > Define Labor Resources and Task Types",
@@ -791,7 +798,8 @@
         "Order to Cash > Materials Management and Logistics > Manage Warehouse Administration > Define Labor Resources and Task Types"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create Engineered Labor Standard for Picker Category",
@@ -885,7 +893,7 @@
         }
       ],
       "expected_final_outcome": "Engineered labor standard for the 'Picker' category is created successfully and displayed in the list with correct rate, standard hours, and effective dates.",
-      "tc_id": "GAP-009",
+      "tc_id": "b01b059a-009",
       "scenario_id": "GAP-9",
       "requirement_id": "GAP-9",
       "l2_process": "Materials Management and Logistics > Manage Warehouse Labor > Define Engineered Labor Standards",
@@ -893,7 +901,8 @@
         "Order to Cash > Materials Management and Logistics > Manage Warehouse Labor > Define Engineered Labor Standards"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Analyze Labor Performance - Positive Scenario",
@@ -971,7 +980,7 @@
         }
       ],
       "expected_final_outcome": "Labor performance report generated successfully with accurate metrics for the selected work area and date range, and export function produces a matching Excel file.",
-      "tc_id": "GAP-010",
+      "tc_id": "b01b059a-010",
       "scenario_id": "GAP-10",
       "requirement_id": "GAP-10",
       "l2_process": "Materials Management and Logistics > Manage Warehouse Labor > Analyze Labor Performance",
@@ -979,7 +988,8 @@
         "Order to Cash > Materials Management and Logistics > Manage Warehouse Labor > Analyze Labor Performance"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

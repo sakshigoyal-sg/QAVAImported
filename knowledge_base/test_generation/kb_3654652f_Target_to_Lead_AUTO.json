@@ -171,7 +171,7 @@
         }
       ],
       "expected_final_outcome": "Advertising Strategy record is created without errors and is visible in the Advertising Strategy list with all entered data correctly stored",
-      "tc_id": "GAP-001",
+      "tc_id": "3654652f-001",
       "scenario_id": "GAP-1",
       "requirement_id": "GAP-1",
       "l2_process": "Marketing > Define Marketing Strategy, Plan and Budget > Define Advertising Strategy",
@@ -179,7 +179,8 @@
         "Target to Lead > Marketing > Define Marketing Strategy, Plan and Budget > Define Advertising Strategy"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Approve Marketing Content for Tactical Campaign",
@@ -289,7 +290,7 @@
         }
       ],
       "expected_final_outcome": "Marketing content ID 'CONTENT123' for tactical campaign 'Q3 Promo' is approved and its status is updated to 'Approved'",
-      "tc_id": "GAP-002",
+      "tc_id": "3654652f-002",
       "scenario_id": "GAP-2",
       "requirement_id": "GAP-2",
       "l2_process": "Marketing > Develop Tactical Campaigns > Approve Marketing Content",
@@ -297,7 +298,8 @@
         "Target to Lead > Marketing > Develop Tactical Campaigns > Approve Marketing Content"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create Tactical Campaign and Add Marketing Content",
@@ -384,7 +386,7 @@
         }
       ],
       "expected_final_outcome": "Tactical campaign TC_2024_Q3 is created and the specified marketing content is successfully added, configured, and activated, ready for execution",
-      "tc_id": "GAP-003",
+      "tc_id": "3654652f-003",
       "scenario_id": "GAP-3",
       "requirement_id": "GAP-3",
       "l2_process": "Marketing > Develop Tactical Campaigns > Implement Marketing Content",
@@ -392,7 +394,8 @@
         "Target to Lead > Marketing > Develop Tactical Campaigns > Implement Marketing Content"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create and Activate Tactical Marketing Campaign",
@@ -478,7 +481,7 @@
         }
       ],
       "expected_final_outcome": "A tactical marketing campaign named 'Q3 Product Launch' is successfully created, activated, and visible in the campaign list with correct details and Active status",
-      "tc_id": "GAP-004",
+      "tc_id": "3654652f-004",
       "scenario_id": "GAP-4",
       "requirement_id": "GAP-4",
       "l2_process": "Marketing > Develop Tactical Campaigns > Design Marketing Campaigns",
@@ -486,7 +489,8 @@
         "Target to Lead > Marketing > Develop Tactical Campaigns > Design Marketing Campaigns"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Forecast Campaign Expenses and Submit Budget Request for Tactical Campaign",
@@ -585,7 +589,7 @@
         }
       ],
       "expected_final_outcome": "Forecasted campaign expenses are saved and a budget request is successfully submitted, with the campaign status updated to \"Budget Requested\" and the total forecast amount of 37000 reflected in the system.",
-      "tc_id": "GAP-005",
+      "tc_id": "3654652f-005",
       "scenario_id": "GAP-5",
       "requirement_id": "GAP-5",
       "l2_process": "Marketing > Develop Tactical Campaigns > Forecast Campaign Expenses and Request Budget",
@@ -593,7 +597,8 @@
         "Target to Lead > Marketing > Develop Tactical Campaigns > Forecast Campaign Expenses and Request Budget"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Identify Sales Prospects and Target Products for Tactical Campaign",
@@ -680,7 +685,7 @@
         }
       ],
       "expected_final_outcome": "Sales prospects that meet the defined criteria are identified, linked to the tactical campaign, and saved successfully, demonstrating end\u2011to\u2011end functionality of the Identify Sales Prospects and Target Products process",
-      "tc_id": "GAP-006",
+      "tc_id": "3654652f-006",
       "scenario_id": "GAP-6",
       "requirement_id": "GAP-6",
       "l2_process": "Marketing > Develop Tactical Campaigns > Identify Sales Prospects and Target Products",
@@ -688,7 +693,8 @@
         "Target to Lead > Marketing > Develop Tactical Campaigns > Identify Sales Prospects and Target Products"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create Always-On Automated Campaign Flow",
@@ -782,7 +788,7 @@
         }
       ],
       "expected_final_outcome": "An always\u2011on automated campaign flow named 'AlwaysOn_Newsletter_July2026' is created, activated, and listed in the Campaign Flows screen with correct trigger, email template, and audience settings.",
-      "tc_id": "GAP-007",
+      "tc_id": "3654652f-007",
       "scenario_id": "GAP-7",
       "requirement_id": "GAP-7",
       "l2_process": "Marketing > Develop Tactical Campaigns > Define Automated / Always On Campaign Flows",
@@ -790,7 +796,8 @@
         "Target to Lead > Marketing > Develop Tactical Campaigns > Define Automated / Always On Campaign Flows"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Validate Campaign Readiness Check for Draft Campaign",
@@ -860,7 +867,7 @@
         }
       ],
       "expected_final_outcome": "The campaign \"Summer Promo 2024\" passes the readiness test with all criteria marked Ready, confirming it is prepared for execution",
-      "tc_id": "GAP-008",
+      "tc_id": "3654652f-008",
       "scenario_id": "GAP-8",
       "requirement_id": "GAP-8",
       "l2_process": "Marketing > Execute Campaigns > Test Campaign Readiness",
@@ -868,7 +875,8 @@
         "Target to Lead > Marketing > Execute Campaigns > Test Campaign Readiness"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Launch Draft Campaign \u2013 Positive Flow",
@@ -946,7 +954,7 @@
         }
       ],
       "expected_final_outcome": "The draft campaign \"Summer2026\" is successfully launched, status updates to \"Launched\", and the launch action is recorded in the activity feed",
-      "tc_id": "GAP-009",
+      "tc_id": "3654652f-009",
       "scenario_id": "GAP-9",
       "requirement_id": "GAP-9",
       "l2_process": "Marketing > Execute Campaigns > Launch Campaigns",
@@ -954,7 +962,8 @@
         "Target to Lead > Marketing > Execute Campaigns > Launch Campaigns"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Manage Campaign Response \u2013 Update Status to Lead",
@@ -1048,7 +1057,7 @@
         }
       ],
       "expected_final_outcome": "The selected campaign response is successfully updated to Lead status with the interaction note recorded, confirming that the Manage Responses functionality works as intended.",
-      "tc_id": "GAP-010",
+      "tc_id": "3654652f-010",
       "scenario_id": "GAP-10",
       "requirement_id": "GAP-10",
       "l2_process": "Marketing > Execute Campaigns > Manage Responses",
@@ -1056,7 +1065,8 @@
         "Target to Lead > Marketing > Execute Campaigns > Manage Responses"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

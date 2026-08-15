@@ -22,7 +22,7 @@
   },
   "test_cases": [
     {
-      "tc_name": "Create and Submit Check-In with Valid Data — Oracle Me Employee Experience",
+      "tc_name": "Create and Submit Check-In with Valid Data \u2014 Oracle Me Employee Experience",
       "test_type": "Positive",
       "priority": "P2",
       "preconditions": [
@@ -72,10 +72,12 @@
           "expected_result": "Check-In status changes to Active, Submitted, or Approved as expected"
         }
       ],
-      "expected_final_outcome": "Check-In is successfully created and submitted in Oracle Me Employee Experience. Status reflects successful processing and record is visible in the Oracle Me Employee Experience list view."
+      "expected_final_outcome": "Check-In is successfully created and submitted in Oracle Me Employee Experience. Status reflects successful processing and record is visible in the Oracle Me Employee Experience list view.",
+      "tc_id": "kb_aeb92-001",
+      "lifecycle_status": "Generated"
     },
     {
-      "tc_name": "Submit Check-In Without Required Check-In Period — Oracle Me Employee Experience",
+      "tc_name": "Submit Check-In Without Required Check-In Period \u2014 Oracle Me Employee Experience",
       "test_type": "Negative",
       "priority": "P2",
       "preconditions": [
@@ -125,10 +127,12 @@
           "expected_result": "System displays validation error: 'Check-In Period is required.' Record is NOT saved. User remains on the form."
         }
       ],
-      "expected_final_outcome": "Oracle Fusion prevents submission of Check-In without the required Check-In Period. An inline or banner validation error is shown and the record is not persisted."
+      "expected_final_outcome": "Oracle Fusion prevents submission of Check-In without the required Check-In Period. An inline or banner validation error is shown and the record is not persisted.",
+      "tc_id": "kb_aeb92-002",
+      "lifecycle_status": "Generated"
     },
     {
-      "tc_name": "Submit Check-In for Period More Than 6 Months in the Past — Oracle Me Employee Experience",
+      "tc_name": "Submit Check-In for Period More Than 6 Months in the Past \u2014 Oracle Me Employee Experience",
       "test_type": "Boundary",
       "priority": "P3",
       "preconditions": [
@@ -178,7 +182,9 @@
           "expected_result": "System either accepts the boundary input with correct record creation, or displays a clear, user-friendly error indicating the boundary limit"
         }
       ],
-      "expected_final_outcome": "Oracle Fusion handles the boundary condition for Check-In gracefully — either persisting valid boundary data or returning a descriptive validation message without crashing or losing data."
+      "expected_final_outcome": "Oracle Fusion handles the boundary condition for Check-In gracefully \u2014 either persisting valid boundary data or returning a descriptive validation message without crashing or losing data.",
+      "tc_id": "kb_aeb92-003",
+      "lifecycle_status": "Generated"
     }
   ]
 }

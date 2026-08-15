@@ -152,7 +152,7 @@
         }
       ],
       "expected_final_outcome": "A new demand planning process is successfully created, executed, and completes with a 'Completed' status, confirming that the Manage Demand Planning > Maintain Demand Planning Process functionality works as expected.",
-      "tc_id": "GAP-001",
+      "tc_id": "268fadfb-001",
       "scenario_id": "GAP-1",
       "requirement_id": "GAP-1",
       "l2_process": "Supply Chain Planning > Manage Demand Planning > Maintain Demand Planning Process",
@@ -160,7 +160,8 @@
         "Plan to Produce > Supply Chain Planning > Manage Demand Planning > Maintain Demand Planning Process"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Analyze Integrated Demand and Supply Plan - Verify Successful Analysis",
@@ -263,7 +264,7 @@
         }
       ],
       "expected_final_outcome": "Integrated demand and supply plan is successfully analyzed, results are displayed correctly, and the export function provides the accurate analysis data, confirming end\u2011to\u2011end functionality of the Analyze Integrated Demand and Supply Plan process.",
-      "tc_id": "GAP-011",
+      "tc_id": "268fadfb-002",
       "scenario_id": "GAP-11",
       "requirement_id": "GAP-11",
       "l2_process": "Supply Chain Planning > Manage Integrated Demand and Supply Planning > Analyze Integrated Demand and Supply Plan",
@@ -271,7 +272,8 @@
         "Plan to Produce > Supply Chain Planning > Manage Integrated Demand and Supply Planning > Analyze Integrated Demand and Supply Plan"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

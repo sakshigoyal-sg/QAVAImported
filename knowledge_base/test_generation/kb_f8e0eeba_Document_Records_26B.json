@@ -22,7 +22,7 @@
   },
   "test_cases": [
     {
-      "tc_name": "Create and Submit Document Record with Valid Data — Document Records",
+      "tc_name": "Create and Submit Document Record with Valid Data \u2014 Document Records",
       "test_type": "Positive",
       "priority": "P2",
       "preconditions": [
@@ -72,10 +72,12 @@
           "expected_result": "Document Record status changes to Active, Submitted, or Approved as expected"
         }
       ],
-      "expected_final_outcome": "Document Record is successfully created and submitted in Document Records. Status reflects successful processing and record is visible in the Document Records list view."
+      "expected_final_outcome": "Document Record is successfully created and submitted in Document Records. Status reflects successful processing and record is visible in the Document Records list view.",
+      "tc_id": "kb_f8e0e-001",
+      "lifecycle_status": "Generated"
     },
     {
-      "tc_name": "Submit Document Record Without Required Document Type — Document Records",
+      "tc_name": "Submit Document Record Without Required Document Type \u2014 Document Records",
       "test_type": "Negative",
       "priority": "P2",
       "preconditions": [
@@ -125,10 +127,12 @@
           "expected_result": "System displays validation error: 'Document Type is required.' Record is NOT saved. User remains on the form."
         }
       ],
-      "expected_final_outcome": "Oracle Fusion prevents submission of Document Record without the required Document Type. An inline or banner validation error is shown and the record is not persisted."
+      "expected_final_outcome": "Oracle Fusion prevents submission of Document Record without the required Document Type. An inline or banner validation error is shown and the record is not persisted.",
+      "tc_id": "kb_f8e0e-002",
+      "lifecycle_status": "Generated"
     },
     {
-      "tc_name": "Create Document Record with Expiry Date in the Past (Expired Document) — Document Records",
+      "tc_name": "Create Document Record with Expiry Date in the Past (Expired Document) \u2014 Document Records",
       "test_type": "Boundary",
       "priority": "P3",
       "preconditions": [
@@ -178,7 +182,9 @@
           "expected_result": "System either accepts the boundary input with correct record creation, or displays a clear, user-friendly error indicating the boundary limit"
         }
       ],
-      "expected_final_outcome": "Oracle Fusion handles the boundary condition for Document Record gracefully — either persisting valid boundary data or returning a descriptive validation message without crashing or losing data."
+      "expected_final_outcome": "Oracle Fusion handles the boundary condition for Document Record gracefully \u2014 either persisting valid boundary data or returning a descriptive validation message without crashing or losing data.",
+      "tc_id": "kb_f8e0e-003",
+      "lifecycle_status": "Generated"
     }
   ]
 }

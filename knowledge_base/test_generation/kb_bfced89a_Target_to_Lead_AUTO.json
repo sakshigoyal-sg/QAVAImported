@@ -177,7 +177,7 @@
         }
       ],
       "expected_final_outcome": "Segmentation strategy is successfully defined, saved, and linked to the tactical campaign, enabling downstream targeting activities",
-      "tc_id": "GAP-009",
+      "tc_id": "bfced89a-001",
       "scenario_id": "GAP-9",
       "requirement_id": "GAP-9",
       "l2_process": "Marketing > Develop Tactical Campaigns > Define Segmentation Strategy",
@@ -185,7 +185,8 @@
         "Target to Lead > Marketing > Develop Tactical Campaigns > Define Segmentation Strategy"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

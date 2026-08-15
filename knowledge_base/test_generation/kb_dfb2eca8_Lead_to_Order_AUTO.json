@@ -170,7 +170,7 @@
         }
       ],
       "expected_final_outcome": "The sales plan 'TestPlan_Q3_2026' is created, saved, and displayed in the Establish Sales Plan list with status 'Saved' and the forecast line for Product A is recorded correctly.",
-      "tc_id": "GAP-001",
+      "tc_id": "dfb2eca8-001",
       "scenario_id": "GAP-1",
       "requirement_id": "GAP-1",
       "l2_process": "Sales > Manage Sales Planning and Forecasting > Establish Sales Plan",
@@ -178,7 +178,8 @@
         "Lead to Order > Sales > Manage Sales Planning and Forecasting > Establish Sales Plan"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create and Verify Sales Forecast for Q1 2025",
@@ -257,7 +258,7 @@
         }
       ],
       "expected_final_outcome": "Sales forecast for Q1 2025 is created, saved, and displayed correctly with accurate values, confirming that the Manage Sales Forecast process functions as expected",
-      "tc_id": "GAP-002",
+      "tc_id": "dfb2eca8-002",
       "scenario_id": "GAP-2",
       "requirement_id": "GAP-2",
       "l2_process": "Sales > Manage Sales Planning and Forecasting > Manage Sales Forecast",
@@ -265,7 +266,8 @@
         "Lead to Order > Sales > Manage Sales Planning and Forecasting > Manage Sales Forecast"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Review Sales Pipeline - Verify Forecast Accuracy",
@@ -343,7 +345,7 @@
         }
       ],
       "expected_final_outcome": "User successfully reviews the sales pipeline, applies filters, and confirms that opportunity details are accurate, demonstrating correct forecast visibility and data integrity.",
-      "tc_id": "GAP-003",
+      "tc_id": "dfb2eca8-003",
       "scenario_id": "GAP-3",
       "requirement_id": "GAP-3",
       "l2_process": "Sales > Manage Sales Planning and Forecasting > Review Pipeline",
@@ -351,7 +353,8 @@
         "Lead to Order > Sales > Manage Sales Planning and Forecasting > Review Pipeline"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create and Verify New Pipeline Lead",
@@ -429,7 +432,7 @@
         }
       ],
       "expected_final_outcome": "New pipeline lead is successfully created, displayed in the Manage Pipeline work area, and can be updated through sales stages without errors",
-      "tc_id": "GAP-004",
+      "tc_id": "dfb2eca8-004",
       "scenario_id": "GAP-4",
       "requirement_id": "GAP-4",
       "l2_process": "Sales > Manage Sales Planning and Forecasting > Manage Pipeline",
@@ -437,7 +440,8 @@
         "Lead to Order > Sales > Manage Sales Planning and Forecasting > Manage Pipeline"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Formulate New Sales Budget Positive Flow",
@@ -515,7 +519,7 @@
         }
       ],
       "expected_final_outcome": "The sales budget is successfully formulated, submitted, and visible in Manage Sales Budget with status 'Submitted'",
-      "tc_id": "GAP-005",
+      "tc_id": "dfb2eca8-005",
       "scenario_id": "GAP-5",
       "requirement_id": "GAP-5",
       "l2_process": "Sales > Manage Sales Budget > Formulate Sales Budget",
@@ -523,7 +527,8 @@
         "Lead to Order > Sales > Manage Sales Budget > Formulate Sales Budget"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Execute Approved Sales Budget",
@@ -585,7 +590,7 @@
         }
       ],
       "expected_final_outcome": "The approved sales budget FY2025_Q1_SalesBudget is successfully executed, its status updates to Executed, and all related financial postings are generated without errors",
-      "tc_id": "GAP-006",
+      "tc_id": "dfb2eca8-006",
       "scenario_id": "GAP-6",
       "requirement_id": "GAP-6",
       "l2_process": "Sales > Manage Sales Budget > Execute Sales Budget",
@@ -593,7 +598,8 @@
         "Lead to Order > Sales > Manage Sales Budget > Execute Sales Budget"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create Sales Goal for Incentive Program",
@@ -662,7 +668,7 @@
         }
       ],
       "expected_final_outcome": "Sales goal \"Q3 Revenue Target\" is successfully created under the \"Q3 2026 Incentive\" program and is visible in the Manage Sales Goals list with accurate attributes",
-      "tc_id": "GAP-007",
+      "tc_id": "dfb2eca8-007",
       "scenario_id": "GAP-7",
       "requirement_id": "GAP-7",
       "l2_process": "Sales > Manage Sales Incentive Programs > Manage Sales Goals",
@@ -670,7 +676,8 @@
         "Lead to Order > Sales > Manage Sales Incentive Programs > Manage Sales Goals"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create and Verify Sales Quota for Sales Rep",
@@ -740,7 +747,7 @@
         }
       ],
       "expected_final_outcome": "Sales quota is successfully created, saved, and visible in the Manage Sales Quotas list with accurate details, confirming the end\u2011to\u2011end functionality of the Manage Sales Quotas process.",
-      "tc_id": "GAP-008",
+      "tc_id": "dfb2eca8-008",
       "scenario_id": "GAP-8",
       "requirement_id": "GAP-8",
       "l2_process": "Sales > Manage Sales Incentive Programs > Manage Sales Quotas",
@@ -748,7 +755,8 @@
         "Lead to Order > Sales > Manage Sales Incentive Programs > Manage Sales Quotas"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create New Sales Force Incentive Program",
@@ -818,7 +826,7 @@
         }
       ],
       "expected_final_outcome": "Sales Force Incentive Program 'Q3 2026 Sales Incentive' is successfully created and visible in the Manage Sales Force Incentive Programs list.",
-      "tc_id": "GAP-009",
+      "tc_id": "dfb2eca8-009",
       "scenario_id": "GAP-9",
       "requirement_id": "GAP-9",
       "l2_process": "Sales > Manage Sales Incentive Programs > Manage Sales Force Incentive Programs",
@@ -826,7 +834,8 @@
         "Lead to Order > Sales > Manage Sales Incentive Programs > Manage Sales Force Incentive Programs"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create New Channel Incentive Program",
@@ -912,7 +921,7 @@
         }
       ],
       "expected_final_outcome": "The 'Q3 Online Channel Incentive' program is created, saved, and activated successfully, appearing in the Manage Channel Incentive Programs list with status 'Active' and the defined parameters persisted.",
-      "tc_id": "GAP-010",
+      "tc_id": "dfb2eca8-010",
       "scenario_id": "GAP-10",
       "requirement_id": "GAP-10",
       "l2_process": "Sales > Manage Sales Incentive Programs > Manage Channel Incentive Programs",
@@ -920,7 +929,8 @@
         "Lead to Order > Sales > Manage Sales Incentive Programs > Manage Channel Incentive Programs"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

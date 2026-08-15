@@ -1,0 +1,3654 @@
+{
+  "pilot_modules": {
+    "Source to Pay": "Source to Pay",
+    "Receiving": "Source to Pay",
+    "Common Procurement": "Source to Pay",
+    "Procurement Contracts": "Source to Pay",
+    "Self Service Procurement": "Source to Pay"
+  },
+  "files_scanned": 22,
+  "modules_seen": {
+    "Common Procurement": 2,
+    "Source to Pay": 15,
+    "Procurement Contracts": 2,
+    "Self Service Procurement": 2,
+    "Receiving": 1
+  },
+  "total_test_cases": 126,
+  "dimension_summary": {
+    "ui_type": {
+      "Unknown": 47,
+      "Classic": 79
+    },
+    "taxonomy_status": {
+      "Ambiguous": 40,
+      "Valid": 80,
+      "Missing": 6
+    },
+    "source_tier": {
+      "INFERRED": 25,
+      "SUPPORTED": 74,
+      "VERIFIED": 27
+    },
+    "navigation": {
+      "Missing": 46,
+      "Present": 80
+    },
+    "expected_result": {
+      "Deterministic": 113,
+      "Weak": 13
+    },
+    "test_data": {
+      "Executable": 125,
+      "Missing": 1
+    },
+    "coverage_type": {
+      "Positive": 95,
+      "Negative": 16,
+      "Configuration": 2,
+      "Boundary": 5,
+      "Exception": 4,
+      "Integration": 4
+    },
+    "decision": {
+      "Review": 15,
+      "Update": 60,
+      "Keep": 51
+    }
+  },
+  "missing_coverage_types": {
+    "Common Procurement": [
+      "Security",
+      "Reconciliation",
+      "Resilience"
+    ],
+    "Source to Pay": [
+      "Negative",
+      "Boundary",
+      "Security",
+      "Integration",
+      "Reconciliation",
+      "Resilience"
+    ],
+    "Procurement Contracts": [
+      "Security",
+      "Reconciliation",
+      "Resilience"
+    ],
+    "Self Service Procurement": [
+      "Security",
+      "Reconciliation",
+      "Resilience"
+    ],
+    "Receiving": [
+      "Boundary",
+      "Security",
+      "Integration",
+      "Reconciliation",
+      "Resilience"
+    ]
+  },
+  "grounding_used": true,
+  "cases": [
+    {
+      "tc_id": "3475fd92-001",
+      "kb_id": "3475fd92-e649-4cdf-b3cf-194e68c8934a",
+      "kb_file": "kb_3475fd92_Procurement_Contract_AUTO.json",
+      "module": "Procurement Contracts",
+      "tc_name": "Create New Enterprise Contract - Positive Flow",
+      "release": "AUTO",
+      "ui_type": "Unknown",
+      "taxonomy": {
+        "status": "Ambiguous",
+        "invalid_paths": [],
+        "cross_pillar": [
+          {
+            "tag": "Lead to Order > Sales > Manage Customer Contracts > Create Customer Contract",
+            "actual_pillar": "Lead to Order",
+            "expected_pillar": "Source to Pay"
+          },
+          {
+            "tag": "Project to Result > Project Management > Initiate Project > Create and Maintain Project Contract",
+            "actual_pillar": "Project to Result",
+            "expected_pillar": "Source to Pay"
+          }
+        ]
+      },
+      "navigation": "Missing",
+      "expected_result": "Deterministic",
+      "test_data": "Executable",
+      "coverage_type": "Positive",
+      "source": {
+        "tier": "INFERRED",
+        "citation": null,
+        "confidence": 0.43
+      },
+      "decision": "Review",
+      "risk_score": 7
+    },
+    {
+      "tc_id": "3475fd92-005",
+      "kb_id": "3475fd92-e649-4cdf-b3cf-194e68c8934a",
+      "kb_file": "kb_3475fd92_Procurement_Contract_AUTO.json",
+      "module": "Procurement Contracts",
+      "tc_name": "Approve Contract Workflow - Unauthorized User",
+      "release": "AUTO",
+      "ui_type": "Unknown",
+      "taxonomy": {
+        "status": "Ambiguous",
+        "invalid_paths": [],
+        "cross_pillar": [
+          {
+            "tag": "Lead to Order > Sales > Manage Customer Contracts > Approve Customer Contract",
+            "actual_pillar": "Lead to Order",
+            "expected_pillar": "Source to Pay"
+          }
+        ]
+      },
+      "navigation": "Missing",
+      "expected_result": "Deterministic",
+      "test_data": "Executable",
+      "coverage_type": "Negative",
+      "source": {
+        "tier": "INFERRED",
+        "citation": null,
+        "confidence": 0.41
+      },
+      "decision": "Review",
+      "risk_score": 7
+    },
+    {
+      "tc_id": "3475fd92-008",
+      "kb_id": "3475fd92-e649-4cdf-b3cf-194e68c8934a",
+      "kb_file": "kb_3475fd92_Procurement_Contract_AUTO.json",
+      "module": "Procurement Contracts",
+      "tc_name": "Add Contract to Favorites and Access via Global Header",
+      "release": "AUTO",
+      "ui_type": "Unknown",
+      "taxonomy": {
+        "status": "Ambiguous",
+        "invalid_paths": [],
+        "cross_pillar": [
+          {
+            "tag": "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Contract Maintenance",
+            "actual_pillar": "Acquire to Retire",
+            "expected_pillar": "Source to Pay"
+          },
+          {
+            "tag": "Cloud Service Management > Manage Cloud Service > Secure Cloud Applications and Data > Manage Access",
+            "actual_pillar": "Cloud Service Management",
+            "expected_pillar": "Source to Pay"
+          }
+        ]
+      },
+      "navigation": "Missing",
+      "expected_result": "Deterministic",
+      "test_data": "Executable",
+      "coverage_type": "Positive",
+      "source": {
+        "tier": "INFERRED",
+        "citation": null,
+        "confidence": 0.42
+      },
+      "decision": "Review",
+      "risk_score": 7
+    },
+    {
+      "tc_id": "3475fd92-011",
+      "kb_id": "3475fd92-e649-4cdf-b3cf-194e68c8934a",
+      "kb_file": "kb_3475fd92_Procurement_Contract_AUTO.json",
+      "module": "Procurement Contracts",
+      "tc_name": "Configure Contract Settings - Enable Auto\u2011Renewal Flag",
+      "release": "AUTO",
+      "ui_type": "Unknown",
+      "taxonomy": {
+        "status": "Ambiguous",
+        "invalid_paths": [],
+        "cross_pillar": [
+          {
+            "tag": "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Set Up and Configure Asset",
+            "actual_pillar": "Acquire to Retire",
+            "expected_pillar": "Source to Pay"
+          },
+          {
+            "tag": "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Contract Maintenance",
+            "actual_pillar": "Acquire to Retire",
+            "expected_pillar": "Source to Pay"
+          }
+        ]
+      },
+      "navigation": "Missing",
+      "expected_result": "Deterministic",
+      "test_data": "Executable",
+      "coverage_type": "Configuration",
+      "source": {
+        "tier": "INFERRED",
+        "citation": null,
+        "confidence": 0.42
+      },
+      "decision": "Review",
+      "risk_score": 7
+    },
+    {
+      "tc_id": "3475fd92-014",
+      "kb_id": "3475fd92-e649-4cdf-b3cf-194e68c8934a",
+      "kb_file": "kb_3475fd92_Procurement_Contract_AUTO.json",
+      "module": "Procurement Contracts",
+      "tc_name": "Boundary Test: Maximum Contract Value",
+      "release": "AUTO",
+      "ui_type": "Unknown",
+      "taxonomy": {
+        "status": "Ambiguous",
+        "invalid_paths": [],
+        "cross_pillar": [
+          {
+            "tag": "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Contract Maintenance",
+            "actual_pillar": "Acquire to Retire",
+            "expected_pillar": "Source to Pay"
+          },
+          {
+            "tag": "Hire to Retire > Employee Lifecycle > Manage Labor Relations > Manage Employment Contracts",
+            "actual_pillar": "Hire to Retire",
+            "expected_pillar": "Source to Pay"
+          }
+        ]
+      },
+      "navigation": "Missing",
+      "expected_result": "Deterministic",
+      "test_data": "Executable",
+      "coverage_type": "Boundary",
+      "source": {
+        "tier": "INFERRED",
+        "citation": null,
+        "confidence": 0.27
+      },
+      "decision": "Review",
+      "risk_score": 7
+    },
+    {
+      "tc_id": "3475fd92-015",
+      "kb_id": "3475fd92-e649-4cdf-b3cf-194e68c8934a",
+      "kb_file": "kb_3475fd92_Procurement_Contract_AUTO.json",
+      "module": "Procurement Contracts",
+      "tc_name": "Boundary Test: Exceed Maximum Contract Value",
+      "release": "AUTO",
+      "ui_type": "Unknown",
+      "taxonomy": {
+        "status": "Ambiguous",
+        "invalid_paths": [],
+        "cross_pillar": [
+          {
+            "tag": "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Contract Maintenance",
+            "actual_pillar": "Acquire to Retire",
+            "expected_pillar": "Source to Pay"
+          },
+          {
+            "tag": "Hire to Retire > Employee Lifecycle > Manage Labor Relations > Manage Employment Contracts",
+            "actual_pillar": "Hire to Retire",
+            "expected_pillar": "Source to Pay"
+          }
+        ]
+      },
+      "navigation": "Missing",
+      "expected_result": "Deterministic",
+      "test_data": "Executable",
+      "coverage_type": "Boundary",
+      "source": {
+        "tier": "INFERRED",
+        "citation": null,
+        "confidence": 0.29
+      },
+      "decision": "Review",
+      "risk_score": 7
+    },
+    {
+      "tc_id": "3475fd92-016",
+      "kb_id": "3475fd92-e649-4cdf-b3cf-194e68c8934a",
+      "kb_file": "kb_3475fd92_Procurement_Contract_AUTO.json",
+      "module": "Procurement Contracts",
+      "tc_name": "Exception: Duplicate Contract Number",
+      "release": "AUTO",
+      "ui_type": "Unknown",
+      "taxonomy": {
+        "status": "Ambiguous",
+        "invalid_paths": [],
+        "cross_pillar": [
+          {
+            "tag": "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Contract Maintenance",
+            "actual_pillar": "Acquire to Retire",
+            "expected_pillar": "Source to Pay"
+          },
+          {
+            "tag": "Hire to Retire > Employee Lifecycle > Manage Labor Relations > Manage Employment Contracts",
+            "actual_pillar": "Hire to Retire",
+            "expected_pillar": "Source to Pay"
+          }
+        ]
+      },
+      "navigation": "Missing",
+      "expected_result": "Deterministic",
+      "test_data": "Executable",
+      "coverage_type": "Exception",
+      "source": {
+        "tier": "INFERRED",
+        "citation": null,
+        "confidence": 0.36
+      },
+      "decision": "Review",
+      "risk_score": 7
+    },
+    {
+      "tc_id": "35f6cef7-004",
+      "kb_id": "35f6cef7-fea3-4e1e-afc7-d58e40ede2e5",
+      "kb_file": "kb_35f6cef7_Common_Procurement_AUTO.json",
+      "module": "Common Procurement",
+      "tc_name": "Create Unit of Measure with Extreme Conversion Factor",
+      "release": "AUTO",
+      "ui_type": "Unknown",
+      "taxonomy": {
+        "status": "Ambiguous",
+        "invalid_paths": [],
+        "cross_pillar": [
+          {
+            "tag": "Risk and Compliance > Risk and Compliance > Manage Risks and Controls > Create and Monitor Application Configuration Controls",
+            "actual_pillar": "Risk and Compliance",
+            "expected_pillar": "Source to Pay"
+          },
+          {
+            "tag": "Acquire to Retire > Lease Management > Manage Leased Assets > Create Lease",
+            "actual_pillar": "Acquire to Retire",
+            "expected_pillar": "Source to Pay"
+          }
+        ]
+      },
+      "navigation": "Missing",
+      "expected_result": "Deterministic",
+      "test_data": "Executable",
+      "coverage_type": "Boundary",
+      "source": {
+        "tier": "INFERRED",
+        "citation": null,
+        "confidence": 0.28
+      },
+      "decision": "Review",
+      "risk_score": 7
+    },
+    {
+      "tc_id": "35f6cef7-010",
+      "kb_id": "35f6cef7-fea3-4e1e-afc7-d58e40ede2e5",
+      "kb_file": "kb_35f6cef7_Common_Procurement_AUTO.json",
+      "module": "Common Procurement",
+      "tc_name": "Create RFQ with Missing Mandatory Fields",
+      "release": "AUTO",
+      "ui_type": "Unknown",
+      "taxonomy": {
+        "status": "Ambiguous",
+        "invalid_paths": [],
+        "cross_pillar": [
+          {
+            "tag": "Lead to Order > Sales > Manage Seller Negotiations > Create Seller Negotiation",
+            "actual_pillar": "Lead to Order",
+            "expected_pillar": "Source to Pay"
+          }
+        ]
+      },
+      "navigation": "Missing",
+      "expected_result": "Deterministic",
+      "test_data": "Executable",
+      "coverage_type": "Negative",
+      "source": {
+        "tier": "INFERRED",
+        "citation": null,
+        "confidence": 0.38
+      },
+      "decision": "Review",
+      "risk_score": 7
+    },
+    {
+      "tc_id": "35f6cef7-012",
+      "kb_id": "35f6cef7-fea3-4e1e-afc7-d58e40ede2e5",
+      "kb_file": "kb_35f6cef7_Common_Procurement_AUTO.json",
+      "module": "Common Procurement",
+      "tc_name": "AI Word Add\u2011In Failure Due to Network Outage",
+      "release": "AUTO",
+      "ui_type": "Unknown",
+      "taxonomy": {
+        "status": "Ambiguous",
+        "invalid_paths": [],
+        "cross_pillar": [
+          {
+            "tag": "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Skills and Knowledge > Manage Super User Network",
+            "actual_pillar": "Cloud Service Management",
+            "expected_pillar": "Source to Pay"
+          },
+          {
+            "tag": "Hire to Retire > Employee Lifecycle > Manage Labor Relations > Manage Employment Contracts",
+            "actual_pillar": "Hire to Retire",
+            "expected_pillar": "Source to Pay"
+          }
+        ]
+      },
+      "navigation": "Missing",
+      "expected_result": "Deterministic",
+      "test_data": "Executable",
+      "coverage_type": "Exception",
+      "source": {
+        "tier": "INFERRED",
+        "citation": null,
+        "confidence": 0.37
+      },
+      "decision": "Review",
+      "risk_score": 7
+    },
+    {
+      "tc_id": "4deec4fe-002",
+      "kb_id": "4deec4fe-fb0c-4c98-a39f-cbaeb8bafd18",
+      "kb_file": "kb_4deec4fe_Self_Service_Procure_AUTO.json",
+      "module": "Self Service Procurement",
+      "tc_name": "Reject Requisition Exceeding User Purchase Limit",
+      "release": "AUTO",
+      "ui_type": "Unknown",
+      "taxonomy": {
+        "status": "Ambiguous",
+        "invalid_paths": [],
+        "cross_pillar": [
+          {
+            "tag": "Request to Resolution > Customer Service > Deliver Customer Care > Customer Self Service Activity",
+            "actual_pillar": "Request to Resolution",
+            "expected_pillar": "Source to Pay"
+          },
+          {
+            "tag": "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Establish Service Level Agreements",
+            "actual_pillar": "Acquire to Retire",
+            "expected_pillar": "Source to Pay"
+          }
+        ]
+      },
+      "navigation": "Missing",
+      "expected_result": "Deterministic",
+      "test_data": "Executable",
+      "coverage_type": "Negative",
+      "source": {
+        "tier": "INFERRED",
+        "citation": null,
+        "confidence": 0.43
+      },
+      "decision": "Review",
+      "risk_score": 7
+    },
+    {
+      "tc_id": "4deec4fe-005",
+      "kb_id": "4deec4fe-fb0c-4c98-a39f-cbaeb8bafd18",
+      "kb_file": "kb_4deec4fe_Self_Service_Procure_AUTO.json",
+      "module": "Self Service Procurement",
+      "tc_name": "Access Noncatalog Request from Home Page Actions Menu",
+      "release": "AUTO",
+      "ui_type": "Unknown",
+      "taxonomy": {
+        "status": "Ambiguous",
+        "invalid_paths": [],
+        "cross_pillar": [
+          {
+            "tag": "Request to Resolution > Customer Service > Deliver Customer Care > Customer Self Service Activity",
+            "actual_pillar": "Request to Resolution",
+            "expected_pillar": "Source to Pay"
+          },
+          {
+            "tag": "Request to Resolution > Customer Service > Deliver Customer Care > Raise Service Request",
+            "actual_pillar": "Request to Resolution",
+            "expected_pillar": "Source to Pay"
+          }
+        ]
+      },
+      "navigation": "Missing",
+      "expected_result": "Deterministic",
+      "test_data": "Executable",
+      "coverage_type": "Positive",
+      "source": {
+        "tier": "INFERRED",
+        "citation": null,
+        "confidence": 0.37
+      },
+      "decision": "Review",
+      "risk_score": 7
+    },
+    {
+      "tc_id": "4deec4fe-006",
+      "kb_id": "4deec4fe-fb0c-4c98-a39f-cbaeb8bafd18",
+      "kb_file": "kb_4deec4fe_Self_Service_Procure_AUTO.json",
+      "module": "Self Service Procurement",
+      "tc_name": "Submit Noncatalog Request Missing Mandatory Fields",
+      "release": "AUTO",
+      "ui_type": "Unknown",
+      "taxonomy": {
+        "status": "Ambiguous",
+        "invalid_paths": [],
+        "cross_pillar": [
+          {
+            "tag": "Project to Result > Project Management > Manage Project Portfolio > Submit Project Request",
+            "actual_pillar": "Project to Result",
+            "expected_pillar": "Source to Pay"
+          },
+          {
+            "tag": "Request to Resolution > Customer Service > Deliver Customer Care > Customer Self Service Activity",
+            "actual_pillar": "Request to Resolution",
+            "expected_pillar": "Source to Pay"
+          }
+        ]
+      },
+      "navigation": "Missing",
+      "expected_result": "Deterministic",
+      "test_data": "Executable",
+      "coverage_type": "Negative",
+      "source": {
+        "tier": "INFERRED",
+        "citation": null,
+        "confidence": 0.4
+      },
+      "decision": "Review",
+      "risk_score": 7
+    },
+    {
+      "tc_id": "4deec4fe-009",
+      "kb_id": "4deec4fe-fb0c-4c98-a39f-cbaeb8bafd18",
+      "kb_file": "kb_4deec4fe_Self_Service_Procure_AUTO.json",
+      "module": "Self Service Procurement",
+      "tc_name": "Assign Hazard Class to Requisition Line Item",
+      "release": "AUTO",
+      "ui_type": "Unknown",
+      "taxonomy": {
+        "status": "Ambiguous",
+        "invalid_paths": [],
+        "cross_pillar": [
+          {
+            "tag": "Request to Resolution > Customer Service > Deliver Customer Care > Customer Self Service Activity",
+            "actual_pillar": "Request to Resolution",
+            "expected_pillar": "Source to Pay"
+          },
+          {
+            "tag": "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Assign Asset to Custodian",
+            "actual_pillar": "Acquire to Retire",
+            "expected_pillar": "Source to Pay"
+          }
+        ]
+      },
+      "navigation": "Missing",
+      "expected_result": "Deterministic",
+      "test_data": "Executable",
+      "coverage_type": "Positive",
+      "source": {
+        "tier": "INFERRED",
+        "citation": null,
+        "confidence": 0.36
+      },
+      "decision": "Review",
+      "risk_score": 7
+    },
+    {
+      "tc_id": "4deec4fe-011",
+      "kb_id": "4deec4fe-fb0c-4c98-a39f-cbaeb8bafd18",
+      "kb_file": "kb_4deec4fe_Self_Service_Procure_AUTO.json",
+      "module": "Self Service Procurement",
+      "tc_name": "Create and Share Public Shopping List",
+      "release": "AUTO",
+      "ui_type": "Unknown",
+      "taxonomy": {
+        "status": "Ambiguous",
+        "invalid_paths": [],
+        "cross_pillar": [
+          {
+            "tag": "Request to Resolution > Customer Service > Deliver Customer Care > Customer Self Service Activity",
+            "actual_pillar": "Request to Resolution",
+            "expected_pillar": "Source to Pay"
+          },
+          {
+            "tag": "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Establish Service Level Agreements",
+            "actual_pillar": "Acquire to Retire",
+            "expected_pillar": "Source to Pay"
+          }
+        ]
+      },
+      "navigation": "Missing",
+      "expected_result": "Deterministic",
+      "test_data": "Executable",
+      "coverage_type": "Positive",
+      "source": {
+        "tier": "INFERRED",
+        "citation": null,
+        "confidence": 0.41
+      },
+      "decision": "Review",
+      "risk_score": 7
+    },
+    {
+      "tc_id": "3475fd92-002",
+      "kb_id": "3475fd92-e649-4cdf-b3cf-194e68c8934a",
+      "kb_file": "kb_3475fd92_Procurement_Contract_AUTO.json",
+      "module": "Procurement Contracts",
+      "tc_name": "Contract Creation - Missing Mandatory Field",
+      "release": "AUTO",
+      "ui_type": "Unknown",
+      "taxonomy": {
+        "status": "Ambiguous",
+        "invalid_paths": [],
+        "cross_pillar": [
+          {
+            "tag": "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Contract Maintenance",
+            "actual_pillar": "Acquire to Retire",
+            "expected_pillar": "Source to Pay"
+          },
+          {
+            "tag": "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Mandatory Quarterly Release",
+            "actual_pillar": "Cloud Service Management",
+            "expected_pillar": "Source to Pay"
+          }
+        ]
+      },
+      "navigation": "Missing",
+      "expected_result": "Deterministic",
+      "test_data": "Executable",
+      "coverage_type": "Negative",
+      "source": {
+        "tier": "SUPPORTED",
+        "citation": "https://www.youtube.com/watch?v=3C8OeHMpLBY",
+        "confidence": 0.48
+      },
+      "decision": "Update",
+      "risk_score": 4
+    },
+    {
+      "tc_id": "3475fd92-003",
+      "kb_id": "3475fd92-e649-4cdf-b3cf-194e68c8934a",
+      "kb_file": "kb_3475fd92_Procurement_Contract_AUTO.json",
+      "module": "Procurement Contracts",
+      "tc_name": "Contract Creation - End Date Before Start Date",
+      "release": "AUTO",
+      "ui_type": "Unknown",
+      "taxonomy": {
+        "status": "Ambiguous",
+        "invalid_paths": [],
+        "cross_pillar": [
+          {
+            "tag": "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Contract Maintenance",
+            "actual_pillar": "Acquire to Retire",
+            "expected_pillar": "Source to Pay"
+          },
+          {
+            "tag": "Hire to Retire > Employee Lifecycle > Add Resources > Manage Employment Start Dates",
+            "actual_pillar": "Hire to Retire",
+            "expected_pillar": "Source to Pay"
+          }
+        ]
+      },
+      "navigation": "Missing",
+      "expected_result": "Deterministic",
+      "test_data": "Executable",
+      "coverage_type": "Exception",
+      "source": {
+        "tier": "SUPPORTED",
+        "citation": null,
+        "confidence": 0.48
+      },
+      "decision": "Update",
+      "risk_score": 4
+    },
+    {
+      "tc_id": "3475fd92-004",
+      "kb_id": "3475fd92-e649-4cdf-b3cf-194e68c8934a",
+      "kb_file": "kb_3475fd92_Procurement_Contract_AUTO.json",
+      "module": "Procurement Contracts",
+      "tc_name": "Approve Contract Workflow - Positive",
+      "release": "AUTO",
+      "ui_type": "Unknown",
+      "taxonomy": {
+        "status": "Ambiguous",
+        "invalid_paths": [],
+        "cross_pillar": [
+          {
+            "tag": "Lead to Order > Sales > Manage Customer Contracts > Approve Customer Contract",
+            "actual_pillar": "Lead to Order",
+            "expected_pillar": "Source to Pay"
+          }
+        ]
+      },
+      "navigation": "Missing",
+      "expected_result": "Deterministic",
+      "test_data": "Executable",
+      "coverage_type": "Positive",
+      "source": {
+        "tier": "SUPPORTED",
+        "citation": null,
+        "confidence": 0.46
+      },
+      "decision": "Update",
+      "risk_score": 4
+    },
+    {
+      "tc_id": "3475fd92-006",
+      "kb_id": "3475fd92-e649-4cdf-b3cf-194e68c8934a",
+      "kb_file": "kb_3475fd92_Procurement_Contract_AUTO.json",
+      "module": "Procurement Contracts",
+      "tc_name": "Contract Renewal - Positive Scenario",
+      "release": "AUTO",
+      "ui_type": "Unknown",
+      "taxonomy": {
+        "status": "Ambiguous",
+        "invalid_paths": [],
+        "cross_pillar": [
+          {
+            "tag": "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Contract Maintenance",
+            "actual_pillar": "Acquire to Retire",
+            "expected_pillar": "Source to Pay"
+          },
+          {
+            "tag": "Hire to Retire > Employee Lifecycle > Manage Labor Relations > Manage Employment Contracts",
+            "actual_pillar": "Hire to Retire",
+            "expected_pillar": "Source to Pay"
+          }
+        ]
+      },
+      "navigation": "Missing",
+      "expected_result": "Deterministic",
+      "test_data": "Executable",
+      "coverage_type": "Positive",
+      "source": {
+        "tier": "SUPPORTED",
+        "citation": null,
+        "confidence": 0.47
+      },
+      "decision": "Update",
+      "risk_score": 4
+    },
+    {
+      "tc_id": "3475fd92-007",
+      "kb_id": "3475fd92-e649-4cdf-b3cf-194e68c8934a",
+      "kb_file": "kb_3475fd92_Procurement_Contract_AUTO.json",
+      "module": "Procurement Contracts",
+      "tc_name": "Contract Renewal - Attempt After Expiration",
+      "release": "AUTO",
+      "ui_type": "Unknown",
+      "taxonomy": {
+        "status": "Ambiguous",
+        "invalid_paths": [],
+        "cross_pillar": [
+          {
+            "tag": "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Contract Maintenance",
+            "actual_pillar": "Acquire to Retire",
+            "expected_pillar": "Source to Pay"
+          },
+          {
+            "tag": "Hire to Retire > Employee Lifecycle > Manage Labor Relations > Manage Employment Contracts",
+            "actual_pillar": "Hire to Retire",
+            "expected_pillar": "Source to Pay"
+          }
+        ]
+      },
+      "navigation": "Missing",
+      "expected_result": "Deterministic",
+      "test_data": "Executable",
+      "coverage_type": "Negative",
+      "source": {
+        "tier": "SUPPORTED",
+        "citation": null,
+        "confidence": 0.47
+      },
+      "decision": "Update",
+      "risk_score": 4
+    },
+    {
+      "tc_id": "3475fd92-010",
+      "kb_id": "3475fd92-e649-4cdf-b3cf-194e68c8934a",
+      "kb_file": "kb_3475fd92_Procurement_Contract_AUTO.json",
+      "module": "Procurement Contracts",
+      "tc_name": "Contract Deactivation - Negative Status Transition",
+      "release": "AUTO",
+      "ui_type": "Unknown",
+      "taxonomy": {
+        "status": "Ambiguous",
+        "invalid_paths": [],
+        "cross_pillar": [
+          {
+            "tag": "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Contract Maintenance",
+            "actual_pillar": "Acquire to Retire",
+            "expected_pillar": "Source to Pay"
+          },
+          {
+            "tag": "Acquire to Retire > Asset Lifecycle Management > Analyze Asset Lifecycle Management > Generate Asset Lifecycle Management Intelligence",
+            "actual_pillar": "Acquire to Retire",
+            "expected_pillar": "Source to Pay"
+          }
+        ]
+      },
+      "navigation": "Missing",
+      "expected_result": "Deterministic",
+      "test_data": "Executable",
+      "coverage_type": "Negative",
+      "source": {
+        "tier": "SUPPORTED",
+        "citation": null,
+        "confidence": 0.52
+      },
+      "decision": "Update",
+      "risk_score": 4
+    },
+    {
+      "tc_id": "3475fd92-013",
+      "kb_id": "3475fd92-e649-4cdf-b3cf-194e68c8934a",
+      "kb_file": "kb_3475fd92_Procurement_Contract_AUTO.json",
+      "module": "Procurement Contracts",
+      "tc_name": "Integration: Contract Visibility in Sourcing Infolet",
+      "release": "AUTO",
+      "ui_type": "Unknown",
+      "taxonomy": {
+        "status": "Ambiguous",
+        "invalid_paths": [],
+        "cross_pillar": [
+          {
+            "tag": "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Maintain Asset Financial and Reporting Attributes",
+            "actual_pillar": "Acquire to Retire",
+            "expected_pillar": "Source to Pay"
+          },
+          {
+            "tag": "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Contract Maintenance",
+            "actual_pillar": "Acquire to Retire",
+            "expected_pillar": "Source to Pay"
+          }
+        ]
+      },
+      "navigation": "Missing",
+      "expected_result": "Deterministic",
+      "test_data": "Executable",
+      "coverage_type": "Integration",
+      "source": {
+        "tier": "SUPPORTED",
+        "citation": null,
+        "confidence": 0.51
+      },
+      "decision": "Update",
+      "risk_score": 4
+    },
+    {
+      "tc_id": "3475fd92-017",
+      "kb_id": "3475fd92-e649-4cdf-b3cf-194e68c8934a",
+      "kb_file": "kb_3475fd92_Procurement_Contract_AUTO.json",
+      "module": "Procurement Contracts",
+      "tc_name": "Create Approved Supplier List (ASL) Entry Linked to Contract",
+      "release": "AUTO",
+      "ui_type": "Unknown",
+      "taxonomy": {
+        "status": "Ambiguous",
+        "invalid_paths": [],
+        "cross_pillar": [
+          {
+            "tag": "Lead to Order > Sales > Manage Customer Contracts > Create Customer Contract",
+            "actual_pillar": "Lead to Order",
+            "expected_pillar": "Source to Pay"
+          }
+        ]
+      },
+      "navigation": "Missing",
+      "expected_result": "Deterministic",
+      "test_data": "Executable",
+      "coverage_type": "Positive",
+      "source": {
+        "tier": "VERIFIED",
+        "citation": null,
+        "confidence": 0.65
+      },
+      "decision": "Update",
+      "risk_score": 4
+    },
+    {
+      "tc_id": "35f6cef7-002",
+      "kb_id": "35f6cef7-fea3-4e1e-afc7-d58e40ede2e5",
+      "kb_file": "kb_35f6cef7_Common_Procurement_AUTO.json",
+      "module": "Common Procurement",
+      "tc_name": "Attempt Requisition Creation by Non\u2011Agent User",
+      "release": "AUTO",
+      "ui_type": "Unknown",
+      "taxonomy": {
+        "status": "Ambiguous",
+        "invalid_paths": [],
+        "cross_pillar": [
+          {
+            "tag": "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Skills and Knowledge > Manage Super User Network",
+            "actual_pillar": "Cloud Service Management",
+            "expected_pillar": "Source to Pay"
+          },
+          {
+            "tag": "Hire to Retire > Applicant Lifecycle > Create and Manage Job Requisitions > Manage Job Requisition Lifecycle",
+            "actual_pillar": "Hire to Retire",
+            "expected_pillar": "Source to Pay"
+          }
+        ]
+      },
+      "navigation": "Missing",
+      "expected_result": "Deterministic",
+      "test_data": "Executable",
+      "coverage_type": "Negative",
+      "source": {
+        "tier": "SUPPORTED",
+        "citation": "https://github.com/oracle/cloud-asset-oda-agent-handover",
+        "confidence": 0.48
+      },
+      "decision": "Update",
+      "risk_score": 4
+    },
+    {
+      "tc_id": "35f6cef7-003",
+      "kb_id": "35f6cef7-fea3-4e1e-afc7-d58e40ede2e5",
+      "kb_file": "kb_35f6cef7_Common_Procurement_AUTO.json",
+      "module": "Common Procurement",
+      "tc_name": "Configure Basic Enterprise Structure for Procurement",
+      "release": "AUTO",
+      "ui_type": "Unknown",
+      "taxonomy": {
+        "status": "Ambiguous",
+        "invalid_paths": [],
+        "cross_pillar": [
+          {
+            "tag": "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Set Up and Configure Asset",
+            "actual_pillar": "Acquire to Retire",
+            "expected_pillar": "Source to Pay"
+          },
+          {
+            "tag": "Acquire to Retire > Asset Lifecycle Management > Manage Customer Asset Information > Configure Customer Asset",
+            "actual_pillar": "Acquire to Retire",
+            "expected_pillar": "Source to Pay"
+          }
+        ]
+      },
+      "navigation": "Missing",
+      "expected_result": "Deterministic",
+      "test_data": "Executable",
+      "coverage_type": "Positive",
+      "source": {
+        "tier": "VERIFIED",
+        "citation": null,
+        "confidence": 0.77
+      },
+      "decision": "Update",
+      "risk_score": 4
+    },
+    {
+      "tc_id": "35f6cef7-007",
+      "kb_id": "35f6cef7-fea3-4e1e-afc7-d58e40ede2e5",
+      "kb_file": "kb_35f6cef7_Common_Procurement_AUTO.json",
+      "module": "Common Procurement",
+      "tc_name": "Configure Supplier Portal Privileges \u2013 View\u2011Only vs Full Access",
+      "release": "AUTO",
+      "ui_type": "Unknown",
+      "taxonomy": {
+        "status": "Ambiguous",
+        "invalid_paths": [],
+        "cross_pillar": [
+          {
+            "tag": "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Set Up and Configure Asset",
+            "actual_pillar": "Acquire to Retire",
+            "expected_pillar": "Source to Pay"
+          },
+          {
+            "tag": "Acquire to Retire > Asset Lifecycle Management > Manage Customer Asset Information > Configure Customer Asset",
+            "actual_pillar": "Acquire to Retire",
+            "expected_pillar": "Source to Pay"
+          }
+        ]
+      },
+      "navigation": "Missing",
+      "expected_result": "Deterministic",
+      "test_data": "Executable",
+      "coverage_type": "Positive",
+      "source": {
+        "tier": "SUPPORTED",
+        "citation": "https://www.youtube.com/watch?v=9Wfw6JpPA78",
+        "confidence": 0.52
+      },
+      "decision": "Update",
+      "risk_score": 4
+    },
+    {
+      "tc_id": "35f6cef7-009",
+      "kb_id": "35f6cef7-fea3-4e1e-afc7-d58e40ede2e5",
+      "kb_file": "kb_35f6cef7_Common_Procurement_AUTO.json",
+      "module": "Common Procurement",
+      "tc_name": "Create RFQ Negotiation and Receive Supplier Quotations",
+      "release": "AUTO",
+      "ui_type": "Unknown",
+      "taxonomy": {
+        "status": "Ambiguous",
+        "invalid_paths": [],
+        "cross_pillar": [
+          {
+            "tag": "Lead to Order > Sales > Manage Seller Negotiations > Create Seller Negotiation",
+            "actual_pillar": "Lead to Order",
+            "expected_pillar": "Source to Pay"
+          }
+        ]
+      },
+      "navigation": "Missing",
+      "expected_result": "Deterministic",
+      "test_data": "Executable",
+      "coverage_type": "Positive",
+      "source": {
+        "tier": "SUPPORTED",
+        "citation": "https://www.youtube.com/watch?v=KVPFFDowJZw",
+        "confidence": 0.56
+      },
+      "decision": "Update",
+      "risk_score": 4
+    },
+    {
+      "tc_id": "35f6cef7-011",
+      "kb_id": "35f6cef7-fea3-4e1e-afc7-d58e40ede2e5",
+      "kb_file": "kb_35f6cef7_Common_Procurement_AUTO.json",
+      "module": "Common Procurement",
+      "tc_name": "Draft Procurement Contract Using AI\u2011Powered Word Add\u2011In",
+      "release": "AUTO",
+      "ui_type": "Unknown",
+      "taxonomy": {
+        "status": "Ambiguous",
+        "invalid_paths": [],
+        "cross_pillar": [
+          {
+            "tag": "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Contract Maintenance",
+            "actual_pillar": "Acquire to Retire",
+            "expected_pillar": "Source to Pay"
+          },
+          {
+            "tag": "Hire to Retire > Employee Lifecycle > Manage Labor Relations > Manage Employment Contracts",
+            "actual_pillar": "Hire to Retire",
+            "expected_pillar": "Source to Pay"
+          }
+        ]
+      },
+      "navigation": "Missing",
+      "expected_result": "Deterministic",
+      "test_data": "Executable",
+      "coverage_type": "Positive",
+      "source": {
+        "tier": "VERIFIED",
+        "citation": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26b/proc26b/26B-procurement-wn-t71382.htm",
+        "confidence": 0.62
+      },
+      "decision": "Update",
+      "risk_score": 4
+    },
+    {
+      "tc_id": "35f6cef7-015",
+      "kb_id": "35f6cef7-fea3-4e1e-afc7-d58e40ede2e5",
+      "kb_file": "kb_35f6cef7_Common_Procurement_AUTO.json",
+      "module": "Common Procurement",
+      "tc_name": "Register New Supplier Using Moody's Trusted Data Feed",
+      "release": "AUTO",
+      "ui_type": "Unknown",
+      "taxonomy": {
+        "status": "Ambiguous",
+        "invalid_paths": [],
+        "cross_pillar": [
+          {
+            "tag": "Cloud Service Management > Manage Cloud Service > Secure Cloud Applications and Data > Manage Data",
+            "actual_pillar": "Cloud Service Management",
+            "expected_pillar": "Source to Pay"
+          },
+          {
+            "tag": "Hire to Retire > Employee Lifecycle > Manage Workforce Records > Share Data Access",
+            "actual_pillar": "Hire to Retire",
+            "expected_pillar": "Source to Pay"
+          }
+        ]
+      },
+      "navigation": "Missing",
+      "expected_result": "Deterministic",
+      "test_data": "Executable",
+      "coverage_type": "Positive",
+      "source": {
+        "tier": "SUPPORTED",
+        "citation": null,
+        "confidence": 0.54
+      },
+      "decision": "Update",
+      "risk_score": 4
+    },
+    {
+      "tc_id": "35f6cef7-016",
+      "kb_id": "35f6cef7-fea3-4e1e-afc7-d58e40ede2e5",
+      "kb_file": "kb_35f6cef7_Common_Procurement_AUTO.json",
+      "module": "Common Procurement",
+      "tc_name": "Attempt Supplier Registration Without Access to Trusted Data Service",
+      "release": "AUTO",
+      "ui_type": "Unknown",
+      "taxonomy": {
+        "status": "Ambiguous",
+        "invalid_paths": [],
+        "cross_pillar": [
+          {
+            "tag": "Hire to Retire > Employee Lifecycle > Manage Workforce Records > Share Data Access",
+            "actual_pillar": "Hire to Retire",
+            "expected_pillar": "Source to Pay"
+          },
+          {
+            "tag": "Record to Report > Financial Control > Maintain Accounting Master Data > Maintain Data Access Set Data",
+            "actual_pillar": "Record to Report",
+            "expected_pillar": "Source to Pay"
+          }
+        ]
+      },
+      "navigation": "Missing",
+      "expected_result": "Deterministic",
+      "test_data": "Executable",
+      "coverage_type": "Negative",
+      "source": {
+        "tier": "VERIFIED",
+        "citation": null,
+        "confidence": 0.61
+      },
+      "decision": "Update",
+      "risk_score": 4
+    },
+    {
+      "tc_id": "4deec4fe-001",
+      "kb_id": "4deec4fe-fb0c-4c98-a39f-cbaeb8bafd18",
+      "kb_file": "kb_4deec4fe_Self_Service_Procure_AUTO.json",
+      "module": "Self Service Procurement",
+      "tc_name": "Create Catalog Requisition Aligned to Business Strategy",
+      "release": "AUTO",
+      "ui_type": "Unknown",
+      "taxonomy": {
+        "status": "Ambiguous",
+        "invalid_paths": [],
+        "cross_pillar": [
+          {
+            "tag": "Cloud Service Management > Optimise Business Adoption of Cloud Services > Evaluate Proposed Cloud Service Updates > Create Proposal in Response to Business event/ Opportunity",
+            "actual_pillar": "Cloud Service Management",
+            "expected_pillar": "Source to Pay"
+          },
+          {
+            "tag": "Request to Resolution > Customer Service > Deliver Customer Care > Customer Self Service Activity",
+            "actual_pillar": "Request to Resolution",
+            "expected_pillar": "Source to Pay"
+          }
+        ]
+      },
+      "navigation": "Missing",
+      "expected_result": "Deterministic",
+      "test_data": "Executable",
+      "coverage_type": "Positive",
+      "source": {
+        "tier": "SUPPORTED",
+        "citation": "https://www.youtube.com/watch?v=nrEvbdOc90A",
+        "confidence": 0.51
+      },
+      "decision": "Update",
+      "risk_score": 4
+    },
+    {
+      "tc_id": "4deec4fe-003",
+      "kb_id": "4deec4fe-fb0c-4c98-a39f-cbaeb8bafd18",
+      "kb_file": "kb_4deec4fe_Self_Service_Procure_AUTO.json",
+      "module": "Self Service Procurement",
+      "tc_name": "AI Agent Assists in Purchase Requisition Creation",
+      "release": "AUTO",
+      "ui_type": "Unknown",
+      "taxonomy": {
+        "status": "Ambiguous",
+        "invalid_paths": [],
+        "cross_pillar": [
+          {
+            "tag": "Request to Resolution > Customer Service > Deliver Customer Care > Customer Self Service Activity",
+            "actual_pillar": "Request to Resolution",
+            "expected_pillar": "Source to Pay"
+          },
+          {
+            "tag": "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Establish Service Level Agreements",
+            "actual_pillar": "Acquire to Retire",
+            "expected_pillar": "Source to Pay"
+          }
+        ]
+      },
+      "navigation": "Missing",
+      "expected_result": "Deterministic",
+      "test_data": "Executable",
+      "coverage_type": "Positive",
+      "source": {
+        "tier": "SUPPORTED",
+        "citation": "https://www.youtube.com/watch?v=1J6zxlDA_xk",
+        "confidence": 0.55
+      },
+      "decision": "Update",
+      "risk_score": 4
+    },
+    {
+      "tc_id": "4deec4fe-004",
+      "kb_id": "4deec4fe-fb0c-4c98-a39f-cbaeb8bafd18",
+      "kb_file": "kb_4deec4fe_Self_Service_Procure_AUTO.json",
+      "module": "Self Service Procurement",
+      "tc_name": "AI Agent Blocks Requisition Violating Policy",
+      "release": "AUTO",
+      "ui_type": "Unknown",
+      "taxonomy": {
+        "status": "Ambiguous",
+        "invalid_paths": [],
+        "cross_pillar": [
+          {
+            "tag": "Request to Resolution > Customer Service > Deliver Customer Care > Customer Self Service Activity",
+            "actual_pillar": "Request to Resolution",
+            "expected_pillar": "Source to Pay"
+          },
+          {
+            "tag": "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Establish Service Level Agreements",
+            "actual_pillar": "Acquire to Retire",
+            "expected_pillar": "Source to Pay"
+          }
+        ]
+      },
+      "navigation": "Missing",
+      "expected_result": "Deterministic",
+      "test_data": "Executable",
+      "coverage_type": "Negative",
+      "source": {
+        "tier": "SUPPORTED",
+        "citation": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26b/mfg26b/26B-mfg-wn-f43090.htm",
+        "confidence": 0.49
+      },
+      "decision": "Update",
+      "risk_score": 4
+    },
+    {
+      "tc_id": "4deec4fe-007",
+      "kb_id": "4deec4fe-fb0c-4c98-a39f-cbaeb8bafd18",
+      "kb_file": "kb_4deec4fe_Self_Service_Procure_AUTO.json",
+      "module": "Self Service Procurement",
+      "tc_name": "Submit Requisition via REST Resource Integration",
+      "release": "AUTO",
+      "ui_type": "Unknown",
+      "taxonomy": {
+        "status": "Ambiguous",
+        "invalid_paths": [],
+        "cross_pillar": [
+          {
+            "tag": "Request to Resolution > Customer Service > Deliver Customer Care > Customer Self Service Activity",
+            "actual_pillar": "Request to Resolution",
+            "expected_pillar": "Source to Pay"
+          },
+          {
+            "tag": "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Establish Service Level Agreements",
+            "actual_pillar": "Acquire to Retire",
+            "expected_pillar": "Source to Pay"
+          }
+        ]
+      },
+      "navigation": "Missing",
+      "expected_result": "Deterministic",
+      "test_data": "Executable",
+      "coverage_type": "Integration",
+      "source": {
+        "tier": "SUPPORTED",
+        "citation": "https://www.youtube.com/watch?v=LcAL-AIfVrA",
+        "confidence": 0.58
+      },
+      "decision": "Update",
+      "risk_score": 4
+    },
+    {
+      "tc_id": "4deec4fe-008",
+      "kb_id": "4deec4fe-fb0c-4c98-a39f-cbaeb8bafd18",
+      "kb_file": "kb_4deec4fe_Self_Service_Procure_AUTO.json",
+      "module": "Self Service Procurement",
+      "tc_name": "Enable AI Agent Procurement Policy Advisor and Verify Effect",
+      "release": "AUTO",
+      "ui_type": "Unknown",
+      "taxonomy": {
+        "status": "Ambiguous",
+        "invalid_paths": [],
+        "cross_pillar": [
+          {
+            "tag": "Request to Resolution > Customer Service > Deliver Customer Care > Customer Self Service Activity",
+            "actual_pillar": "Request to Resolution",
+            "expected_pillar": "Source to Pay"
+          }
+        ]
+      },
+      "navigation": "Missing",
+      "expected_result": "Deterministic",
+      "test_data": "Executable",
+      "coverage_type": "Configuration",
+      "source": {
+        "tier": "SUPPORTED",
+        "citation": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26b/mfg26b/26B-mfg-wn-f43090.htm",
+        "confidence": 0.55
+      },
+      "decision": "Update",
+      "risk_score": 4
+    },
+    {
+      "tc_id": "4deec4fe-010",
+      "kb_id": "4deec4fe-fb0c-4c98-a39f-cbaeb8bafd18",
+      "kb_file": "kb_4deec4fe_Self_Service_Procure_AUTO.json",
+      "module": "Self Service Procurement",
+      "tc_name": "Confirm Receipt to Resolve Invoice Hold with Quantity Mismatch",
+      "release": "AUTO",
+      "ui_type": "Unknown",
+      "taxonomy": {
+        "status": "Ambiguous",
+        "invalid_paths": [],
+        "cross_pillar": [
+          {
+            "tag": "Request to Resolution > Customer Service > Deliver Customer Care > Customer Self Service Activity",
+            "actual_pillar": "Request to Resolution",
+            "expected_pillar": "Source to Pay"
+          },
+          {
+            "tag": "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Establish Service Level Agreements",
+            "actual_pillar": "Acquire to Retire",
+            "expected_pillar": "Source to Pay"
+          }
+        ]
+      },
+      "navigation": "Missing",
+      "expected_result": "Deterministic",
+      "test_data": "Executable",
+      "coverage_type": "Exception",
+      "source": {
+        "tier": "VERIFIED",
+        "citation": null,
+        "confidence": 0.62
+      },
+      "decision": "Update",
+      "risk_score": 4
+    },
+    {
+      "tc_id": "4deec4fe-012",
+      "kb_id": "4deec4fe-fb0c-4c98-a39f-cbaeb8bafd18",
+      "kb_file": "kb_4deec4fe_Self_Service_Procure_AUTO.json",
+      "module": "Self Service Procurement",
+      "tc_name": "Attempt to Copy Supplier Details When Option Disabled",
+      "release": "AUTO",
+      "ui_type": "Unknown",
+      "taxonomy": {
+        "status": "Ambiguous",
+        "invalid_paths": [],
+        "cross_pillar": [
+          {
+            "tag": "Request to Resolution > Customer Service > Deliver Customer Care > Customer Self Service Activity",
+            "actual_pillar": "Request to Resolution",
+            "expected_pillar": "Source to Pay"
+          },
+          {
+            "tag": "Request to Resolution > Customer Service > Deliver Customer Care > Raise Service Request",
+            "actual_pillar": "Request to Resolution",
+            "expected_pillar": "Source to Pay"
+          }
+        ]
+      },
+      "navigation": "Missing",
+      "expected_result": "Deterministic",
+      "test_data": "Executable",
+      "coverage_type": "Negative",
+      "source": {
+        "tier": "SUPPORTED",
+        "citation": "https://www.youtube.com/watch?v=KVPFFDowJZw",
+        "confidence": 0.47
+      },
+      "decision": "Update",
+      "risk_score": 4
+    },
+    {
+      "tc_id": "4deec4fe-013",
+      "kb_id": "4deec4fe-fb0c-4c98-a39f-cbaeb8bafd18",
+      "kb_file": "kb_4deec4fe_Self_Service_Procure_AUTO.json",
+      "module": "Self Service Procurement",
+      "tc_name": "Initiate Procurement Activity via Intake Request",
+      "release": "AUTO",
+      "ui_type": "Unknown",
+      "taxonomy": {
+        "status": "Ambiguous",
+        "invalid_paths": [],
+        "cross_pillar": [
+          {
+            "tag": "Request to Resolution > Customer Service > Deliver Customer Care > Customer Self Service Activity",
+            "actual_pillar": "Request to Resolution",
+            "expected_pillar": "Source to Pay"
+          },
+          {
+            "tag": "Acquire to Retire > Asset Lifecycle Management > Acquire Assets > Initiate Asset Acquisition Request",
+            "actual_pillar": "Acquire to Retire",
+            "expected_pillar": "Source to Pay"
+          }
+        ]
+      },
+      "navigation": "Missing",
+      "expected_result": "Deterministic",
+      "test_data": "Executable",
+      "coverage_type": "Positive",
+      "source": {
+        "tier": "VERIFIED",
+        "citation": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26c/proc26c/26C-procurement-wn-f46551.htm",
+        "confidence": 0.74
+      },
+      "decision": "Update",
+      "risk_score": 4
+    },
+    {
+      "tc_id": "GAP-e9f6-004",
+      "kb_id": "e9f6b4fa",
+      "kb_file": "kb_e9f6b4fa_Source_to_Pay_AUTO.json",
+      "module": "Source to Pay",
+      "tc_name": "Audit Invoice",
+      "release": "AUTO",
+      "ui_type": "Classic",
+      "taxonomy": {
+        "status": "Valid",
+        "invalid_paths": [],
+        "cross_pillar": []
+      },
+      "navigation": "Present",
+      "expected_result": "Weak",
+      "test_data": "Executable",
+      "coverage_type": "Positive",
+      "source": {
+        "tier": "INFERRED",
+        "citation": null,
+        "confidence": null
+      },
+      "decision": "Update",
+      "risk_score": 4
+    },
+    {
+      "tc_id": "kb_241d4-001",
+      "kb_id": "kb_241d49ff_Common_Procurement_26B",
+      "kb_file": "kb_241d49ff_Common_Procurement_26B.json",
+      "module": "Common Procurement",
+      "tc_name": "Create and Submit Procurement Policy with Valid Data \u2014 Common Procurement",
+      "release": "26B",
+      "ui_type": "Classic",
+      "taxonomy": {
+        "status": "Missing",
+        "invalid_paths": [],
+        "cross_pillar": []
+      },
+      "navigation": "Present",
+      "expected_result": "Weak",
+      "test_data": "Executable",
+      "coverage_type": "Positive",
+      "source": {
+        "tier": "VERIFIED",
+        "citation": null,
+        "confidence": 0.61
+      },
+      "decision": "Update",
+      "risk_score": 3
+    },
+    {
+      "tc_id": "2ae3f685-002",
+      "kb_id": "2ae3f685-a3cd-4e8c-b115-698bf2e4846a",
+      "kb_file": "kb_2ae3f685_Source_to_Pay_AUTO.json",
+      "module": "Source to Pay",
+      "tc_name": "Create Internal Material Transfer Requisition - Positive Flow",
+      "release": "AUTO",
+      "ui_type": "Classic",
+      "taxonomy": {
+        "status": "Valid",
+        "invalid_paths": [],
+        "cross_pillar": []
+      },
+      "navigation": "Present",
+      "expected_result": "Deterministic",
+      "test_data": "Executable",
+      "coverage_type": "Positive",
+      "source": {
+        "tier": "INFERRED",
+        "citation": null,
+        "confidence": 0.4
+      },
+      "decision": "Update",
+      "risk_score": 3
+    },
+    {
+      "tc_id": "73b2ac15-003",
+      "kb_id": "73b2ac15-6501-4143-ac71-0fc8cb08914e",
+      "kb_file": "kb_73b2ac15_Source_to_Pay_AUTO.json",
+      "module": "Source to Pay",
+      "tc_name": "Monitor Supplier Contract - Verify Contract Details Visibility",
+      "release": "AUTO",
+      "ui_type": "Classic",
+      "taxonomy": {
+        "status": "Valid",
+        "invalid_paths": [],
+        "cross_pillar": []
+      },
+      "navigation": "Present",
+      "expected_result": "Deterministic",
+      "test_data": "Executable",
+      "coverage_type": "Positive",
+      "source": {
+        "tier": "INFERRED",
+        "citation": null,
+        "confidence": 0.44
+      },
+      "decision": "Update",
+      "risk_score": 3
+    },
+    {
+      "tc_id": "73b2ac15-005",
+      "kb_id": "73b2ac15-6501-4143-ac71-0fc8cb08914e",
+      "kb_file": "kb_73b2ac15_Source_to_Pay_AUTO.json",
+      "module": "Source to Pay",
+      "tc_name": "Amend Active Supplier Contract - Positive Flow",
+      "release": "AUTO",
+      "ui_type": "Classic",
+      "taxonomy": {
+        "status": "Valid",
+        "invalid_paths": [],
+        "cross_pillar": []
+      },
+      "navigation": "Present",
+      "expected_result": "Deterministic",
+      "test_data": "Executable",
+      "coverage_type": "Positive",
+      "source": {
+        "tier": "INFERRED",
+        "citation": null,
+        "confidence": 0.43
+      },
+      "decision": "Update",
+      "risk_score": 3
+    },
+    {
+      "tc_id": "73b2ac15-009",
+      "kb_id": "73b2ac15-6501-4143-ac71-0fc8cb08914e",
+      "kb_file": "kb_73b2ac15_Source_to_Pay_AUTO.json",
+      "module": "Source to Pay",
+      "tc_name": "Process a single requisition line successfully",
+      "release": "AUTO",
+      "ui_type": "Classic",
+      "taxonomy": {
+        "status": "Valid",
+        "invalid_paths": [],
+        "cross_pillar": []
+      },
+      "navigation": "Present",
+      "expected_result": "Deterministic",
+      "test_data": "Executable",
+      "coverage_type": "Positive",
+      "source": {
+        "tier": "INFERRED",
+        "citation": null,
+        "confidence": 0.42
+      },
+      "decision": "Update",
+      "risk_score": 3
+    },
+    {
+      "tc_id": "GAP-e9f6-002",
+      "kb_id": "e9f6b4fa",
+      "kb_file": "kb_e9f6b4fa_Source_to_Pay_AUTO.json",
+      "module": "Source to Pay",
+      "tc_name": "Submit Invoice",
+      "release": "AUTO",
+      "ui_type": "Classic",
+      "taxonomy": {
+        "status": "Valid",
+        "invalid_paths": [],
+        "cross_pillar": []
+      },
+      "navigation": "Present",
+      "expected_result": "Deterministic",
+      "test_data": "Executable",
+      "coverage_type": "Positive",
+      "source": {
+        "tier": "INFERRED",
+        "citation": null,
+        "confidence": null
+      },
+      "decision": "Update",
+      "risk_score": 3
+    },
+    {
+      "tc_id": "GAP-e9f6-013",
+      "kb_id": "e9f6b4fa",
+      "kb_file": "kb_e9f6b4fa_Source_to_Pay_AUTO.json",
+      "module": "Source to Pay",
+      "tc_name": "Analyze Spend",
+      "release": "AUTO",
+      "ui_type": "Classic",
+      "taxonomy": {
+        "status": "Valid",
+        "invalid_paths": [],
+        "cross_pillar": []
+      },
+      "navigation": "Present",
+      "expected_result": "Deterministic",
+      "test_data": "Executable",
+      "coverage_type": "Positive",
+      "source": {
+        "tier": "INFERRED",
+        "citation": null,
+        "confidence": null
+      },
+      "decision": "Update",
+      "risk_score": 3
+    },
+    {
+      "tc_id": "GAP-e9f6-016",
+      "kb_id": "e9f6b4fa",
+      "kb_file": "kb_e9f6b4fa_Source_to_Pay_AUTO.json",
+      "module": "Source to Pay",
+      "tc_name": "Request Travel Authorization",
+      "release": "AUTO",
+      "ui_type": "Classic",
+      "taxonomy": {
+        "status": "Valid",
+        "invalid_paths": [],
+        "cross_pillar": []
+      },
+      "navigation": "Present",
+      "expected_result": "Deterministic",
+      "test_data": "Executable",
+      "coverage_type": "Positive",
+      "source": {
+        "tier": "INFERRED",
+        "citation": null,
+        "confidence": 0.41
+      },
+      "decision": "Update",
+      "risk_score": 3
+    },
+    {
+      "tc_id": "GAP-e9f6-018",
+      "kb_id": "e9f6b4fa",
+      "kb_file": "kb_e9f6b4fa_Source_to_Pay_AUTO.json",
+      "module": "Source to Pay",
+      "tc_name": "Create Trip",
+      "release": "AUTO",
+      "ui_type": "Classic",
+      "taxonomy": {
+        "status": "Valid",
+        "invalid_paths": [],
+        "cross_pillar": []
+      },
+      "navigation": "Present",
+      "expected_result": "Deterministic",
+      "test_data": "Executable",
+      "coverage_type": "Positive",
+      "source": {
+        "tier": "INFERRED",
+        "citation": null,
+        "confidence": null
+      },
+      "decision": "Update",
+      "risk_score": 3
+    },
+    {
+      "tc_id": "GAP-e9f6-020",
+      "kb_id": "e9f6b4fa",
+      "kb_file": "kb_e9f6b4fa_Source_to_Pay_AUTO.json",
+      "module": "Source to Pay",
+      "tc_name": "Add Credit Card",
+      "release": "AUTO",
+      "ui_type": "Classic",
+      "taxonomy": {
+        "status": "Valid",
+        "invalid_paths": [],
+        "cross_pillar": []
+      },
+      "navigation": "Present",
+      "expected_result": "Deterministic",
+      "test_data": "Executable",
+      "coverage_type": "Positive",
+      "source": {
+        "tier": "INFERRED",
+        "citation": null,
+        "confidence": 0.44
+      },
+      "decision": "Update",
+      "risk_score": 3
+    },
+    {
+      "tc_id": "kb_fc6df-001",
+      "kb_id": "kb_fc6dfd89_Self_Service_Procurement_26B",
+      "kb_file": "kb_fc6dfd89_Self_Service_Procurement_26B.json",
+      "module": "Self Service Procurement",
+      "tc_name": "Create and Submit Purchase Requisition with Valid Data \u2014 Self Service Procurement",
+      "release": "26B",
+      "ui_type": "Classic",
+      "taxonomy": {
+        "status": "Missing",
+        "invalid_paths": [],
+        "cross_pillar": []
+      },
+      "navigation": "Present",
+      "expected_result": "Weak",
+      "test_data": "Executable",
+      "coverage_type": "Positive",
+      "source": {
+        "tier": "VERIFIED",
+        "citation": null,
+        "confidence": 0.64
+      },
+      "decision": "Update",
+      "risk_score": 3
+    },
+    {
+      "tc_id": "kb_241d4-002",
+      "kb_id": "kb_241d49ff_Common_Procurement_26B",
+      "kb_file": "kb_241d49ff_Common_Procurement_26B.json",
+      "module": "Common Procurement",
+      "tc_name": "Submit Procurement Policy Without Required Business Unit \u2014 Common Procurement",
+      "release": "26B",
+      "ui_type": "Classic",
+      "taxonomy": {
+        "status": "Missing",
+        "invalid_paths": [],
+        "cross_pillar": []
+      },
+      "navigation": "Present",
+      "expected_result": "Deterministic",
+      "test_data": "Executable",
+      "coverage_type": "Negative",
+      "source": {
+        "tier": "SUPPORTED",
+        "citation": null,
+        "confidence": 0.58
+      },
+      "decision": "Update",
+      "risk_score": 2
+    },
+    {
+      "tc_id": "kb_241d4-003",
+      "kb_id": "kb_241d49ff_Common_Procurement_26B",
+      "kb_file": "kb_241d49ff_Common_Procurement_26B.json",
+      "module": "Common Procurement",
+      "tc_name": "Create Policy with Same Name as Existing Active Policy \u2014 Common Procurement",
+      "release": "26B",
+      "ui_type": "Classic",
+      "taxonomy": {
+        "status": "Missing",
+        "invalid_paths": [],
+        "cross_pillar": []
+      },
+      "navigation": "Present",
+      "expected_result": "Deterministic",
+      "test_data": "Executable",
+      "coverage_type": "Boundary",
+      "source": {
+        "tier": "SUPPORTED",
+        "citation": "https://www.youtube.com/watch?v=C5dZUMBr7k4",
+        "confidence": 0.48
+      },
+      "decision": "Update",
+      "risk_score": 2
+    },
+    {
+      "tc_id": "3475fd92-009",
+      "kb_id": "3475fd92-e649-4cdf-b3cf-194e68c8934a",
+      "kb_file": "kb_3475fd92_Procurement_Contract_AUTO.json",
+      "module": "Procurement Contracts",
+      "tc_name": "Search Contracts by Supplier Name",
+      "release": "AUTO",
+      "ui_type": "Unknown",
+      "taxonomy": {
+        "status": "Valid",
+        "invalid_paths": [],
+        "cross_pillar": []
+      },
+      "navigation": "Missing",
+      "expected_result": "Deterministic",
+      "test_data": "Executable",
+      "coverage_type": "Positive",
+      "source": {
+        "tier": "SUPPORTED",
+        "citation": "https://www.youtube.com/watch?v=9Wfw6JpPA78",
+        "confidence": 0.56
+      },
+      "decision": "Update",
+      "risk_score": 2
+    },
+    {
+      "tc_id": "3475fd92-012",
+      "kb_id": "3475fd92-e649-4cdf-b3cf-194e68c8934a",
+      "kb_file": "kb_3475fd92_Procurement_Contract_AUTO.json",
+      "module": "Procurement Contracts",
+      "tc_name": "Integration: Contract Linked to Purchase Order",
+      "release": "AUTO",
+      "ui_type": "Unknown",
+      "taxonomy": {
+        "status": "Valid",
+        "invalid_paths": [],
+        "cross_pillar": []
+      },
+      "navigation": "Missing",
+      "expected_result": "Deterministic",
+      "test_data": "Executable",
+      "coverage_type": "Integration",
+      "source": {
+        "tier": "SUPPORTED",
+        "citation": "https://www.youtube.com/watch?v=1J6zxlDA_xk",
+        "confidence": 0.55
+      },
+      "decision": "Update",
+      "risk_score": 2
+    },
+    {
+      "tc_id": "35f6cef7-001",
+      "kb_id": "35f6cef7-fea3-4e1e-afc7-d58e40ede2e5",
+      "kb_file": "kb_35f6cef7_Common_Procurement_AUTO.json",
+      "module": "Common Procurement",
+      "tc_name": "Create Procurement Agent and Verify Requisition Creation",
+      "release": "AUTO",
+      "ui_type": "Unknown",
+      "taxonomy": {
+        "status": "Valid",
+        "invalid_paths": [],
+        "cross_pillar": []
+      },
+      "navigation": "Missing",
+      "expected_result": "Deterministic",
+      "test_data": "Executable",
+      "coverage_type": "Positive",
+      "source": {
+        "tier": "VERIFIED",
+        "citation": "https://www.youtube.com/watch?v=ADwznnptAfk",
+        "confidence": 0.69
+      },
+      "decision": "Update",
+      "risk_score": 2
+    },
+    {
+      "tc_id": "35f6cef7-005",
+      "kb_id": "35f6cef7-fea3-4e1e-afc7-d58e40ede2e5",
+      "kb_file": "kb_35f6cef7_Common_Procurement_AUTO.json",
+      "module": "Common Procurement",
+      "tc_name": "Mark Purchase Order as Favorite and Access via Favorites Icon",
+      "release": "AUTO",
+      "ui_type": "Unknown",
+      "taxonomy": {
+        "status": "Valid",
+        "invalid_paths": [],
+        "cross_pillar": []
+      },
+      "navigation": "Missing",
+      "expected_result": "Deterministic",
+      "test_data": "Executable",
+      "coverage_type": "Positive",
+      "source": {
+        "tier": "SUPPORTED",
+        "citation": null,
+        "confidence": 0.57
+      },
+      "decision": "Update",
+      "risk_score": 2
+    },
+    {
+      "tc_id": "35f6cef7-006",
+      "kb_id": "35f6cef7-fea3-4e1e-afc7-d58e40ede2e5",
+      "kb_file": "kb_35f6cef7_Common_Procurement_AUTO.json",
+      "module": "Common Procurement",
+      "tc_name": "Attempt to Mark Purchase Order as Favorite without Sufficient Permission",
+      "release": "AUTO",
+      "ui_type": "Unknown",
+      "taxonomy": {
+        "status": "Valid",
+        "invalid_paths": [],
+        "cross_pillar": []
+      },
+      "navigation": "Missing",
+      "expected_result": "Deterministic",
+      "test_data": "Executable",
+      "coverage_type": "Negative",
+      "source": {
+        "tier": "SUPPORTED",
+        "citation": null,
+        "confidence": 0.45
+      },
+      "decision": "Update",
+      "risk_score": 2
+    },
+    {
+      "tc_id": "35f6cef7-008",
+      "kb_id": "35f6cef7-fea3-4e1e-afc7-d58e40ede2e5",
+      "kb_file": "kb_35f6cef7_Common_Procurement_AUTO.json",
+      "module": "Common Procurement",
+      "tc_name": "Supplier Attempts Unauthorized Purchase Order Creation",
+      "release": "AUTO",
+      "ui_type": "Unknown",
+      "taxonomy": {
+        "status": "Valid",
+        "invalid_paths": [],
+        "cross_pillar": []
+      },
+      "navigation": "Missing",
+      "expected_result": "Deterministic",
+      "test_data": "Executable",
+      "coverage_type": "Negative",
+      "source": {
+        "tier": "VERIFIED",
+        "citation": "https://www.youtube.com/watch?v=KVPFFDowJZw",
+        "confidence": 0.6
+      },
+      "decision": "Update",
+      "risk_score": 2
+    },
+    {
+      "tc_id": "35f6cef7-013",
+      "kb_id": "35f6cef7-fea3-4e1e-afc7-d58e40ede2e5",
+      "kb_file": "kb_35f6cef7_Common_Procurement_AUTO.json",
+      "module": "Common Procurement",
+      "tc_name": "Search and Replace Line Item While Editing Purchase Order",
+      "release": "AUTO",
+      "ui_type": "Unknown",
+      "taxonomy": {
+        "status": "Valid",
+        "invalid_paths": [],
+        "cross_pillar": []
+      },
+      "navigation": "Missing",
+      "expected_result": "Deterministic",
+      "test_data": "Executable",
+      "coverage_type": "Positive",
+      "source": {
+        "tier": "SUPPORTED",
+        "citation": null,
+        "confidence": 0.47
+      },
+      "decision": "Update",
+      "risk_score": 2
+    },
+    {
+      "tc_id": "35f6cef7-014",
+      "kb_id": "35f6cef7-fea3-4e1e-afc7-d58e40ede2e5",
+      "kb_file": "kb_35f6cef7_Common_Procurement_AUTO.json",
+      "module": "Common Procurement",
+      "tc_name": "Create Purchase Order via REST API and Verify UI Presence",
+      "release": "AUTO",
+      "ui_type": "Unknown",
+      "taxonomy": {
+        "status": "Valid",
+        "invalid_paths": [],
+        "cross_pillar": []
+      },
+      "navigation": "Missing",
+      "expected_result": "Deterministic",
+      "test_data": "Executable",
+      "coverage_type": "Integration",
+      "source": {
+        "tier": "SUPPORTED",
+        "citation": "https://www.youtube.com/watch?v=9Wfw6JpPA78",
+        "confidence": 0.48
+      },
+      "decision": "Update",
+      "risk_score": 2
+    },
+    {
+      "tc_id": "PCON-001",
+      "kb_id": "5e67e1a2-9532-4c4e-8bec-6e6062ceb7ed",
+      "kb_file": "kb_5e67e1a2_Procurement_Contracts_26B.json",
+      "module": "Procurement Contracts",
+      "tc_name": "Create Procurement Contract from Sourcing Award",
+      "release": "26B",
+      "ui_type": "Classic",
+      "taxonomy": {
+        "status": "Ambiguous",
+        "invalid_paths": [],
+        "cross_pillar": [
+          {
+            "tag": "Lead to Order > Sales > Manage Customer Contracts > Create Customer Contract",
+            "actual_pillar": "Lead to Order",
+            "expected_pillar": "Source to Pay"
+          },
+          {
+            "tag": "Project to Result > Project Management > Initiate Project > Create and Maintain Project Contract",
+            "actual_pillar": "Project to Result",
+            "expected_pillar": "Source to Pay"
+          }
+        ]
+      },
+      "navigation": "Present",
+      "expected_result": "Deterministic",
+      "test_data": "Executable",
+      "coverage_type": "Positive",
+      "source": {
+        "tier": "SUPPORTED",
+        "citation": null,
+        "confidence": 0.6
+      },
+      "decision": "Update",
+      "risk_score": 2
+    },
+    {
+      "tc_id": "RECV-002",
+      "kb_id": "f2ef09ca-2624-4027-abcb-d995577c0504",
+      "kb_file": "kb_f2ef09ca_Receiving_26B.json",
+      "module": "Receiving",
+      "tc_name": "Receive Partial Quantity and Create Correction",
+      "release": "26B",
+      "ui_type": "Classic",
+      "taxonomy": {
+        "status": "Ambiguous",
+        "invalid_paths": [],
+        "cross_pillar": [
+          {
+            "tag": "Acquire to Retire > Asset Lifecycle Management > Acquire Assets > Receive and Accept Asset",
+            "actual_pillar": "Acquire to Retire",
+            "expected_pillar": "Source to Pay"
+          },
+          {
+            "tag": "Acquire to Retire > Lease Management > Manage Leased Assets > Create Lease",
+            "actual_pillar": "Acquire to Retire",
+            "expected_pillar": "Source to Pay"
+          }
+        ]
+      },
+      "navigation": "Present",
+      "expected_result": "Deterministic",
+      "test_data": "Executable",
+      "coverage_type": "Positive",
+      "source": {
+        "tier": "SUPPORTED",
+        "citation": "https://www.youtube.com/watch?v=GTZEcXr4z-w",
+        "confidence": 0.5
+      },
+      "decision": "Update",
+      "risk_score": 2
+    },
+    {
+      "tc_id": "kb_fc6df-002",
+      "kb_id": "kb_fc6dfd89_Self_Service_Procurement_26B",
+      "kb_file": "kb_fc6dfd89_Self_Service_Procurement_26B.json",
+      "module": "Self Service Procurement",
+      "tc_name": "Submit Purchase Requisition Without Required Requested Item or Service \u2014 Self Service Procurement",
+      "release": "26B",
+      "ui_type": "Classic",
+      "taxonomy": {
+        "status": "Missing",
+        "invalid_paths": [],
+        "cross_pillar": []
+      },
+      "navigation": "Present",
+      "expected_result": "Deterministic",
+      "test_data": "Executable",
+      "coverage_type": "Negative",
+      "source": {
+        "tier": "VERIFIED",
+        "citation": null,
+        "confidence": 0.63
+      },
+      "decision": "Update",
+      "risk_score": 2
+    },
+    {
+      "tc_id": "kb_fc6df-003",
+      "kb_id": "kb_fc6dfd89_Self_Service_Procurement_26B",
+      "kb_file": "kb_fc6dfd89_Self_Service_Procurement_26B.json",
+      "module": "Self Service Procurement",
+      "tc_name": "Submit Requisition That Requires Two-Level Approval (Amount Over 10,000 USD) \u2014 Self Service Procurement",
+      "release": "26B",
+      "ui_type": "Classic",
+      "taxonomy": {
+        "status": "Missing",
+        "invalid_paths": [],
+        "cross_pillar": []
+      },
+      "navigation": "Present",
+      "expected_result": "Deterministic",
+      "test_data": "Executable",
+      "coverage_type": "Boundary",
+      "source": {
+        "tier": "SUPPORTED",
+        "citation": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26c/ssproc26c/index.html",
+        "confidence": 0.54
+      },
+      "decision": "Update",
+      "risk_score": 2
+    },
+    {
+      "tc_id": "2ae3f685-006",
+      "kb_id": "2ae3f685-a3cd-4e8c-b115-698bf2e4846a",
+      "kb_file": "kb_2ae3f685_Source_to_Pay_AUTO.json",
+      "module": "Source to Pay",
+      "tc_name": "Create and Complete Purchase Order Lifecycle",
+      "release": "AUTO",
+      "ui_type": "Classic",
+      "taxonomy": {
+        "status": "Valid",
+        "invalid_paths": [],
+        "cross_pillar": []
+      },
+      "navigation": "Present",
+      "expected_result": "Weak",
+      "test_data": "Executable",
+      "coverage_type": "Positive",
+      "source": {
+        "tier": "SUPPORTED",
+        "citation": null,
+        "confidence": 0.55
+      },
+      "decision": "Update",
+      "risk_score": 1
+    },
+    {
+      "tc_id": "2ae3f685-009",
+      "kb_id": "2ae3f685-a3cd-4e8c-b115-698bf2e4846a",
+      "kb_file": "kb_2ae3f685_Source_to_Pay_AUTO.json",
+      "module": "Source to Pay",
+      "tc_name": "Approve Purchase Order in Manage Purchase Order Lifecycle",
+      "release": "AUTO",
+      "ui_type": "Classic",
+      "taxonomy": {
+        "status": "Valid",
+        "invalid_paths": [],
+        "cross_pillar": []
+      },
+      "navigation": "Present",
+      "expected_result": "Weak",
+      "test_data": "Executable",
+      "coverage_type": "Positive",
+      "source": {
+        "tier": "VERIFIED",
+        "citation": "https://www.youtube.com/watch?v=9Wfw6JpPA78",
+        "confidence": 0.62
+      },
+      "decision": "Update",
+      "risk_score": 1
+    },
+    {
+      "tc_id": "4f4efced-003",
+      "kb_id": "4f4efced-c0d6-4feb-9495-3f20d44f5088",
+      "kb_file": "kb_4f4efced_Source_to_Pay_AUTO.json",
+      "module": "Source to Pay",
+      "tc_name": "Create and Close Supplier Negotiation \u2013 Positive Flow",
+      "release": "AUTO",
+      "ui_type": "Classic",
+      "taxonomy": {
+        "status": "Valid",
+        "invalid_paths": [],
+        "cross_pillar": []
+      },
+      "navigation": "Present",
+      "expected_result": "Weak",
+      "test_data": "Executable",
+      "coverage_type": "Positive",
+      "source": {
+        "tier": "VERIFIED",
+        "citation": "https://www.youtube.com/watch?v=KVPFFDowJZw",
+        "confidence": 0.62
+      },
+      "decision": "Update",
+      "risk_score": 1
+    },
+    {
+      "tc_id": "62d69ddf-001",
+      "kb_id": "62d69ddf-617a-4a41-8c76-6312d9034918",
+      "kb_file": "kb_62d69ddf_Source_to_Pay_AUTO.json",
+      "module": "Source to Pay",
+      "tc_name": "Create and Verify Supplier Agreement Standards and Business Rules",
+      "release": "AUTO",
+      "ui_type": "Classic",
+      "taxonomy": {
+        "status": "Valid",
+        "invalid_paths": [],
+        "cross_pillar": []
+      },
+      "navigation": "Present",
+      "expected_result": "Weak",
+      "test_data": "Executable",
+      "coverage_type": "Positive",
+      "source": {
+        "tier": "VERIFIED",
+        "citation": null,
+        "confidence": 0.67
+      },
+      "decision": "Update",
+      "risk_score": 1
+    },
+    {
+      "tc_id": "730bd195-002",
+      "kb_id": "730bd195-19d2-475c-9c3a-998e34651716",
+      "kb_file": "kb_730bd195_Source_to_Pay_AUTO.json",
+      "module": "Source to Pay",
+      "tc_name": "Create Supplier Qualification Positive Flow",
+      "release": "AUTO",
+      "ui_type": "Classic",
+      "taxonomy": {
+        "status": "Valid",
+        "invalid_paths": [],
+        "cross_pillar": []
+      },
+      "navigation": "Present",
+      "expected_result": "Weak",
+      "test_data": "Executable",
+      "coverage_type": "Positive",
+      "source": {
+        "tier": "SUPPORTED",
+        "citation": null,
+        "confidence": 0.59
+      },
+      "decision": "Update",
+      "risk_score": 1
+    },
+    {
+      "tc_id": "e068f02c-001",
+      "kb_id": "e068f02c-25d4-4545-9049-a8c21d9cbf77",
+      "kb_file": "kb_e068f02c_Source_to_Pay_AUTO.json",
+      "module": "Source to Pay",
+      "tc_name": "Create Supplier Negotiation - Positive Flow",
+      "release": "AUTO",
+      "ui_type": "Classic",
+      "taxonomy": {
+        "status": "Valid",
+        "invalid_paths": [],
+        "cross_pillar": []
+      },
+      "navigation": "Present",
+      "expected_result": "Weak",
+      "test_data": "Executable",
+      "coverage_type": "Positive",
+      "source": {
+        "tier": "VERIFIED",
+        "citation": "https://www.youtube.com/watch?v=KVPFFDowJZw",
+        "confidence": 0.62
+      },
+      "decision": "Update",
+      "risk_score": 1
+    },
+    {
+      "tc_id": "GAP-e9f6-005",
+      "kb_id": "e9f6b4fa",
+      "kb_file": "kb_e9f6b4fa_Source_to_Pay_AUTO.json",
+      "module": "Source to Pay",
+      "tc_name": "Record Accounting for Invoice",
+      "release": "AUTO",
+      "ui_type": "Classic",
+      "taxonomy": {
+        "status": "Valid",
+        "invalid_paths": [],
+        "cross_pillar": []
+      },
+      "navigation": "Present",
+      "expected_result": "Weak",
+      "test_data": "Executable",
+      "coverage_type": "Positive",
+      "source": {
+        "tier": "VERIFIED",
+        "citation": null,
+        "confidence": 0.64
+      },
+      "decision": "Update",
+      "risk_score": 1
+    },
+    {
+      "tc_id": "GAP-e9f6-010",
+      "kb_id": "e9f6b4fa",
+      "kb_file": "kb_e9f6b4fa_Source_to_Pay_AUTO.json",
+      "module": "Source to Pay",
+      "tc_name": "Analyze Accounts Payable Balances",
+      "release": "AUTO",
+      "ui_type": "Classic",
+      "taxonomy": {
+        "status": "Valid",
+        "invalid_paths": [],
+        "cross_pillar": []
+      },
+      "navigation": "Present",
+      "expected_result": "Deterministic",
+      "test_data": "Missing",
+      "coverage_type": "Positive",
+      "source": {
+        "tier": "SUPPORTED",
+        "citation": "https://www.youtube.com/watch?v=WHih_MpLSgI",
+        "confidence": 0.57
+      },
+      "decision": "Update",
+      "risk_score": 1
+    },
+    {
+      "tc_id": "GAP-e9f6-014",
+      "kb_id": "e9f6b4fa",
+      "kb_file": "kb_e9f6b4fa_Source_to_Pay_AUTO.json",
+      "module": "Source to Pay",
+      "tc_name": "Maintain Expense Policies and Rules",
+      "release": "AUTO",
+      "ui_type": "Classic",
+      "taxonomy": {
+        "status": "Valid",
+        "invalid_paths": [],
+        "cross_pillar": []
+      },
+      "navigation": "Present",
+      "expected_result": "Weak",
+      "test_data": "Executable",
+      "coverage_type": "Positive",
+      "source": {
+        "tier": "SUPPORTED",
+        "citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26c/fins26c/26C-fin-wn-t75797.htm",
+        "confidence": 0.55
+      },
+      "decision": "Update",
+      "risk_score": 1
+    },
+    {
+      "tc_id": "GAP-e9f6-015",
+      "kb_id": "e9f6b4fa",
+      "kb_file": "kb_e9f6b4fa_Source_to_Pay_AUTO.json",
+      "module": "Source to Pay",
+      "tc_name": "Maintain Employee Profile",
+      "release": "AUTO",
+      "ui_type": "Classic",
+      "taxonomy": {
+        "status": "Valid",
+        "invalid_paths": [],
+        "cross_pillar": []
+      },
+      "navigation": "Present",
+      "expected_result": "Weak",
+      "test_data": "Executable",
+      "coverage_type": "Positive",
+      "source": {
+        "tier": "SUPPORTED",
+        "citation": null,
+        "confidence": 0.55
+      },
+      "decision": "Update",
+      "risk_score": 1
+    },
+    {
+      "tc_id": "GAP-e9f6-025",
+      "kb_id": "e9f6b4fa",
+      "kb_file": "kb_e9f6b4fa_Source_to_Pay_AUTO.json",
+      "module": "Source to Pay",
+      "tc_name": "Analyze Expenses with Valid Data",
+      "release": "AUTO",
+      "ui_type": "Classic",
+      "taxonomy": {
+        "status": "Valid",
+        "invalid_paths": [],
+        "cross_pillar": []
+      },
+      "navigation": "Present",
+      "expected_result": "Weak",
+      "test_data": "Executable",
+      "coverage_type": "Positive",
+      "source": {
+        "tier": "VERIFIED",
+        "citation": null,
+        "confidence": 0.63
+      },
+      "decision": "Update",
+      "risk_score": 1
+    },
+    {
+      "tc_id": "2ae3f685-001",
+      "kb_id": "2ae3f685-a3cd-4e8c-b115-698bf2e4846a",
+      "kb_file": "kb_2ae3f685_Source_to_Pay_AUTO.json",
+      "module": "Source to Pay",
+      "tc_name": "Amend Approved Requisition - Change Quantity",
+      "release": "AUTO",
+      "ui_type": "Classic",
+      "taxonomy": {
+        "status": "Valid",
+        "invalid_paths": [],
+        "cross_pillar": []
+      },
+      "navigation": "Present",
+      "expected_result": "Deterministic",
+      "test_data": "Executable",
+      "coverage_type": "Positive",
+      "source": {
+        "tier": "SUPPORTED",
+        "citation": "https://www.youtube.com/watch?v=3C8OeHMpLBY",
+        "confidence": 0.55
+      },
+      "decision": "Keep",
+      "risk_score": 0
+    },
+    {
+      "tc_id": "2ae3f685-003",
+      "kb_id": "2ae3f685-a3cd-4e8c-b115-698bf2e4846a",
+      "kb_file": "kb_2ae3f685_Source_to_Pay_AUTO.json",
+      "module": "Source to Pay",
+      "tc_name": "Receive Goods for Approved Purchase Order",
+      "release": "AUTO",
+      "ui_type": "Classic",
+      "taxonomy": {
+        "status": "Valid",
+        "invalid_paths": [],
+        "cross_pillar": []
+      },
+      "navigation": "Present",
+      "expected_result": "Deterministic",
+      "test_data": "Executable",
+      "coverage_type": "Positive",
+      "source": {
+        "tier": "VERIFIED",
+        "citation": "https://www.youtube.com/watch?v=3C8OeHMpLBY",
+        "confidence": 0.63
+      },
+      "decision": "Keep",
+      "risk_score": 0
+    },
+    {
+      "tc_id": "2ae3f685-004",
+      "kb_id": "2ae3f685-a3cd-4e8c-b115-698bf2e4846a",
+      "kb_file": "kb_2ae3f685_Source_to_Pay_AUTO.json",
+      "module": "Source to Pay",
+      "tc_name": "Create and Verify Receipt for PO",
+      "release": "AUTO",
+      "ui_type": "Classic",
+      "taxonomy": {
+        "status": "Valid",
+        "invalid_paths": [],
+        "cross_pillar": []
+      },
+      "navigation": "Present",
+      "expected_result": "Deterministic",
+      "test_data": "Executable",
+      "coverage_type": "Positive",
+      "source": {
+        "tier": "SUPPORTED",
+        "citation": "https://www.youtube.com/watch?v=3C8OeHMpLBY",
+        "confidence": 0.58
+      },
+      "decision": "Keep",
+      "risk_score": 0
+    },
+    {
+      "tc_id": "2ae3f685-005",
+      "kb_id": "2ae3f685-a3cd-4e8c-b115-698bf2e4846a",
+      "kb_file": "kb_2ae3f685_Source_to_Pay_AUTO.json",
+      "module": "Source to Pay",
+      "tc_name": "Dispatch Purchase Order - Positive Flow",
+      "release": "AUTO",
+      "ui_type": "Classic",
+      "taxonomy": {
+        "status": "Valid",
+        "invalid_paths": [],
+        "cross_pillar": []
+      },
+      "navigation": "Present",
+      "expected_result": "Deterministic",
+      "test_data": "Executable",
+      "coverage_type": "Positive",
+      "source": {
+        "tier": "SUPPORTED",
+        "citation": null,
+        "confidence": 0.48
+      },
+      "decision": "Keep",
+      "risk_score": 0
+    },
+    {
+      "tc_id": "2ae3f685-007",
+      "kb_id": "2ae3f685-a3cd-4e8c-b115-698bf2e4846a",
+      "kb_file": "kb_2ae3f685_Source_to_Pay_AUTO.json",
+      "module": "Source to Pay",
+      "tc_name": "Amend Purchase Order - Update Quantity and Add Line Item",
+      "release": "AUTO",
+      "ui_type": "Classic",
+      "taxonomy": {
+        "status": "Valid",
+        "invalid_paths": [],
+        "cross_pillar": []
+      },
+      "navigation": "Present",
+      "expected_result": "Deterministic",
+      "test_data": "Executable",
+      "coverage_type": "Positive",
+      "source": {
+        "tier": "SUPPORTED",
+        "citation": "https://www.youtube.com/watch?v=GTZEcXr4z-w",
+        "confidence": 0.55
+      },
+      "decision": "Keep",
+      "risk_score": 0
+    },
+    {
+      "tc_id": "2ae3f685-008",
+      "kb_id": "2ae3f685-a3cd-4e8c-b115-698bf2e4846a",
+      "kb_file": "kb_2ae3f685_Source_to_Pay_AUTO.json",
+      "module": "Source to Pay",
+      "tc_name": "Create and EDI\u2011Transmit Purchase Order for EDI\u2011Enabled Supplier",
+      "release": "AUTO",
+      "ui_type": "Classic",
+      "taxonomy": {
+        "status": "Valid",
+        "invalid_paths": [],
+        "cross_pillar": []
+      },
+      "navigation": "Present",
+      "expected_result": "Deterministic",
+      "test_data": "Executable",
+      "coverage_type": "Positive",
+      "source": {
+        "tier": "SUPPORTED",
+        "citation": "https://www.youtube.com/watch?v=1J6zxlDA_xk",
+        "confidence": 0.58
+      },
+      "decision": "Keep",
+      "risk_score": 0
+    },
+    {
+      "tc_id": "2ae3f685-010",
+      "kb_id": "2ae3f685-a3cd-4e8c-b115-698bf2e4846a",
+      "kb_file": "kb_2ae3f685_Source_to_Pay_AUTO.json",
+      "module": "Source to Pay",
+      "tc_name": "Issue New Procurement Card to Employee",
+      "release": "AUTO",
+      "ui_type": "Classic",
+      "taxonomy": {
+        "status": "Valid",
+        "invalid_paths": [],
+        "cross_pillar": []
+      },
+      "navigation": "Present",
+      "expected_result": "Deterministic",
+      "test_data": "Executable",
+      "coverage_type": "Positive",
+      "source": {
+        "tier": "SUPPORTED",
+        "citation": "https://www.youtube.com/watch?v=ADwznnptAfk",
+        "confidence": 0.48
+      },
+      "decision": "Keep",
+      "risk_score": 0
+    },
+    {
+      "tc_id": "480dc7f0-001",
+      "kb_id": "480dc7f0-75fe-4165-81a3-c38bdeff433e",
+      "kb_file": "kb_480dc7f0_Source_to_Pay_AUTO.json",
+      "module": "Source to Pay",
+      "tc_name": "Approve a Pending Invoice in Payables",
+      "release": "AUTO",
+      "ui_type": "Classic",
+      "taxonomy": {
+        "status": "Valid",
+        "invalid_paths": [],
+        "cross_pillar": []
+      },
+      "navigation": "Present",
+      "expected_result": "Deterministic",
+      "test_data": "Executable",
+      "coverage_type": "Positive",
+      "source": {
+        "tier": "SUPPORTED",
+        "citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26c/ppm26c/26C-ppm-wn-f49379.htm",
+        "confidence": 0.56
+      },
+      "decision": "Keep",
+      "risk_score": 0
+    },
+    {
+      "tc_id": "4caf381d-001",
+      "kb_id": "4caf381d-43e2-4666-9a9d-99054e0c126e",
+      "kb_file": "kb_4caf381d_Source_to_Pay_AUTO.json",
+      "module": "Source to Pay",
+      "tc_name": "Create and Resolve AP Dispute for Posted Invoice",
+      "release": "AUTO",
+      "ui_type": "Classic",
+      "taxonomy": {
+        "status": "Valid",
+        "invalid_paths": [],
+        "cross_pillar": []
+      },
+      "navigation": "Present",
+      "expected_result": "Deterministic",
+      "test_data": "Executable",
+      "coverage_type": "Positive",
+      "source": {
+        "tier": "SUPPORTED",
+        "citation": "https://www.youtube.com/watch?v=3C8OeHMpLBY",
+        "confidence": 0.49
+      },
+      "decision": "Keep",
+      "risk_score": 0
+    },
+    {
+      "tc_id": "4f4efced-001",
+      "kb_id": "4f4efced-c0d6-4feb-9495-3f20d44f5088",
+      "kb_file": "kb_4f4efced_Source_to_Pay_AUTO.json",
+      "module": "Source to Pay",
+      "tc_name": "Create Supplier Negotiation with Sourcing Requirements",
+      "release": "AUTO",
+      "ui_type": "Classic",
+      "taxonomy": {
+        "status": "Valid",
+        "invalid_paths": [],
+        "cross_pillar": []
+      },
+      "navigation": "Present",
+      "expected_result": "Deterministic",
+      "test_data": "Executable",
+      "coverage_type": "Positive",
+      "source": {
+        "tier": "VERIFIED",
+        "citation": "https://www.youtube.com/watch?v=KVPFFDowJZw",
+        "confidence": 0.67
+      },
+      "decision": "Keep",
+      "risk_score": 0
+    },
+    {
+      "tc_id": "4f4efced-002",
+      "kb_id": "4f4efced-c0d6-4feb-9495-3f20d44f5088",
+      "kb_file": "kb_4f4efced_Source_to_Pay_AUTO.json",
+      "module": "Source to Pay",
+      "tc_name": "Capture Supplier Response - Positive Flow",
+      "release": "AUTO",
+      "ui_type": "Classic",
+      "taxonomy": {
+        "status": "Valid",
+        "invalid_paths": [],
+        "cross_pillar": []
+      },
+      "navigation": "Present",
+      "expected_result": "Deterministic",
+      "test_data": "Executable",
+      "coverage_type": "Positive",
+      "source": {
+        "tier": "SUPPORTED",
+        "citation": null,
+        "confidence": 0.53
+      },
+      "decision": "Keep",
+      "risk_score": 0
+    },
+    {
+      "tc_id": "4f4efced-004",
+      "kb_id": "4f4efced-c0d6-4feb-9495-3f20d44f5088",
+      "kb_file": "kb_4f4efced_Source_to_Pay_AUTO.json",
+      "module": "Source to Pay",
+      "tc_name": "Evaluate Supplier Negotiation Successfully",
+      "release": "AUTO",
+      "ui_type": "Classic",
+      "taxonomy": {
+        "status": "Valid",
+        "invalid_paths": [],
+        "cross_pillar": []
+      },
+      "navigation": "Present",
+      "expected_result": "Deterministic",
+      "test_data": "Executable",
+      "coverage_type": "Positive",
+      "source": {
+        "tier": "SUPPORTED",
+        "citation": "https://www.youtube.com/watch?v=KVPFFDowJZw",
+        "confidence": 0.59
+      },
+      "decision": "Keep",
+      "risk_score": 0
+    },
+    {
+      "tc_id": "4f4efced-005",
+      "kb_id": "4f4efced-c0d6-4feb-9495-3f20d44f5088",
+      "kb_file": "kb_4f4efced_Source_to_Pay_AUTO.json",
+      "module": "Source to Pay",
+      "tc_name": "Amend Existing Supplier Negotiation",
+      "release": "AUTO",
+      "ui_type": "Classic",
+      "taxonomy": {
+        "status": "Valid",
+        "invalid_paths": [],
+        "cross_pillar": []
+      },
+      "navigation": "Present",
+      "expected_result": "Deterministic",
+      "test_data": "Executable",
+      "coverage_type": "Positive",
+      "source": {
+        "tier": "SUPPORTED",
+        "citation": null,
+        "confidence": 0.53
+      },
+      "decision": "Keep",
+      "risk_score": 0
+    },
+    {
+      "tc_id": "4f4efced-006",
+      "kb_id": "4f4efced-c0d6-4feb-9495-3f20d44f5088",
+      "kb_file": "kb_4f4efced_Source_to_Pay_AUTO.json",
+      "module": "Source to Pay",
+      "tc_name": "Dispatch Approved Supplier Agreement",
+      "release": "AUTO",
+      "ui_type": "Classic",
+      "taxonomy": {
+        "status": "Valid",
+        "invalid_paths": [],
+        "cross_pillar": []
+      },
+      "navigation": "Present",
+      "expected_result": "Deterministic",
+      "test_data": "Executable",
+      "coverage_type": "Positive",
+      "source": {
+        "tier": "SUPPORTED",
+        "citation": "https://www.youtube.com/watch?v=1J6zxlDA_xk",
+        "confidence": 0.51
+      },
+      "decision": "Keep",
+      "risk_score": 0
+    },
+    {
+      "tc_id": "4f4efced-007",
+      "kb_id": "4f4efced-c0d6-4feb-9495-3f20d44f5088",
+      "kb_file": "kb_4f4efced_Source_to_Pay_AUTO.json",
+      "module": "Source to Pay",
+      "tc_name": "Amend Existing Supplier Agreement Successfully",
+      "release": "AUTO",
+      "ui_type": "Classic",
+      "taxonomy": {
+        "status": "Valid",
+        "invalid_paths": [],
+        "cross_pillar": []
+      },
+      "navigation": "Present",
+      "expected_result": "Deterministic",
+      "test_data": "Executable",
+      "coverage_type": "Positive",
+      "source": {
+        "tier": "SUPPORTED",
+        "citation": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26c/proc26c/26C-procurement-wn-t72932.htm",
+        "confidence": 0.47
+      },
+      "decision": "Keep",
+      "risk_score": 0
+    },
+    {
+      "tc_id": "4f4efced-008",
+      "kb_id": "4f4efced-c0d6-4feb-9495-3f20d44f5088",
+      "kb_file": "kb_4f4efced_Source_to_Pay_AUTO.json",
+      "module": "Source to Pay",
+      "tc_name": "Create and Submit New Supplier Registration",
+      "release": "AUTO",
+      "ui_type": "Classic",
+      "taxonomy": {
+        "status": "Valid",
+        "invalid_paths": [],
+        "cross_pillar": []
+      },
+      "navigation": "Present",
+      "expected_result": "Deterministic",
+      "test_data": "Executable",
+      "coverage_type": "Positive",
+      "source": {
+        "tier": "VERIFIED",
+        "citation": null,
+        "confidence": 0.74
+      },
+      "decision": "Keep",
+      "risk_score": 0
+    },
+    {
+      "tc_id": "4f4efced-009",
+      "kb_id": "4f4efced-c0d6-4feb-9495-3f20d44f5088",
+      "kb_file": "kb_4f4efced_Source_to_Pay_AUTO.json",
+      "module": "Source to Pay",
+      "tc_name": "Create New Supplier Profile - Positive",
+      "release": "AUTO",
+      "ui_type": "Classic",
+      "taxonomy": {
+        "status": "Valid",
+        "invalid_paths": [],
+        "cross_pillar": []
+      },
+      "navigation": "Present",
+      "expected_result": "Deterministic",
+      "test_data": "Executable",
+      "coverage_type": "Positive",
+      "source": {
+        "tier": "SUPPORTED",
+        "citation": null,
+        "confidence": 0.54
+      },
+      "decision": "Keep",
+      "risk_score": 0
+    },
+    {
+      "tc_id": "4f4efced-010",
+      "kb_id": "4f4efced-c0d6-4feb-9495-3f20d44f5088",
+      "kb_file": "kb_4f4efced_Source_to_Pay_AUTO.json",
+      "module": "Source to Pay",
+      "tc_name": "Create Supplier Contract Policy and Standard",
+      "release": "AUTO",
+      "ui_type": "Classic",
+      "taxonomy": {
+        "status": "Valid",
+        "invalid_paths": [],
+        "cross_pillar": []
+      },
+      "navigation": "Present",
+      "expected_result": "Deterministic",
+      "test_data": "Executable",
+      "coverage_type": "Positive",
+      "source": {
+        "tier": "SUPPORTED",
+        "citation": "https://www.youtube.com/watch?v=C5dZUMBr7k4",
+        "confidence": 0.56
+      },
+      "decision": "Keep",
+      "risk_score": 0
+    },
+    {
+      "tc_id": "PCON-002",
+      "kb_id": "5e67e1a2-9532-4c4e-8bec-6e6062ceb7ed",
+      "kb_file": "kb_5e67e1a2_Procurement_Contracts_26B.json",
+      "module": "Procurement Contracts",
+      "tc_name": "Release Purchase Order from Active Contract",
+      "release": "26B",
+      "ui_type": "Unknown",
+      "taxonomy": {
+        "status": "Valid",
+        "invalid_paths": [],
+        "cross_pillar": []
+      },
+      "navigation": "Present",
+      "expected_result": "Deterministic",
+      "test_data": "Executable",
+      "coverage_type": "Positive",
+      "source": {
+        "tier": "SUPPORTED",
+        "citation": "https://www.youtube.com/watch?v=1J6zxlDA_xk",
+        "confidence": 0.46
+      },
+      "decision": "Keep",
+      "risk_score": 0
+    },
+    {
+      "tc_id": "730bd195-001",
+      "kb_id": "730bd195-19d2-475c-9c3a-998e34651716",
+      "kb_file": "kb_730bd195_Source_to_Pay_AUTO.json",
+      "module": "Source to Pay",
+      "tc_name": "Approve Supplier Negotiation - Positive Flow",
+      "release": "AUTO",
+      "ui_type": "Classic",
+      "taxonomy": {
+        "status": "Valid",
+        "invalid_paths": [],
+        "cross_pillar": []
+      },
+      "navigation": "Present",
+      "expected_result": "Deterministic",
+      "test_data": "Executable",
+      "coverage_type": "Positive",
+      "source": {
+        "tier": "SUPPORTED",
+        "citation": null,
+        "confidence": 0.58
+      },
+      "decision": "Keep",
+      "risk_score": 0
+    },
+    {
+      "tc_id": "73b2ac15-001",
+      "kb_id": "73b2ac15-6501-4143-ac71-0fc8cb08914e",
+      "kb_file": "kb_73b2ac15_Source_to_Pay_AUTO.json",
+      "module": "Source to Pay",
+      "tc_name": "Negotiate New Supplier Contract - Positive Flow",
+      "release": "AUTO",
+      "ui_type": "Classic",
+      "taxonomy": {
+        "status": "Valid",
+        "invalid_paths": [],
+        "cross_pillar": []
+      },
+      "navigation": "Present",
+      "expected_result": "Deterministic",
+      "test_data": "Executable",
+      "coverage_type": "Positive",
+      "source": {
+        "tier": "SUPPORTED",
+        "citation": "https://www.youtube.com/watch?v=KVPFFDowJZw",
+        "confidence": 0.47
+      },
+      "decision": "Keep",
+      "risk_score": 0
+    },
+    {
+      "tc_id": "73b2ac15-002",
+      "kb_id": "73b2ac15-6501-4143-ac71-0fc8cb08914e",
+      "kb_file": "kb_73b2ac15_Source_to_Pay_AUTO.json",
+      "module": "Source to Pay",
+      "tc_name": "Approve Supplier Contract - Positive Flow",
+      "release": "AUTO",
+      "ui_type": "Classic",
+      "taxonomy": {
+        "status": "Valid",
+        "invalid_paths": [],
+        "cross_pillar": []
+      },
+      "navigation": "Present",
+      "expected_result": "Deterministic",
+      "test_data": "Executable",
+      "coverage_type": "Positive",
+      "source": {
+        "tier": "SUPPORTED",
+        "citation": null,
+        "confidence": 0.54
+      },
+      "decision": "Keep",
+      "risk_score": 0
+    },
+    {
+      "tc_id": "73b2ac15-004",
+      "kb_id": "73b2ac15-6501-4143-ac71-0fc8cb08914e",
+      "kb_file": "kb_73b2ac15_Source_to_Pay_AUTO.json",
+      "module": "Source to Pay",
+      "tc_name": "Create and Activate Supplier Contract Release",
+      "release": "AUTO",
+      "ui_type": "Classic",
+      "taxonomy": {
+        "status": "Valid",
+        "invalid_paths": [],
+        "cross_pillar": []
+      },
+      "navigation": "Present",
+      "expected_result": "Deterministic",
+      "test_data": "Executable",
+      "coverage_type": "Positive",
+      "source": {
+        "tier": "SUPPORTED",
+        "citation": "https://www.youtube.com/watch?v=KVPFFDowJZw",
+        "confidence": 0.53
+      },
+      "decision": "Keep",
+      "risk_score": 0
+    },
+    {
+      "tc_id": "73b2ac15-006",
+      "kb_id": "73b2ac15-6501-4143-ac71-0fc8cb08914e",
+      "kb_file": "kb_73b2ac15_Source_to_Pay_AUTO.json",
+      "module": "Source to Pay",
+      "tc_name": "Renew Active Supplier Contract",
+      "release": "AUTO",
+      "ui_type": "Classic",
+      "taxonomy": {
+        "status": "Valid",
+        "invalid_paths": [],
+        "cross_pillar": []
+      },
+      "navigation": "Present",
+      "expected_result": "Deterministic",
+      "test_data": "Executable",
+      "coverage_type": "Positive",
+      "source": {
+        "tier": "SUPPORTED",
+        "citation": null,
+        "confidence": 0.52
+      },
+      "decision": "Keep",
+      "risk_score": 0
+    },
+    {
+      "tc_id": "73b2ac15-007",
+      "kb_id": "73b2ac15-6501-4143-ac71-0fc8cb08914e",
+      "kb_file": "kb_73b2ac15_Source_to_Pay_AUTO.json",
+      "module": "Source to Pay",
+      "tc_name": "Close Active Supplier Contract",
+      "release": "AUTO",
+      "ui_type": "Classic",
+      "taxonomy": {
+        "status": "Valid",
+        "invalid_paths": [],
+        "cross_pillar": []
+      },
+      "navigation": "Present",
+      "expected_result": "Deterministic",
+      "test_data": "Executable",
+      "coverage_type": "Positive",
+      "source": {
+        "tier": "SUPPORTED",
+        "citation": null,
+        "confidence": 0.54
+      },
+      "decision": "Keep",
+      "risk_score": 0
+    },
+    {
+      "tc_id": "73b2ac15-008",
+      "kb_id": "73b2ac15-6501-4143-ac71-0fc8cb08914e",
+      "kb_file": "kb_73b2ac15_Source_to_Pay_AUTO.json",
+      "module": "Source to Pay",
+      "tc_name": "Approve Pending Requisition",
+      "release": "AUTO",
+      "ui_type": "Classic",
+      "taxonomy": {
+        "status": "Valid",
+        "invalid_paths": [],
+        "cross_pillar": []
+      },
+      "navigation": "Present",
+      "expected_result": "Deterministic",
+      "test_data": "Executable",
+      "coverage_type": "Positive",
+      "source": {
+        "tier": "VERIFIED",
+        "citation": null,
+        "confidence": 0.63
+      },
+      "decision": "Keep",
+      "risk_score": 0
+    },
+    {
+      "tc_id": "73b2ac15-010",
+      "kb_id": "73b2ac15-6501-4143-ac71-0fc8cb08914e",
+      "kb_file": "kb_73b2ac15_Source_to_Pay_AUTO.json",
+      "module": "Source to Pay",
+      "tc_name": "Create and Complete Requisition Lifecycle - Draft to Closed",
+      "release": "AUTO",
+      "ui_type": "Classic",
+      "taxonomy": {
+        "status": "Valid",
+        "invalid_paths": [],
+        "cross_pillar": []
+      },
+      "navigation": "Present",
+      "expected_result": "Deterministic",
+      "test_data": "Executable",
+      "coverage_type": "Positive",
+      "source": {
+        "tier": "SUPPORTED",
+        "citation": "https://www.youtube.com/watch?v=3C8OeHMpLBY",
+        "confidence": 0.46
+      },
+      "decision": "Keep",
+      "risk_score": 0
+    },
+    {
+      "tc_id": "a778f954-001",
+      "kb_id": "a778f954-35f9-478b-9c49-019fdc83a6a1",
+      "kb_file": "kb_a778f954_Source_to_Pay_AUTO.json",
+      "module": "Source to Pay",
+      "tc_name": "Approve Award for Supplier Negotiation",
+      "release": "AUTO",
+      "ui_type": "Classic",
+      "taxonomy": {
+        "status": "Valid",
+        "invalid_paths": [],
+        "cross_pillar": []
+      },
+      "navigation": "Present",
+      "expected_result": "Deterministic",
+      "test_data": "Executable",
+      "coverage_type": "Positive",
+      "source": {
+        "tier": "SUPPORTED",
+        "citation": null,
+        "confidence": 0.57
+      },
+      "decision": "Keep",
+      "risk_score": 0
+    },
+    {
+      "tc_id": "ba7f51d7-001",
+      "kb_id": "ba7f51d7-6b1a-4284-a32b-8ecb60cee537",
+      "kb_file": "kb_ba7f51d7_Source_to_Pay_AUTO.json",
+      "module": "Source to Pay",
+      "tc_name": "Create New Supplier Item and Verify Details",
+      "release": "AUTO",
+      "ui_type": "Classic",
+      "taxonomy": {
+        "status": "Valid",
+        "invalid_paths": [],
+        "cross_pillar": []
+      },
+      "navigation": "Present",
+      "expected_result": "Deterministic",
+      "test_data": "Executable",
+      "coverage_type": "Positive",
+      "source": {
+        "tier": "VERIFIED",
+        "citation": null,
+        "confidence": 0.66
+      },
+      "decision": "Keep",
+      "risk_score": 0
+    },
+    {
+      "tc_id": "c06ded5b-001",
+      "kb_id": "c06ded5b-8b79-4a34-a1f4-8b0e2496d575",
+      "kb_file": "kb_c06ded5b_Source_to_Pay_AUTO.json",
+      "module": "Source to Pay",
+      "tc_name": "Verify Procurement Card Transaction - Positive Flow",
+      "release": "AUTO",
+      "ui_type": "Classic",
+      "taxonomy": {
+        "status": "Valid",
+        "invalid_paths": [],
+        "cross_pillar": []
+      },
+      "navigation": "Present",
+      "expected_result": "Deterministic",
+      "test_data": "Executable",
+      "coverage_type": "Positive",
+      "source": {
+        "tier": "SUPPORTED",
+        "citation": "https://www.youtube.com/watch?v=oW9iHI4npPU",
+        "confidence": 0.49
+      },
+      "decision": "Keep",
+      "risk_score": 0
+    },
+    {
+      "tc_id": "d22ddf10-001",
+      "kb_id": "d22ddf10-47cf-41bd-88c3-609c62049d10",
+      "kb_file": "kb_d22ddf10_Source_to_Pay_AUTO.json",
+      "module": "Source to Pay",
+      "tc_name": "Award Supplier Negotiation - Positive Flow",
+      "release": "AUTO",
+      "ui_type": "Classic",
+      "taxonomy": {
+        "status": "Valid",
+        "invalid_paths": [],
+        "cross_pillar": []
+      },
+      "navigation": "Present",
+      "expected_result": "Deterministic",
+      "test_data": "Executable",
+      "coverage_type": "Positive",
+      "source": {
+        "tier": "SUPPORTED",
+        "citation": "https://www.youtube.com/watch?v=KVPFFDowJZw",
+        "confidence": 0.54
+      },
+      "decision": "Keep",
+      "risk_score": 0
+    },
+    {
+      "tc_id": "e068f02c-002",
+      "kb_id": "e068f02c-25d4-4545-9049-a8c21d9cbf77",
+      "kb_file": "kb_e068f02c_Source_to_Pay_AUTO.json",
+      "module": "Source to Pay",
+      "tc_name": "Create New Procurement Catalog Content",
+      "release": "AUTO",
+      "ui_type": "Classic",
+      "taxonomy": {
+        "status": "Valid",
+        "invalid_paths": [],
+        "cross_pillar": []
+      },
+      "navigation": "Present",
+      "expected_result": "Deterministic",
+      "test_data": "Executable",
+      "coverage_type": "Positive",
+      "source": {
+        "tier": "VERIFIED",
+        "citation": "https://www.youtube.com/watch?v=nrEvbdOc90A",
+        "confidence": 0.66
+      },
+      "decision": "Keep",
+      "risk_score": 0
+    },
+    {
+      "tc_id": "GAP-e9f6-001",
+      "kb_id": "e9f6b4fa",
+      "kb_file": "kb_e9f6b4fa_Source_to_Pay_AUTO.json",
+      "module": "Source to Pay",
+      "tc_name": "Process Procurement Card Transactions",
+      "release": "AUTO",
+      "ui_type": "Classic",
+      "taxonomy": {
+        "status": "Valid",
+        "invalid_paths": [],
+        "cross_pillar": []
+      },
+      "navigation": "Present",
+      "expected_result": "Deterministic",
+      "test_data": "Executable",
+      "coverage_type": "Positive",
+      "source": {
+        "tier": "SUPPORTED",
+        "citation": null,
+        "confidence": 0.53
+      },
+      "decision": "Keep",
+      "risk_score": 0
+    },
+    {
+      "tc_id": "GAP-e9f6-003",
+      "kb_id": "e9f6b4fa",
+      "kb_file": "kb_e9f6b4fa_Source_to_Pay_AUTO.json",
+      "module": "Source to Pay",
+      "tc_name": "Receive and Process Invoice",
+      "release": "AUTO",
+      "ui_type": "Classic",
+      "taxonomy": {
+        "status": "Valid",
+        "invalid_paths": [],
+        "cross_pillar": []
+      },
+      "navigation": "Present",
+      "expected_result": "Deterministic",
+      "test_data": "Executable",
+      "coverage_type": "Positive",
+      "source": {
+        "tier": "SUPPORTED",
+        "citation": null,
+        "confidence": 0.55
+      },
+      "decision": "Keep",
+      "risk_score": 0
+    },
+    {
+      "tc_id": "GAP-e9f6-006",
+      "kb_id": "e9f6b4fa",
+      "kb_file": "kb_e9f6b4fa_Source_to_Pay_AUTO.json",
+      "module": "Source to Pay",
+      "tc_name": "Process Invoice for Rebate Claim",
+      "release": "AUTO",
+      "ui_type": "Classic",
+      "taxonomy": {
+        "status": "Valid",
+        "invalid_paths": [],
+        "cross_pillar": []
+      },
+      "navigation": "Present",
+      "expected_result": "Deterministic",
+      "test_data": "Executable",
+      "coverage_type": "Positive",
+      "source": {
+        "tier": "SUPPORTED",
+        "citation": null,
+        "confidence": 0.48
+      },
+      "decision": "Keep",
+      "risk_score": 0
+    },
+    {
+      "tc_id": "GAP-e9f6-007",
+      "kb_id": "e9f6b4fa",
+      "kb_file": "kb_e9f6b4fa_Source_to_Pay_AUTO.json",
+      "module": "Source to Pay",
+      "tc_name": "Prepare and Record Payment",
+      "release": "AUTO",
+      "ui_type": "Classic",
+      "taxonomy": {
+        "status": "Valid",
+        "invalid_paths": [],
+        "cross_pillar": []
+      },
+      "navigation": "Present",
+      "expected_result": "Deterministic",
+      "test_data": "Executable",
+      "coverage_type": "Positive",
+      "source": {
+        "tier": "SUPPORTED",
+        "citation": "https://www.youtube.com/watch?v=9Wfw6JpPA78",
+        "confidence": 0.56
+      },
+      "decision": "Keep",
+      "risk_score": 0
+    },
+    {
+      "tc_id": "GAP-e9f6-008",
+      "kb_id": "e9f6b4fa",
+      "kb_file": "kb_e9f6b4fa_Source_to_Pay_AUTO.json",
+      "module": "Source to Pay",
+      "tc_name": "Process Payment File",
+      "release": "AUTO",
+      "ui_type": "Classic",
+      "taxonomy": {
+        "status": "Valid",
+        "invalid_paths": [],
+        "cross_pillar": []
+      },
+      "navigation": "Present",
+      "expected_result": "Deterministic",
+      "test_data": "Executable",
+      "coverage_type": "Positive",
+      "source": {
+        "tier": "SUPPORTED",
+        "citation": "https://www.youtube.com/watch?v=ADwznnptAfk",
+        "confidence": 0.57
+      },
+      "decision": "Keep",
+      "risk_score": 0
+    },
+    {
+      "tc_id": "GAP-e9f6-009",
+      "kb_id": "e9f6b4fa",
+      "kb_file": "kb_e9f6b4fa_Source_to_Pay_AUTO.json",
+      "module": "Source to Pay",
+      "tc_name": "Record Accounting for Payment",
+      "release": "AUTO",
+      "ui_type": "Classic",
+      "taxonomy": {
+        "status": "Valid",
+        "invalid_paths": [],
+        "cross_pillar": []
+      },
+      "navigation": "Present",
+      "expected_result": "Deterministic",
+      "test_data": "Executable",
+      "coverage_type": "Positive",
+      "source": {
+        "tier": "VERIFIED",
+        "citation": null,
+        "confidence": 0.67
+      },
+      "decision": "Keep",
+      "risk_score": 0
+    },
+    {
+      "tc_id": "GAP-e9f6-011",
+      "kb_id": "e9f6b4fa",
+      "kb_file": "kb_e9f6b4fa_Source_to_Pay_AUTO.json",
+      "module": "Source to Pay",
+      "tc_name": "Close Payables Period",
+      "release": "AUTO",
+      "ui_type": "Classic",
+      "taxonomy": {
+        "status": "Valid",
+        "invalid_paths": [],
+        "cross_pillar": []
+      },
+      "navigation": "Present",
+      "expected_result": "Deterministic",
+      "test_data": "Executable",
+      "coverage_type": "Positive",
+      "source": {
+        "tier": "SUPPORTED",
+        "citation": null,
+        "confidence": 0.6
+      },
+      "decision": "Keep",
+      "risk_score": 0
+    },
+    {
+      "tc_id": "GAP-e9f6-012",
+      "kb_id": "e9f6b4fa",
+      "kb_file": "kb_e9f6b4fa_Source_to_Pay_AUTO.json",
+      "module": "Source to Pay",
+      "tc_name": "Evaluate Procurement Performance",
+      "release": "AUTO",
+      "ui_type": "Classic",
+      "taxonomy": {
+        "status": "Valid",
+        "invalid_paths": [],
+        "cross_pillar": []
+      },
+      "navigation": "Present",
+      "expected_result": "Deterministic",
+      "test_data": "Executable",
+      "coverage_type": "Positive",
+      "source": {
+        "tier": "SUPPORTED",
+        "citation": null,
+        "confidence": 0.59
+      },
+      "decision": "Keep",
+      "risk_score": 0
+    },
+    {
+      "tc_id": "GAP-e9f6-017",
+      "kb_id": "e9f6b4fa",
+      "kb_file": "kb_e9f6b4fa_Source_to_Pay_AUTO.json",
+      "module": "Source to Pay",
+      "tc_name": "Approve Travel Authorization",
+      "release": "AUTO",
+      "ui_type": "Classic",
+      "taxonomy": {
+        "status": "Valid",
+        "invalid_paths": [],
+        "cross_pillar": []
+      },
+      "navigation": "Present",
+      "expected_result": "Deterministic",
+      "test_data": "Executable",
+      "coverage_type": "Positive",
+      "source": {
+        "tier": "SUPPORTED",
+        "citation": null,
+        "confidence": 0.45
+      },
+      "decision": "Keep",
+      "risk_score": 0
+    },
+    {
+      "tc_id": "GAP-e9f6-019",
+      "kb_id": "e9f6b4fa",
+      "kb_file": "kb_e9f6b4fa_Source_to_Pay_AUTO.json",
+      "module": "Source to Pay",
+      "tc_name": "Create Offline Expense",
+      "release": "AUTO",
+      "ui_type": "Classic",
+      "taxonomy": {
+        "status": "Valid",
+        "invalid_paths": [],
+        "cross_pillar": []
+      },
+      "navigation": "Present",
+      "expected_result": "Deterministic",
+      "test_data": "Executable",
+      "coverage_type": "Positive",
+      "source": {
+        "tier": "VERIFIED",
+        "citation": null,
+        "confidence": 0.6
+      },
+      "decision": "Keep",
+      "risk_score": 0
+    },
+    {
+      "tc_id": "GAP-e9f6-021",
+      "kb_id": "e9f6b4fa",
+      "kb_file": "kb_e9f6b4fa_Source_to_Pay_AUTO.json",
+      "module": "Source to Pay",
+      "tc_name": "Enter Expense Report with Valid Data",
+      "release": "AUTO",
+      "ui_type": "Classic",
+      "taxonomy": {
+        "status": "Valid",
+        "invalid_paths": [],
+        "cross_pillar": []
+      },
+      "navigation": "Present",
+      "expected_result": "Deterministic",
+      "test_data": "Executable",
+      "coverage_type": "Positive",
+      "source": {
+        "tier": "VERIFIED",
+        "citation": null,
+        "confidence": 0.62
+      },
+      "decision": "Keep",
+      "risk_score": 0
+    },
+    {
+      "tc_id": "GAP-e9f6-022",
+      "kb_id": "e9f6b4fa",
+      "kb_file": "kb_e9f6b4fa_Source_to_Pay_AUTO.json",
+      "module": "Source to Pay",
+      "tc_name": "Approve Expense Report with Valid Data",
+      "release": "AUTO",
+      "ui_type": "Classic",
+      "taxonomy": {
+        "status": "Valid",
+        "invalid_paths": [],
+        "cross_pillar": []
+      },
+      "navigation": "Present",
+      "expected_result": "Deterministic",
+      "test_data": "Executable",
+      "coverage_type": "Positive",
+      "source": {
+        "tier": "SUPPORTED",
+        "citation": null,
+        "confidence": 0.57
+      },
+      "decision": "Keep",
+      "risk_score": 0
+    },
+    {
+      "tc_id": "GAP-e9f6-023",
+      "kb_id": "e9f6b4fa",
+      "kb_file": "kb_e9f6b4fa_Source_to_Pay_AUTO.json",
+      "module": "Source to Pay",
+      "tc_name": "Audit Expense Report with Valid Data",
+      "release": "AUTO",
+      "ui_type": "Classic",
+      "taxonomy": {
+        "status": "Valid",
+        "invalid_paths": [],
+        "cross_pillar": []
+      },
+      "navigation": "Present",
+      "expected_result": "Deterministic",
+      "test_data": "Executable",
+      "coverage_type": "Positive",
+      "source": {
+        "tier": "SUPPORTED",
+        "citation": null,
+        "confidence": 0.57
+      },
+      "decision": "Keep",
+      "risk_score": 0
+    },
+    {
+      "tc_id": "GAP-e9f6-024",
+      "kb_id": "e9f6b4fa",
+      "kb_file": "kb_e9f6b4fa_Source_to_Pay_AUTO.json",
+      "module": "Source to Pay",
+      "tc_name": "Process Expense Reimbursement with Valid Data",
+      "release": "AUTO",
+      "ui_type": "Classic",
+      "taxonomy": {
+        "status": "Valid",
+        "invalid_paths": [],
+        "cross_pillar": []
+      },
+      "navigation": "Present",
+      "expected_result": "Deterministic",
+      "test_data": "Executable",
+      "coverage_type": "Positive",
+      "source": {
+        "tier": "SUPPORTED",
+        "citation": null,
+        "confidence": 0.55
+      },
+      "decision": "Keep",
+      "risk_score": 0
+    },
+    {
+      "tc_id": "GAP-e9f6-026",
+      "kb_id": "e9f6b4fa",
+      "kb_file": "kb_e9f6b4fa_Source_to_Pay_AUTO.json",
+      "module": "Source to Pay",
+      "tc_name": "Provide Expense Employee Help Desk Support",
+      "release": "AUTO",
+      "ui_type": "Classic",
+      "taxonomy": {
+        "status": "Valid",
+        "invalid_paths": [],
+        "cross_pillar": []
+      },
+      "navigation": "Present",
+      "expected_result": "Deterministic",
+      "test_data": "Executable",
+      "coverage_type": "Positive",
+      "source": {
+        "tier": "SUPPORTED",
+        "citation": null,
+        "confidence": 0.58
+      },
+      "decision": "Keep",
+      "risk_score": 0
+    },
+    {
+      "tc_id": "RECV-001",
+      "kb_id": "f2ef09ca-2624-4027-abcb-d995577c0504",
+      "kb_file": "kb_f2ef09ca_Receiving_26B.json",
+      "module": "Receiving",
+      "tc_name": "Create Standard Receipt Against Purchase Order",
+      "release": "26B",
+      "ui_type": "Classic",
+      "taxonomy": {
+        "status": "Valid",
+        "invalid_paths": [],
+        "cross_pillar": []
+      },
+      "navigation": "Present",
+      "expected_result": "Deterministic",
+      "test_data": "Executable",
+      "coverage_type": "Positive",
+      "source": {
+        "tier": "SUPPORTED",
+        "citation": "https://www.youtube.com/watch?v=3C8OeHMpLBY",
+        "confidence": 0.56
+      },
+      "decision": "Keep",
+      "risk_score": 0
+    },
+    {
+      "tc_id": "RECV-003",
+      "kb_id": "f2ef09ca-2624-4027-abcb-d995577c0504",
+      "kb_file": "kb_f2ef09ca_Receiving_26B.json",
+      "module": "Receiving",
+      "tc_name": "Attempt to Over-Receive Against Purchase Order",
+      "release": "26B",
+      "ui_type": "Classic",
+      "taxonomy": {
+        "status": "Valid",
+        "invalid_paths": [],
+        "cross_pillar": []
+      },
+      "navigation": "Present",
+      "expected_result": "Deterministic",
+      "test_data": "Executable",
+      "coverage_type": "Negative",
+      "source": {
+        "tier": "SUPPORTED",
+        "citation": null,
+        "confidence": 0.47
+      },
+      "decision": "Keep",
+      "risk_score": 0
+    },
+    {
+      "tc_id": "f5a93aa1-001",
+      "kb_id": "f5a93aa1-6cb0-4a58-8008-4786ab66cc44",
+      "kb_file": "kb_f5a93aa1_Source_to_Pay_AUTO.json",
+      "module": "Source to Pay",
+      "tc_name": "Create and Approve Supplier Agreement Lifecycle",
+      "release": "AUTO",
+      "ui_type": "Classic",
+      "taxonomy": {
+        "status": "Valid",
+        "invalid_paths": [],
+        "cross_pillar": []
+      },
+      "navigation": "Present",
+      "expected_result": "Deterministic",
+      "test_data": "Executable",
+      "coverage_type": "Positive",
+      "source": {
+        "tier": "VERIFIED",
+        "citation": "https://www.youtube.com/watch?v=KVPFFDowJZw",
+        "confidence": 0.66
+      },
+      "decision": "Keep",
+      "risk_score": 0
+    },
+    {
+      "tc_id": "fd9eeebe-001",
+      "kb_id": "fd9eeebe-fa54-4388-be40-8846898f19f0",
+      "kb_file": "kb_fd9eeebe_Source_to_Pay_AUTO.json",
+      "module": "Source to Pay",
+      "tc_name": "Approve Supplier Agreement - Positive Flow",
+      "release": "AUTO",
+      "ui_type": "Classic",
+      "taxonomy": {
+        "status": "Valid",
+        "invalid_paths": [],
+        "cross_pillar": []
+      },
+      "navigation": "Present",
+      "expected_result": "Deterministic",
+      "test_data": "Executable",
+      "coverage_type": "Positive",
+      "source": {
+        "tier": "SUPPORTED",
+        "citation": null,
+        "confidence": 0.56
+      },
+      "decision": "Keep",
+      "risk_score": 0
+    }
+  ]
+}

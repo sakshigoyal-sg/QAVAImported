@@ -157,7 +157,7 @@
         }
       ],
       "expected_final_outcome": "ATP plan is successfully generated, job completes without errors, and accurate Available to Promise quantities are displayed for the selected site and horizon",
-      "tc_id": "GAP-001",
+      "tc_id": "ef5e2d22-001",
       "scenario_id": "GAP-1",
       "requirement_id": "GAP-1",
       "l2_process": "Supply Chain Planning > Manage Order Promising > Generate Available to Promise Plan",
@@ -165,7 +165,8 @@
         "Plan to Produce > Supply Chain Planning > Manage Order Promising > Generate Available to Promise Plan"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create and Verify Flow-Based Production Sequence",
@@ -243,7 +244,7 @@
         }
       ],
       "expected_final_outcome": "The flow\u2011based production sequence 'SEQ001' is created, saved, and visible in the sequence list, ready for use in production scheduling",
-      "tc_id": "GAP-012",
+      "tc_id": "ef5e2d22-002",
       "scenario_id": "GAP-12",
       "requirement_id": "GAP-12",
       "l2_process": "Production > Manage Production > Sequence and Manage Flow Based Production",
@@ -251,7 +252,8 @@
         "Plan to Produce > Production > Manage Production > Sequence and Manage Flow Based Production"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

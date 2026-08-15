@@ -168,7 +168,7 @@
         }
       ],
       "expected_final_outcome": "A new Project Communication Plan is successfully created for Project PRJ1001, visible in the communication plan list, with all entered event details saved correctly",
-      "tc_id": "GAP-001",
+      "tc_id": "c201b4ac-001",
       "scenario_id": "GAP-1",
       "requirement_id": "GAP-1",
       "l2_process": "Project Management > Plan Project > Define Project Communication Plan",
@@ -176,7 +176,8 @@
         "Project to Result > Project Management > Plan Project > Define Project Communication Plan"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create and Save a New Project Risk Plan",
@@ -254,7 +255,7 @@
         }
       ],
       "expected_final_outcome": "A new project risk is successfully defined, saved, and displayed in the project's Risk Plan, confirming that the Define Project Risk Plan functionality works as expected",
-      "tc_id": "GAP-002",
+      "tc_id": "c201b4ac-002",
       "scenario_id": "GAP-2",
       "requirement_id": "GAP-2",
       "l2_process": "Project Management > Plan Project > Define Project Risk Plan",
@@ -262,7 +263,8 @@
         "Project to Result > Project Management > Plan Project > Define Project Risk Plan"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Submit Project Plan for Approval - Positive Flow",
@@ -348,7 +350,7 @@
         }
       ],
       "expected_final_outcome": "Project plan is successfully submitted for approval, the project status updates to 'Submitted for Approval', and the approval workflow is triggered",
-      "tc_id": "GAP-003",
+      "tc_id": "c201b4ac-003",
       "scenario_id": "GAP-3",
       "requirement_id": "GAP-3",
       "l2_process": "Project Management > Plan Project > Submit Project Plan for Approval",
@@ -356,7 +358,8 @@
         "Project to Result > Project Management > Plan Project > Submit Project Plan for Approval"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Approve Project Plan for Draft Project",
@@ -483,7 +486,7 @@
         }
       ],
       "expected_final_outcome": "The project plan for \"Test Project 001\" is successfully approved, the project status is updated to Approved, and no error messages are shown throughout the process.",
-      "tc_id": "GAP-004",
+      "tc_id": "c201b4ac-004",
       "scenario_id": "GAP-4",
       "requirement_id": "GAP-4",
       "l2_process": "Project Management > Plan Project > Approve Project Plan",
@@ -491,7 +494,8 @@
         "Project to Result > Project Management > Plan Project > Approve Project Plan"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create Resource Demand Forecast - Positive Flow",
@@ -569,7 +573,7 @@
         }
       ],
       "expected_final_outcome": "A new Resource Demand Forecast is successfully created and appears in the forecast list with correct details and a status of 'Submitted'",
-      "tc_id": "GAP-005",
+      "tc_id": "c201b4ac-005",
       "scenario_id": "GAP-5",
       "requirement_id": "GAP-5",
       "l2_process": "Project Management > Manage Project Resources > Create Resource Demand Forecast",
@@ -577,7 +581,8 @@
         "Project to Result > Project Management > Manage Project Resources > Create Resource Demand Forecast"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Allocate Resource Supply to Existing Project",
@@ -648,7 +653,7 @@
         }
       ],
       "expected_final_outcome": "Resource supply is successfully allocated to Project Alpha and is visible in the Manage Resource Supply list with correct details, confirming end\u2011to\u2011end functionality of the Manage Resource Supply process.",
-      "tc_id": "GAP-006",
+      "tc_id": "c201b4ac-006",
       "scenario_id": "GAP-6",
       "requirement_id": "GAP-6",
       "l2_process": "Project Management > Manage Project Resources > Manage Resource Supply",
@@ -656,7 +661,8 @@
         "Project to Result > Project Management > Manage Project Resources > Manage Resource Supply"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Match Supply to Demand for Project with Available Resources",
@@ -742,7 +748,7 @@
         }
       ],
       "expected_final_outcome": "Project 'Proj-001' demand is successfully matched to an available resource, confirming that the Match Supply to Demand functionality works as expected",
-      "tc_id": "GAP-007",
+      "tc_id": "c201b4ac-007",
       "scenario_id": "GAP-7",
       "requirement_id": "GAP-7",
       "l2_process": "Project Management > Manage Project Resources > Match Supply to Demand",
@@ -750,7 +756,8 @@
         "Project to Result > Project Management > Manage Project Resources > Match Supply to Demand"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Identify Surpluses and Shortfalls for Active Project",
@@ -820,7 +827,7 @@
         }
       ],
       "expected_final_outcome": "User successfully identifies and exports the resource surpluses and shortfalls for project \"Apollo\" within the specified date range, confirming that the functionality works as intended.",
-      "tc_id": "GAP-008",
+      "tc_id": "c201b4ac-008",
       "scenario_id": "GAP-8",
       "requirement_id": "GAP-8",
       "l2_process": "Project Management > Manage Project Resources > Identify Surpluses and Shortfalls",
@@ -828,7 +835,8 @@
         "Project to Result > Project Management > Manage Project Resources > Identify Surpluses and Shortfalls"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create Resource Plan for Existing Project",
@@ -914,7 +922,7 @@
         }
       ],
       "expected_final_outcome": "A new resource plan entry for John Doe is successfully created and displayed under the selected project, confirming that the Establish Resource Plan functionality works as expected.",
-      "tc_id": "GAP-009",
+      "tc_id": "c201b4ac-009",
       "scenario_id": "GAP-9",
       "requirement_id": "GAP-9",
       "l2_process": "Project Management > Manage Project Resources > Establish Resource Plan",
@@ -922,7 +930,8 @@
         "Project to Result > Project Management > Manage Project Resources > Establish Resource Plan"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create New Resource Demand for Project",
@@ -1001,7 +1010,7 @@
         }
       ],
       "expected_final_outcome": "Resource demand is successfully created for Project PJT1001 and appears in the Manage Resource Demand list with accurate details",
-      "tc_id": "GAP-010",
+      "tc_id": "c201b4ac-010",
       "scenario_id": "GAP-10",
       "requirement_id": "GAP-10",
       "l2_process": "Project Management > Manage Project Resources > Manage Resource Demand",
@@ -1009,7 +1018,8 @@
         "Project to Result > Project Management > Manage Project Resources > Manage Resource Demand"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

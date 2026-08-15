@@ -144,7 +144,7 @@
         }
       ],
       "expected_final_outcome": "A new supply planning process 'AutoSupply2025' is successfully created, saved, and listed with the correct attributes, ready to be used in supply chain planning runs.",
-      "tc_id": "GAP-006",
+      "tc_id": "3ebc3c8e-001",
       "scenario_id": "GAP-6",
       "requirement_id": "GAP-6",
       "l2_process": "Supply Chain Planning > Manage Supply Planning > Maintain Supply Planning Process",
@@ -152,7 +152,8 @@
         "Plan to Produce > Supply Chain Planning > Manage Supply Planning > Maintain Supply Planning Process"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

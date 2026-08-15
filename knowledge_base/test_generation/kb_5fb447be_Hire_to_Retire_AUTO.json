@@ -157,7 +157,7 @@
         }
       ],
       "expected_final_outcome": "The Time Manager can successfully view, validate, and export accurate time entry data for the selected employee and date range, confirming that the Monitor Time process functions correctly.",
-      "tc_id": "GAP-001",
+      "tc_id": "5fb447be-001",
       "scenario_id": "GAP-1",
       "requirement_id": "GAP-1",
       "l2_process": "Employee Lifecycle > Manage Time and Labor > Monitor Time",
@@ -165,7 +165,8 @@
         "Hire to Retire > Employee Lifecycle > Manage Time and Labor > Monitor Time"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Submit Employee Time Change Request - Positive Flow",
@@ -228,7 +229,7 @@
         }
       ],
       "expected_final_outcome": "The employee successfully submits a time change request and the request is visible in the 'My Requests' view with a status of Pending Approval, ready for manager approval",
-      "tc_id": "GAP-002",
+      "tc_id": "5fb447be-002",
       "scenario_id": "GAP-2",
       "requirement_id": "GAP-2",
       "l2_process": "Employee Lifecycle > Manage Time and Labor > Request Time Change",
@@ -236,7 +237,8 @@
         "Hire to Retire > Employee Lifecycle > Manage Time and Labor > Request Time Change"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Set Baseline Staffing Strategy - Positive Flow",
@@ -298,7 +300,7 @@
         }
       ],
       "expected_final_outcome": "Baseline staffing strategy is created and stored correctly, making it available for downstream staffing calculations and reporting.",
-      "tc_id": "GAP-003",
+      "tc_id": "5fb447be-003",
       "scenario_id": "GAP-3",
       "requirement_id": "GAP-3",
       "l2_process": "Employee Lifecycle > Determine Staffing Strategy > Set Baseline Staffing Strategy",
@@ -306,7 +308,8 @@
         "Hire to Retire > Employee Lifecycle > Determine Staffing Strategy > Set Baseline Staffing Strategy"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Determine Demand for Staffing Strategy - Positive Flow",
@@ -369,7 +372,7 @@
         }
       ],
       "expected_final_outcome": "The staffing strategy 'Q3 Expansion' reflects the newly determined demand of 5 New Hire positions effective 01-Oct-2024, confirming successful execution of the Determine Demand process.",
-      "tc_id": "GAP-004",
+      "tc_id": "5fb447be-004",
       "scenario_id": "GAP-4",
       "requirement_id": "GAP-4",
       "l2_process": "Employee Lifecycle > Determine Staffing Strategy > Determine Demand",
@@ -377,7 +380,8 @@
         "Hire to Retire > Employee Lifecycle > Determine Staffing Strategy > Determine Demand"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create New Workload Plan in Staffing Strategy",
@@ -456,7 +460,7 @@
         }
       ],
       "expected_final_outcome": "A new workload plan named \"Q4 Sales Staffing\" is successfully created, saved, and appears in the Workload Plans list with an Active status and correct details",
-      "tc_id": "GAP-005",
+      "tc_id": "5fb447be-005",
       "scenario_id": "GAP-5",
       "requirement_id": "GAP-5",
       "l2_process": "Employee Lifecycle > Determine Staffing Strategy > Create and Maintain Workload Plans",
@@ -464,7 +468,8 @@
         "Hire to Retire > Employee Lifecycle > Determine Staffing Strategy > Create and Maintain Workload Plans"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create new Work Pattern Structure for Full\u2011Time Schedule",
@@ -534,7 +539,7 @@
         }
       ],
       "expected_final_outcome": "A new Work Pattern Structure for a full\u2011time schedule is successfully created, saved, and visible in the list with all defined days and times",
-      "tc_id": "GAP-006",
+      "tc_id": "5fb447be-006",
       "scenario_id": "GAP-6",
       "requirement_id": "GAP-6",
       "l2_process": "Employee Lifecycle > Identify Scheduling Criteria > Manage Work Pattern Structures",
@@ -542,7 +547,8 @@
         "Hire to Retire > Employee Lifecycle > Identify Scheduling Criteria > Manage Work Pattern Structures"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create Schedule & Attendance Rule with Specific Criteria",
@@ -620,7 +626,7 @@
         }
       ],
       "expected_final_outcome": "Schedule & Attendance Rule 'TestRule_2024' is successfully created with the defined scheduling criteria and attendance rules, and is visible and active in the Manage Schedule & Attendance Rules list",
-      "tc_id": "GAP-007",
+      "tc_id": "5fb447be-007",
       "scenario_id": "GAP-7",
       "requirement_id": "GAP-7",
       "l2_process": "Employee Lifecycle > Identify Scheduling Criteria > Manage Schedule & Attendance Rules",
@@ -628,7 +634,8 @@
         "Hire to Retire > Employee Lifecycle > Identify Scheduling Criteria > Manage Schedule & Attendance Rules"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create Schedule Generation Profile - Positive Flow",
@@ -714,7 +721,7 @@
         }
       ],
       "expected_final_outcome": "Schedule Generation Profile is created successfully, becomes active, and is visible in the Schedule Generation Profiles list with all entered details.",
-      "tc_id": "GAP-008",
+      "tc_id": "5fb447be-008",
       "scenario_id": "GAP-8",
       "requirement_id": "GAP-8",
       "l2_process": "Employee Lifecycle > Identify Scheduling Criteria > Create Schedule Generation Profiles",
@@ -722,7 +729,8 @@
         "Hire to Retire > Employee Lifecycle > Identify Scheduling Criteria > Create Schedule Generation Profiles"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Generate Draft and Planned Staffing Schedule",
@@ -809,7 +817,7 @@
         }
       ],
       "expected_final_outcome": "Draft schedule is successfully generated and converted into a planned schedule with correct shift details and status",
-      "tc_id": "GAP-009",
+      "tc_id": "5fb447be-009",
       "scenario_id": "GAP-9",
       "requirement_id": "GAP-9",
       "l2_process": "Employee Lifecycle > Create and Manage Staffing Schedules > Generate Draft and Planned Schedules",
@@ -817,7 +825,8 @@
         "Hire to Retire > Employee Lifecycle > Create and Manage Staffing Schedules > Generate Draft and Planned Schedules"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Employee Self Scheduling - Create New Staffing Schedule",
@@ -895,7 +904,7 @@
         }
       ],
       "expected_final_outcome": "Employee successfully creates a staffing schedule for the specified period, the schedule is submitted for manager approval, and the schedule is visible in the My Schedule view with the correct shift assignments",
-      "tc_id": "GAP-010",
+      "tc_id": "5fb447be-010",
       "scenario_id": "GAP-10",
       "requirement_id": "GAP-10",
       "l2_process": "Employee Lifecycle > Create and Manage Staffing Schedules > Employee Self Scheduling",
@@ -903,7 +912,8 @@
         "Hire to Retire > Employee Lifecycle > Create and Manage Staffing Schedules > Employee Self Scheduling"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

@@ -75,7 +75,8 @@
       "taxonomy_l3": [
         "Source to Pay > Purchasing > Manage Purchase Orders > Create Purchase Order",
         "Source to Pay > Purchasing > Manage Purchase Orders > Approve Purchase Order"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_id": "FA-002",
@@ -113,7 +114,8 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Plan Capital Assets > Forecast Asset Requirements",
         "Acquire to Retire > Asset Lifecycle Management > Plan Capital Assets > Establish Asset Budget"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_id": "FA-003",
@@ -145,7 +147,8 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Retire Assets > Dispose of Asset",
         "Acquire to Retire > Asset Lifecycle Management > Plan Capital Assets > Forecast Asset Requirements"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     }
   ]
 }

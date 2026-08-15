@@ -146,7 +146,7 @@
         }
       ],
       "expected_final_outcome": "The user successfully views and exports the total compensation statement for EMP001234, with all compensation components matching the expected data",
-      "tc_id": "GAP-001",
+      "tc_id": "38db4958-001",
       "scenario_id": "GAP-1",
       "requirement_id": "GAP-1",
       "l2_process": "Rewards Lifecycle > Manage Total Compensation > View Total Compensation Statements",
@@ -154,7 +154,8 @@
         "Hire to Retire > Rewards Lifecycle > Manage Total Compensation > View Total Compensation Statements"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Approve Employee Claim Reimbursement",
@@ -224,7 +225,7 @@
         }
       ],
       "expected_final_outcome": "The employee's claim reimbursement is approved, the claim status updates to 'Approved', and the reimbursement amount is recorded in the benefits ledger.",
-      "tc_id": "GAP-012",
+      "tc_id": "38db4958-002",
       "scenario_id": "GAP-12",
       "requirement_id": "GAP-12",
       "l2_process": "Rewards Lifecycle > Manage Benefits Administration > Manage Claim Reimbursements",
@@ -232,7 +233,8 @@
         "Hire to Retire > Rewards Lifecycle > Manage Benefits Administration > Manage Claim Reimbursements"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

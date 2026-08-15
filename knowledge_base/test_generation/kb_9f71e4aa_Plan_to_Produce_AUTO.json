@@ -165,7 +165,7 @@
         }
       ],
       "expected_final_outcome": "The new Order Promising Rule 'AutoPromisingRule_01' is created, saved, and appears as an active rule in the Order Promising Rules list",
-      "tc_id": "GAP-001",
+      "tc_id": "9f71e4aa-001",
       "scenario_id": "GAP-1",
       "requirement_id": "GAP-1",
       "l2_process": "Supply Chain Planning > Manage Order Promising > Manage Order Promising Rules",
@@ -173,7 +173,8 @@
         "Plan to Produce > Supply Chain Planning > Manage Order Promising > Manage Order Promising Rules"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create Outsourced Operation in Manufacturing Environment",
@@ -259,7 +260,7 @@
         }
       ],
       "expected_final_outcome": "The manufacturing environment now includes an outsourced operation with all details correctly saved and visible, confirming successful setup of operation outsourcing.",
-      "tc_id": "GAP-011",
+      "tc_id": "9f71e4aa-002",
       "scenario_id": "GAP-11",
       "requirement_id": "GAP-11",
       "l2_process": "Production > Define Manufacturing Environment > Set Up Operation Outsourcing",
@@ -267,7 +268,8 @@
         "Plan to Produce > Production > Define Manufacturing Environment > Set Up Operation Outsourcing"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

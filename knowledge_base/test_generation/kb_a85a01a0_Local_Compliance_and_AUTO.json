@@ -150,7 +150,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Set Up and Configure Asset",
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Maintain Asset Financial and Reporting Attributes"
-      ]
+      ],
+      "tc_id": "a85a01a0-001",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Assign Business Unit Manager Security to Own Transactions",
@@ -184,7 +186,9 @@
       "taxonomy_l3": [
         "Record to Report > Financial Control > Maintain Accounting Master Data > Maintain Business Unit Data",
         "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Assign Asset to Custodian"
-      ]
+      ],
+      "tc_id": "a85a01a0-002",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Prevent Unauthorized Access to Local Statutory Report",
@@ -214,7 +218,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Maintain Asset Financial and Reporting Attributes",
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Report and Reconcile Asset Activities"
-      ]
+      ],
+      "tc_id": "a85a01a0-003",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Generate Quarterly Statutory Report for Public Corporation",
@@ -252,7 +258,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Maintain Asset Financial and Reporting Attributes",
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Report and Reconcile Asset Activities"
-      ]
+      ],
+      "tc_id": "a85a01a0-004",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Validate Report Content Against Local Jurisdiction Requirements",
@@ -282,7 +290,9 @@
       "taxonomy_l3": [
         "Risk and Compliance > Risk and Compliance > Manage Regulatory Compliance > Analyze Regulatory Compliance Requirements",
         "Acquire to Retire > Asset Lifecycle Management > Plan Capital Assets > Forecast Asset Requirements"
-      ]
+      ],
+      "tc_id": "a85a01a0-005",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Switch Reporting Approach from Centralized to Decentralized",
@@ -316,7 +326,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Maintain Asset Financial and Reporting Attributes",
         "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage BI Analytics and Reporting updates"
-      ]
+      ],
+      "tc_id": "a85a01a0-006",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Boundary Test: Generate Annual Report with Maximum Allowed Data Volume",
@@ -346,7 +358,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Employee Lifecycle > Manage Absences > Report and Analyze Absence Data",
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Maintain Asset Financial and Reporting Attributes"
-      ]
+      ],
+      "tc_id": "a85a01a0-007",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Negative Test: Attempt to Create Legal Reporting Unit with Duplicate Registration Number",
@@ -376,7 +390,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Maintain Asset Financial and Reporting Attributes",
         "Acquire to Retire > Lease Management > Manage Leased Assets > Create Lease"
-      ]
+      ],
+      "tc_id": "a85a01a0-008",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Integration Test: Export Statutory Report to External Regulatory Portal",
@@ -410,7 +426,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Rewards Lifecycle - Payroll > Manage Payroll Statutory Reporting > Manage Regulatory and Tax Reporting",
         "Record to Report > Financial Control > Manage Indirect Taxes > External Tax Partner Integration"
-      ]
+      ],
+      "tc_id": "a85a01a0-009",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Reconciliation: Compare Consolidated Financials with Sum of Local Reports",
@@ -440,7 +458,9 @@
       "taxonomy_l3": [
         "Record to Report > Financial Control > Close Accounting Period > Reconciliation Compliance",
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Maintain Asset Financial and Reporting Attributes"
-      ]
+      ],
+      "tc_id": "a85a01a0-010",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Validate Role\u2011Based Access to Problem Reports Related to Compliance",
@@ -470,7 +490,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Maintain Asset Financial and Reporting Attributes",
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Report and Reconcile Asset Activities"
-      ]
+      ],
+      "tc_id": "a85a01a0-011",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Negative Test: Remove Creator Access from Problem Report and Verify Access Loss",
@@ -496,7 +518,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Maintain Asset Financial and Reporting Attributes",
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Report and Reconcile Asset Activities"
-      ]
+      ],
+      "tc_id": "a85a01a0-012",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Boundary Test: Assign Maximum Number of Users to a Legal Reporting Unit",
@@ -526,7 +550,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Assign Asset to Custodian",
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Maintain Asset Financial and Reporting Attributes"
-      ]
+      ],
+      "tc_id": "a85a01a0-013",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Generate Local Statutory Report Using RBAC Role with Limited Privileges",
@@ -556,7 +582,9 @@
       "taxonomy_l3": [
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Maintain Asset Financial and Reporting Attributes",
         "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Report and Reconcile Asset Activities"
-      ]
+      ],
+      "tc_id": "a85a01a0-014",
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Exception Handling: System Behavior When Required Regulatory Calendar Is Missing",
@@ -586,7 +614,9 @@
       "taxonomy_l3": [
         "Hire to Retire > Rewards Lifecycle - Payroll > Manage Payroll Statutory Reporting > Manage Regulatory and Tax Reporting",
         "Risk and Compliance > Risk and Compliance > Manage Regulatory Compliance > Analyze Regulatory Compliance Requirements"
-      ]
+      ],
+      "tc_id": "a85a01a0-015",
+      "lifecycle_status": "Generated"
     }
   ],
   "review_status": "approved",

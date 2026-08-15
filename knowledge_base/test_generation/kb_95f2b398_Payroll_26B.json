@@ -83,7 +83,8 @@
       "taxonomy_l3": [
         "Hire to Retire > Rewards Lifecycle > Define and Manage Compensation > Transfer Data to HR / Payroll",
         "Hire to Retire > Rewards Lifecycle - Payroll > Manage Employee Payroll Data > Maintain Personal Payroll Information"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_id": "PAY-002",
@@ -127,7 +128,8 @@
       "taxonomy_l3": [
         "Hire to Retire > Rewards Lifecycle > Define and Manage Compensation > Transfer Data to HR / Payroll",
         "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Transfer Worker within the Same Legal Entity"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_id": "PAY-003",
@@ -165,7 +167,8 @@
       "taxonomy_l3": [
         "Hire to Retire > Employee Lifecycle > Add Resources > Hire or Rehire an Employee",
         "Hire to Retire > Employee Lifecycle > Manage Labor Relations > Manage Mass Employee Communications"
-      ]
+      ],
+      "lifecycle_status": "Generated"
     }
   ]
 }

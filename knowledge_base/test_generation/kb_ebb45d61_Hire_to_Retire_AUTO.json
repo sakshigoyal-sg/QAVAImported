@@ -170,7 +170,7 @@
         }
       ],
       "expected_final_outcome": "Talent profile for worker 12345 is successfully created/updated with the new skill and development goal, and the changes persist after refresh",
-      "tc_id": "GAP-002",
+      "tc_id": "ebb45d61-001",
       "scenario_id": "GAP-2",
       "requirement_id": "GAP-2",
       "l2_process": "Talent Lifecycle > Manage Worker Development > Manage Talent Profiles",
@@ -178,7 +178,8 @@
         "Hire to Retire > Talent Lifecycle > Manage Worker Development > Manage Talent Profiles"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create New Community in Collaborative Learning",
@@ -240,7 +241,7 @@
         }
       ],
       "expected_final_outcome": "The new community is successfully created, visible in the Communities list with correct attributes, and is ready for members to join and collaborate",
-      "tc_id": "GAP-012",
+      "tc_id": "ebb45d61-002",
       "scenario_id": "GAP-12",
       "requirement_id": "GAP-12",
       "l2_process": "Talent Lifecycle > Manage Collaborative Learning > Create and Manage Community",
@@ -248,7 +249,8 @@
         "Hire to Retire > Talent Lifecycle > Manage Collaborative Learning > Create and Manage Community"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

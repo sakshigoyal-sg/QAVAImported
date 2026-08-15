@@ -136,7 +136,7 @@
         }
       ],
       "expected_final_outcome": "Disability organization is successfully created, updated, and deleted, verifying the functionality of the Manage Disability Organizations feature",
-      "tc_id": "GAP-001",
+      "tc_id": "73b3d0cd-001",
       "scenario_id": "GAP-1",
       "requirement_id": "GAP-1",
       "l2_process": "Employee Lifecycle > Plan Workforce Deployment > Manage Disability Organizations",
@@ -144,7 +144,8 @@
         "Hire to Retire > Employee Lifecycle > Plan Workforce Deployment > Manage Disability Organizations"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create and Manage Job Families",
@@ -205,7 +206,7 @@
         }
       ],
       "expected_final_outcome": "Job Families are successfully created, updated, and deleted, and audit history is accurately recorded",
-      "tc_id": "GAP-002",
+      "tc_id": "73b3d0cd-002",
       "scenario_id": "GAP-2",
       "requirement_id": "GAP-2",
       "l2_process": "Employee Lifecycle > Plan Workforce Deployment > Manage Job Families",
@@ -213,7 +214,8 @@
         "Hire to Retire > Employee Lifecycle > Plan Workforce Deployment > Manage Job Families"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create and Deploy a New Job",
@@ -266,7 +268,7 @@
         }
       ],
       "expected_final_outcome": "A new job is created and deployed successfully with the defined requirements and responsibilities",
-      "tc_id": "GAP-003",
+      "tc_id": "73b3d0cd-003",
       "scenario_id": "GAP-3",
       "requirement_id": "GAP-3",
       "l2_process": "Employee Lifecycle > Plan Workforce Deployment > Manage Jobs",
@@ -274,7 +276,8 @@
         "Hire to Retire > Employee Lifecycle > Plan Workforce Deployment > Manage Jobs"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create and Manage Location for Workforce Deployment",
@@ -327,7 +330,7 @@
         }
       ],
       "expected_final_outcome": "A new location is created, updated, and assigned to a department, and the changes are reflected in the Manage Locations page",
-      "tc_id": "GAP-004",
+      "tc_id": "73b3d0cd-004",
       "scenario_id": "GAP-4",
       "requirement_id": "GAP-4",
       "l2_process": "Employee Lifecycle > Plan Workforce Deployment > Manage Locations",
@@ -335,7 +338,8 @@
         "Hire to Retire > Employee Lifecycle > Plan Workforce Deployment > Manage Locations"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create and Manage Reporting Establishments",
@@ -396,7 +400,7 @@
         }
       ],
       "expected_final_outcome": "A new reporting establishment is created and assigned to a workforce deployment plan, and is visible in the manage reporting establishments page",
-      "tc_id": "GAP-005",
+      "tc_id": "73b3d0cd-005",
       "scenario_id": "GAP-5",
       "requirement_id": "GAP-5",
       "l2_process": "Employee Lifecycle > Plan Workforce Deployment > Manage Reporting Establishments",
@@ -404,7 +408,8 @@
         "Hire to Retire > Employee Lifecycle > Plan Workforce Deployment > Manage Reporting Establishments"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create and Manage Position",
@@ -457,7 +462,7 @@
         }
       ],
       "expected_final_outcome": "A position is successfully created, updated, and deleted, demonstrating the manage positions functionality",
-      "tc_id": "GAP-006",
+      "tc_id": "73b3d0cd-006",
       "scenario_id": "GAP-6",
       "requirement_id": "GAP-6",
       "l2_process": "Employee Lifecycle > Plan Workforce Deployment > Manage Positions",
@@ -465,7 +470,8 @@
         "Hire to Retire > Employee Lifecycle > Plan Workforce Deployment > Manage Positions"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Manage Salary Basis for Employee",
@@ -518,7 +524,7 @@
         }
       ],
       "expected_final_outcome": "Employee's salary basis is updated successfully in the system",
-      "tc_id": "GAP-007",
+      "tc_id": "73b3d0cd-007",
       "scenario_id": "GAP-7",
       "requirement_id": "GAP-7",
       "l2_process": "Employee Lifecycle > Plan Workforce Deployment > Manage Salary Basis",
@@ -526,7 +532,8 @@
         "Hire to Retire > Employee Lifecycle > Plan Workforce Deployment > Manage Salary Basis"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Manage Pending Worker",
@@ -595,7 +602,7 @@
         }
       ],
       "expected_final_outcome": "The pending worker is successfully managed (updated, approved, or rejected) and the worker's status is updated accordingly",
-      "tc_id": "GAP-008",
+      "tc_id": "73b3d0cd-008",
       "scenario_id": "GAP-8",
       "requirement_id": "GAP-8",
       "l2_process": "Employee Lifecycle > Add Resources > Manage Pending Worker",
@@ -603,7 +610,8 @@
         "Hire to Retire > Employee Lifecycle > Add Resources > Manage Pending Worker"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Place Contingent Worker",
@@ -664,7 +672,7 @@
         }
       ],
       "expected_final_outcome": "The contingent worker is successfully placed in the available job opening",
-      "tc_id": "GAP-009",
+      "tc_id": "73b3d0cd-009",
       "scenario_id": "GAP-9",
       "requirement_id": "GAP-9",
       "l2_process": "Employee Lifecycle > Add Resources > Place or Renew Placement of a Contingent Worker",
@@ -672,7 +680,8 @@
         "Hire to Retire > Employee Lifecycle > Add Resources > Place or Renew Placement of a Contingent Worker"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Add Nonworker Resource",
@@ -733,7 +742,7 @@
         }
       ],
       "expected_final_outcome": "A nonworker resource is added successfully to the system",
-      "tc_id": "GAP-010",
+      "tc_id": "73b3d0cd-010",
       "scenario_id": "GAP-10",
       "requirement_id": "GAP-10",
       "l2_process": "Employee Lifecycle > Add Resources > Add a Nonworker",
@@ -741,7 +750,8 @@
         "Hire to Retire > Employee Lifecycle > Add Resources > Add a Nonworker"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

@@ -171,7 +171,7 @@
         }
       ],
       "expected_final_outcome": "Cloud Service Strategy is successfully generated, reviewed, and approved with identified Cloud Enablers, confirming that the governance workflow functions as expected",
-      "tc_id": "GAP-001",
+      "tc_id": "4fa691de-001",
       "scenario_id": "GAP-1",
       "requirement_id": "GAP-1",
       "l2_process": "Establish Cloud Service Governance > Generate Cloud Service Strategy > Review strategies and identify Cloud Enablers",
@@ -179,7 +179,8 @@
         "Cloud Service Management > Establish Cloud Service Governance > Generate Cloud Service Strategy > Review strategies and identify Cloud Enablers"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create and Resolve Cloud Service Problem",
@@ -257,7 +258,7 @@
         }
       ],
       "expected_final_outcome": "A new cloud service problem is successfully created, resolved, and reflected correctly in the Manage Problems work area with accurate status and resolution information",
-      "tc_id": "GAP-011",
+      "tc_id": "4fa691de-002",
       "scenario_id": "GAP-11",
       "requirement_id": "GAP-11",
       "l2_process": "Manage Cloud Service > Provide Cloud Service Support > Manage Problems",
@@ -265,7 +266,8 @@
         "Cloud Service Management > Manage Cloud Service > Provide Cloud Service Support > Manage Problems"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

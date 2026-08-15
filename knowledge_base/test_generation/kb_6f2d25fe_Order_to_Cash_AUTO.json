@@ -159,7 +159,7 @@
         }
       ],
       "expected_final_outcome": "Collection work is successfully created for the overdue invoice and resolved, confirming that the Manage Collections Work process functions correctly end\u2011to\u2011end.",
-      "tc_id": "GAP-004",
+      "tc_id": "6f2d25fe-001",
       "scenario_id": "GAP-4",
       "requirement_id": "GAP-4",
       "l2_process": "Receivables > Manage Collections > Manage Collections Work",
@@ -167,7 +167,8 @@
         "Order to Cash > Receivables > Manage Collections > Manage Collections Work"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Process Customer Statements - Positive Flow",
@@ -238,7 +239,7 @@
         }
       ],
       "expected_final_outcome": "Customer statements are successfully processed for the specified period, statements are generated with accurate balances, and the status of each statement reflects 'Completed'.",
-      "tc_id": "GAP-014",
+      "tc_id": "6f2d25fe-002",
       "scenario_id": "GAP-14",
       "requirement_id": "GAP-14",
       "l2_process": "Receivables > Manage Accounts Receivable Balances > Process Statements",
@@ -246,7 +247,8 @@
         "Order to Cash > Receivables > Manage Accounts Receivable Balances > Process Statements"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

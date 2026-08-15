@@ -152,7 +152,7 @@
         }
       ],
       "expected_final_outcome": "Employee location updated successfully and reflected in the system",
-      "tc_id": "GAP-001",
+      "tc_id": "c0f27a05-001",
       "scenario_id": "GAP-1",
       "requirement_id": "GAP-1",
       "l2_process": "Employee Lifecycle > Manage Workforce Lifecycle > Change Location",
@@ -160,7 +160,8 @@
         "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Change Location"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Change Employee Working Hours",
@@ -221,7 +222,7 @@
         }
       ],
       "expected_final_outcome": "Employee's working hours are updated successfully and reflected in their employee record",
-      "tc_id": "GAP-002",
+      "tc_id": "c0f27a05-002",
       "scenario_id": "GAP-2",
       "requirement_id": "GAP-2",
       "l2_process": "Employee Lifecycle > Manage Workforce Lifecycle > Change Working Hours",
@@ -229,7 +230,8 @@
         "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Change Working Hours"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Manage Person Identifiers for External Applications",
@@ -290,7 +292,7 @@
         }
       ],
       "expected_final_outcome": "The person identifiers for the employee are managed successfully, including creation, update, and verification of the changes",
-      "tc_id": "GAP-003",
+      "tc_id": "c0f27a05-003",
       "scenario_id": "GAP-3",
       "requirement_id": "GAP-3",
       "l2_process": "Employee Lifecycle > Manage Workforce Lifecycle > Manage Person Identifiers for External Applications",
@@ -298,7 +300,8 @@
         "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Manage Person Identifiers for External Applications"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Add New Manager to Employee",
@@ -359,7 +362,7 @@
         }
       ],
       "expected_final_outcome": "New manager is successfully added to the employee's record and is displayed in the employee's details",
-      "tc_id": "GAP-004",
+      "tc_id": "c0f27a05-004",
       "scenario_id": "GAP-4",
       "requirement_id": "GAP-4",
       "l2_process": "Employee Lifecycle > Manage Workforce Lifecycle > Add or Change Manager",
@@ -367,7 +370,8 @@
         "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Add or Change Manager"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create and Manage Employee Journey",
@@ -428,7 +432,7 @@
         }
       ],
       "expected_final_outcome": "Employee journey is created, updated, and managed successfully, with all relevant details and milestones accurately reflected in the system",
-      "tc_id": "GAP-005",
+      "tc_id": "c0f27a05-005",
       "scenario_id": "GAP-5",
       "requirement_id": "GAP-5",
       "l2_process": "Employee Lifecycle > Manage Workforce Lifecycle > Manage Journeys",
@@ -436,7 +440,8 @@
         "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Manage Journeys"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Manage Records Retention Program",
@@ -497,7 +502,7 @@
         }
       ],
       "expected_final_outcome": "The records retention program details for the employee are updated successfully, and the changes are reflected in the system.",
-      "tc_id": "GAP-006",
+      "tc_id": "c0f27a05-006",
       "scenario_id": "GAP-6",
       "requirement_id": "GAP-6",
       "l2_process": "Employee Lifecycle > Manage Workforce Records > Manage Records Retention Program",
@@ -505,7 +510,8 @@
         "Hire to Retire > Employee Lifecycle > Manage Workforce Records > Manage Records Retention Program"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Manage Documents of Record",
@@ -567,7 +573,7 @@
         }
       ],
       "expected_final_outcome": "A document of record is successfully uploaded and managed for an employee, and the document details are accurately displayed",
-      "tc_id": "GAP-007",
+      "tc_id": "c0f27a05-007",
       "scenario_id": "GAP-7",
       "requirement_id": "GAP-7",
       "l2_process": "Employee Lifecycle > Manage Workforce Records > Manage Documents of Record",
@@ -575,7 +581,8 @@
         "Hire to Retire > Employee Lifecycle > Manage Workforce Records > Manage Documents of Record"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Update Employee Seniority Date",
@@ -628,7 +635,7 @@
         }
       ],
       "expected_final_outcome": "The employee's seniority date is updated successfully in the system",
-      "tc_id": "GAP-008",
+      "tc_id": "c0f27a05-008",
       "scenario_id": "GAP-8",
       "requirement_id": "GAP-8",
       "l2_process": "Employee Lifecycle > Manage Workforce Records > Manage Seniority Dates",
@@ -636,7 +643,8 @@
         "Hire to Retire > Employee Lifecycle > Manage Workforce Records > Manage Seniority Dates"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Verify Worker Directory Search and View",
@@ -689,7 +697,7 @@
         }
       ],
       "expected_final_outcome": "The Worker Directory search and view functionality works as expected, allowing users to search for workers and view their details, employment history, and job information",
-      "tc_id": "GAP-009",
+      "tc_id": "c0f27a05-009",
       "scenario_id": "GAP-9",
       "requirement_id": "GAP-9",
       "l2_process": "Employee Lifecycle > Manage Workforce Records > Use the Worker Directory",
@@ -697,7 +705,8 @@
         "Hire to Retire > Employee Lifecycle > Manage Workforce Records > Use the Worker Directory"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create and Manage Labor Union",
@@ -750,7 +759,7 @@
         }
       ],
       "expected_final_outcome": "A labor union and collective agreement are created and assigned to an employee successfully",
-      "tc_id": "GAP-010",
+      "tc_id": "c0f27a05-010",
       "scenario_id": "GAP-10",
       "requirement_id": "GAP-10",
       "l2_process": "Employee Lifecycle > Manage Labor Relations > Manage Labor Unions & Collective Agreements",
@@ -758,7 +767,8 @@
         "Hire to Retire > Employee Lifecycle > Manage Labor Relations > Manage Labor Unions & Collective Agreements"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

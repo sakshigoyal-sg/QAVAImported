@@ -171,7 +171,7 @@
         }
       ],
       "expected_final_outcome": "Intercompany transaction is successfully created, captured, posted, and the correct GL accounting entries are generated; the transaction appears in Manage Intercompany Transactions with status 'Posted' and reflects accurate financial impact",
-      "tc_id": "GAP-003",
+      "tc_id": "efc7da56-001",
       "scenario_id": "GAP-3",
       "requirement_id": "GAP-3",
       "l2_process": "Financial Control > Capture Transactions > Manage Intercompany Transactions",
@@ -179,7 +179,8 @@
         "Record to Report > Financial Control > Capture Transactions > Manage Intercompany Transactions"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Configure and Validate External Tax Partner Integration",
@@ -257,7 +258,7 @@
         }
       ],
       "expected_final_outcome": "External tax partner is successfully configured, activated, and communication with the tax service is validated; the partner appears as 'Active' with a successful connection test",
-      "tc_id": "GAP-014",
+      "tc_id": "efc7da56-002",
       "scenario_id": "GAP-14",
       "requirement_id": "GAP-14",
       "l2_process": "Financial Control > Manage Indirect Taxes > External Tax Partner Integration",
@@ -265,7 +266,8 @@
         "Record to Report > Financial Control > Manage Indirect Taxes > External Tax Partner Integration"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

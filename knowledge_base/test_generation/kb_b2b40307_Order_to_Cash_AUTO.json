@@ -158,7 +158,7 @@
         }
       ],
       "expected_final_outcome": "Late charges are successfully processed for overdue invoices, generating appropriate AR transactions and updating account balances without errors",
-      "tc_id": "GAP-007",
+      "tc_id": "b2b40307-001",
       "scenario_id": "GAP-7",
       "requirement_id": "GAP-7",
       "l2_process": "Receivables > Manage Accounts Receivable Balances > Process Late Charges",
@@ -166,7 +166,8 @@
         "Order to Cash > Receivables > Manage Accounts Receivable Balances > Process Late Charges"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }

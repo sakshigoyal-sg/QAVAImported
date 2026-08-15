@@ -81,7 +81,7 @@
   "test_cases": [
     {
       "s_no": 1,
-      "tc_id": "ORA-001",
+      "tc_id": "472c9bd7-001",
       "scenario_id": "TS-001",
       "requirement_id": "FR-001",
       "pillar": "Functional",
@@ -267,11 +267,12 @@
       "client_specific": "NO",
       "tpl_applicable": "NO",
       "coverage_status": "OK",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "s_no": 2,
-      "tc_id": "ORA-002",
+      "tc_id": "472c9bd7-002",
       "scenario_id": "TS-001",
       "requirement_id": "FR-001",
       "pillar": "Functional",
@@ -384,11 +385,12 @@
       "client_specific": "NO",
       "tpl_applicable": "NO",
       "coverage_status": "OK",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "s_no": 3,
-      "tc_id": "ORA-003",
+      "tc_id": "472c9bd7-003",
       "scenario_id": "TS-001",
       "requirement_id": "FR-001",
       "pillar": "Functional",
@@ -510,11 +512,12 @@
       "client_specific": "NO",
       "tpl_applicable": "NO",
       "coverage_status": "OK",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "s_no": 4,
-      "tc_id": "ORA-004",
+      "tc_id": "472c9bd7-004",
       "scenario_id": "TS-001",
       "requirement_id": "FR-001",
       "pillar": "Functional",
@@ -637,11 +640,12 @@
       "client_specific": "NO",
       "tpl_applicable": "NO",
       "coverage_status": "OK",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "s_no": 5,
-      "tc_id": "ORA-005",
+      "tc_id": "472c9bd7-005",
       "scenario_id": "TS-001",
       "requirement_id": "FR-001",
       "pillar": "Security",
@@ -710,11 +714,12 @@
       "client_specific": "NO",
       "tpl_applicable": "NO",
       "coverage_status": "OK",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "s_no": 6,
-      "tc_id": "ORA-006",
+      "tc_id": "472c9bd7-006",
       "scenario_id": "TS-001",
       "requirement_id": "FR-002",
       "pillar": "Functional",
@@ -837,11 +842,12 @@
       "client_specific": "NO",
       "tpl_applicable": "NO",
       "coverage_status": "OK",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "s_no": 7,
-      "tc_id": "ORA-007",
+      "tc_id": "472c9bd7-007",
       "scenario_id": "TS-001",
       "requirement_id": "FR-002",
       "pillar": "Functional",
@@ -955,11 +961,12 @@
       "client_specific": "NO",
       "tpl_applicable": "NO",
       "coverage_status": "OK",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "s_no": 8,
-      "tc_id": "ORA-008",
+      "tc_id": "472c9bd7-008",
       "scenario_id": "TS-001",
       "requirement_id": "FR-002",
       "pillar": "Functional",
@@ -1080,11 +1087,12 @@
       "client_specific": "NO",
       "tpl_applicable": "NO",
       "coverage_status": "OK",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "s_no": 9,
-      "tc_id": "ORA-009",
+      "tc_id": "472c9bd7-009",
       "scenario_id": "TS-001",
       "requirement_id": "FR-002",
       "pillar": "Functional",
@@ -1206,11 +1214,12 @@
       "client_specific": "NO",
       "tpl_applicable": "NO",
       "coverage_status": "OK",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "s_no": 10,
-      "tc_id": "ORA-010",
+      "tc_id": "472c9bd7-010",
       "scenario_id": "TS-001",
       "requirement_id": "FR-002",
       "pillar": "Security",
@@ -1279,7 +1288,8 @@
       "client_specific": "NO",
       "tpl_applicable": "NO",
       "coverage_status": "OK",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ],
   "review_status": "approved",

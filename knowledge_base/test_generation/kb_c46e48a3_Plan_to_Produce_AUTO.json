@@ -145,7 +145,7 @@
         }
       ],
       "expected_final_outcome": "A new production scheduling process is created, saved, appears in the list, and can be successfully released without errors",
-      "tc_id": "GAP-001",
+      "tc_id": "c46e48a3-001",
       "scenario_id": "GAP-1",
       "requirement_id": "GAP-1",
       "l2_process": "Supply Chain Planning > Manage Production Scheduling > Maintain Production Scheduling Process",
@@ -153,7 +153,8 @@
         "Plan to Produce > Supply Chain Planning > Manage Production Scheduling > Maintain Production Scheduling Process"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create Production Scheduling Input - Positive Flow",
@@ -207,7 +208,7 @@
         }
       ],
       "expected_final_outcome": "A new Production Scheduling Input is successfully created and displayed in the Manage Production Scheduling Inputs list with correct details",
-      "tc_id": "GAP-002",
+      "tc_id": "c46e48a3-002",
       "scenario_id": "GAP-2",
       "requirement_id": "GAP-2",
       "l2_process": "Supply Chain Planning > Manage Production Scheduling > Manage Production Scheduling Inputs",
@@ -215,7 +216,8 @@
         "Plan to Produce > Supply Chain Planning > Manage Production Scheduling > Manage Production Scheduling Inputs"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create Production Schedule for a Work Order",
@@ -285,7 +287,7 @@
         }
       ],
       "expected_final_outcome": "The work order WO12345 has a production schedule created with the specified dates and quantity, and the schedule appears with status 'Scheduled' in the work order details",
-      "tc_id": "GAP-003",
+      "tc_id": "c46e48a3-003",
       "scenario_id": "GAP-3",
       "requirement_id": "GAP-3",
       "l2_process": "Supply Chain Planning > Manage Production Scheduling > Schedule Production",
@@ -293,7 +295,8 @@
         "Plan to Produce > Supply Chain Planning > Manage Production Scheduling > Schedule Production"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create and Activate Backlog Planning Process",
@@ -371,7 +374,7 @@
         }
       ],
       "expected_final_outcome": "A new backlog planning process named TEST_BACKLOG_01 is successfully created, activated, and ready to be executed without any errors",
-      "tc_id": "GAP-004",
+      "tc_id": "c46e48a3-004",
       "scenario_id": "GAP-4",
       "requirement_id": "GAP-4",
       "l2_process": "Supply Chain Planning > Manage Backlog Planning > Maintain Backlog Planning Process",
@@ -379,7 +382,8 @@
         "Plan to Produce > Supply Chain Planning > Manage Backlog Planning > Maintain Backlog Planning Process"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Execute Backlog Planning - Verify Successful Run",
@@ -449,7 +453,7 @@
         }
       ],
       "expected_final_outcome": "Backlog planning executes successfully, status changes to Completed, and accurate planning results are available for review",
-      "tc_id": "GAP-005",
+      "tc_id": "c46e48a3-005",
       "scenario_id": "GAP-5",
       "requirement_id": "GAP-5",
       "l2_process": "Supply Chain Planning > Manage Backlog Planning > Execute Backlog Planning",
@@ -457,7 +461,8 @@
         "Plan to Produce > Supply Chain Planning > Manage Backlog Planning > Execute Backlog Planning"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create and Activate Sales & Operations Planning Process",
@@ -576,7 +581,7 @@
         }
       ],
       "expected_final_outcome": "Sales and Operations Planning process 'SOP_Process_Apr2026' is successfully created, saved as Draft, activated, and appears with Status = Active in the Maintain Sales and Operations Planning Process list",
-      "tc_id": "GAP-006",
+      "tc_id": "c46e48a3-006",
       "scenario_id": "GAP-6",
       "requirement_id": "GAP-6",
       "l2_process": "Supply Chain Planning > Manage Sales and Operations Planning > Maintain Sales and Operations Planning Process",
@@ -584,7 +589,8 @@
         "Plan to Produce > Supply Chain Planning > Manage Sales and Operations Planning > Maintain Sales and Operations Planning Process"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create Sales and Operations Planning Input - Forecast",
@@ -646,7 +652,7 @@
         }
       ],
       "expected_final_outcome": "A new forecast input for product PROD-001 at Warehouse A for Q3 2026 is successfully created, saved, and displayed in the Manage Sales and Operations Planning Inputs list with correct values and status",
-      "tc_id": "GAP-007",
+      "tc_id": "c46e48a3-007",
       "scenario_id": "GAP-7",
       "requirement_id": "GAP-7",
       "l2_process": "Supply Chain Planning > Manage Sales and Operations Planning > Manage Sales and Operations Planning Inputs",
@@ -654,7 +660,8 @@
         "Plan to Produce > Supply Chain Planning > Manage Sales and Operations Planning > Manage Sales and Operations Planning Inputs"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Create and Run Sales & Operations Plan",
@@ -732,7 +739,7 @@
         }
       ],
       "expected_final_outcome": "The Sales and Operations Plan SOP_Test_Plan_001 is successfully created, executed, and shows the correct planned sales quantity with a final status of 'Completed'",
-      "tc_id": "GAP-008",
+      "tc_id": "c46e48a3-008",
       "scenario_id": "GAP-8",
       "requirement_id": "GAP-8",
       "l2_process": "Supply Chain Planning > Manage Sales and Operations Planning > Manage Sales and Operations Plans",
@@ -740,7 +747,8 @@
         "Plan to Produce > Supply Chain Planning > Manage Sales and Operations Planning > Manage Sales and Operations Plans"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Simulate Sales and Operations Plan Changes - Positive Flow",
@@ -811,7 +819,7 @@
         }
       ],
       "expected_final_outcome": "The Sales and Operations Plan is successfully simulated with the specified forecast scenario, resulting in updated demand figures, and the simulation is saved without errors.",
-      "tc_id": "GAP-009",
+      "tc_id": "c46e48a3-009",
       "scenario_id": "GAP-9",
       "requirement_id": "GAP-9",
       "l2_process": "Supply Chain Planning > Manage Sales and Operations Planning > Simulate Sales and Operations Plan Changes",
@@ -819,7 +827,8 @@
         "Plan to Produce > Supply Chain Planning > Manage Sales and Operations Planning > Simulate Sales and Operations Plan Changes"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     },
     {
       "tc_name": "Analyze Sales and Operations Plan - Positive Flow",
@@ -897,7 +906,7 @@
         }
       ],
       "expected_final_outcome": "Sales and Operations Plan analysis runs without errors and presents accurate KPI results for the selected horizon, version, and organization",
-      "tc_id": "GAP-010",
+      "tc_id": "c46e48a3-010",
       "scenario_id": "GAP-10",
       "requirement_id": "GAP-10",
       "l2_process": "Supply Chain Planning > Manage Sales and Operations Planning > Analyze Sales and Operations Plan",
@@ -905,7 +914,8 @@
         "Plan to Produce > Supply Chain Planning > Manage Sales and Operations Planning > Analyze Sales and Operations Plan"
       ],
       "source": "l3_gap_closure",
-      "feature_tags": []
+      "feature_tags": [],
+      "lifecycle_status": "Generated"
     }
   ]
 }
