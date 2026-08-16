@@ -9,6 +9,7 @@ import asyncio
 import io
 import json
 import logging
+import math
 import os
 import re
 import time
@@ -35,7 +36,7 @@ from fastapi import BackgroundTasks, Depends, FastAPI, File, Form, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel, Field, field_validator
+from pydantic import BaseModel, Field, ValidationError, field_validator
 from typing import Literal
 
 import core.database as _db
@@ -7866,91 +7867,381 @@ async def kb_reject(
 
 
 # ── Phase 3: Test Execution Feedback Loop ─────────────────────────────────────
+# Wave 0 / Packet 0.1 v2 (ADR-047, supersedes ADR-038's design — a second
+# review found ADR-038's single-global-secret design let any caller with the
+# shared secret claim any project_id via the request body). Each authorized
+# sender is now a row in webhook_sources (provisioned via
+# scripts/create_webhook_source.py, not an API/admin-UI route — none exists
+# in Wave 0), scoped to exactly one project + provider. Authorization comes
+# from that row's server-side config; nothing in the request itself is ever
+# trusted for project_id/provider. This is a first-version custom-runner
+# protocol — no compatibility claim is made for Jira Xray/Zephyr Scale/
+# qTest's own webhook-signing conventions, which may differ; a real
+# integration with any of them would need its own source-specific adapter.
+
+_ALLOWED_WEBHOOK_PROVIDERS = ("jira", "zephyr", "qtest", "custom")
+
+
+class ExecutionWebhookPayload(BaseModel):
+    """Rejects non-object JSON (a JSON array fails Pydantic's dict-shaped
+    validation, not a raw TypeError — mapped to a controlled 400 by the
+    route, never a 500) and any unknown provider/status/oversized value."""
+    delivery_id:  str             = Field(..., min_length=1, max_length=200)
+    # None (the field omitted entirely), not a "custom" default — a default
+    # here would make the route's project_id/provider mismatch check always
+    # fire for any real non-custom source (e.g. one provisioned with
+    # --provider jira) that correctly omits this genuinely-optional field,
+    # rejecting every one of its deliveries with a misleading 403.
+    provider:     Optional[str]   = None
+    project_id:   Optional[int]   = None  # optional cross-check only — see the route's own note
+    test_case_id: str             = Field(..., min_length=1, max_length=200)
+    kb_entry_id:  str             = Field(default="", max_length=200)
+    status:       str             = Field(...)
+    run_id:       str             = Field(default="", max_length=200)
+    metadata:     dict            = Field(default_factory=dict)
+
+    @field_validator("provider", "status", mode="before")
+    @classmethod
+    def _lower(cls, v):
+        return str(v).lower() if v is not None else v
+
+    @field_validator("provider")
+    @classmethod
+    def _provider_allowed(cls, v):
+        if v is not None and v not in _ALLOWED_WEBHOOK_PROVIDERS:
+            raise ValueError(f"unknown provider: {v!r}")
+        return v
+
+    @field_validator("status")
+    @classmethod
+    def _status_allowed(cls, v):
+        if v not in ("pass", "fail", "blocked"):
+            raise ValueError("status must be pass|fail|blocked")
+        return v
+
+
+def _webhook_reject(reason: str) -> HTTPException:
+    """401 for every auth failure — never distinguishes 'bad signature' from
+    'expired timestamp' from 'unknown source' in the response, so an attacker
+    probing the endpoint can't use the error to narrow down what's wrong. The
+    real reason goes to structured logs only (logger, not the DB) — an
+    unauthenticated caller must never be able to grow execution_webhook_events
+    by spamming failed attempts; see claim_webhook_event's docstring in
+    core/database.py for the same boundary from the write side."""
+    return HTTPException(status_code=401, detail="Webhook authentication failed")
+
+
+async def _authenticate_webhook_source(request: Request, raw_body: bytes) -> dict:
+    """Returns the webhook_sources row (decrypted secret(s) included) on
+    success — its project_id/provider are what the rest of the request is
+    authorized to touch. Raises HTTPException(401) on any failure. Signature
+    is HMAC-SHA256 over f"{timestamp}.{raw_body}" using the source's own
+    secret (current, or previous if within its rotation grace window) —
+    binding the timestamp into the signed material prevents replaying an old
+    signature with a freshly-forged timestamp header."""
+    import hashlib
+    import hmac as _hmac
+
+    source_id = request.headers.get("X-Webhook-Source-Id", "")
+    signature = request.headers.get("X-Webhook-Signature", "")
+    timestamp_header = request.headers.get("X-Webhook-Timestamp", "")
+    if not source_id or not signature or not timestamp_header:
+        raise _webhook_reject("missing_header")
+
+    try:
+        timestamp = float(timestamp_header)
+    except ValueError:
+        raise _webhook_reject("malformed_timestamp")
+    # float() also accepts "nan"/"inf"/"-inf", and abs(now - nan) > tolerance is
+    # always False (NaN comparisons never succeed) — that would silently disable
+    # the replay window instead of rejecting the header, so reject explicitly.
+    if not math.isfinite(timestamp):
+        raise _webhook_reject("malformed_timestamp")
+
+    tolerance = settings.execution_webhook_timestamp_tolerance_seconds
+    if abs(time.time() - timestamp) > tolerance:
+        logger.warning("[Webhook] rejected: timestamp_out_of_tolerance, source_id=%s", source_id)
+        raise _webhook_reject("timestamp_out_of_tolerance")
+
+    source = await _db.get_webhook_source(source_id)
+    if not source:
+        logger.warning("[Webhook] rejected: unknown_source, source_id=%s", source_id)
+        raise _webhook_reject("unknown_source")
+
+    signed_material = f"{timestamp_header}.".encode() + raw_body
+    # Case-fold the caller-supplied signature — some HMAC-hexdigest client
+    # libraries emit uppercase hex by default, and there's no security cost
+    # to accepting either case (this is a protocol we define, not one we're
+    # matching against a fixed external spec).
+    signature_lower = signature.lower()
+    expected_current = _hmac.new(source["secret"].encode(), signed_material, hashlib.sha256).hexdigest()
+    # constant-time compare — a naive == leaks timing info about how many
+    # leading bytes matched, letting an attacker brute-force the signature
+    # byte-by-byte instead of needing the whole secret at once.
+    ok = _hmac.compare_digest(expected_current, signature_lower)
+    if not ok and source.get("previous_secret") and (source.get("previous_secret_expires_at") or 0) > time.time():
+        expected_previous = _hmac.new(source["previous_secret"].encode(), signed_material, hashlib.sha256).hexdigest()
+        ok = _hmac.compare_digest(expected_previous, signature_lower)
+    if not ok:
+        logger.warning("[Webhook] rejected: signature_mismatch, source_id=%s", source_id)
+        raise _webhook_reject("signature_mismatch")
+
+    await _db.touch_webhook_source(source_id)
+    return source
+
+
+# Per-source sliding-window rate limit, in-memory. Adequate for this
+# single-instance deployment (docs/architecture/wave0-baseline.md) — a
+# multi-instance deployment needs a shared store (Redis) instead; that's a
+# Wave 1+ gap, not solved here.
+_webhook_rate_limit_hits: dict = {}
+
+
+# Per-(project, tc_id) in-process lock. Closes a real lost-update race: two
+# genuinely concurrent deliveries for the SAME test case (different
+# delivery_id, so claim_webhook_event's idempotency doesn't dedupe them)
+# both read execution_count=N, both compute N+1 in Python, both write N+1 —
+# one increment silently lost, since KnowledgeGraph.add_entity()'s upsert
+# replaces the whole props_json key rather than doing an atomic +1 in SQL.
+# Single-instance-only, same as the rate limiter above — a multi-process
+# deployment needs this serialized at the DB layer instead (Wave 1+, tracked
+# alongside the add_entity swallowed-failure issue this packet also found).
+_webhook_tc_locks: dict = {}
+
+
+def _get_webhook_tc_lock(project_id: int, tc_id: str) -> "asyncio.Lock":
+    import asyncio
+    key = (project_id, tc_id)
+    lock = _webhook_tc_locks.get(key)
+    if lock is None:
+        lock = asyncio.Lock()
+        _webhook_tc_locks[key] = lock
+    return lock
+
+
+def _check_webhook_rate_limit(source_id: str) -> bool:
+    now = time.time()
+    hits = _webhook_rate_limit_hits.setdefault(source_id, [])
+    while hits and hits[0] < now - 60:
+        hits.pop(0)
+    if len(hits) >= settings.execution_webhook_rate_limit_per_minute:
+        return False
+    hits.append(now)
+    return True
+
+
+def _update_kb_confidence_for_webhook(kb_entry_id: str, project_id: int, pass_rate: float) -> None:
+    """Applies the pass-rate confidence blend only if the KB entry itself
+    either carries no project_id (a global/shared entry — most of today's KB;
+    see core/knowledge_base.py's get_review_queue for the same optional-field
+    convention) or one matching this webhook's authorized project. Never
+    touches an entry belonging to a different project."""
+    from core.knowledge_base import KnowledgeBase, SUBDIR_IA, SUBDIR_TG, SUBDIR_TR, SUBDIR_VA
+    kb = KnowledgeBase()
+    for sub in (SUBDIR_TG, SUBDIR_IA, SUBDIR_VA, SUBDIR_TR):
+        for f in sub.glob("*.json"):
+            try:
+                entry = json.loads(f.read_text())
+            except Exception:
+                continue
+            if entry.get("kb_id") != kb_entry_id:
+                continue
+            entry_project_id = entry.get("project_id")
+            if entry_project_id not in (None, "") and str(entry_project_id) != str(project_id):
+                return  # KB entry belongs to a different project — never touch it
+            old_conf = entry.get("confidence", 0.8)
+            new_conf = round(0.7 * old_conf + 0.3 * pass_rate, 3)
+            kb.update_confidence(kb_entry_id, new_conf)
+            return
+
 
 @app.post("/api/webhooks/execution")
-async def execution_webhook(body: dict):
+async def execution_webhook(request: Request):
     """
-    Provider-agnostic webhook for test execution results.
-    Accepts payloads from Jira Xray, Zephyr Scale, qTest, or custom runners.
-    Updates KG entity pass/fail counts and KB confidence.
+    Provider-agnostic webhook for test execution results. Updates KG entity
+    pass/fail counts and KB confidence. See the module comment above this
+    route for the authorization model (source-registry-based, not
+    body-based) and its vendor-compatibility scope (custom-runner protocol,
+    not verified against Jira Xray/Zephyr/qTest's own conventions).
+
+    Headers: X-Webhook-Source-Id, X-Webhook-Signature (hex), X-Webhook-Timestamp
+    (unix epoch seconds).
 
     Body: {
-        provider: "zephyr"|"jira"|"qtest"|"custom",
+        delivery_id: str,        # required — the SENDER's own stable event/delivery
+                                  # ID, not derived from the timestamp, so a retry
+                                  # with a fresh timestamp is still recognized as
+                                  # the same event (idempotency key is
+                                  # (source_id, delivery_id))
+        provider: "jira"|"zephyr"|"qtest"|"custom",   # optional cross-check only
+        project_id: int,         # optional cross-check only
         test_case_id: str,
-        kb_entry_id: str,       # optional — used to update KB confidence
+        kb_entry_id: str,        # optional — used to update KB confidence
         status: "pass"|"fail"|"blocked",
         run_id: str,
         metadata: {...}
     }
+
+    project_id/provider in the body are NEVER authoritative — if present,
+    they must match the authenticated source's own configured project_id/
+    provider, or the request is rejected. This is what actually prevents a
+    source authenticated for one project from touching another project's
+    data, not the body's own claim.
+
+    Retry-safety of the KG-then-KB sequence (ADR-047/048 follow-up): the KG
+    counter mutation and the KB confidence update are still two separate
+    writes, but each is now independently retry-safe — claim_webhook_event's
+    kg_applied/kb_applied flags (set via mark_webhook_event_kg_applied and
+    mark_webhook_event_kb_applied right after each step succeeds) tell a
+    retried attempt to skip whichever step already landed on a prior
+    attempt, instead of redoing it. This matters for both directions: redoing
+    the KG step would double-count an execution; redoing the KB step would
+    double-apply its confidence blend (`0.7*old + 0.3*new`, NOT idempotent —
+    it reads the KB's current confidence fresh each call, so a naive re-run
+    blends an already-blended value). See tests/test_webhook_security.py::
+    test_retry_after_kb_step_failure_does_not_double_count_kg.
+
+    Known limitation, not solved here: the two writes are still not a single
+    atomic transaction (see docs/DECISIONS.md ADR-041/ADR-042) — a crash
+    between the KG write and mark_webhook_event_kg_applied would still be
+    retried as if the KG write never happened (safe: it just re-applies an
+    idempotent increment once more before being marked applied). What's
+    fixed is specifically the case this packet's review flagged: a *later*
+    step failing after the KG write is already durably marked applied. The
+    target fix for true cross-store atomicity is still ADR-041's
+    KG-projection refactor, tracked as Wave 1 work, not this packet's scope.
     """
     from core.knowledge_graph import KnowledgeGraph, EntityType
-    from core.knowledge_base import KnowledgeBase
 
-    provider       = body.get("provider", "custom")
-    tc_id          = body.get("test_case_id", "")
-    kb_entry_id    = body.get("kb_entry_id", "")
-    status         = body.get("status", "").lower()
-    run_id         = body.get("run_id", "")
+    content_length = request.headers.get("content-length")
+    if content_length and content_length.isdigit() and int(content_length) > settings.execution_webhook_max_body_bytes:
+        raise HTTPException(status_code=413, detail="Payload too large")
+    raw_body = await request.body()
+    if len(raw_body) > settings.execution_webhook_max_body_bytes:
+        raise HTTPException(status_code=413, detail="Payload too large")
 
-    if not tc_id or status not in ("pass", "fail", "blocked"):
-        raise HTTPException(status_code=400, detail="test_case_id and valid status required")
+    source = await _authenticate_webhook_source(request, raw_body)
+    source_id = source["source_id"]
+
+    if not _check_webhook_rate_limit(source_id):
+        raise HTTPException(status_code=429, detail="Rate limit exceeded for this webhook source")
+
+    try:
+        parsed = json.loads(raw_body or b"{}")
+    except json.JSONDecodeError:
+        await _db.record_webhook_rejection(source_id, source["provider"], source["project_id"], "invalid_json")
+        raise HTTPException(status_code=400, detail="Invalid JSON body")
+
+    try:
+        payload = ExecutionWebhookPayload.model_validate(parsed)
+    except ValidationError:
+        await _db.record_webhook_rejection(source_id, source["provider"], source["project_id"], "schema_validation_failed")
+        raise HTTPException(status_code=400, detail="Payload failed schema validation") from None
+
+    # Authorization is this source row's own project_id/provider — never the
+    # body's. A body-supplied value that disagrees is rejected outright
+    # rather than silently ignored, so a misconfigured/misdirected sender is
+    # caught rather than masked.
+    if payload.project_id is not None and payload.project_id != source["project_id"]:
+        await _db.record_webhook_rejection(source_id, source["provider"], source["project_id"], "project_mismatch")
+        raise HTTPException(status_code=403, detail="project_id does not match this source's authorized project")
+    if payload.provider is not None and payload.provider != source["provider"]:
+        await _db.record_webhook_rejection(source_id, payload.provider, source["project_id"], "provider_mismatch")
+        raise HTTPException(status_code=403, detail="provider does not match this source's authorized provider")
+
+    project_id = source["project_id"]
+    provider = source["provider"]
+    project_id_str = str(project_id)
+
+    claim = await _db.claim_webhook_event(
+        source_id, payload.delivery_id, provider, project_id,
+        payload.test_case_id, payload.run_id, payload.status,
+        stale_processing_seconds=settings.execution_webhook_stale_processing_seconds,
+    )
+    if not claim["claimed"]:
+        if claim.get("in_flight"):
+            raise HTTPException(status_code=409, detail="This delivery is already being processed")
+        # PROCESSED -> idempotent success, no re-mutation. FAILED/stale-PROCESSING
+        # rows are claimed=True with retry=True instead, and fall through below.
+        return {"success": True, "duplicate": True, "test_case_id": payload.test_case_id, "run_id": payload.run_id}
 
     kg = KnowledgeGraph()
+    matched = None
+    try:
+        # Serializes concurrent deliveries for the SAME test case within this
+        # process — closes a real lost-update race (two different delivery_ids
+        # for the same tc_id, so idempotency doesn't dedupe them, both read
+        # execution_count=N and both write N+1, one increment lost) found
+        # during review. Single-instance-only, same documented scope as the
+        # rate limiter above.
+        async with _get_webhook_tc_lock(project_id, payload.test_case_id):
+            if not claim.get("kg_applied"):
+                matched = kg.find_entity_by_prop(EntityType.TEST_CASE, project_id_str, "tc_id", payload.test_case_id)
+                if matched is None:
+                    await _db.mark_webhook_event_failed(source_id, payload.delivery_id, "test_case_not_in_project")
+                    raise HTTPException(status_code=404, detail="test_case_id not found in this source's authorized project")
 
-    # Update TC execution metrics in KG props
-    tcs = kg.find_entities(EntityType.TEST_CASE, limit=500)
-    matched = next((tc for tc in tcs if tc.get("props", {}).get("tc_id") == tc_id), None)
-    if matched:
-        props = matched.get("props", {})
-        props["execution_count"] = props.get("execution_count", 0) + 1
-        if status == "pass":
-            props["pass_count"] = props.get("pass_count", 0) + 1
-        elif status == "fail":
-            props["fail_count"] = props.get("fail_count", 0) + 1
-        props["last_execution_status"] = status
-        kg.add_entity(
-            EntityType(matched["type"]),
-            matched["name"],
-            props=props,
-            project_id=matched.get("project_id", ""),
-            entity_id=matched["id"],
-        )
+                props = matched.get("props", {})
+                props["execution_count"] = props.get("execution_count", 0) + 1
+                if payload.status == "pass":
+                    props["pass_count"] = props.get("pass_count", 0) + 1
+                elif payload.status == "fail":
+                    props["fail_count"] = props.get("fail_count", 0) + 1
+                props["last_execution_status"] = payload.status
+                # add_entity() now raises KGWriteError on a genuine write failure
+                # (core/knowledge_graph/graph.py, ADR-047 follow-up) instead of
+                # silently swallowing it — that propagates straight to this
+                # function's own except block below, which marks the event FAILED
+                # for a real retry. No local verify-after-write re-read needed
+                # anymore; a successful call here means the write is durable.
+                kg.add_entity(
+                    EntityType(matched["type"]), matched["name"], props=props,
+                    project_id=matched.get("project_id", ""), entity_id=matched["id"],
+                )
+                # Record that THIS delivery's KG increment has landed BEFORE
+                # attempting the KB step below — if the KB step then throws, a
+                # retry sees kg_applied=True and skips straight back here
+                # without redoing the increment (see claim_webhook_event's and
+                # mark_webhook_event_kg_applied's docstrings in core/database.py).
+                await _db.mark_webhook_event_kg_applied(source_id, payload.delivery_id)
+            else:
+                # A prior attempt for this exact delivery_id already applied the
+                # KG increment (claim_webhook_event told us so) — only re-derive
+                # `matched` for the response's tc_matched field, never re-mutate.
+                matched = kg.find_entity_by_prop(EntityType.TEST_CASE, project_id_str, "tc_id", payload.test_case_id)
 
-    # Update KB confidence based on pass rate
-    if kb_entry_id:
-        kb = KnowledgeBase()
-        # Find TC execution stats for this KB entry
-        entry_tcs = [tc for tc in tcs if tc.get("props", {}).get("kb_entry_id") == kb_entry_id]
-        if entry_tcs:
-            total_runs = sum(tc.get("props", {}).get("execution_count", 0) for tc in entry_tcs)
-            total_pass = sum(tc.get("props", {}).get("pass_count", 0)      for tc in entry_tcs)
-            if total_runs > 0:
-                pass_rate = total_pass / total_runs
-                # Blend: 70% current confidence + 30% pass_rate signal
-                try:
-                    import json as _json
-                    from pathlib import Path as _Path
-                    kb_dir = _Path(__file__).parent / "knowledge_base"
-                    for sub in ["test_generation", "impact_analysis"]:
-                        for f in (kb_dir / sub).glob("*.json"):
-                            try:
-                                entry = _json.loads(f.read_text())
-                                if entry.get("kb_id") == kb_entry_id:
-                                    old_conf = entry.get("confidence", 0.8)
-                                    new_conf = round(0.7 * old_conf + 0.3 * pass_rate, 3)
-                                    kb.update_confidence(kb_entry_id, new_conf)
-                                    break
-                            except Exception:
-                                pass
-                except Exception:
-                    pass
+            # Guarded the same way as the KG step, and for the same reason: the
+            # confidence blend in _update_kb_confidence_for_webhook is NOT
+            # idempotent (it reads the KB's current confidence fresh each
+            # call), so if THIS step already succeeded on a prior attempt for
+            # this exact delivery_id (recorded via mark_webhook_event_kb_applied
+            # — e.g. mark_webhook_event_processed itself then failed, causing a
+            # retry) and it ran again here, it would blend an already-blended
+            # value a second time and silently drift the stored confidence.
+            if not claim.get("kb_applied") and payload.kb_entry_id:
+                entry_tcs = kg.find_entities_by_prop(EntityType.TEST_CASE, project_id_str, "kb_entry_id", payload.kb_entry_id)
+                if entry_tcs:
+                    total_runs = sum(tc["props"].get("execution_count", 0) for tc in entry_tcs)
+                    total_pass = sum(tc["props"].get("pass_count", 0) for tc in entry_tcs)
+                    if total_runs > 0:
+                        _update_kb_confidence_for_webhook(payload.kb_entry_id, project_id, total_pass / total_runs)
+                await _db.mark_webhook_event_kb_applied(source_id, payload.delivery_id)
+
+        await _db.mark_webhook_event_processed(source_id, payload.delivery_id)
+    except HTTPException:
+        raise
+    except Exception as e:
+        await _db.mark_webhook_event_failed(source_id, payload.delivery_id, str(e)[:500])
+        logger.error("[Webhook] processing failed, source_id=%s delivery_id=%s: %s",
+                     source_id, payload.delivery_id, e)
+        raise HTTPException(status_code=500, detail="Processing failed — safe to retry with the same delivery_id")
 
     return {
         "success": True,
         "provider": provider,
-        "test_case_id": tc_id,
-        "status": status,
-        "run_id": run_id,
+        "test_case_id": payload.test_case_id,
+        "status": payload.status,
+        "run_id": payload.run_id,
         "tc_matched": matched is not None,
     }
 

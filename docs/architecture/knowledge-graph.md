@@ -86,6 +86,28 @@ observation's origin is `"manual_correction"` — JSON-patch's "absent key =
 unchanged" semantics make it sticky once true. `add_edge()` follows the same
 atomic-upsert pattern for edge `weight`.
 
+**Write failures raise, they are never swallowed** (2026-08-16, ADR-047
+follow-up). Both functions raise `graph.py::KGWriteError` if the underlying
+SQL genuinely fails to persist — never silently log-and-return an id for
+data that isn't actually in the table. `_conn()` sets an explicit 10s
+`sqlite3.connect(timeout=...)` (up from Python's 5s default) — this module's
+sync `sqlite3` connection shares `data/portal.db` with the rest of the
+codebase's async `aiosqlite` connections, and real lock contention under
+concurrent writers is confirmed by `tests/test_webhook_security.py`'s
+concurrent-delivery test, not a hypothetical. Deliberately **no** additional
+manual retry loop on top of that: `timeout=` already maps to SQLite's own
+internal `sqlite3_busy_timeout` retry-and-block behavior at the C level, so
+a second Python-level retry-with-`time.sleep()` would only add more
+synchronous blocking time on top of an already-blocking wait — and since
+`add_entity`/`add_edge` are called synchronously from `app.py`'s async
+`execution_webhook` route (not via `asyncio.to_thread`), any such block
+stalls the *whole* event loop, not just the one request, for its duration.
+Callers that can tolerate one entity failing
+inside a larger batch (`seed_from_kb_entry()`, `core/knowledge_graph/
+ingestion.py::submit_observations()`) catch `KGWriteError` per-write and
+continue; callers that need the write to have happened (`app.py::
+execution_webhook`) let it propagate to their own error handling.
+
 ## Evidence: two-layer split
 
 - **`evidence_queries.py`** — reads the graph. Pure query functions:
@@ -145,6 +167,31 @@ only in producer discipline. New producers for project-scoped entity types
 must always pass a real `project_id`; treat a missing one as a bug, not a
 default.
 
+## Exact-match lookups for write paths: `find_entity_by_prop`/`find_entities_by_prop`
+
+Added 2026-08-16 (Wave 0 / Packet 0.1 v2, ADR-047) for `app.py::execution_webhook`,
+which needed a lookup that does **not** have `find_entities`'s two write-unsafe
+properties above: the `OR project_id=''` global fallback, and the default
+100/500-row `LIMIT` (a real bug this same packet found — a project with
+>500 `TEST_CASE` entities could silently fail to find a valid one via
+`find_entities(limit=500)`'s scan-then-filter pattern).
+
+- `find_entity_by_prop(entity_type, project_id, prop_key, prop_value)` — exact
+  single-row match on one `props_json` key via SQLite's JSON1 `json_extract`,
+  scoped to exactly one project (no global fallback), no row cap, deterministic
+  (`ORDER BY created_at DESC` breaks ties on duplicate `prop_value` by
+  preferring the newest row — doesn't fix the underlying duplicate-data case,
+  e.g. a regenerated test case whose old entity was never cleaned up, just
+  makes the read predictable instead of dependent on SQLite's scan order).
+- `find_entities_by_prop(...)` — the same query without `LIMIT 1`, for
+  aggregation callers that need every matching entity in a project (e.g.
+  summing pass/fail counts across every `TEST_CASE` sharing one `kb_entry_id`).
+
+**Use these, not `find_entities`, for any new write path that needs to look
+up a specific entity by a props field** — `find_entities`'s global-fallback
+and capped-scan behavior are correct for its own read/traversal use cases,
+not for a caller about to mutate what it finds.
+
 ## Architectural invariants
 
 These are rules, not all-mechanically-enforced today — status noted per rule:
@@ -184,12 +231,15 @@ These are rules, not all-mechanically-enforced today — status noted per rule:
 4. **Derived status comes from evidence** *(implemented)* —
    `core/evidence_engine.py`'s aggregation functions compute status from
    stored evidence; nothing hardcodes or short-circuits a status independent
-   of the evidence it's derived from. Caveat: `graph.py::add_entity` catches
-   write failures and only logs a warning (`except Exception as e:
-   logger.warning(...)`) rather than raising — a silently failed write means
-   evidence that was supposed to exist doesn't, with no signal to the
-   caller. Aggregation is correct given the evidence actually stored; it has
-   no way to know if evidence silently failed to be stored.
+   of the evidence it's derived from. As of 2026-08-16 (ADR-047 follow-up),
+   `graph.py::add_entity`/`add_edge` raise `KGWriteError` on a genuine write
+   failure instead of silently logging and returning as if it succeeded (see
+   "Atomic upsert" above) — a caller now always gets a signal when evidence
+   didn't actually get stored. Aggregation itself still has no way to
+   retroactively know about writes that failed and were silently *caught and
+   dropped* by an upstream caller (e.g. a best-effort batch producer that
+   deliberately continues past one failed entity) — that's a caller-level
+   trade-off, not a gap in this invariant.
 5. **Client-specific truth must not leak across projects** *(partially
    enforced — same status as #1)* — the same rule as #1, stated from the
    product side: one client's implementation data (FDD facts, config

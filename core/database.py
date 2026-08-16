@@ -378,6 +378,63 @@ async def init_db() -> None:
                 uploaded_at REAL    NOT NULL
             );
             CREATE INDEX IF NOT EXISTS idx_cd_project ON copilot_client_documents(project_id);
+
+            -- ── Execution webhook: source registry (Wave 0 / Packet 0.1 v2, ADR-047) ──
+            -- Replaces a single global shared secret. Each row is one authorized
+            -- sender, scoped to exactly one project + provider — authorization comes
+            -- from THIS row's server-side config, never from a value the caller
+            -- supplies in the request body. Provisioned via scripts/create_webhook_source.py,
+            -- not an API route (no admin UI in Wave 0). secret_encrypted uses the same
+            -- Fernet key as encrypt_api_key/decrypt_api_key. previous_secret_* supports
+            -- rotation with a grace window instead of a hard cutover.
+            CREATE TABLE IF NOT EXISTS webhook_sources (
+                id                          INTEGER PRIMARY KEY AUTOINCREMENT,
+                source_id                   TEXT    NOT NULL UNIQUE,
+                project_id                  INTEGER NOT NULL REFERENCES copilot_projects(id) ON DELETE CASCADE,
+                provider                    TEXT    NOT NULL,
+                secret_encrypted            TEXT    NOT NULL,
+                previous_secret_encrypted   TEXT,
+                previous_secret_expires_at  REAL,
+                status                      TEXT    NOT NULL DEFAULT 'active',
+                created_by                  INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+                created_at                  REAL    NOT NULL,
+                last_used_at                REAL
+            );
+            CREATE INDEX IF NOT EXISTS idx_ws_project ON webhook_sources(project_id);
+
+            -- ── Execution webhook: delivery lifecycle + audit record (ADR-047) ────────
+            -- One row per delivery attempt that passed signature verification (auth
+            -- failures are never written here — see app.py's _webhook_reject docstring
+            -- for why: an unauthenticated caller must not be able to grow this table).
+            -- state is RECEIVED -> PROCESSING -> PROCESSED | FAILED, plus REJECTED for
+            -- payloads that fail schema/lookup validation before processing starts.
+            -- Idempotency is (source_id, delivery_id) — delivery_id is the provider's
+            -- own stable event ID, not derived from the timestamp, so a retry with a
+            -- fresh timestamp is still recognized as the same event. Only a PROCESSED
+            -- row short-circuits a retry as a duplicate; FAILED/PROCESSING rows are
+            -- retried for real (see app.py::execution_webhook).
+            CREATE TABLE IF NOT EXISTS execution_webhook_events (
+                id              INTEGER PRIMARY KEY AUTOINCREMENT,
+                source_id       TEXT    NOT NULL DEFAULT '',
+                delivery_id     TEXT    NOT NULL DEFAULT '',
+                provider        TEXT    NOT NULL DEFAULT '',
+                project_id      INTEGER,
+                tc_id           TEXT    NOT NULL DEFAULT '',
+                run_id          TEXT    NOT NULL DEFAULT '',
+                result          TEXT    NOT NULL DEFAULT '',
+                state           TEXT    NOT NULL DEFAULT 'RECEIVED',
+                reject_reason   TEXT    NOT NULL DEFAULT '',
+                error_message   TEXT    NOT NULL DEFAULT '',
+                retry_count     INTEGER NOT NULL DEFAULT 0,
+                received_at     REAL    NOT NULL,
+                processed_at    REAL,
+                kg_applied      INTEGER NOT NULL DEFAULT 0,
+                kb_applied      INTEGER NOT NULL DEFAULT 0
+            );
+            CREATE UNIQUE INDEX IF NOT EXISTS idx_ewe_source_delivery
+                ON execution_webhook_events(source_id, delivery_id) WHERE delivery_id != '';
+            CREATE INDEX IF NOT EXISTS idx_ewe_received ON execution_webhook_events(received_at DESC);
+            CREATE INDEX IF NOT EXISTS idx_ewe_project  ON execution_webhook_events(project_id, received_at DESC);
         """)
         await conn.commit()
 
@@ -569,6 +626,32 @@ async def init_db() -> None:
             pass
         try:
             await conn.execute("CREATE INDEX IF NOT EXISTS idx_users_org ON users(org_id)")
+            await conn.commit()
+        except Exception:
+            pass
+
+        # Safe migration: kg_applied / kb_applied (ADR-047/048 follow-up) —
+        # track whether THIS delivery's KG counter mutation, and separately
+        # its KB confidence-update step, already landed, independent of the
+        # row's own PROCESSED/FAILED state. Without kg_applied, a delivery
+        # that mutates the KG successfully and then fails later (e.g. the
+        # separate KB step) gets marked FAILED and retried from the top —
+        # re-running the KG increment a second time and double-counting an
+        # execution that only happened once. Without kb_applied, the mirror
+        # bug hits the KB side instead: _update_kb_confidence_for_webhook's
+        # blend (`0.7*old + 0.3*new`) is NOT idempotent — old is read fresh
+        # from the KB file each call, so a retry that re-runs an
+        # already-succeeded KB blend (e.g. because mark_webhook_event_processed
+        # itself then failed) blends the already-blended value a second time,
+        # silently drifting the stored confidence. See claim_webhook_event's
+        # and app.py::execution_webhook's docstrings for how both flags are used.
+        try:
+            await conn.execute("ALTER TABLE execution_webhook_events ADD COLUMN kg_applied INTEGER NOT NULL DEFAULT 0")
+            await conn.commit()
+        except Exception:
+            pass
+        try:
+            await conn.execute("ALTER TABLE execution_webhook_events ADD COLUMN kb_applied INTEGER NOT NULL DEFAULT 0")
             await conn.commit()
         except Exception:
             pass
@@ -1651,6 +1734,262 @@ async def get_active_definition_tc_entity_ids(project_id: int) -> set:
         ) as cur:
             rows = await cur.fetchall()
             return {r[0] for r in rows}
+
+
+async def create_webhook_source(source_id: str, project_id: int, provider: str,
+                                  secret: str, created_by: int) -> dict:
+    """Provision one webhook source — the row IS the authorization: its
+    project_id/provider are what a valid signature authorizes, never a value
+    read from the request body. secret is encrypted at rest via the same
+    Fernet key as encrypt_api_key. Raises ValueError if project_id doesn't
+    exist, aiosqlite.IntegrityError if source_id is already taken.
+
+    The project-existence check is explicit here rather than relying on the
+    schema's own FK constraint: PRAGMA foreign_keys=ON is set only on
+    init_db()'s own connection (a SQLite pragma is per-connection, not
+    persisted to the file), and every function in this module — including
+    this one — opens its own fresh aiosqlite.connect(), so the declared FK
+    is not actually enforced at runtime. That's a pre-existing gap across
+    this whole file, not something to silently paper over in one function;
+    flagged in docs/DECISIONS.md (ADR-047) as a real, separate finding."""
+    now = time.time()
+    async with aiosqlite.connect(DB_PATH) as conn:
+        exists = await (await conn.execute("SELECT 1 FROM copilot_projects WHERE id=?", (project_id,))).fetchone()
+        if not exists:
+            raise ValueError(f"project_id {project_id} does not exist")
+        cur = await conn.execute(
+            "INSERT INTO webhook_sources (source_id, project_id, provider, secret_encrypted, status, created_by, created_at) "
+            "VALUES (?, ?, ?, ?, 'active', ?, ?)",
+            (source_id, project_id, provider, encrypt_api_key(secret), created_by, now),
+        )
+        await conn.commit()
+        return {"id": cur.lastrowid, "source_id": source_id, "project_id": project_id, "provider": provider}
+
+
+async def get_webhook_source(source_id: str) -> Optional[dict]:
+    """Returns the source row with both secrets decrypted (current +
+    previous, if a rotation is in its grace window), or None if unknown,
+    disabled, or its project no longer exists. Caller (app.py) tries the
+    current secret first, then the previous one if not expired — never
+    trusts anything from the request itself for authorization.
+
+    Joins against copilot_projects explicitly rather than relying on the
+    schema's ON DELETE CASCADE: as create_webhook_source's docstring
+    explains, FK enforcement isn't actually active on this connection (or
+    any other in this module) since the pragma is per-connection and only
+    ever set inside init_db(). Without this join, a deleted project would
+    leave its webhook_sources row still 'active' and still authenticating."""
+    async with aiosqlite.connect(DB_PATH) as conn:
+        conn.row_factory = aiosqlite.Row
+        cur = await conn.execute(
+            "SELECT ws.* FROM webhook_sources ws "
+            "JOIN copilot_projects p ON p.id = ws.project_id "
+            "WHERE ws.source_id=? AND ws.status='active'", (source_id,)
+        )
+        row = await cur.fetchone()
+        if not row:
+            return None
+        d = dict(row)
+        d["secret"] = decrypt_api_key(d["secret_encrypted"])
+        d["previous_secret"] = (
+            decrypt_api_key(d["previous_secret_encrypted"])
+            if d.get("previous_secret_encrypted") else None
+        )
+        return d
+
+
+async def rotate_webhook_source_secret(source_id: str, new_secret: str, grace_period_seconds: int) -> bool:
+    """Current secret becomes the previous secret (valid for grace_period_seconds
+    more), new_secret becomes current. Returns False if source_id doesn't exist."""
+    async with aiosqlite.connect(DB_PATH) as conn:
+        conn.row_factory = aiosqlite.Row
+        cur = await conn.execute("SELECT secret_encrypted FROM webhook_sources WHERE source_id=?", (source_id,))
+        row = await cur.fetchone()
+        if not row:
+            return False
+        await conn.execute(
+            "UPDATE webhook_sources SET secret_encrypted=?, previous_secret_encrypted=?, previous_secret_expires_at=? "
+            "WHERE source_id=?",
+            (encrypt_api_key(new_secret), row["secret_encrypted"], time.time() + grace_period_seconds, source_id),
+        )
+        await conn.commit()
+        return True
+
+
+async def touch_webhook_source(source_id: str) -> None:
+    async with aiosqlite.connect(DB_PATH) as conn:
+        await conn.execute("UPDATE webhook_sources SET last_used_at=? WHERE source_id=?", (time.time(), source_id))
+        await conn.commit()
+
+
+async def claim_webhook_event(source_id: str, delivery_id: str, provider: str, project_id: int,
+                                tc_id: str, run_id: str, result: str,
+                                stale_processing_seconds: int = 300) -> dict:
+    """The idempotency + lifecycle gate. Tries to insert a new PROCESSING row
+    for (source_id, delivery_id). On success: {"claimed": True, "retry": False,
+    "kg_applied": False, "kb_applied": False} — caller should perform the
+    mutation and then call mark_webhook_event_processed or
+    mark_webhook_event_failed. On a duplicate:
+      - existing state PROCESSED -> {"claimed": False} — caller returns an
+        idempotent success without re-mutating.
+      - existing state FAILED, or PROCESSING older than stale_processing_seconds
+        (a prior attempt crashed before reaching a terminal state) ->
+        {"claimed": True, "retry": True, "kg_applied": <bool>, "kb_applied":
+        <bool>} — caller re-attempts the mutation for real. kg_applied
+        reflects whether THIS delivery's KG counter increment already landed
+        on a prior attempt (set via mark_webhook_event_kg_applied) — if True,
+        the caller must skip re-incrementing the KG counters on this retry.
+        kb_applied is the same idea for the separate KB confidence-update
+        step (set via mark_webhook_event_kb_applied) — that blend is NOT
+        idempotent (it reads the KB's current confidence fresh each call), so
+        skipping it when already applied isn't just an optimization, it's
+        required for correctness (see app.py::execution_webhook and this
+        file's kg_applied/kb_applied migration comment).
+      - existing state PROCESSING and still fresh -> {"claimed": False, "in_flight": True}
+        — a concurrent delivery of the same event is already being handled;
+        caller returns 409 rather than racing it."""
+    now = time.time()
+    async with aiosqlite.connect(DB_PATH) as conn:
+        conn.row_factory = aiosqlite.Row
+        try:
+            await conn.execute(
+                "INSERT INTO execution_webhook_events "
+                "(source_id, delivery_id, provider, project_id, tc_id, run_id, result, state, received_at) "
+                "VALUES (?, ?, ?, ?, ?, ?, ?, 'PROCESSING', ?)",
+                (source_id, delivery_id, provider, project_id, tc_id, run_id, result, now),
+            )
+            await conn.commit()
+            return {"claimed": True, "retry": False, "kg_applied": False, "kb_applied": False}
+        except aiosqlite.IntegrityError:
+            pass  # (source_id, delivery_id) already exists — fall through to the retry/duplicate logic below
+
+        cur = await conn.execute(
+            "SELECT state, received_at, kg_applied, kb_applied FROM execution_webhook_events "
+            "WHERE source_id=? AND delivery_id=?",
+            (source_id, delivery_id),
+        )
+        existing = await cur.fetchone()
+        if existing is None:
+            # Lost a race with a concurrent insert between the failed INSERT above and this
+            # SELECT — treat as in-flight, same as the fresh-PROCESSING case below.
+            return {"claimed": False, "in_flight": True}
+
+        if existing["state"] == "PROCESSED":
+            return {"claimed": False}
+
+        if existing["state"] in ("FAILED", "PROCESSING"):
+            # The reclaim itself must be atomic, not just the initial insert: the
+            # WHERE clause re-checks state at UPDATE time (not the SELECT above),
+            # so if two concurrent retries both saw state='FAILED' in their own
+            # SELECT, only the one whose UPDATE actually runs first flips the row
+            # (and its own WHERE match) — the second UPDATE re-evaluates against
+            # the now-fresh 'PROCESSING'/received_at the first one just set, so
+            # its WHERE no longer matches and rowcount is 0. Without this, two
+            # concurrent reclaims of the same FAILED delivery would both get
+            # retry=True and both re-run the mutation.
+            stale_cutoff = now - stale_processing_seconds
+            cur2 = await conn.execute(
+                "UPDATE execution_webhook_events SET state='PROCESSING', retry_count=retry_count+1, received_at=? "
+                "WHERE source_id=? AND delivery_id=? AND (state='FAILED' OR (state='PROCESSING' AND received_at<?))",
+                (now, source_id, delivery_id, stale_cutoff),
+            )
+            await conn.commit()
+            if cur2.rowcount > 0:
+                # kg_applied/kb_applied are read from the SELECT above, not
+                # re-read after the UPDATE — the UPDATE only touches
+                # state/retry_count/received_at, and only this row's own
+                # single owner (serialized by the PROCESSING state itself)
+                # can ever set either flag, so the values this call just won
+                # the race to reclaim are still current.
+                return {
+                    "claimed": True, "retry": True,
+                    "kg_applied": bool(existing["kg_applied"]),
+                    "kb_applied": bool(existing["kb_applied"]),
+                }
+            # Lost the reclaim race — re-check the current state rather than assume
+            # in_flight, since the winner may have already finished (PROCESSED).
+            cur3 = await conn.execute(
+                "SELECT state FROM execution_webhook_events WHERE source_id=? AND delivery_id=?",
+                (source_id, delivery_id),
+            )
+            final_row = await cur3.fetchone()
+            if final_row and final_row["state"] == "PROCESSED":
+                return {"claimed": False}
+            return {"claimed": False, "in_flight": True}
+
+        return {"claimed": False, "in_flight": True}
+
+
+async def mark_webhook_event_kg_applied(source_id: str, delivery_id: str) -> None:
+    """Records that THIS delivery's KG counter mutation has landed — called
+    immediately after the (now-raising, see graph.py's KGWriteError) KG write
+    returns successfully, before the separate KB confidence-update step runs.
+    If a later step then fails and the event is retried, claim_webhook_event's
+    kg_applied flag tells the caller not to redo the KG increment."""
+    async with aiosqlite.connect(DB_PATH) as conn:
+        await conn.execute(
+            "UPDATE execution_webhook_events SET kg_applied=1 WHERE source_id=? AND delivery_id=?",
+            (source_id, delivery_id),
+        )
+        await conn.commit()
+
+
+async def mark_webhook_event_kb_applied(source_id: str, delivery_id: str) -> None:
+    """Records that THIS delivery's KB confidence-update step has run —
+    called after that step completes (whether or not it actually found a
+    kb_entry_id/existing entry to blend into; the point is the step was
+    attempted for this delivery, not that a write specifically happened).
+    Unlike the KG counter increment, the KB blend
+    (`0.7*old_confidence + 0.3*pass_rate`) is NOT idempotent — old_confidence
+    is read fresh from the KB file on every call, so re-running an
+    already-succeeded blend on retry would blend the already-blended value a
+    second time. If mark_webhook_event_processed itself then fails and the
+    event is retried, claim_webhook_event's kb_applied flag tells the caller
+    to skip this step entirely rather than re-run it."""
+    async with aiosqlite.connect(DB_PATH) as conn:
+        await conn.execute(
+            "UPDATE execution_webhook_events SET kb_applied=1 WHERE source_id=? AND delivery_id=?",
+            (source_id, delivery_id),
+        )
+        await conn.commit()
+
+
+async def mark_webhook_event_processed(source_id: str, delivery_id: str) -> None:
+    async with aiosqlite.connect(DB_PATH) as conn:
+        await conn.execute(
+            "UPDATE execution_webhook_events SET state='PROCESSED', processed_at=? WHERE source_id=? AND delivery_id=?",
+            (time.time(), source_id, delivery_id),
+        )
+        await conn.commit()
+
+
+async def mark_webhook_event_failed(source_id: str, delivery_id: str, error_message: str) -> None:
+    async with aiosqlite.connect(DB_PATH) as conn:
+        await conn.execute(
+            "UPDATE execution_webhook_events SET state='FAILED', error_message=?, processed_at=? "
+            "WHERE source_id=? AND delivery_id=?",
+            (error_message[:2000], time.time(), source_id, delivery_id),
+        )
+        await conn.commit()
+
+
+async def record_webhook_rejection(source_id: str, provider: str, project_id: Optional[int],
+                                     reject_reason: str) -> None:
+    """A payload that failed schema/lookup validation AFTER signature
+    verification succeeded — i.e. from an authenticated but misbehaving
+    source, never from an unauthenticated caller (see claim_webhook_event's
+    docstring on why auth failures never reach this table). delivery_id is
+    intentionally left '' here since a malformed payload may not have parsed
+    one yet; the partial unique index excludes empty delivery_id so repeated
+    rejections from the same source never collide."""
+    async with aiosqlite.connect(DB_PATH) as conn:
+        await conn.execute(
+            "INSERT INTO execution_webhook_events "
+            "(source_id, provider, project_id, state, reject_reason, received_at) "
+            "VALUES (?, ?, ?, 'REJECTED', ?, ?)",
+            (source_id, provider, project_id, reject_reason, time.time()),
+        )
+        await conn.commit()
 
 
 async def create_execution_run(run_id: str, project_id: int, tc_entity_id: str, job_id: str,

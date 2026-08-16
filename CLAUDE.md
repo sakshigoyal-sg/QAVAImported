@@ -153,7 +153,7 @@ oracle_test_framework/
 │   ├── estimation_output_builder.py
 │   │
 │   ├── knowledge_graph/            # Project-scoped entity graph — see docs/architecture/knowledge-graph.md
-│   │   ├── graph.py                # Atomic upsert (add_entity/add_edge), traverse/find_entities
+│   │   ├── graph.py                # Atomic upsert (add_entity/add_edge, raise KGWriteError on genuine write failure — never swallowed), traverse/find_entities, find_entity_by_prop/find_entities_by_prop (exact project-scoped lookup, no global fallback — for write paths, see docs/architecture/knowledge-graph.md)
 │   │   ├── entity_types.py / relations.py
 │   │   ├── identity.py             # resolve_identity() — dedup, read-only
 │   │   ├── ingestion.py            # submit_observations() — the one write path producers use

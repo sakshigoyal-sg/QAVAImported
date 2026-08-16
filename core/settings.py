@@ -105,6 +105,32 @@ class _Settings:
     enable_fusion_execution: bool = os.environ.get("ENABLE_FUSION_EXECUTION", "false").lower() in ("1", "true", "yes")
     enable_evidence_ai_summary: bool = os.environ.get("ENABLE_EVIDENCE_AI_SUMMARY", "false").lower() in ("1", "true", "yes")
 
+    # ── Execution webhook security (Wave 0 / Packet 0.1 v2, ADR-047) ────────
+    # Per-source secrets live in the webhook_sources DB table (provisioned via
+    # scripts/create_webhook_source.py), not a single global env-var secret —
+    # authorization (which project/provider a signature is valid for) comes
+    # from that row, never from the request. HMAC-over-raw-body was chosen
+    # over mTLS because it doesn't require client-certificate infrastructure;
+    # this is a first-version *custom-runner protocol* — no verified
+    # compatibility claim is made for Jira Xray/Zephyr Scale/qTest's own
+    # signed-webhook conventions, which may differ and would need their own
+    # source-specific adapters, not assumed compatible with this one.
+    execution_webhook_timestamp_tolerance_seconds: int = int(
+        os.environ.get("EXECUTION_WEBHOOK_TIMESTAMP_TOLERANCE_SECONDS", 300)
+    )
+    execution_webhook_max_body_bytes: int = int(
+        os.environ.get("EXECUTION_WEBHOOK_MAX_BODY_BYTES", 65536)
+    )
+    execution_webhook_rate_limit_per_minute: int = int(
+        os.environ.get("EXECUTION_WEBHOOK_RATE_LIMIT_PER_MINUTE", 60)
+    )
+    execution_webhook_secret_rotation_grace_seconds: int = int(
+        os.environ.get("EXECUTION_WEBHOOK_SECRET_ROTATION_GRACE_SECONDS", 86400)
+    )
+    execution_webhook_stale_processing_seconds: int = int(
+        os.environ.get("EXECUTION_WEBHOOK_STALE_PROCESSING_SECONDS", 300)
+    )
+
     # ── CORS ───────────────────────────────────────────────────────────────
     @property
     def allowed_origins(self) -> list[str]:
