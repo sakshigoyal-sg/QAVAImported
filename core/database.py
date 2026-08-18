@@ -7,6 +7,8 @@ from pathlib import Path
 from typing import Optional
 from cryptography.fernet import Fernet
 
+from core.repository import DatabaseDomain, router as _repo
+
 logger = logging.getLogger(__name__)
 
 BASE_DIR = Path(__file__).parent.parent
@@ -49,7 +51,7 @@ async def init_db() -> None:
     """Create tables and indexes. Called at app startup."""
     DB_PATH.parent.mkdir(parents=True, exist_ok=True)
     _init_fernet()
-    async with aiosqlite.connect(DB_PATH) as conn:
+    async with _repo.connection(DatabaseDomain.SYSTEM) as conn:
         await conn.executescript("""
             PRAGMA journal_mode=WAL;
             PRAGMA foreign_keys=ON;
@@ -677,7 +679,7 @@ async def ensure_organization(name: str) -> int:
     """Idempotent lookup-or-insert of an org by name. Returns its id. Used by
     seeding (core/seed_accounts.py) to resolve a stable org_id per boot."""
     name = name.strip()
-    async with aiosqlite.connect(DB_PATH) as conn:
+    async with _repo.connection(DatabaseDomain.IDENTITY) as conn:
         conn.row_factory = aiosqlite.Row
         async with conn.execute("SELECT id FROM organizations WHERE name=?", (name,)) as cur:
             row = await cur.fetchone()
@@ -695,7 +697,7 @@ async def ensure_organization(name: str) -> int:
 async def create_user(email: str, username: str, hashed_pw: str,
                        client_name: str = "", allowed_features: str = "") -> dict:
     now = time.time()
-    async with aiosqlite.connect(DB_PATH) as conn:
+    async with _repo.connection(DatabaseDomain.IDENTITY) as conn:
         conn.row_factory = aiosqlite.Row
         cur = await conn.execute(
             "INSERT INTO users (email, username, hashed_pw, created_at, client_name, allowed_features) "
@@ -719,7 +721,7 @@ async def create_user_with_role(email: str, username: str, hashed_pw: str, role:
     scripts/seed_users.py. Upserts on email: re-running the seed script is
     always safe and idempotent."""
     now = time.time()
-    async with aiosqlite.connect(DB_PATH) as conn:
+    async with _repo.connection(DatabaseDomain.IDENTITY) as conn:
         conn.row_factory = aiosqlite.Row
         existing = await conn.execute("SELECT id FROM users WHERE email=?", (email.lower().strip(),))
         row = await existing.fetchone()
@@ -743,7 +745,7 @@ async def create_user_with_role(email: str, username: str, hashed_pw: str, role:
 
 
 async def get_user_by_email(email: str) -> Optional[dict]:
-    async with aiosqlite.connect(DB_PATH) as conn:
+    async with _repo.connection(DatabaseDomain.IDENTITY) as conn:
         conn.row_factory = aiosqlite.Row
         async with conn.execute(
             "SELECT id, email, username, hashed_pw, role, created_at, last_login, "
@@ -755,7 +757,7 @@ async def get_user_by_email(email: str) -> Optional[dict]:
 
 
 async def get_user_by_id(user_id: int) -> Optional[dict]:
-    async with aiosqlite.connect(DB_PATH) as conn:
+    async with _repo.connection(DatabaseDomain.IDENTITY) as conn:
         conn.row_factory = aiosqlite.Row
         async with conn.execute(
             "SELECT id, email, username, role, created_at, last_login, "
@@ -767,7 +769,7 @@ async def get_user_by_id(user_id: int) -> Optional[dict]:
 
 
 async def update_last_login(user_id: int) -> None:
-    async with aiosqlite.connect(DB_PATH) as conn:
+    async with _repo.connection(DatabaseDomain.IDENTITY) as conn:
         await conn.execute("UPDATE users SET last_login=? WHERE id=?", (time.time(), user_id))
         await conn.commit()
 
@@ -779,7 +781,7 @@ async def upsert_api_key(user_id: int, provider: str, raw_key: str) -> None:
         return
     enc = encrypt_api_key(raw_key.strip())
     now = time.time()
-    async with aiosqlite.connect(DB_PATH) as conn:
+    async with _repo.connection(DatabaseDomain.IDENTITY) as conn:
         await conn.execute("""
             INSERT INTO api_keys (user_id, provider, encrypted_key, updated_at)
             VALUES (?,?,?,?)
@@ -792,7 +794,7 @@ async def upsert_api_key(user_id: int, provider: str, raw_key: str) -> None:
 
 async def get_api_keys_for_user(user_id: int) -> dict:
     """Returns {provider: decrypted_key} for all saved providers."""
-    async with aiosqlite.connect(DB_PATH) as conn:
+    async with _repo.connection(DatabaseDomain.IDENTITY) as conn:
         conn.row_factory = aiosqlite.Row
         async with conn.execute(
             "SELECT provider, encrypted_key FROM api_keys WHERE user_id=?", (user_id,)
@@ -813,7 +815,7 @@ async def upsert_job(job, user_id: int) -> None:
         params.pop("api_key", None)  # never store the raw API key
         stats = dict(getattr(job, "stats", {}) or {})
 
-        async with aiosqlite.connect(DB_PATH) as conn:
+        async with _repo.connection(DatabaseDomain.JOBS) as conn:
             await conn.execute("""
                 INSERT INTO job_history
                     (job_id, user_id, job_type, status, progress, message, error,
@@ -863,7 +865,7 @@ async def get_job_by_id(job_id: str) -> Optional[dict]:
     stored here via upsert_job() and the actual files still exist on disk;
     without this, /download/{job_id} 404s on any job older than the current
     process even though nothing about the job or file actually changed."""
-    async with aiosqlite.connect(DB_PATH) as conn:
+    async with _repo.connection(DatabaseDomain.JOBS) as conn:
         conn.row_factory = aiosqlite.Row
         async with conn.execute("""
             SELECT job_id, user_id, job_type, status, output_excel_path,
@@ -880,7 +882,7 @@ async def get_all_activity(limit: int = 200, job_type: str = "") -> list:
     import os as _os
     type_filter = "WHERE jh.job_type = ?" if job_type else ""
     params = (job_type, limit) if job_type else (limit,)
-    async with aiosqlite.connect(DB_PATH) as conn:
+    async with _repo.connection(DatabaseDomain.JOBS) as conn:
         conn.row_factory = aiosqlite.Row
         async with conn.execute(f"""
             SELECT jh.job_id, jh.job_type, jh.status, jh.progress, jh.message, jh.error,
@@ -926,7 +928,7 @@ async def get_all_activity(limit: int = 200, job_type: str = "") -> list:
 import sqlite3 as _sqlite3
 
 def _kb_sync_conn():
-    conn = _sqlite3.connect(str(DB_PATH))
+    conn = _repo.connection_sync(DatabaseDomain.KNOWLEDGE)
     conn.row_factory = _sqlite3.Row
     return conn
 
@@ -1317,7 +1319,7 @@ async def get_jobs_for_project(project_id: int, job_type: Optional[str] = None,
         params.append(job_type)
     q.append("ORDER BY created_at DESC LIMIT ?")
     params.append(limit)
-    async with aiosqlite.connect(DB_PATH) as conn:
+    async with _repo.connection(DatabaseDomain.JOBS) as conn:
         conn.row_factory = aiosqlite.Row
         async with conn.execute(" ".join(q), tuple(params)) as cur:
             rows = await cur.fetchall()
@@ -1350,7 +1352,7 @@ async def get_jobs_for_project(project_id: int, job_type: Optional[str] = None,
 
 
 async def get_history_for_user(user_id: int, limit: int = 200) -> list:
-    async with aiosqlite.connect(DB_PATH) as conn:
+    async with _repo.connection(DatabaseDomain.JOBS) as conn:
         conn.row_factory = aiosqlite.Row
         async with conn.execute("""
             SELECT job_id, job_type, status, progress, message, error,
@@ -1395,7 +1397,7 @@ async def get_history_for_user(user_id: int, limit: int = 200) -> list:
 async def create_project(user_id: int, name: str, client_name: str, modules_scope: list,
                          go_live_date: str = None, org_id: Optional[int] = None) -> dict:
     now = time.time()
-    async with aiosqlite.connect(DB_PATH) as conn:
+    async with _repo.connection(DatabaseDomain.IDENTITY) as conn:
         conn.row_factory = aiosqlite.Row
         cur = await conn.execute(
             "INSERT INTO copilot_projects (user_id, name, client_name, modules_scope, go_live_date, created_at, org_id) VALUES (?,?,?,?,?,?,?)",
@@ -1407,7 +1409,7 @@ async def create_project(user_id: int, name: str, client_name: str, modules_scop
 
 
 async def get_projects(user_id: int) -> list:
-    async with aiosqlite.connect(DB_PATH) as conn:
+    async with _repo.connection(DatabaseDomain.IDENTITY) as conn:
         conn.row_factory = aiosqlite.Row
         async with conn.execute(
             "SELECT * FROM copilot_projects WHERE user_id=? ORDER BY created_at DESC", (user_id,)
@@ -1422,7 +1424,7 @@ async def get_projects(user_id: int) -> list:
 
 
 async def get_project(project_id: int, user_id: int) -> Optional[dict]:
-    async with aiosqlite.connect(DB_PATH) as conn:
+    async with _repo.connection(DatabaseDomain.IDENTITY) as conn:
         conn.row_factory = aiosqlite.Row
         async with conn.execute(
             "SELECT * FROM copilot_projects WHERE id=? AND user_id=?", (project_id, user_id)
@@ -1468,7 +1470,7 @@ async def get_project_for_user(project_id: int, current_user: dict) -> Optional[
         params = (project_id, extra[0], extra[1])
     else:  # owner
         query, params = "SELECT * FROM copilot_projects WHERE id=? AND user_id=?", (project_id, extra[0])
-    async with aiosqlite.connect(DB_PATH) as conn:
+    async with _repo.connection(DatabaseDomain.IDENTITY) as conn:
         conn.row_factory = aiosqlite.Row
         async with conn.execute(query, params) as cur:
             row = await cur.fetchone()
@@ -1491,7 +1493,7 @@ async def get_visible_projects(current_user: dict) -> list:
     else:  # owner
         query, params = ("SELECT * FROM copilot_projects WHERE user_id=? ORDER BY created_at DESC",
                          (extra[0],))
-    async with aiosqlite.connect(DB_PATH) as conn:
+    async with _repo.connection(DatabaseDomain.IDENTITY) as conn:
         conn.row_factory = aiosqlite.Row
         async with conn.execute(query, params) as cur:
             rows = await cur.fetchall()
@@ -1515,7 +1517,7 @@ async def create_execution_record(project_id: int, job_id: str, tc_id: str, tc_n
     for full step/screenshot/trace detail). Both append into this same table so
     get_execution_summary_for_project has one source of truth for evidence."""
     now = time.time()
-    async with aiosqlite.connect(DB_PATH) as conn:
+    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
         conn.row_factory = aiosqlite.Row
         cur = await conn.execute("""
             INSERT INTO test_execution_records
@@ -1574,7 +1576,7 @@ async def get_execution_records(project_id: int, job_id: str = "", tc_id: str = 
     q += " ORDER BY t.executed_at DESC LIMIT ? OFFSET ?"
     params.append(limit)
     params.append(offset)
-    async with aiosqlite.connect(DB_PATH) as conn:
+    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
         conn.row_factory = aiosqlite.Row
         async with conn.execute(q, params) as cur:
             rows = await cur.fetchall()
@@ -1608,7 +1610,7 @@ async def count_execution_records(project_id: int, job_id: str = "", tc_id: str 
         q += """ AND EXISTS (SELECT 1 FROM execution_runs r
                               WHERE r.run_id = t.run_id AND r.release_phase=?)"""
         params.append(release_phase)
-    async with aiosqlite.connect(DB_PATH) as conn:
+    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
         async with conn.execute(q, params) as cur:
             row = await cur.fetchone()
             return row[0] if row else 0
@@ -1624,7 +1626,7 @@ async def get_execution_summary_for_project(project_id: int) -> dict:
     directly still work); manual/automated are additive nested breakdowns so a
     caller can tell whether "current passing evidence" came from a human click
     or a real execution run."""
-    async with aiosqlite.connect(DB_PATH) as conn:
+    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
         conn.row_factory = aiosqlite.Row
         async with conn.execute("""
             SELECT bp_key,
@@ -1677,7 +1679,7 @@ async def create_executable_test_definition(project_id: int, tc_entity_id: str, 
     script is the only caller that sets them, for its one deliberately
     realistic controlled-failure test case."""
     now = time.time()
-    async with aiosqlite.connect(DB_PATH) as conn:
+    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
         conn.row_factory = aiosqlite.Row
         prior = await conn.execute(
             "SELECT id, version FROM executable_test_definitions "
@@ -1708,7 +1710,7 @@ async def create_executable_test_definition(project_id: int, tc_entity_id: str, 
 
 
 async def get_active_executable_test_definition(project_id: int, tc_entity_id: str) -> Optional[dict]:
-    async with aiosqlite.connect(DB_PATH) as conn:
+    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
         conn.row_factory = aiosqlite.Row
         async with conn.execute(
             "SELECT * FROM executable_test_definitions WHERE project_id=? AND tc_entity_id=? AND status='ACTIVE'",
@@ -1727,7 +1729,7 @@ async def get_active_definition_tc_entity_ids(project_id: int) -> set:
     row for this project — the Test Repository / Automation Dashboard's
     'Automated' flag is exactly membership in this set, so it always matches
     the same approval-gate truth the execute route itself checks."""
-    async with aiosqlite.connect(DB_PATH) as conn:
+    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
         async with conn.execute(
             "SELECT DISTINCT tc_entity_id FROM executable_test_definitions WHERE project_id=? AND status='ACTIVE'",
             (project_id,),
@@ -1748,12 +1750,14 @@ async def create_webhook_source(source_id: str, project_id: int, provider: str,
     schema's own FK constraint: PRAGMA foreign_keys=ON is set only on
     init_db()'s own connection (a SQLite pragma is per-connection, not
     persisted to the file), and every function in this module — including
-    this one — opens its own fresh aiosqlite.connect(), so the declared FK
-    is not actually enforced at runtime. That's a pre-existing gap across
-    this whole file, not something to silently paper over in one function;
-    flagged in docs/DECISIONS.md (ADR-047) as a real, separate finding."""
+    this one — opens its own fresh connection via core/repository.py's
+    RepositoryRouter (still a plain aiosqlite connection today, one per
+    call, no shared session), so the declared FK is not actually enforced
+    at runtime. That's a pre-existing gap across this whole file, not
+    something to silently paper over in one function; flagged in
+    docs/DECISIONS.md (ADR-047) as a real, separate finding."""
     now = time.time()
-    async with aiosqlite.connect(DB_PATH) as conn:
+    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
         exists = await (await conn.execute("SELECT 1 FROM copilot_projects WHERE id=?", (project_id,))).fetchone()
         if not exists:
             raise ValueError(f"project_id {project_id} does not exist")
@@ -1779,7 +1783,7 @@ async def get_webhook_source(source_id: str) -> Optional[dict]:
     any other in this module) since the pragma is per-connection and only
     ever set inside init_db(). Without this join, a deleted project would
     leave its webhook_sources row still 'active' and still authenticating."""
-    async with aiosqlite.connect(DB_PATH) as conn:
+    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
         conn.row_factory = aiosqlite.Row
         cur = await conn.execute(
             "SELECT ws.* FROM webhook_sources ws "
@@ -1801,7 +1805,7 @@ async def get_webhook_source(source_id: str) -> Optional[dict]:
 async def rotate_webhook_source_secret(source_id: str, new_secret: str, grace_period_seconds: int) -> bool:
     """Current secret becomes the previous secret (valid for grace_period_seconds
     more), new_secret becomes current. Returns False if source_id doesn't exist."""
-    async with aiosqlite.connect(DB_PATH) as conn:
+    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
         conn.row_factory = aiosqlite.Row
         cur = await conn.execute("SELECT secret_encrypted FROM webhook_sources WHERE source_id=?", (source_id,))
         row = await cur.fetchone()
@@ -1817,7 +1821,7 @@ async def rotate_webhook_source_secret(source_id: str, new_secret: str, grace_pe
 
 
 async def touch_webhook_source(source_id: str) -> None:
-    async with aiosqlite.connect(DB_PATH) as conn:
+    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
         await conn.execute("UPDATE webhook_sources SET last_used_at=? WHERE source_id=?", (time.time(), source_id))
         await conn.commit()
 
@@ -1849,7 +1853,7 @@ async def claim_webhook_event(source_id: str, delivery_id: str, provider: str, p
         — a concurrent delivery of the same event is already being handled;
         caller returns 409 rather than racing it."""
     now = time.time()
-    async with aiosqlite.connect(DB_PATH) as conn:
+    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
         conn.row_factory = aiosqlite.Row
         try:
             await conn.execute(
@@ -1926,7 +1930,7 @@ async def mark_webhook_event_kg_applied(source_id: str, delivery_id: str) -> Non
     returns successfully, before the separate KB confidence-update step runs.
     If a later step then fails and the event is retried, claim_webhook_event's
     kg_applied flag tells the caller not to redo the KG increment."""
-    async with aiosqlite.connect(DB_PATH) as conn:
+    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
         await conn.execute(
             "UPDATE execution_webhook_events SET kg_applied=1 WHERE source_id=? AND delivery_id=?",
             (source_id, delivery_id),
@@ -1946,7 +1950,7 @@ async def mark_webhook_event_kb_applied(source_id: str, delivery_id: str) -> Non
     second time. If mark_webhook_event_processed itself then fails and the
     event is retried, claim_webhook_event's kb_applied flag tells the caller
     to skip this step entirely rather than re-run it."""
-    async with aiosqlite.connect(DB_PATH) as conn:
+    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
         await conn.execute(
             "UPDATE execution_webhook_events SET kb_applied=1 WHERE source_id=? AND delivery_id=?",
             (source_id, delivery_id),
@@ -1955,7 +1959,7 @@ async def mark_webhook_event_kb_applied(source_id: str, delivery_id: str) -> Non
 
 
 async def mark_webhook_event_processed(source_id: str, delivery_id: str) -> None:
-    async with aiosqlite.connect(DB_PATH) as conn:
+    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
         await conn.execute(
             "UPDATE execution_webhook_events SET state='PROCESSED', processed_at=? WHERE source_id=? AND delivery_id=?",
             (time.time(), source_id, delivery_id),
@@ -1964,7 +1968,7 @@ async def mark_webhook_event_processed(source_id: str, delivery_id: str) -> None
 
 
 async def mark_webhook_event_failed(source_id: str, delivery_id: str, error_message: str) -> None:
-    async with aiosqlite.connect(DB_PATH) as conn:
+    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
         await conn.execute(
             "UPDATE execution_webhook_events SET state='FAILED', error_message=?, processed_at=? "
             "WHERE source_id=? AND delivery_id=?",
@@ -1982,7 +1986,7 @@ async def record_webhook_rejection(source_id: str, provider: str, project_id: Op
     intentionally left '' here since a malformed payload may not have parsed
     one yet; the partial unique index excludes empty delivery_id so repeated
     rejections from the same source never collide."""
-    async with aiosqlite.connect(DB_PATH) as conn:
+    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
         await conn.execute(
             "INSERT INTO execution_webhook_events "
             "(source_id, provider, project_id, state, reject_reason, received_at) "
@@ -1996,7 +2000,7 @@ async def create_execution_run(run_id: str, project_id: int, tc_entity_id: str, 
                                  tc_id: str, environment: str, oracle_release: str, adapter: str,
                                  triggered_by: int, release_phase: Optional[str] = None) -> dict:
     now = time.time()
-    async with aiosqlite.connect(DB_PATH) as conn:
+    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
         await conn.execute("""
             INSERT INTO execution_runs
                 (run_id, project_id, tc_entity_id, job_id, tc_id, environment, oracle_release,
@@ -2013,7 +2017,7 @@ async def set_run_suite_run_id(run_id: str, suite_run_id: str) -> None:
     """Tags one execution_runs row with its parent suite run immediately after
     creation — complete_execution_run() only ever rewrites terminal-status
     columns, so this value survives untouched to completion."""
-    async with aiosqlite.connect(DB_PATH) as conn:
+    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
         await conn.execute("UPDATE execution_runs SET suite_run_id=? WHERE run_id=?", (suite_run_id, run_id))
         await conn.commit()
 
@@ -2026,7 +2030,7 @@ async def complete_execution_run(run_id: str, overall_status: str, page_url: str
     """Terminal update for one run — execution_runs stays append-only across
     DIFFERENT runs (a new run_id per execution), but each run's own row is
     legitimately mutated exactly once here to record its outcome."""
-    async with aiosqlite.connect(DB_PATH) as conn:
+    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
         await conn.execute("""
             UPDATE execution_runs SET
                 completed_at=?, overall_status=?, page_url=?, observed_message=?,
@@ -2040,7 +2044,7 @@ async def complete_execution_run(run_id: str, overall_status: str, page_url: str
 
 
 async def get_execution_run(run_id: str) -> Optional[dict]:
-    async with aiosqlite.connect(DB_PATH) as conn:
+    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
         conn.row_factory = aiosqlite.Row
         async with conn.execute("SELECT * FROM execution_runs WHERE run_id=?", (run_id,)) as cur:
             row = await cur.fetchone()
@@ -2055,7 +2059,7 @@ async def create_execution_step(run_id: str, step_no: int, action: str, target_d
                                   status: str, started_at: float, completed_at: float,
                                   error_message: str = "", screenshot_path: str = "",
                                   page_url: str = "") -> None:
-    async with aiosqlite.connect(DB_PATH) as conn:
+    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
         await conn.execute("""
             INSERT INTO execution_steps
                 (run_id, step_no, action, target_description, status, started_at,
@@ -2067,7 +2071,7 @@ async def create_execution_step(run_id: str, step_no: int, action: str, target_d
 
 
 async def get_execution_steps(run_id: str) -> list:
-    async with aiosqlite.connect(DB_PATH) as conn:
+    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
         conn.row_factory = aiosqlite.Row
         async with conn.execute(
             "SELECT * FROM execution_steps WHERE run_id=? ORDER BY step_no", (run_id,)
@@ -2084,7 +2088,7 @@ async def create_automation_suite(project_id: int, name: str, description: str,
     ACTIVE — caller's responsibility, same trust boundary as create_execution_run
     reusing an already-approved definition)."""
     now = time.time()
-    async with aiosqlite.connect(DB_PATH) as conn:
+    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
         conn.row_factory = aiosqlite.Row
         cur = await conn.execute(
             "INSERT INTO automation_suites (project_id, name, description, scope_label, created_at) "
@@ -2107,7 +2111,7 @@ async def get_automation_suites(project_id: int) -> list:
     been run at least once (last_run_id set), a real pass/fail/blocked rollup for
     that specific run via test_execution_records.run_id -> execution_runs.suite_run_id
     — not an all-time rollup, so 'Latest Result' reflects the most recent run only."""
-    async with aiosqlite.connect(DB_PATH) as conn:
+    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
         conn.row_factory = aiosqlite.Row
         async with conn.execute(
             "SELECT * FROM automation_suites WHERE project_id=? ORDER BY created_at", (project_id,)
@@ -2142,7 +2146,7 @@ async def get_automation_suites(project_id: int) -> list:
 
 
 async def get_automation_suite(project_id: int, suite_id: int) -> Optional[dict]:
-    async with aiosqlite.connect(DB_PATH) as conn:
+    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
         conn.row_factory = aiosqlite.Row
         async with conn.execute(
             "SELECT * FROM automation_suites WHERE id=? AND project_id=?", (suite_id, project_id)
@@ -2155,7 +2159,7 @@ async def get_suite_member_definitions(suite_id: int) -> list:
     """Each member's full executable_test_definitions row (steps_json parsed) —
     the caller iterates this to fire one real /execute per member, same as a
     single-test run today."""
-    async with aiosqlite.connect(DB_PATH) as conn:
+    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
         conn.row_factory = aiosqlite.Row
         async with conn.execute("""
             SELECT d.* FROM executable_test_definitions d
@@ -2174,7 +2178,7 @@ async def sync_suite_members(suite_id: int, test_definition_ids: list) -> None:
     supersedes the old one (create_executable_test_definition) — re-running
     the Phase 5 presentation reset script without this would leave existing
     suites pointing at now-SUPERSEDED definition ids forever."""
-    async with aiosqlite.connect(DB_PATH) as conn:
+    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
         await conn.execute("DELETE FROM automation_suite_members WHERE suite_id=?", (suite_id,))
         for td_id in test_definition_ids:
             await conn.execute(
@@ -2185,7 +2189,7 @@ async def sync_suite_members(suite_id: int, test_definition_ids: list) -> None:
 
 
 async def set_suite_last_run(suite_id: int, suite_run_id: str) -> None:
-    async with aiosqlite.connect(DB_PATH) as conn:
+    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
         await conn.execute(
             "UPDATE automation_suites SET last_run_id=? WHERE id=?", (suite_run_id, suite_id)
         )
@@ -2197,7 +2201,7 @@ async def set_suite_last_run(suite_id: int, suite_run_id: str) -> None:
 async def create_chat_session(user_id: int, project_id: Optional[int], title: str = "New Conversation",
                                session_type: str = "qa") -> dict:
     now = time.time()
-    async with aiosqlite.connect(DB_PATH) as conn:
+    async with _repo.connection(DatabaseDomain.KNOWLEDGE) as conn:
         conn.row_factory = aiosqlite.Row
         cur = await conn.execute(
             "INSERT INTO copilot_chat_sessions (user_id, project_id, title, session_type, created_at, updated_at) VALUES (?,?,?,?,?,?)",
@@ -2208,7 +2212,7 @@ async def create_chat_session(user_id: int, project_id: Optional[int], title: st
 
 
 async def get_chat_sessions(user_id: int, limit: int = 50, session_type: Optional[str] = None) -> list:
-    async with aiosqlite.connect(DB_PATH) as conn:
+    async with _repo.connection(DatabaseDomain.KNOWLEDGE) as conn:
         conn.row_factory = aiosqlite.Row
         if session_type:
             query = "SELECT * FROM copilot_chat_sessions WHERE user_id=? AND session_type=? ORDER BY updated_at DESC LIMIT ?"
@@ -2221,7 +2225,7 @@ async def get_chat_sessions(user_id: int, limit: int = 50, session_type: Optiona
 
 
 async def get_chat_messages(session_id: int, limit: int = 100) -> list:
-    async with aiosqlite.connect(DB_PATH) as conn:
+    async with _repo.connection(DatabaseDomain.KNOWLEDGE) as conn:
         conn.row_factory = aiosqlite.Row
         async with conn.execute(
             "SELECT * FROM copilot_chat_messages WHERE session_id=? ORDER BY created_at ASC LIMIT ?",
@@ -2242,7 +2246,7 @@ async def save_chat_message(session_id: int, role: str, content: str,
                              sources: list = None, nav_steps=None, user_role: str = "user",
                              payload: dict = None) -> dict:
     now = time.time()
-    async with aiosqlite.connect(DB_PATH) as conn:
+    async with _repo.connection(DatabaseDomain.KNOWLEDGE) as conn:
         conn.row_factory = aiosqlite.Row
         cur = await conn.execute(
             """INSERT INTO copilot_chat_messages
@@ -2260,7 +2264,7 @@ async def save_chat_message(session_id: int, role: str, content: str,
 
 
 async def update_message_feedback(message_id: int, feedback: str) -> None:
-    async with aiosqlite.connect(DB_PATH) as conn:
+    async with _repo.connection(DatabaseDomain.KNOWLEDGE) as conn:
         await conn.execute("UPDATE copilot_chat_messages SET feedback=? WHERE id=?", (feedback, message_id))
         await conn.commit()
 
@@ -2272,7 +2276,7 @@ async def upsert_knowledge_source(url: str, url_hash: str, source_type: str, tit
                                    content_type: str, oracle_release: str) -> int:
     """Insert or ignore a knowledge source. Returns the row id."""
     now = time.time()
-    async with aiosqlite.connect(DB_PATH) as conn:
+    async with _repo.connection(DatabaseDomain.KNOWLEDGE) as conn:
         conn.row_factory = aiosqlite.Row
         await conn.execute("""
             INSERT OR IGNORE INTO copilot_knowledge_sources
@@ -2288,7 +2292,7 @@ async def upsert_knowledge_source(url: str, url_hash: str, source_type: str, tit
 
 
 async def mark_source_ingested(source_id: int, chunk_count: int) -> None:
-    async with aiosqlite.connect(DB_PATH) as conn:
+    async with _repo.connection(DatabaseDomain.KNOWLEDGE) as conn:
         await conn.execute(
             "UPDATE copilot_knowledge_sources SET status='ingested', chunk_count=?, ingested_at=? WHERE id=?",
             (chunk_count, time.time(), source_id)
@@ -2297,7 +2301,7 @@ async def mark_source_ingested(source_id: int, chunk_count: int) -> None:
 
 
 async def mark_source_failed(source_id: int, error_msg: str) -> None:
-    async with aiosqlite.connect(DB_PATH) as conn:
+    async with _repo.connection(DatabaseDomain.KNOWLEDGE) as conn:
         await conn.execute(
             "UPDATE copilot_knowledge_sources SET status='failed', error_msg=? WHERE id=?",
             (error_msg[:500], source_id)
@@ -2307,7 +2311,7 @@ async def mark_source_failed(source_id: int, error_msg: str) -> None:
 
 async def get_ingested_url_hashes() -> set:
     """Return set of all already-ingested URL hashes for deduplication."""
-    async with aiosqlite.connect(DB_PATH) as conn:
+    async with _repo.connection(DatabaseDomain.KNOWLEDGE) as conn:
         async with conn.execute(
             "SELECT url_hash FROM copilot_knowledge_sources WHERE status='ingested'"
         ) as cur:
@@ -2318,7 +2322,7 @@ async def log_ingestion_run(run_type: str, sources_found: int, sources_ingested:
                              chunks_created: int, redwood_items: int, errors: int,
                              duration_seconds: float, summary: dict) -> None:
     now = time.time()
-    async with aiosqlite.connect(DB_PATH) as conn:
+    async with _repo.connection(DatabaseDomain.KNOWLEDGE) as conn:
         await conn.execute("""
             INSERT INTO copilot_ingestion_logs
             (run_type, sources_found, sources_ingested, chunks_created, redwood_items,
@@ -2330,7 +2334,7 @@ async def log_ingestion_run(run_type: str, sources_found: int, sources_ingested:
 
 
 async def get_ingestion_logs(limit: int = 20) -> list:
-    async with aiosqlite.connect(DB_PATH) as conn:
+    async with _repo.connection(DatabaseDomain.KNOWLEDGE) as conn:
         conn.row_factory = aiosqlite.Row
         async with conn.execute(
             "SELECT * FROM copilot_ingestion_logs ORDER BY started_at DESC LIMIT ?", (limit,)
@@ -2345,7 +2349,7 @@ async def get_ingestion_logs(limit: int = 20) -> list:
 
 
 async def get_knowledge_sources(limit: int = 200, module: str = None, status: str = None) -> list:
-    async with aiosqlite.connect(DB_PATH) as conn:
+    async with _repo.connection(DatabaseDomain.KNOWLEDGE) as conn:
         conn.row_factory = aiosqlite.Row
         q = "SELECT * FROM copilot_knowledge_sources WHERE 1=1"
         params = []
@@ -2361,7 +2365,7 @@ async def get_knowledge_sources(limit: int = 200, module: str = None, status: st
 
 async def get_all_users() -> list:
     """Admin: return all registered users with role info."""
-    async with aiosqlite.connect(DB_PATH) as conn:
+    async with _repo.connection(DatabaseDomain.IDENTITY) as conn:
         conn.row_factory = aiosqlite.Row
         async with conn.execute(
             "SELECT id, email, username, role, created_at, last_login FROM users ORDER BY created_at ASC"
@@ -2370,14 +2374,14 @@ async def get_all_users() -> list:
 
 
 async def update_user_role(user_id: int, role: str) -> None:
-    async with aiosqlite.connect(DB_PATH) as conn:
+    async with _repo.connection(DatabaseDomain.IDENTITY) as conn:
         await conn.execute("UPDATE users SET role=? WHERE id=?", (role, user_id))
         await conn.commit()
 
 
 async def get_copilot_stats() -> dict:
     """Admin stats for the copilot dashboard."""
-    async with aiosqlite.connect(DB_PATH) as conn:
+    async with _repo.connection(DatabaseDomain.SYSTEM) as conn:
         stats = {}
         async with conn.execute("SELECT COUNT(*) FROM copilot_knowledge_sources WHERE status='ingested'") as c:
             stats["sources_ingested"] = (await c.fetchone())[0]

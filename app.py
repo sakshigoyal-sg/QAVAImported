@@ -8181,23 +8181,37 @@ async def execution_webhook(request: Request):
                     await _db.mark_webhook_event_failed(source_id, payload.delivery_id, "test_case_not_in_project")
                     raise HTTPException(status_code=404, detail="test_case_id not found in this source's authorized project")
 
-                props = matched.get("props", {})
-                props["execution_count"] = props.get("execution_count", 0) + 1
+                current_props = matched.get("props", {})
+                prop_updates = {
+                    "execution_count": current_props.get("execution_count", 0) + 1,
+                    "last_execution_status": payload.status,
+                }
                 if payload.status == "pass":
-                    props["pass_count"] = props.get("pass_count", 0) + 1
+                    prop_updates["pass_count"] = current_props.get("pass_count", 0) + 1
                 elif payload.status == "fail":
-                    props["fail_count"] = props.get("fail_count", 0) + 1
-                props["last_execution_status"] = payload.status
-                # add_entity() now raises KGWriteError on a genuine write failure
-                # (core/knowledge_graph/graph.py, ADR-047 follow-up) instead of
-                # silently swallowing it — that propagates straight to this
-                # function's own except block below, which marks the event FAILED
-                # for a real retry. No local verify-after-write re-read needed
-                # anymore; a successful call here means the write is durable.
-                kg.add_entity(
-                    EntityType(matched["type"]), matched["name"], props=props,
+                    prop_updates["fail_count"] = current_props.get("fail_count", 0) + 1
+
+                # Wave 1 Packet 1.7 (ADR-041/053): routed through the same
+                # producer -> submit_observations() boundary every other KG
+                # writer uses, instead of a direct kg.add_entity() mutation —
+                # closes one of ADR-041's two documented direct-mutation
+                # exceptions (core/scenario_builder.py's remains, tracked
+                # separately). submit_observations() still raises nothing on
+                # a per-observation failure (validation-never-crashes
+                # convention) — checking ingestion_result.ok and raising here
+                # is what preserves this route's own existing "genuine write
+                # failure -> mark FAILED, safe to retry" behavior.
+                from core.knowledge_graph.ingestion import submit_observations
+                from core.knowledge_graph.producers.execution_webhook import build_observation_batch as build_webhook_batch
+
+                _batch = build_webhook_batch(
                     project_id=matched.get("project_id", ""), entity_id=matched["id"],
+                    entity_type=EntityType(matched["type"]), entity_name=matched["name"],
+                    prop_updates=prop_updates, run_id=payload.run_id,
                 )
+                _ingestion_result = await asyncio.to_thread(submit_observations, kg, _batch)
+                if not _ingestion_result.ok:
+                    raise RuntimeError(f"KG observation submission failed: {_ingestion_result.errors}")
                 # Record that THIS delivery's KG increment has landed BEFORE
                 # attempting the KB step below — if the KB step then throws, a
                 # retry sees kg_applied=True and skips straight back here

@@ -21,6 +21,30 @@ from typing import Set
 # still providing a single, typed, importable config object).
 # ---------------------------------------------------------------------------
 
+# Wave 1 Packet 1.1 (ADR-039/049): per-domain database backend selection —
+# see core/repository.py's RepositoryRouter/DatabaseDomain. "postgres" is
+# intentionally absent from the valid set until a later packet actually
+# implements it, so a stray DATABASE_BACKEND_*=postgres today fails loudly
+# at import time (below) instead of resolving to something silently wrong
+# at first query time.
+_VALID_DATABASE_BACKENDS = {"sqlite"}
+
+
+def _load_database_backend_map() -> dict:
+    m = {
+        "identity":   os.environ.get("DATABASE_BACKEND_IDENTITY", "sqlite").strip().lower(),
+        "jobs":       os.environ.get("DATABASE_BACKEND_JOBS", "sqlite").strip().lower(),
+        "automation": os.environ.get("DATABASE_BACKEND_AUTOMATION", "sqlite").strip().lower(),
+        "knowledge":  os.environ.get("DATABASE_BACKEND_KNOWLEDGE", "sqlite").strip().lower(),
+        "system":     os.environ.get("DATABASE_BACKEND_SYSTEM", "sqlite").strip().lower(),
+    }
+    bad = {k: v for k, v in m.items() if v not in _VALID_DATABASE_BACKENDS}
+    if bad:
+        raise ValueError(
+            f"Unrecognized DATABASE_BACKEND_* value(s): {bad} — valid: {_VALID_DATABASE_BACKENDS}"
+        )
+    return m
+
 class _Settings:
     # ── Paths ──────────────────────────────────────────────────────────────
     base_dir: Path = Path(__file__).parent.parent
@@ -130,6 +154,15 @@ class _Settings:
     execution_webhook_stale_processing_seconds: int = int(
         os.environ.get("EXECUTION_WEBHOOK_STALE_PROCESSING_SECONDS", 300)
     )
+
+    # ── Database backend (Wave 1 Packet 1.1, ADR-039/049) ────────────────────
+    # Per-domain, not a single global flag — see core/repository.py's
+    # RepositoryRouter/DatabaseDomain docstrings for why. Every domain is
+    # "sqlite" today; keyed by DatabaseDomain.value ("identity", "jobs",
+    # "automation", "knowledge", "system"). Evaluated once at class-body
+    # (import) time, same as every other setting here — an unrecognized
+    # value raises ValueError immediately on import, not on first query.
+    database_backend_map: dict = _load_database_backend_map()
 
     # ── CORS ───────────────────────────────────────────────────────────────
     @property
