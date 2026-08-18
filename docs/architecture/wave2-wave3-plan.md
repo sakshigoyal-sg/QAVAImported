@@ -320,7 +320,14 @@ append-only requirements than job history does.
 
 ### Packet 2.4 — Governance and audit persistence
 
-**Status: not started.**
+**Status: ✅ DONE, scope amended (2026-08-19, ADR-061).** Delivered: the
+router-bypass fix and a DB-level append-only trigger, both real and
+complete. **Deferred, honestly, not silently dropped**: the full PostgreSQL
+cutover for this domain (per the user's explicit request this session to
+defer Postgres-migration work) and converting `audit_log()` to `async`
+(blocked on `core/scenario_builder.py`'s synchronous call chain, a
+pre-existing condition this packet didn't introduce). See ADR-061 for the
+full record, including why async conversion needs its own follow-up.
 
 **Scope:** Remove direct SQLite access from `core/audit.py` — confirmed
 present today at `core/audit.py:65` (`sqlite3.connect(str(DB_PATH))`) and

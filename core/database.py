@@ -83,6 +83,24 @@ async def init_db() -> None:
             CREATE INDEX IF NOT EXISTS idx_al_project ON audit_log(project_id, created_at DESC);
             CREATE INDEX IF NOT EXISTS idx_al_event   ON audit_log(event, created_at DESC);
 
+            -- Wave 2 Packet 2.4 (ADR-061): DB-level append-only enforcement —
+            -- same pattern as evidence_metadata's Postgres trigger (ADR-052),
+            -- adapted to SQLite. Holds even against a caller that bypasses
+            -- core/audit.py's Python functions entirely (a direct script, a
+            -- future migration) — the realistic threat model an
+            -- application-layer-only "don't call UPDATE/DELETE" convention
+            -- doesn't protect against.
+            CREATE TRIGGER IF NOT EXISTS trg_audit_log_no_update
+            BEFORE UPDATE ON audit_log
+            BEGIN
+                SELECT RAISE(ABORT, 'audit_log is append-only — rows are never updated');
+            END;
+            CREATE TRIGGER IF NOT EXISTS trg_audit_log_no_delete
+            BEFORE DELETE ON audit_log
+            BEGIN
+                SELECT RAISE(ABORT, 'audit_log is append-only — rows are never deleted');
+            END;
+
             -- ── Platform: prompt versioning ────────────────────────────────────────────
             CREATE TABLE IF NOT EXISTS prompt_versions (
                 id          TEXT    PRIMARY KEY,

@@ -38,6 +38,7 @@ def _load_database_backend_map() -> dict:
         "automation": os.environ.get("DATABASE_BACKEND_AUTOMATION", "sqlite").strip().lower(),
         "knowledge":  os.environ.get("DATABASE_BACKEND_KNOWLEDGE", "sqlite").strip().lower(),
         "system":     os.environ.get("DATABASE_BACKEND_SYSTEM", "sqlite").strip().lower(),
+        "governance": os.environ.get("DATABASE_BACKEND_GOVERNANCE", "sqlite").strip().lower(),
     }
     bad = {k: v for k, v in m.items() if v not in _VALID_DATABASE_BACKENDS}
     if bad:

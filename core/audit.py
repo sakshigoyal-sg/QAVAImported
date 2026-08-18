@@ -2,8 +2,26 @@
 Immutable audit log for the Oracle AI Engineering Platform.
 
 Every platform action that modifies state is recorded here. Rows are
-NEVER updated or deleted — append-only by convention and by the absence
-of any UPDATE/DELETE helpers in this module.
+NEVER updated or deleted — append-only both by convention (no UPDATE/DELETE
+helpers in this module) AND, since Wave 2 Packet 2.4 (ADR-061), enforced at
+the database level by a `BEFORE UPDATE`/`BEFORE DELETE` trigger on
+`audit_log` (core/database.py's schema — same pattern as `evidence_metadata`,
+ADR-052) — holds even against a caller that bypasses this module entirely.
+
+Until Packet 2.4, this module opened its own raw `sqlite3.connect()`/
+`aiosqlite.connect()` connections directly against `DB_PATH`, bypassing
+`core/repository.py`'s `RepositoryRouter` — the same class of gap ADR-049
+already found in 9 standalone scripts, just inside this module's own
+package. Both functions now route through the router's new `GOVERNANCE`
+domain instead. **Scope note, stated honestly**: `audit_log()` itself
+remains a synchronous call (not converted to `async`) — `core/scenario_builder.py`'s
+`_persist_to_kg`'s caller chain calls it from a synchronous `build()` method
+with no `await` available, and forcing that call site async is a larger,
+separate refactor outside this packet's scope. The router-bypass fix and
+the DB-level append-only trigger are both real and complete; the
+event-loop-blocking concern for `audit_log()`'s SQLite write is unchanged
+from before this packet (same class of issue already recorded, unfixed, for
+`core/scenario_builder.py`'s KG writes in `docs/architecture/knowledge-graph.md`).
 
 Usage:
     from core.audit import audit_log, AuditEvent
@@ -15,6 +33,10 @@ import logging
 import time
 from enum import Enum
 from typing import Optional
+
+import aiosqlite
+
+from core.repository import DatabaseDomain, router as _repo
 
 logger = logging.getLogger(__name__)
 
@@ -59,14 +81,23 @@ def audit_log(
     metadata: Optional[dict] = None,
 ) -> None:
     """
-    Write a single audit record synchronously.
-    Never raises — failures are logged but never propagate to callers.
+    Write a single audit record synchronously, through
+    core/repository.py's RepositoryRouter (GOVERNANCE domain) rather than a
+    direct sqlite3 connection — see module docstring for why this stays
+    synchronous rather than async.
+    Never raises — failures are logged but never propagate to callers, and
+    the failure itself is surfaced via the logger.warning call below (not
+    silently swallowed) per operating rule 3's "audit-storage failures
+    visible operationally" requirement.
     """
+    # connection_sync() returns a raw sqlite3.Connection, not a context
+    # manager (same as core/database.py::_kb_sync_conn()'s established
+    # pattern) — sqlite3.Connection's own `with` support only wraps a
+    # transaction (commit/rollback), it does NOT close the connection, so
+    # this is closed explicitly in `finally` rather than via `with`.
+    conn = None
     try:
-        import sqlite3
-        from core.database import DB_PATH
-
-        conn = sqlite3.connect(str(DB_PATH))
+        conn = _repo.connection_sync(DatabaseDomain.GOVERNANCE)
         conn.execute("""
             INSERT INTO audit_log
             (event, user_id, project_id, resource_id, metadata_json, created_at)
@@ -80,9 +111,11 @@ def audit_log(
             time.time(),
         ))
         conn.commit()
-        conn.close()
     except Exception as e:
         logger.warning("audit_log write failed (%s): %s", event, e)
+    finally:
+        if conn is not None:
+            conn.close()
 
 
 async def get_audit_log(
@@ -91,10 +124,12 @@ async def get_audit_log(
     event_type: Optional[str] = None,
     limit: int = 200,
 ) -> list:
-    """Query the audit log. Supports filtering by user, project, and event type."""
-    import aiosqlite
-    from core.database import DB_PATH
-
+    """Query the audit log. Supports filtering by user, project, and event
+    type. Callers that need tenant-scoped results MUST pass project_id
+    explicitly — this function applies whatever filter it's given but does
+    not itself decide what a caller is authorized to see (matches the
+    convention every other project-scoped read in this codebase follows;
+    the route layer is responsible for the actual authorization check)."""
     clauses, params = [], []
     if user_id is not None:
         clauses.append("user_id = ?"); params.append(user_id)
@@ -106,7 +141,7 @@ async def get_audit_log(
     where = ("WHERE " + " AND ".join(clauses)) if clauses else ""
     params.append(limit)
 
-    async with aiosqlite.connect(DB_PATH) as conn:
+    async with _repo.connection(DatabaseDomain.GOVERNANCE) as conn:
         conn.row_factory = aiosqlite.Row
         async with conn.execute(
             f"SELECT * FROM audit_log {where} ORDER BY created_at DESC LIMIT ?", params

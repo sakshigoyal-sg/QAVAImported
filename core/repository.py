@@ -59,6 +59,20 @@ class DatabaseDomain(Enum):
                                  # KB/test-case index, telemetry — ADR-039 stage 6
     SYSTEM = "system"           # schema bootstrap, cross-cutting stats — no ADR-039 stage,
                                  # migrates last
+    GOVERNANCE = "governance"   # audit_log — Wave 2 Packet 2.4 (ADR-061). Added so
+                                 # core/audit.py could stop bypassing this router entirely
+                                 # (it previously opened its own raw sqlite3/aiosqlite
+                                 # connections against DB_PATH). Defaults to sqlite like
+                                 # every other domain; a future Postgres cutover for this
+                                 # domain is explicitly deferred, not started here.
+                                 # NOTE: the audit_log table's schema/triggers are created
+                                 # via the SYSTEM domain in init_db() (same file as every
+                                 # other table), while reads/writes go through GOVERNANCE —
+                                 # this only works because both currently resolve to the
+                                 # same physical SQLite file (same pattern KNOWLEDGE's
+                                 # kb_tc_index already relies on). If GOVERNANCE is ever
+                                 # cut over to Postgres before SYSTEM/schema creation moves
+                                 # too, the DDL would need to move with it.
 
 
 class ConnectionProvider(ABC):
