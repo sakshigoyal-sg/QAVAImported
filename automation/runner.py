@@ -13,12 +13,16 @@ human confirms it) but this function always computes the SYSTEM baseline.
 """
 from __future__ import annotations
 
+import logging
 import os
 import time
+from dataclasses import asdict
 from typing import Optional
 
-from automation.adapter_base import AutomationAdapter
+from automation.adapter_base import AutomationAdapter, validate_capability_descriptor
 from automation.executable_step import ExecutableTest
+
+logger = logging.getLogger(__name__)
 
 FAILURE_CLASSIFICATION_RULES = (
     # (substring to match in the error message, lowercased) -> classification
@@ -61,6 +65,34 @@ def run_execution(run_id: str, executable_test: ExecutableTest, adapter: Automat
     observed_message = ""
     trace_path = ""
     log_path = ""
+    adapter_descriptor = None
+
+    # Wave 2 Packet 2.1 (ADR-041/059): validate the adapter's own declared
+    # capabilities BEFORE prepare()/execute() are ever called — a malformed
+    # descriptor must fail adapter selection cleanly, not surface as a
+    # confusing mid-run error once real side effects (browser launch, login)
+    # are already underway.
+    try:
+        descriptor = adapter.discover_capabilities()
+        validation = validate_capability_descriptor(descriptor)
+        if not validation.ok:
+            return {
+                "run_id": run_id, "overall_status": "ABORTED", "page_url": "",
+                "observed_message": f"Adapter capability descriptor invalid: {validation.reason}",
+                "failure_classification": "CONFIGURATION", "failure_classification_source": "SYSTEM",
+                "trace_path": "", "log_path": "", "step_results": [], "adapter_descriptor": None,
+            }
+        adapter_descriptor = asdict(descriptor)
+        logger.info("run_execution: run_id=%s adapter=%s@%s contract_v%s max_level=%s",
+                    run_id, descriptor.adapter_name, descriptor.adapter_version,
+                    descriptor.contract_version, descriptor.max_capability_level)
+    except Exception as e:
+        return {
+            "run_id": run_id, "overall_status": "ABORTED", "page_url": "",
+            "observed_message": f"discover_capabilities() failed: {e}",
+            "failure_classification": "CONFIGURATION", "failure_classification_source": "SYSTEM",
+            "trace_path": "", "log_path": "", "step_results": [], "adapter_descriptor": None,
+        }
 
     try:
         adapter.prepare(context)
@@ -112,4 +144,5 @@ def run_execution(run_id: str, executable_test: ExecutableTest, adapter: Automat
         "trace_path": trace_path,
         "log_path": log_path,
         "step_results": step_results,
+        "adapter_descriptor": adapter_descriptor,
     }

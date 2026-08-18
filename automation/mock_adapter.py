@@ -16,8 +16,13 @@ from __future__ import annotations
 import time
 from typing import Any, Dict, List
 
-from automation.adapter_base import AutomationAdapter, EvidenceBundle, StepResult, ValidationResult
-from automation.executable_step import ExecutableStep
+from automation.adapter_base import (
+    CONTRACT_VERSION, AutomationAdapter, CapabilityDescriptor, EvidenceBundle, StepResult, ValidationResult,
+)
+from automation.executable_step import ACTIONS, ExecutableStep
+
+ADAPTER_NAME = "mock_v1"
+ADAPTER_VERSION = "1.0.0"
 
 
 class MockAdapter(AutomationAdapter):
@@ -73,3 +78,29 @@ class MockAdapter(AutomationAdapter):
 
     def cleanup(self) -> None:
         self._prepared = False
+
+    def discover_capabilities(self) -> CapabilityDescriptor:
+        """No real browser, no real Oracle connection — reports L0 (this
+        adapter never actually reaches Oracle) even though it's used as the
+        fallback for real pipeline exercise when ENABLE_FUSION_EXECUTION is
+        off. Packet 2.2's capability-ceiling enforcement compares an
+        environment's approved ceiling against THIS value, not against
+        whatever the global flag implies, so a mock run is never mistaken
+        for a real L3 execution at the capability-gate layer."""
+        return CapabilityDescriptor(
+            adapter_name=ADAPTER_NAME,
+            adapter_version=ADAPTER_VERSION,
+            contract_version=CONTRACT_VERSION,
+            # execute() doesn't branch on action type at all (it force-fails
+            # by step number, not action), so it genuinely accepts the full
+            # canonical vocabulary — reference the same source of truth
+            # fusion_playwright_adapter.py uses (automation/executable_step.py's
+            # ACTIONS) rather than a hand-typed list that can drift from it.
+            supported_actions=sorted(ACTIONS),
+            max_capability_level="L0",
+            evidence_types=["observed_message"],
+            browser_requirements="",
+            supports_debug=True,
+            supports_healing=False,
+            operational_limits={"max_steps": 500, "timeout_seconds_per_step": 0},
+        )

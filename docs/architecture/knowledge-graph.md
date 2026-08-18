@@ -99,16 +99,26 @@ manual retry loop on top of that: `timeout=` already maps to SQLite's own
 internal `sqlite3_busy_timeout` retry-and-block behavior at the C level, so
 a second Python-level retry-with-`time.sleep()` would only add more
 synchronous blocking time on top of an already-blocking wait. `add_entity`/
-`add_edge` are still plain synchronous calls, so any caller invoking them
-directly without `asyncio.to_thread` blocks the *whole* event loop for the
-call's duration, not just the one request — true today for
-`core/scenario_builder.py`'s direct call sites. `app.py::execution_webhook`
-no longer calls `add_entity` directly (Wave 1 Packet 1.7, ADR-053) — its KG
-write now goes through `core/knowledge_graph/producers/execution_webhook.py`
-+ `submit_observations()`, invoked via `asyncio.to_thread` like every other
-producer call site in `app.py`, so this specific blocking concern no longer
-applies to that route's write path (its own `find_entity_by_prop` reads are
-still direct/synchronous, unchanged).
+`add_edge`/`submit_observations()` are all still plain synchronous calls, so
+any caller invoking them directly without `asyncio.to_thread` blocks the
+*whole* event loop for the call's duration, not just the one request.
+`app.py::execution_webhook` no longer calls `add_entity` directly (Wave 1
+Packet 1.7, ADR-053) — its KG write goes through
+`core/knowledge_graph/producers/execution_webhook.py` + `submit_observations()`,
+invoked via `asyncio.to_thread` like every other producer call site in
+`app.py`, so this blocking concern doesn't apply to that route's write path.
+**`core/scenario_builder.py` is a known, unfixed exception to that pattern**:
+Wave 2 Packet 2.10 (ADR-058) moved its KG write from direct `add_entity`/
+`add_edge` calls to the producer/ingestion boundary (closing the "producers
+own KG writes" invariant gap, see Architectural Invariant 2 below), but
+`_persist_to_kg`'s `submit_observations()` call is still invoked
+synchronously, inline, from `app.py`'s `POST /api/scenarios/build` route
+handler (`builder.build(...)` is called directly in that `async def` route
+with no `asyncio.to_thread`) — so this route still blocks the event loop for
+the KG write's duration, same as before Packet 2.10, just via a different
+function name. Packet 2.10's scope was closing the direct-mutation
+exception, not this pre-existing, separate blocking issue — recorded here as
+still-open, not silently fixed by implication.
 Callers that can tolerate one entity failing
 inside a larger batch (`seed_from_kb_entry()`, `core/knowledge_graph/
 ingestion.py::submit_observations()`) catch `KGWriteError` per-write and
@@ -219,18 +229,31 @@ These are rules, not all-mechanically-enforced today — status noted per rule:
    `tests/test_project_isolation.py` (v1) covers this at the HTTP-route
    layer for 3 routes, including one KG-backed route (`process-map`); it
    does not yet test `graph.py`'s query functions directly.
-2. **Producers own KG writes** *(intended pattern, one known exception
-   remains)* — new code should never call `add_entity`/`add_edge` directly
-   outside a producer; always go through a producer + `graph.py`. As of
-   2026-08-16 (Wave 1 Packet 1.7, ADR-053), `app.py`'s `execution_webhook()`
-   handler was closed as an exception — its counter update now goes through
+2. **Producers own KG writes** *(fully enforced — zero known exceptions)* —
+   new code should never call `add_entity`/`add_edge` directly outside a
+   producer; always go through a producer + `graph.py`. As of 2026-08-16
+   (Wave 1 Packet 1.7, ADR-053), `app.py`'s `execution_webhook()` handler was
+   closed as an exception — its counter update goes through
    `core/knowledge_graph/producers/execution_webhook.py` +
-   `submit_observations()`, same as every other producer. **One exception
-   remains**: `core/scenario_builder.py` still calls `add_entity`/`add_edge`
-   directly — an existing call site, not something to replicate in new code,
-   tracked as remaining debt (not fixed in Wave 1 Packet 1.7's scope, which
-   was limited to proving the producer pattern closes one of the two known
-   sites).
+   `submit_observations()`, same as every other producer. The second and
+   last known exception, `core/scenario_builder.py::_persist_to_kg`, was
+   closed 2026-08-18 (Wave 2 Packet 2.10, ADR-058) via a new
+   `core/knowledge_graph/producers/e2e_scenario.py` — genuinely different
+   shape from the execution_webhook producer since it creates a new
+   `E2E_SCENARIO` entity and writes edges to already-existing `MODULE`/
+   `TEST_CASE` entities (bridged by submitting those existing entities as
+   observations too, with their real graph id as `identity_key`, so
+   `submit_observations()`'s batch-local `ref_to_id` can resolve the edges —
+   see that module's own docstring). The same packet also fixed a latent
+   tenant-isolation bug found during its own review: the module lookup
+   inside `_persist_to_kg` called `find_entities(EntityType.MODULE,
+   name_contains=...)` with no `project_id`, which (per "Global vs.
+   project-scoped entities" above) skips the project filter entirely and
+   could match a same-named module belonging to a different tenant's
+   project — fixed by passing `project_id` through.
+   `grep -rn "\.add_entity(\|\.add_edge(" --include=*.py . | grep -v core/knowledge_graph/`
+   returns nothing outside comments referencing this history — confirmed
+   2026-08-18, re-run this check before trusting the claim stays true.
 3. **Execution evidence is not retroactively rewritten** *(implemented, as
    scoped)* — each `execution_run` row is created once (`RUNNING`) and
    completed exactly once (`complete_execution_run()` sets its terminal
