@@ -49,13 +49,63 @@ def classify_failure(error_message: str) -> str:
     return "UNKNOWN"
 
 
+def _record_evidence(run_id: str, executable_test: ExecutableTest, project_id: str,
+                      step_results: list, trace_path: str, log_path: str) -> None:
+    """Wave 2 Packet 2.6 (ADR-042/062): the one call site that routes real
+    execution artifacts through core/evidence_service.py's write boundary —
+    runner.py owns calling the service, it does not manage final evidence
+    storage itself (that's the architectural point of this packet). No-ops
+    entirely, with zero file I/O, when the flag is off — checked here
+    rather than only inside the service so a disabled deployment doesn't
+    even read files it won't use.
+    Best-effort: any failure here is logged and swallowed, never allowed to
+    change overall_status or mask the real execution outcome computed
+    above this call."""
+    try:
+        from core.settings import settings
+        if not settings.enable_evidence_metadata_service:
+            return
+        from core.evidence_service import write_evidence_sync
+
+        for sr in step_results:
+            if sr.screenshot_path and os.path.exists(sr.screenshot_path):
+                with open(sr.screenshot_path, "rb") as f:
+                    write_evidence_sync(
+                        f.read(), artifact_type="screenshot", mime_type="image/png",
+                        run_id=run_id, related_entity_type="execution_run", related_entity_id=run_id,
+                        producer="automation.runner", project_id=project_id,
+                        step_id=str(sr.step_no),
+                    )
+        if trace_path and os.path.exists(trace_path):
+            with open(trace_path, "rb") as f:
+                write_evidence_sync(
+                    f.read(), artifact_type="trace", mime_type="application/zip",
+                    run_id=run_id, related_entity_type="execution_run", related_entity_id=run_id,
+                    producer="automation.runner", project_id=project_id,
+                )
+        if log_path and os.path.exists(log_path):
+            with open(log_path, "rb") as f:
+                write_evidence_sync(
+                    f.read(), artifact_type="log", mime_type="text/plain",
+                    run_id=run_id, related_entity_type="execution_run", related_entity_id=run_id,
+                    producer="automation.runner", project_id=project_id,
+                )
+    except Exception as e:
+        logger.warning("run_execution: evidence recording failed for run %s: %s", run_id, e)
+
+
 def run_execution(run_id: str, executable_test: ExecutableTest, adapter: AutomationAdapter,
-                   artifact_dir: str, context: Optional[dict] = None) -> dict:
+                   artifact_dir: str, context: Optional[dict] = None, project_id: str = "") -> dict:
     """Synchronous — the caller (app.py's run_execution_job) wraps this in
     asyncio.to_thread, matching every other job runner's existing pattern
     for CPU/IO-bound work. Returns a dict ready to hand to
     core.database.complete_execution_run(**result) plus the raw StepResults
-    for the caller to persist via create_execution_step."""
+    for the caller to persist via create_execution_step.
+
+    project_id (Wave 2 Packet 2.6, optional, default "") is used only to
+    tag evidence_metadata rows via core/evidence_service.py — never
+    required for execution itself, since that service is best-effort and
+    gated behind ENABLE_EVIDENCE_METADATA_SERVICE (default off)."""
     os.makedirs(artifact_dir, exist_ok=True)
     context = context or {}
     step_results = []
@@ -122,6 +172,8 @@ def run_execution(run_id: str, executable_test: ExecutableTest, adapter: Automat
             log_path = evidence.log_path
             if overall_status == "PASSED":
                 observed_message = evidence.observed_message or observed_message
+
+            _record_evidence(run_id, executable_test, project_id, step_results, trace_path, log_path)
 
         adapter.report_result(run_id, overall_status)
     except Exception as e:

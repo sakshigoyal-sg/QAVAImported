@@ -1138,7 +1138,8 @@ async def run_execution_job(job_id: str, run_id: str, project_id: int, tc_entity
                 return
 
         _update_job(job, JobStatus.ANALYZING, 30, "Running automated test steps...")
-        result = await asyncio.to_thread(run_execution, run_id, executable_test, adapter, artifact_dir)
+        result = await asyncio.to_thread(run_execution, run_id, executable_test, adapter, artifact_dir,
+                                          None, str(project_id))
 
         _update_job(job, JobStatus.BUILDING, 80, "Recording evidence...")
         for sr in result["step_results"]:

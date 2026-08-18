@@ -1,19 +1,31 @@
 """
-Wave 1 / Packet 1.6 (ADR-042, metadata half only) — append-only evidence
-metadata table.
+Wave 1 / Packet 1.6 (ADR-042, metadata half) — append-only evidence
+metadata table. Expanded in Wave 2 Packet 2.6 (ADR-062) with the full
+field set that packet's own scope requires, plus the write-boundary
+service in core/evidence_service.py (a new sibling module — kept separate
+from this one so the DDL/schema stays a pure schema file, matching this
+codebase's existing separation between core/durable_jobs.py's DDL and
+core/job_queue.py's write API).
 
-Scope: metadata only (hash, path/URI, the entity it's evidence for). No
-object-storage backend integration (ADR-042's other half, still deferred),
-no producer wired to write into this table yet, and no change to
-core/database.py's existing execution_steps.screenshot_path/trace_path/
-log_path columns — this is a new table alongside them, not a replacement.
+Scope: metadata only. Object-storage BACKEND choice (local filesystem vs.
+S3/MinIO) is made concrete in Packet 2.6/ADR-062 — local filesystem under
+outputs/evidence/, content-addressed, behind the one service boundary in
+core/evidence_service.py so a later swap to S3/MinIO doesn't require
+touching any caller. No change to core/database.py's existing
+execution_steps.screenshot_path/trace_path/log_path columns — this table
+is additive, not a replacement.
 
 Append-only is enforced at the database layer (a BEFORE UPDATE/DELETE
 trigger that raises), not just "the app is expected not to update rows" —
-stronger than the packet's stated minimum bar ("fails... at the application
-layer"), and correct for what evidence integrity actually needs: a
-compromised or buggy caller can't quietly rewrite history through this table
-even if it bypasses application code entirely.
+a compromised or buggy caller can't quietly rewrite history through this
+table even if it bypasses application code entirely. A correction is
+therefore always a NEW row referencing the one it supersedes
+(superseded_evidence_id), never an UPDATE.
+
+ADD COLUMN IF NOT EXISTS statements (Postgres 9.6+) make this DDL safe to
+re-run against an already-created Packet-1.6-shaped table (the original
+6-column version, if a local dev instance already has it) — CREATE TABLE
+IF NOT EXISTS alone would not add the new columns to an existing table.
 """
 
 DDL = """
@@ -27,8 +39,24 @@ CREATE TABLE IF NOT EXISTS evidence_metadata (
     metadata_json       TEXT NOT NULL DEFAULT '{}',
     created_at          DOUBLE PRECISION NOT NULL
 );
+
+ALTER TABLE evidence_metadata ADD COLUMN IF NOT EXISTS organization_id TEXT NOT NULL DEFAULT '';
+ALTER TABLE evidence_metadata ADD COLUMN IF NOT EXISTS project_id TEXT NOT NULL DEFAULT '';
+ALTER TABLE evidence_metadata ADD COLUMN IF NOT EXISTS artifact_type TEXT NOT NULL DEFAULT '';
+ALTER TABLE evidence_metadata ADD COLUMN IF NOT EXISTS mime_type TEXT NOT NULL DEFAULT '';
+ALTER TABLE evidence_metadata ADD COLUMN IF NOT EXISTS byte_size BIGINT NOT NULL DEFAULT 0;
+ALTER TABLE evidence_metadata ADD COLUMN IF NOT EXISTS storage_backend TEXT NOT NULL DEFAULT 'local_fs';
+ALTER TABLE evidence_metadata ADD COLUMN IF NOT EXISTS run_id TEXT NOT NULL DEFAULT '';
+ALTER TABLE evidence_metadata ADD COLUMN IF NOT EXISTS step_id TEXT NOT NULL DEFAULT '';
+ALTER TABLE evidence_metadata ADD COLUMN IF NOT EXISTS producer TEXT NOT NULL DEFAULT '';
+ALTER TABLE evidence_metadata ADD COLUMN IF NOT EXISTS verification_state TEXT NOT NULL DEFAULT 'unverified';
+ALTER TABLE evidence_metadata ADD COLUMN IF NOT EXISTS retention_classification TEXT NOT NULL DEFAULT 'standard';
+ALTER TABLE evidence_metadata ADD COLUMN IF NOT EXISTS superseded_evidence_id TEXT;
+
 CREATE INDEX IF NOT EXISTS idx_evidence_related
     ON evidence_metadata(related_entity_type, related_entity_id);
+CREATE INDEX IF NOT EXISTS idx_evidence_project ON evidence_metadata(project_id, created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_evidence_run ON evidence_metadata(run_id);
 
 CREATE OR REPLACE FUNCTION evidence_metadata_append_only() RETURNS TRIGGER AS $$
 BEGIN

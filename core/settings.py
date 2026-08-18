@@ -184,6 +184,14 @@ class _Settings:
     # are seeded for the projects that need real automation execution.
     enable_environment_capability_gate: bool = os.environ.get("ENABLE_ENVIRONMENT_CAPABILITY_GATE", "false").lower() in ("1", "true", "yes")
 
+    # Wave 2 Packet 2.6 (ADR-042/062): gates core/evidence_service.py's
+    # PostgreSQL evidence-metadata writes from automation/runner.py. Default
+    # false — this table (Packet 1.6) has zero producers wired anywhere in
+    # the live app before this packet; execution_steps' existing
+    # screenshot_path/trace_path/log_path columns remain the durable record
+    # either way, so turning this on is additive, never a dependency.
+    enable_evidence_metadata_service: bool = os.environ.get("ENABLE_EVIDENCE_METADATA_SERVICE", "false").lower() in ("1", "true", "yes")
+
     # ── CORS ───────────────────────────────────────────────────────────────
     @property
     def allowed_origins(self) -> list[str]:

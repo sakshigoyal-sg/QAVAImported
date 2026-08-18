@@ -430,7 +430,15 @@ Rules:
 
 ### Packet 2.6 — Evidence storage service and producers
 
-**Status: not started.**
+**Status: ✅ DONE (2026-08-19, ADR-062).** Delivered on local filesystem
+storage (per ADR-042's already-deferred backend choice) behind one service
+boundary. An independent review pass found and I fixed a real bug that
+would have silently broken evidence recording for every demo/seed script
+run (an `asyncio.run()` nesting assumption that didn't hold for
+`scripts/seed_release_trend.py` and two others), plus a weaker-than-claimed
+content-address integrity check. Both fixed and proven with live tests
+against the real local PostgreSQL instance — 6 new live cases, all run for
+real, not just written. See ADR-062.
 
 **Scope:** Strengthen `core/evidence_metadata.py` (built in Packet 1.6,
 ADR-052, no producer yet) before wiring any producer to it. Required
