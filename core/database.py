@@ -856,6 +856,50 @@ async def upsert_job(job, user_id: int) -> None:
             await conn.commit()
     except Exception as e:
         logger.warning("upsert_job failed for %s: %s", getattr(job, "job_id", "?"), e)
+        return
+
+    # Wave 1 Packet 1.5 (ADR-056): best-effort removal of the durable job
+    # envelope (core/job_queue.py) once a job reaches a terminal state.
+    # Gated on status — some routes call upsert_job twice (once at creation
+    # with status=queued, once at completion), and the envelope must survive
+    # until the real terminal write, or a process kill between those two
+    # calls would wrongly look "already accounted for" to the startup
+    # orphan-recovery scan.
+    status_str = (
+        job.status.value if hasattr(getattr(job, "status", None), "value") else str(getattr(job, "status", ""))
+    )
+    if status_str in ("complete", "failed"):
+        try:
+            from core.job_queue import mark_job_done
+            await mark_job_done(job.job_id)
+        except Exception as e:
+            logger.warning("upsert_job: mark_job_done failed for %s: %s", job.job_id, e)
+
+
+async def insert_orphaned_job_history(job_id: str, user_id: int, job_type: str,
+                                        params: dict, error_message: str) -> None:
+    """Wave 1 Packet 1.5 (ADR-056): backfill a job_history row for a job that
+    was killed mid-execution (process died before any upsert_job() call ever
+    ran for it) — called only from app.py's startup orphan-recovery pass,
+    using the durable envelope's payload_json (core/job_queue.py) as the
+    only source of truth for what this job even was. Without this, such a
+    job has zero rows anywhere and silently vanishes from /history."""
+    try:
+        now = time.time()
+        async with _repo.connection(DatabaseDomain.JOBS) as conn:
+            await conn.execute("""
+                INSERT INTO job_history
+                    (job_id, user_id, job_type, status, progress, message, error,
+                     created_at, completed_at, params_json, stats_json)
+                VALUES (?,?,?,'failed',0,?,?,?,?,?,'{}')
+                ON CONFLICT(job_id) DO NOTHING
+            """, (
+                job_id, user_id, job_type, error_message, error_message,
+                now, now, json.dumps(params, default=str),
+            ))
+            await conn.commit()
+    except Exception as e:
+        logger.warning("insert_orphaned_job_history failed for %s: %s", job_id, e)
 
 
 async def get_job_by_id(job_id: str) -> Optional[dict]:

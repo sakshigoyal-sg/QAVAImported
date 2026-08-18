@@ -173,6 +173,23 @@ class Job:
 JOB_STORE: dict[str, Job] = {}
 
 
+def _track_job(job: "Job", user_id: int) -> None:
+    """Wave 1 Packet 1.5 (ADR-056): the one place a new job gets registered.
+    Adds JOB_STORE (unchanged — still the live source of truth for progress/
+    log/results) and, best-effort, a durable envelope row (core/job_queue.py)
+    so a process killed mid-job can be recovered as a clean 'failed' entry
+    on next startup instead of silently vanishing from /history. Every
+    _track_job(job, current_user["id"]) write site in this file should go through this
+    function instead of assigning directly."""
+    JOB_STORE[job.job_id] = job
+    if settings.enable_durable_job_queue:
+        async def _mark():
+            from core.job_queue import mark_job_running
+            job_type_str = job.job_type.value if hasattr(job.job_type, "value") else str(job.job_type)
+            await mark_job_running(job.job_id, job_type_str, user_id, job.params)
+        asyncio.create_task(_mark())
+
+
 @dataclass
 class SubJobResult:
     filename: str
@@ -1177,7 +1194,7 @@ async def run_batch_job(batch_id: str, file_entries: list, params: dict):
 
         file_params = {**params, "original_filename": filename}
         sub_job = Job(job_id=job_id, job_type=JobType.TEST_GENERATION, params=_safe_params(file_params))
-        JOB_STORE[job_id] = sub_job
+        _track_job(sub_job, params.get("user_id", 0))
 
         result = SubJobResult(filename=filename, job_id=job_id)
         batch.sub_jobs.append(result)
@@ -1559,6 +1576,26 @@ async def lifespan(app: FastAPI):
         await ensure_core_accounts()
     except Exception as _seed_err:
         logger.warning("Core account seeding failed (non-fatal): %s", _seed_err)
+    # Wave 1 Packet 1.5 (ADR-056): reclaim jobs orphaned by a process kill
+    # mid-execution. Must run before any new job can be created — nothing
+    # can legitimately be 'running' the instant this fresh process boots, so
+    # every such row belongs to the previous process. Best-effort: a no-op
+    # (empty list) if the durable job queue is disabled or PostgreSQL is
+    # unreachable.
+    try:
+        if settings.enable_durable_job_queue:
+            from core.job_queue import reclaim_orphaned_jobs
+            orphaned = await reclaim_orphaned_jobs()
+            for _o in orphaned:
+                await _db.insert_orphaned_job_history(
+                    job_id=_o["job_id"], user_id=_o["user_id"], job_type=_o["job_type"],
+                    params=_o["params"], error_message="Interrupted by server restart",
+                )
+            if orphaned:
+                logger.warning("Reclaimed %d job(s) orphaned by a prior process kill: %s",
+                                len(orphaned), [o["job_id"] for o in orphaned])
+    except Exception as _orphan_err:
+        logger.warning("Orphaned-job recovery failed (non-fatal): %s", _orphan_err)
     asyncio.create_task(cleanup_old_jobs())
     asyncio.create_task(_daily_retrain_loop())
     logger.info("Oracle Fusion AI Portal started.")
@@ -1914,7 +1951,7 @@ async def upload_document(
     }
 
     job = Job(job_id=job_id, job_type=JobType.TEST_GENERATION, params=_safe_params(params), project_id=project_id)
-    JOB_STORE[job_id] = job
+    _track_job(job, current_user["id"])
 
     background_tasks.add_task(run_generation_job, job_id, file_path, params, current_user["id"])
 
@@ -2055,7 +2092,7 @@ async def analyze_impact(
     }
 
     job = Job(job_id=job_id, job_type=JobType.IMPACT_ANALYSIS, params=_safe_params(params), project_id=project_id)
-    JOB_STORE[job_id] = job
+    _track_job(job, current_user["id"])
 
     background_tasks.add_task(run_impact_job, job_id, text_content, params, current_user["id"])
 
@@ -2121,7 +2158,7 @@ async def upload_video(
     }
 
     job = Job(job_id=job_id, job_type=JobType.VIDEO_ANALYSIS, params=_safe_params(params), project_id=project_id)
-    JOB_STORE[job_id] = job
+    _track_job(job, current_user["id"])
     background_tasks.add_task(run_video_job, job_id, file_path, params, current_user["id"])
 
     logger.info(f"[Job {job_id[:8]}] VIDEO — file={file.filename}, provider={provider}, size={size_mb:.1f}MB")
@@ -2188,7 +2225,7 @@ async def enterprise_generate(
     }
 
     job = Job(job_id=job_id, job_type=JobType.TEST_GENERATION, params=_safe_params(params), project_id=project_id)
-    JOB_STORE[job_id] = job
+    _track_job(job, current_user["id"])
 
     background_tasks.add_task(
         run_enterprise_generation_job, job_id, contents, file.filename, params, current_user["id"]
@@ -2282,7 +2319,7 @@ async def enterprise_impact(
     }
 
     job = Job(job_id=job_id, job_type=JobType.IMPACT_ANALYSIS, params=_safe_params(params))
-    JOB_STORE[job_id] = job
+    _track_job(job, current_user["id"])
 
     background_tasks.add_task(run_enterprise_impact_job, job_id, text_content, params, current_user["id"])
 
@@ -2328,7 +2365,7 @@ async def enterprise_video(
     }
 
     job = Job(job_id=job_id, job_type=JobType.VIDEO_ANALYSIS, params=_safe_params(params), project_id=project_id)
-    JOB_STORE[job_id] = job
+    _track_job(job, current_user["id"])
 
     background_tasks.add_task(run_enterprise_video_job, job_id, contents, file.filename, params, current_user["id"])
 
@@ -2386,7 +2423,7 @@ async def fdd_generate(
     }
 
     job = Job(job_id=job_id, job_type=JobType.FDD_GENERATION, params=_safe_params(params))
-    JOB_STORE[job_id] = job
+    _track_job(job, current_user["id"])
     background_tasks.add_task(run_fdd_job, job_id, file_entries, params, current_user["id"])
 
     logger.info(f"[FDD {job_id[:8]}] Started — {len(file_entries)} files, provider={provider}")
@@ -2432,7 +2469,7 @@ async def enterprise_fdd_generate(
     }
 
     job = Job(job_id=job_id, job_type=JobType.FDD_GENERATION, params=_safe_params(params))
-    JOB_STORE[job_id] = job
+    _track_job(job, current_user["id"])
     background_tasks.add_task(
         run_enterprise_fdd_job, job_id, file_bytes_list, params, current_user["id"]
     )
@@ -2523,7 +2560,7 @@ async def retry_failed_chunks(
         "retry_of": job_id,
     }
     job = Job(job_id=new_job_id, job_type=JobType.TEST_GENERATION, params=_safe_params(retry_params))
-    JOB_STORE[new_job_id] = job
+    _track_job(job, current_user["id"])
 
     background_tasks.add_task(run_retry_failed_job, new_job_id, failed_frs, retry_params, current_user["id"])
 
@@ -2779,7 +2816,7 @@ async def generate_from_process_map(
         "user_id": current_user["id"],
     }
     job = Job(job_id=new_job_id, job_type=JobType.TEST_GENERATION, params=_safe_params(gen_params), project_id=orig_project_id)
-    JOB_STORE[new_job_id] = job
+    _track_job(job, current_user["id"])
 
     background_tasks.add_task(run_process_map_generate_job, new_job_id, job_id, fr_ids, gen_params, current_user["id"])
 
@@ -3656,6 +3693,7 @@ async def batch_upload(
         "api_key": api_key.strip(),
         "model": model.strip() or None,
         "notify_webhook": notify_webhook.strip() or None,
+        "user_id": current_user["id"],
     }
 
     batch = BatchJob(batch_id=batch_id, params=_safe_params(params))
@@ -4506,7 +4544,7 @@ async def scenario_generate(
               "doc_type": "SCENARIO_BUILDER", "notify_webhook": notify_webhook.strip(),
               "user_id": current_user["id"]}
     job = Job(job_id=job_id, job_type=JobType.TEST_GENERATION, params=_safe_params(params))
-    JOB_STORE[job_id] = job
+    _track_job(job, current_user["id"])
     await _db.upsert_job(job, current_user["id"])
     background_tasks.add_task(run_scenario_job_with_fallback, job_id, params, current_user["id"])
     logger.info(f"[Job {job_id[:8]}] SCENARIO started — module={module}, objective={objective[:60]}")
@@ -4539,7 +4577,7 @@ async def enterprise_scenario_generate(
               "doc_type": "SCENARIO_BUILDER", "notify_webhook": notify_webhook.strip(),
               "user_id": current_user["id"], "enterprise": True}
     job = Job(job_id=job_id, job_type=JobType.TEST_GENERATION, params=_safe_params(params))
-    JOB_STORE[job_id] = job
+    _track_job(job, current_user["id"])
     await _db.upsert_job(job, current_user["id"])
     background_tasks.add_task(run_enterprise_scenario_job, job_id, params, current_user["id"])
     logger.info(f"[Enterprise {job_id[:8]}] SCENARIO started — module={module}, objective={objective[:60]}")
@@ -4568,7 +4606,7 @@ async def nextgen_generate_from_release(
               "doc_type": "RELEASE_KNOWLEDGE", "notify_webhook": notify_webhook.strip(),
               "user_id": current_user["id"]}
     job = Job(job_id=job_id, job_type=JobType.TEST_GENERATION, params=_safe_params(params))
-    JOB_STORE[job_id] = job
+    _track_job(job, current_user["id"])
     await _db.upsert_job(job, current_user["id"])
     background_tasks.add_task(run_generation_from_release_job, job_id, params, impact_context.strip(), current_user["id"])
     logger.info(f"[Job {job_id[:8]}] RELEASE_TC started — release={oracle_release}, module={module}")
@@ -4589,7 +4627,7 @@ async def enterprise_nextgen_generate_from_release(
               "doc_type": "RELEASE_KNOWLEDGE", "notify_webhook": notify_webhook.strip(),
               "user_id": current_user["id"], "enterprise": True}
     job = Job(job_id=job_id, job_type=JobType.TEST_GENERATION, params=_safe_params(params))
-    JOB_STORE[job_id] = job
+    _track_job(job, current_user["id"])
     await _db.upsert_job(job, current_user["id"])
     background_tasks.add_task(run_enterprise_generation_from_release_job, job_id, params, impact_context.strip(), current_user["id"])
     logger.info(f"[Enterprise {job_id[:8]}] RELEASE_TC started — release={oracle_release}, module={module}")
@@ -5019,7 +5057,7 @@ async def copilot_execute_automation(
     job_id = str(uuid.uuid4())
     job = Job(job_id=job_id, job_type=JobType.AUTOMATED_EXECUTION,
               params=_safe_params({"run_id": run_id, "tc_entity_id": tc_entity_id}), project_id=project_id)
-    JOB_STORE[job_id] = job
+    _track_job(job, current_user["id"])
     background_tasks.add_task(run_execution_job, job_id, run_id, project_id, tc_entity_id,
                                definition, environment, current_user["id"])
 
@@ -5331,7 +5369,7 @@ async def copilot_run_automation_suite(
                   params=_safe_params({"run_id": run_id, "tc_entity_id": definition["tc_entity_id"],
                                         "suite_run_id": suite_run_id}),
                   project_id=project_id)
-        JOB_STORE[job_id] = job
+        _track_job(job, current_user["id"])
         background_tasks.add_task(run_execution_job, job_id, run_id, project_id, definition["tc_entity_id"],
                                    definition, environment, current_user["id"])
         queued.append({"job_id": job_id, "run_id": run_id, "tc_id": definition["tc_id"]})
@@ -8467,7 +8505,7 @@ async def taxonomy_coverage_close_gaps(
         "user_id": current_user["id"], "enterprise": True,
     }
     job = Job(job_id=job_id, job_type=JobType.TEST_GENERATION, params=_safe_params(params))
-    JOB_STORE[job_id] = job
+    _track_job(job, current_user["id"])
 
     background_tasks.add_task(run_taxonomy_gap_job, job_id, mode, l0, count, params, current_user["id"])
 

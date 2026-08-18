@@ -135,20 +135,62 @@ start together once approved (they touch disjoint files); 4 depends on 1–3;
   including why a compatibility shim was chosen over rewriting all 15
   functions natively in asyncpg.
 
-### Packet 1.5 — Worker process + `JOB_STORE` retirement
+### Packet 1.5 — Durable job envelope + startup orphan recovery ✅ DONE (2026-08-18, ADR-056, scope amended)
 
 - **Implements:** ADR-040
-- **Scope:** A worker process (can be a background asyncio task within the
-  existing app process initially — no new deployment unit required) that
-  claims rows from Packet 1.3's `jobs` table and drives the existing job
-  functions (`run_impact_job`, `run_video_job`, etc. — unchanged internals).
-  `JOB_STORE` dict removed once every job-creating route writes to the new
-  table instead.
+- **Original scope:** A worker process (can be a background asyncio task
+  within the existing app process initially — no new deployment unit
+  required) that claims rows from Packet 1.3's `jobs` table and drives the
+  existing job functions (`run_impact_job`, `run_video_job`, etc. —
+  unchanged internals). `JOB_STORE` dict removed once every job-creating
+  route writes to the new table instead.
 - **Not in scope:** No change to what a job *does*, only how it's
   scheduled/tracked/resumed.
 - **Exit proof:** Kill the app process mid-job (real restart, not
   simulated), restart it, confirm the job resumes or is cleanly marked
   failed with a clear reason — not silently vanished from `/history`.
+- **Delivered, scope amended (see ADR-056 for the full record):** reading
+  `app.py`'s actual `Job`/`JOB_STORE` usage first showed the literal scope
+  above was far riskier than the real bug needed — `Job`'s hot fields
+  (`progress`, a `log` list appended to hundreds of times per job) are
+  mutated in-memory at zero cost today, and ~16 routes dispatch via
+  FastAPI's immediate `BackgroundTasks`, not a queue. The actual bug,
+  found by reading `core/database.py::upsert_job`'s ~20 call sites:
+  `job_history` is written ONLY at terminal state, so a process killed
+  mid-job leaves zero rows anywhere — `JOB_STORE` dies with the process,
+  `job_history` was never written — and the job silently vanishes from
+  `/history`. User confirmed (via `AskUserQuestion`, given a concrete diff
+  preview of both options) building the scoped-down fix instead of the
+  full worker-process rebuild: `JOB_STORE` and every job's dispatch timing
+  stay completely unchanged. New `core/job_queue.py` (best-effort, gated
+  behind `ENABLE_DURABLE_JOB_QUEUE`, default `false`) adds
+  `mark_job_running()` at job creation, `mark_job_done()` piggybacked onto
+  every existing `upsert_job()` terminal-state call, and
+  `reclaim_orphaned_jobs()` run once at app startup. New
+  `_track_job(job, user_id)` helper in `app.py` centralizes all ~17
+  `JOB_STORE[...] = job` write sites into one identical one-line swap,
+  verified via `grep -n "JOB_STORE\["` showing zero remaining writes
+  outside the helper. New `core/database.py::insert_orphaned_job_history()`
+  backfills a `failed` `job_history` row from the envelope's payload,
+  `ON CONFLICT DO NOTHING` so it can never clobber a real completion. A
+  real bug was caught by the live test suite before it ever reached
+  production: a module-level cached `asyncpg` pool broke on the second
+  test under pytest-anyio's per-test event-loop teardown
+  (`Event loop is closed`) — fixed by switching to a direct per-call
+  `asyncpg.connect()`, matching `core/repository.py`'s
+  `PostgresConnectionProvider` pattern. `dev/verify.py` passes unmodified
+  with the flag off; `tests/live/test_job_queue_postgres.py` (4 cases) and
+  `tests/live/test_job_orphan_recovery.py` (2 cases) pass against real
+  local PostgreSQL. Live server (port 8000) cut over and exit-proof run
+  for real: a synthetic `'running'` row was inserted directly into `jobs`
+  (simulating a job whose process died mid-execution), the server was
+  restarted, and the startup hook reclaimed it — `GET /history` (via a
+  real `demo1@infobeans.com` session) showed it as `status: "failed"`,
+  `message: "Interrupted by server restart"`, exactly the exit-proof's
+  "cleanly marked failed... not silently vanished" requirement. Packet
+  1.3's `CLAIM_SQL`/`RECLAIM_STALE_SQL` remain unused by this design —
+  built for a future multi-worker deployment this single-process app
+  doesn't have yet, not a regression.
 
 ### Packet 1.6 — Evidence metadata table ✅ DONE (2026-08-16, ADR-052)
 

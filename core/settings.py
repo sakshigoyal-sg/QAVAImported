@@ -165,6 +165,15 @@ class _Settings:
     # value raises ValueError immediately on import, not on first query.
     database_backend_map: dict = _load_database_backend_map()
 
+    # ── Durable job envelope (Wave 1 Packet 1.5, ADR-056) ───────────────────
+    # Off by default — core/job_queue.py's PostgreSQL-backed job envelope
+    # (creation + terminal-state bookkeeping + startup orphan recovery) is
+    # additive and best-effort; JOB_STORE (app.py) remains the only source
+    # of truth for a job's live progress either way. Only meaningful once
+    # DATABASE_BACKEND_IDENTITY=postgres-style PostgreSQL access is already
+    # configured (POSTGRES_* env vars) — see core/job_queue.py.
+    enable_durable_job_queue: bool = os.environ.get("ENABLE_DURABLE_JOB_QUEUE", "false").lower() in ("1", "true", "yes")
+
     # ── CORS ───────────────────────────────────────────────────────────────
     @property
     def allowed_origins(self) -> list[str]:
