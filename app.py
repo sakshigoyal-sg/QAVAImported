@@ -1096,6 +1096,47 @@ async def run_execution_job(job_id: str, run_id: str, project_id: int, tc_entity
                 force_fail_message=definition.get("force_fail_message") or "",
             )
 
+        # Wave 2 Packet 2.2 (ADR-043/060): environment capability-ceiling
+        # enforcement — gated behind ENABLE_ENVIRONMENT_CAPABILITY_GATE
+        # (default false: no environment_profiles rows exist yet for any
+        # live project, so enforcing before profiles are seeded would
+        # reject every real execution). When on: resolve the environment
+        # profile this run is bound to, and reject BEFORE dispatching the
+        # adapter if the effective capability level doesn't clear L3 — this
+        # route's own EXECUTE_AUTOMATION RBAC dependency already ran before
+        # this background task was even scheduled, so caller_can_execute is
+        # always True here; the gate still models it explicitly for
+        # defense-in-depth and so the check reads the same at every call site.
+        if settings.enable_environment_capability_gate:
+            from core.audit import audit_log, AuditEvent
+            from core.capability_gate import authorize_execution
+            env_profile = await _db.get_environment_profile_by_name(project_id, environment)
+            if not env_profile:
+                _update_job(job, JobStatus.FAILED, 100, f"No environment profile named '{environment}' for this project.")
+                job.error = f"No active environment profile named '{environment}' is configured for this project."
+                job.result = {"run_id": run_id, "overall_status": "ABORTED"}
+                await _db.upsert_job(job, user_id)
+                audit_log(AuditEvent.PERMISSION_DENIED, user_id=user_id, project_id=str(project_id),
+                          resource_id=run_id, metadata={"reason": "no matching environment profile", "environment": environment})
+                return
+            descriptor = adapter.discover_capabilities()
+            from dataclasses import asdict as _asdict
+            gate_result = authorize_execution(
+                environment_profile=env_profile,
+                adapter_descriptor=_asdict(descriptor),
+                caller_can_execute=True,
+                action_class=definition.get("action_class", "default"),
+                fusion_execution_enabled=settings.enable_fusion_execution,
+            )
+            if not gate_result.ok:
+                _update_job(job, JobStatus.FAILED, 100, f"Execution blocked by capability gate: {gate_result.reason}")
+                job.error = gate_result.reason
+                job.result = {"run_id": run_id, "overall_status": "ABORTED"}
+                await _db.upsert_job(job, user_id)
+                audit_log(AuditEvent.PERMISSION_DENIED, user_id=user_id, project_id=str(project_id),
+                          resource_id=run_id, metadata={"reason": gate_result.reason, "environment": environment})
+                return
+
         _update_job(job, JobStatus.ANALYZING, 30, "Running automated test steps...")
         result = await asyncio.to_thread(run_execution, run_id, executable_test, adapter, artifact_dir)
 
@@ -5280,6 +5321,115 @@ async def copilot_release_assurance(
         "post_release": post_release,
         "stage_status": stage_status,
     }
+
+
+# ── Environment Profiles (Wave 2 Packet 2.2, ADR-043/060) ───────────────────────
+
+class EnvironmentProfileCreate(BaseModel):
+    name: str
+    environment_type: str = "test"
+    oracle_base_url: str = ""
+    oracle_release: str = ""
+    credential_ref: str = ""          # a reference/id into a secret store — never a raw secret value
+    capability_level: str = "L0"
+    allowed_adapter: str = ""
+    allowed_action_classes: list[str] = []
+
+
+@app.get("/api/copilot/projects/{project_id}/environments")
+async def copilot_list_environment_profiles(
+    project_id: int,
+    current_user: dict = Depends(get_current_user),
+):
+    project = await _db.get_project_for_user(project_id, current_user)
+    if not project:
+        raise HTTPException(404, "Project not found")
+    profiles = await _db.list_environment_profiles(project_id)
+    # credential_ref is a reference/id, never a secret value (enforced at
+    # write time by this route's own validation below) — safe to include
+    # in the response as-is, matching the exit proof's "references appear,
+    # secrets never do" requirement.
+    return profiles
+
+
+@app.post("/api/copilot/projects/{project_id}/environments", status_code=201)
+async def copilot_create_environment_profile(
+    project_id: int,
+    body: EnvironmentProfileCreate,
+    current_user: dict = Depends(require_permission(Permission.APPROVE_AUTOMATION)),
+):
+    """RBAC-gated the same as automation-suite creation (project_admin+) —
+    ADR-060 reuses APPROVE_AUTOMATION rather than adding a new permission,
+    since both are 'approve something that lets automation touch a real
+    Oracle environment' decisions at the same trust tier."""
+    from automation.adapter_base import CAPABILITY_LEVELS
+    project = await _db.get_project(project_id, current_user["id"])
+    if not project:
+        raise HTTPException(404, "Project not found")
+    if body.capability_level not in CAPABILITY_LEVELS:
+        raise HTTPException(422, f"capability_level must be one of {CAPABILITY_LEVELS}")
+    if body.capability_level == "L4":
+        raise HTTPException(422, "L4 is prohibited — no L4 execution path exists")
+    if len(body.credential_ref) > 200 or "\n" in body.credential_ref:
+        # Not a secrets scanner — a shape sanity check only, so an obvious
+        # paste-a-raw-token-here mistake doesn't slip through silently. A raw
+        # credential value is the caller's responsibility not to send here;
+        # this table is documented and designed to hold a reference only.
+        raise HTTPException(422, "credential_ref looks too long/complex to be a reference id")
+    profile = await _db.create_environment_profile(
+        project_id=project_id, organization_id=project.get("org_id"), name=body.name,
+        environment_type=body.environment_type, oracle_base_url=body.oracle_base_url,
+        oracle_release=body.oracle_release, credential_ref=body.credential_ref,
+        capability_level=body.capability_level, allowed_adapter=body.allowed_adapter,
+        allowed_action_classes=body.allowed_action_classes, created_by=current_user["id"],
+    )
+    from core.audit import audit_log, AuditEvent
+    audit_log(AuditEvent.ENVIRONMENT_PROFILE_CREATE, user_id=current_user["id"], project_id=str(project_id),
+              resource_id=str(profile["id"]), metadata={"name": body.name, "capability_level": body.capability_level})
+    return profile
+
+
+@app.post("/api/copilot/projects/{project_id}/environments/{profile_id}/approve")
+async def copilot_approve_environment_profile(
+    project_id: int,
+    profile_id: int,
+    body: dict,
+    current_user: dict = Depends(require_permission(Permission.APPROVE_AUTOMATION)),
+):
+    project = await _db.get_project(project_id, current_user["id"])
+    if not project:
+        raise HTTPException(404, "Project not found")
+    expires_at = (body or {}).get("approval_expires_at")
+    profile = await _db.approve_environment_profile(
+        project_id=project_id, profile_id=profile_id,
+        approval_owner_id=current_user["id"], approval_expires_at=expires_at,
+    )
+    if not profile:
+        raise HTTPException(404, "Environment profile not found")
+    from core.audit import audit_log, AuditEvent
+    audit_log(AuditEvent.ENVIRONMENT_PROFILE_APPROVE, user_id=current_user["id"], project_id=str(project_id),
+              resource_id=str(profile_id), metadata={"approval_expires_at": expires_at})
+    return profile
+
+
+@app.post("/api/copilot/projects/{project_id}/environments/{profile_id}/deactivate")
+async def copilot_deactivate_environment_profile(
+    project_id: int,
+    profile_id: int,
+    current_user: dict = Depends(require_permission(Permission.APPROVE_AUTOMATION)),
+):
+    project = await _db.get_project(project_id, current_user["id"])
+    if not project:
+        raise HTTPException(404, "Project not found")
+    profile = await _db.set_environment_profile_active(
+        project_id=project_id, profile_id=profile_id, is_active=False, updated_by=current_user["id"],
+    )
+    if not profile:
+        raise HTTPException(404, "Environment profile not found")
+    from core.audit import audit_log, AuditEvent
+    audit_log(AuditEvent.ENVIRONMENT_PROFILE_DEACTIVATE, user_id=current_user["id"], project_id=str(project_id),
+              resource_id=str(profile_id))
+    return profile
 
 
 # ── Automation Suites (Phase 5) ─────────────────────────────────────────────────

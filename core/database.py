@@ -307,6 +307,37 @@ async def init_db() -> None:
             );
             CREATE INDEX IF NOT EXISTS idx_asm_suite ON automation_suite_members(suite_id);
 
+            -- ── Environment profiles (Wave 2 Packet 2.2, ADR-060) ───────────────────────
+            -- Project-owned Oracle environment record — the client-declared L0-L4
+            -- capability ceiling (ADR-043) lives here, not as a bare field on
+            -- copilot_projects, because it needs its own approval/expiry/audit
+            -- lifecycle. credential_ref is a REFERENCE only (an id into whatever
+            -- secret store is in use) — this table never stores a raw credential
+            -- value; see core/capability_gate.py for the enforcement it feeds.
+            CREATE TABLE IF NOT EXISTS environment_profiles (
+                id                       INTEGER PRIMARY KEY AUTOINCREMENT,
+                project_id               INTEGER NOT NULL REFERENCES copilot_projects(id) ON DELETE CASCADE,
+                organization_id          INTEGER,
+                name                     TEXT    NOT NULL,
+                environment_type         TEXT    NOT NULL DEFAULT 'test',
+                oracle_base_url          TEXT    NOT NULL DEFAULT '',
+                oracle_release           TEXT    NOT NULL DEFAULT '',
+                credential_ref           TEXT    NOT NULL DEFAULT '',
+                capability_level         TEXT    NOT NULL DEFAULT 'L0',
+                allowed_adapter          TEXT    NOT NULL DEFAULT '',
+                allowed_action_classes_json TEXT NOT NULL DEFAULT '[]',
+                approval_owner_id        INTEGER,
+                approval_expires_at      REAL,
+                connection_test_status   TEXT    NOT NULL DEFAULT 'untested',
+                connection_test_at       REAL,
+                is_active                INTEGER NOT NULL DEFAULT 1,
+                created_by               INTEGER NOT NULL,
+                created_at               REAL    NOT NULL,
+                updated_by               INTEGER,
+                updated_at               REAL    NOT NULL
+            );
+            CREATE INDEX IF NOT EXISTS idx_ep_project ON environment_profiles(project_id, is_active);
+
             -- ── Copilot: chat sessions ────────────────────────────────────────────────
             CREATE TABLE IF NOT EXISTS copilot_chat_sessions (
                 id          INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -2238,6 +2269,139 @@ async def set_suite_last_run(suite_id: int, suite_run_id: str) -> None:
             "UPDATE automation_suites SET last_run_id=? WHERE id=?", (suite_run_id, suite_id)
         )
         await conn.commit()
+
+
+# ── Environment profiles (Wave 2 Packet 2.2, ADR-060) ──────────────────────────
+
+async def create_environment_profile(
+    project_id: int, organization_id: Optional[int], name: str, environment_type: str,
+    oracle_base_url: str, oracle_release: str, credential_ref: str, capability_level: str,
+    allowed_adapter: str, allowed_action_classes: list, created_by: int,
+) -> dict:
+    """capability_level must already be validated by the caller (route layer)
+    against automation.adapter_base.CAPABILITY_LEVELS — this function doesn't
+    re-validate, matching this module's convention of route-layer validation
+    for enum-shaped fields (see create_project_config and similar)."""
+    now = time.time()
+    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
+        conn.row_factory = aiosqlite.Row
+        cur = await conn.execute(
+            """
+            INSERT INTO environment_profiles
+            (project_id, organization_id, name, environment_type, oracle_base_url, oracle_release,
+             credential_ref, capability_level, allowed_adapter, allowed_action_classes_json,
+             is_active, created_by, created_at, updated_at)
+            VALUES (?,?,?,?,?,?,?,?,?,?,1,?,?,?)
+            """,
+            (project_id, organization_id, name, environment_type, oracle_base_url, oracle_release,
+             credential_ref, capability_level, allowed_adapter, json.dumps(allowed_action_classes),
+             created_by, now, now),
+        )
+        await conn.commit()
+        profile_id = cur.lastrowid
+    return await get_environment_profile(project_id, profile_id)
+
+
+async def get_environment_profile(project_id: int, profile_id: int) -> Optional[dict]:
+    """Scoped by BOTH project_id and id in the WHERE clause — same
+    tenant-isolation convention as get_automation_suite — never a lookup by
+    id alone, so a caller can't retrieve another project's environment
+    profile by guessing/incrementing an id."""
+    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
+        conn.row_factory = aiosqlite.Row
+        async with conn.execute(
+            "SELECT * FROM environment_profiles WHERE id=? AND project_id=?", (profile_id, project_id)
+        ) as cur:
+            row = await cur.fetchone()
+            if not row:
+                return None
+            d = dict(row)
+            d["allowed_action_classes"] = json.loads(d.pop("allowed_action_classes_json") or "[]")
+            return d
+
+
+async def list_environment_profiles(project_id: int, active_only: bool = True) -> list:
+    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
+        conn.row_factory = aiosqlite.Row
+        q = "SELECT * FROM environment_profiles WHERE project_id=?"
+        params: list = [project_id]
+        if active_only:
+            q += " AND is_active=1"
+        q += " ORDER BY created_at DESC"
+        async with conn.execute(q, params) as cur:
+            rows = [dict(r) for r in await cur.fetchall()]
+        for r in rows:
+            r["allowed_action_classes"] = json.loads(r.pop("allowed_action_classes_json") or "[]")
+        return rows
+
+
+async def approve_environment_profile(project_id: int, profile_id: int, approval_owner_id: int,
+                                       approval_expires_at: Optional[float]) -> Optional[dict]:
+    """Sets the approval owner/expiry. Does NOT change is_active or
+    capability_level — approval is a separate act from creation, matching
+    the plan's field list ('Approval owner', 'Approval expiry/review date'
+    as distinct from the ceiling itself)."""
+    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
+        cur = await conn.execute(
+            "UPDATE environment_profiles SET approval_owner_id=?, approval_expires_at=?, updated_by=?, updated_at=? "
+            "WHERE id=? AND project_id=?",
+            (approval_owner_id, approval_expires_at, approval_owner_id, time.time(), profile_id, project_id),
+        )
+        await conn.commit()
+        if cur.rowcount == 0:
+            return None
+    return await get_environment_profile(project_id, profile_id)
+
+
+async def set_environment_profile_active(project_id: int, profile_id: int, is_active: bool,
+                                          updated_by: int) -> Optional[dict]:
+    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
+        cur = await conn.execute(
+            "UPDATE environment_profiles SET is_active=?, updated_by=?, updated_at=? WHERE id=? AND project_id=?",
+            (1 if is_active else 0, updated_by, time.time(), profile_id, project_id),
+        )
+        await conn.commit()
+        if cur.rowcount == 0:
+            return None
+    return await get_environment_profile(project_id, profile_id)
+
+
+async def get_environment_profile_by_name(project_id: int, name: str) -> Optional[dict]:
+    """Exact, case-insensitive match on name within one project — used by
+    app.py::run_execution_job to resolve the ExecutableTest's
+    environment_binding string (e.g. 'FUSION_TEST') to a real profile row.
+    Returns the most recently created ACTIVE match if more than one row
+    happens to share a name (shouldn't happen via the create route, which
+    doesn't enforce uniqueness today, but this keeps the read deterministic
+    rather than dependent on scan order — same precedent as
+    find_entity_by_prop's ORDER BY tie-break)."""
+    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
+        conn.row_factory = aiosqlite.Row
+        async with conn.execute(
+            "SELECT * FROM environment_profiles WHERE project_id=? AND LOWER(name)=LOWER(?) AND is_active=1 "
+            "ORDER BY created_at DESC LIMIT 1",
+            (project_id, name),
+        ) as cur:
+            row = await cur.fetchone()
+            if not row:
+                return None
+            d = dict(row)
+            d["allowed_action_classes"] = json.loads(d.pop("allowed_action_classes_json") or "[]")
+            return d
+
+
+async def record_environment_connection_test(project_id: int, profile_id: int, status: str) -> bool:
+    """Returns False (rowcount==0) if profile_id doesn't exist within
+    project_id — matches this file's established pattern (see
+    approve_environment_profile/set_environment_profile_active) of checking
+    rowcount rather than silently no-oping on a cross-project/nonexistent id."""
+    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
+        cur = await conn.execute(
+            "UPDATE environment_profiles SET connection_test_status=?, connection_test_at=? WHERE id=? AND project_id=?",
+            (status, time.time(), profile_id, project_id),
+        )
+        await conn.commit()
+        return cur.rowcount > 0
 
 
 # ── Copilot: chat operations ──────────────────────────────────────────────────

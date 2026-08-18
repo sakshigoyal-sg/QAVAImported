@@ -45,6 +45,10 @@ class AuditEvent(str, Enum):
     PLUGIN_CONFIGURE = "plugin_configure"
     PROMPT_ACTIVATE  = "prompt_activate"
     RELEASE_INGEST   = "release_ingest"
+    # Environment profiles (Wave 2 Packet 2.2, ADR-043/060)
+    ENVIRONMENT_PROFILE_CREATE     = "environment_profile_create"
+    ENVIRONMENT_PROFILE_APPROVE    = "environment_profile_approve"
+    ENVIRONMENT_PROFILE_DEACTIVATE = "environment_profile_deactivate"
 
 
 def audit_log(

@@ -209,7 +209,14 @@ engine); any change to actual execution behavior.
 
 ### Packet 2.2 — Environment profiles and capability enforcement
 
-**Status: not started.**
+**Status: ✅ DONE (2026-08-18, ADR-060).** Delivered on SQLite (AUTOMATION
+domain, a brand-new table with no existing data — no migration risk),
+deliberately deferring the Postgres question to Packet 3.1's AUTOMATION
+domain cutover rather than adding new scope here. Gated behind
+`ENABLE_ENVIRONMENT_CAPABILITY_GATE` (default false) since no
+`environment_profiles` rows exist yet for any live project — turning it on
+is a separate future action once profiles are seeded for the projects that
+need real automation execution. See ADR-060.
 
 **Scope:** Create an explicit, project-owned **Oracle environment
 profile** entity — not a bare capability field bolted onto

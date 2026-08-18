@@ -174,6 +174,15 @@ class _Settings:
     # configured (POSTGRES_* env vars) — see core/job_queue.py.
     enable_durable_job_queue: bool = os.environ.get("ENABLE_DURABLE_JOB_QUEUE", "false").lower() in ("1", "true", "yes")
 
+    # Wave 2 Packet 2.2 (ADR-043/060): gates core/capability_gate.py's
+    # environment-ceiling enforcement in app.py::run_execution_job. Default
+    # false — no environment_profiles rows exist yet for any live project
+    # (existing demo1/demo2 data pre-dates this table), so enforcing the
+    # gate before any profile has been created/seeded would reject every
+    # real execution and break current users. Turn on only after profiles
+    # are seeded for the projects that need real automation execution.
+    enable_environment_capability_gate: bool = os.environ.get("ENABLE_ENVIRONMENT_CAPABILITY_GATE", "false").lower() in ("1", "true", "yes")
+
     # ── CORS ───────────────────────────────────────────────────────────────
     @property
     def allowed_origins(self) -> list[str]:
