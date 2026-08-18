@@ -376,7 +376,19 @@ authenticated-only audit table indefinitely. Keep those in
 
 ### Packet 2.5 — Canonical assurance state machine
 
-**Status: not started.**
+**Status: ✅ DONE, scope amended (2026-08-19, ADR-063).** Delivered: the
+full event-sourced state machine, persistence, and enforcement (8 live
+Postgres cases covering the complete exit-proof list). **Deferred,
+honestly, not silently dropped**: rewiring `core/readiness_engine.py` and
+the export builders to consume this canonical state instead of their
+current live computation — a real, separate behavior change to an
+already-live feature, matching this Wave's standing "no default-behavior
+change without a flag or confirmed separate step" discipline. **One open
+product question, not a code bug**: whether "no citation-tier data at all"
+should really be treated the same as "inferred-only, needs override" —
+flagged, not resolved, since it affects whether manually-created
+assessments can ever reach APPROVED without a human override every time.
+See ADR-063.
 
 **Scope:** Implement assurance as canonical PostgreSQL state, not a
 computed/presentation value. Today's `validation_summary` and citation-

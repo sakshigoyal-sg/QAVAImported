@@ -192,6 +192,13 @@ class _Settings:
     # either way, so turning this on is additive, never a dependency.
     enable_evidence_metadata_service: bool = os.environ.get("ENABLE_EVIDENCE_METADATA_SERVICE", "false").lower() in ("1", "true", "yes")
 
+    # Wave 2 Packet 2.5 (ADR-063): gates core/assurance_engine.py's
+    # PostgreSQL-backed canonical assurance state machine. Default false —
+    # no route calls this module yet in this packet's scope (rewiring
+    # core/readiness_engine.py/export builders to consume it is deliberate
+    # follow-on work, not done in this packet — see that module's docstring).
+    enable_assurance_state_machine: bool = os.environ.get("ENABLE_ASSURANCE_STATE_MACHINE", "false").lower() in ("1", "true", "yes")
+
     # ── CORS ───────────────────────────────────────────────────────────────
     @property
     def allowed_origins(self) -> list[str]:
