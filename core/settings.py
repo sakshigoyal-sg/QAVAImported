@@ -22,12 +22,13 @@ from typing import Set
 # ---------------------------------------------------------------------------
 
 # Wave 1 Packet 1.1 (ADR-039/049): per-domain database backend selection —
-# see core/repository.py's RepositoryRouter/DatabaseDomain. "postgres" is
-# intentionally absent from the valid set until a later packet actually
-# implements it, so a stray DATABASE_BACKEND_*=postgres today fails loudly
-# at import time (below) instead of resolving to something silently wrong
-# at first query time.
-_VALID_DATABASE_BACKENDS = {"sqlite"}
+# see core/repository.py's RepositoryRouter/DatabaseDomain. "postgres" was
+# added in Packet 1.4 (ADR-055) once core/repository.py's
+# PostgresConnectionProvider actually implements it for the IDENTITY domain.
+# Every domain still DEFAULTS to "sqlite" — DATABASE_BACKEND_IDENTITY must be
+# explicitly set to "postgres" to opt in; the live app is unaffected until
+# that env var is set and the process restarted.
+_VALID_DATABASE_BACKENDS = {"sqlite", "postgres"}
 
 
 def _load_database_backend_map() -> dict:

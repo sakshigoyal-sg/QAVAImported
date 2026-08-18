@@ -117,7 +117,7 @@ oracle_test_framework/
 │   ├── cost_tracker.py             # P0: token + daily cost + RPM tracking singleton
 │   ├── debate_engine.py            # P1: multi-model debate (parallel gen → critique → synthesis)
 │   ├── document_parser.py          # PDF/Word/text extraction
-│   ├── database.py                 # aiosqlite persistence; connections route through core/repository.py's domain-aware RepositoryRouter (Wave 1 Packet 1.1, ADR-049) — router does NOT provide SQL-dialect independence, see ADR-049
+│   ├── database.py                 # aiosqlite persistence; connections route through core/repository.py's domain-aware RepositoryRouter (Wave 1 Packet 1.1, ADR-049). IDENTITY domain cut over to PostgreSQL in this environment (Packet 1.4, ADR-055) via a compatibility shim in core/repository.py — the 15 IDENTITY functions here are unchanged; JOBS/AUTOMATION/KNOWLEDGE/SYSTEM remain on SQLite
 │   ├── repository.py                # ConnectionProvider/SQLiteConnectionProvider + DatabaseDomain/RepositoryRouter — the connection-factory + per-domain backend-selection seam ADR-039's staged PostgreSQL migration builds on (ADR-049)
 │   ├── repository_scope.py         # Wave 1 Packet 1.8 (ADR-054) — require_scope()/UnscopedRepositoryCallError, an enforcement primitive not yet wired into any call site (no domain has an operation-level repository yet — see the ADR)
 │   ├── durable_jobs.py             # Wave 1 Packet 1.3 (ADR-051) — PostgreSQL-only jobs table DDL + atomic-claim SQL (CLAIM_SQL/RECLAIM_STALE_SQL), not yet wired into app.py/JOB_STORE (Packet 1.5)
@@ -640,7 +640,7 @@ docker compose up -d            # all three
 
 ## Key Architectural Decisions
 
-**SQLite today, staged by-domain PostgreSQL migration per ADR-039/049.** `core/database.py` routes every connection through `core/repository.py`'s `RepositoryRouter`, keyed by `DatabaseDomain` (IDENTITY/JOBS/AUTOMATION/KNOWLEDGE/SYSTEM). No `DATABASE_URL` swap exists — backend selection is `settings.database_backend_map` (per-domain, `"sqlite"` for every domain today), letting one domain move to PostgreSQL later while others stay on SQLite in the same process. The router itself does not provide SQL-dialect independence (placeholders, `PRAGMA`, `executescript`, `lastrowid` vs. `RETURNING`, JSON1 functions vs. `jsonb`) — that's a later packet's job, not solved by Packet 1.1.
+**SQLite today for most domains; IDENTITY on PostgreSQL, staged by-domain per ADR-039/049/055.** `core/database.py` routes every connection through `core/repository.py`'s `RepositoryRouter`, keyed by `DatabaseDomain` (IDENTITY/JOBS/AUTOMATION/KNOWLEDGE/SYSTEM). No `DATABASE_URL` swap exists — backend selection is `settings.database_backend_map` (per-domain). As of Packet 1.4 (2026-08-18, ADR-055), `DATABASE_BACKEND_IDENTITY=postgres` in this environment's `.env` — users/organizations/copilot_projects/api_keys read and write PostgreSQL for real, through a thin aiosqlite-compatible shim (`core/repository.py`'s `PostgresConnectionProvider`) so the 15 IDENTITY functions in `core/database.py` needed zero changes. JOBS/AUTOMATION/KNOWLEDGE/SYSTEM remain `"sqlite"`. The shim provides SQL-dialect translation ONLY for the IDENTITY domain's specific query shapes (placeholder translation, `RETURNING id` in place of `lastrowid`) — it is not a general-purpose dialect layer; JOBS/AUTOMATION/KNOWLEDGE would each need their own translation work before cutting over.
 
 **JSON KB files** — short, structured, <1000 entries. Fast full-text search. ChromaDB added for semantic search via `core/copilot/`.
 

@@ -103,7 +103,7 @@ start together once approved (they touch disjoint files); 4 depends on 1–3;
   reclaimed and successfully re-claimed by a different worker. Still not
   wired into `app.py`/`JOB_STORE` — Packet 1.5's job, unchanged.
 
-### Packet 1.4 — Identity/project migration cutover
+### Packet 1.4 — Identity/project migration cutover ✅ DONE (2026-08-18, ADR-055)
 
 - **Implements:** ADR-039, stage 1 cutover
 - **Scope:** Switch `core/database.py`'s user/org/project functions to read
@@ -114,6 +114,26 @@ start together once approved (they touch disjoint files); 4 depends on 1–3;
   passes unmodified (proves tenant-scoping behavior survived the storage
   swap); a manual smoke test of login/project-list/project-detail against
   the running app.
+- **Delivered:** `core/repository.py`'s `PostgresConnectionProvider` — an
+  aiosqlite-compatible shim (`_PGConn`/`_PGExecuteResult`/`_PGCursor`) over
+  `asyncpg` so all 15 IDENTITY-domain functions stay byte-for-byte
+  unchanged; `?`→`$1..$n` placeholder translation and `RETURNING id`
+  (captured as `.lastrowid`) live only in the shim. Zero lines of
+  `core/database.py` changed. `dev/verify.py` passes unmodified (SQLite
+  path untouched). `tests/live/test_identity_postgres_shim.py` (7 cases)
+  proves the shim primitive; `tests/live/test_identity_cutover_postgres.py`
+  (7 cases) proves the real IDENTITY functions through it, including the
+  exact 3 DB calls `/auth/login` makes and the org_admin project-visibility
+  promotion path. Checksum-level reconciliation re-run against a fresh
+  `data/portal.db` snapshot (PASS, 5/5 tables) immediately before cutover.
+  Live server (port 8000) cut over and verified end-to-end: real
+  `demo1@infobeans.com` login → JWT → authenticated
+  `GET /api/copilot/projects` all returned correct data post-cutover. Port
+  80 (root-owned, no sudo access in this environment) was **not**
+  restarted and still serves the pre-cutover SQLite path — the user
+  restarts it manually when ready. See ADR-055 for the full design record,
+  including why a compatibility shim was chosen over rewriting all 15
+  functions natively in asyncpg.
 
 ### Packet 1.5 — Worker process + `JOB_STORE` retirement
 
