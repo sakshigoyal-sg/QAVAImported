@@ -5433,6 +5433,347 @@ async def copilot_deactivate_environment_profile(
     return profile
 
 
+# ── Automation Flow Builder (Wave 3 Packet 3.5, ADR-069) ────────────────────────
+# First real application of ADR-046's page-module pattern
+# (static/pages/flow-builder.js). Routes are a thin HTTP layer over
+# core/automation_flow_engine.py and core/automation_object_repository.py —
+# no business logic lives here, only project-scoping (get_project_for_user
+# for reads, get_project for writes, per backend-api-change.md's checklist)
+# and RBAC tier selection, translating each module's exceptions into the
+# right HTTP status.
+#
+# RBAC tiers: authoring a DRAFT (create/edit/submit) doesn't touch a real
+# Oracle environment, so it's gated at CREATE_JOB (analyst tier) — the same
+# tier test-generation job creation uses. Approving, rejecting, or
+# activating a version is the same class of decision as environment-profile
+# approval (Packet 2.2) — it's what makes a flow eligible to eventually run
+# against Oracle — so those three routes reuse APPROVE_AUTOMATION
+# (project_admin+), matching that precedent's own reasoning.
+#
+# Execution (steps 5-7 of Packet 3.5's exit proof — run through the mock
+# adapter, run in a sandbox, review evidence) is NOT wired here — Packet
+# 3.4 built the authorization gate (core/flow_execution_gate.py) but no
+# execution runtime exists yet to dispatch to. No route here claims to run
+# anything.
+
+class AutomationFlowCreate(BaseModel):
+    name: str
+    module: str = ""
+    steps: list = []
+    object_refs: list[int] = []
+    test_data_refs: list = []
+    environment_binding: dict = {}
+    preconditions: list = []
+    assertions: list = []
+    recovery_policy: dict = {}
+    source: str = "manual"
+
+
+class AutomationFlowVersionContentUpdate(BaseModel):
+    steps: Optional[list] = None
+    object_refs: Optional[list[int]] = None
+    test_data_refs: Optional[list] = None
+    environment_binding: Optional[dict] = None
+    preconditions: Optional[list] = None
+    assertions: Optional[list] = None
+    recovery_policy: Optional[dict] = None
+
+
+class AutomationFlowVersionRejectBody(BaseModel):
+    reason: str = ""
+
+
+class AutomationObjectCreate(BaseModel):
+    semantic_name: str
+    oracle_module: str = ""
+    oracle_page: str = ""
+    locator_candidates: list = []
+    redwood_applicable: bool = True
+    classic_applicable: bool = False
+    source: str = "manual"
+
+
+class AutomationObjectLocatorsUpdate(BaseModel):
+    locator_candidates: list
+    fingerprint_metadata: dict = {}
+
+
+@app.get("/api/copilot/projects/{project_id}/flows")
+async def copilot_list_automation_flows(
+    project_id: int,
+    current_user: dict = Depends(get_current_user),
+):
+    project = await _db.get_project_for_user(project_id, current_user)
+    if not project:
+        raise HTTPException(404, "Project not found")
+    import core.automation_flow_engine as flow_engine
+    return await flow_engine.list_flows(project_id)
+
+
+@app.post("/api/copilot/projects/{project_id}/flows", status_code=201)
+async def copilot_create_automation_flow(
+    project_id: int,
+    body: AutomationFlowCreate,
+    current_user: dict = Depends(require_permission(Permission.CREATE_JOB)),
+):
+    project = await _db.get_project(project_id, current_user["id"])
+    if not project:
+        raise HTTPException(404, "Project not found")
+    import core.automation_flow_engine as flow_engine
+    flow = await flow_engine.create_flow(project_id, body.name, body.module, current_user["id"])
+    version = await flow_engine.create_initial_draft(
+        project_id, flow["id"], current_user["id"],
+        steps=body.steps, object_refs=body.object_refs, test_data_refs=body.test_data_refs,
+        environment_binding=body.environment_binding, preconditions=body.preconditions,
+        assertions=body.assertions, recovery_policy=body.recovery_policy, source=body.source,
+    )
+    return {"flow": flow, "version": version}
+
+
+@app.get("/api/copilot/projects/{project_id}/flows/{flow_id}")
+async def copilot_get_automation_flow(
+    project_id: int,
+    flow_id: int,
+    current_user: dict = Depends(get_current_user),
+):
+    project = await _db.get_project_for_user(project_id, current_user)
+    if not project:
+        raise HTTPException(404, "Project not found")
+    import core.automation_flow_engine as flow_engine
+    flow = await flow_engine.get_flow(project_id, flow_id)
+    if not flow:
+        raise HTTPException(404, "Flow not found")
+    versions = await flow_engine.get_version_history(project_id, flow_id)
+    return {"flow": flow, "versions": versions}
+
+
+@app.get("/api/copilot/projects/{project_id}/flow-versions/compare")
+async def copilot_compare_automation_flow_versions(
+    project_id: int,
+    version_a: int,
+    version_b: int,
+    current_user: dict = Depends(get_current_user),
+):
+    """Registered BEFORE the /flow-versions/{version_id} route below —
+    FastAPI matches routes in registration order, and a literal path
+    segment ('compare') must be checked before a parameterized one or it
+    gets swallowed by {version_id}'s int-typed path param (producing a 422
+    from failed int coercion instead of ever reaching this handler)."""
+    project = await _db.get_project_for_user(project_id, current_user)
+    if not project:
+        raise HTTPException(404, "Project not found")
+    import core.automation_flow_engine as flow_engine
+    try:
+        return await flow_engine.compare_versions(project_id, version_a, version_b)
+    except ValueError as e:
+        raise HTTPException(404, str(e))
+
+
+@app.get("/api/copilot/projects/{project_id}/flow-versions/{version_id}")
+async def copilot_get_automation_flow_version(
+    project_id: int,
+    version_id: int,
+    current_user: dict = Depends(get_current_user),
+):
+    project = await _db.get_project_for_user(project_id, current_user)
+    if not project:
+        raise HTTPException(404, "Project not found")
+    import core.automation_flow_engine as flow_engine
+    version = await flow_engine.get_version(project_id, version_id)
+    if not version:
+        raise HTTPException(404, "Flow version not found")
+    return version
+
+
+@app.patch("/api/copilot/projects/{project_id}/flow-versions/{version_id}")
+async def copilot_update_automation_flow_version_content(
+    project_id: int,
+    version_id: int,
+    body: AutomationFlowVersionContentUpdate,
+    current_user: dict = Depends(require_permission(Permission.CREATE_JOB)),
+):
+    """Only legal while the version is still DRAFT — enforced by
+    core/automation_flow_engine.py::update_draft_content (two independent
+    layers: an application pre-check plus a DB-level WHERE status='DRAFT'
+    clause), surfaced here as 409 Conflict."""
+    project = await _db.get_project(project_id, current_user["id"])
+    if not project:
+        raise HTTPException(404, "Project not found")
+    import core.automation_flow_engine as flow_engine
+    fields = {k: v for k, v in body.model_dump().items() if v is not None}
+    try:
+        return await flow_engine.update_draft_content(project_id, version_id, current_user["id"], **fields)
+    except flow_engine.VersionNotEditableError as e:
+        raise HTTPException(409, str(e))
+    except ValueError as e:
+        raise HTTPException(404, str(e))
+
+
+@app.post("/api/copilot/projects/{project_id}/flow-versions/{version_id}/new-draft", status_code=201)
+async def copilot_create_new_draft_flow_version(
+    project_id: int,
+    version_id: int,
+    current_user: dict = Depends(require_permission(Permission.CREATE_JOB)),
+):
+    """The single mechanism for both 'propose a content change to an
+    ACTIVE version' and 'roll back to an older version' — see
+    core/automation_flow_engine.py::create_new_draft_from's own docstring.
+    `version_id` in the URL is the base version to clone from (may be the
+    current ACTIVE version, or any older one for a rollback)."""
+    project = await _db.get_project(project_id, current_user["id"])
+    if not project:
+        raise HTTPException(404, "Project not found")
+    import core.automation_flow_engine as flow_engine
+    try:
+        return await flow_engine.create_new_draft_from(project_id, version_id, current_user["id"])
+    except ValueError as e:
+        raise HTTPException(404, str(e))
+
+
+@app.post("/api/copilot/projects/{project_id}/flow-versions/{version_id}/submit")
+async def copilot_submit_automation_flow_version(
+    project_id: int,
+    version_id: int,
+    current_user: dict = Depends(require_permission(Permission.CREATE_JOB)),
+):
+    project = await _db.get_project(project_id, current_user["id"])
+    if not project:
+        raise HTTPException(404, "Project not found")
+    import core.automation_flow_engine as flow_engine
+    import core.automation_object_repository as object_repo
+    try:
+        return await flow_engine.submit_for_review(project_id, version_id, current_user["id"])
+    except object_repo.ObjectReferenceError as e:
+        raise HTTPException(422, f"cannot submit for review: {e}")
+    except flow_engine.InvalidTransitionError as e:
+        raise HTTPException(409, str(e))
+    except ValueError as e:
+        raise HTTPException(404, str(e))
+
+
+@app.post("/api/copilot/projects/{project_id}/flow-versions/{version_id}/approve")
+async def copilot_approve_automation_flow_version(
+    project_id: int,
+    version_id: int,
+    current_user: dict = Depends(require_permission(Permission.APPROVE_AUTOMATION)),
+):
+    project = await _db.get_project(project_id, current_user["id"])
+    if not project:
+        raise HTTPException(404, "Project not found")
+    import core.automation_flow_engine as flow_engine
+    try:
+        return await flow_engine.approve_version(project_id, version_id, current_user["id"])
+    except flow_engine.InvalidTransitionError as e:
+        raise HTTPException(409, str(e))
+    except ValueError as e:
+        raise HTTPException(404, str(e))
+
+
+@app.post("/api/copilot/projects/{project_id}/flow-versions/{version_id}/reject")
+async def copilot_reject_automation_flow_version(
+    project_id: int,
+    version_id: int,
+    body: AutomationFlowVersionRejectBody,
+    current_user: dict = Depends(require_permission(Permission.APPROVE_AUTOMATION)),
+):
+    project = await _db.get_project(project_id, current_user["id"])
+    if not project:
+        raise HTTPException(404, "Project not found")
+    import core.automation_flow_engine as flow_engine
+    try:
+        return await flow_engine.reject_version(project_id, version_id, current_user["id"], reason=body.reason)
+    except flow_engine.InvalidTransitionError as e:
+        raise HTTPException(409, str(e))
+    except ValueError as e:
+        raise HTTPException(404, str(e))
+
+
+@app.post("/api/copilot/projects/{project_id}/flow-versions/{version_id}/activate")
+async def copilot_activate_automation_flow_version(
+    project_id: int,
+    version_id: int,
+    current_user: dict = Depends(require_permission(Permission.APPROVE_AUTOMATION)),
+):
+    project = await _db.get_project(project_id, current_user["id"])
+    if not project:
+        raise HTTPException(404, "Project not found")
+    import core.automation_flow_engine as flow_engine
+    try:
+        return await flow_engine.activate_version(project_id, version_id, current_user["id"])
+    except flow_engine.InvalidTransitionError as e:
+        raise HTTPException(409, str(e))
+    except ValueError as e:
+        raise HTTPException(404, str(e))
+
+
+@app.get("/api/copilot/projects/{project_id}/objects")
+async def copilot_list_automation_objects(
+    project_id: int,
+    current_user: dict = Depends(get_current_user),
+):
+    project = await _db.get_project_for_user(project_id, current_user)
+    if not project:
+        raise HTTPException(404, "Project not found")
+    import core.automation_object_repository as object_repo
+    return await object_repo.list_objects(project_id)
+
+
+@app.post("/api/copilot/projects/{project_id}/objects", status_code=201)
+async def copilot_create_automation_object(
+    project_id: int,
+    body: AutomationObjectCreate,
+    current_user: dict = Depends(require_permission(Permission.CREATE_JOB)),
+):
+    project = await _db.get_project(project_id, current_user["id"])
+    if not project:
+        raise HTTPException(404, "Project not found")
+    import core.automation_object_repository as object_repo
+    return await object_repo.create_object(
+        project_id, body.semantic_name, body.oracle_module, body.oracle_page,
+        body.locator_candidates, current_user["id"],
+        redwood_applicable=body.redwood_applicable, classic_applicable=body.classic_applicable,
+        source=body.source,
+    )
+
+
+@app.get("/api/copilot/projects/{project_id}/objects/{object_id}")
+async def copilot_get_automation_object(
+    project_id: int,
+    object_id: int,
+    current_user: dict = Depends(get_current_user),
+):
+    project = await _db.get_project_for_user(project_id, current_user)
+    if not project:
+        raise HTTPException(404, "Project not found")
+    import core.automation_object_repository as object_repo
+    obj = await object_repo.get_object(project_id, object_id)
+    if not obj:
+        raise HTTPException(404, "Object not found")
+    return obj
+
+
+@app.post("/api/copilot/projects/{project_id}/objects/{object_id}/locators", status_code=201)
+async def copilot_update_automation_object_locators(
+    project_id: int,
+    object_id: int,
+    body: AutomationObjectLocatorsUpdate,
+    current_user: dict = Depends(require_permission(Permission.CREATE_JOB)),
+):
+    """Always appends a new locator version — never overwrites a past one
+    (core/automation_object_repository.py's append-only guarantee)."""
+    project = await _db.get_project(project_id, current_user["id"])
+    if not project:
+        raise HTTPException(404, "Project not found")
+    import core.automation_object_repository as object_repo
+    try:
+        return await object_repo.update_locators(
+            project_id, object_id, body.locator_candidates, current_user["id"],
+            fingerprint_metadata=body.fingerprint_metadata,
+        )
+    except object_repo.ObjectReferenceError as e:
+        raise HTTPException(404, str(e))
+
+
 # ── Automation Suites (Phase 5) ─────────────────────────────────────────────────
 
 class AutomationSuiteCreate(BaseModel):

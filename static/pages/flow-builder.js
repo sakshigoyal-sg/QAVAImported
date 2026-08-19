@@ -1,0 +1,384 @@
+// Wave 3 Packet 3.5 (ADR-069) — Flow Builder page.
+//
+// First real application of ADR-046's page-module pattern: one file,
+// registered into the existing navigateTo() mechanism via fbInit(), no new
+// frontend framework. Talks only to the /api/copilot/projects/{id}/flows,
+// /flow-versions, and /objects route family (app.py) — a thin HTTP layer
+// over core/automation_flow_engine.py and core/automation_object_repository.py.
+//
+// Scope: authoring only (create/validate/submit/approve/reject/compare/
+// roll back). Execution (run through the mock adapter, run in a sandbox,
+// review evidence — steps 5-7 of the packet's exit proof) is NOT wired —
+// no execution runtime exists yet (see core/flow_execution_gate.py's own
+// docstring, Packet 3.4). Nothing in this file claims to run a flow.
+
+let _fbLoaded = false;
+let _fbProjects = [];
+let _fbProjectId = null;
+let _fbFlows = [];
+let _fbSelectedFlowId = null;
+let _fbSelectedFlow = null;   // { flow, versions }
+let _fbSelectedVersion = null; // full version object (steps/object_refs/etc.)
+let _fbObjects = [];
+let _fbDraftSteps = [];       // working copy while editing a DRAFT version
+let _fbDraftObjectRefs = [];
+// Monotonic counter guarding against a stale async response (e.g. a
+// Save Draft PATCH still in flight when the user switches versions)
+// overwriting state from a request that's no longer current — independent
+// review flagged this race in the pre-guard version. Every async function
+// that assigns to _fbSelectedVersion/_fbDraftSteps/_fbDraftObjectRefs
+// captures the sequence number before its await and re-checks it's still
+// current before assigning.
+let _fbRequestSeq = 0;
+
+const FB_STATUS_CLASS = {
+  DRAFT: 'fb-draft', IN_REVIEW: 'fb-in-review', APPROVED: 'fb-approved',
+  ACTIVE: 'fb-active', RETIRED: 'fb-retired',
+};
+const FB_ACTIONS = ['navigate', 'click', 'fill', 'select', 'search', 'wait_for', 'assert_visible', 'assert_text', 'assert_value', 'capture'];
+
+async function fbInit() {
+  if (!_fbLoaded) {
+    _fbLoaded = true;
+    document.getElementById('fb-new-flow-btn')?.addEventListener('click', fbShowNewFlowForm);
+    document.getElementById('fb-new-flow-cancel')?.addEventListener('click', fbHideNewFlowForm);
+    document.getElementById('fb-new-flow-create')?.addEventListener('click', fbCreateFlow);
+    document.getElementById('fb-project-select')?.addEventListener('change', fbOnProjectChange);
+    document.getElementById('fb-save-draft-btn')?.addEventListener('click', fbSaveDraft);
+    document.getElementById('fb-add-step-btn')?.addEventListener('click', () => fbAddStep());
+    document.getElementById('fb-submit-btn')?.addEventListener('click', fbSubmitForReview);
+    document.getElementById('fb-approve-btn')?.addEventListener('click', fbApprove);
+    document.getElementById('fb-reject-btn')?.addEventListener('click', fbReject);
+    document.getElementById('fb-activate-btn')?.addEventListener('click', fbActivate);
+    document.getElementById('fb-new-draft-btn')?.addEventListener('click', fbNewDraftFromCurrent);
+    document.getElementById('fb-new-object-btn')?.addEventListener('click', fbCreateObjectInline);
+  }
+  await fbLoadProjects();
+}
+
+async function fbLoadProjects() {
+  const sel = document.getElementById('fb-project-select');
+  try {
+    const res = await _apiFetch('/api/copilot/projects');
+    if (!res.ok) throw new Error('failed to load projects');
+    _fbProjects = await res.json();
+  } catch (e) {
+    console.error('[flow-builder] failed to load projects:', e);
+    _fbProjects = [];
+  }
+  if (sel) {
+    sel.innerHTML = _fbProjects.map(p => `<option value="${p.id}">${_fbEsc(p.name)}</option>`).join('');
+  }
+  if (_fbProjects.length > 0) {
+    _fbProjectId = _fbProjectId && _fbProjects.some(p => p.id === _fbProjectId) ? _fbProjectId : _fbProjects[0].id;
+    if (sel) sel.value = String(_fbProjectId);
+    await fbLoadFlows();
+    await fbLoadObjects();
+  } else {
+    document.getElementById('fb-flow-list').innerHTML = '<div class="fb-empty-state">No projects yet — create one from Projects first.</div>';
+  }
+}
+
+async function fbOnProjectChange() {
+  const sel = document.getElementById('fb-project-select');
+  _fbProjectId = parseInt(sel.value, 10);
+  _fbSelectedFlowId = null;
+  _fbSelectedFlow = null;
+  _fbSelectedVersion = null;
+  await fbLoadFlows();
+  await fbLoadObjects();
+  fbRenderDetail();
+}
+
+async function fbLoadFlows() {
+  if (!_fbProjectId) return;
+  try {
+    const res = await _apiFetch(`/api/copilot/projects/${_fbProjectId}/flows`);
+    _fbFlows = res.ok ? await res.json() : [];
+  } catch (e) {
+    console.error('[flow-builder] failed to load flows:', e);
+    _fbFlows = [];
+  }
+  fbRenderFlowList();
+}
+
+function fbRenderFlowList() {
+  const el = document.getElementById('fb-flow-list');
+  if (!el) return;
+  if (_fbFlows.length === 0) {
+    el.innerHTML = '<div class="fb-empty-state">No flows yet. Click "New Flow" to create one.</div>';
+    return;
+  }
+  el.innerHTML = _fbFlows.map(f => `
+    <div class="fb-flow-list-item${f.id === _fbSelectedFlowId ? ' active' : ''}" onclick="fbSelectFlow(${f.id})">
+      <div>${_fbEsc(f.name)}</div>
+      <div class="fb-flow-module">${_fbEsc(f.module || '—')}</div>
+    </div>
+  `).join('');
+}
+
+async function fbSelectFlow(flowId) {
+  _fbSelectedFlowId = flowId;
+  fbRenderFlowList();
+  try {
+    const res = await _apiFetch(`/api/copilot/projects/${_fbProjectId}/flows/${flowId}`);
+    if (!res.ok) throw new Error('failed to load flow');
+    _fbSelectedFlow = await res.json();
+  } catch (e) {
+    console.error('[flow-builder] failed to load flow detail:', e);
+    _fbSelectedFlow = null;
+  }
+  if (_fbSelectedFlow && _fbSelectedFlow.versions.length > 0) {
+    await fbSelectVersion(_fbSelectedFlow.versions[0].id); // newest first from get_version_history
+  } else {
+    _fbSelectedVersion = null;
+    fbRenderDetail();
+  }
+}
+
+async function fbSelectVersion(versionId) {
+  const seq = ++_fbRequestSeq;
+  let loaded = null;
+  try {
+    const res = await _apiFetch(`/api/copilot/projects/${_fbProjectId}/flow-versions/${versionId}`);
+    if (!res.ok) throw new Error('failed to load version');
+    loaded = await res.json();
+  } catch (e) {
+    console.error('[flow-builder] failed to load version:', e);
+  }
+  if (seq !== _fbRequestSeq) return; // a newer selection/save superseded this response — don't clobber it
+  _fbSelectedVersion = loaded;
+  _fbDraftSteps = _fbSelectedVersion ? JSON.parse(JSON.stringify(_fbSelectedVersion.steps || [])) : [];
+  _fbDraftObjectRefs = _fbSelectedVersion ? [..._fbSelectedVersion.object_refs || []] : [];
+  fbRenderDetail();
+}
+
+function fbShowNewFlowForm() {
+  document.getElementById('fb-new-flow-form')?.classList.remove('hidden');
+}
+function fbHideNewFlowForm() {
+  document.getElementById('fb-new-flow-form')?.classList.add('hidden');
+}
+
+async function fbCreateFlow() {
+  const name = document.getElementById('fb-new-flow-name')?.value.trim();
+  const module = document.getElementById('fb-new-flow-module')?.value.trim();
+  if (!name) { alert('Flow name is required.'); return; }
+  try {
+    const res = await _apiFetch(`/api/copilot/projects/${_fbProjectId}/flows`, {
+      method: 'POST',
+      body: JSON.stringify({ name, module, steps: [] }),
+    });
+    if (!res.ok) { const err = await res.json().catch(() => ({})); alert(`Could not create flow: ${err.detail || res.status}`); return; }
+    fbHideNewFlowForm();
+    document.getElementById('fb-new-flow-name').value = '';
+    document.getElementById('fb-new-flow-module').value = '';
+    await fbLoadFlows();
+    const body = await res.json();
+    await fbSelectFlow(body.flow.id);
+  } catch (e) {
+    console.error('[flow-builder] create flow failed:', e);
+    alert('Could not create flow — see console for details.');
+  }
+}
+
+function fbAddStep() {
+  if (!_fbSelectedVersion || _fbSelectedVersion.status !== 'DRAFT') return;
+  _fbDraftSteps.push({ action: 'click', target: '', value: '', expected: '' });
+  fbRenderDetail();
+}
+function fbRemoveStep(i) {
+  _fbDraftSteps.splice(i, 1);
+  fbRenderDetail();
+}
+function fbUpdateStep(i, field, value) {
+  _fbDraftSteps[i][field] = value;
+}
+function fbToggleObjectRef(objectId) {
+  const idx = _fbDraftObjectRefs.indexOf(objectId);
+  if (idx === -1) _fbDraftObjectRefs.push(objectId); else _fbDraftObjectRefs.splice(idx, 1);
+}
+
+async function fbSaveDraft() {
+  if (!_fbSelectedVersion) return;
+  const seq = ++_fbRequestSeq;
+  const versionId = _fbSelectedVersion.id;
+  try {
+    const res = await _apiFetch(`/api/copilot/projects/${_fbProjectId}/flow-versions/${versionId}`, {
+      method: 'PATCH',
+      body: JSON.stringify({ steps: _fbDraftSteps, object_refs: _fbDraftObjectRefs }),
+    });
+    if (!res.ok) { const err = await res.json().catch(() => ({})); alert(`Could not save: ${err.detail || res.status}`); return; }
+    const saved = await res.json();
+    if (seq !== _fbRequestSeq) return; // user switched versions while this save was in flight — the save
+                                        // itself succeeded (PATCHed the correct version id, captured above),
+                                        // but the now-stale response must not overwrite whatever's on screen
+    _fbSelectedVersion = saved;
+    fbRenderDetail();
+  } catch (e) {
+    console.error('[flow-builder] save draft failed:', e);
+    alert('Could not save draft — see console for details.');
+  }
+}
+
+async function fbTransition(action, extraBody) {
+  if (!_fbSelectedVersion) return;
+  try {
+    const res = await _apiFetch(`/api/copilot/projects/${_fbProjectId}/flow-versions/${_fbSelectedVersion.id}/${action}`, {
+      method: 'POST',
+      body: extraBody ? JSON.stringify(extraBody) : JSON.stringify({}),
+    });
+    if (!res.ok) { const err = await res.json().catch(() => ({})); alert(`${action} failed: ${err.detail || res.status}`); return; }
+    await fbSelectFlow(_fbSelectedFlowId); // refresh flow + version history + selected version
+  } catch (e) {
+    console.error(`[flow-builder] ${action} failed:`, e);
+    alert(`${action} failed — see console for details.`);
+  }
+}
+
+function fbSubmitForReview() { fbTransition('submit'); }
+function fbApprove() { fbTransition('approve'); }
+function fbActivate() { fbTransition('activate'); }
+function fbReject() {
+  const reason = prompt('Reason for sending this version back to draft:', '') || '';
+  fbTransition('reject', { reason });
+}
+
+async function fbNewDraftFromCurrent() {
+  if (!_fbSelectedVersion) return;
+  try {
+    const res = await _apiFetch(`/api/copilot/projects/${_fbProjectId}/flow-versions/${_fbSelectedVersion.id}/new-draft`, { method: 'POST' });
+    if (!res.ok) { const err = await res.json().catch(() => ({})); alert(`Could not create new draft: ${err.detail || res.status}`); return; }
+    await fbSelectFlow(_fbSelectedFlowId);
+  } catch (e) {
+    console.error('[flow-builder] new-draft failed:', e);
+    alert('Could not create new draft — see console for details.');
+  }
+}
+
+async function fbLoadObjects() {
+  if (!_fbProjectId) return;
+  try {
+    const res = await _apiFetch(`/api/copilot/projects/${_fbProjectId}/objects`);
+    _fbObjects = res.ok ? await res.json() : [];
+  } catch (e) {
+    console.error('[flow-builder] failed to load objects:', e);
+    _fbObjects = [];
+  }
+}
+
+async function fbCreateObjectInline() {
+  const name = document.getElementById('fb-new-object-name')?.value.trim();
+  const selector = document.getElementById('fb-new-object-selector')?.value.trim();
+  if (!name || !selector) { alert('Object name and a CSS selector are both required.'); return; }
+  try {
+    const res = await _apiFetch(`/api/copilot/projects/${_fbProjectId}/objects`, {
+      method: 'POST',
+      body: JSON.stringify({
+        semantic_name: name,
+        locator_candidates: [{ locator_type: 'css', locator_value: selector, priority: 1 }],
+      }),
+    });
+    if (!res.ok) { const err = await res.json().catch(() => ({})); alert(`Could not create object: ${err.detail || res.status}`); return; }
+    document.getElementById('fb-new-object-name').value = '';
+    document.getElementById('fb-new-object-selector').value = '';
+    await fbLoadObjects();
+    fbRenderDetail();
+  } catch (e) {
+    console.error('[flow-builder] create object failed:', e);
+    alert('Could not create object — see console for details.');
+  }
+}
+
+function fbRenderDetail() {
+  const el = document.getElementById('fb-detail-panel');
+  if (!el) return;
+  if (!_fbSelectedVersion) {
+    el.innerHTML = '<div class="fb-empty-state">Select a flow on the left, or create a new one, to start authoring.</div>';
+    return;
+  }
+  const v = _fbSelectedVersion;
+  const isDraft = v.status === 'DRAFT';
+  const badgeClass = FB_STATUS_CLASS[v.status] || 'fb-draft';
+
+  const versionPicker = (_fbSelectedFlow?.versions || []).map(ver => `
+    <option value="${ver.id}" ${ver.id === v.id ? 'selected' : ''}>v${ver.version_number} — ${ver.status}</option>
+  `).join('');
+
+  const stepsHtml = _fbDraftSteps.map((s, i) => `
+    <div class="fb-step-row">
+      <select ${isDraft ? '' : 'disabled'} onchange="fbUpdateStep(${i}, 'action', this.value)">
+        ${FB_ACTIONS.map(a => `<option value="${a}" ${s.action === a ? 'selected' : ''}>${a}</option>`).join('')}
+      </select>
+      <input type="text" placeholder="target (locator or object reference)" value="${_fbEscAttr(s.target || '')}"
+             ${isDraft ? '' : 'disabled'} onchange="fbUpdateStep(${i}, 'target', this.value)" />
+      <input type="text" placeholder="value / expected" value="${_fbEscAttr(s.value || '')}"
+             ${isDraft ? '' : 'disabled'} onchange="fbUpdateStep(${i}, 'value', this.value)" />
+      ${isDraft ? `<button class="btn-ghost" onclick="fbRemoveStep(${i})" title="Remove step">&times;</button>` : '<span></span>'}
+    </div>
+  `).join('') || '<div class="fb-empty-state">No steps yet.</div>';
+
+  const objectsHtml = _fbObjects.map(o => `
+    <label style="display:flex;align-items:center;gap:6px;font-size:12px;margin-bottom:4px;">
+      <input type="checkbox" ${_fbDraftObjectRefs.includes(o.id) ? 'checked' : ''}
+             ${isDraft ? '' : 'disabled'} onchange="fbToggleObjectRef(${o.id})" />
+      ${_fbEsc(o.semantic_name)} <span style="color:var(--ib-text-2);">(${_fbEsc(o.oracle_module || 'no module')})</span>
+    </label>
+  `).join('') || '<div class="fb-empty-state">No objects yet — add one below.</div>';
+
+  el.innerHTML = `
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+        <div>
+          <div class="card-title">${_fbEsc(_fbSelectedFlow.flow.name)}</div>
+          <div style="font-size:12px;color:var(--ib-text-2);margin-top:2px;">${_fbEsc(_fbSelectedFlow.flow.module || '')}</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <select id="fb-version-select" onchange="fbSelectVersion(parseInt(this.value,10))">${versionPicker}</select>
+          <span class="status-badge ${badgeClass}">${v.status}</span>
+        </div>
+      </div>
+
+      <div style="margin-top:16px;display:flex;gap:8px;flex-wrap:wrap;">
+        ${isDraft ? '<button class="btn-primary" id="fb-save-draft-btn">Save Draft</button>' : ''}
+        ${isDraft ? '<button class="btn-outline" id="fb-add-step-btn">+ Add Step</button>' : ''}
+        ${isDraft ? '<button class="btn-outline" id="fb-submit-btn">Submit for Review</button>' : ''}
+        ${v.status === 'IN_REVIEW' ? '<button class="btn-primary" id="fb-approve-btn">Approve</button>' : ''}
+        ${v.status === 'IN_REVIEW' ? '<button class="btn-outline-danger" id="fb-reject-btn">Reject</button>' : ''}
+        ${v.status === 'APPROVED' ? '<button class="btn-primary" id="fb-activate-btn">Activate</button>' : ''}
+        ${(v.status === 'ACTIVE' || v.status === 'RETIRED') ? '<button class="btn-outline" id="fb-new-draft-btn">Create New Draft From This Version</button>' : ''}
+      </div>
+
+      <h3 style="margin-top:20px;font-size:13px;">Steps</h3>
+      <div>${stepsHtml}</div>
+
+      <h3 style="margin-top:20px;font-size:13px;">Object References</h3>
+      <div>${objectsHtml}</div>
+      <div style="margin-top:8px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+        <input type="text" id="fb-new-object-name" placeholder="New object name" style="font-size:12px;padding:5px 7px;border:1px solid var(--border);border-radius:4px;" />
+        <input type="text" id="fb-new-object-selector" placeholder="CSS selector" style="font-size:12px;padding:5px 7px;border:1px solid var(--border);border-radius:4px;" />
+        <button class="btn-ghost" id="fb-new-object-btn">+ Add Object</button>
+      </div>
+
+      <p style="margin-top:20px;font-size:11px;color:var(--ib-text-2);">
+        Execution (running this flow through the mock adapter or a live Oracle sandbox) isn't wired yet —
+        this page covers authoring, review, and approval only.
+      </p>
+    </div>
+  `;
+
+  // Re-attach listeners the innerHTML replace just destroyed.
+  document.getElementById('fb-save-draft-btn')?.addEventListener('click', fbSaveDraft);
+  document.getElementById('fb-add-step-btn')?.addEventListener('click', () => fbAddStep());
+  document.getElementById('fb-submit-btn')?.addEventListener('click', fbSubmitForReview);
+  document.getElementById('fb-approve-btn')?.addEventListener('click', fbApprove);
+  document.getElementById('fb-reject-btn')?.addEventListener('click', fbReject);
+  document.getElementById('fb-activate-btn')?.addEventListener('click', fbActivate);
+  document.getElementById('fb-new-draft-btn')?.addEventListener('click', fbNewDraftFromCurrent);
+  document.getElementById('fb-new-object-btn')?.addEventListener('click', fbCreateObjectInline);
+}
+
+function _fbEsc(s) {
+  return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+function _fbEscAttr(s) { return _fbEsc(s); }

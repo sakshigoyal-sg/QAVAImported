@@ -128,6 +128,10 @@
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
     Test Automation &amp; Regression
   </a>
+  <a class="nav-item" onclick="navigateTo('flow-builder'); fbInit();" data-page="flow-builder">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><path d="M10 6.5h4a2 2 0 012 2V14"/><path d="M14 17.5H10a2 2 0 01-2-2V10"/></svg>
+    Flow Builder
+  </a>
 
   <div class="sidebar-divider"></div>
   <div class="sidebar-section-label">ADMIN</div>
@@ -2519,6 +2523,44 @@
 </div><!-- /page-automation -->
 
 
+<!-- ─────────────── PAGE: FLOW BUILDER (Wave 3 Packet 3.5) ─────────────── -->
+<!-- First real application of ADR-046's page-module pattern — all behavior
+     lives in pages/flow-builder.js, this container just hosts it. -->
+<div id="page-flow-builder" class="page hidden">
+  <div class="page-header">
+    <div>
+      <div class="page-eyebrow">Quality Engineering</div>
+      <h1 class="page-title">Flow Builder</h1>
+      <p class="page-subtitle">Author, review, and approve browser-automation flows — no code required. Execution against a real adapter isn't wired yet.</p>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px;">
+      <select id="fb-project-select" style="font-size:13px;padding:6px 10px;border:1px solid var(--border);border-radius:6px;"></select>
+      <button class="btn-primary" id="fb-new-flow-btn">+ New Flow</button>
+    </div>
+  </div>
+
+  <div id="fb-new-flow-form" class="card hidden" style="margin-bottom:16px;">
+    <div class="card-title">New Flow</div>
+    <div style="display:flex;gap:10px;margin-top:10px;flex-wrap:wrap;">
+      <input type="text" id="fb-new-flow-name" placeholder="Flow name (e.g. Create Requisition)" style="flex:1;min-width:220px;font-size:13px;padding:7px 10px;border:1px solid var(--border);border-radius:6px;" />
+      <input type="text" id="fb-new-flow-module" placeholder="Module (e.g. Self Service Procurement)" style="flex:1;min-width:220px;font-size:13px;padding:7px 10px;border:1px solid var(--border);border-radius:6px;" />
+      <button class="btn-primary" id="fb-new-flow-create">Create</button>
+      <button class="btn-ghost" id="fb-new-flow-cancel">Cancel</button>
+    </div>
+  </div>
+
+  <div class="fb-layout">
+    <div class="card">
+      <div class="card-title">Flows</div>
+      <div id="fb-flow-list" class="fb-flow-list" style="margin-top:10px;"></div>
+    </div>
+    <div id="fb-detail-panel">
+      <div class="fb-empty-state">Select a flow on the left, or create a new one, to start authoring.</div>
+    </div>
+  </div>
+</div><!-- /page-flow-builder -->
+
+
 <!-- ─────────────── PAGE: KNOWLEDGE GRAPH ─────────────── -->
 <div id="page-platform-kg" class="page hidden">
   <div class="page-header">
@@ -3066,6 +3108,7 @@
 
 <script src="automation_data.js?v=20260731a"></script>
 <script src="portal.js?v=20260807n"></script>
+<script src="pages/flow-builder.js?v=20260819a"></script>
 
 <!-- ─── Navigation Warning Modal ─────────────────────────────────── -->
 <div id="nav-warn-modal" class="modal-overlay hidden">

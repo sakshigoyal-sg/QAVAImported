@@ -950,7 +950,29 @@ relaxed permissions.
 
 ### Packet 3.5 — Visual flow builder
 
-**Status: not started.**
+**Status: ✅ DONE, authoring only — execution steps deferred (2026-08-19,
+ADR-069).** First real application of ADR-046's page-module pattern:
+`static/pages/flow-builder.js` + a `/api/copilot/projects/{id}/flows`/
+`flow-versions`/`objects` route family in `app.py` (thin HTTP layer over
+Packet 3.2/3.3's already-committed engines). Delivers exit-proof steps 1-4
+(create a flow, validate/edit it, submit for review, obtain approval) plus
+version comparison and roll-back via "create new draft from" — all manually
+walked end-to-end through the live dev server with no console errors: create
+→ add step → add object → save draft → submit → approve → activate → new
+draft → version-switch.
+
+A real route-registration bug (`/flow-versions/compare` swallowed by
+`/flow-versions/{version_id}`'s int path param, producing 422s) was caught
+and fixed before commit. Independent review found and fixed two more items:
+CLAUDE.md was left stale (fixed) and a low-severity frontend race between an
+in-flight Save Draft and a version switch (fixed with a monotonic
+request-sequence guard). 18 tests, `./dev/verify` passing.
+
+**Deferred, honestly, not silently dropped:** exit-proof steps 5-7 (execute
+through the mock adapter, execute in an approved Oracle sandbox, review the
+resulting evidence) are NOT built — no execution runtime exists yet for
+`automation_flow_versions` (Packet 3.4's own scope-down). The page's own
+subtitle states this plainly to anyone using it. See ADR-069.
 
 **Scope:** The first real application of ADR-046's page-module pattern —
 one new file (e.g. `static/pages/flow-builder.js`), registered into the
