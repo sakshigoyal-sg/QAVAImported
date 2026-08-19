@@ -42,6 +42,7 @@ from __future__ import annotations
 import logging
 from typing import Any, Dict, List, Optional
 
+import core.automation_object_repository as object_repo
 import core.database as db
 from core.audit import AuditEvent, audit_log
 
@@ -211,6 +212,19 @@ async def _transition(project_id: int, version_id: int, new_status: str, actor_i
 
 
 async def submit_for_review(project_id: int, version_id: int, actor_id: int) -> dict:
+    """Validates object_refs (Packet 3.3's object repository) BEFORE the
+    status transition — a DRAFT is allowed to carry unresolved/placeholder
+    object references while still being authored, but by the time review
+    starts every reference must point at a real, same-project object. This
+    is the packet 3.3 exit-proof's 'invalid or cross-project object
+    reference fails' check, applied at this natural checkpoint rather than
+    on every in-place DRAFT edit (which would block normal work-in-progress
+    authoring)."""
+    current = await db.get_flow_version(project_id, version_id)
+    if not current:
+        raise ValueError(f"version {version_id} not found in project {project_id}")
+    if current["object_refs"]:
+        await object_repo.validate_object_refs(project_id, current["object_refs"])
     return await _transition(project_id, version_id, STATUS_IN_REVIEW, actor_id,
                               AuditEvent.AUTOMATION_FLOW_VERSION_SUBMIT)
 

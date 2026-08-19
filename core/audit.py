@@ -78,6 +78,10 @@ class AuditEvent(str, Enum):
     AUTOMATION_FLOW_VERSION_REJECT   = "automation_flow_version_reject"
     AUTOMATION_FLOW_VERSION_ACTIVATE = "automation_flow_version_activate"
     AUTOMATION_FLOW_VERSION_RETIRE   = "automation_flow_version_retire"
+    # Automation objects + locators (Wave 3 Packet 3.3, ADR-067)
+    AUTOMATION_OBJECT_CREATE          = "automation_object_create"
+    AUTOMATION_OBJECT_LOCATORS_UPDATE = "automation_object_locators_update"
+    AUTOMATION_OBJECT_VERIFY          = "automation_object_verify"
 
 
 def audit_log(

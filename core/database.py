@@ -411,6 +411,60 @@ async def init_db() -> None:
             CREATE INDEX IF NOT EXISTS idx_afv_project ON automation_flow_versions(project_id);
             CREATE INDEX IF NOT EXISTS idx_afv_active ON automation_flow_versions(flow_id, status);
 
+            -- ── Object repository + locator versions (Wave 3 Packet 3.3, ADR-067) ───────
+            -- `automation_objects` is the stable identity (semantic name, Oracle
+            -- module/page, Redwood/classic applicability, verification state).
+            -- `automation_object_locator_versions` holds the actual locator
+            -- candidates and is APPEND-ONLY (DB-trigger enforced, same pattern as
+            -- audit_log's ADR-061 triggers) — "locator changes create history
+            -- rather than overwriting past evidence" per the packet's own exit
+            -- proof, so an old run's evidence can still be traced to the locator
+            -- that was actually live when it ran. The "current" locator set for an
+            -- object is simply its highest version_number row. No automatic
+            -- locator rewriting/healing lives here — explicitly out of scope per
+            -- the packet text; this table only stores candidates a human or a
+            -- discovery process supplied.
+            CREATE TABLE IF NOT EXISTS automation_objects (
+                id                          INTEGER PRIMARY KEY AUTOINCREMENT,
+                project_id                  INTEGER NOT NULL REFERENCES copilot_projects(id) ON DELETE CASCADE,
+                semantic_name               TEXT    NOT NULL,
+                oracle_module               TEXT    NOT NULL DEFAULT '',
+                oracle_page                 TEXT    NOT NULL DEFAULT '',
+                redwood_applicable          INTEGER NOT NULL DEFAULT 1,
+                classic_applicable          INTEGER NOT NULL DEFAULT 0,
+                source                      TEXT    NOT NULL DEFAULT 'manual',
+                verification_state          TEXT    NOT NULL DEFAULT 'unverified',
+                last_verified_release       TEXT    NOT NULL DEFAULT '',
+                last_successful_execution_at REAL,
+                is_active                   INTEGER NOT NULL DEFAULT 1,
+                created_by                  INTEGER NOT NULL,
+                created_at                  REAL    NOT NULL
+            );
+            CREATE INDEX IF NOT EXISTS idx_ao_project ON automation_objects(project_id, is_active);
+
+            CREATE TABLE IF NOT EXISTS automation_object_locator_versions (
+                id                       INTEGER PRIMARY KEY AUTOINCREMENT,
+                object_id                INTEGER NOT NULL REFERENCES automation_objects(id) ON DELETE CASCADE,
+                project_id               INTEGER NOT NULL REFERENCES copilot_projects(id) ON DELETE CASCADE,
+                version_number           INTEGER NOT NULL,
+                locator_candidates_json  TEXT    NOT NULL DEFAULT '[]',
+                fingerprint_metadata_json TEXT   NOT NULL DEFAULT '{}',
+                created_by               INTEGER NOT NULL,
+                created_at               REAL    NOT NULL,
+                UNIQUE(object_id, version_number)
+            );
+            CREATE INDEX IF NOT EXISTS idx_aolv_object ON automation_object_locator_versions(object_id, version_number DESC);
+            CREATE TRIGGER IF NOT EXISTS trg_aolv_no_update
+            BEFORE UPDATE ON automation_object_locator_versions
+            BEGIN
+                SELECT RAISE(ABORT, 'automation_object_locator_versions is append-only — locator changes create a new version, never an update');
+            END;
+            CREATE TRIGGER IF NOT EXISTS trg_aolv_no_delete
+            BEFORE DELETE ON automation_object_locator_versions
+            BEGIN
+                SELECT RAISE(ABORT, 'automation_object_locator_versions is append-only — rows are never deleted');
+            END;
+
             -- ── Copilot: chat sessions ────────────────────────────────────────────────
             CREATE TABLE IF NOT EXISTS copilot_chat_sessions (
                 id          INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -2673,6 +2727,149 @@ async def update_draft_version_content(
         if cur.rowcount == 0:
             return None
     return await get_flow_version(project_id, version_id)
+
+
+# ── Object repository + locator versions (Wave 3 Packet 3.3, ADR-067) ──────────
+# Thin persistence layer only — see core/automation_object_repository.py for the
+# rules (append-only locator versioning, validate_object_refs). Mirrors the
+# automation_flow_* split above.
+
+async def create_automation_object(
+    project_id: int, semantic_name: str, oracle_module: str, oracle_page: str,
+    redwood_applicable: bool, classic_applicable: bool, source: str, created_by: int,
+) -> dict:
+    now = time.time()
+    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
+        cur = await conn.execute(
+            """
+            INSERT INTO automation_objects
+            (project_id, semantic_name, oracle_module, oracle_page, redwood_applicable,
+             classic_applicable, source, is_active, created_by, created_at)
+            VALUES (?,?,?,?,?,?,?,1,?,?)
+            """,
+            (project_id, semantic_name, oracle_module, oracle_page,
+             1 if redwood_applicable else 0, 1 if classic_applicable else 0, source, created_by, now),
+        )
+        await conn.commit()
+        object_id = cur.lastrowid
+    return await get_automation_object(project_id, object_id)
+
+
+async def get_automation_object(project_id: int, object_id: int) -> Optional[dict]:
+    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
+        conn.row_factory = aiosqlite.Row
+        async with conn.execute(
+            "SELECT * FROM automation_objects WHERE id=? AND project_id=?", (object_id, project_id)
+        ) as cur:
+            row = await cur.fetchone()
+            return dict(row) if row else None
+
+
+async def list_automation_objects(project_id: int, active_only: bool = True) -> list:
+    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
+        conn.row_factory = aiosqlite.Row
+        q = "SELECT * FROM automation_objects WHERE project_id=?"
+        params: list = [project_id]
+        if active_only:
+            q += " AND is_active=1"
+        q += " ORDER BY semantic_name ASC"
+        async with conn.execute(q, params) as cur:
+            return [dict(r) for r in await cur.fetchall()]
+
+
+async def set_object_verification_state(project_id: int, object_id: int, state: str, release: str) -> Optional[dict]:
+    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
+        cur = await conn.execute(
+            "UPDATE automation_objects SET verification_state=?, last_verified_release=? WHERE id=? AND project_id=?",
+            (state, release, object_id, project_id),
+        )
+        await conn.commit()
+        if cur.rowcount == 0:
+            return None
+    return await get_automation_object(project_id, object_id)
+
+
+async def record_object_successful_execution(project_id: int, object_id: int) -> bool:
+    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
+        cur = await conn.execute(
+            "UPDATE automation_objects SET last_successful_execution_at=? WHERE id=? AND project_id=?",
+            (time.time(), object_id, project_id),
+        )
+        await conn.commit()
+        return cur.rowcount > 0
+
+
+async def insert_object_locator_version(
+    object_id: int, project_id: int, version_number: int,
+    locator_candidates: list, fingerprint_metadata: dict, created_by: int,
+) -> dict:
+    """Always an INSERT — automation_object_locator_versions is append-only
+    (DB-trigger enforced), so there is no corresponding update function."""
+    now = time.time()
+    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
+        cur = await conn.execute(
+            """
+            INSERT INTO automation_object_locator_versions
+            (object_id, project_id, version_number, locator_candidates_json,
+             fingerprint_metadata_json, created_by, created_at)
+            VALUES (?,?,?,?,?,?,?)
+            """,
+            (object_id, project_id, version_number, json.dumps(locator_candidates),
+             json.dumps(fingerprint_metadata), created_by, now),
+        )
+        await conn.commit()
+        version_id = cur.lastrowid
+    return await get_object_locator_version(project_id, version_id)
+
+
+async def get_object_locator_version(project_id: int, version_id: int) -> Optional[dict]:
+    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
+        conn.row_factory = aiosqlite.Row
+        async with conn.execute(
+            "SELECT * FROM automation_object_locator_versions WHERE id=? AND project_id=?",
+            (version_id, project_id),
+        ) as cur:
+            row = await cur.fetchone()
+            if not row:
+                return None
+            d = dict(row)
+            d["locator_candidates"] = json.loads(d.pop("locator_candidates_json") or "[]")
+            d["fingerprint_metadata"] = json.loads(d.pop("fingerprint_metadata_json") or "{}")
+            return d
+
+
+async def get_current_object_locators(project_id: int, object_id: int) -> Optional[dict]:
+    """Highest version_number row for this object — the 'current' locator
+    set. Returns None if the object has never had locators set."""
+    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
+        conn.row_factory = aiosqlite.Row
+        async with conn.execute(
+            "SELECT * FROM automation_object_locator_versions WHERE object_id=? AND project_id=? "
+            "ORDER BY version_number DESC LIMIT 1",
+            (object_id, project_id),
+        ) as cur:
+            row = await cur.fetchone()
+            if not row:
+                return None
+            d = dict(row)
+            d["locator_candidates"] = json.loads(d.pop("locator_candidates_json") or "[]")
+            d["fingerprint_metadata"] = json.loads(d.pop("fingerprint_metadata_json") or "{}")
+            return d
+
+
+async def list_object_locator_versions(project_id: int, object_id: int) -> list:
+    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
+        conn.row_factory = aiosqlite.Row
+        async with conn.execute(
+            "SELECT * FROM automation_object_locator_versions WHERE object_id=? AND project_id=? "
+            "ORDER BY version_number DESC",
+            (object_id, project_id),
+        ) as cur:
+            rows = [dict(r) for r in await cur.fetchall()]
+    for r in rows:
+        r["locator_candidates"] = json.loads(r.pop("locator_candidates_json") or "[]")
+        r["fingerprint_metadata"] = json.loads(r.pop("fingerprint_metadata_json") or "{}")
+    return rows
 
 
 # ── Copilot: chat operations ──────────────────────────────────────────────────

@@ -12,6 +12,7 @@ import uuid
 import pytest
 
 import core.automation_flow_engine as engine
+import core.automation_object_repository as object_repo
 import core.database as _database
 from core.database import create_project, create_user_with_role, init_db
 
@@ -272,6 +273,61 @@ class TestTenantIsolation:
         v = await engine.create_initial_draft(ctx["project_id"], flow["id"], ctx["user_id"], steps=_steps())
         with pytest.raises(ValueError):
             await engine.create_new_draft_from(other_project_ctx["project_id"], v["id"], ctx["user_id"])
+
+
+class TestObjectReferenceValidation:
+    """Wave 3 Packet 3.3 integration: submit_for_review validates
+    object_refs against core/automation_object_repository.py."""
+
+    async def test_submit_with_no_object_refs_is_unaffected(self, ctx):
+        flow = await engine.create_flow(ctx["project_id"], "Flow", "Receiving", ctx["user_id"])
+        v = await engine.create_initial_draft(ctx["project_id"], flow["id"], ctx["user_id"], steps=_steps())
+        v = await engine.submit_for_review(ctx["project_id"], v["id"], ctx["user_id"])
+        assert v["status"] == "IN_REVIEW"
+
+    async def test_submit_with_valid_object_ref_succeeds(self, ctx):
+        obj = await object_repo.create_object(
+            ctx["project_id"], "Submit Button", "Receiving", "Receipts",
+            [{"locator_type": "css", "locator_value": "#submit"}], ctx["user_id"],
+        )
+        flow = await engine.create_flow(ctx["project_id"], "Flow", "Receiving", ctx["user_id"])
+        v = await engine.create_initial_draft(ctx["project_id"], flow["id"], ctx["user_id"], steps=_steps(),
+                                               object_refs=[obj["id"]])
+        v = await engine.submit_for_review(ctx["project_id"], v["id"], ctx["user_id"])
+        assert v["status"] == "IN_REVIEW"
+
+    async def test_submit_with_nonexistent_object_ref_fails(self, ctx):
+        flow = await engine.create_flow(ctx["project_id"], "Flow", "Receiving", ctx["user_id"])
+        v = await engine.create_initial_draft(ctx["project_id"], flow["id"], ctx["user_id"], steps=_steps(),
+                                               object_refs=[999999])
+        with pytest.raises(object_repo.ObjectReferenceError):
+            await engine.submit_for_review(ctx["project_id"], v["id"], ctx["user_id"])
+        # The version must remain DRAFT — a failed validation must not have
+        # partially transitioned it.
+        unchanged = await engine.get_version(ctx["project_id"], v["id"])
+        assert unchanged["status"] == "DRAFT"
+
+    async def test_submit_with_cross_project_object_ref_fails(self, ctx, other_project_ctx):
+        obj = await object_repo.create_object(
+            other_project_ctx["project_id"], "Other Project's Button", "Receiving", "Receipts",
+            [{"locator_type": "css", "locator_value": "#submit"}], ctx["user_id"],
+        )
+        flow = await engine.create_flow(ctx["project_id"], "Flow", "Receiving", ctx["user_id"])
+        v = await engine.create_initial_draft(ctx["project_id"], flow["id"], ctx["user_id"], steps=_steps(),
+                                               object_refs=[obj["id"]])
+        with pytest.raises(object_repo.ObjectReferenceError):
+            await engine.submit_for_review(ctx["project_id"], v["id"], ctx["user_id"])
+
+    async def test_draft_may_carry_unresolved_object_ref_before_submit(self, ctx):
+        """A DRAFT being actively authored is allowed to reference an
+        object id that doesn't exist yet (e.g. still being created in
+        parallel) — validation only happens at submit_for_review, not on
+        every in-place draft edit."""
+        flow = await engine.create_flow(ctx["project_id"], "Flow", "Receiving", ctx["user_id"])
+        v = await engine.create_initial_draft(ctx["project_id"], flow["id"], ctx["user_id"], steps=_steps(),
+                                               object_refs=[999999])
+        updated = await engine.update_draft_content(ctx["project_id"], v["id"], ctx["user_id"], object_refs=[999999])
+        assert updated["object_refs"] == [999999]
 
 
 class TestCompareVersions:

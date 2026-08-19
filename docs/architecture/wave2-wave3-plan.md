@@ -846,7 +846,32 @@ Rules:
 
 ### Packet 3.3 — Object repository and locator model
 
-**Status: not started.**
+**Status: ✅ DONE, one exit-proof item deferred to a future execution-runtime
+packet (2026-08-19, ADR-067).** Delivered: `core/automation_object_repository.py`
+(new) over `automation_objects`(identity) + `automation_object_locator_versions`
+(append-only, DB-trigger enforced) in `core/database.py`'s AUTOMATION domain.
+`update_locators()` always inserts a new version — never overwrites a past
+one — so an old run's evidence can still point back at the locator set that
+was actually live when it ran. Wired into Packet 3.2's `submit_for_review`:
+flows reference objects by id (`object_refs`) instead of embedding raw
+selectors inline, validated for existence and project ownership before
+review starts. No automatic locator rewriting/healing — purely storage +
+validation, per the packet's own scope limit.
+
+Independent review verified the append-only trigger with a raw `UPDATE`/
+`DELETE` attempt outside the test suite (both correctly raised
+`IntegrityError`) and confirmed tenant isolation end-to-end; it flagged one
+low-severity diagnostics gap (a malformed `object_refs` entry produced a
+confusing error rather than a clear type error, though it already failed
+safely) — fixed with an explicit type check + regression test. Overall
+verdict: SHIP AS-IS. 17 tests, `./dev/verify` passing.
+
+**Deferred, honestly, not silently dropped:** the exit-proof's "runtime
+records which locator candidate was actually used for a given execution"
+needs a real execution runtime resolving flow versions against adapters —
+that doesn't exist yet (this wave's execution wiring is a later packet).
+`get_current_object_locators` is what that future runtime will consume;
+recording which candidate won is that runtime's job. See ADR-067.
 
 **Scope:** Project-scoped reusable objects: semantic object name, Oracle
 module/page, multiple locator candidates with priority, Redwood/classic
