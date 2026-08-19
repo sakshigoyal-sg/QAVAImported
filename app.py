@@ -5707,6 +5707,7 @@ async def copilot_generate_flow_draft_steps_from_kb(
         raise HTTPException(404, str(e))
 
     return {
+        "matched": draft["matched"],
         "matched_tc_name": draft["matched_tc_name"],
         "matched_process_name": draft["matched_process_name"],
         "matched_module": draft["matched_module"],

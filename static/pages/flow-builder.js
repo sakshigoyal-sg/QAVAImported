@@ -434,7 +434,18 @@ async function fbGenerateFromKB() {
     _fbDraftSteps = JSON.parse(JSON.stringify(result.version.steps || []));
     fbRenderDetail();
     const newStatusEl = document.getElementById('fb-kb-generate-status');
-    if (newStatusEl) newStatusEl.textContent = `Drafted from "${result.matched_tc_name}" — review and edit each step before submitting.`;
+    const matched = result.matched || [];
+    let msg;
+    if (matched.length <= 1) {
+      msg = `Drafted from "${result.matched_tc_name}" — review and edit each step before submitting.`;
+    } else {
+      const sources = matched.map(m => `"${m.tc_name}"`).join(', ');
+      const unmatchedCount = (query.split(/,|;| and /i).filter(c => c.trim()).length) - matched.length;
+      msg = `Drafted from ${matched.length} matching KB test cases: ${sources}` +
+        (unmatchedCount > 0 ? ` (${unmatchedCount} step${unmatchedCount > 1 ? 's' : ''} had no KB match, skipped)` : '') +
+        ' — review and edit each step before submitting.';
+    }
+    if (newStatusEl) newStatusEl.textContent = msg;
   } catch (e) {
     console.error('[flow-builder] generate-from-kb failed:', e);
     if (statusEl) statusEl.textContent = 'Could not generate steps — see console for details.';

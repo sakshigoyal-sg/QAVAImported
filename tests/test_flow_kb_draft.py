@@ -157,3 +157,131 @@ class TestGenerateFlowStepsFromKb:
         draft = generate_flow_steps_from_kb("configure custom qualifiers eligibility rules", module="Order Management")
         assert draft is not None
         assert "Configure" in draft["matched_tc_name"]
+
+
+class TestMultiClauseGeneration:
+    """Regression coverage for a real reported failure: a multi-step
+    business-process description ('create sales order, approve sales
+    order, ship, ship confirm, receive, create invoice, create AR and
+    general entry') was searched as ONE query and matched something
+    completely unrelated (an EDI freight-invoice test case) because no
+    single KB test case covers a whole multi-module process. Splitting
+    into clauses and matching each independently is the fix."""
+
+    def _seed_o2c_chain(self):
+        index_test_cases_sync(
+            kb_entry_id=str(uuid.uuid4()), module="Order Management", release="AUTO",
+            process_name="Order Management",
+            test_cases=[{
+                "tc_name": "Create Sales Order", "test_type": "Positive",
+                "steps": [
+                    {"action": "Navigate to Order Management.", "expected_result": "Work area loads."},
+                    {"action": "Click Create Order.", "expected_result": "Order form appears."},
+                ],
+                "expected_result": "Sales order is created successfully.",
+            }, {
+                "tc_name": "Approve Sales Order", "test_type": "Positive",
+                "steps": [
+                    {"action": "Search for the pending sales order.", "expected_result": "Order is found."},
+                    {"action": "Select the order and click Approve.", "expected_result": "Order status becomes Approved."},
+                ],
+                "expected_result": "Sales order is approved successfully.",
+            }],
+            source_filename="",
+        )
+        index_test_cases_sync(
+            kb_entry_id=str(uuid.uuid4()), module="Shipping", release="AUTO",
+            process_name="Shipping",
+            test_cases=[{
+                "tc_name": "Ship Confirm Sales Order", "test_type": "Positive",
+                "steps": [
+                    {"action": "Navigate to Shipping work area.", "expected_result": "Work area loads."},
+                    {"action": "Confirm the shipment for the sales order.", "expected_result": "Shipment is confirmed."},
+                ],
+                "expected_result": "Shipment is confirmed successfully.",
+            }],
+            source_filename="",
+        )
+        index_test_cases_sync(
+            kb_entry_id=str(uuid.uuid4()), module="Receivables", release="AUTO",
+            process_name="Receivables",
+            test_cases=[{
+                "tc_name": "Create AR Invoice", "test_type": "Positive",
+                "steps": [
+                    {"action": "Run AutoInvoice import program.", "expected_result": "Invoice lines are imported."},
+                    {"action": "Review and create the AR invoice.", "expected_result": "Invoice is created."},
+                ],
+                "expected_result": "AR invoice is created successfully.",
+            }],
+            source_filename="",
+        )
+        # Deliberately unrelated — the reported bug's actual failure mode:
+        # this must never win for an Order-to-Cash-shaped query.
+        index_test_cases_sync(
+            kb_entry_id=str(uuid.uuid4()), module="Transportation Management", release="AUTO",
+            process_name="Transportation Management",
+            test_cases=[{
+                "tc_name": "Create and Submit Shipment Order - Inbound Freight Invoice Receipt (EDI 210)",
+                "test_type": "Positive",
+                "steps": [
+                    {"action": "Navigate to Transportation Management.", "expected_result": "Work area loads."},
+                    {"action": "Simulate an EDI 210 freight invoice receipt.", "expected_result": "Freight invoice is created."},
+                ],
+                "expected_result": "Freight invoice is processed successfully.",
+            }],
+            source_filename="",
+        )
+
+    async def test_multi_clause_query_matches_each_clause_independently(self, _init):
+        self._seed_o2c_chain()
+        query = ("create sales order, approve sales order, ship confirm, "
+                 "create AR invoice")
+        draft = generate_flow_steps_from_kb(query)
+        assert draft is not None
+        tc_names = [m["tc_name"] for m in draft["matched"]]
+        assert tc_names == ["Create Sales Order", "Approve Sales Order",
+                             "Ship Confirm Sales Order", "Create AR Invoice"]
+        # The unrelated EDI freight-invoice test case must never appear.
+        assert not any("EDI 210" in n for n in tc_names)
+        assert len(draft["steps"]) == 8  # 4 matched TCs x 2 steps each
+
+    async def test_clause_with_no_match_is_skipped_not_a_hard_failure(self, _init):
+        self._seed_o2c_chain()
+        query = "create sales order, do something nonexistent xyz123, approve sales order"
+        draft = generate_flow_steps_from_kb(query)
+        assert draft is not None
+        tc_names = [m["tc_name"] for m in draft["matched"]]
+        assert tc_names == ["Create Sales Order", "Approve Sales Order"]
+
+    async def test_short_abbreviation_is_expanded_not_dropped_as_noise(self, _init):
+        """Regression test for a real reported bug: search_test_cases_sync
+        drops words of length <= 3 as noise, so a clause like 'create AR'
+        degraded to just 'create' (AR is 2 chars) — content-free enough
+        that it matched an unrelated Order Management test case purely on
+        the word 'create'. Expanding AR -> 'accounts receivable' before
+        searching keeps the real content of the clause."""
+        index_test_cases_sync(
+            kb_entry_id=str(uuid.uuid4()), module="Receivables", release="AUTO",
+            process_name="Receivables",
+            test_cases=[{
+                "tc_name": "Create Accounts Receivable Invoice", "test_type": "Positive",
+                "steps": [
+                    {"action": "Navigate to Receivables.", "expected_result": "Work area loads."},
+                    {"action": "Create the AR invoice for the customer.", "expected_result": "Invoice is created."},
+                ],
+                "expected_result": "AR invoice is created successfully.",
+            }],
+            source_filename="",
+        )
+        draft = generate_flow_steps_from_kb("create AR", module="Receivables")
+        assert draft is not None
+        assert draft["matched_tc_name"] == "Create Accounts Receivable Invoice"
+
+    async def test_single_clause_query_still_returns_matched_list_of_one(self, _init):
+        """Backward-compatibility check: existing single-clause callers
+        (matched_tc_name as a plain string) still work unchanged."""
+        self._seed_o2c_chain()
+        draft = generate_flow_steps_from_kb("create sales order")
+        assert draft is not None
+        assert len(draft["matched"]) == 1
+        assert draft["matched_tc_name"] == "Create Sales Order"
