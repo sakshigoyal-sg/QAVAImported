@@ -356,6 +356,61 @@ async def init_db() -> None:
             );
             CREATE INDEX IF NOT EXISTS idx_ep_project ON environment_profiles(project_id, is_active);
 
+            -- ── Automation flows + versions (Wave 3 Packet 3.2, ADR-066) ────────────────
+            -- `automation_flows` is the stable identity a version series hangs off of.
+            -- `automation_flow_versions` holds the actual authored content — steps,
+            -- object/test-data references, environment binding, preconditions,
+            -- assertions, recovery policy — as one JSON blob per field, matching the
+            -- established pattern (executable_test_definitions.steps_json etc.) rather
+            -- than a normalized step table this wave doesn't need yet. AI-generated and
+            -- manually authored flows use the exact same rows — no parallel "ai_flows"
+            -- table. `credential_ref` inside environment_binding_json is a REFERENCE
+            -- only (same discipline as environment_profiles.credential_ref) — never a
+            -- raw secret value. Content mutation is enforced at the application layer
+            -- (core/automation_flow_engine.py) rather than a DB trigger: a DRAFT row's
+            -- content fields may be updated in place (still being authored), but once a
+            -- version leaves DRAFT its content is frozen — any further change creates a
+            -- new version row referencing this one via previous_version_id, never an
+            -- UPDATE of a non-DRAFT row's content.
+            CREATE TABLE IF NOT EXISTS automation_flows (
+                id                INTEGER PRIMARY KEY AUTOINCREMENT,
+                project_id        INTEGER NOT NULL REFERENCES copilot_projects(id) ON DELETE CASCADE,
+                name              TEXT    NOT NULL,
+                module             TEXT    NOT NULL DEFAULT '',
+                created_by        INTEGER NOT NULL,
+                created_at        REAL    NOT NULL
+            );
+            CREATE INDEX IF NOT EXISTS idx_af_project ON automation_flows(project_id);
+
+            CREATE TABLE IF NOT EXISTS automation_flow_versions (
+                id                       INTEGER PRIMARY KEY AUTOINCREMENT,
+                flow_id                  INTEGER NOT NULL REFERENCES automation_flows(id) ON DELETE CASCADE,
+                project_id               INTEGER NOT NULL REFERENCES copilot_projects(id) ON DELETE CASCADE,
+                version_number           INTEGER NOT NULL,
+                status                   TEXT    NOT NULL DEFAULT 'DRAFT',
+                previous_version_id      INTEGER REFERENCES automation_flow_versions(id),
+                steps_json               TEXT    NOT NULL DEFAULT '[]',
+                object_refs_json         TEXT    NOT NULL DEFAULT '[]',
+                locator_candidates_json  TEXT    NOT NULL DEFAULT '[]',
+                test_data_refs_json      TEXT    NOT NULL DEFAULT '[]',
+                environment_binding_json TEXT    NOT NULL DEFAULT '{}',
+                preconditions_json       TEXT    NOT NULL DEFAULT '[]',
+                assertions_json          TEXT    NOT NULL DEFAULT '[]',
+                recovery_policy_json     TEXT    NOT NULL DEFAULT '{}',
+                source                   TEXT    NOT NULL DEFAULT 'manual',
+                created_by               INTEGER NOT NULL,
+                created_at               REAL    NOT NULL,
+                submitted_at             REAL,
+                approved_by              INTEGER,
+                approved_at              REAL,
+                activated_at             REAL,
+                retired_at               REAL,
+                UNIQUE(flow_id, version_number)
+            );
+            CREATE INDEX IF NOT EXISTS idx_afv_flow ON automation_flow_versions(flow_id, version_number DESC);
+            CREATE INDEX IF NOT EXISTS idx_afv_project ON automation_flow_versions(project_id);
+            CREATE INDEX IF NOT EXISTS idx_afv_active ON automation_flow_versions(flow_id, status);
+
             -- ── Copilot: chat sessions ────────────────────────────────────────────────
             CREATE TABLE IF NOT EXISTS copilot_chat_sessions (
                 id          INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -2420,6 +2475,204 @@ async def record_environment_connection_test(project_id: int, profile_id: int, s
         )
         await conn.commit()
         return cur.rowcount > 0
+
+
+# ── Automation flows + versions (Wave 3 Packet 3.2, ADR-066) ───────────────────
+# Thin persistence layer only — lifecycle rules (allowed status transitions,
+# "content freezes once DRAFT is left", RBAC-gated approval) live in
+# core/automation_flow_engine.py, which is the only intended caller of the
+# write functions below (mirrors core/assurance_engine.py's split from its
+# own DDL/CRUD in this same file).
+
+_ROW_JSON_FIELDS = (
+    "steps_json", "object_refs_json", "locator_candidates_json",
+    "test_data_refs_json", "environment_binding_json",
+    "preconditions_json", "assertions_json", "recovery_policy_json",
+)
+
+
+def _flow_version_row_to_dict(row: dict) -> dict:
+    d = dict(row)
+    for jf in _ROW_JSON_FIELDS:
+        key = jf[: -len("_json")]
+        raw = d.pop(jf, None)
+        d[key] = json.loads(raw) if raw is not None else ({} if jf.endswith(("binding_json", "policy_json")) else [])
+    return d
+
+
+async def create_automation_flow(project_id: int, name: str, module: str, created_by: int) -> dict:
+    now = time.time()
+    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
+        cur = await conn.execute(
+            "INSERT INTO automation_flows (project_id, name, module, created_by, created_at) VALUES (?,?,?,?,?)",
+            (project_id, name, module, created_by, now),
+        )
+        await conn.commit()
+        return {"id": cur.lastrowid, "project_id": project_id, "name": name, "module": module,
+                "created_by": created_by, "created_at": now}
+
+
+async def get_automation_flow(project_id: int, flow_id: int) -> Optional[dict]:
+    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
+        conn.row_factory = aiosqlite.Row
+        async with conn.execute(
+            "SELECT * FROM automation_flows WHERE id=? AND project_id=?", (flow_id, project_id)
+        ) as cur:
+            row = await cur.fetchone()
+            return dict(row) if row else None
+
+
+async def list_automation_flows(project_id: int) -> list:
+    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
+        conn.row_factory = aiosqlite.Row
+        async with conn.execute(
+            "SELECT * FROM automation_flows WHERE project_id=? ORDER BY created_at DESC", (project_id,)
+        ) as cur:
+            return [dict(r) for r in await cur.fetchall()]
+
+
+async def insert_flow_version(
+    flow_id: int, project_id: int, version_number: int, previous_version_id: Optional[int],
+    steps: list, object_refs: list, locator_candidates: list, test_data_refs: list,
+    environment_binding: dict, preconditions: list, assertions: list, recovery_policy: dict,
+    source: str, created_by: int,
+) -> dict:
+    """Always inserts status='DRAFT' — status only ever advances via
+    update_flow_version_status (core/automation_flow_engine.py enforces the
+    allowed-transition graph before calling this)."""
+    now = time.time()
+    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
+        cur = await conn.execute(
+            """
+            INSERT INTO automation_flow_versions
+            (flow_id, project_id, version_number, status, previous_version_id,
+             steps_json, object_refs_json, locator_candidates_json, test_data_refs_json,
+             environment_binding_json, preconditions_json, assertions_json, recovery_policy_json,
+             source, created_by, created_at)
+            VALUES (?,?,?,'DRAFT',?,?,?,?,?,?,?,?,?,?,?,?)
+            """,
+            (flow_id, project_id, version_number, previous_version_id,
+             json.dumps(steps), json.dumps(object_refs), json.dumps(locator_candidates),
+             json.dumps(test_data_refs), json.dumps(environment_binding), json.dumps(preconditions),
+             json.dumps(assertions), json.dumps(recovery_policy), source, created_by, now),
+        )
+        await conn.commit()
+        version_id = cur.lastrowid
+    return await get_flow_version(project_id, version_id)
+
+
+async def get_flow_version(project_id: int, version_id: int) -> Optional[dict]:
+    """Scoped by project_id — same tenant-isolation convention as
+    get_environment_profile; a caller can't retrieve another project's
+    version by guessing/incrementing an id."""
+    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
+        conn.row_factory = aiosqlite.Row
+        async with conn.execute(
+            "SELECT * FROM automation_flow_versions WHERE id=? AND project_id=?", (version_id, project_id)
+        ) as cur:
+            row = await cur.fetchone()
+            return _flow_version_row_to_dict(dict(row)) if row else None
+
+
+async def list_flow_versions(project_id: int, flow_id: int) -> list:
+    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
+        conn.row_factory = aiosqlite.Row
+        async with conn.execute(
+            "SELECT * FROM automation_flow_versions WHERE flow_id=? AND project_id=? ORDER BY version_number DESC",
+            (flow_id, project_id),
+        ) as cur:
+            rows = [dict(r) for r in await cur.fetchall()]
+    return [_flow_version_row_to_dict(r) for r in rows]
+
+
+async def get_active_flow_version(project_id: int, flow_id: int) -> Optional[dict]:
+    """At most one ACTIVE version should exist per flow — enforced by
+    core/automation_flow_engine.py::activate_version retiring the prior
+    ACTIVE row before this insert-only table gets a new one. Returns None
+    if none is active (never yet activated, or fully retired)."""
+    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
+        conn.row_factory = aiosqlite.Row
+        async with conn.execute(
+            "SELECT * FROM automation_flow_versions WHERE flow_id=? AND project_id=? AND status='ACTIVE' "
+            "ORDER BY version_number DESC LIMIT 1",
+            (flow_id, project_id),
+        ) as cur:
+            row = await cur.fetchone()
+            return _flow_version_row_to_dict(dict(row)) if row else None
+
+
+async def update_flow_version_status(
+    project_id: int, version_id: int, new_status: str, actor_id: int,
+    timestamp_field: Optional[str] = None,
+) -> Optional[dict]:
+    """Pure status-field update — the transition-legality check (is
+    old_status -> new_status allowed) happens in
+    core/automation_flow_engine.py before this is ever called; this
+    function trusts its caller and just persists the result, matching the
+    split already used for environment_profiles' approve/deactivate pair.
+    `timestamp_field` (submitted_at/approved_at/activated_at/retired_at) is
+    set to now() when given; approved_by is set to actor_id only when
+    new_status == 'APPROVED'."""
+    now = time.time()
+    set_clauses = ["status=?"]
+    params: list = [new_status]
+    if timestamp_field:
+        set_clauses.append(f"{timestamp_field}=?")
+        params.append(now)
+    if new_status == "APPROVED":
+        set_clauses.append("approved_by=?")
+        params.append(actor_id)
+    params.extend([version_id, project_id])
+    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
+        cur = await conn.execute(
+            f"UPDATE automation_flow_versions SET {', '.join(set_clauses)} WHERE id=? AND project_id=?",
+            params,
+        )
+        await conn.commit()
+        if cur.rowcount == 0:
+            return None
+    return await get_flow_version(project_id, version_id)
+
+
+async def update_draft_version_content(
+    project_id: int, version_id: int,
+    steps: Optional[list] = None, object_refs: Optional[list] = None,
+    locator_candidates: Optional[list] = None, test_data_refs: Optional[list] = None,
+    environment_binding: Optional[dict] = None, preconditions: Optional[list] = None,
+    assertions: Optional[list] = None, recovery_policy: Optional[dict] = None,
+) -> Optional[dict]:
+    """Only ever called by core/automation_flow_engine.py after it has
+    confirmed the target row's status is still 'DRAFT' — enforced there,
+    not here, matching this module's established caller-trusts-engine split
+    (see update_flow_version_status). The WHERE clause additionally requires
+    status='DRAFT' as a second, defense-in-depth layer so a race between a
+    status-transition call and a content-update call can't silently mutate
+    a version that left DRAFT a moment earlier."""
+    field_map = {
+        "steps_json": steps, "object_refs_json": object_refs,
+        "locator_candidates_json": locator_candidates, "test_data_refs_json": test_data_refs,
+        "environment_binding_json": environment_binding, "preconditions_json": preconditions,
+        "assertions_json": assertions, "recovery_policy_json": recovery_policy,
+    }
+    set_clauses = []
+    params: list = []
+    for col, value in field_map.items():
+        if value is not None:
+            set_clauses.append(f"{col}=?")
+            params.append(json.dumps(value))
+    if not set_clauses:
+        return await get_flow_version(project_id, version_id)
+    params.extend([version_id, project_id])
+    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
+        cur = await conn.execute(
+            f"UPDATE automation_flow_versions SET {', '.join(set_clauses)} "
+            f"WHERE id=? AND project_id=? AND status='DRAFT'",
+            params,
+        )
+        await conn.commit()
+        if cur.rowcount == 0:
+            return None
+    return await get_flow_version(project_id, version_id)
 
 
 # ── Copilot: chat operations ──────────────────────────────────────────────────

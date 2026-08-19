@@ -71,6 +71,13 @@ class AuditEvent(str, Enum):
     ENVIRONMENT_PROFILE_CREATE     = "environment_profile_create"
     ENVIRONMENT_PROFILE_APPROVE    = "environment_profile_approve"
     ENVIRONMENT_PROFILE_DEACTIVATE = "environment_profile_deactivate"
+    # Automation flow versions (Wave 3 Packet 3.2, ADR-066)
+    AUTOMATION_FLOW_VERSION_CREATE   = "automation_flow_version_create"
+    AUTOMATION_FLOW_VERSION_SUBMIT   = "automation_flow_version_submit"
+    AUTOMATION_FLOW_VERSION_APPROVE  = "automation_flow_version_approve"
+    AUTOMATION_FLOW_VERSION_REJECT   = "automation_flow_version_reject"
+    AUTOMATION_FLOW_VERSION_ACTIVATE = "automation_flow_version_activate"
+    AUTOMATION_FLOW_VERSION_RETIRE   = "automation_flow_version_retire"
 
 
 def audit_log(

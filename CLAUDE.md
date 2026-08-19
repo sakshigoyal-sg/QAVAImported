@@ -123,6 +123,11 @@ oracle_test_framework/
 │   ├── durable_jobs.py             # Wave 1 Packet 1.3 (ADR-051) — PostgreSQL-only jobs table DDL + atomic-claim SQL (CLAIM_SQL/RECLAIM_STALE_SQL); CLAIM_SQL/RECLAIM_STALE_SQL themselves remain unused (built for a future multi-worker deployment) — Packet 1.5 uses the DDL only, via core/job_queue.py
 │   ├── job_queue.py                 # Wave 1 Packet 1.5 (ADR-056) — durable job envelope (mark_job_running/mark_job_done/reclaim_orphaned_jobs) over durable_jobs.py's table, best-effort, gated behind ENABLE_DURABLE_JOB_QUEUE. app.py's JOB_STORE dict remains the live progress/log store — unchanged; this only prevents a process-killed-mid-job from silently vanishing from /history
 │   ├── evidence_metadata.py        # Wave 1 Packet 1.6 (ADR-052) — append-only evidence_metadata table (DB-level trigger enforced), no producer wired yet
+│   ├── automation_flow_engine.py   # Wave 3 Packet 3.2 (ADR-066) — versioned automation-flow model (automation_flows/automation_flow_versions, AUTOMATION domain): DRAFT→IN_REVIEW→APPROVED→ACTIVE→RETIRED lifecycle, content frozen off DRAFT, rollback = new version referencing an old one, never an in-place revert. No app.py route/RBAC wiring yet — deferred to Packet 3.5
+│   ├── evidence_service.py         # Wave 2 Packet 2.6 (ADR-062) — content-addressed evidence writes (SHA-256 hash filename) over evidence_metadata.py's table; write_evidence_sync detects an already-running event loop and offloads to a thread pool instead of asyncio.run(). Gated behind ENABLE_EVIDENCE_METADATA_SERVICE
+│   ├── assurance_engine.py         # Wave 2 Packet 2.5 (ADR-063) — event-sourced assurance_assessments state machine (DRAFT/EVIDENCE_PENDING/VALIDATED/APPROVED/SUPERSEDED/NEEDS_REVIEW/REJECTED); every transition is a new version row, never an UPDATE. Gated behind ENABLE_ASSURANCE_STATE_MACHINE
+│   ├── capability_gate.py          # Wave 2 Packet 2.2 (ADR-060) — authorize_execution(): min(deployment_ceiling, environment_ceiling, adapter_ceiling) capability-level check. Gated behind ENABLE_ENVIRONMENT_CAPABILITY_GATE
+│   ├── p2p_golden_pack.py          # Wave 2 Packet 2.7 (ADR-064) — curates a P2P Redwood/26C golden test pack from already-generated KB test cases; never invents content (see module docstring)
 │   ├── auth.py                     # JWT helpers
 │   ├── rbac.py                     # 5 roles, permission checks (79 lines, deliberately simple)
 │   ├── audit.py                    # Audit-log writes for mutating/sensitive actions
@@ -335,6 +340,9 @@ oracle_test_framework/
 | `ENABLE_EVIDENCE_ENGINE` | **true** | P4 | `core/evidence_engine.py` aggregation — Project Dashboard's attention queue depends on this |
 | `ENABLE_FUSION_EXECUTION` | false | P4 | Real Oracle Fusion browser execution vs `automation/mock_adapter.py` |
 | `ENABLE_EVIDENCE_AI_SUMMARY` | false | P4 | LLM-generated summary layered on top of evidence-engine aggregation |
+| `ENABLE_ENVIRONMENT_CAPABILITY_GATE` | false | Wave 2 | `core/capability_gate.py`'s L0–L4 execution-authorization gate (ADR-060) |
+| `ENABLE_EVIDENCE_METADATA_SERVICE` | false | Wave 2 | `core/evidence_service.py`'s content-addressed evidence writes (ADR-062) |
+| `ENABLE_ASSURANCE_STATE_MACHINE` | false | Wave 2 | `core/assurance_engine.py`'s event-sourced approval state machine (ADR-063) |
 
 Not centralized in `core/settings.py` — read directly via `os.environ` in their
 own modules instead: `ENABLE_QUERY_REWRITING` (`hybrid_retriever.py`... actually

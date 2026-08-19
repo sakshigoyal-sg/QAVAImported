@@ -775,7 +775,33 @@ re-verifying joined queries applies here at larger scale.
 
 ### Packet 3.2 — Versioned automation-authoring model
 
-**Status: not started.**
+**Status: ✅ DONE, route wiring deferred to 3.5 (2026-08-19, ADR-066).**
+Delivered: `core/automation_flow_engine.py` (new) over `automation_flows`/
+`automation_flow_versions` tables in `core/database.py`'s AUTOMATION domain.
+Full DRAFT→IN_REVIEW→APPROVED→ACTIVE→RETIRED lifecycle with content freeze
+on leaving DRAFT (two enforcement layers, both tested), rollback and
+ordinary content-change unified into one `create_new_draft_from` function
+that always creates a new version rather than reverting in place, "at most
+one ACTIVE version per flow" maintained by `activate_version`. AI-generated
+and manually authored flows share the exact same rows (`source` is a
+provenance label only). 21 tests, `./dev/verify` passing.
+
+Independent review (before this status was marked done) found and this fix
+addressed a real cross-tenant write gap — `create_initial_draft` didn't
+check a caller-supplied `flow_id` belonged to the caller's `project_id` —
+fixed with an ownership check + regression test. The review also flagged
+`activate_version`'s two-write retire-then-activate as not transactionally
+atomic; accepted as a documented, narrow-window gap (crash mid-sequence
+leaves zero ACTIVE versions, never two) rather than a blocking rewrite —
+recorded in the function's own docstring for 3.3/3.6 to design around.
+
+**Deferred, honestly, not silently dropped:** no app.py route or RBAC
+wiring exists yet — `Permission.APPROVE_AUTOMATION` is not checked by
+anything calling `approve_version`/`reject_version` today, because nothing
+calls them yet. This is Packet 3.5's job (the first packet that needs a
+live HTTP surface for this model); the engine module's own docstring states
+this plainly rather than implying enforcement that isn't there. See
+ADR-066.
 
 **Scope:** Canonical entities:
 
