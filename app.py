@@ -5544,6 +5544,11 @@ class AutomationFlowVersionRejectBody(BaseModel):
     reason: str = ""
 
 
+class FlowGenerateDraftStepsRequest(BaseModel):
+    query: str
+    module: str = ""
+
+
 class AutomationObjectCreate(BaseModel):
     semantic_name: str
     oracle_module: str = ""
@@ -5668,6 +5673,45 @@ async def copilot_update_automation_flow_version_content(
         raise HTTPException(409, str(e))
     except ValueError as e:
         raise HTTPException(404, str(e))
+
+
+@app.post("/api/copilot/projects/{project_id}/flow-versions/{version_id}/generate-draft-steps")
+async def copilot_generate_flow_draft_steps_from_kb(
+    project_id: int,
+    version_id: int,
+    body: FlowGenerateDraftStepsRequest,
+    current_user: dict = Depends(require_permission(Permission.CREATE_JOB)),
+):
+    """Wave 3 Packet 3.10 (ADR-071) — drafts a DRAFT version's steps from an
+    existing KB test case matching `body.query` (e.g. "Order to Cash"),
+    via core/flow_kb_draft.py. Never invents content — reshapes an existing
+    KB test case's own recorded steps. Same DRAFT-only enforcement as the
+    PATCH route above (update_draft_content), surfaced the same way."""
+    project = await _db.get_project(project_id, current_user["id"])
+    if not project:
+        raise HTTPException(404, "Project not found")
+
+    import core.automation_flow_engine as flow_engine
+    from core.flow_kb_draft import generate_flow_steps_from_kb
+    draft = await asyncio.to_thread(generate_flow_steps_from_kb, body.query, body.module)
+    if not draft:
+        raise HTTPException(404, "No matching KB test case found for that description.")
+
+    try:
+        version = await flow_engine.update_draft_content(
+            project_id, version_id, current_user["id"], steps=draft["steps"],
+        )
+    except flow_engine.VersionNotEditableError as e:
+        raise HTTPException(409, str(e))
+    except ValueError as e:
+        raise HTTPException(404, str(e))
+
+    return {
+        "matched_tc_name": draft["matched_tc_name"],
+        "matched_process_name": draft["matched_process_name"],
+        "matched_module": draft["matched_module"],
+        "version": version,
+    }
 
 
 @app.post("/api/copilot/projects/{project_id}/flow-versions/{version_id}/new-draft", status_code=201)

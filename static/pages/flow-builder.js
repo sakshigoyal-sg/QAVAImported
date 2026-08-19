@@ -361,6 +361,19 @@ function fbRenderDetail() {
         ${(v.status === 'ACTIVE' || v.status === 'RETIRED') ? '<button class="btn-outline" id="fb-new-draft-btn">Create New Draft From This Version</button>' : ''}
       </div>
 
+      ${isDraft ? `
+      <div style="margin-top:16px;padding:10px;border:1px solid var(--border);border-radius:4px;">
+        <div style="font-size:12px;color:var(--ib-text-2);margin-bottom:6px;">
+          Draft steps from an existing KB test case — e.g. "Order to Cash", "Create Requisition".
+          Replaces this version's current steps; review and edit before submitting.
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <input type="text" id="fb-kb-query" placeholder="Business process name" style="flex:1;min-width:200px;font-size:12px;padding:5px 7px;border:1px solid var(--border);border-radius:4px;" />
+          <button class="btn-outline" id="fb-kb-generate-btn">Generate from KB</button>
+        </div>
+        <div id="fb-kb-generate-status" style="font-size:11px;color:var(--ib-text-2);margin-top:6px;"></div>
+      </div>` : ''}
+
       <h3 style="margin-top:20px;font-size:13px;">Steps</h3>
       <div>${stepsHtml}</div>
 
@@ -395,6 +408,37 @@ function fbRenderDetail() {
   document.getElementById('fb-new-draft-btn')?.addEventListener('click', fbNewDraftFromCurrent);
   document.getElementById('fb-new-object-btn')?.addEventListener('click', fbCreateObjectInline);
   document.getElementById('fb-run-btn')?.addEventListener('click', fbRunVersion);
+  document.getElementById('fb-kb-generate-btn')?.addEventListener('click', fbGenerateFromKB);
+}
+
+async function fbGenerateFromKB() {
+  if (!_fbSelectedVersion) return;
+  const query = document.getElementById('fb-kb-query')?.value.trim();
+  const statusEl = document.getElementById('fb-kb-generate-status');
+  if (!query) { if (statusEl) statusEl.textContent = 'Enter a business process name first.'; return; }
+  if (statusEl) statusEl.textContent = 'Searching KB…';
+  try {
+    const res = await _apiFetch(`/api/copilot/projects/${_fbProjectId}/flow-versions/${_fbSelectedVersion.id}/generate-draft-steps`, {
+      method: 'POST',
+      body: JSON.stringify({ query, module: _fbSelectedFlow?.flow?.module || '' }),
+    });
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({}));
+      if (statusEl) statusEl.textContent = res.status === 404
+        ? 'No matching KB test case found for that description.'
+        : `Could not generate steps: ${err.detail || res.status}`;
+      return;
+    }
+    const result = await res.json();
+    _fbSelectedVersion = result.version;
+    _fbDraftSteps = JSON.parse(JSON.stringify(result.version.steps || []));
+    fbRenderDetail();
+    const newStatusEl = document.getElementById('fb-kb-generate-status');
+    if (newStatusEl) newStatusEl.textContent = `Drafted from "${result.matched_tc_name}" — review and edit each step before submitting.`;
+  } catch (e) {
+    console.error('[flow-builder] generate-from-kb failed:', e);
+    if (statusEl) statusEl.textContent = 'Could not generate steps — see console for details.';
+  }
 }
 
 async function fbRunVersion() {
