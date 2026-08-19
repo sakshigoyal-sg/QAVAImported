@@ -1176,9 +1176,9 @@ for sequencing near-term work.
 
 ### Packet 3.11 — Scenario-to-Flow
 
-**Status: 🟡 IN PROGRESS (2026-08-19, ADR-073).** Packets A and B done and
-tested; C (composition/gap-handling), D (Flow Builder UI integration), and
-E (regression sweep + final review) remain.
+**Status: 🟡 IN PROGRESS (2026-08-20, ADR-073).** Packets A, B, C, and D
+done, tested, and live-verified. Only E (final regression sweep +
+independent review) remains.
 
 **Scope:** Replace/evolve the narrow "Generate from KB" (ADR-071/072) with
 a full scenario-to-flow pipeline — describe a business scenario in plain
@@ -1200,12 +1200,30 @@ packet breakdown recorded in `.claude/plans/crystalline-drifting-sloth.md`
   retrieval and a deterministic antonym-pair contradiction guard — the
   fix ADR-072 named as future work. 17 tests.
 
-**Remaining:**
 - **Packet C** — `core/scenario_composer.py` + `core/scenario_to_flow.py`:
-  ordered composition, provenance tagging, gap-filling via
-  `generate_test_cases_for_chunk`, COMPLETE/PARTIAL/NO_SAFE_DRAFT outcome.
-- **Packet D** — `app.py` route + `static/pages/flow-builder.js` UI
-  replacement ("Describe the Oracle scenario you want to automate").
+  ordered composition, provenance tagging (`source_type`/`source_id`/
+  `source_test_case`/`confidence`/`review_required` on every step, zero DB
+  migration), gap-filling via `generate_test_cases_for_chunk` (never called
+  without a caller-supplied AI client — no client means an instant, clean
+  `UNRESOLVED_ORACLE_INPUT_REQUIRED`), COMPLETE/PARTIAL/NO_SAFE_DRAFT
+  outcome. Independent review found and fixed 2 real bugs: a MATCHED
+  retrieval with unparseable steps_text was silently counted as
+  "safely matched" (a COMPLETE_DRAFT could ship with missing content and
+  no warning); a malformed `retrieved_per_action` entry could KeyError
+  instead of degrading safely. 20 tests.
+- **Packet D** — `app.py`'s new `/generate-from-scenario` route (same
+  CREATE_JOB/owner-only/DRAFT-only pattern as `/generate-draft-steps`) +
+  `static/pages/flow-builder.js`'s new "Describe the Oracle scenario you
+  want to automate" textarea, replacing the old single-query input as the
+  primary UI (the old KB-only query stays available under an "Advanced"
+  disclosure). Live-verified against the real running dev server: a typo
+  ("genral ledger") correctly resolved to General Ledger, the draft
+  correctly reported `PARTIAL_DRAFT` with a visible red "Needs attention"
+  banner naming the exact unresolved action and reason ("no AI provider
+  configured"), and the matched KB steps populated into the editable
+  DRAFT — no console errors.
+
+**Remaining:**
 - **Packet E** — full regression sweep of all 15 spec-listed scenarios/
   edge cases, independent review, ADR-073 finalized.
 

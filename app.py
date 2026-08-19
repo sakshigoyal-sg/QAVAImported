@@ -5549,6 +5549,15 @@ class FlowGenerateDraftStepsRequest(BaseModel):
     module: str = ""
 
 
+class FlowGenerateFromScenarioRequest(BaseModel):
+    scenario_text: str
+    module_hint: str = ""
+    release: str = ""
+    provider: str = ""
+    api_key: str = ""
+    model: str = ""
+
+
 class AutomationObjectCreate(BaseModel):
     semantic_name: str
     oracle_module: str = ""
@@ -5711,6 +5720,69 @@ async def copilot_generate_flow_draft_steps_from_kb(
         "matched_tc_name": draft["matched_tc_name"],
         "matched_process_name": draft["matched_process_name"],
         "matched_module": draft["matched_module"],
+        "version": version,
+    }
+
+
+@app.post("/api/copilot/projects/{project_id}/flow-versions/{version_id}/generate-from-scenario")
+async def copilot_generate_flow_from_scenario(
+    project_id: int,
+    version_id: int,
+    body: FlowGenerateFromScenarioRequest,
+    current_user: dict = Depends(require_permission(Permission.CREATE_JOB)),
+):
+    """Wave 3 Packet 3.11 (ADR-073) — the full Scenario-to-Flow pipeline:
+    interpret body.scenario_text into structured actions, retrieve the
+    best-matching KB test case per action (semantic+keyword, contradiction-
+    guarded), fill genuine gaps through the existing grounded generation
+    pipeline (only if body.provider/api_key are supplied — otherwise every
+    gap cleanly reports UNRESOLVED_ORACLE_INPUT_REQUIRED, never a crash),
+    and persist the composed steps via the SAME DRAFT-only
+    update_draft_content() the simpler generate-draft-steps route above
+    already uses. Same owner-only project check and CREATE_JOB permission
+    as that route. Never auto-approves — the draft always still needs the
+    existing, unmodified review/approval lifecycle."""
+    project = await _db.get_project(project_id, current_user["id"])
+    if not project:
+        raise HTTPException(404, "Project not found")
+
+    client = None
+    if body.provider and body.api_key:
+        try:
+            from core.test_generator import create_ai_client
+            client = create_ai_client(body.provider, body.api_key)
+        except Exception as e:
+            logger.warning(f"[Scenario-to-Flow] AI client construction failed, degrading to KB-only: {e}")
+            client = None
+
+    import core.automation_flow_engine as flow_engine
+    from core.scenario_to_flow import generate_flow_from_scenario
+    result = await asyncio.to_thread(
+        generate_flow_from_scenario, body.scenario_text, project_id,
+        body.module_hint or None, body.release or None, None,
+        client, body.provider, body.model,
+    )
+
+    if result["outcome"] == "NO_SAFE_DRAFT":
+        raise HTTPException(
+            422,
+            f"No safe draft could be assembled: {'; '.join(result['warnings']) or 'every action was unresolved'}",
+        )
+
+    try:
+        version = await flow_engine.update_draft_content(
+            project_id, version_id, current_user["id"], steps=result["steps"],
+        )
+    except flow_engine.VersionNotEditableError as e:
+        raise HTTPException(409, str(e))
+    except ValueError as e:
+        raise HTTPException(404, str(e))
+
+    return {
+        "interpreted": result["interpreted"],
+        "outcome": result["outcome"],
+        "coverage": result["coverage"],
+        "warnings": result["warnings"],
         "version": version,
     }
 

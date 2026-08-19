@@ -299,7 +299,7 @@ def _split_clauses(text: str) -> List[tuple]:
     return repaired
 
 
-def _resolve_module(text: str) -> Optional[str]:
+def _resolve_module(text: str, require_multiword: bool = False) -> Optional[str]:
     """Resolves against data/oracle_module_registry.json's alias_index —
     the canonical, already-governed module-name resolver. Word-boundary
     matching (see _word_boundary_search's docstring for the real bug this
@@ -307,23 +307,40 @@ def _resolve_module(text: str) -> Optional[str]:
     Longest-alias-first so "accounts receivable" matches before a shorter
     alias would. Falls back to a scoped fuzzy per-word correction (see
     _fuzzy_correct_word) only if no exact/substring match is found at all —
-    this is what makes "genral ledger" resolve to "General Ledger"."""
+    this is what makes "genral ledger" resolve to "General Ledger".
+
+    `require_multiword`, when True, only accepts a multi-word alias/name
+    match — a real bug found while wiring this into the full pipeline:
+    "sales order" (an Order Management business object) contains the bare
+    word "sales", which is ALSO a legitimate single-word module alias (the
+    separate CX Sales module) — a naive word-boundary match on "sales"
+    alone silently resolved the wrong module. When an explicit
+    module_hint is available (interpret_scenario's caller already knows
+    the right module — e.g. the Flow Builder page is scoped to it), only
+    a genuinely strong multi-word signal should be allowed to override it;
+    a common single word that also happens to be a module name should not."""
     lowered = text.lower()
-    for alias in sorted(_MODULE_ALIAS_INDEX.keys(), key=len, reverse=True):
-        if _word_boundary_search(alias, lowered):
-            return _MODULE_ALIAS_INDEX[alias]
-    for name in _KNOWN_MODULE_NAMES:
-        if _word_boundary_search(name.lower(), lowered):
-            return name
+
+    def _try(candidate_text: str) -> Optional[str]:
+        for alias in sorted(_MODULE_ALIAS_INDEX.keys(), key=len, reverse=True):
+            if require_multiword and len(alias.split()) == 1:
+                continue
+            if _word_boundary_search(alias, candidate_text):
+                return _MODULE_ALIAS_INDEX[alias]
+        for name in _KNOWN_MODULE_NAMES:
+            if require_multiword and len(name.split()) == 1:
+                continue
+            if _word_boundary_search(name.lower(), candidate_text):
+                return name
+        return None
+
+    found = _try(lowered)
+    if found:
+        return found
 
     corrected = " ".join(_fuzzy_correct_word(w) for w in _WORD_RE.findall(text))
     if corrected != lowered:
-        for alias in sorted(_MODULE_ALIAS_INDEX.keys(), key=len, reverse=True):
-            if _word_boundary_search(alias, corrected):
-                return _MODULE_ALIAS_INDEX[alias]
-        for name in _KNOWN_MODULE_NAMES:
-            if _word_boundary_search(name.lower(), corrected):
-                return name
+        return _try(corrected)
     return None
 
 
@@ -413,7 +430,7 @@ def interpret_scenario(
         _first_action, business_object, ordered_verbs = _extract_action_and_object(
             clause, allow_multi_verb=is_compound,
         )
-        module = _resolve_module(clause) or module_hint
+        module = _resolve_module(clause, require_multiword=bool(module_hint)) or module_hint
         if module and module not in modules_seen:
             modules_seen.append(module)
 

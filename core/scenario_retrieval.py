@@ -125,10 +125,37 @@ def _semantic_candidates(query: str, module: str) -> List[Dict[str, Any]]:
     return resolved
 
 
-def _keyword_candidates(query: str, module: str) -> List[Dict[str, Any]]:
+_STOPWORDS = {"the", "and", "for", "are", "that", "this", "with", "from", "have"}
+
+
+def _content_words(text: str) -> set:
+    return {w.lower().strip(".,;:()\"'") for w in text.split()
+            if len(w.strip(".,;:()\"'")) > 3 and w.lower() not in _STOPWORDS}
+
+
+def _keyword_candidates(query: str, module: str, business_object: str) -> List[Dict[str, Any]]:
+    """search_test_cases_sync scores by ANY word overlap, including the
+    action verb itself ("create"/"approve"/...) — with a large real KB
+    this means a query like "create nonexistent widget xyz123" still
+    matches "Create Sales Order" purely because both share the verb
+    "create", with ZERO evidence the match is actually about the right
+    business object. Found via this packet's own test suite: a seeded
+    single-TC database made this trivially reproducible, and it's exactly
+    the "never silently accept a weak match" failure the spec calls out.
+    Fix: require at least one CONTENT word from business_object (not the
+    verb) to appear in the candidate's own text — a genuine, if minimal,
+    floor. If business_object contributes zero content words at all (rare,
+    e.g. a one-word object below the length filter), the floor can't be
+    evaluated meaningfully, so it's skipped rather than blocking
+    everything."""
     hits = db.search_test_cases_sync(query, module=module, limit=5)
+    required = _content_words(business_object)
     out = []
     for h in hits:
+        if required:
+            probe = f"{h.get('tc_name', '')} {h.get('search_blob', '')}".lower()
+            if not any(w in probe for w in required):
+                continue
         h = dict(h)
         h["_score"] = 0.0  # keyword path carries no comparable 0-1 score; treated as a floor-level signal only
         h["_source"] = "keyword"
@@ -141,14 +168,27 @@ def retrieve_for_action(action: Dict[str, Any], project_id: int) -> Dict[str, An
     [...], reasons: [...]}. `match`, when present, is the full kb_tc_index
     row (steps_text etc.) plus `_score`/`_source`. Never silently accepts
     a weak or contradiction-flagged candidate — those are demoted to
-    `alternatives` (visible, not hidden) and the action is reported GAP."""
+    `alternatives` (visible, not hidden) and the action is reported GAP.
+
+    Known limitation, found while testing this against real data: a
+    semantic hit is resolved back to a full row purely by tc_name+module
+    (get_full_tc_by_name_sync) — if the ChromaDB `kg_test_cases` collection
+    and `kb_tc_index` ever drift out of sync (a stale embedded entry whose
+    SQLite row was since deleted, but a DIFFERENT row happens to share its
+    name), that resolved row could outrank an objectively better keyword
+    match, since keyword candidates carry a fixed 0.0 `_score` and always
+    lose a score-based sort to any real semantic score. Not a risk in this
+    codebase's actual deployment (both stores are built from the same
+    ingestion pipeline and stay in sync), but worth knowing if this
+    function's own test suite ever behaves surprisingly against a real,
+    populated environment."""
     business_object = action.get("business_object", "")
     verb = action.get("action", "")
     module = action.get("module", "")
     query = _expand_abbreviations(f"{verb} {business_object}".strip())
 
     semantic = _semantic_candidates(query, module)
-    keyword = _keyword_candidates(query, module)
+    keyword = _keyword_candidates(query, module, business_object)
 
     # Merge: semantic candidates first (real primary signal per Decision 2
     # when available), keyword candidates appended and de-duplicated by

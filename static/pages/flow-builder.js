@@ -364,15 +364,33 @@ function fbRenderDetail() {
       ${isDraft ? `
       <div style="margin-top:16px;padding:10px;border:1px solid var(--border);border-radius:4px;">
         <div style="font-size:12px;color:var(--ib-text-2);margin-bottom:6px;">
-          Draft steps from an existing KB test case — e.g. "Order to Cash", "Create Requisition".
-          Replaces this version's current steps; review and edit before submitting.
+          Describe the Oracle scenario you want to automate — e.g. "Create GL journal and post it",
+          "Create and approve a purchase requisition", "P2P from requisition to AP invoice",
+          "Create sales order, approve it, ship confirm and create AR invoice". Understands
+          multi-step scenarios, common abbreviations (GL/AP/AR/PO), and typos. Replaces this
+          version's current steps; review every step before submitting — some may need a
+          real locator or object reference filled in.
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <input type="text" id="fb-kb-query" placeholder="Business process name" style="flex:1;min-width:200px;font-size:12px;padding:5px 7px;border:1px solid var(--border);border-radius:4px;" />
-          <button class="btn-outline" id="fb-kb-generate-btn">Generate from KB</button>
+          <textarea id="fb-scenario-text" placeholder="Describe the Oracle scenario you want to automate…"
+                    rows="2" style="flex:1;min-width:260px;font-size:12px;padding:6px 8px;border:1px solid var(--border);border-radius:4px;font-family:inherit;resize:vertical;"></textarea>
+          <button class="btn-primary" id="fb-scenario-generate-btn" style="align-self:flex-start;">Generate Flow</button>
         </div>
-        <div id="fb-kb-generate-status" style="font-size:11px;color:var(--ib-text-2);margin-top:6px;"></div>
-      </div>` : ''}
+        <div id="fb-scenario-generate-status" style="font-size:11px;margin-top:6px;"></div>
+      </div>
+      <details style="margin-top:8px;">
+        <summary style="font-size:11px;color:var(--ib-text-2);cursor:pointer;">Advanced: draft from a single KB test case name instead</summary>
+        <div style="margin-top:8px;padding:10px;border:1px solid var(--border);border-radius:4px;">
+          <div style="font-size:12px;color:var(--ib-text-2);margin-bottom:6px;">
+            For a single business-process name — e.g. "Order to Cash", "Create Requisition".
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <input type="text" id="fb-kb-query" placeholder="Business process name" style="flex:1;min-width:200px;font-size:12px;padding:5px 7px;border:1px solid var(--border);border-radius:4px;" />
+            <button class="btn-outline" id="fb-kb-generate-btn">Generate from KB</button>
+          </div>
+          <div id="fb-kb-generate-status" style="font-size:11px;color:var(--ib-text-2);margin-top:6px;"></div>
+        </div>
+      </details>` : ''}
 
       <h3 style="margin-top:20px;font-size:13px;">Steps</h3>
       <div>${stepsHtml}</div>
@@ -409,6 +427,55 @@ function fbRenderDetail() {
   document.getElementById('fb-new-object-btn')?.addEventListener('click', fbCreateObjectInline);
   document.getElementById('fb-run-btn')?.addEventListener('click', fbRunVersion);
   document.getElementById('fb-kb-generate-btn')?.addEventListener('click', fbGenerateFromKB);
+  document.getElementById('fb-scenario-generate-btn')?.addEventListener('click', fbGenerateFromScenario);
+}
+
+async function fbGenerateFromScenario() {
+  if (!_fbSelectedVersion) return;
+  const text = document.getElementById('fb-scenario-text')?.value.trim();
+  const statusEl = document.getElementById('fb-scenario-generate-status');
+  if (!text) { if (statusEl) { statusEl.style.color = ''; statusEl.textContent = 'Describe a scenario first.'; } return; }
+  if (statusEl) { statusEl.style.color = ''; statusEl.textContent = 'Interpreting scenario and searching KB…'; }
+  try {
+    const res = await _apiFetch(`/api/copilot/projects/${_fbProjectId}/flow-versions/${_fbSelectedVersion.id}/generate-from-scenario`, {
+      method: 'POST',
+      body: JSON.stringify({ scenario_text: text, module_hint: _fbSelectedFlow?.flow?.module || '' }),
+    });
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({}));
+      const newStatusEl = document.getElementById('fb-scenario-generate-status');
+      if (newStatusEl) { newStatusEl.style.color = 'var(--ib-red)'; newStatusEl.textContent = `Could not generate a draft: ${err.detail || res.status}`; }
+      return;
+    }
+    const result = await res.json();
+    _fbSelectedVersion = result.version;
+    _fbDraftSteps = JSON.parse(JSON.stringify(result.version.steps || []));
+    fbRenderDetail();
+
+    const newStatusEl = document.getElementById('fb-scenario-generate-status');
+    if (!newStatusEl) return;
+    const c = result.coverage || {};
+    const interp = result.interpreted || {};
+    const parts = [];
+    parts.push(`<strong>${_fbEsc(result.outcome || '')}</strong> — ${c.safely_matched || 0} matched from KB` +
+      (c.grounded_generated ? `, ${c.grounded_generated} AI-generated (needs review)` : '') +
+      (c.unresolved ? `, ${c.unresolved} unresolved` : '') + '.');
+    if (interp.process) parts.push(`Process: ${_fbEsc(interp.process)}.`);
+    if (interp.modules && interp.modules.length) parts.push(`Modules: ${interp.modules.map(_fbEsc).join(', ')}.`);
+    if (interp.assumptions && interp.assumptions.length) {
+      parts.push(`<div style="margin-top:4px;">Assumptions: ${interp.assumptions.map(a => `<div>&bull; ${_fbEsc(a)}</div>`).join('')}</div>`);
+    }
+    if ((result.warnings || []).length) {
+      parts.push(`<div style="margin-top:4px;color:var(--ib-red);">Needs attention: ${result.warnings.map(w => `<div>&bull; ${_fbEsc(w)}</div>`).join('')}</div>`);
+    }
+    parts.push('<div style="margin-top:4px;">Review every step before submitting — some may need a real locator or object reference.</div>');
+    newStatusEl.style.color = '';
+    newStatusEl.innerHTML = parts.join(' ');
+  } catch (e) {
+    console.error('[flow-builder] generate-from-scenario failed:', e);
+    const newStatusEl = document.getElementById('fb-scenario-generate-status');
+    if (newStatusEl) { newStatusEl.style.color = 'var(--ib-red)'; newStatusEl.textContent = 'Could not generate a draft — see console for details.'; }
+  }
 }
 
 async function fbGenerateFromKB() {
