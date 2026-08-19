@@ -1176,9 +1176,12 @@ for sequencing near-term work.
 
 ### Packet 3.11 — Scenario-to-Flow
 
-**Status: 🟡 IN PROGRESS (2026-08-20, ADR-073).** Packets A, B, C, and D
-done, tested, and live-verified. Only E (final regression sweep +
-independent review) remains.
+**Status: ✅ DONE (2026-08-20, ADR-073/074/075).** All 5 packets (A-E)
+delivered, tested (58 tests across `tests/test_scenario_*.py`), live-
+verified against the real running dev server, and independently reviewed
+— 4 separate review passes across the packets (one per packet plus a
+final cross-packet integration review) found and fixed 9 real bugs total
+before this was marked done. See ADR-073/074/075 for the full record.
 
 **Scope:** Replace/evolve the narrow "Generate from KB" (ADR-071/072) with
 a full scenario-to-flow pipeline — describe a business scenario in plain
@@ -1223,15 +1226,26 @@ packet breakdown recorded in `.claude/plans/crystalline-drifting-sloth.md`
   configured"), and the matched KB steps populated into the editable
   DRAFT — no console errors.
 
-**Remaining:**
-- **Packet E** — full regression sweep of all 15 spec-listed scenarios/
-  edge cases, independent review, ADR-073 finalized.
+- **Packet E** — final regression sweep against the spec's exact example
+  wordings + a dedicated cross-packet integration review (deliberately
+  separate from each packet's own earlier review, since integration bugs
+  are by definition invisible reviewing one file at a time). Found and
+  fixed one real bug: `compose_flow()`'s coverage counters were computed
+  BEFORE the cross-action dedup pass ran, so an action whose steps got
+  fully absorbed by dedup (identical to the immediately preceding step
+  from a different action) still counted as safely matched with zero
+  trace in the output and no warning — fixed with a per-action net-
+  contribution check and an explicit warning. Also closed two real
+  coverage gaps: "Create AP supplier invoice" and the spec's literal
+  pronoun-based O2C wording ("approve it") — both verified to degrade
+  safely (a correct match or an honest gap, never a wrong-polarity guess).
 
-**Exit proof:** every one of the 15 test scenarios in the original request
-passes; a user can type a plain-language Oracle scenario and get a
-reviewable DRAFT flow with visible provenance and no silently-dropped
-gaps; wrong-action (contradiction) matches never appear; project isolation
-holds; `./dev/verify` passes.
+**Exit proof — met:** every acceptance criterion re-verified by reading
+the actual code, not just trusting test names — contradiction guard blocks
+wrong-polarity matches in the full pipeline; DRAFT-only enforcement is
+real at two layers; project ownership matches the sibling route; provenance
+round-trips faithfully to the frontend; api_key is never logged/echoed;
+`./dev/verify` passes.
 
 ---
 

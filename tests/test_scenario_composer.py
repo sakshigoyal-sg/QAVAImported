@@ -165,6 +165,38 @@ class TestComposeFlow:
         # in the order the actions were requested (no reordering by score).
         assert len(result["steps"]) == 4
 
+    async def test_fully_deduped_action_is_flagged_not_silently_invisible(self, _init):
+        """Regression test for a real cross-packet bug the final review
+        found: coverage/outcome are computed before dedup runs, so if a
+        second action's ONLY step is textually identical to the
+        immediately preceding step (from a DIFFERENT action) and gets
+        deduped away entirely, the action still counted as safely_matched
+        with zero trace in the final steps and no warning — a reviewer
+        would see 'COMPLETE_DRAFT' with content silently missing.
+        Uses directly-constructed retrieval dicts (bypassing
+        retrieve_for_action's own search) to make the dedup collision
+        deterministic rather than dependent on real search ranking."""
+        shared_step_text = "Confirm order status."
+        match_1 = {
+            "tc_name": "Verify Sales Order Status", "kb_entry_id": "dup-1", "_score": 0.9, "_source": "keyword",
+            "steps_text": f"{shared_step_text} → Status is correct.",
+        }
+        match_2 = {
+            "tc_name": "Recheck Sales Order Status", "kb_entry_id": "dup-2", "_score": 0.9, "_source": "keyword",
+            "steps_text": f"{shared_step_text} → Status is correct.",
+        }
+        a1 = _action(1, "VALIDATE", "sales order status")
+        a2 = _action(2, "VALIDATE", "sales order status recheck")
+        interpreted = {"actions": [a1, a2], "unresolved_terms": []}
+        retrieved = [
+            {"status": "MATCHED", "match": match_1, "alternatives": [], "reasons": []},
+            {"status": "MATCHED", "match": match_2, "alternatives": [], "reasons": []},
+        ]
+        result = compose_flow(interpreted, retrieved, project_id=1, client=None)
+        assert result["coverage"]["safely_matched"] == 2
+        assert len(result["steps"]) == 1  # action 2's identical step was deduped away
+        assert any("merged in" in w for w in result["warnings"])
+
     async def test_matched_but_unparseable_steps_does_not_count_as_safely_matched(self, _init):
         """Regression test for a real bug independent review found: a
         MATCHED retrieval whose steps_text is empty/unparseable was

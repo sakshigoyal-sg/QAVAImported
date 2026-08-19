@@ -162,6 +162,42 @@ class TestP2PEndToEnd:
         assert any("P2P" in a for a in result["interpreted"]["assumptions"])
 
 
+class TestFullSpecScenarioSweep:
+    """Packet E — final regression sweep against the exact scenario
+    wordings from the original spec's example list, closing gaps found
+    during that sweep."""
+
+    async def test_create_ap_supplier_invoice(self, _init):
+        _seed_p2p_chain()
+        result = generate_flow_from_scenario("Create AP supplier invoice", project_id=1)
+        assert result["outcome"] == "COMPLETE_DRAFT"
+        assert result["interpreted"]["actions"][0]["module"] == "Accounts Payable"
+
+    async def test_pronoun_business_object_never_produces_a_wrong_match(self, _init):
+        """'approve it' (a pronoun, not the real object 'sales order') —
+        found during Packet E's sweep of the spec's exact O2C wording
+        ('Create sales order, approve it, ship confirm and create AR
+        invoice'). With no content word in "it" for the keyword floor to
+        check, this action's fate depends on whether the verb "approve"
+        alone is enough signal (against a small, unambiguous seeded KB
+        with exactly one "Approve X" case, it correctly IS enough — the
+        content-word floor only activates when there's a real word to
+        check, by design, so a pronoun-only object doesn't block a
+        confident verb-only match). What must NEVER happen, regardless of
+        whether this resolves as MATCHED or GAP, is a wrong-polarity match
+        like "Cancel Sales Order" — verified directly against the real,
+        much larger production KB (docs/DECISIONS.md ADR-074), where this
+        exact clause legitimately reports GAP instead of guessing wrong."""
+        _seed_o2c_chain()
+        result = generate_flow_from_scenario(
+            "Create sales order, approve it, ship confirm and create AR invoice",
+            project_id=1, module_hint="Order Management",
+        )
+        matched_names = [r["match"]["tc_name"] for r in result["retrieved"] if r["status"] == "MATCHED"]
+        assert "Cancel Sales Order" not in matched_names
+        assert result["outcome"] in ("COMPLETE_DRAFT", "PARTIAL_DRAFT")
+
+
 class TestNoAiProviderRequired:
     async def test_full_pipeline_works_with_no_client_configured(self, _init):
         """No AI client is passed anywhere in this test — the whole

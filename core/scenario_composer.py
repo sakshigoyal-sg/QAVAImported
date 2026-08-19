@@ -200,10 +200,30 @@ def compose_flow(
                     f"({reason})"
                 )
 
+        # Independent review (Packet E's final cross-packet check) found a
+        # real gap: coverage/outcome were computed above purely from
+        # whether a match/generation was FOUND, before dedup ran — so if
+        # dedup then silently absorbed every one of this action's steps
+        # (because they happened to be textually identical to whatever
+        # the immediately preceding action's last step was), the action
+        # still counted as "safely matched" with zero visible trace in
+        # the final output and no warning. Track what this action
+        # actually contributed to `steps` and flag it if that's nothing,
+        # without changing outcome/coverage semantics (the match/
+        # generation genuinely was real — this is a transparency note,
+        # not a re-classification to unresolved).
+        contributed = 0
         for s in new_steps:
             if steps and _is_near_duplicate_step(steps[-1], s):
                 continue
             steps.append(s)
+            contributed += 1
+        if new_steps and contributed == 0:
+            warnings.append(
+                f"Action {action.get('action', '')} \"{action.get('business_object', '')}\" matched "
+                f"content, but every one of its steps was identical to the immediately preceding "
+                f"step and was merged in — no distinct step for this action appears in the draft."
+            )
 
     total_requested = len(actions)
     if total_requested == 0 or (safely_matched == 0 and grounded_generated == 0):
