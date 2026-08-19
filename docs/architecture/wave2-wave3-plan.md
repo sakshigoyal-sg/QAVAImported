@@ -1174,6 +1174,49 @@ for sequencing near-term work.
 
 ---
 
+### Packet 3.11 — Scenario-to-Flow
+
+**Status: 🟡 IN PROGRESS (2026-08-19, ADR-073).** Packets A and B done and
+tested; C (composition/gap-handling), D (Flow Builder UI integration), and
+E (regression sweep + final review) remain.
+
+**Scope:** Replace/evolve the narrow "Generate from KB" (ADR-071/072) with
+a full scenario-to-flow pipeline — describe a business scenario in plain
+language, get a structured intent breakdown, per-action KB retrieval with
+a hard contradiction guard (never accept an opposite-meaning match),
+grounded AI generation only for genuine coverage gaps, and a fully
+provenance-tagged DRAFT flow in the existing Flow Builder. Full design,
+8-seat architecture review (6/8+ on every consequential decision), and
+packet breakdown recorded in `.claude/plans/crystalline-drifting-sloth.md`
+(approved before implementation began) and ADR-073.
+
+**Delivered so far:**
+- **Packet A** — `core/scenario_interpreter.py`: deterministic scenario
+  parsing (abbreviation expansion, compound-action splitting, business-
+  action classification, taxonomy/module resolution). 20 tests, including
+  5 regression guards for real bugs an independent review found and this
+  packet fixed before being marked done.
+- **Packet B** — `core/scenario_retrieval.py`: semantic+keyword merged
+  retrieval and a deterministic antonym-pair contradiction guard — the
+  fix ADR-072 named as future work. 17 tests.
+
+**Remaining:**
+- **Packet C** — `core/scenario_composer.py` + `core/scenario_to_flow.py`:
+  ordered composition, provenance tagging, gap-filling via
+  `generate_test_cases_for_chunk`, COMPLETE/PARTIAL/NO_SAFE_DRAFT outcome.
+- **Packet D** — `app.py` route + `static/pages/flow-builder.js` UI
+  replacement ("Describe the Oracle scenario you want to automate").
+- **Packet E** — full regression sweep of all 15 spec-listed scenarios/
+  edge cases, independent review, ADR-073 finalized.
+
+**Exit proof:** every one of the 15 test scenarios in the original request
+passes; a user can type a plain-language Oracle scenario and get a
+reviewable DRAFT flow with visible provenance and no silently-dropped
+gaps; wrong-action (contradiction) matches never appear; project isolation
+holds; `./dev/verify` passes.
+
+---
+
 ## Proposed ADR-057 (for approval alongside this document)
 
 **Not yet written into `docs/DECISIONS.md` — proposed here first, per
