@@ -512,8 +512,37 @@ filesystem paths directly.
 
 ### Packet 2.7 — P2P Redwood/26C test-pack modernization
 
-**Status: not started.** Oracle-domain content work — can proceed in
-parallel with Packets 2.1–2.6's engineering work.
+**Status: ✅ DONE, scope honestly amended (2026-08-19, ADR-064).** Delivered
+via `core/p2p_golden_pack.py::build_pack()`/`validate_pack()` — curates real,
+already-generated `knowledge_base/test_generation/*.json` entries for the six
+P2P modules (never invents new test content, per CLAUDE.md's Knowledge Layer
+rule 2), computing per-test `navigation_complete`/`taxonomy_valid`/
+`taxonomy_ambiguous`/`ui_status` fields and cross-referencing
+`data/release_features/26C.json`'s Procurement features into a tracked-gap
+list. `scripts/build_p2p_golden_pack.py` writes `data/p2p_golden_pack.json`
+(53 tests included, 92 excluded, 7 gaps tracked). 15 tests in
+`tests/test_p2p_golden_pack.py` (8 structural + 7 against real repo data).
+
+Curating for real (not against a synthetic fixture) surfaced two genuine,
+pre-existing KB data-quality bugs, both excluded from the pack rather than
+silently included: AP-001 (cross-pillar taxonomy tags) and AP-003 (an
+internally-consistent but wrong single pillar — found by independent review,
+which also caught that the original ambiguity check only looked for
+multi-pillar spread and missed this case; fixed, with AP-002 added as a
+negative-control regression test against overcorrection).
+
+**Deferred, honestly, not silently dropped:** the exit-proof's "balanced,
+not skewed entirely positive" criterion genuinely fails on the real KB — the
+pack is 1/53 (2%) non-Positive. `validate_pack()` reports this as an honest,
+documented violation rather than force-passing it; the real fix is a
+Negative/Boundary test-generation batch for these modules (ties to the
+already-pending backlog item "run real gap-closing generation batch"), which
+is generation work outside a curation-only packet's scope. Redwood UI status
+is marked `redwood_assumed`/`ui_status_verified: false` for every test — an
+explicit, documented assumption (Oracle's own 23D/24A Redwood-default
+rollout), not a blank "unknown," but not confirmed against 26C docs or a live
+sandbox — that confirmation remains Packet 2.9's job (blocked, no live
+Oracle access in this environment). See ADR-064.
 
 **Scope:** Create one controlled P2P golden pack covering Procurement,
 Receiving, Payables, and relevant cross-module integration. For every
