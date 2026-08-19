@@ -52,6 +52,55 @@ _ACTION_KEYWORDS: List[tuple] = [
 # specific value — still a keyword rule, not a generative one.
 _VISIBILITY_MARKERS = ("displayed", "visible", "appears", "shown", "loads")
 
+# core.database.search_test_cases_sync scores by plain per-word substring
+# overlap against tc_name/process_name/search_blob — no phrase-level bonus,
+# no penalty for a test case that's about configuring/enabling a setting
+# rather than performing the actual business transaction. That's tuned for
+# its other caller (core/knowledge_base.py's KB-reuse decision, which cares
+# about topical similarity), but it's the wrong bias for drafting a runnable
+# flow: a config/setup test case ("Configure Custom Qualifiers in Customer
+# Program Eligibility Rules...") produces steps like "toggle a setting" that
+# are worthless as an automation flow, even when it out-scores the real
+# "Create Sales Order" case on raw word overlap (e.g. "Sales Orders" in its
+# title matches "sales"/"order" too). Re-ranked here, not in the shared
+# function, so this bias only applies to flow drafting and never touches
+# the KB-reuse decision path.
+_CONFIGURATION_MARKERS = (
+    "configure", "configuration", "setup", "set up", "enable ", "opt-in", "opt‑in",
+    "eligibility rule", "feature management", "toggle", "activate feature",
+)
+
+
+def _is_configuration_flavored(tc_name: str, process_name: str) -> bool:
+    probe = f"{tc_name} {process_name}".lower()
+    return any(m in probe for m in _CONFIGURATION_MARKERS)
+
+
+def _rerank_for_flow_drafting(hits: List[Dict[str, Any]], query: str) -> List[Dict[str, Any]]:
+    """Re-orders search_test_cases_sync's hits for flow-drafting fitness.
+    Deterministic, explainable, no scoring model: (1) an exact full-phrase
+    match of the query against tc_name goes first — the strongest possible
+    signal that this candidate IS the process being asked for; (2) unless
+    the query itself is asking about configuration, configuration-flavored
+    candidates are pushed to the end rather than dropped (a config test
+    case is still a better draft than no draft at all if it's the only
+    match). Stable otherwise — preserves search_test_cases_sync's own
+    relative ordering within each bucket."""
+    query_l = query.strip().lower()
+    query_wants_configuration = any(m.strip() in query_l for m in _CONFIGURATION_MARKERS)
+
+    exact_phrase, config_flavored, rest = [], [], []
+    for h in hits:
+        tc_name_l = (h.get("tc_name") or "").lower()
+        proc_l = (h.get("process_name") or "").lower()
+        if query_l and query_l in tc_name_l:
+            exact_phrase.append(h)
+        elif not query_wants_configuration and _is_configuration_flavored(tc_name_l, proc_l):
+            config_flavored.append(h)
+        else:
+            rest.append(h)
+    return exact_phrase + rest + config_flavored
+
 
 def _map_action(raw_action: str, raw_expected: str) -> str:
     lowered = raw_action.strip().lower()
@@ -89,12 +138,23 @@ def generate_flow_steps_from_kb(query: str, module: str = "") -> Optional[Dict[s
     should wrap this in asyncio.to_thread if called from a hot path, though
     the SQLite read here is small and fast enough not to require it for a
     one-shot user action."""
-    hits = db.search_test_cases_sync(query, module=module, limit=5)
+    hits = db.search_test_cases_sync(query, module=module, limit=15)
     if not hits:
         return None
-    top = hits[0]
-    parsed = parse_steps_text(top.get("steps_text", ""))
-    if not parsed:
+    hits = _rerank_for_flow_drafting(hits, query)
+
+    # Walk the re-ranked list for the first candidate with real, parseable
+    # steps — a KB entry can have a matching name but no recorded steps
+    # (e.g. a summary-only seed row); skipping it for the next candidate is
+    # strictly better than either crashing or returning an empty draft.
+    top = None
+    parsed: List[Dict[str, str]] = []
+    for candidate in hits:
+        candidate_parsed = parse_steps_text(candidate.get("steps_text", ""))
+        if candidate_parsed:
+            top, parsed = candidate, candidate_parsed
+            break
+    if top is None:
         return None
 
     steps = [

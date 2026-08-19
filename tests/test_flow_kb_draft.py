@@ -30,6 +30,43 @@ async def _init(_temp_db):
     await init_db()
 
 
+def _seed_create_sales_order_vs_configuration_tc():
+    """Reproduces a real reported bug: 'Create Sales Order' (a real
+    transactional flow) lost to a configuration/setup test case that
+    happened to share more raw keyword overlap ('Sales Orders' plural in
+    its title) — the reranker must prefer the transactional match."""
+    index_test_cases_sync(
+        kb_entry_id=str(uuid.uuid4()), module="Order Management", release="AUTO",
+        process_name="Order Management",
+        test_cases=[{
+            "tc_name": "Create Sales Order",
+            "test_type": "Positive",
+            "steps": [
+                {"action": "Sign into Order Management.", "expected_result": "Work area loads."},
+                {"action": "Click Create Order.", "expected_result": "New sales order form appears."},
+                {"action": "Enter customer and item details.", "expected_result": "Sales order is created successfully."},
+            ],
+            "expected_result": "Order is created.",
+        }],
+        source_filename="",
+    )
+    index_test_cases_sync(
+        kb_entry_id=str(uuid.uuid4()), module="Order Management", release="AUTO",
+        process_name="Order Management — Coverage Expansion",
+        test_cases=[{
+            "tc_name": "[26C] Order Management — Redwood: Configure Custom Qualifiers in Customer "
+                       "Program Eligibility Rules when Interfacing Invoiced Sales Orders",
+            "test_type": "Positive",
+            "steps": [
+                {"action": "Navigate to Setup > Feature Management.", "expected_result": "Feature appears."},
+                {"action": "Enable the qualifier configuration toggle.", "expected_result": "Setting saved."},
+            ],
+            "expected_result": "Configuration is applied.",
+        }],
+        source_filename="",
+    )
+
+
 def _seed_order_to_cash_tc():
     index_test_cases_sync(
         kb_entry_id=str(uuid.uuid4()), module="Order Management", release="AUTO",
@@ -102,3 +139,21 @@ class TestGenerateFlowStepsFromKb:
     async def test_module_filter_narrows_search(self, _init):
         _seed_order_to_cash_tc()
         assert generate_flow_steps_from_kb("Order to Cash", module="Order Management") is not None
+
+    async def test_transactional_case_beats_configuration_case_on_keyword_overlap(self, _init):
+        """Regression test for a real reported bug: a configuration/setup
+        KB test case ranked above the real transactional 'Create Sales
+        Order' case purely on raw keyword overlap ('Sales Orders' in its
+        title). The reranker must prefer the transactional match."""
+        _seed_create_sales_order_vs_configuration_tc()
+        draft = generate_flow_steps_from_kb("create a sales order for a customer", module="Order Management")
+        assert draft is not None
+        assert draft["matched_tc_name"] == "Create Sales Order"
+
+    async def test_configuration_query_still_matches_configuration_case(self, _init):
+        """The configuration-deprioritization must not apply when the user
+        is actually asking for a configuration flow."""
+        _seed_create_sales_order_vs_configuration_tc()
+        draft = generate_flow_steps_from_kb("configure custom qualifiers eligibility rules", module="Order Management")
+        assert draft is not None
+        assert "Configure" in draft["matched_tc_name"]
