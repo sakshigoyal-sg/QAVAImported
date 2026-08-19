@@ -895,7 +895,35 @@ explicitly out of scope for this wave.
 
 ### Packet 3.4 — Runtime capability enforcement and debug mode
 
-**Status: not started.**
+**Status: ✅ DONE, scope amended — debug mode deferred (2026-08-19, ADR-068).**
+Scoped down at the user's explicit direction ("actual env and automation is
+not connected yet") to the authorization half only: `core/flow_execution_gate.py::authorize_flow_execution()`,
+the pre-flight gate an eventual execution route must call before dispatching
+an adapter. Composes, fail-closed: flow version is `ACTIVE` (3.2) → every
+step has a valid `action` (rejects malformed/actionless steps explicitly,
+not silently) → every action is in the adapter's `supported_actions` (2.1)
+→ adapter declares `evidence_types` → every `object_refs` entry still
+resolves to a real, same-project object at execution time (3.3) →
+delegates environment/RBAC/deployment ceiling to `capability_gate.authorize_execution()`
+(2.2) rather than reimplementing it.
+
+Independent review found one real gap — the original step-action check
+silently excluded malformed steps from the support-diff instead of
+rejecting them, letting an unexecutable step pass undetected — fixed with
+an explicit check + 2 regression tests. Verdict: SHIP WITH MINOR FIXES
+(fixed before this status was marked done). The scoping decision itself was
+judged reasonable, not an under-delivery: with no execution runtime and no
+live/mock adapter wired to a flow version, building debug-mode stepping now
+would be unverifiable "compiles but unproven" code. 13 tests, `./dev/verify`
+passing.
+
+**Deferred, honestly, not silently dropped:** controlled debug execution
+(single-step/pause/resume/stop/screenshot/read-only inspection) needs a
+real execution runtime driving a flow version against an adapter — that
+doesn't exist in this environment (nothing currently executes
+`automation_flow_versions` at all; `automation/runner.py` still only
+executes the separate `executable_test_definitions` model). Building it is
+whichever future packet first wires that runtime. See ADR-068.
 
 **Scope:** At execution time, validate: flow actions against the selected
 adapter's capabilities (2.1's descriptor), environment ceiling (2.2),
