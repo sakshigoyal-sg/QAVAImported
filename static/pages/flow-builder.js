@@ -58,14 +58,24 @@ async function fbInit() {
 
 async function fbLoadProjects() {
   const sel = document.getElementById('fb-project-select');
+  let allVisible = [];
   try {
     const res = await _apiFetch('/api/copilot/projects');
     if (!res.ok) throw new Error('failed to load projects');
-    _fbProjects = await res.json();
+    allVisible = await res.json();
   } catch (e) {
     console.error('[flow-builder] failed to load projects:', e);
-    _fbProjects = [];
   }
+  // GET /api/copilot/projects returns every org-visible project (broader
+  // than ownership — see core.database.get_visible_projects), but every
+  // mutating route this page uses (create/edit a flow or object) is
+  // owner-only by this codebase's design (core.database.get_project,
+  // matching Packet 2.2's environment-profile precedent). Offering a
+  // visible-but-not-owned project here would let a user pick it and then
+  // hit a confusing "Project not found" on the very first action — filter
+  // it out at the source instead. _currentUserId is set by portal.js's
+  // _onAuthSuccess on login.
+  _fbProjects = _currentUserId != null ? allVisible.filter(p => p.user_id === _currentUserId) : allVisible;
   if (sel) {
     sel.innerHTML = _fbProjects.map(p => `<option value="${p.id}">${_fbEsc(p.name)}</option>`).join('');
   }
@@ -75,7 +85,8 @@ async function fbLoadProjects() {
     await fbLoadFlows();
     await fbLoadObjects();
   } else {
-    document.getElementById('fb-flow-list').innerHTML = '<div class="fb-empty-state">No projects yet — create one from Projects first.</div>';
+    document.getElementById('fb-flow-list').innerHTML =
+      '<div class="fb-empty-state">No projects you own yet — create one from Projects first (Flow Builder only works in projects you created).</div>';
   }
 }
 

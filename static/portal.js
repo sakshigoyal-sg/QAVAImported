@@ -32,6 +32,12 @@ const BATCH_POLL_MS      = 3000;
 // ════════════════════════════════════════════════════════
 
 let _authToken = sessionStorage.getItem('portal_token') || null;
+let _currentUserId = null; // set in _onAuthSuccess — lets page modules (e.g.
+                            // pages/flow-builder.js) tell an OWNED project
+                            // (can create/edit things in it) from a merely
+                            // org-visible one (read-only for mutating routes,
+                            // which are owner-only by this codebase's design —
+                            // see .claude/skills/backend-api-change.md)
 let _savedKeys = {};       // masked display values {provider: '****XXXX'}
 let _savedProviders = new Set(); // providers that have a saved key in DB
 
@@ -246,6 +252,7 @@ function authLogout() {
 }
 
 function _onAuthSuccess(user, savedKeys, savedProviders) {
+  _currentUserId = user.id;
   _savedKeys = savedKeys || {};
   _savedProviders = new Set(savedProviders || Object.keys(_savedKeys));
   _updateSidebarUser(user);
