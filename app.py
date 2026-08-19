@@ -1227,6 +1227,67 @@ async def run_execution_job(job_id: str, run_id: str, project_id: int, tc_entity
         logger.exception(f"[Job {job_id[:8]}] Automated execution job failed: {e}")
 
 
+async def run_flow_execution_job(job_id: str, run_id: str, project_id: int, version_id: int,
+                                  environment: str, user_id: int):
+    """Wave 3 Packet 3.6 (ADR-070) — background wrapper around
+    core.flow_execution_engine.execute_flow_version(), mirroring
+    run_execution_job's exact shape (Job/JOB_STORE tracking here in app.py;
+    authorize+run+persist business logic lives in core/). Deliberately does
+    NOT post to the Knowledge Graph or test_execution_records — those are
+    tc_entity-centric today and a flow version isn't a tc_entity; wiring
+    flow executions into the KG is out of scope for this packet (see
+    docs/DECISIONS.md ADR-070) and can be added later without touching this
+    function's persistence contract."""
+    job = JOB_STORE[job_id]
+    start_time = time.time()
+    try:
+        _update_job(job, JobStatus.ANALYZING, 20, "Authorizing and running flow version...")
+        from core.flow_execution_engine import execute_flow_version
+        result = await execute_flow_version(
+            project_id=project_id, version_id=version_id, run_id=run_id,
+            triggered_by=user_id, environment=environment,
+        )
+
+        _update_job(job, JobStatus.BUILDING, 80, "Recording evidence...")
+        steps_by_no = {s["step_no"]: s for s in result.get("steps", [])}
+        for sr in result.get("step_results", []):
+            step_def = steps_by_no.get(sr.step_no, {})
+            await _db.create_execution_step(
+                run_id=run_id, step_no=sr.step_no, action=step_def.get("action", ""),
+                target_description=step_def.get("target", ""), status=sr.status,
+                started_at=sr.started_at, completed_at=sr.completed_at,
+                error_message=sr.error_message, screenshot_path=sr.screenshot_path, page_url=sr.page_url,
+            )
+        await _db.complete_execution_run(
+            run_id=run_id, overall_status=result["overall_status"], page_url=result.get("page_url", ""),
+            observed_message=result.get("observed_message", ""),
+            failure_classification=result.get("failure_classification"),
+            failure_classification_source=result.get("failure_classification_source", "SYSTEM"),
+            trace_path=result.get("trace_path", ""), log_path=result.get("log_path", ""),
+        )
+
+        elapsed = time.time() - start_time
+        job.status = JobStatus.COMPLETE
+        job.progress = 100
+        job.message = f"Flow execution {result['overall_status']} in {elapsed:.1f}s"
+        job.completed_at = time.time()
+        job.result = {"run_id": run_id, "overall_status": result["overall_status"]}
+        job.stats = {"overall_status": result["overall_status"], "elapsed_seconds": round(elapsed, 1),
+                     "step_count": len(result.get("step_results", [])),
+                     "failure_classification": result.get("failure_classification")}
+        await _db.upsert_job(job, user_id)
+        logger.info(f"[Job {job_id[:8]}] Flow execution {result['overall_status']} — run {run_id[:8]}")
+
+    except Exception as e:
+        job.status = JobStatus.FAILED
+        job.error = _sanitize_error(str(e))
+        job.progress = 0
+        job.message = f"Failed: {_sanitize_error(str(e))}"
+        await _db.complete_execution_run(run_id=run_id, overall_status="ERROR", observed_message=str(e))
+        await _db.upsert_job(job, user_id)
+        logger.exception(f"[Job {job_id[:8]}] Flow execution job failed: {e}")
+
+
 async def run_batch_job(batch_id: str, file_entries: list, params: dict):
     """Process each file in a ZIP batch sequentially. file_entries: list of (filename, file_path)."""
     batch = BATCH_JOB_STORE[batch_id]
@@ -5704,6 +5765,55 @@ async def copilot_activate_automation_flow_version(
         raise HTTPException(409, str(e))
     except ValueError as e:
         raise HTTPException(404, str(e))
+
+
+@app.post("/api/copilot/projects/{project_id}/flow-versions/{version_id}/execute", status_code=202)
+async def copilot_execute_automation_flow_version(
+    project_id: int,
+    version_id: int,
+    background_tasks: BackgroundTasks,
+    environment: str = "DEMO",
+    current_user: dict = Depends(require_permission(Permission.EXECUTE_AUTOMATION)),
+):
+    """Wave 3 Packet 3.6 (ADR-070) — triggers one run of an ACTIVE
+    automation_flow_version through core/flow_execution_engine.py. Follows
+    the exact existing job pipeline pattern (Job/JOB_STORE/background_tasks)
+    every other job type in this file uses, including the tc-level
+    /test-cases/{id}/execute route right above this one. With no live
+    Oracle sandbox configured (ENABLE_FUSION_EXECUTION off, the default in
+    this environment), this runs through MockAdapter — a real run through
+    the real pipeline, honestly labeled as mock in execution_runs.adapter,
+    never surfaced to the client as anything else."""
+    project = await _db.get_project(project_id, current_user["id"])
+    if not project:
+        raise HTTPException(404, "Project not found")
+
+    import core.automation_flow_engine as flow_engine
+    version = await flow_engine.get_version(project_id, version_id)
+    if not version:
+        raise HTTPException(404, "Flow version not found")
+    if version["status"] != flow_engine.STATUS_ACTIVE:
+        raise HTTPException(409, f"Flow version is {version['status']}, not ACTIVE — only an active version may execute.")
+
+    run_id = str(uuid.uuid4())
+    adapter_name = "playwright_fusion_v1" if settings.enable_fusion_execution else "mock_v1"
+    from core.flow_execution_engine import flow_version_tc_entity_id
+    await _db.create_execution_run(
+        run_id=run_id, project_id=project_id, tc_entity_id=flow_version_tc_entity_id(version["flow_id"], version_id),
+        job_id="", tc_id=f"flow:{version['flow_id']}", environment=environment,
+        oracle_release="", adapter=adapter_name, triggered_by=current_user["id"],
+        release_phase=_resolve_release_phase(project),
+    )
+
+    job_id = str(uuid.uuid4())
+    job = Job(job_id=job_id, job_type=JobType.AUTOMATED_EXECUTION,
+              params=_safe_params({"run_id": run_id, "version_id": version_id}), project_id=project_id)
+    _track_job(job, current_user["id"])
+    background_tasks.add_task(run_flow_execution_job, job_id, run_id, project_id, version_id,
+                               environment, current_user["id"])
+
+    logger.info(f"[Flow Execution {job_id[:8]}] Started run {run_id[:8]} for version {version_id}")
+    return {"job_id": job_id, "run_id": run_id, "status": "queued"}
 
 
 @app.get("/api/copilot/projects/{project_id}/objects")

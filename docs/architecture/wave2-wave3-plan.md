@@ -1006,7 +1006,25 @@ attempts it in 3.8.
 
 ### Packet 3.6 — Execution monitoring and failure triage
 
-**Status: not started.**
+**Status: 🟡 PARTIAL (2026-08-19, ADR-070).** The runtime prerequisite this
+packet's plan text silently assumed already existed is now built:
+`core/flow_execution_engine.py::execute_flow_version()` authorizes (via
+`core/flow_execution_gate.py`) and runs an ACTIVE `automation_flow_version`
+through `automation/runner.py` — the same adapter contract, MockAdapter
+today (no live Oracle sandbox in this environment), reusing the existing
+`execution_runs`/`execution_steps` tables via a synthetic `tc_entity_id`
+(no schema migration). `POST /api/copilot/projects/{id}/flow-versions/
+{version_id}/execute` plus a "Run" button in the Flow Builder UI (only
+for ACTIVE versions) let a flow actually be executed end to end — verified
+live against the running dev server. **Not built**: the monitoring/triage
+UI this packet's exit proof actually describes — a project-scoped queue/
+running/completed view across multiple runs, retry eligibility, defect/
+action linkage, run-to-run comparison, locator-failure visibility, and
+operational metrics (queue delay, duration, pass rate, failure category
+aggregated across runs). Today a flow-version run is inspectable only via
+the existing single-run `/executions/{run_id}` detail endpoint reused
+as-is from the tc-level pipeline — there is no flow-specific list/queue
+view yet. See ADR-070 for the full reasoning.
 
 **Scope:** Project-scoped views: queued/running/completed executions,
 step status, evidence, deterministic failure classification, retry

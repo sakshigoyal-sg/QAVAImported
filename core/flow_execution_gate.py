@@ -74,6 +74,7 @@ async def authorize_flow_execution(
     caller_can_execute: bool,
     action_class: str,
     fusion_execution_enabled: bool,
+    capability_gate_enabled: bool = True,
 ) -> ValidationResult:
     """Fails closed on every branch, same contract as
     capability_gate.authorize_execution(): returns ValidationResult(ok=False,
@@ -110,6 +111,24 @@ async def authorize_flow_execution(
             await object_repo.validate_object_refs(project_id, version["object_refs"])
         except object_repo.ObjectReferenceError as e:
             return ValidationResult(ok=False, reason=f"object reference invalid: {e}")
+
+    if not caller_can_execute:
+        return ValidationResult(ok=False, reason="caller lacks EXECUTE_AUTOMATION permission")
+
+    # Packet 3.6 amendment (ADR-070): capability_gate_enabled mirrors the
+    # existing ENABLE_ENVIRONMENT_CAPABILITY_GATE precedent used by
+    # app.py::run_execution_job for the tc-level pipeline. Without this,
+    # a demo/mock-adapter run (max_capability_level="L0", see
+    # capability_gate.py's own module docstring "Gotcha") would be rejected
+    # unconditionally by the L3 floor below, even though a mock run through
+    # this exact pipeline is a legitimate, honestly-labeled demo mode — the
+    # same posture automation/mock_adapter.py already establishes for
+    # executable_test_definitions. When disabled, every other check above
+    # (ACTIVE status, malformed steps, unsupported actions, evidence_types,
+    # object_refs) still applies in full; only the environment/RBAC-ceiling
+    # min() delegation is skipped.
+    if not capability_gate_enabled:
+        return ValidationResult(ok=True, reason="capability gate disabled")
 
     return capability_gate.authorize_execution(
         environment_profile, adapter_descriptor, caller_can_execute, action_class, fusion_execution_enabled,

@@ -357,6 +357,7 @@ function fbRenderDetail() {
         ${v.status === 'IN_REVIEW' ? '<button class="btn-primary" id="fb-approve-btn">Approve</button>' : ''}
         ${v.status === 'IN_REVIEW' ? '<button class="btn-outline-danger" id="fb-reject-btn">Reject</button>' : ''}
         ${v.status === 'APPROVED' ? '<button class="btn-primary" id="fb-activate-btn">Activate</button>' : ''}
+        ${v.status === 'ACTIVE' ? '<button class="btn-primary" id="fb-run-btn">Run</button>' : ''}
         ${(v.status === 'ACTIVE' || v.status === 'RETIRED') ? '<button class="btn-outline" id="fb-new-draft-btn">Create New Draft From This Version</button>' : ''}
       </div>
 
@@ -371,10 +372,16 @@ function fbRenderDetail() {
         <button class="btn-ghost" id="fb-new-object-btn">+ Add Object</button>
       </div>
 
+      ${v.status === 'ACTIVE' ? `
+      <h3 style="margin-top:20px;font-size:13px;">Last Run</h3>
+      <div id="fb-run-status" style="font-size:12px;color:var(--ib-text-2);">
+        Not run yet in this session. Runs go through a mock adapter — no live Oracle sandbox
+        is connected in this environment, so results demonstrate the real execution pipeline
+        (pass/fail per step, evidence recording) against simulated steps, not a real Fusion instance.
+      </div>` : `
       <p style="margin-top:20px;font-size:11px;color:var(--ib-text-2);">
-        Execution (running this flow through the mock adapter or a live Oracle sandbox) isn't wired yet —
-        this page covers authoring, review, and approval only.
-      </p>
+        Only an ACTIVE version can be run.
+      </p>`}
     </div>
   `;
 
@@ -387,6 +394,56 @@ function fbRenderDetail() {
   document.getElementById('fb-activate-btn')?.addEventListener('click', fbActivate);
   document.getElementById('fb-new-draft-btn')?.addEventListener('click', fbNewDraftFromCurrent);
   document.getElementById('fb-new-object-btn')?.addEventListener('click', fbCreateObjectInline);
+  document.getElementById('fb-run-btn')?.addEventListener('click', fbRunVersion);
+}
+
+async function fbRunVersion() {
+  if (!_fbSelectedVersion) return;
+  const statusEl = document.getElementById('fb-run-status');
+  const btn = document.getElementById('fb-run-btn');
+  if (btn) btn.disabled = true;
+  if (statusEl) statusEl.textContent = 'Starting run…';
+  try {
+    const res = await _apiFetch(`/api/copilot/projects/${_fbProjectId}/flow-versions/${_fbSelectedVersion.id}/execute`, {
+      method: 'POST',
+    });
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({}));
+      if (statusEl) statusEl.textContent = `Could not start run: ${err.detail || res.status}`;
+      if (btn) btn.disabled = false;
+      return;
+    }
+    const { job_id } = await res.json();
+    _fbPollRunJob(job_id, statusEl, btn);
+  } catch (e) {
+    console.error('[flow-builder] run failed:', e);
+    if (statusEl) statusEl.textContent = 'Could not start run — see console for details.';
+    if (btn) btn.disabled = false;
+  }
+}
+
+async function _fbPollRunJob(jobId, statusEl, btn) {
+  try {
+    const res = await _apiFetch(`/status/${jobId}`);
+    if (!res.ok) throw new Error(`status ${res.status}`);
+    const job = await res.json();
+    if (job.status === 'complete') {
+      const outcome = (job.result && job.result.overall_status) || 'UNKNOWN';
+      if (statusEl) statusEl.textContent = `${outcome} — ${job.message || ''}`;
+      if (btn) btn.disabled = false;
+      return;
+    }
+    if (job.status === 'failed') {
+      if (statusEl) statusEl.textContent = `Failed: ${job.message || job.error || 'unknown error'}`;
+      if (btn) btn.disabled = false;
+      return;
+    }
+    if (statusEl) statusEl.textContent = `${job.message || job.status}… (${job.progress || 0}%)`;
+    setTimeout(() => _fbPollRunJob(jobId, statusEl, btn), 1500);
+  } catch (e) {
+    if (statusEl) statusEl.textContent = `Polling error: ${e.message}`;
+    if (btn) btn.disabled = false;
+  }
 }
 
 function _fbEsc(s) {

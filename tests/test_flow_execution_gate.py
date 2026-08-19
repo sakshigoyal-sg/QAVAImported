@@ -240,3 +240,57 @@ class TestDelegationToCapabilityGate:
         )
         assert result.ok is False
         assert "below L3" in result.reason
+
+
+class TestCapabilityGateOptOut:
+    """Packet 3.6 (ADR-070) amendment: capability_gate_enabled lets a caller
+    skip the environment/RBAC-ceiling delegation entirely, mirroring the
+    existing ENABLE_ENVIRONMENT_CAPABILITY_GATE precedent in
+    app.py::run_execution_job. Without this, a mock-adapter run (L0) would
+    be rejected unconditionally by the L3 floor even in an environment with
+    no live Oracle sandbox — this is the switch that makes a demo-mode run
+    reachable at all."""
+
+    async def test_l0_mock_adapter_would_fail_with_gate_enabled(self, ctx):
+        v = await _active_version(ctx)
+        mock_descriptor = dict(_good_adapter_descriptor())
+        mock_descriptor["max_capability_level"] = "L0"
+        result = await authorize_flow_execution(
+            ctx["project_id"], v["id"], _good_environment_profile(), mock_descriptor,
+            True, "oracle_ui_write", True, capability_gate_enabled=True,
+        )
+        assert result.ok is False
+        assert "below L3" in result.reason
+
+    async def test_l0_mock_adapter_passes_with_gate_disabled(self, ctx):
+        v = await _active_version(ctx)
+        mock_descriptor = dict(_good_adapter_descriptor())
+        mock_descriptor["max_capability_level"] = "L0"
+        result = await authorize_flow_execution(
+            ctx["project_id"], v["id"], {}, mock_descriptor,
+            True, "oracle_ui_write", False, capability_gate_enabled=False,
+        )
+        assert result.ok is True
+
+    async def test_rbac_still_enforced_with_gate_disabled(self, ctx):
+        """Disabling the capability-ceiling delegation must never disable
+        the RBAC check itself — caller_can_execute=False must still fail
+        even when capability_gate_enabled=False."""
+        v = await _active_version(ctx)
+        result = await authorize_flow_execution(
+            ctx["project_id"], v["id"], {}, _good_adapter_descriptor(),
+            False, "oracle_ui_write", False, capability_gate_enabled=False,
+        )
+        assert result.ok is False
+        assert "EXECUTE_AUTOMATION" in result.reason
+
+    async def test_status_and_action_checks_still_apply_with_gate_disabled(self, ctx):
+        flow = await engine.create_flow(ctx["project_id"], "Flow", "Receiving", ctx["user_id"])
+        v = await engine.create_initial_draft(ctx["project_id"], flow["id"], ctx["user_id"],
+                                               steps=[{"action": "click", "target": "#btn"}])
+        result = await authorize_flow_execution(
+            ctx["project_id"], v["id"], {}, _good_adapter_descriptor(),
+            True, "oracle_ui_write", False, capability_gate_enabled=False,
+        )
+        assert result.ok is False
+        assert "not ACTIVE" in result.reason
