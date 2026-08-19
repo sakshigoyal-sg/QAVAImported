@@ -931,8 +931,21 @@ and requires human review before it influences a stored classification.
 
 ### Packet 3.7 — Second adapter decision gate
 
-**Status: not started. This is a decision packet, not an engineering
-packet.**
+**Status: ✅ DONE (2026-08-19, ADR-065).** This is a decision packet, not an
+engineering packet.
+
+**Decision: defer.** No concrete, named customer/commercial demand for a
+second automation adapter exists in this environment, so no target
+runtime/vendor, licensing, credential model, or operational ownership can be
+meaningfully evaluated — picking one now would be an uninformed guess dressed
+as a decision, which the packet's own scope explicitly forbids ("build only
+if a real, approved target exists"). `automation/adapter_base.py`'s v1
+contract (`CONTRACT_VERSION = 1`, `CapabilityDescriptor`) is unchanged — it
+was already proved out by two real adapters in Packet 2.1
+(`mock_adapter.py`, `fusion_playwright_adapter.py`), so nothing is blocked by
+this deferral. Revisit trigger, stated explicitly rather than left vague: a
+concrete named customer/commercial need surfacing a specific target runtime.
+See ADR-065.
 
 **Scope:** **Do not build a speculative second adapter.** Run an explicit
 commercial/technical decision covering: concrete customer demand, target
