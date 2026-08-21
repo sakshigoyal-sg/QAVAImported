@@ -1,0 +1,16 @@
+{
+  "_meta": {
+    "extension_policy": "Only add an entry after a documented manual content-quality audit of the specific KB entry — never derived from general LLM knowledge or from an automated heuristic alone. An override may only DOWNGRADE eligibility (status must be QUARANTINED or PENDING_REVIEW). An entry with status=ELIGIBLE is rejected at load time by core/kb_eligibility.py — promotion to ELIGIBLE only ever happens through the normal KB review workflow (approved + verified_by_human), never through this file. Module-independent by design — this file is not specific to Transportation Management or any other module."
+  },
+  "overrides": [
+    {
+      "kb_entry_id": "kb_5e4d7ff0",
+      "status": "QUARANTINED",
+      "reason": "uncertain_navigation_content",
+      "rationale": "3 test cases in this KB entry (kb_5e4d7ff0_Transportation_Management_26B.json, source: seeded_hardcoded) use Redwood-shaped navigation phrasing (e.g. 'Navigator > Supply Chain Management > Transportation Management > Create Shipment Order') on a classic-OTM module name, inconsistent with the classic-OTM workbench terminology used by the other 11 approved Transportation Management KB files. Manually audited 2026-08-20 during Packet 1A investigation.",
+      "actor": "shailesh.goyal",
+      "recorded_at": "2026-08-20",
+      "expires_at": null
+    }
+  ]
+}

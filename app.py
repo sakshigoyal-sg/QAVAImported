@@ -1670,6 +1670,45 @@ async def _daily_retrain_loop():
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     await _db.init_db()
+    # Wave 3 Packet 1A (ADR-076): fail CLOSED, not open. If enforcement is
+    # requested (ENFORCE_KB_ELIGIBILITY=true) but legacy kb_tc_index content
+    # hasn't been classified yet, refuse to start rather than silently
+    # serving unfiltered (possibly quarantined) retrieval under a flag that
+    # claims enforcement is on. Must run after init_db() (tables must
+    # exist) and before anything else that could serve a request.
+    if settings.enforce_kb_eligibility:
+        from core.kb_eligibility import check_eligibility_readiness
+        _readiness = await asyncio.to_thread(check_eligibility_readiness)
+        if not _readiness["ready"]:
+            raise RuntimeError(
+                f"ENFORCE_KB_ELIGIBILITY=true but {_readiness['pending_review_count']} "
+                f"kb_tc_index row(s) are still PENDING_REVIEW/unclassified "
+                f"(modules: {list(_readiness['pending_by_module'].keys())}). "
+                f"Run scripts/backfill_kb_eligibility.py --dry-run, resolve every "
+                f"flagged module, then --apply before enabling enforcement. "
+                f"Refusing to start rather than silently serving unfiltered retrieval."
+            )
+        logger.info("KB eligibility enforcement readiness verified — 0 unclassified rows.")
+    # Module-scoped enforcement (KB_ELIGIBILITY_ENFORCED_MODULES) — same
+    # fail-closed posture as the global gate above, scoped per module. Runs
+    # even when the global flag is off; ignored (no-op) when the global
+    # flag is on, since global already covers every module.
+    if not settings.enforce_kb_eligibility and settings.kb_eligibility_enforced_modules:
+        from core.kb_eligibility import get_enforced_modules, check_module_eligibility_readiness
+        _canonical_enforced = sorted(get_enforced_modules())
+        _not_ready = []
+        for _m in _canonical_enforced:
+            _mr = await asyncio.to_thread(check_module_eligibility_readiness, _m)
+            if not _mr["ready"]:
+                _not_ready.append((_m, _mr["pending_review_count"]))
+        if _not_ready:
+            raise RuntimeError(
+                f"KB_ELIGIBILITY_ENFORCED_MODULES lists module(s) that are not yet ready: "
+                f"{_not_ready}. Run scripts/backfill_kb_eligibility.py --dry-run / --apply for "
+                f"each module before enabling module-scoped enforcement. Refusing to start "
+                f"rather than enforcing a module that hasn't been fully classified."
+            )
+        logger.info("KB eligibility module-scoped enforcement readiness verified for: %s", _canonical_enforced)
     # Ensure the fixed internal-user account set exists on THIS machine's DB —
     # portal.db is gitignored runtime state, so every dev machine and every
     # future cloud instance starts empty. Non-destructive upsert; see
@@ -1802,12 +1841,49 @@ async def cost_and_rate_gate(request: Request, call_next):
 
 @app.get("/health")
 async def health():
+    # Wave 3 Packet 1A (ADR-076): requested/actual enforcement state (both
+    # global and module-scoped), readiness, pending counts, and affected
+    # modules — so an operator (or monitoring) can see at a glance whether
+    # KB eligibility enforcement is live and whether any legacy content is
+    # still unclassified. Live recheck each call (cheap COUNT queries), not
+    # a startup snapshot, so drift after boot is still visible here.
+    kb_eligibility = {
+        "globally_requested": bool(settings.enforce_kb_eligibility),
+        # Startup (see lifespan()) already refuses to boot with either the
+        # global flag or a listed module unready, so "active" is trustworthy
+        # as the raw setting for the lifetime of this process — it never
+        # silently falls back to unfiltered.
+        "globally_active": bool(settings.enforce_kb_eligibility),
+    }
+    try:
+        from core.kb_eligibility import (
+            check_eligibility_readiness, get_enforced_modules, check_module_eligibility_readiness,
+        )
+        readiness = await asyncio.to_thread(check_eligibility_readiness)
+        kb_eligibility["ready"] = readiness["ready"]  # repo-wide (global-mode) readiness
+        kb_eligibility["pending_review_count"] = readiness["pending_review_count"]
+        kb_eligibility["affected_modules"] = list(readiness["pending_by_module"].keys())
+
+        enforced_modules = sorted(get_enforced_modules())
+        kb_eligibility["enforced_modules"] = enforced_modules
+        ready_modules, unready_modules, pending_by_enforced_module = [], [], {}
+        for _m in enforced_modules:
+            _mr = await asyncio.to_thread(check_module_eligibility_readiness, _m)
+            (ready_modules if _mr["ready"] else unready_modules).append(_m)
+            pending_by_enforced_module[_m] = _mr["pending_review_count"]
+        kb_eligibility["ready_modules"] = ready_modules
+        kb_eligibility["unready_modules"] = unready_modules
+        kb_eligibility["pending_by_enforced_module"] = pending_by_enforced_module
+    except Exception as _kb_elig_err:
+        kb_eligibility["error"] = str(_kb_elig_err)
+
     return {
         "status": "ok",
         "version": "1.3.0",
         "current_release": CURRENT_RELEASE,
         "supported_providers": list(ALLOWED_PROVIDERS),
         "supported_formats": list(ALLOWED_EXTENSIONS),
+        "kb_eligibility": kb_eligibility,
     }
 
 
@@ -7072,6 +7148,109 @@ async def get_audit_trail(
         event_type=event_type or None,
         limit=min(limit, 500),
     )
+    return {"entries": entries, "count": len(entries)}
+
+
+@app.get("/api/admin/kb/quarantine")
+async def get_kb_quarantine(
+    module: str = "",
+    page: int = 1,
+    page_size: int = 25,
+    current_user: dict = Depends(require_permission(Permission.MANAGE_INGESTION)),
+):
+    """Wave 3 Packet 1A (ADR-076) — dedicated, read-only, paginated,
+    bounded quarantine inspection. Never reachable from generation,
+    Scenario-to-Flow, or Flow Builder paths — those only ever see
+    eligibility_status='ELIGIBLE' content via core/database.py's gated
+    retrieval functions."""
+    from core.kb_quarantine_inspection import list_quarantined_test_cases
+    from core.audit import audit_log, AuditEvent
+
+    result = await asyncio.to_thread(list_quarantined_test_cases, module or None, page, page_size)
+    try:
+        audit_log(AuditEvent.KB_ELIGIBILITY_QUARANTINE_VIEWED,
+                   user_id=current_user.get("id", 0), project_id="",
+                   resource_id=module or "*",
+                   metadata={"page": page, "page_size": page_size, "total": result["total"]})
+    except Exception:
+        pass
+    return result
+
+
+@app.get("/api/admin/kb/design-references")
+async def get_kb_design_references_admin(
+    module: str = "",
+    page: int = 1,
+    page_size: int = 25,
+    current_user: dict = Depends(require_permission(Permission.MANAGE_INGESTION)),
+):
+    """Dedicated, read-only admin view for the OTM 500-Case Source-Grounded
+    Design Library (and any future design-reference source) — deliberately
+    separate from /api/admin/kb/quarantine. Quarantine means rejected or
+    unsafe content; design references are intentionally retained,
+    source-grounded reference material that was never queued for SME
+    review, so it gets its own surface rather than being folded into the
+    quarantine UI (core/kb_quarantine_inspection.py explicitly excludes
+    content_class='DESIGN_REFERENCE' rows now)."""
+    from core.kb_design_references import list_design_references_admin
+    from core.audit import audit_log, AuditEvent
+
+    result = await asyncio.to_thread(list_design_references_admin, module or None, page, page_size)
+    try:
+        audit_log(AuditEvent.KB_ELIGIBILITY_QUARANTINE_VIEWED,
+                   user_id=current_user.get("id", 0), project_id="",
+                   resource_id=f"design_references:{module or '*'}",
+                   metadata={"page": page, "page_size": page_size, "total": result["total"]})
+    except Exception:
+        pass
+    return result
+
+
+@app.get("/api/copilot/projects/{project_id}/kb/design-references")
+async def get_kb_design_references_search(
+    project_id: int,
+    query: str = "",
+    module: str = "",
+    page: int = 1,
+    page_size: int = 25,
+    include_overlapping: bool = False,
+    current_user: dict = Depends(get_current_user),
+):
+    """The ONLY interactive search surface for design-reference content
+    (core/kb_design_references.py::search_design_references) — reachable
+    only when a caller explicitly hits this route (the "Include design
+    references" toggle), never from normal KB search, test generation
+    reuse, Scenario-to-Flow, Flow Builder, or exports. Project-ownership
+    checked the same way every other project-scoped route in this app is
+    (get_project_for_user) — the underlying KB content itself is global
+    (no project_id column, same as every other KB retrieval path in this
+    codebase), so this check's role is authorization (only a legitimate
+    project member can reach this content), not per-tenant content
+    partitioning, since there is nothing tenant-specific to partition."""
+    project = await _db.get_project_for_user(project_id, current_user)
+    if not project:
+        raise HTTPException(404, "Project not found")
+
+    from core.kb_design_references import search_design_references
+    return await asyncio.to_thread(
+        search_design_references, query, module or None, page, page_size, include_overlapping
+    )
+
+
+@app.get("/api/admin/kb/eligibility-audit")
+async def get_kb_eligibility_audit(
+    kb_entry_id: str = "",
+    run_id: str = "",
+    limit: int = 100,
+    current_user: dict = Depends(require_permission(Permission.MANAGE_INGESTION)),
+):
+    """Wave 3 Packet 1A (ADR-076) — reads the eligibility-lifecycle slice
+    of the existing immutable audit log (core/audit.py), not a new table."""
+    from core.audit import get_audit_log
+
+    resource_id = kb_entry_id or run_id or None
+    entries = await get_audit_log(resource_id=resource_id, limit=min(limit, 500))
+    entries = [e for e in entries if str(e.get("event", "")).startswith("kb_eligibility")]
     return {"entries": entries, "count": len(entries)}
 
 

@@ -115,6 +115,31 @@ class _Settings:
     # default — doubles LLM calls per chunk when on. See
     # .claude/plans/crystalline-drifting-sloth.md.
     enable_nav_resolver: bool = os.environ.get("ENABLE_NAV_RESOLVER", "false").lower() in ("1", "true", "yes")
+    # Wave 3 Packet 1A (ADR-076): fail-closed kb_tc_index retrieval gating.
+    # Default false (Stage A — schema/service ship inert). Only set true
+    # after scripts/backfill_kb_eligibility.py's dry-run shows zero
+    # regression and the apply has been run — the app refuses to start
+    # (see app.py's lifespan()) if this is true but
+    # core.kb_eligibility.check_eligibility_readiness() is not ready. This
+    # is the ALL-MODULE ("global") enforcement mode — still requires
+    # repository-wide readiness. See kb_eligibility_enforced_modules below
+    # for the narrower, per-module mode that doesn't require every other
+    # module to be classified first.
+    enforce_kb_eligibility: bool = os.environ.get("ENFORCE_KB_ELIGIBILITY", "false").lower() in ("1", "true", "yes")
+    # Wave 3 Packet 1A operationalization: module-scoped enforcement.
+    # KB_ELIGIBILITY_ENFORCED_MODULES="Transportation Management,Some Other Module"
+    # — raw operator-typed names (any casing/known alias; canonicalized at
+    # read time via core/kb_eligibility.py::resolve_canonical_module()
+    # against data/oracle_module_registry.json, same alias_index this repo
+    # already uses elsewhere — never a hardcoded module list here). Ignored
+    # entirely when enforce_kb_eligibility (global) is true, since global
+    # already covers every module. app.py's lifespan() refuses to start if
+    # any listed module isn't module-level ready (zero PENDING_REVIEW rows
+    # for that module) — same fail-closed posture as the global gate, just
+    # scoped narrower.
+    kb_eligibility_enforced_modules: list = [
+        m.strip() for m in os.environ.get("KB_ELIGIBILITY_ENFORCED_MODULES", "").split(",") if m.strip()
+    ]
 
     # ── Testing Evidence & Execution Foundation (Phase 4) ───────────────────
     # ENABLE_EVIDENCE_ENGINE: deterministic evidence-status queries + project

@@ -1219,6 +1219,129 @@ def init_kb_index() -> None:
         conn.commit()
     except Exception:
         pass  # Column already exists
+    # Safe migration: eligibility lifecycle (Wave 3 Packet 1A, ADR-076).
+    # DEFAULT 'PENDING_REVIEW' is deliberate — fail closed. New/legacy rows
+    # are NOT retrievable until core/kb_eligibility.py explicitly classifies
+    # them ELIGIBLE. Retrieval filtering itself stays inert until
+    # settings.enforce_kb_eligibility is turned on (see search_test_cases_sync
+    # / get_full_tc_by_name_sync / find_tests_by_feature_tags_sync below) —
+    # this migration alone changes no observable behavior.
+    try:
+        conn.execute(
+            "ALTER TABLE kb_tc_index ADD COLUMN eligibility_status TEXT NOT NULL DEFAULT 'PENDING_REVIEW'"
+        )
+        conn.commit()
+    except Exception:
+        pass
+    try:
+        conn.execute("ALTER TABLE kb_tc_index ADD COLUMN eligibility_reason TEXT")
+        conn.commit()
+    except Exception:
+        pass
+    try:
+        conn.execute("ALTER TABLE kb_tc_index ADD COLUMN eligibility_synced_at TEXT")
+        conn.commit()
+    except Exception:
+        pass
+    # New tables for the durable review-sync operation log and the exact
+    # per-run migration snapshot used for rollback — see core/kb_eligibility.py.
+    conn.executescript("""
+        CREATE TABLE IF NOT EXISTS kb_review_sync_operations (
+            operation_id   TEXT PRIMARY KEY,
+            kb_entry_id    TEXT NOT NULL,
+            operation_type TEXT NOT NULL,             -- APPROVE | REJECT
+            state          TEXT NOT NULL DEFAULT 'PENDING',  -- PENDING | COMPLETED | FAILED
+            requested_by   TEXT NOT NULL,
+            requested_at   TEXT NOT NULL DEFAULT (datetime('now')),
+            last_error     TEXT,
+            retry_count    INTEGER NOT NULL DEFAULT 0,
+            completed_at   TEXT
+        );
+        CREATE INDEX IF NOT EXISTS idx_kb_sync_ops_entry ON kb_review_sync_operations(kb_entry_id);
+        CREATE INDEX IF NOT EXISTS idx_kb_sync_ops_state ON kb_review_sync_operations(state);
+
+        CREATE TABLE IF NOT EXISTS kb_eligibility_migration_snapshot (
+            id           INTEGER PRIMARY KEY AUTOINCREMENT,
+            run_id       TEXT NOT NULL,
+            tc_index_id  INTEGER NOT NULL,
+            old_status   TEXT,
+            old_reason   TEXT,
+            captured_at  TEXT NOT NULL DEFAULT (datetime('now'))
+        );
+        CREATE INDEX IF NOT EXISTS idx_kb_elig_snapshot_run ON kb_eligibility_migration_snapshot(run_id);
+    """)
+    conn.commit()
+
+    # Safe migration: design-reference lineage/classification columns
+    # (core/kb_design_references.py). These are ADDITIVE and orthogonal to
+    # eligibility_status/eligibility_reason above — content_class is what
+    # distinguishes design-reference rows from normal KB content;
+    # eligibility_status still governs the fail-closed retrieval gate for
+    # ALL rows uniformly (a design-reference row is always PENDING_REVIEW
+    # there too, so it's automatically excluded from every existing gated
+    # retrieval function with zero changes to those functions).
+    _dr_columns = [
+        ("content_class", "TEXT"),
+        ("maturity", "TEXT"),
+        ("verification_level", "TEXT"),
+        ("source_grounding", "TEXT"),
+        ("ui_profile", "TEXT"),
+        ("automation_ready", "INTEGER NOT NULL DEFAULT 0"),
+        ("environment_verified", "INTEGER NOT NULL DEFAULT 0"),
+        ("oracle_source_refs", "TEXT"),
+        ("related_verified_case_id", "TEXT"),
+        ("similarity_score", "REAL"),
+        ("overlap_classification", "TEXT"),
+        ("scenario_id", "TEXT"),
+        ("case_id", "TEXT"),
+        ("source_document_hash", "TEXT"),
+        ("source_document_version", "TEXT"),
+        ("ingestion_run_id", "TEXT"),
+        ("ingestion_timestamp", "TEXT"),
+    ]
+    for col_name, col_type in _dr_columns:
+        try:
+            conn.execute(f"ALTER TABLE kb_tc_index ADD COLUMN {col_name} {col_type}")
+            conn.commit()
+        except Exception:
+            pass
+    conn.executescript("""
+        CREATE INDEX IF NOT EXISTS idx_kbidx_content_class ON kb_tc_index(content_class);
+
+        CREATE TABLE IF NOT EXISTS kb_design_reference_ingestions (
+            id              INTEGER PRIMARY KEY AUTOINCREMENT,
+            run_id          TEXT NOT NULL UNIQUE,
+            source_filename TEXT NOT NULL,
+            source_hash     TEXT NOT NULL,
+            source_version  TEXT,
+            supersedes      TEXT,
+            scenario_count  INTEGER,
+            case_count      INTEGER,
+            step_count      INTEGER,
+            status          TEXT NOT NULL DEFAULT 'completed',
+            ingested_at     TEXT NOT NULL DEFAULT (datetime('now'))
+        );
+        CREATE INDEX IF NOT EXISTS idx_kb_dr_ingest_hash ON kb_design_reference_ingestions(source_hash);
+    """)
+    conn.commit()
+    # Safe migration: UNIQUE constraint on source_hash, added after the table
+    # above so existing installs (pre-dating this constraint) migrate cleanly.
+    # This is the actual concurrent-apply guard: two ingestion processes can
+    # both pass the SELECT-based idempotency check (core/kb_design_references.py
+    # ::get_ingestion_status) in the same race window, but only one of their
+    # INSERTs into this table can win — the loser gets sqlite3.IntegrityError,
+    # which core/kb_design_references.py::record_ingestion_run re-raises for
+    # the caller (scripts/ingest_otm_design_reference_library.py::apply_ingestion)
+    # to treat as "someone else just finished this ingestion" rather than
+    # writing a second, duplicate set of rows.
+    try:
+        conn.execute(
+            "CREATE UNIQUE INDEX IF NOT EXISTS idx_kb_dr_ingest_hash_unique "
+            "ON kb_design_reference_ingestions(source_hash)"
+        )
+        conn.commit()
+    except Exception:
+        pass  # A prior duplicate-hash row from before this constraint existed; leave as-is, don't fail startup.
     conn.close()
 
 
@@ -1318,6 +1441,22 @@ def index_test_cases_sync(kb_entry_id: str, module: str, release: str,
     return count
 
 
+# Unconditional exclusion of design-reference content from the 3 canonical
+# retrieval functions below (core/kb_design_references.py). Deliberately
+# separate from core/kb_eligibility.py::eligibility_sql_filter() — that
+# function stays completely unaware of content_class (contract-tested in
+# tests/test_kb_design_references.py::test_eligibility_sql_filter_unaware_of_content_class)
+# so eligibility enforcement and design-reference exclusion are two
+# independent gates, not one gate implementing both. This clause is applied
+# regardless of settings.enforce_kb_eligibility or
+# settings.kb_eligibility_enforced_modules — a design-reference row must
+# never surface here even if global/module-scoped enforcement is off,
+# misconfigured, or reset, since these rows also happen to default to
+# eligibility_status='PENDING_REVIEW' (belt-and-suspenders, not the sole
+# guard).
+_DESIGN_REF_EXCLUSION = " AND (content_class IS NULL OR content_class <> 'DESIGN_REFERENCE')"
+
+
 def search_test_cases_sync(query_text: str, module: str = "", limit: int = 10) -> list:
     """Score and return top-N test cases matching query_text. Pure Python scoring — no FTS quirks."""
     if not query_text or not query_text.strip():
@@ -1331,20 +1470,37 @@ def search_test_cases_sync(query_text: str, module: str = "", limit: int = 10) -
     if not words:
         return []
 
+    # Wave 3 Packet 1A (ADR-076): eligibility filter is applied INSIDE the
+    # SQL WHERE clause, before ORDER BY/LIMIT — a quarantined row must never
+    # consume a result slot that would otherwise go to an eligible one.
+    # eligibility_sql_filter() covers both global enforcement
+    # (settings.enforce_kb_eligibility) and module-scoped enforcement
+    # (settings.kb_eligibility_enforced_modules) — a no-op fragment when
+    # neither is active (see core/kb_eligibility.py). Applied to BOTH the
+    # module-scoped query and the <5-rows widen-to-all-modules fallback, so
+    # the fallback can't reintroduce quarantined/enforced-module content.
+    from core.kb_eligibility import eligibility_sql_filter
+    _elig, _elig_params = eligibility_sql_filter()
+
     conn = _kb_sync_conn()
     try:
         if module and module not in ("AUTO", "All", "Other", ""):
             rows = conn.execute(
-                "SELECT * FROM kb_tc_index WHERE module=? ORDER BY created_at DESC LIMIT 2000",
-                (module,)
+                f"SELECT * FROM kb_tc_index WHERE module=?{_elig}{_DESIGN_REF_EXCLUSION} "
+                f"ORDER BY created_at DESC LIMIT 2000",
+                [module] + _elig_params
             ).fetchall()
             if len(rows) < 5:
                 rows = conn.execute(
-                    "SELECT * FROM kb_tc_index ORDER BY created_at DESC LIMIT 2000"
+                    f"SELECT * FROM kb_tc_index WHERE 1=1{_elig}{_DESIGN_REF_EXCLUSION} "
+                    f"ORDER BY created_at DESC LIMIT 2000",
+                    _elig_params
                 ).fetchall()
         else:
             rows = conn.execute(
-                "SELECT * FROM kb_tc_index ORDER BY created_at DESC LIMIT 2000"
+                f"SELECT * FROM kb_tc_index WHERE 1=1{_elig}{_DESIGN_REF_EXCLUSION} "
+                f"ORDER BY created_at DESC LIMIT 2000",
+                _elig_params
             ).fetchall()
     except Exception as e:
         logger.warning(f"KB index search failed: {e}")
@@ -1376,19 +1532,27 @@ def get_full_tc_by_name_sync(tc_name: str, module: str = "") -> Optional[dict]:
     index_test_cases_sync / the backfill script)."""
     if not tc_name:
         return None
+    # Wave 3 Packet 1A (ADR-076): same gated eligibility filter as
+    # search_test_cases_sync (global OR module-scoped). A semantic hit
+    # resolving to a non-eligible row returns None here, same as "not
+    # indexed" — every existing caller's `if full:` no-match handling
+    # already produces the correct GAP with zero caller-side changes.
+    from core.kb_eligibility import eligibility_sql_filter
+    _elig, _elig_params = eligibility_sql_filter()
     conn = _kb_sync_conn()
     try:
         if module:
             row = conn.execute(
-                "SELECT * FROM kb_tc_index WHERE tc_name=? AND module=? "
-                "ORDER BY created_at DESC LIMIT 1",
-                (tc_name, module),
+                f"SELECT * FROM kb_tc_index WHERE tc_name=? AND module=?{_elig}{_DESIGN_REF_EXCLUSION} "
+                f"ORDER BY created_at DESC LIMIT 1",
+                [tc_name, module] + _elig_params,
             ).fetchone()
             if row:
                 return dict(row)
         row = conn.execute(
-            "SELECT * FROM kb_tc_index WHERE tc_name=? ORDER BY created_at DESC LIMIT 1",
-            (tc_name,),
+            f"SELECT * FROM kb_tc_index WHERE tc_name=?{_elig}{_DESIGN_REF_EXCLUSION} "
+            f"ORDER BY created_at DESC LIMIT 1",
+            [tc_name] + _elig_params,
         ).fetchone()
         return dict(row) if row else None
     except Exception as e:
@@ -1407,11 +1571,17 @@ def find_tests_by_feature_tags_sync(module: str, feature_ids: list, limit: int =
     feature_ids = [f for f in (feature_ids or []) if f]
     if not feature_ids:
         return []
+    # Wave 3 Packet 1A (ADR-076): same gated eligibility filter (global OR
+    # module-scoped), applied before ORDER BY/LIMIT — release-impact
+    # mapping must not surface a quarantined/enforced-module test case as
+    # "existing coverage".
+    from core.kb_eligibility import eligibility_sql_filter
+    _elig, _elig_params = eligibility_sql_filter()
     conn = _kb_sync_conn()
     try:
         clauses = " OR ".join(["feature_tags LIKE ?"] * len(feature_ids))
-        params = [f'%"{fid}"%' for fid in feature_ids]
-        query = f"SELECT * FROM kb_tc_index WHERE ({clauses})"
+        params = [f'%"{fid}"%' for fid in feature_ids] + _elig_params
+        query = f"SELECT * FROM kb_tc_index WHERE ({clauses}){_elig}{_DESIGN_REF_EXCLUSION}"
         if module and module not in ("AUTO", "All", "Other", ""):
             query += " AND module=?"
             params.append(module)

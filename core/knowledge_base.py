@@ -230,9 +230,14 @@ class KnowledgeBase:
                 hits = []
             tc["taxonomy_l3"] = [f"{h['pillar']} > {h['l1']} > {h['l2']} > {h['l3']}" for h in hits]
 
-    def _activate_tg_entry(self, entry: dict) -> str:
+    def _activate_tg_entry(self, entry: dict, actor=None) -> str:
         """Make a test_generation entry live: write to KB dir, seed KG, embed.
-        Called on direct save and on SME approval of a queued entry."""
+        Called on direct save and on SME approval of a queued entry.
+        `actor` (reviewer id, when known) is only used for the eligibility
+        sync's audit trail — return type/value are unchanged (kb_id str) to
+        preserve save_test_generation()'s existing contract; the eligibility
+        sync result is stashed on self._last_sync_result for callers (namely
+        approve_entry) that need to know whether it succeeded."""
         kb_id   = entry["kb_id"]
         module  = entry.get("meta", {}).get("module", "Other")
         release = entry.get("meta", {}).get("oracle_release", "AUTO")
@@ -264,6 +269,19 @@ class KnowledgeBase:
             )
         except Exception as _idx_err:
             logger.debug(f"KB TC indexing skipped: {_idx_err}")
+        # Wave 3 Packet 1A (ADR-076): synchronize eligibility for the row(s)
+        # just indexed. Single hook point covers both save_test_generation
+        # (direct save) and approve_entry's queued-entry promotion — rows
+        # start at the schema default PENDING_REVIEW and this call
+        # immediately classifies them per the KB JSON state just written.
+        self._last_sync_result = None
+        try:
+            from core.kb_eligibility import sync_eligibility_for_kb_entry
+            self._last_sync_result = sync_eligibility_for_kb_entry(
+                kb_id, actor=(actor if actor is not None else "system"), source="kb_review_sync"
+            )
+        except Exception as _sync_err:
+            logger.debug(f"KB eligibility sync skipped: {_sync_err}")
         logger.info(f"KB saved test_generation {kb_id[:8]} ({module}/{release})")
         return kb_id
 
@@ -1027,6 +1045,32 @@ class KnowledgeBase:
         except ImportError:
             audit_log = None  # type: ignore[assignment]
 
+        # Wave 3 Packet 1A (ADR-076): durable review-sync operations. An
+        # unresolved (PENDING/FAILED) REJECT on this kb_entry_id refuses
+        # approval outright — approval must never bypass an unresolved
+        # rejection in one call; it can only be resolved or explicitly
+        # cancelled through a separate, dedicated, audited operation.
+        try:
+            from core.kb_eligibility import (
+                get_unresolved_operation, create_operation,
+                mark_operation_completed, mark_operation_failed,
+            )
+        except ImportError:
+            get_unresolved_operation = create_operation = None
+            mark_operation_completed = mark_operation_failed = None
+
+        if get_unresolved_operation:
+            _unresolved = get_unresolved_operation(kb_id, "REJECT")
+            if _unresolved:
+                logger.warning(
+                    "KB %s approval refused: unresolved REJECT operation %s (state=%s) — "
+                    "resolve or cancel it first, approval cannot bypass an unresolved rejection.",
+                    kb_id[:8], _unresolved["operation_id"], _unresolved["state"]
+                )
+                return False
+
+        op_id = create_operation(kb_id, "APPROVE", reviewer_id) if create_operation else None
+
         # ── Queued entry → promote to live KB ────────────────────────────────
         if SUBDIR_RQ.exists():
             for f in SUBDIR_RQ.glob("*.json"):
@@ -1042,6 +1086,8 @@ class KnowledgeBase:
                                            if tc.get("tc_name") in keep]
                 if not data.get("test_cases"):
                     logger.warning("KB approve %s: no test cases selected", kb_id[:8])
+                    if mark_operation_failed and op_id:
+                        mark_operation_failed(op_id, "no test cases selected")
                     return False
                 data["verified_by_human"] = True
                 data["review_status"] = "approved"
@@ -1051,8 +1097,22 @@ class KnowledgeBase:
                 data["reviewed_by"]  = reviewer_id
                 data["reviewed_at"]  = datetime.now(timezone.utc).isoformat()
                 data["summary"]["test_cases_count"] = len(data["test_cases"])
-                self._activate_tg_entry(data)
+                try:
+                    self._activate_tg_entry(data, actor=reviewer_id)
+                except Exception as _act_err:
+                    logger.error("KB %s approval failed during activation: %s", kb_id[:8], _act_err)
+                    if mark_operation_failed and op_id:
+                        mark_operation_failed(op_id, str(_act_err))
+                    return False
                 f.unlink()  # remove from queue — now live in test_generation/
+                _sync_result = getattr(self, "_last_sync_result", None)
+                if op_id:
+                    if _sync_result and _sync_result.get("ok"):
+                        mark_operation_completed(op_id)
+                    elif _sync_result:
+                        mark_operation_failed(op_id, _sync_result.get("error") or "eligibility sync failed")
+                    else:
+                        mark_operation_completed(op_id)
                 if audit_log:
                     audit_log(AuditEvent.KB_APPROVE, user_id=reviewer_id,
                               resource_id=kb_id,
@@ -1076,7 +1136,31 @@ class KnowledgeBase:
                     data["review_notes"] = notes
                     data["reviewed_by"]  = reviewer_id
                     data["reviewed_at"]  = datetime.now(timezone.utc).isoformat()
-                    f.write_text(json.dumps(data, indent=2, default=str))
+                    try:
+                        f.write_text(json.dumps(data, indent=2, default=str))
+                    except Exception as _write_err:
+                        logger.error(
+                            "KB %s approval JSON write failed — index left non-eligible, "
+                            "operation marked FAILED for retry: %s", kb_id[:8], _write_err
+                        )
+                        if mark_operation_failed and op_id:
+                            mark_operation_failed(op_id, str(_write_err))
+                        return False
+                    _sync_result = None
+                    try:
+                        from core.kb_eligibility import sync_eligibility_for_kb_entry
+                        _sync_result = sync_eligibility_for_kb_entry(
+                            kb_id, actor=reviewer_id, source="kb_review_sync"
+                        )
+                    except Exception as _sync_err:
+                        logger.debug(f"KB eligibility sync skipped: {_sync_err}")
+                    if op_id:
+                        if _sync_result and _sync_result.get("ok"):
+                            mark_operation_completed(op_id)
+                        elif _sync_result:
+                            mark_operation_failed(op_id, _sync_result.get("error") or "eligibility sync failed")
+                        else:
+                            mark_operation_completed(op_id)
                     if audit_log:
                         audit_log(AuditEvent.KB_APPROVE, user_id=reviewer_id,
                                   resource_id=kb_id, metadata={"notes": notes[:200]})
@@ -1084,6 +1168,8 @@ class KnowledgeBase:
                     return True
                 except Exception:
                     continue
+        if mark_operation_failed and op_id:
+            mark_operation_failed(op_id, "kb_id not found in any KB directory")
         return False
 
     def increment_usage_count(self, kb_id: str) -> bool:
@@ -1122,6 +1208,26 @@ class KnowledgeBase:
         except ImportError:
             audit_log = None  # type: ignore[assignment]
 
+        # Wave 3 Packet 1A (ADR-076): durable, fail-safe rejection ordering —
+        # quarantine the index FIRST (unconditionally, independent of KB
+        # JSON), THEN write the rejected KB JSON. If the JSON write fails
+        # below, the rows are already QUARANTINED from this call — content
+        # stays hidden either way, and the operation is recorded FAILED for
+        # retry/reconciliation rather than silently lost.
+        try:
+            from core.kb_eligibility import (
+                create_operation, mark_operation_completed, mark_operation_failed,
+                force_quarantine, sync_eligibility_for_kb_entry,
+            )
+        except ImportError:
+            create_operation = mark_operation_completed = mark_operation_failed = None
+            force_quarantine = sync_eligibility_for_kb_entry = None
+
+        op_id = create_operation(kb_id, "REJECT", reviewer_id) if create_operation else None
+        if force_quarantine:
+            force_quarantine(kb_id, reason="kb_review_rejected_pending_json",
+                              actor=reviewer_id, source="kb_review_sync")
+
         # ── Queued entry → mark rejected, never activates ─────────────────────
         if SUBDIR_RQ.exists():
             for f in SUBDIR_RQ.glob("*.json"):
@@ -1135,7 +1241,24 @@ class KnowledgeBase:
                 data["reject_reason"] = reason
                 data["reviewed_by"]   = reviewer_id
                 data["reviewed_at"]   = datetime.now(timezone.utc).isoformat()
-                f.write_text(json.dumps(data, indent=2, default=str))
+                try:
+                    f.write_text(json.dumps(data, indent=2, default=str))
+                except Exception as _write_err:
+                    logger.error(
+                        "KB %s reject JSON write failed — rows remain QUARANTINED, "
+                        "operation marked FAILED for retry: %s", kb_id[:8], _write_err
+                    )
+                    if mark_operation_failed and op_id:
+                        mark_operation_failed(op_id, str(_write_err))
+                    return False
+                if op_id and sync_eligibility_for_kb_entry:
+                    _r = sync_eligibility_for_kb_entry(kb_id, actor=reviewer_id, source="kb_review_sync")
+                    if _r.get("ok"):
+                        mark_operation_completed(op_id)
+                    else:
+                        mark_operation_failed(op_id, _r.get("error") or "sync failed")
+                elif op_id:
+                    mark_operation_completed(op_id)
                 if audit_log:
                     audit_log(AuditEvent.KB_REJECT, user_id=reviewer_id,
                               resource_id=kb_id, metadata={"reason": reason[:200]})
@@ -1156,7 +1279,24 @@ class KnowledgeBase:
                     data["reject_reason"] = reason
                     data["reviewed_by"]   = reviewer_id
                     data["reviewed_at"]   = datetime.now(timezone.utc).isoformat()
-                    f.write_text(json.dumps(data, indent=2, default=str))
+                    try:
+                        f.write_text(json.dumps(data, indent=2, default=str))
+                    except Exception as _write_err:
+                        logger.error(
+                            "KB %s reject JSON write failed — rows remain QUARANTINED, "
+                            "operation marked FAILED for retry: %s", kb_id[:8], _write_err
+                        )
+                        if mark_operation_failed and op_id:
+                            mark_operation_failed(op_id, str(_write_err))
+                        return False
+                    if op_id and sync_eligibility_for_kb_entry:
+                        _r = sync_eligibility_for_kb_entry(kb_id, actor=reviewer_id, source="kb_review_sync")
+                        if _r.get("ok"):
+                            mark_operation_completed(op_id)
+                        else:
+                            mark_operation_failed(op_id, _r.get("error") or "sync failed")
+                    elif op_id:
+                        mark_operation_completed(op_id)
                     if audit_log:
                         audit_log(AuditEvent.KB_REJECT, user_id=reviewer_id,
                                   resource_id=kb_id, metadata={"reason": reason[:200]})
@@ -1164,6 +1304,8 @@ class KnowledgeBase:
                     return True
                 except Exception:
                     continue
+        if mark_operation_failed and op_id:
+            mark_operation_failed(op_id, "kb_id not found in any KB directory — JSON write never attempted")
         return False
 
     def import_from_json(self, file_bytes: bytes, entry_type: str) -> str:

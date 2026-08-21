@@ -82,6 +82,18 @@ class AuditEvent(str, Enum):
     AUTOMATION_OBJECT_CREATE          = "automation_object_create"
     AUTOMATION_OBJECT_LOCATORS_UPDATE = "automation_object_locators_update"
     AUTOMATION_OBJECT_VERIFY          = "automation_object_verify"
+    # KB eligibility lifecycle (Wave 3 Packet 1A, ADR-076) — reuses this
+    # table rather than a new one; kb_review_sync_operations and
+    # kb_eligibility_migration_snapshot stay as separate MUTABLE state
+    # tables (rows get updated/read back), so every meaningful transition
+    # on them is additionally mirrored here for the permanent record.
+    KB_ELIGIBILITY_SYNC                = "kb_eligibility_sync"
+    KB_ELIGIBILITY_SYNC_FAILED         = "kb_eligibility_sync_failed"
+    KB_ELIGIBILITY_RECONCILE           = "kb_eligibility_reconcile"
+    KB_ELIGIBILITY_BACKFILL            = "kb_eligibility_backfill"
+    KB_ELIGIBILITY_ROLLBACK            = "kb_eligibility_rollback"
+    KB_ELIGIBILITY_OVERRIDE_EXPIRED    = "kb_eligibility_override_expired"
+    KB_ELIGIBILITY_QUARANTINE_VIEWED   = "kb_eligibility_quarantine_viewed"
 
 
 def audit_log(
@@ -133,14 +145,18 @@ async def get_audit_log(
     user_id: Optional[int] = None,
     project_id: Optional[str] = None,
     event_type: Optional[str] = None,
+    resource_id: Optional[str] = None,
     limit: int = 200,
 ) -> list:
-    """Query the audit log. Supports filtering by user, project, and event
-    type. Callers that need tenant-scoped results MUST pass project_id
-    explicitly — this function applies whatever filter it's given but does
-    not itself decide what a caller is authorized to see (matches the
-    convention every other project-scoped read in this codebase follows;
-    the route layer is responsible for the actual authorization check)."""
+    """Query the audit log. Supports filtering by user, project, event
+    type, and resource_id (added for Wave 3 Packet 1A — lets a caller query
+    by kb_entry_id or a backfill run_id directly instead of filtering
+    client-side). Callers that need tenant-scoped results MUST pass
+    project_id explicitly — this function applies whatever filter it's
+    given but does not itself decide what a caller is authorized to see
+    (matches the convention every other project-scoped read in this
+    codebase follows; the route layer is responsible for the actual
+    authorization check)."""
     clauses, params = [], []
     if user_id is not None:
         clauses.append("user_id = ?"); params.append(user_id)
@@ -148,6 +164,8 @@ async def get_audit_log(
         clauses.append("project_id = ?"); params.append(project_id)
     if event_type:
         clauses.append("event = ?"); params.append(event_type)
+    if resource_id:
+        clauses.append("resource_id = ?"); params.append(resource_id)
 
     where = ("WHERE " + " AND ".join(clauses)) if clauses else ""
     params.append(limit)
