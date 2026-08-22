@@ -293,6 +293,18 @@ _API_KEY_RE = re.compile(
     r'sk-ant-api\S+|sk-ant-\S+|gsk_\S+|sk-or-v1-\S+|AIza\S+',
     re.IGNORECASE
 )
+# Pre-push hardening: known-provider key prefixes above only redact a
+# credential the codebase recognizes by shape. An HTTP client exception
+# (requests/httpx/an SDK's own error string) commonly embeds the request's
+# actual Authorization header verbatim — "Authorization: Bearer <token>" or
+# "Authorization: Basic <credentials>" — regardless of which provider or
+# token shape it is. This pattern redacts the credential portion of any
+# such header found in error text, independent of _API_KEY_RE's provider
+# allowlist.
+_AUTH_HEADER_RE = re.compile(
+    r'(authorization["\']?\s*[:=]\s*["\']?)(bearer|basic|token)\s+[^\s"\',)}]+',
+    re.IGNORECASE
+)
 
 
 def _safe_params(params: dict) -> dict:
@@ -305,10 +317,18 @@ def _safe_params(params: dict) -> dict:
 
 
 def _sanitize_error(msg: str) -> str:
-    """Strip API key patterns from error strings before storing or returning."""
+    """Strip API key and Authorization-header patterns from error strings
+    before storing or returning them. Used for job.error/job.message
+    everywhere, and — per the pre-push hardening review — for every write
+    to execution_runs.observed_message (see run_execution_job and
+    run_flow_execution_job below), which previously stored raw exception
+    text (str(e)) unsanitized even though the parallel job.error field on
+    the same exception was already redacted."""
     if not msg:
         return msg
-    return _API_KEY_RE.sub("[REDACTED]", str(msg))
+    s = _API_KEY_RE.sub("[REDACTED]", str(msg))
+    s = _AUTH_HEADER_RE.sub(lambda m: f"{m.group(1)}{m.group(2)} [REDACTED]", s)
+    return s
 
 
 def _resolve_release_phase(project: dict) -> Optional[str]:
@@ -1140,6 +1160,12 @@ async def run_execution_job(job_id: str, run_id: str, project_id: int, tc_entity
         _update_job(job, JobStatus.ANALYZING, 30, "Running automated test steps...")
         result = await asyncio.to_thread(run_execution, run_id, executable_test, adapter, artifact_dir,
                                           None, str(project_id))
+        # Pre-push hardening: automation/runner.py can set observed_message
+        # from a raw caught exception (str(e)) or a step's error_message,
+        # either of which may embed request/auth details. Sanitize once
+        # here so every downstream use (complete_execution_run below AND
+        # create_execution_record's notes=) gets the redacted value.
+        result["observed_message"] = _sanitize_error(result.get("observed_message", ""))
 
         _update_job(job, JobStatus.BUILDING, 80, "Recording evidence...")
         for sr in result["step_results"]:
@@ -1222,7 +1248,8 @@ async def run_execution_job(job_id: str, run_id: str, project_id: int, tc_entity
         job.error = _sanitize_error(str(e))
         job.progress = 0
         job.message = f"Failed: {_sanitize_error(str(e))}"
-        await _db.complete_execution_run(run_id=run_id, overall_status="ERROR", observed_message=str(e))
+        await _db.complete_execution_run(run_id=run_id, overall_status="ERROR",
+                                          observed_message=_sanitize_error(str(e)))
         await _db.upsert_job(job, user_id)
         logger.exception(f"[Job {job_id[:8]}] Automated execution job failed: {e}")
 
@@ -1247,6 +1274,10 @@ async def run_flow_execution_job(job_id: str, run_id: str, project_id: int, vers
             project_id=project_id, version_id=version_id, run_id=run_id,
             triggered_by=user_id, environment=environment,
         )
+        # Pre-push hardening: same rationale as run_execution_job above —
+        # sanitize once here so every downstream use of observed_message
+        # gets the redacted value.
+        result["observed_message"] = _sanitize_error(result.get("observed_message", ""))
 
         _update_job(job, JobStatus.BUILDING, 80, "Recording evidence...")
         steps_by_no = {s["step_no"]: s for s in result.get("steps", [])}
@@ -1283,7 +1314,8 @@ async def run_flow_execution_job(job_id: str, run_id: str, project_id: int, vers
         job.error = _sanitize_error(str(e))
         job.progress = 0
         job.message = f"Failed: {_sanitize_error(str(e))}"
-        await _db.complete_execution_run(run_id=run_id, overall_status="ERROR", observed_message=str(e))
+        await _db.complete_execution_run(run_id=run_id, overall_status="ERROR",
+                                          observed_message=_sanitize_error(str(e)))
         await _db.upsert_job(job, user_id)
         logger.exception(f"[Job {job_id[:8]}] Flow execution job failed: {e}")
 
@@ -1841,49 +1873,22 @@ async def cost_and_rate_gate(request: Request, call_next):
 
 @app.get("/health")
 async def health():
-    # Wave 3 Packet 1A (ADR-076): requested/actual enforcement state (both
-    # global and module-scoped), readiness, pending counts, and affected
-    # modules — so an operator (or monitoring) can see at a glance whether
-    # KB eligibility enforcement is live and whether any legacy content is
-    # still unclassified. Live recheck each call (cheap COUNT queries), not
-    # a startup snapshot, so drift after boot is still visible here.
-    kb_eligibility = {
-        "globally_requested": bool(settings.enforce_kb_eligibility),
-        # Startup (see lifespan()) already refuses to boot with either the
-        # global flag or a listed module unready, so "active" is trustworthy
-        # as the raw setting for the lifetime of this process — it never
-        # silently falls back to unfiltered.
-        "globally_active": bool(settings.enforce_kb_eligibility),
-    }
-    try:
-        from core.kb_eligibility import (
-            check_eligibility_readiness, get_enforced_modules, check_module_eligibility_readiness,
-        )
-        readiness = await asyncio.to_thread(check_eligibility_readiness)
-        kb_eligibility["ready"] = readiness["ready"]  # repo-wide (global-mode) readiness
-        kb_eligibility["pending_review_count"] = readiness["pending_review_count"]
-        kb_eligibility["affected_modules"] = list(readiness["pending_by_module"].keys())
-
-        enforced_modules = sorted(get_enforced_modules())
-        kb_eligibility["enforced_modules"] = enforced_modules
-        ready_modules, unready_modules, pending_by_enforced_module = [], [], {}
-        for _m in enforced_modules:
-            _mr = await asyncio.to_thread(check_module_eligibility_readiness, _m)
-            (ready_modules if _mr["ready"] else unready_modules).append(_m)
-            pending_by_enforced_module[_m] = _mr["pending_review_count"]
-        kb_eligibility["ready_modules"] = ready_modules
-        kb_eligibility["unready_modules"] = unready_modules
-        kb_eligibility["pending_by_enforced_module"] = pending_by_enforced_module
-    except Exception as _kb_elig_err:
-        kb_eligibility["error"] = str(_kb_elig_err)
-
+    """Unauthenticated infrastructure health check — deliberately minimal.
+    Pre-push hardening: this route previously also returned KB-eligibility
+    governance internals (which modules are unready, pending-review counts,
+    the full affected-module list) to ANY unauthenticated caller. That
+    detail now lives behind GET /api/admin/kb/eligibility-health (RBAC:
+    Permission.MANAGE_INGESTION), the same gate every other KB admin route
+    in this file uses. A basic infra check doesn't need that detail anyway:
+    lifespan() already refuses to boot the process at all (see below) if
+    enforcement is on for an unready scope, so a 200 here already implies
+    eligibility was fine at startup."""
     return {
         "status": "ok",
         "version": "1.3.0",
         "current_release": CURRENT_RELEASE,
         "supported_providers": list(ALLOWED_PROVIDERS),
         "supported_formats": list(ALLOWED_EXTENSIONS),
-        "kb_eligibility": kb_eligibility,
     }
 
 
@@ -7252,6 +7257,51 @@ async def get_kb_eligibility_audit(
     entries = await get_audit_log(resource_id=resource_id, limit=min(limit, 500))
     entries = [e for e in entries if str(e.get("event", "")).startswith("kb_eligibility")]
     return {"entries": entries, "count": len(entries)}
+
+
+@app.get("/api/admin/kb/eligibility-health")
+async def get_kb_eligibility_health(
+    current_user: dict = Depends(require_permission(Permission.MANAGE_INGESTION)),
+):
+    """Pre-push hardening: the KB-eligibility governance detail (requested/
+    active enforcement state, readiness, pending counts, affected/unready
+    modules) that GET /health used to expose to any unauthenticated caller.
+    Moved here behind the same RBAC gate (Permission.MANAGE_INGESTION) as
+    every other KB admin route — GET /api/admin/kb/quarantine,
+    /design-references, /eligibility-audit. Live recheck each call (cheap
+    COUNT queries), not a startup snapshot, so drift after boot is still
+    visible here."""
+    kb_eligibility = {
+        "globally_requested": bool(settings.enforce_kb_eligibility),
+        # Startup (see lifespan()) already refuses to boot with either the
+        # global flag or a listed module unready, so "active" is trustworthy
+        # as the raw setting for the lifetime of this process — it never
+        # silently falls back to unfiltered.
+        "globally_active": bool(settings.enforce_kb_eligibility),
+    }
+    try:
+        from core.kb_eligibility import (
+            check_eligibility_readiness, get_enforced_modules, check_module_eligibility_readiness,
+        )
+        readiness = await asyncio.to_thread(check_eligibility_readiness)
+        kb_eligibility["ready"] = readiness["ready"]  # repo-wide (global-mode) readiness
+        kb_eligibility["pending_review_count"] = readiness["pending_review_count"]
+        kb_eligibility["affected_modules"] = list(readiness["pending_by_module"].keys())
+
+        enforced_modules = sorted(get_enforced_modules())
+        kb_eligibility["enforced_modules"] = enforced_modules
+        ready_modules, unready_modules, pending_by_enforced_module = [], [], {}
+        for _m in enforced_modules:
+            _mr = await asyncio.to_thread(check_module_eligibility_readiness, _m)
+            (ready_modules if _mr["ready"] else unready_modules).append(_m)
+            pending_by_enforced_module[_m] = _mr["pending_review_count"]
+        kb_eligibility["ready_modules"] = ready_modules
+        kb_eligibility["unready_modules"] = unready_modules
+        kb_eligibility["pending_by_enforced_module"] = pending_by_enforced_module
+    except Exception as _kb_elig_err:
+        kb_eligibility["error"] = str(_kb_elig_err)
+
+    return kb_eligibility
 
 
 @app.get("/api/telemetry/dashboard")

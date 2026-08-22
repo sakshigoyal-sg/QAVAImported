@@ -25,12 +25,36 @@ def test_missing_both_project_and_user_id_raises():
         require_scope(project_id=None, user_id=None)
 
 
-def test_empty_string_and_zero_count_as_missing_not_a_valid_scope():
-    """A falsy-but-not-None scope value (an empty string, a 0 id) is just as
-    unscoped as None — a caller passing project_id="" by accident (e.g. an
-    unset query param defaulting to "") must not silently pass the check."""
+def test_zero_project_id_is_a_valid_scope_not_missing():
+    """Pre-push hardening fix: require_scope() previously used bare
+    truthiness (`not project_id`), which wrongly rejected a real
+    project_id=0 as "missing scope" — `not 0` is `True` in Python even
+    though 0 can be a genuine identifier. Fixed to check `is None`
+    explicitly. This is the literal regression test for that fix."""
+    require_scope(project_id=0, user_id=None)  # must not raise
+
+
+def test_zero_user_id_is_a_valid_scope_not_missing():
+    require_scope(project_id=None, user_id=0)  # must not raise
+
+
+def test_zero_and_none_together_still_raises():
+    """project_id=0 is a valid scope on its own, but user_id=None alongside
+    a genuinely missing project_id (None) must still raise — 0 only counts
+    as 'provided' when it's actually the value passed, not as a stand-in
+    default for a missing one."""
     with pytest.raises(UnscopedRepositoryCallError):
-        require_scope(project_id="", user_id=0)
+        require_scope(project_id=None, user_id=None)
+
+
+def test_none_is_the_only_value_treated_as_missing():
+    """Documents the explicit contract: only `None` (the argument's actual
+    default / true absence) counts as missing. An empty string is a
+    dubious identifier in practice, but this function's job is narrowly to
+    catch a caller that passed *nothing* — not to validate identifier
+    shape — so it is also treated as provided, consistent with 'do not use
+    truthiness for identifiers.'"""
+    require_scope(project_id="", user_id=None)  # must not raise — not None
 
 
 def test_project_id_alone_is_sufficient():

@@ -32,14 +32,23 @@ class UnscopedRepositoryCallError(RuntimeError):
 def require_scope(*, project_id=None, user_id=None, operation: str = "") -> None:
     """Call at the top of any repository-layer operation on tenant-scoped
     data, before running the query. Raises UnscopedRepositoryCallError if
-    neither project_id nor user_id is provided — a falsy value (None, "",
-    0) counts as missing, since none of those are real scope identifiers.
-    A caller with a legitimate global/unscoped operation (e.g. looking up a
-    user by email during login, or a SYSTEM-domain bootstrap query) should
-    not call this at all, not call it with a placeholder value to satisfy
-    it — this function only exists to catch the case where scoping was
-    *meant* to happen and didn't, not to be worked around."""
-    if not project_id and not user_id:
+    neither project_id nor user_id is provided — "provided" means not
+    `None`, checked explicitly rather than by truthiness. A legitimate
+    identifier of `0` (or an empty-string id, however unlikely) must pass
+    this check; only the complete absence of a value (`None`, the default)
+    counts as missing. An earlier version of this function used bare
+    truthiness (`not project_id`), which would have wrongly rejected a real
+    `user_id=0` or `project_id=0` as "missing scope" — fixed before any
+    call site started depending on the wrong behavior (see the pre-push
+    hardening review that caught this; no domain has an operation-level
+    repository wired to call this yet, so nothing downstream needed
+    updating). A caller with a legitimate global/unscoped operation (e.g.
+    looking up a user by email during login, or a SYSTEM-domain bootstrap
+    query) should not call this at all, not call it with a placeholder
+    value to satisfy it — this function only exists to catch the case
+    where scoping was *meant* to happen and didn't, not to be worked
+    around."""
+    if project_id is None and user_id is None:
         suffix = f" ({operation})" if operation else ""
         raise UnscopedRepositoryCallError(
             f"repository call{suffix} must be scoped by project_id or "
