@@ -29,26 +29,36 @@ class UnscopedRepositoryCallError(RuntimeError):
     were a legitimate empty result."""
 
 
+def _is_missing_scope_value(value) -> bool:
+    """A scope identifier is "missing" if it's `None`, or a string that's
+    empty/whitespace-only. Anything else — including numeric `0`, which is
+    falsy but a perfectly legitimate id — counts as provided. Truthiness
+    alone (`not value`) is deliberately NOT used: it would reject a real
+    `user_id=0`/`project_id=0` as missing, which is exactly the bug an
+    earlier version of this function had (see require_scope()'s history —
+    first fixed to `is None` only, which then let a blank/whitespace
+    string like " " slip through as "provided" since it isn't `None`
+    either; this function is the corrected, complete check)."""
+    if value is None:
+        return True
+    if isinstance(value, str) and not value.strip():
+        return True
+    return False
+
+
 def require_scope(*, project_id=None, user_id=None, operation: str = "") -> None:
     """Call at the top of any repository-layer operation on tenant-scoped
     data, before running the query. Raises UnscopedRepositoryCallError if
     neither project_id nor user_id is provided — "provided" means not
-    `None`, checked explicitly rather than by truthiness. A legitimate
-    identifier of `0` (or an empty-string id, however unlikely) must pass
-    this check; only the complete absence of a value (`None`, the default)
-    counts as missing. An earlier version of this function used bare
-    truthiness (`not project_id`), which would have wrongly rejected a real
-    `user_id=0` or `project_id=0` as "missing scope" — fixed before any
-    call site started depending on the wrong behavior (see the pre-push
-    hardening review that caught this; no domain has an operation-level
-    repository wired to call this yet, so nothing downstream needed
-    updating). A caller with a legitimate global/unscoped operation (e.g.
-    looking up a user by email during login, or a SYSTEM-domain bootstrap
-    query) should not call this at all, not call it with a placeholder
-    value to satisfy it — this function only exists to catch the case
-    where scoping was *meant* to happen and didn't, not to be worked
-    around."""
-    if project_id is None and user_id is None:
+    missing per _is_missing_scope_value() above: `None` and blank/
+    whitespace-only strings count as missing; a legitimate numeric `0`
+    identifier counts as provided. A caller with a legitimate global/
+    unscoped operation (e.g. looking up a user by email during login, or a
+    SYSTEM-domain bootstrap query) should not call this at all, not call it
+    with a placeholder value to satisfy it — this function only exists to
+    catch the case where scoping was *meant* to happen and didn't, not to
+    be worked around."""
+    if _is_missing_scope_value(project_id) and _is_missing_scope_value(user_id):
         suffix = f" ({operation})" if operation else ""
         raise UnscopedRepositoryCallError(
             f"repository call{suffix} must be scoped by project_id or "

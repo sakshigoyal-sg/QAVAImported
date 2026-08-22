@@ -47,14 +47,35 @@ def test_zero_and_none_together_still_raises():
         require_scope(project_id=None, user_id=None)
 
 
-def test_none_is_the_only_value_treated_as_missing():
-    """Documents the explicit contract: only `None` (the argument's actual
-    default / true absence) counts as missing. An empty string is a
-    dubious identifier in practice, but this function's job is narrowly to
-    catch a caller that passed *nothing* — not to validate identifier
-    shape — so it is also treated as provided, consistent with 'do not use
-    truthiness for identifiers.'"""
-    require_scope(project_id="", user_id=None)  # must not raise — not None
+def test_blank_string_project_id_counts_as_missing():
+    """Follow-up fix: `is None` alone let a blank/whitespace-only string
+    slip through as "provided" since "" isn't None — but a caller passing
+    project_id="" (e.g. an unset query param defaulting to empty string)
+    has the exact same bug this primitive exists to catch. Numeric 0
+    stays valid (see test_zero_*_is_a_valid_scope_not_missing above);
+    only string values are checked for blankness."""
+    with pytest.raises(UnscopedRepositoryCallError):
+        require_scope(project_id="", user_id=None)
+
+
+def test_whitespace_only_string_counts_as_missing():
+    with pytest.raises(UnscopedRepositoryCallError):
+        require_scope(project_id="   ", user_id=None)
+
+
+def test_whitespace_only_user_id_counts_as_missing():
+    with pytest.raises(UnscopedRepositoryCallError):
+        require_scope(project_id=None, user_id="\t\n")
+
+
+def test_blank_and_zero_together_zero_still_wins():
+    """A blank string on one side must not poison a genuinely valid 0 on
+    the other — only when BOTH sides are missing does this raise."""
+    require_scope(project_id="", user_id=0)  # must not raise — user_id=0 is valid
+
+
+def test_non_blank_string_id_is_valid():
+    require_scope(project_id="proj-42", user_id=None)  # must not raise
 
 
 def test_project_id_alone_is_sufficient():
