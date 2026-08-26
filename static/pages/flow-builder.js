@@ -84,6 +84,7 @@ async function fbLoadProjects() {
     if (sel) sel.value = String(_fbProjectId);
     await fbLoadFlows();
     await fbLoadObjects();
+    await fbLoadOtmScenarioLibraryCard();
   } else {
     document.getElementById('fb-flow-list').innerHTML =
       '<div class="fb-empty-state">No projects you own yet — create one from Projects first (Flow Builder only works in projects you created).</div>';
@@ -98,6 +99,7 @@ async function fbOnProjectChange() {
   _fbSelectedVersion = null;
   await fbLoadFlows();
   await fbLoadObjects();
+  await fbLoadOtmScenarioLibraryCard();
   fbRenderDetail();
 }
 
@@ -572,3 +574,390 @@ function _fbEsc(s) {
   return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
 function _fbEscAttr(s) { return _fbEsc(s); }
+
+// ─────────────── Wave 3 Packet 1C — OTM Scenario Library ───────────────
+// Talks only to /api/copilot/projects/{id}/otm-scenario-library and its /overlay and
+// /journey-draft sub-routes (app.py, thin layer over
+// core/otm_scenario_library.py). Nothing here ever renders a Run/Automate
+// control — this collection is not executable, by design, regardless of
+// automation_design_classification. The 28-scenario collection and its
+// frozen conceptual journey are read-only; only the project-scoped journey
+// DRAFT (add/remove/replace/reorder/reset) and the environment-mapping
+// overlay are ever written here.
+
+let _fbOtmLibrary = null;           // full collection payload from the API
+let _fbOtmLibraryFilters = { journey: '', maturity: '', classification: '' };
+let _fbOtmLibrarySelectedId = null;
+let _fbOtmLibraryOverlayDraft = {};
+let _fbOtmLibraryAddSelection = '';
+
+const FB_OTM_BADGE_CLASS = {
+  DESIGN_ONLY: 'fb-draft',
+  SOURCE_VERIFIED: 'fb-approved',
+  AI_FUNCTIONAL_REVIEWED: 'fb-approved',
+  ENVIRONMENT_MAPPING_REQUIRED: 'fb-in-review',
+  BLOCKED_NEEDS_EVIDENCE: 'fb-retired',
+  AUTOMATION_DESIGN_CANDIDATE: 'fb-active',
+  SPLIT_SCOPE: 'fb-in-review',
+  NOT_A_CANDIDATE: 'fb-retired',
+};
+
+async function fbLoadOtmScenarioLibraryCard() {
+  const card = document.getElementById('fb-otm-scenario-library-card');
+  if (!_fbProjectId) { card?.classList.add('hidden'); return; }
+  try {
+    const res = await _apiFetch(`/api/copilot/projects/${_fbProjectId}/otm-scenario-library`);
+    if (!res.ok) { card?.classList.add('hidden'); _fbOtmLibrary = null; return; }
+    _fbOtmLibrary = await res.json();
+    card?.classList.remove('hidden');
+  } catch (e) {
+    console.error('[flow-builder] failed to load OTM Scenario Library:', e);
+    card?.classList.add('hidden');
+    _fbOtmLibrary = null;
+  }
+}
+
+async function fbOpenOtmScenarioLibrary() {
+  if (!_fbOtmLibrary) { await fbLoadOtmScenarioLibraryCard(); }
+  if (!_fbOtmLibrary) return;
+  _fbSelectedFlowId = null;
+  _fbOtmLibrarySelectedId = null;
+  _fbOtmLibraryOverlayDraft = { ..._fbOtmLibrary.project_overlay.overlay };
+  fbRenderFlowList();
+  fbRenderOtmLibraryDetail();
+}
+
+function _fbOtmLibraryFilteredScenarios() {
+  const { journey, maturity, classification } = _fbOtmLibraryFilters;
+  return (_fbOtmLibrary.scenarios || []).filter(s =>
+    (!journey || s.journey_name === journey) &&
+    (!maturity || s.source_maturity === maturity || s.ai_functional_review_status === maturity) &&
+    (!classification || s.automation_design_classification === classification)
+  );
+}
+
+function fbSetOtmLibraryFilter(field, value) {
+  _fbOtmLibraryFilters[field] = value;
+  fbRenderOtmLibraryDetail();
+}
+
+function fbSelectOtmLibraryScenario(canonicalId) {
+  _fbOtmLibrarySelectedId = canonicalId;
+  fbRenderOtmLibraryDetail();
+}
+
+function _fbOtmLibraryScenarioById(canonicalId) {
+  return (_fbOtmLibrary.scenarios || []).find(s => s.canonical_id === canonicalId) || null;
+}
+
+function fbRenderOtmLibraryDetail() {
+  const el = document.getElementById('fb-detail-panel');
+  if (!el || !_fbOtmLibrary) return;
+
+  const journeyNames = [...new Set((_fbOtmLibrary.scenarios || []).map(s => s.journey_name))];
+  const scenarios = _fbOtmLibraryFilteredScenarios();
+  const selected = _fbOtmLibraryScenarioById(_fbOtmLibrarySelectedId);
+  const totals = _fbOtmLibrary.classification_totals || {};
+  const draft = _fbOtmLibrary.project_journey_draft || { is_customized: false, steps: [] };
+  const draftSteps = draft.steps || [];
+
+  const usedIds = new Set(draftSteps.map(s => s.scenario_ref).filter(Boolean));
+  const addableScenarios = (_fbOtmLibrary.scenarios || []).filter(s => !usedIds.has(s.canonical_id));
+  const addableOptionsHtml = addableScenarios.map(s =>
+    `<option value="${_fbEscAttr(s.canonical_id)}">${_fbEsc(s.canonical_id)} — ${_fbEsc(s.title)}</option>`
+  ).join('');
+
+  const draftStepRows = draftSteps.map((step, i) => {
+    const scn = step.step_type === 'SCENARIO' ? _fbOtmLibraryScenarioById(step.scenario_ref) : null;
+    return `
+    <div class="fb-step-row" style="align-items:center;flex-wrap:wrap;">
+      <div style="width:26px;height:26px;border-radius:50%;background:${step.step_type === 'ORCHESTRATION_ONLY' ? '#e5e5e5' : 'var(--brand,#2f6fed)'};color:${step.step_type === 'ORCHESTRATION_ONLY' ? '#666' : '#fff'};display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0;">${i + 1}</div>
+      <div style="flex:1;min-width:160px;">
+        <div style="font-size:13px;font-weight:600;">${_fbEsc(step.step_label)}</div>
+        <div style="font-size:12px;color:var(--text-secondary,#666);">
+          ${step.step_type === 'ORCHESTRATION_ONLY'
+            ? 'ORCHESTRATION_ONLY — not a scenario entry'
+            : `<a href="#" onclick="fbSelectOtmLibraryScenario('${_fbEscAttr(step.scenario_ref)}');return false;">${_fbEsc(step.scenario_ref)}</a>${scn ? ` — ${_fbEsc(scn.title)}` : ''}`}
+        </div>
+      </div>
+      <div style="display:flex;gap:4px;flex-shrink:0;align-items:center;">
+        ${step.step_type === 'SCENARIO' ? `
+          <select id="fb-otm-replace-select-${_fbEscAttr(step.key)}" style="font-size:11px;padding:4px 6px;border:1px solid var(--border);border-radius:5px;max-width:160px;">
+            <option value="">Replace with…</option>
+            ${addableOptionsHtml}
+          </select>
+          <button class="btn-ghost" title="Replace" onclick="fbReplaceOtmLibraryDraftStep('${_fbEscAttr(step.key)}')">&#8646;</button>
+        ` : ''}
+        <button class="btn-ghost" title="Move up" ${i === 0 ? 'disabled' : ''} onclick="fbMoveOtmLibraryDraftStep('${_fbEscAttr(step.key)}', -1)">&uarr;</button>
+        <button class="btn-ghost" title="Move down" ${i === draftSteps.length - 1 ? 'disabled' : ''} onclick="fbMoveOtmLibraryDraftStep('${_fbEscAttr(step.key)}', 1)">&darr;</button>
+        ${step.step_type === 'SCENARIO' ? `
+          <button class="btn-ghost" title="Remove" onclick="fbRemoveOtmLibraryDraftStep('${_fbEscAttr(step.key)}')">&times;</button>
+        ` : ''}
+      </div>
+    </div>
+  `;
+  }).join('') || '<div class="fb-empty-state">No steps in this journey.</div>';
+
+  const scenarioRows = scenarios.map(s => `
+    <div class="fb-flow-list-item${s.canonical_id === _fbOtmLibrarySelectedId ? ' active' : ''}" onclick="fbSelectOtmLibraryScenario('${_fbEscAttr(s.canonical_id)}')">
+      <div style="font-weight:600;">${_fbEsc(s.canonical_id)}</div>
+      <div style="font-size:12px;margin-top:2px;">${_fbEsc(s.title)}</div>
+      <div class="fb-flow-module">${_fbEsc(s.journey_name)}</div>
+      <div style="margin-top:4px;display:flex;gap:4px;flex-wrap:wrap;">
+        <span class="status-badge ${FB_OTM_BADGE_CLASS[s.source_maturity] || ''}">${s.source_maturity}</span>
+        <span class="status-badge ${FB_OTM_BADGE_CLASS[s.ai_functional_review_status] || ''}">${s.ai_functional_review_status}</span>
+        <span class="status-badge ${FB_OTM_BADGE_CLASS[s.automation_design_classification] || ''}">${s.automation_design_classification}</span>
+      </div>
+    </div>
+  `).join('') || '<div class="fb-empty-state">No scenarios match this filter.</div>';
+
+  const inspector = selected ? `
+    <div class="card" style="margin-top:14px;">
+      <div class="card-title">${_fbEsc(selected.canonical_id)} — ${_fbEsc(selected.title)}</div>
+      <div style="font-size:13px;line-height:1.6;margin-top:8px;">
+        <div><strong>Journey:</strong> ${_fbEsc(selected.journey_name)}</div>
+        <div><strong>Oracle source:</strong> ${
+          selected.oracle_source_url
+            ? `<a href="${_fbEscAttr(selected.oracle_source_url)}" target="_blank" rel="noopener noreferrer">${_fbEsc(selected.oracle_source_title || selected.oracle_source_url)}</a>
+               (${_fbEsc(selected.source_release || '—')}, ${_fbEsc(selected.source_validation_status || 'NOT_DOCUMENTED')})`
+            : `<span style="color:var(--text-secondary,#666);">Source unavailable — ${_fbEsc(selected.source_validation_status || 'NOT_DOCUMENTED')} (no trusted docs.oracle.com citation resolved for this scenario)</span>`
+        }</div>
+        <div><strong>Business outcome:</strong> ${_fbEsc(selected.business_outcome)}</div>
+        <div><strong>OTM status:</strong> ${_fbEsc(selected.otm_status_group)} / ${_fbEsc(selected.otm_status_code)}</div>
+        <div><strong>Integration response:</strong> ${_fbEsc(selected.integration_response)}</div>
+        <div><strong>Trigger:</strong> ${_fbEsc(selected.trigger_text)}</div>
+        <div><strong>Evidence required:</strong> ${_fbEsc(selected.evidence_required || '—')}</div>
+        <div><strong>Configuration dependencies:</strong> ${(selected.configuration_dependencies || []).map(_fbEsc).join(', ') || '—'}</div>
+        <div><strong>Version dependency:</strong> ${_fbEsc(selected.version_dependency || '—')}</div>
+        ${selected.blocking_reason ? `<div style="margin-top:6px;color:#b00;"><strong>Blocking reason:</strong> ${_fbEsc(selected.blocking_reason)}</div>` : ''}
+        <div style="margin-top:8px;"><span class="status-badge fb-retired">Not executable</span></div>
+      </div>
+    </div>
+  ` : '<div class="fb-empty-state" style="margin-top:14px;">Select a scenario to inspect its title, Oracle source, evidence, and dependencies.</div>';
+
+  const overlay = _fbOtmLibrary.project_overlay || { completed_fields: [], missing_fields: [] };
+  const overlayFields = [...(overlay.completed_fields || []), ...(overlay.missing_fields || [])].sort();
+  const overlayRows = overlayFields.map(f => `
+    <div style="display:flex;gap:8px;align-items:center;margin-bottom:6px;">
+      <span style="width:8px;height:8px;border-radius:50%;flex-shrink:0;background:${(overlay.completed_fields || []).includes(f) ? '#2e9e5b' : '#ddd'};"></span>
+      <label style="font-size:12px;width:170px;flex-shrink:0;color:var(--text-secondary,#666);">${_fbEsc(f)}</label>
+      <input type="text" data-otm-overlay-field="${_fbEscAttr(f)}" value="${_fbEscAttr(_fbOtmLibraryOverlayDraft[f] || '')}" style="flex:1;font-size:12px;padding:5px 8px;border:1px solid var(--border);border-radius:5px;" />
+    </div>
+  `).join('');
+
+  el.innerHTML = `
+    <div class="card">
+      <div class="card-title">OTM Scenario Library — Global 3PL and Transportation Operations</div>
+      <div style="font-size:13px;margin-top:6px;color:var(--text-secondary,#666);">
+        Source-grounded Oracle Transportation Management scenarios for global 3PL and transportation
+        operations, covering order ingestion, planning, tendering, shipment execution, tracking,
+        exceptions and freight settlement.
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:14px;border:1px solid #e8b4b4;background:#fff8f8;">
+      <div style="font-size:13px;font-weight:600;color:#a33;">Not executable</div>
+      <div style="font-size:12px;margin-top:4px;color:#755;">
+        ${_fbEsc(_fbOtmLibrary.journey.not_executable_reason)}
+        This library is AI-assisted functional review only — no SME approval, no automation.
+        Environment mapping and functional approval are required before automation or execution.
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:14px;">
+      <div class="card-title">Classification totals (28 total)</div>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:8px;font-size:12px;">
+        ${Object.entries(totals).map(([k, v]) => `<div><strong>${v}</strong> ${_fbEsc(k)}</div>`).join('')}
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:14px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <div class="card-title">Project journey ${draft.is_customized ? '(customized)' : '(frozen baseline)'}</div>
+        ${draft.is_customized ? `<button class="btn-ghost" onclick="fbResetOtmLibraryDraft()">Reset to baseline</button>` : ''}
+      </div>
+      <div style="font-size:12px;margin-top:4px;color:var(--text-secondary,#666);">
+        ${(_fbOtmLibrary.journey.status || []).join(' · ')} — the global collection and its frozen journey never change; this is your project's own copy (revision ${draft.revision ?? 0}).
+      </div>
+      ${_fbOtmLibraryConflictMessage ? `
+        <div style="margin-top:8px;padding:8px 10px;background:#fff4e5;border:1px solid #e8c48a;border-radius:5px;font-size:12px;color:#8a5a00;">
+          ${_fbEsc(_fbOtmLibraryConflictMessage)}
+        </div>
+      ` : ''}
+      <div style="margin-top:12px;display:flex;flex-direction:column;gap:6px;">${draftStepRows}</div>
+      <div style="display:flex;gap:8px;margin-top:12px;align-items:center;">
+        <select id="fb-otm-add-scenario-select" style="flex:1;font-size:12px;padding:6px 8px;border:1px solid var(--border);border-radius:5px;">
+          <option value="">Add a scenario from the 28-case collection…</option>
+          ${addableScenarios.map(s => `<option value="${_fbEscAttr(s.canonical_id)}">${_fbEsc(s.canonical_id)} — ${_fbEsc(s.title)}</option>`).join('')}
+        </select>
+        <button class="btn-outline" onclick="fbAddOtmLibraryDraftStep()">Add</button>
+      </div>
+    </div>
+
+    <div style="display:flex;gap:14px;margin-top:14px;flex-wrap:wrap;">
+      <div class="card" style="flex:1;min-width:320px;">
+        <div class="card-title">Scenarios</div>
+        <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;">
+          <select onchange="fbSetOtmLibraryFilter('journey', this.value)" style="font-size:12px;padding:5px 8px;border:1px solid var(--border);border-radius:5px;">
+            <option value="">All journeys</option>
+            ${journeyNames.map(j => `<option value="${_fbEscAttr(j)}" ${_fbOtmLibraryFilters.journey === j ? 'selected' : ''}>${_fbEsc(j)}</option>`).join('')}
+          </select>
+          <select onchange="fbSetOtmLibraryFilter('maturity', this.value)" style="font-size:12px;padding:5px 8px;border:1px solid var(--border);border-radius:5px;">
+            <option value="">All maturity/review states</option>
+            ${['DESIGN_ONLY', 'SOURCE_VERIFIED', 'AI_FUNCTIONAL_REVIEWED', 'ENVIRONMENT_MAPPING_REQUIRED', 'BLOCKED_NEEDS_EVIDENCE'].map(m => `<option value="${m}" ${_fbOtmLibraryFilters.maturity === m ? 'selected' : ''}>${m}</option>`).join('')}
+          </select>
+          <select onchange="fbSetOtmLibraryFilter('classification', this.value)" style="font-size:12px;padding:5px 8px;border:1px solid var(--border);border-radius:5px;">
+            <option value="">All classifications</option>
+            ${Object.keys(totals).map(c => `<option value="${c}" ${_fbOtmLibraryFilters.classification === c ? 'selected' : ''}>${c}</option>`).join('')}
+          </select>
+        </div>
+        <div id="fb-otm-scenario-list" style="margin-top:10px;max-height:420px;overflow-y:auto;">${scenarioRows}</div>
+        ${inspector}
+      </div>
+
+      <div class="card" style="flex:1;min-width:320px;">
+        <div class="card-title">Project environment mapping</div>
+        <div style="font-size:12px;margin-top:4px;color:var(--text-secondary,#666);">
+          ${overlay.completed_fields.length} of ${overlayFields.length} fields mapped. Values are stored for this project only — the shared scenario definitions above never change. Saving replaces the whole mapping: clear a field's box before saving to remove it.
+        </div>
+        <div style="margin-top:12px;max-height:420px;overflow-y:auto;">${overlayRows}</div>
+        <button class="btn-primary" style="margin-top:10px;" onclick="fbSaveOtmLibraryOverlay()">Save Mapping</button>
+        <span id="fb-otm-overlay-status" style="font-size:12px;margin-left:8px;color:var(--text-secondary,#666);"></span>
+      </div>
+    </div>
+  `;
+}
+
+async function fbSaveOtmLibraryOverlay() {
+  const inputs = document.querySelectorAll('[data-otm-overlay-field]');
+  const overlay = {};
+  inputs.forEach(inp => {
+    const v = inp.value.trim();
+    if (v) overlay[inp.getAttribute('data-otm-overlay-field')] = v;
+  });
+  const statusEl = document.getElementById('fb-otm-overlay-status');
+  try {
+    const res = await _apiFetch(`/api/copilot/projects/${_fbProjectId}/otm-scenario-library/overlay`, {
+      method: 'PUT', body: JSON.stringify({ overlay }),
+    });
+    if (!res.ok) { if (statusEl) statusEl.textContent = 'Save failed.'; return; }
+    await fbLoadOtmScenarioLibraryCard();
+    _fbOtmLibraryOverlayDraft = { ..._fbOtmLibrary.project_overlay.overlay };
+    // fbRenderOtmLibraryDetail() replaces #fb-detail-panel's innerHTML, which
+    // would wipe a status message set on the OLD #fb-otm-overlay-status
+    // element — set it on the NEW one, after re-render, instead.
+    fbRenderOtmLibraryDetail();
+    const newStatusEl = document.getElementById('fb-otm-overlay-status');
+    if (newStatusEl) newStatusEl.textContent = 'Saved.';
+  } catch (e) {
+    if (statusEl) statusEl.textContent = `Save failed: ${e.message}`;
+  }
+}
+
+// ─────────────── Project journey draft mutations ───────────────
+// Each of these sends the revision _fbOtmLibrary.project_journey_draft.revision
+// last held (the server's optimistic-concurrency token), then reloads the
+// whole collection (so the re-fetched project_journey_draft/project_overlay
+// stay in sync) and re-renders. A 409 means someone else's edit landed
+// first — core/otm_scenario_library.py's DraftRevisionConflictError, mapped
+// to HTTP 409 by app.py — never a silently-lost change: we reload the
+// latest draft and tell the user plainly, rather than retrying blind or
+// pretending nothing happened. The global collection/journey are never
+// written by any of these — only /journey-draft/* routes are ever called.
+
+let _fbOtmLibraryConflictMessage = '';
+
+function _fbOtmLibraryCurrentDraftRevision() {
+  return (_fbOtmLibrary.project_journey_draft && _fbOtmLibrary.project_journey_draft.revision) || 0;
+}
+
+async function _fbOtmLibraryHandleDraftResponse(res, actionLabel) {
+  if (res.status === 409) {
+    _fbOtmLibraryConflictMessage =
+      `The journey changed elsewhere while you were editing — your ${actionLabel} was not applied. Showing the latest version.`;
+    await fbLoadOtmScenarioLibraryCard();
+    fbRenderOtmLibraryDetail();
+    return false;
+  }
+  if (!res.ok) {
+    console.error(`[flow-builder] ${actionLabel} failed:`, await res.text());
+    return false;
+  }
+  _fbOtmLibraryConflictMessage = '';
+  await fbLoadOtmScenarioLibraryCard();
+  fbRenderOtmLibraryDetail();
+  return true;
+}
+
+async function fbAddOtmLibraryDraftStep() {
+  const sel = document.getElementById('fb-otm-add-scenario-select');
+  const canonicalId = sel ? sel.value : '';
+  if (!canonicalId) return;
+  try {
+    const res = await _apiFetch(`/api/copilot/projects/${_fbProjectId}/otm-scenario-library/journey-draft/scenarios`, {
+      method: 'POST',
+      body: JSON.stringify({ canonical_id: canonicalId, expected_revision: _fbOtmLibraryCurrentDraftRevision() }),
+    });
+    await _fbOtmLibraryHandleDraftResponse(res, 'add');
+  } catch (e) {
+    console.error('[flow-builder] add scenario to draft failed:', e);
+  }
+}
+
+async function fbReplaceOtmLibraryDraftStep(stepKey) {
+  const sel = document.getElementById(`fb-otm-replace-select-${stepKey}`);
+  const newCanonicalId = sel ? sel.value : '';
+  if (!newCanonicalId) return;
+  try {
+    const res = await _apiFetch(`/api/copilot/projects/${_fbProjectId}/otm-scenario-library/journey-draft/scenarios`, {
+      method: 'PATCH',
+      body: JSON.stringify({
+        step_key: stepKey, new_canonical_id: newCanonicalId, expected_revision: _fbOtmLibraryCurrentDraftRevision(),
+      }),
+    });
+    await _fbOtmLibraryHandleDraftResponse(res, 'replace');
+  } catch (e) {
+    console.error('[flow-builder] replace draft step failed:', e);
+  }
+}
+
+async function fbRemoveOtmLibraryDraftStep(stepKey) {
+  try {
+    const qs = new URLSearchParams({ expected_revision: String(_fbOtmLibraryCurrentDraftRevision()) });
+    const res = await _apiFetch(
+      `/api/copilot/projects/${_fbProjectId}/otm-scenario-library/journey-draft/scenarios/${encodeURIComponent(stepKey)}?${qs}`,
+      { method: 'DELETE' },
+    );
+    await _fbOtmLibraryHandleDraftResponse(res, 'remove');
+  } catch (e) {
+    console.error('[flow-builder] remove draft step failed:', e);
+  }
+}
+
+async function fbMoveOtmLibraryDraftStep(stepKey, direction) {
+  const steps = (_fbOtmLibrary.project_journey_draft && _fbOtmLibrary.project_journey_draft.steps) || [];
+  const keys = steps.map(s => s.key);
+  const i = keys.indexOf(stepKey);
+  const j = i + direction;
+  if (i < 0 || j < 0 || j >= keys.length) return;
+  [keys[i], keys[j]] = [keys[j], keys[i]];
+  try {
+    const res = await _apiFetch(`/api/copilot/projects/${_fbProjectId}/otm-scenario-library/journey-draft/order`, {
+      method: 'PUT', body: JSON.stringify({ step_keys: keys, expected_revision: _fbOtmLibraryCurrentDraftRevision() }),
+    });
+    await _fbOtmLibraryHandleDraftResponse(res, 'reorder');
+  } catch (e) {
+    console.error('[flow-builder] reorder draft failed:', e);
+  }
+}
+
+async function fbResetOtmLibraryDraft() {
+  try {
+    const res = await _apiFetch(`/api/copilot/projects/${_fbProjectId}/otm-scenario-library/journey-draft/reset`, {
+      method: 'POST', body: JSON.stringify({ expected_revision: _fbOtmLibraryCurrentDraftRevision() }),
+    });
+    await _fbOtmLibraryHandleDraftResponse(res, 'reset');
+  } catch (e) {
+    console.error('[flow-builder] reset draft failed:', e);
+  }
+}

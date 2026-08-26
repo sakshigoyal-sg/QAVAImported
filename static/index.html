@@ -2550,9 +2550,16 @@
   </div>
 
   <div class="fb-layout">
-    <div class="card">
-      <div class="card-title">Flows</div>
-      <div id="fb-flow-list" class="fb-flow-list" style="margin-top:10px;"></div>
+    <div>
+      <div id="fb-otm-scenario-library-card" class="card hidden" style="margin-bottom:14px;cursor:pointer;" onclick="fbOpenOtmScenarioLibrary()">
+        <div class="card-title">OTM Scenario Library</div>
+        <div style="font-size:13px;margin-top:6px;color:var(--text-secondary,#666);">Global 3PL and Transportation Operations — 28 scenarios, AI-reviewed</div>
+        <div style="margin-top:8px;"><span class="status-badge fb-retired">NOT EXECUTABLE</span></div>
+      </div>
+      <div class="card">
+        <div class="card-title">Flows</div>
+        <div id="fb-flow-list" class="fb-flow-list" style="margin-top:10px;"></div>
+      </div>
     </div>
     <div id="fb-detail-panel">
       <div class="fb-empty-state">Select a flow on the left, or create a new one, to start authoring.</div>
@@ -3108,7 +3115,7 @@
 
 <script src="automation_data.js?v=20260731a"></script>
 <script src="portal.js?v=20260819a"></script>
-<script src="pages/flow-builder.js?v=20260820a"></script>
+<script src="pages/flow-builder.js?v=20260823a"></script>
 
 <!-- ─── Navigation Warning Modal ─────────────────────────────────── -->
 <div id="nav-warn-modal" class="modal-overlay hidden">

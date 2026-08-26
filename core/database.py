@@ -52,6 +52,22 @@ async def init_db() -> None:
     DB_PATH.parent.mkdir(parents=True, exist_ok=True)
     _init_fernet()
     async with _repo.connection(DatabaseDomain.SYSTEM) as conn:
+        # Must run BEFORE the executescript below — that script's own
+        # `CREATE TABLE IF NOT EXISTS otm_scenario_library_*` statements
+        # would otherwise create empty new-named tables first and make the
+        # rename below impossible (target name already exists). See
+        # _rename_otm_scenario_library_tables_if_needed()'s docstring.
+        await _rename_otm_scenario_library_tables_if_needed(conn)
+        # Repairs a stale FK reference the rename above could leave behind
+        # on a database migrated before its legacy_alter_table fix existed
+        # — must run after the rename (needs the new table names) and
+        # before the executescript. See the function's own docstring.
+        await _repair_otm_scenario_library_stale_fk_references(conn)
+        # Runs after the table rename (needs the new table name to exist)
+        # but still before the executescript, for the same reason — no
+        # functional ordering dependency on the executescript itself.
+        await _migrate_otm_scenario_library_collection_key_value(conn)
+
         await conn.executescript("""
             PRAGMA journal_mode=WAL;
             PRAGMA foreign_keys=ON;
@@ -465,6 +481,176 @@ async def init_db() -> None:
                 SELECT RAISE(ABORT, 'automation_object_locator_versions is append-only — rows are never deleted');
             END;
 
+            -- ── OTM Scenario Library (Wave 3 Packet 1C) ────────────────────────────────
+            -- Governed, AI-functional-reviewed pilot content — a REFERENCE onto the
+            -- existing OTM design-reference library (kb_tc_index, content_class=
+            -- 'DESIGN_REFERENCE'), never a copy of it. otm_scenario_library_scenarios stores only a
+            -- canonical_id (OTM-prefixed) pointer plus normalized review metadata; the
+            -- immutable source content stays exactly where Packet 1A put it. Nothing here
+            -- is inserted into kb_tc_index, so the fail-closed eligibility filter and the
+            -- three canonical retrieval functions remain completely unaware this table
+            -- exists — the same isolation guarantee core/kb_design_references.py already
+            -- established, extended rather than re-implemented.
+            -- status is 'REGISTERED' or 'ROLLED_BACK' (controlled rollback, Packet 1C
+            -- correction pass). The partial unique index below is the actual
+            -- collection_key-is-immutable-identity guarantee: at most one REGISTERED
+            -- row may exist per collection_key at any time, enforced by SQLite itself,
+            -- not just application logic. Deliberately NO composite UNIQUE(collection_
+            -- key, content_hash) here — a rollback is a soft status flip (the row stays,
+            -- see rollback_scenario_library), so registering the SAME content again
+            -- after a rollback must be able to insert a fresh row with that identical
+            -- (key, hash) pair; a composite unique constraint would block exactly that
+            -- legitimate re-registration. Concurrency safety instead comes from
+            -- core/otm_scenario_library.py's BEGIN IMMEDIATE write lock plus this partial
+            -- index as a database-enforced backstop.
+            CREATE TABLE IF NOT EXISTS otm_scenario_library_collections (
+                id              INTEGER PRIMARY KEY AUTOINCREMENT,
+                collection_key  TEXT    NOT NULL,
+                content_hash    TEXT    NOT NULL,
+                status          TEXT    NOT NULL DEFAULT 'REGISTERED',
+                registered_by   INTEGER NOT NULL,
+                registered_at   REAL    NOT NULL,
+                rolled_back_by  INTEGER,
+                rolled_back_at  REAL
+            );
+            CREATE INDEX IF NOT EXISTS idx_oslc_key ON otm_scenario_library_collections(collection_key);
+            -- idx_oslc_key_active (the partial UNIQUE INDEX enforcing "at most one
+            -- REGISTERED row per collection_key") is deliberately NOT created here.
+            -- An environment that already has the OLD Packet 1C draft's table-level
+            -- UNIQUE(collection_key, content_hash) constraint needs that constraint
+            -- physically removed (SQLite has no DROP CONSTRAINT — see
+            -- _migrate_otm_scenario_library_collections_schema below) before this index can be
+            -- safely added; creating it unconditionally here would run against
+            -- whichever schema happens to already exist, bypassing that migration's
+            -- own validation. It is created at the end of
+            -- _migrate_otm_scenario_library_collections_schema(), called further down in this
+            -- same function, after any needed rebuild has succeeded.
+
+            -- title/oracle_source_* columns are a SNAPSHOT resolved at registration
+            -- time from kb_tc_index.oracle_source_refs for the matching canonical_id
+            -- (content_class='DESIGN_REFERENCE') — never a copy of the design-reference
+            -- library's mutable step content, only its title/source citation, frozen
+            -- alongside source_snapshot_hash so a later library change is detectable
+            -- rather than silently reflected. See core/otm_scenario_library.py's
+            -- _resolve_source_snapshot().
+            CREATE TABLE IF NOT EXISTS otm_scenario_library_scenarios (
+                id                             INTEGER PRIMARY KEY AUTOINCREMENT,
+                collection_id                  INTEGER NOT NULL REFERENCES otm_scenario_library_collections(id) ON DELETE CASCADE,
+                canonical_id                   TEXT    NOT NULL,
+                title                          TEXT    NOT NULL DEFAULT '',
+                journey_name                   TEXT    NOT NULL DEFAULT '',
+                source_maturity                TEXT    NOT NULL,
+                ai_functional_review_status    TEXT    NOT NULL,
+                business_outcome               TEXT    NOT NULL DEFAULT 'NOT_DOCUMENTED',
+                otm_status_group               TEXT    NOT NULL DEFAULT 'NOT_DOCUMENTED',
+                otm_status_code                TEXT    NOT NULL DEFAULT 'NOT_DOCUMENTED',
+                integration_response           TEXT    NOT NULL DEFAULT 'NOT_DOCUMENTED',
+                trigger_text                   TEXT    NOT NULL DEFAULT '',
+                evidence_required               TEXT    NOT NULL DEFAULT '',
+                configuration_dependencies_json TEXT   NOT NULL DEFAULT '[]',
+                version_dependency              TEXT,
+                automation_design_classification TEXT  NOT NULL,
+                blocking_reason                 TEXT,
+                oracle_source_refs_json         TEXT    NOT NULL DEFAULT '[]',
+                oracle_source_url               TEXT,
+                oracle_source_title             TEXT,
+                source_release                  TEXT,
+                source_validation_status        TEXT    NOT NULL DEFAULT 'NOT_DOCUMENTED',
+                source_snapshot_hash            TEXT,
+                UNIQUE(collection_id, canonical_id)
+            );
+            CREATE INDEX IF NOT EXISTS idx_osls_collection ON otm_scenario_library_scenarios(collection_id);
+            CREATE INDEX IF NOT EXISTS idx_osls_classification ON otm_scenario_library_scenarios(collection_id, automation_design_classification);
+
+            CREATE TABLE IF NOT EXISTS otm_scenario_library_journey_steps (
+                id             INTEGER PRIMARY KEY AUTOINCREMENT,
+                collection_id  INTEGER NOT NULL REFERENCES otm_scenario_library_collections(id) ON DELETE CASCADE,
+                step_order     INTEGER NOT NULL,
+                step_label     TEXT    NOT NULL,
+                scenario_ref   TEXT,
+                step_type      TEXT    NOT NULL DEFAULT 'SCENARIO',
+                UNIQUE(collection_id, step_order)
+            );
+            CREATE INDEX IF NOT EXISTS idx_osljs_collection ON otm_scenario_library_journey_steps(collection_id, step_order);
+
+            -- project_id is NOT NULL and referenced by convention only (copilot_projects
+            -- lives in the IDENTITY domain, currently PostgreSQL — the same cross-domain
+            -- non-enforced convention automation_flows/automation_objects already use for
+            -- this exact reason). Isolation is structural: every read/write is scoped by
+            -- this column in its WHERE clause, and the app.py route layer independently
+            -- verifies project ownership before calling in, matching automation_flow_engine.
+            -- ON DELETE CASCADE above is declarative only — PRAGMA foreign_keys=ON is not
+            -- set on every connection (ADR-047, a pre-existing, documented gap across this
+            -- whole file), so core/otm_scenario_library.py's rollback function deletes
+            -- dependent rows explicitly rather than relying on cascade.
+            CREATE TABLE IF NOT EXISTS otm_scenario_library_project_overlays (
+                id             INTEGER PRIMARY KEY AUTOINCREMENT,
+                project_id     INTEGER NOT NULL,
+                org_id         INTEGER,
+                collection_id  INTEGER NOT NULL REFERENCES otm_scenario_library_collections(id) ON DELETE CASCADE,
+                overlay_json   TEXT    NOT NULL DEFAULT '{}',
+                updated_by     INTEGER NOT NULL,
+                updated_at     REAL    NOT NULL,
+                UNIQUE(project_id, collection_id)
+            );
+            CREATE INDEX IF NOT EXISTS idx_oslpo_project ON otm_scenario_library_project_overlays(project_id, collection_id);
+
+            -- Project-specific journey DRAFT (Packet 1C correction pass) — the global
+            -- otm_scenario_library_journey_steps rows are never edited; this table holds one
+            -- project's customized copy (add/remove/replace/reorder), initialized from
+            -- the frozen global journey and reset-able back to it. steps_json is the
+            -- whole ordered list — a JSON blob, not normalized rows, because ordering
+            -- and step identity only ever need to be read/written as one atomic unit
+            -- per project, and this avoids a second UNIQUE(project_id, collection_id,
+            -- step_order) surface to keep consistent under reorder.
+            -- revision is the optimistic-concurrency token (Packet 1C correction
+            -- pass): every mutation must supply the revision it last read and the
+            -- write is a single conditional UPDATE ... WHERE revision=? — SQLite's
+            -- serialized-writer model makes that one statement an atomic
+            -- compare-and-swap with no separate locking needed. Starts at 1 the
+            -- instant a project's draft is first materialized (see
+            -- core/otm_scenario_library.py); reads before that return revision=0.
+            -- is_customized is an explicit persisted field (not inferred from row
+            -- existence) because reset() no longer deletes the row — see
+            -- core/otm_scenario_library.py::reset_project_journey_draft(). revision is
+            -- monotonic for the lifetime of a project's draft: once a row exists it
+            -- never returns to 0, including across reset.
+            CREATE TABLE IF NOT EXISTS otm_scenario_library_project_journey_drafts (
+                id             INTEGER PRIMARY KEY AUTOINCREMENT,
+                project_id     INTEGER NOT NULL,
+                org_id         INTEGER,
+                collection_id  INTEGER NOT NULL REFERENCES otm_scenario_library_collections(id) ON DELETE CASCADE,
+                steps_json     TEXT    NOT NULL DEFAULT '[]',
+                is_customized  INTEGER NOT NULL DEFAULT 0,
+                revision       INTEGER NOT NULL DEFAULT 1,
+                created_by     INTEGER NOT NULL,
+                created_at     REAL    NOT NULL,
+                updated_by     INTEGER NOT NULL,
+                updated_at     REAL    NOT NULL,
+                UNIQUE(project_id, collection_id)
+            );
+            CREATE INDEX IF NOT EXISTS idx_osljd_project ON otm_scenario_library_project_journey_drafts(project_id, collection_id);
+
+            -- Ownership ledger for this collection's Knowledge Graph projection
+            -- (core/otm_scenario_library.py's project_into_knowledge_graph()).
+            -- Records ONLY the graph entities this collection generation
+            -- exclusively created (the 28 E2E_SCENARIO entities) — never the
+            -- shared MODULE entity or the 88 TEST_CASE entities, which are
+            -- reused/shared graph content that must survive this collection's
+            -- rollback. Rollback deletes exactly the entity_ids listed here for
+            -- its collection_id, via KnowledgeGraph.remove_entities(), then
+            -- deletes these ledger rows — never guesses ownership from entity
+            -- content or naming.
+            CREATE TABLE IF NOT EXISTS otm_scenario_library_graph_projections (
+                id             INTEGER PRIMARY KEY AUTOINCREMENT,
+                collection_id  INTEGER NOT NULL REFERENCES otm_scenario_library_collections(id) ON DELETE CASCADE,
+                entity_id      TEXT    NOT NULL,
+                entity_type    TEXT    NOT NULL,
+                created_at     REAL    NOT NULL,
+                UNIQUE(collection_id, entity_id)
+            );
+            CREATE INDEX IF NOT EXISTS idx_oslgp_collection ON otm_scenario_library_graph_projections(collection_id);
+
             -- ── Copilot: chat sessions ────────────────────────────────────────────────
             CREATE TABLE IF NOT EXISTS copilot_chat_sessions (
                 id          INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -816,6 +1002,38 @@ async def init_db() -> None:
         except Exception:
             pass
 
+        # Safe migration: OTM Scenario Library correction pass (Wave 3 Packet 1C) —
+        # rollback tracking + scenario title/Oracle-source-snapshot columns, added
+        # after the table already existed in some environments (CREATE TABLE IF
+        # NOT EXISTS does not retroactively add columns to an existing table).
+        for _otm_alter in (
+            "ALTER TABLE otm_scenario_library_collections ADD COLUMN rolled_back_by INTEGER",
+            "ALTER TABLE otm_scenario_library_collections ADD COLUMN rolled_back_at REAL",
+            "ALTER TABLE otm_scenario_library_scenarios ADD COLUMN title TEXT NOT NULL DEFAULT ''",
+            "ALTER TABLE otm_scenario_library_scenarios ADD COLUMN oracle_source_refs_json TEXT NOT NULL DEFAULT '[]'",
+            "ALTER TABLE otm_scenario_library_scenarios ADD COLUMN oracle_source_url TEXT",
+            "ALTER TABLE otm_scenario_library_scenarios ADD COLUMN oracle_source_title TEXT",
+            "ALTER TABLE otm_scenario_library_scenarios ADD COLUMN source_release TEXT",
+            "ALTER TABLE otm_scenario_library_scenarios ADD COLUMN source_validation_status TEXT NOT NULL DEFAULT 'NOT_DOCUMENTED'",
+            "ALTER TABLE otm_scenario_library_scenarios ADD COLUMN source_snapshot_hash TEXT",
+            "ALTER TABLE otm_scenario_library_project_journey_drafts ADD COLUMN revision INTEGER NOT NULL DEFAULT 1",
+            "ALTER TABLE otm_scenario_library_project_journey_drafts ADD COLUMN is_customized INTEGER NOT NULL DEFAULT 1",
+        ):
+            try:
+                await conn.execute(_otm_alter)
+                await conn.commit()
+            except Exception:
+                pass
+
+        # Structural migration (not a simple ADD COLUMN — see function docstring):
+        # removes the OLD Packet 1C draft's table-level UNIQUE(collection_key,
+        # content_hash) constraint from otm_scenario_library_collections where present, then
+        # creates the partial UNIQUE INDEX idx_oslc_key_active. Must run AFTER the
+        # ALTER TABLE loop above so rolled_back_by/rolled_back_at already exist on
+        # any pre-existing table before this rebuilds it. Fails loudly (raises) on
+        # any row-count mismatch rather than silently leaving a bad schema in place.
+        await _migrate_otm_scenario_library_collections_schema(conn)
+
         # REMOVED (2026-07-27): "first registered user becomes super_admin" auto-
         # promotion. This silently handed super_admin to whoever ended up with the
         # lowest user id — on a fresh DB that's the first self-registration, and
@@ -829,6 +1047,569 @@ async def init_db() -> None:
 
         await asyncio.to_thread(init_kb_index)
     logger.info("Database initialised at %s", DB_PATH)
+
+
+# Old (internal-only, never-released) table names -> new canonical names.
+# The feature has not been released, so no permanent compatibility aliasing
+# is kept — see the packet instruction this migration implements.
+_OTM_SCENARIO_LIBRARY_TABLE_RENAMES = (
+    ("otm_pilot_collections", "otm_scenario_library_collections"),
+    ("otm_pilot_scenarios", "otm_scenario_library_scenarios"),
+    ("otm_pilot_journey_steps", "otm_scenario_library_journey_steps"),
+    ("otm_pilot_project_overlays", "otm_scenario_library_project_overlays"),
+    ("otm_pilot_project_journey_drafts", "otm_scenario_library_project_journey_drafts"),
+)
+# Old index names left behind by a straight ALTER TABLE RENAME (SQLite does
+# not rename indexes along with their table) — dropped so the new-named
+# CREATE INDEX IF NOT EXISTS statements further down don't leave a
+# redundant duplicate index sitting alongside the real one.
+_OTM_SCENARIO_LIBRARY_STALE_INDEXES = (
+    "idx_opc_key", "idx_opc_key_active", "idx_ops_collection", "idx_ops_classification",
+    "idx_opjs_collection", "idx_opo_project", "idx_opjd_project",
+)
+
+
+async def _rename_otm_scenario_library_tables_if_needed(conn) -> None:
+    """One-time, idempotent, transactional rename from the original
+    internal `otm_pilot_*` table names to the canonical `otm_scenario_
+    library_*` names (product terminology correction — the capability had
+    not been released, so no compatibility aliasing is kept for the old
+    names). A plain `ALTER TABLE ... RENAME TO ...` preserves every row,
+    its `id`, and all data exactly — SQLite updates internal references
+    automatically; this is not a rebuild-and-copy like the composite-
+    constraint migration below, since renaming carries no cascade-delete
+    risk (no DROP TABLE is involved). No-ops immediately (a) if an old
+    table doesn't exist (fresh install, or already renamed), or (b) if the
+    NEW name already exists (already renamed — never overwrites a
+    newer table by renaming over it). Wrapped in one transaction: any
+    failure rolls back every rename attempted so far in this call, never
+    leaving some tables renamed and others not."""
+    to_rename = []
+    for old_name, new_name in _OTM_SCENARIO_LIBRARY_TABLE_RENAMES:
+        old_exists = await (await conn.execute(
+            "SELECT 1 FROM sqlite_master WHERE type='table' AND name=?", (old_name,)
+        )).fetchone()
+        if not old_exists:
+            continue
+        new_exists = await (await conn.execute(
+            "SELECT 1 FROM sqlite_master WHERE type='table' AND name=?", (new_name,)
+        )).fetchone()
+        if new_exists:
+            continue  # already renamed in a prior run — never overwrite
+        to_rename.append((old_name, new_name))
+
+    if not to_rename:
+        return
+
+    logger.warning(
+        "renaming %d old otm_pilot_* table(s) to their canonical otm_scenario_library_* "
+        "names (product terminology correction): %s", len(to_rename), to_rename,
+    )
+    # legacy_alter_table can only be changed outside a pending transaction,
+    # same constraint as PRAGMA foreign_keys (see
+    # _migrate_otm_scenario_library_collections_schema below). With it ON
+    # (this environment's sqlite3 build defaults to ON — confirmed by
+    # direct test, not the commonly-assumed OFF-since-3.25 default),
+    # `ALTER TABLE ... RENAME TO` does NOT rewrite the `REFERENCES
+    # otm_pilot_collections(...)` clause baked into OTHER tables' stored
+    # schema text when otm_pilot_collections itself is renamed — leaving a
+    # foreign key that points at a table name which no longer exists. That
+    # defect was found live in this environment (a fresh INSERT under
+    # PRAGMA foreign_keys=ON failed with "no such table:
+    # main.otm_pilot_collections") and is repaired for the already-migrated
+    # case by _repair_otm_scenario_library_stale_fk_references() below; this
+    # PRAGMA toggle prevents the same defect on a first-time migration run
+    # in any other environment.
+    await conn.execute("PRAGMA legacy_alter_table=OFF")
+    try:
+        try:
+            await conn.execute("BEGIN")
+            for old_name, new_name in to_rename:
+                await conn.execute(f"ALTER TABLE {old_name} RENAME TO {new_name}")
+            for idx_name in _OTM_SCENARIO_LIBRARY_STALE_INDEXES:
+                await conn.execute(f"DROP INDEX IF EXISTS {idx_name}")
+            await conn.execute("COMMIT")
+        except Exception:
+            try:
+                await conn.execute("ROLLBACK")
+            except Exception:
+                pass
+            raise
+    finally:
+        await conn.execute("PRAGMA legacy_alter_table=ON")
+    logger.warning("otm_pilot_* -> otm_scenario_library_* table rename complete: %d table(s) renamed", len(to_rename))
+
+
+# The two child tables whose FOREIGN KEY clause can be left pointing at the
+# pre-rename `otm_pilot_collections` name by the defect explained in
+# _rename_otm_scenario_library_tables_if_needed() above (any database
+# migrated before that function's legacy_alter_table fix was added).
+_OTM_SCENARIO_LIBRARY_STALE_FK_TABLES = (
+    (
+        "otm_scenario_library_scenarios",
+        """
+        CREATE TABLE otm_scenario_library_scenarios__fkfix (
+            id                             INTEGER PRIMARY KEY AUTOINCREMENT,
+            collection_id                  INTEGER NOT NULL REFERENCES otm_scenario_library_collections(id) ON DELETE CASCADE,
+            canonical_id                   TEXT    NOT NULL,
+            journey_name                   TEXT    NOT NULL DEFAULT '',
+            source_maturity                TEXT    NOT NULL,
+            ai_functional_review_status    TEXT    NOT NULL,
+            business_outcome               TEXT    NOT NULL DEFAULT 'NOT_DOCUMENTED',
+            otm_status_group               TEXT    NOT NULL DEFAULT 'NOT_DOCUMENTED',
+            otm_status_code                TEXT    NOT NULL DEFAULT 'NOT_DOCUMENTED',
+            integration_response           TEXT    NOT NULL DEFAULT 'NOT_DOCUMENTED',
+            trigger_text                   TEXT    NOT NULL DEFAULT '',
+            evidence_required              TEXT    NOT NULL DEFAULT '',
+            configuration_dependencies_json TEXT    NOT NULL DEFAULT '[]',
+            version_dependency             TEXT,
+            automation_design_classification TEXT  NOT NULL,
+            blocking_reason                TEXT,
+            title                          TEXT    NOT NULL DEFAULT '',
+            oracle_source_refs_json        TEXT    NOT NULL DEFAULT '[]',
+            oracle_source_url              TEXT,
+            oracle_source_title            TEXT,
+            source_release                 TEXT,
+            source_validation_status       TEXT    NOT NULL DEFAULT 'NOT_DOCUMENTED',
+            source_snapshot_hash           TEXT,
+            UNIQUE(collection_id, canonical_id)
+        )
+        """,
+        (
+            "CREATE INDEX IF NOT EXISTS idx_osls_collection ON otm_scenario_library_scenarios(collection_id)",
+            "CREATE INDEX IF NOT EXISTS idx_osls_classification ON otm_scenario_library_scenarios(collection_id, automation_design_classification)",
+        ),
+    ),
+    (
+        "otm_scenario_library_journey_steps",
+        """
+        CREATE TABLE otm_scenario_library_journey_steps__fkfix (
+            id             INTEGER PRIMARY KEY AUTOINCREMENT,
+            collection_id  INTEGER NOT NULL REFERENCES otm_scenario_library_collections(id) ON DELETE CASCADE,
+            step_order     INTEGER NOT NULL,
+            step_label     TEXT    NOT NULL,
+            scenario_ref   TEXT,
+            step_type      TEXT    NOT NULL DEFAULT 'SCENARIO',
+            UNIQUE(collection_id, step_order)
+        )
+        """,
+        (
+            "CREATE INDEX IF NOT EXISTS idx_osljs_collection ON otm_scenario_library_journey_steps(collection_id, step_order)",
+        ),
+    ),
+)
+
+
+async def _repair_otm_scenario_library_stale_fk_references(conn) -> None:
+    """One-time, idempotent, transactional repair for a database migrated
+    by an earlier version of _rename_otm_scenario_library_tables_if_needed()
+    that predates its legacy_alter_table fix: on such a database,
+    otm_scenario_library_scenarios/journey_steps still carry a `REFERENCES
+    otm_pilot_collections(...)` clause pointing at a table name that no
+    longer exists, which fails any INSERT made under `PRAGMA
+    foreign_keys=ON` with "no such table: main.otm_pilot_collections" —
+    confirmed live in this environment. Detected by checking each table's
+    stored schema text for the stale table name; no-ops (does not even
+    open a transaction) once repaired. Rebuild-and-swap, not a plain
+    rename — a FOREIGN KEY clause cannot be altered by ALTER TABLE — all
+    data and every row's id are preserved exactly, verified before the
+    swap commits."""
+    to_repair = []
+    for table_name, create_sql, index_sqls in _OTM_SCENARIO_LIBRARY_STALE_FK_TABLES:
+        row = await (await conn.execute(
+            "SELECT sql FROM sqlite_master WHERE type='table' AND name=?", (table_name,)
+        )).fetchone()
+        if row is None:
+            continue  # table doesn't exist yet (fresh install) — nothing to repair
+        if "otm_pilot_collections" not in (row[0] or ""):
+            continue  # already correct
+        to_repair.append((table_name, create_sql, index_sqls))
+
+    if not to_repair:
+        return
+
+    logger.warning(
+        "repairing %d otm_scenario_library table(s) with a stale otm_pilot_collections "
+        "foreign-key reference left by a pre-fix rename migration: %s",
+        len(to_repair), [t[0] for t in to_repair],
+    )
+    original_fk_row = await (await conn.execute("PRAGMA foreign_keys")).fetchone()
+    original_fk = original_fk_row[0] if original_fk_row else 0
+    try:
+        await conn.commit()  # PRAGMA foreign_keys cannot change inside a pending transaction
+        await conn.execute("PRAGMA foreign_keys=OFF")
+        for table_name, create_sql, index_sqls in to_repair:
+            before_count_row = await (await conn.execute(f"SELECT COUNT(*) FROM {table_name}")).fetchone()
+            before_count = before_count_row[0]
+
+            await conn.execute("BEGIN")
+            await conn.execute(f"DROP TABLE IF EXISTS {table_name}__fkfix")
+            await conn.execute(create_sql)
+            # Column list is discovered from the OLD table's actual current
+            # columns at repair time, not the static list above — so this
+            # repairs correctly even against a table whose column set has
+            # legitimately evolved (an added/renamed column) since the
+            # stale-FK defect was introduced, rather than silently dropping
+            # or erroring on a column the static list didn't anticipate.
+            # Intersected with the new table's columns so a column present
+            # in the old table but not (yet) in `create_sql` above is
+            # skipped rather than failing the INSERT.
+            old_cols = {r[1] for r in await (await conn.execute(f"PRAGMA table_info({table_name})")).fetchall()}
+            new_cols_ordered = [
+                r[1] for r in await (await conn.execute(f"PRAGMA table_info({table_name}__fkfix)")).fetchall()
+            ]
+            copy_cols = [c for c in new_cols_ordered if c in old_cols]
+            col_list = ", ".join(copy_cols)
+            await conn.execute(
+                f"INSERT INTO {table_name}__fkfix ({col_list}) SELECT {col_list} FROM {table_name}"
+            )
+
+            after_count_row = await (await conn.execute(f"SELECT COUNT(*) FROM {table_name}__fkfix")).fetchone()
+            after_count = after_count_row[0]
+            if after_count != before_count:
+                raise RuntimeError(
+                    f"{table_name} FK-reference repair row count mismatch: "
+                    f"before={before_count} after={after_count} — rolling back"
+                )
+
+            await conn.execute(f"DROP TABLE {table_name}")
+            await conn.execute(f"ALTER TABLE {table_name}__fkfix RENAME TO {table_name}")
+            for index_sql in index_sqls:
+                await conn.execute(index_sql)
+            await conn.execute("COMMIT")
+
+        fk_check = await (await conn.execute("PRAGMA foreign_key_check")).fetchall()
+        stale_remaining = [r for r in fk_check if r[0] in {t[0] for t in to_repair}]
+        if stale_remaining:
+            raise RuntimeError(
+                f"otm_scenario_library FK-reference repair left {len(stale_remaining)} "
+                f"foreign-key violation(s) unresolved: {stale_remaining[:5]}"
+            )
+    except Exception:
+        for table_name, _create_sql, _index_sqls in to_repair:
+            try:
+                await conn.execute(f"DROP TABLE IF EXISTS {table_name}__fkfix")
+            except Exception:
+                pass
+        try:
+            await conn.execute("ROLLBACK")
+        except Exception:
+            pass
+        raise
+    finally:
+        await conn.execute(f"PRAGMA foreign_keys={'ON' if original_fk else 'OFF'}")
+    logger.warning(
+        "otm_scenario_library stale foreign-key reference repair complete: %d table(s) rebuilt",
+        len(to_repair),
+    )
+
+
+# Old (internal-only, never-released) collection_key VALUE -> new canonical
+# value. Distinct from the table-name migration above: the table rename
+# preserves every row's data untouched, but the collection_key column's
+# *value* on those rows still reads the old internal identifier, which
+# would make get_scenario_library()'s new default-key lookup (core/
+# otm_scenario_library.py::COLLECTION_KEY) find nothing for an existing,
+# already-registered collection.
+_OTM_SCENARIO_LIBRARY_OLD_COLLECTION_KEY = "otm_dhl_pilot_28"
+_OTM_SCENARIO_LIBRARY_NEW_COLLECTION_KEY = "otm_global_3pl_operations"
+
+
+async def _migrate_otm_scenario_library_collection_key_value(conn) -> None:
+    """One-time, idempotent, transactional data migration of the
+    collection_key column's value on every existing
+    otm_scenario_library_collections row (REGISTERED and ROLLED_BACK
+    alike) from the old internal key to the new canonical one. Preserves
+    collection history exactly — same row ids, statuses, timestamps,
+    content_hash, and every dependent scenarios/journey_steps/
+    project_overlays/project_journey_drafts row (all keyed by
+    collection_id, never by collection_key, so they are untouched by this
+    update). No-ops if the table doesn't exist yet (fresh install — the
+    schema below is created with the new key already) or if no row still
+    carries the old value (already migrated)."""
+    table_exists = await (await conn.execute(
+        "SELECT 1 FROM sqlite_master WHERE type='table' AND name='otm_scenario_library_collections'"
+    )).fetchone()
+    if not table_exists:
+        return
+    stale = await (await conn.execute(
+        "SELECT COUNT(*) FROM otm_scenario_library_collections WHERE collection_key=?",
+        (_OTM_SCENARIO_LIBRARY_OLD_COLLECTION_KEY,),
+    )).fetchone()
+    stale_count = stale[0] if stale else 0
+    if not stale_count:
+        return
+
+    logger.warning(
+        "migrating %d otm_scenario_library_collections row(s) from old collection_key "
+        "%r to canonical %r", stale_count,
+        _OTM_SCENARIO_LIBRARY_OLD_COLLECTION_KEY, _OTM_SCENARIO_LIBRARY_NEW_COLLECTION_KEY,
+    )
+    try:
+        await conn.execute("BEGIN")
+        await conn.execute(
+            "UPDATE otm_scenario_library_collections SET collection_key=? WHERE collection_key=?",
+            (_OTM_SCENARIO_LIBRARY_NEW_COLLECTION_KEY, _OTM_SCENARIO_LIBRARY_OLD_COLLECTION_KEY),
+        )
+        await conn.execute("COMMIT")
+    except Exception:
+        try:
+            await conn.execute("ROLLBACK")
+        except Exception:
+            pass
+        raise
+    logger.warning(
+        "otm_scenario_library_collections collection_key migration complete: %d row(s) updated",
+        stale_count,
+    )
+
+
+_OTM_SCENARIO_LIBRARY_DEPENDENT_TABLES = (
+    "otm_scenario_library_scenarios", "otm_scenario_library_journey_steps",
+    "otm_scenario_library_project_overlays", "otm_scenario_library_project_journey_drafts",
+    "otm_scenario_library_graph_projections",
+)
+
+
+async def _migrate_otm_scenario_library_collections_schema(conn) -> None:
+    """One-time, idempotent structural migration for environments that still
+    have the ORIGINAL Wave 3 Packet 1C draft's otm_scenario_library_collections
+    table-level UNIQUE(collection_key, content_hash) constraint.
+    `CREATE TABLE IF NOT EXISTS` does not retroactively remove a constraint
+    from a table that already exists, and SQLite has no `ALTER TABLE ...
+    DROP CONSTRAINT` — the only way to remove a table-level constraint is
+    the classic rebuild-and-swap: create a corrected table, copy every row
+    (with its original `id` preserved, since dependent tables'
+    `collection_id` values reference that id and must keep resolving),
+    then drop the old table and rename the new one into place. No-ops
+    immediately if the table doesn't exist yet (fresh install) or already
+    lacks the old constraint (already migrated).
+
+    **Data-loss defect found and fixed in an earlier version of this
+    function** (recorded in ADR-080): this connection has
+    `PRAGMA foreign_keys=ON` (set at the very top of init_db()'s own
+    executescript). With FK enforcement on, `DROP TABLE
+    otm_scenario_library_collections` performs an implicit cascading DELETE of every
+    row first — and because `otm_scenario_library_scenarios`/`journey_steps`/
+    `project_overlays`/`project_journey_drafts` all declare
+    `ON DELETE CASCADE` against `otm_scenario_library_collections(id)`, that silently
+    wiped every one of THEIR rows too, for every collection, not just the
+    one being migrated. This was observed destroying live registered
+    content during verification, not caught by tests, because the test
+    harness's connection never had FK enforcement on and so never
+    exercised the cascade path. Fixed by: (a) toggling
+    `PRAGMA foreign_keys=OFF` around the DROP/RENAME — a `try/finally`
+    always restores it to whatever it was BEFORE this function touched it,
+    even if any step raises; (b) wrapping DROP+RENAME+index-creation in an
+    explicit transaction that is only COMMITted after full post-swap
+    validation passes — any failure ROLLBACKs, restoring the original
+    table exactly (the "old schema recoverable if the swap cannot
+    complete" requirement) rather than leaving a partially-migrated
+    database; (c) real, not merely logged, post-swap verification: exact
+    row counts for the parent table AND all four dependent tables (not just
+    one), confirmation that every dependent row's `collection_id` still
+    resolves to a real parent id, and `PRAGMA foreign_key_check` — any
+    mismatch or violation raises RuntimeError rather than continuing."""
+    exists_row = await (await conn.execute(
+        "SELECT name FROM sqlite_master WHERE type='table' AND name='otm_scenario_library_collections'"
+    )).fetchone()
+    if not exists_row:
+        await conn.execute(
+            "CREATE UNIQUE INDEX IF NOT EXISTS idx_oslc_key_active "
+            "ON otm_scenario_library_collections(collection_key) WHERE status='REGISTERED'"
+        )
+        await conn.commit()
+        return
+
+    has_old_constraint = False
+    idx_rows = await (await conn.execute("PRAGMA index_list('otm_scenario_library_collections')")).fetchall()
+    for idx in idx_rows:
+        # Plain tuples here (no row_factory guaranteed): (seq, name, unique, origin, partial)
+        idx_name, is_unique, origin = idx[1], idx[2], idx[3]
+        if not is_unique or origin != "u" or not idx_name.startswith("sqlite_autoindex_otm_scenario_library_collections_"):
+            continue
+        info_rows = await (await conn.execute(f"PRAGMA index_info('{idx_name}')")).fetchall()
+        cols = {r[2] for r in info_rows}  # column name is index 2
+        if cols == {"collection_key", "content_hash"}:
+            has_old_constraint = True
+            break
+
+    if not has_old_constraint:
+        await conn.execute(
+            "CREATE UNIQUE INDEX IF NOT EXISTS idx_oslc_key_active "
+            "ON otm_scenario_library_collections(collection_key) WHERE status='REGISTERED'"
+        )
+        await conn.commit()
+        return
+
+    logger.warning(
+        "otm_scenario_library_collections has the old Packet 1C draft's composite "
+        "UNIQUE(collection_key, content_hash) constraint — running one-time "
+        "structural migration to remove it"
+    )
+
+    # Self-contained: ensure rolled_back_by/rolled_back_at exist on the
+    # SOURCE table before copying from it, rather than depending on the
+    # caller having already run the ADD COLUMN block above in the same
+    # invocation — an old-enough draft schema predates both changes
+    # together, and this function should migrate correctly on its own no
+    # matter what already ran before it.
+    for _col_alter in (
+        "ALTER TABLE otm_scenario_library_collections ADD COLUMN rolled_back_by INTEGER",
+        "ALTER TABLE otm_scenario_library_collections ADD COLUMN rolled_back_at REAL",
+    ):
+        try:
+            await conn.execute(_col_alter)
+            await conn.commit()
+        except Exception:
+            pass
+
+    # ── Capture "before" state: exact counts + which collection_ids each
+    # dependent table actually references — BEFORE touching the parent
+    # table at all. ──────────────────────────────────────────────────────
+    before_counts = {}
+    row = await (await conn.execute("SELECT COUNT(*) FROM otm_scenario_library_collections")).fetchone()
+    before_counts["otm_scenario_library_collections"] = row[0]
+    before_dependent_ids = {}
+    for table in _OTM_SCENARIO_LIBRARY_DEPENDENT_TABLES:
+        row = await (await conn.execute(f"SELECT COUNT(*) FROM {table}")).fetchone()
+        before_counts[table] = row[0]
+        id_rows = await (await conn.execute(f"SELECT DISTINCT collection_id FROM {table}")).fetchall()
+        before_dependent_ids[table] = {r[0] for r in id_rows}
+
+    await conn.execute("DROP TABLE IF EXISTS otm_scenario_library_collections__migrated")
+    await conn.execute("""
+        CREATE TABLE otm_scenario_library_collections__migrated (
+            id              INTEGER PRIMARY KEY AUTOINCREMENT,
+            collection_key  TEXT    NOT NULL,
+            content_hash    TEXT    NOT NULL,
+            status          TEXT    NOT NULL DEFAULT 'REGISTERED',
+            registered_by   INTEGER NOT NULL,
+            registered_at   REAL    NOT NULL,
+            rolled_back_by  INTEGER,
+            rolled_back_at  REAL
+        )
+    """)
+    await conn.execute("""
+        INSERT INTO otm_scenario_library_collections__migrated
+            (id, collection_key, content_hash, status, registered_by, registered_at,
+             rolled_back_by, rolled_back_at)
+        SELECT id, collection_key, content_hash, status, registered_by, registered_at,
+               rolled_back_by, rolled_back_at
+        FROM otm_scenario_library_collections
+    """)
+
+    copy_row = await (await conn.execute("SELECT COUNT(*) FROM otm_scenario_library_collections__migrated")).fetchone()
+    if copy_row[0] != before_counts["otm_scenario_library_collections"]:
+        await conn.execute("DROP TABLE otm_scenario_library_collections__migrated")
+        await conn.commit()
+        raise RuntimeError(
+            f"otm_scenario_library_collections migration row-count mismatch during copy: "
+            f"{before_counts['otm_scenario_library_collections']} row(s) before, {copy_row[0]} row(s) after copy — "
+            f"aborting before touching the live table; old table left completely untouched."
+        )
+
+    original_fk_row = await (await conn.execute("PRAGMA foreign_keys")).fetchone()
+    original_fk = original_fk_row[0] if original_fk_row else 0
+
+    try:
+        # PRAGMA foreign_keys can only be changed outside a pending
+        # transaction — commit first (this only commits the harmless
+        # __migrated copy above; the live otm_scenario_library_collections table is
+        # still completely untouched at this point).
+        await conn.commit()
+        await conn.execute("PRAGMA foreign_keys=OFF")
+        await conn.execute("BEGIN")
+        await conn.execute("DROP TABLE otm_scenario_library_collections")
+        await conn.execute("ALTER TABLE otm_scenario_library_collections__migrated RENAME TO otm_scenario_library_collections")
+        await conn.execute("CREATE INDEX IF NOT EXISTS idx_oslc_key ON otm_scenario_library_collections(collection_key)")
+        await conn.execute(
+            "CREATE UNIQUE INDEX IF NOT EXISTS idx_oslc_key_active "
+            "ON otm_scenario_library_collections(collection_key) WHERE status='REGISTERED'"
+        )
+
+        # ── Real post-swap verification, still inside the open (uncommitted)
+        # transaction — any failure below raises, which is caught further
+        # down and turned into a ROLLBACK, restoring the original table
+        # exactly rather than leaving a partially-migrated database. ──────
+        after_counts = {}
+        row = await (await conn.execute("SELECT COUNT(*) FROM otm_scenario_library_collections")).fetchone()
+        after_counts["otm_scenario_library_collections"] = row[0]
+        for table in _OTM_SCENARIO_LIBRARY_DEPENDENT_TABLES:
+            row = await (await conn.execute(f"SELECT COUNT(*) FROM {table}")).fetchone()
+            after_counts[table] = row[0]
+
+        mismatches = {t: (before_counts[t], after_counts[t]) for t in before_counts if before_counts[t] != after_counts[t]}
+        if mismatches:
+            raise RuntimeError(
+                f"otm_scenario_library_collections migration row-count mismatch after swap "
+                f"(table: (before, after)): {mismatches} — rolling back, old schema will be restored."
+            )
+
+        new_collection_ids = {
+            r[0] for r in await (await conn.execute("SELECT id FROM otm_scenario_library_collections")).fetchall()
+        }
+        for table, ids_before in before_dependent_ids.items():
+            orphaned = ids_before - new_collection_ids
+            if orphaned:
+                raise RuntimeError(
+                    f"otm_scenario_library_collections migration broke {table}'s collection_id references: "
+                    f"{sorted(orphaned)} no longer resolve to a parent collection — "
+                    f"rolling back, old schema will be restored."
+                )
+
+        # Row counts matching and every pre-migration id still resolving is
+        # NOT sufficient on its own: a dependent row could have been
+        # silently re-pointed from one VALID collection_id to another
+        # VALID one (row count unchanged, no orphan, no FK violation) and
+        # neither check above would catch it. Require the post-migration
+        # distinct collection_id set for each dependent table to be
+        # EXACTLY equal to what was captured before migration started.
+        for table, ids_before in before_dependent_ids.items():
+            id_rows_after = await (await conn.execute(f"SELECT DISTINCT collection_id FROM {table}")).fetchall()
+            ids_after = {r[0] for r in id_rows_after}
+            if ids_after != ids_before:
+                raise RuntimeError(
+                    f"otm_scenario_library_collections migration changed {table}'s referenced collection_id set: "
+                    f"before={sorted(ids_before)} after={sorted(ids_after)} — "
+                    f"rolling back, old schema will be restored."
+                )
+
+        fk_violations = await (await conn.execute("PRAGMA foreign_key_check")).fetchall()
+        if fk_violations:
+            raise RuntimeError(
+                f"otm_scenario_library_collections migration produced {len(fk_violations)} foreign-key "
+                f"violation(s): {fk_violations} — rolling back, old schema will be restored."
+            )
+
+        await conn.execute("COMMIT")
+    except Exception:
+        try:
+            await conn.execute("ROLLBACK")
+        except Exception:
+            pass
+        try:
+            await conn.execute("DROP TABLE IF EXISTS otm_scenario_library_collections__migrated")
+            await conn.commit()
+        except Exception:
+            pass
+        raise
+    finally:
+        # Restored unconditionally — success or failure — and only after
+        # any COMMIT/ROLLBACK above, since the pragma cannot change inside
+        # a pending transaction.
+        try:
+            await conn.execute(f"PRAGMA foreign_keys={'ON' if original_fk else 'OFF'}")
+        except Exception:
+            pass
+
+    logger.warning(
+        "otm_scenario_library_collections migration complete and verified: %d collection row(s), "
+        "%s dependent-table row(s) all preserved exactly (counts matched, every "
+        "collection_id resolves, zero foreign_key_check violations)",
+        after_counts["otm_scenario_library_collections"],
+        {t: after_counts[t] for t in _OTM_SCENARIO_LIBRARY_DEPENDENT_TABLES},
+    )
 
 
 # ── Organization operations ───────────────────────────────────────────────────

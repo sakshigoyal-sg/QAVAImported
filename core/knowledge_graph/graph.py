@@ -165,6 +165,44 @@ class KnowledgeGraph:
         finally:
             conn.close()
 
+    def remove_entities(self, entity_ids: List[str]) -> int:
+        """Hard delete — the ONE deliberate exception to this graph's
+        otherwise append-only design (every other write path here is
+        add_entity/add_edge, upsert-only, never DELETE). Exists because a
+        producer's rollback of its OWN exclusively-created entities is a
+        real, user-facing "undo" action (see core/otm_scenario_library.py's
+        graph-projection rollback), not a routine ingestion correction —
+        and unlike every other entity this graph holds, those entities
+        have no other consumer that could be silently orphaned by their
+        removal, because the caller is the only thing that ever created
+        them. Deletes each entity's own row AND every edge touching it
+        (either direction), so no dangling edge can point at a removed
+        entity afterward. Callers are responsible for proving the ids
+        passed here are exclusively theirs — this method does not and
+        cannot verify ownership itself, it has no notion of "which
+        producer/collection owns this id." Returns the number of entity
+        rows actually deleted (idempotent: an id that's already gone, or
+        was never a real entity, is silently a no-op, not an error)."""
+        if not entity_ids:
+            return 0
+        conn = _conn()
+        try:
+            placeholders = ",".join("?" for _ in entity_ids)
+            conn.execute(
+                f"DELETE FROM kg_edges WHERE from_id IN ({placeholders}) OR to_id IN ({placeholders})",
+                (*entity_ids, *entity_ids),
+            )
+            cur = conn.execute(
+                f"DELETE FROM kg_entities WHERE id IN ({placeholders})", tuple(entity_ids)
+            )
+            conn.commit()
+            return cur.rowcount
+        except Exception as e:
+            conn.rollback()
+            raise KGWriteError(f"remove_entities failed for {len(entity_ids)} id(s): {e}") from e
+        finally:
+            conn.close()
+
     def find_entities(self, entity_type: EntityType, name_contains: str = "",
                       project_id: str = "", limit: int = 100,
                       pillar: str = "") -> List[dict]:
@@ -179,8 +217,19 @@ class KnowledgeGraph:
                 q += " AND (project_id=? OR project_id='')"
                 params.append(project_id)
             if pillar:
-                q += " AND props_json LIKE ?"
-                params.append(f'%"pillar": "{pillar}"%')
+                # json_extract, not a `LIKE '%"pillar": "X"%'` string match —
+                # that older form silently stopped matching any entity whose
+                # props_json had ever been rewritten by SQLite's json_set/
+                # json_patch (add_entity()'s ON CONFLICT merge path, used by
+                # every re-observation), because those functions serialize
+                # compactly (`"pillar":"X"`, no space) while the LIKE pattern
+                # required Python's spaced json.dumps format. Confirmed live:
+                # Transportation Management (pillar SCM) silently vanished
+                # from pillar-filtered results the first time its props were
+                # merge-updated. json_extract reads the value regardless of
+                # serialization spacing.
+                q += " AND json_extract(props_json, '$.pillar') = ?"
+                params.append(pillar)
             order = "name" if entity_type.value == "module" else "created_at DESC"
             q += f" ORDER BY {order} LIMIT ?"
             params.append(limit)
@@ -420,9 +469,23 @@ class KnowledgeGraph:
             params = [project_id] if project_id else []
             # Exclude pillar-level entities stored as module type (pillar="Other" is the
             # signature — real modules always have a named pillar from _module_pillar())
+            #
+            # COUNT(DISTINCT tc.id) — NOT COUNT(DISTINCT e.from_id) (a pre-
+            # existing, platform-wide inaccuracy fixed here): the join to
+            # `tc` filters to type='test_case', but counting `e.from_id`
+            # ignored that filter entirely (a LEFT JOIN never excludes a
+            # row), so ANY entity linked to a module via one of these
+            # relations was counted — including seed_from_kb_entry()'s own
+            # KB_ENTRY -> module BELONGS_TO edge, inflating every module's
+            # count by roughly its KB-file count (confirmed against the
+            # real graph: Transportation Management showed tc_count=102 —
+            # 91 real test cases + 11 KB_ENTRY files — before this fix).
+            # Counting tc.id instead only counts rows that actually joined
+            # to a real test_case entity, matching this function's own
+            # docstring ("test case count per module").
             rows = conn.execute(f"""
                 SELECT m.id, m.name, m.props_json,
-                       COUNT(DISTINCT e.from_id) as tc_count
+                       COUNT(DISTINCT tc.id) as tc_count
                 FROM kg_entities m
                 LEFT JOIN kg_edges e ON e.to_id=m.id AND e.relation IN ('TESTS','belongs_to','BELONGS_TO')
                 LEFT JOIN kg_entities tc ON tc.id=e.from_id AND tc.type='test_case'
@@ -664,6 +727,7 @@ _PILLAR_MAP = {
     "inventory management": "SCM", "order management": "SCM",
     "manufacturing": "SCM", "cost management": "SCM",
     "warehouse management": "SCM", "shipping": "SCM",
+    "transportation management": "SCM",
     # Projects
     "project management": "Projects", "project billing": "Projects",
     "project costing": "Projects", "grants management": "Projects",

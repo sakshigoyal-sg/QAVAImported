@@ -95,6 +95,14 @@ class AuditEvent(str, Enum):
     KB_ELIGIBILITY_OVERRIDE_EXPIRED    = "kb_eligibility_override_expired"
     KB_ELIGIBILITY_QUARANTINE_VIEWED   = "kb_eligibility_quarantine_viewed"
 
+    # OTM Scenario Library (Wave 3 Packet 1C) — registration is a rare,
+    # governance-significant event; overlay edits are project-scoped and
+    # user-initiated, so both get a permanent audit record.
+    OTM_SCENARIO_LIBRARY_REGISTERED    = "otm_scenario_library_registered"
+    OTM_SCENARIO_LIBRARY_OVERLAY_SAVED    = "otm_scenario_library_overlay_saved"
+    OTM_SCENARIO_LIBRARY_ROLLED_BACK   = "otm_scenario_library_rolled_back"
+    OTM_SCENARIO_LIBRARY_JOURNEY_DRAFT_SAVED = "otm_scenario_library_journey_draft_saved"
+
 
 def audit_log(
     event: AuditEvent,

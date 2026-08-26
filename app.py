@@ -22,7 +22,7 @@ from dataclasses import dataclass, field
 from datetime import datetime
 from enum import Enum
 from pathlib import Path
-from typing import Optional
+from typing import List, Optional
 
 from dotenv import load_dotenv
 load_dotenv(Path(__file__).parent / ".env")
@@ -7240,6 +7240,346 @@ async def get_kb_design_references_search(
     return await asyncio.to_thread(
         search_design_references, query, module or None, page, page_size, include_overlapping
     )
+
+
+# ── Wave 3 Packet 1C — Governed OTM Scenario Library ───────────────────────
+
+@app.post("/api/admin/otm-scenario-library/register")
+async def register_otm_scenario_library(
+    current_user: dict = Depends(require_permission(Permission.MANAGE_INGESTION)),
+):
+    """Idempotent, concurrency-safe registration of the frozen 28-scenario
+    OTM Scenario Library content baseline (core/otm_scenario_library.py). Admin-
+    gated, not project-scoped — this registers the shared, governed
+    collection once; per-project environment overlays and journey drafts
+    are separate, project-scoped concepts below."""
+    import core.otm_scenario_library as otm_lib
+
+    try:
+        result = await otm_lib.register_scenario_library(actor_id=current_user["id"])
+    except otm_lib.InvalidScenarioLibraryContentError as e:
+        raise HTTPException(422, str(e))
+    except otm_lib.ScenarioLibraryConflictError as e:
+        raise HTTPException(409, str(e))
+    return result
+
+
+@app.get("/api/admin/otm-scenario-library/inspect-dependents")
+async def inspect_otm_scenario_library_dependents(
+    collection_key: str,
+    content_hash: str,
+    current_user: dict = Depends(require_permission(Permission.MANAGE_INGESTION)),
+):
+    """Read-only: what a rollback of this exact generation would remove.
+    Call before /rollback so the admin reviews the blast radius first."""
+    import core.otm_scenario_library as otm_lib
+    result = await otm_lib.inspect_scenario_library_dependents(collection_key, content_hash)
+    if result is None:
+        raise HTTPException(404, "No collection found for that (collection_key, content_hash)")
+    return result
+
+
+class OtmScenarioLibraryRollbackRequest(BaseModel):
+    collection_key: str
+    content_hash: str
+    confirm: bool = False
+
+
+@app.post("/api/admin/otm-scenario-library/rollback")
+async def rollback_otm_scenario_library(
+    body: OtmScenarioLibraryRollbackRequest,
+    current_user: dict = Depends(require_permission(Permission.MANAGE_INGESTION)),
+):
+    """Controlled, admin-only, confirmed rollback of one EXACT
+    (collection_key, content_hash) generation — never a casual frontend
+    delete control (no UI wires to this route). Deletes dependent scenario/
+    journey-step/overlay/journey-draft rows, soft-marks the collection
+    ROLLED_BACK, writes an audit event, idempotent, never touches another
+    collection."""
+    import core.otm_scenario_library as otm_lib
+    try:
+        result = await otm_lib.rollback_scenario_library(
+            body.collection_key, body.content_hash, current_user["id"], confirm=body.confirm,
+        )
+    except otm_lib.InvalidScenarioLibraryContentError as e:
+        raise HTTPException(422, str(e))
+    return result
+
+
+@app.get("/api/copilot/projects/{project_id}/otm-scenario-library")
+async def get_otm_scenario_library_for_project(
+    project_id: int,
+    journey: str = "",
+    maturity: str = "",
+    classification: str = "",
+    current_user: dict = Depends(get_current_user),
+):
+    """Org-visibility-checked read of the governed scenario library (28
+    scenarios, with title + Oracle source snapshot, + the 10-step
+    conceptual journey). No Run/Automate action exists for this
+    collection anywhere in the API — nothing in it is executable,
+    regardless of automation_design_classification."""
+    project = await _db.get_project_for_user(project_id, current_user)
+    if not project:
+        raise HTTPException(404, "Project not found")
+
+    import core.otm_scenario_library as otm_lib
+
+    collection = await otm_lib.get_scenario_library()
+    if not collection:
+        raise HTTPException(404, "OTM Scenario Library is not registered yet")
+
+    if journey or maturity or classification:
+        collection["scenarios"] = await otm_lib.list_scenarios(
+            collection["id"], journey_name=journey or None,
+            source_maturity=maturity or None,
+            automation_design_classification=classification or None,
+        )
+
+    overlay = await otm_lib.get_project_overlay(project_id, collection["id"])
+    collection["project_overlay"] = overlay
+    draft = await otm_lib.get_project_journey_draft(project_id, collection["id"])
+    collection["project_journey_draft"] = draft
+    return collection
+
+
+# ── Overlay validation ────────────────────────────────────────────────────
+# PUT is FULL REPLACEMENT, never merge: whatever survives validation here
+# becomes the entire stored overlay. A field omitted or blank in the
+# request is REMOVED from storage — see core.otm_scenario_library.
+# save_project_overlay's docstring. If a future need for partial updates
+# arises, add a separate PATCH route rather than changing PUT's semantics.
+#
+# Validation itself is NOT duplicated here — core.otm_scenario_library.
+# validate_overlay_strict() is the single canonical implementation, called
+# both by this Pydantic model (the HTTP boundary) and by
+# save_project_overlay() (the service-layer boundary), so a direct
+# in-process caller can never bypass the rules an HTTP caller is held to.
+
+
+class OtmScenarioLibraryOverlayUpdate(BaseModel):
+    overlay: dict = Field(default_factory=dict)
+
+    @field_validator("overlay", mode="before")
+    @classmethod
+    def _validate_overlay(cls, v):
+        import core.otm_scenario_library as otm_lib
+        try:
+            return otm_lib.validate_overlay_strict(v)
+        except otm_lib.OverlayValidationError as e:
+            raise ValueError(str(e))
+
+
+@app.get("/api/copilot/projects/{project_id}/otm-scenario-library/overlay")
+async def get_otm_scenario_library_overlay(
+    project_id: int,
+    current_user: dict = Depends(get_current_user),
+):
+    project = await _db.get_project_for_user(project_id, current_user)
+    if not project:
+        raise HTTPException(404, "Project not found")
+
+    import core.otm_scenario_library as otm_lib
+    collection = await otm_lib.get_scenario_library()
+    if not collection:
+        raise HTTPException(404, "OTM Scenario Library is not registered yet")
+    return await otm_lib.get_project_overlay(project_id, collection["id"])
+
+
+@app.put("/api/copilot/projects/{project_id}/otm-scenario-library/overlay")
+async def put_otm_scenario_library_overlay(
+    project_id: int,
+    body: OtmScenarioLibraryOverlayUpdate,
+    current_user: dict = Depends(require_permission(Permission.CREATE_JOB)),
+):
+    """Owner-only write (org_admin may VIEW via GET above but not write —
+    see core.otm_scenario_library.ORG_ADMIN_CAN_EDIT_PROJECT_OVERLAY) — same
+    owner-only pattern as automation-flow creation routes. FULL
+    REPLACEMENT semantics: submit every field you want to keep, including
+    ones you aren't changing — anything omitted or blank is cleared. Never
+    modifies otm_scenario_library_scenarios/otm_scenario_library_collections; writes only into
+    this project's own overlay row."""
+    project = await _db.get_project(project_id, current_user["id"])
+    if not project:
+        raise HTTPException(404, "Project not found")
+
+    import core.otm_scenario_library as otm_lib
+    collection = await otm_lib.get_scenario_library()
+    if not collection:
+        raise HTTPException(404, "OTM Scenario Library is not registered yet")
+
+    try:
+        result = await otm_lib.save_project_overlay(
+            project_id, collection["id"], body.overlay, current_user["id"],
+            org_id=project.get("org_id"),
+        )
+    except otm_lib.OverlayValidationError as e:
+        raise HTTPException(422, str(e))
+    return result
+
+
+# ── Project-scoped journey drafts ─────────────────────────────────────────
+# Global otm_scenario_library_journey_steps is immutable; every route below reads/
+# writes only otm_scenario_library_project_journey_drafts, scoped to this project.
+# GET follows org-visibility (get_project_for_user); every mutation is
+# owner-only (get_project), matching the overlay routes above exactly.
+
+async def _otm_scenario_library_or_404():
+    import core.otm_scenario_library as otm_lib
+    collection = await otm_lib.get_scenario_library()
+    if not collection:
+        raise HTTPException(404, "OTM Scenario Library is not registered yet")
+    return collection
+
+
+@app.get("/api/copilot/projects/{project_id}/otm-scenario-library/journey-draft")
+async def get_otm_scenario_library_journey_draft(
+    project_id: int,
+    current_user: dict = Depends(get_current_user),
+):
+    project = await _db.get_project_for_user(project_id, current_user)
+    if not project:
+        raise HTTPException(404, "Project not found")
+    import core.otm_scenario_library as otm_lib
+    collection = await _otm_scenario_library_or_404()
+    return await otm_lib.get_project_journey_draft(project_id, collection["id"])
+
+
+class OtmScenarioLibraryDraftAddRequest(BaseModel):
+    canonical_id: str
+    expected_revision: int
+    position: Optional[int] = None
+
+
+class OtmScenarioLibraryDraftReplaceRequest(BaseModel):
+    step_key: str
+    new_canonical_id: str
+    expected_revision: int
+
+
+class OtmScenarioLibraryDraftReorderRequest(BaseModel):
+    step_keys: List[str]
+    expected_revision: int
+
+
+class OtmScenarioLibraryDraftResetRequest(BaseModel):
+    expected_revision: int
+
+
+def _handle_otm_scenario_library_draft_error(e: Exception):
+    """Every journey-draft mutation route funnels its exception through
+    this: InvalidScenarioLibraryContentError (bad scenario id, malformed reorder,
+    etc) -> 422; DraftRevisionConflictError (someone else's edit landed
+    first — see core.otm_scenario_library._write_draft_with_revision) -> 409,
+    the signal the frontend uses to reload the latest draft rather than
+    silently discarding the user's edit or retrying blind."""
+    import core.otm_scenario_library as otm_lib
+    if isinstance(e, otm_lib.DraftRevisionConflictError):
+        raise HTTPException(409, str(e))
+    if isinstance(e, otm_lib.InvalidScenarioLibraryContentError):
+        raise HTTPException(422, str(e))
+    raise e
+
+
+@app.post("/api/copilot/projects/{project_id}/otm-scenario-library/journey-draft/scenarios", status_code=201)
+async def add_otm_scenario_library_journey_draft_scenario(
+    project_id: int,
+    body: OtmScenarioLibraryDraftAddRequest,
+    current_user: dict = Depends(require_permission(Permission.CREATE_JOB)),
+):
+    project = await _db.get_project(project_id, current_user["id"])
+    if not project:
+        raise HTTPException(404, "Project not found")
+    import core.otm_scenario_library as otm_lib
+    collection = await _otm_scenario_library_or_404()
+    try:
+        return await otm_lib.add_scenario_to_draft(
+            project_id, collection["id"], body.canonical_id, body.expected_revision, current_user["id"],
+            position=body.position, org_id=project.get("org_id"),
+        )
+    except (otm_lib.InvalidScenarioLibraryContentError, otm_lib.DraftRevisionConflictError) as e:
+        _handle_otm_scenario_library_draft_error(e)
+
+
+@app.delete("/api/copilot/projects/{project_id}/otm-scenario-library/journey-draft/scenarios/{step_key}")
+async def remove_otm_scenario_library_journey_draft_scenario(
+    project_id: int,
+    step_key: str,
+    expected_revision: int,
+    current_user: dict = Depends(require_permission(Permission.CREATE_JOB)),
+):
+    project = await _db.get_project(project_id, current_user["id"])
+    if not project:
+        raise HTTPException(404, "Project not found")
+    import core.otm_scenario_library as otm_lib
+    collection = await _otm_scenario_library_or_404()
+    try:
+        return await otm_lib.remove_step_from_draft(
+            project_id, collection["id"], step_key, expected_revision, current_user["id"],
+            org_id=project.get("org_id"),
+        )
+    except (otm_lib.InvalidScenarioLibraryContentError, otm_lib.DraftRevisionConflictError) as e:
+        _handle_otm_scenario_library_draft_error(e)
+
+
+@app.patch("/api/copilot/projects/{project_id}/otm-scenario-library/journey-draft/scenarios")
+async def replace_otm_scenario_library_journey_draft_scenario(
+    project_id: int,
+    body: OtmScenarioLibraryDraftReplaceRequest,
+    current_user: dict = Depends(require_permission(Permission.CREATE_JOB)),
+):
+    project = await _db.get_project(project_id, current_user["id"])
+    if not project:
+        raise HTTPException(404, "Project not found")
+    import core.otm_scenario_library as otm_lib
+    collection = await _otm_scenario_library_or_404()
+    try:
+        return await otm_lib.replace_step_in_draft(
+            project_id, collection["id"], body.step_key, body.new_canonical_id,
+            body.expected_revision, current_user["id"], org_id=project.get("org_id"),
+        )
+    except (otm_lib.InvalidScenarioLibraryContentError, otm_lib.DraftRevisionConflictError) as e:
+        _handle_otm_scenario_library_draft_error(e)
+
+
+@app.put("/api/copilot/projects/{project_id}/otm-scenario-library/journey-draft/order")
+async def reorder_otm_scenario_library_journey_draft(
+    project_id: int,
+    body: OtmScenarioLibraryDraftReorderRequest,
+    current_user: dict = Depends(require_permission(Permission.CREATE_JOB)),
+):
+    project = await _db.get_project(project_id, current_user["id"])
+    if not project:
+        raise HTTPException(404, "Project not found")
+    import core.otm_scenario_library as otm_lib
+    collection = await _otm_scenario_library_or_404()
+    try:
+        return await otm_lib.reorder_project_journey_draft(
+            project_id, collection["id"], body.step_keys, body.expected_revision,
+            current_user["id"], org_id=project.get("org_id"),
+        )
+    except (otm_lib.InvalidScenarioLibraryContentError, otm_lib.DraftRevisionConflictError) as e:
+        _handle_otm_scenario_library_draft_error(e)
+
+
+@app.post("/api/copilot/projects/{project_id}/otm-scenario-library/journey-draft/reset")
+async def reset_otm_scenario_library_journey_draft(
+    project_id: int,
+    body: OtmScenarioLibraryDraftResetRequest,
+    current_user: dict = Depends(require_permission(Permission.CREATE_JOB)),
+):
+    project = await _db.get_project(project_id, current_user["id"])
+    if not project:
+        raise HTTPException(404, "Project not found")
+    import core.otm_scenario_library as otm_lib
+    collection = await _otm_scenario_library_or_404()
+    try:
+        return await otm_lib.reset_project_journey_draft(
+            project_id, collection["id"], body.expected_revision, current_user["id"],
+            org_id=project.get("org_id"),
+        )
+    except (otm_lib.InvalidScenarioLibraryContentError, otm_lib.DraftRevisionConflictError) as e:
+        _handle_otm_scenario_library_draft_error(e)
 
 
 @app.get("/api/admin/kb/eligibility-audit")
