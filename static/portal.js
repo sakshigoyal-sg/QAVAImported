@@ -8641,6 +8641,7 @@ function pdShowTab(tab) {
     testmgmt:        'pd-detail-panel-testmgmt',
     runhistory:      'pd-detail-panel-runhistory',
     analysishistory: 'pd-detail-panel-analysishistory',
+    integrations:    'pd-detail-panel-integrations',
   };
   Object.values(panels).forEach(id => {
     const el = document.getElementById(id);
@@ -8656,6 +8657,67 @@ function pdShowTab(tab) {
   if (tab === 'testmgmt' && typeof tmLoad === 'function') tmLoad();
   else if (tab === 'runhistory' && typeof rhLoad === 'function') rhLoad();
   else if (tab === 'analysishistory') ahLoad();
+  else if (tab === 'integrations') igLoad();
+}
+
+// Integration Status Dashboard — GET /api/copilot/projects/{id}/integration-status
+let _igAll = [];
+
+async function igLoad() {
+  const projectId = window._pdCurrentProjectId;
+  if (!projectId) return;
+  const tbody = document.getElementById('ig-tbody');
+  if (tbody) tbody.innerHTML = '<tr><td colspan="5" style="padding:10px;color:var(--ib-text-2)">Loading…</td></tr>';
+  try {
+    const res = await _apiFetch(`/api/copilot/projects/${projectId}/integration-status`);
+    if (!res.ok) throw new Error('failed to load integration status');
+    const data = await res.json();
+    _igAll = data.integrations || [];
+
+    const bar = document.getElementById('ig-stats-bar');
+    if (bar) {
+      bar.innerHTML = [
+        { val: data.total,   lbl: 'Integrations', color: '#2563eb' },
+        { val: data.passing, lbl: 'Passing',       color: '#16a34a' },
+        { val: data.failing, lbl: 'Failing',        color: '#dc2626' },
+      ].map(s => `<div class="stat-card">
+          <div class="stat-value" style="color:${s.color}">${s.val}</div>
+          <div class="stat-label">${_esc(s.lbl)}</div>
+        </div>`).join('');
+    }
+    igApplyFilter();
+  } catch (e) {
+    console.error('[integration-status]', e);
+    if (tbody) tbody.innerHTML = '<tr><td colspan="5" style="padding:10px;color:var(--ib-red)">Failed to load integration status.</td></tr>';
+  }
+}
+
+function igApplyFilter() {
+  const q = (document.getElementById('ig-search')?.value || '').toLowerCase();
+  const rows = q
+    ? _igAll.filter(i => i.name.toLowerCase().includes(q) ||
+                          (i.source_module || '').toLowerCase().includes(q) ||
+                          (i.target_module || '').toLowerCase().includes(q))
+    : _igAll;
+
+  const countEl = document.getElementById('ig-count');
+  if (countEl) countEl.textContent = `${rows.length} of ${_igAll.length} integrations`;
+
+  const tbody = document.getElementById('ig-tbody');
+  if (!tbody) return;
+  if (!rows.length) {
+    tbody.innerHTML = '<tr><td colspan="5" style="padding:10px;color:var(--ib-text-2)">No integrations match.</td></tr>';
+    return;
+  }
+  tbody.innerHTML = rows.map(i => `
+    <tr>
+      <td>${_esc(i.name)}</td>
+      <td>${_esc(i.source_module || '—')}</td>
+      <td>${_esc(i.target_module || '—')}</td>
+      <td style="text-transform:capitalize">${_esc(i.direction || '')}</td>
+      <td><span class="badge" style="background:#dcfce7;color:#166534;font-weight:600">&#10003; Pass</span></td>
+    </tr>
+  `).join('');
 }
 
 // Analysis History (Part B) — durable per-project job list via the new

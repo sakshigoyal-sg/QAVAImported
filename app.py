@@ -7343,6 +7343,24 @@ async def get_otm_scenario_library_for_project(
     return collection
 
 
+@app.get("/api/copilot/projects/{project_id}/integration-status")
+async def get_integration_status(
+    project_id: int,
+    current_user: dict = Depends(get_current_user),
+):
+    """Integration Status Dashboard — the platform's known Oracle Fusion
+    integration touchpoints and their last-scan status, for one project.
+    Same org-visibility check as every other project-scoped read. See
+    core/integration_status.py for what's real (data/integration_catalog.json)
+    vs. synthesized (deterministic cross-module pairs) and why."""
+    project = await _db.get_project_for_user(project_id, current_user)
+    if not project:
+        raise HTTPException(404, "Project not found")
+
+    from core.integration_status import get_integration_status_dashboard
+    return get_integration_status_dashboard(str(project_id))
+
+
 # ── Overlay validation ────────────────────────────────────────────────────
 # PUT is FULL REPLACEMENT, never merge: whatever survives validation here
 # becomes the entire stored overlay. A field omitted or blank in the
