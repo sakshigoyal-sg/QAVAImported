@@ -919,6 +919,129 @@ async def list_scenarios(collection_id: int, journey_name: Optional[str] = None,
     return out
 
 
+async def get_scenario(collection_id: int, canonical_id: str) -> Optional[dict]:
+    """Wave 3 Packet 1D — exact single-scenario lookup for the
+    scenario-to-flow bridge (never a scan of list_scenarios()'s full
+    result in the caller). Same row shape list_scenarios() returns
+    (configuration_dependencies/oracle_source_refs already decoded,
+    is_executable attached)."""
+    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
+        conn.row_factory = aiosqlite.Row
+        async with conn.execute(
+            "SELECT * FROM otm_scenario_library_scenarios WHERE collection_id=? AND canonical_id=?",
+            (collection_id, canonical_id),
+        ) as cur:
+            row = await cur.fetchone()
+    if not row:
+        return None
+    d = dict(row)
+    d["configuration_dependencies"] = json.loads(d.pop("configuration_dependencies_json") or "[]")
+    try:
+        d["oracle_source_refs"] = json.loads(d.pop("oracle_source_refs_json") or "[]")
+    except Exception:
+        d["oracle_source_refs"] = []
+    d["is_executable"] = is_scenario_executable(d)
+    return d
+
+
+# Wave 3 Packet 1D — automation_design_classification values that never
+# yield draft creation, regardless of ai_functional_review_status. Distinct
+# from EXPECTED_CLASSIFICATION_TOTALS above: that dict is a registration-
+# time content-integrity check, this frozenset is a runtime authorization
+# rule (deliberately duplicated as a literal, not derived from the other,
+# since a future classification value could be added to one without
+# implying anything about the other).
+_BLOCKED_CLASSIFICATIONS = frozenset({"BLOCKED_NEEDS_EVIDENCE", "NOT_A_CANDIDATE"})
+_BLOCKED_REVIEW_STATUSES = frozenset({"BLOCKED_NEEDS_EVIDENCE"})
+_REQUIRES_WARNING_CLASSIFICATIONS = frozenset({"ENVIRONMENT_MAPPING_REQUIRED", "SPLIT_SCOPE"})
+
+
+def classify_scenario_readiness(scenario: dict) -> dict:
+    """Wave 3 Packet 1D — the SOLE authorization/readiness decision for
+    whether a scenario may be turned into a draft flow. Pure function, no
+    I/O, takes only already-governed scenario fields — the route is the
+    only caller and derives nothing from frontend-supplied values.
+    Returns {allowed, reason, warning}: `reason` is populated (and
+    `allowed=False`) for a hard block; `warning` is populated (with
+    `allowed=True`) for a scenario that may become a draft but is not yet
+    execution-ready."""
+    classification = scenario.get("automation_design_classification") or ""
+    review_status = scenario.get("ai_functional_review_status") or ""
+    title = (scenario.get("title") or "").strip()
+    trigger_text = (scenario.get("trigger_text") or "").strip()
+    business_outcome = (scenario.get("business_outcome") or "").strip()
+
+    if classification in _BLOCKED_CLASSIFICATIONS:
+        reason = scenario.get("blocking_reason") or (
+            f"scenario is classified {classification} and is not a candidate for draft-flow generation"
+        )
+        return {"allowed": False, "reason": reason, "warning": None}
+    if review_status in _BLOCKED_REVIEW_STATUSES:
+        reason = scenario.get("blocking_reason") or (
+            f"scenario's functional review status is {review_status}"
+        )
+        return {"allowed": False, "reason": reason, "warning": None}
+    missing = [
+        name for name, value in (("title", title), ("trigger_text", trigger_text),
+                                  ("business_outcome", business_outcome))
+        if not value
+    ]
+    if missing:
+        return {
+            "allowed": False,
+            "reason": f"scenario is missing required field(s): {', '.join(missing)}",
+            "warning": None,
+        }
+
+    warning = None
+    if classification in _REQUIRES_WARNING_CLASSIFICATIONS:
+        if classification == "ENVIRONMENT_MAPPING_REQUIRED":
+            warning = (
+                "This scenario is classified ENVIRONMENT_MAPPING_REQUIRED — "
+                "do not submit or activate this draft until environment/object mapping is complete."
+            )
+        else:
+            warning = (
+                "This scenario is classified SPLIT_SCOPE — it may cover more than one discrete "
+                "flow; review whether it should be split before treating this draft as complete."
+            )
+    return {"allowed": True, "reason": None, "warning": warning}
+
+
+def build_scenario_query_text(scenario: dict) -> str:
+    """Wave 3 Packet 1D — pure function, no I/O. Composes ONLY already-
+    governed scenario fields into the same shape of free text a person
+    would type into the existing "Generate from Scenario" box, so
+    generate_flow_from_scenario() (Packet 3.11, unchanged) can interpret/
+    retrieve/compose against it exactly as it does for any other scenario
+    description. Never includes oracle_source_refs/oracle_source_url —
+    those stay provenance metadata (see core/flow_scenario_lineage.py),
+    never folded into text a semantic search embeds against. Never invents
+    navigation, fields, actions, or expected results beyond what's already
+    on the scenario row."""
+    title = (scenario.get("title") or "").strip()
+    journey_name = (scenario.get("journey_name") or "").strip()
+    trigger_text = (scenario.get("trigger_text") or "").strip()
+    business_outcome = (scenario.get("business_outcome") or "").strip()
+    evidence_required = (scenario.get("evidence_required") or "").strip()
+    config_deps = [d for d in (scenario.get("configuration_dependencies") or []) if d]
+
+    parts = []
+    if title and journey_name:
+        parts.append(f"{title} (journey: {journey_name}).")
+    elif title:
+        parts.append(f"{title}.")
+    if trigger_text:
+        parts.append(f"Trigger: {trigger_text}.")
+    if business_outcome:
+        parts.append(f"Expected outcome: {business_outcome}.")
+    if config_deps:
+        parts.append(f"Configuration dependencies: {', '.join(config_deps)}.")
+    if evidence_required:
+        parts.append(f"Evidence required: {evidence_required}.")
+    return " ".join(parts)
+
+
 async def get_global_journey(collection_id: int) -> List[dict]:
     async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
         conn.row_factory = aiosqlite.Row

@@ -84,6 +84,17 @@ class VersionNotEditableError(ValueError):
     pass
 
 
+class LibraryReadinessNotMetError(ValueError):
+    """Wave 3 Packet 1D (ADR-082) — raised only for a version that carries
+    library lineage (core/flow_scenario_lineage.py) and fails one of the
+    readiness checks gated at this transition boundary. Never raised for a
+    manually-authored or KB-drafted version — see submit_for_review/
+    activate_version below, both of which check `applicable` first."""
+    def __init__(self, message: str, blocking_reasons: Optional[List[str]] = None):
+        super().__init__(message)
+        self.blocking_reasons = blocking_reasons or []
+
+
 def validate_transition(current_status: str, new_status: str) -> bool:
     """Pure function — no DB. True if a version currently in
     `current_status` may transition directly to `new_status`."""
@@ -159,9 +170,26 @@ async def create_new_draft_from(
     )
     content = {f: content_overrides.get(f, base[f]) for f in content_fields}
 
-    version = await db.insert_flow_version(
+    # Wave 3 Packet 1D (ADR-082) — if the base version carries OTM Scenario
+    # Library lineage, copy it onto the new draft in the SAME transaction as
+    # the version insert (independent-review finding #4: lineage
+    # preservation lives in this service function, not only in the app.py
+    # route that happens to call it — any caller of create_new_draft_from
+    # gets it for free). A manually-authored/KB-drafted base version has no
+    # lineage row, so lineage_fields stays None and the clone is unaffected.
+    import core.flow_scenario_lineage as scenario_lineage
+    base_lineage = await scenario_lineage.get_lineage(project_id, base_version_id)
+    lineage_fields = None
+    if base_lineage:
+        lineage_fields = {
+            "project_id": project_id, "flow_id": base["flow_id"], "created_by": created_by,
+            **scenario_lineage.build_lineage_fields_for_copy(base_lineage),
+        }
+
+    version = await db.insert_flow_version_with_lineage_copy(
         flow_id=base["flow_id"], project_id=project_id, version_number=next_version_number,
-        previous_version_id=base["id"], source=source, created_by=created_by, **content,
+        previous_version_id=base["id"], source=source, created_by=created_by,
+        lineage_fields=lineage_fields, **content,
     )
     audit_log(AuditEvent.AUTOMATION_FLOW_VERSION_CREATE, user_id=created_by, project_id=str(project_id),
               resource_id=str(version["id"]),
@@ -225,6 +253,21 @@ async def submit_for_review(project_id: int, version_id: int, actor_id: int) -> 
         raise ValueError(f"version {version_id} not found in project {project_id}")
     if current["object_refs"]:
         await object_repo.validate_object_refs(project_id, current["object_refs"])
+
+    # Wave 3 Packet 1D (ADR-082) — a version with no library lineage
+    # (manually-authored, KB-drafted) is entirely unaffected: applicable
+    # is False and this block is a no-op. Uses submit_blocking_reasons
+    # ONLY (independent-review finding #5) — a submit failure must never
+    # cite an activation-only requirement (locator gaps, object references,
+    # environment profile), even though evaluate_readiness computes both.
+    import core.flow_scenario_lineage as scenario_lineage
+    readiness = await scenario_lineage.evaluate_readiness(project_id, version_id)
+    if readiness["applicable"] and not readiness["ready_for_submit"]:
+        raise LibraryReadinessNotMetError(
+            f"version {version_id} is not ready for review: {'; '.join(readiness['submit_blocking_reasons'])}",
+            blocking_reasons=readiness["submit_blocking_reasons"],
+        )
+
     return await _transition(project_id, version_id, STATUS_IN_REVIEW, actor_id,
                               AuditEvent.AUTOMATION_FLOW_VERSION_SUBMIT)
 
@@ -260,6 +303,25 @@ async def activate_version(project_id: int, version_id: int, actor_id: int) -> d
     current = await db.get_flow_version(project_id, version_id)
     if not current:
         raise ValueError(f"version {version_id} not found in project {project_id}")
+
+    # Wave 3 Packet 1D (ADR-082) — same conditional guard as
+    # submit_for_review above; a no-op for any version with no library
+    # lineage. Fails closed (before any retirement/activation commits).
+    # ready_for_activate already requires BOTH submit and activate
+    # readiness (independent-review finding #5 — a version can be edited
+    # again after approval via create_new_draft_from, so submit readiness
+    # is re-checked here rather than assumed from the state machine); the
+    # error message surfaces reasons from both dimensions since either can
+    # be why activation is blocked.
+    import core.flow_scenario_lineage as scenario_lineage
+    readiness = await scenario_lineage.evaluate_readiness(project_id, version_id)
+    if readiness["applicable"] and not readiness["ready_for_activate"]:
+        combined_reasons = readiness["submit_blocking_reasons"] + readiness["activate_blocking_reasons"]
+        raise LibraryReadinessNotMetError(
+            f"version {version_id} is not ready for activation: {'; '.join(combined_reasons)}",
+            blocking_reasons=combined_reasons,
+        )
+
     prior_active = await db.get_active_flow_version(project_id, current["flow_id"])
     if prior_active and prior_active["id"] != version_id:
         await _transition(project_id, prior_active["id"], STATUS_RETIRED, actor_id,

@@ -427,6 +427,43 @@ async def init_db() -> None:
             CREATE INDEX IF NOT EXISTS idx_afv_project ON automation_flow_versions(project_id);
             CREATE INDEX IF NOT EXISTS idx_afv_active ON automation_flow_versions(flow_id, status);
 
+            -- Wave 3 Packet 1D (ADR-082) — durable lineage between one
+            -- automation_flow_version and the governed library content it
+            -- was generated from. UNIQUE(version_id): at most one lineage
+            -- row per version — a version is either library-derived or
+            -- not, never derived from two sources. `source_kind` is a
+            -- discriminator (always 'OTM_SCENARIO_LIBRARY' today) so this
+            -- table isn't literally OTM-coupled at the schema level even
+            -- though only the OTM Scenario Library writes it in this
+            -- packet. project_id is denormalized (also present via the
+            -- flow_id/version_id FK chain) so a readiness check can query
+            -- this table directly, scoped, without a join back through
+            -- automation_flow_versions first.
+            CREATE TABLE IF NOT EXISTS automation_flow_version_lineage (
+                id                                INTEGER PRIMARY KEY AUTOINCREMENT,
+                version_id                        INTEGER NOT NULL UNIQUE REFERENCES automation_flow_versions(id) ON DELETE CASCADE,
+                project_id                        INTEGER NOT NULL REFERENCES copilot_projects(id) ON DELETE CASCADE,
+                flow_id                           INTEGER NOT NULL REFERENCES automation_flows(id) ON DELETE CASCADE,
+                source_kind                       TEXT    NOT NULL DEFAULT 'OTM_SCENARIO_LIBRARY',
+                collection_id                     INTEGER NOT NULL,
+                collection_key                    TEXT    NOT NULL,
+                content_hash                      TEXT    NOT NULL,
+                canonical_id                      TEXT    NOT NULL,
+                scenario_title                    TEXT    NOT NULL,
+                source_snapshot_hash              TEXT    NOT NULL DEFAULT '',
+                oracle_source_refs_json           TEXT    NOT NULL DEFAULT '[]',
+                source_maturity                   TEXT    NOT NULL DEFAULT '',
+                ai_functional_review_status       TEXT    NOT NULL DEFAULT '',
+                automation_design_classification  TEXT    NOT NULL DEFAULT '',
+                generation_outcome                TEXT    NOT NULL DEFAULT '',
+                warnings_json                     TEXT    NOT NULL DEFAULT '[]',
+                coverage_json                     TEXT    NOT NULL DEFAULT '{}',
+                created_by                        INTEGER NOT NULL,
+                created_at                        REAL    NOT NULL
+            );
+            CREATE INDEX IF NOT EXISTS idx_afvl_project ON automation_flow_version_lineage(project_id);
+            CREATE INDEX IF NOT EXISTS idx_afvl_collection ON automation_flow_version_lineage(collection_id, canonical_id);
+
             -- ── Object repository + locator versions (Wave 3 Packet 3.3, ADR-067) ───────
             -- `automation_objects` is the stable identity (semantic name, Oracle
             -- module/page, Redwood/classic applicability, verification state).
@@ -3678,6 +3715,199 @@ async def update_draft_version_content(
         if cur.rowcount == 0:
             return None
     return await get_flow_version(project_id, version_id)
+
+
+# ── Flow-version scenario lineage (Wave 3 Packet 1D, ADR-082) ──────────────────
+# Thin persistence layer only — see core/flow_scenario_lineage.py for the rules
+# (when a row is written, the readiness-evaluation logic built on top of it).
+
+_LINEAGE_ROW_JSON_FIELDS = ("oracle_source_refs_json", "warnings_json", "coverage_json")
+
+
+def _lineage_row_to_dict(row: dict) -> dict:
+    d = dict(row)
+    for jf in _LINEAGE_ROW_JSON_FIELDS:
+        key = jf[: -len("_json")]
+        raw = d.pop(jf, None)
+        try:
+            d[key] = json.loads(raw) if raw else ({} if jf == "coverage_json" else [])
+        except Exception:
+            d[key] = {} if jf == "coverage_json" else []
+    return d
+
+
+async def _insert_lineage_row(
+    conn, version_id: int, project_id: int, flow_id: int, collection_id: int, collection_key: str,
+    content_hash: str, canonical_id: str, scenario_title: str, source_snapshot_hash: str,
+    oracle_source_refs: list, source_maturity: str, ai_functional_review_status: str,
+    automation_design_classification: str, generation_outcome: str, warnings: list,
+    coverage: dict, created_by: int, source_kind: str = "OTM_SCENARIO_LIBRARY",
+):
+    """Executes the lineage INSERT on an ALREADY-OPEN connection and does
+    NOT commit — the caller controls the transaction boundary so this can
+    be composed atomically with another write on the same connection (see
+    update_draft_steps_with_lineage / insert_flow_version_with_lineage_copy
+    below — Packet 1D correctness fix: a generated-but-unlineaged version,
+    or a cloned version missing the lineage its base had, could previously
+    exist if the process died between two separately-committed writes).
+    UNIQUE(version_id) at the schema level means a second insert for the
+    same version_id raises aiosqlite.IntegrityError — callers are expected
+    to either pre-check get_flow_version_lineage() or let this propagate
+    (ADR-082 Option A: regeneration against an already-lineaged version is
+    rejected outright, never silently overwrites)."""
+    now = time.time()
+    cur = await conn.execute(
+        """
+        INSERT INTO automation_flow_version_lineage
+        (version_id, project_id, flow_id, source_kind, collection_id, collection_key,
+         content_hash, canonical_id, scenario_title, source_snapshot_hash,
+         oracle_source_refs_json, source_maturity, ai_functional_review_status,
+         automation_design_classification, generation_outcome, warnings_json,
+         coverage_json, created_by, created_at)
+        VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+        """,
+        (version_id, project_id, flow_id, source_kind, collection_id, collection_key,
+         content_hash, canonical_id, scenario_title, source_snapshot_hash,
+         json.dumps(oracle_source_refs), source_maturity, ai_functional_review_status,
+         automation_design_classification, generation_outcome, json.dumps(warnings),
+         json.dumps(coverage), created_by, now),
+    )
+    return cur.lastrowid
+
+
+async def insert_flow_version_lineage(
+    version_id: int, project_id: int, flow_id: int, collection_id: int, collection_key: str,
+    content_hash: str, canonical_id: str, scenario_title: str, source_snapshot_hash: str,
+    oracle_source_refs: list, source_maturity: str, ai_functional_review_status: str,
+    automation_design_classification: str, generation_outcome: str, warnings: list,
+    coverage: dict, created_by: int, source_kind: str = "OTM_SCENARIO_LIBRARY",
+) -> dict:
+    """Standalone single-purpose insert (own connection, own commit) — used
+    by test fixtures and any direct/manual lineage-attach call. Production
+    generation goes through update_draft_steps_with_lineage instead, which
+    makes the steps-write and this insert one atomic operation; this
+    function alone is NOT atomic with any other write."""
+    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
+        try:
+            row_id = await _insert_lineage_row(
+                conn, version_id=version_id, project_id=project_id, flow_id=flow_id,
+                collection_id=collection_id, collection_key=collection_key, content_hash=content_hash,
+                canonical_id=canonical_id, scenario_title=scenario_title,
+                source_snapshot_hash=source_snapshot_hash, oracle_source_refs=oracle_source_refs,
+                source_maturity=source_maturity, ai_functional_review_status=ai_functional_review_status,
+                automation_design_classification=automation_design_classification,
+                generation_outcome=generation_outcome, warnings=warnings, coverage=coverage,
+                created_by=created_by, source_kind=source_kind,
+            )
+            await conn.commit()
+        except Exception:
+            await conn.rollback()
+            raise
+    return await get_flow_version_lineage_by_row_id(row_id)
+
+
+async def update_draft_steps_with_lineage(
+    project_id: int, version_id: int, steps: list, lineage_fields: dict,
+) -> Optional[dict]:
+    """Packet 1D correctness fix (independent-review finding #1): atomically
+    UPDATEs a DRAFT version's steps AND INSERTs its lineage row in ONE
+    transaction — single connection, single commit. Previously these were
+    two separately-committed calls (update_draft_version_content, then
+    insert_flow_version_lineage); a crash or lineage-insert failure between
+    them could leave OTM-derived steps persisted with no lineage row, which
+    silently bypasses every Packet 1D readiness gate (evaluate_readiness
+    returns {"applicable": False} for a version with no lineage).
+
+    Returns None if the version was not DRAFT at update time (lost a race
+    — same contract as update_draft_version_content; the WHERE status=
+    'DRAFT' clause is the defense-in-depth layer). Raises
+    aiosqlite.IntegrityError if a lineage row already exists for this
+    version_id — ADR-082 Option A: a second generation request against an
+    already-lineaged version is rejected outright; because both statements
+    share one uncommitted transaction, the steps UPDATE rolls back too, so
+    a rejected regeneration can never leave the version's steps changed."""
+    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
+        try:
+            cur = await conn.execute(
+                "UPDATE automation_flow_versions SET steps_json=? WHERE id=? AND project_id=? AND status='DRAFT'",
+                (json.dumps(steps), version_id, project_id),
+            )
+            if cur.rowcount == 0:
+                await conn.rollback()
+                return None
+            await _insert_lineage_row(conn, version_id=version_id, **lineage_fields)
+        except Exception:
+            await conn.rollback()
+            raise
+        await conn.commit()
+    return await get_flow_version(project_id, version_id)
+
+
+async def insert_flow_version_with_lineage_copy(
+    flow_id: int, project_id: int, version_number: int, previous_version_id: Optional[int],
+    steps: list, object_refs: list, locator_candidates: list, test_data_refs: list,
+    environment_binding: dict, preconditions: list, assertions: list, recovery_policy: dict,
+    source: str, created_by: int, lineage_fields: Optional[dict] = None,
+) -> dict:
+    """Packet 1D correctness fix (independent-review finding #4): atomically
+    INSERTs the new cloned version row AND (when the base version carried
+    lineage) INSERTs its copied lineage row — one connection, one commit.
+    lineage_fields=None means the base version had no lineage: a complete
+    no-op for the lineage half, so a manually-authored/KB-drafted flow's
+    clone is unaffected. Called from core/automation_flow_engine.py::
+    create_new_draft_from itself (not just the app.py route) so ANY caller
+    of that function gets lineage preservation for free — see
+    core/flow_scenario_lineage.py::build_lineage_fields_for_copy for the
+    field mapping."""
+    now = time.time()
+    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
+        try:
+            cur = await conn.execute(
+                """
+                INSERT INTO automation_flow_versions
+                (flow_id, project_id, version_number, status, previous_version_id,
+                 steps_json, object_refs_json, locator_candidates_json, test_data_refs_json,
+                 environment_binding_json, preconditions_json, assertions_json, recovery_policy_json,
+                 source, created_by, created_at)
+                VALUES (?,?,?,'DRAFT',?,?,?,?,?,?,?,?,?,?,?,?)
+                """,
+                (flow_id, project_id, version_number, previous_version_id,
+                 json.dumps(steps), json.dumps(object_refs), json.dumps(locator_candidates),
+                 json.dumps(test_data_refs), json.dumps(environment_binding), json.dumps(preconditions),
+                 json.dumps(assertions), json.dumps(recovery_policy), source, created_by, now),
+            )
+            version_id = cur.lastrowid
+            if lineage_fields is not None:
+                await _insert_lineage_row(conn, version_id=version_id, **lineage_fields)
+        except Exception:
+            await conn.rollback()
+            raise
+        await conn.commit()
+    return await get_flow_version(project_id, version_id)
+
+
+async def get_flow_version_lineage_by_row_id(row_id: int) -> Optional[dict]:
+    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
+        conn.row_factory = aiosqlite.Row
+        async with conn.execute(
+            "SELECT * FROM automation_flow_version_lineage WHERE id=?", (row_id,)
+        ) as cur:
+            row = await cur.fetchone()
+            return _lineage_row_to_dict(dict(row)) if row else None
+
+
+async def get_flow_version_lineage(project_id: int, version_id: int) -> Optional[dict]:
+    """Scoped by project_id — same tenant-isolation convention as
+    get_flow_version. A caller can't read another project's lineage row by
+    guessing/incrementing a version_id."""
+    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
+        conn.row_factory = aiosqlite.Row
+        async with conn.execute(
+            "SELECT * FROM automation_flow_version_lineage WHERE version_id=? AND project_id=?",
+            (version_id, project_id),
+        ) as cur:
+            row = await cur.fetchone()
+            return _lineage_row_to_dict(dict(row)) if row else None
 
 
 # ── Object repository + locator versions (Wave 3 Packet 3.3, ADR-067) ──────────

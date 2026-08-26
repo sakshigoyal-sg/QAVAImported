@@ -5639,6 +5639,10 @@ class FlowGenerateFromScenarioRequest(BaseModel):
     model: str = ""
 
 
+class OtmScenarioGenerateFlowRequest(BaseModel):
+    canonical_id: str
+
+
 class AutomationObjectCreate(BaseModel):
     semantic_name: str
     oracle_module: str = ""
@@ -5738,6 +5742,11 @@ async def copilot_get_automation_flow_version(
     version = await flow_engine.get_version(project_id, version_id)
     if not version:
         raise HTTPException(404, "Flow version not found")
+    import core.flow_scenario_lineage as scenario_lineage
+    lineage = await scenario_lineage.get_lineage(project_id, version_id)
+    if lineage:
+        version["lineage"] = lineage
+        version["readiness"] = await scenario_lineage.evaluate_readiness(project_id, version_id)
     return version
 
 
@@ -5868,6 +5877,122 @@ async def copilot_generate_flow_from_scenario(
     }
 
 
+@app.post("/api/copilot/projects/{project_id}/flow-versions/{version_id}/generate-from-otm-scenario")
+async def copilot_generate_flow_from_otm_scenario(
+    project_id: int,
+    version_id: int,
+    body: OtmScenarioGenerateFlowRequest,
+    current_user: dict = Depends(require_permission(Permission.CREATE_JOB)),
+):
+    """Wave 3 Packet 1D (ADR-082) — bridges the governed OTM Scenario
+    Library to the existing Scenario-to-Flow pipeline. Resolves the
+    REGISTERED collection + the exact scenario named by body.canonical_id,
+    authorizes via classify_scenario_readiness() (the sole readiness/
+    authorization decision — nothing derived from frontend values), builds
+    grounded query text from ONLY the scenario's own governed fields, then
+    calls the SAME generate_flow_from_scenario() the free-text route above
+    uses, unchanged. KB-only in this version — no provider/api_key request
+    field exists here; add one only if a genuine need for AI-assisted gap-
+    filling surfaces later. REPLACES this DRAFT version's current steps —
+    same behavior as generate-from-scenario above; the caller (frontend)
+    is responsible for confirming this with the user first when the draft
+    already has steps."""
+    project = await _db.get_project(project_id, current_user["id"])
+    if not project:
+        raise HTTPException(404, "Project not found")
+
+    import core.automation_flow_engine as flow_engine
+    import core.flow_scenario_lineage as scenario_lineage
+    import core.otm_scenario_library as otm_lib
+    from core.scenario_to_flow import generate_flow_from_scenario
+
+    version = await flow_engine.get_version(project_id, version_id)
+    if not version:
+        raise HTTPException(404, "Flow version not found")
+    if version["status"] != flow_engine.STATUS_DRAFT:
+        raise HTTPException(409, f"version {version_id} is {version['status']}, not DRAFT")
+
+    # ADR-082 Option A (independent-review finding #2): reject regeneration
+    # against an already-lineaged version outright, before any generation
+    # work runs — never silently replace steps out from under existing
+    # lineage. This is a fast pre-check for the common case; the atomic
+    # persist below (persist_generated_version) is what actually enforces
+    # this under concurrency, via the schema's UNIQUE(version_id) inside
+    # one transaction with the steps write.
+    if await scenario_lineage.get_lineage(project_id, version_id):
+        raise HTTPException(
+            409,
+            f"version {version_id} already has scenario-library lineage; "
+            f"regeneration is not supported — create a new draft instead",
+        )
+
+    collection = await otm_lib.get_scenario_library()
+    if not collection:
+        raise HTTPException(404, "OTM Scenario Library is not currently registered")
+    scenario = await otm_lib.get_scenario(collection["id"], body.canonical_id)
+    if not scenario:
+        raise HTTPException(404, f"scenario {body.canonical_id!r} not found in the OTM Scenario Library")
+
+    readiness_gate = otm_lib.classify_scenario_readiness(scenario)
+    if not readiness_gate["allowed"]:
+        raise HTTPException(409, readiness_gate["reason"])
+
+    query_text = otm_lib.build_scenario_query_text(scenario)
+    result = await asyncio.to_thread(
+        generate_flow_from_scenario, query_text, project_id,
+        "Transportation Management", None, None,
+        None, "", "",
+    )
+
+    if result["outcome"] == "NO_SAFE_DRAFT":
+        raise HTTPException(
+            422,
+            f"No safe draft could be assembled: {'; '.join(result['warnings']) or 'every action was unresolved'}",
+        )
+
+    # ADR-082 finding #1 — steps and lineage are written together, one
+    # transaction, committed only when both succeed (see
+    # core/flow_scenario_lineage.py::persist_generated_version).
+    try:
+        persisted = await scenario_lineage.persist_generated_version(
+            project_id, version_id, version["flow_id"], result["steps"],
+            scenario, collection, result, current_user["id"],
+        )
+    except flow_engine.VersionNotEditableError as e:
+        raise HTTPException(409, str(e))
+    except scenario_lineage.LineageAlreadyExistsError as e:
+        # Lost a race against a concurrent generate call that committed
+        # first — the pre-check above missed it, the transaction didn't.
+        raise HTTPException(409, str(e))
+    except ValueError as e:
+        raise HTTPException(404, str(e))
+
+    version = persisted["version"]
+    lineage = persisted["lineage"]
+    readiness = await scenario_lineage.evaluate_readiness(project_id, version_id)
+
+    warnings = list(result["warnings"])
+    if readiness_gate["warning"]:
+        warnings.append(readiness_gate["warning"])
+
+    return {
+        "interpreted": result["interpreted"],
+        "outcome": result["outcome"],
+        "coverage": result["coverage"],
+        "warnings": warnings,
+        "version": version,
+        "otm_scenario": {
+            "canonical_id": scenario["canonical_id"],
+            "title": scenario.get("title"),
+            "oracle_source_refs": scenario.get("oracle_source_refs"),
+            "automation_design_classification": scenario.get("automation_design_classification"),
+            "ai_functional_review_status": scenario.get("ai_functional_review_status"),
+        },
+        "lineage": lineage,
+        "readiness": readiness,
+    }
+
+
 @app.post("/api/copilot/projects/{project_id}/flow-versions/{version_id}/new-draft", status_code=201)
 async def copilot_create_new_draft_flow_version(
     project_id: int,
@@ -5878,15 +6003,25 @@ async def copilot_create_new_draft_flow_version(
     ACTIVE version' and 'roll back to an older version' — see
     core/automation_flow_engine.py::create_new_draft_from's own docstring.
     `version_id` in the URL is the base version to clone from (may be the
-    current ACTIVE version, or any older one for a rollback)."""
+    current ACTIVE version, or any older one for a rollback). Wave 3
+    Packet 1D: if the base version carries OTM Scenario Library lineage,
+    create_new_draft_from itself now copies that lineage onto the new
+    draft atomically, in the same transaction as the version insert
+    (independent-review finding #4 — lineage preservation lives in the
+    service function, not only in this route). The get_lineage() call
+    below is purely a read for the response shape, after the write has
+    already committed."""
     project = await _db.get_project(project_id, current_user["id"])
     if not project:
         raise HTTPException(404, "Project not found")
     import core.automation_flow_engine as flow_engine
+    import core.flow_scenario_lineage as scenario_lineage
     try:
-        return await flow_engine.create_new_draft_from(project_id, version_id, current_user["id"])
+        new_version = await flow_engine.create_new_draft_from(project_id, version_id, current_user["id"])
     except ValueError as e:
         raise HTTPException(404, str(e))
+    lineage = await scenario_lineage.get_lineage(project_id, new_version["id"])
+    return {**new_version, "lineage": lineage} if lineage else new_version
 
 
 @app.post("/api/copilot/projects/{project_id}/flow-versions/{version_id}/submit")
@@ -5904,6 +6039,8 @@ async def copilot_submit_automation_flow_version(
         return await flow_engine.submit_for_review(project_id, version_id, current_user["id"])
     except object_repo.ObjectReferenceError as e:
         raise HTTPException(422, f"cannot submit for review: {e}")
+    except flow_engine.LibraryReadinessNotMetError as e:
+        raise HTTPException(422, str(e))
     except flow_engine.InvalidTransitionError as e:
         raise HTTPException(409, str(e))
     except ValueError as e:
@@ -5959,6 +6096,8 @@ async def copilot_activate_automation_flow_version(
     import core.automation_flow_engine as flow_engine
     try:
         return await flow_engine.activate_version(project_id, version_id, current_user["id"])
+    except flow_engine.LibraryReadinessNotMetError as e:
+        raise HTTPException(409, str(e))
     except flow_engine.InvalidTransitionError as e:
         raise HTTPException(409, str(e))
     except ValueError as e:

@@ -827,3 +827,77 @@ project's overlay + journey draft); `GET`/`PUT
 `DELETE`/`PUT /api/copilot/projects/{id}/otm-scenario-library/journey-draft/*` (every
 mutation route requires `expected_revision` in its request and maps a
 `DraftRevisionConflictError` to HTTP 409).
+
+---
+
+## Wave 3 Packet 1D — OTM Scenario Library to Draft Flow (added 2026-08-26, ADR-082)
+
+Bridges the governed 28-scenario OTM Scenario Library above to the
+existing Scenario-to-Flow pipeline (Packet 3.11) — no new retrieval
+engine, composer, flow engine, Knowledge Graph path, or execution
+adapter. New route: `POST /api/copilot/projects/{id}/flow-versions/{version_id}/generate-from-otm-scenario`
+(body `{canonical_id}`, not free text).
+
+**Readiness gate** (`core/otm_scenario_library.py::classify_scenario_readiness()`)
+— the sole allow/block/warn decision, checked by the route BEFORE any
+retrieval/generation work runs: hard-blocks `BLOCKED_NEEDS_EVIDENCE`/
+`NOT_A_CANDIDATE`/a blocked functional-review status/missing
+title-trigger-outcome (409, with the scenario's own governed
+`blocking_reason`); allows `ENVIRONMENT_MAPPING_REQUIRED`/`SPLIT_SCOPE`
+through with an explicit warning appended to the response.
+`build_scenario_query_text()` composes ONLY already-governed scenario
+fields into free text for the existing `generate_flow_from_scenario()` —
+never Oracle source URLs, which stay provenance metadata.
+
+**Durable lineage** (`core/flow_scenario_lineage.py`, new
+`automation_flow_version_lineage` table, `UNIQUE(version_id)`) — every
+generated draft's collection/scenario/classification/coverage/warnings
+are persisted, not just returned in the API response (which would vanish
+on reload). `persist_generated_version()` is the production path: writes
+the generated steps AND the lineage row in ONE transaction (one
+connection, one commit) via `core/database.py::update_draft_steps_with_lineage`
+— a lineage-insert failure rolls the steps write back too, so an
+OTM-derived version can never exist with steps but no lineage.
+Regenerating against an already-lineaged version is rejected outright
+(`LineageAlreadyExistsError`, 409) rather than silently replacing steps —
+narrowly translated only when a lineage row is confirmed to already exist
+post-rollback, so an unrelated integrity failure surfaces as a real error
+instead of a misleading 409. Cloning (`create_new_draft_from`) similarly
+writes the new version and its copied lineage atomically via
+`core/database.py::insert_flow_version_with_lineage_copy()` — lineage
+preservation lives in that service function itself, not only in the
+`new-draft` HTTP route, so any direct caller gets it too.
+`record_lineage()`/`copy_lineage_if_exists()` remain as standalone,
+non-atomic single-purpose inserts for tests/manual use only.
+
+**Readiness boundary** — `core/automation_flow_engine.py::submit_for_review`/
+`activate_version` each call `flow_scenario_lineage.evaluate_readiness()`
+and raise the new `LibraryReadinessNotMetError` (422 on submit, 409 on
+activate) ONLY when a version carries lineage AND fails a check. A
+manually-authored or KB-drafted version (no lineage row) is completely
+unaffected — `evaluate_readiness()` returns `{"applicable": False}`
+immediately for those. Fails closed on step content: a step's `steps`
+list is always coerced to a list of dicts first (`_coerce_steps()` —
+a non-list, or a non-object item, is never trusted, and never crashes);
+a step missing or carrying wrong-typed `review_required`/
+`needs_locator_resolution`/`source_type`/`confidence` is NEVER treated as
+reviewed or locator-resolved regardless of what it literally says; and an
+empty step list is never submission-ready even if the lineage row's
+generation-time coverage says `unresolved=0` — that snapshot is never
+used as proof current steps exist. Returns separate
+`submit_blocking_reasons`/`activate_blocking_reasons` — a submit failure
+never cites an activation-only requirement (locator gaps, object refs,
+environment binding), and activation requires BOTH `ready_for_submit` AND
+`ready_for_activate` (re-checked live, since a version can be edited
+again after approval via `create_new_draft_from`). Activate additionally
+requires zero locator-resolution gaps, valid object references (at least
+one bound reference for any version with a browser-UI step —
+`NON_LOCATOR_ACTION_TYPES` is the explicit, currently-empty allowlist for
+a future non-UI/API step type), and an environment binding
+(`{"profile_name": "..."}` on the version's existing but
+previously-unused `environment_binding_json` field — this packet is the
+first real reader of it) resolving to an `is_active`+approved
+`environment_profiles` row. `is_scenario_executable()` and the original
+library scenarios remain untouched — a derived flow only becomes
+executable by independently clearing the existing lifecycle plus these
+checks.

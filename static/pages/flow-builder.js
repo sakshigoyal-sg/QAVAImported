@@ -173,26 +173,47 @@ function fbHideNewFlowForm() {
   document.getElementById('fb-new-flow-form')?.classList.add('hidden');
 }
 
-async function fbCreateFlow() {
-  const name = document.getElementById('fb-new-flow-name')?.value.trim();
-  const module = document.getElementById('fb-new-flow-module')?.value.trim();
-  if (!name) { alert('Flow name is required.'); return; }
+// Wave 3 Packet 1D — reusable creation helper. Returns {flow, version} on
+// success, or null on failure (already alerted) — never assumes the
+// caller can treat "the POST resolved" as "a usable version now exists,"
+// and never selects the new flow in UI state until both the flow AND its
+// initial version are confirmed created.
+async function fbCreateFlowAndInitialVersion(name, module) {
+  if (!name) { alert('Flow name is required.'); return null; }
   try {
     const res = await _apiFetch(`/api/copilot/projects/${_fbProjectId}/flows`, {
       method: 'POST',
-      body: JSON.stringify({ name, module, steps: [] }),
+      body: JSON.stringify({ name, module: module || '', steps: [] }),
     });
-    if (!res.ok) { const err = await res.json().catch(() => ({})); alert(`Could not create flow: ${err.detail || res.status}`); return; }
-    fbHideNewFlowForm();
-    document.getElementById('fb-new-flow-name').value = '';
-    document.getElementById('fb-new-flow-module').value = '';
-    await fbLoadFlows();
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({}));
+      alert(`Could not create flow: ${err.detail || res.status}`);
+      return null;
+    }
     const body = await res.json();
+    if (!body.flow || !body.version) {
+      alert('Flow creation did not return a usable flow/version — see console for details.');
+      console.error('[flow-builder] unexpected create-flow response:', body);
+      return null;
+    }
+    await fbLoadFlows();
     await fbSelectFlow(body.flow.id);
+    return body;
   } catch (e) {
     console.error('[flow-builder] create flow failed:', e);
     alert('Could not create flow — see console for details.');
+    return null;
   }
+}
+
+async function fbCreateFlow() {
+  const name = document.getElementById('fb-new-flow-name')?.value.trim();
+  const module = document.getElementById('fb-new-flow-module')?.value.trim();
+  const created = await fbCreateFlowAndInitialVersion(name, module);
+  if (!created) return;
+  fbHideNewFlowForm();
+  document.getElementById('fb-new-flow-name').value = '';
+  document.getElementById('fb-new-flow-module').value = '';
 }
 
 function fbAddStep() {
@@ -430,6 +451,86 @@ function fbRenderDetail() {
   document.getElementById('fb-run-btn')?.addEventListener('click', fbRunVersion);
   document.getElementById('fb-kb-generate-btn')?.addEventListener('click', fbGenerateFromKB);
   document.getElementById('fb-scenario-generate-btn')?.addEventListener('click', fbGenerateFromScenario);
+
+  // Wave 3 Packet 1D — re-show durable OTM Scenario Library lineage/readiness
+  // on every render (including a plain page reload), not just right after
+  // generation. GET .../flow-versions/{id} attaches lineage/readiness only
+  // when a lineage row exists, so this is a no-op for any non-library flow.
+  if (v.lineage) {
+    const statusEl = document.getElementById('fb-scenario-generate-status');
+    if (statusEl) statusEl.innerHTML = _fbLineageStatusHtml(v.lineage, v.readiness);
+  }
+}
+
+// Wave 3 Packet 1D — shared lineage/readiness summary, used both by
+// fbRenderDetail() (so a version generated from the OTM Scenario Library
+// keeps showing its provenance and current readiness gaps after a plain
+// page reload — durable lineage, not just an in-memory API response) and
+// by _fbRenderScenarioGenerateResult() below (right after generation).
+// Pure function: only reads the lineage/readiness objects the backend
+// already computed, never re-derives them client-side.
+function _fbLineageStatusHtml(lineage, readiness) {
+  if (!lineage) return '';
+  const parts = [];
+  parts.push(`<div style="margin-top:8px;padding-top:8px;border-top:1px dashed var(--border);">` +
+    `<strong>OTM Scenario Library:</strong> ${_fbEsc(lineage.scenario_title)} (${_fbEsc(lineage.canonical_id)})` +
+    ` — ${_fbEsc(lineage.generation_outcome || '')}, ${(lineage.oracle_source_refs || []).length} Oracle source reference(s).</div>`);
+  if (readiness && readiness.applicable) {
+    parts.push(`<div style="margin-top:4px;">${readiness.steps_requiring_review} step(s) still need review, ` +
+      `${readiness.locator_resolution_gap_count} step(s) need locator resolution` +
+      (readiness.environment_binding_present ? '' : ', no environment profile bound to this draft') + '.</div>');
+    if (!readiness.project_overlay_present) {
+      parts.push('<div style="margin-top:4px;color:var(--ib-red);">No project-specific environment/config mapping recorded yet for this collection.</div>');
+    }
+    if ((readiness.blocking_reasons || []).length) {
+      parts.push(`<div style="margin-top:4px;color:var(--ib-red);">Blocking submit/activate: ${readiness.blocking_reasons.map(r => `<div>&bull; ${_fbEsc(r)}</div>`).join('')}</div>`);
+    }
+  }
+  return parts.join(' ');
+}
+
+// Wave 3 Packet 1D — shared result renderer for BOTH the free-text
+// "Generate from Scenario" flow and the new OTM Scenario Library "Create
+// Draft Flow" flow. Applies the generated steps to UI state, re-renders
+// the step editor, and builds the status block: outcome + step-level
+// breakdown (KB-reused / grounded-generated / unresolved / review-required
+// / locator-resolution gaps), interpreted process/modules, warnings, and
+// (only when result.readiness is present — i.e. an OTM-derived draft) a
+// missing-project-mapping note. No forked copy of this logic anywhere else.
+function _fbRenderScenarioGenerateResult(result, statusElId) {
+  _fbSelectedVersion = result.version;
+  _fbSelectedVersion.lineage = result.lineage || null;
+  _fbSelectedVersion.readiness = result.readiness || null;
+  _fbDraftSteps = JSON.parse(JSON.stringify(result.version.steps || []));
+  fbRenderDetail();
+
+  const statusEl = document.getElementById(statusElId);
+  if (!statusEl) return;
+
+  const c = result.coverage || {};
+  const interp = result.interpreted || {};
+  const steps = result.version.steps || [];
+  const reviewRequired = steps.filter(s => s.review_required).length;
+  const locatorGaps = steps.filter(s => s.needs_locator_resolution).length;
+
+  const parts = [];
+  parts.push(`<strong>${_fbEsc(result.outcome || '')}</strong> — ${c.safely_matched || 0} matched from KB` +
+    (c.grounded_generated ? `, ${c.grounded_generated} AI-generated (needs review)` : '') +
+    (c.unresolved ? `, ${c.unresolved} unresolved` : '') + '.');
+  parts.push(`<div style="margin-top:4px;">${reviewRequired} step(s) still need review, ` +
+    `${locatorGaps} step(s) need locator resolution.</div>`);
+  if (interp.process) parts.push(`Process: ${_fbEsc(interp.process)}.`);
+  if (interp.modules && interp.modules.length) parts.push(`Modules: ${interp.modules.map(_fbEsc).join(', ')}.`);
+  if (interp.assumptions && interp.assumptions.length) {
+    parts.push(`<div style="margin-top:4px;">Assumptions: ${interp.assumptions.map(a => `<div>&bull; ${_fbEsc(a)}</div>`).join('')}</div>`);
+  }
+  if ((result.warnings || []).length) {
+    parts.push(`<div style="margin-top:4px;color:var(--ib-red);">Needs attention: ${result.warnings.map(w => `<div>&bull; ${_fbEsc(w)}</div>`).join('')}</div>`);
+  }
+  parts.push('<div style="margin-top:4px;">Review every step before submitting — some may need a real locator or object reference.</div>');
+  parts.push(_fbLineageStatusHtml(result.lineage, result.readiness));
+  statusEl.style.color = '';
+  statusEl.innerHTML = parts.join(' ');
 }
 
 async function fbGenerateFromScenario() {
@@ -450,29 +551,7 @@ async function fbGenerateFromScenario() {
       return;
     }
     const result = await res.json();
-    _fbSelectedVersion = result.version;
-    _fbDraftSteps = JSON.parse(JSON.stringify(result.version.steps || []));
-    fbRenderDetail();
-
-    const newStatusEl = document.getElementById('fb-scenario-generate-status');
-    if (!newStatusEl) return;
-    const c = result.coverage || {};
-    const interp = result.interpreted || {};
-    const parts = [];
-    parts.push(`<strong>${_fbEsc(result.outcome || '')}</strong> — ${c.safely_matched || 0} matched from KB` +
-      (c.grounded_generated ? `, ${c.grounded_generated} AI-generated (needs review)` : '') +
-      (c.unresolved ? `, ${c.unresolved} unresolved` : '') + '.');
-    if (interp.process) parts.push(`Process: ${_fbEsc(interp.process)}.`);
-    if (interp.modules && interp.modules.length) parts.push(`Modules: ${interp.modules.map(_fbEsc).join(', ')}.`);
-    if (interp.assumptions && interp.assumptions.length) {
-      parts.push(`<div style="margin-top:4px;">Assumptions: ${interp.assumptions.map(a => `<div>&bull; ${_fbEsc(a)}</div>`).join('')}</div>`);
-    }
-    if ((result.warnings || []).length) {
-      parts.push(`<div style="margin-top:4px;color:var(--ib-red);">Needs attention: ${result.warnings.map(w => `<div>&bull; ${_fbEsc(w)}</div>`).join('')}</div>`);
-    }
-    parts.push('<div style="margin-top:4px;">Review every step before submitting — some may need a real locator or object reference.</div>');
-    newStatusEl.style.color = '';
-    newStatusEl.innerHTML = parts.join(' ');
+    _fbRenderScenarioGenerateResult(result, 'fb-scenario-generate-status');
   } catch (e) {
     console.error('[flow-builder] generate-from-scenario failed:', e);
     const newStatusEl = document.getElementById('fb-scenario-generate-status');
@@ -731,6 +810,7 @@ function fbRenderOtmLibraryDetail() {
         <div><strong>Version dependency:</strong> ${_fbEsc(selected.version_dependency || '—')}</div>
         ${selected.blocking_reason ? `<div style="margin-top:6px;color:#b00;"><strong>Blocking reason:</strong> ${_fbEsc(selected.blocking_reason)}</div>` : ''}
         <div style="margin-top:8px;"><span class="status-badge fb-retired">Not executable</span></div>
+        ${_fbOtmCreateDraftFlowSectionHtml(selected)}
       </div>
     </div>
   ` : '<div class="fb-empty-state" style="margin-top:14px;">Select a scenario to inspect its title, Oracle source, evidence, and dependencies.</div>';
@@ -826,6 +906,92 @@ function fbRenderOtmLibraryDetail() {
       </div>
     </div>
   `;
+}
+
+// Wave 3 Packet 1D — client-side mirror of
+// core/otm_scenario_library.py::classify_scenario_readiness(), for the
+// disabled-button/tooltip UX only. The server route re-validates from the
+// governed scenario row independently — this never substitutes for that
+// check, it only avoids a round-trip for an obviously-blocked scenario.
+const FB_OTM_BLOCKED_CLASSIFICATIONS = new Set(['BLOCKED_NEEDS_EVIDENCE', 'NOT_A_CANDIDATE']);
+const FB_OTM_WARNING_CLASSIFICATIONS = new Set(['ENVIRONMENT_MAPPING_REQUIRED', 'SPLIT_SCOPE']);
+
+function _fbOtmScenarioReadiness(scenario) {
+  const classification = scenario.automation_design_classification || '';
+  const reviewStatus = scenario.ai_functional_review_status || '';
+  const missing = ['title', 'trigger_text', 'business_outcome'].filter(f => !(scenario[f] || '').trim());
+
+  if (FB_OTM_BLOCKED_CLASSIFICATIONS.has(classification)) {
+    return { allowed: false, reason: scenario.blocking_reason || `scenario is classified ${classification}` };
+  }
+  if (reviewStatus === 'BLOCKED_NEEDS_EVIDENCE') {
+    return { allowed: false, reason: scenario.blocking_reason || `scenario's functional review status is ${reviewStatus}` };
+  }
+  if (missing.length) {
+    return { allowed: false, reason: `scenario is missing required field(s): ${missing.join(', ')}` };
+  }
+  if (FB_OTM_WARNING_CLASSIFICATIONS.has(classification)) {
+    return { allowed: true, reason: null, warning: `Classified ${classification} — draft creation is allowed, but this scenario is not execution-ready.` };
+  }
+  return { allowed: true, reason: null, warning: null };
+}
+
+function _fbOtmCreateDraftFlowSectionHtml(scenario) {
+  const readiness = _fbOtmScenarioReadiness(scenario);
+  const disabledAttr = readiness.allowed ? '' : 'disabled';
+  const title = readiness.allowed ? '' : ` title="${_fbEscAttr(readiness.reason)}"`;
+  return `
+    <div style="margin-top:10px;">
+      <button class="btn-primary" ${disabledAttr}${title} onclick="fbGenerateFromOtmScenario('${_fbEscAttr(scenario.canonical_id)}')">Create Draft Flow</button>
+      ${!readiness.allowed ? `<div style="margin-top:4px;font-size:12px;color:#b00;">${_fbEsc(readiness.reason)}</div>` : ''}
+      ${readiness.warning ? `<div style="margin-top:4px;font-size:12px;color:#a15c00;">${_fbEsc(readiness.warning)}</div>` : ''}
+      <div id="fb-otm-generate-status" style="margin-top:6px;font-size:12px;"></div>
+    </div>
+  `;
+}
+
+async function fbGenerateFromOtmScenario(canonicalId) {
+  const scenario = _fbOtmLibraryScenarioById(canonicalId);
+  if (!scenario) return;
+  const statusEl = document.getElementById('fb-otm-generate-status');
+
+  let targetVersion = _fbSelectedFlowId ? _fbSelectedVersion : null;
+  if (!targetVersion || targetVersion.status !== 'DRAFT') {
+    if (statusEl) { statusEl.style.color = ''; statusEl.textContent = 'Creating a new flow…'; }
+    const created = await fbCreateFlowAndInitialVersion(scenario.title, 'Transportation Management');
+    if (!created) return;
+    targetVersion = created.version;
+  } else if ((targetVersion.steps || []).length > 0) {
+    const proceed = confirm(`This will replace ${targetVersion.steps.length} existing step(s) in the selected draft. Continue?`);
+    if (!proceed) return;
+  }
+
+  if (statusEl) { statusEl.style.color = ''; statusEl.textContent = 'Generating grounded steps…'; }
+  try {
+    const res = await _apiFetch(`/api/copilot/projects/${_fbProjectId}/flow-versions/${targetVersion.id}/generate-from-otm-scenario`, {
+      method: 'POST',
+      body: JSON.stringify({ canonical_id: canonicalId }),
+    });
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({}));
+      const newStatusEl = document.getElementById('fb-otm-generate-status');
+      if (newStatusEl) { newStatusEl.style.color = 'var(--ib-red)'; newStatusEl.textContent = `Could not generate a draft: ${err.detail || res.status}`; }
+      return;
+    }
+    const result = await res.json();
+    // The generate route persisted onto targetVersion, but Flow Builder's
+    // main panel is still showing the OTM library view — switch to the
+    // flow detail view first so fb-scenario-generate-status (rendered
+    // whenever a DRAFT version is open, same block the free-text flow
+    // uses) exists in the DOM for the shared renderer to target.
+    _fbSelectedFlowId = result.version.flow_id;
+    await fbSelectFlow(_fbSelectedFlowId);
+    _fbRenderScenarioGenerateResult(result, 'fb-scenario-generate-status');
+  } catch (e) {
+    console.error('[flow-builder] generate-from-otm-scenario failed:', e);
+    const newStatusEl = document.getElementById('fb-otm-generate-status');
+    if (newStatusEl) { newStatusEl.style.color = 'var(--ib-red)'; newStatusEl.textContent = 'Could not generate a draft — see console for details.'; }
+  }
 }
 
 async function fbSaveOtmLibraryOverlay() {
