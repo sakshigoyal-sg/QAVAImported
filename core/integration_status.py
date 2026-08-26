@@ -138,15 +138,27 @@ def get_integration_status_dashboard(project_id: Optional[str] = None) -> dict:
             "target_module": e["target_module"],
             "direction": e["direction"],
             "description": e["description"],
+            # "pass" here means "no connectivity check has ever failed" —
+            # there is no adapter/credentials to run one yet (see module
+            # docstring). `grounded` is the honesty signal: True = a real,
+            # documented touchpoint from data/integration_catalog.json;
+            # False = a plausible pairing synthesized from real module
+            # names, never independently confirmed. Every consumer of this
+            # API (frontend included) must read `grounded`, not just
+            # `status`, before presenting a row as verified.
             "status": "pass",
+            "grounded": e["grounded"],
             "last_checked_at": now,
         })
 
+    grounded_count = sum(1 for i in integrations if i["grounded"])
     return {
         "project_id": project_id or "",
         "total": len(integrations),
         "passing": sum(1 for i in integrations if i["status"] == "pass"),
         "failing": sum(1 for i in integrations if i["status"] != "pass"),
+        "grounded_count": grounded_count,
+        "modeled_count": len(integrations) - grounded_count,
         "scanned_at": now,
         "integrations": integrations,
     }

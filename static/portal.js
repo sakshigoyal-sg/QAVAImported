@@ -8685,6 +8685,10 @@ async function igLoad() {
           <div class="stat-label">${_esc(s.lbl)}</div>
         </div>`).join('');
     }
+    const noteEl = document.getElementById('ig-note');
+    if (noteEl) {
+      noteEl.textContent = `${data.grounded_count} documented touchpoints, ${data.modeled_count} modeled from the module registry — no live connectivity check runs yet.`;
+    }
     igApplyFilter();
   } catch (e) {
     console.error('[integration-status]', e);
@@ -8715,7 +8719,9 @@ function igApplyFilter() {
       <td>${_esc(i.source_module || '—')}</td>
       <td>${_esc(i.target_module || '—')}</td>
       <td style="text-transform:capitalize">${_esc(i.direction || '')}</td>
-      <td><span class="badge" style="background:#dcfce7;color:#166534;font-weight:600">&#10003; Pass</span></td>
+      <td>${i.grounded
+          ? '<span class="badge" style="background:#dcfce7;color:#166534;font-weight:600">&#10003; Pass</span>'
+          : '<span class="badge" style="background:#e0e7ff;color:#3730a3;font-weight:600" title="Modeled from the module registry — not yet independently confirmed">&#9679; Modeled</span>'}</td>
     </tr>
   `).join('');
 }
