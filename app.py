@@ -368,7 +368,11 @@ def _sanitize_scope_modules(raw_values) -> dict:
     }
 
 
-def _compute_scope_provenance(active_modules_raw: str, config_derived_modules: set) -> dict:
+def _compute_scope_provenance(
+    active_modules_raw: str,
+    config_derived_modules: set,
+    project_modules_scope: Optional[list] = None,
+) -> dict:
     """Packet 1E — pure, stateless split of the two module-scope inputs
     that /impact/analyze and /enterprise/impact are about to union together
     into one active_modules string. Called BEFORE that union (never after —
@@ -383,14 +387,29 @@ def _compute_scope_provenance(active_modules_raw: str, config_derived_modules: s
     independently validated here, not merely inherited from callers that
     happen not to pass those today. Does not affect active_modules,
     active_modules_source, or any analysis computation — purely additive
-    metadata for the Impact Analysis Detail page."""
+    metadata for the Impact Analysis Detail page.
+
+    Wave 3 Packet 1F — third, independent provenance source:
+    `project_modules_scope` is the CALLER's already-authorized project
+    record's `modules_scope` list (fetched once via `get_project_for_user()`
+    at the route layer — this function never fetches it itself, and never
+    performs its own lookup by project_id alone). Reuses the identical
+    `_sanitize_scope_modules()` gate as the other two sources — a DB-sourced
+    value gets no less scrutiny than a form field. Kept as
+    `project_selected_modules`/`project_selected_unverified_labels` — these
+    exact names, never `project_derived_modules` or any other variant —
+    and never merged into `active_modules`/the union below; it is consumed
+    only by the Packet 1F evidence-classification pass."""
     user_input = _sanitize_scope_modules(m.strip() for m in active_modules_raw.split(",") if m.strip())
     workbook_input = _sanitize_scope_modules(config_derived_modules)
+    project_input = _sanitize_scope_modules(project_modules_scope or [])
     return {
         "user_selected_modules": user_input["verified_modules"],
         "user_selected_unverified_labels": user_input["unverified_labels"],
         "workbook_detected_modules": workbook_input["verified_modules"],
         "workbook_detected_unverified_labels": workbook_input["unverified_labels"],
+        "project_selected_modules": project_input["verified_modules"],
+        "project_selected_unverified_labels": project_input["unverified_labels"],
     }
 
 
@@ -1037,8 +1056,27 @@ async def run_impact_job(job_id: str, release_text: str, params: dict, user_id: 
                 logger.info(f"[Job {job_id[:8]}] Injecting {len(kb_impact_examples)} KB impact examples")
         except Exception as _kb_err:
             logger.warning(f"KB retrieval skipped: {_kb_err}")
+
+        # Wave 3 Packet 1F — fetch the platform-wide integration catalog
+        # (grounded=true rows only feed the classification pass; see
+        # core/integration_status.py's own docstring — this is NOT
+        # per-project despite accepting a project_id param, stated honestly
+        # rather than implying a per-project fetch that doesn't exist).
+        project_integration_rows = []
+        try:
+            from core.integration_status import get_integration_status_dashboard
+            _dashboard = await asyncio.to_thread(get_integration_status_dashboard)
+            project_integration_rows = [
+                r for r in _dashboard.get("integrations", []) if r.get("grounded")
+            ]
+        except Exception as _integ_err:
+            logger.debug("[Job %s] Integration catalog fetch skipped: %s", job_id[:8], _integ_err)
+
         impact_data = await asyncio.to_thread(
-            analyze_release_impact, client, provider, model, release_text, params, kb_examples=kb_impact_examples
+            analyze_release_impact, client, provider, model, release_text, params,
+            kb_examples=kb_impact_examples,
+            scope_provenance=params.get("scope_provenance"),
+            project_integration_rows=project_integration_rows,
         )
 
         stats = impact_data.get("stats", {})
@@ -2302,9 +2340,10 @@ async def analyze_impact(
     if provider.lower() not in ALLOWED_PROVIDERS:
         raise HTTPException(status_code=422, detail=f"Provider must be one of: {', '.join(ALLOWED_PROVIDERS)}.")
 
+    _authorized_project = None
     if project_id is not None:
-        project = await _db.get_project(project_id, current_user["id"])
-        if not project:
+        _authorized_project = await _db.get_project(project_id, current_user["id"])
+        if not _authorized_project:
             raise HTTPException(status_code=404, detail="Project not found.")
 
     # Get release notes text — either from pasted text or uploaded file(s)
@@ -2391,7 +2430,10 @@ async def analyze_impact(
     # active_modules_source/_apply_client_context/_classify_impact_confidence
     # — those remain exactly as before. Only ever module-name strings, never
     # file paths, credentials, or workbook cell content.
-    scope_provenance = _compute_scope_provenance(active_modules, config_derived_modules)
+    scope_provenance = _compute_scope_provenance(
+        active_modules, config_derived_modules,
+        project_modules_scope=(_authorized_project or {}).get("modules_scope"),
+    )
 
     # Merge config-derived modules into the explicit active_modules field
     # (union, never overwrites what the user already typed) — this is what
@@ -2412,6 +2454,7 @@ async def analyze_impact(
         "active_modules": active_modules.strip(),
         "scope_provenance": scope_provenance,
         "user_id": current_user["id"],
+        "project_id": project_id,
     }
 
     persisted_params = _build_persisted_job_params(params, scope_provenance)
@@ -2567,10 +2610,21 @@ async def enterprise_impact(
     release_text: str = Form(default=""),
     file: Optional[list[UploadFile]] = File(default=None),
     active_modules: str = Form(default=""),
+    project_id: Optional[int] = Form(default=None),
     current_user: dict = Depends(get_current_user),
 ):
     if not is_enterprise_available():
         raise HTTPException(503, "No enterprise AI providers are configured on this server.")
+
+    # Wave 3 Packet 1F correction — the enterprise entry point must support
+    # project-derived scope on the same terms as /impact/analyze: the SAME
+    # owner-scoped authorization check, never an unscoped lookup by
+    # project_id alone.
+    _authorized_project = None
+    if project_id is not None:
+        _authorized_project = await _db.get_project(project_id, current_user["id"])
+        if not _authorized_project:
+            raise HTTPException(status_code=404, detail="Project not found.")
 
     text_content = release_text.strip()
 
@@ -2631,8 +2685,14 @@ async def enterprise_impact(
 
     # Packet 1E — same scope-provenance capture as /impact/analyze, before
     # the same kind of merge, so the Impact Analysis Detail page behaves
-    # identically for both entry points (they share run_impact_job).
-    scope_provenance = _compute_scope_provenance(active_modules, config_derived_modules)
+    # identically for both entry points (they share run_impact_job). Packet
+    # 1F correction — third provenance source (project_selected_modules)
+    # sourced from the SAME already-authorized project record above, never
+    # a fresh lookup, matching /impact/analyze exactly.
+    scope_provenance = _compute_scope_provenance(
+        active_modules, config_derived_modules,
+        project_modules_scope=(_authorized_project or {}).get("modules_scope"),
+    )
 
     if config_derived_modules:
         existing = {m.strip() for m in active_modules.split(",") if m.strip()}
@@ -2646,10 +2706,11 @@ async def enterprise_impact(
         "enterprise": True,
         "active_modules": active_modules.strip(),
         "scope_provenance": scope_provenance,
+        "project_id": project_id,
     }
 
     persisted_params = _build_persisted_job_params(params, scope_provenance)
-    job = Job(job_id=job_id, job_type=JobType.IMPACT_ANALYSIS, params=_safe_params(persisted_params))
+    job = Job(job_id=job_id, job_type=JobType.IMPACT_ANALYSIS, params=_safe_params(persisted_params), project_id=project_id)
     _track_job(job, current_user["id"])
 
     background_tasks.add_task(run_enterprise_impact_job, job_id, text_content, params, current_user["id"])

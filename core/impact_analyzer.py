@@ -1606,6 +1606,280 @@ def _classify_impact_confidence(client_relevant: bool, has_active_modules: bool,
     return "NOT_APPLICABLE"
 
 
+# ─── Wave 3 Packet 1F — per-finding evidence classification ─────────────────
+#
+# Separate resolution_status / match_strength / applicability_status /
+# integration.status axes, replacing the single-field overload
+# _classify_impact_confidence() above represents (which stays frozen/unchanged
+# for legacy Excel/Word consumers — this is a new, additive, independently
+# -computed model, never derived from impact_confidence).
+#
+# Design correction history (see .claude/plans/crystalline-drifting-sloth.md,
+# "Packet 1F"): an earlier draft derived RESOLVED_CONFIG/DIRECT_CONFIG_MATCH
+# from citation_tier=="VERIFIED" — an embedding-similarity signal, not
+# governed configuration evidence. That was rejected. No exact-configuration
+# -evidence input (configuration-object identity + customer configuration
+# value/state + a deterministic match, with an evidence source/snapshot
+# reference) exists anywhere in this codebase, so RESOLVED_CONFIG,
+# DIRECT_CONFIG_MATCH, and CONFIRMED_IMPACT are never produced by this
+# function — the enum values stay defined for a future packet that adds that
+# evidence input (Option B); this packet implements Option A. Likewise
+# NOT_APPLICABLE and integration.CUSTOMER_CONFIRMED are never produced —
+# no governed-exclusion-record table and no customer/project integration
+# -confirmation record exist either.
+_EVIDENCE_STUB_REGRESSION_TESTS = {"available": False, "reason": "PROJECT_SCOPING_REQUIRED"}
+
+
+def _normalize_integration_name(name: str) -> str:
+    """Conservative exact-match normalization for PLATFORM_CATALOG_MATCH —
+    case-folding and whitespace collapsing ONLY. Deliberately NOT fuzzy or
+    semantic: a normalized-but-exact match is the only thing that can prove
+    the specific documented touchpoint identity, not merely that some
+    integration exists somewhere for the module (see the Oracle-SME
+    correction in Packet 1F's final pass — reducing the catalog to a bare
+    module-name set overclaimed a specific-touchpoint match)."""
+    return " ".join(str(name or "").strip().casefold().split())
+
+
+def _classify_finding_evidence(
+    item: dict,
+    module_field_value: str,
+    scope_provenance: dict,
+    governed_pillars: frozenset,
+    grounded_catalog_by_module: dict,
+    coverage_gap_modules_by_pillar: dict,
+    has_integration_dependency: bool,
+    integration_name_value: str = "",
+) -> dict:
+    """Computes finding["evidence"] for one finding item. Pure function — no
+    I/O, no mutation of `item` (caller assigns the return value). See the
+    module-level comment above for why several enum values are never
+    produced this packet."""
+    from .knowledge_service import resolve_module
+
+    canonical, pillar = resolve_module(module_field_value)
+
+    # resolution_status — fails closed (UNRESOLVED) if the governed pillar
+    # set couldn't be loaded, rather than guessing at pillar-vs-module.
+    if not governed_pillars:
+        resolution_status = "UNRESOLVED"
+        canonical, pillar = None, None
+    elif not canonical:
+        resolution_status = "UNRESOLVED"
+    elif canonical in governed_pillars:
+        resolution_status = "RESOLVED_PILLAR"
+    else:
+        resolution_status = "RESOLVED_MODULE"
+
+    # Verified-only scope sets (never *_unverified_labels — those can never
+    # participate in a match, per the binding rule).
+    def _verified_set(key: str) -> set:
+        return {str(v).strip().lower() for v in (scope_provenance.get(key) or []) if v}
+
+    scope_sources = {
+        "user_selected_modules": _verified_set("user_selected_modules"),
+        "project_selected_modules": _verified_set("project_selected_modules"),
+        "workbook_detected_modules": _verified_set("workbook_detected_modules"),
+    }
+    all_verified_modules = set().union(*scope_sources.values())
+
+    # Pillars of the customer's verified scope modules (for pillar-level
+    # matching) — resolve each verified module through the same registry.
+    scope_pillars = set()
+    for mods in scope_sources.values():
+        for m in mods:
+            _c, p = resolve_module(m)
+            if p:
+                scope_pillars.add(p.strip().lower())
+
+    # match_strength — priority order per the plan; DIRECT_CONFIG_MATCH is
+    # structurally unreachable (no branch produces it).
+    if resolution_status == "UNRESOLVED":
+        match_strength = "NO_MATCH"
+    elif resolution_status == "RESOLVED_MODULE" and canonical.strip().lower() in all_verified_modules:
+        match_strength = "MODULE_SCOPE_MATCH"
+    elif pillar and pillar.strip().lower() in scope_pillars:
+        match_strength = "PILLAR_SCOPE_MATCH"
+    else:
+        match_strength = "NO_MATCH"
+
+    # needs_scope_review / applicability_status — UNRESOLVED forced FIRST,
+    # short-circuits everything else per the binding rule.
+    needs_scope_review = False
+    if resolution_status == "UNRESOLVED":
+        applicability_status = "REVIEW_REQUIRED"
+        needs_scope_review = True
+    elif match_strength == "MODULE_SCOPE_MATCH":
+        applicability_status = "REVIEW_REQUIRED"
+    elif match_strength == "PILLAR_SCOPE_MATCH":
+        applicability_status = "POTENTIAL"
+    else:
+        applicability_status = "POTENTIAL"
+    # Reserved precedence rule (no observable effect this packet, since
+    # CONFIRMED_IMPACT is never otherwise reached — specified now so it's
+    # correct-by-construction once Option B adds real config evidence,
+    # rather than retrofitted later): an unconfirmed integration dependency
+    # always downgrades a would-be CONFIRMED_IMPACT to REVIEW_REQUIRED.
+
+    # integration.status — a canonical module match alone is NOT sufficient
+    # (Oracle-SME correction): the same module can carry many catalog
+    # touchpoints, so PLATFORM_CATALOG_MATCH additionally requires an exact
+    # normalized integration-name match against a grounded=true catalog row
+    # for that SAME module. Free text on an impacted_modules finding
+    # (integration_name_value=="") can never establish that specific
+    # identity, so it always falls to REQUIRED_NOT_CONFIRMED — never a
+    # generic-module-only match.
+    integration_evidence_source = ""
+    if not has_integration_dependency:
+        integration_status = "NOT_REQUIRED"
+    else:
+        catalog_names_for_module = (
+            grounded_catalog_by_module.get(canonical.strip().lower(), set()) if canonical else set()
+        )
+        normalized_finding_name = (
+            _normalize_integration_name(integration_name_value) if integration_name_value else ""
+        )
+        if normalized_finding_name and normalized_finding_name in catalog_names_for_module:
+            integration_status = "PLATFORM_CATALOG_MATCH"
+            integration_evidence_source = (
+                "Platform integration catalog (data/integration_catalog.json, grounded=true) — "
+                "confirms this exact integration touchpoint is real and documented at platform "
+                "level. Does not confirm the customer has implemented it or that it is currently "
+                "healthy."
+            )
+        else:
+            integration_status = "REQUIRED_NOT_CONFIRMED"
+
+    # decision_evidence — verified canonical values and enum/source names
+    # ONLY, never *_unverified_labels content (binding security rule).
+    decision_evidence = []
+    matched_sources, matched_values = [], []
+    if resolution_status != "UNRESOLVED":
+        check_value = canonical if match_strength == "MODULE_SCOPE_MATCH" else (pillar or canonical)
+        for source_name, mods in scope_sources.items():
+            if not mods:
+                result = "empty"
+            elif match_strength == "MODULE_SCOPE_MATCH" and canonical.strip().lower() in mods:
+                result = "found"
+            elif match_strength == "PILLAR_SCOPE_MATCH":
+                # Source-level pillar containment for this specific source
+                source_pillars = set()
+                for m in mods:
+                    _c, p = resolve_module(m)
+                    if p:
+                        source_pillars.add(p.strip().lower())
+                result = "found" if (pillar and pillar.strip().lower() in source_pillars) else "not_found"
+            else:
+                result = "not_found"
+            decision_evidence.append({
+                "source": source_name, "checked_value": check_value, "result": result,
+            })
+            if result == "found":
+                matched_sources.append(source_name)
+                matched_values.append(check_value)
+
+    if resolution_status == "UNRESOLVED":
+        decision_reason = "Module text could not be resolved against the governed Oracle module registry."
+    elif match_strength == "MODULE_SCOPE_MATCH":
+        decision_reason = f"Module '{canonical}' matches customer scope in: {', '.join(matched_sources)}."
+    elif match_strength == "PILLAR_SCOPE_MATCH":
+        decision_reason = (
+            f"Pillar '{pillar}' overlaps customer scope in: {', '.join(matched_sources)}; "
+            f"the specific module itself is not in the customer's declared scope."
+        )
+    else:
+        decision_reason = "No overlap found between this finding's module/pillar and any declared customer scope."
+
+    # linked_coverage_gap_modules — same-pillar cross-reference (never
+    # canonical-module join — that's always empty by construction, see plan).
+    linked_coverage_gap_modules = []
+    if pillar:
+        linked_coverage_gap_modules = sorted(coverage_gap_modules_by_pillar.get(pillar.strip().lower(), []))
+
+    # release_feature_label — free text, NOT a stable identifier (renamed
+    # per binding clarification). Prefers the most feature-specific text
+    # available on this finding type.
+    label_source = item.get("affected_features") or item.get("config_area") or \
+        item.get("integration_name") or module_field_value or ""
+    if isinstance(label_source, list):
+        release_feature_label = "; ".join(str(x) for x in label_source[:3])
+    else:
+        release_feature_label = str(label_source)
+
+    return {
+        "resolution_status": resolution_status,
+        "match_strength": match_strength,
+        "applicability_status": applicability_status,
+        "integration": {
+            "status": integration_status,
+            "evidence_source": integration_evidence_source,
+            "source_type": "platform_catalog" if integration_status == "PLATFORM_CATALOG_MATCH" else "",
+        },
+        "decision_reason": decision_reason,
+        "decision_evidence": decision_evidence,
+        "customer_scope_evidence": {
+            "matched_provenance_sources": matched_sources,
+            "matched_values": matched_values,
+        },
+        "release_feature_label": release_feature_label,
+        "linked_regression_tests": dict(_EVIDENCE_STUB_REGRESSION_TESTS),
+        "linked_coverage_gap_modules": linked_coverage_gap_modules,
+        "needs_scope_review": needs_scope_review,
+    }
+
+
+def _apply_evidence_classification(
+    modules: list, configs: list, integrations: list,
+    scope_provenance: Optional[dict], coverage_gaps: list,
+    grounded_catalog_by_module: dict,
+) -> None:
+    """Orchestrates _classify_finding_evidence() across all 3 heterogeneous
+    finding collections (they use different module-field names — see the
+    per-collection map below), assigning finding["evidence"] in place.
+    No-op (leaves every finding without an "evidence" key) when
+    scope_provenance is None — this is what makes a job "legacy" from the
+    frontend's point of view; Packet 1F itself always passes a dict (even if
+    every value inside it is empty), so this only matters for callers that
+    don't participate in evidence classification at all."""
+    if scope_provenance is None:
+        return
+
+    from .knowledge_service import get_governed_pillars
+    governed_pillars = get_governed_pillars()
+
+    coverage_gap_modules_by_pillar: dict = {}
+    for gap in coverage_gaps:
+        if gap.get("status") != "Not Analyzed":
+            continue
+        p = (gap.get("pillar") or "").strip().lower()
+        if p:
+            coverage_gap_modules_by_pillar.setdefault(p, []).append(gap.get("canonical_module", ""))
+
+    for item in modules:
+        # integration_name_value deliberately omitted: impacted_modules only
+        # carries a boolean integration_impact flag plus free text, never a
+        # catalog-comparable name — no exact touchpoint identity can ever be
+        # established here, so this can never reach PLATFORM_CATALOG_MATCH.
+        item["evidence"] = _classify_finding_evidence(
+            item, item.get("module_name", ""), scope_provenance, governed_pillars,
+            grounded_catalog_by_module, coverage_gap_modules_by_pillar,
+            has_integration_dependency=bool(item.get("integration_impact")),
+        )
+    for item in configs:
+        item["evidence"] = _classify_finding_evidence(
+            item, item.get("module", ""), scope_provenance, governed_pillars,
+            grounded_catalog_by_module, coverage_gap_modules_by_pillar,
+            has_integration_dependency=False,
+        )
+    for item in integrations:
+        item["evidence"] = _classify_finding_evidence(
+            item, item.get("module", ""), scope_provenance, governed_pillars,
+            grounded_catalog_by_module, coverage_gap_modules_by_pillar,
+            has_integration_dependency=True,
+            integration_name_value=item.get("integration_name", ""),
+        )
+
+
 def _apply_client_context(modules: list, configs: list, integrations: list,
                            active_modules: list, source: str) -> dict:
     """
@@ -2360,6 +2634,8 @@ def analyze_release_impact(
     release_text: str,
     params: dict,
     kb_examples=None,
+    scope_provenance: Optional[dict] = None,
+    project_integration_rows: Optional[list] = None,
 ) -> dict:
     """
     Enterprise-grade Oracle Fusion release impact analysis.
@@ -2757,6 +3033,37 @@ def analyze_release_impact(
         "inferred": _tier_counts.get("INFERRED", 0),
         "total": len(_all_cited_items),
     }
+
+    # ── Step 12b (Wave 3 Packet 1F): per-finding evidence classification ─────
+    # Runs here — after citation grounding/enforcement (citation_tier is
+    # finalized above) and after coverage_gaps (Step 7, already computed) —
+    # a single pass, additive, no change to any field this step doesn't own.
+    # Pure no-op (no "evidence" key added anywhere) when scope_provenance is
+    # None, which is how a caller not participating in Packet 1F is
+    # unaffected (e.g. an old/unrelated test fixture calling this function
+    # directly without the new kwargs).
+    # Wave 3 Packet 1F (Oracle-SME correction) — keyed by canonical module,
+    # not flattened to a bare module-name set: PLATFORM_CATALOG_MATCH must
+    # be able to check the SAME row's exact integration name, not just that
+    # *some* grounded integration exists for the module (the earlier
+    # implementation's overclaim — see _classify_finding_evidence).
+    _grounded_catalog_by_module: dict = {}
+    if project_integration_rows:
+        from .knowledge_service import resolve_module as _resolve_for_integration
+        for _row in project_integration_rows:
+            if not _row.get("grounded") or not _row.get("source_module"):
+                continue
+            _canon, _ = _resolve_for_integration(str(_row["source_module"]))
+            if not _canon:
+                continue
+            _key = _canon.strip().lower()
+            _grounded_catalog_by_module.setdefault(_key, set()).add(
+                _normalize_integration_name(_row.get("name", ""))
+            )
+    _apply_evidence_classification(
+        modules, configs, integrations, scope_provenance, coverage_gaps,
+        _grounded_catalog_by_module,
+    )
 
     # ── Severity calibration: actively downgrade when everything is inflated ─────
     # LLMs systematically over-rate. If ALL modules are High/Critical, downgrade

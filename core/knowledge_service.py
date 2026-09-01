@@ -222,6 +222,25 @@ def resolve_module(module: str) -> tuple[Optional[str], Optional[str]]:
     return None, None
 
 
+def get_governed_pillars() -> frozenset:
+    """The governed set of pillar-name strings ("Finance", "SCM", ...),
+    loaded from the same registry file/cache resolve_module() uses — never
+    hardcoded elsewhere. Callers that need to tell "resolve_module() matched
+    a pillar name, not a specific module" apart from a real module match
+    (e.g. core/impact_analyzer.py's Packet 1F evidence classification) check
+    membership in this set. Fails closed: returns an empty frozenset (never
+    raises) if the registry can't be loaded, so a caller's own fail-closed
+    branch is what runs, not an unhandled exception."""
+    try:
+        registry = _load_module_registry()
+    except Exception as e:
+        logger.warning("[KnowledgeService] get_governed_pillars() could not load registry: %s", e)
+        return frozenset()
+    pillars = {p for p in registry.get("pillars", []) if p}
+    pillars.add("Finance")  # Financials→Finance alias, mirrors resolve_module()'s own pillars.setdefault
+    return frozenset(pillars)
+
+
 def resolve_scope_term(text: str) -> dict:
     """Resolve a free-text scope term (e.g. a colloquial feature/process name
     a user typed, not necessarily a real Oracle module name) to a canonical

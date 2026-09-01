@@ -29,6 +29,14 @@ const _IA_SCOPE_COPY = {
   USER_AND_WORKBOOK_SCOPE: 'Scope combines modules you selected and modules detected in your uploaded config workbook.',
   USER_SELECTED_SCOPE: 'Modules you selected for this analysis:',
   WORKBOOK_DETECTED_SCOPE: 'Modules detected in your uploaded config workbook:',
+  // Wave 3 Packet 1F — project-derived scope states. Added alongside the
+  // evidence-classification engine, which already consumes
+  // project_selected_modules; this card must show the same source, not just
+  // describe it as "generic" (a real gap found in implementation review).
+  PROJECT_SELECTED_SCOPE: "Modules from this project's configured scope:",
+  PROJECT_AND_USER_SCOPE: 'Scope combines modules you selected and modules from this project\'s configured scope.',
+  PROJECT_AND_WORKBOOK_SCOPE: "Scope combines modules from this project's configured scope and modules detected in your uploaded config workbook.",
+  ALL_THREE_SOURCES_SCOPE: "Scope combines modules you selected, modules from this project's configured scope, and modules detected in your uploaded config workbook.",
   KB_COVERAGE_PROXY: "No customer scope supplied. Platform KB coverage was used as an analysis proxy; this does not confirm the customer's implemented modules.",
   LEGACY_SCOPED_SOURCE_UNKNOWN: 'Legacy scoped analysis. Scope modules are available, but their original input source was not separately recorded.',
   GENERIC_RELEASE_ANALYSIS: 'Generic release-wide analysis — no client module scope was supplied.',
@@ -88,34 +96,47 @@ function _iaDetailScopeState(analysis) {
   if (sp) {
     const userMods = _iaSafeStringArray(sp.user_selected_modules);
     const wbMods = _iaSafeStringArray(sp.workbook_detected_modules);
+    const projMods = _iaSafeStringArray(sp.project_selected_modules);
     const userUnverified = _iaSafeStringArray(sp.user_selected_unverified_labels);
     const wbUnverified = _iaSafeStringArray(sp.workbook_detected_unverified_labels);
-    const result = { userMods, wbMods, userUnverified, wbUnverified };
-    if (userMods.length && wbMods.length) return { state: 'USER_AND_WORKBOOK_SCOPE', ...result };
-    if (userMods.length) return { state: 'USER_SELECTED_SCOPE', ...result };
-    if (wbMods.length) return { state: 'WORKBOOK_DETECTED_SCOPE', ...result };
+    const projUnverified = _iaSafeStringArray(sp.project_selected_unverified_labels);
+    const result = { userMods, wbMods, projMods, userUnverified, wbUnverified, projUnverified };
+    const has = { user: userMods.length > 0, wb: wbMods.length > 0, proj: projMods.length > 0 };
+    if (has.user && has.wb && has.proj) return { state: 'ALL_THREE_SOURCES_SCOPE', ...result };
+    if (has.user && has.proj) return { state: 'PROJECT_AND_USER_SCOPE', ...result };
+    if (has.wb && has.proj) return { state: 'PROJECT_AND_WORKBOOK_SCOPE', ...result };
+    if (has.user && has.wb) return { state: 'USER_AND_WORKBOOK_SCOPE', ...result };
+    if (has.proj) return { state: 'PROJECT_SELECTED_SCOPE', ...result };
+    if (has.user) return { state: 'USER_SELECTED_SCOPE', ...result };
+    if (has.wb) return { state: 'WORKBOOK_DETECTED_SCOPE', ...result };
     if (isKbProxy) return { state: 'KB_COVERAGE_PROXY', ...result };
     return { state: 'GENERIC_RELEASE_ANALYSIS', ...result };
   }
   // No scope_provenance at all — a job run before this packet.
-  const empty = { userMods: [], wbMods: [], userUnverified: [], wbUnverified: [] };
+  const empty = { userMods: [], wbMods: [], projMods: [], userUnverified: [], wbUnverified: [], projUnverified: [] };
   if (activeModulesSource === 'explicit') return { state: 'LEGACY_SCOPED_SOURCE_UNKNOWN', ...empty };
   if (isKbProxy) return { state: 'KB_COVERAGE_PROXY', ...empty };
   return { state: 'GENERIC_RELEASE_ANALYSIS', ...empty };
 }
 
 function _iaDetailRenderScopeCard(analysis, container) {
-  const { state, userMods, wbMods, userUnverified, wbUnverified } = _iaDetailScopeState(analysis);
+  const { state, userMods, wbMods, projMods, userUnverified, wbUnverified, projUnverified } = _iaDetailScopeState(analysis);
   const copy = _IA_SCOPE_COPY[state] || _IA_SCOPE_COPY.GENERIC_RELEASE_ANALYSIS;
+  const showUser = ['USER_SELECTED_SCOPE', 'USER_AND_WORKBOOK_SCOPE', 'PROJECT_AND_USER_SCOPE', 'ALL_THREE_SOURCES_SCOPE'].includes(state);
+  const showWb = ['WORKBOOK_DETECTED_SCOPE', 'USER_AND_WORKBOOK_SCOPE', 'PROJECT_AND_WORKBOOK_SCOPE', 'ALL_THREE_SOURCES_SCOPE'].includes(state);
+  const showProj = ['PROJECT_SELECTED_SCOPE', 'PROJECT_AND_USER_SCOPE', 'PROJECT_AND_WORKBOOK_SCOPE', 'ALL_THREE_SOURCES_SCOPE'].includes(state);
 
   let modulesHtml = '';
-  if (state === 'USER_SELECTED_SCOPE' || state === 'USER_AND_WORKBOOK_SCOPE') {
+  if (showUser) {
     modulesHtml += `<div style="margin-top:4px;font-size:12px;">Selected: ${userMods.map(escapeHtml).join(', ')}</div>`;
   }
-  if (state === 'WORKBOOK_DETECTED_SCOPE' || state === 'USER_AND_WORKBOOK_SCOPE') {
+  if (showWb) {
     modulesHtml += `<div style="margin-top:4px;font-size:12px;">Workbook-detected: ${wbMods.map(escapeHtml).join(', ')}</div>`;
   }
-  const unverifiedCount = userUnverified.length + wbUnverified.length;
+  if (showProj) {
+    modulesHtml += `<div style="margin-top:4px;font-size:12px;">Project scope: ${projMods.map(escapeHtml).join(', ')}</div>`;
+  }
+  const unverifiedCount = userUnverified.length + wbUnverified.length + projUnverified.length;
   if (unverifiedCount > 0) {
     modulesHtml += `<div style="margin-top:4px;font-size:11px;color:var(--ib-text-2);">` +
       `${unverifiedCount} label(s) did not resolve to a verified Oracle module and are not shown as confirmed scope.</div>`;
@@ -125,6 +146,190 @@ function _iaDetailRenderScopeCard(analysis, container) {
     <div class="card-title">Analysis Scope</div>
     <div style="margin-top:6px;font-size:13px;color:var(--ib-text-2);">${escapeHtml(copy)}</div>
     ${modulesHtml}
+  `;
+}
+
+// ─── Wave 3 Packet 1F — per-finding evidence classification ─────────────────
+//
+// Two distinct, differently-handled cases (binding, do not conflate):
+//   - Legacy: the whole job has ZERO findings with an `evidence` key at all
+//     (a job run before Packet 1F). Rendered as a single whole-page banner,
+//     never a bucket.
+//   - Invalid/malformed evidence: a job run AFTER Packet 1F where a specific
+//     finding's `evidence` block is present but malformed or carries an
+//     unrecognized enum value. Never legacy, never hidden, never classified
+//     as Confirmed/Potential/Not Applicable — routes to the cross-cutting
+//     Unresolved/Invalid Evidence panel with classification_status =
+//     "INVALID_EVIDENCE".
+const _IA_RESOLUTION_STATUSES = new Set(['RESOLVED_CONFIG', 'RESOLVED_MODULE', 'RESOLVED_PILLAR', 'UNRESOLVED']);
+const _IA_MATCH_STRENGTHS = new Set(['DIRECT_CONFIG_MATCH', 'MODULE_SCOPE_MATCH', 'PILLAR_SCOPE_MATCH', 'NO_MATCH']);
+const _IA_APPLICABILITY_STATUSES = new Set(['CONFIRMED_IMPACT', 'REVIEW_REQUIRED', 'POTENTIAL', 'NOT_APPLICABLE']);
+const _IA_INTEGRATION_STATUSES = new Set(['NOT_REQUIRED', 'CUSTOMER_CONFIRMED', 'PLATFORM_CATALOG_MATCH', 'REQUIRED_NOT_CONFIRMED']);
+
+// Fail-closed parsing, mirrors _iaSafeStringArray()'s discipline exactly.
+// Returns null when the finding has no `evidence` key at all (caller
+// distinguishes "legacy, no evidence anywhere" from "this one is broken"
+// at the whole-job level, before ever calling this per-finding). Returns
+// { classification_status: 'INVALID_EVIDENCE', ... } for a present-but
+// -malformed block. Never throws.
+function _iaSafeEvidence(finding) {
+  const ev = (finding && typeof finding === 'object') ? finding.evidence : null;
+  if (!ev || typeof ev !== 'object') return null;
+
+  const resolutionStatus = typeof ev.resolution_status === 'string' ? ev.resolution_status : '';
+  const matchStrength = typeof ev.match_strength === 'string' ? ev.match_strength : '';
+  const applicabilityStatus = typeof ev.applicability_status === 'string' ? ev.applicability_status : '';
+  const wellFormed = _IA_RESOLUTION_STATUSES.has(resolutionStatus) &&
+    _IA_MATCH_STRENGTHS.has(matchStrength) &&
+    _IA_APPLICABILITY_STATUSES.has(applicabilityStatus);
+  if (!wellFormed) {
+    return { classification_status: 'INVALID_EVIDENCE', needs_scope_review: true };
+  }
+
+  // Stricter than the top-level check above (implementation-review finding):
+  // a well-formed top-level triad with a MALFORMED nested `integration` or
+  // `customer_scope_evidence` sub-object must also route to INVALID_EVIDENCE
+  // — never silently coerced to a default and shown as if it were clean data.
+  const integrationPresent = ev.integration !== undefined;
+  const integrationWellFormed = !integrationPresent ||
+    (ev.integration && typeof ev.integration === 'object' && !Array.isArray(ev.integration) &&
+     _IA_INTEGRATION_STATUSES.has(ev.integration.status));
+  const scopeEvidencePresent = ev.customer_scope_evidence !== undefined;
+  const scopeEvidenceWellFormed = !scopeEvidencePresent ||
+    (ev.customer_scope_evidence && typeof ev.customer_scope_evidence === 'object' && !Array.isArray(ev.customer_scope_evidence));
+  if (!integrationWellFormed || !scopeEvidenceWellFormed) {
+    return { classification_status: 'INVALID_EVIDENCE', needs_scope_review: true };
+  }
+
+  const integration = (ev.integration && typeof ev.integration === 'object') ? ev.integration : {};
+  const integrationStatus = _IA_INTEGRATION_STATUSES.has(integration.status) ? integration.status : 'NOT_REQUIRED';
+  const scopeEvidence = (ev.customer_scope_evidence && typeof ev.customer_scope_evidence === 'object')
+    ? ev.customer_scope_evidence : {};
+
+  return {
+    classification_status: 'VALID',
+    resolution_status: resolutionStatus,
+    match_strength: matchStrength,
+    applicability_status: applicabilityStatus,
+    integration_status: integrationStatus,
+    integration_evidence_source: typeof integration.evidence_source === 'string' ? integration.evidence_source : '',
+    decision_reason: typeof ev.decision_reason === 'string' ? ev.decision_reason : '',
+    matched_provenance_sources: _iaSafeStringArray(scopeEvidence.matched_provenance_sources),
+    matched_values: _iaSafeStringArray(scopeEvidence.matched_values),
+    linked_coverage_gap_modules: _iaSafeStringArray(ev.linked_coverage_gap_modules),
+    needs_scope_review: ev.needs_scope_review === true,
+  };
+}
+
+function _iaDetailCollectFindings(analysis) {
+  const a = (analysis && typeof analysis === 'object') ? analysis : {};
+  const mods = Array.isArray(a.impacted_modules) ? a.impacted_modules : [];
+  const configs = Array.isArray(a.impacted_configurations) ? a.impacted_configurations : [];
+  const integrations = Array.isArray(a.impacted_integrations) ? a.impacted_integrations : [];
+  return [...mods, ...configs, ...integrations].filter(f => f && typeof f === 'object');
+}
+
+// Human-readable labels for the raw enum values — mirrors this same page's
+// own TIER_LABEL/TIER_COLOR pattern (static/portal.js) rather than shipping
+// enum constants as a business-facing badge (implementation-review finding).
+const _IA_EVIDENCE_BADGE_LABELS = {
+  RESOLVED_CONFIG: 'Exact Config Match', RESOLVED_MODULE: 'Module Identified', RESOLVED_PILLAR: 'Pillar Only', UNRESOLVED: 'Unresolved',
+  DIRECT_CONFIG_MATCH: 'Direct Config Match', MODULE_SCOPE_MATCH: 'Module In Scope', PILLAR_SCOPE_MATCH: 'Pillar In Scope', NO_MATCH: 'No Scope Match',
+  NOT_REQUIRED: 'No Integration', CUSTOMER_CONFIRMED: 'Customer Confirmed', PLATFORM_CATALOG_MATCH: 'Platform Catalog Match', REQUIRED_NOT_CONFIRMED: 'Integration Unconfirmed',
+};
+const _IA_EVIDENCE_BADGE_COLOR = '#6b7280';
+
+function _iaEvidenceBadge(value) {
+  if (!value) return '';
+  const label = _IA_EVIDENCE_BADGE_LABELS[value] || value;
+  return `<span style="display:inline-block;padding:2px 8px;border-radius:2px;font-size:10px;font-weight:700;` +
+    `background:${_IA_EVIDENCE_BADGE_COLOR}15;color:${_IA_EVIDENCE_BADGE_COLOR};border:1px solid ${_IA_EVIDENCE_BADGE_COLOR}40;` +
+    `letter-spacing:0.04em;white-space:nowrap;">${escapeHtml(label)}</span>`;
+}
+
+function _iaDetailRenderEvidenceBuckets(analysis, bucketsEl, bannerEl) {
+  if (!bucketsEl || !bannerEl) return;
+  const findings = _iaDetailCollectFindings(analysis);
+  const hasAnyEvidenceKey = findings.some(f => f.evidence && typeof f.evidence === 'object');
+
+  if (!hasAnyEvidenceKey) {
+    // Legacy — no evidence blocks anywhere in this job. Whole-page banner,
+    // not a bucket, never conflated with a per-finding INVALID_EVIDENCE case.
+    bannerEl.classList.remove('hidden');
+    bucketsEl.innerHTML = '';
+    return;
+  }
+  bannerEl.classList.add('hidden');
+
+  // 4 mutually-exclusive primary buckets, partitioning every classifiable
+  // finding exactly once, plus one separate cross-cutting review panel
+  // (never added into the primary totals).
+  const buckets = { CONFIRMED_IMPACT: [], REVIEW_REQUIRED: [], POTENTIAL: [], NOT_APPLICABLE: [] };
+  const reviewPanel = [];
+
+  for (const finding of findings) {
+    // We already know (hasAnyEvidenceKey) this JOB is not legacy — so a
+    // finding with NO evidence key here is itself an anomaly, not a normal
+    // legacy case. Never silently drop it: route to the review panel same
+    // as a malformed block, rather than guessing at a bucket.
+    const safe = _iaSafeEvidence(finding) || { classification_status: 'INVALID_EVIDENCE', needs_scope_review: true };
+    if (safe.classification_status === 'INVALID_EVIDENCE') {
+      reviewPanel.push({ finding, safe });
+      continue;
+    }
+    (buckets[safe.applicability_status] || buckets.POTENTIAL).push({ finding, safe });
+    if (safe.resolution_status === 'UNRESOLVED') {
+      reviewPanel.push({ finding, safe }); // also in "In-Scope but Needs Review" above — intentional, not double-counted in totals
+    }
+  }
+
+  const findingLabel = (finding) =>
+    escapeHtml(String(finding.module_name || finding.module || finding.integration_name || finding.config_area || 'Untitled finding'));
+
+  const integrationCaveat = (safe) => safe.integration_status === 'PLATFORM_CATALOG_MATCH'
+    ? `<div style="font-size:11px;color:var(--ib-text-2);margin-top:2px;">${escapeHtml(safe.integration_evidence_source || 'Documented at platform level — not confirmed for this customer.')}</div>`
+    : '';
+
+  const rowHtml = ({ finding, safe }) => `
+    <div class="card" style="margin-bottom:10px;padding:12px;">
+      <div style="font-weight:600;font-size:13px;">${findingLabel(finding)}</div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;">
+        ${_iaEvidenceBadge(safe.resolution_status)}${_iaEvidenceBadge(safe.match_strength)}${_iaEvidenceBadge(safe.integration_status)}
+      </div>
+      ${integrationCaveat(safe)}
+      <div style="font-size:12px;color:var(--ib-text-2);margin-top:6px;">${escapeHtml(safe.decision_reason)}</div>
+      ${safe.matched_values.length ? `<div style="font-size:11px;margin-top:4px;">Matched: ${safe.matched_values.map(escapeHtml).join(', ')} (${safe.matched_provenance_sources.map(escapeHtml).join(', ')})</div>` : ''}
+      ${safe.linked_coverage_gap_modules.length ? `<div style="font-size:11px;color:var(--ib-text-2);margin-top:4px;">Other coverage gaps in this pillar: ${safe.linked_coverage_gap_modules.map(escapeHtml).join(', ')}</div>` : ''}
+    </div>`;
+
+  const invalidRowHtml = ({ finding }) => `
+    <div class="card" style="margin-bottom:10px;padding:12px;border-color:#fecaca;">
+      <div style="font-weight:600;font-size:13px;">${findingLabel(finding)}</div>
+      <div style="font-size:12px;color:#b91c1c;margin-top:6px;">Evidence classification is incomplete or invalid for this finding.</div>
+    </div>`;
+
+  const section = (title, emptyMessage, rows) => `
+    <div class="card-title" style="margin-top:16px;">${escapeHtml(title)}</div>
+    ${rows.length ? rows.map(rowHtml).join('') : `<div style="font-size:13px;color:var(--ib-text-2);padding:8px 0;">${escapeHtml(emptyMessage)}</div>`}
+  `;
+
+  bucketsEl.innerHTML = `
+    <div class="card-title" style="font-size:16px;">Per-Finding Evidence Classification</div>
+    ${section('Confirmed Customer Impact',
+      "No findings have confirmed customer impact yet — that requires verified configuration evidence (the exact setup, your configuration value, and a documented match to the release change) that isn't available for this analysis.",
+      buckets.CONFIRMED_IMPACT)}
+    ${section('In-Scope but Needs Review', 'No items in this category.', buckets.REVIEW_REQUIRED)}
+    ${section('Potential Impact', 'No items in this category.', buckets.POTENTIAL)}
+    ${section('Not Applicable',
+      "No findings were excluded. A finding is only excluded when there's clear evidence it doesn't apply to you — simply not appearing in your selected scope isn't enough evidence on its own.",
+      buckets.NOT_APPLICABLE)}
+    <div class="card-title" style="margin-top:20px;border-top:1px solid var(--border);padding-top:16px;">
+      Unresolved / Invalid Evidence
+      <span style="font-weight:400;font-size:12px;color:var(--ib-text-2);">— cross-cutting review panel, not counted in the totals above</span>
+    </div>
+    ${reviewPanel.length
+      ? reviewPanel.map(r => r.safe.classification_status === 'INVALID_EVIDENCE' ? invalidRowHtml(r) : rowHtml(r)).join('')
+      : `<div style="font-size:13px;color:var(--ib-text-2);padding:8px 0;">No unresolved scope values or invalid evidence.</div>`}
   `;
 }
 
@@ -154,6 +359,8 @@ async function iaDetailInit(jobId) {
   const statsEl      = document.getElementById('ia-detail-page-stats');
   const scopeCardEl  = document.getElementById('ia-detail-page-scope-card');
   const viewEl       = document.getElementById('ia-detail-page-view');
+  const evidenceBucketsEl = document.getElementById('ia-detail-page-evidence-buckets');
+  const evidenceBannerEl  = document.getElementById('ia-detail-page-evidence-legacy-banner');
   if (!subtitleEl || !bodyEl) return;
 
   // Reset from any previously-viewed job before loading this one.
@@ -164,6 +371,8 @@ async function iaDetailInit(jobId) {
   scopeCardEl.innerHTML = '';
   scopeCardEl.classList.add('hidden');
   viewEl.innerHTML = '';
+  if (evidenceBucketsEl) evidenceBucketsEl.innerHTML = '';
+  if (evidenceBannerEl) evidenceBannerEl.classList.add('hidden');
   subtitleEl.textContent = 'Loading…';
 
   // Step 1 (optional skeleton only) — instant-paint from cached row
@@ -227,10 +436,18 @@ async function iaDetailInit(jobId) {
   if (analysis && typeof analysis === 'object') {
     _iaDetailRenderScopeCard(analysis, scopeCardEl);
     scopeCardEl.classList.remove('hidden');
+    // Evidence buckets only render in this full-detail state — `evidence`
+    // only exists on the full persisted JSON, never on the durable
+    // summary-only degrade path below.
+    if (evidenceBucketsEl && evidenceBannerEl) {
+      _iaDetailRenderEvidenceBuckets(analysis, evidenceBucketsEl, evidenceBannerEl);
+    }
     iaRenderDetailedView(analysis, 'ia-detail-page-view');
   } else {
     scopeCardEl.innerHTML = '';
     scopeCardEl.classList.add('hidden');
+    if (evidenceBucketsEl) evidenceBucketsEl.innerHTML = '';
+    if (evidenceBannerEl) evidenceBannerEl.classList.add('hidden');
     viewEl.innerHTML = '';
     statusEl.classList.remove('hidden');
     statusTextEl.textContent =

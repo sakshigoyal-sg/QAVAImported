@@ -944,8 +944,83 @@ only from this field plus the pre-existing `client_context.active_modules_source
 pre-packet job with no `scope_provenance` recorded shows a "legacy, source
 unknown" state rather than being mislabeled generic.
 
-**Known limitation**: "project-derived scope" (a project's own
-`copilot_projects.modules_scope`) is still never read anywhere in the
-impact-analysis request flow — no label for it exists in the scope model
-yet, and none is fabricated; it will only appear once a future packet
-wires that field in.
+**Update (Wave 3 Packet 1F, ADR-084)** — a project's own
+`copilot_projects.modules_scope` is now read as a third, independent
+provenance source (`project_selected_modules`/`project_selected_unverified_labels`
+— these exact names, never `project_derived_modules`). It is fetched from
+the SAME already-authorized project record `/impact/analyze` and
+`/enterprise/impact` already resolve via `get_project(project_id,
+current_user["id"])` at request time — never a second, independent,
+unscoped lookup by `project_id` alone. See the Packet 1F section below for
+the full evidence model this feeds.
+
+### Wave 3 Packet 1F — per-finding evidence classification (ADR-084)
+
+Extends Packet 1E's *input*-scope discipline to *output*-finding
+classification. Every finding in `impacted_modules`/`impacted_configurations`/
+`impacted_integrations` gets a `finding["evidence"]` block, computed by
+`core.impact_analyzer._classify_finding_evidence()`/`_apply_evidence_classification()`
+in one pass after citation grounding completes — additive, alongside the
+frozen, unchanged legacy `impact_confidence` field (still drives Excel/Word
+exports; the two are never derived from each other).
+
+**Four independent axes per finding**:
+- `resolution_status` — `RESOLVED_MODULE` / `RESOLVED_PILLAR` / `UNRESOLVED`
+  (how precisely the finding's own module text resolved against
+  `core.knowledge_service.resolve_module()`, independent of customer scope).
+- `match_strength` — `MODULE_SCOPE_MATCH` / `PILLAR_SCOPE_MATCH` / `NO_MATCH`
+  (overlap against the three verified scope-provenance sources).
+- `applicability_status` — `REVIEW_REQUIRED` / `POTENTIAL` (derived from the
+  two axes above; a finding can never reach `REVIEW_REQUIRED` from
+  `NO_MATCH` alone).
+- `integration.status` — `NOT_REQUIRED` / `PLATFORM_CATALOG_MATCH` /
+  `REQUIRED_NOT_CONFIRMED`.
+
+**Structurally unreachable states** — `RESOLVED_CONFIG`, `DIRECT_CONFIG_MATCH`,
+`CONFIRMED_IMPACT`, `NOT_APPLICABLE`, and `integration.CUSTOMER_CONFIRMED`
+are all defined in the schema (Option B, forward compatibility) but no code
+path in this packet ever produces them — each would require a governed
+evidence input (exact configuration-match records, an affirmative
+exclusion record, or a customer/project integration-confirmation record)
+that does not exist anywhere in this codebase today. The "Confirmed
+Customer Impact" and "Not Applicable" portal buckets are therefore expected
+to render empty for every job this packet produces — an honest state, not
+a bug.
+
+**Three independent scope-provenance sources** feed `match_strength`:
+`user_selected_modules` (typed into the form), `workbook_detected_modules`
+(parsed from an uploaded config workbook), `project_selected_modules`
+(the project's own `modules_scope`, read-only, added this packet). Only the
+verified-module lists ever participate in a match — the parallel
+`*_unverified_labels` lists can never produce a match or appear in
+`decision_reason`/`customer_scope_evidence` (binding security rule, tested
+explicitly).
+
+**No-`RegressionPredictor` security boundary** — `core.impact_analyzer` does
+not import or call `core.regression_predictor.RegressionPredictor` anywhere
+in this packet's code path. `finding["evidence"]["linked_regression_tests"]`
+is always the static stub `{"available": false, "reason":
+"PROJECT_SCOPING_REQUIRED"}` — no test names, IDs, or metadata are computed
+or persisted anywhere. Reason: the full persisted job JSON is downloadable
+by any authorized project owner/admin regardless of what the portal UI
+renders, and `RegressionPredictor`'s KG traversal is confirmed unscoped by
+project — a UI-only suppression would not have closed the tenant-isolation
+gap. A future Packet 1G must build structural project-scoping into
+`RegressionPredictor` before this field is ever computed.
+
+**Platform-catalog-is-not-customer-confirmation rule** — `integration.status`
+checks `core.integration_status.get_integration_status_dashboard()`'s
+platform-wide (not per-project) catalog, `grounded=true` rows only.
+`PLATFORM_CATALOG_MATCH` requires BOTH a canonical module match AND a
+conservative exact normalized integration-name match
+(`_normalize_integration_name()` — case-folding and whitespace collapsing
+only, never fuzzy/semantic) against that same catalog row — a module-only
+match was an Oracle-SME-confirmed overclaim (the same module can carry many
+catalog touchpoints; matching on module alone would mark an unrelated
+integration for that module as if the specific one were documented). A
+`impacted_modules` finding's free-text `integration_impact` flag can never
+establish that exact touchpoint identity, so it always resolves to
+`REQUIRED_NOT_CONFIRMED`, never `PLATFORM_CATALOG_MATCH`. Even when matched,
+`PLATFORM_CATALOG_MATCH` proves the touchpoint is real and documented at
+platform level — never that the customer implemented it or that it's
+currently healthy.

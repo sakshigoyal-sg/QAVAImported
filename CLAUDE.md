@@ -109,7 +109,7 @@ oracle_test_framework/
 │       └── database-change.md      # process skill: safe core/database.py migrations
 │
 ├── core/                           # Pure business logic — no HTTP, no agents
-│   ├── impact_analyzer.py          ★ Release impact analysis (main workhorse)
+│   ├── impact_analyzer.py          ★ Release impact analysis (main workhorse). Wave 3 Packet 1F (ADR-084) added a per-finding `evidence` block — `resolution_status`/`match_strength`/`applicability_status`/`integration.status`, four independent axes, computed by `_classify_finding_evidence()`/`_apply_evidence_classification()` — additive alongside the frozen, unchanged legacy `impact_confidence` field. `RESOLVED_CONFIG`/`DIRECT_CONFIG_MATCH`/`CONFIRMED_IMPACT`/`NOT_APPLICABLE`/`integration.CUSTOMER_CONFIRMED` are defined but deliberately unreachable this packet — no exact-governed-configuration-evidence input or governed-exclusion-record/customer-integration-record exists in this codebase yet (Option B, deferred). `RegressionPredictor` is never called; `linked_regression_tests` is always a static `{"available": false, "reason": "PROJECT_SCOPING_REQUIRED"}` stub (Packet 1G owns building real project-scoping first)
 │   ├── test_generator.py           ★ AI test-case generation
 │   ├── video_analyzer.py           ★ Video-to-test-case extraction
 │   ├── knowledge_base.py           ★ KB CRUD (file-based JSON + SQLite metadata)

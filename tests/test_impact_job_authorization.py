@@ -43,7 +43,8 @@ def _fake_create_ai_client(provider, api_key):
     return object()
 
 
-def _fake_analyze_release_impact(client, provider, model, release_text, params, kb_examples=None):
+def _fake_analyze_release_impact(client, provider, model, release_text, params, kb_examples=None,
+                                  scope_provenance=None, project_integration_rows=None):
     return {
         "impacted_modules": [], "impacted_configurations": [], "impacted_integrations": [],
         "ai_capabilities": [], "deprecated_features": [], "coverage_gaps": [],
