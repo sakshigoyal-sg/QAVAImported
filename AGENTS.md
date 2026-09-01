@@ -901,3 +901,51 @@ first real reader of it) resolving to an `is_active`+approved
 library scenarios remain untouched — a derived flow only becomes
 executable by independently clearing the existing lifecycle plus these
 checks.
+
+---
+
+## Wave 3 Packet 1E — Impact Analysis Detail Page (added 2026-08-31, ADR-083)
+
+A completed Release Impact Analysis job can now be reviewed as a durable,
+read-only page in the portal — `static/pages/impact-detail.js`, reached via
+"View Details" on a completed `impact_analysis` job in Job History or a
+project's Analysis History tab — not just downloaded as Excel/Word/JSON.
+Data source is the already-persisted analysis JSON
+(`GET /download/{job_id}?format=json`) plus a new durable summary route,
+`GET /api/jobs/{job_id}/summary` — no change to how `analyze_release_impact()`
+computes or returns anything.
+
+**Authorization** (`app.py::_authorize_job_artifact_read()`) — the one
+shared rule both `GET /api/jobs/{job_id}/summary` and `GET /download/{job_id}`
+use: the job's owner may always read it; if the job has a `project_id`, any
+user who can view that project via `core.database.get_project_for_user()`
+(same-org `org_admin`, or `super_admin`) may also read it, matching the
+visibility a project's Analysis History listing already grants; a job with
+no `project_id` stays owner-only with no admin bypass. `_assert_job_owner()`
+is unchanged and still the sole check for every job-mutation route
+(cancel/retry/approve/...) — this new rule is scoped to artifact reads only.
+
+**Scope-provenance model** — `app.py::_compute_scope_provenance()` captures,
+per request, which modules came from the user's typed `active_modules`
+field vs. an uploaded config workbook, persisted under the analysis JSON's
+`scope_provenance` key: `{user_selected_modules, user_selected_unverified_labels,
+workbook_detected_modules, workbook_detected_unverified_labels}`. Every
+candidate is routed through `core.knowledge_service.resolve_module()` (the
+governed Oracle module/alias registry already used elsewhere) — only a
+name the registry resolves becomes a "verified module"; anything else
+shape-safe becomes an explicit "unverified label," never presented as a
+confirmed Oracle module; anything path-shaped or credential/secret-shaped
+is dropped outright. The existing `active_modules` string used for the
+actual analysis, and `active_modules_source`/`_classify_impact_confidence`,
+are unchanged. The frontend's six-state scope label
+(`_iaDetailScopeState()` in `static/pages/impact-detail.js`) is derived
+only from this field plus the pre-existing `client_context.active_modules_source`
+— a KB-coverage proxy is never labeled "customer configuration," and a
+pre-packet job with no `scope_provenance` recorded shows a "legacy, source
+unknown" state rather than being mislabeled generic.
+
+**Known limitation**: "project-derived scope" (a project's own
+`copilot_projects.modules_scope`) is still never read anywhere in the
+impact-analysis request flow — no label for it exists in the scope model
+yet, and none is fabricated; it will only appear once a future packet
+wires that field in.

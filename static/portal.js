@@ -786,6 +786,46 @@ function escapeHtml(str) {
   return String(str).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
 
+// Packet 1E — Impact Analysis Detail page entry-point state. A module-level
+// Map (job_id -> context), never inline onclick with a stringified stats
+// object — the rendered attribute carries only the job_id via data-job-id,
+// and one delegated click handler (registered once) reads the Map. Stats
+// here are ONLY a same-session instant-paint skeleton; iaDetailInit(jobId)
+// always independently fetches the durable /api/jobs/{id}/summary route
+// too, so the page works correctly even with no cached context at all.
+const _iaHistoryRowContext = new Map(); // job_id -> { stats, returnPage }
+let _iaDelegatedClickBound = false;
+
+function _iaRegisterHistoryRow(jobId, stats, returnPage) {
+  _iaHistoryRowContext.set(jobId, { stats: stats || null, returnPage });
+}
+
+function _iaBindDelegatedClickOnce() {
+  if (_iaDelegatedClickBound) return;
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('.ia-view-details-btn');
+    if (btn && btn.dataset.jobId) iaDetailInit(btn.dataset.jobId);
+  });
+  _iaDelegatedClickBound = true;
+}
+
+// Packet 1E — canonical external-link validation, shared by every citation/
+// source-link renderer (iaRenderDetailedView and the Impact Analysis Detail
+// page). No approved-hostname allowlist exists for citation-link rendering
+// specifically (core/source_catalog.py governs KB ingestion sources, a
+// different concern) — enforces HTTPS-only and returns the destination
+// hostname for display, never trusting a raw string into an href. Returns
+// null for anything that isn't a valid https: URL (including javascript:,
+// plain http:, and malformed strings) — callers must render those as plain
+// text, never as a link.
+function safeExternalUrl(rawUrl) {
+  if (!rawUrl) return null;
+  let u;
+  try { u = new URL(String(rawUrl)); } catch (e) { return null; }
+  if (u.protocol !== 'https:') return null;
+  return { href: u.href, hostname: u.hostname };
+}
+
 function formatElapsed(secs) {
   secs = Math.floor(secs);
   if (secs < 60) return secs + 's';
@@ -2344,8 +2384,8 @@ async function iaShowResults(data) {
   _showTrainingToast('impact_analysis', stats);
 }
 
-function iaRenderDetailedView(analysis) {
-  const container = document.getElementById('ia-detail-view');
+function iaRenderDetailedView(analysis, containerId = 'ia-detail-view') {
+  const container = document.getElementById(containerId);
   if (!container) return;
 
   const SCOLOR = { High: '#b91c1c', Medium: '#b45309', Low: '#15803d', Critical: '#7f1d1d' };
@@ -2363,9 +2403,14 @@ function iaRenderDetailedView(analysis) {
   // _ground_citations_from_kb / _enforce_source_citations.
   const TIER_COLOR = { VERIFIED: '#15803d', SUPPORTED: '#b45309', INFERRED: '#6b7280' };
   const TIER_LABEL = { VERIFIED: 'Verified', SUPPORTED: 'Supported', INFERRED: 'Inferred' };
-  const citation = (url, tier) => url
-    ? `<div class="ia-detail-citation">${badge(TIER_LABEL[tier] || 'Inferred', TIER_COLOR[tier] || TIER_COLOR.INFERRED)} &#128279; <a href="${url.startsWith('http') ? escapeHtml(url) : '#'}" target="_blank" style="color:var(--ib-text-2);font-size:10px;">${escapeHtml(url)}</a></div>`
-    : '';
+  const citation = (rawUrl, tier) => {
+    if (!rawUrl) return '';
+    const safe = safeExternalUrl(rawUrl);
+    const linkOrText = safe
+      ? `<a href="${escapeHtml(safe.href)}" target="_blank" rel="noopener noreferrer" style="color:var(--ib-text-2);font-size:10px;">${escapeHtml(safe.hostname)}</a>`
+      : `<span style="color:var(--ib-text-2);font-size:10px;">${escapeHtml(String(rawUrl))}</span>`;
+    return `<div class="ia-detail-citation">${badge(TIER_LABEL[tier] || 'Inferred', TIER_COLOR[tier] || TIER_COLOR.INFERRED)} &#128279; ${linkOrText}</div>`;
+  };
 
   const section = (title, html, icon) =>
     `<div class="ia-detail-section"><div class="ia-detail-section-title">${icon ? icon + ' ' : ''}${escapeHtml(title)}</div>${html}</div>`;
@@ -2671,6 +2716,9 @@ async function loadHistory() {
       }
 
       const params = job.params || {};
+      if (isComplete && job.job_type === 'impact_analysis') {
+        _iaRegisterHistoryRow(job.job_id, job.stats || null, 'history');
+      }
       const dlHtml = isComplete ? `
         <div class="history-downloads">
           ${job.has_excel ? `<a href="/download/${job.job_id}?format=excel&token=${_authToken || ''}" class="dl-link">&#128229; Excel</a>` : ''}
@@ -2678,6 +2726,7 @@ async function loadHistory() {
           ${job.has_pdf   ? `<a href="/download/${job.job_id}?format=pdf&token=${_authToken || ''}"   class="dl-link">&#128462; PDF</a>` : ''}
           ${job.has_json  ? `<a href="/download/${job.job_id}?format=json&token=${_authToken || ''}"  class="dl-link">{ } JSON</a>` : ''}
           ${job.job_type === 'test_generation' ? `<button class="btn-ghost" onclick="tcModalOpen('${job.job_id}', 0)">View Test Cases</button>` : ''}
+          ${job.job_type === 'impact_analysis' ? `<button class="btn-ghost ia-view-details-btn" data-job-id="${escapeHtml(job.job_id)}">View Details</button>` : ''}
         </div>` : '';
 
       const cardClass   = isNoCases ? 'history-card-nocases' : isRealFail ? 'history-card-failed' : '';
@@ -2709,6 +2758,7 @@ async function loadHistory() {
           </div>
         </div>`;
     }).join('');
+    _iaBindDelegatedClickOnce();
 
   } catch (err) {
     listEl.innerHTML = `<div class="history-error-msg">Failed to load history: ${escapeHtml(err.message)}</div>`;
@@ -8789,6 +8839,10 @@ async function ahLoad() {
       if (j.has_word)  dl.push(`<a href="/download/${j.job_id}?format=word&token=${tok}" class="dl-link">Word</a>`);
       if (j.has_pdf)   dl.push(`<a href="/download/${j.job_id}?format=pdf&token=${tok}" class="dl-link">PDF</a>`);
       if (j.has_json)  dl.push(`<a href="/download/${j.job_id}?format=json&token=${tok}" class="dl-link">JSON</a>`);
+      if (isDone && j.job_type === 'impact_analysis') {
+        _iaRegisterHistoryRow(j.job_id, j.stats || null, 'analysis-history');
+        dl.push(`<button class="btn-ghost ia-view-details-btn" data-job-id="${escapeHtml(j.job_id)}">View Details</button>`);
+      }
       return `<tr>
         <td style="white-space:nowrap">${escapeHtml(when)}</td>
         <td>${escapeHtml(type)}</td>
@@ -8797,6 +8851,7 @@ async function ahLoad() {
         <td>${dl.join(' · ') || '<span style="color:var(--ib-text-2)">—</span>'}</td>
       </tr>`;
     }).join('');
+    _iaBindDelegatedClickOnce();
   } catch (e) {
     tbody.innerHTML = `<tr><td colspan="5" style="padding:10px;color:#991b1b">${escapeHtml(e.message)}</td></tr>`;
   }

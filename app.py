@@ -307,6 +307,125 @@ _AUTH_HEADER_RE = re.compile(
 )
 
 
+_SCOPE_PROVENANCE_MAX_ITEMS = 25   # reasonable item-count limit per bucket
+_SCOPE_PROVENANCE_MAX_LEN = 80      # reasonable per-value length limit — every
+                                     # real Oracle module/alias name is well
+                                     # under this (longest canonical entries in
+                                     # data/oracle_module_registry.json are
+                                     # ~30 chars)
+_SCOPE_PROVENANCE_PATH_RE = re.compile(r"[\\/]")
+_SCOPE_PROVENANCE_CREDENTIAL_RE = re.compile(
+    r"(sk-|gsk_|AKIA|Bearer\s|authorization|api[_-]?key|apikey|secret|password|token)",
+    re.IGNORECASE,
+)
+
+
+def _classify_scope_candidate(raw: str):
+    """Packet 1E correction (independent-review finding #2) — classifies
+    ONE raw scope-input token as either a verified canonical Oracle module
+    (resolved through core.knowledge_service.resolve_module(), the SAME
+    governed module/alias registry _apply_client_context already relies on
+    elsewhere in this pipeline — never a bespoke mapping) or an unverified
+    label, or drops it outright. Returns (canonical_module_or_None,
+    unverified_label_or_None) — never both non-None. Blank, oversized,
+    path-shaped (contains / or \\), or credential/secret-shaped values are
+    dropped entirely — not even kept as an 'unverified label' — since
+    those shapes indicate the value never belonged in a module-scope field
+    at all, not merely that it failed to resolve."""
+    value = (raw or "").strip()
+    if not value or len(value) > _SCOPE_PROVENANCE_MAX_LEN:
+        return None, None
+    if _SCOPE_PROVENANCE_PATH_RE.search(value) or _SCOPE_PROVENANCE_CREDENTIAL_RE.search(value):
+        return None, None
+    from core.knowledge_service import resolve_module
+    canonical, _pillar = resolve_module(value)
+    if canonical:
+        return canonical, None
+    return None, value
+
+
+def _sanitize_scope_modules(raw_values) -> dict:
+    """Fail-closed sanitization for one scope-input bucket (the user-typed
+    active_modules field, or a workbook's detected module tags). Never
+    persists a raw value verbatim as a 'verified module' — only a name the
+    governed registry actually resolves ends up in verified_modules;
+    anything else that's at least shape-safe (not blank/oversized/path
+    -shaped/credential-shaped) is kept separately in unverified_labels,
+    explicitly NOT presented as a confirmed Oracle module. Case
+    -insensitively deduplicated, alphabetically capped at
+    _SCOPE_PROVENANCE_MAX_ITEMS per bucket."""
+    verified: dict = {}
+    unverified: dict = {}
+    for raw in raw_values:
+        canonical, label = _classify_scope_candidate(raw)
+        if canonical:
+            verified.setdefault(canonical.lower(), canonical)
+        elif label:
+            unverified.setdefault(label.lower(), label)
+    return {
+        "verified_modules": sorted(verified.values())[:_SCOPE_PROVENANCE_MAX_ITEMS],
+        "unverified_labels": sorted(unverified.values())[:_SCOPE_PROVENANCE_MAX_ITEMS],
+    }
+
+
+def _compute_scope_provenance(active_modules_raw: str, config_derived_modules: set) -> dict:
+    """Packet 1E — pure, stateless split of the two module-scope inputs
+    that /impact/analyze and /enterprise/impact are about to union together
+    into one active_modules string. Called BEFORE that union (never after —
+    once merged, the two provenances are no longer separable). Every
+    candidate is routed through _sanitize_scope_modules() (independent
+    -review finding #2 correction): only names the governed Oracle module
+    registry actually resolves are ever labeled a verified module; anything
+    else shape-safe is kept as an explicitly unverified label; anything
+    path-shaped or credential/secret-shaped is dropped outright. By
+    construction this can never contain file paths, credentials, API keys,
+    authorization values, or raw workbook cell content — every value is
+    independently validated here, not merely inherited from callers that
+    happen not to pass those today. Does not affect active_modules,
+    active_modules_source, or any analysis computation — purely additive
+    metadata for the Impact Analysis Detail page."""
+    user_input = _sanitize_scope_modules(m.strip() for m in active_modules_raw.split(",") if m.strip())
+    workbook_input = _sanitize_scope_modules(config_derived_modules)
+    return {
+        "user_selected_modules": user_input["verified_modules"],
+        "user_selected_unverified_labels": user_input["unverified_labels"],
+        "workbook_detected_modules": workbook_input["verified_modules"],
+        "workbook_detected_unverified_labels": workbook_input["unverified_labels"],
+    }
+
+
+def _build_persisted_job_params(params: dict, scope_provenance: dict) -> dict:
+    """Packet 1E correction (independent-review finding #1) — the RAW
+    `active_modules` form-field text was still landing verbatim in the
+    persisted Job.params (and therefore job_history.params_json) even
+    though scope_provenance itself was already sanitized: `_safe_params()`
+    only redacts values for KEY names that look sensitive (key/token/
+    secret/password), it does nothing to the CONTENTS of a plain field
+    like `active_modules` — so a user pasting a real API key or a
+    filesystem path directly into that field persisted it unsanitized
+    forever, in a field nothing else was ever scrubbing.
+
+    Returns a COPY of `params` for persistence only — `active_modules` is
+    replaced with a display string reconstructed exclusively from
+    scope_provenance's already-sanitized lists (verified modules AND
+    shape-safe unverified labels — never the raw text), or the key is
+    dropped entirely if nothing safe survived sanitization. The caller's
+    own `params` dict (passed separately to run_impact_job for the actual
+    analysis) is never touched — analyzer runtime behavior is unchanged."""
+    persisted = dict(params)
+    safe_names = sorted({
+        *scope_provenance.get("user_selected_modules", []),
+        *scope_provenance.get("user_selected_unverified_labels", []),
+        *scope_provenance.get("workbook_detected_modules", []),
+        *scope_provenance.get("workbook_detected_unverified_labels", []),
+    })
+    if safe_names:
+        persisted["active_modules"] = ", ".join(safe_names)
+    else:
+        persisted.pop("active_modules", None)
+    return persisted
+
+
 def _safe_params(params: dict) -> dict:
     """Return params dict with all sensitive fields redacted (safe for logging/history)."""
     p = dict(params)
@@ -927,6 +1046,15 @@ async def run_impact_job(job_id: str, release_text: str, params: dict, user_id: 
             job, JobStatus.BUILDING, 75,
             f"Analysis complete: {stats.get('total_impacted_modules', 0)} modules impacted. Building reports..."
         )
+
+        # Packet 1E — pass the request-time scope-provenance capture through
+        # into the persisted analysis dict (build_impact_json wraps this
+        # verbatim), so the Impact Analysis Detail page can read it back for
+        # any historical job, not just the in-session one. Purely additive:
+        # every other key in impact_data is exactly what analyze_release_impact
+        # returned, unchanged.
+        if params.get("scope_provenance"):
+            impact_data["scope_provenance"] = params["scope_provenance"]
 
         # ── Step 3: Build Excel + JSON + Word concurrently ──
         elapsed = time.time() - start_time
@@ -2255,6 +2383,16 @@ async def analyze_impact(
 
     # text_content may be empty — analyzer handles this by using AI's built-in release knowledge
 
+    # Packet 1E (ADR pending) — capture scope provenance BEFORE the merge
+    # below collapses it into one string. Purely additive metadata for the
+    # Impact Analysis Detail page's "Analysis Scope" card: which modules
+    # came from the user's own typed active_modules field vs. which were
+    # detected in an uploaded config workbook. Never fed back into
+    # active_modules_source/_apply_client_context/_classify_impact_confidence
+    # — those remain exactly as before. Only ever module-name strings, never
+    # file paths, credentials, or workbook cell content.
+    scope_provenance = _compute_scope_provenance(active_modules, config_derived_modules)
+
     # Merge config-derived modules into the explicit active_modules field
     # (union, never overwrites what the user already typed) — this is what
     # lets _apply_client_context's "explicit" source path classify these
@@ -2272,10 +2410,12 @@ async def analyze_impact(
         "model": model.strip() or None,
         "notify_webhook": notify_webhook.strip() or None,
         "active_modules": active_modules.strip(),
+        "scope_provenance": scope_provenance,
         "user_id": current_user["id"],
     }
 
-    job = Job(job_id=job_id, job_type=JobType.IMPACT_ANALYSIS, params=_safe_params(params), project_id=project_id)
+    persisted_params = _build_persisted_job_params(params, scope_provenance)
+    job = Job(job_id=job_id, job_type=JobType.IMPACT_ANALYSIS, params=_safe_params(persisted_params), project_id=project_id)
     _track_job(job, current_user["id"])
 
     background_tasks.add_task(run_impact_job, job_id, text_content, params, current_user["id"])
@@ -2489,6 +2629,11 @@ async def enterprise_impact(
         if parsed_texts:
             text_content = "\n\n".join(parsed_texts)
 
+    # Packet 1E — same scope-provenance capture as /impact/analyze, before
+    # the same kind of merge, so the Impact Analysis Detail page behaves
+    # identically for both entry points (they share run_impact_job).
+    scope_provenance = _compute_scope_provenance(active_modules, config_derived_modules)
+
     if config_derived_modules:
         existing = {m.strip() for m in active_modules.split(",") if m.strip()}
         active_modules = ", ".join(sorted(existing | config_derived_modules))
@@ -2500,9 +2645,11 @@ async def enterprise_impact(
         "user_id": current_user["id"],
         "enterprise": True,
         "active_modules": active_modules.strip(),
+        "scope_provenance": scope_provenance,
     }
 
-    job = Job(job_id=job_id, job_type=JobType.IMPACT_ANALYSIS, params=_safe_params(params))
+    persisted_params = _build_persisted_job_params(params, scope_provenance)
+    job = Job(job_id=job_id, job_type=JobType.IMPACT_ANALYSIS, params=_safe_params(persisted_params))
     _track_job(job, current_user["id"])
 
     background_tasks.add_task(run_enterprise_impact_job, job_id, text_content, params, current_user["id"])
@@ -2668,9 +2815,81 @@ async def enterprise_fdd_generate(
 # ─── Status & Download (shared) ───────────────────────────────────────────────
 
 def _assert_job_owner(job: "Job", current_user: dict) -> None:
-    """Raise 403 if the job does not belong to the requesting user."""
+    """Raise 403 if the job does not belong to the requesting user. Used by
+    every job-mutation route (cancel, retry, approve, ...) — deliberately
+    UNCHANGED and NOT reused for the two read routes below, which have a
+    broader, project-visibility-aware rule (see _authorize_job_artifact_read).
+    Widening mutation authorization is out of scope for that correction."""
     if job.params.get("user_id") != current_user["id"]:
         raise HTTPException(status_code=403, detail="Access denied: this job belongs to another user.")
+
+
+async def _authorize_job_artifact_read(job_id: str, current_user: dict) -> dict:
+    """Packet 1E correction — the ONE shared authorization + normalization
+    point for reading a persisted job's artifacts, used by BOTH
+    GET /api/jobs/{job_id}/summary and GET /download/{job_id}. Previously
+    each route re-implemented its own plain owner-only check, which didn't
+    account for the SAME project-visibility rule
+    GET /api/copilot/projects/{id}/jobs (a project's Analysis History
+    listing) already grants org_admin/super_admin — so an org_admin could
+    see a "View Details" button for a job whose project they can legally
+    view, then get a bare 403 on click. This closes that gap by applying
+    the identical rule the Analysis History listing already uses
+    (core.database.get_project_for_user), rather than inventing a new one.
+
+    Rule:
+      1. The job's own owner may always read it.
+      2. If the job has a project_id, any user who can view that project
+         via get_project_for_user() (owner, same-org org_admin, or
+         super_admin — see core/database.py::_project_visibility_where)
+         may also read it. Cross-organization users get None back from
+         get_project_for_user() and fall through to the 403 below —
+         exactly the same block get_project_for_user() already enforces
+         everywhere else it's used.
+      3. A job with NO project_id stays owner-only, full stop — there is
+         no project-visibility rule to extend to it, and this deliberately
+         does NOT add a blanket super_admin bypass for that case (no
+         existing platform policy grants one; see docs/DECISIONS.md).
+
+    Returns one normalized dict regardless of whether the job is still
+    in-memory (JOB_STORE) or only in the durable job_history table:
+    {job_id, job_type, status, project_id, output_excel_path,
+     output_json_path, output_word_path, output_pdf_path, stats}.
+    Raises 404 if the job doesn't exist at all, 403 if it exists but this
+    user may not read it — the caller (either route) never needs to
+    duplicate either check."""
+    job = JOB_STORE.get(job_id)
+    if job:
+        owner_id = job.params.get("user_id")
+        project_id = job.project_id
+        normalized = {
+            "job_id": job_id, "job_type": job.job_type, "status": job.status,
+            "project_id": project_id,
+            "output_excel_path": job.output_excel_path, "output_json_path": job.output_json_path,
+            "output_word_path": job.output_word_path, "output_pdf_path": job.output_pdf_path,
+            "stats": job.stats if job.status == JobStatus.COMPLETE else {},
+        }
+    else:
+        row = await _db.get_job_by_id(job_id)
+        if not row:
+            raise HTTPException(status_code=404, detail="Job not found.")
+        owner_id = row["user_id"]
+        project_id = row["project_id"]
+        normalized = {
+            "job_id": job_id, "job_type": row["job_type"], "status": row["status"],
+            "project_id": project_id,
+            "output_excel_path": row["output_excel_path"], "output_json_path": row["output_json_path"],
+            "output_word_path": row["output_word_path"], "output_pdf_path": row["output_pdf_path"],
+            "stats": json.loads(row["stats_json"] or "{}"),
+        }
+
+    if owner_id == current_user["id"]:
+        return normalized
+    if project_id is not None:
+        project = await _db.get_project_for_user(project_id, current_user)
+        if project:
+            return normalized
+    raise HTTPException(status_code=403, detail="Access denied: you do not have permission to view this job.")
 
 
 @app.get("/status/{job_id}")
@@ -3134,26 +3353,10 @@ async def download_file(job_id: str, format: str = "excel", current_user: dict =
     if format not in _DOWNLOAD_MEDIA_TYPES:
         raise HTTPException(status_code=400, detail="format must be 'excel', 'json', 'word', or 'pdf'.")
 
-    job = JOB_STORE.get(job_id)
-    if job:
-        _assert_job_owner(job, current_user)
-        if job.status != JobStatus.COMPLETE:
-            raise HTTPException(status_code=400, detail=f"Job is not complete (status: {job.status}).")
-        path = getattr(job, _DOWNLOAD_PATH_ATTRS[format])
-    else:
-        # JOB_STORE is in-memory only and is wiped on every server restart —
-        # History (backed by job_history in the DB) still lists old jobs as
-        # downloadable, but this route used to only ever check JOB_STORE, so
-        # any job older than the current server process 404'd here even
-        # though its output files are still sitting on disk untouched.
-        row = await _db.get_job_by_id(job_id)
-        if not row:
-            raise HTTPException(status_code=404, detail="Job not found.")
-        if row["user_id"] != current_user["id"]:
-            raise HTTPException(status_code=403, detail="Access denied: this job belongs to another user.")
-        if row["status"] != JobStatus.COMPLETE.value:
-            raise HTTPException(status_code=400, detail=f"Job is not complete (status: {row['status']}).")
-        path = row[_DOWNLOAD_PATH_ATTRS[format]]
+    artifact = await _authorize_job_artifact_read(job_id, current_user)
+    if artifact["status"] not in (JobStatus.COMPLETE, JobStatus.COMPLETE.value):
+        raise HTTPException(status_code=400, detail=f"Job is not complete (status: {artifact['status']}).")
+    path = artifact[_DOWNLOAD_PATH_ATTRS[format]]
 
     if not path or not os.path.exists(path):
         raise HTTPException(status_code=404, detail="Output file not found. It may have expired.")
@@ -3165,6 +3368,26 @@ async def download_file(job_id: str, format: str = "excel", current_user: dict =
         filename=filename,
         headers={"Content-Disposition": f'attachment; filename="{filename}"'},
     )
+
+
+@app.get("/api/jobs/{job_id}/summary")
+async def get_job_summary(job_id: str, current_user: dict = Depends(get_current_user)):
+    """Packet 1E — durable, self-contained data source for the Impact
+    Analysis Detail page: the same shared authorization + dual JOB_STORE/
+    job_history lookup download_file() above uses, exposing only
+    already-persisted, already-computed fields (stats/has_json) — no new
+    computation. Lets the detail page refresh its stat tiles from a
+    durable source even when called with no caller-supplied context (e.g.
+    a direct link, or a session where the row's in-memory stats were never
+    cached)."""
+    artifact = await _authorize_job_artifact_read(job_id, current_user)
+    return {
+        "job_id": artifact["job_id"],
+        "job_type": artifact["job_type"],
+        "status": artifact["status"],
+        "stats": artifact["stats"],
+        "has_json": bool(artifact["output_json_path"] and os.path.exists(artifact["output_json_path"])),
+    }
 
 
 @app.post("/api/fdd/{job_id}/approve")
