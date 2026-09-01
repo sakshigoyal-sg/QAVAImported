@@ -577,11 +577,17 @@ def reseed_kg():
         kg = KnowledgeGraph()
         entries = kb._load_all("test_generation")
         seeded = 0
+        failed = 0
         for e in entries:
-            count = seed_from_kb_entry(kg, e)
-            if count > 0:
-                seeded += count
-        print(f"\n  KG re-seeded: {seeded} new edges across {len(entries)} KB entries")
+            try:
+                count = seed_from_kb_entry(kg, e)
+                if count > 0:
+                    seeded += count
+            except Exception as ex:
+                failed += 1
+                print(f"  ERR seeding KB entry {e.get('kb_id', '?')[:8]}: {ex}")
+        print(f"\n  KG re-seeded: {seeded} new edges across {len(entries)} KB entries"
+              f"{f' ({failed} entries failed)' if failed else ''}")
     except Exception as ex:
         print(f"\n  KG re-seed skipped (will happen on next server start): {ex}")
 

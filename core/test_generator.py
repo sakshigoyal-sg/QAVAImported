@@ -14,7 +14,7 @@ import time
 import logging
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
-from typing import Callable
+from typing import Callable, Optional
 
 from .document_parser import ParsedDocument, truncate_for_llm, split_by_sections, extract_custom_paragraphs
 
@@ -2559,7 +2559,55 @@ _NAV_RESOLUTION_CACHE: dict = {}
 _NAV_PATH_SEPARATORS = __import__("re").compile(r"\s*[>→▶]\s*")
 
 
-def _nav_resolver_enabled() -> bool:
+_MODULE_REGISTRY_CACHE: Optional[dict] = None
+
+
+def _module_default_ui_profile(module: Optional[str]) -> Optional[str]:
+    """Governed, data-driven lookup — NEVER a hardcoded module-name branch.
+    Reads data/oracle_module_registry.json's optional per-module
+    'default_ui_profile' field. Absent for a module (every module except
+    Transportation Management as of Packet 1A) => None => tier 4 (today's
+    global-flag behavior) applies unchanged."""
+    global _MODULE_REGISTRY_CACHE
+    if not module:
+        return None
+    try:
+        if _MODULE_REGISTRY_CACHE is None:
+            import json as _json
+            from .settings import settings as _settings
+            path = _settings.data_dir / "oracle_module_registry.json"
+            _MODULE_REGISTRY_CACHE = _json.loads(path.read_text())
+        entry = (_MODULE_REGISTRY_CACHE or {}).get("modules", {}).get(module)
+        if entry:
+            return entry.get("default_ui_profile")
+    except Exception:
+        return None
+    return None
+
+
+def _nav_resolver_enabled(module: Optional[str] = None, ui_profile: Optional[str] = None) -> bool:
+    """Wave 3 Packet 1A (ADR-076): profile-aware gating.
+
+    Resolution order: explicit ui_profile param (asset/scenario-level) >
+    project/application profile (reserved for a future packet — no data
+    source exists yet, so this tier is not implemented as a stub function;
+    it simply has nothing to consult today) > module default_ui_profile
+    (data/oracle_module_registry.json) > existing global ENABLE_NAV_RESOLVER
+    flag.
+
+    When the resolved profile is 'classic_non_redwood', the resolver is
+    skipped regardless of the global flag — classic OTM-style navigation
+    must never be reframed through the Redwood-only resolver.
+
+    Honest limitation: no caller today threads an explicit per-asset/
+    scenario ui_profile into either of this function's two call sites
+    (generate_test_cases_for_chunk / the debate-mode path) — only the
+    module-default tier is wired end to end in Packet 1A. The ui_profile
+    parameter exists for forward compatibility with a future caller that
+    has one."""
+    resolved = ui_profile or _module_default_ui_profile(module)
+    if resolved == "classic_non_redwood":
+        return False
     try:
         from .settings import settings
         return bool(getattr(settings, "enable_nav_resolver", False))
@@ -2722,7 +2770,7 @@ def generate_test_cases_for_chunk(
     # is off (system_prompt passes through unchanged).
     nav_resolution = None
     effective_system_prompt = system_prompt
-    if _nav_resolver_enabled():
+    if _nav_resolver_enabled(module=detected_module):
         nav_resolution = _resolve_chunk_navigation(detected_module, chunk_requirements, detected_release)
         if nav_resolution:
             effective_system_prompt = system_prompt + _build_nav_context_block(nav_resolution)
@@ -3305,7 +3353,7 @@ def generate_test_cases(client, provider: str, model: str, requirements: dict, p
                 # that function so it needs its own call here.
                 _debate_nav_resolution = None
                 _debate_system_prompt = system_prompt
-                if _nav_resolver_enabled():
+                if _nav_resolver_enabled(module=detected_module):
                     _debate_nav_resolution = _resolve_chunk_navigation(detected_module, chunk_reqs, detected_release)
                     if _debate_nav_resolution:
                         _debate_system_prompt = system_prompt + _build_nav_context_block(_debate_nav_resolution)

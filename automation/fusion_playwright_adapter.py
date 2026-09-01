@@ -21,10 +21,13 @@ import os
 import time
 from typing import Any, Dict, List
 
-from automation.adapter_base import AutomationAdapter, EvidenceBundle, StepResult, ValidationResult
-from automation.executable_step import ExecutableStep
+from automation.adapter_base import (
+    CONTRACT_VERSION, AutomationAdapter, CapabilityDescriptor, EvidenceBundle, StepResult, ValidationResult,
+)
+from automation.executable_step import ACTIONS, ExecutableStep
 
 ADAPTER_NAME = "playwright_fusion_v1"
+ADAPTER_VERSION = "1.0.0"
 
 
 class FusionEnvironmentNotConfigured(RuntimeError):
@@ -163,3 +166,23 @@ class FusionPlaywrightAdapter(AutomationAdapter):
         self._page = None
         self._browser = None
         self._pw = None
+
+    def discover_capabilities(self) -> CapabilityDescriptor:
+        """Static — no network calls, no dependency on prepare() having run
+        (per the contract's own requirement that this be callable before
+        prepare()). L3 per ADR-043 ("controlled browser execution... maps
+        directly to today's ENABLE_FUSION_EXECUTION + this adapter") — this
+        module's own docstring already states "no self-healing" and "one
+        environment, one approved service account," both reflected below."""
+        return CapabilityDescriptor(
+            adapter_name=ADAPTER_NAME,
+            adapter_version=ADAPTER_VERSION,
+            contract_version=CONTRACT_VERSION,
+            supported_actions=sorted(ACTIONS),
+            max_capability_level="L3",
+            evidence_types=["trace", "screenshot", "page_url"],
+            browser_requirements="chromium",
+            supports_debug=False,
+            supports_healing=False,
+            operational_limits={"max_steps": 200, "timeout_seconds_per_step": 30},
+        )

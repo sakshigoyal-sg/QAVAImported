@@ -7,6 +7,8 @@ from pathlib import Path
 from typing import Optional
 from cryptography.fernet import Fernet
 
+from core.repository import DatabaseDomain, router as _repo
+
 logger = logging.getLogger(__name__)
 
 BASE_DIR = Path(__file__).parent.parent
@@ -49,7 +51,23 @@ async def init_db() -> None:
     """Create tables and indexes. Called at app startup."""
     DB_PATH.parent.mkdir(parents=True, exist_ok=True)
     _init_fernet()
-    async with aiosqlite.connect(DB_PATH) as conn:
+    async with _repo.connection(DatabaseDomain.SYSTEM) as conn:
+        # Must run BEFORE the executescript below — that script's own
+        # `CREATE TABLE IF NOT EXISTS otm_scenario_library_*` statements
+        # would otherwise create empty new-named tables first and make the
+        # rename below impossible (target name already exists). See
+        # _rename_otm_scenario_library_tables_if_needed()'s docstring.
+        await _rename_otm_scenario_library_tables_if_needed(conn)
+        # Repairs a stale FK reference the rename above could leave behind
+        # on a database migrated before its legacy_alter_table fix existed
+        # — must run after the rename (needs the new table names) and
+        # before the executescript. See the function's own docstring.
+        await _repair_otm_scenario_library_stale_fk_references(conn)
+        # Runs after the table rename (needs the new table name to exist)
+        # but still before the executescript, for the same reason — no
+        # functional ordering dependency on the executescript itself.
+        await _migrate_otm_scenario_library_collection_key_value(conn)
+
         await conn.executescript("""
             PRAGMA journal_mode=WAL;
             PRAGMA foreign_keys=ON;
@@ -80,6 +98,24 @@ async def init_db() -> None:
             CREATE INDEX IF NOT EXISTS idx_al_user    ON audit_log(user_id, created_at DESC);
             CREATE INDEX IF NOT EXISTS idx_al_project ON audit_log(project_id, created_at DESC);
             CREATE INDEX IF NOT EXISTS idx_al_event   ON audit_log(event, created_at DESC);
+
+            -- Wave 2 Packet 2.4 (ADR-061): DB-level append-only enforcement —
+            -- same pattern as evidence_metadata's Postgres trigger (ADR-052),
+            -- adapted to SQLite. Holds even against a caller that bypasses
+            -- core/audit.py's Python functions entirely (a direct script, a
+            -- future migration) — the realistic threat model an
+            -- application-layer-only "don't call UPDATE/DELETE" convention
+            -- doesn't protect against.
+            CREATE TRIGGER IF NOT EXISTS trg_audit_log_no_update
+            BEFORE UPDATE ON audit_log
+            BEGIN
+                SELECT RAISE(ABORT, 'audit_log is append-only — rows are never updated');
+            END;
+            CREATE TRIGGER IF NOT EXISTS trg_audit_log_no_delete
+            BEFORE DELETE ON audit_log
+            BEGIN
+                SELECT RAISE(ABORT, 'audit_log is append-only — rows are never deleted');
+            END;
 
             -- ── Platform: prompt versioning ────────────────────────────────────────────
             CREATE TABLE IF NOT EXISTS prompt_versions (
@@ -305,6 +341,353 @@ async def init_db() -> None:
             );
             CREATE INDEX IF NOT EXISTS idx_asm_suite ON automation_suite_members(suite_id);
 
+            -- ── Environment profiles (Wave 2 Packet 2.2, ADR-060) ───────────────────────
+            -- Project-owned Oracle environment record — the client-declared L0-L4
+            -- capability ceiling (ADR-043) lives here, not as a bare field on
+            -- copilot_projects, because it needs its own approval/expiry/audit
+            -- lifecycle. credential_ref is a REFERENCE only (an id into whatever
+            -- secret store is in use) — this table never stores a raw credential
+            -- value; see core/capability_gate.py for the enforcement it feeds.
+            CREATE TABLE IF NOT EXISTS environment_profiles (
+                id                       INTEGER PRIMARY KEY AUTOINCREMENT,
+                project_id               INTEGER NOT NULL REFERENCES copilot_projects(id) ON DELETE CASCADE,
+                organization_id          INTEGER,
+                name                     TEXT    NOT NULL,
+                environment_type         TEXT    NOT NULL DEFAULT 'test',
+                oracle_base_url          TEXT    NOT NULL DEFAULT '',
+                oracle_release           TEXT    NOT NULL DEFAULT '',
+                credential_ref           TEXT    NOT NULL DEFAULT '',
+                capability_level         TEXT    NOT NULL DEFAULT 'L0',
+                allowed_adapter          TEXT    NOT NULL DEFAULT '',
+                allowed_action_classes_json TEXT NOT NULL DEFAULT '[]',
+                approval_owner_id        INTEGER,
+                approval_expires_at      REAL,
+                connection_test_status   TEXT    NOT NULL DEFAULT 'untested',
+                connection_test_at       REAL,
+                is_active                INTEGER NOT NULL DEFAULT 1,
+                created_by               INTEGER NOT NULL,
+                created_at               REAL    NOT NULL,
+                updated_by               INTEGER,
+                updated_at               REAL    NOT NULL
+            );
+            CREATE INDEX IF NOT EXISTS idx_ep_project ON environment_profiles(project_id, is_active);
+
+            -- ── Automation flows + versions (Wave 3 Packet 3.2, ADR-066) ────────────────
+            -- `automation_flows` is the stable identity a version series hangs off of.
+            -- `automation_flow_versions` holds the actual authored content — steps,
+            -- object/test-data references, environment binding, preconditions,
+            -- assertions, recovery policy — as one JSON blob per field, matching the
+            -- established pattern (executable_test_definitions.steps_json etc.) rather
+            -- than a normalized step table this wave doesn't need yet. AI-generated and
+            -- manually authored flows use the exact same rows — no parallel "ai_flows"
+            -- table. `credential_ref` inside environment_binding_json is a REFERENCE
+            -- only (same discipline as environment_profiles.credential_ref) — never a
+            -- raw secret value. Content mutation is enforced at the application layer
+            -- (core/automation_flow_engine.py) rather than a DB trigger: a DRAFT row's
+            -- content fields may be updated in place (still being authored), but once a
+            -- version leaves DRAFT its content is frozen — any further change creates a
+            -- new version row referencing this one via previous_version_id, never an
+            -- UPDATE of a non-DRAFT row's content.
+            CREATE TABLE IF NOT EXISTS automation_flows (
+                id                INTEGER PRIMARY KEY AUTOINCREMENT,
+                project_id        INTEGER NOT NULL REFERENCES copilot_projects(id) ON DELETE CASCADE,
+                name              TEXT    NOT NULL,
+                module             TEXT    NOT NULL DEFAULT '',
+                created_by        INTEGER NOT NULL,
+                created_at        REAL    NOT NULL
+            );
+            CREATE INDEX IF NOT EXISTS idx_af_project ON automation_flows(project_id);
+
+            CREATE TABLE IF NOT EXISTS automation_flow_versions (
+                id                       INTEGER PRIMARY KEY AUTOINCREMENT,
+                flow_id                  INTEGER NOT NULL REFERENCES automation_flows(id) ON DELETE CASCADE,
+                project_id               INTEGER NOT NULL REFERENCES copilot_projects(id) ON DELETE CASCADE,
+                version_number           INTEGER NOT NULL,
+                status                   TEXT    NOT NULL DEFAULT 'DRAFT',
+                previous_version_id      INTEGER REFERENCES automation_flow_versions(id),
+                steps_json               TEXT    NOT NULL DEFAULT '[]',
+                object_refs_json         TEXT    NOT NULL DEFAULT '[]',
+                locator_candidates_json  TEXT    NOT NULL DEFAULT '[]',
+                test_data_refs_json      TEXT    NOT NULL DEFAULT '[]',
+                environment_binding_json TEXT    NOT NULL DEFAULT '{}',
+                preconditions_json       TEXT    NOT NULL DEFAULT '[]',
+                assertions_json          TEXT    NOT NULL DEFAULT '[]',
+                recovery_policy_json     TEXT    NOT NULL DEFAULT '{}',
+                source                   TEXT    NOT NULL DEFAULT 'manual',
+                created_by               INTEGER NOT NULL,
+                created_at               REAL    NOT NULL,
+                submitted_at             REAL,
+                approved_by              INTEGER,
+                approved_at              REAL,
+                activated_at             REAL,
+                retired_at               REAL,
+                UNIQUE(flow_id, version_number)
+            );
+            CREATE INDEX IF NOT EXISTS idx_afv_flow ON automation_flow_versions(flow_id, version_number DESC);
+            CREATE INDEX IF NOT EXISTS idx_afv_project ON automation_flow_versions(project_id);
+            CREATE INDEX IF NOT EXISTS idx_afv_active ON automation_flow_versions(flow_id, status);
+
+            -- Wave 3 Packet 1D (ADR-082) — durable lineage between one
+            -- automation_flow_version and the governed library content it
+            -- was generated from. UNIQUE(version_id): at most one lineage
+            -- row per version — a version is either library-derived or
+            -- not, never derived from two sources. `source_kind` is a
+            -- discriminator (always 'OTM_SCENARIO_LIBRARY' today) so this
+            -- table isn't literally OTM-coupled at the schema level even
+            -- though only the OTM Scenario Library writes it in this
+            -- packet. project_id is denormalized (also present via the
+            -- flow_id/version_id FK chain) so a readiness check can query
+            -- this table directly, scoped, without a join back through
+            -- automation_flow_versions first.
+            CREATE TABLE IF NOT EXISTS automation_flow_version_lineage (
+                id                                INTEGER PRIMARY KEY AUTOINCREMENT,
+                version_id                        INTEGER NOT NULL UNIQUE REFERENCES automation_flow_versions(id) ON DELETE CASCADE,
+                project_id                        INTEGER NOT NULL REFERENCES copilot_projects(id) ON DELETE CASCADE,
+                flow_id                           INTEGER NOT NULL REFERENCES automation_flows(id) ON DELETE CASCADE,
+                source_kind                       TEXT    NOT NULL DEFAULT 'OTM_SCENARIO_LIBRARY',
+                collection_id                     INTEGER NOT NULL,
+                collection_key                    TEXT    NOT NULL,
+                content_hash                      TEXT    NOT NULL,
+                canonical_id                      TEXT    NOT NULL,
+                scenario_title                    TEXT    NOT NULL,
+                source_snapshot_hash              TEXT    NOT NULL DEFAULT '',
+                oracle_source_refs_json           TEXT    NOT NULL DEFAULT '[]',
+                source_maturity                   TEXT    NOT NULL DEFAULT '',
+                ai_functional_review_status       TEXT    NOT NULL DEFAULT '',
+                automation_design_classification  TEXT    NOT NULL DEFAULT '',
+                generation_outcome                TEXT    NOT NULL DEFAULT '',
+                warnings_json                     TEXT    NOT NULL DEFAULT '[]',
+                coverage_json                     TEXT    NOT NULL DEFAULT '{}',
+                created_by                        INTEGER NOT NULL,
+                created_at                        REAL    NOT NULL
+            );
+            CREATE INDEX IF NOT EXISTS idx_afvl_project ON automation_flow_version_lineage(project_id);
+            CREATE INDEX IF NOT EXISTS idx_afvl_collection ON automation_flow_version_lineage(collection_id, canonical_id);
+
+            -- ── Object repository + locator versions (Wave 3 Packet 3.3, ADR-067) ───────
+            -- `automation_objects` is the stable identity (semantic name, Oracle
+            -- module/page, Redwood/classic applicability, verification state).
+            -- `automation_object_locator_versions` holds the actual locator
+            -- candidates and is APPEND-ONLY (DB-trigger enforced, same pattern as
+            -- audit_log's ADR-061 triggers) — "locator changes create history
+            -- rather than overwriting past evidence" per the packet's own exit
+            -- proof, so an old run's evidence can still be traced to the locator
+            -- that was actually live when it ran. The "current" locator set for an
+            -- object is simply its highest version_number row. No automatic
+            -- locator rewriting/healing lives here — explicitly out of scope per
+            -- the packet text; this table only stores candidates a human or a
+            -- discovery process supplied.
+            CREATE TABLE IF NOT EXISTS automation_objects (
+                id                          INTEGER PRIMARY KEY AUTOINCREMENT,
+                project_id                  INTEGER NOT NULL REFERENCES copilot_projects(id) ON DELETE CASCADE,
+                semantic_name               TEXT    NOT NULL,
+                oracle_module               TEXT    NOT NULL DEFAULT '',
+                oracle_page                 TEXT    NOT NULL DEFAULT '',
+                redwood_applicable          INTEGER NOT NULL DEFAULT 1,
+                classic_applicable          INTEGER NOT NULL DEFAULT 0,
+                source                      TEXT    NOT NULL DEFAULT 'manual',
+                verification_state          TEXT    NOT NULL DEFAULT 'unverified',
+                last_verified_release       TEXT    NOT NULL DEFAULT '',
+                last_successful_execution_at REAL,
+                is_active                   INTEGER NOT NULL DEFAULT 1,
+                created_by                  INTEGER NOT NULL,
+                created_at                  REAL    NOT NULL
+            );
+            CREATE INDEX IF NOT EXISTS idx_ao_project ON automation_objects(project_id, is_active);
+
+            CREATE TABLE IF NOT EXISTS automation_object_locator_versions (
+                id                       INTEGER PRIMARY KEY AUTOINCREMENT,
+                object_id                INTEGER NOT NULL REFERENCES automation_objects(id) ON DELETE CASCADE,
+                project_id               INTEGER NOT NULL REFERENCES copilot_projects(id) ON DELETE CASCADE,
+                version_number           INTEGER NOT NULL,
+                locator_candidates_json  TEXT    NOT NULL DEFAULT '[]',
+                fingerprint_metadata_json TEXT   NOT NULL DEFAULT '{}',
+                created_by               INTEGER NOT NULL,
+                created_at               REAL    NOT NULL,
+                UNIQUE(object_id, version_number)
+            );
+            CREATE INDEX IF NOT EXISTS idx_aolv_object ON automation_object_locator_versions(object_id, version_number DESC);
+            CREATE TRIGGER IF NOT EXISTS trg_aolv_no_update
+            BEFORE UPDATE ON automation_object_locator_versions
+            BEGIN
+                SELECT RAISE(ABORT, 'automation_object_locator_versions is append-only — locator changes create a new version, never an update');
+            END;
+            CREATE TRIGGER IF NOT EXISTS trg_aolv_no_delete
+            BEFORE DELETE ON automation_object_locator_versions
+            BEGIN
+                SELECT RAISE(ABORT, 'automation_object_locator_versions is append-only — rows are never deleted');
+            END;
+
+            -- ── OTM Scenario Library (Wave 3 Packet 1C) ────────────────────────────────
+            -- Governed, AI-functional-reviewed pilot content — a REFERENCE onto the
+            -- existing OTM design-reference library (kb_tc_index, content_class=
+            -- 'DESIGN_REFERENCE'), never a copy of it. otm_scenario_library_scenarios stores only a
+            -- canonical_id (OTM-prefixed) pointer plus normalized review metadata; the
+            -- immutable source content stays exactly where Packet 1A put it. Nothing here
+            -- is inserted into kb_tc_index, so the fail-closed eligibility filter and the
+            -- three canonical retrieval functions remain completely unaware this table
+            -- exists — the same isolation guarantee core/kb_design_references.py already
+            -- established, extended rather than re-implemented.
+            -- status is 'REGISTERED' or 'ROLLED_BACK' (controlled rollback, Packet 1C
+            -- correction pass). The partial unique index below is the actual
+            -- collection_key-is-immutable-identity guarantee: at most one REGISTERED
+            -- row may exist per collection_key at any time, enforced by SQLite itself,
+            -- not just application logic. Deliberately NO composite UNIQUE(collection_
+            -- key, content_hash) here — a rollback is a soft status flip (the row stays,
+            -- see rollback_scenario_library), so registering the SAME content again
+            -- after a rollback must be able to insert a fresh row with that identical
+            -- (key, hash) pair; a composite unique constraint would block exactly that
+            -- legitimate re-registration. Concurrency safety instead comes from
+            -- core/otm_scenario_library.py's BEGIN IMMEDIATE write lock plus this partial
+            -- index as a database-enforced backstop.
+            CREATE TABLE IF NOT EXISTS otm_scenario_library_collections (
+                id              INTEGER PRIMARY KEY AUTOINCREMENT,
+                collection_key  TEXT    NOT NULL,
+                content_hash    TEXT    NOT NULL,
+                status          TEXT    NOT NULL DEFAULT 'REGISTERED',
+                registered_by   INTEGER NOT NULL,
+                registered_at   REAL    NOT NULL,
+                rolled_back_by  INTEGER,
+                rolled_back_at  REAL
+            );
+            CREATE INDEX IF NOT EXISTS idx_oslc_key ON otm_scenario_library_collections(collection_key);
+            -- idx_oslc_key_active (the partial UNIQUE INDEX enforcing "at most one
+            -- REGISTERED row per collection_key") is deliberately NOT created here.
+            -- An environment that already has the OLD Packet 1C draft's table-level
+            -- UNIQUE(collection_key, content_hash) constraint needs that constraint
+            -- physically removed (SQLite has no DROP CONSTRAINT — see
+            -- _migrate_otm_scenario_library_collections_schema below) before this index can be
+            -- safely added; creating it unconditionally here would run against
+            -- whichever schema happens to already exist, bypassing that migration's
+            -- own validation. It is created at the end of
+            -- _migrate_otm_scenario_library_collections_schema(), called further down in this
+            -- same function, after any needed rebuild has succeeded.
+
+            -- title/oracle_source_* columns are a SNAPSHOT resolved at registration
+            -- time from kb_tc_index.oracle_source_refs for the matching canonical_id
+            -- (content_class='DESIGN_REFERENCE') — never a copy of the design-reference
+            -- library's mutable step content, only its title/source citation, frozen
+            -- alongside source_snapshot_hash so a later library change is detectable
+            -- rather than silently reflected. See core/otm_scenario_library.py's
+            -- _resolve_source_snapshot().
+            CREATE TABLE IF NOT EXISTS otm_scenario_library_scenarios (
+                id                             INTEGER PRIMARY KEY AUTOINCREMENT,
+                collection_id                  INTEGER NOT NULL REFERENCES otm_scenario_library_collections(id) ON DELETE CASCADE,
+                canonical_id                   TEXT    NOT NULL,
+                title                          TEXT    NOT NULL DEFAULT '',
+                journey_name                   TEXT    NOT NULL DEFAULT '',
+                source_maturity                TEXT    NOT NULL,
+                ai_functional_review_status    TEXT    NOT NULL,
+                business_outcome               TEXT    NOT NULL DEFAULT 'NOT_DOCUMENTED',
+                otm_status_group               TEXT    NOT NULL DEFAULT 'NOT_DOCUMENTED',
+                otm_status_code                TEXT    NOT NULL DEFAULT 'NOT_DOCUMENTED',
+                integration_response           TEXT    NOT NULL DEFAULT 'NOT_DOCUMENTED',
+                trigger_text                   TEXT    NOT NULL DEFAULT '',
+                evidence_required               TEXT    NOT NULL DEFAULT '',
+                configuration_dependencies_json TEXT   NOT NULL DEFAULT '[]',
+                version_dependency              TEXT,
+                automation_design_classification TEXT  NOT NULL,
+                blocking_reason                 TEXT,
+                oracle_source_refs_json         TEXT    NOT NULL DEFAULT '[]',
+                oracle_source_url               TEXT,
+                oracle_source_title             TEXT,
+                source_release                  TEXT,
+                source_validation_status        TEXT    NOT NULL DEFAULT 'NOT_DOCUMENTED',
+                source_snapshot_hash            TEXT,
+                UNIQUE(collection_id, canonical_id)
+            );
+            CREATE INDEX IF NOT EXISTS idx_osls_collection ON otm_scenario_library_scenarios(collection_id);
+            CREATE INDEX IF NOT EXISTS idx_osls_classification ON otm_scenario_library_scenarios(collection_id, automation_design_classification);
+
+            CREATE TABLE IF NOT EXISTS otm_scenario_library_journey_steps (
+                id             INTEGER PRIMARY KEY AUTOINCREMENT,
+                collection_id  INTEGER NOT NULL REFERENCES otm_scenario_library_collections(id) ON DELETE CASCADE,
+                step_order     INTEGER NOT NULL,
+                step_label     TEXT    NOT NULL,
+                scenario_ref   TEXT,
+                step_type      TEXT    NOT NULL DEFAULT 'SCENARIO',
+                UNIQUE(collection_id, step_order)
+            );
+            CREATE INDEX IF NOT EXISTS idx_osljs_collection ON otm_scenario_library_journey_steps(collection_id, step_order);
+
+            -- project_id is NOT NULL and referenced by convention only (copilot_projects
+            -- lives in the IDENTITY domain, currently PostgreSQL — the same cross-domain
+            -- non-enforced convention automation_flows/automation_objects already use for
+            -- this exact reason). Isolation is structural: every read/write is scoped by
+            -- this column in its WHERE clause, and the app.py route layer independently
+            -- verifies project ownership before calling in, matching automation_flow_engine.
+            -- ON DELETE CASCADE above is declarative only — PRAGMA foreign_keys=ON is not
+            -- set on every connection (ADR-047, a pre-existing, documented gap across this
+            -- whole file), so core/otm_scenario_library.py's rollback function deletes
+            -- dependent rows explicitly rather than relying on cascade.
+            CREATE TABLE IF NOT EXISTS otm_scenario_library_project_overlays (
+                id             INTEGER PRIMARY KEY AUTOINCREMENT,
+                project_id     INTEGER NOT NULL,
+                org_id         INTEGER,
+                collection_id  INTEGER NOT NULL REFERENCES otm_scenario_library_collections(id) ON DELETE CASCADE,
+                overlay_json   TEXT    NOT NULL DEFAULT '{}',
+                updated_by     INTEGER NOT NULL,
+                updated_at     REAL    NOT NULL,
+                UNIQUE(project_id, collection_id)
+            );
+            CREATE INDEX IF NOT EXISTS idx_oslpo_project ON otm_scenario_library_project_overlays(project_id, collection_id);
+
+            -- Project-specific journey DRAFT (Packet 1C correction pass) — the global
+            -- otm_scenario_library_journey_steps rows are never edited; this table holds one
+            -- project's customized copy (add/remove/replace/reorder), initialized from
+            -- the frozen global journey and reset-able back to it. steps_json is the
+            -- whole ordered list — a JSON blob, not normalized rows, because ordering
+            -- and step identity only ever need to be read/written as one atomic unit
+            -- per project, and this avoids a second UNIQUE(project_id, collection_id,
+            -- step_order) surface to keep consistent under reorder.
+            -- revision is the optimistic-concurrency token (Packet 1C correction
+            -- pass): every mutation must supply the revision it last read and the
+            -- write is a single conditional UPDATE ... WHERE revision=? — SQLite's
+            -- serialized-writer model makes that one statement an atomic
+            -- compare-and-swap with no separate locking needed. Starts at 1 the
+            -- instant a project's draft is first materialized (see
+            -- core/otm_scenario_library.py); reads before that return revision=0.
+            -- is_customized is an explicit persisted field (not inferred from row
+            -- existence) because reset() no longer deletes the row — see
+            -- core/otm_scenario_library.py::reset_project_journey_draft(). revision is
+            -- monotonic for the lifetime of a project's draft: once a row exists it
+            -- never returns to 0, including across reset.
+            CREATE TABLE IF NOT EXISTS otm_scenario_library_project_journey_drafts (
+                id             INTEGER PRIMARY KEY AUTOINCREMENT,
+                project_id     INTEGER NOT NULL,
+                org_id         INTEGER,
+                collection_id  INTEGER NOT NULL REFERENCES otm_scenario_library_collections(id) ON DELETE CASCADE,
+                steps_json     TEXT    NOT NULL DEFAULT '[]',
+                is_customized  INTEGER NOT NULL DEFAULT 0,
+                revision       INTEGER NOT NULL DEFAULT 1,
+                created_by     INTEGER NOT NULL,
+                created_at     REAL    NOT NULL,
+                updated_by     INTEGER NOT NULL,
+                updated_at     REAL    NOT NULL,
+                UNIQUE(project_id, collection_id)
+            );
+            CREATE INDEX IF NOT EXISTS idx_osljd_project ON otm_scenario_library_project_journey_drafts(project_id, collection_id);
+
+            -- Ownership ledger for this collection's Knowledge Graph projection
+            -- (core/otm_scenario_library.py's project_into_knowledge_graph()).
+            -- Records ONLY the graph entities this collection generation
+            -- exclusively created (the 28 E2E_SCENARIO entities) — never the
+            -- shared MODULE entity or the 88 TEST_CASE entities, which are
+            -- reused/shared graph content that must survive this collection's
+            -- rollback. Rollback deletes exactly the entity_ids listed here for
+            -- its collection_id, via KnowledgeGraph.remove_entities(), then
+            -- deletes these ledger rows — never guesses ownership from entity
+            -- content or naming.
+            CREATE TABLE IF NOT EXISTS otm_scenario_library_graph_projections (
+                id             INTEGER PRIMARY KEY AUTOINCREMENT,
+                collection_id  INTEGER NOT NULL REFERENCES otm_scenario_library_collections(id) ON DELETE CASCADE,
+                entity_id      TEXT    NOT NULL,
+                entity_type    TEXT    NOT NULL,
+                created_at     REAL    NOT NULL,
+                UNIQUE(collection_id, entity_id)
+            );
+            CREATE INDEX IF NOT EXISTS idx_oslgp_collection ON otm_scenario_library_graph_projections(collection_id);
+
             -- ── Copilot: chat sessions ────────────────────────────────────────────────
             CREATE TABLE IF NOT EXISTS copilot_chat_sessions (
                 id          INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -378,6 +761,63 @@ async def init_db() -> None:
                 uploaded_at REAL    NOT NULL
             );
             CREATE INDEX IF NOT EXISTS idx_cd_project ON copilot_client_documents(project_id);
+
+            -- ── Execution webhook: source registry (Wave 0 / Packet 0.1 v2, ADR-047) ──
+            -- Replaces a single global shared secret. Each row is one authorized
+            -- sender, scoped to exactly one project + provider — authorization comes
+            -- from THIS row's server-side config, never from a value the caller
+            -- supplies in the request body. Provisioned via scripts/create_webhook_source.py,
+            -- not an API route (no admin UI in Wave 0). secret_encrypted uses the same
+            -- Fernet key as encrypt_api_key/decrypt_api_key. previous_secret_* supports
+            -- rotation with a grace window instead of a hard cutover.
+            CREATE TABLE IF NOT EXISTS webhook_sources (
+                id                          INTEGER PRIMARY KEY AUTOINCREMENT,
+                source_id                   TEXT    NOT NULL UNIQUE,
+                project_id                  INTEGER NOT NULL REFERENCES copilot_projects(id) ON DELETE CASCADE,
+                provider                    TEXT    NOT NULL,
+                secret_encrypted            TEXT    NOT NULL,
+                previous_secret_encrypted   TEXT,
+                previous_secret_expires_at  REAL,
+                status                      TEXT    NOT NULL DEFAULT 'active',
+                created_by                  INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+                created_at                  REAL    NOT NULL,
+                last_used_at                REAL
+            );
+            CREATE INDEX IF NOT EXISTS idx_ws_project ON webhook_sources(project_id);
+
+            -- ── Execution webhook: delivery lifecycle + audit record (ADR-047) ────────
+            -- One row per delivery attempt that passed signature verification (auth
+            -- failures are never written here — see app.py's _webhook_reject docstring
+            -- for why: an unauthenticated caller must not be able to grow this table).
+            -- state is RECEIVED -> PROCESSING -> PROCESSED | FAILED, plus REJECTED for
+            -- payloads that fail schema/lookup validation before processing starts.
+            -- Idempotency is (source_id, delivery_id) — delivery_id is the provider's
+            -- own stable event ID, not derived from the timestamp, so a retry with a
+            -- fresh timestamp is still recognized as the same event. Only a PROCESSED
+            -- row short-circuits a retry as a duplicate; FAILED/PROCESSING rows are
+            -- retried for real (see app.py::execution_webhook).
+            CREATE TABLE IF NOT EXISTS execution_webhook_events (
+                id              INTEGER PRIMARY KEY AUTOINCREMENT,
+                source_id       TEXT    NOT NULL DEFAULT '',
+                delivery_id     TEXT    NOT NULL DEFAULT '',
+                provider        TEXT    NOT NULL DEFAULT '',
+                project_id      INTEGER,
+                tc_id           TEXT    NOT NULL DEFAULT '',
+                run_id          TEXT    NOT NULL DEFAULT '',
+                result          TEXT    NOT NULL DEFAULT '',
+                state           TEXT    NOT NULL DEFAULT 'RECEIVED',
+                reject_reason   TEXT    NOT NULL DEFAULT '',
+                error_message   TEXT    NOT NULL DEFAULT '',
+                retry_count     INTEGER NOT NULL DEFAULT 0,
+                received_at     REAL    NOT NULL,
+                processed_at    REAL,
+                kg_applied      INTEGER NOT NULL DEFAULT 0,
+                kb_applied      INTEGER NOT NULL DEFAULT 0
+            );
+            CREATE UNIQUE INDEX IF NOT EXISTS idx_ewe_source_delivery
+                ON execution_webhook_events(source_id, delivery_id) WHERE delivery_id != '';
+            CREATE INDEX IF NOT EXISTS idx_ewe_received ON execution_webhook_events(received_at DESC);
+            CREATE INDEX IF NOT EXISTS idx_ewe_project  ON execution_webhook_events(project_id, received_at DESC);
         """)
         await conn.commit()
 
@@ -573,6 +1013,64 @@ async def init_db() -> None:
         except Exception:
             pass
 
+        # Safe migration: kg_applied / kb_applied (ADR-047/048 follow-up) —
+        # track whether THIS delivery's KG counter mutation, and separately
+        # its KB confidence-update step, already landed, independent of the
+        # row's own PROCESSED/FAILED state. Without kg_applied, a delivery
+        # that mutates the KG successfully and then fails later (e.g. the
+        # separate KB step) gets marked FAILED and retried from the top —
+        # re-running the KG increment a second time and double-counting an
+        # execution that only happened once. Without kb_applied, the mirror
+        # bug hits the KB side instead: _update_kb_confidence_for_webhook's
+        # blend (`0.7*old + 0.3*new`) is NOT idempotent — old is read fresh
+        # from the KB file each call, so a retry that re-runs an
+        # already-succeeded KB blend (e.g. because mark_webhook_event_processed
+        # itself then failed) blends the already-blended value a second time,
+        # silently drifting the stored confidence. See claim_webhook_event's
+        # and app.py::execution_webhook's docstrings for how both flags are used.
+        try:
+            await conn.execute("ALTER TABLE execution_webhook_events ADD COLUMN kg_applied INTEGER NOT NULL DEFAULT 0")
+            await conn.commit()
+        except Exception:
+            pass
+        try:
+            await conn.execute("ALTER TABLE execution_webhook_events ADD COLUMN kb_applied INTEGER NOT NULL DEFAULT 0")
+            await conn.commit()
+        except Exception:
+            pass
+
+        # Safe migration: OTM Scenario Library correction pass (Wave 3 Packet 1C) —
+        # rollback tracking + scenario title/Oracle-source-snapshot columns, added
+        # after the table already existed in some environments (CREATE TABLE IF
+        # NOT EXISTS does not retroactively add columns to an existing table).
+        for _otm_alter in (
+            "ALTER TABLE otm_scenario_library_collections ADD COLUMN rolled_back_by INTEGER",
+            "ALTER TABLE otm_scenario_library_collections ADD COLUMN rolled_back_at REAL",
+            "ALTER TABLE otm_scenario_library_scenarios ADD COLUMN title TEXT NOT NULL DEFAULT ''",
+            "ALTER TABLE otm_scenario_library_scenarios ADD COLUMN oracle_source_refs_json TEXT NOT NULL DEFAULT '[]'",
+            "ALTER TABLE otm_scenario_library_scenarios ADD COLUMN oracle_source_url TEXT",
+            "ALTER TABLE otm_scenario_library_scenarios ADD COLUMN oracle_source_title TEXT",
+            "ALTER TABLE otm_scenario_library_scenarios ADD COLUMN source_release TEXT",
+            "ALTER TABLE otm_scenario_library_scenarios ADD COLUMN source_validation_status TEXT NOT NULL DEFAULT 'NOT_DOCUMENTED'",
+            "ALTER TABLE otm_scenario_library_scenarios ADD COLUMN source_snapshot_hash TEXT",
+            "ALTER TABLE otm_scenario_library_project_journey_drafts ADD COLUMN revision INTEGER NOT NULL DEFAULT 1",
+            "ALTER TABLE otm_scenario_library_project_journey_drafts ADD COLUMN is_customized INTEGER NOT NULL DEFAULT 1",
+        ):
+            try:
+                await conn.execute(_otm_alter)
+                await conn.commit()
+            except Exception:
+                pass
+
+        # Structural migration (not a simple ADD COLUMN — see function docstring):
+        # removes the OLD Packet 1C draft's table-level UNIQUE(collection_key,
+        # content_hash) constraint from otm_scenario_library_collections where present, then
+        # creates the partial UNIQUE INDEX idx_oslc_key_active. Must run AFTER the
+        # ALTER TABLE loop above so rolled_back_by/rolled_back_at already exist on
+        # any pre-existing table before this rebuilds it. Fails loudly (raises) on
+        # any row-count mismatch rather than silently leaving a bad schema in place.
+        await _migrate_otm_scenario_library_collections_schema(conn)
+
         # REMOVED (2026-07-27): "first registered user becomes super_admin" auto-
         # promotion. This silently handed super_admin to whoever ended up with the
         # lowest user id — on a fresh DB that's the first self-registration, and
@@ -588,13 +1086,576 @@ async def init_db() -> None:
     logger.info("Database initialised at %s", DB_PATH)
 
 
+# Old (internal-only, never-released) table names -> new canonical names.
+# The feature has not been released, so no permanent compatibility aliasing
+# is kept — see the packet instruction this migration implements.
+_OTM_SCENARIO_LIBRARY_TABLE_RENAMES = (
+    ("otm_pilot_collections", "otm_scenario_library_collections"),
+    ("otm_pilot_scenarios", "otm_scenario_library_scenarios"),
+    ("otm_pilot_journey_steps", "otm_scenario_library_journey_steps"),
+    ("otm_pilot_project_overlays", "otm_scenario_library_project_overlays"),
+    ("otm_pilot_project_journey_drafts", "otm_scenario_library_project_journey_drafts"),
+)
+# Old index names left behind by a straight ALTER TABLE RENAME (SQLite does
+# not rename indexes along with their table) — dropped so the new-named
+# CREATE INDEX IF NOT EXISTS statements further down don't leave a
+# redundant duplicate index sitting alongside the real one.
+_OTM_SCENARIO_LIBRARY_STALE_INDEXES = (
+    "idx_opc_key", "idx_opc_key_active", "idx_ops_collection", "idx_ops_classification",
+    "idx_opjs_collection", "idx_opo_project", "idx_opjd_project",
+)
+
+
+async def _rename_otm_scenario_library_tables_if_needed(conn) -> None:
+    """One-time, idempotent, transactional rename from the original
+    internal `otm_pilot_*` table names to the canonical `otm_scenario_
+    library_*` names (product terminology correction — the capability had
+    not been released, so no compatibility aliasing is kept for the old
+    names). A plain `ALTER TABLE ... RENAME TO ...` preserves every row,
+    its `id`, and all data exactly — SQLite updates internal references
+    automatically; this is not a rebuild-and-copy like the composite-
+    constraint migration below, since renaming carries no cascade-delete
+    risk (no DROP TABLE is involved). No-ops immediately (a) if an old
+    table doesn't exist (fresh install, or already renamed), or (b) if the
+    NEW name already exists (already renamed — never overwrites a
+    newer table by renaming over it). Wrapped in one transaction: any
+    failure rolls back every rename attempted so far in this call, never
+    leaving some tables renamed and others not."""
+    to_rename = []
+    for old_name, new_name in _OTM_SCENARIO_LIBRARY_TABLE_RENAMES:
+        old_exists = await (await conn.execute(
+            "SELECT 1 FROM sqlite_master WHERE type='table' AND name=?", (old_name,)
+        )).fetchone()
+        if not old_exists:
+            continue
+        new_exists = await (await conn.execute(
+            "SELECT 1 FROM sqlite_master WHERE type='table' AND name=?", (new_name,)
+        )).fetchone()
+        if new_exists:
+            continue  # already renamed in a prior run — never overwrite
+        to_rename.append((old_name, new_name))
+
+    if not to_rename:
+        return
+
+    logger.warning(
+        "renaming %d old otm_pilot_* table(s) to their canonical otm_scenario_library_* "
+        "names (product terminology correction): %s", len(to_rename), to_rename,
+    )
+    # legacy_alter_table can only be changed outside a pending transaction,
+    # same constraint as PRAGMA foreign_keys (see
+    # _migrate_otm_scenario_library_collections_schema below). With it ON
+    # (this environment's sqlite3 build defaults to ON — confirmed by
+    # direct test, not the commonly-assumed OFF-since-3.25 default),
+    # `ALTER TABLE ... RENAME TO` does NOT rewrite the `REFERENCES
+    # otm_pilot_collections(...)` clause baked into OTHER tables' stored
+    # schema text when otm_pilot_collections itself is renamed — leaving a
+    # foreign key that points at a table name which no longer exists. That
+    # defect was found live in this environment (a fresh INSERT under
+    # PRAGMA foreign_keys=ON failed with "no such table:
+    # main.otm_pilot_collections") and is repaired for the already-migrated
+    # case by _repair_otm_scenario_library_stale_fk_references() below; this
+    # PRAGMA toggle prevents the same defect on a first-time migration run
+    # in any other environment.
+    await conn.execute("PRAGMA legacy_alter_table=OFF")
+    try:
+        try:
+            await conn.execute("BEGIN")
+            for old_name, new_name in to_rename:
+                await conn.execute(f"ALTER TABLE {old_name} RENAME TO {new_name}")
+            for idx_name in _OTM_SCENARIO_LIBRARY_STALE_INDEXES:
+                await conn.execute(f"DROP INDEX IF EXISTS {idx_name}")
+            await conn.execute("COMMIT")
+        except Exception:
+            try:
+                await conn.execute("ROLLBACK")
+            except Exception:
+                pass
+            raise
+    finally:
+        await conn.execute("PRAGMA legacy_alter_table=ON")
+    logger.warning("otm_pilot_* -> otm_scenario_library_* table rename complete: %d table(s) renamed", len(to_rename))
+
+
+# The two child tables whose FOREIGN KEY clause can be left pointing at the
+# pre-rename `otm_pilot_collections` name by the defect explained in
+# _rename_otm_scenario_library_tables_if_needed() above (any database
+# migrated before that function's legacy_alter_table fix was added).
+_OTM_SCENARIO_LIBRARY_STALE_FK_TABLES = (
+    (
+        "otm_scenario_library_scenarios",
+        """
+        CREATE TABLE otm_scenario_library_scenarios__fkfix (
+            id                             INTEGER PRIMARY KEY AUTOINCREMENT,
+            collection_id                  INTEGER NOT NULL REFERENCES otm_scenario_library_collections(id) ON DELETE CASCADE,
+            canonical_id                   TEXT    NOT NULL,
+            journey_name                   TEXT    NOT NULL DEFAULT '',
+            source_maturity                TEXT    NOT NULL,
+            ai_functional_review_status    TEXT    NOT NULL,
+            business_outcome               TEXT    NOT NULL DEFAULT 'NOT_DOCUMENTED',
+            otm_status_group               TEXT    NOT NULL DEFAULT 'NOT_DOCUMENTED',
+            otm_status_code                TEXT    NOT NULL DEFAULT 'NOT_DOCUMENTED',
+            integration_response           TEXT    NOT NULL DEFAULT 'NOT_DOCUMENTED',
+            trigger_text                   TEXT    NOT NULL DEFAULT '',
+            evidence_required              TEXT    NOT NULL DEFAULT '',
+            configuration_dependencies_json TEXT    NOT NULL DEFAULT '[]',
+            version_dependency             TEXT,
+            automation_design_classification TEXT  NOT NULL,
+            blocking_reason                TEXT,
+            title                          TEXT    NOT NULL DEFAULT '',
+            oracle_source_refs_json        TEXT    NOT NULL DEFAULT '[]',
+            oracle_source_url              TEXT,
+            oracle_source_title            TEXT,
+            source_release                 TEXT,
+            source_validation_status       TEXT    NOT NULL DEFAULT 'NOT_DOCUMENTED',
+            source_snapshot_hash           TEXT,
+            UNIQUE(collection_id, canonical_id)
+        )
+        """,
+        (
+            "CREATE INDEX IF NOT EXISTS idx_osls_collection ON otm_scenario_library_scenarios(collection_id)",
+            "CREATE INDEX IF NOT EXISTS idx_osls_classification ON otm_scenario_library_scenarios(collection_id, automation_design_classification)",
+        ),
+    ),
+    (
+        "otm_scenario_library_journey_steps",
+        """
+        CREATE TABLE otm_scenario_library_journey_steps__fkfix (
+            id             INTEGER PRIMARY KEY AUTOINCREMENT,
+            collection_id  INTEGER NOT NULL REFERENCES otm_scenario_library_collections(id) ON DELETE CASCADE,
+            step_order     INTEGER NOT NULL,
+            step_label     TEXT    NOT NULL,
+            scenario_ref   TEXT,
+            step_type      TEXT    NOT NULL DEFAULT 'SCENARIO',
+            UNIQUE(collection_id, step_order)
+        )
+        """,
+        (
+            "CREATE INDEX IF NOT EXISTS idx_osljs_collection ON otm_scenario_library_journey_steps(collection_id, step_order)",
+        ),
+    ),
+)
+
+
+async def _repair_otm_scenario_library_stale_fk_references(conn) -> None:
+    """One-time, idempotent, transactional repair for a database migrated
+    by an earlier version of _rename_otm_scenario_library_tables_if_needed()
+    that predates its legacy_alter_table fix: on such a database,
+    otm_scenario_library_scenarios/journey_steps still carry a `REFERENCES
+    otm_pilot_collections(...)` clause pointing at a table name that no
+    longer exists, which fails any INSERT made under `PRAGMA
+    foreign_keys=ON` with "no such table: main.otm_pilot_collections" —
+    confirmed live in this environment. Detected by checking each table's
+    stored schema text for the stale table name; no-ops (does not even
+    open a transaction) once repaired. Rebuild-and-swap, not a plain
+    rename — a FOREIGN KEY clause cannot be altered by ALTER TABLE — all
+    data and every row's id are preserved exactly, verified before the
+    swap commits."""
+    to_repair = []
+    for table_name, create_sql, index_sqls in _OTM_SCENARIO_LIBRARY_STALE_FK_TABLES:
+        row = await (await conn.execute(
+            "SELECT sql FROM sqlite_master WHERE type='table' AND name=?", (table_name,)
+        )).fetchone()
+        if row is None:
+            continue  # table doesn't exist yet (fresh install) — nothing to repair
+        if "otm_pilot_collections" not in (row[0] or ""):
+            continue  # already correct
+        to_repair.append((table_name, create_sql, index_sqls))
+
+    if not to_repair:
+        return
+
+    logger.warning(
+        "repairing %d otm_scenario_library table(s) with a stale otm_pilot_collections "
+        "foreign-key reference left by a pre-fix rename migration: %s",
+        len(to_repair), [t[0] for t in to_repair],
+    )
+    original_fk_row = await (await conn.execute("PRAGMA foreign_keys")).fetchone()
+    original_fk = original_fk_row[0] if original_fk_row else 0
+    try:
+        await conn.commit()  # PRAGMA foreign_keys cannot change inside a pending transaction
+        await conn.execute("PRAGMA foreign_keys=OFF")
+        for table_name, create_sql, index_sqls in to_repair:
+            before_count_row = await (await conn.execute(f"SELECT COUNT(*) FROM {table_name}")).fetchone()
+            before_count = before_count_row[0]
+
+            await conn.execute("BEGIN")
+            await conn.execute(f"DROP TABLE IF EXISTS {table_name}__fkfix")
+            await conn.execute(create_sql)
+            # Column list is discovered from the OLD table's actual current
+            # columns at repair time, not the static list above — so this
+            # repairs correctly even against a table whose column set has
+            # legitimately evolved (an added/renamed column) since the
+            # stale-FK defect was introduced, rather than silently dropping
+            # or erroring on a column the static list didn't anticipate.
+            # Intersected with the new table's columns so a column present
+            # in the old table but not (yet) in `create_sql` above is
+            # skipped rather than failing the INSERT.
+            old_cols = {r[1] for r in await (await conn.execute(f"PRAGMA table_info({table_name})")).fetchall()}
+            new_cols_ordered = [
+                r[1] for r in await (await conn.execute(f"PRAGMA table_info({table_name}__fkfix)")).fetchall()
+            ]
+            copy_cols = [c for c in new_cols_ordered if c in old_cols]
+            col_list = ", ".join(copy_cols)
+            await conn.execute(
+                f"INSERT INTO {table_name}__fkfix ({col_list}) SELECT {col_list} FROM {table_name}"
+            )
+
+            after_count_row = await (await conn.execute(f"SELECT COUNT(*) FROM {table_name}__fkfix")).fetchone()
+            after_count = after_count_row[0]
+            if after_count != before_count:
+                raise RuntimeError(
+                    f"{table_name} FK-reference repair row count mismatch: "
+                    f"before={before_count} after={after_count} — rolling back"
+                )
+
+            await conn.execute(f"DROP TABLE {table_name}")
+            await conn.execute(f"ALTER TABLE {table_name}__fkfix RENAME TO {table_name}")
+            for index_sql in index_sqls:
+                await conn.execute(index_sql)
+            await conn.execute("COMMIT")
+
+        fk_check = await (await conn.execute("PRAGMA foreign_key_check")).fetchall()
+        stale_remaining = [r for r in fk_check if r[0] in {t[0] for t in to_repair}]
+        if stale_remaining:
+            raise RuntimeError(
+                f"otm_scenario_library FK-reference repair left {len(stale_remaining)} "
+                f"foreign-key violation(s) unresolved: {stale_remaining[:5]}"
+            )
+    except Exception:
+        for table_name, _create_sql, _index_sqls in to_repair:
+            try:
+                await conn.execute(f"DROP TABLE IF EXISTS {table_name}__fkfix")
+            except Exception:
+                pass
+        try:
+            await conn.execute("ROLLBACK")
+        except Exception:
+            pass
+        raise
+    finally:
+        await conn.execute(f"PRAGMA foreign_keys={'ON' if original_fk else 'OFF'}")
+    logger.warning(
+        "otm_scenario_library stale foreign-key reference repair complete: %d table(s) rebuilt",
+        len(to_repair),
+    )
+
+
+# Old (internal-only, never-released) collection_key VALUE -> new canonical
+# value. Distinct from the table-name migration above: the table rename
+# preserves every row's data untouched, but the collection_key column's
+# *value* on those rows still reads the old internal identifier, which
+# would make get_scenario_library()'s new default-key lookup (core/
+# otm_scenario_library.py::COLLECTION_KEY) find nothing for an existing,
+# already-registered collection.
+_OTM_SCENARIO_LIBRARY_OLD_COLLECTION_KEY = "otm_dhl_pilot_28"
+_OTM_SCENARIO_LIBRARY_NEW_COLLECTION_KEY = "otm_global_3pl_operations"
+
+
+async def _migrate_otm_scenario_library_collection_key_value(conn) -> None:
+    """One-time, idempotent, transactional data migration of the
+    collection_key column's value on every existing
+    otm_scenario_library_collections row (REGISTERED and ROLLED_BACK
+    alike) from the old internal key to the new canonical one. Preserves
+    collection history exactly — same row ids, statuses, timestamps,
+    content_hash, and every dependent scenarios/journey_steps/
+    project_overlays/project_journey_drafts row (all keyed by
+    collection_id, never by collection_key, so they are untouched by this
+    update). No-ops if the table doesn't exist yet (fresh install — the
+    schema below is created with the new key already) or if no row still
+    carries the old value (already migrated)."""
+    table_exists = await (await conn.execute(
+        "SELECT 1 FROM sqlite_master WHERE type='table' AND name='otm_scenario_library_collections'"
+    )).fetchone()
+    if not table_exists:
+        return
+    stale = await (await conn.execute(
+        "SELECT COUNT(*) FROM otm_scenario_library_collections WHERE collection_key=?",
+        (_OTM_SCENARIO_LIBRARY_OLD_COLLECTION_KEY,),
+    )).fetchone()
+    stale_count = stale[0] if stale else 0
+    if not stale_count:
+        return
+
+    logger.warning(
+        "migrating %d otm_scenario_library_collections row(s) from old collection_key "
+        "%r to canonical %r", stale_count,
+        _OTM_SCENARIO_LIBRARY_OLD_COLLECTION_KEY, _OTM_SCENARIO_LIBRARY_NEW_COLLECTION_KEY,
+    )
+    try:
+        await conn.execute("BEGIN")
+        await conn.execute(
+            "UPDATE otm_scenario_library_collections SET collection_key=? WHERE collection_key=?",
+            (_OTM_SCENARIO_LIBRARY_NEW_COLLECTION_KEY, _OTM_SCENARIO_LIBRARY_OLD_COLLECTION_KEY),
+        )
+        await conn.execute("COMMIT")
+    except Exception:
+        try:
+            await conn.execute("ROLLBACK")
+        except Exception:
+            pass
+        raise
+    logger.warning(
+        "otm_scenario_library_collections collection_key migration complete: %d row(s) updated",
+        stale_count,
+    )
+
+
+_OTM_SCENARIO_LIBRARY_DEPENDENT_TABLES = (
+    "otm_scenario_library_scenarios", "otm_scenario_library_journey_steps",
+    "otm_scenario_library_project_overlays", "otm_scenario_library_project_journey_drafts",
+    "otm_scenario_library_graph_projections",
+)
+
+
+async def _migrate_otm_scenario_library_collections_schema(conn) -> None:
+    """One-time, idempotent structural migration for environments that still
+    have the ORIGINAL Wave 3 Packet 1C draft's otm_scenario_library_collections
+    table-level UNIQUE(collection_key, content_hash) constraint.
+    `CREATE TABLE IF NOT EXISTS` does not retroactively remove a constraint
+    from a table that already exists, and SQLite has no `ALTER TABLE ...
+    DROP CONSTRAINT` — the only way to remove a table-level constraint is
+    the classic rebuild-and-swap: create a corrected table, copy every row
+    (with its original `id` preserved, since dependent tables'
+    `collection_id` values reference that id and must keep resolving),
+    then drop the old table and rename the new one into place. No-ops
+    immediately if the table doesn't exist yet (fresh install) or already
+    lacks the old constraint (already migrated).
+
+    **Data-loss defect found and fixed in an earlier version of this
+    function** (recorded in ADR-080): this connection has
+    `PRAGMA foreign_keys=ON` (set at the very top of init_db()'s own
+    executescript). With FK enforcement on, `DROP TABLE
+    otm_scenario_library_collections` performs an implicit cascading DELETE of every
+    row first — and because `otm_scenario_library_scenarios`/`journey_steps`/
+    `project_overlays`/`project_journey_drafts` all declare
+    `ON DELETE CASCADE` against `otm_scenario_library_collections(id)`, that silently
+    wiped every one of THEIR rows too, for every collection, not just the
+    one being migrated. This was observed destroying live registered
+    content during verification, not caught by tests, because the test
+    harness's connection never had FK enforcement on and so never
+    exercised the cascade path. Fixed by: (a) toggling
+    `PRAGMA foreign_keys=OFF` around the DROP/RENAME — a `try/finally`
+    always restores it to whatever it was BEFORE this function touched it,
+    even if any step raises; (b) wrapping DROP+RENAME+index-creation in an
+    explicit transaction that is only COMMITted after full post-swap
+    validation passes — any failure ROLLBACKs, restoring the original
+    table exactly (the "old schema recoverable if the swap cannot
+    complete" requirement) rather than leaving a partially-migrated
+    database; (c) real, not merely logged, post-swap verification: exact
+    row counts for the parent table AND all four dependent tables (not just
+    one), confirmation that every dependent row's `collection_id` still
+    resolves to a real parent id, and `PRAGMA foreign_key_check` — any
+    mismatch or violation raises RuntimeError rather than continuing."""
+    exists_row = await (await conn.execute(
+        "SELECT name FROM sqlite_master WHERE type='table' AND name='otm_scenario_library_collections'"
+    )).fetchone()
+    if not exists_row:
+        await conn.execute(
+            "CREATE UNIQUE INDEX IF NOT EXISTS idx_oslc_key_active "
+            "ON otm_scenario_library_collections(collection_key) WHERE status='REGISTERED'"
+        )
+        await conn.commit()
+        return
+
+    has_old_constraint = False
+    idx_rows = await (await conn.execute("PRAGMA index_list('otm_scenario_library_collections')")).fetchall()
+    for idx in idx_rows:
+        # Plain tuples here (no row_factory guaranteed): (seq, name, unique, origin, partial)
+        idx_name, is_unique, origin = idx[1], idx[2], idx[3]
+        if not is_unique or origin != "u" or not idx_name.startswith("sqlite_autoindex_otm_scenario_library_collections_"):
+            continue
+        info_rows = await (await conn.execute(f"PRAGMA index_info('{idx_name}')")).fetchall()
+        cols = {r[2] for r in info_rows}  # column name is index 2
+        if cols == {"collection_key", "content_hash"}:
+            has_old_constraint = True
+            break
+
+    if not has_old_constraint:
+        await conn.execute(
+            "CREATE UNIQUE INDEX IF NOT EXISTS idx_oslc_key_active "
+            "ON otm_scenario_library_collections(collection_key) WHERE status='REGISTERED'"
+        )
+        await conn.commit()
+        return
+
+    logger.warning(
+        "otm_scenario_library_collections has the old Packet 1C draft's composite "
+        "UNIQUE(collection_key, content_hash) constraint — running one-time "
+        "structural migration to remove it"
+    )
+
+    # Self-contained: ensure rolled_back_by/rolled_back_at exist on the
+    # SOURCE table before copying from it, rather than depending on the
+    # caller having already run the ADD COLUMN block above in the same
+    # invocation — an old-enough draft schema predates both changes
+    # together, and this function should migrate correctly on its own no
+    # matter what already ran before it.
+    for _col_alter in (
+        "ALTER TABLE otm_scenario_library_collections ADD COLUMN rolled_back_by INTEGER",
+        "ALTER TABLE otm_scenario_library_collections ADD COLUMN rolled_back_at REAL",
+    ):
+        try:
+            await conn.execute(_col_alter)
+            await conn.commit()
+        except Exception:
+            pass
+
+    # ── Capture "before" state: exact counts + which collection_ids each
+    # dependent table actually references — BEFORE touching the parent
+    # table at all. ──────────────────────────────────────────────────────
+    before_counts = {}
+    row = await (await conn.execute("SELECT COUNT(*) FROM otm_scenario_library_collections")).fetchone()
+    before_counts["otm_scenario_library_collections"] = row[0]
+    before_dependent_ids = {}
+    for table in _OTM_SCENARIO_LIBRARY_DEPENDENT_TABLES:
+        row = await (await conn.execute(f"SELECT COUNT(*) FROM {table}")).fetchone()
+        before_counts[table] = row[0]
+        id_rows = await (await conn.execute(f"SELECT DISTINCT collection_id FROM {table}")).fetchall()
+        before_dependent_ids[table] = {r[0] for r in id_rows}
+
+    await conn.execute("DROP TABLE IF EXISTS otm_scenario_library_collections__migrated")
+    await conn.execute("""
+        CREATE TABLE otm_scenario_library_collections__migrated (
+            id              INTEGER PRIMARY KEY AUTOINCREMENT,
+            collection_key  TEXT    NOT NULL,
+            content_hash    TEXT    NOT NULL,
+            status          TEXT    NOT NULL DEFAULT 'REGISTERED',
+            registered_by   INTEGER NOT NULL,
+            registered_at   REAL    NOT NULL,
+            rolled_back_by  INTEGER,
+            rolled_back_at  REAL
+        )
+    """)
+    await conn.execute("""
+        INSERT INTO otm_scenario_library_collections__migrated
+            (id, collection_key, content_hash, status, registered_by, registered_at,
+             rolled_back_by, rolled_back_at)
+        SELECT id, collection_key, content_hash, status, registered_by, registered_at,
+               rolled_back_by, rolled_back_at
+        FROM otm_scenario_library_collections
+    """)
+
+    copy_row = await (await conn.execute("SELECT COUNT(*) FROM otm_scenario_library_collections__migrated")).fetchone()
+    if copy_row[0] != before_counts["otm_scenario_library_collections"]:
+        await conn.execute("DROP TABLE otm_scenario_library_collections__migrated")
+        await conn.commit()
+        raise RuntimeError(
+            f"otm_scenario_library_collections migration row-count mismatch during copy: "
+            f"{before_counts['otm_scenario_library_collections']} row(s) before, {copy_row[0]} row(s) after copy — "
+            f"aborting before touching the live table; old table left completely untouched."
+        )
+
+    original_fk_row = await (await conn.execute("PRAGMA foreign_keys")).fetchone()
+    original_fk = original_fk_row[0] if original_fk_row else 0
+
+    try:
+        # PRAGMA foreign_keys can only be changed outside a pending
+        # transaction — commit first (this only commits the harmless
+        # __migrated copy above; the live otm_scenario_library_collections table is
+        # still completely untouched at this point).
+        await conn.commit()
+        await conn.execute("PRAGMA foreign_keys=OFF")
+        await conn.execute("BEGIN")
+        await conn.execute("DROP TABLE otm_scenario_library_collections")
+        await conn.execute("ALTER TABLE otm_scenario_library_collections__migrated RENAME TO otm_scenario_library_collections")
+        await conn.execute("CREATE INDEX IF NOT EXISTS idx_oslc_key ON otm_scenario_library_collections(collection_key)")
+        await conn.execute(
+            "CREATE UNIQUE INDEX IF NOT EXISTS idx_oslc_key_active "
+            "ON otm_scenario_library_collections(collection_key) WHERE status='REGISTERED'"
+        )
+
+        # ── Real post-swap verification, still inside the open (uncommitted)
+        # transaction — any failure below raises, which is caught further
+        # down and turned into a ROLLBACK, restoring the original table
+        # exactly rather than leaving a partially-migrated database. ──────
+        after_counts = {}
+        row = await (await conn.execute("SELECT COUNT(*) FROM otm_scenario_library_collections")).fetchone()
+        after_counts["otm_scenario_library_collections"] = row[0]
+        for table in _OTM_SCENARIO_LIBRARY_DEPENDENT_TABLES:
+            row = await (await conn.execute(f"SELECT COUNT(*) FROM {table}")).fetchone()
+            after_counts[table] = row[0]
+
+        mismatches = {t: (before_counts[t], after_counts[t]) for t in before_counts if before_counts[t] != after_counts[t]}
+        if mismatches:
+            raise RuntimeError(
+                f"otm_scenario_library_collections migration row-count mismatch after swap "
+                f"(table: (before, after)): {mismatches} — rolling back, old schema will be restored."
+            )
+
+        new_collection_ids = {
+            r[0] for r in await (await conn.execute("SELECT id FROM otm_scenario_library_collections")).fetchall()
+        }
+        for table, ids_before in before_dependent_ids.items():
+            orphaned = ids_before - new_collection_ids
+            if orphaned:
+                raise RuntimeError(
+                    f"otm_scenario_library_collections migration broke {table}'s collection_id references: "
+                    f"{sorted(orphaned)} no longer resolve to a parent collection — "
+                    f"rolling back, old schema will be restored."
+                )
+
+        # Row counts matching and every pre-migration id still resolving is
+        # NOT sufficient on its own: a dependent row could have been
+        # silently re-pointed from one VALID collection_id to another
+        # VALID one (row count unchanged, no orphan, no FK violation) and
+        # neither check above would catch it. Require the post-migration
+        # distinct collection_id set for each dependent table to be
+        # EXACTLY equal to what was captured before migration started.
+        for table, ids_before in before_dependent_ids.items():
+            id_rows_after = await (await conn.execute(f"SELECT DISTINCT collection_id FROM {table}")).fetchall()
+            ids_after = {r[0] for r in id_rows_after}
+            if ids_after != ids_before:
+                raise RuntimeError(
+                    f"otm_scenario_library_collections migration changed {table}'s referenced collection_id set: "
+                    f"before={sorted(ids_before)} after={sorted(ids_after)} — "
+                    f"rolling back, old schema will be restored."
+                )
+
+        fk_violations = await (await conn.execute("PRAGMA foreign_key_check")).fetchall()
+        if fk_violations:
+            raise RuntimeError(
+                f"otm_scenario_library_collections migration produced {len(fk_violations)} foreign-key "
+                f"violation(s): {fk_violations} — rolling back, old schema will be restored."
+            )
+
+        await conn.execute("COMMIT")
+    except Exception:
+        try:
+            await conn.execute("ROLLBACK")
+        except Exception:
+            pass
+        try:
+            await conn.execute("DROP TABLE IF EXISTS otm_scenario_library_collections__migrated")
+            await conn.commit()
+        except Exception:
+            pass
+        raise
+    finally:
+        # Restored unconditionally — success or failure — and only after
+        # any COMMIT/ROLLBACK above, since the pragma cannot change inside
+        # a pending transaction.
+        try:
+            await conn.execute(f"PRAGMA foreign_keys={'ON' if original_fk else 'OFF'}")
+        except Exception:
+            pass
+
+    logger.warning(
+        "otm_scenario_library_collections migration complete and verified: %d collection row(s), "
+        "%s dependent-table row(s) all preserved exactly (counts matched, every "
+        "collection_id resolves, zero foreign_key_check violations)",
+        after_counts["otm_scenario_library_collections"],
+        {t: after_counts[t] for t in _OTM_SCENARIO_LIBRARY_DEPENDENT_TABLES},
+    )
+
+
 # ── Organization operations ───────────────────────────────────────────────────
 
 async def ensure_organization(name: str) -> int:
     """Idempotent lookup-or-insert of an org by name. Returns its id. Used by
     seeding (core/seed_accounts.py) to resolve a stable org_id per boot."""
     name = name.strip()
-    async with aiosqlite.connect(DB_PATH) as conn:
+    async with _repo.connection(DatabaseDomain.IDENTITY) as conn:
         conn.row_factory = aiosqlite.Row
         async with conn.execute("SELECT id FROM organizations WHERE name=?", (name,)) as cur:
             row = await cur.fetchone()
@@ -612,7 +1673,7 @@ async def ensure_organization(name: str) -> int:
 async def create_user(email: str, username: str, hashed_pw: str,
                        client_name: str = "", allowed_features: str = "") -> dict:
     now = time.time()
-    async with aiosqlite.connect(DB_PATH) as conn:
+    async with _repo.connection(DatabaseDomain.IDENTITY) as conn:
         conn.row_factory = aiosqlite.Row
         cur = await conn.execute(
             "INSERT INTO users (email, username, hashed_pw, created_at, client_name, allowed_features) "
@@ -636,7 +1697,7 @@ async def create_user_with_role(email: str, username: str, hashed_pw: str, role:
     scripts/seed_users.py. Upserts on email: re-running the seed script is
     always safe and idempotent."""
     now = time.time()
-    async with aiosqlite.connect(DB_PATH) as conn:
+    async with _repo.connection(DatabaseDomain.IDENTITY) as conn:
         conn.row_factory = aiosqlite.Row
         existing = await conn.execute("SELECT id FROM users WHERE email=?", (email.lower().strip(),))
         row = await existing.fetchone()
@@ -660,7 +1721,7 @@ async def create_user_with_role(email: str, username: str, hashed_pw: str, role:
 
 
 async def get_user_by_email(email: str) -> Optional[dict]:
-    async with aiosqlite.connect(DB_PATH) as conn:
+    async with _repo.connection(DatabaseDomain.IDENTITY) as conn:
         conn.row_factory = aiosqlite.Row
         async with conn.execute(
             "SELECT id, email, username, hashed_pw, role, created_at, last_login, "
@@ -672,7 +1733,7 @@ async def get_user_by_email(email: str) -> Optional[dict]:
 
 
 async def get_user_by_id(user_id: int) -> Optional[dict]:
-    async with aiosqlite.connect(DB_PATH) as conn:
+    async with _repo.connection(DatabaseDomain.IDENTITY) as conn:
         conn.row_factory = aiosqlite.Row
         async with conn.execute(
             "SELECT id, email, username, role, created_at, last_login, "
@@ -684,7 +1745,7 @@ async def get_user_by_id(user_id: int) -> Optional[dict]:
 
 
 async def update_last_login(user_id: int) -> None:
-    async with aiosqlite.connect(DB_PATH) as conn:
+    async with _repo.connection(DatabaseDomain.IDENTITY) as conn:
         await conn.execute("UPDATE users SET last_login=? WHERE id=?", (time.time(), user_id))
         await conn.commit()
 
@@ -696,7 +1757,7 @@ async def upsert_api_key(user_id: int, provider: str, raw_key: str) -> None:
         return
     enc = encrypt_api_key(raw_key.strip())
     now = time.time()
-    async with aiosqlite.connect(DB_PATH) as conn:
+    async with _repo.connection(DatabaseDomain.IDENTITY) as conn:
         await conn.execute("""
             INSERT INTO api_keys (user_id, provider, encrypted_key, updated_at)
             VALUES (?,?,?,?)
@@ -709,7 +1770,7 @@ async def upsert_api_key(user_id: int, provider: str, raw_key: str) -> None:
 
 async def get_api_keys_for_user(user_id: int) -> dict:
     """Returns {provider: decrypted_key} for all saved providers."""
-    async with aiosqlite.connect(DB_PATH) as conn:
+    async with _repo.connection(DatabaseDomain.IDENTITY) as conn:
         conn.row_factory = aiosqlite.Row
         async with conn.execute(
             "SELECT provider, encrypted_key FROM api_keys WHERE user_id=?", (user_id,)
@@ -730,7 +1791,7 @@ async def upsert_job(job, user_id: int) -> None:
         params.pop("api_key", None)  # never store the raw API key
         stats = dict(getattr(job, "stats", {}) or {})
 
-        async with aiosqlite.connect(DB_PATH) as conn:
+        async with _repo.connection(DatabaseDomain.JOBS) as conn:
             await conn.execute("""
                 INSERT INTO job_history
                     (job_id, user_id, job_type, status, progress, message, error,
@@ -771,6 +1832,50 @@ async def upsert_job(job, user_id: int) -> None:
             await conn.commit()
     except Exception as e:
         logger.warning("upsert_job failed for %s: %s", getattr(job, "job_id", "?"), e)
+        return
+
+    # Wave 1 Packet 1.5 (ADR-056): best-effort removal of the durable job
+    # envelope (core/job_queue.py) once a job reaches a terminal state.
+    # Gated on status — some routes call upsert_job twice (once at creation
+    # with status=queued, once at completion), and the envelope must survive
+    # until the real terminal write, or a process kill between those two
+    # calls would wrongly look "already accounted for" to the startup
+    # orphan-recovery scan.
+    status_str = (
+        job.status.value if hasattr(getattr(job, "status", None), "value") else str(getattr(job, "status", ""))
+    )
+    if status_str in ("complete", "failed"):
+        try:
+            from core.job_queue import mark_job_done
+            await mark_job_done(job.job_id)
+        except Exception as e:
+            logger.warning("upsert_job: mark_job_done failed for %s: %s", job.job_id, e)
+
+
+async def insert_orphaned_job_history(job_id: str, user_id: int, job_type: str,
+                                        params: dict, error_message: str) -> None:
+    """Wave 1 Packet 1.5 (ADR-056): backfill a job_history row for a job that
+    was killed mid-execution (process died before any upsert_job() call ever
+    ran for it) — called only from app.py's startup orphan-recovery pass,
+    using the durable envelope's payload_json (core/job_queue.py) as the
+    only source of truth for what this job even was. Without this, such a
+    job has zero rows anywhere and silently vanishes from /history."""
+    try:
+        now = time.time()
+        async with _repo.connection(DatabaseDomain.JOBS) as conn:
+            await conn.execute("""
+                INSERT INTO job_history
+                    (job_id, user_id, job_type, status, progress, message, error,
+                     created_at, completed_at, params_json, stats_json)
+                VALUES (?,?,?,'failed',0,?,?,?,?,?,'{}')
+                ON CONFLICT(job_id) DO NOTHING
+            """, (
+                job_id, user_id, job_type, error_message, error_message,
+                now, now, json.dumps(params, default=str),
+            ))
+            await conn.commit()
+    except Exception as e:
+        logger.warning("insert_orphaned_job_history failed for %s: %s", job_id, e)
 
 
 async def get_job_by_id(job_id: str) -> Optional[dict]:
@@ -780,7 +1885,7 @@ async def get_job_by_id(job_id: str) -> Optional[dict]:
     stored here via upsert_job() and the actual files still exist on disk;
     without this, /download/{job_id} 404s on any job older than the current
     process even though nothing about the job or file actually changed."""
-    async with aiosqlite.connect(DB_PATH) as conn:
+    async with _repo.connection(DatabaseDomain.JOBS) as conn:
         conn.row_factory = aiosqlite.Row
         async with conn.execute("""
             SELECT job_id, user_id, job_type, status, output_excel_path,
@@ -797,7 +1902,7 @@ async def get_all_activity(limit: int = 200, job_type: str = "") -> list:
     import os as _os
     type_filter = "WHERE jh.job_type = ?" if job_type else ""
     params = (job_type, limit) if job_type else (limit,)
-    async with aiosqlite.connect(DB_PATH) as conn:
+    async with _repo.connection(DatabaseDomain.JOBS) as conn:
         conn.row_factory = aiosqlite.Row
         async with conn.execute(f"""
             SELECT jh.job_id, jh.job_type, jh.status, jh.progress, jh.message, jh.error,
@@ -843,7 +1948,7 @@ async def get_all_activity(limit: int = 200, job_type: str = "") -> list:
 import sqlite3 as _sqlite3
 
 def _kb_sync_conn():
-    conn = _sqlite3.connect(str(DB_PATH))
+    conn = _repo.connection_sync(DatabaseDomain.KNOWLEDGE)
     conn.row_factory = _sqlite3.Row
     return conn
 
@@ -932,6 +2037,129 @@ def init_kb_index() -> None:
         conn.commit()
     except Exception:
         pass  # Column already exists
+    # Safe migration: eligibility lifecycle (Wave 3 Packet 1A, ADR-076).
+    # DEFAULT 'PENDING_REVIEW' is deliberate — fail closed. New/legacy rows
+    # are NOT retrievable until core/kb_eligibility.py explicitly classifies
+    # them ELIGIBLE. Retrieval filtering itself stays inert until
+    # settings.enforce_kb_eligibility is turned on (see search_test_cases_sync
+    # / get_full_tc_by_name_sync / find_tests_by_feature_tags_sync below) —
+    # this migration alone changes no observable behavior.
+    try:
+        conn.execute(
+            "ALTER TABLE kb_tc_index ADD COLUMN eligibility_status TEXT NOT NULL DEFAULT 'PENDING_REVIEW'"
+        )
+        conn.commit()
+    except Exception:
+        pass
+    try:
+        conn.execute("ALTER TABLE kb_tc_index ADD COLUMN eligibility_reason TEXT")
+        conn.commit()
+    except Exception:
+        pass
+    try:
+        conn.execute("ALTER TABLE kb_tc_index ADD COLUMN eligibility_synced_at TEXT")
+        conn.commit()
+    except Exception:
+        pass
+    # New tables for the durable review-sync operation log and the exact
+    # per-run migration snapshot used for rollback — see core/kb_eligibility.py.
+    conn.executescript("""
+        CREATE TABLE IF NOT EXISTS kb_review_sync_operations (
+            operation_id   TEXT PRIMARY KEY,
+            kb_entry_id    TEXT NOT NULL,
+            operation_type TEXT NOT NULL,             -- APPROVE | REJECT
+            state          TEXT NOT NULL DEFAULT 'PENDING',  -- PENDING | COMPLETED | FAILED
+            requested_by   TEXT NOT NULL,
+            requested_at   TEXT NOT NULL DEFAULT (datetime('now')),
+            last_error     TEXT,
+            retry_count    INTEGER NOT NULL DEFAULT 0,
+            completed_at   TEXT
+        );
+        CREATE INDEX IF NOT EXISTS idx_kb_sync_ops_entry ON kb_review_sync_operations(kb_entry_id);
+        CREATE INDEX IF NOT EXISTS idx_kb_sync_ops_state ON kb_review_sync_operations(state);
+
+        CREATE TABLE IF NOT EXISTS kb_eligibility_migration_snapshot (
+            id           INTEGER PRIMARY KEY AUTOINCREMENT,
+            run_id       TEXT NOT NULL,
+            tc_index_id  INTEGER NOT NULL,
+            old_status   TEXT,
+            old_reason   TEXT,
+            captured_at  TEXT NOT NULL DEFAULT (datetime('now'))
+        );
+        CREATE INDEX IF NOT EXISTS idx_kb_elig_snapshot_run ON kb_eligibility_migration_snapshot(run_id);
+    """)
+    conn.commit()
+
+    # Safe migration: design-reference lineage/classification columns
+    # (core/kb_design_references.py). These are ADDITIVE and orthogonal to
+    # eligibility_status/eligibility_reason above — content_class is what
+    # distinguishes design-reference rows from normal KB content;
+    # eligibility_status still governs the fail-closed retrieval gate for
+    # ALL rows uniformly (a design-reference row is always PENDING_REVIEW
+    # there too, so it's automatically excluded from every existing gated
+    # retrieval function with zero changes to those functions).
+    _dr_columns = [
+        ("content_class", "TEXT"),
+        ("maturity", "TEXT"),
+        ("verification_level", "TEXT"),
+        ("source_grounding", "TEXT"),
+        ("ui_profile", "TEXT"),
+        ("automation_ready", "INTEGER NOT NULL DEFAULT 0"),
+        ("environment_verified", "INTEGER NOT NULL DEFAULT 0"),
+        ("oracle_source_refs", "TEXT"),
+        ("related_verified_case_id", "TEXT"),
+        ("similarity_score", "REAL"),
+        ("overlap_classification", "TEXT"),
+        ("scenario_id", "TEXT"),
+        ("case_id", "TEXT"),
+        ("source_document_hash", "TEXT"),
+        ("source_document_version", "TEXT"),
+        ("ingestion_run_id", "TEXT"),
+        ("ingestion_timestamp", "TEXT"),
+    ]
+    for col_name, col_type in _dr_columns:
+        try:
+            conn.execute(f"ALTER TABLE kb_tc_index ADD COLUMN {col_name} {col_type}")
+            conn.commit()
+        except Exception:
+            pass
+    conn.executescript("""
+        CREATE INDEX IF NOT EXISTS idx_kbidx_content_class ON kb_tc_index(content_class);
+
+        CREATE TABLE IF NOT EXISTS kb_design_reference_ingestions (
+            id              INTEGER PRIMARY KEY AUTOINCREMENT,
+            run_id          TEXT NOT NULL UNIQUE,
+            source_filename TEXT NOT NULL,
+            source_hash     TEXT NOT NULL,
+            source_version  TEXT,
+            supersedes      TEXT,
+            scenario_count  INTEGER,
+            case_count      INTEGER,
+            step_count      INTEGER,
+            status          TEXT NOT NULL DEFAULT 'completed',
+            ingested_at     TEXT NOT NULL DEFAULT (datetime('now'))
+        );
+        CREATE INDEX IF NOT EXISTS idx_kb_dr_ingest_hash ON kb_design_reference_ingestions(source_hash);
+    """)
+    conn.commit()
+    # Safe migration: UNIQUE constraint on source_hash, added after the table
+    # above so existing installs (pre-dating this constraint) migrate cleanly.
+    # This is the actual concurrent-apply guard: two ingestion processes can
+    # both pass the SELECT-based idempotency check (core/kb_design_references.py
+    # ::get_ingestion_status) in the same race window, but only one of their
+    # INSERTs into this table can win — the loser gets sqlite3.IntegrityError,
+    # which core/kb_design_references.py::record_ingestion_run re-raises for
+    # the caller (scripts/ingest_otm_design_reference_library.py::apply_ingestion)
+    # to treat as "someone else just finished this ingestion" rather than
+    # writing a second, duplicate set of rows.
+    try:
+        conn.execute(
+            "CREATE UNIQUE INDEX IF NOT EXISTS idx_kb_dr_ingest_hash_unique "
+            "ON kb_design_reference_ingestions(source_hash)"
+        )
+        conn.commit()
+    except Exception:
+        pass  # A prior duplicate-hash row from before this constraint existed; leave as-is, don't fail startup.
     conn.close()
 
 
@@ -1031,6 +2259,22 @@ def index_test_cases_sync(kb_entry_id: str, module: str, release: str,
     return count
 
 
+# Unconditional exclusion of design-reference content from the 3 canonical
+# retrieval functions below (core/kb_design_references.py). Deliberately
+# separate from core/kb_eligibility.py::eligibility_sql_filter() — that
+# function stays completely unaware of content_class (contract-tested in
+# tests/test_kb_design_references.py::test_eligibility_sql_filter_unaware_of_content_class)
+# so eligibility enforcement and design-reference exclusion are two
+# independent gates, not one gate implementing both. This clause is applied
+# regardless of settings.enforce_kb_eligibility or
+# settings.kb_eligibility_enforced_modules — a design-reference row must
+# never surface here even if global/module-scoped enforcement is off,
+# misconfigured, or reset, since these rows also happen to default to
+# eligibility_status='PENDING_REVIEW' (belt-and-suspenders, not the sole
+# guard).
+_DESIGN_REF_EXCLUSION = " AND (content_class IS NULL OR content_class <> 'DESIGN_REFERENCE')"
+
+
 def search_test_cases_sync(query_text: str, module: str = "", limit: int = 10) -> list:
     """Score and return top-N test cases matching query_text. Pure Python scoring — no FTS quirks."""
     if not query_text or not query_text.strip():
@@ -1044,20 +2288,37 @@ def search_test_cases_sync(query_text: str, module: str = "", limit: int = 10) -
     if not words:
         return []
 
+    # Wave 3 Packet 1A (ADR-076): eligibility filter is applied INSIDE the
+    # SQL WHERE clause, before ORDER BY/LIMIT — a quarantined row must never
+    # consume a result slot that would otherwise go to an eligible one.
+    # eligibility_sql_filter() covers both global enforcement
+    # (settings.enforce_kb_eligibility) and module-scoped enforcement
+    # (settings.kb_eligibility_enforced_modules) — a no-op fragment when
+    # neither is active (see core/kb_eligibility.py). Applied to BOTH the
+    # module-scoped query and the <5-rows widen-to-all-modules fallback, so
+    # the fallback can't reintroduce quarantined/enforced-module content.
+    from core.kb_eligibility import eligibility_sql_filter
+    _elig, _elig_params = eligibility_sql_filter()
+
     conn = _kb_sync_conn()
     try:
         if module and module not in ("AUTO", "All", "Other", ""):
             rows = conn.execute(
-                "SELECT * FROM kb_tc_index WHERE module=? ORDER BY created_at DESC LIMIT 2000",
-                (module,)
+                f"SELECT * FROM kb_tc_index WHERE module=?{_elig}{_DESIGN_REF_EXCLUSION} "
+                f"ORDER BY created_at DESC LIMIT 2000",
+                [module] + _elig_params
             ).fetchall()
             if len(rows) < 5:
                 rows = conn.execute(
-                    "SELECT * FROM kb_tc_index ORDER BY created_at DESC LIMIT 2000"
+                    f"SELECT * FROM kb_tc_index WHERE 1=1{_elig}{_DESIGN_REF_EXCLUSION} "
+                    f"ORDER BY created_at DESC LIMIT 2000",
+                    _elig_params
                 ).fetchall()
         else:
             rows = conn.execute(
-                "SELECT * FROM kb_tc_index ORDER BY created_at DESC LIMIT 2000"
+                f"SELECT * FROM kb_tc_index WHERE 1=1{_elig}{_DESIGN_REF_EXCLUSION} "
+                f"ORDER BY created_at DESC LIMIT 2000",
+                _elig_params
             ).fetchall()
     except Exception as e:
         logger.warning(f"KB index search failed: {e}")
@@ -1089,19 +2350,27 @@ def get_full_tc_by_name_sync(tc_name: str, module: str = "") -> Optional[dict]:
     index_test_cases_sync / the backfill script)."""
     if not tc_name:
         return None
+    # Wave 3 Packet 1A (ADR-076): same gated eligibility filter as
+    # search_test_cases_sync (global OR module-scoped). A semantic hit
+    # resolving to a non-eligible row returns None here, same as "not
+    # indexed" — every existing caller's `if full:` no-match handling
+    # already produces the correct GAP with zero caller-side changes.
+    from core.kb_eligibility import eligibility_sql_filter
+    _elig, _elig_params = eligibility_sql_filter()
     conn = _kb_sync_conn()
     try:
         if module:
             row = conn.execute(
-                "SELECT * FROM kb_tc_index WHERE tc_name=? AND module=? "
-                "ORDER BY created_at DESC LIMIT 1",
-                (tc_name, module),
+                f"SELECT * FROM kb_tc_index WHERE tc_name=? AND module=?{_elig}{_DESIGN_REF_EXCLUSION} "
+                f"ORDER BY created_at DESC LIMIT 1",
+                [tc_name, module] + _elig_params,
             ).fetchone()
             if row:
                 return dict(row)
         row = conn.execute(
-            "SELECT * FROM kb_tc_index WHERE tc_name=? ORDER BY created_at DESC LIMIT 1",
-            (tc_name,),
+            f"SELECT * FROM kb_tc_index WHERE tc_name=?{_elig}{_DESIGN_REF_EXCLUSION} "
+            f"ORDER BY created_at DESC LIMIT 1",
+            [tc_name] + _elig_params,
         ).fetchone()
         return dict(row) if row else None
     except Exception as e:
@@ -1120,11 +2389,17 @@ def find_tests_by_feature_tags_sync(module: str, feature_ids: list, limit: int =
     feature_ids = [f for f in (feature_ids or []) if f]
     if not feature_ids:
         return []
+    # Wave 3 Packet 1A (ADR-076): same gated eligibility filter (global OR
+    # module-scoped), applied before ORDER BY/LIMIT — release-impact
+    # mapping must not surface a quarantined/enforced-module test case as
+    # "existing coverage".
+    from core.kb_eligibility import eligibility_sql_filter
+    _elig, _elig_params = eligibility_sql_filter()
     conn = _kb_sync_conn()
     try:
         clauses = " OR ".join(["feature_tags LIKE ?"] * len(feature_ids))
-        params = [f'%"{fid}"%' for fid in feature_ids]
-        query = f"SELECT * FROM kb_tc_index WHERE ({clauses})"
+        params = [f'%"{fid}"%' for fid in feature_ids] + _elig_params
+        query = f"SELECT * FROM kb_tc_index WHERE ({clauses}){_elig}{_DESIGN_REF_EXCLUSION}"
         if module and module not in ("AUTO", "All", "Other", ""):
             query += " AND module=?"
             params.append(module)
@@ -1234,7 +2509,7 @@ async def get_jobs_for_project(project_id: int, job_type: Optional[str] = None,
         params.append(job_type)
     q.append("ORDER BY created_at DESC LIMIT ?")
     params.append(limit)
-    async with aiosqlite.connect(DB_PATH) as conn:
+    async with _repo.connection(DatabaseDomain.JOBS) as conn:
         conn.row_factory = aiosqlite.Row
         async with conn.execute(" ".join(q), tuple(params)) as cur:
             rows = await cur.fetchall()
@@ -1267,7 +2542,7 @@ async def get_jobs_for_project(project_id: int, job_type: Optional[str] = None,
 
 
 async def get_history_for_user(user_id: int, limit: int = 200) -> list:
-    async with aiosqlite.connect(DB_PATH) as conn:
+    async with _repo.connection(DatabaseDomain.JOBS) as conn:
         conn.row_factory = aiosqlite.Row
         async with conn.execute("""
             SELECT job_id, job_type, status, progress, message, error,
@@ -1312,7 +2587,7 @@ async def get_history_for_user(user_id: int, limit: int = 200) -> list:
 async def create_project(user_id: int, name: str, client_name: str, modules_scope: list,
                          go_live_date: str = None, org_id: Optional[int] = None) -> dict:
     now = time.time()
-    async with aiosqlite.connect(DB_PATH) as conn:
+    async with _repo.connection(DatabaseDomain.IDENTITY) as conn:
         conn.row_factory = aiosqlite.Row
         cur = await conn.execute(
             "INSERT INTO copilot_projects (user_id, name, client_name, modules_scope, go_live_date, created_at, org_id) VALUES (?,?,?,?,?,?,?)",
@@ -1324,7 +2599,7 @@ async def create_project(user_id: int, name: str, client_name: str, modules_scop
 
 
 async def get_projects(user_id: int) -> list:
-    async with aiosqlite.connect(DB_PATH) as conn:
+    async with _repo.connection(DatabaseDomain.IDENTITY) as conn:
         conn.row_factory = aiosqlite.Row
         async with conn.execute(
             "SELECT * FROM copilot_projects WHERE user_id=? ORDER BY created_at DESC", (user_id,)
@@ -1339,7 +2614,7 @@ async def get_projects(user_id: int) -> list:
 
 
 async def get_project(project_id: int, user_id: int) -> Optional[dict]:
-    async with aiosqlite.connect(DB_PATH) as conn:
+    async with _repo.connection(DatabaseDomain.IDENTITY) as conn:
         conn.row_factory = aiosqlite.Row
         async with conn.execute(
             "SELECT * FROM copilot_projects WHERE id=? AND user_id=?", (project_id, user_id)
@@ -1385,7 +2660,7 @@ async def get_project_for_user(project_id: int, current_user: dict) -> Optional[
         params = (project_id, extra[0], extra[1])
     else:  # owner
         query, params = "SELECT * FROM copilot_projects WHERE id=? AND user_id=?", (project_id, extra[0])
-    async with aiosqlite.connect(DB_PATH) as conn:
+    async with _repo.connection(DatabaseDomain.IDENTITY) as conn:
         conn.row_factory = aiosqlite.Row
         async with conn.execute(query, params) as cur:
             row = await cur.fetchone()
@@ -1408,7 +2683,7 @@ async def get_visible_projects(current_user: dict) -> list:
     else:  # owner
         query, params = ("SELECT * FROM copilot_projects WHERE user_id=? ORDER BY created_at DESC",
                          (extra[0],))
-    async with aiosqlite.connect(DB_PATH) as conn:
+    async with _repo.connection(DatabaseDomain.IDENTITY) as conn:
         conn.row_factory = aiosqlite.Row
         async with conn.execute(query, params) as cur:
             rows = await cur.fetchall()
@@ -1432,7 +2707,7 @@ async def create_execution_record(project_id: int, job_id: str, tc_id: str, tc_n
     for full step/screenshot/trace detail). Both append into this same table so
     get_execution_summary_for_project has one source of truth for evidence."""
     now = time.time()
-    async with aiosqlite.connect(DB_PATH) as conn:
+    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
         conn.row_factory = aiosqlite.Row
         cur = await conn.execute("""
             INSERT INTO test_execution_records
@@ -1491,7 +2766,7 @@ async def get_execution_records(project_id: int, job_id: str = "", tc_id: str = 
     q += " ORDER BY t.executed_at DESC LIMIT ? OFFSET ?"
     params.append(limit)
     params.append(offset)
-    async with aiosqlite.connect(DB_PATH) as conn:
+    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
         conn.row_factory = aiosqlite.Row
         async with conn.execute(q, params) as cur:
             rows = await cur.fetchall()
@@ -1525,7 +2800,7 @@ async def count_execution_records(project_id: int, job_id: str = "", tc_id: str 
         q += """ AND EXISTS (SELECT 1 FROM execution_runs r
                               WHERE r.run_id = t.run_id AND r.release_phase=?)"""
         params.append(release_phase)
-    async with aiosqlite.connect(DB_PATH) as conn:
+    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
         async with conn.execute(q, params) as cur:
             row = await cur.fetchone()
             return row[0] if row else 0
@@ -1541,7 +2816,7 @@ async def get_execution_summary_for_project(project_id: int) -> dict:
     directly still work); manual/automated are additive nested breakdowns so a
     caller can tell whether "current passing evidence" came from a human click
     or a real execution run."""
-    async with aiosqlite.connect(DB_PATH) as conn:
+    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
         conn.row_factory = aiosqlite.Row
         async with conn.execute("""
             SELECT bp_key,
@@ -1594,7 +2869,7 @@ async def create_executable_test_definition(project_id: int, tc_entity_id: str, 
     script is the only caller that sets them, for its one deliberately
     realistic controlled-failure test case."""
     now = time.time()
-    async with aiosqlite.connect(DB_PATH) as conn:
+    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
         conn.row_factory = aiosqlite.Row
         prior = await conn.execute(
             "SELECT id, version FROM executable_test_definitions "
@@ -1625,7 +2900,7 @@ async def create_executable_test_definition(project_id: int, tc_entity_id: str, 
 
 
 async def get_active_executable_test_definition(project_id: int, tc_entity_id: str) -> Optional[dict]:
-    async with aiosqlite.connect(DB_PATH) as conn:
+    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
         conn.row_factory = aiosqlite.Row
         async with conn.execute(
             "SELECT * FROM executable_test_definitions WHERE project_id=? AND tc_entity_id=? AND status='ACTIVE'",
@@ -1644,7 +2919,7 @@ async def get_active_definition_tc_entity_ids(project_id: int) -> set:
     row for this project — the Test Repository / Automation Dashboard's
     'Automated' flag is exactly membership in this set, so it always matches
     the same approval-gate truth the execute route itself checks."""
-    async with aiosqlite.connect(DB_PATH) as conn:
+    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
         async with conn.execute(
             "SELECT DISTINCT tc_entity_id FROM executable_test_definitions WHERE project_id=? AND status='ACTIVE'",
             (project_id,),
@@ -1653,11 +2928,269 @@ async def get_active_definition_tc_entity_ids(project_id: int) -> set:
             return {r[0] for r in rows}
 
 
+async def create_webhook_source(source_id: str, project_id: int, provider: str,
+                                  secret: str, created_by: int) -> dict:
+    """Provision one webhook source — the row IS the authorization: its
+    project_id/provider are what a valid signature authorizes, never a value
+    read from the request body. secret is encrypted at rest via the same
+    Fernet key as encrypt_api_key. Raises ValueError if project_id doesn't
+    exist, aiosqlite.IntegrityError if source_id is already taken.
+
+    The project-existence check is explicit here rather than relying on the
+    schema's own FK constraint: PRAGMA foreign_keys=ON is set only on
+    init_db()'s own connection (a SQLite pragma is per-connection, not
+    persisted to the file), and every function in this module — including
+    this one — opens its own fresh connection via core/repository.py's
+    RepositoryRouter (still a plain aiosqlite connection today, one per
+    call, no shared session), so the declared FK is not actually enforced
+    at runtime. That's a pre-existing gap across this whole file, not
+    something to silently paper over in one function; flagged in
+    docs/DECISIONS.md (ADR-047) as a real, separate finding."""
+    now = time.time()
+    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
+        exists = await (await conn.execute("SELECT 1 FROM copilot_projects WHERE id=?", (project_id,))).fetchone()
+        if not exists:
+            raise ValueError(f"project_id {project_id} does not exist")
+        cur = await conn.execute(
+            "INSERT INTO webhook_sources (source_id, project_id, provider, secret_encrypted, status, created_by, created_at) "
+            "VALUES (?, ?, ?, ?, 'active', ?, ?)",
+            (source_id, project_id, provider, encrypt_api_key(secret), created_by, now),
+        )
+        await conn.commit()
+        return {"id": cur.lastrowid, "source_id": source_id, "project_id": project_id, "provider": provider}
+
+
+async def get_webhook_source(source_id: str) -> Optional[dict]:
+    """Returns the source row with both secrets decrypted (current +
+    previous, if a rotation is in its grace window), or None if unknown,
+    disabled, or its project no longer exists. Caller (app.py) tries the
+    current secret first, then the previous one if not expired — never
+    trusts anything from the request itself for authorization.
+
+    Joins against copilot_projects explicitly rather than relying on the
+    schema's ON DELETE CASCADE: as create_webhook_source's docstring
+    explains, FK enforcement isn't actually active on this connection (or
+    any other in this module) since the pragma is per-connection and only
+    ever set inside init_db(). Without this join, a deleted project would
+    leave its webhook_sources row still 'active' and still authenticating."""
+    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
+        conn.row_factory = aiosqlite.Row
+        cur = await conn.execute(
+            "SELECT ws.* FROM webhook_sources ws "
+            "JOIN copilot_projects p ON p.id = ws.project_id "
+            "WHERE ws.source_id=? AND ws.status='active'", (source_id,)
+        )
+        row = await cur.fetchone()
+        if not row:
+            return None
+        d = dict(row)
+        d["secret"] = decrypt_api_key(d["secret_encrypted"])
+        d["previous_secret"] = (
+            decrypt_api_key(d["previous_secret_encrypted"])
+            if d.get("previous_secret_encrypted") else None
+        )
+        return d
+
+
+async def rotate_webhook_source_secret(source_id: str, new_secret: str, grace_period_seconds: int) -> bool:
+    """Current secret becomes the previous secret (valid for grace_period_seconds
+    more), new_secret becomes current. Returns False if source_id doesn't exist."""
+    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
+        conn.row_factory = aiosqlite.Row
+        cur = await conn.execute("SELECT secret_encrypted FROM webhook_sources WHERE source_id=?", (source_id,))
+        row = await cur.fetchone()
+        if not row:
+            return False
+        await conn.execute(
+            "UPDATE webhook_sources SET secret_encrypted=?, previous_secret_encrypted=?, previous_secret_expires_at=? "
+            "WHERE source_id=?",
+            (encrypt_api_key(new_secret), row["secret_encrypted"], time.time() + grace_period_seconds, source_id),
+        )
+        await conn.commit()
+        return True
+
+
+async def touch_webhook_source(source_id: str) -> None:
+    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
+        await conn.execute("UPDATE webhook_sources SET last_used_at=? WHERE source_id=?", (time.time(), source_id))
+        await conn.commit()
+
+
+async def claim_webhook_event(source_id: str, delivery_id: str, provider: str, project_id: int,
+                                tc_id: str, run_id: str, result: str,
+                                stale_processing_seconds: int = 300) -> dict:
+    """The idempotency + lifecycle gate. Tries to insert a new PROCESSING row
+    for (source_id, delivery_id). On success: {"claimed": True, "retry": False,
+    "kg_applied": False, "kb_applied": False} — caller should perform the
+    mutation and then call mark_webhook_event_processed or
+    mark_webhook_event_failed. On a duplicate:
+      - existing state PROCESSED -> {"claimed": False} — caller returns an
+        idempotent success without re-mutating.
+      - existing state FAILED, or PROCESSING older than stale_processing_seconds
+        (a prior attempt crashed before reaching a terminal state) ->
+        {"claimed": True, "retry": True, "kg_applied": <bool>, "kb_applied":
+        <bool>} — caller re-attempts the mutation for real. kg_applied
+        reflects whether THIS delivery's KG counter increment already landed
+        on a prior attempt (set via mark_webhook_event_kg_applied) — if True,
+        the caller must skip re-incrementing the KG counters on this retry.
+        kb_applied is the same idea for the separate KB confidence-update
+        step (set via mark_webhook_event_kb_applied) — that blend is NOT
+        idempotent (it reads the KB's current confidence fresh each call), so
+        skipping it when already applied isn't just an optimization, it's
+        required for correctness (see app.py::execution_webhook and this
+        file's kg_applied/kb_applied migration comment).
+      - existing state PROCESSING and still fresh -> {"claimed": False, "in_flight": True}
+        — a concurrent delivery of the same event is already being handled;
+        caller returns 409 rather than racing it."""
+    now = time.time()
+    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
+        conn.row_factory = aiosqlite.Row
+        try:
+            await conn.execute(
+                "INSERT INTO execution_webhook_events "
+                "(source_id, delivery_id, provider, project_id, tc_id, run_id, result, state, received_at) "
+                "VALUES (?, ?, ?, ?, ?, ?, ?, 'PROCESSING', ?)",
+                (source_id, delivery_id, provider, project_id, tc_id, run_id, result, now),
+            )
+            await conn.commit()
+            return {"claimed": True, "retry": False, "kg_applied": False, "kb_applied": False}
+        except aiosqlite.IntegrityError:
+            pass  # (source_id, delivery_id) already exists — fall through to the retry/duplicate logic below
+
+        cur = await conn.execute(
+            "SELECT state, received_at, kg_applied, kb_applied FROM execution_webhook_events "
+            "WHERE source_id=? AND delivery_id=?",
+            (source_id, delivery_id),
+        )
+        existing = await cur.fetchone()
+        if existing is None:
+            # Lost a race with a concurrent insert between the failed INSERT above and this
+            # SELECT — treat as in-flight, same as the fresh-PROCESSING case below.
+            return {"claimed": False, "in_flight": True}
+
+        if existing["state"] == "PROCESSED":
+            return {"claimed": False}
+
+        if existing["state"] in ("FAILED", "PROCESSING"):
+            # The reclaim itself must be atomic, not just the initial insert: the
+            # WHERE clause re-checks state at UPDATE time (not the SELECT above),
+            # so if two concurrent retries both saw state='FAILED' in their own
+            # SELECT, only the one whose UPDATE actually runs first flips the row
+            # (and its own WHERE match) — the second UPDATE re-evaluates against
+            # the now-fresh 'PROCESSING'/received_at the first one just set, so
+            # its WHERE no longer matches and rowcount is 0. Without this, two
+            # concurrent reclaims of the same FAILED delivery would both get
+            # retry=True and both re-run the mutation.
+            stale_cutoff = now - stale_processing_seconds
+            cur2 = await conn.execute(
+                "UPDATE execution_webhook_events SET state='PROCESSING', retry_count=retry_count+1, received_at=? "
+                "WHERE source_id=? AND delivery_id=? AND (state='FAILED' OR (state='PROCESSING' AND received_at<?))",
+                (now, source_id, delivery_id, stale_cutoff),
+            )
+            await conn.commit()
+            if cur2.rowcount > 0:
+                # kg_applied/kb_applied are read from the SELECT above, not
+                # re-read after the UPDATE — the UPDATE only touches
+                # state/retry_count/received_at, and only this row's own
+                # single owner (serialized by the PROCESSING state itself)
+                # can ever set either flag, so the values this call just won
+                # the race to reclaim are still current.
+                return {
+                    "claimed": True, "retry": True,
+                    "kg_applied": bool(existing["kg_applied"]),
+                    "kb_applied": bool(existing["kb_applied"]),
+                }
+            # Lost the reclaim race — re-check the current state rather than assume
+            # in_flight, since the winner may have already finished (PROCESSED).
+            cur3 = await conn.execute(
+                "SELECT state FROM execution_webhook_events WHERE source_id=? AND delivery_id=?",
+                (source_id, delivery_id),
+            )
+            final_row = await cur3.fetchone()
+            if final_row and final_row["state"] == "PROCESSED":
+                return {"claimed": False}
+            return {"claimed": False, "in_flight": True}
+
+        return {"claimed": False, "in_flight": True}
+
+
+async def mark_webhook_event_kg_applied(source_id: str, delivery_id: str) -> None:
+    """Records that THIS delivery's KG counter mutation has landed — called
+    immediately after the (now-raising, see graph.py's KGWriteError) KG write
+    returns successfully, before the separate KB confidence-update step runs.
+    If a later step then fails and the event is retried, claim_webhook_event's
+    kg_applied flag tells the caller not to redo the KG increment."""
+    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
+        await conn.execute(
+            "UPDATE execution_webhook_events SET kg_applied=1 WHERE source_id=? AND delivery_id=?",
+            (source_id, delivery_id),
+        )
+        await conn.commit()
+
+
+async def mark_webhook_event_kb_applied(source_id: str, delivery_id: str) -> None:
+    """Records that THIS delivery's KB confidence-update step has run —
+    called after that step completes (whether or not it actually found a
+    kb_entry_id/existing entry to blend into; the point is the step was
+    attempted for this delivery, not that a write specifically happened).
+    Unlike the KG counter increment, the KB blend
+    (`0.7*old_confidence + 0.3*pass_rate`) is NOT idempotent — old_confidence
+    is read fresh from the KB file on every call, so re-running an
+    already-succeeded blend on retry would blend the already-blended value a
+    second time. If mark_webhook_event_processed itself then fails and the
+    event is retried, claim_webhook_event's kb_applied flag tells the caller
+    to skip this step entirely rather than re-run it."""
+    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
+        await conn.execute(
+            "UPDATE execution_webhook_events SET kb_applied=1 WHERE source_id=? AND delivery_id=?",
+            (source_id, delivery_id),
+        )
+        await conn.commit()
+
+
+async def mark_webhook_event_processed(source_id: str, delivery_id: str) -> None:
+    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
+        await conn.execute(
+            "UPDATE execution_webhook_events SET state='PROCESSED', processed_at=? WHERE source_id=? AND delivery_id=?",
+            (time.time(), source_id, delivery_id),
+        )
+        await conn.commit()
+
+
+async def mark_webhook_event_failed(source_id: str, delivery_id: str, error_message: str) -> None:
+    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
+        await conn.execute(
+            "UPDATE execution_webhook_events SET state='FAILED', error_message=?, processed_at=? "
+            "WHERE source_id=? AND delivery_id=?",
+            (error_message[:2000], time.time(), source_id, delivery_id),
+        )
+        await conn.commit()
+
+
+async def record_webhook_rejection(source_id: str, provider: str, project_id: Optional[int],
+                                     reject_reason: str) -> None:
+    """A payload that failed schema/lookup validation AFTER signature
+    verification succeeded — i.e. from an authenticated but misbehaving
+    source, never from an unauthenticated caller (see claim_webhook_event's
+    docstring on why auth failures never reach this table). delivery_id is
+    intentionally left '' here since a malformed payload may not have parsed
+    one yet; the partial unique index excludes empty delivery_id so repeated
+    rejections from the same source never collide."""
+    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
+        await conn.execute(
+            "INSERT INTO execution_webhook_events "
+            "(source_id, provider, project_id, state, reject_reason, received_at) "
+            "VALUES (?, ?, ?, 'REJECTED', ?, ?)",
+            (source_id, provider, project_id, reject_reason, time.time()),
+        )
+        await conn.commit()
+
+
 async def create_execution_run(run_id: str, project_id: int, tc_entity_id: str, job_id: str,
                                  tc_id: str, environment: str, oracle_release: str, adapter: str,
                                  triggered_by: int, release_phase: Optional[str] = None) -> dict:
     now = time.time()
-    async with aiosqlite.connect(DB_PATH) as conn:
+    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
         await conn.execute("""
             INSERT INTO execution_runs
                 (run_id, project_id, tc_entity_id, job_id, tc_id, environment, oracle_release,
@@ -1674,7 +3207,7 @@ async def set_run_suite_run_id(run_id: str, suite_run_id: str) -> None:
     """Tags one execution_runs row with its parent suite run immediately after
     creation — complete_execution_run() only ever rewrites terminal-status
     columns, so this value survives untouched to completion."""
-    async with aiosqlite.connect(DB_PATH) as conn:
+    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
         await conn.execute("UPDATE execution_runs SET suite_run_id=? WHERE run_id=?", (suite_run_id, run_id))
         await conn.commit()
 
@@ -1687,7 +3220,7 @@ async def complete_execution_run(run_id: str, overall_status: str, page_url: str
     """Terminal update for one run — execution_runs stays append-only across
     DIFFERENT runs (a new run_id per execution), but each run's own row is
     legitimately mutated exactly once here to record its outcome."""
-    async with aiosqlite.connect(DB_PATH) as conn:
+    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
         await conn.execute("""
             UPDATE execution_runs SET
                 completed_at=?, overall_status=?, page_url=?, observed_message=?,
@@ -1701,7 +3234,7 @@ async def complete_execution_run(run_id: str, overall_status: str, page_url: str
 
 
 async def get_execution_run(run_id: str) -> Optional[dict]:
-    async with aiosqlite.connect(DB_PATH) as conn:
+    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
         conn.row_factory = aiosqlite.Row
         async with conn.execute("SELECT * FROM execution_runs WHERE run_id=?", (run_id,)) as cur:
             row = await cur.fetchone()
@@ -1716,7 +3249,7 @@ async def create_execution_step(run_id: str, step_no: int, action: str, target_d
                                   status: str, started_at: float, completed_at: float,
                                   error_message: str = "", screenshot_path: str = "",
                                   page_url: str = "") -> None:
-    async with aiosqlite.connect(DB_PATH) as conn:
+    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
         await conn.execute("""
             INSERT INTO execution_steps
                 (run_id, step_no, action, target_description, status, started_at,
@@ -1728,7 +3261,7 @@ async def create_execution_step(run_id: str, step_no: int, action: str, target_d
 
 
 async def get_execution_steps(run_id: str) -> list:
-    async with aiosqlite.connect(DB_PATH) as conn:
+    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
         conn.row_factory = aiosqlite.Row
         async with conn.execute(
             "SELECT * FROM execution_steps WHERE run_id=? ORDER BY step_no", (run_id,)
@@ -1745,7 +3278,7 @@ async def create_automation_suite(project_id: int, name: str, description: str,
     ACTIVE — caller's responsibility, same trust boundary as create_execution_run
     reusing an already-approved definition)."""
     now = time.time()
-    async with aiosqlite.connect(DB_PATH) as conn:
+    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
         conn.row_factory = aiosqlite.Row
         cur = await conn.execute(
             "INSERT INTO automation_suites (project_id, name, description, scope_label, created_at) "
@@ -1768,7 +3301,7 @@ async def get_automation_suites(project_id: int) -> list:
     been run at least once (last_run_id set), a real pass/fail/blocked rollup for
     that specific run via test_execution_records.run_id -> execution_runs.suite_run_id
     — not an all-time rollup, so 'Latest Result' reflects the most recent run only."""
-    async with aiosqlite.connect(DB_PATH) as conn:
+    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
         conn.row_factory = aiosqlite.Row
         async with conn.execute(
             "SELECT * FROM automation_suites WHERE project_id=? ORDER BY created_at", (project_id,)
@@ -1803,7 +3336,7 @@ async def get_automation_suites(project_id: int) -> list:
 
 
 async def get_automation_suite(project_id: int, suite_id: int) -> Optional[dict]:
-    async with aiosqlite.connect(DB_PATH) as conn:
+    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
         conn.row_factory = aiosqlite.Row
         async with conn.execute(
             "SELECT * FROM automation_suites WHERE id=? AND project_id=?", (suite_id, project_id)
@@ -1816,7 +3349,7 @@ async def get_suite_member_definitions(suite_id: int) -> list:
     """Each member's full executable_test_definitions row (steps_json parsed) —
     the caller iterates this to fire one real /execute per member, same as a
     single-test run today."""
-    async with aiosqlite.connect(DB_PATH) as conn:
+    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
         conn.row_factory = aiosqlite.Row
         async with conn.execute("""
             SELECT d.* FROM executable_test_definitions d
@@ -1835,7 +3368,7 @@ async def sync_suite_members(suite_id: int, test_definition_ids: list) -> None:
     supersedes the old one (create_executable_test_definition) — re-running
     the Phase 5 presentation reset script without this would leave existing
     suites pointing at now-SUPERSEDED definition ids forever."""
-    async with aiosqlite.connect(DB_PATH) as conn:
+    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
         await conn.execute("DELETE FROM automation_suite_members WHERE suite_id=?", (suite_id,))
         for td_id in test_definition_ids:
             await conn.execute(
@@ -1846,11 +3379,678 @@ async def sync_suite_members(suite_id: int, test_definition_ids: list) -> None:
 
 
 async def set_suite_last_run(suite_id: int, suite_run_id: str) -> None:
-    async with aiosqlite.connect(DB_PATH) as conn:
+    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
         await conn.execute(
             "UPDATE automation_suites SET last_run_id=? WHERE id=?", (suite_run_id, suite_id)
         )
         await conn.commit()
+
+
+# ── Environment profiles (Wave 2 Packet 2.2, ADR-060) ──────────────────────────
+
+async def create_environment_profile(
+    project_id: int, organization_id: Optional[int], name: str, environment_type: str,
+    oracle_base_url: str, oracle_release: str, credential_ref: str, capability_level: str,
+    allowed_adapter: str, allowed_action_classes: list, created_by: int,
+) -> dict:
+    """capability_level must already be validated by the caller (route layer)
+    against automation.adapter_base.CAPABILITY_LEVELS — this function doesn't
+    re-validate, matching this module's convention of route-layer validation
+    for enum-shaped fields (see create_project_config and similar)."""
+    now = time.time()
+    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
+        conn.row_factory = aiosqlite.Row
+        cur = await conn.execute(
+            """
+            INSERT INTO environment_profiles
+            (project_id, organization_id, name, environment_type, oracle_base_url, oracle_release,
+             credential_ref, capability_level, allowed_adapter, allowed_action_classes_json,
+             is_active, created_by, created_at, updated_at)
+            VALUES (?,?,?,?,?,?,?,?,?,?,1,?,?,?)
+            """,
+            (project_id, organization_id, name, environment_type, oracle_base_url, oracle_release,
+             credential_ref, capability_level, allowed_adapter, json.dumps(allowed_action_classes),
+             created_by, now, now),
+        )
+        await conn.commit()
+        profile_id = cur.lastrowid
+    return await get_environment_profile(project_id, profile_id)
+
+
+async def get_environment_profile(project_id: int, profile_id: int) -> Optional[dict]:
+    """Scoped by BOTH project_id and id in the WHERE clause — same
+    tenant-isolation convention as get_automation_suite — never a lookup by
+    id alone, so a caller can't retrieve another project's environment
+    profile by guessing/incrementing an id."""
+    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
+        conn.row_factory = aiosqlite.Row
+        async with conn.execute(
+            "SELECT * FROM environment_profiles WHERE id=? AND project_id=?", (profile_id, project_id)
+        ) as cur:
+            row = await cur.fetchone()
+            if not row:
+                return None
+            d = dict(row)
+            d["allowed_action_classes"] = json.loads(d.pop("allowed_action_classes_json") or "[]")
+            return d
+
+
+async def list_environment_profiles(project_id: int, active_only: bool = True) -> list:
+    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
+        conn.row_factory = aiosqlite.Row
+        q = "SELECT * FROM environment_profiles WHERE project_id=?"
+        params: list = [project_id]
+        if active_only:
+            q += " AND is_active=1"
+        q += " ORDER BY created_at DESC"
+        async with conn.execute(q, params) as cur:
+            rows = [dict(r) for r in await cur.fetchall()]
+        for r in rows:
+            r["allowed_action_classes"] = json.loads(r.pop("allowed_action_classes_json") or "[]")
+        return rows
+
+
+async def approve_environment_profile(project_id: int, profile_id: int, approval_owner_id: int,
+                                       approval_expires_at: Optional[float]) -> Optional[dict]:
+    """Sets the approval owner/expiry. Does NOT change is_active or
+    capability_level — approval is a separate act from creation, matching
+    the plan's field list ('Approval owner', 'Approval expiry/review date'
+    as distinct from the ceiling itself)."""
+    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
+        cur = await conn.execute(
+            "UPDATE environment_profiles SET approval_owner_id=?, approval_expires_at=?, updated_by=?, updated_at=? "
+            "WHERE id=? AND project_id=?",
+            (approval_owner_id, approval_expires_at, approval_owner_id, time.time(), profile_id, project_id),
+        )
+        await conn.commit()
+        if cur.rowcount == 0:
+            return None
+    return await get_environment_profile(project_id, profile_id)
+
+
+async def set_environment_profile_active(project_id: int, profile_id: int, is_active: bool,
+                                          updated_by: int) -> Optional[dict]:
+    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
+        cur = await conn.execute(
+            "UPDATE environment_profiles SET is_active=?, updated_by=?, updated_at=? WHERE id=? AND project_id=?",
+            (1 if is_active else 0, updated_by, time.time(), profile_id, project_id),
+        )
+        await conn.commit()
+        if cur.rowcount == 0:
+            return None
+    return await get_environment_profile(project_id, profile_id)
+
+
+async def get_environment_profile_by_name(project_id: int, name: str) -> Optional[dict]:
+    """Exact, case-insensitive match on name within one project — used by
+    app.py::run_execution_job to resolve the ExecutableTest's
+    environment_binding string (e.g. 'FUSION_TEST') to a real profile row.
+    Returns the most recently created ACTIVE match if more than one row
+    happens to share a name (shouldn't happen via the create route, which
+    doesn't enforce uniqueness today, but this keeps the read deterministic
+    rather than dependent on scan order — same precedent as
+    find_entity_by_prop's ORDER BY tie-break)."""
+    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
+        conn.row_factory = aiosqlite.Row
+        async with conn.execute(
+            "SELECT * FROM environment_profiles WHERE project_id=? AND LOWER(name)=LOWER(?) AND is_active=1 "
+            "ORDER BY created_at DESC LIMIT 1",
+            (project_id, name),
+        ) as cur:
+            row = await cur.fetchone()
+            if not row:
+                return None
+            d = dict(row)
+            d["allowed_action_classes"] = json.loads(d.pop("allowed_action_classes_json") or "[]")
+            return d
+
+
+async def record_environment_connection_test(project_id: int, profile_id: int, status: str) -> bool:
+    """Returns False (rowcount==0) if profile_id doesn't exist within
+    project_id — matches this file's established pattern (see
+    approve_environment_profile/set_environment_profile_active) of checking
+    rowcount rather than silently no-oping on a cross-project/nonexistent id."""
+    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
+        cur = await conn.execute(
+            "UPDATE environment_profiles SET connection_test_status=?, connection_test_at=? WHERE id=? AND project_id=?",
+            (status, time.time(), profile_id, project_id),
+        )
+        await conn.commit()
+        return cur.rowcount > 0
+
+
+# ── Automation flows + versions (Wave 3 Packet 3.2, ADR-066) ───────────────────
+# Thin persistence layer only — lifecycle rules (allowed status transitions,
+# "content freezes once DRAFT is left", RBAC-gated approval) live in
+# core/automation_flow_engine.py, which is the only intended caller of the
+# write functions below (mirrors core/assurance_engine.py's split from its
+# own DDL/CRUD in this same file).
+
+_ROW_JSON_FIELDS = (
+    "steps_json", "object_refs_json", "locator_candidates_json",
+    "test_data_refs_json", "environment_binding_json",
+    "preconditions_json", "assertions_json", "recovery_policy_json",
+)
+
+
+def _flow_version_row_to_dict(row: dict) -> dict:
+    d = dict(row)
+    for jf in _ROW_JSON_FIELDS:
+        key = jf[: -len("_json")]
+        raw = d.pop(jf, None)
+        d[key] = json.loads(raw) if raw is not None else ({} if jf.endswith(("binding_json", "policy_json")) else [])
+    return d
+
+
+async def create_automation_flow(project_id: int, name: str, module: str, created_by: int) -> dict:
+    now = time.time()
+    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
+        cur = await conn.execute(
+            "INSERT INTO automation_flows (project_id, name, module, created_by, created_at) VALUES (?,?,?,?,?)",
+            (project_id, name, module, created_by, now),
+        )
+        await conn.commit()
+        return {"id": cur.lastrowid, "project_id": project_id, "name": name, "module": module,
+                "created_by": created_by, "created_at": now}
+
+
+async def get_automation_flow(project_id: int, flow_id: int) -> Optional[dict]:
+    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
+        conn.row_factory = aiosqlite.Row
+        async with conn.execute(
+            "SELECT * FROM automation_flows WHERE id=? AND project_id=?", (flow_id, project_id)
+        ) as cur:
+            row = await cur.fetchone()
+            return dict(row) if row else None
+
+
+async def list_automation_flows(project_id: int) -> list:
+    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
+        conn.row_factory = aiosqlite.Row
+        async with conn.execute(
+            "SELECT * FROM automation_flows WHERE project_id=? ORDER BY created_at DESC", (project_id,)
+        ) as cur:
+            return [dict(r) for r in await cur.fetchall()]
+
+
+async def insert_flow_version(
+    flow_id: int, project_id: int, version_number: int, previous_version_id: Optional[int],
+    steps: list, object_refs: list, locator_candidates: list, test_data_refs: list,
+    environment_binding: dict, preconditions: list, assertions: list, recovery_policy: dict,
+    source: str, created_by: int,
+) -> dict:
+    """Always inserts status='DRAFT' — status only ever advances via
+    update_flow_version_status (core/automation_flow_engine.py enforces the
+    allowed-transition graph before calling this)."""
+    now = time.time()
+    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
+        cur = await conn.execute(
+            """
+            INSERT INTO automation_flow_versions
+            (flow_id, project_id, version_number, status, previous_version_id,
+             steps_json, object_refs_json, locator_candidates_json, test_data_refs_json,
+             environment_binding_json, preconditions_json, assertions_json, recovery_policy_json,
+             source, created_by, created_at)
+            VALUES (?,?,?,'DRAFT',?,?,?,?,?,?,?,?,?,?,?,?)
+            """,
+            (flow_id, project_id, version_number, previous_version_id,
+             json.dumps(steps), json.dumps(object_refs), json.dumps(locator_candidates),
+             json.dumps(test_data_refs), json.dumps(environment_binding), json.dumps(preconditions),
+             json.dumps(assertions), json.dumps(recovery_policy), source, created_by, now),
+        )
+        await conn.commit()
+        version_id = cur.lastrowid
+    return await get_flow_version(project_id, version_id)
+
+
+async def get_flow_version(project_id: int, version_id: int) -> Optional[dict]:
+    """Scoped by project_id — same tenant-isolation convention as
+    get_environment_profile; a caller can't retrieve another project's
+    version by guessing/incrementing an id."""
+    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
+        conn.row_factory = aiosqlite.Row
+        async with conn.execute(
+            "SELECT * FROM automation_flow_versions WHERE id=? AND project_id=?", (version_id, project_id)
+        ) as cur:
+            row = await cur.fetchone()
+            return _flow_version_row_to_dict(dict(row)) if row else None
+
+
+async def list_flow_versions(project_id: int, flow_id: int) -> list:
+    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
+        conn.row_factory = aiosqlite.Row
+        async with conn.execute(
+            "SELECT * FROM automation_flow_versions WHERE flow_id=? AND project_id=? ORDER BY version_number DESC",
+            (flow_id, project_id),
+        ) as cur:
+            rows = [dict(r) for r in await cur.fetchall()]
+    return [_flow_version_row_to_dict(r) for r in rows]
+
+
+async def get_active_flow_version(project_id: int, flow_id: int) -> Optional[dict]:
+    """At most one ACTIVE version should exist per flow — enforced by
+    core/automation_flow_engine.py::activate_version retiring the prior
+    ACTIVE row before this insert-only table gets a new one. Returns None
+    if none is active (never yet activated, or fully retired)."""
+    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
+        conn.row_factory = aiosqlite.Row
+        async with conn.execute(
+            "SELECT * FROM automation_flow_versions WHERE flow_id=? AND project_id=? AND status='ACTIVE' "
+            "ORDER BY version_number DESC LIMIT 1",
+            (flow_id, project_id),
+        ) as cur:
+            row = await cur.fetchone()
+            return _flow_version_row_to_dict(dict(row)) if row else None
+
+
+async def update_flow_version_status(
+    project_id: int, version_id: int, new_status: str, actor_id: int,
+    timestamp_field: Optional[str] = None,
+) -> Optional[dict]:
+    """Pure status-field update — the transition-legality check (is
+    old_status -> new_status allowed) happens in
+    core/automation_flow_engine.py before this is ever called; this
+    function trusts its caller and just persists the result, matching the
+    split already used for environment_profiles' approve/deactivate pair.
+    `timestamp_field` (submitted_at/approved_at/activated_at/retired_at) is
+    set to now() when given; approved_by is set to actor_id only when
+    new_status == 'APPROVED'."""
+    now = time.time()
+    set_clauses = ["status=?"]
+    params: list = [new_status]
+    if timestamp_field:
+        set_clauses.append(f"{timestamp_field}=?")
+        params.append(now)
+    if new_status == "APPROVED":
+        set_clauses.append("approved_by=?")
+        params.append(actor_id)
+    params.extend([version_id, project_id])
+    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
+        cur = await conn.execute(
+            f"UPDATE automation_flow_versions SET {', '.join(set_clauses)} WHERE id=? AND project_id=?",
+            params,
+        )
+        await conn.commit()
+        if cur.rowcount == 0:
+            return None
+    return await get_flow_version(project_id, version_id)
+
+
+async def update_draft_version_content(
+    project_id: int, version_id: int,
+    steps: Optional[list] = None, object_refs: Optional[list] = None,
+    locator_candidates: Optional[list] = None, test_data_refs: Optional[list] = None,
+    environment_binding: Optional[dict] = None, preconditions: Optional[list] = None,
+    assertions: Optional[list] = None, recovery_policy: Optional[dict] = None,
+) -> Optional[dict]:
+    """Only ever called by core/automation_flow_engine.py after it has
+    confirmed the target row's status is still 'DRAFT' — enforced there,
+    not here, matching this module's established caller-trusts-engine split
+    (see update_flow_version_status). The WHERE clause additionally requires
+    status='DRAFT' as a second, defense-in-depth layer so a race between a
+    status-transition call and a content-update call can't silently mutate
+    a version that left DRAFT a moment earlier."""
+    field_map = {
+        "steps_json": steps, "object_refs_json": object_refs,
+        "locator_candidates_json": locator_candidates, "test_data_refs_json": test_data_refs,
+        "environment_binding_json": environment_binding, "preconditions_json": preconditions,
+        "assertions_json": assertions, "recovery_policy_json": recovery_policy,
+    }
+    set_clauses = []
+    params: list = []
+    for col, value in field_map.items():
+        if value is not None:
+            set_clauses.append(f"{col}=?")
+            params.append(json.dumps(value))
+    if not set_clauses:
+        return await get_flow_version(project_id, version_id)
+    params.extend([version_id, project_id])
+    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
+        cur = await conn.execute(
+            f"UPDATE automation_flow_versions SET {', '.join(set_clauses)} "
+            f"WHERE id=? AND project_id=? AND status='DRAFT'",
+            params,
+        )
+        await conn.commit()
+        if cur.rowcount == 0:
+            return None
+    return await get_flow_version(project_id, version_id)
+
+
+# ── Flow-version scenario lineage (Wave 3 Packet 1D, ADR-082) ──────────────────
+# Thin persistence layer only — see core/flow_scenario_lineage.py for the rules
+# (when a row is written, the readiness-evaluation logic built on top of it).
+
+_LINEAGE_ROW_JSON_FIELDS = ("oracle_source_refs_json", "warnings_json", "coverage_json")
+
+
+def _lineage_row_to_dict(row: dict) -> dict:
+    d = dict(row)
+    for jf in _LINEAGE_ROW_JSON_FIELDS:
+        key = jf[: -len("_json")]
+        raw = d.pop(jf, None)
+        try:
+            d[key] = json.loads(raw) if raw else ({} if jf == "coverage_json" else [])
+        except Exception:
+            d[key] = {} if jf == "coverage_json" else []
+    return d
+
+
+async def _insert_lineage_row(
+    conn, version_id: int, project_id: int, flow_id: int, collection_id: int, collection_key: str,
+    content_hash: str, canonical_id: str, scenario_title: str, source_snapshot_hash: str,
+    oracle_source_refs: list, source_maturity: str, ai_functional_review_status: str,
+    automation_design_classification: str, generation_outcome: str, warnings: list,
+    coverage: dict, created_by: int, source_kind: str = "OTM_SCENARIO_LIBRARY",
+):
+    """Executes the lineage INSERT on an ALREADY-OPEN connection and does
+    NOT commit — the caller controls the transaction boundary so this can
+    be composed atomically with another write on the same connection (see
+    update_draft_steps_with_lineage / insert_flow_version_with_lineage_copy
+    below — Packet 1D correctness fix: a generated-but-unlineaged version,
+    or a cloned version missing the lineage its base had, could previously
+    exist if the process died between two separately-committed writes).
+    UNIQUE(version_id) at the schema level means a second insert for the
+    same version_id raises aiosqlite.IntegrityError — callers are expected
+    to either pre-check get_flow_version_lineage() or let this propagate
+    (ADR-082 Option A: regeneration against an already-lineaged version is
+    rejected outright, never silently overwrites)."""
+    now = time.time()
+    cur = await conn.execute(
+        """
+        INSERT INTO automation_flow_version_lineage
+        (version_id, project_id, flow_id, source_kind, collection_id, collection_key,
+         content_hash, canonical_id, scenario_title, source_snapshot_hash,
+         oracle_source_refs_json, source_maturity, ai_functional_review_status,
+         automation_design_classification, generation_outcome, warnings_json,
+         coverage_json, created_by, created_at)
+        VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+        """,
+        (version_id, project_id, flow_id, source_kind, collection_id, collection_key,
+         content_hash, canonical_id, scenario_title, source_snapshot_hash,
+         json.dumps(oracle_source_refs), source_maturity, ai_functional_review_status,
+         automation_design_classification, generation_outcome, json.dumps(warnings),
+         json.dumps(coverage), created_by, now),
+    )
+    return cur.lastrowid
+
+
+async def insert_flow_version_lineage(
+    version_id: int, project_id: int, flow_id: int, collection_id: int, collection_key: str,
+    content_hash: str, canonical_id: str, scenario_title: str, source_snapshot_hash: str,
+    oracle_source_refs: list, source_maturity: str, ai_functional_review_status: str,
+    automation_design_classification: str, generation_outcome: str, warnings: list,
+    coverage: dict, created_by: int, source_kind: str = "OTM_SCENARIO_LIBRARY",
+) -> dict:
+    """Standalone single-purpose insert (own connection, own commit) — used
+    by test fixtures and any direct/manual lineage-attach call. Production
+    generation goes through update_draft_steps_with_lineage instead, which
+    makes the steps-write and this insert one atomic operation; this
+    function alone is NOT atomic with any other write."""
+    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
+        try:
+            row_id = await _insert_lineage_row(
+                conn, version_id=version_id, project_id=project_id, flow_id=flow_id,
+                collection_id=collection_id, collection_key=collection_key, content_hash=content_hash,
+                canonical_id=canonical_id, scenario_title=scenario_title,
+                source_snapshot_hash=source_snapshot_hash, oracle_source_refs=oracle_source_refs,
+                source_maturity=source_maturity, ai_functional_review_status=ai_functional_review_status,
+                automation_design_classification=automation_design_classification,
+                generation_outcome=generation_outcome, warnings=warnings, coverage=coverage,
+                created_by=created_by, source_kind=source_kind,
+            )
+            await conn.commit()
+        except Exception:
+            await conn.rollback()
+            raise
+    return await get_flow_version_lineage_by_row_id(row_id)
+
+
+async def update_draft_steps_with_lineage(
+    project_id: int, version_id: int, steps: list, lineage_fields: dict,
+) -> Optional[dict]:
+    """Packet 1D correctness fix (independent-review finding #1): atomically
+    UPDATEs a DRAFT version's steps AND INSERTs its lineage row in ONE
+    transaction — single connection, single commit. Previously these were
+    two separately-committed calls (update_draft_version_content, then
+    insert_flow_version_lineage); a crash or lineage-insert failure between
+    them could leave OTM-derived steps persisted with no lineage row, which
+    silently bypasses every Packet 1D readiness gate (evaluate_readiness
+    returns {"applicable": False} for a version with no lineage).
+
+    Returns None if the version was not DRAFT at update time (lost a race
+    — same contract as update_draft_version_content; the WHERE status=
+    'DRAFT' clause is the defense-in-depth layer). Raises
+    aiosqlite.IntegrityError if a lineage row already exists for this
+    version_id — ADR-082 Option A: a second generation request against an
+    already-lineaged version is rejected outright; because both statements
+    share one uncommitted transaction, the steps UPDATE rolls back too, so
+    a rejected regeneration can never leave the version's steps changed."""
+    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
+        try:
+            cur = await conn.execute(
+                "UPDATE automation_flow_versions SET steps_json=? WHERE id=? AND project_id=? AND status='DRAFT'",
+                (json.dumps(steps), version_id, project_id),
+            )
+            if cur.rowcount == 0:
+                await conn.rollback()
+                return None
+            await _insert_lineage_row(conn, version_id=version_id, **lineage_fields)
+        except Exception:
+            await conn.rollback()
+            raise
+        await conn.commit()
+    return await get_flow_version(project_id, version_id)
+
+
+async def insert_flow_version_with_lineage_copy(
+    flow_id: int, project_id: int, version_number: int, previous_version_id: Optional[int],
+    steps: list, object_refs: list, locator_candidates: list, test_data_refs: list,
+    environment_binding: dict, preconditions: list, assertions: list, recovery_policy: dict,
+    source: str, created_by: int, lineage_fields: Optional[dict] = None,
+) -> dict:
+    """Packet 1D correctness fix (independent-review finding #4): atomically
+    INSERTs the new cloned version row AND (when the base version carried
+    lineage) INSERTs its copied lineage row — one connection, one commit.
+    lineage_fields=None means the base version had no lineage: a complete
+    no-op for the lineage half, so a manually-authored/KB-drafted flow's
+    clone is unaffected. Called from core/automation_flow_engine.py::
+    create_new_draft_from itself (not just the app.py route) so ANY caller
+    of that function gets lineage preservation for free — see
+    core/flow_scenario_lineage.py::build_lineage_fields_for_copy for the
+    field mapping."""
+    now = time.time()
+    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
+        try:
+            cur = await conn.execute(
+                """
+                INSERT INTO automation_flow_versions
+                (flow_id, project_id, version_number, status, previous_version_id,
+                 steps_json, object_refs_json, locator_candidates_json, test_data_refs_json,
+                 environment_binding_json, preconditions_json, assertions_json, recovery_policy_json,
+                 source, created_by, created_at)
+                VALUES (?,?,?,'DRAFT',?,?,?,?,?,?,?,?,?,?,?,?)
+                """,
+                (flow_id, project_id, version_number, previous_version_id,
+                 json.dumps(steps), json.dumps(object_refs), json.dumps(locator_candidates),
+                 json.dumps(test_data_refs), json.dumps(environment_binding), json.dumps(preconditions),
+                 json.dumps(assertions), json.dumps(recovery_policy), source, created_by, now),
+            )
+            version_id = cur.lastrowid
+            if lineage_fields is not None:
+                await _insert_lineage_row(conn, version_id=version_id, **lineage_fields)
+        except Exception:
+            await conn.rollback()
+            raise
+        await conn.commit()
+    return await get_flow_version(project_id, version_id)
+
+
+async def get_flow_version_lineage_by_row_id(row_id: int) -> Optional[dict]:
+    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
+        conn.row_factory = aiosqlite.Row
+        async with conn.execute(
+            "SELECT * FROM automation_flow_version_lineage WHERE id=?", (row_id,)
+        ) as cur:
+            row = await cur.fetchone()
+            return _lineage_row_to_dict(dict(row)) if row else None
+
+
+async def get_flow_version_lineage(project_id: int, version_id: int) -> Optional[dict]:
+    """Scoped by project_id — same tenant-isolation convention as
+    get_flow_version. A caller can't read another project's lineage row by
+    guessing/incrementing a version_id."""
+    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
+        conn.row_factory = aiosqlite.Row
+        async with conn.execute(
+            "SELECT * FROM automation_flow_version_lineage WHERE version_id=? AND project_id=?",
+            (version_id, project_id),
+        ) as cur:
+            row = await cur.fetchone()
+            return _lineage_row_to_dict(dict(row)) if row else None
+
+
+# ── Object repository + locator versions (Wave 3 Packet 3.3, ADR-067) ──────────
+# Thin persistence layer only — see core/automation_object_repository.py for the
+# rules (append-only locator versioning, validate_object_refs). Mirrors the
+# automation_flow_* split above.
+
+async def create_automation_object(
+    project_id: int, semantic_name: str, oracle_module: str, oracle_page: str,
+    redwood_applicable: bool, classic_applicable: bool, source: str, created_by: int,
+) -> dict:
+    now = time.time()
+    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
+        cur = await conn.execute(
+            """
+            INSERT INTO automation_objects
+            (project_id, semantic_name, oracle_module, oracle_page, redwood_applicable,
+             classic_applicable, source, is_active, created_by, created_at)
+            VALUES (?,?,?,?,?,?,?,1,?,?)
+            """,
+            (project_id, semantic_name, oracle_module, oracle_page,
+             1 if redwood_applicable else 0, 1 if classic_applicable else 0, source, created_by, now),
+        )
+        await conn.commit()
+        object_id = cur.lastrowid
+    return await get_automation_object(project_id, object_id)
+
+
+async def get_automation_object(project_id: int, object_id: int) -> Optional[dict]:
+    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
+        conn.row_factory = aiosqlite.Row
+        async with conn.execute(
+            "SELECT * FROM automation_objects WHERE id=? AND project_id=?", (object_id, project_id)
+        ) as cur:
+            row = await cur.fetchone()
+            return dict(row) if row else None
+
+
+async def list_automation_objects(project_id: int, active_only: bool = True) -> list:
+    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
+        conn.row_factory = aiosqlite.Row
+        q = "SELECT * FROM automation_objects WHERE project_id=?"
+        params: list = [project_id]
+        if active_only:
+            q += " AND is_active=1"
+        q += " ORDER BY semantic_name ASC"
+        async with conn.execute(q, params) as cur:
+            return [dict(r) for r in await cur.fetchall()]
+
+
+async def set_object_verification_state(project_id: int, object_id: int, state: str, release: str) -> Optional[dict]:
+    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
+        cur = await conn.execute(
+            "UPDATE automation_objects SET verification_state=?, last_verified_release=? WHERE id=? AND project_id=?",
+            (state, release, object_id, project_id),
+        )
+        await conn.commit()
+        if cur.rowcount == 0:
+            return None
+    return await get_automation_object(project_id, object_id)
+
+
+async def record_object_successful_execution(project_id: int, object_id: int) -> bool:
+    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
+        cur = await conn.execute(
+            "UPDATE automation_objects SET last_successful_execution_at=? WHERE id=? AND project_id=?",
+            (time.time(), object_id, project_id),
+        )
+        await conn.commit()
+        return cur.rowcount > 0
+
+
+async def insert_object_locator_version(
+    object_id: int, project_id: int, version_number: int,
+    locator_candidates: list, fingerprint_metadata: dict, created_by: int,
+) -> dict:
+    """Always an INSERT — automation_object_locator_versions is append-only
+    (DB-trigger enforced), so there is no corresponding update function."""
+    now = time.time()
+    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
+        cur = await conn.execute(
+            """
+            INSERT INTO automation_object_locator_versions
+            (object_id, project_id, version_number, locator_candidates_json,
+             fingerprint_metadata_json, created_by, created_at)
+            VALUES (?,?,?,?,?,?,?)
+            """,
+            (object_id, project_id, version_number, json.dumps(locator_candidates),
+             json.dumps(fingerprint_metadata), created_by, now),
+        )
+        await conn.commit()
+        version_id = cur.lastrowid
+    return await get_object_locator_version(project_id, version_id)
+
+
+async def get_object_locator_version(project_id: int, version_id: int) -> Optional[dict]:
+    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
+        conn.row_factory = aiosqlite.Row
+        async with conn.execute(
+            "SELECT * FROM automation_object_locator_versions WHERE id=? AND project_id=?",
+            (version_id, project_id),
+        ) as cur:
+            row = await cur.fetchone()
+            if not row:
+                return None
+            d = dict(row)
+            d["locator_candidates"] = json.loads(d.pop("locator_candidates_json") or "[]")
+            d["fingerprint_metadata"] = json.loads(d.pop("fingerprint_metadata_json") or "{}")
+            return d
+
+
+async def get_current_object_locators(project_id: int, object_id: int) -> Optional[dict]:
+    """Highest version_number row for this object — the 'current' locator
+    set. Returns None if the object has never had locators set."""
+    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
+        conn.row_factory = aiosqlite.Row
+        async with conn.execute(
+            "SELECT * FROM automation_object_locator_versions WHERE object_id=? AND project_id=? "
+            "ORDER BY version_number DESC LIMIT 1",
+            (object_id, project_id),
+        ) as cur:
+            row = await cur.fetchone()
+            if not row:
+                return None
+            d = dict(row)
+            d["locator_candidates"] = json.loads(d.pop("locator_candidates_json") or "[]")
+            d["fingerprint_metadata"] = json.loads(d.pop("fingerprint_metadata_json") or "{}")
+            return d
+
+
+async def list_object_locator_versions(project_id: int, object_id: int) -> list:
+    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
+        conn.row_factory = aiosqlite.Row
+        async with conn.execute(
+            "SELECT * FROM automation_object_locator_versions WHERE object_id=? AND project_id=? "
+            "ORDER BY version_number DESC",
+            (object_id, project_id),
+        ) as cur:
+            rows = [dict(r) for r in await cur.fetchall()]
+    for r in rows:
+        r["locator_candidates"] = json.loads(r.pop("locator_candidates_json") or "[]")
+        r["fingerprint_metadata"] = json.loads(r.pop("fingerprint_metadata_json") or "{}")
+    return rows
 
 
 # ── Copilot: chat operations ──────────────────────────────────────────────────
@@ -1858,7 +4058,7 @@ async def set_suite_last_run(suite_id: int, suite_run_id: str) -> None:
 async def create_chat_session(user_id: int, project_id: Optional[int], title: str = "New Conversation",
                                session_type: str = "qa") -> dict:
     now = time.time()
-    async with aiosqlite.connect(DB_PATH) as conn:
+    async with _repo.connection(DatabaseDomain.KNOWLEDGE) as conn:
         conn.row_factory = aiosqlite.Row
         cur = await conn.execute(
             "INSERT INTO copilot_chat_sessions (user_id, project_id, title, session_type, created_at, updated_at) VALUES (?,?,?,?,?,?)",
@@ -1869,7 +4069,7 @@ async def create_chat_session(user_id: int, project_id: Optional[int], title: st
 
 
 async def get_chat_sessions(user_id: int, limit: int = 50, session_type: Optional[str] = None) -> list:
-    async with aiosqlite.connect(DB_PATH) as conn:
+    async with _repo.connection(DatabaseDomain.KNOWLEDGE) as conn:
         conn.row_factory = aiosqlite.Row
         if session_type:
             query = "SELECT * FROM copilot_chat_sessions WHERE user_id=? AND session_type=? ORDER BY updated_at DESC LIMIT ?"
@@ -1882,7 +4082,7 @@ async def get_chat_sessions(user_id: int, limit: int = 50, session_type: Optiona
 
 
 async def get_chat_messages(session_id: int, limit: int = 100) -> list:
-    async with aiosqlite.connect(DB_PATH) as conn:
+    async with _repo.connection(DatabaseDomain.KNOWLEDGE) as conn:
         conn.row_factory = aiosqlite.Row
         async with conn.execute(
             "SELECT * FROM copilot_chat_messages WHERE session_id=? ORDER BY created_at ASC LIMIT ?",
@@ -1903,7 +4103,7 @@ async def save_chat_message(session_id: int, role: str, content: str,
                              sources: list = None, nav_steps=None, user_role: str = "user",
                              payload: dict = None) -> dict:
     now = time.time()
-    async with aiosqlite.connect(DB_PATH) as conn:
+    async with _repo.connection(DatabaseDomain.KNOWLEDGE) as conn:
         conn.row_factory = aiosqlite.Row
         cur = await conn.execute(
             """INSERT INTO copilot_chat_messages
@@ -1921,7 +4121,7 @@ async def save_chat_message(session_id: int, role: str, content: str,
 
 
 async def update_message_feedback(message_id: int, feedback: str) -> None:
-    async with aiosqlite.connect(DB_PATH) as conn:
+    async with _repo.connection(DatabaseDomain.KNOWLEDGE) as conn:
         await conn.execute("UPDATE copilot_chat_messages SET feedback=? WHERE id=?", (feedback, message_id))
         await conn.commit()
 
@@ -1933,7 +4133,7 @@ async def upsert_knowledge_source(url: str, url_hash: str, source_type: str, tit
                                    content_type: str, oracle_release: str) -> int:
     """Insert or ignore a knowledge source. Returns the row id."""
     now = time.time()
-    async with aiosqlite.connect(DB_PATH) as conn:
+    async with _repo.connection(DatabaseDomain.KNOWLEDGE) as conn:
         conn.row_factory = aiosqlite.Row
         await conn.execute("""
             INSERT OR IGNORE INTO copilot_knowledge_sources
@@ -1949,7 +4149,7 @@ async def upsert_knowledge_source(url: str, url_hash: str, source_type: str, tit
 
 
 async def mark_source_ingested(source_id: int, chunk_count: int) -> None:
-    async with aiosqlite.connect(DB_PATH) as conn:
+    async with _repo.connection(DatabaseDomain.KNOWLEDGE) as conn:
         await conn.execute(
             "UPDATE copilot_knowledge_sources SET status='ingested', chunk_count=?, ingested_at=? WHERE id=?",
             (chunk_count, time.time(), source_id)
@@ -1958,7 +4158,7 @@ async def mark_source_ingested(source_id: int, chunk_count: int) -> None:
 
 
 async def mark_source_failed(source_id: int, error_msg: str) -> None:
-    async with aiosqlite.connect(DB_PATH) as conn:
+    async with _repo.connection(DatabaseDomain.KNOWLEDGE) as conn:
         await conn.execute(
             "UPDATE copilot_knowledge_sources SET status='failed', error_msg=? WHERE id=?",
             (error_msg[:500], source_id)
@@ -1968,7 +4168,7 @@ async def mark_source_failed(source_id: int, error_msg: str) -> None:
 
 async def get_ingested_url_hashes() -> set:
     """Return set of all already-ingested URL hashes for deduplication."""
-    async with aiosqlite.connect(DB_PATH) as conn:
+    async with _repo.connection(DatabaseDomain.KNOWLEDGE) as conn:
         async with conn.execute(
             "SELECT url_hash FROM copilot_knowledge_sources WHERE status='ingested'"
         ) as cur:
@@ -1979,7 +4179,7 @@ async def log_ingestion_run(run_type: str, sources_found: int, sources_ingested:
                              chunks_created: int, redwood_items: int, errors: int,
                              duration_seconds: float, summary: dict) -> None:
     now = time.time()
-    async with aiosqlite.connect(DB_PATH) as conn:
+    async with _repo.connection(DatabaseDomain.KNOWLEDGE) as conn:
         await conn.execute("""
             INSERT INTO copilot_ingestion_logs
             (run_type, sources_found, sources_ingested, chunks_created, redwood_items,
@@ -1991,7 +4191,7 @@ async def log_ingestion_run(run_type: str, sources_found: int, sources_ingested:
 
 
 async def get_ingestion_logs(limit: int = 20) -> list:
-    async with aiosqlite.connect(DB_PATH) as conn:
+    async with _repo.connection(DatabaseDomain.KNOWLEDGE) as conn:
         conn.row_factory = aiosqlite.Row
         async with conn.execute(
             "SELECT * FROM copilot_ingestion_logs ORDER BY started_at DESC LIMIT ?", (limit,)
@@ -2006,7 +4206,7 @@ async def get_ingestion_logs(limit: int = 20) -> list:
 
 
 async def get_knowledge_sources(limit: int = 200, module: str = None, status: str = None) -> list:
-    async with aiosqlite.connect(DB_PATH) as conn:
+    async with _repo.connection(DatabaseDomain.KNOWLEDGE) as conn:
         conn.row_factory = aiosqlite.Row
         q = "SELECT * FROM copilot_knowledge_sources WHERE 1=1"
         params = []
@@ -2022,7 +4222,7 @@ async def get_knowledge_sources(limit: int = 200, module: str = None, status: st
 
 async def get_all_users() -> list:
     """Admin: return all registered users with role info."""
-    async with aiosqlite.connect(DB_PATH) as conn:
+    async with _repo.connection(DatabaseDomain.IDENTITY) as conn:
         conn.row_factory = aiosqlite.Row
         async with conn.execute(
             "SELECT id, email, username, role, created_at, last_login FROM users ORDER BY created_at ASC"
@@ -2031,14 +4231,14 @@ async def get_all_users() -> list:
 
 
 async def update_user_role(user_id: int, role: str) -> None:
-    async with aiosqlite.connect(DB_PATH) as conn:
+    async with _repo.connection(DatabaseDomain.IDENTITY) as conn:
         await conn.execute("UPDATE users SET role=? WHERE id=?", (role, user_id))
         await conn.commit()
 
 
 async def get_copilot_stats() -> dict:
     """Admin stats for the copilot dashboard."""
-    async with aiosqlite.connect(DB_PATH) as conn:
+    async with _repo.connection(DatabaseDomain.SYSTEM) as conn:
         stats = {}
         async with conn.execute("SELECT COUNT(*) FROM copilot_knowledge_sources WHERE status='ingested'") as c:
             stats["sources_ingested"] = (await c.fetchone())[0]

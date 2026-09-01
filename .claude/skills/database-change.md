@@ -1,10 +1,15 @@
 # Skill: Database Change
 
 Use this skill before adding a column, table, or index in `core/database.py`.
-This is SQLite (per CLAUDE.md's "Key Architectural Decisions" — "zero
-infrastructure, single-server deployment. Swap via `DATABASE_URL`"), so
-migrations should stay simple and guarded, not assume a full migration
-framework.
+This is SQLite today (per CLAUDE.md's "Key Architectural Decisions" — a
+staged, by-domain PostgreSQL migration is underway per ADR-039/049, but no
+domain has actually cut over yet), so migrations should stay simple and
+guarded, not assume a full migration framework. Connections go through
+`core/repository.py`'s `RepositoryRouter` (Wave 1 Packet 1.1) — never call
+`aiosqlite.connect`/`sqlite3.connect` directly in new code; use
+`router.connection(DatabaseDomain.X)` / `router.connection_sync(DatabaseDomain.X)`
+instead, tagged with whichever `DatabaseDomain` the new table/column belongs
+to (see `core/repository.py`'s `DatabaseDomain` docstring).
 
 ## The established pattern — reuse it, don't invent a new one
 

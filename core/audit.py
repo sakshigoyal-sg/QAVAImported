@@ -2,8 +2,26 @@
 Immutable audit log for the Oracle AI Engineering Platform.
 
 Every platform action that modifies state is recorded here. Rows are
-NEVER updated or deleted — append-only by convention and by the absence
-of any UPDATE/DELETE helpers in this module.
+NEVER updated or deleted — append-only both by convention (no UPDATE/DELETE
+helpers in this module) AND, since Wave 2 Packet 2.4 (ADR-061), enforced at
+the database level by a `BEFORE UPDATE`/`BEFORE DELETE` trigger on
+`audit_log` (core/database.py's schema — same pattern as `evidence_metadata`,
+ADR-052) — holds even against a caller that bypasses this module entirely.
+
+Until Packet 2.4, this module opened its own raw `sqlite3.connect()`/
+`aiosqlite.connect()` connections directly against `DB_PATH`, bypassing
+`core/repository.py`'s `RepositoryRouter` — the same class of gap ADR-049
+already found in 9 standalone scripts, just inside this module's own
+package. Both functions now route through the router's new `GOVERNANCE`
+domain instead. **Scope note, stated honestly**: `audit_log()` itself
+remains a synchronous call (not converted to `async`) — `core/scenario_builder.py`'s
+`_persist_to_kg`'s caller chain calls it from a synchronous `build()` method
+with no `await` available, and forcing that call site async is a larger,
+separate refactor outside this packet's scope. The router-bypass fix and
+the DB-level append-only trigger are both real and complete; the
+event-loop-blocking concern for `audit_log()`'s SQLite write is unchanged
+from before this packet (same class of issue already recorded, unfixed, for
+`core/scenario_builder.py`'s KG writes in `docs/architecture/knowledge-graph.md`).
 
 Usage:
     from core.audit import audit_log, AuditEvent
@@ -15,6 +33,10 @@ import logging
 import time
 from enum import Enum
 from typing import Optional
+
+import aiosqlite
+
+from core.repository import DatabaseDomain, router as _repo
 
 logger = logging.getLogger(__name__)
 
@@ -45,6 +67,41 @@ class AuditEvent(str, Enum):
     PLUGIN_CONFIGURE = "plugin_configure"
     PROMPT_ACTIVATE  = "prompt_activate"
     RELEASE_INGEST   = "release_ingest"
+    # Environment profiles (Wave 2 Packet 2.2, ADR-043/060)
+    ENVIRONMENT_PROFILE_CREATE     = "environment_profile_create"
+    ENVIRONMENT_PROFILE_APPROVE    = "environment_profile_approve"
+    ENVIRONMENT_PROFILE_DEACTIVATE = "environment_profile_deactivate"
+    # Automation flow versions (Wave 3 Packet 3.2, ADR-066)
+    AUTOMATION_FLOW_VERSION_CREATE   = "automation_flow_version_create"
+    AUTOMATION_FLOW_VERSION_SUBMIT   = "automation_flow_version_submit"
+    AUTOMATION_FLOW_VERSION_APPROVE  = "automation_flow_version_approve"
+    AUTOMATION_FLOW_VERSION_REJECT   = "automation_flow_version_reject"
+    AUTOMATION_FLOW_VERSION_ACTIVATE = "automation_flow_version_activate"
+    AUTOMATION_FLOW_VERSION_RETIRE   = "automation_flow_version_retire"
+    # Automation objects + locators (Wave 3 Packet 3.3, ADR-067)
+    AUTOMATION_OBJECT_CREATE          = "automation_object_create"
+    AUTOMATION_OBJECT_LOCATORS_UPDATE = "automation_object_locators_update"
+    AUTOMATION_OBJECT_VERIFY          = "automation_object_verify"
+    # KB eligibility lifecycle (Wave 3 Packet 1A, ADR-076) — reuses this
+    # table rather than a new one; kb_review_sync_operations and
+    # kb_eligibility_migration_snapshot stay as separate MUTABLE state
+    # tables (rows get updated/read back), so every meaningful transition
+    # on them is additionally mirrored here for the permanent record.
+    KB_ELIGIBILITY_SYNC                = "kb_eligibility_sync"
+    KB_ELIGIBILITY_SYNC_FAILED         = "kb_eligibility_sync_failed"
+    KB_ELIGIBILITY_RECONCILE           = "kb_eligibility_reconcile"
+    KB_ELIGIBILITY_BACKFILL            = "kb_eligibility_backfill"
+    KB_ELIGIBILITY_ROLLBACK            = "kb_eligibility_rollback"
+    KB_ELIGIBILITY_OVERRIDE_EXPIRED    = "kb_eligibility_override_expired"
+    KB_ELIGIBILITY_QUARANTINE_VIEWED   = "kb_eligibility_quarantine_viewed"
+
+    # OTM Scenario Library (Wave 3 Packet 1C) — registration is a rare,
+    # governance-significant event; overlay edits are project-scoped and
+    # user-initiated, so both get a permanent audit record.
+    OTM_SCENARIO_LIBRARY_REGISTERED    = "otm_scenario_library_registered"
+    OTM_SCENARIO_LIBRARY_OVERLAY_SAVED    = "otm_scenario_library_overlay_saved"
+    OTM_SCENARIO_LIBRARY_ROLLED_BACK   = "otm_scenario_library_rolled_back"
+    OTM_SCENARIO_LIBRARY_JOURNEY_DRAFT_SAVED = "otm_scenario_library_journey_draft_saved"
 
 
 def audit_log(
@@ -55,14 +112,23 @@ def audit_log(
     metadata: Optional[dict] = None,
 ) -> None:
     """
-    Write a single audit record synchronously.
-    Never raises — failures are logged but never propagate to callers.
+    Write a single audit record synchronously, through
+    core/repository.py's RepositoryRouter (GOVERNANCE domain) rather than a
+    direct sqlite3 connection — see module docstring for why this stays
+    synchronous rather than async.
+    Never raises — failures are logged but never propagate to callers, and
+    the failure itself is surfaced via the logger.warning call below (not
+    silently swallowed) per operating rule 3's "audit-storage failures
+    visible operationally" requirement.
     """
+    # connection_sync() returns a raw sqlite3.Connection, not a context
+    # manager (same as core/database.py::_kb_sync_conn()'s established
+    # pattern) — sqlite3.Connection's own `with` support only wraps a
+    # transaction (commit/rollback), it does NOT close the connection, so
+    # this is closed explicitly in `finally` rather than via `with`.
+    conn = None
     try:
-        import sqlite3
-        from core.database import DB_PATH
-
-        conn = sqlite3.connect(str(DB_PATH))
+        conn = _repo.connection_sync(DatabaseDomain.GOVERNANCE)
         conn.execute("""
             INSERT INTO audit_log
             (event, user_id, project_id, resource_id, metadata_json, created_at)
@@ -76,21 +142,29 @@ def audit_log(
             time.time(),
         ))
         conn.commit()
-        conn.close()
     except Exception as e:
         logger.warning("audit_log write failed (%s): %s", event, e)
+    finally:
+        if conn is not None:
+            conn.close()
 
 
 async def get_audit_log(
     user_id: Optional[int] = None,
     project_id: Optional[str] = None,
     event_type: Optional[str] = None,
+    resource_id: Optional[str] = None,
     limit: int = 200,
 ) -> list:
-    """Query the audit log. Supports filtering by user, project, and event type."""
-    import aiosqlite
-    from core.database import DB_PATH
-
+    """Query the audit log. Supports filtering by user, project, event
+    type, and resource_id (added for Wave 3 Packet 1A — lets a caller query
+    by kb_entry_id or a backfill run_id directly instead of filtering
+    client-side). Callers that need tenant-scoped results MUST pass
+    project_id explicitly — this function applies whatever filter it's
+    given but does not itself decide what a caller is authorized to see
+    (matches the convention every other project-scoped read in this
+    codebase follows; the route layer is responsible for the actual
+    authorization check)."""
     clauses, params = [], []
     if user_id is not None:
         clauses.append("user_id = ?"); params.append(user_id)
@@ -98,11 +172,13 @@ async def get_audit_log(
         clauses.append("project_id = ?"); params.append(project_id)
     if event_type:
         clauses.append("event = ?"); params.append(event_type)
+    if resource_id:
+        clauses.append("resource_id = ?"); params.append(resource_id)
 
     where = ("WHERE " + " AND ".join(clauses)) if clauses else ""
     params.append(limit)
 
-    async with aiosqlite.connect(DB_PATH) as conn:
+    async with _repo.connection(DatabaseDomain.GOVERNANCE) as conn:
         conn.row_factory = aiosqlite.Row
         async with conn.execute(
             f"SELECT * FROM audit_log {where} ORDER BY created_at DESC LIMIT ?", params
