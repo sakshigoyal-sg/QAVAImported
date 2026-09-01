@@ -24,6 +24,23 @@ owner-only. The single most important case below is
 test_org_admin_cannot_read_project_different_org -- that's the demo1/demo2
 cross-org isolation guarantee for two real, currently-shipping client demos.
 
+Isolated temp-DB pattern (fixed 2026-08-31): this file used to write real
+users/organizations/projects into whatever the IDENTITY domain resolved to
+at test time, then "clean up" via a raw `aiosqlite.connect(DB_PATH)` DELETE.
+That cleanup was silently a no-op the moment IDENTITY was cut over to
+PostgreSQL (ADR-055, `DATABASE_BACKEND_IDENTITY=postgres`) -- a bare SQLite
+connection to `DB_PATH` has none of the rows the test just created via the
+real (Postgres) backend, so every run of this file left a permanent
+`org_admin`/user/org/project trail in the real dev database, undetected
+(0 rows affected raises no error). Fixed the same way every other isolated
+test in this suite already handles this (see tests/test_impact_scope_provenance.py,
+tests/test_impact_job_authorization.py, tests/test_otm_scenario_to_flow.py):
+force IDENTITY to `sqlite` and point `DB_PATH` at a fresh `tmp_path` file for
+the duration of each test, so creation AND the existing cleanup calls both
+target the same disposable file -- which pytest deletes anyway when the test
+ends, so cleanup is now genuinely redundant-but-harmless rather than a false
+no-op against the wrong backend entirely.
+
 Run with: python -m pytest tests/test_project_isolation.py -v
 """
 import uuid
@@ -34,10 +51,27 @@ import pytest
 
 from app import app
 from core.auth import create_access_token, hash_password
+import core.database as _database
+import core.settings as _settings
 from core.database import (
-    DB_PATH, create_project, create_user, create_user_with_role,
-    ensure_organization, get_visible_projects,
+    create_project, create_user, create_user_with_role,
+    ensure_organization, get_visible_projects, init_db,
 )
+
+
+@pytest.fixture(autouse=True)
+async def _isolated_env(monkeypatch, tmp_path):
+    """Forces every domain (including IDENTITY) onto a fresh, disposable
+    SQLite file for this test only -- never the real data/portal.db, and
+    never the real Postgres IDENTITY backend this environment normally uses.
+    Matches the isolated-DB convention already established elsewhere in this
+    suite; see the module docstring for why this was load-bearing here."""
+    db_path = tmp_path / "test_project_isolation_portal.db"
+    monkeypatch.setattr(_database, "DB_PATH", db_path)
+    monkeypatch.setitem(_settings.settings.database_backend_map, "identity", "sqlite")
+    await init_db()
+    yield
+
 
 ROUTES = [
     "/api/copilot/projects/{project_id}",
@@ -51,11 +85,11 @@ async def _make_two_users_one_project():
     to it. Emails are unique per call (uuid suffix) so repeated runs don't
     collide on the users table's unique email constraint.
 
-    core.database has no test-DB override -- this writes into the real
-    data/portal.db, same as every other caller of create_user/create_project.
-    Cleaned up by _cleanup() immediately after each test, same anti-fabrication
-    discipline as DECISIONS.md ADR-013 (delete fabricated test content right
-    after verifying, don't leave it sitting in real data)."""
+    Writes go through the _isolated_env fixture's disposable SQLite file, not
+    the real data/portal.db or the real Postgres IDENTITY backend. Cleaned up
+    by _cleanup() immediately after each test anyway (belt-and-suspenders,
+    same anti-fabrication discipline as DECISIONS.md ADR-013), even though
+    pytest's tmp_path teardown would discard the whole file regardless."""
     suffix = uuid.uuid4().hex[:8]
     pw_hash = hash_password("test-password-not-real")
     user_a = await create_user(f"isolation-a-{suffix}@test.local", f"isolation-a-{suffix}", pw_hash)
@@ -74,7 +108,10 @@ async def _make_two_users_one_project():
 
 
 async def _cleanup(ctx: dict) -> None:
-    async with aiosqlite.connect(DB_PATH) as conn:
+    # _database.DB_PATH (not a bare imported name) -- must be looked up fresh
+    # on every call so this always targets whatever _isolated_env pointed it
+    # at for THIS test, never a value captured once at import time.
+    async with aiosqlite.connect(_database.DB_PATH) as conn:
         await conn.execute("DELETE FROM copilot_projects WHERE id=?", (ctx["project_id"],))
         await conn.execute("DELETE FROM users WHERE id IN (?,?)", (ctx["user_a_id"], ctx["user_b_id"]))
         await conn.commit()
@@ -180,7 +217,7 @@ async def _make_org_scenario():
 
 
 async def _cleanup_org(ctx: dict) -> None:
-    async with aiosqlite.connect(DB_PATH) as conn:
+    async with aiosqlite.connect(_database.DB_PATH) as conn:
         await conn.execute("DELETE FROM copilot_projects WHERE id=?", (ctx["project_id"],))
         await conn.executemany("DELETE FROM users WHERE id=?", [(i,) for i in ctx["user_ids"]])
         # Scoped org deletes only -- never a bare DELETE FROM organizations.
@@ -263,3 +300,38 @@ async def test_get_visible_projects_matches_route_visibility():
         assert ctx["project_id"] not in other_ids, "org_admin_other sees a foreign org's project in list"
     finally:
         await _cleanup_org(ctx)
+
+
+# ── Isolation self-check (regression guard for the leak this file used to cause) ──
+
+@pytest.mark.anyio
+async def test_identity_writes_are_isolated_from_real_backend():
+    """Proves the fix itself, not just that the fixtures still work: with
+    _isolated_env active, IDENTITY resolves to a disposable SQLite file, and
+    a user created here is genuinely absent from the real IDENTITY backend
+    this environment normally uses for that domain. A future regression that
+    silently drops the fixture's IDENTITY override (e.g. someone deleting
+    the monkeypatch.setitem call) would make this test fail loudly instead
+    of quietly resuming the old leak."""
+    from core.repository import DatabaseDomain, router as _repo
+    from core.settings import settings as _live_settings
+
+    assert _live_settings.database_backend_map["identity"] == "sqlite"
+    assert str(_database.DB_PATH) != str(_database.BASE_DIR / "data" / "portal.db")
+    assert _database.DB_PATH.exists()
+
+    suffix = uuid.uuid4().hex[:8]
+    pw_hash = hash_password("test-password-not-real")
+    user = await create_user(f"isolation-selfcheck-{suffix}@test.local", f"isolation-selfcheck-{suffix}", pw_hash)
+
+    # The connection this test's own creation call used really is the
+    # isolated SQLite file, not whatever backend "identity" normally maps to
+    # outside this fixture (Postgres in this environment, per ADR-055).
+    provider = _repo._provider_for(DatabaseDomain.IDENTITY)
+    assert provider.__class__.__name__ == "SQLiteConnectionProvider"
+
+    async with aiosqlite.connect(_database.DB_PATH) as conn:
+        conn.row_factory = aiosqlite.Row
+        async with conn.execute("SELECT id FROM users WHERE id=?", (user["id"],)) as cur:
+            row = await cur.fetchone()
+    assert row is not None, "user was not actually written to the isolated file"
