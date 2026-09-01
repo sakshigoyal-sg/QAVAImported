@@ -56,6 +56,15 @@ let _scopedAccount = false;
 // this flag only covers in-page elements allowed_features can't reach.
 let _isScopedDemoAccount = false;
 
+// Demo2 end-to-end journey (config workbook -> 26C impact -> regression
+// suite history): the sample-workbook picker and the 26C-as-default-release
+// behavior below are scoped to this ONE account specifically, not to
+// "any scoped demo account" (_isScopedDemoAccount) — demo1 and any other
+// client-scoped account must render exactly as they did before this
+// journey's work. Set once in _applyFeatureScope(user) on login.
+let _currentUserEmail = '';
+function _isDemo2Account() { return _currentUserEmail === 'demo2@infobeans.com'; }
+
 function getPortalMode() {
   if (_scopedAccount) return 'enterprise';
   return localStorage.getItem('portal_mode') || 'lite';
@@ -300,6 +309,7 @@ function _hasApproveAutomationRole() {
 // Client-scoped demo accounts (e.g. DEMO) carry an `allowed_features` list of
 // nav data-page values. Empty/absent list = full access (every existing user).
 function _applyFeatureScope(user) {
+  _currentUserEmail = user.email || '';
   const allowed = user.allowed_features || [];
   document.querySelectorAll('.nav-item[data-page]').forEach(navEl => {
     const page = navEl.getAttribute('data-page');
@@ -353,7 +363,19 @@ function _applyFeatureScope(user) {
   // in-page trims, just a different theme_variant).
   _isScopedDemoAccount = _scopedAccount;
   if (_isScopedDemoAccount) _applyScopedDemoRestrictions();
+  if (_isDemo2Account()) _applyDemo2JourneyDefaults();
   _applyThemeVariant(user);
+}
+
+// Demo2 end-to-end journey — scoped to demo2@infobeans.com only (see
+// _isDemo2Account above). Sets 26C as the Config Review release default and
+// reveals the 2-workbook sample picker. Every other account, including
+// demo1, is unaffected — neither piece is reachable without this check.
+function _applyDemo2JourneyDefaults() {
+  const releaseSelect = document.getElementById('cr-oracle-release');
+  if (releaseSelect) releaseSelect.value = '26C';
+  const picker = document.getElementById('cr-sample-workbook-picker');
+  if (picker) picker.classList.remove('hidden');
 }
 
 // Phase 8: swaps static/style.css's :root[data-brand="..."] token override
@@ -4555,6 +4577,13 @@ let _crResult     = null;
 function crOnFileSelected(event) {
   const file = event.target.files[0];
   if (!file) return;
+  _crSetSelectedFile(file);
+}
+
+// Shared by manual upload (crOnFileSelected), drag-and-drop, and the demo2
+// sample-workbook picker (crSelectSampleWorkbook) — one place updates the
+// selected-file UI state.
+function _crSetSelectedFile(file) {
   _crFile = file;
   const info = document.getElementById('cr-file-info');
   info.textContent = `${file.name} — ${(file.size / 1024).toFixed(0)} KB`;
@@ -4562,6 +4591,25 @@ function crOnFileSelected(event) {
   document.getElementById('cr-drop-text').textContent = file.name;
   document.getElementById('cr-review-btn').disabled = false;
   document.getElementById('cr-btn-note').textContent = 'Ready to review';
+}
+
+// Demo2 sample-workbook picker — fetches a static pre-authored workbook and
+// feeds it into the exact same selected-file state a manual upload would,
+// so /api/review-config (and everything downstream) is unaffected. Only
+// ever reachable from the demo2-gated picker UI (see
+// _applyDemo2JourneyDefaults) — no new backend route.
+async function crSelectSampleWorkbook(url, filename) {
+  try {
+    const res = await fetch(url);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const blob = await res.blob();
+    const file = new File([blob], filename, {
+      type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+    });
+    _crSetSelectedFile(file);
+  } catch (e) {
+    console.error('[crSelectSampleWorkbook]', e);
+  }
 }
 
 // Drag-and-drop wiring
@@ -4885,7 +4933,9 @@ function crReset() {
   document.getElementById('cr-btn-note').textContent = 'Upload a config workbook to begin';
   const badge = document.getElementById('cr-score-badge');
   if (badge) badge.style.display = 'none';
-  document.getElementById('cr-oracle-release').value = '26B';
+  // Demo2 defaults to 26C (see _applyDemo2JourneyDefaults) — every other
+  // account keeps the existing 26B default.
+  document.getElementById('cr-oracle-release').value = _isDemo2Account() ? '26C' : '26B';
   document.getElementById('cr-release-notes').value = '';
   document.getElementById('cr-gen-tests').checked = true;
   // Reset download bar

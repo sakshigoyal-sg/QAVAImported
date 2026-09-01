@@ -1,3 +1,5 @@
+.dev_verify_last_run
+
 # Python
 __pycache__/
 *.py[cod]

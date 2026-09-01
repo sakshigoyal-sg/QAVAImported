@@ -76,7 +76,7 @@ PRESETS = {
     },
     "demo2": {
         "email": "demo2@infobeans.com",
-        "oracle_release": "26B",
+        "oracle_release": "26C",
         "active_modules": "Core HR, Payroll",
         "config_sheets": {
             "Core HR Setup": [

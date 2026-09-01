@@ -1684,6 +1684,28 @@
         <div id="cr-idle-state">
           <div class="card">
             <div class="card-title">Upload Config Workbook</div>
+
+            <!-- Demo2-only: pick from 2 pre-authored sample workbooks instead of
+                 uploading your own. Hidden by default; shown only for
+                 demo2@infobeans.com via _applyDemo2JourneyDefaults() in portal.js. -->
+            <div id="cr-sample-workbook-picker" class="hidden" style="margin-bottom:14px">
+              <div style="font-size:12px;font-weight:600;color:var(--ib-text-2);margin-bottom:8px">
+                Or connect from a sample config workbook
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+                <div class="card" style="cursor:pointer;padding:12px;margin:0"
+                     onclick="crSelectSampleWorkbook('/sample_data/demo2_core_hr_payroll_workbook.xlsx','Core_HR_Payroll_Config_Workbook.xlsx')">
+                  <div style="font-weight:600;font-size:13px">Core HR &amp; Payroll</div>
+                  <div style="font-size:11px;color:var(--ib-text-2);margin-top:2px">Position hierarchy, approval workflow, pay run setup</div>
+                </div>
+                <div class="card" style="cursor:pointer;padding:12px;margin:0"
+                     onclick="crSelectSampleWorkbook('/sample_data/demo2_procurement_payables_workbook.xlsx','Procurement_Payables_Config_Workbook.xlsx')">
+                  <div style="font-weight:600;font-size:13px">Procurement &amp; Payables</div>
+                  <div style="font-size:11px;color:var(--ib-text-2);margin-top:2px">Approval hierarchy, supplier onboarding, invoice matching</div>
+                </div>
+              </div>
+            </div>
+
             <div class="drop-zone" id="cr-drop-zone" onclick="document.getElementById('cr-file-input').click()">
               <input type="file" id="cr-file-input" accept=".xlsx,.xls,.xlsm" style="display:none" onchange="crOnFileSelected(event)" />
               <div class="drop-icon" id="cr-drop-icon">
