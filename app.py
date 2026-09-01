@@ -9,6 +9,7 @@ import asyncio
 import io
 import json
 import logging
+import math
 import os
 import re
 import time
@@ -21,7 +22,7 @@ from dataclasses import dataclass, field
 from datetime import datetime
 from enum import Enum
 from pathlib import Path
-from typing import Optional
+from typing import List, Optional
 
 from dotenv import load_dotenv
 load_dotenv(Path(__file__).parent / ".env")
@@ -35,7 +36,7 @@ from fastapi import BackgroundTasks, Depends, FastAPI, File, Form, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel, Field, field_validator
+from pydantic import BaseModel, Field, ValidationError, field_validator
 from typing import Literal
 
 import core.database as _db
@@ -172,6 +173,23 @@ class Job:
 JOB_STORE: dict[str, Job] = {}
 
 
+def _track_job(job: "Job", user_id: int) -> None:
+    """Wave 1 Packet 1.5 (ADR-056): the one place a new job gets registered.
+    Adds JOB_STORE (unchanged — still the live source of truth for progress/
+    log/results) and, best-effort, a durable envelope row (core/job_queue.py)
+    so a process killed mid-job can be recovered as a clean 'failed' entry
+    on next startup instead of silently vanishing from /history. Every
+    _track_job(job, current_user["id"]) write site in this file should go through this
+    function instead of assigning directly."""
+    JOB_STORE[job.job_id] = job
+    if settings.enable_durable_job_queue:
+        async def _mark():
+            from core.job_queue import mark_job_running
+            job_type_str = job.job_type.value if hasattr(job.job_type, "value") else str(job.job_type)
+            await mark_job_running(job.job_id, job_type_str, user_id, job.params)
+        asyncio.create_task(_mark())
+
+
 @dataclass
 class SubJobResult:
     filename: str
@@ -275,6 +293,137 @@ _API_KEY_RE = re.compile(
     r'sk-ant-api\S+|sk-ant-\S+|gsk_\S+|sk-or-v1-\S+|AIza\S+',
     re.IGNORECASE
 )
+# Pre-push hardening: known-provider key prefixes above only redact a
+# credential the codebase recognizes by shape. An HTTP client exception
+# (requests/httpx/an SDK's own error string) commonly embeds the request's
+# actual Authorization header verbatim — "Authorization: Bearer <token>" or
+# "Authorization: Basic <credentials>" — regardless of which provider or
+# token shape it is. This pattern redacts the credential portion of any
+# such header found in error text, independent of _API_KEY_RE's provider
+# allowlist.
+_AUTH_HEADER_RE = re.compile(
+    r'(authorization["\']?\s*[:=]\s*["\']?)(bearer|basic|token)\s+[^\s"\',)}]+',
+    re.IGNORECASE
+)
+
+
+_SCOPE_PROVENANCE_MAX_ITEMS = 25   # reasonable item-count limit per bucket
+_SCOPE_PROVENANCE_MAX_LEN = 80      # reasonable per-value length limit — every
+                                     # real Oracle module/alias name is well
+                                     # under this (longest canonical entries in
+                                     # data/oracle_module_registry.json are
+                                     # ~30 chars)
+_SCOPE_PROVENANCE_PATH_RE = re.compile(r"[\\/]")
+_SCOPE_PROVENANCE_CREDENTIAL_RE = re.compile(
+    r"(sk-|gsk_|AKIA|Bearer\s|authorization|api[_-]?key|apikey|secret|password|token)",
+    re.IGNORECASE,
+)
+
+
+def _classify_scope_candidate(raw: str):
+    """Packet 1E correction (independent-review finding #2) — classifies
+    ONE raw scope-input token as either a verified canonical Oracle module
+    (resolved through core.knowledge_service.resolve_module(), the SAME
+    governed module/alias registry _apply_client_context already relies on
+    elsewhere in this pipeline — never a bespoke mapping) or an unverified
+    label, or drops it outright. Returns (canonical_module_or_None,
+    unverified_label_or_None) — never both non-None. Blank, oversized,
+    path-shaped (contains / or \\), or credential/secret-shaped values are
+    dropped entirely — not even kept as an 'unverified label' — since
+    those shapes indicate the value never belonged in a module-scope field
+    at all, not merely that it failed to resolve."""
+    value = (raw or "").strip()
+    if not value or len(value) > _SCOPE_PROVENANCE_MAX_LEN:
+        return None, None
+    if _SCOPE_PROVENANCE_PATH_RE.search(value) or _SCOPE_PROVENANCE_CREDENTIAL_RE.search(value):
+        return None, None
+    from core.knowledge_service import resolve_module
+    canonical, _pillar = resolve_module(value)
+    if canonical:
+        return canonical, None
+    return None, value
+
+
+def _sanitize_scope_modules(raw_values) -> dict:
+    """Fail-closed sanitization for one scope-input bucket (the user-typed
+    active_modules field, or a workbook's detected module tags). Never
+    persists a raw value verbatim as a 'verified module' — only a name the
+    governed registry actually resolves ends up in verified_modules;
+    anything else that's at least shape-safe (not blank/oversized/path
+    -shaped/credential-shaped) is kept separately in unverified_labels,
+    explicitly NOT presented as a confirmed Oracle module. Case
+    -insensitively deduplicated, alphabetically capped at
+    _SCOPE_PROVENANCE_MAX_ITEMS per bucket."""
+    verified: dict = {}
+    unverified: dict = {}
+    for raw in raw_values:
+        canonical, label = _classify_scope_candidate(raw)
+        if canonical:
+            verified.setdefault(canonical.lower(), canonical)
+        elif label:
+            unverified.setdefault(label.lower(), label)
+    return {
+        "verified_modules": sorted(verified.values())[:_SCOPE_PROVENANCE_MAX_ITEMS],
+        "unverified_labels": sorted(unverified.values())[:_SCOPE_PROVENANCE_MAX_ITEMS],
+    }
+
+
+def _compute_scope_provenance(active_modules_raw: str, config_derived_modules: set) -> dict:
+    """Packet 1E — pure, stateless split of the two module-scope inputs
+    that /impact/analyze and /enterprise/impact are about to union together
+    into one active_modules string. Called BEFORE that union (never after —
+    once merged, the two provenances are no longer separable). Every
+    candidate is routed through _sanitize_scope_modules() (independent
+    -review finding #2 correction): only names the governed Oracle module
+    registry actually resolves are ever labeled a verified module; anything
+    else shape-safe is kept as an explicitly unverified label; anything
+    path-shaped or credential/secret-shaped is dropped outright. By
+    construction this can never contain file paths, credentials, API keys,
+    authorization values, or raw workbook cell content — every value is
+    independently validated here, not merely inherited from callers that
+    happen not to pass those today. Does not affect active_modules,
+    active_modules_source, or any analysis computation — purely additive
+    metadata for the Impact Analysis Detail page."""
+    user_input = _sanitize_scope_modules(m.strip() for m in active_modules_raw.split(",") if m.strip())
+    workbook_input = _sanitize_scope_modules(config_derived_modules)
+    return {
+        "user_selected_modules": user_input["verified_modules"],
+        "user_selected_unverified_labels": user_input["unverified_labels"],
+        "workbook_detected_modules": workbook_input["verified_modules"],
+        "workbook_detected_unverified_labels": workbook_input["unverified_labels"],
+    }
+
+
+def _build_persisted_job_params(params: dict, scope_provenance: dict) -> dict:
+    """Packet 1E correction (independent-review finding #1) — the RAW
+    `active_modules` form-field text was still landing verbatim in the
+    persisted Job.params (and therefore job_history.params_json) even
+    though scope_provenance itself was already sanitized: `_safe_params()`
+    only redacts values for KEY names that look sensitive (key/token/
+    secret/password), it does nothing to the CONTENTS of a plain field
+    like `active_modules` — so a user pasting a real API key or a
+    filesystem path directly into that field persisted it unsanitized
+    forever, in a field nothing else was ever scrubbing.
+
+    Returns a COPY of `params` for persistence only — `active_modules` is
+    replaced with a display string reconstructed exclusively from
+    scope_provenance's already-sanitized lists (verified modules AND
+    shape-safe unverified labels — never the raw text), or the key is
+    dropped entirely if nothing safe survived sanitization. The caller's
+    own `params` dict (passed separately to run_impact_job for the actual
+    analysis) is never touched — analyzer runtime behavior is unchanged."""
+    persisted = dict(params)
+    safe_names = sorted({
+        *scope_provenance.get("user_selected_modules", []),
+        *scope_provenance.get("user_selected_unverified_labels", []),
+        *scope_provenance.get("workbook_detected_modules", []),
+        *scope_provenance.get("workbook_detected_unverified_labels", []),
+    })
+    if safe_names:
+        persisted["active_modules"] = ", ".join(safe_names)
+    else:
+        persisted.pop("active_modules", None)
+    return persisted
 
 
 def _safe_params(params: dict) -> dict:
@@ -287,10 +436,18 @@ def _safe_params(params: dict) -> dict:
 
 
 def _sanitize_error(msg: str) -> str:
-    """Strip API key patterns from error strings before storing or returning."""
+    """Strip API key and Authorization-header patterns from error strings
+    before storing or returning them. Used for job.error/job.message
+    everywhere, and — per the pre-push hardening review — for every write
+    to execution_runs.observed_message (see run_execution_job and
+    run_flow_execution_job below), which previously stored raw exception
+    text (str(e)) unsanitized even though the parallel job.error field on
+    the same exception was already redacted."""
     if not msg:
         return msg
-    return _API_KEY_RE.sub("[REDACTED]", str(msg))
+    s = _API_KEY_RE.sub("[REDACTED]", str(msg))
+    s = _AUTH_HEADER_RE.sub(lambda m: f"{m.group(1)}{m.group(2)} [REDACTED]", s)
+    return s
 
 
 def _resolve_release_phase(project: dict) -> Optional[str]:
@@ -890,6 +1047,15 @@ async def run_impact_job(job_id: str, release_text: str, params: dict, user_id: 
             f"Analysis complete: {stats.get('total_impacted_modules', 0)} modules impacted. Building reports..."
         )
 
+        # Packet 1E — pass the request-time scope-provenance capture through
+        # into the persisted analysis dict (build_impact_json wraps this
+        # verbatim), so the Impact Analysis Detail page can read it back for
+        # any historical job, not just the in-session one. Purely additive:
+        # every other key in impact_data is exactly what analyze_release_impact
+        # returned, unchanged.
+        if params.get("scope_provenance"):
+            impact_data["scope_provenance"] = params["scope_provenance"]
+
         # ── Step 3: Build Excel + JSON + Word concurrently ──
         elapsed = time.time() - start_time
         excel_path, json_path, word_path = await asyncio.gather(
@@ -1078,8 +1244,56 @@ async def run_execution_job(job_id: str, run_id: str, project_id: int, tc_entity
                 force_fail_message=definition.get("force_fail_message") or "",
             )
 
+        # Wave 2 Packet 2.2 (ADR-043/060): environment capability-ceiling
+        # enforcement — gated behind ENABLE_ENVIRONMENT_CAPABILITY_GATE
+        # (default false: no environment_profiles rows exist yet for any
+        # live project, so enforcing before profiles are seeded would
+        # reject every real execution). When on: resolve the environment
+        # profile this run is bound to, and reject BEFORE dispatching the
+        # adapter if the effective capability level doesn't clear L3 — this
+        # route's own EXECUTE_AUTOMATION RBAC dependency already ran before
+        # this background task was even scheduled, so caller_can_execute is
+        # always True here; the gate still models it explicitly for
+        # defense-in-depth and so the check reads the same at every call site.
+        if settings.enable_environment_capability_gate:
+            from core.audit import audit_log, AuditEvent
+            from core.capability_gate import authorize_execution
+            env_profile = await _db.get_environment_profile_by_name(project_id, environment)
+            if not env_profile:
+                _update_job(job, JobStatus.FAILED, 100, f"No environment profile named '{environment}' for this project.")
+                job.error = f"No active environment profile named '{environment}' is configured for this project."
+                job.result = {"run_id": run_id, "overall_status": "ABORTED"}
+                await _db.upsert_job(job, user_id)
+                audit_log(AuditEvent.PERMISSION_DENIED, user_id=user_id, project_id=str(project_id),
+                          resource_id=run_id, metadata={"reason": "no matching environment profile", "environment": environment})
+                return
+            descriptor = adapter.discover_capabilities()
+            from dataclasses import asdict as _asdict
+            gate_result = authorize_execution(
+                environment_profile=env_profile,
+                adapter_descriptor=_asdict(descriptor),
+                caller_can_execute=True,
+                action_class=definition.get("action_class", "default"),
+                fusion_execution_enabled=settings.enable_fusion_execution,
+            )
+            if not gate_result.ok:
+                _update_job(job, JobStatus.FAILED, 100, f"Execution blocked by capability gate: {gate_result.reason}")
+                job.error = gate_result.reason
+                job.result = {"run_id": run_id, "overall_status": "ABORTED"}
+                await _db.upsert_job(job, user_id)
+                audit_log(AuditEvent.PERMISSION_DENIED, user_id=user_id, project_id=str(project_id),
+                          resource_id=run_id, metadata={"reason": gate_result.reason, "environment": environment})
+                return
+
         _update_job(job, JobStatus.ANALYZING, 30, "Running automated test steps...")
-        result = await asyncio.to_thread(run_execution, run_id, executable_test, adapter, artifact_dir)
+        result = await asyncio.to_thread(run_execution, run_id, executable_test, adapter, artifact_dir,
+                                          None, str(project_id))
+        # Pre-push hardening: automation/runner.py can set observed_message
+        # from a raw caught exception (str(e)) or a step's error_message,
+        # either of which may embed request/auth details. Sanitize once
+        # here so every downstream use (complete_execution_run below AND
+        # create_execution_record's notes=) gets the redacted value.
+        result["observed_message"] = _sanitize_error(result.get("observed_message", ""))
 
         _update_job(job, JobStatus.BUILDING, 80, "Recording evidence...")
         for sr in result["step_results"]:
@@ -1162,9 +1376,76 @@ async def run_execution_job(job_id: str, run_id: str, project_id: int, tc_entity
         job.error = _sanitize_error(str(e))
         job.progress = 0
         job.message = f"Failed: {_sanitize_error(str(e))}"
-        await _db.complete_execution_run(run_id=run_id, overall_status="ERROR", observed_message=str(e))
+        await _db.complete_execution_run(run_id=run_id, overall_status="ERROR",
+                                          observed_message=_sanitize_error(str(e)))
         await _db.upsert_job(job, user_id)
         logger.exception(f"[Job {job_id[:8]}] Automated execution job failed: {e}")
+
+
+async def run_flow_execution_job(job_id: str, run_id: str, project_id: int, version_id: int,
+                                  environment: str, user_id: int):
+    """Wave 3 Packet 3.6 (ADR-070) — background wrapper around
+    core.flow_execution_engine.execute_flow_version(), mirroring
+    run_execution_job's exact shape (Job/JOB_STORE tracking here in app.py;
+    authorize+run+persist business logic lives in core/). Deliberately does
+    NOT post to the Knowledge Graph or test_execution_records — those are
+    tc_entity-centric today and a flow version isn't a tc_entity; wiring
+    flow executions into the KG is out of scope for this packet (see
+    docs/DECISIONS.md ADR-070) and can be added later without touching this
+    function's persistence contract."""
+    job = JOB_STORE[job_id]
+    start_time = time.time()
+    try:
+        _update_job(job, JobStatus.ANALYZING, 20, "Authorizing and running flow version...")
+        from core.flow_execution_engine import execute_flow_version
+        result = await execute_flow_version(
+            project_id=project_id, version_id=version_id, run_id=run_id,
+            triggered_by=user_id, environment=environment,
+        )
+        # Pre-push hardening: same rationale as run_execution_job above —
+        # sanitize once here so every downstream use of observed_message
+        # gets the redacted value.
+        result["observed_message"] = _sanitize_error(result.get("observed_message", ""))
+
+        _update_job(job, JobStatus.BUILDING, 80, "Recording evidence...")
+        steps_by_no = {s["step_no"]: s for s in result.get("steps", [])}
+        for sr in result.get("step_results", []):
+            step_def = steps_by_no.get(sr.step_no, {})
+            await _db.create_execution_step(
+                run_id=run_id, step_no=sr.step_no, action=step_def.get("action", ""),
+                target_description=step_def.get("target", ""), status=sr.status,
+                started_at=sr.started_at, completed_at=sr.completed_at,
+                error_message=sr.error_message, screenshot_path=sr.screenshot_path, page_url=sr.page_url,
+            )
+        await _db.complete_execution_run(
+            run_id=run_id, overall_status=result["overall_status"], page_url=result.get("page_url", ""),
+            observed_message=result.get("observed_message", ""),
+            failure_classification=result.get("failure_classification"),
+            failure_classification_source=result.get("failure_classification_source", "SYSTEM"),
+            trace_path=result.get("trace_path", ""), log_path=result.get("log_path", ""),
+        )
+
+        elapsed = time.time() - start_time
+        job.status = JobStatus.COMPLETE
+        job.progress = 100
+        job.message = f"Flow execution {result['overall_status']} in {elapsed:.1f}s"
+        job.completed_at = time.time()
+        job.result = {"run_id": run_id, "overall_status": result["overall_status"]}
+        job.stats = {"overall_status": result["overall_status"], "elapsed_seconds": round(elapsed, 1),
+                     "step_count": len(result.get("step_results", [])),
+                     "failure_classification": result.get("failure_classification")}
+        await _db.upsert_job(job, user_id)
+        logger.info(f"[Job {job_id[:8]}] Flow execution {result['overall_status']} — run {run_id[:8]}")
+
+    except Exception as e:
+        job.status = JobStatus.FAILED
+        job.error = _sanitize_error(str(e))
+        job.progress = 0
+        job.message = f"Failed: {_sanitize_error(str(e))}"
+        await _db.complete_execution_run(run_id=run_id, overall_status="ERROR",
+                                          observed_message=_sanitize_error(str(e)))
+        await _db.upsert_job(job, user_id)
+        logger.exception(f"[Job {job_id[:8]}] Flow execution job failed: {e}")
 
 
 async def run_batch_job(batch_id: str, file_entries: list, params: dict):
@@ -1176,7 +1457,7 @@ async def run_batch_job(batch_id: str, file_entries: list, params: dict):
 
         file_params = {**params, "original_filename": filename}
         sub_job = Job(job_id=job_id, job_type=JobType.TEST_GENERATION, params=_safe_params(file_params))
-        JOB_STORE[job_id] = sub_job
+        _track_job(sub_job, params.get("user_id", 0))
 
         result = SubJobResult(filename=filename, job_id=job_id)
         batch.sub_jobs.append(result)
@@ -1549,6 +1830,45 @@ async def _daily_retrain_loop():
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     await _db.init_db()
+    # Wave 3 Packet 1A (ADR-076): fail CLOSED, not open. If enforcement is
+    # requested (ENFORCE_KB_ELIGIBILITY=true) but legacy kb_tc_index content
+    # hasn't been classified yet, refuse to start rather than silently
+    # serving unfiltered (possibly quarantined) retrieval under a flag that
+    # claims enforcement is on. Must run after init_db() (tables must
+    # exist) and before anything else that could serve a request.
+    if settings.enforce_kb_eligibility:
+        from core.kb_eligibility import check_eligibility_readiness
+        _readiness = await asyncio.to_thread(check_eligibility_readiness)
+        if not _readiness["ready"]:
+            raise RuntimeError(
+                f"ENFORCE_KB_ELIGIBILITY=true but {_readiness['pending_review_count']} "
+                f"kb_tc_index row(s) are still PENDING_REVIEW/unclassified "
+                f"(modules: {list(_readiness['pending_by_module'].keys())}). "
+                f"Run scripts/backfill_kb_eligibility.py --dry-run, resolve every "
+                f"flagged module, then --apply before enabling enforcement. "
+                f"Refusing to start rather than silently serving unfiltered retrieval."
+            )
+        logger.info("KB eligibility enforcement readiness verified — 0 unclassified rows.")
+    # Module-scoped enforcement (KB_ELIGIBILITY_ENFORCED_MODULES) — same
+    # fail-closed posture as the global gate above, scoped per module. Runs
+    # even when the global flag is off; ignored (no-op) when the global
+    # flag is on, since global already covers every module.
+    if not settings.enforce_kb_eligibility and settings.kb_eligibility_enforced_modules:
+        from core.kb_eligibility import get_enforced_modules, check_module_eligibility_readiness
+        _canonical_enforced = sorted(get_enforced_modules())
+        _not_ready = []
+        for _m in _canonical_enforced:
+            _mr = await asyncio.to_thread(check_module_eligibility_readiness, _m)
+            if not _mr["ready"]:
+                _not_ready.append((_m, _mr["pending_review_count"]))
+        if _not_ready:
+            raise RuntimeError(
+                f"KB_ELIGIBILITY_ENFORCED_MODULES lists module(s) that are not yet ready: "
+                f"{_not_ready}. Run scripts/backfill_kb_eligibility.py --dry-run / --apply for "
+                f"each module before enabling module-scoped enforcement. Refusing to start "
+                f"rather than enforcing a module that hasn't been fully classified."
+            )
+        logger.info("KB eligibility module-scoped enforcement readiness verified for: %s", _canonical_enforced)
     # Ensure the fixed internal-user account set exists on THIS machine's DB —
     # portal.db is gitignored runtime state, so every dev machine and every
     # future cloud instance starts empty. Non-destructive upsert; see
@@ -1558,6 +1878,26 @@ async def lifespan(app: FastAPI):
         await ensure_core_accounts()
     except Exception as _seed_err:
         logger.warning("Core account seeding failed (non-fatal): %s", _seed_err)
+    # Wave 1 Packet 1.5 (ADR-056): reclaim jobs orphaned by a process kill
+    # mid-execution. Must run before any new job can be created — nothing
+    # can legitimately be 'running' the instant this fresh process boots, so
+    # every such row belongs to the previous process. Best-effort: a no-op
+    # (empty list) if the durable job queue is disabled or PostgreSQL is
+    # unreachable.
+    try:
+        if settings.enable_durable_job_queue:
+            from core.job_queue import reclaim_orphaned_jobs
+            orphaned = await reclaim_orphaned_jobs()
+            for _o in orphaned:
+                await _db.insert_orphaned_job_history(
+                    job_id=_o["job_id"], user_id=_o["user_id"], job_type=_o["job_type"],
+                    params=_o["params"], error_message="Interrupted by server restart",
+                )
+            if orphaned:
+                logger.warning("Reclaimed %d job(s) orphaned by a prior process kill: %s",
+                                len(orphaned), [o["job_id"] for o in orphaned])
+    except Exception as _orphan_err:
+        logger.warning("Orphaned-job recovery failed (non-fatal): %s", _orphan_err)
     asyncio.create_task(cleanup_old_jobs())
     asyncio.create_task(_daily_retrain_loop())
     logger.info("Oracle Fusion AI Portal started.")
@@ -1661,6 +2001,16 @@ async def cost_and_rate_gate(request: Request, call_next):
 
 @app.get("/health")
 async def health():
+    """Unauthenticated infrastructure health check — deliberately minimal.
+    Pre-push hardening: this route previously also returned KB-eligibility
+    governance internals (which modules are unready, pending-review counts,
+    the full affected-module list) to ANY unauthenticated caller. That
+    detail now lives behind GET /api/admin/kb/eligibility-health (RBAC:
+    Permission.MANAGE_INGESTION), the same gate every other KB admin route
+    in this file uses. A basic infra check doesn't need that detail anyway:
+    lifespan() already refuses to boot the process at all (see below) if
+    enforcement is on for an unready scope, so a 200 here already implies
+    eligibility was fine at startup."""
     return {
         "status": "ok",
         "version": "1.3.0",
@@ -1913,7 +2263,7 @@ async def upload_document(
     }
 
     job = Job(job_id=job_id, job_type=JobType.TEST_GENERATION, params=_safe_params(params), project_id=project_id)
-    JOB_STORE[job_id] = job
+    _track_job(job, current_user["id"])
 
     background_tasks.add_task(run_generation_job, job_id, file_path, params, current_user["id"])
 
@@ -2033,6 +2383,16 @@ async def analyze_impact(
 
     # text_content may be empty — analyzer handles this by using AI's built-in release knowledge
 
+    # Packet 1E (ADR pending) — capture scope provenance BEFORE the merge
+    # below collapses it into one string. Purely additive metadata for the
+    # Impact Analysis Detail page's "Analysis Scope" card: which modules
+    # came from the user's own typed active_modules field vs. which were
+    # detected in an uploaded config workbook. Never fed back into
+    # active_modules_source/_apply_client_context/_classify_impact_confidence
+    # — those remain exactly as before. Only ever module-name strings, never
+    # file paths, credentials, or workbook cell content.
+    scope_provenance = _compute_scope_provenance(active_modules, config_derived_modules)
+
     # Merge config-derived modules into the explicit active_modules field
     # (union, never overwrites what the user already typed) — this is what
     # lets _apply_client_context's "explicit" source path classify these
@@ -2050,11 +2410,13 @@ async def analyze_impact(
         "model": model.strip() or None,
         "notify_webhook": notify_webhook.strip() or None,
         "active_modules": active_modules.strip(),
+        "scope_provenance": scope_provenance,
         "user_id": current_user["id"],
     }
 
-    job = Job(job_id=job_id, job_type=JobType.IMPACT_ANALYSIS, params=_safe_params(params), project_id=project_id)
-    JOB_STORE[job_id] = job
+    persisted_params = _build_persisted_job_params(params, scope_provenance)
+    job = Job(job_id=job_id, job_type=JobType.IMPACT_ANALYSIS, params=_safe_params(persisted_params), project_id=project_id)
+    _track_job(job, current_user["id"])
 
     background_tasks.add_task(run_impact_job, job_id, text_content, params, current_user["id"])
 
@@ -2120,7 +2482,7 @@ async def upload_video(
     }
 
     job = Job(job_id=job_id, job_type=JobType.VIDEO_ANALYSIS, params=_safe_params(params), project_id=project_id)
-    JOB_STORE[job_id] = job
+    _track_job(job, current_user["id"])
     background_tasks.add_task(run_video_job, job_id, file_path, params, current_user["id"])
 
     logger.info(f"[Job {job_id[:8]}] VIDEO — file={file.filename}, provider={provider}, size={size_mb:.1f}MB")
@@ -2187,7 +2549,7 @@ async def enterprise_generate(
     }
 
     job = Job(job_id=job_id, job_type=JobType.TEST_GENERATION, params=_safe_params(params), project_id=project_id)
-    JOB_STORE[job_id] = job
+    _track_job(job, current_user["id"])
 
     background_tasks.add_task(
         run_enterprise_generation_job, job_id, contents, file.filename, params, current_user["id"]
@@ -2267,6 +2629,11 @@ async def enterprise_impact(
         if parsed_texts:
             text_content = "\n\n".join(parsed_texts)
 
+    # Packet 1E — same scope-provenance capture as /impact/analyze, before
+    # the same kind of merge, so the Impact Analysis Detail page behaves
+    # identically for both entry points (they share run_impact_job).
+    scope_provenance = _compute_scope_provenance(active_modules, config_derived_modules)
+
     if config_derived_modules:
         existing = {m.strip() for m in active_modules.split(",") if m.strip()}
         active_modules = ", ".join(sorted(existing | config_derived_modules))
@@ -2278,10 +2645,12 @@ async def enterprise_impact(
         "user_id": current_user["id"],
         "enterprise": True,
         "active_modules": active_modules.strip(),
+        "scope_provenance": scope_provenance,
     }
 
-    job = Job(job_id=job_id, job_type=JobType.IMPACT_ANALYSIS, params=_safe_params(params))
-    JOB_STORE[job_id] = job
+    persisted_params = _build_persisted_job_params(params, scope_provenance)
+    job = Job(job_id=job_id, job_type=JobType.IMPACT_ANALYSIS, params=_safe_params(persisted_params))
+    _track_job(job, current_user["id"])
 
     background_tasks.add_task(run_enterprise_impact_job, job_id, text_content, params, current_user["id"])
 
@@ -2327,7 +2696,7 @@ async def enterprise_video(
     }
 
     job = Job(job_id=job_id, job_type=JobType.VIDEO_ANALYSIS, params=_safe_params(params), project_id=project_id)
-    JOB_STORE[job_id] = job
+    _track_job(job, current_user["id"])
 
     background_tasks.add_task(run_enterprise_video_job, job_id, contents, file.filename, params, current_user["id"])
 
@@ -2385,7 +2754,7 @@ async def fdd_generate(
     }
 
     job = Job(job_id=job_id, job_type=JobType.FDD_GENERATION, params=_safe_params(params))
-    JOB_STORE[job_id] = job
+    _track_job(job, current_user["id"])
     background_tasks.add_task(run_fdd_job, job_id, file_entries, params, current_user["id"])
 
     logger.info(f"[FDD {job_id[:8]}] Started — {len(file_entries)} files, provider={provider}")
@@ -2431,7 +2800,7 @@ async def enterprise_fdd_generate(
     }
 
     job = Job(job_id=job_id, job_type=JobType.FDD_GENERATION, params=_safe_params(params))
-    JOB_STORE[job_id] = job
+    _track_job(job, current_user["id"])
     background_tasks.add_task(
         run_enterprise_fdd_job, job_id, file_bytes_list, params, current_user["id"]
     )
@@ -2446,9 +2815,81 @@ async def enterprise_fdd_generate(
 # ─── Status & Download (shared) ───────────────────────────────────────────────
 
 def _assert_job_owner(job: "Job", current_user: dict) -> None:
-    """Raise 403 if the job does not belong to the requesting user."""
+    """Raise 403 if the job does not belong to the requesting user. Used by
+    every job-mutation route (cancel, retry, approve, ...) — deliberately
+    UNCHANGED and NOT reused for the two read routes below, which have a
+    broader, project-visibility-aware rule (see _authorize_job_artifact_read).
+    Widening mutation authorization is out of scope for that correction."""
     if job.params.get("user_id") != current_user["id"]:
         raise HTTPException(status_code=403, detail="Access denied: this job belongs to another user.")
+
+
+async def _authorize_job_artifact_read(job_id: str, current_user: dict) -> dict:
+    """Packet 1E correction — the ONE shared authorization + normalization
+    point for reading a persisted job's artifacts, used by BOTH
+    GET /api/jobs/{job_id}/summary and GET /download/{job_id}. Previously
+    each route re-implemented its own plain owner-only check, which didn't
+    account for the SAME project-visibility rule
+    GET /api/copilot/projects/{id}/jobs (a project's Analysis History
+    listing) already grants org_admin/super_admin — so an org_admin could
+    see a "View Details" button for a job whose project they can legally
+    view, then get a bare 403 on click. This closes that gap by applying
+    the identical rule the Analysis History listing already uses
+    (core.database.get_project_for_user), rather than inventing a new one.
+
+    Rule:
+      1. The job's own owner may always read it.
+      2. If the job has a project_id, any user who can view that project
+         via get_project_for_user() (owner, same-org org_admin, or
+         super_admin — see core/database.py::_project_visibility_where)
+         may also read it. Cross-organization users get None back from
+         get_project_for_user() and fall through to the 403 below —
+         exactly the same block get_project_for_user() already enforces
+         everywhere else it's used.
+      3. A job with NO project_id stays owner-only, full stop — there is
+         no project-visibility rule to extend to it, and this deliberately
+         does NOT add a blanket super_admin bypass for that case (no
+         existing platform policy grants one; see docs/DECISIONS.md).
+
+    Returns one normalized dict regardless of whether the job is still
+    in-memory (JOB_STORE) or only in the durable job_history table:
+    {job_id, job_type, status, project_id, output_excel_path,
+     output_json_path, output_word_path, output_pdf_path, stats}.
+    Raises 404 if the job doesn't exist at all, 403 if it exists but this
+    user may not read it — the caller (either route) never needs to
+    duplicate either check."""
+    job = JOB_STORE.get(job_id)
+    if job:
+        owner_id = job.params.get("user_id")
+        project_id = job.project_id
+        normalized = {
+            "job_id": job_id, "job_type": job.job_type, "status": job.status,
+            "project_id": project_id,
+            "output_excel_path": job.output_excel_path, "output_json_path": job.output_json_path,
+            "output_word_path": job.output_word_path, "output_pdf_path": job.output_pdf_path,
+            "stats": job.stats if job.status == JobStatus.COMPLETE else {},
+        }
+    else:
+        row = await _db.get_job_by_id(job_id)
+        if not row:
+            raise HTTPException(status_code=404, detail="Job not found.")
+        owner_id = row["user_id"]
+        project_id = row["project_id"]
+        normalized = {
+            "job_id": job_id, "job_type": row["job_type"], "status": row["status"],
+            "project_id": project_id,
+            "output_excel_path": row["output_excel_path"], "output_json_path": row["output_json_path"],
+            "output_word_path": row["output_word_path"], "output_pdf_path": row["output_pdf_path"],
+            "stats": json.loads(row["stats_json"] or "{}"),
+        }
+
+    if owner_id == current_user["id"]:
+        return normalized
+    if project_id is not None:
+        project = await _db.get_project_for_user(project_id, current_user)
+        if project:
+            return normalized
+    raise HTTPException(status_code=403, detail="Access denied: you do not have permission to view this job.")
 
 
 @app.get("/status/{job_id}")
@@ -2522,7 +2963,7 @@ async def retry_failed_chunks(
         "retry_of": job_id,
     }
     job = Job(job_id=new_job_id, job_type=JobType.TEST_GENERATION, params=_safe_params(retry_params))
-    JOB_STORE[new_job_id] = job
+    _track_job(job, current_user["id"])
 
     background_tasks.add_task(run_retry_failed_job, new_job_id, failed_frs, retry_params, current_user["id"])
 
@@ -2778,7 +3219,7 @@ async def generate_from_process_map(
         "user_id": current_user["id"],
     }
     job = Job(job_id=new_job_id, job_type=JobType.TEST_GENERATION, params=_safe_params(gen_params), project_id=orig_project_id)
-    JOB_STORE[new_job_id] = job
+    _track_job(job, current_user["id"])
 
     background_tasks.add_task(run_process_map_generate_job, new_job_id, job_id, fr_ids, gen_params, current_user["id"])
 
@@ -2912,26 +3353,10 @@ async def download_file(job_id: str, format: str = "excel", current_user: dict =
     if format not in _DOWNLOAD_MEDIA_TYPES:
         raise HTTPException(status_code=400, detail="format must be 'excel', 'json', 'word', or 'pdf'.")
 
-    job = JOB_STORE.get(job_id)
-    if job:
-        _assert_job_owner(job, current_user)
-        if job.status != JobStatus.COMPLETE:
-            raise HTTPException(status_code=400, detail=f"Job is not complete (status: {job.status}).")
-        path = getattr(job, _DOWNLOAD_PATH_ATTRS[format])
-    else:
-        # JOB_STORE is in-memory only and is wiped on every server restart —
-        # History (backed by job_history in the DB) still lists old jobs as
-        # downloadable, but this route used to only ever check JOB_STORE, so
-        # any job older than the current server process 404'd here even
-        # though its output files are still sitting on disk untouched.
-        row = await _db.get_job_by_id(job_id)
-        if not row:
-            raise HTTPException(status_code=404, detail="Job not found.")
-        if row["user_id"] != current_user["id"]:
-            raise HTTPException(status_code=403, detail="Access denied: this job belongs to another user.")
-        if row["status"] != JobStatus.COMPLETE.value:
-            raise HTTPException(status_code=400, detail=f"Job is not complete (status: {row['status']}).")
-        path = row[_DOWNLOAD_PATH_ATTRS[format]]
+    artifact = await _authorize_job_artifact_read(job_id, current_user)
+    if artifact["status"] not in (JobStatus.COMPLETE, JobStatus.COMPLETE.value):
+        raise HTTPException(status_code=400, detail=f"Job is not complete (status: {artifact['status']}).")
+    path = artifact[_DOWNLOAD_PATH_ATTRS[format]]
 
     if not path or not os.path.exists(path):
         raise HTTPException(status_code=404, detail="Output file not found. It may have expired.")
@@ -2943,6 +3368,26 @@ async def download_file(job_id: str, format: str = "excel", current_user: dict =
         filename=filename,
         headers={"Content-Disposition": f'attachment; filename="{filename}"'},
     )
+
+
+@app.get("/api/jobs/{job_id}/summary")
+async def get_job_summary(job_id: str, current_user: dict = Depends(get_current_user)):
+    """Packet 1E — durable, self-contained data source for the Impact
+    Analysis Detail page: the same shared authorization + dual JOB_STORE/
+    job_history lookup download_file() above uses, exposing only
+    already-persisted, already-computed fields (stats/has_json) — no new
+    computation. Lets the detail page refresh its stat tiles from a
+    durable source even when called with no caller-supplied context (e.g.
+    a direct link, or a session where the row's in-memory stats were never
+    cached)."""
+    artifact = await _authorize_job_artifact_read(job_id, current_user)
+    return {
+        "job_id": artifact["job_id"],
+        "job_type": artifact["job_type"],
+        "status": artifact["status"],
+        "stats": artifact["stats"],
+        "has_json": bool(artifact["output_json_path"] and os.path.exists(artifact["output_json_path"])),
+    }
 
 
 @app.post("/api/fdd/{job_id}/approve")
@@ -3655,6 +4100,7 @@ async def batch_upload(
         "api_key": api_key.strip(),
         "model": model.strip() or None,
         "notify_webhook": notify_webhook.strip() or None,
+        "user_id": current_user["id"],
     }
 
     batch = BatchJob(batch_id=batch_id, params=_safe_params(params))
@@ -4505,7 +4951,7 @@ async def scenario_generate(
               "doc_type": "SCENARIO_BUILDER", "notify_webhook": notify_webhook.strip(),
               "user_id": current_user["id"]}
     job = Job(job_id=job_id, job_type=JobType.TEST_GENERATION, params=_safe_params(params))
-    JOB_STORE[job_id] = job
+    _track_job(job, current_user["id"])
     await _db.upsert_job(job, current_user["id"])
     background_tasks.add_task(run_scenario_job_with_fallback, job_id, params, current_user["id"])
     logger.info(f"[Job {job_id[:8]}] SCENARIO started — module={module}, objective={objective[:60]}")
@@ -4538,7 +4984,7 @@ async def enterprise_scenario_generate(
               "doc_type": "SCENARIO_BUILDER", "notify_webhook": notify_webhook.strip(),
               "user_id": current_user["id"], "enterprise": True}
     job = Job(job_id=job_id, job_type=JobType.TEST_GENERATION, params=_safe_params(params))
-    JOB_STORE[job_id] = job
+    _track_job(job, current_user["id"])
     await _db.upsert_job(job, current_user["id"])
     background_tasks.add_task(run_enterprise_scenario_job, job_id, params, current_user["id"])
     logger.info(f"[Enterprise {job_id[:8]}] SCENARIO started — module={module}, objective={objective[:60]}")
@@ -4567,7 +5013,7 @@ async def nextgen_generate_from_release(
               "doc_type": "RELEASE_KNOWLEDGE", "notify_webhook": notify_webhook.strip(),
               "user_id": current_user["id"]}
     job = Job(job_id=job_id, job_type=JobType.TEST_GENERATION, params=_safe_params(params))
-    JOB_STORE[job_id] = job
+    _track_job(job, current_user["id"])
     await _db.upsert_job(job, current_user["id"])
     background_tasks.add_task(run_generation_from_release_job, job_id, params, impact_context.strip(), current_user["id"])
     logger.info(f"[Job {job_id[:8]}] RELEASE_TC started — release={oracle_release}, module={module}")
@@ -4588,7 +5034,7 @@ async def enterprise_nextgen_generate_from_release(
               "doc_type": "RELEASE_KNOWLEDGE", "notify_webhook": notify_webhook.strip(),
               "user_id": current_user["id"], "enterprise": True}
     job = Job(job_id=job_id, job_type=JobType.TEST_GENERATION, params=_safe_params(params))
-    JOB_STORE[job_id] = job
+    _track_job(job, current_user["id"])
     await _db.upsert_job(job, current_user["id"])
     background_tasks.add_task(run_enterprise_generation_from_release_job, job_id, params, impact_context.strip(), current_user["id"])
     logger.info(f"[Enterprise {job_id[:8]}] RELEASE_TC started — release={oracle_release}, module={module}")
@@ -5018,7 +5464,7 @@ async def copilot_execute_automation(
     job_id = str(uuid.uuid4())
     job = Job(job_id=job_id, job_type=JobType.AUTOMATED_EXECUTION,
               params=_safe_params({"run_id": run_id, "tc_entity_id": tc_entity_id}), project_id=project_id)
-    JOB_STORE[job_id] = job
+    _track_job(job, current_user["id"])
     background_tasks.add_task(run_execution_job, job_id, run_id, project_id, tc_entity_id,
                                definition, environment, current_user["id"])
 
@@ -5243,6 +5689,761 @@ async def copilot_release_assurance(
     }
 
 
+# ── Environment Profiles (Wave 2 Packet 2.2, ADR-043/060) ───────────────────────
+
+class EnvironmentProfileCreate(BaseModel):
+    name: str
+    environment_type: str = "test"
+    oracle_base_url: str = ""
+    oracle_release: str = ""
+    credential_ref: str = ""          # a reference/id into a secret store — never a raw secret value
+    capability_level: str = "L0"
+    allowed_adapter: str = ""
+    allowed_action_classes: list[str] = []
+
+
+@app.get("/api/copilot/projects/{project_id}/environments")
+async def copilot_list_environment_profiles(
+    project_id: int,
+    current_user: dict = Depends(get_current_user),
+):
+    project = await _db.get_project_for_user(project_id, current_user)
+    if not project:
+        raise HTTPException(404, "Project not found")
+    profiles = await _db.list_environment_profiles(project_id)
+    # credential_ref is a reference/id, never a secret value (enforced at
+    # write time by this route's own validation below) — safe to include
+    # in the response as-is, matching the exit proof's "references appear,
+    # secrets never do" requirement.
+    return profiles
+
+
+@app.post("/api/copilot/projects/{project_id}/environments", status_code=201)
+async def copilot_create_environment_profile(
+    project_id: int,
+    body: EnvironmentProfileCreate,
+    current_user: dict = Depends(require_permission(Permission.APPROVE_AUTOMATION)),
+):
+    """RBAC-gated the same as automation-suite creation (project_admin+) —
+    ADR-060 reuses APPROVE_AUTOMATION rather than adding a new permission,
+    since both are 'approve something that lets automation touch a real
+    Oracle environment' decisions at the same trust tier."""
+    from automation.adapter_base import CAPABILITY_LEVELS
+    project = await _db.get_project(project_id, current_user["id"])
+    if not project:
+        raise HTTPException(404, "Project not found")
+    if body.capability_level not in CAPABILITY_LEVELS:
+        raise HTTPException(422, f"capability_level must be one of {CAPABILITY_LEVELS}")
+    if body.capability_level == "L4":
+        raise HTTPException(422, "L4 is prohibited — no L4 execution path exists")
+    if len(body.credential_ref) > 200 or "\n" in body.credential_ref:
+        # Not a secrets scanner — a shape sanity check only, so an obvious
+        # paste-a-raw-token-here mistake doesn't slip through silently. A raw
+        # credential value is the caller's responsibility not to send here;
+        # this table is documented and designed to hold a reference only.
+        raise HTTPException(422, "credential_ref looks too long/complex to be a reference id")
+    profile = await _db.create_environment_profile(
+        project_id=project_id, organization_id=project.get("org_id"), name=body.name,
+        environment_type=body.environment_type, oracle_base_url=body.oracle_base_url,
+        oracle_release=body.oracle_release, credential_ref=body.credential_ref,
+        capability_level=body.capability_level, allowed_adapter=body.allowed_adapter,
+        allowed_action_classes=body.allowed_action_classes, created_by=current_user["id"],
+    )
+    from core.audit import audit_log, AuditEvent
+    audit_log(AuditEvent.ENVIRONMENT_PROFILE_CREATE, user_id=current_user["id"], project_id=str(project_id),
+              resource_id=str(profile["id"]), metadata={"name": body.name, "capability_level": body.capability_level})
+    return profile
+
+
+@app.post("/api/copilot/projects/{project_id}/environments/{profile_id}/approve")
+async def copilot_approve_environment_profile(
+    project_id: int,
+    profile_id: int,
+    body: dict,
+    current_user: dict = Depends(require_permission(Permission.APPROVE_AUTOMATION)),
+):
+    project = await _db.get_project(project_id, current_user["id"])
+    if not project:
+        raise HTTPException(404, "Project not found")
+    expires_at = (body or {}).get("approval_expires_at")
+    profile = await _db.approve_environment_profile(
+        project_id=project_id, profile_id=profile_id,
+        approval_owner_id=current_user["id"], approval_expires_at=expires_at,
+    )
+    if not profile:
+        raise HTTPException(404, "Environment profile not found")
+    from core.audit import audit_log, AuditEvent
+    audit_log(AuditEvent.ENVIRONMENT_PROFILE_APPROVE, user_id=current_user["id"], project_id=str(project_id),
+              resource_id=str(profile_id), metadata={"approval_expires_at": expires_at})
+    return profile
+
+
+@app.post("/api/copilot/projects/{project_id}/environments/{profile_id}/deactivate")
+async def copilot_deactivate_environment_profile(
+    project_id: int,
+    profile_id: int,
+    current_user: dict = Depends(require_permission(Permission.APPROVE_AUTOMATION)),
+):
+    project = await _db.get_project(project_id, current_user["id"])
+    if not project:
+        raise HTTPException(404, "Project not found")
+    profile = await _db.set_environment_profile_active(
+        project_id=project_id, profile_id=profile_id, is_active=False, updated_by=current_user["id"],
+    )
+    if not profile:
+        raise HTTPException(404, "Environment profile not found")
+    from core.audit import audit_log, AuditEvent
+    audit_log(AuditEvent.ENVIRONMENT_PROFILE_DEACTIVATE, user_id=current_user["id"], project_id=str(project_id),
+              resource_id=str(profile_id))
+    return profile
+
+
+# ── Automation Flow Builder (Wave 3 Packet 3.5, ADR-069) ────────────────────────
+# First real application of ADR-046's page-module pattern
+# (static/pages/flow-builder.js). Routes are a thin HTTP layer over
+# core/automation_flow_engine.py and core/automation_object_repository.py —
+# no business logic lives here, only project-scoping (get_project_for_user
+# for reads, get_project for writes, per backend-api-change.md's checklist)
+# and RBAC tier selection, translating each module's exceptions into the
+# right HTTP status.
+#
+# RBAC tiers: authoring a DRAFT (create/edit/submit) doesn't touch a real
+# Oracle environment, so it's gated at CREATE_JOB (analyst tier) — the same
+# tier test-generation job creation uses. Approving, rejecting, or
+# activating a version is the same class of decision as environment-profile
+# approval (Packet 2.2) — it's what makes a flow eligible to eventually run
+# against Oracle — so those three routes reuse APPROVE_AUTOMATION
+# (project_admin+), matching that precedent's own reasoning.
+#
+# Execution (steps 5-7 of Packet 3.5's exit proof — run through the mock
+# adapter, run in a sandbox, review evidence) is NOT wired here — Packet
+# 3.4 built the authorization gate (core/flow_execution_gate.py) but no
+# execution runtime exists yet to dispatch to. No route here claims to run
+# anything.
+
+class AutomationFlowCreate(BaseModel):
+    name: str
+    module: str = ""
+    steps: list = []
+    object_refs: list[int] = []
+    test_data_refs: list = []
+    environment_binding: dict = {}
+    preconditions: list = []
+    assertions: list = []
+    recovery_policy: dict = {}
+    source: str = "manual"
+
+
+class AutomationFlowVersionContentUpdate(BaseModel):
+    steps: Optional[list] = None
+    object_refs: Optional[list[int]] = None
+    test_data_refs: Optional[list] = None
+    environment_binding: Optional[dict] = None
+    preconditions: Optional[list] = None
+    assertions: Optional[list] = None
+    recovery_policy: Optional[dict] = None
+
+
+class AutomationFlowVersionRejectBody(BaseModel):
+    reason: str = ""
+
+
+class FlowGenerateDraftStepsRequest(BaseModel):
+    query: str
+    module: str = ""
+
+
+class FlowGenerateFromScenarioRequest(BaseModel):
+    scenario_text: str
+    module_hint: str = ""
+    release: str = ""
+    provider: str = ""
+    api_key: str = ""
+    model: str = ""
+
+
+class OtmScenarioGenerateFlowRequest(BaseModel):
+    canonical_id: str
+
+
+class AutomationObjectCreate(BaseModel):
+    semantic_name: str
+    oracle_module: str = ""
+    oracle_page: str = ""
+    locator_candidates: list = []
+    redwood_applicable: bool = True
+    classic_applicable: bool = False
+    source: str = "manual"
+
+
+class AutomationObjectLocatorsUpdate(BaseModel):
+    locator_candidates: list
+    fingerprint_metadata: dict = {}
+
+
+@app.get("/api/copilot/projects/{project_id}/flows")
+async def copilot_list_automation_flows(
+    project_id: int,
+    current_user: dict = Depends(get_current_user),
+):
+    project = await _db.get_project_for_user(project_id, current_user)
+    if not project:
+        raise HTTPException(404, "Project not found")
+    import core.automation_flow_engine as flow_engine
+    return await flow_engine.list_flows(project_id)
+
+
+@app.post("/api/copilot/projects/{project_id}/flows", status_code=201)
+async def copilot_create_automation_flow(
+    project_id: int,
+    body: AutomationFlowCreate,
+    current_user: dict = Depends(require_permission(Permission.CREATE_JOB)),
+):
+    project = await _db.get_project(project_id, current_user["id"])
+    if not project:
+        raise HTTPException(404, "Project not found")
+    import core.automation_flow_engine as flow_engine
+    flow = await flow_engine.create_flow(project_id, body.name, body.module, current_user["id"])
+    version = await flow_engine.create_initial_draft(
+        project_id, flow["id"], current_user["id"],
+        steps=body.steps, object_refs=body.object_refs, test_data_refs=body.test_data_refs,
+        environment_binding=body.environment_binding, preconditions=body.preconditions,
+        assertions=body.assertions, recovery_policy=body.recovery_policy, source=body.source,
+    )
+    return {"flow": flow, "version": version}
+
+
+@app.get("/api/copilot/projects/{project_id}/flows/{flow_id}")
+async def copilot_get_automation_flow(
+    project_id: int,
+    flow_id: int,
+    current_user: dict = Depends(get_current_user),
+):
+    project = await _db.get_project_for_user(project_id, current_user)
+    if not project:
+        raise HTTPException(404, "Project not found")
+    import core.automation_flow_engine as flow_engine
+    flow = await flow_engine.get_flow(project_id, flow_id)
+    if not flow:
+        raise HTTPException(404, "Flow not found")
+    versions = await flow_engine.get_version_history(project_id, flow_id)
+    return {"flow": flow, "versions": versions}
+
+
+@app.get("/api/copilot/projects/{project_id}/flow-versions/compare")
+async def copilot_compare_automation_flow_versions(
+    project_id: int,
+    version_a: int,
+    version_b: int,
+    current_user: dict = Depends(get_current_user),
+):
+    """Registered BEFORE the /flow-versions/{version_id} route below —
+    FastAPI matches routes in registration order, and a literal path
+    segment ('compare') must be checked before a parameterized one or it
+    gets swallowed by {version_id}'s int-typed path param (producing a 422
+    from failed int coercion instead of ever reaching this handler)."""
+    project = await _db.get_project_for_user(project_id, current_user)
+    if not project:
+        raise HTTPException(404, "Project not found")
+    import core.automation_flow_engine as flow_engine
+    try:
+        return await flow_engine.compare_versions(project_id, version_a, version_b)
+    except ValueError as e:
+        raise HTTPException(404, str(e))
+
+
+@app.get("/api/copilot/projects/{project_id}/flow-versions/{version_id}")
+async def copilot_get_automation_flow_version(
+    project_id: int,
+    version_id: int,
+    current_user: dict = Depends(get_current_user),
+):
+    project = await _db.get_project_for_user(project_id, current_user)
+    if not project:
+        raise HTTPException(404, "Project not found")
+    import core.automation_flow_engine as flow_engine
+    version = await flow_engine.get_version(project_id, version_id)
+    if not version:
+        raise HTTPException(404, "Flow version not found")
+    import core.flow_scenario_lineage as scenario_lineage
+    lineage = await scenario_lineage.get_lineage(project_id, version_id)
+    if lineage:
+        version["lineage"] = lineage
+        version["readiness"] = await scenario_lineage.evaluate_readiness(project_id, version_id)
+    return version
+
+
+@app.patch("/api/copilot/projects/{project_id}/flow-versions/{version_id}")
+async def copilot_update_automation_flow_version_content(
+    project_id: int,
+    version_id: int,
+    body: AutomationFlowVersionContentUpdate,
+    current_user: dict = Depends(require_permission(Permission.CREATE_JOB)),
+):
+    """Only legal while the version is still DRAFT — enforced by
+    core/automation_flow_engine.py::update_draft_content (two independent
+    layers: an application pre-check plus a DB-level WHERE status='DRAFT'
+    clause), surfaced here as 409 Conflict."""
+    project = await _db.get_project(project_id, current_user["id"])
+    if not project:
+        raise HTTPException(404, "Project not found")
+    import core.automation_flow_engine as flow_engine
+    fields = {k: v for k, v in body.model_dump().items() if v is not None}
+    try:
+        return await flow_engine.update_draft_content(project_id, version_id, current_user["id"], **fields)
+    except flow_engine.VersionNotEditableError as e:
+        raise HTTPException(409, str(e))
+    except ValueError as e:
+        raise HTTPException(404, str(e))
+
+
+@app.post("/api/copilot/projects/{project_id}/flow-versions/{version_id}/generate-draft-steps")
+async def copilot_generate_flow_draft_steps_from_kb(
+    project_id: int,
+    version_id: int,
+    body: FlowGenerateDraftStepsRequest,
+    current_user: dict = Depends(require_permission(Permission.CREATE_JOB)),
+):
+    """Wave 3 Packet 3.10 (ADR-071) — drafts a DRAFT version's steps from an
+    existing KB test case matching `body.query` (e.g. "Order to Cash"),
+    via core/flow_kb_draft.py. Never invents content — reshapes an existing
+    KB test case's own recorded steps. Same DRAFT-only enforcement as the
+    PATCH route above (update_draft_content), surfaced the same way."""
+    project = await _db.get_project(project_id, current_user["id"])
+    if not project:
+        raise HTTPException(404, "Project not found")
+
+    import core.automation_flow_engine as flow_engine
+    from core.flow_kb_draft import generate_flow_steps_from_kb
+    draft = await asyncio.to_thread(generate_flow_steps_from_kb, body.query, body.module)
+    if not draft:
+        raise HTTPException(404, "No matching KB test case found for that description.")
+
+    try:
+        version = await flow_engine.update_draft_content(
+            project_id, version_id, current_user["id"], steps=draft["steps"],
+        )
+    except flow_engine.VersionNotEditableError as e:
+        raise HTTPException(409, str(e))
+    except ValueError as e:
+        raise HTTPException(404, str(e))
+
+    return {
+        "matched": draft["matched"],
+        "matched_tc_name": draft["matched_tc_name"],
+        "matched_process_name": draft["matched_process_name"],
+        "matched_module": draft["matched_module"],
+        "version": version,
+    }
+
+
+@app.post("/api/copilot/projects/{project_id}/flow-versions/{version_id}/generate-from-scenario")
+async def copilot_generate_flow_from_scenario(
+    project_id: int,
+    version_id: int,
+    body: FlowGenerateFromScenarioRequest,
+    current_user: dict = Depends(require_permission(Permission.CREATE_JOB)),
+):
+    """Wave 3 Packet 3.11 (ADR-073) — the full Scenario-to-Flow pipeline:
+    interpret body.scenario_text into structured actions, retrieve the
+    best-matching KB test case per action (semantic+keyword, contradiction-
+    guarded), fill genuine gaps through the existing grounded generation
+    pipeline (only if body.provider/api_key are supplied — otherwise every
+    gap cleanly reports UNRESOLVED_ORACLE_INPUT_REQUIRED, never a crash),
+    and persist the composed steps via the SAME DRAFT-only
+    update_draft_content() the simpler generate-draft-steps route above
+    already uses. Same owner-only project check and CREATE_JOB permission
+    as that route. Never auto-approves — the draft always still needs the
+    existing, unmodified review/approval lifecycle."""
+    project = await _db.get_project(project_id, current_user["id"])
+    if not project:
+        raise HTTPException(404, "Project not found")
+
+    client = None
+    if body.provider and body.api_key:
+        try:
+            from core.test_generator import create_ai_client
+            client = create_ai_client(body.provider, body.api_key)
+        except Exception as e:
+            logger.warning(f"[Scenario-to-Flow] AI client construction failed, degrading to KB-only: {e}")
+            client = None
+
+    import core.automation_flow_engine as flow_engine
+    from core.scenario_to_flow import generate_flow_from_scenario
+    result = await asyncio.to_thread(
+        generate_flow_from_scenario, body.scenario_text, project_id,
+        body.module_hint or None, body.release or None, None,
+        client, body.provider, body.model,
+    )
+
+    if result["outcome"] == "NO_SAFE_DRAFT":
+        raise HTTPException(
+            422,
+            f"No safe draft could be assembled: {'; '.join(result['warnings']) or 'every action was unresolved'}",
+        )
+
+    try:
+        version = await flow_engine.update_draft_content(
+            project_id, version_id, current_user["id"], steps=result["steps"],
+        )
+    except flow_engine.VersionNotEditableError as e:
+        raise HTTPException(409, str(e))
+    except ValueError as e:
+        raise HTTPException(404, str(e))
+
+    return {
+        "interpreted": result["interpreted"],
+        "outcome": result["outcome"],
+        "coverage": result["coverage"],
+        "warnings": result["warnings"],
+        "version": version,
+    }
+
+
+@app.post("/api/copilot/projects/{project_id}/flow-versions/{version_id}/generate-from-otm-scenario")
+async def copilot_generate_flow_from_otm_scenario(
+    project_id: int,
+    version_id: int,
+    body: OtmScenarioGenerateFlowRequest,
+    current_user: dict = Depends(require_permission(Permission.CREATE_JOB)),
+):
+    """Wave 3 Packet 1D (ADR-082) — bridges the governed OTM Scenario
+    Library to the existing Scenario-to-Flow pipeline. Resolves the
+    REGISTERED collection + the exact scenario named by body.canonical_id,
+    authorizes via classify_scenario_readiness() (the sole readiness/
+    authorization decision — nothing derived from frontend values), builds
+    grounded query text from ONLY the scenario's own governed fields, then
+    calls the SAME generate_flow_from_scenario() the free-text route above
+    uses, unchanged. KB-only in this version — no provider/api_key request
+    field exists here; add one only if a genuine need for AI-assisted gap-
+    filling surfaces later. REPLACES this DRAFT version's current steps —
+    same behavior as generate-from-scenario above; the caller (frontend)
+    is responsible for confirming this with the user first when the draft
+    already has steps."""
+    project = await _db.get_project(project_id, current_user["id"])
+    if not project:
+        raise HTTPException(404, "Project not found")
+
+    import core.automation_flow_engine as flow_engine
+    import core.flow_scenario_lineage as scenario_lineage
+    import core.otm_scenario_library as otm_lib
+    from core.scenario_to_flow import generate_flow_from_scenario
+
+    version = await flow_engine.get_version(project_id, version_id)
+    if not version:
+        raise HTTPException(404, "Flow version not found")
+    if version["status"] != flow_engine.STATUS_DRAFT:
+        raise HTTPException(409, f"version {version_id} is {version['status']}, not DRAFT")
+
+    # ADR-082 Option A (independent-review finding #2): reject regeneration
+    # against an already-lineaged version outright, before any generation
+    # work runs — never silently replace steps out from under existing
+    # lineage. This is a fast pre-check for the common case; the atomic
+    # persist below (persist_generated_version) is what actually enforces
+    # this under concurrency, via the schema's UNIQUE(version_id) inside
+    # one transaction with the steps write.
+    if await scenario_lineage.get_lineage(project_id, version_id):
+        raise HTTPException(
+            409,
+            f"version {version_id} already has scenario-library lineage; "
+            f"regeneration is not supported — create a new draft instead",
+        )
+
+    collection = await otm_lib.get_scenario_library()
+    if not collection:
+        raise HTTPException(404, "OTM Scenario Library is not currently registered")
+    scenario = await otm_lib.get_scenario(collection["id"], body.canonical_id)
+    if not scenario:
+        raise HTTPException(404, f"scenario {body.canonical_id!r} not found in the OTM Scenario Library")
+
+    readiness_gate = otm_lib.classify_scenario_readiness(scenario)
+    if not readiness_gate["allowed"]:
+        raise HTTPException(409, readiness_gate["reason"])
+
+    query_text = otm_lib.build_scenario_query_text(scenario)
+    result = await asyncio.to_thread(
+        generate_flow_from_scenario, query_text, project_id,
+        "Transportation Management", None, None,
+        None, "", "",
+    )
+
+    if result["outcome"] == "NO_SAFE_DRAFT":
+        raise HTTPException(
+            422,
+            f"No safe draft could be assembled: {'; '.join(result['warnings']) or 'every action was unresolved'}",
+        )
+
+    # ADR-082 finding #1 — steps and lineage are written together, one
+    # transaction, committed only when both succeed (see
+    # core/flow_scenario_lineage.py::persist_generated_version).
+    try:
+        persisted = await scenario_lineage.persist_generated_version(
+            project_id, version_id, version["flow_id"], result["steps"],
+            scenario, collection, result, current_user["id"],
+        )
+    except flow_engine.VersionNotEditableError as e:
+        raise HTTPException(409, str(e))
+    except scenario_lineage.LineageAlreadyExistsError as e:
+        # Lost a race against a concurrent generate call that committed
+        # first — the pre-check above missed it, the transaction didn't.
+        raise HTTPException(409, str(e))
+    except ValueError as e:
+        raise HTTPException(404, str(e))
+
+    version = persisted["version"]
+    lineage = persisted["lineage"]
+    readiness = await scenario_lineage.evaluate_readiness(project_id, version_id)
+
+    warnings = list(result["warnings"])
+    if readiness_gate["warning"]:
+        warnings.append(readiness_gate["warning"])
+
+    return {
+        "interpreted": result["interpreted"],
+        "outcome": result["outcome"],
+        "coverage": result["coverage"],
+        "warnings": warnings,
+        "version": version,
+        "otm_scenario": {
+            "canonical_id": scenario["canonical_id"],
+            "title": scenario.get("title"),
+            "oracle_source_refs": scenario.get("oracle_source_refs"),
+            "automation_design_classification": scenario.get("automation_design_classification"),
+            "ai_functional_review_status": scenario.get("ai_functional_review_status"),
+        },
+        "lineage": lineage,
+        "readiness": readiness,
+    }
+
+
+@app.post("/api/copilot/projects/{project_id}/flow-versions/{version_id}/new-draft", status_code=201)
+async def copilot_create_new_draft_flow_version(
+    project_id: int,
+    version_id: int,
+    current_user: dict = Depends(require_permission(Permission.CREATE_JOB)),
+):
+    """The single mechanism for both 'propose a content change to an
+    ACTIVE version' and 'roll back to an older version' — see
+    core/automation_flow_engine.py::create_new_draft_from's own docstring.
+    `version_id` in the URL is the base version to clone from (may be the
+    current ACTIVE version, or any older one for a rollback). Wave 3
+    Packet 1D: if the base version carries OTM Scenario Library lineage,
+    create_new_draft_from itself now copies that lineage onto the new
+    draft atomically, in the same transaction as the version insert
+    (independent-review finding #4 — lineage preservation lives in the
+    service function, not only in this route). The get_lineage() call
+    below is purely a read for the response shape, after the write has
+    already committed."""
+    project = await _db.get_project(project_id, current_user["id"])
+    if not project:
+        raise HTTPException(404, "Project not found")
+    import core.automation_flow_engine as flow_engine
+    import core.flow_scenario_lineage as scenario_lineage
+    try:
+        new_version = await flow_engine.create_new_draft_from(project_id, version_id, current_user["id"])
+    except ValueError as e:
+        raise HTTPException(404, str(e))
+    lineage = await scenario_lineage.get_lineage(project_id, new_version["id"])
+    return {**new_version, "lineage": lineage} if lineage else new_version
+
+
+@app.post("/api/copilot/projects/{project_id}/flow-versions/{version_id}/submit")
+async def copilot_submit_automation_flow_version(
+    project_id: int,
+    version_id: int,
+    current_user: dict = Depends(require_permission(Permission.CREATE_JOB)),
+):
+    project = await _db.get_project(project_id, current_user["id"])
+    if not project:
+        raise HTTPException(404, "Project not found")
+    import core.automation_flow_engine as flow_engine
+    import core.automation_object_repository as object_repo
+    try:
+        return await flow_engine.submit_for_review(project_id, version_id, current_user["id"])
+    except object_repo.ObjectReferenceError as e:
+        raise HTTPException(422, f"cannot submit for review: {e}")
+    except flow_engine.LibraryReadinessNotMetError as e:
+        raise HTTPException(422, str(e))
+    except flow_engine.InvalidTransitionError as e:
+        raise HTTPException(409, str(e))
+    except ValueError as e:
+        raise HTTPException(404, str(e))
+
+
+@app.post("/api/copilot/projects/{project_id}/flow-versions/{version_id}/approve")
+async def copilot_approve_automation_flow_version(
+    project_id: int,
+    version_id: int,
+    current_user: dict = Depends(require_permission(Permission.APPROVE_AUTOMATION)),
+):
+    project = await _db.get_project(project_id, current_user["id"])
+    if not project:
+        raise HTTPException(404, "Project not found")
+    import core.automation_flow_engine as flow_engine
+    try:
+        return await flow_engine.approve_version(project_id, version_id, current_user["id"])
+    except flow_engine.InvalidTransitionError as e:
+        raise HTTPException(409, str(e))
+    except ValueError as e:
+        raise HTTPException(404, str(e))
+
+
+@app.post("/api/copilot/projects/{project_id}/flow-versions/{version_id}/reject")
+async def copilot_reject_automation_flow_version(
+    project_id: int,
+    version_id: int,
+    body: AutomationFlowVersionRejectBody,
+    current_user: dict = Depends(require_permission(Permission.APPROVE_AUTOMATION)),
+):
+    project = await _db.get_project(project_id, current_user["id"])
+    if not project:
+        raise HTTPException(404, "Project not found")
+    import core.automation_flow_engine as flow_engine
+    try:
+        return await flow_engine.reject_version(project_id, version_id, current_user["id"], reason=body.reason)
+    except flow_engine.InvalidTransitionError as e:
+        raise HTTPException(409, str(e))
+    except ValueError as e:
+        raise HTTPException(404, str(e))
+
+
+@app.post("/api/copilot/projects/{project_id}/flow-versions/{version_id}/activate")
+async def copilot_activate_automation_flow_version(
+    project_id: int,
+    version_id: int,
+    current_user: dict = Depends(require_permission(Permission.APPROVE_AUTOMATION)),
+):
+    project = await _db.get_project(project_id, current_user["id"])
+    if not project:
+        raise HTTPException(404, "Project not found")
+    import core.automation_flow_engine as flow_engine
+    try:
+        return await flow_engine.activate_version(project_id, version_id, current_user["id"])
+    except flow_engine.LibraryReadinessNotMetError as e:
+        raise HTTPException(409, str(e))
+    except flow_engine.InvalidTransitionError as e:
+        raise HTTPException(409, str(e))
+    except ValueError as e:
+        raise HTTPException(404, str(e))
+
+
+@app.post("/api/copilot/projects/{project_id}/flow-versions/{version_id}/execute", status_code=202)
+async def copilot_execute_automation_flow_version(
+    project_id: int,
+    version_id: int,
+    background_tasks: BackgroundTasks,
+    environment: str = "DEMO",
+    current_user: dict = Depends(require_permission(Permission.EXECUTE_AUTOMATION)),
+):
+    """Wave 3 Packet 3.6 (ADR-070) — triggers one run of an ACTIVE
+    automation_flow_version through core/flow_execution_engine.py. Follows
+    the exact existing job pipeline pattern (Job/JOB_STORE/background_tasks)
+    every other job type in this file uses, including the tc-level
+    /test-cases/{id}/execute route right above this one. With no live
+    Oracle sandbox configured (ENABLE_FUSION_EXECUTION off, the default in
+    this environment), this runs through MockAdapter — a real run through
+    the real pipeline, honestly labeled as mock in execution_runs.adapter,
+    never surfaced to the client as anything else."""
+    project = await _db.get_project(project_id, current_user["id"])
+    if not project:
+        raise HTTPException(404, "Project not found")
+
+    import core.automation_flow_engine as flow_engine
+    version = await flow_engine.get_version(project_id, version_id)
+    if not version:
+        raise HTTPException(404, "Flow version not found")
+    if version["status"] != flow_engine.STATUS_ACTIVE:
+        raise HTTPException(409, f"Flow version is {version['status']}, not ACTIVE — only an active version may execute.")
+
+    run_id = str(uuid.uuid4())
+    adapter_name = "playwright_fusion_v1" if settings.enable_fusion_execution else "mock_v1"
+    from core.flow_execution_engine import flow_version_tc_entity_id
+    await _db.create_execution_run(
+        run_id=run_id, project_id=project_id, tc_entity_id=flow_version_tc_entity_id(version["flow_id"], version_id),
+        job_id="", tc_id=f"flow:{version['flow_id']}", environment=environment,
+        oracle_release="", adapter=adapter_name, triggered_by=current_user["id"],
+        release_phase=_resolve_release_phase(project),
+    )
+
+    job_id = str(uuid.uuid4())
+    job = Job(job_id=job_id, job_type=JobType.AUTOMATED_EXECUTION,
+              params=_safe_params({"run_id": run_id, "version_id": version_id}), project_id=project_id)
+    _track_job(job, current_user["id"])
+    background_tasks.add_task(run_flow_execution_job, job_id, run_id, project_id, version_id,
+                               environment, current_user["id"])
+
+    logger.info(f"[Flow Execution {job_id[:8]}] Started run {run_id[:8]} for version {version_id}")
+    return {"job_id": job_id, "run_id": run_id, "status": "queued"}
+
+
+@app.get("/api/copilot/projects/{project_id}/objects")
+async def copilot_list_automation_objects(
+    project_id: int,
+    current_user: dict = Depends(get_current_user),
+):
+    project = await _db.get_project_for_user(project_id, current_user)
+    if not project:
+        raise HTTPException(404, "Project not found")
+    import core.automation_object_repository as object_repo
+    return await object_repo.list_objects(project_id)
+
+
+@app.post("/api/copilot/projects/{project_id}/objects", status_code=201)
+async def copilot_create_automation_object(
+    project_id: int,
+    body: AutomationObjectCreate,
+    current_user: dict = Depends(require_permission(Permission.CREATE_JOB)),
+):
+    project = await _db.get_project(project_id, current_user["id"])
+    if not project:
+        raise HTTPException(404, "Project not found")
+    import core.automation_object_repository as object_repo
+    return await object_repo.create_object(
+        project_id, body.semantic_name, body.oracle_module, body.oracle_page,
+        body.locator_candidates, current_user["id"],
+        redwood_applicable=body.redwood_applicable, classic_applicable=body.classic_applicable,
+        source=body.source,
+    )
+
+
+@app.get("/api/copilot/projects/{project_id}/objects/{object_id}")
+async def copilot_get_automation_object(
+    project_id: int,
+    object_id: int,
+    current_user: dict = Depends(get_current_user),
+):
+    project = await _db.get_project_for_user(project_id, current_user)
+    if not project:
+        raise HTTPException(404, "Project not found")
+    import core.automation_object_repository as object_repo
+    obj = await object_repo.get_object(project_id, object_id)
+    if not obj:
+        raise HTTPException(404, "Object not found")
+    return obj
+
+
+@app.post("/api/copilot/projects/{project_id}/objects/{object_id}/locators", status_code=201)
+async def copilot_update_automation_object_locators(
+    project_id: int,
+    object_id: int,
+    body: AutomationObjectLocatorsUpdate,
+    current_user: dict = Depends(require_permission(Permission.CREATE_JOB)),
+):
+    """Always appends a new locator version — never overwrites a past one
+    (core/automation_object_repository.py's append-only guarantee)."""
+    project = await _db.get_project(project_id, current_user["id"])
+    if not project:
+        raise HTTPException(404, "Project not found")
+    import core.automation_object_repository as object_repo
+    try:
+        return await object_repo.update_locators(
+            project_id, object_id, body.locator_candidates, current_user["id"],
+            fingerprint_metadata=body.fingerprint_metadata,
+        )
+    except object_repo.ObjectReferenceError as e:
+        raise HTTPException(404, str(e))
+
+
 # ── Automation Suites (Phase 5) ─────────────────────────────────────────────────
 
 class AutomationSuiteCreate(BaseModel):
@@ -5330,7 +6531,7 @@ async def copilot_run_automation_suite(
                   params=_safe_params({"run_id": run_id, "tc_entity_id": definition["tc_entity_id"],
                                         "suite_run_id": suite_run_id}),
                   project_id=project_id)
-        JOB_STORE[job_id] = job
+        _track_job(job, current_user["id"])
         background_tasks.add_task(run_execution_job, job_id, run_id, project_id, definition["tc_entity_id"],
                                    definition, environment, current_user["id"])
         queued.append({"job_id": job_id, "run_id": run_id, "tc_id": definition["tc_id"]})
@@ -6315,6 +7516,512 @@ async def get_audit_trail(
         limit=min(limit, 500),
     )
     return {"entries": entries, "count": len(entries)}
+
+
+@app.get("/api/admin/kb/quarantine")
+async def get_kb_quarantine(
+    module: str = "",
+    page: int = 1,
+    page_size: int = 25,
+    current_user: dict = Depends(require_permission(Permission.MANAGE_INGESTION)),
+):
+    """Wave 3 Packet 1A (ADR-076) — dedicated, read-only, paginated,
+    bounded quarantine inspection. Never reachable from generation,
+    Scenario-to-Flow, or Flow Builder paths — those only ever see
+    eligibility_status='ELIGIBLE' content via core/database.py's gated
+    retrieval functions."""
+    from core.kb_quarantine_inspection import list_quarantined_test_cases
+    from core.audit import audit_log, AuditEvent
+
+    result = await asyncio.to_thread(list_quarantined_test_cases, module or None, page, page_size)
+    try:
+        audit_log(AuditEvent.KB_ELIGIBILITY_QUARANTINE_VIEWED,
+                   user_id=current_user.get("id", 0), project_id="",
+                   resource_id=module or "*",
+                   metadata={"page": page, "page_size": page_size, "total": result["total"]})
+    except Exception:
+        pass
+    return result
+
+
+@app.get("/api/admin/kb/design-references")
+async def get_kb_design_references_admin(
+    module: str = "",
+    page: int = 1,
+    page_size: int = 25,
+    current_user: dict = Depends(require_permission(Permission.MANAGE_INGESTION)),
+):
+    """Dedicated, read-only admin view for the OTM 500-Case Source-Grounded
+    Design Library (and any future design-reference source) — deliberately
+    separate from /api/admin/kb/quarantine. Quarantine means rejected or
+    unsafe content; design references are intentionally retained,
+    source-grounded reference material that was never queued for SME
+    review, so it gets its own surface rather than being folded into the
+    quarantine UI (core/kb_quarantine_inspection.py explicitly excludes
+    content_class='DESIGN_REFERENCE' rows now)."""
+    from core.kb_design_references import list_design_references_admin
+    from core.audit import audit_log, AuditEvent
+
+    result = await asyncio.to_thread(list_design_references_admin, module or None, page, page_size)
+    try:
+        audit_log(AuditEvent.KB_ELIGIBILITY_QUARANTINE_VIEWED,
+                   user_id=current_user.get("id", 0), project_id="",
+                   resource_id=f"design_references:{module or '*'}",
+                   metadata={"page": page, "page_size": page_size, "total": result["total"]})
+    except Exception:
+        pass
+    return result
+
+
+@app.get("/api/copilot/projects/{project_id}/kb/design-references")
+async def get_kb_design_references_search(
+    project_id: int,
+    query: str = "",
+    module: str = "",
+    page: int = 1,
+    page_size: int = 25,
+    include_overlapping: bool = False,
+    current_user: dict = Depends(get_current_user),
+):
+    """The ONLY interactive search surface for design-reference content
+    (core/kb_design_references.py::search_design_references) — reachable
+    only when a caller explicitly hits this route (the "Include design
+    references" toggle), never from normal KB search, test generation
+    reuse, Scenario-to-Flow, Flow Builder, or exports. Project-ownership
+    checked the same way every other project-scoped route in this app is
+    (get_project_for_user) — the underlying KB content itself is global
+    (no project_id column, same as every other KB retrieval path in this
+    codebase), so this check's role is authorization (only a legitimate
+    project member can reach this content), not per-tenant content
+    partitioning, since there is nothing tenant-specific to partition."""
+    project = await _db.get_project_for_user(project_id, current_user)
+    if not project:
+        raise HTTPException(404, "Project not found")
+
+    from core.kb_design_references import search_design_references
+    return await asyncio.to_thread(
+        search_design_references, query, module or None, page, page_size, include_overlapping
+    )
+
+
+# ── Wave 3 Packet 1C — Governed OTM Scenario Library ───────────────────────
+
+@app.post("/api/admin/otm-scenario-library/register")
+async def register_otm_scenario_library(
+    current_user: dict = Depends(require_permission(Permission.MANAGE_INGESTION)),
+):
+    """Idempotent, concurrency-safe registration of the frozen 28-scenario
+    OTM Scenario Library content baseline (core/otm_scenario_library.py). Admin-
+    gated, not project-scoped — this registers the shared, governed
+    collection once; per-project environment overlays and journey drafts
+    are separate, project-scoped concepts below."""
+    import core.otm_scenario_library as otm_lib
+
+    try:
+        result = await otm_lib.register_scenario_library(actor_id=current_user["id"])
+    except otm_lib.InvalidScenarioLibraryContentError as e:
+        raise HTTPException(422, str(e))
+    except otm_lib.ScenarioLibraryConflictError as e:
+        raise HTTPException(409, str(e))
+    return result
+
+
+@app.get("/api/admin/otm-scenario-library/inspect-dependents")
+async def inspect_otm_scenario_library_dependents(
+    collection_key: str,
+    content_hash: str,
+    current_user: dict = Depends(require_permission(Permission.MANAGE_INGESTION)),
+):
+    """Read-only: what a rollback of this exact generation would remove.
+    Call before /rollback so the admin reviews the blast radius first."""
+    import core.otm_scenario_library as otm_lib
+    result = await otm_lib.inspect_scenario_library_dependents(collection_key, content_hash)
+    if result is None:
+        raise HTTPException(404, "No collection found for that (collection_key, content_hash)")
+    return result
+
+
+class OtmScenarioLibraryRollbackRequest(BaseModel):
+    collection_key: str
+    content_hash: str
+    confirm: bool = False
+
+
+@app.post("/api/admin/otm-scenario-library/rollback")
+async def rollback_otm_scenario_library(
+    body: OtmScenarioLibraryRollbackRequest,
+    current_user: dict = Depends(require_permission(Permission.MANAGE_INGESTION)),
+):
+    """Controlled, admin-only, confirmed rollback of one EXACT
+    (collection_key, content_hash) generation — never a casual frontend
+    delete control (no UI wires to this route). Deletes dependent scenario/
+    journey-step/overlay/journey-draft rows, soft-marks the collection
+    ROLLED_BACK, writes an audit event, idempotent, never touches another
+    collection."""
+    import core.otm_scenario_library as otm_lib
+    try:
+        result = await otm_lib.rollback_scenario_library(
+            body.collection_key, body.content_hash, current_user["id"], confirm=body.confirm,
+        )
+    except otm_lib.InvalidScenarioLibraryContentError as e:
+        raise HTTPException(422, str(e))
+    return result
+
+
+@app.get("/api/copilot/projects/{project_id}/otm-scenario-library")
+async def get_otm_scenario_library_for_project(
+    project_id: int,
+    journey: str = "",
+    maturity: str = "",
+    classification: str = "",
+    current_user: dict = Depends(get_current_user),
+):
+    """Org-visibility-checked read of the governed scenario library (28
+    scenarios, with title + Oracle source snapshot, + the 10-step
+    conceptual journey). No Run/Automate action exists for this
+    collection anywhere in the API — nothing in it is executable,
+    regardless of automation_design_classification."""
+    project = await _db.get_project_for_user(project_id, current_user)
+    if not project:
+        raise HTTPException(404, "Project not found")
+
+    import core.otm_scenario_library as otm_lib
+
+    collection = await otm_lib.get_scenario_library()
+    if not collection:
+        raise HTTPException(404, "OTM Scenario Library is not registered yet")
+
+    if journey or maturity or classification:
+        collection["scenarios"] = await otm_lib.list_scenarios(
+            collection["id"], journey_name=journey or None,
+            source_maturity=maturity or None,
+            automation_design_classification=classification or None,
+        )
+
+    overlay = await otm_lib.get_project_overlay(project_id, collection["id"])
+    collection["project_overlay"] = overlay
+    draft = await otm_lib.get_project_journey_draft(project_id, collection["id"])
+    collection["project_journey_draft"] = draft
+    return collection
+
+
+@app.get("/api/copilot/projects/{project_id}/integration-status")
+async def get_integration_status(
+    project_id: int,
+    current_user: dict = Depends(get_current_user),
+):
+    """Integration Status Dashboard — the platform's known Oracle Fusion
+    integration touchpoints and their last-scan status, for one project.
+    Same org-visibility check as every other project-scoped read. See
+    core/integration_status.py for what's real (data/integration_catalog.json)
+    vs. synthesized (deterministic cross-module pairs) and why."""
+    project = await _db.get_project_for_user(project_id, current_user)
+    if not project:
+        raise HTTPException(404, "Project not found")
+
+    from core.integration_status import get_integration_status_dashboard
+    return get_integration_status_dashboard(str(project_id))
+
+
+# ── Overlay validation ────────────────────────────────────────────────────
+# PUT is FULL REPLACEMENT, never merge: whatever survives validation here
+# becomes the entire stored overlay. A field omitted or blank in the
+# request is REMOVED from storage — see core.otm_scenario_library.
+# save_project_overlay's docstring. If a future need for partial updates
+# arises, add a separate PATCH route rather than changing PUT's semantics.
+#
+# Validation itself is NOT duplicated here — core.otm_scenario_library.
+# validate_overlay_strict() is the single canonical implementation, called
+# both by this Pydantic model (the HTTP boundary) and by
+# save_project_overlay() (the service-layer boundary), so a direct
+# in-process caller can never bypass the rules an HTTP caller is held to.
+
+
+class OtmScenarioLibraryOverlayUpdate(BaseModel):
+    overlay: dict = Field(default_factory=dict)
+
+    @field_validator("overlay", mode="before")
+    @classmethod
+    def _validate_overlay(cls, v):
+        import core.otm_scenario_library as otm_lib
+        try:
+            return otm_lib.validate_overlay_strict(v)
+        except otm_lib.OverlayValidationError as e:
+            raise ValueError(str(e))
+
+
+@app.get("/api/copilot/projects/{project_id}/otm-scenario-library/overlay")
+async def get_otm_scenario_library_overlay(
+    project_id: int,
+    current_user: dict = Depends(get_current_user),
+):
+    project = await _db.get_project_for_user(project_id, current_user)
+    if not project:
+        raise HTTPException(404, "Project not found")
+
+    import core.otm_scenario_library as otm_lib
+    collection = await otm_lib.get_scenario_library()
+    if not collection:
+        raise HTTPException(404, "OTM Scenario Library is not registered yet")
+    return await otm_lib.get_project_overlay(project_id, collection["id"])
+
+
+@app.put("/api/copilot/projects/{project_id}/otm-scenario-library/overlay")
+async def put_otm_scenario_library_overlay(
+    project_id: int,
+    body: OtmScenarioLibraryOverlayUpdate,
+    current_user: dict = Depends(require_permission(Permission.CREATE_JOB)),
+):
+    """Owner-only write (org_admin may VIEW via GET above but not write —
+    see core.otm_scenario_library.ORG_ADMIN_CAN_EDIT_PROJECT_OVERLAY) — same
+    owner-only pattern as automation-flow creation routes. FULL
+    REPLACEMENT semantics: submit every field you want to keep, including
+    ones you aren't changing — anything omitted or blank is cleared. Never
+    modifies otm_scenario_library_scenarios/otm_scenario_library_collections; writes only into
+    this project's own overlay row."""
+    project = await _db.get_project(project_id, current_user["id"])
+    if not project:
+        raise HTTPException(404, "Project not found")
+
+    import core.otm_scenario_library as otm_lib
+    collection = await otm_lib.get_scenario_library()
+    if not collection:
+        raise HTTPException(404, "OTM Scenario Library is not registered yet")
+
+    try:
+        result = await otm_lib.save_project_overlay(
+            project_id, collection["id"], body.overlay, current_user["id"],
+            org_id=project.get("org_id"),
+        )
+    except otm_lib.OverlayValidationError as e:
+        raise HTTPException(422, str(e))
+    return result
+
+
+# ── Project-scoped journey drafts ─────────────────────────────────────────
+# Global otm_scenario_library_journey_steps is immutable; every route below reads/
+# writes only otm_scenario_library_project_journey_drafts, scoped to this project.
+# GET follows org-visibility (get_project_for_user); every mutation is
+# owner-only (get_project), matching the overlay routes above exactly.
+
+async def _otm_scenario_library_or_404():
+    import core.otm_scenario_library as otm_lib
+    collection = await otm_lib.get_scenario_library()
+    if not collection:
+        raise HTTPException(404, "OTM Scenario Library is not registered yet")
+    return collection
+
+
+@app.get("/api/copilot/projects/{project_id}/otm-scenario-library/journey-draft")
+async def get_otm_scenario_library_journey_draft(
+    project_id: int,
+    current_user: dict = Depends(get_current_user),
+):
+    project = await _db.get_project_for_user(project_id, current_user)
+    if not project:
+        raise HTTPException(404, "Project not found")
+    import core.otm_scenario_library as otm_lib
+    collection = await _otm_scenario_library_or_404()
+    return await otm_lib.get_project_journey_draft(project_id, collection["id"])
+
+
+class OtmScenarioLibraryDraftAddRequest(BaseModel):
+    canonical_id: str
+    expected_revision: int
+    position: Optional[int] = None
+
+
+class OtmScenarioLibraryDraftReplaceRequest(BaseModel):
+    step_key: str
+    new_canonical_id: str
+    expected_revision: int
+
+
+class OtmScenarioLibraryDraftReorderRequest(BaseModel):
+    step_keys: List[str]
+    expected_revision: int
+
+
+class OtmScenarioLibraryDraftResetRequest(BaseModel):
+    expected_revision: int
+
+
+def _handle_otm_scenario_library_draft_error(e: Exception):
+    """Every journey-draft mutation route funnels its exception through
+    this: InvalidScenarioLibraryContentError (bad scenario id, malformed reorder,
+    etc) -> 422; DraftRevisionConflictError (someone else's edit landed
+    first — see core.otm_scenario_library._write_draft_with_revision) -> 409,
+    the signal the frontend uses to reload the latest draft rather than
+    silently discarding the user's edit or retrying blind."""
+    import core.otm_scenario_library as otm_lib
+    if isinstance(e, otm_lib.DraftRevisionConflictError):
+        raise HTTPException(409, str(e))
+    if isinstance(e, otm_lib.InvalidScenarioLibraryContentError):
+        raise HTTPException(422, str(e))
+    raise e
+
+
+@app.post("/api/copilot/projects/{project_id}/otm-scenario-library/journey-draft/scenarios", status_code=201)
+async def add_otm_scenario_library_journey_draft_scenario(
+    project_id: int,
+    body: OtmScenarioLibraryDraftAddRequest,
+    current_user: dict = Depends(require_permission(Permission.CREATE_JOB)),
+):
+    project = await _db.get_project(project_id, current_user["id"])
+    if not project:
+        raise HTTPException(404, "Project not found")
+    import core.otm_scenario_library as otm_lib
+    collection = await _otm_scenario_library_or_404()
+    try:
+        return await otm_lib.add_scenario_to_draft(
+            project_id, collection["id"], body.canonical_id, body.expected_revision, current_user["id"],
+            position=body.position, org_id=project.get("org_id"),
+        )
+    except (otm_lib.InvalidScenarioLibraryContentError, otm_lib.DraftRevisionConflictError) as e:
+        _handle_otm_scenario_library_draft_error(e)
+
+
+@app.delete("/api/copilot/projects/{project_id}/otm-scenario-library/journey-draft/scenarios/{step_key}")
+async def remove_otm_scenario_library_journey_draft_scenario(
+    project_id: int,
+    step_key: str,
+    expected_revision: int,
+    current_user: dict = Depends(require_permission(Permission.CREATE_JOB)),
+):
+    project = await _db.get_project(project_id, current_user["id"])
+    if not project:
+        raise HTTPException(404, "Project not found")
+    import core.otm_scenario_library as otm_lib
+    collection = await _otm_scenario_library_or_404()
+    try:
+        return await otm_lib.remove_step_from_draft(
+            project_id, collection["id"], step_key, expected_revision, current_user["id"],
+            org_id=project.get("org_id"),
+        )
+    except (otm_lib.InvalidScenarioLibraryContentError, otm_lib.DraftRevisionConflictError) as e:
+        _handle_otm_scenario_library_draft_error(e)
+
+
+@app.patch("/api/copilot/projects/{project_id}/otm-scenario-library/journey-draft/scenarios")
+async def replace_otm_scenario_library_journey_draft_scenario(
+    project_id: int,
+    body: OtmScenarioLibraryDraftReplaceRequest,
+    current_user: dict = Depends(require_permission(Permission.CREATE_JOB)),
+):
+    project = await _db.get_project(project_id, current_user["id"])
+    if not project:
+        raise HTTPException(404, "Project not found")
+    import core.otm_scenario_library as otm_lib
+    collection = await _otm_scenario_library_or_404()
+    try:
+        return await otm_lib.replace_step_in_draft(
+            project_id, collection["id"], body.step_key, body.new_canonical_id,
+            body.expected_revision, current_user["id"], org_id=project.get("org_id"),
+        )
+    except (otm_lib.InvalidScenarioLibraryContentError, otm_lib.DraftRevisionConflictError) as e:
+        _handle_otm_scenario_library_draft_error(e)
+
+
+@app.put("/api/copilot/projects/{project_id}/otm-scenario-library/journey-draft/order")
+async def reorder_otm_scenario_library_journey_draft(
+    project_id: int,
+    body: OtmScenarioLibraryDraftReorderRequest,
+    current_user: dict = Depends(require_permission(Permission.CREATE_JOB)),
+):
+    project = await _db.get_project(project_id, current_user["id"])
+    if not project:
+        raise HTTPException(404, "Project not found")
+    import core.otm_scenario_library as otm_lib
+    collection = await _otm_scenario_library_or_404()
+    try:
+        return await otm_lib.reorder_project_journey_draft(
+            project_id, collection["id"], body.step_keys, body.expected_revision,
+            current_user["id"], org_id=project.get("org_id"),
+        )
+    except (otm_lib.InvalidScenarioLibraryContentError, otm_lib.DraftRevisionConflictError) as e:
+        _handle_otm_scenario_library_draft_error(e)
+
+
+@app.post("/api/copilot/projects/{project_id}/otm-scenario-library/journey-draft/reset")
+async def reset_otm_scenario_library_journey_draft(
+    project_id: int,
+    body: OtmScenarioLibraryDraftResetRequest,
+    current_user: dict = Depends(require_permission(Permission.CREATE_JOB)),
+):
+    project = await _db.get_project(project_id, current_user["id"])
+    if not project:
+        raise HTTPException(404, "Project not found")
+    import core.otm_scenario_library as otm_lib
+    collection = await _otm_scenario_library_or_404()
+    try:
+        return await otm_lib.reset_project_journey_draft(
+            project_id, collection["id"], body.expected_revision, current_user["id"],
+            org_id=project.get("org_id"),
+        )
+    except (otm_lib.InvalidScenarioLibraryContentError, otm_lib.DraftRevisionConflictError) as e:
+        _handle_otm_scenario_library_draft_error(e)
+
+
+@app.get("/api/admin/kb/eligibility-audit")
+async def get_kb_eligibility_audit(
+    kb_entry_id: str = "",
+    run_id: str = "",
+    limit: int = 100,
+    current_user: dict = Depends(require_permission(Permission.MANAGE_INGESTION)),
+):
+    """Wave 3 Packet 1A (ADR-076) — reads the eligibility-lifecycle slice
+    of the existing immutable audit log (core/audit.py), not a new table."""
+    from core.audit import get_audit_log
+
+    resource_id = kb_entry_id or run_id or None
+    entries = await get_audit_log(resource_id=resource_id, limit=min(limit, 500))
+    entries = [e for e in entries if str(e.get("event", "")).startswith("kb_eligibility")]
+    return {"entries": entries, "count": len(entries)}
+
+
+@app.get("/api/admin/kb/eligibility-health")
+async def get_kb_eligibility_health(
+    current_user: dict = Depends(require_permission(Permission.MANAGE_INGESTION)),
+):
+    """Pre-push hardening: the KB-eligibility governance detail (requested/
+    active enforcement state, readiness, pending counts, affected/unready
+    modules) that GET /health used to expose to any unauthenticated caller.
+    Moved here behind the same RBAC gate (Permission.MANAGE_INGESTION) as
+    every other KB admin route — GET /api/admin/kb/quarantine,
+    /design-references, /eligibility-audit. Live recheck each call (cheap
+    COUNT queries), not a startup snapshot, so drift after boot is still
+    visible here."""
+    kb_eligibility = {
+        "globally_requested": bool(settings.enforce_kb_eligibility),
+        # Startup (see lifespan()) already refuses to boot with either the
+        # global flag or a listed module unready, so "active" is trustworthy
+        # as the raw setting for the lifetime of this process — it never
+        # silently falls back to unfiltered.
+        "globally_active": bool(settings.enforce_kb_eligibility),
+    }
+    try:
+        from core.kb_eligibility import (
+            check_eligibility_readiness, get_enforced_modules, check_module_eligibility_readiness,
+        )
+        readiness = await asyncio.to_thread(check_eligibility_readiness)
+        kb_eligibility["ready"] = readiness["ready"]  # repo-wide (global-mode) readiness
+        kb_eligibility["pending_review_count"] = readiness["pending_review_count"]
+        kb_eligibility["affected_modules"] = list(readiness["pending_by_module"].keys())
+
+        enforced_modules = sorted(get_enforced_modules())
+        kb_eligibility["enforced_modules"] = enforced_modules
+        ready_modules, unready_modules, pending_by_enforced_module = [], [], {}
+        for _m in enforced_modules:
+            _mr = await asyncio.to_thread(check_module_eligibility_readiness, _m)
+            (ready_modules if _mr["ready"] else unready_modules).append(_m)
+            pending_by_enforced_module[_m] = _mr["pending_review_count"]
+        kb_eligibility["ready_modules"] = ready_modules
+        kb_eligibility["unready_modules"] = unready_modules
+        kb_eligibility["pending_by_enforced_module"] = pending_by_enforced_module
+    except Exception as _kb_elig_err:
+        kb_eligibility["error"] = str(_kb_elig_err)
+
+    return kb_eligibility
 
 
 @app.get("/api/telemetry/dashboard")
@@ -7866,91 +9573,395 @@ async def kb_reject(
 
 
 # ── Phase 3: Test Execution Feedback Loop ─────────────────────────────────────
+# Wave 0 / Packet 0.1 v2 (ADR-047, supersedes ADR-038's design — a second
+# review found ADR-038's single-global-secret design let any caller with the
+# shared secret claim any project_id via the request body). Each authorized
+# sender is now a row in webhook_sources (provisioned via
+# scripts/create_webhook_source.py, not an API/admin-UI route — none exists
+# in Wave 0), scoped to exactly one project + provider. Authorization comes
+# from that row's server-side config; nothing in the request itself is ever
+# trusted for project_id/provider. This is a first-version custom-runner
+# protocol — no compatibility claim is made for Jira Xray/Zephyr Scale/
+# qTest's own webhook-signing conventions, which may differ; a real
+# integration with any of them would need its own source-specific adapter.
+
+_ALLOWED_WEBHOOK_PROVIDERS = ("jira", "zephyr", "qtest", "custom")
+
+
+class ExecutionWebhookPayload(BaseModel):
+    """Rejects non-object JSON (a JSON array fails Pydantic's dict-shaped
+    validation, not a raw TypeError — mapped to a controlled 400 by the
+    route, never a 500) and any unknown provider/status/oversized value."""
+    delivery_id:  str             = Field(..., min_length=1, max_length=200)
+    # None (the field omitted entirely), not a "custom" default — a default
+    # here would make the route's project_id/provider mismatch check always
+    # fire for any real non-custom source (e.g. one provisioned with
+    # --provider jira) that correctly omits this genuinely-optional field,
+    # rejecting every one of its deliveries with a misleading 403.
+    provider:     Optional[str]   = None
+    project_id:   Optional[int]   = None  # optional cross-check only — see the route's own note
+    test_case_id: str             = Field(..., min_length=1, max_length=200)
+    kb_entry_id:  str             = Field(default="", max_length=200)
+    status:       str             = Field(...)
+    run_id:       str             = Field(default="", max_length=200)
+    metadata:     dict            = Field(default_factory=dict)
+
+    @field_validator("provider", "status", mode="before")
+    @classmethod
+    def _lower(cls, v):
+        return str(v).lower() if v is not None else v
+
+    @field_validator("provider")
+    @classmethod
+    def _provider_allowed(cls, v):
+        if v is not None and v not in _ALLOWED_WEBHOOK_PROVIDERS:
+            raise ValueError(f"unknown provider: {v!r}")
+        return v
+
+    @field_validator("status")
+    @classmethod
+    def _status_allowed(cls, v):
+        if v not in ("pass", "fail", "blocked"):
+            raise ValueError("status must be pass|fail|blocked")
+        return v
+
+
+def _webhook_reject(reason: str) -> HTTPException:
+    """401 for every auth failure — never distinguishes 'bad signature' from
+    'expired timestamp' from 'unknown source' in the response, so an attacker
+    probing the endpoint can't use the error to narrow down what's wrong. The
+    real reason goes to structured logs only (logger, not the DB) — an
+    unauthenticated caller must never be able to grow execution_webhook_events
+    by spamming failed attempts; see claim_webhook_event's docstring in
+    core/database.py for the same boundary from the write side."""
+    return HTTPException(status_code=401, detail="Webhook authentication failed")
+
+
+async def _authenticate_webhook_source(request: Request, raw_body: bytes) -> dict:
+    """Returns the webhook_sources row (decrypted secret(s) included) on
+    success — its project_id/provider are what the rest of the request is
+    authorized to touch. Raises HTTPException(401) on any failure. Signature
+    is HMAC-SHA256 over f"{timestamp}.{raw_body}" using the source's own
+    secret (current, or previous if within its rotation grace window) —
+    binding the timestamp into the signed material prevents replaying an old
+    signature with a freshly-forged timestamp header."""
+    import hashlib
+    import hmac as _hmac
+
+    source_id = request.headers.get("X-Webhook-Source-Id", "")
+    signature = request.headers.get("X-Webhook-Signature", "")
+    timestamp_header = request.headers.get("X-Webhook-Timestamp", "")
+    if not source_id or not signature or not timestamp_header:
+        raise _webhook_reject("missing_header")
+
+    try:
+        timestamp = float(timestamp_header)
+    except ValueError:
+        raise _webhook_reject("malformed_timestamp")
+    # float() also accepts "nan"/"inf"/"-inf", and abs(now - nan) > tolerance is
+    # always False (NaN comparisons never succeed) — that would silently disable
+    # the replay window instead of rejecting the header, so reject explicitly.
+    if not math.isfinite(timestamp):
+        raise _webhook_reject("malformed_timestamp")
+
+    tolerance = settings.execution_webhook_timestamp_tolerance_seconds
+    if abs(time.time() - timestamp) > tolerance:
+        logger.warning("[Webhook] rejected: timestamp_out_of_tolerance, source_id=%s", source_id)
+        raise _webhook_reject("timestamp_out_of_tolerance")
+
+    source = await _db.get_webhook_source(source_id)
+    if not source:
+        logger.warning("[Webhook] rejected: unknown_source, source_id=%s", source_id)
+        raise _webhook_reject("unknown_source")
+
+    signed_material = f"{timestamp_header}.".encode() + raw_body
+    # Case-fold the caller-supplied signature — some HMAC-hexdigest client
+    # libraries emit uppercase hex by default, and there's no security cost
+    # to accepting either case (this is a protocol we define, not one we're
+    # matching against a fixed external spec).
+    signature_lower = signature.lower()
+    expected_current = _hmac.new(source["secret"].encode(), signed_material, hashlib.sha256).hexdigest()
+    # constant-time compare — a naive == leaks timing info about how many
+    # leading bytes matched, letting an attacker brute-force the signature
+    # byte-by-byte instead of needing the whole secret at once.
+    ok = _hmac.compare_digest(expected_current, signature_lower)
+    if not ok and source.get("previous_secret") and (source.get("previous_secret_expires_at") or 0) > time.time():
+        expected_previous = _hmac.new(source["previous_secret"].encode(), signed_material, hashlib.sha256).hexdigest()
+        ok = _hmac.compare_digest(expected_previous, signature_lower)
+    if not ok:
+        logger.warning("[Webhook] rejected: signature_mismatch, source_id=%s", source_id)
+        raise _webhook_reject("signature_mismatch")
+
+    await _db.touch_webhook_source(source_id)
+    return source
+
+
+# Per-source sliding-window rate limit, in-memory. Adequate for this
+# single-instance deployment (docs/architecture/wave0-baseline.md) — a
+# multi-instance deployment needs a shared store (Redis) instead; that's a
+# Wave 1+ gap, not solved here.
+_webhook_rate_limit_hits: dict = {}
+
+
+# Per-(project, tc_id) in-process lock. Closes a real lost-update race: two
+# genuinely concurrent deliveries for the SAME test case (different
+# delivery_id, so claim_webhook_event's idempotency doesn't dedupe them)
+# both read execution_count=N, both compute N+1 in Python, both write N+1 —
+# one increment silently lost, since KnowledgeGraph.add_entity()'s upsert
+# replaces the whole props_json key rather than doing an atomic +1 in SQL.
+# Single-instance-only, same as the rate limiter above — a multi-process
+# deployment needs this serialized at the DB layer instead (Wave 1+, tracked
+# alongside the add_entity swallowed-failure issue this packet also found).
+_webhook_tc_locks: dict = {}
+
+
+def _get_webhook_tc_lock(project_id: int, tc_id: str) -> "asyncio.Lock":
+    import asyncio
+    key = (project_id, tc_id)
+    lock = _webhook_tc_locks.get(key)
+    if lock is None:
+        lock = asyncio.Lock()
+        _webhook_tc_locks[key] = lock
+    return lock
+
+
+def _check_webhook_rate_limit(source_id: str) -> bool:
+    now = time.time()
+    hits = _webhook_rate_limit_hits.setdefault(source_id, [])
+    while hits and hits[0] < now - 60:
+        hits.pop(0)
+    if len(hits) >= settings.execution_webhook_rate_limit_per_minute:
+        return False
+    hits.append(now)
+    return True
+
+
+def _update_kb_confidence_for_webhook(kb_entry_id: str, project_id: int, pass_rate: float) -> None:
+    """Applies the pass-rate confidence blend only if the KB entry itself
+    either carries no project_id (a global/shared entry — most of today's KB;
+    see core/knowledge_base.py's get_review_queue for the same optional-field
+    convention) or one matching this webhook's authorized project. Never
+    touches an entry belonging to a different project."""
+    from core.knowledge_base import KnowledgeBase, SUBDIR_IA, SUBDIR_TG, SUBDIR_TR, SUBDIR_VA
+    kb = KnowledgeBase()
+    for sub in (SUBDIR_TG, SUBDIR_IA, SUBDIR_VA, SUBDIR_TR):
+        for f in sub.glob("*.json"):
+            try:
+                entry = json.loads(f.read_text())
+            except Exception:
+                continue
+            if entry.get("kb_id") != kb_entry_id:
+                continue
+            entry_project_id = entry.get("project_id")
+            if entry_project_id not in (None, "") and str(entry_project_id) != str(project_id):
+                return  # KB entry belongs to a different project — never touch it
+            old_conf = entry.get("confidence", 0.8)
+            new_conf = round(0.7 * old_conf + 0.3 * pass_rate, 3)
+            kb.update_confidence(kb_entry_id, new_conf)
+            return
+
 
 @app.post("/api/webhooks/execution")
-async def execution_webhook(body: dict):
+async def execution_webhook(request: Request):
     """
-    Provider-agnostic webhook for test execution results.
-    Accepts payloads from Jira Xray, Zephyr Scale, qTest, or custom runners.
-    Updates KG entity pass/fail counts and KB confidence.
+    Provider-agnostic webhook for test execution results. Updates KG entity
+    pass/fail counts and KB confidence. See the module comment above this
+    route for the authorization model (source-registry-based, not
+    body-based) and its vendor-compatibility scope (custom-runner protocol,
+    not verified against Jira Xray/Zephyr/qTest's own conventions).
+
+    Headers: X-Webhook-Source-Id, X-Webhook-Signature (hex), X-Webhook-Timestamp
+    (unix epoch seconds).
 
     Body: {
-        provider: "zephyr"|"jira"|"qtest"|"custom",
+        delivery_id: str,        # required — the SENDER's own stable event/delivery
+                                  # ID, not derived from the timestamp, so a retry
+                                  # with a fresh timestamp is still recognized as
+                                  # the same event (idempotency key is
+                                  # (source_id, delivery_id))
+        provider: "jira"|"zephyr"|"qtest"|"custom",   # optional cross-check only
+        project_id: int,         # optional cross-check only
         test_case_id: str,
-        kb_entry_id: str,       # optional — used to update KB confidence
+        kb_entry_id: str,        # optional — used to update KB confidence
         status: "pass"|"fail"|"blocked",
         run_id: str,
         metadata: {...}
     }
+
+    project_id/provider in the body are NEVER authoritative — if present,
+    they must match the authenticated source's own configured project_id/
+    provider, or the request is rejected. This is what actually prevents a
+    source authenticated for one project from touching another project's
+    data, not the body's own claim.
+
+    Retry-safety of the KG-then-KB sequence (ADR-047/048 follow-up): the KG
+    counter mutation and the KB confidence update are still two separate
+    writes, but each is now independently retry-safe — claim_webhook_event's
+    kg_applied/kb_applied flags (set via mark_webhook_event_kg_applied and
+    mark_webhook_event_kb_applied right after each step succeeds) tell a
+    retried attempt to skip whichever step already landed on a prior
+    attempt, instead of redoing it. This matters for both directions: redoing
+    the KG step would double-count an execution; redoing the KB step would
+    double-apply its confidence blend (`0.7*old + 0.3*new`, NOT idempotent —
+    it reads the KB's current confidence fresh each call, so a naive re-run
+    blends an already-blended value). See tests/test_webhook_security.py::
+    test_retry_after_kb_step_failure_does_not_double_count_kg.
+
+    Known limitation, not solved here: the two writes are still not a single
+    atomic transaction (see docs/DECISIONS.md ADR-041/ADR-042) — a crash
+    between the KG write and mark_webhook_event_kg_applied would still be
+    retried as if the KG write never happened (safe: it just re-applies an
+    idempotent increment once more before being marked applied). What's
+    fixed is specifically the case this packet's review flagged: a *later*
+    step failing after the KG write is already durably marked applied. The
+    target fix for true cross-store atomicity is still ADR-041's
+    KG-projection refactor, tracked as Wave 1 work, not this packet's scope.
     """
     from core.knowledge_graph import KnowledgeGraph, EntityType
-    from core.knowledge_base import KnowledgeBase
 
-    provider       = body.get("provider", "custom")
-    tc_id          = body.get("test_case_id", "")
-    kb_entry_id    = body.get("kb_entry_id", "")
-    status         = body.get("status", "").lower()
-    run_id         = body.get("run_id", "")
+    content_length = request.headers.get("content-length")
+    if content_length and content_length.isdigit() and int(content_length) > settings.execution_webhook_max_body_bytes:
+        raise HTTPException(status_code=413, detail="Payload too large")
+    raw_body = await request.body()
+    if len(raw_body) > settings.execution_webhook_max_body_bytes:
+        raise HTTPException(status_code=413, detail="Payload too large")
 
-    if not tc_id or status not in ("pass", "fail", "blocked"):
-        raise HTTPException(status_code=400, detail="test_case_id and valid status required")
+    source = await _authenticate_webhook_source(request, raw_body)
+    source_id = source["source_id"]
+
+    if not _check_webhook_rate_limit(source_id):
+        raise HTTPException(status_code=429, detail="Rate limit exceeded for this webhook source")
+
+    try:
+        parsed = json.loads(raw_body or b"{}")
+    except json.JSONDecodeError:
+        await _db.record_webhook_rejection(source_id, source["provider"], source["project_id"], "invalid_json")
+        raise HTTPException(status_code=400, detail="Invalid JSON body")
+
+    try:
+        payload = ExecutionWebhookPayload.model_validate(parsed)
+    except ValidationError:
+        await _db.record_webhook_rejection(source_id, source["provider"], source["project_id"], "schema_validation_failed")
+        raise HTTPException(status_code=400, detail="Payload failed schema validation") from None
+
+    # Authorization is this source row's own project_id/provider — never the
+    # body's. A body-supplied value that disagrees is rejected outright
+    # rather than silently ignored, so a misconfigured/misdirected sender is
+    # caught rather than masked.
+    if payload.project_id is not None and payload.project_id != source["project_id"]:
+        await _db.record_webhook_rejection(source_id, source["provider"], source["project_id"], "project_mismatch")
+        raise HTTPException(status_code=403, detail="project_id does not match this source's authorized project")
+    if payload.provider is not None and payload.provider != source["provider"]:
+        await _db.record_webhook_rejection(source_id, payload.provider, source["project_id"], "provider_mismatch")
+        raise HTTPException(status_code=403, detail="provider does not match this source's authorized provider")
+
+    project_id = source["project_id"]
+    provider = source["provider"]
+    project_id_str = str(project_id)
+
+    claim = await _db.claim_webhook_event(
+        source_id, payload.delivery_id, provider, project_id,
+        payload.test_case_id, payload.run_id, payload.status,
+        stale_processing_seconds=settings.execution_webhook_stale_processing_seconds,
+    )
+    if not claim["claimed"]:
+        if claim.get("in_flight"):
+            raise HTTPException(status_code=409, detail="This delivery is already being processed")
+        # PROCESSED -> idempotent success, no re-mutation. FAILED/stale-PROCESSING
+        # rows are claimed=True with retry=True instead, and fall through below.
+        return {"success": True, "duplicate": True, "test_case_id": payload.test_case_id, "run_id": payload.run_id}
 
     kg = KnowledgeGraph()
+    matched = None
+    try:
+        # Serializes concurrent deliveries for the SAME test case within this
+        # process — closes a real lost-update race (two different delivery_ids
+        # for the same tc_id, so idempotency doesn't dedupe them, both read
+        # execution_count=N and both write N+1, one increment lost) found
+        # during review. Single-instance-only, same documented scope as the
+        # rate limiter above.
+        async with _get_webhook_tc_lock(project_id, payload.test_case_id):
+            if not claim.get("kg_applied"):
+                matched = kg.find_entity_by_prop(EntityType.TEST_CASE, project_id_str, "tc_id", payload.test_case_id)
+                if matched is None:
+                    await _db.mark_webhook_event_failed(source_id, payload.delivery_id, "test_case_not_in_project")
+                    raise HTTPException(status_code=404, detail="test_case_id not found in this source's authorized project")
 
-    # Update TC execution metrics in KG props
-    tcs = kg.find_entities(EntityType.TEST_CASE, limit=500)
-    matched = next((tc for tc in tcs if tc.get("props", {}).get("tc_id") == tc_id), None)
-    if matched:
-        props = matched.get("props", {})
-        props["execution_count"] = props.get("execution_count", 0) + 1
-        if status == "pass":
-            props["pass_count"] = props.get("pass_count", 0) + 1
-        elif status == "fail":
-            props["fail_count"] = props.get("fail_count", 0) + 1
-        props["last_execution_status"] = status
-        kg.add_entity(
-            EntityType(matched["type"]),
-            matched["name"],
-            props=props,
-            project_id=matched.get("project_id", ""),
-            entity_id=matched["id"],
-        )
+                current_props = matched.get("props", {})
+                prop_updates = {
+                    "execution_count": current_props.get("execution_count", 0) + 1,
+                    "last_execution_status": payload.status,
+                }
+                if payload.status == "pass":
+                    prop_updates["pass_count"] = current_props.get("pass_count", 0) + 1
+                elif payload.status == "fail":
+                    prop_updates["fail_count"] = current_props.get("fail_count", 0) + 1
 
-    # Update KB confidence based on pass rate
-    if kb_entry_id:
-        kb = KnowledgeBase()
-        # Find TC execution stats for this KB entry
-        entry_tcs = [tc for tc in tcs if tc.get("props", {}).get("kb_entry_id") == kb_entry_id]
-        if entry_tcs:
-            total_runs = sum(tc.get("props", {}).get("execution_count", 0) for tc in entry_tcs)
-            total_pass = sum(tc.get("props", {}).get("pass_count", 0)      for tc in entry_tcs)
-            if total_runs > 0:
-                pass_rate = total_pass / total_runs
-                # Blend: 70% current confidence + 30% pass_rate signal
-                try:
-                    import json as _json
-                    from pathlib import Path as _Path
-                    kb_dir = _Path(__file__).parent / "knowledge_base"
-                    for sub in ["test_generation", "impact_analysis"]:
-                        for f in (kb_dir / sub).glob("*.json"):
-                            try:
-                                entry = _json.loads(f.read_text())
-                                if entry.get("kb_id") == kb_entry_id:
-                                    old_conf = entry.get("confidence", 0.8)
-                                    new_conf = round(0.7 * old_conf + 0.3 * pass_rate, 3)
-                                    kb.update_confidence(kb_entry_id, new_conf)
-                                    break
-                            except Exception:
-                                pass
-                except Exception:
-                    pass
+                # Wave 1 Packet 1.7 (ADR-041/053): routed through the same
+                # producer -> submit_observations() boundary every other KG
+                # writer uses, instead of a direct kg.add_entity() mutation —
+                # closes one of ADR-041's two documented direct-mutation
+                # exceptions (core/scenario_builder.py's remains, tracked
+                # separately). submit_observations() still raises nothing on
+                # a per-observation failure (validation-never-crashes
+                # convention) — checking ingestion_result.ok and raising here
+                # is what preserves this route's own existing "genuine write
+                # failure -> mark FAILED, safe to retry" behavior.
+                from core.knowledge_graph.ingestion import submit_observations
+                from core.knowledge_graph.producers.execution_webhook import build_observation_batch as build_webhook_batch
+
+                _batch = build_webhook_batch(
+                    project_id=matched.get("project_id", ""), entity_id=matched["id"],
+                    entity_type=EntityType(matched["type"]), entity_name=matched["name"],
+                    prop_updates=prop_updates, run_id=payload.run_id,
+                )
+                _ingestion_result = await asyncio.to_thread(submit_observations, kg, _batch)
+                if not _ingestion_result.ok:
+                    raise RuntimeError(f"KG observation submission failed: {_ingestion_result.errors}")
+                # Record that THIS delivery's KG increment has landed BEFORE
+                # attempting the KB step below — if the KB step then throws, a
+                # retry sees kg_applied=True and skips straight back here
+                # without redoing the increment (see claim_webhook_event's and
+                # mark_webhook_event_kg_applied's docstrings in core/database.py).
+                await _db.mark_webhook_event_kg_applied(source_id, payload.delivery_id)
+            else:
+                # A prior attempt for this exact delivery_id already applied the
+                # KG increment (claim_webhook_event told us so) — only re-derive
+                # `matched` for the response's tc_matched field, never re-mutate.
+                matched = kg.find_entity_by_prop(EntityType.TEST_CASE, project_id_str, "tc_id", payload.test_case_id)
+
+            # Guarded the same way as the KG step, and for the same reason: the
+            # confidence blend in _update_kb_confidence_for_webhook is NOT
+            # idempotent (it reads the KB's current confidence fresh each
+            # call), so if THIS step already succeeded on a prior attempt for
+            # this exact delivery_id (recorded via mark_webhook_event_kb_applied
+            # — e.g. mark_webhook_event_processed itself then failed, causing a
+            # retry) and it ran again here, it would blend an already-blended
+            # value a second time and silently drift the stored confidence.
+            if not claim.get("kb_applied") and payload.kb_entry_id:
+                entry_tcs = kg.find_entities_by_prop(EntityType.TEST_CASE, project_id_str, "kb_entry_id", payload.kb_entry_id)
+                if entry_tcs:
+                    total_runs = sum(tc["props"].get("execution_count", 0) for tc in entry_tcs)
+                    total_pass = sum(tc["props"].get("pass_count", 0) for tc in entry_tcs)
+                    if total_runs > 0:
+                        _update_kb_confidence_for_webhook(payload.kb_entry_id, project_id, total_pass / total_runs)
+                await _db.mark_webhook_event_kb_applied(source_id, payload.delivery_id)
+
+        await _db.mark_webhook_event_processed(source_id, payload.delivery_id)
+    except HTTPException:
+        raise
+    except Exception as e:
+        await _db.mark_webhook_event_failed(source_id, payload.delivery_id, str(e)[:500])
+        logger.error("[Webhook] processing failed, source_id=%s delivery_id=%s: %s",
+                     source_id, payload.delivery_id, e)
+        raise HTTPException(status_code=500, detail="Processing failed — safe to retry with the same delivery_id")
 
     return {
         "success": True,
         "provider": provider,
-        "test_case_id": tc_id,
-        "status": status,
-        "run_id": run_id,
+        "test_case_id": payload.test_case_id,
+        "status": payload.status,
+        "run_id": payload.run_id,
         "tc_matched": matched is not None,
     }
 
@@ -8162,7 +10173,7 @@ async def taxonomy_coverage_close_gaps(
         "user_id": current_user["id"], "enterprise": True,
     }
     job = Job(job_id=job_id, job_type=JobType.TEST_GENERATION, params=_safe_params(params))
-    JOB_STORE[job_id] = job
+    _track_job(job, current_user["id"])
 
     background_tasks.add_task(run_taxonomy_gap_job, job_id, mode, l0, count, params, current_user["id"])
 

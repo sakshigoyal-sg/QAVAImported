@@ -32,6 +32,12 @@ const BATCH_POLL_MS      = 3000;
 // ════════════════════════════════════════════════════════
 
 let _authToken = sessionStorage.getItem('portal_token') || null;
+let _currentUserId = null; // set in _onAuthSuccess — lets page modules (e.g.
+                            // pages/flow-builder.js) tell an OWNED project
+                            // (can create/edit things in it) from a merely
+                            // org-visible one (read-only for mutating routes,
+                            // which are owner-only by this codebase's design —
+                            // see .claude/skills/backend-api-change.md)
 let _savedKeys = {};       // masked display values {provider: '****XXXX'}
 let _savedProviders = new Set(); // providers that have a saved key in DB
 
@@ -246,6 +252,7 @@ function authLogout() {
 }
 
 function _onAuthSuccess(user, savedKeys, savedProviders) {
+  _currentUserId = user.id;
   _savedKeys = savedKeys || {};
   _savedProviders = new Set(savedProviders || Object.keys(_savedKeys));
   _updateSidebarUser(user);
@@ -777,6 +784,46 @@ function _hasSavedKey(prefix) {
 
 function escapeHtml(str) {
   return String(str).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+// Packet 1E — Impact Analysis Detail page entry-point state. A module-level
+// Map (job_id -> context), never inline onclick with a stringified stats
+// object — the rendered attribute carries only the job_id via data-job-id,
+// and one delegated click handler (registered once) reads the Map. Stats
+// here are ONLY a same-session instant-paint skeleton; iaDetailInit(jobId)
+// always independently fetches the durable /api/jobs/{id}/summary route
+// too, so the page works correctly even with no cached context at all.
+const _iaHistoryRowContext = new Map(); // job_id -> { stats, returnPage }
+let _iaDelegatedClickBound = false;
+
+function _iaRegisterHistoryRow(jobId, stats, returnPage) {
+  _iaHistoryRowContext.set(jobId, { stats: stats || null, returnPage });
+}
+
+function _iaBindDelegatedClickOnce() {
+  if (_iaDelegatedClickBound) return;
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('.ia-view-details-btn');
+    if (btn && btn.dataset.jobId) iaDetailInit(btn.dataset.jobId);
+  });
+  _iaDelegatedClickBound = true;
+}
+
+// Packet 1E — canonical external-link validation, shared by every citation/
+// source-link renderer (iaRenderDetailedView and the Impact Analysis Detail
+// page). No approved-hostname allowlist exists for citation-link rendering
+// specifically (core/source_catalog.py governs KB ingestion sources, a
+// different concern) — enforces HTTPS-only and returns the destination
+// hostname for display, never trusting a raw string into an href. Returns
+// null for anything that isn't a valid https: URL (including javascript:,
+// plain http:, and malformed strings) — callers must render those as plain
+// text, never as a link.
+function safeExternalUrl(rawUrl) {
+  if (!rawUrl) return null;
+  let u;
+  try { u = new URL(String(rawUrl)); } catch (e) { return null; }
+  if (u.protocol !== 'https:') return null;
+  return { href: u.href, hostname: u.hostname };
 }
 
 function formatElapsed(secs) {
@@ -2337,8 +2384,8 @@ async function iaShowResults(data) {
   _showTrainingToast('impact_analysis', stats);
 }
 
-function iaRenderDetailedView(analysis) {
-  const container = document.getElementById('ia-detail-view');
+function iaRenderDetailedView(analysis, containerId = 'ia-detail-view') {
+  const container = document.getElementById(containerId);
   if (!container) return;
 
   const SCOLOR = { High: '#b91c1c', Medium: '#b45309', Low: '#15803d', Critical: '#7f1d1d' };
@@ -2356,9 +2403,14 @@ function iaRenderDetailedView(analysis) {
   // _ground_citations_from_kb / _enforce_source_citations.
   const TIER_COLOR = { VERIFIED: '#15803d', SUPPORTED: '#b45309', INFERRED: '#6b7280' };
   const TIER_LABEL = { VERIFIED: 'Verified', SUPPORTED: 'Supported', INFERRED: 'Inferred' };
-  const citation = (url, tier) => url
-    ? `<div class="ia-detail-citation">${badge(TIER_LABEL[tier] || 'Inferred', TIER_COLOR[tier] || TIER_COLOR.INFERRED)} &#128279; <a href="${url.startsWith('http') ? escapeHtml(url) : '#'}" target="_blank" style="color:var(--ib-text-2);font-size:10px;">${escapeHtml(url)}</a></div>`
-    : '';
+  const citation = (rawUrl, tier) => {
+    if (!rawUrl) return '';
+    const safe = safeExternalUrl(rawUrl);
+    const linkOrText = safe
+      ? `<a href="${escapeHtml(safe.href)}" target="_blank" rel="noopener noreferrer" style="color:var(--ib-text-2);font-size:10px;">${escapeHtml(safe.hostname)}</a>`
+      : `<span style="color:var(--ib-text-2);font-size:10px;">${escapeHtml(String(rawUrl))}</span>`;
+    return `<div class="ia-detail-citation">${badge(TIER_LABEL[tier] || 'Inferred', TIER_COLOR[tier] || TIER_COLOR.INFERRED)} &#128279; ${linkOrText}</div>`;
+  };
 
   const section = (title, html, icon) =>
     `<div class="ia-detail-section"><div class="ia-detail-section-title">${icon ? icon + ' ' : ''}${escapeHtml(title)}</div>${html}</div>`;
@@ -2664,6 +2716,9 @@ async function loadHistory() {
       }
 
       const params = job.params || {};
+      if (isComplete && job.job_type === 'impact_analysis') {
+        _iaRegisterHistoryRow(job.job_id, job.stats || null, 'history');
+      }
       const dlHtml = isComplete ? `
         <div class="history-downloads">
           ${job.has_excel ? `<a href="/download/${job.job_id}?format=excel&token=${_authToken || ''}" class="dl-link">&#128229; Excel</a>` : ''}
@@ -2671,6 +2726,7 @@ async function loadHistory() {
           ${job.has_pdf   ? `<a href="/download/${job.job_id}?format=pdf&token=${_authToken || ''}"   class="dl-link">&#128462; PDF</a>` : ''}
           ${job.has_json  ? `<a href="/download/${job.job_id}?format=json&token=${_authToken || ''}"  class="dl-link">{ } JSON</a>` : ''}
           ${job.job_type === 'test_generation' ? `<button class="btn-ghost" onclick="tcModalOpen('${job.job_id}', 0)">View Test Cases</button>` : ''}
+          ${job.job_type === 'impact_analysis' ? `<button class="btn-ghost ia-view-details-btn" data-job-id="${escapeHtml(job.job_id)}">View Details</button>` : ''}
         </div>` : '';
 
       const cardClass   = isNoCases ? 'history-card-nocases' : isRealFail ? 'history-card-failed' : '';
@@ -2702,6 +2758,7 @@ async function loadHistory() {
           </div>
         </div>`;
     }).join('');
+    _iaBindDelegatedClickOnce();
 
   } catch (err) {
     listEl.innerHTML = `<div class="history-error-msg">Failed to load history: ${escapeHtml(err.message)}</div>`;
@@ -8634,6 +8691,7 @@ function pdShowTab(tab) {
     testmgmt:        'pd-detail-panel-testmgmt',
     runhistory:      'pd-detail-panel-runhistory',
     analysishistory: 'pd-detail-panel-analysishistory',
+    integrations:    'pd-detail-panel-integrations',
   };
   Object.values(panels).forEach(id => {
     const el = document.getElementById(id);
@@ -8649,6 +8707,73 @@ function pdShowTab(tab) {
   if (tab === 'testmgmt' && typeof tmLoad === 'function') tmLoad();
   else if (tab === 'runhistory' && typeof rhLoad === 'function') rhLoad();
   else if (tab === 'analysishistory') ahLoad();
+  else if (tab === 'integrations') igLoad();
+}
+
+// Integration Status Dashboard — GET /api/copilot/projects/{id}/integration-status
+let _igAll = [];
+
+async function igLoad() {
+  const projectId = window._pdCurrentProjectId;
+  if (!projectId) return;
+  const tbody = document.getElementById('ig-tbody');
+  if (tbody) tbody.innerHTML = '<tr><td colspan="5" style="padding:10px;color:var(--ib-text-2)">Loading…</td></tr>';
+  try {
+    const res = await _apiFetch(`/api/copilot/projects/${projectId}/integration-status`);
+    if (!res.ok) throw new Error('failed to load integration status');
+    const data = await res.json();
+    _igAll = data.integrations || [];
+
+    const bar = document.getElementById('ig-stats-bar');
+    if (bar) {
+      bar.innerHTML = [
+        { val: data.total,   lbl: 'Integrations', color: '#2563eb' },
+        { val: data.passing, lbl: 'Passing',       color: '#16a34a' },
+        { val: data.failing, lbl: 'Failing',        color: '#dc2626' },
+      ].map(s => `<div class="stat-card">
+          <div class="stat-value" style="color:${s.color}">${s.val}</div>
+          <div class="stat-label">${_esc(s.lbl)}</div>
+        </div>`).join('');
+    }
+    const noteEl = document.getElementById('ig-note');
+    if (noteEl) {
+      noteEl.textContent = `${data.grounded_count} documented touchpoints, ${data.modeled_count} modeled from the module registry — no live connectivity check runs yet.`;
+    }
+    igApplyFilter();
+  } catch (e) {
+    console.error('[integration-status]', e);
+    if (tbody) tbody.innerHTML = '<tr><td colspan="5" style="padding:10px;color:var(--ib-red)">Failed to load integration status.</td></tr>';
+  }
+}
+
+function igApplyFilter() {
+  const q = (document.getElementById('ig-search')?.value || '').toLowerCase();
+  const rows = q
+    ? _igAll.filter(i => i.name.toLowerCase().includes(q) ||
+                          (i.source_module || '').toLowerCase().includes(q) ||
+                          (i.target_module || '').toLowerCase().includes(q))
+    : _igAll;
+
+  const countEl = document.getElementById('ig-count');
+  if (countEl) countEl.textContent = `${rows.length} of ${_igAll.length} integrations`;
+
+  const tbody = document.getElementById('ig-tbody');
+  if (!tbody) return;
+  if (!rows.length) {
+    tbody.innerHTML = '<tr><td colspan="5" style="padding:10px;color:var(--ib-text-2)">No integrations match.</td></tr>';
+    return;
+  }
+  tbody.innerHTML = rows.map(i => `
+    <tr>
+      <td>${_esc(i.name)}</td>
+      <td>${_esc(i.source_module || '—')}</td>
+      <td>${_esc(i.target_module || '—')}</td>
+      <td style="text-transform:capitalize">${_esc(i.direction || '')}</td>
+      <td>${i.grounded
+          ? '<span class="badge" style="background:#dcfce7;color:#166534;font-weight:600">&#10003; Pass</span>'
+          : '<span class="badge" style="background:#e0e7ff;color:#3730a3;font-weight:600" title="Modeled from the module registry — not yet independently confirmed">&#9679; Modeled</span>'}</td>
+    </tr>
+  `).join('');
 }
 
 // Analysis History (Part B) — durable per-project job list via the new
@@ -8714,6 +8839,10 @@ async function ahLoad() {
       if (j.has_word)  dl.push(`<a href="/download/${j.job_id}?format=word&token=${tok}" class="dl-link">Word</a>`);
       if (j.has_pdf)   dl.push(`<a href="/download/${j.job_id}?format=pdf&token=${tok}" class="dl-link">PDF</a>`);
       if (j.has_json)  dl.push(`<a href="/download/${j.job_id}?format=json&token=${tok}" class="dl-link">JSON</a>`);
+      if (isDone && j.job_type === 'impact_analysis') {
+        _iaRegisterHistoryRow(j.job_id, j.stats || null, 'analysis-history');
+        dl.push(`<button class="btn-ghost ia-view-details-btn" data-job-id="${escapeHtml(j.job_id)}">View Details</button>`);
+      }
       return `<tr>
         <td style="white-space:nowrap">${escapeHtml(when)}</td>
         <td>${escapeHtml(type)}</td>
@@ -8722,6 +8851,7 @@ async function ahLoad() {
         <td>${dl.join(' · ') || '<span style="color:var(--ib-text-2)">—</span>'}</td>
       </tr>`;
     }).join('');
+    _iaBindDelegatedClickOnce();
   } catch (e) {
     tbody.innerHTML = `<tr><td colspan="5" style="padding:10px;color:#991b1b">${escapeHtml(e.message)}</td></tr>`;
   }

@@ -28,6 +28,8 @@ from dataclasses import dataclass, field
 from typing import List, Optional, Dict, Callable, Any
 
 from core.knowledge_graph import KnowledgeGraph, EntityType, Relation
+from core.knowledge_graph.ingestion import submit_observations
+from core.knowledge_graph.producers.e2e_scenario import build_observation_batch as build_e2e_scenario_batch
 from core.model_router import ModelRouter, TaskType
 from core.prompt_store import PromptStore
 from core.evaluation import EvaluationEngine
@@ -554,32 +556,66 @@ Return ONLY this JSON:
         release: str,
         project_id: str,
     ) -> None:
-        """Persist the scenario as an E2E_SCENARIO entity in the KG."""
+        """Persist the scenario as an E2E_SCENARIO entity in the KG, via the
+        producer/ingestion boundary (Wave 2 Packet 2.10, ADR-041/058) —
+        closes the second and last of ADR-041's two documented direct-
+        mutation exceptions (the first, app.py::execution_webhook, was
+        closed in Wave 1 Packet 1.7/ADR-053). See
+        core/knowledge_graph/producers/e2e_scenario.py's own docstring for
+        why this producer's shape differs from execution_webhook's."""
         try:
-            scen_eid = self._kg.add_entity(
-                EntityType.E2E_SCENARIO,
-                chain_def["name"],
-                props={
+            module_ids: List[str] = []
+            module_names: Dict[str, str] = {}
+            for mod_name in modules:
+                # project_id is passed so find_entities' project filter (which
+                # is skipped entirely when the arg is empty — see
+                # find_entities' own project_id=? OR project_id='' clause)
+                # actually applies: without it, a module belonging to a
+                # DIFFERENT tenant's project-scoped copy could match here.
+                # This was a latent cross-tenant edge risk pre-dating this
+                # packet (found during Packet 2.10's own review pass, fixed
+                # here since it's the exact class of bug operating rule 9
+                # exists to prevent, and it's the same function this packet
+                # is already changing).
+                kg_mods = self._kg.find_entities(EntityType.MODULE, name_contains=mod_name, project_id=project_id, limit=1)
+                for kg_mod in kg_mods:
+                    module_ids.append(kg_mod["id"])
+                    module_names[kg_mod["id"]] = kg_mod["name"]
+
+            # Exact, project-scoped lookup per step's test_case_id — replaces
+            # the previous approach of pulling up to 200 TEST_CASE entities
+            # and scanning them in Python per step (ADR-041's own noted
+            # "improve exact test-case lookup instead of scanning a fixed
+            # limited set"). find_entity_by_prop is an indexed exact match,
+            # not a capped scan, so no test case can be missed because it
+            # fell outside an arbitrary limit.
+            tc_ids: List[str] = []
+            tc_names: Dict[str, str] = {}
+            for step in steps:
+                if not step.test_case_id:
+                    continue
+                tc = self._kg.find_entity_by_prop(EntityType.TEST_CASE, project_id, "tc_id", step.test_case_id)
+                if tc and tc["id"] not in tc_names:
+                    tc_ids.append(tc["id"])
+                    tc_names[tc["id"]] = tc["name"]
+
+            batch = build_e2e_scenario_batch(
+                project_id=project_id,
+                scenario_id=scenario_id,
+                scenario_name=chain_def["name"],
+                scenario_props={
                     "scenario_id": scenario_id,
                     "modules": modules,
                     "step_count": len(steps),
                     "release": release,
                 },
-                project_id=project_id,
-                entity_id=f"e2e_{scenario_id[:12]}",
+                module_entity_ids=module_ids,
+                module_names=module_names,
+                test_case_entity_ids=tc_ids,
+                test_case_names=tc_names,
             )
-            # Link to each constituent module
-            for mod_name in modules:
-                kg_mods = self._kg.find_entities(EntityType.MODULE, name_contains=mod_name, limit=1)
-                for kg_mod in kg_mods:
-                    self._kg.add_edge(scen_eid, kg_mod["id"], Relation.PART_OF)
-            # Link each source TC step to the scenario
-            for step in steps:
-                if step.test_case_id:
-                    tcs = self._kg.find_entities(EntityType.TEST_CASE, limit=200)
-                    for tc in tcs:
-                        if tc.get("props", {}).get("tc_id") == step.test_case_id:
-                            self._kg.add_edge(tc["id"], scen_eid, Relation.PART_OF)
-                            break
+            result = submit_observations(self._kg, batch)
+            if not result.ok:
+                logger.debug("KG persist for scenario %s had partial errors: %s", scenario_id, result.errors)
         except Exception as e:
             logger.debug("KG persist for scenario failed: %s", e)

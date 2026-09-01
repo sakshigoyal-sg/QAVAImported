@@ -86,6 +86,47 @@ observation's origin is `"manual_correction"` — JSON-patch's "absent key =
 unchanged" semantics make it sticky once true. `add_edge()` follows the same
 atomic-upsert pattern for edge `weight`.
 
+**Write failures raise, they are never swallowed** (2026-08-16, ADR-047
+follow-up). Both functions raise `graph.py::KGWriteError` if the underlying
+SQL genuinely fails to persist — never silently log-and-return an id for
+data that isn't actually in the table. `_conn()` sets an explicit 10s
+`sqlite3.connect(timeout=...)` (up from Python's 5s default) — this module's
+sync `sqlite3` connection shares `data/portal.db` with the rest of the
+codebase's async `aiosqlite` connections, and real lock contention under
+concurrent writers is confirmed by `tests/test_webhook_security.py`'s
+concurrent-delivery test, not a hypothetical. Deliberately **no** additional
+manual retry loop on top of that: `timeout=` already maps to SQLite's own
+internal `sqlite3_busy_timeout` retry-and-block behavior at the C level, so
+a second Python-level retry-with-`time.sleep()` would only add more
+synchronous blocking time on top of an already-blocking wait. `add_entity`/
+`add_edge`/`submit_observations()` are all still plain synchronous calls, so
+any caller invoking them directly without `asyncio.to_thread` blocks the
+*whole* event loop for the call's duration, not just the one request.
+`app.py::execution_webhook` no longer calls `add_entity` directly (Wave 1
+Packet 1.7, ADR-053) — its KG write goes through
+`core/knowledge_graph/producers/execution_webhook.py` + `submit_observations()`,
+invoked via `asyncio.to_thread` like every other producer call site in
+`app.py`, so this blocking concern doesn't apply to that route's write path.
+**`core/scenario_builder.py` is a known, unfixed exception to that pattern**:
+Wave 2 Packet 2.10 (ADR-058) moved its KG write from direct `add_entity`/
+`add_edge` calls to the producer/ingestion boundary (closing the "producers
+own KG writes" invariant gap, see Architectural Invariant 2 below), but
+`_persist_to_kg`'s `submit_observations()` call is still invoked
+synchronously, inline, from `app.py`'s `POST /api/scenarios/build` route
+handler (`builder.build(...)` is called directly in that `async def` route
+with no `asyncio.to_thread`) — so this route still blocks the event loop for
+the KG write's duration, same as before Packet 2.10, just via a different
+function name. Packet 2.10's scope was closing the direct-mutation
+exception, not this pre-existing, separate blocking issue — recorded here as
+still-open, not silently fixed by implication.
+Callers that can tolerate one entity failing
+inside a larger batch (`seed_from_kb_entry()`, `core/knowledge_graph/
+ingestion.py::submit_observations()`) catch `KGWriteError` per-write and
+continue; `submit_observations()` never re-raises it, it collects each
+failure into `IngestionResult.errors` instead (validation-never-crashes
+convention) — a caller that needs the write to have happened, like
+`execution_webhook`, checks `result.ok` and raises its own error from that.
+
 ## Evidence: two-layer split
 
 - **`evidence_queries.py`** — reads the graph. Pure query functions:
@@ -145,6 +186,31 @@ only in producer discipline. New producers for project-scoped entity types
 must always pass a real `project_id`; treat a missing one as a bug, not a
 default.
 
+## Exact-match lookups for write paths: `find_entity_by_prop`/`find_entities_by_prop`
+
+Added 2026-08-16 (Wave 0 / Packet 0.1 v2, ADR-047) for `app.py::execution_webhook`,
+which needed a lookup that does **not** have `find_entities`'s two write-unsafe
+properties above: the `OR project_id=''` global fallback, and the default
+100/500-row `LIMIT` (a real bug this same packet found — a project with
+>500 `TEST_CASE` entities could silently fail to find a valid one via
+`find_entities(limit=500)`'s scan-then-filter pattern).
+
+- `find_entity_by_prop(entity_type, project_id, prop_key, prop_value)` — exact
+  single-row match on one `props_json` key via SQLite's JSON1 `json_extract`,
+  scoped to exactly one project (no global fallback), no row cap, deterministic
+  (`ORDER BY created_at DESC` breaks ties on duplicate `prop_value` by
+  preferring the newest row — doesn't fix the underlying duplicate-data case,
+  e.g. a regenerated test case whose old entity was never cleaned up, just
+  makes the read predictable instead of dependent on SQLite's scan order).
+- `find_entities_by_prop(...)` — the same query without `LIMIT 1`, for
+  aggregation callers that need every matching entity in a project (e.g.
+  summing pass/fail counts across every `TEST_CASE` sharing one `kb_entry_id`).
+
+**Use these, not `find_entities`, for any new write path that needs to look
+up a specific entity by a props field** — `find_entities`'s global-fallback
+and capped-scan behavior are correct for its own read/traversal use cases,
+not for a caller about to mutate what it finds.
+
 ## Architectural invariants
 
 These are rules, not all-mechanically-enforced today — status noted per rule:
@@ -163,14 +229,31 @@ These are rules, not all-mechanically-enforced today — status noted per rule:
    `tests/test_project_isolation.py` (v1) covers this at the HTTP-route
    layer for 3 routes, including one KG-backed route (`process-map`); it
    does not yet test `graph.py`'s query functions directly.
-2. **Producers own KG writes** *(intended pattern, not yet fully enforced)*
-   — new code should never call `add_entity`/`add_edge` directly outside a
-   producer; always go through a producer + `graph.py`. Known, pre-existing
-   exceptions as of this writing: `app.py`'s `execution_webhook()` handler,
-   and `core/scenario_builder.py` (both call `add_entity`/`add_edge`
-   directly). These are existing call sites, not something to replicate in
-   new code — flagged here so the invariant isn't presented as universally
-   true when it isn't yet.
+2. **Producers own KG writes** *(fully enforced — zero known exceptions)* —
+   new code should never call `add_entity`/`add_edge` directly outside a
+   producer; always go through a producer + `graph.py`. As of 2026-08-16
+   (Wave 1 Packet 1.7, ADR-053), `app.py`'s `execution_webhook()` handler was
+   closed as an exception — its counter update goes through
+   `core/knowledge_graph/producers/execution_webhook.py` +
+   `submit_observations()`, same as every other producer. The second and
+   last known exception, `core/scenario_builder.py::_persist_to_kg`, was
+   closed 2026-08-18 (Wave 2 Packet 2.10, ADR-058) via a new
+   `core/knowledge_graph/producers/e2e_scenario.py` — genuinely different
+   shape from the execution_webhook producer since it creates a new
+   `E2E_SCENARIO` entity and writes edges to already-existing `MODULE`/
+   `TEST_CASE` entities (bridged by submitting those existing entities as
+   observations too, with their real graph id as `identity_key`, so
+   `submit_observations()`'s batch-local `ref_to_id` can resolve the edges —
+   see that module's own docstring). The same packet also fixed a latent
+   tenant-isolation bug found during its own review: the module lookup
+   inside `_persist_to_kg` called `find_entities(EntityType.MODULE,
+   name_contains=...)` with no `project_id`, which (per "Global vs.
+   project-scoped entities" above) skips the project filter entirely and
+   could match a same-named module belonging to a different tenant's
+   project — fixed by passing `project_id` through.
+   `grep -rn "\.add_entity(\|\.add_edge(" --include=*.py . | grep -v core/knowledge_graph/`
+   returns nothing outside comments referencing this history — confirmed
+   2026-08-18, re-run this check before trusting the claim stays true.
 3. **Execution evidence is not retroactively rewritten** *(implemented, as
    scoped)* — each `execution_run` row is created once (`RUNNING`) and
    completed exactly once (`complete_execution_run()` sets its terminal
@@ -184,12 +267,15 @@ These are rules, not all-mechanically-enforced today — status noted per rule:
 4. **Derived status comes from evidence** *(implemented)* —
    `core/evidence_engine.py`'s aggregation functions compute status from
    stored evidence; nothing hardcodes or short-circuits a status independent
-   of the evidence it's derived from. Caveat: `graph.py::add_entity` catches
-   write failures and only logs a warning (`except Exception as e:
-   logger.warning(...)`) rather than raising — a silently failed write means
-   evidence that was supposed to exist doesn't, with no signal to the
-   caller. Aggregation is correct given the evidence actually stored; it has
-   no way to know if evidence silently failed to be stored.
+   of the evidence it's derived from. As of 2026-08-16 (ADR-047 follow-up),
+   `graph.py::add_entity`/`add_edge` raise `KGWriteError` on a genuine write
+   failure instead of silently logging and returning as if it succeeded (see
+   "Atomic upsert" above) — a caller now always gets a signal when evidence
+   didn't actually get stored. Aggregation itself still has no way to
+   retroactively know about writes that failed and were silently *caught and
+   dropped* by an upstream caller (e.g. a best-effort batch producer that
+   deliberately continues past one failed entity) — that's a caller-level
+   trade-off, not a gap in this invariant.
 5. **Client-specific truth must not leak across projects** *(partially
    enforced — same status as #1)* — the same rule as #1, stated from the
    product side: one client's implementation data (FDD facts, config

@@ -1165,7 +1165,8 @@
       "sources": [
         "oracle_modules.json"
       ],
-      "needs_oracle_doc_verification": false
+      "needs_oracle_doc_verification": false,
+      "default_ui_profile": "classic_non_redwood"
     },
     "Treasury": {
       "pillar": "Finance",

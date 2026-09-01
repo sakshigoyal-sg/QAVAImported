@@ -128,6 +128,10 @@
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
     Test Automation &amp; Regression
   </a>
+  <a class="nav-item" onclick="navigateTo('flow-builder'); fbInit();" data-page="flow-builder">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><path d="M10 6.5h4a2 2 0 012 2V14"/><path d="M14 17.5H10a2 2 0 01-2-2V10"/></svg>
+    Flow Builder
+  </a>
 
   <div class="sidebar-divider"></div>
   <div class="sidebar-section-label">ADMIN</div>
@@ -2519,6 +2523,85 @@
 </div><!-- /page-automation -->
 
 
+<!-- ─────────────── PAGE: FLOW BUILDER (Wave 3 Packet 3.5) ─────────────── -->
+<!-- First real application of ADR-046's page-module pattern — all behavior
+     lives in pages/flow-builder.js, this container just hosts it. -->
+<div id="page-flow-builder" class="page hidden">
+  <div class="page-header">
+    <div>
+      <div class="page-eyebrow">Quality Engineering</div>
+      <h1 class="page-title">Flow Builder</h1>
+      <p class="page-subtitle">Author, review, and approve browser-automation flows — no code required. Execution against a real adapter isn't wired yet.</p>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px;">
+      <select id="fb-project-select" style="font-size:13px;padding:6px 10px;border:1px solid var(--border);border-radius:6px;"></select>
+      <button class="btn-primary" id="fb-new-flow-btn">+ New Flow</button>
+    </div>
+  </div>
+
+  <div id="fb-new-flow-form" class="card hidden" style="margin-bottom:16px;">
+    <div class="card-title">New Flow</div>
+    <div style="display:flex;gap:10px;margin-top:10px;flex-wrap:wrap;">
+      <input type="text" id="fb-new-flow-name" placeholder="Flow name (e.g. Create Requisition)" style="flex:1;min-width:220px;font-size:13px;padding:7px 10px;border:1px solid var(--border);border-radius:6px;" />
+      <input type="text" id="fb-new-flow-module" placeholder="Module (e.g. Self Service Procurement)" style="flex:1;min-width:220px;font-size:13px;padding:7px 10px;border:1px solid var(--border);border-radius:6px;" />
+      <button class="btn-primary" id="fb-new-flow-create">Create</button>
+      <button class="btn-ghost" id="fb-new-flow-cancel">Cancel</button>
+    </div>
+  </div>
+
+  <div class="fb-layout">
+    <div>
+      <div id="fb-otm-scenario-library-card" class="card hidden" style="margin-bottom:14px;cursor:pointer;" onclick="fbOpenOtmScenarioLibrary()">
+        <div class="card-title">OTM Scenario Library</div>
+        <div style="font-size:13px;margin-top:6px;color:var(--text-secondary,#666);">Global 3PL and Transportation Operations — 28 scenarios, AI-reviewed</div>
+        <div style="margin-top:8px;"><span class="status-badge fb-retired">NOT EXECUTABLE</span></div>
+      </div>
+      <div class="card">
+        <div class="card-title">Flows</div>
+        <div id="fb-flow-list" class="fb-flow-list" style="margin-top:10px;"></div>
+      </div>
+    </div>
+    <div id="fb-detail-panel">
+      <div class="fb-empty-state">Select a flow on the left, or create a new one, to start authoring.</div>
+    </div>
+  </div>
+</div><!-- /page-flow-builder -->
+
+<!-- ─────────────── PAGE: IMPACT ANALYSIS DETAIL (Packet 1E) ─────────────── -->
+<!-- Read-only. All behavior lives in pages/impact-detail.js, this container
+     just hosts it — same page-module pattern as Flow Builder. Reached only
+     via a "View Details" button on a completed impact_analysis job (Job
+     History or a project's Analysis History tab), never a nav-item. -->
+<div id="page-impact-detail" class="page hidden">
+  <div class="page-header">
+    <div>
+      <div class="page-eyebrow">Release Impact Analysis</div>
+      <h1 class="page-title">Analysis Detail</h1>
+      <p class="page-subtitle" id="ia-detail-page-subtitle">Loading…</p>
+    </div>
+    <div>
+      <button class="btn-ghost" id="ia-detail-page-back-btn">&larr; Back</button>
+    </div>
+  </div>
+
+  <div id="ia-detail-page-notfound" class="card hidden" style="border-color:#fecaca;">
+    <div style="color:#b91c1c;font-weight:600;">This analysis could not be found.</div>
+  </div>
+
+  <div id="ia-detail-page-status" class="card hidden" style="background:#fffbeb;border:1px solid #fde68a;margin-bottom:16px;">
+    <div id="ia-detail-page-status-text" style="color:#92400e;"></div>
+  </div>
+
+  <div id="ia-detail-page-body" class="hidden">
+    <div class="stats-row" id="ia-detail-page-stats"></div>
+
+    <div id="ia-detail-page-scope-card" class="card hidden" style="margin-top:16px;"></div>
+
+    <div id="ia-detail-page-view" style="margin-top:16px;"></div>
+  </div>
+</div><!-- /page-impact-detail -->
+
+
 <!-- ─────────────── PAGE: KNOWLEDGE GRAPH ─────────────── -->
 <div id="page-platform-kg" class="page hidden">
   <div class="page-header">
@@ -2688,6 +2771,7 @@
       <button class="toggle-btn"        data-pdtab="testmgmt"         onclick="pdShowTab('testmgmt')">Test Management</button>
       <button class="toggle-btn"        data-pdtab="runhistory"       onclick="pdShowTab('runhistory')">Run History</button>
       <button class="toggle-btn"        data-pdtab="analysishistory"  onclick="pdShowTab('analysishistory')">Analysis History</button>
+      <button class="toggle-btn"        data-pdtab="integrations"     onclick="pdShowTab('integrations')">Integrations</button>
     </div>
 
     <div id="pd-detail-panel-overview" class="pd-tabpanel">
@@ -2813,6 +2897,33 @@
               <th>Date</th><th>Type</th><th>Status</th><th>Summary</th><th>Downloads</th>
             </tr></thead>
             <tbody id="ah-tbody"><tr><td colspan="5" style="padding:10px;color:var(--ib-text-2)">Loading…</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Integration Status Dashboard — every known Oracle Fusion integration
+         touchpoint for this project and its last-scan status. -->
+    <div id="pd-detail-panel-integrations" class="pd-tabpanel hidden">
+      <div class="stats-row" id="ig-stats-bar" style="grid-template-columns:repeat(auto-fill,minmax(140px,1fr));margin-bottom:14px">
+        <div class="stat-card"><div class="stat-value">—</div><div class="stat-label">Integrations</div></div>
+      </div>
+      <div class="card">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+          <div class="card-title" style="margin:0">Integration Status</div>
+          <div style="display:flex;gap:8px;align-items:center">
+            <input type="text" id="ig-search" class="field-input" placeholder="Search integrations…" style="max-width:220px" oninput="igApplyFilter()" />
+            <button class="btn-outline" onclick="igLoad()">&#8635; Refresh</button>
+          </div>
+        </div>
+        <div id="ig-note" style="font-size:12px;color:var(--ib-text-2);margin-bottom:4px"></div>
+        <div id="ig-count" style="font-size:12px;color:var(--ib-text-2);margin-bottom:8px"></div>
+        <div style="overflow:auto;max-height:640px;border:1px solid var(--border);border-radius:6px">
+          <table class="data-table">
+            <thead><tr>
+              <th>Integration</th><th>Source Module</th><th>Target Module</th><th>Direction</th><th>Status</th>
+            </tr></thead>
+            <tbody id="ig-tbody"><tr><td colspan="5" style="padding:10px;color:var(--ib-text-2)">Loading…</td></tr></tbody>
           </table>
         </div>
       </div>
@@ -3065,7 +3176,9 @@
 </main>
 
 <script src="automation_data.js?v=20260731a"></script>
-<script src="portal.js?v=20260807n"></script>
+<script src="portal.js?v=20260827a"></script>
+<script src="pages/flow-builder.js?v=20260826b"></script>
+<script src="pages/impact-detail.js?v=20260831b"></script>
 
 <!-- ─── Navigation Warning Modal ─────────────────────────────────── -->
 <div id="nav-warn-modal" class="modal-overlay hidden">

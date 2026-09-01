@@ -23,7 +23,9 @@ services:
       timeout: 5s
       retries: 3
 
-  # ── PostgreSQL — P2 drop-in for SQLite (set DATABASE_URL to enable) ────────
+  # ── PostgreSQL — Wave 1 staged migration target (ADR-039/049/050) ──────────
+  # No DATABASE_URL swap exists — see .env.example's Database section and
+  # core/settings.py's database_backend_map for how per-domain cutover works.
   postgres:
     image: postgres:16-alpine
     container_name: oracle_postgres

@@ -39,11 +39,50 @@ from core.knowledge_graph.relations import Relation
 logger = logging.getLogger(__name__)
 
 
+class KGWriteError(RuntimeError):
+    """Raised by add_entity()/add_edge() when the write genuinely does not
+    persist — e.g. SQLite lock contention that outlasts _execute_write()'s
+    retries. Never raised for the ordinary upsert-merge path (a conflicting
+    id/edge is handled by SQL's ON CONFLICT, not an exception branch), so
+    every raise here is a real failure a caller must account for — either by
+    propagating it (a caller that needs the write to have happened) or by
+    catching it locally and continuing (a best-effort batch producer that can
+    tolerate one entity in a batch failing). See docs/architecture/
+    knowledge-graph.md's "Atomic upsert" section."""
+
+
 def _conn():
     from core.database import DB_PATH
-    c = sqlite3.connect(str(DB_PATH))
+    # timeout=10.0 (Python's sqlite3 default is 5.0): this connection is a
+    # SYNC sqlite3 connection sharing data/portal.db with the rest of the
+    # codebase's ASYNC aiosqlite connections. Under real concurrent write
+    # load (confirmed by tests/test_webhook_security.py's concurrent-
+    # duplicate-delivery test) SQLite's file lock can outlast the default
+    # busy_timeout — more headroom here reduces, but does not eliminate, how
+    # often that surfaces as "database is locked". This IS a blocking wait
+    # (sqlite3's timeout param maps straight to sqlite3_busy_timeout, which
+    # blocks the calling thread) — since add_entity()/add_edge() are called
+    # synchronously from an async route handler (app.py::execution_webhook),
+    # that wait stalls the whole event loop for its duration, not just this
+    # request. That's a pre-existing characteristic of mixing a sync
+    # connection into async code (see docs/DECISIONS.md ADR-047's "honestly
+    # unsolved" item iii — architectural, not solved here), not something
+    # introduced by raising the timeout; deliberately NOT adding a second,
+    # manual retry-with-sleep layer on top of it (that would only add more
+    # blocking time for no real benefit — if 10s of SQLite's own internal
+    # busy-retry already failed, the lock is not about to clear in the next
+    # few milliseconds).
+    c = sqlite3.connect(str(DB_PATH), timeout=10.0)
     c.row_factory = sqlite3.Row
     return c
+
+
+def _execute_write(conn, sql: str, params: tuple) -> None:
+    """Thin execute+commit wrapper — exists so add_entity()/add_edge() share
+    one call shape, not because it retries (it doesn't; see _conn()'s
+    docstring for why not)."""
+    conn.execute(sql, params)
+    conn.commit()
 
 
 class KnowledgeGraph:
@@ -75,13 +114,19 @@ class KnowledgeGraph:
         never let an automated re-observation demote it back to false. Callers that don't
         use the `_meta` convention (existing KB-ingestion callers) are unaffected — this
         bookkeeping is a no-op if `_meta` is never present in props.
+
+        Raises KGWriteError if the write genuinely fails to persist (see that class's
+        docstring) — this function never silently returns an id for data that isn't
+        actually in the table. Callers that can tolerate one entity failing inside a
+        larger batch should catch KGWriteError locally, not let it propagate; callers
+        that need the write to have happened should let it propagate.
         """
         eid = entity_id or str(uuid.uuid4())[:16]
         props_json = json.dumps(props or {}, default=str)
         now = time.time()
         conn = _conn()
         try:
-            conn.execute("""
+            _execute_write(conn, """
                 INSERT INTO kg_entities (id, type, name, props_json, project_id, created_at)
                 VALUES (?,?,?,?,?,?)
                 ON CONFLICT(id) DO UPDATE SET
@@ -100,9 +145,8 @@ class KnowledgeGraph:
                         )
                     )
             """, (eid, entity_type.value, name, props_json, project_id, now, now, now))
-            conn.commit()
         except Exception as e:
-            logger.warning("KG add_entity failed: %s", e)
+            raise KGWriteError(f"add_entity failed for {entity_type.value}:{name[:60]!r}: {e}") from e
         finally:
             conn.close()
         return eid
@@ -121,6 +165,44 @@ class KnowledgeGraph:
         finally:
             conn.close()
 
+    def remove_entities(self, entity_ids: List[str]) -> int:
+        """Hard delete — the ONE deliberate exception to this graph's
+        otherwise append-only design (every other write path here is
+        add_entity/add_edge, upsert-only, never DELETE). Exists because a
+        producer's rollback of its OWN exclusively-created entities is a
+        real, user-facing "undo" action (see core/otm_scenario_library.py's
+        graph-projection rollback), not a routine ingestion correction —
+        and unlike every other entity this graph holds, those entities
+        have no other consumer that could be silently orphaned by their
+        removal, because the caller is the only thing that ever created
+        them. Deletes each entity's own row AND every edge touching it
+        (either direction), so no dangling edge can point at a removed
+        entity afterward. Callers are responsible for proving the ids
+        passed here are exclusively theirs — this method does not and
+        cannot verify ownership itself, it has no notion of "which
+        producer/collection owns this id." Returns the number of entity
+        rows actually deleted (idempotent: an id that's already gone, or
+        was never a real entity, is silently a no-op, not an error)."""
+        if not entity_ids:
+            return 0
+        conn = _conn()
+        try:
+            placeholders = ",".join("?" for _ in entity_ids)
+            conn.execute(
+                f"DELETE FROM kg_edges WHERE from_id IN ({placeholders}) OR to_id IN ({placeholders})",
+                (*entity_ids, *entity_ids),
+            )
+            cur = conn.execute(
+                f"DELETE FROM kg_entities WHERE id IN ({placeholders})", tuple(entity_ids)
+            )
+            conn.commit()
+            return cur.rowcount
+        except Exception as e:
+            conn.rollback()
+            raise KGWriteError(f"remove_entities failed for {len(entity_ids)} id(s): {e}") from e
+        finally:
+            conn.close()
+
     def find_entities(self, entity_type: EntityType, name_contains: str = "",
                       project_id: str = "", limit: int = 100,
                       pillar: str = "") -> List[dict]:
@@ -135,12 +217,79 @@ class KnowledgeGraph:
                 q += " AND (project_id=? OR project_id='')"
                 params.append(project_id)
             if pillar:
-                q += " AND props_json LIKE ?"
-                params.append(f'%"pillar": "{pillar}"%')
+                # json_extract, not a `LIKE '%"pillar": "X"%'` string match —
+                # that older form silently stopped matching any entity whose
+                # props_json had ever been rewritten by SQLite's json_set/
+                # json_patch (add_entity()'s ON CONFLICT merge path, used by
+                # every re-observation), because those functions serialize
+                # compactly (`"pillar":"X"`, no space) while the LIKE pattern
+                # required Python's spaced json.dumps format. Confirmed live:
+                # Transportation Management (pillar SCM) silently vanished
+                # from pillar-filtered results the first time its props were
+                # merge-updated. json_extract reads the value regardless of
+                # serialization spacing.
+                q += " AND json_extract(props_json, '$.pillar') = ?"
+                params.append(pillar)
             order = "name" if entity_type.value == "module" else "created_at DESC"
             q += f" ORDER BY {order} LIMIT ?"
             params.append(limit)
             rows = conn.execute(q, params).fetchall()
+            result = []
+            for r in rows:
+                d = dict(r)
+                d["props"] = json.loads(d.get("props_json") or "{}")
+                result.append(d)
+            return result
+        finally:
+            conn.close()
+
+    def find_entity_by_prop(self, entity_type: EntityType, project_id: str,
+                             prop_key: str, prop_value: str) -> Optional[dict]:
+        """Exact match on one props_json key, scoped to exactly one project —
+        for callers (like app.py's execution_webhook) that need a correct
+        single-entity lookup, not the 'traversal, capped, global-or-project'
+        shape find_entities() is designed for. Two differences from
+        find_entities(project_id=...): (1) no OR project_id='' — a global
+        entity is never returned here, since a write path (not a read/
+        traversal path) must never cross a tenant boundary implicitly; (2) no
+        LIMIT — exact match, so there's nothing to cap. Uses SQLite's JSON1
+        json_extract, same mechanism add_entity()'s upsert already relies on.
+
+        ORDER BY created_at DESC makes the choice deterministic (and favors
+        the newest row) on the rare occasion two entities share the same
+        prop_value within one project — e.g. a regenerated test case whose
+        old KG entity was never cleaned up. That underlying duplicate-data
+        case isn't fixed here, only made to resolve predictably instead of
+        depending on SQLite's unspecified scan order."""
+        conn = _conn()
+        try:
+            row = conn.execute(
+                "SELECT * FROM kg_entities WHERE type=? AND project_id=? AND json_extract(props_json, ?)=? "
+                "ORDER BY created_at DESC LIMIT 1",
+                (entity_type.value, project_id, f"$.{prop_key}", prop_value),
+            ).fetchone()
+            if not row:
+                return None
+            d = dict(row)
+            d["props"] = json.loads(d.get("props_json") or "{}")
+            return d
+        finally:
+            conn.close()
+
+    def find_entities_by_prop(self, entity_type: EntityType, project_id: str,
+                               prop_key: str, prop_value: str, limit: int = 10000) -> List[dict]:
+        """Multi-row sibling of find_entity_by_prop() — for aggregation
+        callers (e.g. summing pass/fail counts across every test case sharing
+        one kb_entry_id) that need every matching entity in one project, not
+        a single exact match. limit is a sanity ceiling, not a
+        correctness-affecting cap the way find_entities()'s default 100/500
+        is — set high enough that no real project's cohort would hit it."""
+        conn = _conn()
+        try:
+            rows = conn.execute(
+                "SELECT * FROM kg_entities WHERE type=? AND project_id=? AND json_extract(props_json, ?)=? LIMIT ?",
+                (entity_type.value, project_id, f"$.{prop_key}", prop_value, limit),
+            ).fetchall()
             result = []
             for r in rows:
                 d = dict(r)
@@ -173,18 +322,20 @@ class KnowledgeGraph:
         `weight = weight + excluded.weight`, no read-modify-write) — callers observing
         a repeated occurrence (e.g. the same PRECEDES pair extracted from a second
         document) should keep passing weight=1.0 per observation, not a running total;
-        the running total is computed here, not by the caller."""
+        the running total is computed here, not by the caller.
+
+        Raises KGWriteError if the write genuinely fails to persist — see
+        add_entity()'s docstring for the same contract."""
         conn = _conn()
         try:
-            conn.execute("""
+            _execute_write(conn, """
                 INSERT INTO kg_edges (from_id, to_id, relation, weight, created_at)
                 VALUES (?,?,?,?,?)
                 ON CONFLICT(from_id, to_id, relation) DO UPDATE SET
                     weight = kg_edges.weight + excluded.weight
             """, (from_id, to_id, relation.value, weight, time.time()))
-            conn.commit()
         except Exception as e:
-            logger.warning("KG add_edge failed: %s", e)
+            raise KGWriteError(f"add_edge failed for {from_id}->{to_id} ({relation.value}): {e}") from e
         finally:
             conn.close()
 
@@ -318,9 +469,23 @@ class KnowledgeGraph:
             params = [project_id] if project_id else []
             # Exclude pillar-level entities stored as module type (pillar="Other" is the
             # signature — real modules always have a named pillar from _module_pillar())
+            #
+            # COUNT(DISTINCT tc.id) — NOT COUNT(DISTINCT e.from_id) (a pre-
+            # existing, platform-wide inaccuracy fixed here): the join to
+            # `tc` filters to type='test_case', but counting `e.from_id`
+            # ignored that filter entirely (a LEFT JOIN never excludes a
+            # row), so ANY entity linked to a module via one of these
+            # relations was counted — including seed_from_kb_entry()'s own
+            # KB_ENTRY -> module BELONGS_TO edge, inflating every module's
+            # count by roughly its KB-file count (confirmed against the
+            # real graph: Transportation Management showed tc_count=102 —
+            # 91 real test cases + 11 KB_ENTRY files — before this fix).
+            # Counting tc.id instead only counts rows that actually joined
+            # to a real test_case entity, matching this function's own
+            # docstring ("test case count per module").
             rows = conn.execute(f"""
                 SELECT m.id, m.name, m.props_json,
-                       COUNT(DISTINCT e.from_id) as tc_count
+                       COUNT(DISTINCT tc.id) as tc_count
                 FROM kg_entities m
                 LEFT JOIN kg_edges e ON e.to_id=m.id AND e.relation IN ('TESTS','belongs_to','BELONGS_TO')
                 LEFT JOIN kg_entities tc ON tc.id=e.from_id AND tc.type='test_case'
@@ -453,6 +618,14 @@ def seed_from_kb_entry(kg: KnowledgeGraph, entry: dict) -> int:
     Build graph entities and edges from one KB entry.
     Called during KB save and migration script.
     Returns count of new edges created.
+
+    Best-effort per sub-write, matching core/knowledge_graph/ingestion.py's
+    submit_observations() pattern: one entity/edge failing KGWriteError
+    (e.g. transient lock contention — see graph.py's module-level _conn()/
+    _execute_write() docstrings) logs and is skipped rather than aborting
+    the rest of the entry's test cases. The KB_ENTRY node itself is the one
+    exception — nothing else in this entry can link to it if it doesn't
+    exist, so that failure does end the whole call.
     """
     kb_id     = entry.get("kb_id", "")
     meta      = entry.get("meta", {})
@@ -466,23 +639,35 @@ def seed_from_kb_entry(kg: KnowledgeGraph, entry: dict) -> int:
 
     edge_count = 0
 
-    # KB entry entity
-    kb_eid = kg.add_entity(EntityType.KB_ENTRY, f"KB:{kb_id[:8]}",
-                            {"entry_type": entry_type, "module": module, "release": release},
-                            project_id=project_id, entity_id=f"kb_{kb_id[:12]}")
+    # KB entry entity — everything below links to this, so a failure here
+    # ends the call; nothing partial to salvage.
+    try:
+        kb_eid = kg.add_entity(EntityType.KB_ENTRY, f"KB:{kb_id[:8]}",
+                                {"entry_type": entry_type, "module": module, "release": release},
+                                project_id=project_id, entity_id=f"kb_{kb_id[:12]}")
+    except KGWriteError as e:
+        logger.warning("seed_from_kb_entry: KB_ENTRY write failed for %s: %s", kb_id[:8], e)
+        return 0
 
     # Module entity (find or create)
     mod_eid = None
     if module and module not in ("", "All", "Other"):
-        mod_eid = kg.find_or_create(EntityType.MODULE, module, {"pillar": _module_pillar(module)})
-        kg.add_edge(kb_eid, mod_eid, Relation.BELONGS_TO)
-        edge_count += 1
+        try:
+            mod_eid = kg.find_or_create(EntityType.MODULE, module, {"pillar": _module_pillar(module)})
+            kg.add_edge(kb_eid, mod_eid, Relation.BELONGS_TO)
+            edge_count += 1
+        except KGWriteError as e:
+            logger.warning("seed_from_kb_entry: module link failed for %s (%s): %s", kb_id[:8], module, e)
+            mod_eid = None
 
     # Release entity
     if release:
-        rel_eid = kg.find_or_create(EntityType.RELEASE, release, {"version": release})
-        kg.add_edge(kb_eid, rel_eid, Relation.INTRODUCED_IN)
-        edge_count += 1
+        try:
+            rel_eid = kg.find_or_create(EntityType.RELEASE, release, {"version": release})
+            kg.add_edge(kb_eid, rel_eid, Relation.INTRODUCED_IN)
+            edge_count += 1
+        except KGWriteError as e:
+            logger.warning("seed_from_kb_entry: release link failed for %s (%s): %s", kb_id[:8], release, e)
 
     # Test case entities from KB entry
     test_cases = entry.get("test_cases", [])
@@ -491,22 +676,26 @@ def seed_from_kb_entry(kg: KnowledgeGraph, entry: dict) -> int:
         if not tc_name or len(tc_name) < 5:
             continue
         tc_id_val = tc.get("tc_id", tc.get("id", ""))
-        tc_eid = kg.add_entity(
-            EntityType.TEST_CASE, tc_name,
-            {
-                "tc_type": tc.get("test_type", ""),
-                "priority": tc.get("priority", ""),
-                "module": module,
-                "kb_entry_id": kb_id,
-                "tc_id": tc_id_val,
-            },
-            project_id=project_id,
-            entity_id=f"tc_{kb_id[:8]}_{tc_id_val[:8]}" if tc_id_val else None,
-        )
-        kg.add_edge(tc_eid, kb_eid, Relation.TRAINED_FROM)
-        if mod_eid:
-            kg.add_edge(tc_eid, mod_eid, Relation.BELONGS_TO)
-        edge_count += 1
+        try:
+            tc_eid = kg.add_entity(
+                EntityType.TEST_CASE, tc_name,
+                {
+                    "tc_type": tc.get("test_type", ""),
+                    "priority": tc.get("priority", ""),
+                    "module": module,
+                    "kb_entry_id": kb_id,
+                    "tc_id": tc_id_val,
+                },
+                project_id=project_id,
+                entity_id=f"tc_{kb_id[:8]}_{tc_id_val[:8]}" if tc_id_val else None,
+            )
+            kg.add_edge(tc_eid, kb_eid, Relation.TRAINED_FROM)
+            if mod_eid:
+                kg.add_edge(tc_eid, mod_eid, Relation.BELONGS_TO)
+            edge_count += 1
+        except KGWriteError as e:
+            logger.warning("seed_from_kb_entry: test case write failed for %s (%s): %s", kb_id[:8], tc_name[:40], e)
+            continue
 
     return edge_count
 
@@ -538,6 +727,7 @@ _PILLAR_MAP = {
     "inventory management": "SCM", "order management": "SCM",
     "manufacturing": "SCM", "cost management": "SCM",
     "warehouse management": "SCM", "shipping": "SCM",
+    "transportation management": "SCM",
     # Projects
     "project management": "Projects", "project billing": "Projects",
     "project costing": "Projects", "grants management": "Projects",
