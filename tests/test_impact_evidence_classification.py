@@ -37,7 +37,6 @@ isolated-temp-DB fixture pattern (see tests/test_impact_scope_provenance.py)
 — never touches the real Postgres IDENTITY database or data/portal.db.
 """
 import json
-import sys
 
 import pytest
 
@@ -255,25 +254,82 @@ async def test_decision_reason_never_contains_unverified_label_content():
     assert credential_shaped not in json.dumps(ev["customer_scope_evidence"])
 
 
-# ─── linked_regression_tests — RegressionPredictor never called ────────────
+# ─── linked_regression_tests — Packet 1G: real data once project-scoped ───
+#
+# Packet 1F's "RegressionPredictor is never called" decision was explicitly
+# contingent on "until Packet 1G builds real project-scoping" (see ADR-084).
+# Packet 1G did exactly that (core/knowledge_graph/graph.py's traverse()/
+# find_entities() now enforce project scope at the SQL level on every hop —
+# see tests/test_regression_predictor_project_scoping.py) — so
+# RegressionPredictor is now deliberately called by
+# _apply_evidence_classification(), exactly once per job, ONLY when a
+# project_id is available. These tests replace the old "never called"
+# invariant with the new one: never called withOUT a project_id, and never
+# called more than once when a project_id IS supplied.
 
-async def test_linked_regression_tests_is_always_the_static_stub():
+async def test_linked_regression_tests_is_the_static_stub_without_project_id():
     ev = _classify("Payroll", _scope(user_selected_modules=["Payroll"]))
     assert ev["linked_regression_tests"] == {"available": False, "reason": "PROJECT_SCOPING_REQUIRED"}
 
 
-async def test_regression_predictor_never_imported_by_classification_module():
-    # If core.impact_analyzer imported RegressionPredictor anywhere, the
-    # module for it would already be loaded as a side effect of importing
-    # core.impact_analyzer (done at the top of this file). It should not be.
-    assert "core.regression_predictor" not in sys.modules or not any(
-        "RegressionPredictor" in str(getattr(sys.modules["core.impact_analyzer"], n, ""))
-        for n in dir(sys.modules["core.impact_analyzer"])
-    )
-    import inspect
-    from core import impact_analyzer
-    source = inspect.getsource(impact_analyzer)
-    assert "RegressionPredictor" not in source
+async def test_apply_evidence_classification_never_calls_predictor_without_project_id():
+    import unittest.mock as _mock
+    modules = [{"module_name": "Payroll", "severity": "High"}]
+    scope = _scope(user_selected_modules=["Payroll"])
+    with _mock.patch("core.regression_predictor.RegressionPredictor.predict") as _predict:
+        _apply_evidence_classification(modules, [], [], scope, coverage_gaps=[],
+                                        grounded_catalog_by_module={}, project_id=None)
+        _predict.assert_not_called()
+    assert modules[0]["evidence"]["linked_regression_tests"] == {
+        "available": False, "reason": "PROJECT_SCOPING_REQUIRED",
+    }
+
+
+async def test_apply_evidence_classification_calls_predictor_exactly_once_with_project_id():
+    """The exact performance mistake an earlier draft made was calling
+    RegressionPredictor once PER FINDING. Prove it's called exactly once
+    per _apply_evidence_classification() invocation regardless of how many
+    findings there are."""
+    import unittest.mock as _mock
+    modules = [
+        {"module_name": "Payroll", "severity": "High"},
+        {"module_name": "Benefits", "severity": "High"},
+        {"module_name": "Compensation", "severity": "Medium"},
+    ]
+    scope = _scope(user_selected_modules=["Payroll"])
+    with _mock.patch("core.regression_predictor.RegressionPredictor.predict",
+                      return_value={"candidate_tests": [], "project_scoped": True}) as _predict:
+        _apply_evidence_classification(modules, [], [], scope, coverage_gaps=[],
+                                        grounded_catalog_by_module={}, project_id="42")
+        assert _predict.call_count == 1
+        _, kwargs = _predict.call_args
+        assert kwargs["project_id"] == "42"
+
+
+async def test_linked_regression_tests_populated_for_matched_module_stub_for_unmatched():
+    import unittest.mock as _mock
+    modules = [
+        {"module_name": "Payroll", "severity": "High"},
+        {"module_name": "Benefits", "severity": "High"},
+    ]
+    scope = _scope(user_selected_modules=["Payroll", "Benefits"])
+    fake_prediction = {
+        "candidate_tests": [
+            {"tc_entity_id": "tc_abc123", "tc_id": "TC-001", "tc_name": "Run Payroll Batch",
+             "module": "Payroll", "risk_score": 0.9, "reason": "Direct graph link", "source": "graph_traversal"},
+        ],
+        "project_scoped": True,
+    }
+    with _mock.patch("core.regression_predictor.RegressionPredictor.predict", return_value=fake_prediction):
+        _apply_evidence_classification(modules, [], [], scope, coverage_gaps=[],
+                                        grounded_catalog_by_module={}, project_id="42")
+    payroll_ev = modules[0]["evidence"]["linked_regression_tests"]
+    assert payroll_ev["available"] is True
+    assert payroll_ev["project_scoped"] is True
+    assert payroll_ev["test_cases"][0]["tc_entity_id"] == "tc_abc123"
+
+    benefits_ev = modules[1]["evidence"]["linked_regression_tests"]
+    assert benefits_ev == {"available": True, "test_cases": [], "project_scoped": True}
 
 
 # ─── linked_coverage_gap_modules — pillar join, not canonical-module join ──

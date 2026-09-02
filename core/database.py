@@ -341,6 +341,61 @@ async def init_db() -> None:
             );
             CREATE INDEX IF NOT EXISTS idx_asm_suite ON automation_suite_members(suite_id);
 
+            -- ── Impact-job -> regression-suite lineage (Wave 3 Packet 1G, ADR-085) ────
+            -- Durable, immutable record of a human's approval turning a Release
+            -- Impact Analysis job's regression predictions into a real
+            -- automation_suite. impact_job_id/project_id/approved_by are plain
+            -- snapshot columns, NOT foreign keys — job_history lives in the JOBS
+            -- domain and copilot_projects/users live in IDENTITY (already
+            -- PostgreSQL for IDENTITY today, per ADR-055), so a cross-domain FK
+            -- would assume a same-database guarantee this codebase's staged
+            -- migration explicitly does not provide. Referential validity for
+            -- those three ids is enforced in application code at write time
+            -- (core/database.py::create_regression_suite_with_lineage), not by
+            -- the schema. automation_suite_id DOES reference automation_suites
+            -- (same AUTOMATION domain) but deliberately carries NO ON DELETE
+            -- CASCADE — retiring or deleting a suite must never erase the
+            -- approval record that produced it; a dangling reference after a
+            -- suite deletion is an accepted, intentional trade-off (the lineage
+            -- row becomes a pure historical record at that point).
+            -- UNIQUE(impact_job_id) is the base idempotency guard; exact
+            -- idempotency (same selection -> same suite, different selection ->
+            -- 409 identifying the existing suite) is enforced in
+            -- core/regression_suite_lineage.py by comparing preview_hash/
+            -- selected_ids_hash against this row on a UNIQUE-constraint conflict.
+            CREATE TABLE IF NOT EXISTS impact_regression_suite_lineage (
+                id                      INTEGER PRIMARY KEY AUTOINCREMENT,
+                impact_job_id           TEXT    NOT NULL,
+                project_id              INTEGER NOT NULL,
+                automation_suite_id     INTEGER NOT NULL REFERENCES automation_suites(id),
+                preview_hash            TEXT    NOT NULL,
+                selected_ids_hash       TEXT    NOT NULL,
+                approval_context_hash   TEXT    NOT NULL DEFAULT '',
+                selection_reason_json   TEXT    NOT NULL,
+                excluded_json           TEXT    NOT NULL DEFAULT '[]',
+                approved_by             INTEGER NOT NULL,
+                approved_at             REAL    NOT NULL
+            );
+            CREATE UNIQUE INDEX IF NOT EXISTS idx_irsl_job ON impact_regression_suite_lineage(impact_job_id);
+            CREATE INDEX IF NOT EXISTS idx_irsl_project ON impact_regression_suite_lineage(project_id);
+
+            -- Immutability enforced at the DB level (mirrors audit_log's
+            -- trg_audit_log_no_update/no_delete, same file, above) — holds
+            -- even against a caller that bypasses
+            -- create_regression_suite_with_lineage() entirely (a direct
+            -- script, a future migration), not just an application-layer
+            -- "don't call UPDATE/DELETE" convention.
+            CREATE TRIGGER IF NOT EXISTS trg_irsl_no_update
+            BEFORE UPDATE ON impact_regression_suite_lineage
+            BEGIN
+                SELECT RAISE(ABORT, 'impact_regression_suite_lineage is append-only — rows are never updated');
+            END;
+            CREATE TRIGGER IF NOT EXISTS trg_irsl_no_delete
+            BEFORE DELETE ON impact_regression_suite_lineage
+            BEGIN
+                SELECT RAISE(ABORT, 'impact_regression_suite_lineage is append-only — rows are never deleted');
+            END;
+
             -- ── Environment profiles (Wave 2 Packet 2.2, ADR-060) ───────────────────────
             -- Project-owned Oracle environment record — the client-declared L0-L4
             -- capability ceiling (ADR-043) lives here, not as a bare field on
@@ -1071,6 +1126,48 @@ async def init_db() -> None:
         # any row-count mismatch rather than silently leaving a bad schema in place.
         await _migrate_otm_scenario_library_collections_schema(conn)
 
+        # Packet 1G follow-up review, requirement #1 — a partial UNIQUE
+        # INDEX enforcing "at most one ACTIVE executable_test_definitions
+        # row per (project_id, tc_entity_id)" at the schema level. See the
+        # function's own docstring for why this fails closed (skips
+        # creating the index) rather than auto-repairing pre-existing
+        # duplicates.
+        await _migrate_executable_test_definitions_active_unique_index(conn)
+
+        # Packet 1G follow-up review, requirement #2 — KG edge provenance.
+        # ADD COLUMN ... DEFAULT 'UNCLASSIFIED' means every pre-existing edge
+        # (created before this migration, by any path — including direct
+        # producer writes and any future manual/script insert that bypasses
+        # add_edge()) starts UNCLASSIFIED, never auto-promoted to
+        # GOVERNED_GLOBAL or backfilled from its endpoints' current
+        # project_id — a historical edge's provenance genuinely isn't known
+        # here, and guessing it would be exactly the "blank silently means
+        # global" mistake this fix exists to remove. See
+        # core/knowledge_graph/graph.py::add_edge()/_get_neighbors() for how
+        # this column is populated for NEW edges and enforced during
+        # project-scoped traversal.
+        await _migrate_kg_edges_provenance_columns(conn)
+
+        # Third correction pass, same packet — the edge-scope fix above still
+        # let two BLANK-project-id entities be treated as an implicitly
+        # "governed global" pair (project_id='' is also the legacy/default
+        # value a producer gets simply by omitting tenant identity, not proof
+        # of deliberate governance). Entities now carry their OWN explicit
+        # scope classification too, so "blank" and "explicitly governed
+        # global" are no longer conflated at either the entity or the edge
+        # level. See core/knowledge_graph/graph.py::add_entity()/
+        # find_or_create()/_derive_edge_scope() for how this is populated
+        # and enforced.
+        await _migrate_kg_entities_scope_column(conn)
+
+        # Third follow-up review, requirement #3 — see the function's own
+        # docstring: a real, already-deployed database's
+        # impact_regression_suite_lineage table predates the
+        # approval_context_hash column and needs an explicit ADD COLUMN,
+        # since CREATE TABLE IF NOT EXISTS never retroactively alters an
+        # existing table.
+        await _migrate_impact_regression_suite_lineage_approval_context_hash(conn)
+
         # REMOVED (2026-07-27): "first registered user becomes super_admin" auto-
         # promotion. This silently handed super_admin to whoever ended up with the
         # lowest user id — on a fresh DB that's the first self-registration, and
@@ -1406,6 +1503,204 @@ _OTM_SCENARIO_LIBRARY_DEPENDENT_TABLES = (
     "otm_scenario_library_project_overlays", "otm_scenario_library_project_journey_drafts",
     "otm_scenario_library_graph_projections",
 )
+
+
+async def _migrate_kg_entities_scope_column(conn) -> None:
+    """Wave 3 Packet 1G, second follow-up review requirement #1 — entities
+    get the same explicit tri-state classification edges already have:
+    'PROJECT' | 'GOVERNED_GLOBAL' | 'UNCLASSIFIED'. Without this, a blank
+    project_id ('' — the value both a genuinely shared reference entity AND
+    a producer that simply forgot to pass tenant identity end up with) was
+    the only signal available, and the edge-scope fix could only ever ask
+    "are both endpoints blank," never "are both endpoints DELIBERATELY
+    governed-global." Every pre-existing entity (created before this
+    migration, by any path) defaults to 'UNCLASSIFIED' via ADD COLUMN ...
+    DEFAULT — never auto-promoted or backfilled to 'GOVERNED_GLOBAL', same
+    fail-closed discipline as the edge-provenance migration above. A
+    producer that genuinely intends a shared reference entity (MODULE,
+    RELEASE — see core/knowledge_graph/graph.py::seed_from_kb_entry and
+    core/otm_scenario_library.py's Transportation Management registration)
+    must now say so explicitly via add_entity(governed_global=True); the
+    entity is reclassified on its next write (add_entity's ON CONFLICT path
+    recomputes entity_scope every time, not just on first insert)."""
+    async with conn.execute("PRAGMA table_info(kg_entities)") as cur:
+        cols = {r[1] for r in await cur.fetchall()}
+    if "entity_scope" not in cols:
+        await conn.execute(
+            "ALTER TABLE kg_entities ADD COLUMN entity_scope TEXT NOT NULL DEFAULT 'UNCLASSIFIED'"
+        )
+    await conn.execute(
+        "CREATE INDEX IF NOT EXISTS idx_kg_entity_scope ON kg_entities(entity_scope)"
+    )
+    await conn.commit()
+
+
+async def _migrate_impact_regression_suite_lineage_approval_context_hash(conn) -> None:
+    """Third follow-up review, requirement #3 (found via the required live
+    browser walkthrough, not the isolated-temp-DB automated suite) —
+    approval_context_hash was added to impact_regression_suite_lineage's
+    CREATE TABLE statement (approve_regression_suite()'s exact-idempotency
+    check on name/description/selection), but CREATE TABLE IF NOT EXISTS
+    is a no-op against a table that already exists from before that
+    column was added — every real, already-deployed database (this
+    project's own data/portal.db included) still has the OLD five-hash-
+    column shape, so every approval attempt hit a bare `sqlite3.
+    OperationalError: table impact_regression_suite_lineage has no column
+    named approval_context_hash` (a 500, not a controlled error). Every
+    automated test creates its schema fresh via the CREATE TABLE statement
+    (which already includes the column), so this gap was invisible to the
+    whole suite — exactly the class of bug the third follow-up review's
+    item #3 (real browser check) exists to catch. DEFAULT '' matches the
+    CREATE TABLE column's own default; a pre-existing lineage row's
+    approval_context_hash reads as empty (never a value it wasn't actually
+    approved under), which only ever makes the idempotent-replay hash
+    comparison in approve_regression_suite() correctly treat it as
+    non-matching — never a false idempotent hit."""
+    async with conn.execute("PRAGMA table_info(impact_regression_suite_lineage)") as cur:
+        cols = {r[1] for r in await cur.fetchall()}
+    if "approval_context_hash" not in cols:
+        await conn.execute(
+            "ALTER TABLE impact_regression_suite_lineage ADD COLUMN approval_context_hash TEXT NOT NULL DEFAULT ''"
+        )
+        await conn.commit()
+
+
+async def _migrate_kg_edges_provenance_columns(conn) -> None:
+    """Wave 3 Packet 1G follow-up review, requirement #2 — adds two columns
+    to kg_edges so an edge's own provenance can be enforced during
+    project-scoped traversal, not inferred from its endpoints at query
+    time (the endpoint-only 'e.project_id=? OR e.project_id=""' join this
+    packet's earlier pass added to _get_neighbors() is necessary but not
+    sufficient — two entities that are BOTH legitimately global, e.g. two
+    taxonomy nodes, can still be linked by an edge that was actually
+    written as an artifact of one specific project's ingestion, and a
+    project-id-only join has no way to tell that apart from a genuinely
+    governed cross-project relationship).
+
+    edge_scope: 'PROJECT' | 'GOVERNED_GLOBAL' | 'UNCLASSIFIED'.
+    edge_project_id: the owning project_id when edge_scope='PROJECT',
+        else ''.
+
+    Both default to the fail-closed state (edge_scope='UNCLASSIFIED',
+    edge_project_id='') via ADD COLUMN ... DEFAULT — see the call site's
+    comment for why pre-existing edges are never backfilled/guessed."""
+    # Plain tuples here (no row_factory guaranteed on this bootstrap
+    # connection) — index [1] is PRAGMA table_info's `name` column
+    # (cid, name, type, notnull, dflt_value, pk), matching this file's
+    # other bootstrap-connection PRAGMA reads (see line ~1629's comment).
+    async with conn.execute("PRAGMA table_info(kg_edges)") as cur:
+        cols = {r[1] for r in await cur.fetchall()}
+    if "edge_scope" not in cols:
+        await conn.execute(
+            "ALTER TABLE kg_edges ADD COLUMN edge_scope TEXT NOT NULL DEFAULT 'UNCLASSIFIED'"
+        )
+    if "edge_project_id" not in cols:
+        await conn.execute(
+            "ALTER TABLE kg_edges ADD COLUMN edge_project_id TEXT NOT NULL DEFAULT ''"
+        )
+    await conn.execute(
+        "CREATE INDEX IF NOT EXISTS idx_kg_edge_scope ON kg_edges(edge_scope, edge_project_id)"
+    )
+    await conn.commit()
+
+
+# Wave 3 Packet 1G, second follow-up review requirement #2 — module-level,
+# in-process readiness flag for the ACTIVE-uniqueness invariant. Defaults
+# False (fail closed): a process that hasn't run init_db() yet, or whose
+# migration explicitly could not establish the guarantee, must never be
+# treated as ready. Set True ONLY by _migrate_executable_test_definitions_
+# active_unique_index() on genuine success. Checked by
+# regression_suite_invariant_ready() — the gate app.py's regression-suite
+# preview/approve routes call before doing any work, per the review's
+# explicit instruction: "Do not allow regression-suite approval while this
+# invariant is unavailable."
+_REGRESSION_SUITE_ACTIVE_UNIQUE_INDEX_READY = False
+
+
+def regression_suite_invariant_ready() -> bool:
+    """True only if idx_etd_project_tc_active was confirmed created this
+    startup (or is confirmed to already exist) — see the module-level flag's
+    docstring. A caller about to preview/approve a regression suite must
+    check this and fail closed (503, not a silent proceed) when False."""
+    return _REGRESSION_SUITE_ACTIVE_UNIQUE_INDEX_READY
+
+
+async def _migrate_executable_test_definitions_active_unique_index(conn) -> None:
+    """Wave 3 Packet 1G follow-up review, requirement #1 — creates a
+    partial UNIQUE INDEX enforcing at most one ACTIVE
+    executable_test_definitions row per (project_id, tc_entity_id).
+    create_executable_test_definition() already tries to maintain this
+    invariant procedurally (flip the prior row to SUPERSEDED, then insert
+    the new ACTIVE one), but that is two separate statements, not a
+    schema-enforced guarantee — a crash or a race between two concurrent
+    approvals for the same test case could leave two ACTIVE rows behind
+    with nothing to catch it. This index is what makes
+    create_regression_suite_with_lineage()'s "the ACTIVE definition for
+    this test case" a well-defined, singular concept in the first place.
+
+    Fails closed on pre-existing duplicates: if the database already has
+    any (project_id, tc_entity_id) pair with more than one ACTIVE row
+    (real, if unlikely, given the above), this does NOT arbitrarily pick a
+    winner and supersede the rest — that would silently invalidate a
+    definition some suite or execution record already depends on. It logs
+    every affected pair at CRITICAL and skips creating the index, leaving
+    the database exactly as it was (no new guarantee, but no data
+    mutation and no startup crash) until an operator resolves the
+    duplicates manually through the normal approval path and restarts.
+
+    Second follow-up review requirement #2 — startup itself is never
+    aborted here (a duplicate-data condition affecting one narrow feature
+    is not judged severe enough to take down the entire portal), but
+    proceeding silently WAS fail-open: nothing downstream distinguished
+    'the invariant holds' from 'the invariant could not be established.'
+    This function now sets the module-level `_REGRESSION_SUITE_ACTIVE_
+    UNIQUE_INDEX_READY` flag — True only on confirmed success, False (the
+    default) on every failure path — and app.py's regression-suite
+    preview/approve routes check `regression_suite_invariant_ready()`
+    before doing any work, returning 503 with a clear remediation message
+    instead of silently proceeding without the guarantee."""
+    global _REGRESSION_SUITE_ACTIVE_UNIQUE_INDEX_READY
+    # Plain tuples here — same reason as the entity/edge-provenance
+    # migrations above: this bootstrap connection has no row_factory
+    # guaranteed. (Real-world note: with no duplicates, `dupes` is empty
+    # and the dict-style access below never ran — that's exactly why this
+    # was never caught until a test exercised the actual-duplicate path.)
+    async with conn.execute("""
+        SELECT project_id, tc_entity_id, COUNT(*) AS c
+        FROM executable_test_definitions
+        WHERE status='ACTIVE'
+        GROUP BY project_id, tc_entity_id
+        HAVING COUNT(*) > 1
+    """) as cur:
+        dupes = await cur.fetchall()
+    if dupes:
+        pairs = [(d[0], d[1]) for d in dupes]
+        logger.critical(
+            "executable_test_definitions has %d (project_id, tc_entity_id) pair(s) with more than "
+            "one ACTIVE row — the Packet 1G partial UNIQUE INDEX (idx_etd_project_tc_active) was NOT "
+            "created this startup. This migration deliberately does not auto-repair duplicates "
+            "(arbitrarily picking a winner could silently invalidate a definition an existing suite "
+            "or execution record depends on). Resolve manually — supersede every duplicate but one via "
+            "the normal create_executable_test_definition() approval path — then restart. Regression-"
+            "suite preview/approval is DISABLED (503) until this is resolved. Affected "
+            "(project_id, tc_entity_id) pairs (up to 20 shown): %s",
+            len(dupes), pairs[:20],
+        )
+        _REGRESSION_SUITE_ACTIVE_UNIQUE_INDEX_READY = False
+        return
+    try:
+        await conn.execute(
+            "CREATE UNIQUE INDEX IF NOT EXISTS idx_etd_project_tc_active "
+            "ON executable_test_definitions(project_id, tc_entity_id) WHERE status='ACTIVE'"
+        )
+        await conn.commit()
+        _REGRESSION_SUITE_ACTIVE_UNIQUE_INDEX_READY = True
+    except Exception as e:
+        logger.critical(
+            "Failed to create idx_etd_project_tc_active: %s. Regression-suite preview/approval is "
+            "DISABLED (503) until this is resolved.", e,
+        )
+        _REGRESSION_SUITE_ACTIVE_UNIQUE_INDEX_READY = False
 
 
 async def _migrate_otm_scenario_library_collections_schema(conn) -> None:
@@ -2627,6 +2922,26 @@ async def get_project(project_id: int, user_id: int) -> Optional[dict]:
             return d
 
 
+async def get_project_by_id(project_id: int) -> Optional[dict]:
+    """Existence-only lookup, no ownership/visibility check — for
+    repository-boundary validation (e.g.
+    create_regression_suite_with_lineage's cross-domain context check,
+    Wave 3 Packet 1G follow-up review requirement #6), never for anything
+    that must respect who's asking. Callers that need to authorize a
+    specific user's access must use get_project()/get_project_for_user()
+    instead — this function proves only "a project with this id exists,"
+    nothing about who may see or act on it."""
+    async with _repo.connection(DatabaseDomain.IDENTITY) as conn:
+        conn.row_factory = aiosqlite.Row
+        async with conn.execute("SELECT * FROM copilot_projects WHERE id=?", (project_id,)) as cur:
+            row = await cur.fetchone()
+            if not row:
+                return None
+            d = dict(row)
+            d["modules_scope"] = json.loads(d.get("modules_scope") or "[]")
+            return d
+
+
 def _project_visibility_where(current_user: dict):
     """Shared visibility rule for get_project_for_user / get_visible_projects,
     so the two never drift. Returns (extra_where_sql, params_tuple) to append
@@ -3315,6 +3630,7 @@ async def get_automation_suites(project_id: int) -> list:
                 suite["test_count"] = row["c"] if row else 0
             suite["last_run"] = None
             suite["last_result"] = None
+            suite["execution_evidence"] = "NOT_YET_RUN"
             if suite.get("last_run_id"):
                 async with conn.execute("""
                     SELECT SUM(CASE WHEN t.result='pass' THEN 1 ELSE 0 END) AS passed,
@@ -3332,7 +3648,170 @@ async def get_automation_suites(project_id: int) -> list:
                             "passed": rollup["passed"] or 0, "failed": rollup["failed"] or 0,
                             "blocked": rollup["blocked"] or 0, "total": rollup["total"],
                         }
+                suite["execution_evidence"] = await _derive_execution_evidence(
+                    conn, suite["last_run_id"], str(project_id)
+                )
         return suites
+
+
+_EVIDENCE_REQUIRED_ADAPTER = "playwright_fusion_v1"
+
+
+def _environment_approved_for_evidence(profile: Optional[dict]) -> bool:
+    """Third follow-up review item #2 — an independently hash-verified
+    execution artifact still does not prove the run happened against an
+    environment anyone actually approved for real Oracle execution. Mirrors
+    core.capability_gate.authorize_execution's own is_active/
+    approval_expires_at checks (never a parallel, independently-drifting
+    policy) and adds two things that gate doesn't need for its own purpose:
+    an explicit approval_owner_id requirement (a profile can be created,
+    left is_active=1 with no expiry, and never actually be approved by
+    anyone — capability_gate's expiry check alone would pass that), and an
+    exact allowed_adapter match against the one real adapter this codebase
+    runs (an environment provisioned for a blank/different adapter must
+    never back evidence for a playwright_fusion_v1 run just because it
+    happens to be active and unexpired)."""
+    if not profile:
+        return False
+    if not profile.get("is_active"):
+        return False
+    if not profile.get("approval_owner_id"):
+        return False
+    expires_at = profile.get("approval_expires_at")
+    if expires_at and time.time() > expires_at:
+        return False
+    if profile.get("allowed_adapter") != _EVIDENCE_REQUIRED_ADAPTER:
+        return False
+    return True
+
+
+async def _derive_execution_evidence(conn, suite_run_id: str, project_id: str = "") -> str:
+    """Packet 1G requirement #11, tightened twice by follow-up review
+    requirement #4 (both passes) — the original version treated "real
+    adapter + a non-blank trace_path" as sufficient for
+    REAL_EXECUTION_EVIDENCE. First tightening added terminal-status and a
+    non-blank execution_steps.screenshot_path requirement. Second
+    tightening: a non-blank trace_path/screenshot_path is STILL only a
+    database column reference — it does not prove the referenced file
+    exists, is unmodified, or was ever governed evidence. This function now
+    additionally requires genuine verification through
+    core.evidence_service (Wave 2 Packet 2.6/ADR-062's content-addressed,
+    hash-verified evidence store) before ever returning
+    REAL_EXECUTION_EVIDENCE: every run must have at least one verified
+    evidence_metadata row (artifact exists on disk AND its SHA-256 matches
+    the hash recorded at write time). If the evidence-metadata service is
+    disabled (ENABLE_EVIDENCE_METADATA_SERVICE=false, the default — no
+    verifiable record exists anywhere for ANY run in that case) or a run
+    has no verified evidence row, this now returns REAL_EXECUTION_ATTEMPT
+    — a real, terminal, PASSED run IS real signal, but its artifact
+    reference is not independently verified, and the state name/label
+    must say so rather than implying confirmed evidence it cannot back up.
+
+    NOT_YET_RUN: no run rows at all.
+    MOCK_SIMULATION: every contributing run used the mock adapter (never
+      counted as validation evidence, no matter how many tests it ran or
+      what they reported).
+    UNKNOWN_ADAPTER_NOT_EVIDENCE: mixed adapters (some mock, some real), or
+      an adapter string this function doesn't recognize — fails closed
+      rather than guessing which one to trust.
+    REAL_EXECUTION_ATTEMPT: every run used the real adapter, but at least
+      one of: not yet terminal, no trace_path/screenshot_path recorded, OR
+      the evidence-metadata service is disabled / could not verify an
+      artifact for every run — a recorded evidence REFERENCE whose
+      artifact verification is not established.
+    REAL_EXECUTION_FAILURE: every run used the real adapter and every run
+      IS terminal, but at least one run's overall_status is FAILED, ERROR,
+      or ABORTED — this is real, meaningful evidence (the release-impacted
+      path was actually exercised against Oracle Fusion and did not pass),
+      kept explicitly distinct from REAL_EXECUTION_EVIDENCE so a failure is
+      never silently folded into a state whose name implies success.
+    REAL_EXECUTION_EVIDENCE: every run used the real adapter, every run is
+      terminal with overall_status='PASSED', every run has a non-blank
+      trace_path, every run has a non-blank execution_steps.screenshot_path,
+      every run has at least one evidence_metadata row that
+      core.evidence_service.verify_evidence() confirms — artifact present
+      on disk, hash matches — right now, not merely at write time, AND
+      every run's environment_profiles row (matched by
+      execution_runs.environment, the same lookup app.py::run_execution_job
+      uses to resolve a real environment binding) is active, has been
+      explicitly approved (approval_owner_id set) and not expired, and has
+      allowed_adapter='playwright_fusion_v1' — a hash-verified artifact
+      alone does not prove the run happened against an approved
+      environment/profile (third follow-up review item #2); any missing or
+      unapproved environment mapping falls back to REAL_EXECUTION_ATTEMPT,
+      same as an unverified artifact."""
+    async with conn.execute(
+        "SELECT run_id, adapter, trace_path, completed_at, overall_status, environment "
+        "FROM execution_runs WHERE suite_run_id=?",
+        (suite_run_id,),
+    ) as cur:
+        rows = await cur.fetchall()
+    if not rows:
+        return "NOT_YET_RUN"
+    adapters = {r["adapter"] for r in rows}
+    if adapters == {"mock_v1"}:
+        return "MOCK_SIMULATION"
+    if adapters != {"playwright_fusion_v1"}:
+        return "UNKNOWN_ADAPTER_NOT_EVIDENCE"
+
+    if any(r["completed_at"] is None or r["overall_status"] == "RUNNING" for r in rows):
+        return "REAL_EXECUTION_ATTEMPT"
+    if any(r["overall_status"] in ("FAILED", "ERROR", "ABORTED") for r in rows):
+        return "REAL_EXECUTION_FAILURE"
+    if any(r["overall_status"] != "PASSED" for r in rows):
+        return "REAL_EXECUTION_ATTEMPT"  # unrecognized terminal status — fails closed, not treated as evidence
+    if not all((r["trace_path"] or "").strip() for r in rows):
+        return "REAL_EXECUTION_ATTEMPT"
+
+    run_ids = [r["run_id"] for r in rows]
+    placeholders = ",".join("?" for _ in run_ids)
+    async with conn.execute(
+        f"SELECT run_id, COUNT(*) AS c FROM execution_steps "
+        f"WHERE run_id IN ({placeholders}) AND screenshot_path != '' GROUP BY run_id",
+        tuple(run_ids),
+    ) as cur2:
+        with_artifacts = {r["run_id"] for r in await cur2.fetchall()}
+    if not all(rid in with_artifacts for rid in run_ids):
+        return "REAL_EXECUTION_ATTEMPT"  # completed + passed, but no step artifact column populated
+
+    # Real independent verification — never trust the columns alone.
+    from core.settings import settings
+    if not settings.enable_evidence_metadata_service or not project_id:
+        return "REAL_EXECUTION_ATTEMPT"  # no verifiable record can exist — never claim confirmed evidence
+    try:
+        from core.evidence_service import get_evidence_for_run, verify_evidence
+        for rid in run_ids:
+            records = await get_evidence_for_run(rid, project_id)
+            if not records:
+                return "REAL_EXECUTION_ATTEMPT"
+            verified_any = False
+            for rec in records:
+                if await verify_evidence(rec["evidence_id"]):
+                    verified_any = True
+                    break
+            if not verified_any:
+                return "REAL_EXECUTION_ATTEMPT"
+    except Exception as e:
+        logger.warning("_derive_execution_evidence: evidence verification failed for %s: %s", suite_run_id, e)
+        return "REAL_EXECUTION_ATTEMPT"  # verification itself failing must never be read as confirmed evidence
+
+    # Third follow-up review item #2 — artifact integrity alone is not
+    # release-validation evidence: every run must ALSO resolve to an
+    # active, explicitly-approved, unexpired environment profile whose
+    # permitted adapter matches. A verified artifact with no/unapproved
+    # environment mapping is still only REAL_EXECUTION_ATTEMPT.
+    try:
+        project_id_int = int(project_id)
+    except (TypeError, ValueError):
+        return "REAL_EXECUTION_ATTEMPT"
+    for r in rows:
+        env_name = (r["environment"] or "").strip()
+        if not env_name:
+            return "REAL_EXECUTION_ATTEMPT"  # no environment mapping recorded for this run
+        profile = await get_environment_profile_by_name(project_id_int, env_name)
+        if not _environment_approved_for_evidence(profile):
+            return "REAL_EXECUTION_ATTEMPT"
+    return "REAL_EXECUTION_EVIDENCE"
 
 
 async def get_automation_suite(project_id: int, suite_id: int) -> Optional[dict]:
@@ -3384,6 +3863,231 @@ async def set_suite_last_run(suite_id: int, suite_run_id: str) -> None:
             "UPDATE automation_suites SET last_run_id=? WHERE id=?", (suite_run_id, suite_id)
         )
         await conn.commit()
+
+
+# ── Impact-job -> regression-suite lineage (Wave 3 Packet 1G, ADR-085) ──────
+
+async def find_active_executable_definitions_for_tc_entities(
+    project_id: int, tc_entity_ids: list,
+) -> dict:
+    """The repository-boundary resolution point (Packet 1G requirement #3
+    and #5): turns a list of KG tc_entity_ids into the subset that has an
+    ACTIVE executable_test_definitions row IN THIS PROJECT — the
+    `project_id=?` predicate is in the SQL itself, not a filter applied
+    after a broader read, so a tc_entity_id belonging to another project
+    can never resolve here regardless of what a caller passes in. Returns
+    {tc_entity_id: {id, version, tc_id, job_id}} — only entries that
+    actually resolved; a tc_entity_id with no matching row is simply
+    absent from the returned dict (the caller classifies that as
+    "no active automation," never as an error)."""
+    if not tc_entity_ids:
+        return {}
+    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
+        conn.row_factory = aiosqlite.Row
+        placeholders = ",".join("?" for _ in tc_entity_ids)
+        async with conn.execute(f"""
+            SELECT id, tc_entity_id, version, tc_id, job_id
+            FROM executable_test_definitions
+            WHERE project_id=? AND status='ACTIVE' AND tc_entity_id IN ({placeholders})
+        """, (project_id, *tc_entity_ids)) as cur:
+            rows = await cur.fetchall()
+    return {r["tc_entity_id"]: {"id": r["id"], "version": r["version"],
+                                 "tc_id": r["tc_id"], "job_id": r["job_id"]} for r in rows}
+
+
+async def get_regression_suite_lineage(impact_job_id: str, project_id: int) -> Optional[dict]:
+    """Follow-up review requirement #7 — scoped by BOTH impact_job_id AND
+    project_id, not impact_job_id alone. impact_job_id is already globally
+    UNIQUE (at most one lineage row can exist for it across every project,
+    by construction), so this project_id check can never change which row
+    matches — it exists as a defense-in-depth guard: if a row somehow
+    exists under a DIFFERENT project_id than the caller is scoped to
+    (impossible today given how the row is created, but never assumed),
+    this returns None exactly as if no row existed, rather than the
+    caller's own project_id match check being the only thing standing
+    between a coding mistake and a cross-project lineage leak."""
+    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
+        conn.row_factory = aiosqlite.Row
+        async with conn.execute(
+            "SELECT * FROM impact_regression_suite_lineage WHERE impact_job_id=? AND project_id=?",
+            (impact_job_id, project_id),
+        ) as cur:
+            row = await cur.fetchone()
+            return dict(row) if row else None
+
+
+class StalePreviewError(ValueError):
+    """Raised by create_regression_suite_with_lineage() when a selected
+    tc_entity_id no longer resolves to an ACTIVE executable definition in
+    this project at commit time — the reviewer's approval targeted a
+    preview that is no longer accurate. No rows are left behind."""
+
+
+class UnvalidatedRegressionSuiteContextError(ValueError):
+    """Second follow-up review requirement #6 — raised by
+    create_regression_suite_with_lineage() when project_id, impact_job_id,
+    or approved_by does not resolve to a real row through its OWN
+    repository, checked here at the persistence boundary itself rather
+    than trusted as pre-validated by whichever caller happens to invoke
+    this function. impact_regression_suite_lineage deliberately carries no
+    cross-domain FK (job_history is JOBS, copilot_projects/users are
+    IDENTITY — ADR-085's own stated reason), so this function-level check
+    is the only enforcement of "these ids are real" that does not depend
+    on the current HTTP route's own authorization already having run."""
+
+
+async def _validate_regression_suite_write_context(project_id: int, impact_job_id: str, approved_by: int) -> None:
+    """Cross-domain existence/consistency checks, read-only, run BEFORE
+    the AUTOMATION-domain write transaction opens (so a failure here never
+    holds that connection/lock at all). Never trusts the HTTP route to
+    have already done this — a future caller (a script, a batch job, a
+    different mesh capability) that reaches this function without going
+    through app.py's _load_authorized_completed_impact_job must still be
+    stopped from persisting a lineage row against a project, job, or
+    approver that does not genuinely exist or does not genuinely match."""
+    project = await get_project_by_id(project_id)
+    if not project:
+        raise UnvalidatedRegressionSuiteContextError(f"project_id {project_id} does not exist.")
+
+    job = await get_job_by_id(impact_job_id)
+    if not job or job.get("job_type") != "impact_analysis":
+        raise UnvalidatedRegressionSuiteContextError(f"impact_job_id {impact_job_id!r} is not a real impact-analysis job.")
+    if job.get("status") != "complete":
+        raise UnvalidatedRegressionSuiteContextError(f"impact_job_id {impact_job_id!r} has not completed.")
+    if job.get("project_id") != project_id:
+        raise UnvalidatedRegressionSuiteContextError(
+            f"impact_job_id {impact_job_id!r} does not belong to project_id {project_id}."
+        )
+
+    approver = await get_user_by_id(approved_by)
+    if not approver:
+        raise UnvalidatedRegressionSuiteContextError(f"approved_by user id {approved_by} does not exist.")
+
+
+async def create_regression_suite_with_lineage(
+    project_id: int, impact_job_id: str, name: str, description: str,
+    selected_tc_entity_ids: list, reviewed_definitions: dict,
+    preview_hash: str, selected_ids_hash: str, approval_context_hash: str,
+    selection_reason_json: str, excluded_json: str, approved_by: int,
+) -> dict:
+    """Packet 1G requirement #6, tightened by the follow-up review's
+    requirement #1 — ONE transaction, opened with BEGIN IMMEDIATE (not
+    aiosqlite's default deferred transaction) so the ACTIVE-definition
+    re-read below is taken under the write lock, closing a race where a
+    concurrent create_executable_test_definition() call could flip the
+    ACTIVE row between this function's read and its write.
+
+    `reviewed_definitions` is the EXACT {tc_entity_id: {"id": int,
+    "version": int}} snapshot the reviewer's preview showed (passed by
+    core/regression_suite_lineage.py, itself freshly re-derived — never the
+    original stale preview object). Re-resolving to whichever definition
+    happens to be ACTIVE right now is NOT sufficient on its own: a
+    definition can be superseded and immediately re-approved (a brand-new
+    ACTIVE row, same tc_entity_id, id+version both changed) between preview
+    and commit, and a plain "is there an ACTIVE row" check would silently
+    accept the NEW one — a materially different definition than what the
+    reviewer actually reviewed. Every resolved row's id AND version must
+    exactly equal the reviewed snapshot; any mismatch (superseded,
+    re-approved, or genuinely gone) rolls back the whole transaction and
+    raises StalePreviewError — no suite, no members, no lineage row
+    survives a partial or substituted match.
+
+    Second follow-up review requirement #6 — before any of the above,
+    validates project_id/impact_job_id/approved_by each resolve through
+    their OWN repository (see _validate_regression_suite_write_context) —
+    this guarantee no longer depends solely on the calling HTTP route
+    having already checked it.
+
+    Raises aiosqlite.IntegrityError (uncaught here — the caller,
+    core/regression_suite_lineage.py, is responsible for catching it and
+    deciding idempotent-200 vs conflict-409 by comparing hashes against the
+    now-existing row) if impact_job_id's UNIQUE constraint is hit.
+
+    Deliberately does NOT set `PRAGMA foreign_keys=ON` on this connection
+    (found and fixed during the third follow-up review's required live
+    browser walkthrough — item #3 — which is exactly the kind of gap an
+    automated suite running against an isolated, identity=sqlite temp DB
+    can't surface). automation_suites.project_id declares
+    `REFERENCES copilot_projects(id)`, a table that predates ADR-055's
+    IDENTITY cutover to real PostgreSQL: with the flag on, every insert
+    here is checked against the LOCAL, permanently-empty SQLite
+    copilot_projects table (real projects live only in Postgres now) and
+    fails with a bare FOREIGN KEY constraint IntegrityError for every real
+    project in this environment — a 500, not a controlled error. The
+    invariants that PRAGMA would have protected are already enforced at
+    the application layer: project/job/approver existence by
+    _validate_regression_suite_write_context() just above, and exact
+    executable-definition id+version match by the mismatched-check right
+    below, inside this SAME transaction. See impact_regression_suite_lineage's
+    own schema comment, which already avoids any cross-domain FK for
+    precisely this reason — this fix brings automation_suites' write path
+    in line with that same awareness rather than introducing a new
+    special case."""
+    await _validate_regression_suite_write_context(project_id, impact_job_id, approved_by)
+    now = time.time()
+    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
+        conn.row_factory = aiosqlite.Row
+        await conn.execute("PRAGMA busy_timeout=8000")
+        try:
+            await conn.execute("BEGIN IMMEDIATE")
+
+            placeholders = ",".join("?" for _ in selected_tc_entity_ids)
+            async with conn.execute(f"""
+                SELECT id, tc_entity_id, version FROM executable_test_definitions
+                WHERE project_id=? AND status='ACTIVE' AND tc_entity_id IN ({placeholders})
+            """, (project_id, *selected_tc_entity_ids)) as cur:
+                resolved_rows = await cur.fetchall()
+            resolved_by_tc = {r["tc_entity_id"]: {"id": r["id"], "version": r["version"]} for r in resolved_rows}
+
+            mismatched = []
+            for tc in selected_tc_entity_ids:
+                reviewed = reviewed_definitions.get(tc)
+                current = resolved_by_tc.get(tc)
+                if not reviewed or not current:
+                    mismatched.append(tc)
+                elif current["id"] != reviewed["id"] or current["version"] != reviewed["version"]:
+                    mismatched.append(tc)
+            if mismatched:
+                # Rollback happens once, in the single except-Exception clause
+                # below (StalePreviewError propagates through it too) — no
+                # need for a second rollback call here.
+                raise StalePreviewError(
+                    f"{len(mismatched)} selected test case(s) no longer match the ACTIVE executable "
+                    f"definition (id/version) the reviewer's preview showed — the preview is stale."
+                )
+
+            cur = await conn.execute(
+                "INSERT INTO automation_suites (project_id, name, description, scope_label, created_at) "
+                "VALUES (?,?,?,?,?)",
+                (project_id, name, description, "regression_suite", now),
+            )
+            suite_id = cur.lastrowid
+            for defn in resolved_by_tc.values():
+                await conn.execute(
+                    "INSERT OR IGNORE INTO automation_suite_members (suite_id, test_definition_id) VALUES (?,?)",
+                    (suite_id, defn["id"]),
+                )
+            await conn.execute("""
+                INSERT INTO impact_regression_suite_lineage
+                    (impact_job_id, project_id, automation_suite_id, preview_hash,
+                     selected_ids_hash, approval_context_hash, selection_reason_json,
+                     excluded_json, approved_by, approved_at)
+                VALUES (?,?,?,?,?,?,?,?,?,?)
+            """, (impact_job_id, project_id, suite_id, preview_hash, selected_ids_hash,
+                  approval_context_hash, selection_reason_json, excluded_json, approved_by, now))
+            await conn.execute("COMMIT")
+        except Exception:
+            # Covers StalePreviewError (mismatch check above) AND
+            # aiosqlite.IntegrityError (UNIQUE(impact_job_id) conflict) with
+            # one rollback each — `raise` re-raises the original exception
+            # type either way, so callers still distinguish them by type.
+            try:
+                await conn.execute("ROLLBACK")
+            except Exception:
+                pass
+            raise
+    return {"suite_id": suite_id, "project_id": project_id, "impact_job_id": impact_job_id,
+            "member_count": len(resolved_by_tc), "created_at": now}
 
 
 # ── Environment profiles (Wave 2 Packet 2.2, ADR-060) ──────────────────────────

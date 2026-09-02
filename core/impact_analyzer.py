@@ -1627,6 +1627,14 @@ def _classify_impact_confidence(client_relevant: bool, has_active_modules: bool,
 # NOT_APPLICABLE and integration.CUSTOMER_CONFIRMED are never produced —
 # no governed-exclusion-record table and no customer/project integration
 # -confirmation record exist either.
+# Wave 3 Packet 1G (ADR-085) update: linked_regression_tests is no longer
+# ALWAYS this stub — RegressionPredictor is now structurally project-scoped
+# (core/knowledge_graph/graph.py's traverse()/find_entities() enforce it at
+# the SQL level on every hop), so a job WITH a project_id gets one real
+# RegressionPredictor().predict() call (see _apply_evidence_classification)
+# and real per-finding candidates. This stub is used only when no
+# project_id is available on the job — the exact same condition that
+# already leaves project_selected_modules empty in scope_provenance.
 _EVIDENCE_STUB_REGRESSION_TESTS = {"available": False, "reason": "PROJECT_SCOPING_REQUIRED"}
 
 
@@ -1641,6 +1649,34 @@ def _normalize_integration_name(name: str) -> str:
     return " ".join(str(name or "").strip().casefold().split())
 
 
+def _linked_regression_tests_for_finding(canonical_module: Optional[str],
+                                          regression_candidates_by_module: Optional[dict]) -> dict:
+    """Wave 3 Packet 1G (ADR-085) — real data once RegressionPredictor is
+    project-scoped, still the frozen stub otherwise. `regression_candidates_by_module`
+    is computed ONCE per job by _apply_evidence_classification (a single
+    RegressionPredictor().predict() call, never once per finding — the exact
+    performance mistake an earlier draft made) and indexed by lowercased
+    module name; this function is a pure O(1) dict lookup, not a new KG
+    call. When no project-scoped prediction was possible (no project on the
+    job — the same condition that already leaves project_selected_modules
+    empty), or this finding's module never resolved, the field stays
+    EXACTLY the Packet 1F stub — never a fabricated/partial answer."""
+    if not regression_candidates_by_module or not canonical_module:
+        return dict(_EVIDENCE_STUB_REGRESSION_TESTS)
+    candidates = regression_candidates_by_module.get(canonical_module.strip().lower())
+    if not candidates:
+        return {"available": True, "test_cases": [], "project_scoped": True}
+    return {
+        "available": True,
+        "project_scoped": True,
+        "test_cases": [
+            {"tc_entity_id": c["tc_entity_id"], "tc_id": c["tc_id"], "tc_name": c["tc_name"],
+             "risk_score": c["risk_score"], "reason": c["reason"], "source": c["source"]}
+            for c in candidates
+        ],
+    }
+
+
 def _classify_finding_evidence(
     item: dict,
     module_field_value: str,
@@ -1650,6 +1686,7 @@ def _classify_finding_evidence(
     coverage_gap_modules_by_pillar: dict,
     has_integration_dependency: bool,
     integration_name_value: str = "",
+    regression_candidates_by_module: Optional[dict] = None,
 ) -> dict:
     """Computes finding["evidence"] for one finding item. Pure function — no
     I/O, no mutation of `item` (caller assigns the return value). See the
@@ -1822,7 +1859,9 @@ def _classify_finding_evidence(
             "matched_values": matched_values,
         },
         "release_feature_label": release_feature_label,
-        "linked_regression_tests": dict(_EVIDENCE_STUB_REGRESSION_TESTS),
+        "linked_regression_tests": _linked_regression_tests_for_finding(
+            canonical, regression_candidates_by_module,
+        ),
         "linked_coverage_gap_modules": linked_coverage_gap_modules,
         "needs_scope_review": needs_scope_review,
     }
@@ -1832,6 +1871,7 @@ def _apply_evidence_classification(
     modules: list, configs: list, integrations: list,
     scope_provenance: Optional[dict], coverage_gaps: list,
     grounded_catalog_by_module: dict,
+    project_id: Optional[str] = None,
 ) -> None:
     """Orchestrates _classify_finding_evidence() across all 3 heterogeneous
     finding collections (they use different module-field names — see the
@@ -1840,7 +1880,16 @@ def _apply_evidence_classification(
     scope_provenance is None — this is what makes a job "legacy" from the
     frontend's point of view; Packet 1F itself always passes a dict (even if
     every value inside it is empty), so this only matters for callers that
-    don't participate in evidence classification at all."""
+    don't participate in evidence classification at all.
+
+    Wave 3 Packet 1G — when project_id is supplied, RegressionPredictor is
+    called EXACTLY ONCE here (never once per finding — the earlier draft's
+    performance mistake) and its candidates indexed by lowercased module
+    name into regression_candidates_by_module, a plain O(1) lookup every
+    finding's linked_regression_tests reads from. project_id absent (no
+    project on this job) leaves regression_candidates_by_module=None, so
+    every finding's linked_regression_tests stays the frozen Packet 1F stub
+    — identical to this function's pre-1G behavior."""
     if scope_provenance is None:
         return
 
@@ -1855,6 +1904,22 @@ def _apply_evidence_classification(
         if p:
             coverage_gap_modules_by_pillar.setdefault(p, []).append(gap.get("canonical_module", ""))
 
+    regression_candidates_by_module: Optional[dict] = None
+    if project_id:
+        try:
+            from .regression_predictor import RegressionPredictor
+            _prediction = RegressionPredictor().predict(
+                {"impacted_modules": modules}, project_id=str(project_id),
+            )
+            regression_candidates_by_module = {}
+            for _c in _prediction.get("candidate_tests", []):
+                _key = (_c.get("module") or "").strip().lower()
+                if _key:
+                    regression_candidates_by_module.setdefault(_key, []).append(_c)
+        except Exception as _reg_err:
+            logger.warning("RegressionPredictor call skipped during evidence classification: %s", _reg_err)
+            regression_candidates_by_module = None
+
     for item in modules:
         # integration_name_value deliberately omitted: impacted_modules only
         # carries a boolean integration_impact flag plus free text, never a
@@ -1864,12 +1929,14 @@ def _apply_evidence_classification(
             item, item.get("module_name", ""), scope_provenance, governed_pillars,
             grounded_catalog_by_module, coverage_gap_modules_by_pillar,
             has_integration_dependency=bool(item.get("integration_impact")),
+            regression_candidates_by_module=regression_candidates_by_module,
         )
     for item in configs:
         item["evidence"] = _classify_finding_evidence(
             item, item.get("module", ""), scope_provenance, governed_pillars,
             grounded_catalog_by_module, coverage_gap_modules_by_pillar,
             has_integration_dependency=False,
+            regression_candidates_by_module=regression_candidates_by_module,
         )
     for item in integrations:
         item["evidence"] = _classify_finding_evidence(
@@ -1877,6 +1944,7 @@ def _apply_evidence_classification(
             grounded_catalog_by_module, coverage_gap_modules_by_pillar,
             has_integration_dependency=True,
             integration_name_value=item.get("integration_name", ""),
+            regression_candidates_by_module=regression_candidates_by_module,
         )
 
 
@@ -3062,7 +3130,7 @@ def analyze_release_impact(
             )
     _apply_evidence_classification(
         modules, configs, integrations, scope_provenance, coverage_gaps,
-        _grounded_catalog_by_module,
+        _grounded_catalog_by_module, project_id=params.get("project_id"),
     )
 
     # ── Severity calibration: actively downgrade when everything is inflated ─────

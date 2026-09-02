@@ -160,24 +160,46 @@ either source.
 
 ## Global vs. project-scoped entities
 
-**These two functions behave differently — verified 2026-08-12, a prior
-version of this doc claimed they matched.** `graph.py::find_entities` accepts
-`project_id` as an *optional* filter (`project_id: str = ""` default), and
-the underlying query is `WHERE ... AND (project_id=? OR project_id='')` — so
-an entity saved with `project_id=""` is visible from every project's
-queries, always, by design. `traverse()` has **no `project_id` parameter at
-all** (`graph.py::traverse(self, start_id, relation, direction, depth,
-entity_type_filter)`) — its `_get_neighbors()` helper's three SQL branches
-never reference `project_id` in any way, so a traversal crosses project
-boundaries unconditionally. This isn't "opt-in like find_entities," it's
-simply unfiltered — a caller cannot scope a `traverse()` call to one project
-even if it wanted to.
+**Updated 2026-09-01 (Wave 3 Packet 1G, ADR-085) — `traverse()` now accepts
+`project_id` too; the two functions match again.** `graph.py::find_entities`
+accepts `project_id` as an *optional* filter (`project_id: str = ""`
+default), and the underlying query is `WHERE ... AND (project_id=? OR
+project_id='')` — so an entity saved with `project_id=""` is visible from
+every project's queries, always, by design. `traverse(self, start_id,
+relation, direction, depth, entity_type_filter, project_id="")` now applies
+the SAME contract on every hop via `_get_neighbors()`, plus a fail-closed
+check that `start_id` itself belongs to `{project_id, ''}` before traversing
+at all (a foreign start entity returns `[]` immediately, never partially
+traverses). Passing `project_id=""` (the default) preserves the exact prior
+unscoped behavior for every existing caller — this is additive, not a
+behavior change for callers that don't opt in.
 
-The `find_entities` behavior above is deliberate for entities meant to be
-shared reference data (e.g.
-`MODULE` entities, which represent Oracle Fusion modules generically, not a
-client's implementation of one) — not a loophole. It does mean a producer
-that accidentally writes a project-scoped entity type (`TEST_CASE`,
+**Edge-level provenance (same packet, follow-up review item #2)** — the
+entity-level `project_id` join above is necessary but not sufficient: two
+entities that are BOTH legitimately global (`project_id=''`, e.g. two
+taxonomy nodes) can still be linked by an edge that is really an artifact
+of one specific project's ingestion, not a genuinely governed platform-wide
+relationship. `kg_edges` gained two columns — `edge_scope` (`'PROJECT'` |
+`'GOVERNED_GLOBAL'` | `'UNCLASSIFIED'`) and `edge_project_id` — populated by
+`add_edge()` itself from its two endpoints' *current* `project_id`, never
+accepted as a caller-supplied argument: both endpoints global →
+`GOVERNED_GLOBAL`; exactly one non-blank → `PROJECT` owned by that one; both
+non-blank and equal → `PROJECT` owned by that value; both non-blank and
+*different* → `add_edge()` raises `KGWriteError` outright (a real
+cross-tenant edge is never a legitimate write). `_get_neighbors()` applies
+this at the edge level too when `project_id` is supplied: governed-global
+edges always pass, project-owned edges pass only for their own project, and
+`UNCLASSIFIED` edges — every edge written before this migration, or by any
+path that bypasses `add_edge()` — are **excluded entirely** from
+project-scoped traversal, fail-closed, never treated as governed-global.
+Unscoped traversal (`project_id=""`) ignores `edge_scope` entirely, so
+pre-existing unscoped callers are unaffected.
+
+The `find_entities`/edge-scoping behavior above is deliberate for entities
+and relationships meant to be shared reference data (e.g. `MODULE` entities,
+which represent Oracle Fusion modules generically, not a client's
+implementation of one) — not a loophole. It does mean a producer that
+accidentally writes a project-scoped entity type (`TEST_CASE`,
 `REQUIREMENT`, `PROCESS`, `EXECUTION_RUN`) with an empty `project_id` makes
 it globally visible with no error or warning. There is currently no
 type-level guard distinguishing "this EntityType is allowed to be global"
@@ -215,20 +237,25 @@ not for a caller about to mutate what it finds.
 
 These are rules, not all-mechanically-enforced today — status noted per rule:
 
-1. **Client/project isolation** *(partially enforced)* — no entity or query
-   result should cross project boundaries. `evidence_queries.py`'s functions
-   all take `project_id` and filter by it. `graph.py`'s lower-level
-   `find_entities` does **not** enforce this itself — the `project_id`
+1. **Client/project isolation** *(structurally enforced for `traverse()` as
+   of Wave 3 Packet 1G; still opt-in for `find_entities`)* — no entity or
+   query result should cross project boundaries. `evidence_queries.py`'s
+   functions all take `project_id` and filter by it. `graph.py`'s lower-level
+   `find_entities` still does **not** enforce this itself — the `project_id`
    filter is opt-in per caller (see "Global vs. project-scoped entities"
-   above). `traverse()` is stricter to worry about: it has no `project_id`
-   parameter at all, so it is unconditionally unfiltered, not merely
-   opt-in — a caller has no way to scope a traversal to one project even if
-   it tried. This invariant currently depends on every caller of both
-   functions applying its own project check on the results, not on a
-   structural guarantee.
+   above); a caller that omits it gets an unscoped read, same as before.
+   `traverse()` no longer has this gap: passing `project_id` makes it
+   structurally impossible to visit a foreign-project entity OR edge on any
+   hop (see "Global vs. project-scoped entities" for the edge-provenance
+   mechanism) — but a caller that omits `project_id` still gets the fully
+   unscoped legacy behavior, so this invariant still depends on every caller
+   of `find_entities` (and every `traverse()` caller that hasn't opted in)
+   applying its own project check on the results.
    `tests/test_project_isolation.py` (v1) covers this at the HTTP-route
-   layer for 3 routes, including one KG-backed route (`process-map`); it
-   does not yet test `graph.py`'s query functions directly.
+   layer for 3 routes, including one KG-backed route (`process-map`);
+   `tests/test_regression_predictor_project_scoping.py` (Wave 3 Packet 1G)
+   covers `graph.py::traverse()`/`_get_neighbors()` directly, including the
+   shared-global-node hard case and edge-provenance isolation.
 2. **Producers own KG writes** *(fully enforced — zero known exceptions)* —
    new code should never call `add_entity`/`add_edge` directly outside a
    producer; always go through a producer + `graph.py`. As of 2026-08-16

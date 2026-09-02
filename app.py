@@ -36,7 +36,7 @@ from fastapi import BackgroundTasks, Depends, FastAPI, File, Form, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel, Field, ValidationError, field_validator
+from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator
 from typing import Literal
 
 import core.database as _db
@@ -609,7 +609,7 @@ async def run_generation_job(job_id: str, file_path: str, params: dict, user_id:
         )
 
         # ── Step 4: Extract requirements ──
-        _update_job(job, JobStatus.ANALYZING, 30, f"Analyzing document with {model}...")
+        _update_job(job, JobStatus.ANALYZING, 30, "Analyzing document...")
 
         def _progress_cb(msg, frac=None):
             # Perf finding (2026-07-13): this used to only append to the log
@@ -1046,7 +1046,7 @@ async def run_impact_job(job_id: str, release_text: str, params: dict, user_id: 
         client = await asyncio.to_thread(create_ai_client, provider, api_key)
 
         # ── Step 2: Analyze release impact ──
-        _update_job(job, JobStatus.ANALYZING, 30, f"Analyzing release notes with {model}...")
+        _update_job(job, JobStatus.ANALYZING, 30, "Analyzing release notes...")
         kb_impact_examples = []
         try:
             kb_impact_examples = await asyncio.to_thread(
@@ -1574,7 +1574,7 @@ async def _run_enterprise_cascade(
             job.status = JobStatus.QUEUED
             job.error = None
             job.progress = 0
-            job.message = f"Retrying with {provider}..."
+            job.message = "Retrying..."
             _job_log(job, f"Trying provider {attempt + 1}/{len(providers)}: {provider}")
             logger.info(f"[{label} {job_id[:8]}] Trying provider {attempt + 1}/{len(providers)}: {provider}")
 
@@ -3448,6 +3448,11 @@ async def get_job_summary(job_id: str, current_user: dict = Depends(get_current_
         "status": artifact["status"],
         "stats": artifact["stats"],
         "has_json": bool(artifact["output_json_path"] and os.path.exists(artifact["output_json_path"])),
+        # Wave 3 Packet 1G — the Impact Analysis Detail page needs the
+        # job's own project_id (when it has one) to offer the "Build/Review
+        # Regression Suite" action, which is itself project-scoped. Additive
+        # field; None for a legacy/no-project job, same as everywhere else.
+        "project_id": artifact.get("project_id"),
     }
 
 
@@ -4692,7 +4697,7 @@ async def run_scenario_job(job_id: str, params: dict, user_id: int = 0):
             "_raw_text": scenario_context,
             "_doc_sections": [], "source": "scenario_builder",
         }
-        _update_job(job, JobStatus.ANALYZING, 35, f"Analyzing scenario with {model}...")
+        _update_job(job, JobStatus.ANALYZING, 35, "Analyzing scenario...")
         kb_examples = []
         similar_tcs = []
         try:
@@ -4868,7 +4873,7 @@ async def run_enterprise_scenario_job(job_id: str, params: dict, user_id: int = 
         job = JOB_STORE[job_id]
         if attempt > 0:
             job.status = JobStatus.QUEUED; job.error = None; job.progress = 0
-            job.message = f"Retrying with {provider}..."
+            job.message = "Retrying..."
             logger.info(f"[Enterprise {job_id[:8]}] Trying {attempt+1}/{len(providers)}: {provider}")
         attempt_params = {**params, "provider": provider, "api_key": api_key, "model": model}
         await run_scenario_job(job_id, attempt_params, user_id)
@@ -4894,7 +4899,7 @@ async def run_generation_from_release_job(job_id: str, params: dict, impact_cont
         requirements = {"module": module, "release": oracle_release,
             "functional_requirements": [], "business_processes": [],
             "_raw_text": impact_context, "_doc_sections": [], "source": "release_knowledge"}
-        _update_job(job, JobStatus.ANALYZING, 35, f"Analyzing {oracle_release} {module} with {model}...")
+        _update_job(job, JobStatus.ANALYZING, 35, f"Analyzing {oracle_release} {module}...")
         kb_examples = []
         similar_tcs = []
         try:
@@ -4962,7 +4967,7 @@ async def run_enterprise_generation_from_release_job(job_id: str, params: dict, 
         job = JOB_STORE[job_id]
         if attempt > 0:
             job.status = JobStatus.QUEUED; job.error = None; job.progress = 0
-            job.message = f"Retrying with {provider}..."
+            job.message = "Retrying..."
             logger.info(f"[Enterprise {job_id[:8]}] Trying {attempt+1}/{len(providers)}: {provider}")
         attempt_params = {**params, "provider": provider, "api_key": api_key, "model": model, "enterprise_provider": provider}
         await run_generation_from_release_job(job_id, attempt_params, impact_context, user_id)
@@ -8988,7 +8993,89 @@ async def readiness_evaluate(
     return report.to_dict()
 
 
-# ── Phase 2: Regression Predictor routes ─────────────────────────────────────
+# ── Phase 2 / Wave 3 Packet 1G: Regression Predictor routes ─────────────────
+#
+# Packet 1G correction (ADR-085): both routes below were confirmed exploitable
+# tenant-isolation gaps before this pass — regression_for_job() never derived
+# or forwarded ANY project_id (defaulting to RegressionPredictor's old
+# unscoped "" default), and regression_predict() trusted a client-supplied
+# project_id with no ownership check at all. regression_for_job() was ALSO
+# functionally dead for its stated purpose: run_impact_job() never sets
+# Job.result for impact-analysis jobs (grep-confirmed — only FDD generation
+# and automated-execution jobs do), so job.get("result") was always empty
+# and get_status() only reads JOB_STORE (wiped on restart) in the first
+# place. Both are fixed here: authorization now goes through the SAME
+# durable job_history path (_load_authorized_completed_impact_job below,
+# also used by the new regression-suite preview/approve/lineage routes) and
+# actually loads the persisted analysis JSON.
+
+async def _load_authorized_completed_impact_job(
+    job_id: str, current_user: dict, required_project_id: Optional[int] = None,
+    visibility_only: bool = False,
+) -> dict:
+    """Durable authorization path (Packet 1G requirement #3) — never reads
+    JOB_STORE/get_status. Requires: the job exists in job_history, its
+    job_type is impact_analysis, its status is complete, it has a real
+    project_id (a legacy job with none is rejected outright — regression-
+    suite promotion requires a project-scoped job, full stop), the current
+    user can access that project, and — when required_project_id is given
+    (every project-scoped caller below) — that it EXACTLY equals the job's
+    own project_id, so project A can never reach project B's impact job by
+    guessing a job_id under A's own URL. Returns {job_row, project,
+    analysis}; raises HTTPException on any failure.
+
+    `visibility_only` (second follow-up review requirement #4): by default
+    False, using core.database.get_project — the strict, owner-scoped check
+    used throughout Packet 1E/1F, and still required for anything that
+    MUTATES or reveals specific executable-test membership (approval). The
+    frontend's Impact Detail CTA previously offered the regression-suite
+    entry point to every project_admin/org_admin/super_admin role
+    uniformly, while every route here enforced owner-only access — an
+    org_admin with real org-wide visibility (per
+    core.database._project_visibility_where, the SAME rule
+    get_project_for_user/get_visible_projects already use everywhere else
+    in this codebase) would see an enabled action and get a bare 404.
+    Passing `visibility_only=True` (used only by the read-only preview and
+    lineage-lookup routes) switches to get_project_for_user's org-visibility
+    rule instead, so a caller who can genuinely see this project elsewhere
+    in the portal gets the same access here — approval stays strictly
+    owner-scoped regardless, protected separately from preview."""
+    row = await _db.get_job_by_id(job_id)
+    if not row or row.get("job_type") != "impact_analysis":
+        raise HTTPException(status_code=404, detail="Job not found.")
+    if row.get("status") != "complete":
+        raise HTTPException(status_code=409, detail="This impact analysis job has not completed yet.")
+    job_project_id = row.get("project_id")
+    if not job_project_id:
+        raise HTTPException(
+            status_code=422,
+            detail="This impact analysis job has no associated project — regression-suite "
+                   "promotion requires a project-scoped job.",
+        )
+    if required_project_id is not None and job_project_id != required_project_id:
+        raise HTTPException(status_code=404, detail="Job not found.")
+
+    if visibility_only:
+        project = await _db.get_project_for_user(job_project_id, current_user)
+    else:
+        project = await _db.get_project(job_project_id, current_user["id"])
+    if not project:
+        raise HTTPException(status_code=404, detail="Project not found.")
+
+    analysis = None
+    output_path = row.get("output_json_path")
+    if output_path and os.path.exists(output_path):
+        with open(output_path, "r", encoding="utf-8") as f:
+            full = json.load(f)
+        analysis = full.get("analysis") if isinstance(full, dict) else None
+    if not isinstance(analysis, dict):
+        raise HTTPException(
+            status_code=410,
+            detail="The full stored analysis for this job is no longer available. Re-run the analysis.",
+        )
+
+    return {"job_row": row, "project": project, "analysis": analysis}
+
 
 @app.get("/api/regression/{job_id}")
 async def regression_for_job(
@@ -8996,39 +9083,233 @@ async def regression_for_job(
     top_n: int = 30,
     current_user: dict = Depends(get_current_user),
 ):
-    """
-    Predict at-risk test cases from a completed impact analysis job.
-    Uses KG traversal + semantic matching. Zero LLM calls.
-    """
-    import json as _json
+    """Predict at-risk test cases from a completed, project-scoped impact
+    analysis job. Uses KG traversal + semantic matching. Zero LLM calls."""
     from core.regression_predictor import RegressionPredictor
 
-    job = await get_status(job_id, current_user)
-    result_raw = job.get("result") or job.get("output") or {}
-    if isinstance(result_raw, str):
-        try:
-            result_raw = _json.loads(result_raw)
-        except Exception:
-            result_raw = {}
+    loaded = await _load_authorized_completed_impact_job(job_id, current_user)
+    return RegressionPredictor().predict(
+        loaded["analysis"], project_id=str(loaded["job_row"]["project_id"]), top_n=top_n,
+    )
 
-    return RegressionPredictor().predict(result_raw, top_n=top_n)
+
+class RegressionPredictRequest(BaseModel):
+    """Strict request model (Packet 1G follow-up review item #7) — replaces
+    a raw `dict` body that accepted any shape/size and returned a bare 500
+    on malformed input instead of a controlled 422. `extra="forbid"` (never
+    Pydantic v2's default "ignore") so an unexpected field is rejected, not
+    silently dropped. `impact_result` size is capped via a validator (not a
+    field constraint — Pydantic has no built-in "serialized size" bound) so
+    a caller can't submit an unbounded payload."""
+    model_config = ConfigDict(extra="forbid")
+
+    project_id: int = Field(gt=0)
+    impact_result: dict = Field(default_factory=dict)
+    top_n: int = Field(default=30, ge=1, le=200)
+
+    @field_validator("impact_result")
+    @classmethod
+    def _bounded_payload(cls, v: dict) -> dict:
+        if len(json.dumps(v, default=str)) > 2_000_000:
+            raise ValueError("impact_result payload is too large (2MB limit).")
+        return v
 
 
 @app.post("/api/regression/predict")
 async def regression_predict(
-    body: dict,
+    body: RegressionPredictRequest,
     current_user: dict = Depends(get_current_user),
 ):
     """
-    Predict at-risk TCs from an impact_result dict.
-    Body: {impact_result: {...}, project_id: "", top_n: 30}
+    Predict at-risk TCs from a caller-supplied impact_result dict, scoped to
+    a project the caller owns. project_id is REQUIRED and authorization-
+    checked (Packet 1G — this used to trust a client-supplied project_id
+    with no ownership check at all).
     """
     from core.regression_predictor import RegressionPredictor
+
+    project = await _db.get_project(body.project_id, current_user["id"])
+    if not project:
+        raise HTTPException(status_code=404, detail="Project not found.")
+
     return RegressionPredictor().predict(
-        body.get("impact_result", {}),
-        project_id=body.get("project_id", ""),
-        top_n=body.get("top_n", 30),
+        body.impact_result, project_id=str(body.project_id), top_n=body.top_n,
     )
+
+
+# ── Wave 3 Packet 1G: Human-reviewed impact-job -> regression-suite path ────
+
+class RegressionSuiteApprove(BaseModel):
+    """Strict request model (Packet 1G requirement #5) — bounded lengths, a
+    bounded selection count, and no unknown fields. Pydantic v2's OWN
+    default for extra fields is "ignore", not "forbid" — model_config below
+    opts this model into "forbid" explicitly; relying on the library
+    default here would have silently accepted (and dropped) any unexpected
+    field instead of rejecting the request."""
+    model_config = ConfigDict(extra="forbid")
+
+    name: str = Field(min_length=1, max_length=200)
+    description: str = Field(default="", max_length=2000)
+    selected_tc_entity_ids: list[str] = Field(min_length=1, max_length=500)
+    preview_hash: str = Field(min_length=32, max_length=128)
+
+    @field_validator("selected_tc_entity_ids")
+    @classmethod
+    def _no_duplicates_no_blanks(cls, v: list[str]) -> list[str]:
+        cleaned = [s.strip() for s in v]
+        if any(not s or len(s) > 300 for s in cleaned):
+            raise ValueError("Each selected test case id must be a non-empty string under 300 characters.")
+        if len(set(cleaned)) != len(cleaned):
+            raise ValueError("Duplicate test case ids in selection.")
+        return cleaned
+
+
+@app.get("/api/copilot/projects/{project_id}/impact-jobs/{job_id}/regression-suite")
+async def get_regression_suite_for_job(
+    project_id: int,
+    job_id: str,
+    current_user: dict = Depends(require_permission(Permission.APPROVE_AUTOMATION)),
+):
+    """Read-only — has this job already been promoted to a suite? Lets the
+    frontend show 'already promoted to suite X' instead of re-offering
+    preview/approve for a job already actioned. APPROVE_AUTOMATION (not the
+    looser view-only permission) because the response reveals suite
+    membership/approval identity — still role-gated the same as approval,
+    only the per-project OWNERSHIP check is relaxed to org-visibility
+    (second follow-up review requirement #4, see
+    _load_authorized_completed_impact_job's docstring): this is a read-only
+    lookup, protected separately from the mutating approve route below."""
+    await _load_authorized_completed_impact_job(
+        job_id, current_user, required_project_id=project_id, visibility_only=True,
+    )
+    lineage = await _db.get_regression_suite_lineage(job_id, project_id)
+    return {"lineage": lineage}
+
+
+def _regression_suite_can_approve(project: dict, current_user: dict) -> tuple:
+    """Server-derived approval capability for the preview response (third
+    follow-up review item #1). MUST mirror the exact policy the approval
+    route enforces: approve_regression_suite_route loads its project via
+    _load_authorized_completed_impact_job with visibility_only=False, i.e.
+    core.database.get_project(project_id, user_id) — a strict
+    `WHERE id=? AND user_id=?` match. That is reproduced here as a plain
+    field comparison against the SAME project row (fetched under
+    visibility_only=True for preview), not a second, independently-written
+    check that could drift from the approval route over time.
+
+    This is presentation guidance only — the approve route re-derives and
+    enforces this itself regardless of what the frontend does with these
+    two fields, so a forged/stale frontend request is still denied."""
+    can_approve = project.get("user_id") == current_user["id"]
+    reason = None if can_approve else (
+        "You can view this preview because your role has org-wide visibility into this project, "
+        "but creating the regression suite is restricted to the project owner."
+    )
+    return can_approve, reason
+
+
+@app.post("/api/copilot/projects/{project_id}/impact-jobs/{job_id}/regression-suite/preview")
+async def preview_regression_suite(
+    project_id: int,
+    job_id: str,
+    current_user: dict = Depends(require_permission(Permission.APPROVE_AUTOMATION)),
+):
+    """Persists nothing — a pure preview of what approving this job would
+    create. Permission.APPROVE_AUTOMATION (not CREATE_JOB) because this
+    exposes and is about to promote specific executable-test membership,
+    the same sensitivity class as POST .../automation-suites itself — but
+    unlike approval, the per-project check is org-visibility, not strict
+    ownership (second follow-up review requirement #4: "allow authorized
+    read-only preview and protect approval separately" — chosen over
+    building new frontend capability-probing plumbing, since
+    get_project_for_user's org-visibility rule already exists and is
+    already what the Impact Detail CTA's role check implicitly assumed).
+
+    Third follow-up review item #1 — the response also carries
+    `can_approve`/`approval_restriction_reason`, computed by
+    _regression_suite_can_approve() from the SAME project row against the
+    SAME ownership policy the approval route enforces. Role alone
+    (project_admin/org_admin/super_admin all pass the APPROVE_AUTOMATION
+    permission check above) says nothing about ownership of THIS specific
+    project — a non-owning org_admin previously saw an unconditionally
+    role-enabled Create Regression Suite button and got a bare 404 on
+    click. The frontend must gate that button on this field, not on role;
+    approval remains owner-only in the approval route regardless.
+
+    Second follow-up review requirement #2 — checked FIRST, before any
+    authorization/DB work: the partial UNIQUE INDEX enforcing "at most one
+    ACTIVE executable_test_definitions row per (project_id, tc_entity_id)"
+    is what makes "the ACTIVE definition for this test case" well-defined
+    in the first place. If it could not be established at startup (pre-
+    existing duplicate data, or the index creation itself failed), this
+    route must never silently proceed as if the guarantee held."""
+    if not _db.regression_suite_invariant_ready():
+        raise HTTPException(
+            status_code=503,
+            detail="Regression-suite preview is temporarily unavailable: the platform could not confirm "
+                   "the one-ACTIVE-definition-per-test-case invariant at startup. Contact an administrator.",
+        )
+    from core.regression_suite_lineage import build_preview
+
+    loaded = await _load_authorized_completed_impact_job(
+        job_id, current_user, required_project_id=project_id, visibility_only=True,
+    )
+    preview = await build_preview(loaded["analysis"], job_id, project_id)
+    can_approve, restriction_reason = _regression_suite_can_approve(loaded["project"], current_user)
+    preview["can_approve"] = can_approve
+    preview["approval_restriction_reason"] = restriction_reason
+    return preview
+
+
+@app.post("/api/copilot/projects/{project_id}/impact-jobs/{job_id}/regression-suite/approve")
+async def approve_regression_suite_route(
+    project_id: int,
+    job_id: str,
+    body: RegressionSuiteApprove,
+    response: Response,
+    current_user: dict = Depends(require_permission(Permission.APPROVE_AUTOMATION)),
+):
+    """Creates the suite — does NOT run it. Running remains the separate,
+    unchanged POST .../automation-suites/{suite_id}/run action, so a human
+    can review the created suite's membership before ever executing it
+    (Packet 1G requirement #4 — no auto-create-and-run). Status code is set
+    dynamically (never a fixed 201 on the decorator): 201 only for a
+    genuinely new suite, 200 when this call returned an existing suite via
+    idempotent replay — a caller must be able to tell the two apart, not
+    just accept either as "success" (Packet 1G follow-up review item #6).
+    Same invariant-readiness gate as preview — checked first, see that
+    route's docstring."""
+    if not _db.regression_suite_invariant_ready():
+        raise HTTPException(
+            status_code=503,
+            detail="Regression-suite approval is temporarily unavailable: the platform could not confirm "
+                   "the one-ACTIVE-definition-per-test-case invariant at startup. Contact an administrator.",
+        )
+    from core.regression_suite_lineage import (
+        approve_regression_suite, RegressionSuiteAlreadyExistsError, StalePreviewMismatchError,
+    )
+
+    loaded = await _load_authorized_completed_impact_job(job_id, current_user, required_project_id=project_id)
+    try:
+        result = await approve_regression_suite(
+            analysis=loaded["analysis"], impact_job_id=job_id, project_id=project_id,
+            name=body.name, description=body.description,
+            selected_tc_entity_ids=body.selected_tc_entity_ids, preview_hash=body.preview_hash,
+            approved_by=current_user["id"],
+        )
+        response.status_code = 200 if result.get("idempotent_replay") else 201
+        return result
+    except StalePreviewMismatchError as e:
+        raise HTTPException(status_code=409, detail=str(e))
+    except RegressionSuiteAlreadyExistsError as e:
+        raise HTTPException(status_code=409, detail={
+            "message": str(e),
+            "existing_suite_id": e.existing["automation_suite_id"],
+        })
+    except _db.StalePreviewError as e:
+        raise HTTPException(status_code=409, detail=str(e))
+    except ValueError as e:
+        raise HTTPException(status_code=422, detail=str(e))
 
 
 # ── Phase 2: E2E Scenario Builder routes ─────────────────────────────────────
@@ -10141,7 +10422,7 @@ async def run_taxonomy_gap_job(job_id: str, mode: str, l0: str, count: int, para
             return
         start_time = time.time()
         try:
-            _update_job(job, JobStatus.ANALYZING, 20, f"Generating with {model}...")
+            _update_job(job, JobStatus.ANALYZING, 20, "Generating...")
             from core.l3_gap_closer import close_l3_gaps, generate_e2e_flows
             fn = close_l3_gaps if mode == "l3_gaps" else generate_e2e_flows
             requirements, test_data = await asyncio.to_thread(fn, l0, count, provider, api_key, model)
@@ -10332,6 +10613,34 @@ async def mesh_dispatch(
         cap = AgentCapability(body.get("capability", ""))
     except ValueError:
         raise HTTPException(status_code=400, detail=f"Unknown capability '{body.get('capability')}'")
+
+    # Packet 1G (ADR-085) — PREDICT_REGRESSION reaches RegressionPredictor,
+    # which (as of this packet) trusts its caller to have already
+    # authorized project_id; this generic dispatch route is directly
+    # reachable by any authenticated user with an arbitrary payload, so it
+    # is the SAME class of gap the two /api/regression/* routes had before
+    # this pass. Enforce the identical owner-scoped project check here,
+    # specifically for this one capability, rather than widening every
+    # other mesh capability's trust model.
+    if cap == AgentCapability.PREDICT_REGRESSION:
+        # Same strict validation as POST /api/regression/predict (follow-up
+        # review item #7) — this generic dispatch route is an equally
+        # reachable path to the same unscoped-read class of gap, and a
+        # payload shaped identically to that route's body should be
+        # rejected/accepted identically, not validated more loosely just
+        # because it arrived through a different route.
+        try:
+            validated = RegressionPredictRequest(**(body.get("payload", {}) or {}))
+        except ValidationError as e:
+            raise HTTPException(status_code=422, detail=str(e))
+        if not await _db.get_project(validated.project_id, current_user["id"]):
+            raise HTTPException(status_code=404, detail="Project not found.")
+        # project_id normalized to str — matches every other RegressionPredictor
+        # call site's convention (GET /api/regression/{job_id}, POST
+        # /api/regression/predict) rather than passing the validated int
+        # through and risking a str-vs-int mismatch against KG project_id
+        # columns, which are stored/compared as strings.
+        body["payload"] = {**validated.model_dump(), "project_id": str(validated.project_id)}
 
     mesh = get_default_mesh()
     msg  = AgentMessage(

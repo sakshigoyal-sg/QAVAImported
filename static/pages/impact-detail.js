@@ -24,6 +24,7 @@
 // fields instead of assuming they're arrays (finding #4).
 
 let _iaDetailCurrentJobId = null;
+let _iaDetailCurrentProjectId = null;  // Wave 3 Packet 1G — from the durable summary route
 
 const _IA_SCOPE_COPY = {
   USER_AND_WORKBOOK_SCOPE: 'Scope combines modules you selected and modules detected in your uploaded config workbook.',
@@ -408,6 +409,8 @@ async function iaDetailInit(jobId) {
   }
 
   bodyEl.classList.remove('hidden');
+  _iaDetailCurrentProjectId = summary.project_id || null;
+  _iaDetailRenderRegressionSuiteEntry(jobId, _iaDetailCurrentProjectId);
   const s = summary.stats || {};
   // Correction pass, finding #3 — this is assigned via .textContent, which
   // already treats the whole string as plain text (no HTML parsing at
@@ -455,6 +458,49 @@ async function iaDetailInit(jobId) {
       'The stored summary from the original run remains available. ' +
       'Re-run the analysis to regenerate full details.';
   }
+}
+
+// Wave 3 Packet 1G — the entry point into the regression-suite review page.
+// A job with no project_id gets an explanatory disabled state (regression-
+// suite promotion requires a project-scoped job, per the backend's own
+// rejection rule) rather than a hidden/missing button.
+function _iaDetailRenderRegressionSuiteEntry(jobId, projectId) {
+  const el = document.getElementById('ia-detail-page-regression-suite-entry');
+  if (!el) return;
+  if (!projectId) {
+    el.innerHTML = `
+      <div class="card" style="background:#f9fafb;border:1px solid var(--ib-border);">
+        <div style="font-size:13px;color:var(--ib-text-2);">
+          Regression-suite promotion is unavailable for this analysis — it has no associated project.
+          Re-run the analysis from a project to build a regression suite from its predictions.
+        </div>
+      </div>`;
+    return;
+  }
+  el.innerHTML = `
+    <div class="card" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+      <div>
+        <div class="card-title" style="margin-bottom:4px;">Regression Suite</div>
+        <div style="font-size:13px;color:var(--ib-text-2);">
+          Review this analysis's predicted regression tests and promote an approved selection to an executable Automation Suite.
+        </div>
+      </div>
+      <button class="btn-primary ia-rsr-open-btn" data-job-id="${escapeHtml(jobId)}" data-project-id="${escapeHtml(String(projectId))}">Build / Review Regression Suite</button>
+    </div>`;
+}
+
+// Delegated once (guarded flag, matches _iaDelegatedClickBound's convention
+// elsewhere in this file) — never an inline onclick with interpolated
+// jobId/projectId values (Packet 1G follow-up review item #3).
+let _iaRsrDelegatedClickBound = false;
+if (!_iaRsrDelegatedClickBound) {
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('.ia-rsr-open-btn');
+    if (btn && typeof rsrOpen === 'function') {
+      rsrOpen(btn.dataset.jobId, Number(btn.dataset.projectId));
+    }
+  });
+  _iaRsrDelegatedClickBound = true;
 }
 
 function iaDetailBack() {

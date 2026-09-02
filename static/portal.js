@@ -253,6 +253,12 @@ function authLogout() {
 
 function _onAuthSuccess(user, savedKeys, savedProviders) {
   _currentUserId = user.id;
+  // Wave 3 Packet 1G — client-side ONLY UX hint (never the security
+  // boundary; every regression-suite route re-checks APPROVE_AUTOMATION
+  // server-side regardless of this value) for disabling the "Approve"
+  // action on the regression-suite review page for a role that would just
+  // get a 403 back. Mirrors core/rbac.py's _PROJECT_ADMIN-and-above set.
+  window._currentUserRole = user.role || 'user';
   _savedKeys = savedKeys || {};
   _savedProviders = new Set(savedProviders || Object.keys(_savedKeys));
   _updateSidebarUser(user);
@@ -266,6 +272,25 @@ function _onAuthSuccess(user, savedKeys, savedProviders) {
   setTimeout(() => {
     if (typeof _platformPostAuth === 'function') _platformPostAuth();
   }, 200);
+}
+
+// Wave 3 Packet 1G — mirrors core/rbac.py's _PROJECT_ADMIN/_ORG_ADMIN/
+// _SUPER_ADMIN role sets (all of which include APPROVE_AUTOMATION). UX hint
+// only — see the comment on window._currentUserRole above. Follow-up review
+// item #5, addressed: this checks ROLE only, never per-project ownership —
+// the backend's actual authorization for the regression-suite preview/
+// approve routes is stricter (owner-scoped get_project(), exact user_id
+// match, same as every other automation-suite create/approve route), so a
+// project_admin/org_admin/super_admin who does not own THIS SPECIFIC
+// project still sees the button enabled here and gets a controlled 404
+// after navigating — never a silent success or a data leak, since the
+// route re-derives authorization itself regardless of what this function
+// returns. Fetching per-project ownership just to disable a button ahead
+// of time was judged not worth a new round-trip for every project-detail
+// render; the 404 path already surfaces a clear, honest reason (see
+// _rsrLoadPreview's error panel) rather than looking like a bug.
+function _hasApproveAutomationRole() {
+  return ['project_admin', 'org_admin', 'super_admin'].includes(window._currentUserRole);
 }
 
 // Client-scoped demo accounts (e.g. DEMO) carry an `allowed_features` list of
@@ -7264,12 +7289,48 @@ function _automationRenderSuitesList() {
     return `
     <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 8px;border-bottom:1px solid var(--ib-border);gap:12px">
       <div style="min-width:0;flex:1">
-        <div style="font-weight:600;font-size:14px">${escapeHtml(s.name)}</div>
+        <div style="font-weight:600;font-size:14px">${escapeHtml(s.name)} ${_automationEvidenceBadge(s.execution_evidence)}</div>
         <div style="font-size:12px;color:var(--ib-text-2)">${escapeHtml(s.description || s.scope_label || '')} &middot; ${s.test_count} test${s.test_count === 1 ? '' : 's'} &middot; Last result: ${escapeHtml(lastResult)}</div>
       </div>
       <button class="btn-primary" style="flex-shrink:0" onclick="_automationRunSuiteReal('${s.id}')">Run Suite</button>
     </div>`;
   }).join('');
+}
+
+// Wave 3 Packet 1G (requirement #11) — fail-closed execution-evidence
+// labeling, mirroring core/integration_status.py's grounded/"Modeled"
+// badge convention. MOCK_SIMULATION is shown prominently — never presented
+// as, or silently blended with, real release-validation evidence.
+function _automationEvidenceBadge(evidence) {
+  const badges = {
+    NOT_YET_RUN: '',  // no badge — a well-defined, expected state, nothing misleading to correct
+    MOCK_SIMULATION: '<span class="status-badge" style="background:#fef3c7;color:#92400e;" title="Not release-validation evidence">Simulated — not release-validation evidence</span>',
+    // Second follow-up review item #3 — a stored trace_path/screenshot_path
+    // is only a database reference, not proof the artifact exists or is
+    // governed evidence. This state (and its label) now covers every case
+    // where that independent verification either wasn't attempted (the
+    // evidence-metadata service is off) or didn't succeed — a recorded
+    // evidence reference whose artifact verification is not established.
+    // Third follow-up review item #2 — this label/title also covers the
+    // case where the artifact itself verified fine but the run's
+    // environment did not resolve to an active, approved, unexpired
+    // profile permitting the adapter used — artifact integrity alone is
+    // never presented as complete release-validation evidence.
+    REAL_EXECUTION_ATTEMPT: '<span class="status-badge" style="background:#fef3c7;color:#92400e;" title="A real Playwright run recorded an evidence reference, but either its artifact/hash verification or its environment approval is not established">Real Execution — evidence reference, not verified</span>',
+    // Kept explicitly distinct from REAL_EXECUTION_EVIDENCE: a real run
+    // that terminated FAILED/ERROR/ABORTED is real, meaningful evidence
+    // that the release-impacted path did NOT pass — never silently folded
+    // into a badge whose color/label implies success.
+    REAL_EXECUTION_FAILURE: '<span class="status-badge fail" title="A real Playwright execution ran to completion and did not pass">Real Execution — Failed</span>',
+    REAL_EXECUTION_EVIDENCE: '<span class="status-badge pass" title="Real Playwright execution, passed, with an artifact independently verified (exists on disk, hash matches) via the evidence-metadata service, run against an environment profile that is active, explicitly approved, unexpired, and permits this adapter">Real Execution Evidence — Verified &amp; Environment-Approved</span>',
+    UNKNOWN_ADAPTER_NOT_EVIDENCE: '<span class="status-badge" style="background:#f3f4f6;color:var(--ib-text-2);" title="Mixed or unrecognized execution adapter — not treated as evidence">Not Evidence</span>',
+  };
+  if (evidence in badges) return badges[evidence];
+  // Second follow-up review item #3 — an unrecognized/missing value must
+  // never silently render as an empty badge (which reads as "nothing to
+  // report" — indistinguishable from NOT_YET_RUN). Anything not in the
+  // known-state map above renders a visible, honest "not evidence" badge.
+  return '<span class="status-badge" style="background:#f3f4f6;color:var(--ib-text-2);" title="Execution evidence state is unrecognized">Unknown — not evidence</span>';
 }
 
 // Keeps the button's label in sync with the selected suite ("Run HCM Only
