@@ -1,0 +1,50 @@
+"""Governed self-healing decisions; healing never overwrites locator history."""
+
+from dataclasses import dataclass
+from typing import List
+
+from .contracts import LocatorCandidate, SENSITIVE_ACTIONS
+from .locators import locator_score
+
+
+@dataclass(frozen=True)
+class HealingProposal:
+    step_id: str
+    failed_locator: str
+    candidate: LocatorCandidate
+    confidence: float
+    disposition: str
+    may_continue_this_run: bool
+    requires_human_review: bool
+    reason: str
+
+
+def propose_healing(step_id: str, action: str, failed_locator: str,
+                    candidates: List[LocatorCandidate], production_environment: bool = False) -> HealingProposal:
+    if not candidates:
+        raise ValueError("healing requires at least one candidate")
+    ranked = sorted(candidates, key=locator_score, reverse=True)
+    best = ranked[0]
+    confidence = locator_score(best)
+    sensitive = action in SENSITIVE_ACTIONS
+    if sensitive or production_environment:
+        disposition = "REVIEW_REQUIRED"
+        may_continue = False
+        reason = "sensitive action or production environment requires human confirmation"
+    elif confidence >= 0.95 and best.match_count == 1:
+        disposition = "RUNTIME_RECOVERY"
+        may_continue = True
+        reason = "unique, very-high-confidence candidate may be used for this run only"
+    elif confidence >= 0.80:
+        disposition = "REVIEW_REQUIRED"
+        may_continue = False
+        reason = "candidate is plausible but must be reviewed before use"
+    else:
+        disposition = "REJECTED_LOW_CONFIDENCE"
+        may_continue = False
+        reason = "candidate confidence is below the governed threshold"
+    return HealingProposal(
+        step_id, failed_locator, best, confidence, disposition, may_continue,
+        True, reason,
+    )
+

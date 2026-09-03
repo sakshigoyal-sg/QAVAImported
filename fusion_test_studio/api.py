@@ -1,0 +1,43 @@
+"""Standalone FastAPI application. Run: uvicorn fusion_test_studio.api:app."""
+import os,tempfile
+from pathlib import Path
+from typing import Dict,List,Optional
+from fastapi import FastAPI,HTTPException
+from fastapi.staticfiles import StaticFiles
+from pydantic import BaseModel,Field
+from .manager import TestManager
+
+DB=os.environ.get('FUSION_STUDIO_DB',os.path.join(tempfile.gettempdir(),'fusion-test-studio.db'))
+manager=TestManager(DB);app=FastAPI(title='Fusion Test Automation & Assurance Studio',version='0.1.0')
+
+class CaseIn(BaseModel):
+ project:str;title:str=Field(min_length=2,max_length=200);tags:List[str]=Field(default_factory=list);flow:Optional[Dict]=None
+class SuiteIn(BaseModel): project:str;name:str;case_ids:List[str];groups:Dict[str,str]=Field(default_factory=dict)
+class PlanIn(BaseModel): project:str;name:str;release:str;environment:str;suite_ids:List[str]
+class RunIn(BaseModel): project:str;selected:Optional[List[str]]=None
+class ReportIn(BaseModel): project:str;run_ids:List[str];approved_by:str
+
+@app.get('/health')
+def health():return {'status':'ok','service':'fusion-test-studio','portal_connected':False}
+@app.post('/api/cases',status_code=201)
+def create_case(body:CaseIn):return manager.create_case(body.project,body.title,body.tags,body.flow)
+@app.get('/api/cases')
+def cases(project:str,q:str='',tag:str=''):return manager.search(project,q,[tag] if tag else [])
+@app.post('/api/suites',status_code=201)
+def suite(body:SuiteIn):
+ try:return {'id':manager.create_suite(body.project,body.name,body.case_ids,body.groups)}
+ except (ValueError,KeyError) as e:raise HTTPException(422,str(e))
+@app.post('/api/plans',status_code=201)
+def plan(body:PlanIn):
+ try:return {'id':manager.create_plan(body.project,body.name,body.release,body.environment,body.suite_ids)}
+ except ValueError as e:raise HTTPException(422,str(e))
+@app.post('/api/plans/{plan_id}/runs',status_code=201)
+def run(plan_id:str,body:RunIn):
+ try:return manager.run(body.project,plan_id,lambda c:{'status':'PASSED','mode':'SIMULATED_NOT_FUSION'},body.selected)
+ except ValueError as e:raise HTTPException(422,str(e))
+@app.post('/api/plans/{plan_id}/reports',status_code=201)
+def report(plan_id:str,body:ReportIn):
+ try:return manager.publish(body.project,plan_id,body.run_ids,body.approved_by)
+ except ValueError as e:raise HTTPException(422,str(e))
+
+app.mount('/',StaticFiles(directory=str(Path(__file__).parent/'static'),html=True),name='studio')
