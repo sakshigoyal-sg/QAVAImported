@@ -2441,7 +2441,7 @@
     <div style="overflow:auto;max-height:520px;border:1px solid var(--border);border-radius:6px">
       <table class="tc-steps-table" style="width:100%">
         <thead>
-          <tr><th>Execution</th><th>Release</th><th>Environment</th><th>Scope</th><th>Tests</th><th>Passed</th><th>Failed</th><th>Pass Rate</th><th>Status</th><th>Date</th></tr>
+          <tr><th>Execution</th><th>Release</th><th>Environment</th><th>Scope</th><th>Tests</th><th>Passed</th><th>Failed</th><th>Blocked</th><th>Pass Rate</th><th>Status</th><th>Date</th></tr>
         </thead>
         <tbody id="automation-runs-tbody"></tbody>
       </table>
@@ -2738,6 +2738,45 @@
     <button class="btn-primary" id="rsr-view-created-suite-btn">View Automation Suite</button>
   </div>
 </div><!-- /page-regression-suite-review -->
+
+<div id="page-automation-run-detail" class="page hidden">
+  <div class="page-header">
+    <div>
+      <div class="page-eyebrow">Test Automation &amp; Regression Assurance</div>
+      <h1 class="page-title" id="ard-page-title">Run Detail</h1>
+      <p class="page-subtitle" id="ard-page-subtitle">Loading…</p>
+    </div>
+    <div>
+      <button class="btn-ghost" id="ard-page-back-btn">&larr; Back</button>
+    </div>
+  </div>
+
+  <div id="ard-page-notfound" class="card hidden" style="border-color:#fecaca;">
+    <div style="color:#b91c1c;font-weight:600;">This run could not be found.</div>
+  </div>
+
+  <div id="ard-page-body" class="hidden">
+    <div class="stats-row" id="ard-page-stats"></div>
+
+    <div class="card" style="margin-top:16px;">
+      <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px">
+        <span style="font-weight:600">Pass Rate</span><span id="ard-page-pass-rate-label"></span>
+      </div>
+      <div style="height:10px;border-radius:5px;overflow:hidden;display:flex;background:#e5e7eb" id="ard-page-pass-rate-bar"></div>
+    </div>
+
+    <div class="card" style="margin-top:16px;">
+      <div class="card-title" style="margin-bottom:10px">Run Details</div>
+      <div id="ard-page-meta" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:13px;"></div>
+      <div id="ard-page-notes" style="font-size:13px;color:var(--ib-text-2);border-top:1px solid #e5e7eb;padding-top:12px;margin-top:12px;"></div>
+    </div>
+
+    <div class="card" style="margin-top:16px;">
+      <div class="card-title" style="margin-bottom:10px">Test Case Results</div>
+      <div id="ard-page-records" class="tc-table-wrapper" style="overflow:auto;border:1px solid var(--border-soft);border-radius:6px"></div>
+    </div>
+  </div>
+</div><!-- /page-automation-run-detail -->
 
 
 <!-- ─────────────── PAGE: KNOWLEDGE GRAPH ─────────────── -->

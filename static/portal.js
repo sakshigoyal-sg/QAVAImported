@@ -7545,6 +7545,7 @@ function _automationRenderRuns() {
       <td>${running ? '—' : r.tests.toLocaleString()}</td>
       <td>${running ? '—' : `<span class="status-badge pass">${r.passed.toLocaleString()}</span>`}</td>
       <td>${running ? '—' : (r.failed > 0 ? `<span class="status-badge fail">${r.failed.toLocaleString()}</span>` : r.failed)}</td>
+      <td>${running ? '—' : (r.blocked || 0).toLocaleString()}</td>
       <td>${running ? '—' : r.pass_rate_pct + '%'}</td>
       <td><span class="status-badge ${_automationStatusBadgeClass(r.status)}">${_esc(r.status)}</span></td>
       <td>${_esc(r.date)}</td>
@@ -7552,21 +7553,50 @@ function _automationRenderRuns() {
   }).join('');
 }
 
+// Previous-run detail used to populate a small centered modal — correction
+// (2026-09-01): a historical run is now a durable, full-page view (same
+// pattern as the Impact Analysis Detail page — navigateTo(), a real back
+// button, no overlay) instead of a popup, and shows every test-case result
+// unconditionally rather than only when there's more than one record.
+let _ardCurrentRunId = null;
+
 function automationRunDetailOpen(runId) {
+  _ardCurrentRunId = runId;
+  navigateTo('automation-run-detail');
+
   const run = _automationExtraRuns.find(r => r.run_id === runId) || _automationData.getRunDetail(runId);
-  if (!run) return;
-  document.getElementById('automation-run-modal-title').textContent = run.run_id;
-  document.getElementById('automation-run-modal-meta').innerHTML =
+
+  const titleEl    = document.getElementById('ard-page-title');
+  const subtitleEl = document.getElementById('ard-page-subtitle');
+  const notfoundEl = document.getElementById('ard-page-notfound');
+  const bodyEl     = document.getElementById('ard-page-body');
+  const statsEl    = document.getElementById('ard-page-stats');
+  const barEl      = document.getElementById('ard-page-pass-rate-bar');
+  const barLabelEl = document.getElementById('ard-page-pass-rate-label');
+  const metaEl     = document.getElementById('ard-page-meta');
+  const notesEl    = document.getElementById('ard-page-notes');
+  const recordsEl  = document.getElementById('ard-page-records');
+
+  if (!run) {
+    bodyEl.classList.add('hidden');
+    notfoundEl.classList.remove('hidden');
+    subtitleEl.textContent = 'Not available';
+    return;
+  }
+  notfoundEl.classList.add('hidden');
+  bodyEl.classList.remove('hidden');
+
+  titleEl.textContent = run.run_id;
+  subtitleEl.innerHTML =
     `${_esc(run.release)} &middot; ${_esc(run.environment)} &middot; ${_esc(run.scope || 'Full Regression Suite')} &middot; ${_esc(run.date)} &middot; <span class="status-badge ${_automationStatusBadgeClass(run.status)}">${_esc(run.status)}</span>`;
 
   if (run.status === 'Running') {
-    document.getElementById('automation-run-modal-body').innerHTML = `
-      <div style="text-align:center;padding:20px 10px">
-        <div style="font-size:14px;color:var(--ib-text)">Execution in progress.</div>
-        <div style="font-size:13px;color:var(--ib-text-2);margin-top:6px">${_esc(run.notes)}</div>
-        <div style="font-size:12px;color:var(--ib-text-2);margin-top:10px">Started: ${_esc(run.start_time)}</div>
-      </div>`;
-    document.getElementById('automation-run-modal').classList.remove('hidden');
+    statsEl.innerHTML = '';
+    barEl.innerHTML = '';
+    barLabelEl.textContent = '';
+    metaEl.innerHTML = `<div><strong>Started:</strong> ${_esc(run.start_time)}</div>`;
+    notesEl.textContent = run.notes || '';
+    recordsEl.innerHTML = '<div style="padding:16px;color:var(--ib-text-2);font-size:13px;">Execution in progress — results will appear here once complete.</div>';
     return;
   }
 
@@ -7574,53 +7604,49 @@ function automationRunDetailOpen(runId) {
   const failPct = Math.round((run.failed / run.tests) * 1000) / 10;
   const blockPct = Math.max(0, 100 - passPct - failPct);
   const stat = (label, value) => `
-    <div style="text-align:center;padding:10px 6px;border:1px solid #e5e7eb;border-radius:6px">
-      <div style="font-size:20px;font-weight:800;color:var(--ib-text)">${value}</div>
-      <div style="font-size:11px;color:var(--ib-text-2);text-transform:uppercase;letter-spacing:.04em;margin-top:2px">${label}</div>
-    </div>`;
+    <div class="stat-card"><div class="stat-value">${escapeHtml(String(value))}</div><div class="stat-label">${escapeHtml(label)}</div></div>`;
 
-  document.getElementById('automation-run-modal-body').innerHTML = `
-    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:16px">
-      ${stat('Tests', run.tests.toLocaleString())}
-      ${stat('Passed', run.passed.toLocaleString())}
-      ${stat('Failed', run.failed.toLocaleString())}
-      ${stat('Blocked', run.blocked.toLocaleString())}
-    </div>
-    <div style="margin-bottom:16px">
-      <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px">
-        <span style="font-weight:600">Pass Rate</span><span>${run.pass_rate_pct}%</span>
-      </div>
-      <div style="height:10px;border-radius:5px;overflow:hidden;display:flex;background:#e5e7eb">
-        <div style="width:${passPct}%;background:#16a34a" title="Passed ${passPct}%"></div>
-        <div style="width:${failPct}%;background:#dc2626" title="Failed ${failPct}%"></div>
-        <div style="width:${blockPct}%;background:#9ca3af" title="Blocked ${blockPct}%"></div>
-      </div>
-    </div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:13px;margin-bottom:14px">
-      <div><strong>Start:</strong> ${_esc(run.start_time)}</div>
-      <div><strong>End:</strong> ${_esc(run.end_time)}</div>
-    </div>
-    <div style="font-size:13px;color:var(--ib-text-2);border-top:1px solid #e5e7eb;padding-top:12px;margin-bottom:${run._records && run._records.length > 1 ? '12px' : '0'}">${_esc(run.notes)}</div>
-    ${run._records && run._records.length > 1 ? `
-    <div class="tc-table-wrapper" style="max-height:280px;overflow:auto;border:1px solid var(--border-soft);border-radius:6px">
-      <table class="tc-steps-table" style="width:100%">
-        <thead><tr><th>Test Case</th><th>Name</th><th>Result</th></tr></thead>
-        <tbody>
-          ${run._records
-            .slice()
-            .sort((a, b) => (a.tc_id || '').localeCompare(b.tc_id || ''))
-            .map(r => `
-            <tr class="${r.result === 'fail' ? 'tc-step-failed' : r.result === 'pass' ? 'tc-step-passed' : ''}">
-              <td>${_esc(r.tc_id || '—')}</td>
-              <td>${_esc(r.tc_name || '—')}</td>
-              <td><span class="status-badge ${_automationStatusBadgeClass(r.result === 'pass' ? 'passed' : r.result === 'fail' ? 'failed' : 'blocked')}">${_esc((r.result || '—').toUpperCase())}</span></td>
-            </tr>`).join('')}
-        </tbody>
-      </table>
-    </div>` : ''}`;
-  document.getElementById('automation-run-modal').classList.remove('hidden');
+  statsEl.innerHTML =
+    stat('Tests', run.tests.toLocaleString()) +
+    stat('Passed', run.passed.toLocaleString()) +
+    stat('Failed', run.failed.toLocaleString()) +
+    stat('Blocked', run.blocked.toLocaleString());
+
+  barLabelEl.textContent = `${run.pass_rate_pct}%`;
+  barEl.innerHTML = `
+    <div style="width:${passPct}%;background:#16a34a" title="Passed ${passPct}%"></div>
+    <div style="width:${failPct}%;background:#dc2626" title="Failed ${failPct}%"></div>
+    <div style="width:${blockPct}%;background:#9ca3af" title="Blocked ${blockPct}%"></div>`;
+
+  metaEl.innerHTML = `
+    <div><strong>Start:</strong> ${_esc(run.start_time)}</div>
+    <div><strong>End:</strong> ${_esc(run.end_time)}</div>`;
+  notesEl.textContent = run.notes || '';
+
+  const records = (run._records || []).slice().sort((a, b) => (a.tc_id || '').localeCompare(b.tc_id || ''));
+  recordsEl.innerHTML = records.length ? `
+    <table class="tc-steps-table" style="width:100%">
+      <thead><tr><th>Test Case</th><th>Name</th><th>Result</th></tr></thead>
+      <tbody>
+        ${records.map(r => `
+        <tr class="${r.result === 'fail' ? 'tc-step-failed' : r.result === 'pass' ? 'tc-step-passed' : ''}">
+          <td>${_esc(r.tc_id || '—')}</td>
+          <td>${_esc(r.tc_name || '—')}</td>
+          <td><span class="status-badge ${_automationStatusBadgeClass(r.result === 'pass' ? 'passed' : r.result === 'fail' ? 'failed' : 'blocked')}">${_esc((r.result || '—').toUpperCase())}</span></td>
+        </tr>`).join('')}
+      </tbody>
+    </table>` : '<div style="padding:16px;color:var(--ib-text-2);font-size:13px;">No individual test-case records are available for this run.</div>';
 }
 
+function ardBack() {
+  navigateTo('automation');
+}
+document.getElementById('ard-page-back-btn')?.addEventListener('click', ardBack);
+
+// Still used by _automationRenderSuiteRunResults() below — the "just
+// triggered Run Suite, here are the fresh results" flow stays a modal
+// (immediate in-context feedback, not a "previous run" lookup) — only
+// automationRunDetailOpen() (historical rows) moved to a full page above.
 function automationRunDetailClose() {
   document.getElementById('automation-run-modal').classList.add('hidden');
 }
