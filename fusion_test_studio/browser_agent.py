@@ -5,7 +5,13 @@ from urllib.parse import urlparse
 
 from .contracts import RecordingEvent, ValueBinding
 from .recorder import RecorderService
-from .security import classify_value, normalize_recording_url, sanitize_attributes, validate_recording_url
+from .security import (
+    SecurityPolicyError,
+    classify_value,
+    normalize_recording_url,
+    sanitize_attributes,
+    validate_recording_url,
+)
 
 
 CAPTURE_SCRIPT = r"""
@@ -51,6 +57,8 @@ class ManagedRecorderAgent:
         self._runtime = self._browser = self._context = self._page = None
         self._session_id: Optional[str] = None
         self._allowed_hosts: List[str] = []
+        self._policy_violations: List[Dict[str, str]] = []
+        self._closing = False
         self._sequence = 0
         self._lock = threading.Lock()
 
@@ -67,16 +75,40 @@ class ManagedRecorderAgent:
         self._context = self._browser.new_context()
         self._page = self._context.new_page()
         self._session_id, self._allowed_hosts, self._sequence = session_id, allowed_hosts, 0
+        self._policy_violations, self._closing = [], False
         self._page.expose_binding("__ibCapture", lambda _source, payload: self._capture(payload))
         self._page.add_init_script(CAPTURE_SCRIPT)
-        self._page.on("framenavigated", lambda frame: self._guard_url(frame.url) if frame == self._page.main_frame else None)
+        self._page.route("**/*", self._route_request)
         self._page.goto(start_url)
         self._page.evaluate(CAPTURE_SCRIPT)
         return {"session_id": session_id, "status": "RECORDING", "browser": "chromium", "host": urlparse(start_url).hostname}
 
     def _guard_url(self, url: str) -> None:
-        if url and url != "about:blank":
-            validate_recording_url(url, self._allowed_hosts)
+        if self._closing or not url or url == "about:blank" or url.startswith("chrome-error://"):
+            return
+        validate_recording_url(url, self._allowed_hosts)
+
+    def _route_request(self, route) -> None:
+        request = route.request
+        if self._closing or not request.is_navigation_request() or request.frame != self._page.main_frame:
+            route.continue_()
+            return
+        try:
+            self._guard_url(request.url)
+        except SecurityPolicyError as exc:
+            parsed = urlparse(request.url)
+            self._policy_violations.append({
+                "type": "UNAUTHORIZED_MAIN_FRAME_NAVIGATION",
+                "host": parsed.hostname or "unknown",
+                "message": str(exc),
+            })
+            route.abort("blockedbyclient")
+            return
+        route.continue_()
+
+    @property
+    def policy_violations(self) -> List[Dict[str, str]]:
+        return list(self._policy_violations)
 
     def _capture(self, payload: Dict[str, Any]) -> None:
         with self._lock:
@@ -106,6 +138,7 @@ class ManagedRecorderAgent:
         return flow
 
     def close(self) -> None:
+        self._closing = True
         try:
             if self._context: self._context.close()
             if self._browser: self._browser.close()
@@ -113,3 +146,4 @@ class ManagedRecorderAgent:
         finally:
             self._runtime = self._browser = self._context = self._page = None
             self._session_id = None
+            self._allowed_hosts = []

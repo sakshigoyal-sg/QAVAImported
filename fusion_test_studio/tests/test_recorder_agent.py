@@ -40,3 +40,31 @@ class RecorderAgentTests(unittest.TestCase):
         finally:
             agent.close()
 
+    def test_finish_is_safe_after_blocked_navigation(self):
+        agent = ManagedRecorderAgent()
+        try:
+            agent.start("session-policy", "project-a", "https://example.com", ["example.com"], headless=True)
+            agent._page.set_content('<button aria-label="Save">Save</button>')
+            agent._page.evaluate(CAPTURE_SCRIPT)
+            agent._page.get_by_role("button", name="Save").click()
+            with self.assertRaises(Exception):
+                agent._page.goto("https://example.org/not-approved")
+            self.assertEqual(agent.policy_violations[0]["type"], "UNAUTHORIZED_MAIN_FRAME_NAVIGATION")
+            self.assertEqual(agent.policy_violations[0]["host"], "example.org")
+            flow = agent.finish("session-policy", "Safe finish", "SCM", "Orders", "O2C")
+            self.assertGreaterEqual(len(flow.steps), 1)
+        finally:
+            agent.close()
+
+    def test_www_and_apex_redirect_hosts_can_both_be_approved(self):
+        agent = ManagedRecorderAgent()
+        try:
+            agent.start(
+                "session-hosts", "project-a", "https://example.com",
+                ["example.com", "www.example.com"], headless=True,
+            )
+            agent._guard_url("https://www.example.com/redirected")
+            agent._guard_url("https://example.com/final")
+            agent.close()
+        finally:
+            agent.close()
