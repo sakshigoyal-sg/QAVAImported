@@ -96,6 +96,14 @@ class TM0Tests(unittest.TestCase):
         rebuilt = flow_from_dict(original.to_dict())
         self.assertEqual(rebuilt.to_dict(), original.to_dict())
 
+    def test_legacy_recorded_navigation_recovers_url_from_description(self):
+        payload = flow().to_dict()
+        payload["steps"][0]["action"] = "NAVIGATE"
+        payload["steps"][0]["business_description"] = "Navigate to https://fusion.example.com/fscmUI"
+        payload["steps"][0]["expected"] = None
+        rebuilt = flow_from_dict(payload)
+        self.assertEqual(rebuilt.steps[0].expected["url"], "https://fusion.example.com/fscmUI")
+
     def test_package_tampering_detected(self):
         package = export_flow_package(flow(), KEY)
         tampered = copy.deepcopy(package)

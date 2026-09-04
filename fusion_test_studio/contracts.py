@@ -1,5 +1,6 @@
 """Versioned contracts shared by recorder, reviewer, playback, and export."""
 
+import re
 from dataclasses import asdict, dataclass, field
 from typing import Any, Dict, List, Optional
 
@@ -155,10 +156,15 @@ def flow_from_dict(payload: Dict[str, Any]) -> FlowDefinition:
     for raw in payload.get("steps", []):
         binding = ValueBinding(**(raw.get("value_binding") or {}))
         locators = [LocatorCandidate(**item) for item in raw.get("locator_candidates", [])]
+        expected = raw.get("expected")
+        if raw.get("action") == "NAVIGATE" and not (expected or {}).get("url"):
+            legacy_url = re.search(r"https://[^\s]+", str(raw.get("business_description", "")))
+            if legacy_url:
+                expected = {"url": legacy_url.group(0)}
         steps.append(SemanticStep(
             step_id=raw["step_id"], sequence=raw["sequence"], action=raw["action"],
             business_description=raw["business_description"], object_key=raw["object_key"],
-            locator_candidates=locators, value_binding=binding, expected=raw.get("expected"),
+            locator_candidates=locators, value_binding=binding, expected=expected,
             timeout_seconds=raw.get("timeout_seconds", 30),
             review_required=raw.get("review_required", True), confidence=raw.get("confidence", 0.0),
             source_event_ids=list(raw.get("source_event_ids", [])),
