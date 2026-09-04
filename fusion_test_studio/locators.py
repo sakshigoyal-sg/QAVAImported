@@ -1,12 +1,36 @@
 """Fusion-aware locator generation and deterministic ranking."""
 
 import re
-from typing import Dict, List
+from typing import Dict, List, Optional
 
 from .contracts import LocatorCandidate
 
 
 DYNAMIC_ID_RE = re.compile(r"(^|[:_-])(\d{3,}|[a-f0-9]{8,})(?:$|[:_-])", re.I)
+
+HTML_TAG_TO_ARIA_ROLE = {
+    "a": "link",
+    "button": "button",
+    "select": "combobox",
+    "textarea": "textbox",
+}
+
+
+def normalize_accessible_role(role: str, attributes: Optional[Dict[str, str]] = None) -> str:
+    """Convert legacy HTML-tag captures into roles Playwright understands."""
+    normalized = (role or "").strip().casefold()
+    if normalized != "input":
+        return HTML_TAG_TO_ARIA_ROLE.get(normalized, normalized)
+    input_type = ((attributes or {}).get("type") or "text").strip().casefold()
+    if input_type in {"button", "submit", "reset", "image"}:
+        return "button"
+    if input_type == "checkbox":
+        return "checkbox"
+    if input_type == "radio":
+        return "radio"
+    if input_type == "range":
+        return "slider"
+    return "textbox"
 
 
 def _candidate(strategy: str, value: str, stability: float, uniqueness: float, readability: float, reason: str, match_count: int = 1) -> LocatorCandidate:
@@ -15,6 +39,7 @@ def _candidate(strategy: str, value: str, stability: float, uniqueness: float, r
 
 def build_locator_candidates(role: str, name: str, label: str, attributes: Dict[str, str]) -> List[LocatorCandidate]:
     candidates: List[LocatorCandidate] = []
+    role = normalize_accessible_role(role, attributes)
     if role and name:
         candidates.append(_candidate("role", f"{role}:{name}", 0.94, 0.90, 0.98, "accessible role and name"))
     if label:
@@ -40,4 +65,3 @@ def locator_score(candidate: LocatorCandidate) -> float:
     if candidate.strategy == "css":
         penalty += 0.15
     return round((candidate.stability * 0.45 + candidate.uniqueness * 0.35 + candidate.readability * 0.20) - penalty, 4)
-

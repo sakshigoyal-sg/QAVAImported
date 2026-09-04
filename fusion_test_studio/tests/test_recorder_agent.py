@@ -7,6 +7,21 @@ from fusion_test_studio.contracts import LocatorCandidate, SemanticStep
 
 @unittest.skipUnless(os.environ.get("RUN_PLAYWRIGHT_TESTS") == "true", "managed recorder test is opt-in")
 class RecorderAgentTests(unittest.TestCase):
+    def test_legacy_anchor_role_plays_back_as_link(self):
+        driver = _ManagedBrowserPlaybackDriver(["example.com"], headless=True)
+        try:
+            driver.page.set_content('<a href="#enterprise">Enterprise</a>')
+            step = SemanticStep(
+                "step_007", 7, "CLICK", "Select Enterprise", "auto.enterprise",
+                [LocatorCandidate("role", "a:Enterprise", .9, .9, .9, "legacy recording")],
+                review_required=False, confidence=.9,
+            )
+            result = driver.execute(step)
+            self.assertEqual(result.status, "PASSED")
+            self.assertEqual(driver.page.url.split("#")[-1], "enterprise")
+        finally:
+            driver.close()
+
     def test_browser_actions_become_secret_safe_draft_steps(self):
         agent = ManagedRecorderAgent()
         try:

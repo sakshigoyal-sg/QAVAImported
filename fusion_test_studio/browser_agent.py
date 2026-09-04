@@ -5,6 +5,7 @@ from typing import Any, Dict, List, Optional
 from urllib.parse import urlparse
 
 from .contracts import RecordingEvent, ValueBinding, flow_from_dict
+from .locators import normalize_accessible_role
 from .playback import StepResult, run_flow
 from .recorder import RecorderService
 from .security import (
@@ -32,9 +33,26 @@ CAPTURE_SCRIPT = r"""
     if (el.labels && el.labels.length) return el.labels[0].innerText.trim();
     return el.getAttribute?.('aria-label') || el.placeholder || '';
   };
+  const semanticRole = el => {
+    const explicit = el.getAttribute?.('role');
+    if (explicit) return explicit;
+    const tag = el.tagName.toLowerCase();
+    if (tag === 'a') return 'link';
+    if (tag === 'select') return 'combobox';
+    if (tag === 'textarea') return 'textbox';
+    if (tag === 'input') {
+      const type = (el.getAttribute('type') || 'text').toLowerCase();
+      if (['button','submit','reset','image'].includes(type)) return 'button';
+      if (type === 'checkbox') return 'checkbox';
+      if (type === 'radio') return 'radio';
+      if (type === 'range') return 'slider';
+      return 'textbox';
+    }
+    return tag;
+  };
   const emit = (kind, el, value) => window.__ibCapture({
     kind, title: document.title, url: location.href,
-    role: el.getAttribute?.('role') || el.tagName.toLowerCase(),
+    role: semanticRole(el),
     name: el.innerText?.trim().slice(0, 200) || el.getAttribute?.('aria-label') || '',
     label: label(el).slice(0, 200), attributes: attrs(el),
     field_type: el.getAttribute?.('type') || '', value
@@ -279,6 +297,7 @@ class _ManagedBrowserPlaybackDriver:
         if candidate.strategy == "label": return self.page.get_by_label(candidate.value)
         if candidate.strategy == "role":
             role, name = candidate.value.split(":", 1)
+            role = normalize_accessible_role(role)
             return self.page.get_by_role(role, name=name)
         if candidate.strategy == "attribute":
             key, value = candidate.value.split("=", 1)

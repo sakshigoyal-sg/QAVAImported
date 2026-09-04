@@ -5,7 +5,7 @@ from fusion_test_studio.contracts import (
     ContractError, FlowDefinition, LocatorCandidate, PublishedReportManifest, RecordingEvent, flow_from_dict,
     TestCaseDefinition, TestPlanDefinition, TestSuiteDefinition, ValueBinding,
 )
-from fusion_test_studio.locators import build_locator_candidates
+from fusion_test_studio.locators import build_locator_candidates, normalize_accessible_role
 from fusion_test_studio.healing import propose_healing
 from fusion_test_studio.normalizer import normalize_events
 from fusion_test_studio.package import PackageIntegrityError, export_flow_package, verify_flow_package
@@ -60,6 +60,14 @@ class TM0Tests(unittest.TestCase):
         candidates = build_locator_candidates("button", "Submit", "Submit PO", {"id": "pt1:dyn:983747", "data-testid": "po-submit"})
         self.assertEqual(candidates[0].strategy, "test_id")
         self.assertFalse(any(candidate.value.startswith("id=") for candidate in candidates))
+
+    def test_html_anchor_capture_becomes_accessible_link_role(self):
+        candidates = build_locator_candidates("a", "Enterprise", "", {})
+        self.assertEqual(candidates[0].value, "link:Enterprise")
+
+    def test_input_roles_are_derived_from_control_type(self):
+        self.assertEqual(normalize_accessible_role("input", {"type": "checkbox"}), "checkbox")
+        self.assertEqual(normalize_accessible_role("input", {"type": "text"}), "textbox")
 
     def test_secret_never_persisted(self):
         classified = classify_value("Password", "SuperSecret123")
