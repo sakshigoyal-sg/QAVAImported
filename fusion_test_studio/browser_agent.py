@@ -629,7 +629,12 @@ class _ManagedBrowserPlaybackDriver:
             recorded=step.ancestor_context,
         )
         proposal = propose_healing(step.step_id, step.action, failed_locator, scored_candidates,
-                                    production_environment=self.production_environment, scorer=scorer)
+                                    production_environment=self.production_environment, scorer=scorer,
+                                    page_url=target_frame.url)
+        best_ancestor_context = candidate_ancestor_context.get(
+            (proposal.candidate.strategy, proposal.candidate.value), []
+        )
+        proposal = _replace(proposal, ancestor_context=best_ancestor_context)
         self.healing_events.append(proposal)
         return proposal
 

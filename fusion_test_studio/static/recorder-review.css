@@ -25,6 +25,30 @@
 .run-result { margin-top:14px; padding:14px; background:#f6f6f8; border-left:3px solid #676775; }
 .run-result.passed { border-color:#2b7a47; }
 .run-result.failed { border-color:#ea1b3d; }
+.readiness-checklist { display:grid; gap:6px; margin:0 0 14px; padding:12px 14px; background:#fff8f0; border-left:3px solid #d98a00; font-size:12px; }
+.readiness-checklist.ready { background:#eef4ee; border-color:#2b7a47; }
+.readiness-checklist ul { margin:4px 0 0; padding-left:18px; }
+.readiness-checklist li { margin:2px 0; }
+.step-toolbar { display:flex; justify-content:flex-end; margin:-4px 0 8px; }
+.link-button { border:0; background:none; color:#ea1b3d; font-size:12px; padding:2px 0; cursor:pointer; text-decoration:underline; }
+.step-results { display:grid; gap:0; margin-top:14px; border:1px solid #e7e7ec; }
+.step-result-head,.step-result-row { display:grid; grid-template-columns:2.2fr 1fr 70px 60px; gap:10px; align-items:center; padding:9px 12px; border-bottom:1px solid #e7e7ec; font-size:12px; }
+.step-result-head { background:#f6f6f8; color:#757581; font-size:11px; }
+.step-result-row:last-child { border-bottom:0; }
+.step-result-row .status-badge { padding:2px 7px; border-radius:3px; font-size:10px; font-weight:700; letter-spacing:.03em; width:fit-content; }
+.step-result-row .status-badge.passed { background:#eef4ee; color:#27643a; }
+.step-result-row .status-badge.failed { background:#fdecec; color:#ea1b3d; }
+.step-result-row button.thumb-link { border:0; background:none; color:#565665; text-decoration:underline; cursor:pointer; padding:0; font-size:11px; }
+#evidenceDialog { width:min(900px,92vw); padding:20px; }
+#evidenceImage { width:100%; display:block; border:1px solid #e7e7ec; }
+.heal-card { display:grid; grid-template-columns:1fr; gap:8px; padding:14px 16px; }
+.heal-card > div:first-child { display:flex; justify-content:space-between; align-items:center; }
+.healing-diff { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:4px; }
+.healing-diff div { padding:6px 8px; background:#f6f6f8; word-break:break-all; font-size:12px; }
+.healing-diff .before { border-left:3px solid #ea1b3d; }
+.healing-diff .after { border-left:3px solid #2b7a47; }
+.healing-diff small { color:#686875; font-size:10px; letter-spacing:.05em; }
+.healing-meta { font-size:11px; color:#686875; }
 .draft-row { width:100%; background:transparent; border:0; border-top:1px solid #ececf0; text-align:left; cursor:pointer; font:inherit; }
 .draft-row:hover { background:#faf7f1; }
 .empty-state { padding:24px; color:#686875; text-align:center; }

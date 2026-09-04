@@ -60,8 +60,9 @@ def _persist_healing_events(project:str,case_id:str,run_id:str,healing_events_pa
    proposal=HealingProposal(step_id=item['step_id'],failed_locator=item['failed_locator'],candidate=candidate,
     confidence=item['confidence'],disposition=item['disposition'],
     may_continue_this_run=item['may_continue_this_run'],requires_human_review=item['requires_human_review'],
-    reason=item['reason'])
-   manager.record_healing_event(project,case_id,proposal.step_id,run_id,proposal)
+    reason=item['reason'],page_url=item.get('page_url',''),ancestor_context=item.get('ancestor_context') or [])
+   manager.record_healing_event(project,case_id,proposal.step_id,run_id,proposal,
+    page_url=proposal.page_url,ancestor_context=proposal.ancestor_context)
   except (KeyError,TypeError):
    continue  # a malformed entry must never abort an otherwise-successful run
 

@@ -289,6 +289,29 @@ class RecorderAgentTests(unittest.TestCase):
         finally:
             driver.close()
 
+    def test_healing_proposal_carries_page_url_and_ancestor_context_for_audit_review(self):
+        """A healing proposal is meaningless to a human reviewer without
+        knowing WHERE it was found. page_url/ancestor_context previously
+        existed only as HealingProposal constructor params nothing ever
+        populated -- confirmed a real gap, now wired through _attempt_healing."""
+        driver = _ManagedBrowserPlaybackDriver(["example.com"], headless=True, enable_healing=True)
+        try:
+            driver.page.set_content(
+                '<nav role="navigation" aria-label="Solutions"><button id="new-btn">Registration Forms</button></nav>'
+            )
+            step = SemanticStep(
+                "step_015", 15, "CLICK", "Select Registration Forms", "auto.registration_forms",
+                [LocatorCandidate("attribute", "id=old-stale-id", .8, .8, .8, "stale recorded id")],
+                review_required=False, confidence=.9, timeout_seconds=1,
+            )
+            driver.execute(step)
+            self.assertEqual(len(driver.healing_events), 1)
+            proposal = driver.healing_events[0]
+            self.assertTrue(proposal.page_url)
+            self.assertIn("Solutions", proposal.ancestor_context)
+        finally:
+            driver.close()
+
     def test_healing_in_a_production_environment_never_auto_continues_even_when_rediscovered(self):
         driver = _ManagedBrowserPlaybackDriver(["example.com"], headless=True, enable_healing=True,
                                                 production_environment=True)
