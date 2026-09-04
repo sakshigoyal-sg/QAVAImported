@@ -8,6 +8,8 @@ from pydantic import BaseModel,Field
 from .manager import TestManager
 from .agent_runtime import RecorderWorker
 from .security import normalize_recording_url, SecurityPolicyError
+from .contracts import flow_from_dict
+from .playback import readiness_errors
 
 DB=os.environ.get('FUSION_STUDIO_DB',os.path.join(tempfile.gettempdir(),'fusion-test-studio.db'))
 ALLOWED_RECORDING_HOSTS=[h.strip().casefold() for h in os.environ.get('FUSION_STUDIO_ALLOWED_HOSTS','').split(',') if h.strip()]
@@ -23,6 +25,8 @@ class RecordingStartIn(BaseModel):
  project:str;start_url:str;headless:bool=False
 class RecordingFinishIn(BaseModel):
  name:str;pillar:str;module:str;process:str;tags:List[str]=Field(default_factory=list)
+class CaseUpdateIn(BaseModel):
+ title:str=Field(min_length=2,max_length=200);tags:List[str]=Field(default_factory=list);flow:Dict;expected_revision:int=Field(ge=1)
 
 @app.get('/health')
 def health():return {'status':'ok','service':'fusion-test-studio','portal_connected':False}
@@ -30,6 +34,33 @@ def health():return {'status':'ok','service':'fusion-test-studio','portal_connec
 def create_case(body:CaseIn):return manager.create_case(body.project,body.title,body.tags,body.flow)
 @app.get('/api/cases')
 def cases(project:str,q:str='',tag:str=''):return manager.search(project,q,[tag] if tag else [])
+@app.get('/api/cases/{case_id}')
+def get_case(case_id:str,project:str):
+ try:return manager.case(project,case_id)
+ except KeyError as e:raise HTTPException(404,str(e))
+@app.put('/api/cases/{case_id}')
+def update_case(case_id:str,project:str,body:CaseUpdateIn):
+ try:
+  flow=flow_from_dict(body.flow)
+  if flow.project_ref!=project:raise ValueError('flow belongs to another project')
+  return manager.update_case(project,case_id,body.title,body.tags,flow.to_dict(),body.expected_revision)
+ except (ValueError,TypeError,KeyError) as e:raise HTTPException(422,str(e))
+@app.get('/api/cases/{case_id}/readiness')
+def case_readiness(case_id:str,project:str):
+ try:
+  case=manager.case(project,case_id);flow=flow_from_dict(case['flow']);errors=readiness_errors(flow)
+  return {'ready':not errors,'errors':errors,'revision':case['revision']}
+ except KeyError as e:raise HTTPException(404,str(e))
+ except (ValueError,TypeError) as e:return {'ready':False,'errors':[str(e)]}
+@app.post('/api/cases/{case_id}/execute',status_code=201)
+def execute_case(case_id:str,project:str,headless:bool=True):
+ if not ALLOWED_RECORDING_HOSTS:raise HTTPException(503,'No approved execution environment is configured')
+ try:
+  case=manager.case(project,case_id);flow=flow_from_dict(case['flow'])
+  result=manager.run_case(project,case_id,lambda _case:recorder_worker.call('playback',flow.to_dict(),ALLOWED_RECORDING_HOSTS,headless,timeout=300))
+  return result
+ except KeyError as e:raise HTTPException(404,str(e))
+ except (ValueError,TypeError,RuntimeError) as e:raise HTTPException(422,str(e))
 @app.post('/api/suites',status_code=201)
 def suite(body:SuiteIn):
  try:return {'id':manager.create_suite(body.project,body.name,body.case_ids,body.groups)}

@@ -2,7 +2,7 @@ import copy
 import unittest
 
 from fusion_test_studio.contracts import (
-    ContractError, FlowDefinition, LocatorCandidate, PublishedReportManifest, RecordingEvent,
+    ContractError, FlowDefinition, LocatorCandidate, PublishedReportManifest, RecordingEvent, flow_from_dict,
     TestCaseDefinition, TestPlanDefinition, TestSuiteDefinition, ValueBinding,
 )
 from fusion_test_studio.locators import build_locator_candidates
@@ -50,6 +50,12 @@ class TM0Tests(unittest.TestCase):
         self.assertEqual([step.sequence for step in result], [1])
         self.assertEqual(result[0].source_event_ids, ["event-2"])
 
+    def test_duplicate_consecutive_navigation_is_compacted(self):
+        first = event(1, "NAVIGATE")
+        second = event(2, "NAVIGATE")
+        result = normalize_events([first, second])
+        self.assertEqual(len(result), 1)
+
     def test_dynamic_id_penalized_and_test_id_wins(self):
         candidates = build_locator_candidates("button", "Submit", "Submit PO", {"id": "pt1:dyn:983747", "data-testid": "po-submit"})
         self.assertEqual(candidates[0].strategy, "test_id")
@@ -84,6 +90,11 @@ class TM0Tests(unittest.TestCase):
         package = export_flow_package(flow(), KEY)
         verify_flow_package(package, KEY)
         self.assertEqual(package["import_disposition"], "DRAFT_ONLY")
+
+    def test_editor_payload_round_trips_through_strict_flow_contract(self):
+        original = flow()
+        rebuilt = flow_from_dict(original.to_dict())
+        self.assertEqual(rebuilt.to_dict(), original.to_dict())
 
     def test_package_tampering_detected(self):
         package = export_flow_package(flow(), KEY)

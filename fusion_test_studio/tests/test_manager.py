@@ -22,5 +22,18 @@ class ManagerTests(unittest.TestCase):
   c=self.m.create_case('p1','Case');s=self.m.create_suite('p1','S',[c['id']]);p=self.m.create_plan('p1','P','26D','test',[s]);r=self.m.run('p1',p,lambda c:{'status':'PASSED'});report=self.m.publish('p1',p,[r['id']],'owner')
   with self.assertRaises(Exception):
    with self.m.db() as db:db.execute('UPDATE reports SET content=? WHERE id=?',('{}',report['manifest']['id']))
+ def test_recorded_draft_can_be_edited_with_revision_protection(self):
+  case=self.m.create_case('p1','Recorded',['source:recording'],{'name':'flow','steps':[]})
+  saved=self.m.update_case('p1',case['id'],'Recorded order',['source:recording'],{'name':'changed','steps':[]},1)
+  self.assertEqual(saved['revision'],2);self.assertEqual(saved['flow']['name'],'changed')
+  with self.assertRaisesRegex(ValueError,'changed elsewhere'):
+   self.m.update_case('p1',case['id'],'Stale',[],{'steps':[]},1)
+ def test_single_case_execution_is_persisted(self):
+  case=self.m.create_case('p1','Recorded',[],{'name':'flow'})
+  run=self.m.run_case('p1',case['id'],lambda _case:{'status':'PASSED','mode':'MANAGED_BROWSER','steps':[{'status':'PASSED'}]})
+  self.assertEqual(run['status'],'PASSED');self.assertEqual(run['mode'],'MANAGED_BROWSER')
+  with self.m.db() as db:
+   stored=db.execute('SELECT * FROM runs WHERE id=?',(run['id'],)).fetchone()
+  self.assertIsNotNone(stored);self.assertEqual(stored['plan_id'],'ADHOC:'+case['id'])
 
 if __name__=='__main__':unittest.main()

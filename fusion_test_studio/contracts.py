@@ -149,6 +149,30 @@ def contract_envelope(kind: str, payload: Dict[str, Any]) -> Dict[str, Any]:
     return {"schema_version": SCHEMA_VERSION, "kind": kind, "payload": payload}
 
 
+def flow_from_dict(payload: Dict[str, Any]) -> FlowDefinition:
+    """Strictly rebuild a flow received from the Studio editor."""
+    steps = []
+    for raw in payload.get("steps", []):
+        binding = ValueBinding(**(raw.get("value_binding") or {}))
+        locators = [LocatorCandidate(**item) for item in raw.get("locator_candidates", [])]
+        steps.append(SemanticStep(
+            step_id=raw["step_id"], sequence=raw["sequence"], action=raw["action"],
+            business_description=raw["business_description"], object_key=raw["object_key"],
+            locator_candidates=locators, value_binding=binding, expected=raw.get("expected"),
+            timeout_seconds=raw.get("timeout_seconds", 30),
+            review_required=raw.get("review_required", True), confidence=raw.get("confidence", 0.0),
+            source_event_ids=list(raw.get("source_event_ids", [])),
+        ))
+    flow = FlowDefinition(
+        flow_id=payload["flow_id"], name=payload["name"], version=payload["version"],
+        project_ref=payload["project_ref"], pillar=payload["pillar"], module=payload["module"],
+        business_process=payload["business_process"], ui_profile=payload["ui_profile"],
+        steps=steps, tags=list(payload.get("tags", [])),
+    )
+    flow.validate()
+    return flow
+
+
 @dataclass(frozen=True)
 class TestCaseDefinition:
     test_case_id: str

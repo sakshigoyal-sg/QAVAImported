@@ -3,7 +3,7 @@ import hashlib, json, sqlite3, uuid
 from pathlib import Path
 
 SCHEMA="""PRAGMA foreign_keys=ON;
-CREATE TABLE IF NOT EXISTS cases(id TEXT PRIMARY KEY,project TEXT,title TEXT,tags TEXT,flow TEXT,status TEXT DEFAULT 'DRAFT');
+CREATE TABLE IF NOT EXISTS cases(id TEXT PRIMARY KEY,project TEXT,title TEXT,tags TEXT,flow TEXT,status TEXT DEFAULT 'DRAFT',revision INTEGER NOT NULL DEFAULT 1);
 CREATE TABLE IF NOT EXISTS suites(id TEXT PRIMARY KEY,project TEXT,name TEXT);
 CREATE TABLE IF NOT EXISTS suite_cases(suite_id TEXT REFERENCES suites(id),case_id TEXT REFERENCES cases(id),group_name TEXT,seq INTEGER,PRIMARY KEY(suite_id,case_id));
 CREATE TABLE IF NOT EXISTS plans(id TEXT PRIMARY KEY,project TEXT,name TEXT,release TEXT,environment TEXT,status TEXT DEFAULT 'DRAFT');
@@ -20,17 +20,28 @@ class TestManager:
  def __init__(self,path):
   self.path=str(Path(path).resolve())
   if self.path.endswith('portal.db'): raise ValueError('portal database is forbidden')
-  with self.db() as c:c.executescript(SCHEMA)
+  with self.db() as c:
+   c.executescript(SCHEMA)
+   if 'revision' not in {r[1] for r in c.execute('PRAGMA table_info(cases)')}:
+    c.execute('ALTER TABLE cases ADD COLUMN revision INTEGER NOT NULL DEFAULT 1')
  def db(self):
   c=sqlite3.connect(self.path);c.row_factory=sqlite3.Row;c.execute('PRAGMA foreign_keys=ON');return c
  def create_case(self,project,title,tags=None,flow=None):
   cid=_id('TC')
-  with self.db() as c:c.execute('INSERT INTO cases VALUES(?,?,?,?,?,?)',(cid,project,title,_json(sorted(set(tags or []))),_json(flow) if flow else None,'DRAFT'))
+  with self.db() as c:c.execute('INSERT INTO cases VALUES(?,?,?,?,?,?,?)',(cid,project,title,_json(sorted(set(tags or []))),_json(flow) if flow else None,'DRAFT',1))
   return self.case(project,cid)
  def case(self,project,cid):
   with self.db() as c:r=c.execute('SELECT * FROM cases WHERE project=? AND id=?',(project,cid)).fetchone()
   if not r:raise KeyError('case not found')
   d=dict(r);d['tags']=json.loads(d.pop('tags'));d['flow']=json.loads(d['flow']) if d['flow'] else None;return d
+ def update_case(self,project,cid,title,tags,flow,expected_revision):
+  current=self.case(project,cid)
+  if current['status']!='DRAFT':raise ValueError('only draft test cases can be edited')
+  with self.db() as c:
+   changed=c.execute('UPDATE cases SET title=?,tags=?,flow=?,revision=revision+1 WHERE project=? AND id=? AND revision=?',
+    (title,_json(sorted(set(tags or []))),_json(flow),project,cid,expected_revision)).rowcount
+  if not changed:raise ValueError('draft changed elsewhere; reload before saving')
+  return self.case(project,cid)
  def search(self,project,query='',tags=None):
   with self.db() as c:rows=c.execute('SELECT * FROM cases WHERE project=? AND lower(title) LIKE ?',(project,'%'+query.lower()+'%')).fetchall()
   wanted=set(tags or []);return [self.case(project,r['id']) for r in rows if wanted.issubset(set(json.loads(r['tags'])))]
@@ -63,6 +74,13 @@ class TestManager:
   status='PASSED' if all(r.get('status')=='PASSED' for r in results) else 'FAILED'
   with self.db() as c:c.execute('INSERT INTO runs VALUES(?,?,?,?,?,?)',(rid,project,pid,status,_json(sorted(chosen)),_json(results)))
   return {'id':rid,'status':status,'results':results}
+ def run_case(self,project,cid,executor):
+  case=self.case(project,cid);rid=_id('RUN')
+  try:result=executor(case)
+  except Exception as e:result={'status':'ERROR','message':type(e).__name__}
+  status=result.get('status','ERROR')
+  with self.db() as c:c.execute('INSERT INTO runs VALUES(?,?,?,?,?,?)',(rid,project,'ADHOC:'+cid,status,_json([cid]),_json([{'case_id':cid,**result}])))
+  return {'id':rid,'status':status,'mode':result.get('mode','UNKNOWN'),'results':[{'case_id':cid,**result}]}
  def publish(self,project,pid,run_ids,approved_by):
   with self.db() as c:rows=c.execute('SELECT * FROM runs WHERE project=? AND id IN (%s)'%','.join('?'*len(run_ids)),[project]+run_ids).fetchall()
   if len(rows)!=len(run_ids):raise ValueError('missing or foreign run')

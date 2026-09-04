@@ -1,7 +1,8 @@
 import os
 import unittest
 
-from fusion_test_studio.browser_agent import CAPTURE_SCRIPT, ManagedRecorderAgent
+from fusion_test_studio.browser_agent import CAPTURE_SCRIPT, ManagedRecorderAgent, _ManagedBrowserPlaybackDriver
+from fusion_test_studio.contracts import LocatorCandidate, SemanticStep
 
 
 @unittest.skipUnless(os.environ.get("RUN_PLAYWRIGHT_TESTS") == "true", "managed recorder test is opt-in")
@@ -107,8 +108,37 @@ class RecorderAgentTests(unittest.TestCase):
             summary = str(agent.last_completion())
             self.assertNotIn("DoNotStore-123", summary)
             self.assertIn("SENSITIVE_REDACTED", summary)
+            self.assertNotIn("cookies", summary.casefold())
         finally:
             agent.close()
+
+    def test_recorded_navigation_can_play_back_in_managed_browser(self):
+        agent = ManagedRecorderAgent()
+        try:
+            agent.start("session-play", "project-a", "https://example.com", ["example.com"], headless=True)
+            flow = agent.finish("session-play", "Replay navigation", "ERP", "General", "Smoke")
+            result = agent.playback(flow.to_dict(), ["example.com"], headless=True)
+            self.assertEqual(result["status"], "PASSED")
+            self.assertEqual(result["mode"], "MANAGED_BROWSER")
+            self.assertEqual(result["visited_hosts"], ["example.com"])
+        finally:
+            agent.close()
+
+    def test_playback_blocks_click_triggered_navigation_to_unapproved_host(self):
+        driver = _ManagedBrowserPlaybackDriver(["example.com"], headless=True)
+        try:
+            driver.page.set_content('<a href="https://example.org/private">Leave</a>')
+            step = SemanticStep(
+                "step_001", 1, "CLICK", "Leave the approved application", "auto.leave",
+                [LocatorCandidate("role", "link:Leave", .9, .9, .9, "test")],
+                review_required=False, confidence=.9,
+            )
+            result = driver.execute(step)
+            self.assertEqual(result.status, "FAILED")
+            self.assertIn("blocked", result.message)
+            self.assertEqual(driver.policy_violations, ["example.org"])
+        finally:
+            driver.close()
 
     def test_finish_captures_the_last_focused_field(self):
         agent = ManagedRecorderAgent()

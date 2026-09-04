@@ -44,6 +44,11 @@ field, converts captured events into semantic steps, saves a DRAFT test case, an
 completed flow in Studio for review. Passwords, tokens, cookies, and other sensitive values
 are redacted before persistence.
 
+For an immediate Save and Run action, authenticated browser state is handed to playback
+in process memory only. Cookies and session storage are never returned to the Studio API,
+written to the test case, or stored in the database. After an agent restart, execution must
+use a separately approved environment authentication profile.
+
 Provision and verify the managed Chromium runtime:
 
 ```bash

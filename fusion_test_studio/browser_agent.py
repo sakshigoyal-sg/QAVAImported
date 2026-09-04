@@ -1,9 +1,11 @@
 """Managed InfoBeans Recorder Agent backed by a bundled Playwright browser."""
 import threading
+import time
 from typing import Any, Dict, List, Optional
 from urllib.parse import urlparse
 
-from .contracts import RecordingEvent, ValueBinding
+from .contracts import RecordingEvent, ValueBinding, flow_from_dict
+from .playback import StepResult, run_flow
 from .recorder import RecorderService
 from .security import (
     SecurityPolicyError,
@@ -82,6 +84,8 @@ class ManagedRecorderAgent:
         self._sequence = 0
         self._visited_hosts: List[str] = []
         self._last_completion: Dict[str, Any] = {}
+        self._ephemeral_storage_state: Optional[Dict[str, Any]] = None
+        self._ephemeral_storage_state_at = 0.0
         self._lock = threading.Lock()
 
     def start(self, session_id: str, project_ref: str, start_url: str,
@@ -198,6 +202,9 @@ class ManagedRecorderAgent:
                     page.evaluate("document.activeElement && document.activeElement.blur()")
                 except Exception:
                     pass
+        self._ephemeral_storage_state = self._context.storage_state()
+        self._ephemeral_storage_state_at = time.monotonic()
+        self._closing = True
         flow = self.recorder.finish(self._session_id, name, pillar, module, process, tags)
         self._last_completion = {
             "event_count": len(self.recorder.sessions[self._session_id].events),
@@ -216,6 +223,22 @@ class ManagedRecorderAgent:
     def last_completion(self) -> Dict[str, Any]:
         return dict(self._last_completion)
 
+    def playback(self, flow_payload: Dict[str, Any], allowed_hosts: List[str], headless: bool = True) -> Dict[str, Any]:
+        if self._session_id:
+            raise RuntimeError("finish the active recording before execution")
+        flow = flow_from_dict(flow_payload)
+        storage_state = self._ephemeral_storage_state if time.monotonic() - self._ephemeral_storage_state_at <= 900 else None
+        if storage_state is None:
+            self._ephemeral_storage_state = None
+        driver = _ManagedBrowserPlaybackDriver(allowed_hosts, headless, storage_state)
+        try:
+            result = run_flow(flow, driver)
+            result["mode"] = "MANAGED_BROWSER"
+            result["visited_hosts"] = driver.visited_hosts
+            return result
+        finally:
+            driver.close()
+
     def close(self) -> None:
         self._closing = True
         try:
@@ -227,3 +250,68 @@ class ManagedRecorderAgent:
             self._pages = []
             self._session_id = None
             self._allowed_hosts = []
+
+
+class _ManagedBrowserPlaybackDriver:
+    def __init__(self, allowed_hosts: List[str], headless: bool, storage_state: Optional[Dict[str, Any]] = None):
+        from playwright.sync_api import sync_playwright
+        self.allowed_hosts = allowed_hosts
+        self.runtime = sync_playwright().start()
+        self.browser = self.runtime.chromium.launch(headless=headless)
+        self.context = self.browser.new_context(storage_state=storage_state)
+        self.policy_violations: List[str] = []
+        self.context.route("**/*", self._route_request)
+        self.page = self.context.new_page()
+        self.visited_hosts: List[str] = []
+
+    def _route_request(self, route):
+        request = route.request
+        if not request.is_navigation_request() or request.frame != request.frame.page.main_frame:
+            route.continue_();return
+        try:validate_recording_url(request.url, self.allowed_hosts)
+        except SecurityPolicyError:
+            self.policy_violations.append(urlparse(request.url).hostname or "unknown")
+            route.abort("blockedbyclient");return
+        route.continue_()
+
+    def _locator(self, candidate):
+        if candidate.strategy == "test_id": return self.page.get_by_test_id(candidate.value)
+        if candidate.strategy == "label": return self.page.get_by_label(candidate.value)
+        if candidate.strategy == "role":
+            role, name = candidate.value.split(":", 1)
+            return self.page.get_by_role(role, name=name)
+        if candidate.strategy == "attribute":
+            key, value = candidate.value.split("=", 1)
+            return self.page.locator(f'[{key}="{value}"]')
+        if candidate.strategy == "text": return self.page.get_by_text(candidate.value)
+        if candidate.strategy in {"css", "xpath"}: return self.page.locator(candidate.value)
+        raise RuntimeError("recorded locator strategy is not executable")
+
+    def execute(self, step) -> StepResult:
+        try:
+            violations_before = len(self.policy_violations)
+            if step.action == "NAVIGATE":
+                url = (step.expected or {}).get("url", "")
+                validate_recording_url(url, self.allowed_hosts)
+                self.page.goto(url)
+                host = urlparse(url).hostname or ""
+                if host and host not in self.visited_hosts:self.visited_hosts.append(host)
+                return StepResult(step.step_id, "PASSED", "navigation", f"Opened {host}")
+            locator = self._locator(step.locator_candidates[0])
+            binding = step.value_binding.value or ""
+            if step.action == "ENTER_TEXT": locator.fill(binding)
+            elif step.action == "SELECT_VALUE": locator.select_option(binding)
+            elif step.action in {"CLICK", "SELECT_ROW"}: locator.click()
+            elif step.action == "ASSERT_VISIBLE": locator.wait_for(state="visible")
+            elif step.action == "ASSERT_VALUE":
+                if locator.get_attribute("value") != binding:raise AssertionError("recorded value did not match")
+            else:raise RuntimeError(f"{step.action} requires a specialized playback adapter")
+            if len(self.policy_violations) > violations_before:
+                raise SecurityPolicyError(f"navigation to {self.policy_violations[-1]} was blocked")
+            return StepResult(step.step_id, "PASSED", f"{step.locator_candidates[0].strategy}:{step.locator_candidates[0].value}", "Completed")
+        except Exception as exc:
+            return StepResult(step.step_id, "FAILED", "", f"{type(exc).__name__}: {str(exc)[:300]}")
+
+    def close(self):
+        try:self.context.close();self.browser.close()
+        finally:self.runtime.stop()
