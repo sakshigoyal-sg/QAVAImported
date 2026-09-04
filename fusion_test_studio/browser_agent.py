@@ -91,6 +91,52 @@ CAPTURE_SCRIPT = r"""
 """
 
 
+class _DocumentNavigationGuard:
+    """CDP guard that intercepts documents only, never page assets or API calls."""
+    def __init__(self, context, allowed_hosts: List[str], on_violation, on_allowed=None):
+        self.context = context
+        self.allowed_hosts = allowed_hosts
+        self.on_violation = on_violation
+        self.on_allowed = on_allowed
+        self.sessions: List[Any] = []
+
+    def attach(self, page) -> None:
+        session = self.context.new_cdp_session(page)
+        frame_tree = session.send("Page.getFrameTree")
+        main_frame_id = frame_tree["frameTree"]["frame"]["id"]
+        def handle(params):
+            request_id = params["requestId"]
+            frame_id = params.get("frameId")
+            if frame_id is not None and frame_id != main_frame_id:
+                session.send("Fetch.continueRequest", {"requestId": request_id})
+                return
+            url = params.get("request", {}).get("url", "")
+            try:
+                validate_recording_url(url, self.allowed_hosts)
+            except SecurityPolicyError as exc:
+                self.on_violation(url, exc)
+                session.send("Fetch.failRequest", {"requestId": request_id, "errorReason": "BlockedByClient"})
+                return
+            if self.on_allowed:
+                self.on_allowed(url)
+            session.send("Fetch.continueRequest", {"requestId": request_id})
+
+        session.on("Fetch.requestPaused", handle)
+        session.send("Fetch.enable", {"patterns": [{
+            "urlPattern": "*", "resourceType": "Document", "requestStage": "Request",
+        }]})
+        self.sessions.append(session)
+
+    def close(self) -> None:
+        for session in self.sessions:
+            try:
+                session.send("Fetch.disable")
+                session.detach()
+            except Exception:
+                pass
+        self.sessions = []
+
+
 class ManagedRecorderAgent:
     """One local recording at a time; browser state never leaves this process."""
     def __init__(self, recorder: Optional[RecorderService] = None):
@@ -103,10 +149,12 @@ class ManagedRecorderAgent:
         self._closing = False
         self._sequence = 0
         self._visited_hosts: List[str] = []
+        self._captured_navigation_urls: List[str] = []
         self._last_completion: Dict[str, Any] = {}
         self._ephemeral_storage_state: Optional[Dict[str, Any]] = None
         self._ephemeral_storage_state_at = 0.0
         self._lock = threading.Lock()
+        self._navigation_guard = None
 
     def start(self, session_id: str, project_ref: str, start_url: str,
               allowed_hosts: List[str], headless: bool = False) -> Dict[str, Any]:
@@ -120,10 +168,13 @@ class ManagedRecorderAgent:
         self._browser = self._runtime.chromium.launch(headless=headless)
         self._context = self._browser.new_context()
         self._session_id, self._allowed_hosts, self._sequence = session_id, allowed_hosts, 0
-        self._policy_violations, self._visited_hosts, self._closing = [], [], False
+        self._policy_violations, self._visited_hosts, self._captured_navigation_urls, self._closing = [], [], [], False
         self._context.expose_binding("__ibCapture", lambda source, payload: self._capture(payload, source.get("page")))
         self._context.add_init_script(CAPTURE_SCRIPT)
-        self._context.route("**/*", self._route_request)
+        self._navigation_guard = _DocumentNavigationGuard(
+            self._context, self._allowed_hosts, self._record_policy_violation,
+            self._record_allowed_navigation,
+        )
         self._context.on("page", self._attach_page)
         self._page = self._context.new_page()
         self._attach_page(self._page)
@@ -135,30 +186,38 @@ class ManagedRecorderAgent:
         if page in self._pages:
             return
         self._pages.append(page)
+        self._navigation_guard.attach(page)
+        page.on("request", self._observe_navigation_request)
         page.on("framenavigated", lambda frame: self._capture_navigation(frame) if frame == page.main_frame else None)
+
+    def _observe_navigation_request(self, request) -> None:
+        if not request.is_navigation_request() or request.frame.parent_frame is not None:
+            return
+        try:
+            self._guard_url(request.url)
+        except SecurityPolicyError:
+            return
+        self._record_allowed_navigation(request.url)
 
     def _guard_url(self, url: str) -> None:
         if self._closing or not url or url == "about:blank" or url.startswith("chrome-error://"):
             return
         validate_recording_url(url, self._allowed_hosts)
 
-    def _route_request(self, route) -> None:
-        request = route.request
-        if self._closing or not request.is_navigation_request() or request.frame != request.frame.page.main_frame:
-            route.continue_()
+    def _record_policy_violation(self, url: str, exc: Exception) -> None:
+        if self._closing:
             return
-        try:
-            self._guard_url(request.url)
-        except SecurityPolicyError as exc:
-            parsed = urlparse(request.url)
-            self._policy_violations.append({
-                "type": "UNAUTHORIZED_MAIN_FRAME_NAVIGATION",
-                "host": parsed.hostname or "unknown",
-                "message": str(exc),
-            })
-            route.abort("blockedbyclient")
-            return
-        route.continue_()
+        parsed = urlparse(url)
+        self._policy_violations.append({
+            "type": "UNAUTHORIZED_MAIN_FRAME_NAVIGATION",
+            "host": parsed.hostname or "unknown",
+            "message": str(exc),
+        })
+
+    def _record_allowed_navigation(self, url: str) -> None:
+        host = urlparse(url).hostname
+        if host and host.casefold() not in self._visited_hosts:
+            self._visited_hosts.append(host.casefold())
 
     def _capture_navigation(self, frame) -> None:
         if self._closing:
@@ -168,6 +227,11 @@ class ManagedRecorderAgent:
         except SecurityPolicyError:
             return
         host = urlparse(frame.url).hostname
+        safe_url = self._safe_url(frame.url)
+        if safe_url in self._captured_navigation_urls:
+            return
+        if safe_url:
+            self._captured_navigation_urls.append(safe_url)
         if host and host.casefold() not in self._visited_hosts:
             self._visited_hosts.append(host.casefold())
         self._capture({
@@ -179,6 +243,22 @@ class ManagedRecorderAgent:
     @property
     def policy_violations(self) -> List[Dict[str, str]]:
         return list(self._policy_violations)
+
+    def _refresh_visited_hosts(self) -> None:
+        for page in self._pages:
+            if page.is_closed():
+                continue
+            host = urlparse(page.url).hostname
+            if host and host.casefold() in {item.casefold() for item in self._allowed_hosts} and host.casefold() not in self._visited_hosts:
+                self._visited_hosts.append(host.casefold())
+            safe_url = self._safe_url(page.url)
+            if safe_url and safe_url not in self._captured_navigation_urls:
+                self._captured_navigation_urls.append(safe_url)
+                self._capture({
+                    "kind": "NAVIGATE", "title": page.title(), "url": page.url,
+                    "role": "page", "name": host or "page", "label": page.url,
+                    "attributes": {}, "field_type": "", "value": None,
+                }, page)
 
     def _capture(self, payload: Dict[str, Any], page=None) -> None:
         with self._lock:
@@ -198,6 +278,8 @@ class ManagedRecorderAgent:
 
     def status(self) -> Dict[str, Any]:
         active = bool(self._session_id)
+        if active:
+            self._refresh_visited_hosts()
         events = self.recorder.sessions[self._session_id].events if active and self._session_id in self.recorder.sessions else []
         return {
             "session_id": self._session_id,
@@ -224,6 +306,7 @@ class ManagedRecorderAgent:
                     pass
         self._ephemeral_storage_state = self._context.storage_state()
         self._ephemeral_storage_state_at = time.monotonic()
+        self._refresh_visited_hosts()
         self._closing = True
         flow = self.recorder.finish(self._session_id, name, pillar, module, process, tags)
         self._last_completion = {
@@ -262,6 +345,7 @@ class ManagedRecorderAgent:
     def close(self) -> None:
         self._closing = True
         try:
+            if self._navigation_guard: self._navigation_guard.close()
             if self._context: self._context.close()
             if self._browser: self._browser.close()
             if self._runtime: self._runtime.stop()
@@ -270,6 +354,8 @@ class ManagedRecorderAgent:
             self._pages = []
             self._session_id = None
             self._allowed_hosts = []
+            self._captured_navigation_urls = []
+            self._navigation_guard = None
 
 
 class _ManagedBrowserPlaybackDriver:
@@ -280,19 +366,13 @@ class _ManagedBrowserPlaybackDriver:
         self.browser = self.runtime.chromium.launch(headless=headless)
         self.context = self.browser.new_context(storage_state=storage_state)
         self.policy_violations: List[str] = []
-        self.context.route("**/*", self._route_request)
         self.page = self.context.new_page()
+        self.navigation_guard = _DocumentNavigationGuard(self.context, self.allowed_hosts, self._record_policy_violation)
+        self.navigation_guard.attach(self.page)
         self.visited_hosts: List[str] = []
 
-    def _route_request(self, route):
-        request = route.request
-        if not request.is_navigation_request() or request.frame != request.frame.page.main_frame:
-            route.continue_();return
-        try:validate_recording_url(request.url, self.allowed_hosts)
-        except SecurityPolicyError:
-            self.policy_violations.append(urlparse(request.url).hostname or "unknown")
-            route.abort("blockedbyclient");return
-        route.continue_()
+    def _record_policy_violation(self, url: str, _exc: Exception) -> None:
+        self.policy_violations.append(urlparse(url).hostname or "unknown")
 
     def _locator(self, candidate):
         if candidate.strategy == "test_id": return self.page.get_by_test_id(candidate.value)
@@ -356,5 +436,5 @@ class _ManagedBrowserPlaybackDriver:
             return StepResult(step.step_id, "FAILED", "", f"{type(exc).__name__}: {str(exc)[:300]}")
 
     def close(self):
-        try:self.context.close();self.browser.close()
+        try:self.navigation_guard.close();self.context.close();self.browser.close()
         finally:self.runtime.stop()
