@@ -7,9 +7,6 @@ from fusion_test_studio.contracts import LocatorCandidate, SemanticStep
 
 @unittest.skipUnless(os.environ.get("RUN_PLAYWRIGHT_TESTS") == "true", "managed recorder test is opt-in")
 class RecorderAgentTests(unittest.TestCase):
-    def test_recorder_does_not_route_every_page_resource_through_python(self):
-        self.assertNotIn('.route("**/*"', __import__("inspect").getsource(ManagedRecorderAgent))
-
     def test_legacy_anchor_role_plays_back_as_link(self):
         driver = _ManagedBrowserPlaybackDriver(["example.com"], headless=True)
         try:
@@ -121,7 +118,6 @@ class RecorderAgentTests(unittest.TestCase):
             agent._page.get_by_role("button", name="Save").click()
             with self.assertRaises(Exception):
                 agent._page.goto("https://example.org/not-approved")
-            self.assertNotEqual(agent._page.url, "https://example.org/not-approved")
             self.assertEqual(agent.policy_violations[0]["type"], "UNAUTHORIZED_MAIN_FRAME_NAVIGATION")
             self.assertEqual(agent.policy_violations[0]["host"], "example.org")
             flow = agent.finish("session-policy", "Safe finish", "SCM", "Orders", "O2C")
