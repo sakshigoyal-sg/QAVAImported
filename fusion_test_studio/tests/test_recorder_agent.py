@@ -163,6 +163,17 @@ class RecorderAgentTests(unittest.TestCase):
         finally:
             agent.close()
 
+    def test_same_host_subsection_navigation_remains_available_while_recording(self):
+        agent = ManagedRecorderAgent()
+        try:
+            agent.start("session-subpage", "project-a", "https://example.com", ["example.com"], headless=True)
+            agent._page.set_content('<a href="https://example.com/subsection">Open subsection</a>')
+            agent._page.get_by_role("link", name="Open subsection").click()
+            agent._page.wait_for_url("https://example.com/subsection")
+            self.assertEqual(agent._page.url, "https://example.com/subsection")
+        finally:
+            agent.close()
+
     def test_completion_summary_never_contains_password(self):
         agent = ManagedRecorderAgent()
         try:

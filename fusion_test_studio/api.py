@@ -36,6 +36,14 @@ def health():return {'status':'ok','service':'fusion-test-studio','portal_connec
 def create_case(body:CaseIn):return manager.create_case(body.project,body.title,body.tags,body.flow)
 @app.get('/api/cases')
 def cases(project:str,q:str='',tag:str=''):return manager.search(project,q,[tag] if tag else [])
+@app.get('/api/suites')
+def suites(project:str):return manager.suites(project)
+@app.get('/api/plans')
+def plans(project:str):return manager.plans(project)
+@app.get('/api/runs')
+def runs(project:str):return manager.runs(project)
+@app.get('/api/reports')
+def reports(project:str):return manager.reports(project)
 @app.get('/api/cases/{case_id}')
 def get_case(case_id:str,project:str):
  try:return manager.case(project,case_id)
@@ -78,8 +86,13 @@ def plan(body:PlanIn):
  except ValueError as e:raise HTTPException(422,str(e))
 @app.post('/api/plans/{plan_id}/runs',status_code=201)
 def run(plan_id:str,body:RunIn):
- try:return manager.run(body.project,plan_id,lambda c:{'status':'PASSED','mode':'SIMULATED_NOT_FUSION'},body.selected)
- except ValueError as e:raise HTTPException(422,str(e))
+ if not ALLOWED_RECORDING_HOSTS:raise HTTPException(503,'No approved execution environment is configured')
+ def execute(case):
+  if case['status']!='READY':raise ValueError('test case is not READY')
+  flow=flow_from_dict(case['flow'])
+  return recorder_worker.call('playback',flow.to_dict(),ALLOWED_RECORDING_HOSTS,True,timeout=300)
+ try:return manager.run(body.project,plan_id,execute,body.selected)
+ except (ValueError,TypeError,KeyError) as e:raise HTTPException(422,str(e))
 @app.post('/api/plans/{plan_id}/reports',status_code=201)
 def report(plan_id:str,body:ReportIn):
  try:return manager.publish(body.project,plan_id,body.run_ids,body.approved_by)

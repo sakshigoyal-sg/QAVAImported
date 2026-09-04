@@ -21,3 +21,9 @@ class PortalBridgeTests(unittest.TestCase):
         markup = (ROOT / "static" / "index.html").read_text().casefold()
         self.assertNotIn("onclick=", markup)
         self.assertNotIn("onchange=", markup)
+
+    def test_all_visible_workspace_primary_actions_are_wired(self):
+        source = (ROOT / "static" / "studio.js").read_text()
+        for action in ("cases", "suites", "plans", "automation", "runs", "reports"):
+            self.assertIn(f"{action}:", source)
+        self.assertIn("openWorkspaceAction(currentView)", source)

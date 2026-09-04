@@ -61,6 +61,26 @@ class TestManager:
  def search(self,project,query='',tags=None):
   with self.db() as c:rows=c.execute('SELECT * FROM cases WHERE project=? AND lower(title) LIKE ?',(project,'%'+query.lower()+'%')).fetchall()
   wanted=set(tags or []);return [self.case(project,r['id']) for r in rows if wanted.issubset(set(json.loads(r['tags'])))]
+ def suites(self,project):
+  with self.db() as c:
+   rows=c.execute('SELECT * FROM suites WHERE project=? ORDER BY name',(project,)).fetchall();result=[]
+   for row in rows:
+    members=c.execute('SELECT case_id,group_name,seq FROM suite_cases WHERE suite_id=? ORDER BY seq',(row['id'],)).fetchall()
+    result.append({**dict(row),'case_ids':[m['case_id'] for m in members],'groups':{m['case_id']:m['group_name'] for m in members}})
+  return result
+ def plans(self,project):
+  with self.db() as c:
+   rows=c.execute('SELECT * FROM plans WHERE project=? ORDER BY name',(project,)).fetchall();result=[]
+   for row in rows:
+    suites=c.execute('SELECT suite_id FROM plan_suites WHERE plan_id=? ORDER BY seq',(row['id'],)).fetchall()
+    result.append({**dict(row),'suite_ids':[item['suite_id'] for item in suites]})
+  return result
+ def runs(self,project):
+  with self.db() as c:rows=c.execute('SELECT * FROM runs WHERE project=? ORDER BY rowid DESC',(project,)).fetchall()
+  return [{**dict(row),'selection':json.loads(row['selection']),'results':json.loads(row['results'])} for row in rows]
+ def reports(self,project):
+  with self.db() as c:rows=c.execute('SELECT * FROM reports WHERE project=? ORDER BY rowid DESC',(project,)).fetchall()
+  return [{**dict(row),'manifest':json.loads(row['manifest']),'content':json.loads(row['content'])} for row in rows]
  def create_suite(self,project,name,case_ids,groups=None):
   sid=_id('SUITE')
   for cid in case_ids:self.case(project,cid)
@@ -99,7 +119,11 @@ class TestManager:
   with self.db() as c:c.execute('INSERT INTO runs VALUES(?,?,?,?,?,?)',(rid,project,'ADHOC:'+cid,status,_json([cid]),_json([{'case_id':cid,**result}])))
   return {'id':rid,'status':status,'mode':result.get('mode','UNKNOWN'),'results':[{'case_id':cid,**result}]}
  def publish(self,project,pid,run_ids,approved_by):
-  with self.db() as c:rows=c.execute('SELECT * FROM runs WHERE project=? AND id IN (%s)'%','.join('?'*len(run_ids)),[project]+run_ids).fetchall()
+  if not run_ids:raise ValueError('at least one completed run is required')
+  with self.db() as c:
+   plan=c.execute('SELECT id FROM plans WHERE project=? AND id=?',(project,pid)).fetchone()
+   if not plan:raise ValueError('missing or foreign plan')
+   rows=c.execute('SELECT * FROM runs WHERE project=? AND plan_id=? AND id IN (%s)'%','.join('?'*len(run_ids)),[project,pid]+run_ids).fetchall()
   if len(rows)!=len(run_ids):raise ValueError('missing or foreign run')
   content={'plan_id':pid,'runs':[dict(r) for r in rows]};digest=hashlib.sha256(_json(content).encode()).hexdigest();rid=_id('REPORT')
   manifest={'id':rid,'project':project,'plan_id':pid,'run_ids':run_ids,'approved_by':approved_by,'content_hash':digest,'immutable':True}
