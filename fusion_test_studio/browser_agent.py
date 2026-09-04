@@ -6,7 +6,7 @@ import time
 from typing import Any, Dict, List, Optional
 from urllib.parse import urlparse
 
-from .contracts import RecordingEvent, ValueBinding, flow_from_dict
+from .contracts import RecordingEvent, SENSITIVE_ACTIONS, ValueBinding, flow_from_dict
 from .locators import normalize_accessible_role
 from .playback import StepResult, run_flow
 from .recorder import RecorderService
@@ -302,7 +302,8 @@ class ManagedRecorderAgent:
         return dict(self._last_completion)
 
     def playback(self, flow_payload: Dict[str, Any], allowed_hosts: List[str], headless: bool = True,
-                 enable_healing: bool = False, production_environment: bool = False) -> Dict[str, Any]:
+                 enable_healing: bool = False, production_environment: bool = False,
+                 approved_for_sensitive_actions: bool = False) -> Dict[str, Any]:
         if self._session_id:
             raise RuntimeError("finish the active recording before execution")
         flow = flow_from_dict(flow_payload)
@@ -312,7 +313,7 @@ class ManagedRecorderAgent:
         driver = _ManagedBrowserPlaybackDriver(allowed_hosts, headless, storage_state,
                                                 enable_healing=enable_healing, production_environment=production_environment)
         try:
-            result = run_flow(flow, driver)
+            result = run_flow(flow, driver, approved_for_sensitive_actions=approved_for_sensitive_actions)
             result["mode"] = "MANAGED_BROWSER"
             result["visited_hosts"] = driver.visited_hosts
             result["healing_events"] = [self._serialize_healing_proposal(p) for p in result.get("healing_events", [])]
@@ -384,6 +385,29 @@ class _ManagedBrowserPlaybackDriver:
             scope = scope.frame_locator("iframe").nth(int(segment))
         return scope
 
+    def _frame_object(self, frame_path: str):
+        """Resolve frame_path to an actual Playwright Frame (as opposed to
+        _frame_scope's Page/FrameLocator) -- needed for .evaluate(), which
+        FrameLocator does not expose. Returns None (never raises) on anything
+        unresolvable, since this is only ever used by best-effort healing
+        rediscovery, not the primary resolution path.
+        """
+        if not frame_path:
+            return self.page.main_frame
+        segments = frame_path.split("/")
+        if len(segments) > 2:
+            return None
+        frame = self.page.main_frame
+        for segment in segments:
+            if not segment.isdigit():
+                return None
+            children = frame.child_frames
+            index = int(segment)
+            if index >= len(children):
+                return None
+            frame = children[index]
+        return frame
+
     def _locator(self, candidate, scope=None):
         scope = self.page if scope is None else scope
         if candidate.strategy == "test_id": return scope.get_by_test_id(candidate.value)
@@ -443,7 +467,11 @@ class _ManagedBrowserPlaybackDriver:
         """
         if step.action == "ENTER_TEXT": locator.fill(binding, timeout=5000)
         elif step.action == "SELECT_VALUE": locator.select_option(binding, timeout=5000)
-        elif step.action in {"CLICK", "SELECT_ROW"}: locator.click(timeout=5000)
+        # SUBMIT/APPROVE/REJECT/DELETE/CANCEL are governed business actions
+        # (readiness_errors() already fail-closed-gates them behind explicit
+        # approved_for_sensitive_actions), but mechanically they are still a
+        # single click on the recorded control -- no separate adapter needed.
+        elif step.action in {"CLICK", "SELECT_ROW"} | SENSITIVE_ACTIONS: locator.click(timeout=5000)
         elif step.action == "ASSERT_VISIBLE": locator.wait_for(state="visible", timeout=5000)
         elif step.action == "ASSERT_VALUE":
             if locator.get_attribute("value") != binding:raise AssertionError("recorded value did not match")
@@ -529,16 +557,21 @@ class _ManagedBrowserPlaybackDriver:
         already-correct governance function that was previously never called
         anywhere. Every attempt (any disposition) is recorded in
         self.healing_events so there is always a durable audit trail, even
-        when nothing is auto-continued. Scoped to the main frame only --
-        rediscovering inside a nested frame is deferred, not attempted here.
+        when nothing is auto-continued. Works within the step's own recorded
+        frame (depth <=2, same limit as ordinary resolution) -- resolves via
+        _frame_object() for the DOM query and _frame_scope() for live
+        match-counting, never guessing across frame boundaries.
         """
-        if not self.enable_healing or step.frame_path:
+        if not self.enable_healing:
             return None
         from functools import partial
         from .healing import propose_healing
         from .locators import build_locator_candidates, locator_score_with_context
+        target_frame = self._frame_object(step.frame_path)
+        if target_frame is None:
+            return None
         try:
-            elements = self.page.evaluate(self._REDISCOVERY_QUERY) or []
+            elements = target_frame.evaluate(self._REDISCOVERY_QUERY) or []
         except Exception:
             return None
         target_text = (step.business_description or "").casefold()
@@ -550,6 +583,10 @@ class _ManagedBrowserPlaybackDriver:
         ][:5]
         if not plausible:
             return None
+        try:
+            scope = self._frame_scope(step.frame_path)
+        except RuntimeError:
+            return None
         from dataclasses import replace as _replace
         # Per-candidate ancestor context, keyed by (strategy, value) -- every
         # candidate built from one plausible element shares that element's own
@@ -558,10 +595,10 @@ class _ManagedBrowserPlaybackDriver:
         scored_candidates = []
         for item in plausible:
             item_candidates = build_locator_candidates(item["role"], item["name"], "", item.get("attributes") or {},
-                                                         page_url=self.page.url)
+                                                         page_url=target_frame.url)
             for candidate in item_candidates:
                 try:
-                    count = self._locator(candidate, self.page).count()
+                    count = self._locator(candidate, scope).count()
                 except Exception:
                     continue
                 dated = _replace(candidate, match_count=count)

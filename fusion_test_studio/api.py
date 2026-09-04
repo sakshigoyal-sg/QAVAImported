@@ -26,7 +26,7 @@ class CaseIn(BaseModel):
  project:str;title:str=Field(min_length=2,max_length=200);tags:List[str]=Field(default_factory=list);flow:Optional[Dict]=None
 class SuiteIn(BaseModel): project:str;name:str;case_ids:List[str];groups:Dict[str,str]=Field(default_factory=dict)
 class PlanIn(BaseModel): project:str;name:str;release:str;environment:str;suite_ids:List[str]
-class RunIn(BaseModel): project:str;selected:Optional[List[str]]=None
+class RunIn(BaseModel): project:str;selected:Optional[List[str]]=None;confirm_sensitive_actions:bool=False
 class ReportIn(BaseModel): project:str;run_ids:List[str];approved_by:str
 class RecordingStartIn(BaseModel):
  project:str;start_url:str;headless:bool=False
@@ -113,10 +113,12 @@ def update_case(case_id:str,project:str,body:CaseUpdateIn):
   return manager.update_case(project,case_id,body.title,body.tags,flow.to_dict(),body.expected_revision)
  except (ValueError,TypeError,KeyError) as e:raise HTTPException(422,str(e))
 @app.get('/api/cases/{case_id}/readiness')
-def case_readiness(case_id:str,project:str):
+def case_readiness(case_id:str,project:str,confirm_sensitive_actions:bool=False):
  try:
-  case=manager.case(project,case_id);flow=flow_from_dict(case['flow']);errors=readiness_errors(flow)
-  return {'ready':not errors,'errors':errors,'revision':case['revision']}
+  case=manager.case(project,case_id);flow=flow_from_dict(case['flow'])
+  errors=readiness_errors(flow,confirm_sensitive_actions)
+  has_sensitive=any(step.get('action') in ('SUBMIT','APPROVE','REJECT','DELETE','CANCEL') for step in (case['flow'] or {}).get('steps',[]))
+  return {'ready':not errors,'errors':errors,'revision':case['revision'],'has_sensitive_actions':has_sensitive}
  except KeyError as e:raise HTTPException(404,str(e))
  except (ValueError,TypeError) as e:return {'ready':False,'errors':[str(e)]}
 @app.post('/api/cases/{case_id}/approve')
@@ -125,13 +127,14 @@ def approve_case(case_id:str,body:CaseApproveIn):
  except KeyError as e:raise HTTPException(404,str(e))
  except ValueError as e:raise HTTPException(422,str(e))
 @app.post('/api/cases/{case_id}/execute',status_code=201)
-def execute_case(case_id:str,project:str,headless:bool=True):
+def execute_case(case_id:str,project:str,headless:bool=True,confirm_sensitive_actions:bool=False):
  if not ALLOWED_RECORDING_HOSTS:raise HTTPException(503,'No approved execution environment is configured')
  try:
   case=manager.case(project,case_id);flow=flow_from_dict(case['flow'])
   result=manager.run_case(project,case_id,lambda _case:recorder_worker.call(
    'playback',flow.to_dict(),ALLOWED_RECORDING_HOSTS,headless,
-   enable_healing=ENABLE_LOCATOR_HEALING,production_environment=PRODUCTION_ENVIRONMENT,timeout=300))
+   enable_healing=ENABLE_LOCATOR_HEALING,production_environment=PRODUCTION_ENVIRONMENT,
+   approved_for_sensitive_actions=confirm_sensitive_actions,timeout=300))
   for entry in result.get('results',[]):
    _persist_healing_events(project,case_id,result.get('id',''),entry.get('healing_events'))
   return result
@@ -152,7 +155,8 @@ def run(plan_id:str,body:RunIn):
   if case['status']!='READY':raise ValueError('test case is not READY')
   flow=flow_from_dict(case['flow'])
   return recorder_worker.call('playback',flow.to_dict(),ALLOWED_RECORDING_HOSTS,True,
-   enable_healing=ENABLE_LOCATOR_HEALING,production_environment=PRODUCTION_ENVIRONMENT,timeout=300)
+   enable_healing=ENABLE_LOCATOR_HEALING,production_environment=PRODUCTION_ENVIRONMENT,
+   approved_for_sensitive_actions=body.confirm_sensitive_actions,timeout=300)
  try:
   result=manager.run(body.project,plan_id,execute,body.selected)
   for entry in result.get('results',[]):

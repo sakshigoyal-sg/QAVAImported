@@ -510,15 +510,37 @@ backward-compatible:
   `locator_candidates` — preserving the original as locator history — and
   demotes the case `READY→DRAFT` if needed, re-arming `review_required` so a
   human must explicitly re-run `approve_case()`. A case can never silently
-  return to `READY` after a healing approval.
+  return to `READY` after a healing approval. Rediscovery works within the
+  step's own recorded frame too (`_frame_object()`/`_frame_scope()`, same
+  depth-≤2 limit as ordinary resolution) — not main-frame-only.
+- **Sensitive-action execution, previously entirely unreachable** — `SUBMIT`/
+  `APPROVE`/`REJECT`/`DELETE`/`CANCEL` steps are correctly fail-closed-gated
+  by `playback.py::readiness_errors()` behind an explicit
+  `approved_for_sensitive_actions` flag, but that flag was never passed
+  `True` anywhere in the codebase, and `_perform_action` had no handler for
+  any of the five actions — so a governed, fully-approved sensitive-action
+  test case could never actually execute even once. Fixed: `_perform_action`
+  now treats them as a click on the recorded control (they are mechanically
+  a click; the governance is the separate readiness gate, unchanged).
+  `approved_for_sensitive_actions` is threaded end-to-end —
+  `ManagedRecorderAgent.playback()` → `POST /api/cases/{id}/execute` and
+  `POST /api/plans/{id}/runs`' new `confirm_sensitive_actions` query
+  param/body field (default `False` — no behavior change unless the caller
+  explicitly opts in per execution). `GET /api/cases/{id}/readiness` also
+  gained `has_sensitive_actions` so a caller (UI) can decide whether to
+  prompt for confirmation before executing.
+
+`static/studio.js`'s run flow checks `GET .../readiness?confirm_sensitive_actions=true`'s
+new `has_sensitive_actions` field before executing and prompts for an explicit
+confirmation if the test contains one, only then passing
+`confirm_sensitive_actions=true` to the execute call.
 
 **Known limitations, this pass**: closed-shadow-DOM traversal beyond the
 click-target fix itself; iframe nesting depth >2 (capture records the full
-path, playback fails closed with a reviewable error); no visual/pixel
-diffing; `page_url`/ancestor-context never influence scoring outside the
-opt-in healing-rediscovery path; healing rediscovery is scoped to the main
-frame only (a step with a non-empty `frame_path` skips rediscovery, per
-`_attempt_healing`'s own guard) — nested-frame healing is deferred.
+path, playback fails closed with a reviewable error, for both ordinary
+resolution and healing rediscovery); no visual/pixel diffing; `page_url`/
+ancestor-context never influence scoring outside the opt-in
+healing-rediscovery path.
 
 ---
 

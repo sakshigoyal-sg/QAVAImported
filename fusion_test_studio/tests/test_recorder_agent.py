@@ -2,7 +2,8 @@ import os
 import unittest
 
 from fusion_test_studio.browser_agent import CAPTURE_SCRIPT, ManagedRecorderAgent, _ManagedBrowserPlaybackDriver
-from fusion_test_studio.contracts import LocatorCandidate, SemanticStep
+from fusion_test_studio.contracts import FlowDefinition, LocatorCandidate, SemanticStep
+from fusion_test_studio.playback import run_flow
 
 
 @unittest.skipUnless(os.environ.get("RUN_PLAYWRIGHT_TESTS") == "true", "managed recorder test is opt-in")
@@ -260,6 +261,68 @@ class RecorderAgentTests(unittest.TestCase):
             self.assertEqual(result.status, "FAILED")
             self.assertEqual(len(driver.healing_events), 1)
             self.assertEqual(driver.healing_events[0].disposition, "REVIEW_REQUIRED")
+        finally:
+            driver.close()
+
+    def test_healing_rediscovery_works_inside_a_recorded_frame_not_just_main_frame(self):
+        driver = _ManagedBrowserPlaybackDriver(["example.com"], headless=True, enable_healing=True)
+        try:
+            driver.page.set_content(
+                '<a href="#top-level">Registration Forms</a>'
+                "<iframe srcdoc=\"<nav role=&#39;navigation&#39; aria-label=&#39;Solutions&#39;><button id=&#39;new-btn&#39;>Registration Forms</button></nav>\"></iframe>"
+            )
+            driver.page.wait_for_timeout(200)
+            step = SemanticStep(
+                "step_016", 16, "CLICK", "Select Registration Forms", "auto.registration_forms",
+                [LocatorCandidate("attribute", "id=old-stale-id", .8, .8, .8, "stale recorded id")],
+                review_required=False, confidence=.9, timeout_seconds=1, frame_path="0",
+                ancestor_context=["Solutions"],
+            )
+            result = driver.execute(step)
+            self.assertEqual(result.status, "PASSED")
+            self.assertIn("runtime-only healing recovery", result.message)
+            self.assertEqual(len(driver.healing_events), 1)
+            self.assertEqual(driver.healing_events[0].disposition, "RUNTIME_RECOVERY")
+        finally:
+            driver.close()
+
+    def test_sensitive_action_step_actually_executes_as_a_click(self):
+        """Confirms a real gap: SUBMIT/APPROVE/REJECT/DELETE/CANCEL previously
+        had no _perform_action handler at all, so a governed sensitive-action
+        step could never actually run even once approved for execution."""
+        driver = _ManagedBrowserPlaybackDriver(["example.com"], headless=True)
+        try:
+            driver.page.set_content('<button id="approve-btn">Approve Order</button>')
+            step = SemanticStep(
+                "step_015", 15, "APPROVE", "Approve Order", "auto.approve_order",
+                [LocatorCandidate("attribute", "id=approve-btn", .8, .9, .8, "recorded id")],
+                review_required=False, confidence=.9,
+            )
+            result = driver.execute(step)
+            self.assertEqual(result.status, "PASSED")
+        finally:
+            driver.close()
+
+    def test_sensitive_action_flow_is_blocked_without_confirmation_and_runs_once_confirmed(self):
+        driver = _ManagedBrowserPlaybackDriver(["example.com"], headless=True)
+        try:
+            driver.page.set_content('<a href="#ok">X</a><button id="approve-btn">Approve Order</button>')
+            flow = FlowDefinition(
+                "FLOW-sensitive", "Sensitive flow", 1, "proj", "SCM", "OM", "O2C", "AUTO",
+                [
+                    SemanticStep("step_001", 1, "CLICK", "Select X", "auto.x",
+                                 [LocatorCandidate("attribute", "href=#ok", .8, .9, .8, "r")],
+                                 review_required=False, confidence=.9),
+                    SemanticStep("step_002", 2, "APPROVE", "Approve Order", "auto.approve_order",
+                                 [LocatorCandidate("attribute", "id=approve-btn", .8, .9, .8, "r")],
+                                 review_required=False, confidence=.9),
+                ],
+            )
+            blocked = run_flow(flow, driver)
+            self.assertEqual(blocked["status"], "BLOCKED")
+            self.assertTrue(any("sensitive action" in e for e in blocked["readiness_errors"]))
+            confirmed = run_flow(flow, driver, approved_for_sensitive_actions=True)
+            self.assertEqual(confirmed["status"], "PASSED")
         finally:
             driver.close()
 
