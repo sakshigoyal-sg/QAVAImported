@@ -2,6 +2,7 @@
 
 import re
 from typing import Dict, List, Optional
+from urllib.parse import urljoin
 
 from .contracts import LocatorCandidate
 
@@ -43,7 +44,8 @@ def _candidate(strategy: str, value: str, stability: float, uniqueness: float, r
     return LocatorCandidate(strategy, value, stability, uniqueness, readability, reason, match_count)
 
 
-def build_locator_candidates(role: str, name: str, label: str, attributes: Dict[str, str]) -> List[LocatorCandidate]:
+def build_locator_candidates(role: str, name: str, label: str, attributes: Dict[str, str],
+                              page_url: Optional[str] = None) -> List[LocatorCandidate]:
     candidates: List[LocatorCandidate] = []
     role = normalize_accessible_role(role, attributes)
     if role and name:
@@ -65,6 +67,14 @@ def build_locator_candidates(role: str, name: str, label: str, attributes: Dict[
     href = attributes.get("href", "")
     if href and not href.casefold().startswith(("javascript:", "data:")):
         candidates.append(_candidate("attribute", f"href={href}", 0.84, 0.86, 0.82, "recorded relative link target"))
+        if page_url:
+            absolute_href = urljoin(page_url, href)
+            if absolute_href != href:
+                # Lower stability/uniqueness than the raw literal candidate so it only
+                # gets tried when the raw attribute drifts between relative/absolute form
+                # between recording and playback -- never replaces the primary candidate.
+                candidates.append(_candidate("attribute", f"href={absolute_href}", 0.80, 0.84, 0.78,
+                                              "normalized absolute link target"))
     if name:
         candidates.append(_candidate("text", name, 0.55, 0.55, 0.90, "visible text last resort"))
     deduped = {(item.strategy, item.value): item for item in candidates}
@@ -80,3 +90,27 @@ def locator_score(candidate: LocatorCandidate) -> float:
     if candidate.strategy == "css":
         penalty += 0.15
     return round((candidate.stability * 0.45 + candidate.uniqueness * 0.35 + candidate.readability * 0.20) - penalty, 4)
+
+
+_ANCESTOR_CONTEXT_BONUS_PER_MATCH = 0.03
+_ANCESTOR_CONTEXT_BONUS_CAP = 0.06
+
+
+def locator_score_with_context(candidate: LocatorCandidate, recorded_ancestor_context: Optional[List[str]] = None,
+                                current_ancestor_context: Optional[List[str]] = None) -> float:
+    """locator_score() plus a small, deterministic tie-break bonus when the
+    ancestor landmark text captured at record time overlaps the current page's
+    ancestor context for a live-DOM rediscovery candidate. This is used ONLY by
+    healing rediscovery (never by build_locator_candidates' own recording-time
+    ranking, and never as a standalone selector strategy) -- ancestor context
+    disambiguates between otherwise-tied candidates, it never outweighs a
+    strategy-tier difference (the cap is well below any single scoring
+    component's weight in locator_score)."""
+    base = locator_score(candidate)
+    recorded = set(recorded_ancestor_context or [])
+    current = set(current_ancestor_context or [])
+    if not recorded or not current:
+        return base
+    overlap = len(recorded & current)
+    bonus = min(overlap * _ANCESTOR_CONTEXT_BONUS_PER_MATCH, _ANCESTOR_CONTEXT_BONUS_CAP)
+    return round(base + bonus, 4)

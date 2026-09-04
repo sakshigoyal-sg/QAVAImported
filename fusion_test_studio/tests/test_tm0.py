@@ -5,7 +5,7 @@ from fusion_test_studio.contracts import (
     ContractError, FlowDefinition, LocatorCandidate, PublishedReportManifest, RecordingEvent, flow_from_dict,
     TestCaseDefinition, TestPlanDefinition, TestSuiteDefinition, ValueBinding,
 )
-from fusion_test_studio.locators import build_locator_candidates, normalize_accessible_role
+from fusion_test_studio.locators import build_locator_candidates, locator_score, locator_score_with_context, normalize_accessible_role
 from fusion_test_studio.healing import propose_healing
 from fusion_test_studio.normalizer import normalize_events
 from fusion_test_studio.package import PackageIntegrityError, export_flow_package, verify_flow_package
@@ -76,6 +76,48 @@ class TM0Tests(unittest.TestCase):
     def test_unsafe_href_is_not_recorded_as_locator(self):
         candidates = build_locator_candidates("a", "Bad", "", {"href": "javascript:alert(1)"})
         self.assertFalse(any(candidate.value.startswith("href=") for candidate in candidates))
+
+    def test_normalized_absolute_href_is_added_alongside_raw_relative_candidate(self):
+        candidates = build_locator_candidates("a", "Registration Forms", "", {"href": "/use-cases/registration-forms/"},
+                                               page_url="https://www.surveymonkey.com/")
+        values = {(candidate.strategy, candidate.value) for candidate in candidates}
+        self.assertIn(("attribute", "href=/use-cases/registration-forms/"), values)
+        self.assertIn(("attribute", "href=https://www.surveymonkey.com/use-cases/registration-forms/"), values)
+        raw = next(c for c in candidates if c.value == "href=/use-cases/registration-forms/")
+        normalized = next(c for c in candidates if c.value == "href=https://www.surveymonkey.com/use-cases/registration-forms/")
+        self.assertGreater(raw.stability, normalized.stability)
+
+    def test_absolute_href_gets_no_redundant_normalized_variant(self):
+        candidates = build_locator_candidates("a", "Enterprise", "", {"href": "https://example.com/enterprise"},
+                                               page_url="https://example.com/")
+        hrefs = [c.value for c in candidates if c.strategy == "attribute" and c.value.startswith("href=")]
+        self.assertEqual(hrefs, ["href=https://example.com/enterprise"])
+
+    def test_ancestor_context_only_breaks_ties_never_outweighs_strategy(self):
+        weak = LocatorCandidate("text", "Registration Forms", .55, .55, .90, "text last resort")
+        strong = LocatorCandidate("role", "link:Registration Forms", .94, .90, .98, "accessible role and name")
+        # even a perfect ancestor-context match on the weak candidate must not
+        # let it outrank a much stronger strategy-tier candidate with none.
+        boosted_weak = locator_score_with_context(weak, ["Solutions"], ["Solutions"])
+        self.assertLess(boosted_weak, locator_score(strong))
+        # no context available -> identical to plain locator_score (backward compatible).
+        self.assertEqual(locator_score_with_context(weak, None, None), locator_score(weak))
+
+    def test_ancestor_context_bonus_is_capped_and_deterministic(self):
+        candidate = LocatorCandidate("text", "Registration Forms", .55, .55, .90, "text")
+        base = locator_score(candidate)
+        one_match = locator_score_with_context(candidate, ["Solutions"], ["Solutions", "Other"])
+        many_matches = locator_score_with_context(candidate, ["Solutions", "Menu", "Nav", "X"], ["Solutions", "Menu", "Nav", "X"])
+        self.assertGreater(one_match, base)
+        self.assertLessEqual(round(many_matches - base, 4), 0.06)
+
+    def test_page_url_is_threaded_onto_every_semantic_step_not_only_navigate(self):
+        event = RecordingEvent(
+            "e1", "s1", 1, "CLICK", "Home", "https://example.com/solutions/", "AUTO",
+            element_role="a", element_name="Registration Forms", attributes={"href": "/registration/"},
+        )
+        steps = normalize_events([event])
+        self.assertEqual(steps[0].page_url, "https://example.com/solutions/")
 
     def test_html_anchor_capture_becomes_accessible_link_role(self):
         candidates = build_locator_candidates("a", "Enterprise", "", {})

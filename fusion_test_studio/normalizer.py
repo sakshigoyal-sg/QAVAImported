@@ -36,7 +36,8 @@ def normalize_events(events: List[RecordingEvent]) -> List[SemanticStep]:
                 and (steps[-1].expected or {}).get("url") == event.url_pattern):
             continue
         target = event.element_label or event.element_name or event.page_title or "the page"
-        locators = build_locator_candidates(event.element_role, event.element_name, event.element_label, event.attributes)
+        locators = build_locator_candidates(event.element_role, event.element_name, event.element_label,
+                                             event.attributes, page_url=event.url_pattern)
         confidence = locator_score(locators[0]) if locators else (0.95 if event.event_type == "NAVIGATE" else 0.45)
         steps.append(SemanticStep(
             step_id=f"step_{len(steps) + 1:03d}", sequence=len(steps) + 1,
@@ -47,6 +48,7 @@ def normalize_events(events: List[RecordingEvent]) -> List[SemanticStep]:
             expected={"url": event.url_pattern} if event.event_type == "NAVIGATE" else None,
             review_required=event.event_type in SENSITIVE_ACTIONS or confidence < 0.85,
             confidence=confidence, source_event_ids=[event.event_id],
+            frame_path=event.frame_path, page_url=event.url_pattern,
         ))
     return steps
 

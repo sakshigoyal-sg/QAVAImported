@@ -126,6 +126,8 @@ class ExtensionBridge:
                     "label": event.element_label, "attributes": event.attributes,
                     "classification": event.value_binding.classification,
                     "value": event.value_binding.value,
+                    "frame_path": event.frame_path, "ancestor_context": event.ancestor_context,
+                    "bounding_box": event.bounding_box,
                 }, sort_keys=True)
                 existing = conn.execute("SELECT payload FROM extension_events WHERE recording_id=? AND event_id=?",
                                         (recording_id, event.event_id)).fetchone()
@@ -199,6 +201,21 @@ def _event_from_extension(session_id: str, raw: Dict) -> RecordingEvent:
         safe_url = urlunsplit((parsed.scheme, parsed.netloc, parsed.path or "/", "", ""))[:1000]
     except ValueError:
         raise ExtensionBridgeError("recorded URL must be an absolute HTTPS URL")
+    frame_path = str(raw.get("frame_path", ""))[:200]
+    if frame_path and not re.fullmatch(r"[0-9]+(?:/[0-9]+)*", frame_path):
+        frame_path = ""  # malformed/hostile frame path is dropped, never trusted as-is
+    raw_ancestors = raw.get("ancestor_context") or []
+    ancestor_context = [str(item)[:200] for item in raw_ancestors][:3] if isinstance(raw_ancestors, list) else []
+    raw_box = raw.get("bounding_box")
+    bounding_box = None
+    if isinstance(raw_box, dict):
+        try:
+            bounding_box = {
+                key: float(raw_box[key]) for key in ("x", "y", "width", "height", "viewport_width", "viewport_height")
+                if key in raw_box and isinstance(raw_box[key], (int, float)) and not isinstance(raw_box[key], bool)
+            }
+        except (TypeError, ValueError):
+            bounding_box = None
     event = RecordingEvent(
         event_id=str(raw.get("event_id", ""))[:160], session_id=session_id, sequence=sequence,
         event_type=str(raw.get("kind", "")), page_title=str(raw.get("title", ""))[:300],
@@ -206,6 +223,7 @@ def _event_from_extension(session_id: str, raw: Dict) -> RecordingEvent:
         element_role=str(raw.get("role", ""))[:100], element_name=str(raw.get("name", ""))[:200],
         element_label=str(raw.get("label", ""))[:200], attributes=sanitize_attributes(dict(raw.get("attributes") or {})),
         value_binding=ValueBinding(**binding_data),
+        frame_path=frame_path, ancestor_context=ancestor_context, bounding_box=bounding_box or None,
     )
     event.validate()
     return event

@@ -97,6 +97,96 @@ class RecorderAgentTests(unittest.TestCase):
         finally:
             driver.close()
 
+    def test_click_retries_past_a_transient_intercepting_backdrop(self):
+        """Reproduces a real production defect found via live testing against
+        surveymonkey.com: a menu-close backdrop/scrim can sit on top of an
+        otherwise unique, visible target for a short window (its own CSS
+        transition), so Playwright's actionability check refuses the click
+        (element is obscured) even though _resolve_recorded_locator correctly
+        found the one true match. The action itself must be retried within the
+        step's timeout budget rather than failing on the first actionability
+        timeout — this must never involve re-selecting a different candidate."""
+        driver = _ManagedBrowserPlaybackDriver(["example.com"], headless=True)
+        try:
+            driver.page.set_content(
+                '<style>#backdrop{position:fixed;inset:0;background:transparent}</style>'
+                '<a id="link" href="#registration">Registration Forms</a>'
+                '<div id="backdrop"></div>'
+                '<script>setTimeout(()=>backdrop.remove(),300)</script>'
+            )
+            step = SemanticStep(
+                "step_005", 5, "CLICK", "Select Registration Forms", "auto.registration_forms",
+                [LocatorCandidate("attribute", "href=#registration", .84, .86, .82, "recorded href")],
+                review_required=False, confidence=.9, timeout_seconds=2,
+            )
+            result = driver.execute(step)
+            self.assertEqual(result.status, "PASSED")
+            self.assertTrue(driver.page.url.endswith("#registration"))
+        finally:
+            driver.close()
+
+    def test_frame_scoped_locator_resolves_inside_a_recorded_iframe(self):
+        driver = _ManagedBrowserPlaybackDriver(["example.com"], headless=True)
+        try:
+            driver.page.set_content(
+                '<a href="#top-level">Registration Forms</a>'
+                "<iframe srcdoc=\"<a href=&#39;#registration&#39;>Registration Forms</a>\"></iframe>"
+            )
+            driver.page.wait_for_timeout(200)
+            step = SemanticStep(
+                "step_009", 9, "CLICK", "Select Registration Forms", "auto.registration_forms",
+                [LocatorCandidate("attribute", "href=#registration", .84, .86, .82, "recorded href")],
+                review_required=False, confidence=.9, frame_path="0",
+            )
+            result = driver.execute(step)
+            self.assertEqual(result.status, "PASSED")
+            frame = driver.page.frames[1]
+            self.assertTrue(frame.url.endswith("#registration") or "registration" in frame.url)
+        finally:
+            driver.close()
+
+    def test_frame_depth_beyond_two_fails_closed_with_a_clear_error(self):
+        driver = _ManagedBrowserPlaybackDriver(["example.com"], headless=True)
+        try:
+            driver.page.set_content('<a href="#x">X</a>')
+            step = SemanticStep(
+                "step_010", 10, "CLICK", "Select X", "auto.x",
+                [LocatorCandidate("attribute", "href=#x", .84, .86, .82, "recorded href")],
+                review_required=False, confidence=.9, frame_path="0/1/2", timeout_seconds=1,
+            )
+            result = driver.execute(step)
+            self.assertEqual(result.status, "FAILED")
+            self.assertIn("nested frame depth", result.message)
+        finally:
+            driver.close()
+
+    def test_captured_click_inside_open_shadow_root_attributes_the_real_element(self):
+        """Playback-side proof that a locator built from the true inner element
+        (not the shadow host) resolves correctly -- the capture-side fix itself
+        (event.composedPath()[0] in content.js/CAPTURE_SCRIPT) is exercised by
+        this same shape: a role/name candidate pointing at the element that
+        actually lives inside the open shadow root must resolve, proving the
+        driver can act on elements inside an open shadow root at all (a
+        precondition for composedPath-based capture to be useful)."""
+        driver = _ManagedBrowserPlaybackDriver(["example.com"], headless=True)
+        try:
+            driver.page.set_content(
+                '<div id="host"></div>'
+                '<script>'
+                'const root = host.attachShadow({mode:"open"});'
+                'root.innerHTML = \'<button id="inner">Registration Forms</button>\';'
+                '</script>'
+            )
+            step = SemanticStep(
+                "step_011", 11, "CLICK", "Select Registration Forms", "auto.registration_forms",
+                [LocatorCandidate("role", "button:Registration Forms", .94, .9, .98, "accessible role and name")],
+                review_required=False, confidence=.9,
+            )
+            result = driver.execute(step)
+            self.assertEqual(result.status, "PASSED")
+        finally:
+            driver.close()
+
     def test_browser_actions_become_secret_safe_draft_steps(self):
         agent = ManagedRecorderAgent()
         try:

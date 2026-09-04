@@ -92,6 +92,25 @@ class ExtensionBridgeTests(unittest.TestCase):
         with self.assertRaises(ExtensionBridgeError):
             self.bridge.append_events(self.token, recording["recording_id"], [event(str(i), i + 1) for i in range(251)])
 
+    def test_frame_ancestor_and_bounding_box_context_survive_finish_round_trip(self):
+        recording = self.start()
+        rich_event = event()
+        rich_event["frame_path"] = "0"
+        rich_event["ancestor_context"] = ["Solutions"]
+        rich_event["bounding_box"] = {"x": 10, "y": 20, "width": 200, "height": 40, "viewport_width": 1280, "viewport_height": 900}
+        self.bridge.append_events(self.token, recording["recording_id"], [rich_event])
+        result = self.bridge.finish(self.token, recording["recording_id"])
+        step = result["flow"]["steps"][0]
+        self.assertEqual(step["frame_path"], "0")
+
+    def test_malformed_frame_path_from_a_hostile_client_is_dropped_not_trusted(self):
+        recording = self.start()
+        bad = event()
+        bad["frame_path"] = "'; DROP TABLE extension_events; --"
+        self.bridge.append_events(self.token, recording["recording_id"], [bad])
+        result = self.bridge.finish(self.token, recording["recording_id"])
+        self.assertEqual(result["flow"]["steps"][0]["frame_path"], "")
+
     def test_manifest_has_recorder_access_without_sensitive_browser_permissions(self):
         manifest = json.loads((Path(__file__).parents[1] / "browser_extension" / "manifest.json").read_text())
         self.assertEqual(manifest["manifest_version"], 3)

@@ -23,6 +23,14 @@ class ContractError(ValueError):
     pass
 
 
+FRAME_PATH_RE = re.compile(r"^[0-9]+(?:/[0-9]+)*$")
+
+
+def _validate_frame_path(frame_path: str) -> None:
+    if frame_path and (len(frame_path) > 200 or not FRAME_PATH_RE.match(frame_path)):
+        raise ContractError("invalid frame path")
+
+
 @dataclass(frozen=True)
 class LocatorCandidate:
     strategy: str
@@ -32,6 +40,7 @@ class LocatorCandidate:
     readability: float
     reason: str
     match_count: Optional[int] = None
+    frame_path: str = ""
 
     def validate(self) -> None:
         if self.strategy not in {"role", "label", "test_id", "attribute", "relative", "text", "css", "xpath"}:
@@ -41,6 +50,7 @@ class LocatorCandidate:
         for score in (self.stability, self.uniqueness, self.readability):
             if isinstance(score, bool) or not 0 <= score <= 1:
                 raise ContractError("locator scores must be between 0 and 1")
+        _validate_frame_path(self.frame_path)
 
 
 @dataclass(frozen=True)
@@ -58,6 +68,9 @@ class ValueBinding:
             raise ContractError("secret or sensitive values cannot be persisted")
 
 
+BOUNDING_BOX_KEYS = {"x", "y", "width", "height", "viewport_width", "viewport_height"}
+
+
 @dataclass(frozen=True)
 class RecordingEvent:
     event_id: str
@@ -73,6 +86,9 @@ class RecordingEvent:
     attributes: Dict[str, str] = field(default_factory=dict)
     value_binding: ValueBinding = field(default_factory=ValueBinding)
     screenshot_ref: Optional[str] = None
+    frame_path: str = ""
+    ancestor_context: List[str] = field(default_factory=list)
+    bounding_box: Optional[Dict[str, float]] = None
 
     def validate(self) -> None:
         if not self.event_id or not self.session_id or self.sequence < 0:
@@ -82,6 +98,15 @@ class RecordingEvent:
         if self.ui_profile not in {"REDWOOD", "CLASSIC", "AUTO"}:
             raise ContractError("unsupported UI profile")
         self.value_binding.validate()
+        _validate_frame_path(self.frame_path)
+        if len(self.ancestor_context) > 3 or any(not isinstance(item, str) or len(item) > 200 for item in self.ancestor_context):
+            raise ContractError("invalid ancestor context")
+        if self.bounding_box is not None:
+            if set(self.bounding_box.keys()) - BOUNDING_BOX_KEYS:
+                raise ContractError("invalid bounding box fields")
+            for key, value in self.bounding_box.items():
+                if isinstance(value, bool) or not isinstance(value, (int, float)) or not -100000 <= value <= 100000:
+                    raise ContractError("invalid bounding box value")
 
 
 @dataclass(frozen=True)
@@ -98,6 +123,8 @@ class SemanticStep:
     review_required: bool = True
     confidence: float = 0.0
     source_event_ids: List[str] = field(default_factory=list)
+    frame_path: str = ""
+    page_url: str = ""
 
     def validate(self) -> None:
         if self.action not in ALLOWED_ACTIONS:
@@ -113,6 +140,9 @@ class SemanticStep:
         for locator in self.locator_candidates:
             locator.validate()
         self.value_binding.validate()
+        _validate_frame_path(self.frame_path)
+        if len(self.page_url) > 1000:
+            raise ContractError("invalid page url")
 
 
 @dataclass(frozen=True)
@@ -168,6 +198,7 @@ def flow_from_dict(payload: Dict[str, Any]) -> FlowDefinition:
             timeout_seconds=raw.get("timeout_seconds", 30),
             review_required=raw.get("review_required", True), confidence=raw.get("confidence", 0.0),
             source_event_ids=list(raw.get("source_event_ids", [])),
+            frame_path=raw.get("frame_path", ""), page_url=raw.get("page_url", ""),
         ))
     flow = FlowDefinition(
         flow_id=payload["flow_id"], name=payload["name"], version=payload["version"],

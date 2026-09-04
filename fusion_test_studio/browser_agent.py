@@ -52,17 +52,53 @@ CAPTURE_SCRIPT = r"""
     }
     return tag;
   };
+  const framePath = (() => {
+    if (window === window.top) return '';
+    const indices = [];
+    let w = window;
+    try {
+      while (w !== window.top) {
+        const parent = w.parent;
+        const idx = Array.prototype.indexOf.call(parent.frames, w);
+        indices.unshift(idx);
+        w = parent;
+      }
+    } catch (_error) { return ''; }
+    return indices.join('/');
+  })();
+  const ancestorContext = el => {
+    const out = [];
+    let node = el.parentElement, hops = 0;
+    while (node && out.length < 3 && hops < 8) {
+      hops++;
+      const heading = node.querySelector?.(':scope > h1, :scope > h2, :scope > h3');
+      const isLandmark = node.getAttribute?.('role') === 'region' || node.getAttribute?.('role') === 'navigation' || node.tagName === 'NAV';
+      const labelledBy = isLandmark && node.getAttribute('aria-labelledby');
+      const landmarkText = isLandmark ? (node.getAttribute('aria-label') || (labelledBy && document.getElementById(labelledBy)?.innerText) || '') : '';
+      const text = (heading?.innerText || landmarkText || '').trim().slice(0, 120);
+      if (text) out.push(text);
+      node = node.parentElement;
+    }
+    return out;
+  };
+  const boundingBox = el => {
+    const r = el.getBoundingClientRect?.();
+    if (!r) return null;
+    return { x: Math.round(r.x), y: Math.round(r.y), width: Math.round(r.width), height: Math.round(r.height),
+             viewport_width: window.innerWidth, viewport_height: window.innerHeight };
+  };
   const emit = (kind, el, value) => window.__ibCapture({
     kind, title: document.title, url: location.href,
     role: semanticRole(el),
     name: el.innerText?.trim().slice(0, 200) || el.getAttribute?.('aria-label') || '',
     label: label(el).slice(0, 200), attributes: attrs(el),
-    field_type: el.getAttribute?.('type') || '', value
+    field_type: el.getAttribute?.('type') || '', value,
+    frame_path: framePath, ancestor_context: ancestorContext(el), bounding_box: boundingBox(el)
   });
   const emitNavigation = () => window.__ibCapture({
     kind: 'NAVIGATE', title: document.title, url: location.href,
     role: 'page', name: location.hostname, label: location.href,
-    attributes: {}, field_type: '', value: null
+    attributes: {}, field_type: '', value: null, frame_path: framePath
   });
   for (const method of ['pushState', 'replaceState']) {
     const original = history[method];
@@ -73,13 +109,19 @@ CAPTURE_SCRIPT = r"""
     };
   }
   addEventListener('popstate', emitNavigation);
+  // event.composedPath()[0] gives the true innermost originating element even
+  // when it lives inside an open shadow root (a document-level listener would
+  // otherwise see event.target retargeted to the shadow host). Closed shadow
+  // roots remain a documented platform limitation beyond the click target.
+  const innermostTarget = e => { const path = e.composedPath?.(); const first = path && path[0]; return (first instanceof Element) ? first : e.target; };
   document.addEventListener('click', e => {
-    const el = e.target.closest('button,a,[role="button"],[role="option"],[role="row"]');
+    const target = innermostTarget(e);
+    const el = target.closest?.('button,a,[role="button"],[role="option"],[role="row"]');
     if (el) emit('CLICK', el, null);
   }, true);
   document.addEventListener('change', e => {
-    const el = e.target;
-    if (!el.matches('input,textarea,select,[role="combobox"]')) return;
+    const el = innermostTarget(e);
+    if (!el.matches?.('input,textarea,select,[role="combobox"]')) return;
     const kind = el.matches('input[type="file"]') ? 'UPLOAD_FILE' :
       el.matches('select,[role="combobox"]') ? 'SELECT_VALUE' : 'ENTER_TEXT';
     const value = el.matches('input[type="file"]') ?
@@ -186,6 +228,21 @@ class ManagedRecorderAgent:
             field_name = payload.get("label") or payload.get("name") or payload.get("field_type") or "field"
             classified = classify_value(field_name, payload.get("value"))
             binding = ValueBinding(**classified) if payload.get("value") is not None else ValueBinding()
+            frame_path = str(payload.get("frame_path", ""))[:200]
+            if frame_path and not re.fullmatch(r"[0-9]+(?:/[0-9]+)*", frame_path):
+                frame_path = ""
+            raw_ancestors = payload.get("ancestor_context") or []
+            ancestor_context = [str(item)[:200] for item in raw_ancestors][:3] if isinstance(raw_ancestors, list) else []
+            raw_box = payload.get("bounding_box")
+            bounding_box = None
+            if isinstance(raw_box, dict):
+                try:
+                    bounding_box = {
+                        key: float(raw_box[key]) for key in ("x", "y", "width", "height", "viewport_width", "viewport_height")
+                        if key in raw_box and isinstance(raw_box[key], (int, float)) and not isinstance(raw_box[key], bool)
+                    } or None
+                except (TypeError, ValueError):
+                    bounding_box = None
             event = RecordingEvent(
                 event_id=f"{self._session_id}-{self._sequence}", session_id=self._session_id or "",
                 sequence=self._sequence, event_type=payload.get("kind", "CLICK"),
@@ -193,6 +250,7 @@ class ManagedRecorderAgent:
                 ui_profile="AUTO", element_role=str(payload.get("role", ""))[:100],
                 element_name=str(payload.get("name", ""))[:200], element_label=str(payload.get("label", ""))[:200],
                 attributes=sanitize_attributes(payload.get("attributes") or {}), value_binding=binding,
+                frame_path=frame_path, ancestor_context=ancestor_context, bounding_box=bounding_box,
             )
             self.recorder.capture(self._session_id or "", event)
 
@@ -294,23 +352,44 @@ class _ManagedBrowserPlaybackDriver:
             route.abort("blockedbyclient");return
         route.continue_()
 
-    def _locator(self, candidate):
-        if candidate.strategy == "test_id": return self.page.get_by_test_id(candidate.value)
-        if candidate.strategy == "label": return self.page.get_by_label(candidate.value)
+    def _frame_scope(self, frame_path: str):
+        """Resolve a recorded frame_path ("" = main frame, "0/2" = frame 2 nested
+        inside frame 0) to a Page/FrameLocator scope. Playwright's Page and
+        FrameLocator expose the same get_by_*/locator surface, so callers can
+        treat the return value uniformly. Depth beyond 2 is refused outright --
+        never silently guessed -- since arbitrarily-nested-iframe playback needs
+        its own review, not a best-effort chain.
+        """
+        if not frame_path:
+            return self.page
+        segments = frame_path.split("/")
+        if len(segments) > 2:
+            raise RuntimeError(f"nested frame depth {len(segments)} beyond 2 is not supported for playback; step requires manual review")
+        scope = self.page
+        for segment in segments:
+            if not segment.isdigit():
+                raise RuntimeError("recorded frame path is invalid")
+            scope = scope.frame_locator("iframe").nth(int(segment))
+        return scope
+
+    def _locator(self, candidate, scope=None):
+        scope = self.page if scope is None else scope
+        if candidate.strategy == "test_id": return scope.get_by_test_id(candidate.value)
+        if candidate.strategy == "label": return scope.get_by_label(candidate.value)
         if candidate.strategy == "role":
             role, name = candidate.value.split(":", 1)
             role = normalize_accessible_role(role)
-            return self.page.get_by_role(role, name=name, exact=True)
+            return scope.get_by_role(role, name=name, exact=True)
         if candidate.strategy == "attribute":
             key, value = candidate.value.split("=", 1)
             if not re.fullmatch(r"[a-zA-Z][a-zA-Z0-9_-]{0,63}", key):
                 raise RuntimeError("recorded attribute name is unsafe")
-            return self.page.locator(f"[{key}={json.dumps(value)}]")
-        if candidate.strategy == "text": return self.page.get_by_text(candidate.value)
-        if candidate.strategy in {"css", "xpath"}: return self.page.locator(candidate.value)
+            return scope.locator(f"[{key}={json.dumps(value)}]")
+        if candidate.strategy == "text": return scope.get_by_text(candidate.value)
+        if candidate.strategy in {"css", "xpath"}: return scope.locator(candidate.value)
         raise RuntimeError("recorded locator strategy is not executable")
 
-    def _resolve_recorded_locator(self, candidates, timeout_seconds=30):
+    def _resolve_recorded_locator(self, candidates, timeout_seconds=30, frame_path=""):
         """Wait for one actionable match without silently choosing ``first()``.
 
         Responsive applications commonly keep duplicate desktop/mobile elements in
@@ -319,6 +398,7 @@ class _ManagedBrowserPlaybackDriver:
         hidden.  Multiple visible matches remain an ambiguity and are never chosen
         arbitrarily.
         """
+        scope = self._frame_scope(frame_path)
         deadline = time.monotonic() + max(0.1, float(timeout_seconds))
         failures = []
         while True:
@@ -326,7 +406,7 @@ class _ManagedBrowserPlaybackDriver:
             waiting_for_visibility = False
             for candidate_index, candidate in enumerate(candidates):
                 try:
-                    locator = self._locator(candidate)
+                    locator = self._locator(candidate, scope)
                     count = locator.count()
                     if count == 1:
                         return locator, candidate, candidate_index, count
@@ -342,6 +422,54 @@ class _ManagedBrowserPlaybackDriver:
                 raise RuntimeError(f"no unique recorded locator was available; {detail}")
             self.page.wait_for_timeout(100)
 
+    def _perform_action(self, step, locator, binding) -> None:
+        """Dispatch the step's single action against an already-resolved locator.
+
+        Raises on any actionability failure (e.g. Playwright refusing a click
+        because a transient overlay currently intercepts the hit-test point);
+        the caller is responsible for deciding whether to retry.
+        """
+        if step.action == "ENTER_TEXT": locator.fill(binding, timeout=5000)
+        elif step.action == "SELECT_VALUE": locator.select_option(binding, timeout=5000)
+        elif step.action in {"CLICK", "SELECT_ROW"}: locator.click(timeout=5000)
+        elif step.action == "ASSERT_VISIBLE": locator.wait_for(state="visible", timeout=5000)
+        elif step.action == "ASSERT_VALUE":
+            if locator.get_attribute("value") != binding:raise AssertionError("recorded value did not match")
+        else:raise RuntimeError(f"{step.action} requires a specialized playback adapter")
+
+    def _resolve_and_act(self, step):
+        """Resolve the step's locator and perform its action, re-resolving and
+        retrying within the step's bounded timeout when the action itself fails
+        for a transient actionability reason (e.g. a menu-close backdrop/scrim
+        still covering the target, or a reflow shifting it mid-animation).
+
+        This never changes candidate SELECTION — the "never pick .first()" and
+        exactly-one-visible-match guarantees inside _resolve_recorded_locator
+        are untouched. It only widens the window in which the *action itself*
+        (click/fill/etc.) is allowed to succeed once a unique/visible target has
+        already been correctly identified, which is a distinct failure mode from
+        locator ambiguity (confirmed via live testing against a real responsive
+        site: a genuinely unique, visible link whose click still times out
+        because a transitional backdrop element intercepts the hit-test point).
+        """
+        binding = step.value_binding.value or ""
+        deadline = time.monotonic() + max(0.1, float(step.timeout_seconds))
+        locator = candidate_used = candidate_index = original_count = None
+        last_exc: Optional[Exception] = None
+        while True:
+            remaining = max(0.1, deadline - time.monotonic())
+            locator, candidate_used, candidate_index, original_count = self._resolve_recorded_locator(
+                step.locator_candidates, remaining, step.frame_path
+            )
+            try:
+                self._perform_action(step, locator, binding)
+                return locator, candidate_used, candidate_index, original_count
+            except Exception as exc:
+                last_exc = exc
+                if time.monotonic() >= deadline:
+                    raise
+                self.page.wait_for_timeout(150)
+
     def execute(self, step) -> StepResult:
         try:
             violations_before = len(self.policy_violations)
@@ -352,17 +480,7 @@ class _ManagedBrowserPlaybackDriver:
                 host = urlparse(url).hostname or ""
                 if host and host not in self.visited_hosts:self.visited_hosts.append(host)
                 return StepResult(step.step_id, "PASSED", "navigation", f"Opened {host}")
-            locator, candidate_used, candidate_index, original_count = self._resolve_recorded_locator(
-                step.locator_candidates, step.timeout_seconds
-            )
-            binding = step.value_binding.value or ""
-            if step.action == "ENTER_TEXT": locator.fill(binding)
-            elif step.action == "SELECT_VALUE": locator.select_option(binding)
-            elif step.action in {"CLICK", "SELECT_ROW"}: locator.click()
-            elif step.action == "ASSERT_VISIBLE": locator.wait_for(state="visible")
-            elif step.action == "ASSERT_VALUE":
-                if locator.get_attribute("value") != binding:raise AssertionError("recorded value did not match")
-            else:raise RuntimeError(f"{step.action} requires a specialized playback adapter")
+            candidate_used, candidate_index, original_count = self._resolve_and_act(step)[1:]
             if len(self.policy_violations) > violations_before:
                 raise SecurityPolicyError(f"navigation to {self.policy_violations[-1]} was blocked")
             recovered = candidate_index > 0 or original_count > 1
