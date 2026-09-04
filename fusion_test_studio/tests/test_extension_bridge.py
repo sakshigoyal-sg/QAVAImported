@@ -92,11 +92,11 @@ class ExtensionBridgeTests(unittest.TestCase):
         with self.assertRaises(ExtensionBridgeError):
             self.bridge.append_events(self.token, recording["recording_id"], [event(str(i), i + 1) for i in range(251)])
 
-    def test_manifest_uses_optional_per_site_access(self):
+    def test_manifest_has_recorder_access_without_sensitive_browser_permissions(self):
         manifest = json.loads((Path(__file__).parents[1] / "browser_extension" / "manifest.json").read_text())
         self.assertEqual(manifest["manifest_version"], 3)
-        self.assertEqual(manifest["host_permissions"], ["http://127.0.0.1:8090/*"])
-        self.assertEqual(manifest["optional_host_permissions"], ["https://*/*"])
+        self.assertEqual(manifest["host_permissions"], ["http://127.0.0.1:8090/*", "https://*/*"])
+        self.assertNotIn("optional_host_permissions", manifest)
         self.assertFalse({"cookies", "webRequest", "debugger"} & set(manifest["permissions"]))
 
 

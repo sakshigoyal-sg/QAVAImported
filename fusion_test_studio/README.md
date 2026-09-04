@@ -25,8 +25,10 @@ or published evidence can treat it as ready.
 5. Open the HTTPS application, enter the test metadata, and start recording.
 6. Finish in the extension. The new DRAFT opens from Automation Studio or Test Manager.
 
-The extension requests access per application origin. It can follow same-origin pages
-and explicitly permitted popup tabs, including connected non-Oracle applications.
+Chrome displays the extension's HTTPS page-access requirement at installation. This
+allows a recording to continue across application pages and popup tabs, including
+connected non-Oracle applications, without breaking for a second permission prompt.
+Capture remains inactive until the user starts a paired recording.
 Tokens, passwords, cookies, authorization values, query strings, and browser storage
 are not persisted as test data. The portal reclassifies every received value rather
 than trusting the browser's sensitivity label.
