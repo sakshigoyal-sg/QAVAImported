@@ -1,7 +1,7 @@
 """Fail-closed playback readiness and deterministic adapter-independent evidence."""
 
 from dataclasses import dataclass
-from typing import Dict, List, Protocol
+from typing import Dict, List, Optional, Protocol
 
 from .contracts import FlowDefinition, SemanticStep, SENSITIVE_ACTIONS
 
@@ -12,6 +12,11 @@ class StepResult:
     status: str
     locator_used: str = ""
     message: str = ""
+    # Diagnostic-only evidence, never load-bearing for pass/fail: a driver
+    # that never captures either (e.g. the unittest fixture driver) leaves
+    # both None and every existing caller/test keeps working unchanged.
+    screenshot_path: Optional[str] = None
+    duration_ms: Optional[float] = None
 
 
 class PlaybackDriver(Protocol):

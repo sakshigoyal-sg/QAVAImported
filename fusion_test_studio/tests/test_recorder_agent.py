@@ -1,13 +1,55 @@
 import os
 import unittest
 
-from fusion_test_studio.browser_agent import CAPTURE_SCRIPT, ManagedRecorderAgent, _ManagedBrowserPlaybackDriver
+from fusion_test_studio.browser_agent import (
+    CAPTURE_SCRIPT,
+    EVIDENCE_ROOT,
+    ManagedRecorderAgent,
+    _ManagedBrowserPlaybackDriver,
+)
 from fusion_test_studio.contracts import FlowDefinition, LocatorCandidate, SemanticStep
 from fusion_test_studio.playback import run_flow
 
 
 @unittest.skipUnless(os.environ.get("RUN_PLAYWRIGHT_TESTS") == "true", "managed recorder test is opt-in")
 class RecorderAgentTests(unittest.TestCase):
+    def test_passing_step_captures_a_screenshot_under_evidence_root(self):
+        driver = _ManagedBrowserPlaybackDriver(["example.com"], headless=True)
+        try:
+            driver.page.set_content('<a href="#enterprise">Enterprise</a>')
+            step = SemanticStep(
+                "step_ev1", 1, "CLICK", "Select Enterprise", "auto.enterprise",
+                [LocatorCandidate("role", "a:Enterprise", .9, .9, .9, "legacy recording")],
+                review_required=False, confidence=.9,
+            )
+            result = driver.execute(step)
+            self.assertEqual(result.status, "PASSED")
+            self.assertIsNotNone(result.screenshot_path)
+            self.assertTrue(result.screenshot_path.endswith("step_ev1.png"))
+            absolute = os.path.join(EVIDENCE_ROOT, result.screenshot_path)
+            self.assertTrue(os.path.isfile(absolute))
+            self.assertIsNotNone(result.duration_ms)
+            self.assertGreaterEqual(result.duration_ms, 0)
+        finally:
+            driver.close()
+
+    def test_failing_step_still_captures_a_screenshot_for_the_audit_trail(self):
+        driver = _ManagedBrowserPlaybackDriver(["example.com"], headless=True)
+        try:
+            driver.page.set_content('<a href="#one">Enterprise</a><a href="#two">Enterprise</a>')
+            step = SemanticStep(
+                "step_ev2", 1, "CLICK", "Select Enterprise", "auto.enterprise",
+                [LocatorCandidate("role", "link:Enterprise", .9, .9, .9, "recorded")],
+                review_required=False, confidence=.9,
+            )
+            result = driver.execute(step)
+            self.assertEqual(result.status, "FAILED")
+            self.assertIsNotNone(result.screenshot_path)
+            absolute = os.path.join(EVIDENCE_ROOT, result.screenshot_path)
+            self.assertTrue(os.path.isfile(absolute))
+        finally:
+            driver.close()
+
     def test_legacy_anchor_role_plays_back_as_link(self):
         driver = _ManagedBrowserPlaybackDriver(["example.com"], headless=True)
         try:

@@ -5,6 +5,7 @@ from typing import Dict,List,Optional
 from fastapi import FastAPI,Header,HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
+from fastapi.responses import FileResponse
 from pydantic import BaseModel,Field
 from .manager import TestManager
 from .agent_runtime import RecorderWorker
@@ -14,6 +15,7 @@ from .playback import readiness_errors
 from .extension_bridge import ExtensionBridge, ExtensionBridgeError
 from .healing import HealingProposal
 from .contracts import LocatorCandidate as _LocatorCandidate
+from .browser_agent import EVIDENCE_ROOT
 
 DB=os.environ.get('FUSION_STUDIO_DB',os.path.join(tempfile.gettempdir(),'fusion-test-studio.db'))
 ALLOWED_RECORDING_HOSTS=[h.strip().casefold() for h in os.environ.get('FUSION_STUDIO_ALLOWED_HOSTS','').split(',') if h.strip()]
@@ -170,6 +172,18 @@ def review_healing_event(event_id:str,body:HealingReviewIn):
  if body.decision not in ('APPROVE','DISMISS'):raise HTTPException(422,'decision must be APPROVE or DISMISS')
  try:return manager.review_healing_event(body.project,event_id,body.reviewer,body.decision,body.expected_revision)
  except (ValueError,KeyError) as e:raise HTTPException(422,str(e))
+@app.get('/api/evidence/{relative_path:path}')
+def evidence(relative_path:str):
+ """Serves a step screenshot captured during playback. relative_path is the
+ screenshot_path already returned inline on every StepResult (e.g. via
+ /api/cases/{id}/execute, /api/plans/{id}/runs, and /api/runs) -- this route
+ exists only because a filesystem path can't be an <img src> directly.
+ Path-traversal-safe: the resolved target must stay inside EVIDENCE_ROOT."""
+ root=Path(EVIDENCE_ROOT).resolve()
+ target=(root/relative_path).resolve()
+ if target!=root and root not in target.parents:raise HTTPException(404,'evidence not found')
+ if not target.is_file():raise HTTPException(404,'evidence not found')
+ return FileResponse(str(target),media_type='image/png')
 @app.post('/api/plans/{plan_id}/reports',status_code=201)
 def report(plan_id:str,body:ReportIn):
  try:return manager.publish(body.project,plan_id,body.run_ids,body.approved_by)

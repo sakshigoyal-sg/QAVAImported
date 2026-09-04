@@ -1,8 +1,11 @@
 """Managed InfoBeans Recorder Agent backed by a bundled Playwright browser."""
 import json
+import os
 import re
+import tempfile
 import threading
 import time
+import uuid
 from typing import Any, Dict, List, Optional
 from urllib.parse import urlparse
 
@@ -16,6 +19,14 @@ from .security import (
     normalize_recording_url,
     sanitize_attributes,
     validate_recording_url,
+)
+
+# Same env-override convention as api.py's FUSION_STUDIO_DB: default to a
+# tempdir subfolder, overridable for deployments that want evidence on a
+# durable/shared volume. Screenshots are diagnostic-only evidence, never
+# consulted by locator resolution or scoring.
+EVIDENCE_ROOT = os.environ.get(
+    "FUSION_STUDIO_EVIDENCE_DIR", os.path.join(tempfile.gettempdir(), "fusion-test-studio-evidence")
 )
 
 
@@ -354,6 +365,11 @@ class _ManagedBrowserPlaybackDriver:
         self.enable_healing = enable_healing
         self.production_environment = production_environment
         self.healing_events: List[Any] = []  # HealingProposal objects, one per rediscovery attempt (any disposition)
+        # One evidence subfolder per driver instance (== one case's playback
+        # session): a UUID here rather than the eventual manager-assigned
+        # run_id, since that id isn't known until after this driver returns
+        # (see manager.py's run()/run_case(), which mint it from the result).
+        self._evidence_key = uuid.uuid4().hex[:12]
 
     def _route_request(self, route):
         request = route.request
@@ -617,7 +633,25 @@ class _ManagedBrowserPlaybackDriver:
         self.healing_events.append(proposal)
         return proposal
 
+    def _capture_evidence(self, step_id: str) -> Optional[str]:
+        """Best-effort post-step screenshot for audit evidence. Diagnostic
+        only -- a capture failure (page mid-navigation, closed context, etc.)
+        must never fail the step itself, so any exception here is swallowed
+        and simply yields no evidence for this step. Returns a path relative
+        to EVIDENCE_ROOT (never an absolute path -- keeps the stored run JSON
+        portable across machines/containers), or None if capture failed.
+        """
+        try:
+            relative = f"{self._evidence_key}/{step_id}.png"
+            absolute = os.path.join(EVIDENCE_ROOT, relative)
+            os.makedirs(os.path.dirname(absolute), exist_ok=True)
+            self.page.screenshot(path=absolute)
+            return relative
+        except Exception:
+            return None
+
     def execute(self, step) -> StepResult:
+        start = time.monotonic()
         try:
             violations_before = len(self.policy_violations)
             if step.action == "NAVIGATE":
@@ -626,7 +660,9 @@ class _ManagedBrowserPlaybackDriver:
                 self.page.goto(url)
                 host = urlparse(url).hostname or ""
                 if host and host not in self.visited_hosts:self.visited_hosts.append(host)
-                return StepResult(step.step_id, "PASSED", "navigation", f"Opened {host}")
+                screenshot = self._capture_evidence(step.step_id)
+                duration_ms = (time.monotonic() - start) * 1000
+                return StepResult(step.step_id, "PASSED", "navigation", f"Opened {host}", screenshot, duration_ms)
             healed_this_step = False
             try:
                 candidate_used, candidate_index, original_count = self._resolve_and_act(step)[1:]
@@ -648,9 +684,15 @@ class _ManagedBrowserPlaybackDriver:
                 message = "Completed with governed locator recovery; review suggested"
             else:
                 message = "Completed"
-            return StepResult(step.step_id, "PASSED", f"{candidate_used.strategy}:{candidate_used.value}", message)
+            screenshot = self._capture_evidence(step.step_id)
+            duration_ms = (time.monotonic() - start) * 1000
+            return StepResult(step.step_id, "PASSED", f"{candidate_used.strategy}:{candidate_used.value}", message,
+                               screenshot, duration_ms)
         except Exception as exc:
-            return StepResult(step.step_id, "FAILED", "", f"{type(exc).__name__}: {str(exc)[:300]}")
+            screenshot = self._capture_evidence(step.step_id)
+            duration_ms = (time.monotonic() - start) * 1000
+            return StepResult(step.step_id, "FAILED", "", f"{type(exc).__name__}: {str(exc)[:300]}",
+                               screenshot, duration_ms)
 
     def close(self):
         try:self.context.close();self.browser.close()
