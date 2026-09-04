@@ -29,7 +29,18 @@ pip install -r fusion_test_studio/requirements.txt
 uvicorn fusion_test_studio.api:app --port 8090
 ```
 
-Open `http://localhost:8090`. Install the optional Playwright dependency and
-Chromium runtime only when connecting the managed recorder to a permitted test
-environment. Simulated runs are labeled and never count as verified evidence.
+Provision and verify the managed Chromium runtime:
 
+```bash
+.venv/bin/playwright install chromium
+RUN_PLAYWRIGHT_TESTS=true .venv/bin/python -m unittest \
+  fusion_test_studio.tests.test_browser_runtime -v
+```
+
+Open `http://localhost:8090`. Simulated runs are labelled and never count as
+verified evidence.
+
+Commercial deployment will bundle this runtime inside the InfoBeans execution
+agent. Customers should install the signed agent/desktop package, not Python,
+pip, or Playwright directly. Browser versions and updates remain controlled by
+the agent release lifecycle.

@@ -40,6 +40,9 @@ Recorder -> immutable events -> Normalizer -> semantic flow
    overwrites the governed locator history.
 7. Published reports are immutable manifests over exact plan, suite, case,
    flow, run, environment, and evidence versions.
+8. Playwright is an internal implementation dependency. Product distribution
+   bundles Chromium and the runtime in a signed execution agent; end users are
+   never expected to install developer tooling.
 
 ## Deferred after TM-0
 
@@ -49,4 +52,3 @@ Recorder -> immutable events -> Normalizer -> semantic flow
 - suite/plan scheduler and parallel execution workers;
 - governed self-healing implementation;
 - portal import adapter and Knowledge Graph lineage.
-
