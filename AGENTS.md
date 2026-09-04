@@ -561,6 +561,32 @@ POST /api/copilot/chat  (session-based — create/resume via POST /api/copilot/s
 
 ## Design System (InfoBeans)
 
+### Portal product shell and Release Assurance workspace (Packet UX-1)
+
+Every production page sits inside the shared product shell defined by
+`static/pages/product-shell.js` and `static/style.css`. The shell provides the
+current workspace/page label, project/release/environment context controls,
+and an authorization-aware command palette. Sidebar sections are organized by
+customer workflow: Overview, Design & Build, Release Assurance, Knowledge &
+Insight, Execution, and Platform. Keep page-specific behavior in its existing
+module; the shell is navigation/context chrome and is never an authorization
+boundary. Initialize it after `_applyFeatureScope()` so scoped accounts show
+the page they actually land on.
+
+The existing Release Intelligence (`page-platform-intel`), Taxonomy Coverage
+(`page-taxonomy-coverage`), and Automation (`page-automation`) surfaces form
+one customer journey in the frontend: release decision → business-process
+coverage → automation operations. They share the `assurance-page` and
+`assurance-journey` primitives in `static/style.css`; keep their underlying
+API contracts and evidence semantics independent.
+
+UI composition must not manufacture unavailable product evidence. In
+particular, customer applicability still comes from Impact Analysis, taxonomy
+coverage is not a project-scoped taxonomy/KG bridge, and automation execution
+evidence must retain the fail-closed states established in ADR-085. Any future
+process map, recommendation, or live-run visualization must use governed data
+or display an explicit unavailable/unassessed state.
+
 | Token | Value | Usage |
 |---|---|---|
 | `--ib-red` | `#ea1b3d` | Primary brand, CTA buttons |

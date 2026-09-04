@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=20260806l" />
+<link rel="stylesheet" href="style.css?v=20260904a" />
 </head>
 <body>
 
@@ -49,14 +49,14 @@
 
   <div class="sidebar-divider"></div>
 
-  <div class="sidebar-section-label">WORKSPACE</div>
+  <div class="sidebar-section-label">OVERVIEW</div>
   <a class="nav-item" onclick="navigateTo('projects'); pdInit();" data-page="projects">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 7v13h18V7"/><path d="M3 7l2-4h14l2 4"/><path d="M9 11h6"/></svg>
     Projects
   </a>
 
   <div class="sidebar-divider"></div>
-  <div class="sidebar-section-label">GENERATE</div>
+  <div class="sidebar-section-label">DESIGN &amp; BUILD</div>
   <a class="nav-item active" onclick="navigateTo('testgen')" data-page="testgen">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/></svg>
     Generate Test Cases
@@ -87,20 +87,32 @@
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/><line x1="7" y1="8" x2="7" y2="13"/><line x1="12" y1="6" x2="12" y2="13"/><line x1="17" y1="10" x2="17" y2="13"/></svg>
     Test Estimation
   </a>
+  <a class="nav-item" onclick="navigateTo('flow-builder'); fbInit();" data-page="flow-builder">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><path d="M10 6.5h4a2 2 0 012 2V14"/><path d="M14 17.5H10a2 2 0 01-2-2V10"/></svg>
+    Flow Builder
+  </a>
 
   <div class="sidebar-divider"></div>
-  <div class="sidebar-section-label">RELEASE</div>
+  <div class="sidebar-section-label">RELEASE ASSURANCE</div>
   <a class="nav-item" onclick="navigateTo('impact')" data-page="impact">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
     Oracle Release Analysis
   </a>
   <a class="nav-item" onclick="navigateTo('platform-intel'); platformIntelInit();" data-page="platform-intel">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-    Release Intelligence
+    Release Command Centre
+  </a>
+  <a class="nav-item" onclick="navigateTo('taxonomy-coverage'); platformTaxonomyCoverageInit();" data-page="taxonomy-coverage">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3v18h18"/><path d="M18.7 8l-5.1 5.2-2.8-2.7L7 14.3"/></svg>
+    Business Process Coverage
+  </a>
+  <a class="nav-item" onclick="navigateTo('automation'); automationInit();" data-page="automation">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+    Automation Operations
   </a>
 
   <div class="sidebar-divider"></div>
-  <div class="sidebar-section-label">KNOWLEDGE</div>
+  <div class="sidebar-section-label">KNOWLEDGE &amp; INSIGHT</div>
   <a class="nav-item" onclick="navigateTo('copilot'); copilotInit();" data-page="copilot">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><line x1="9" y1="10" x2="15" y2="10"/><line x1="12" y1="7" x2="12" y2="13"/></svg>
     Implementation Copilot
@@ -117,24 +129,9 @@
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="M12 7v4M8.5 17l3.5-6M15.5 17l-3.5-6"/></svg>
     Knowledge Graph
   </a>
-  <a class="nav-item" onclick="navigateTo('taxonomy-coverage'); platformTaxonomyCoverageInit();" data-page="taxonomy-coverage">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3v18h18"/><path d="M18.7 8l-5.1 5.2-2.8-2.7L7 14.3"/></svg>
-    Taxonomy Coverage
-  </a>
 
   <div class="sidebar-divider"></div>
-  <div class="sidebar-section-label">AUTOMATION</div>
-  <a class="nav-item" onclick="navigateTo('automation'); automationInit();" data-page="automation">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
-    Test Automation &amp; Regression
-  </a>
-  <a class="nav-item" onclick="navigateTo('flow-builder'); fbInit();" data-page="flow-builder">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><path d="M10 6.5h4a2 2 0 012 2V14"/><path d="M14 17.5H10a2 2 0 01-2-2V10"/></svg>
-    Flow Builder
-  </a>
-
-  <div class="sidebar-divider"></div>
-  <div class="sidebar-section-label">ADMIN</div>
+  <div class="sidebar-section-label">PLATFORM</div>
   <a class="nav-item" onclick="navigateTo('platform-dash'); platformDashInit();" data-page="platform-dash">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
     Platform Dashboard
@@ -240,6 +237,36 @@
       <div id="auth-register-error" class="auth-error hidden"></div>
       <button type="submit" class="btn-primary auth-submit-btn" id="auth-register-btn">Create Account</button>
     </form>
+  </div>
+</div>
+
+<!-- ═════════════════════ SHARED PRODUCT CONTEXT BAR ════════════════════ -->
+<header class="product-topbar" id="product-topbar">
+  <div class="product-contexts" aria-label="Current product context">
+    <label class="product-context-control">
+      <span>Project</span>
+      <select id="product-project-context" aria-label="Current project"><option value="">All projects</option></select>
+    </label>
+    <label class="product-context-control product-release-context">
+      <span>Release</span>
+      <select id="product-release-context" aria-label="Current Oracle release">
+        <option value="AUTO">Auto</option><option value="26B">26B</option><option value="26C">26C</option><option value="26D">26D</option>
+      </select>
+    </label>
+    <div class="product-environment-context" id="product-environment-context" title="Environment context is shown when available">
+      <i></i><span>Environment not selected</span>
+    </div>
+    <button class="product-command-trigger" id="product-command-trigger" type="button" onclick="productCommandOpen()" aria-label="Search and navigate">
+      <span>Search pages and actions</span><kbd>⌘K</kbd>
+    </button>
+  </div>
+</header>
+
+<div class="product-command-overlay hidden" id="product-command-overlay" role="dialog" aria-modal="true" aria-label="Navigate the portal" onclick="if(event.target===this)productCommandClose()">
+  <div class="product-command-panel">
+    <div class="product-command-input-wrap"><span>⌕</span><input id="product-command-input" type="search" placeholder="Go to a page…" autocomplete="off" /></div>
+    <div id="product-command-results" class="product-command-results"></div>
+    <div class="product-command-footer">Enter to open · Esc to close</div>
   </div>
 </div>
 
@@ -2395,19 +2422,24 @@
      Frontend/demo-only. Data source: static/automation_data.js
      (AutomationDataProvider — mock data, no backend endpoints exist yet).
      ═══════════════════════════════════════════════════════════════════════ -->
-<div id="page-automation" class="page hidden">
+<div id="page-automation" class="page hidden assurance-page">
+  <nav class="assurance-journey" aria-label="Release assurance journey">
+    <button onclick="navigateTo('platform-intel');platformIntelInit()"><span>1</span> Release decision</button>
+    <button onclick="navigateTo('taxonomy-coverage');platformTaxonomyCoverageInit()"><span>2</span> Business process coverage</button>
+    <button class="active" aria-current="step"><span>3</span> Automation operations</button>
+  </nav>
   <div class="page-header">
     <div>
-      <div class="page-eyebrow">Quality Engineering</div>
-      <h1 class="page-title">Test Automation &amp; Regression Assurance</h1>
-      <p class="page-subtitle">Automated testing and continuous regression validation for Oracle Fusion applications.</p>
+      <div class="page-eyebrow">Automation Operations</div>
+      <h1 class="page-title">Test Automation &amp; Regression Control Centre</h1>
+      <p class="page-subtitle">See what is ready, what is running, and what needs attention before release sign-off.</p>
     </div>
   </div>
 
   <!-- ═══ DASHBOARD (always visible, top of page) ═══ -->
 
   <!-- Hero: project summary -->
-  <div class="card" id="automation-summary-bar" style="display:flex;flex-wrap:wrap;gap:28px;border-top:3px solid var(--ib-charcoal)">
+  <div class="card assurance-context-strip" id="automation-summary-bar" style="display:flex;flex-wrap:wrap;gap:28px">
     <div style="color:var(--ib-text-2);font-size:13px">Loading…</div>
   </div>
 
@@ -2427,17 +2459,25 @@
   </div>
 
   <!-- Executive KPI row -->
-  <div class="stats-row" id="automation-kpi-row" style="grid-template-columns:repeat(auto-fill,minmax(150px,1fr));margin-top:14px"></div>
+  <div class="stats-row assurance-metrics" id="automation-kpi-row" style="grid-template-columns:repeat(auto-fill,minmax(150px,1fr));margin-top:14px"></div>
+
+  <!-- Environment readiness (Packet UX-1 Part 2, Packet A) — real environment_profiles
+       data (is_active / approval_expires_at / allowed_adapter), never surfaced in any
+       UI before this. Hidden entirely for the sample-data path (no project context). -->
+  <div class="card assurance-workspace hidden" id="automation-environment-card" style="margin-top:14px">
+    <div class="assurance-section-heading"><span class="assurance-section-index">01</span><div><div class="card-title">Environment readiness</div><p>Environments that can back real execution evidence, and what's blocking the rest.</p></div></div>
+    <div id="automation-environment-list"><div style="color:var(--ib-text-2);font-size:13px">Loading…</div></div>
+  </div>
 
   <!-- Active Automation Suites (Phase 5) -->
-  <div class="card" id="automation-suites-card" style="margin-top:14px">
-    <div class="card-title" style="margin-bottom:10px">Active Automation Suites</div>
+  <div class="card assurance-workspace" id="automation-suites-card" style="margin-top:14px">
+    <div class="assurance-section-heading"><span class="assurance-section-index">02</span><div><div class="card-title">Active automation suites</div><p>Release-aligned suites, readiness and latest execution evidence. Click a suite for its full operations detail.</p></div></div>
     <div id="automation-suites-list"><div style="color:var(--ib-text-2);font-size:13px">Loading…</div></div>
   </div>
 
   <!-- ═══ RUN HISTORY (always visible, directly under the dashboard) ═══ -->
-  <div class="card" style="margin-top:14px">
-    <div class="card-title" style="margin-bottom:10px">Run History <span style="font-weight:400;color:var(--ib-text-2);font-size:12px">&mdash; most recent execution first</span></div>
+  <div class="card assurance-workspace" style="margin-top:14px">
+    <div class="assurance-section-heading"><span class="assurance-section-index">03</span><div><div class="card-title">Execution history</div><p>Most recent evidence first. Simulated, attempted and verified runs remain distinct.</p></div></div>
     <div style="overflow:auto;max-height:520px;border:1px solid var(--border);border-radius:6px">
       <table class="tc-steps-table" style="width:100%">
         <thead>
@@ -2521,6 +2561,37 @@
   </div>
 
 </div><!-- /page-automation -->
+
+<!-- Suite Operations Inspector (Packet UX-1 Part 2, Packet A) — real per-suite
+     failure-triage, evidence-state distribution, and pass-rate trend, fetched
+     lazily from GET .../automation-suites/{id}/operations only when opened. -->
+<div class="product-command-overlay hidden" id="automation-inspector-overlay" role="dialog" aria-modal="true" aria-label="Suite operations detail" onclick="if(event.target===this)automationInspectorClose()">
+  <div class="assurance-inspector-panel">
+    <div class="assurance-inspector-header">
+      <div>
+        <div class="assurance-inspector-eyebrow">Suite operations</div>
+        <strong id="automation-inspector-title">Suite</strong>
+      </div>
+      <button class="assurance-inspector-close" onclick="automationInspectorClose()" aria-label="Close">&times;</button>
+    </div>
+    <div class="input-toggle" style="margin:14px 20px 0;flex-wrap:wrap">
+      <button class="toggle-btn active" id="automation-inspector-tab-overview" onclick="automationInspectorTab('overview')">Overview</button>
+      <button class="toggle-btn" id="automation-inspector-tab-tests" onclick="automationInspectorTab('tests')">Tests</button>
+      <button class="toggle-btn" id="automation-inspector-tab-evidence" onclick="automationInspectorTab('evidence')">Evidence</button>
+      <button class="toggle-btn" id="automation-inspector-tab-failures" onclick="automationInspectorTab('failures')">Failure Triage</button>
+      <button class="toggle-btn" id="automation-inspector-tab-history" onclick="automationInspectorTab('history')">Run History</button>
+      <button class="toggle-btn" id="automation-inspector-tab-actions" onclick="automationInspectorTab('actions')">Actions</button>
+    </div>
+    <div class="assurance-inspector-body">
+      <div id="automation-inspector-panel-overview"></div>
+      <div id="automation-inspector-panel-tests" class="hidden"></div>
+      <div id="automation-inspector-panel-evidence" class="hidden"></div>
+      <div id="automation-inspector-panel-failures" class="hidden"></div>
+      <div id="automation-inspector-panel-history" class="hidden"></div>
+      <div id="automation-inspector-panel-actions" class="hidden"></div>
+    </div>
+  </div>
+</div>
 
 
 <!-- ─────────────── PAGE: FLOW BUILDER (Wave 3 Packet 3.5) ─────────────── -->
@@ -2809,6 +2880,11 @@
     <span class="platform-legend-dot strong"></span><span style="font-size:11px;color:#166534">Strong&nbsp;(10+ TCs)</span>&nbsp;&nbsp;
     <span class="platform-legend-dot partial"></span><span style="font-size:11px;color:#854d0e">Partial&nbsp;(3–9 TCs)</span>&nbsp;&nbsp;
     <span class="platform-legend-dot gap"></span><span style="font-size:11px;color:#991b1b">Gap&nbsp;(&lt;3 TCs)</span>
+  </div>
+
+  <div class="assurance-honesty-note">
+    <strong>Coverage is evidence-based.</strong>
+    A process is covered only when a governed test relationship exists. Missing assessment and confirmed coverage gaps remain separate.
   </div>
 
   <!-- Entity browser — full width -->
@@ -3138,12 +3214,17 @@
 
 
 <!-- ─────────────── PAGE: TAXONOMY COVERAGE ─────────────── -->
-<div id="page-taxonomy-coverage" class="page hidden">
+<div id="page-taxonomy-coverage" class="page hidden assurance-page">
+  <nav class="assurance-journey" aria-label="Release assurance journey">
+    <button onclick="navigateTo('platform-intel');platformIntelInit()"><span>1</span> Release decision</button>
+    <button class="active" aria-current="step"><span>2</span> Business process coverage</button>
+    <button onclick="navigateTo('automation');automationInit()"><span>3</span> Automation operations</button>
+  </nav>
   <div class="page-header">
     <div>
-      <div class="page-eyebrow">Process Taxonomy</div>
-      <h1 class="page-title">Taxonomy Coverage</h1>
-      <p class="page-subtitle">Does every L3 business process in the taxonomy have an SME-approved test case yet?</p>
+      <div class="page-eyebrow">Business Process Coverage</div>
+      <h1 class="page-title">Where release changes land, and what protects them</h1>
+      <p class="page-subtitle">Trace coverage from Oracle pillar to governed process and test evidence without treating unassessed scope as a gap.</p>
     </div>
     <button class="btn-outline" style="align-self:flex-start" onclick="platformTaxonomyCoverageRefresh()">&#8635; Refresh</button>
   </div>
@@ -3160,28 +3241,54 @@
   </div>
 
   <!-- L0 pillar tree — expandable to L1 > L2 > L3 -->
-  <div class="card" style="margin-top:14px">
-    <div class="card-title" style="margin-bottom:12px">Pillars (L0)</div>
+  <div class="card assurance-workspace" style="margin-top:14px">
+    <div class="assurance-section-heading"><span class="assurance-section-index">01</span><div><div class="card-title">Process coverage by pillar</div><p>Expand a pillar to inspect its governed L1–L3 process coverage.</p></div></div>
     <div id="tax-cov-tree">
       <div style="color:var(--ib-text-2);font-size:13px">Loading taxonomy coverage…</div>
+    </div>
+  </div>
+
+  <!-- Project-scoped process map + OTM scenario classification (Packet UX-1
+       Part 2, Packet B) — the pillar tree above is global/platform-wide (no
+       taxonomy<->Knowledge Graph bridge exists yet to scope it per project);
+       this section is the real per-project connection this page was missing:
+       the existing graph-native process map (already used elsewhere via
+       pmOpenForProject()) and the OTM Scenario Library's real classification
+       totals. Deliberately NOT a branching Pillar->Module tree and NOT a
+       governed "18 of 24 covered" figure — neither exists in this codebase
+       today; see CLAUDE.md's Business Process Coverage note. -->
+  <div class="card assurance-workspace" style="margin-top:14px">
+    <div class="assurance-section-heading"><span class="assurance-section-index">02</span><div><div class="card-title">Project process coverage</div><p>Real per-project process nodes and governed scenario classification — select a project to connect this view to it.</p></div></div>
+    <div style="max-width:320px;margin-bottom:14px">
+      <select id="tax-cov-project-select" class="field-input" onchange="_taxCovProjectSelected(this.value)">
+        <option value="">Select a project…</option>
+      </select>
+    </div>
+    <div id="tax-cov-project-section">
+      <div class="assurance-inspector-empty">Select a project above to see its process map and scenario classification.</div>
     </div>
   </div>
 </div><!-- /page-taxonomy-coverage -->
 
 
 <!-- ─────────────── PAGE: RELEASE INTELLIGENCE ─────────────── -->
-<div id="page-platform-intel" class="page hidden">
+<div id="page-platform-intel" class="page hidden assurance-page">
+  <nav class="assurance-journey" aria-label="Release assurance journey">
+    <button class="active" aria-current="step"><span>1</span> Release decision</button>
+    <button onclick="navigateTo('taxonomy-coverage');platformTaxonomyCoverageInit()"><span>2</span> Business process coverage</button>
+    <button onclick="navigateTo('automation');automationInit()"><span>3</span> Automation operations</button>
+  </nav>
   <div class="page-header">
     <div>
-      <div class="page-eyebrow">Oracle Release Comparison Engine</div>
-      <h1 class="page-title">Release Intelligence</h1>
-      <p class="page-subtitle">Compare any two Oracle Fusion releases — module deltas, severity breakdown, AI agent changes, and upgrade complexity score</p>
+      <div class="page-eyebrow">Release Command Centre</div>
+      <h1 class="page-title">Understand the release. Decide what to test.</h1>
+      <p class="page-subtitle">Compare Oracle releases, isolate material change, and move directly into business-process coverage and regression assurance.</p>
     </div>
   </div>
 
   <!-- Compare controls -->
-  <div class="card">
-    <div class="card-title" style="margin-bottom:14px">Compare Releases</div>
+  <div class="card assurance-decision-card">
+    <div class="assurance-section-heading"><span class="assurance-section-index">01</span><div><div class="card-title">Choose the release window</div><p>Start with Oracle's published changes. Customer applicability is established separately through Impact Analysis.</p></div></div>
     <div style="display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap">
       <div class="field-group" style="flex:0 0 180px">
         <label class="field-label">From Release</label>
@@ -3206,6 +3313,13 @@
 
   <!-- Delta results -->
   <div id="intel-results" class="hidden">
+    <div class="assurance-next-action">
+      <div><strong>Release comparison complete</strong><span>Move from Oracle-published change into customer-specific impact and governed test coverage.</span></div>
+      <div class="assurance-next-actions">
+        <button class="btn-outline" onclick="navigateTo('impact')">Analyse customer impact</button>
+        <button class="btn-primary" onclick="navigateTo('taxonomy-coverage');platformTaxonomyCoverageInit()">Review process coverage</button>
+      </div>
+    </div>
     <!-- Summary stats bar + download -->
     <div style="display:flex;align-items:center;justify-content:space-between;margin-top:16px;gap:12px;flex-wrap:wrap">
       <div class="stats-row" id="intel-summary-stats" style="grid-template-columns:repeat(auto-fill,minmax(140px,1fr));flex:1"></div>
@@ -3219,7 +3333,7 @@
       <!-- Left: all module deltas with filter -->
       <div class="card">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
-          <div class="card-title">Module-Level Deltas</div>
+          <div class="card-title">Changes requiring review</div>
           <span id="intel-module-count" style="font-size:12px;color:var(--ib-text-2)"></span>
         </div>
         <!-- Severity filter tabs -->
@@ -3353,10 +3467,11 @@
 </main>
 
 <script src="automation_data.js?v=20260731a"></script>
-<script src="portal.js?v=20260901d"></script>
+<script src="portal.js?v=20260904b"></script>
 <script src="pages/flow-builder.js?v=20260826b"></script>
 <script src="pages/impact-detail.js?v=20260901b"></script>
 <script src="pages/regression-suite-review.js?v=20260901c"></script>
+<script src="pages/product-shell.js?v=20260903c"></script>
 
 <!-- ─── Navigation Warning Modal ─────────────────────────────────── -->
 <div id="nav-warn-modal" class="modal-overlay hidden">

@@ -1012,6 +1012,29 @@ async def init_db() -> None:
         except Exception:
             pass
 
+        # Safe migration: suite_id (Packet UX-1 Part 2, Automation Operations) — unlike
+        # suite_run_id above (a random per-batch id, overwritten on the suite's next run
+        # with no history retained), this column persists which automation_suites row a
+        # run belongs to for the LIFE of the row, so a real pass-rate-over-time trend can
+        # be queried later without reconstructing suite membership from scratch each time.
+        # NULL for every pre-existing row and every non-suite (single-test) run; only runs
+        # queued via POST .../automation-suites/{id}/run set it going forward — there is no
+        # way to backfill which suite a historical run belonged to, so trend queries only
+        # ever cover runs from this migration onward, and must show an honest "not enough
+        # run history yet" state rather than a fabricated backfilled trend.
+        try:
+            await conn.execute("ALTER TABLE execution_runs ADD COLUMN suite_id INTEGER")
+            await conn.commit()
+        except Exception:
+            pass
+        try:
+            await conn.execute(
+                "CREATE INDEX IF NOT EXISTS idx_er_suite_id ON execution_runs(suite_id, started_at DESC)"
+            )
+            await conn.commit()
+        except Exception:
+            pass
+
         # Safe migration: release_phase (Phase 9) — 'pre_release' or 'post_release',
         # resolved once at run-creation time from the project's go_live_date (never
         # recomputed on read, so an old run's phase never silently flips after
@@ -3527,6 +3550,16 @@ async def set_run_suite_run_id(run_id: str, suite_run_id: str) -> None:
         await conn.commit()
 
 
+async def set_run_suite_id(run_id: str, suite_id: int) -> None:
+    """Tags one execution_runs row with the automation_suites row it belongs to,
+    persisting past what suite_run_id/automation_suites.last_run_id retain (see the
+    suite_id migration note above) so get_suite_pass_rate_trend() can find every
+    historical run for a suite, not just its most recent one."""
+    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
+        await conn.execute("UPDATE execution_runs SET suite_id=? WHERE run_id=?", (suite_id, run_id))
+        await conn.commit()
+
+
 async def complete_execution_run(run_id: str, overall_status: str, page_url: str = "",
                                    observed_message: str = "", failure_classification: Optional[str] = None,
                                    failure_classification_source: str = "SYSTEM",
@@ -3746,6 +3779,17 @@ async def _derive_execution_evidence(conn, suite_run_id: str, project_id: str = 
         (suite_run_id,),
     ) as cur:
         rows = await cur.fetchall()
+    return await _classify_execution_rows(conn, [dict(r) for r in rows], project_id,
+                                           label=suite_run_id)
+
+
+async def _classify_execution_rows(conn, rows: list, project_id: str = "", label: str = "") -> str:
+    """The exact 6-state rule set documented on `_derive_execution_evidence()` above,
+    factored out so it can be applied to an arbitrary row set — a whole suite-run
+    batch (the original caller) or a single execution_runs row (one test's latest
+    run, used by `get_suite_evidence_distribution()` to classify suite members
+    individually rather than as one all-or-nothing batch verdict). Behavior for the
+    original batch call site is unchanged: this is the same logic, not a rewrite."""
     if not rows:
         return "NOT_YET_RUN"
     adapters = {r["adapter"] for r in rows}
@@ -3792,7 +3836,7 @@ async def _derive_execution_evidence(conn, suite_run_id: str, project_id: str = 
             if not verified_any:
                 return "REAL_EXECUTION_ATTEMPT"
     except Exception as e:
-        logger.warning("_derive_execution_evidence: evidence verification failed for %s: %s", suite_run_id, e)
+        logger.warning("_classify_execution_rows: evidence verification failed for %s: %s", label, e)
         return "REAL_EXECUTION_ATTEMPT"  # verification itself failing must never be read as confirmed evidence
 
     # Third follow-up review item #2 — artifact integrity alone is not
@@ -3822,6 +3866,106 @@ async def get_automation_suite(project_id: int, suite_id: int) -> Optional[dict]
         ) as cur:
             row = await cur.fetchone()
             return dict(row) if row else None
+
+
+# Groups automation/runner.py::classify_failure()'s real, deterministic
+# per-run classification (FAILURE_CLASSIFICATION_RULES) into the 3 triage
+# buckets an operator actually acts on differently. UNKNOWN and any future
+# classification this map doesn't recognize fall into "Needs review" —
+# never silently folded into one of the 2 named buckets just to avoid an
+# empty-looking group.
+_FAILURE_CAUSE_GROUPS = {
+    "AUTOMATION_LOCATOR": "Mapping issue",
+    "AUTOMATION_TIMING": "Mapping issue",
+    "ENVIRONMENT": "Environment mismatch",
+    "ACCESS_OR_ROLE": "Environment mismatch",
+    "CONFIGURATION": "Environment mismatch",
+    "EXPECTED_BEHAVIOR_CHANGED": "Real failure",
+}
+_FAILURE_CAUSE_FALLBACK = "Needs review"
+
+
+async def get_suite_failure_triage(project_id: int, suite_id: int) -> dict:
+    """Groups the suite's LAST run's failed/errored/aborted executions by likely
+    cause, using the real failure_classification recorded per run
+    (automation/runner.py::classify_failure — never a fabricated classifier).
+    Returns {"suite_run_id": ..., "groups": [{"cause": ..., "count": ..., "runs": [...]}]}
+    or {"suite_run_id": None, "groups": []} if the suite has never run or its last
+    run had no failures."""
+    suite = await get_automation_suite(project_id, suite_id)
+    if not suite or not suite.get("last_run_id"):
+        return {"suite_run_id": None, "groups": []}
+    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
+        conn.row_factory = aiosqlite.Row
+        async with conn.execute("""
+            SELECT run_id, tc_id, tc_entity_id, overall_status, failure_classification, observed_message
+            FROM execution_runs
+            WHERE suite_run_id=? AND overall_status IN ('FAILED','ERROR','ABORTED')
+        """, (suite["last_run_id"],)) as cur:
+            failed = [dict(r) for r in await cur.fetchall()]
+    grouped: dict = {}
+    for r in failed:
+        cause = _FAILURE_CAUSE_GROUPS.get(r["failure_classification"] or "", _FAILURE_CAUSE_FALLBACK)
+        grouped.setdefault(cause, []).append(r)
+    groups = [{"cause": cause, "count": len(runs), "runs": runs} for cause, runs in grouped.items()]
+    groups.sort(key=lambda g: -g["count"])
+    return {"suite_run_id": suite["last_run_id"], "groups": groups}
+
+
+async def get_suite_evidence_distribution(project_id: int, suite_id: int) -> dict:
+    """Classifies each member test's contribution to the suite's LAST run
+    INDIVIDUALLY (via _classify_execution_rows on a single-row list), unlike
+    get_automation_suites()'s suite["execution_evidence"] which is one all-or-
+    nothing verdict across the whole batch. Returns a real distribution across
+    the 6 states, e.g. {"REAL_EXECUTION_EVIDENCE": 6, "REAL_EXECUTION_ATTEMPT": 2,
+    "MOCK_SIMULATION": 1} — never a fabricated/illustrative count."""
+    suite = await get_automation_suite(project_id, suite_id)
+    if not suite or not suite.get("last_run_id"):
+        return {"suite_run_id": None, "total": 0, "distribution": {}}
+    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
+        conn.row_factory = aiosqlite.Row
+        async with conn.execute(
+            "SELECT run_id, adapter, trace_path, completed_at, overall_status, environment "
+            "FROM execution_runs WHERE suite_run_id=?",
+            (suite["last_run_id"],),
+        ) as cur:
+            rows = [dict(r) for r in await cur.fetchall()]
+        distribution: dict = {}
+        for row in rows:
+            state = await _classify_execution_rows(conn, [row], str(project_id), label=row["run_id"])
+            distribution[state] = distribution.get(state, 0) + 1
+    return {"suite_run_id": suite["last_run_id"], "total": len(rows), "distribution": distribution}
+
+
+async def get_suite_pass_rate_trend(project_id: int, suite_id: int, limit: int = 10) -> dict:
+    """Real pass-rate-over-time, scoped to runs tagged with this suite via the
+    suite_id column (set_run_suite_id — see its migration note above). Only
+    covers runs queued through POST .../automation-suites/{id}/run AFTER that
+    migration landed; older suite runs have suite_id=NULL and are invisible to
+    this query. Returns {"points": [{"suite_run_id","started_at","passed","failed",
+    "blocked","total","pass_rate"}], "has_sufficient_history": bool} — the caller
+    must render an honest "not enough run history yet" state when
+    has_sufficient_history is False rather than drawing a 1-point trend line."""
+    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
+        conn.row_factory = aiosqlite.Row
+        async with conn.execute("""
+            SELECT suite_run_id, MIN(started_at) AS started_at,
+                   SUM(CASE WHEN overall_status='PASSED' THEN 1 ELSE 0 END) AS passed,
+                   SUM(CASE WHEN overall_status IN ('FAILED','ERROR','ABORTED') THEN 1 ELSE 0 END) AS failed,
+                   SUM(CASE WHEN overall_status NOT IN ('PASSED','FAILED','ERROR','ABORTED') THEN 1 ELSE 0 END) AS blocked,
+                   COUNT(*) AS total
+            FROM execution_runs
+            WHERE project_id=? AND suite_id=? AND suite_run_id IS NOT NULL
+            GROUP BY suite_run_id
+            ORDER BY started_at DESC
+            LIMIT ?
+        """, (project_id, suite_id, limit)) as cur:
+            rows = [dict(r) for r in await cur.fetchall()]
+    points = [
+        {**r, "pass_rate": round(r["passed"] / r["total"], 4) if r["total"] else None}
+        for r in reversed(rows)  # oldest first, for a left-to-right trend line
+    ]
+    return {"points": points, "has_sufficient_history": len(points) >= 2}
 
 
 async def get_suite_member_definitions(suite_id: int) -> list:

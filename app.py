@@ -5544,14 +5544,29 @@ async def copilot_attention_queue(
     current_user: dict = Depends(get_current_user),
 ):
     """Deterministic project attention queue (core/evidence_engine.py) —
-    fixed severity ordering, no scoring, every item traces to real rows."""
+    fixed severity ordering, no scoring, every item traces to real rows.
+    Packet UX-1 Part 2 Packet C (2026-09) merged in the release-assurance
+    half (environment blockers, automation-suite execution failures) —
+    get_project_attention_queue() itself is unchanged (sync, KG-backed,
+    test-case/requirement level only); get_release_assurance_attention_items()
+    covers what it structurally cannot, and this route is the one place the
+    two lists are combined and re-sorted by the shared _SEVERITY_RANK table."""
     project = await _db.get_project_for_user(project_id, current_user)
     if not project:
         raise HTTPException(404, "Project not found")
     if not settings.enable_evidence_engine:
         return {"items": []}
-    from core.evidence_engine import get_project_attention_queue
-    items = await asyncio.to_thread(get_project_attention_queue, str(project_id), project_id)
+    from core.evidence_engine import get_project_attention_queue, get_release_assurance_attention_items, _SEVERITY_RANK
+    kg_items, release_items = await asyncio.gather(
+        asyncio.to_thread(get_project_attention_queue, str(project_id), project_id),
+        get_release_assurance_attention_items(project_id),
+    )
+    items = release_items + kg_items
+    items.sort(key=lambda i: (
+        _SEVERITY_RANK.get(i["status"], 99),
+        0 if i["release_exposure"] else 1,
+        i["recency"],
+    ))
     return {"items": items}
 
 
@@ -5771,12 +5786,17 @@ class EnvironmentProfileCreate(BaseModel):
 @app.get("/api/copilot/projects/{project_id}/environments")
 async def copilot_list_environment_profiles(
     project_id: int,
+    active_only: bool = True,
     current_user: dict = Depends(get_current_user),
 ):
+    """Default unchanged (active_only=true, matching core.database.list_environment_profiles'
+    own default) — existing callers keep seeing only usable profiles. Pass
+    ?active_only=false to also see inactive/never-approved ones, as the Automation
+    Operations readiness panel does — it needs those to render them as blockers."""
     project = await _db.get_project_for_user(project_id, current_user)
     if not project:
         raise HTTPException(404, "Project not found")
-    profiles = await _db.list_environment_profiles(project_id)
+    profiles = await _db.list_environment_profiles(project_id, active_only=active_only)
     # credential_ref is a reference/id, never a secret value (enforced at
     # write time by this route's own validation below) — safe to include
     # in the response as-is, matching the exit proof's "references appear,
@@ -6591,6 +6611,10 @@ async def copilot_run_automation_suite(
         # complete_execution_run() only rewrites the terminal-status columns, so a
         # value set here survives to completion untouched.
         await _db.set_run_suite_run_id(run_id, suite_run_id)
+        # Also tag it with the suite itself (persists past this run being superseded
+        # as automation_suites.last_run_id) so get_suite_pass_rate_trend() can find
+        # this run later even after a newer suite run overwrites last_run_id.
+        await _db.set_run_suite_id(run_id, suite_id)
 
         job_id = str(uuid.uuid4())
         job = Job(job_id=job_id, job_type=JobType.AUTOMATED_EXECUTION,
@@ -6604,6 +6628,48 @@ async def copilot_run_automation_suite(
 
     logger.info(f"[Suite {suite_id}] Run {suite_run_id[:8]} queued {len(queued)} test(s)")
     return {"suite_run_id": suite_run_id, "test_count": len(queued), "queued": queued}
+
+
+@app.get("/api/copilot/projects/{project_id}/automation-suites/{suite_id}/operations")
+async def copilot_automation_suite_operations(
+    project_id: int,
+    suite_id: int,
+    current_user: dict = Depends(get_current_user),
+):
+    """Automation Operations inspector data for one suite: failure-triage groups
+    (real automation/runner.py failure_classification, bucketed into 3 causes),
+    a per-test evidence-state distribution across the suite's last run, and a
+    pass-rate trend across every run tagged with this suite (execution_runs.suite_id).
+    Kept out of GET .../automation-suites (the list route) deliberately — these are
+    3 extra queries per suite, only needed once a suite's inspector panel is opened,
+    not on every suite-list render."""
+    project = await _db.get_project_for_user(project_id, current_user)
+    if not project:
+        raise HTTPException(404, "Project not found")
+    suite = await _db.get_automation_suite(project_id, suite_id)
+    if not suite:
+        raise HTTPException(404, "Automation suite not found")
+    failure_triage, evidence_distribution, pass_rate_trend, members = await asyncio.gather(
+        _db.get_suite_failure_triage(project_id, suite_id),
+        _db.get_suite_evidence_distribution(project_id, suite_id),
+        _db.get_suite_pass_rate_trend(project_id, suite_id),
+        _db.get_suite_member_definitions(suite_id),
+    )
+    return {
+        "suite_id": suite_id,
+        "failure_triage": failure_triage,
+        "evidence_distribution": evidence_distribution,
+        "pass_rate_trend": pass_rate_trend,
+        # Trimmed — the inspector's Tests tab needs identity/status only, not
+        # each member's full steps_json (get_suite_member_definitions parses
+        # that for the /run route's own use, not for display here).
+        "members": [
+            {"tc_id": m["tc_id"], "tc_entity_id": m["tc_entity_id"],
+             "environment_binding": m["environment_binding"], "version": m["version"],
+             "status": m["status"]}
+            for m in members
+        ],
+    }
 
 
 # ── Chat session endpoints ────────────────────────────────────────────────────

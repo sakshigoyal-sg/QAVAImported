@@ -264,6 +264,10 @@ function _onAuthSuccess(user, savedKeys, savedProviders) {
   _updateSidebarUser(user);
   _updateSavedKeyBadges();
   _applyFeatureScope(user);
+  // Feature scoping can change the user's landing page. Initialize the shared
+  // product shell only after that navigation so its title/context matches the
+  // page that is actually visible on first paint.
+  if (typeof productShellInit === 'function') productShellInit(user);
   _hideAuthOverlay();
   _loadProjectOptions(document.getElementById('tg-project-select'));
   _loadProjectOptions(document.getElementById('vc-project-select'));
@@ -580,6 +584,7 @@ function _doNavigate(page) {
   if (navEl) navEl.classList.add('active');
 
   _currentPage = page;
+  if (typeof productShellPageChanged === 'function') productShellPageChanged(page);
 
   // Reset page state on navigate
   if (page === 'testgen') { if (typeof tgResetToIdle === 'function') tgResetToIdle(); }
@@ -7019,8 +7024,51 @@ async function automationInit() {
     document.getElementById('automation-tab-comparison')?.classList.add('hidden');
     document.getElementById('automation-tab-impacted')?.classList.add('hidden');
     automationTabSelect('coverage');
+    _automationRenderEnvironmentReadiness(window._automationProjectId);
   }
   automationRefresh();
+}
+
+// Environment readiness (Packet UX-1 Part 2, Packet A) — real environment_profiles
+// data, never surfaced anywhere before. active_only=false so an inactive or
+// never-approved profile still appears, as a blocker rather than being hidden.
+async function _automationRenderEnvironmentReadiness(projectId) {
+  const card = document.getElementById('automation-environment-card');
+  const list = document.getElementById('automation-environment-list');
+  if (!card || !list) return;
+  card.classList.remove('hidden');
+  try {
+    const res = await _apiFetch(`/api/copilot/projects/${projectId}/environments?active_only=false`);
+    if (!res.ok) throw new Error('environments fetch failed');
+    const profiles = await res.json();
+    if (!profiles.length) {
+      list.innerHTML = '<div style="color:var(--ib-text-2);font-size:13px">No environments configured for this project yet — real execution evidence requires at least one approved environment.</div>';
+      return;
+    }
+    const now = Date.now() / 1000;
+    const rows = profiles.map(p => {
+      if (!p.is_active) {
+        return `<div class="assurance-blocker-item"><span>&#9888;</span><div><strong>${escapeHtml(p.name)} not active</strong><span>Deactivated — no run against this environment can become verified evidence while it stays inactive.</span></div></div>`;
+      }
+      if (!p.approval_owner_id) {
+        return `<div class="assurance-blocker-item"><span>&#9888;</span><div><strong>${escapeHtml(p.name)} not yet approved</strong><span>Active but never explicitly approved — runs here record an attempt, not verified evidence, until an owner approves it.</span></div></div>`;
+      }
+      if (p.approval_expires_at && p.approval_expires_at < now) {
+        return `<div class="assurance-blocker-item"><span>&#9888;</span><div><strong>${escapeHtml(p.name)} approval expired</strong><span>Approval lapsed on ${new Date(p.approval_expires_at * 1000).toLocaleDateString()} — re-approve before new runs here can count as verified evidence.</span></div></div>`;
+      }
+      if (p.approval_expires_at) {
+        const daysLeft = Math.round((p.approval_expires_at - now) / 86400);
+        if (daysLeft <= 14) {
+          return `<div class="assurance-blocker-item"><span>&#9888;</span><div><strong>${escapeHtml(p.name)} approval expires in ${daysLeft} day${daysLeft === 1 ? '' : 's'}</strong><span>Plan re-approval before ${new Date(p.approval_expires_at * 1000).toLocaleDateString()} or verified-evidence runs will stop being possible here.</span></div></div>`;
+        }
+      }
+      return `<div class="assurance-ok-item"><span>&#10003;</span><strong>${escapeHtml(p.name)}</strong><span>Active &amp; approved &middot; ${escapeHtml(p.allowed_adapter || 'no adapter set')}</span></div>`;
+    });
+    list.innerHTML = rows.join('');
+  } catch (e) {
+    console.error('[automation] environment readiness fetch failed:', e);
+    list.innerHTML = '<div style="color:var(--ib-text-2);font-size:13px">Environment readiness unavailable right now.</div>';
+  }
 }
 
 // Builds a real-data object matching AutomationDataProvider's interface —
@@ -7268,6 +7316,12 @@ function automationRefresh() {
 
 // Active Automation Suites card (Phase 5) — real suites only; hidden for
 // the sample-data path since AutomationDataProvider has no suite concept.
+// Grouped by scope_label (the one real, human-authored grouping dimension
+// automation_suites actually carries — there is no release/process column
+// on this table to group by instead; a suite with no scope_label falls into
+// its own "Ungrouped" section rather than being silently merged into one).
+let _automationSuitesById = {};
+
 function _automationRenderSuitesList() {
   const card = document.getElementById('automation-suites-card');
   if (!card) return;
@@ -7277,24 +7331,232 @@ function _automationRenderSuitesList() {
   }
   card.classList.remove('hidden');
   const suites = _automationData.getRawSuites();
+  _automationSuitesById = {};
+  suites.forEach(s => { _automationSuitesById[s.id] = s; });
   const el = document.getElementById('automation-suites-list');
   if (!suites.length) {
     el.innerHTML = '<div style="color:var(--ib-text-2);font-size:13px">No automation suites configured for this project yet.</div>';
     return;
   }
-  el.innerHTML = suites.map(s => {
+  const groups = new Map();
+  suites.forEach(s => {
+    const key = s.scope_label || 'Ungrouped';
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(s);
+  });
+  const renderSuite = (s) => {
     const lastResult = s.last_result
       ? `${s.last_result.passed} Passed, ${s.last_result.failed} Failed${s.last_result.blocked ? `, ${s.last_result.blocked} Blocked` : ''}`
       : 'Not yet run';
+    const nameHtml = `<a href="javascript:void(0)" onclick="automationInspectorOpen(_automationSuitesById[${s.id}])" style="font-weight:600;font-size:14px;color:var(--ib-text);text-decoration:none;border-bottom:1px dashed var(--ib-text-2)">${escapeHtml(s.name)}</a>`;
     return `
     <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 8px;border-bottom:1px solid var(--ib-border);gap:12px">
       <div style="min-width:0;flex:1">
-        <div style="font-weight:600;font-size:14px">${escapeHtml(s.name)} ${_automationEvidenceBadge(s.execution_evidence)}</div>
-        <div style="font-size:12px;color:var(--ib-text-2)">${escapeHtml(s.description || s.scope_label || '')} &middot; ${s.test_count} test${s.test_count === 1 ? '' : 's'} &middot; Last result: ${escapeHtml(lastResult)}</div>
+        <div>${nameHtml} ${_automationEvidenceBadge(s.execution_evidence)}</div>
+        <div style="font-size:12px;color:var(--ib-text-2)">${escapeHtml(s.description || '')} &middot; ${s.test_count} test${s.test_count === 1 ? '' : 's'} &middot; Last result: ${escapeHtml(lastResult)}</div>
       </div>
       <button class="btn-primary" style="flex-shrink:0" onclick="_automationRunSuiteReal('${s.id}')">Run Suite</button>
     </div>`;
+  };
+  if (groups.size <= 1) {
+    // Only one scope in play — a group header would just repeat the same
+    // label on every row for no benefit.
+    el.innerHTML = suites.map(renderSuite).join('');
+  } else {
+    el.innerHTML = [...groups.entries()].map(([label, group]) => `
+      <div class="assurance-suite-group">
+        <div class="assurance-suite-group-label">${escapeHtml(label)}</div>
+        ${group.map(renderSuite).join('')}
+      </div>`).join('');
+  }
+}
+
+// ── Suite Operations Inspector (Packet UX-1 Part 2, Packet A) ──────────────
+// Real per-suite data only — failure-triage groups by the actual
+// automation/runner.py failure_classification, an individually-classified
+// evidence-state distribution (not one all-or-nothing badge), and a
+// pass-rate trend that only renders once 2+ suite_id-tagged runs exist.
+const _AUTOMATION_INSPECTOR_TABS = ['overview', 'tests', 'evidence', 'failures', 'history', 'actions'];
+let _automationInspectorData = null;
+let _automationInspectorSuite = null;
+
+async function automationInspectorOpen(suite) {
+  const overlay = document.getElementById('automation-inspector-overlay');
+  const title = document.getElementById('automation-inspector-title');
+  if (!overlay || !window._automationProjectId || !suite) return;
+  _automationInspectorSuite = suite;
+  title.textContent = suite.name || 'Suite';
+  overlay.classList.remove('hidden');
+  automationInspectorTab('overview');
+  _automationRenderInspectorOverview(); // suite fields are already in hand — no need to wait on the fetch
+  _AUTOMATION_INSPECTOR_TABS.forEach(t => {
+    if (t === 'overview') return;
+    document.getElementById(`automation-inspector-panel-${t}`).innerHTML =
+      '<div class="assurance-inspector-empty">Loading…</div>';
+  });
+  try {
+    const res = await _apiFetch(`/api/copilot/projects/${window._automationProjectId}/automation-suites/${suite.id}/operations`);
+    if (!res.ok) throw new Error('operations fetch failed');
+    _automationInspectorData = await res.json();
+  } catch (e) {
+    console.error('[automation] suite operations fetch failed:', e);
+    _automationInspectorData = null;
+    _AUTOMATION_INSPECTOR_TABS.forEach(t => {
+      if (t === 'overview') return;
+      document.getElementById(`automation-inspector-panel-${t}`).innerHTML =
+        '<div class="assurance-inspector-empty">Operations detail unavailable right now.</div>';
+    });
+    return;
+  }
+  _automationRenderInspectorTests();
+  _automationRenderInspectorEvidence();
+  _automationRenderInspectorFailures();
+  _automationRenderInspectorHistory();
+  _automationRenderInspectorActions();
+}
+
+function automationInspectorClose() {
+  document.getElementById('automation-inspector-overlay')?.classList.add('hidden');
+  _automationInspectorData = null;
+  _automationInspectorSuite = null;
+}
+
+function automationInspectorTab(tab) {
+  _AUTOMATION_INSPECTOR_TABS.forEach(t => {
+    document.getElementById(`automation-inspector-tab-${t}`)?.classList.toggle('active', t === tab);
+    document.getElementById(`automation-inspector-panel-${t}`)?.classList.toggle('hidden', t !== tab);
+  });
+}
+
+function _automationRenderInspectorOverview() {
+  const el = document.getElementById('automation-inspector-panel-overview');
+  const s = _automationInspectorSuite;
+  if (!el || !s) return;
+  const row = (label, value) => `
+    <div class="assurance-inspector-field"><span>${escapeHtml(label)}</span><strong>${escapeHtml(String(value))}</strong></div>`;
+  const lastResult = s.last_result
+    ? `${s.last_result.passed} passed, ${s.last_result.failed} failed${s.last_result.blocked ? `, ${s.last_result.blocked} blocked` : ''} of ${s.last_result.total}`
+    : 'Not yet run';
+  el.innerHTML = `
+    <p style="font-size:12.5px;color:var(--ib-text-2);margin:0 0 12px">${escapeHtml(s.description || 'No description recorded for this suite.')}</p>
+    <div class="assurance-inspector-fields">
+      ${row('Scope', s.scope_label || '—')}
+      ${row('Test count', s.test_count)}
+      ${row('Last result', lastResult)}
+      ${row('Last run', s.last_run ? new Date(s.last_run * 1000).toLocaleString() : '—')}
+      ${row('Created', s.created_at ? new Date(s.created_at * 1000).toLocaleDateString() : '—')}
+    </div>
+    <div style="margin-top:14px">${_automationEvidenceBadge(s.execution_evidence)}</div>`;
+}
+
+function _automationRenderInspectorTests() {
+  const el = document.getElementById('automation-inspector-panel-tests');
+  const members = _automationInspectorData?.members || [];
+  if (!el) return;
+  if (!members.length) {
+    el.innerHTML = '<div class="assurance-inspector-empty">This suite has no approved test definitions.</div>';
+    return;
+  }
+  el.innerHTML = `
+    <div class="assurance-inspector-fields">
+      ${members.map(m => `
+        <div class="assurance-inspector-field">
+          <span>${escapeHtml(m.tc_id)} <span style="color:var(--ib-text-2)">v${escapeHtml(String(m.version))}</span></span>
+          <strong>${escapeHtml(m.environment_binding || '—')}</strong>
+        </div>`).join('')}
+    </div>`;
+}
+
+function _automationRenderInspectorHistory() {
+  const el = document.getElementById('automation-inspector-panel-history');
+  const t = _automationInspectorData?.pass_rate_trend;
+  if (!el) return;
+  if (!t || !t.points.length) {
+    el.innerHTML = '<div class="assurance-inspector-empty">No run history tagged to this suite yet. Only runs queued after this feature shipped are tracked here — older runs aren\'t recoverable into this list.</div>';
+    return;
+  }
+  const rows = [...t.points].reverse().map(p => `
+    <tr>
+      <td>${new Date(p.started_at * 1000).toLocaleString()}</td>
+      <td>${p.passed}</td><td>${p.failed}</td><td>${p.blocked}</td><td>${p.total}</td>
+      <td>${p.pass_rate === null ? '—' : Math.round(p.pass_rate * 100) + '%'}</td>
+    </tr>`).join('');
+  el.innerHTML = `
+    <table class="tc-steps-table" style="width:100%">
+      <thead><tr><th>Started</th><th>Passed</th><th>Failed</th><th>Blocked</th><th>Total</th><th>Pass rate</th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table>`;
+}
+
+function _automationRenderInspectorActions() {
+  const el = document.getElementById('automation-inspector-panel-actions');
+  const s = _automationInspectorSuite;
+  if (!el || !s) return;
+  el.innerHTML = `
+    <button class="btn-primary" onclick="automationInspectorClose();_automationRunSuiteReal('${s.id}')">&#9654; Run this suite</button>
+    <div class="assurance-honesty-note" style="margin-top:14px">
+      <strong>Not available yet.</strong> Suite-level approval and unresolved-locator/mapping-gap
+      resolution have no governed workflow in this portal today — showing either here would imply
+      an action that doesn't actually do anything. Flow-level approval exists separately in
+      <a href="#" onclick="navigateTo('flow-builder');fbInit();automationInspectorClose();return false">Flow Builder</a>.
+    </div>`;
+}
+
+const _EVIDENCE_STATE_LABELS = {
+  NOT_YET_RUN: ['Not yet run', '#6b7280', '#f3f4f6'],
+  MOCK_SIMULATION: ['Simulated', '#92400e', '#fef3c7'],
+  UNKNOWN_ADAPTER_NOT_EVIDENCE: ['Not evidence', '#6b7280', '#f3f4f6'],
+  REAL_EXECUTION_ATTEMPT: ['Real attempt, unverified', '#92400e', '#fef3c7'],
+  REAL_EXECUTION_FAILURE: ['Real execution, failed', '#991b1b', '#fee2e2'],
+  REAL_EXECUTION_EVIDENCE: ['Verified evidence', '#166534', '#dcfce7'],
+};
+
+function _automationRenderInspectorEvidence() {
+  const el = document.getElementById('automation-inspector-panel-evidence');
+  const d = _automationInspectorData?.evidence_distribution;
+  if (!d || !d.total) {
+    el.innerHTML = '<div class="assurance-inspector-empty">This suite has not run yet — no per-test evidence to classify.</div>';
+    return;
+  }
+  const chips = Object.entries(d.distribution).map(([state, count]) => {
+    const [label, color, bg] = _EVIDENCE_STATE_LABELS[state] || [state, '#374151', '#f3f4f6'];
+    return `<span class="assurance-evidence-chip" style="color:${color};background:${bg}">${count} &middot; ${escapeHtml(label)}</span>`;
   }).join('');
+  el.innerHTML = `
+    <p style="font-size:12.5px;color:var(--ib-text-2);margin:0 0 4px">Each of this suite's ${d.total} test${d.total === 1 ? '' : 's'} classified individually for its last run — not one shared verdict for the whole batch.</p>
+    <div class="assurance-evidence-dist">${chips}</div>`;
+}
+
+function _automationRenderInspectorFailures() {
+  const el = document.getElementById('automation-inspector-panel-failures');
+  const t = _automationInspectorData?.failure_triage;
+  if (!t || !t.groups.length) {
+    el.innerHTML = '<div class="assurance-inspector-empty">No failures in this suite\'s last run.</div>';
+    return;
+  }
+  el.innerHTML = t.groups.map(g => `
+    <div class="assurance-failure-group">
+      <div class="assurance-failure-group-head"><span>${escapeHtml(g.cause)}</span><span>${g.count}</span></div>
+      <div class="assurance-failure-group-body">
+        ${g.runs.map(r => `<div class="assurance-failure-row"><strong>${escapeHtml(r.tc_id || r.tc_entity_id || '—')}</strong> &mdash; ${escapeHtml(r.observed_message || 'No message recorded')}</div>`).join('')}
+      </div>
+    </div>`).join('');
+}
+
+function _automationRenderInspectorTrend() {
+  const el = document.getElementById('automation-inspector-panel-trend');
+  const t = _automationInspectorData?.pass_rate_trend;
+  if (!t || !t.has_sufficient_history) {
+    el.innerHTML = '<div class="assurance-inspector-empty">Not enough run history yet for a trend — this needs at least 2 runs of this suite queued after this feature shipped. Older runs aren\'t tagged and can\'t be recovered into the trend.</div>';
+    return;
+  }
+  const bars = t.points.map(p => {
+    const pct = p.pass_rate === null ? 0 : Math.round(p.pass_rate * 100);
+    return `<div class="assurance-trend-bar${pct === 0 ? ' is-zero' : ''}" style="height:${Math.max(pct, 4)}%" title="${new Date(p.started_at * 1000).toLocaleString()}: ${pct}% pass (${p.passed}/${p.total})"></div>`;
+  }).join('');
+  el.innerHTML = `
+    <p style="font-size:12.5px;color:var(--ib-text-2);margin:0 0 4px">Pass rate across this suite's last ${t.points.length} runs, oldest to newest. Hover a bar for details.</p>
+    <div class="assurance-trend-bars">${bars}</div>`;
 }
 
 // Wave 3 Packet 1G (requirement #11) — fail-closed execution-evidence
@@ -8228,6 +8490,124 @@ let _taxCovData = null;
 async function platformTaxonomyCoverageInit() {
   if (_taxCovPageLoaded) return;
   await platformTaxonomyCoverageRefresh();
+  _taxCovLoadProjectOptions();
+}
+
+// ── Project process coverage (Packet UX-1 Part 2, Packet B) ────────────────
+// The pillar tree above is global/platform-wide — there is no taxonomy<->KG
+// bridge to scope it per project. This section connects the page to the two
+// real per-project data sources that DO exist: the graph-native process map
+// (core/knowledge_graph/project_process_map.py, already used elsewhere via
+// pmOpenForProject) and the OTM Scenario Library's real classification
+// totals (core/otm_scenario_library.py). Never a fabricated denominator.
+let _taxCovProjectOptionsLoaded = false;
+
+async function _taxCovLoadProjectOptions() {
+  if (_taxCovProjectOptionsLoaded) return;
+  _taxCovProjectOptionsLoaded = true;
+  const select = document.getElementById('tax-cov-project-select');
+  if (!select) return;
+  try {
+    const res = await _apiFetch('/api/copilot/projects');
+    if (!res.ok) return;
+    const projects = await res.json();
+    projects.forEach(p => {
+      const opt = document.createElement('option');
+      opt.value = String(p.id);
+      opt.textContent = p.name || `Project ${p.id}`;
+      select.appendChild(opt);
+    });
+    // A scoped single-project account should see its own project's coverage
+    // immediately, not an extra manual selection step — same convention as
+    // window._automationProjectId in the Automation Operations page.
+    if (_scopedAccount && projects.length === 1) {
+      select.value = String(projects[0].id);
+      _taxCovProjectSelected(select.value);
+    }
+  } catch (e) {
+    console.error('[taxonomy-coverage] project list fetch failed:', e);
+  }
+}
+
+function _taxCovExecBadge(status) {
+  const map = {
+    NOT_EXECUTED: ['Not yet executed', '#6b7280', '#f3f4f6'],
+    FAILED: ['Failed', '#991b1b', '#fee2e2'],
+    PASSED: ['Passed', '#166534', '#dcfce7'],
+  };
+  const [label, color, bg] = map[status] || [status || 'Unknown', '#374151', '#f3f4f6'];
+  return `<span class="assurance-evidence-chip" style="color:${color};background:${bg}">${escapeHtml(label)}</span>`;
+}
+
+const _TAXCOV_COVERAGE_COLORS = { green: '#166534', amber: '#92400e', red: '#991b1b' };
+const _TAXCOV_COVERAGE_BG = { green: '#dcfce7', amber: '#fef3c7', red: '#fee2e2' };
+
+const _OTM_CLASSIFICATION_LABELS = {
+  AUTOMATION_DESIGN_CANDIDATE: 'Automation design candidate',
+  ENVIRONMENT_MAPPING_REQUIRED: 'Environment mapping required',
+  SPLIT_SCOPE: 'Split scope',
+  BLOCKED_NEEDS_EVIDENCE: 'Blocked — needs evidence',
+  NOT_A_CANDIDATE: 'Not a candidate',
+};
+
+async function _taxCovProjectSelected(projectId) {
+  const el = document.getElementById('tax-cov-project-section');
+  if (!el) return;
+  if (!projectId) {
+    el.innerHTML = '<div class="assurance-inspector-empty">Select a project above to see its process map and scenario classification.</div>';
+    return;
+  }
+  el.innerHTML = '<div class="assurance-inspector-empty">Loading…</div>';
+  try {
+    const [mapRes, otmRes] = await Promise.all([
+      _apiFetch(`/api/copilot/projects/${projectId}/process-map`),
+      _apiFetch(`/api/copilot/projects/${projectId}/otm-scenario-library`),
+    ]);
+    const mapData = mapRes.ok ? await mapRes.json() : { nodes: [] };
+    const otmData = otmRes.ok ? await otmRes.json() : null;
+    const nodes = mapData.nodes || [];
+
+    const nodesHtml = nodes.length
+      ? `<div class="assurance-inspector-fields" style="margin-bottom:8px">
+          ${nodes.slice(0, 8).map(n => {
+            const covColor = _TAXCOV_COVERAGE_COLORS[n.coverage_bucket] || '#374151';
+            const covBg = _TAXCOV_COVERAGE_BG[n.coverage_bucket] || '#f3f4f6';
+            return `
+            <div class="assurance-inspector-field">
+              <span>${escapeHtml(n.name)} <span style="color:var(--ib-text-2)">&middot; ${n.fr_count} req &middot; ${n.test_case_count} tests</span></span>
+              <strong>
+                <span class="assurance-evidence-chip" style="color:${covColor};background:${covBg}">${n.coverage_pct}% type coverage</span>
+                ${_taxCovExecBadge(n.execution_status)}
+              </strong>
+            </div>`;
+          }).join('')}
+        </div>
+        ${nodes.length > 8 ? `<p style="font-size:11.5px;color:var(--ib-text-2);margin:0 0 8px">Showing 8 of ${nodes.length} processes.</p>` : ''}
+        <button class="btn-outline" onclick="pmOpenForProject('${projectId}')">Open full process map</button>`
+      : '<div class="assurance-inspector-empty">No processes ingested into this project\'s knowledge graph yet.</div>';
+
+    const otmTotals = otmData?.classification_totals || {};
+    const otmEntries = Object.entries(otmTotals).filter(([, count]) => count > 0);
+    const otmHtml = otmEntries.length
+      ? `<div class="assurance-evidence-dist">
+          ${otmEntries.map(([key, count]) => `<span class="assurance-evidence-chip" style="color:#374151;background:#f3f4f6">${count} &middot; ${escapeHtml(_OTM_CLASSIFICATION_LABELS[key] || key)}</span>`).join('')}
+        </div>`
+      : '<div class="assurance-inspector-empty">No OTM scenario classification recorded for this project.</div>';
+
+    el.innerHTML = `
+      <div class="assurance-section-heading" style="border:0;margin:0 0 10px;padding:0">
+        <div><div class="card-title" style="font-size:13px">Process nodes</div></div>
+      </div>
+      ${nodesHtml}
+      <div class="assurance-section-heading" style="border:0;margin:18px 0 10px;padding:0">
+        <div><div class="card-title" style="font-size:13px">OTM governed scenario classification</div>
+        <p style="margin:2px 0 0">Real counts by automation-design classification — not a "covered of total" figure; no such governed denominator exists yet.</p></div>
+      </div>
+      ${otmHtml}`;
+  } catch (e) {
+    console.error('[taxonomy-coverage] project section load failed:', e);
+    el.innerHTML = '<div class="assurance-inspector-empty">Could not load this project\'s coverage detail right now.</div>';
+  }
 }
 
 async function platformTaxonomyCoverageRefresh() {
@@ -9204,9 +9584,11 @@ async function _pdLoadAttentionQueue(projectId) {
       return;
     }
     const pillClass = {
+      ENVIRONMENT_BLOCKED: 'pd-pill-fail', SUITE_EXECUTION_FAILURE: 'pd-pill-fail',
       UNKNOWN_REQUIRES_REVIEW: 'pd-pill-fail', FAILED_EVIDENCE: 'pd-pill-fail', STALE_EVIDENCE: 'pd-pill-blocked',
       DESIGNED_NOT_EXECUTED: 'pd-pill-blocked', NO_DESIGNED_COVERAGE: 'pd-pill-neutral',
     };
+    const badgeLabelOverride = { ENVIRONMENT_BLOCKED: 'Environment', SUITE_EXECUTION_FAILURE: 'Automation suite' };
     // "Manual/automated results disagree" (UNKNOWN_REQUIRES_REVIEW) is the
     // same underlying signal as a failed automated run — a raw "UNKNOWN
     // REQUIRES REVIEW" badge told the reader nothing about why. Reuse the
@@ -9218,7 +9600,7 @@ async function _pdLoadAttentionQueue(projectId) {
       const isUnknown = i.status === 'UNKNOWN_REQUIRES_REVIEW';
       const cat = isUnknown ? _categorizeFailure(i.name, i.name, null) : null;
       const badgeClass = cat ? '' : (pillClass[i.status] || 'pd-pill-neutral');
-      const badgeLabel = cat ? cat.category : (i.status || '').replace(/_/g, ' ');
+      const badgeLabel = cat ? cat.category : (badgeLabelOverride[i.status] || (i.status || '').replace(/_/g, ' '));
       const badgeStyle = cat ? `background:${cat.categoryBg};color:${cat.categoryColor}` : '';
       const reasonText = cat ? cat.reasonText : (i.reason || '');
       return `
@@ -10441,4 +10823,3 @@ function _platformPostAuth() {
 document.addEventListener('DOMContentLoaded', () => {
   setTimeout(_refreshReviewBadge, 1500);
 });
-
