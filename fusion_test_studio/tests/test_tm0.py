@@ -61,6 +61,22 @@ class TM0Tests(unittest.TestCase):
         self.assertEqual(candidates[0].strategy, "test_id")
         self.assertFalse(any(candidate.value.startswith("id=") for candidate in candidates))
 
+    def test_locator_bundle_contains_stable_and_safe_fallbacks(self):
+        candidates = build_locator_candidates("a", "Enterprise", "", {
+            "data-automation-id": "enterprise-nav", "href": "/product/enterprise/",
+            "placeholder": "Search products", "id": "nav-123456",
+        })
+        values = {(candidate.strategy, candidate.value) for candidate in candidates}
+        self.assertIn(("attribute", "data-automation-id=enterprise-nav"), values)
+        self.assertIn(("role", "link:Enterprise"), values)
+        self.assertIn(("attribute", "href=/product/enterprise/"), values)
+        self.assertIn(("text", "Enterprise"), values)
+        self.assertFalse(any(value.startswith("id=") for _, value in values))
+
+    def test_unsafe_href_is_not_recorded_as_locator(self):
+        candidates = build_locator_candidates("a", "Bad", "", {"href": "javascript:alert(1)"})
+        self.assertFalse(any(candidate.value.startswith("href=") for candidate in candidates))
+
     def test_html_anchor_capture_becomes_accessible_link_role(self):
         candidates = build_locator_candidates("a", "Enterprise", "", {})
         self.assertEqual(candidates[0].value, "link:Enterprise")

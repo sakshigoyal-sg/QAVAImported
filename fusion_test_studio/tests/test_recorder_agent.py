@@ -56,6 +56,25 @@ class RecorderAgentTests(unittest.TestCase):
         finally:
             driver.close()
 
+    def test_ambiguous_role_falls_back_to_recorded_href(self):
+        driver = _ManagedBrowserPlaybackDriver(["example.com"], headless=True)
+        try:
+            driver.page.set_content('<a href="#one">Enterprise</a><a href="#target">Enterprise</a>')
+            step = SemanticStep(
+                "step_007", 7, "CLICK", "Select Enterprise", "auto.enterprise",
+                [
+                    LocatorCandidate("role", "link:Enterprise", .94, .9, .98, "accessible"),
+                    LocatorCandidate("attribute", "href=#target", .84, .86, .82, "recorded href"),
+                ], review_required=False, confidence=.9,
+            )
+            result = driver.execute(step)
+            self.assertEqual(result.status, "PASSED")
+            self.assertEqual(driver.page.url.split("#")[-1], "target")
+            self.assertIn("governed locator recovery", result.message)
+            self.assertEqual(result.locator_used, "attribute:href=#target")
+        finally:
+            driver.close()
+
     def test_browser_actions_become_secret_safe_draft_steps(self):
         agent = ManagedRecorderAgent()
         try:

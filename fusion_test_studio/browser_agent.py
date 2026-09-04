@@ -1,4 +1,6 @@
 """Managed InfoBeans Recorder Agent backed by a bundled Playwright browser."""
+import json
+import re
 import threading
 import time
 from typing import Any, Dict, List, Optional
@@ -23,7 +25,7 @@ CAPTURE_SCRIPT = r"""
   document.documentElement.dataset.ibRecorderInstalled = 'true';
   const attrs = el => {
     const out = {};
-    for (const key of ['id','name','role','type','data-testid','data-test-id','data-automation-id','aria-label']) {
+    for (const key of ['id','name','role','type','data-testid','data-test-id','data-automation-id','data-oj-subid','aria-label','aria-labelledby','placeholder','title','alt','href']) {
       const value = el.getAttribute && el.getAttribute(key);
       if (value) out[key] = value;
     }
@@ -298,10 +300,12 @@ class _ManagedBrowserPlaybackDriver:
         if candidate.strategy == "role":
             role, name = candidate.value.split(":", 1)
             role = normalize_accessible_role(role)
-            return self.page.get_by_role(role, name=name)
+            return self.page.get_by_role(role, name=name, exact=True)
         if candidate.strategy == "attribute":
             key, value = candidate.value.split("=", 1)
-            return self.page.locator(f'[{key}="{value}"]')
+            if not re.fullmatch(r"[a-zA-Z][a-zA-Z0-9_-]{0,63}", key):
+                raise RuntimeError("recorded attribute name is unsafe")
+            return self.page.locator(f"[{key}={json.dumps(value)}]")
         if candidate.strategy == "text": return self.page.get_by_text(candidate.value)
         if candidate.strategy in {"css", "xpath"}: return self.page.locator(candidate.value)
         raise RuntimeError("recorded locator strategy is not executable")
@@ -309,15 +313,15 @@ class _ManagedBrowserPlaybackDriver:
     def _resolve_recorded_locator(self, candidates):
         """Select a unique actionable match without silently choosing first()."""
         failures = []
-        for candidate in candidates:
+        for index, candidate in enumerate(candidates):
             try:
                 locator = self._locator(candidate)
                 count = locator.count()
                 if count == 1:
-                    return locator, candidate
+                    return locator, candidate, index, count
                 visible = [locator.nth(index) for index in range(count) if locator.nth(index).is_visible()]
                 if len(visible) == 1:
-                    return visible[0], candidate
+                    return visible[0], candidate, index, count
                 failures.append(f"{candidate.strategy}:{candidate.value} matched {count} element(s), {len(visible)} visible")
             except Exception as exc:
                 failures.append(f"{candidate.strategy}:{candidate.value} could not resolve ({type(exc).__name__})")
@@ -334,7 +338,7 @@ class _ManagedBrowserPlaybackDriver:
                 host = urlparse(url).hostname or ""
                 if host and host not in self.visited_hosts:self.visited_hosts.append(host)
                 return StepResult(step.step_id, "PASSED", "navigation", f"Opened {host}")
-            locator, candidate_used = self._resolve_recorded_locator(step.locator_candidates)
+            locator, candidate_used, candidate_index, original_count = self._resolve_recorded_locator(step.locator_candidates)
             binding = step.value_binding.value or ""
             if step.action == "ENTER_TEXT": locator.fill(binding)
             elif step.action == "SELECT_VALUE": locator.select_option(binding)
@@ -345,7 +349,9 @@ class _ManagedBrowserPlaybackDriver:
             else:raise RuntimeError(f"{step.action} requires a specialized playback adapter")
             if len(self.policy_violations) > violations_before:
                 raise SecurityPolicyError(f"navigation to {self.policy_violations[-1]} was blocked")
-            return StepResult(step.step_id, "PASSED", f"{candidate_used.strategy}:{candidate_used.value}", "Completed")
+            recovered = candidate_index > 0 or original_count > 1
+            message = "Completed with governed locator recovery; review suggested" if recovered else "Completed"
+            return StepResult(step.step_id, "PASSED", f"{candidate_used.strategy}:{candidate_used.value}", message)
         except Exception as exc:
             return StepResult(step.step_id, "FAILED", "", f"{type(exc).__name__}: {str(exc)[:300]}")
 
