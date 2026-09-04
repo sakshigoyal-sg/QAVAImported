@@ -29,11 +29,19 @@ class ManagerTests(unittest.TestCase):
   with self.assertRaisesRegex(ValueError,'changed elsewhere'):
    self.m.update_case('p1',case['id'],'Stale',[],{'steps':[]},1)
  def test_single_case_execution_is_persisted(self):
-  case=self.m.create_case('p1','Recorded',[],{'name':'flow'})
+  case=self.m.create_case('p1','Recorded',['status:draft'],{'name':'flow','steps':[{'step_id':'step_001','review_required':False}]})
+  case=self.m.approve_case('p1',case['id'],1)
+  self.assertEqual(case['status'],'READY');self.assertIn('status:ready',case['tags']);self.assertNotIn('status:draft',case['tags'])
   run=self.m.run_case('p1',case['id'],lambda _case:{'status':'PASSED','mode':'MANAGED_BROWSER','steps':[{'status':'PASSED'}]})
   self.assertEqual(run['status'],'PASSED');self.assertEqual(run['mode'],'MANAGED_BROWSER')
   with self.m.db() as db:
    stored=db.execute('SELECT * FROM runs WHERE id=?',(run['id'],)).fetchone()
   self.assertIsNotNone(stored);self.assertEqual(stored['plan_id'],'ADHOC:'+case['id'])
+ def test_draft_cannot_execute_before_review_and_approval(self):
+  case=self.m.create_case('p1','Recorded',[],{'steps':[{'step_id':'step_001','review_required':True}]})
+  with self.assertRaisesRegex(ValueError,'READY'):
+   self.m.run_case('p1',case['id'],lambda _case:{'status':'PASSED'})
+  with self.assertRaisesRegex(ValueError,'review is still required'):
+   self.m.approve_case('p1',case['id'],1)
 
 if __name__=='__main__':unittest.main()

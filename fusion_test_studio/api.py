@@ -27,6 +27,8 @@ class RecordingFinishIn(BaseModel):
  name:str;pillar:str;module:str;process:str;tags:List[str]=Field(default_factory=list)
 class CaseUpdateIn(BaseModel):
  title:str=Field(min_length=2,max_length=200);tags:List[str]=Field(default_factory=list);flow:Dict;expected_revision:int=Field(ge=1)
+class CaseApproveIn(BaseModel):
+ project:str;expected_revision:int=Field(ge=1)
 
 @app.get('/health')
 def health():return {'status':'ok','service':'fusion-test-studio','portal_connected':False}
@@ -52,6 +54,11 @@ def case_readiness(case_id:str,project:str):
   return {'ready':not errors,'errors':errors,'revision':case['revision']}
  except KeyError as e:raise HTTPException(404,str(e))
  except (ValueError,TypeError) as e:return {'ready':False,'errors':[str(e)]}
+@app.post('/api/cases/{case_id}/approve')
+def approve_case(case_id:str,body:CaseApproveIn):
+ try:return manager.approve_case(body.project,case_id,body.expected_revision)
+ except KeyError as e:raise HTTPException(404,str(e))
+ except ValueError as e:raise HTTPException(422,str(e))
 @app.post('/api/cases/{case_id}/execute',status_code=201)
 def execute_case(case_id:str,project:str,headless:bool=True):
  if not ALLOWED_RECORDING_HOSTS:raise HTTPException(503,'No approved execution environment is configured')

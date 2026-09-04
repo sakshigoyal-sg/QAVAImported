@@ -14,10 +14,10 @@ class PortalBridgeTests(unittest.TestCase):
     def test_ui_never_sends_an_authorization_allowlist(self):
         source = (ROOT / "static" / "studio.js").read_text()
         self.assertNotIn("allowed_hosts", source)
-        self.assertIn("DRAFT", (ROOT / "static" / "index.html").read_text())
+        self.assertIn("status:draft", source)
+        self.assertIn("/approve", source)
 
     def test_no_inline_event_handlers(self):
         markup = (ROOT / "static" / "index.html").read_text().casefold()
         self.assertNotIn("onclick=", markup)
         self.assertNotIn("onchange=", markup)
-

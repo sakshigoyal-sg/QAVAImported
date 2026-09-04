@@ -42,6 +42,22 @@ class TestManager:
     (title,_json(sorted(set(tags or []))),_json(flow),project,cid,expected_revision)).rowcount
   if not changed:raise ValueError('draft changed elsewhere; reload before saving')
   return self.case(project,cid)
+ def approve_case(self,project,cid,expected_revision):
+  current=self.case(project,cid)
+  if current['status']=='READY':return current
+  if current['status']!='DRAFT':raise ValueError('only draft test cases can be approved')
+  flow=current.get('flow') or {}
+  steps=flow.get('steps') if isinstance(flow,dict) else None
+  if not isinstance(steps,list) or not steps:raise ValueError('test case has no executable steps')
+  pending=[str(step.get('step_id') or 'step') for step in steps if not isinstance(step,dict) or step.get('review_required') is not False]
+  if pending:raise ValueError('review is still required for: '+', '.join(pending[:10]))
+  tags=[tag for tag in current['tags'] if tag!='status:draft']
+  if 'status:ready' not in tags:tags.append('status:ready')
+  with self.db() as c:
+   changed=c.execute("UPDATE cases SET status='READY',tags=?,revision=revision+1 WHERE project=? AND id=? AND status='DRAFT' AND revision=?",
+    (_json(sorted(set(tags))),project,cid,expected_revision)).rowcount
+  if not changed:raise ValueError('draft changed elsewhere; reload before approving')
+  return self.case(project,cid)
  def search(self,project,query='',tags=None):
   with self.db() as c:rows=c.execute('SELECT * FROM cases WHERE project=? AND lower(title) LIKE ?',(project,'%'+query.lower()+'%')).fetchall()
   wanted=set(tags or []);return [self.case(project,r['id']) for r in rows if wanted.issubset(set(json.loads(r['tags'])))]
@@ -76,6 +92,7 @@ class TestManager:
   return {'id':rid,'status':status,'results':results}
  def run_case(self,project,cid,executor):
   case=self.case(project,cid);rid=_id('RUN')
+  if case['status']!='READY':raise ValueError('test case must be approved and READY before execution')
   try:result=executor(case)
   except Exception as e:result={'status':'ERROR','message':type(e).__name__}
   status=result.get('status','ERROR')
