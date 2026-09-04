@@ -1,0 +1,104 @@
+import json
+import sqlite3
+import tempfile
+import unittest
+from pathlib import Path
+
+from fusion_test_studio.extension_bridge import ExtensionBridge, ExtensionBridgeError
+from fusion_test_studio.manager import TestManager
+
+
+def event(event_id="evt-1", sequence=1, kind="CLICK", value=None, label="Create"):
+    return {
+        "event_id": event_id, "sequence": sequence, "kind": kind,
+        "title": "Orders", "url": "https://orders.example.test/create?token=never-store",
+        "ui_profile": "AUTO", "role": "button", "name": "Create",
+        "label": label, "attributes": {"data-testid": "create-order"},
+        "classification": "CONSTANT" if value is not None else "NONE", "value": value,
+    }
+
+
+class ExtensionBridgeTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.path = str(Path(self.temp.name) / "studio.db")
+        self.manager = TestManager(self.path)
+        self.bridge = ExtensionBridge(self.path, self.manager)
+        pairing = self.bridge.create_pairing("project-a")
+        self.claim = self.bridge.claim(pairing["pairing_code"], "a" * 32)
+        self.token = self.claim["access_token"]
+
+    def tearDown(self):
+        self.temp.cleanup()
+
+    def start(self):
+        return self.bridge.start(self.token, {"name": "Create order", "pillar": "SCM", "module": "Order Management", "process": "Order to Cash"})
+
+    def test_pairing_code_is_one_time_and_project_bound(self):
+        pairing = self.bridge.create_pairing("project-b")
+        claim = self.bridge.claim(pairing["pairing_code"], "b" * 32)
+        self.assertEqual(claim["project"], "project-b")
+        with self.assertRaises(ExtensionBridgeError):
+            self.bridge.claim(pairing["pairing_code"], "c" * 32)
+
+    def test_events_are_idempotent_and_query_secrets_are_removed(self):
+        recording = self.start()
+        self.bridge.append_events(self.token, recording["recording_id"], [event()])
+        result = self.bridge.append_events(self.token, recording["recording_id"], [event()])
+        self.assertEqual(result["event_count"], 1)
+        with sqlite3.connect(self.path) as conn:
+            payload = conn.execute("SELECT payload FROM extension_events").fetchone()[0]
+        self.assertNotIn("never-store", payload)
+        self.assertEqual(json.loads(payload)["url"], "https://orders.example.test/create")
+
+    def test_reused_event_identity_or_sequence_is_rejected(self):
+        recording = self.start()
+        self.bridge.append_events(self.token, recording["recording_id"], [event()])
+        with self.assertRaisesRegex(ExtensionBridgeError, "identity"):
+            self.bridge.append_events(self.token, recording["recording_id"], [event(label="Different")])
+        with self.assertRaisesRegex(ExtensionBridgeError, "sequence"):
+            self.bridge.append_events(self.token, recording["recording_id"], [event("evt-2", 1)])
+
+    def test_server_reclassifies_and_never_persists_secret_value(self):
+        recording = self.start()
+        self.bridge.append_events(self.token, recording["recording_id"], [event(value="top-secret", label="Password")])
+        with sqlite3.connect(self.path) as conn:
+            payload = conn.execute("SELECT payload FROM extension_events").fetchone()[0]
+        self.assertNotIn("top-secret", payload)
+        self.assertEqual(json.loads(payload)["classification"], "SENSITIVE_REDACTED")
+
+    def test_finish_is_atomic_idempotent_and_creates_draft(self):
+        recording = self.start()
+        self.bridge.append_events(self.token, recording["recording_id"], [event()])
+        first = self.bridge.finish(self.token, recording["recording_id"])
+        second = self.bridge.finish(self.token, recording["recording_id"])
+        self.assertEqual(first, second)
+        self.assertEqual(first["test_case"]["status"], "DRAFT")
+        self.assertIn("source:browser-extension", first["test_case"]["tags"])
+        self.assertEqual(len(self.manager.search("project-a")), 1)
+
+    def test_foreign_pairing_cannot_access_recording(self):
+        recording = self.start()
+        other = self.bridge.create_pairing("project-a")
+        other_token = self.bridge.claim(other["pairing_code"], "b" * 32)["access_token"]
+        with self.assertRaises(ExtensionBridgeError):
+            self.bridge.append_events(other_token, recording["recording_id"], [event()])
+
+    def test_invalid_url_and_oversized_batches_fail_closed(self):
+        recording = self.start()
+        bad = event(); bad["url"] = "javascript:alert(1)"
+        with self.assertRaises(ExtensionBridgeError):
+            self.bridge.append_events(self.token, recording["recording_id"], [bad])
+        with self.assertRaises(ExtensionBridgeError):
+            self.bridge.append_events(self.token, recording["recording_id"], [event(str(i), i + 1) for i in range(251)])
+
+    def test_manifest_uses_optional_per_site_access(self):
+        manifest = json.loads((Path(__file__).parents[1] / "browser_extension" / "manifest.json").read_text())
+        self.assertEqual(manifest["manifest_version"], 3)
+        self.assertEqual(manifest["host_permissions"], ["http://127.0.0.1:8090/*"])
+        self.assertEqual(manifest["optional_host_permissions"], ["https://*/*"])
+        self.assertFalse({"cookies", "webRequest", "debugger"} & set(manifest["permissions"]))
+
+
+if __name__ == "__main__":
+    unittest.main()

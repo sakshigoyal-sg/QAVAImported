@@ -2,7 +2,8 @@
 import os,tempfile
 from pathlib import Path
 from typing import Dict,List,Optional
-from fastapi import FastAPI,HTTPException
+from fastapi import FastAPI,Header,HTTPException
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel,Field
 from .manager import TestManager
@@ -10,10 +11,12 @@ from .agent_runtime import RecorderWorker
 from .security import normalize_recording_url, SecurityPolicyError
 from .contracts import flow_from_dict
 from .playback import readiness_errors
+from .extension_bridge import ExtensionBridge, ExtensionBridgeError
 
 DB=os.environ.get('FUSION_STUDIO_DB',os.path.join(tempfile.gettempdir(),'fusion-test-studio.db'))
 ALLOWED_RECORDING_HOSTS=[h.strip().casefold() for h in os.environ.get('FUSION_STUDIO_ALLOWED_HOSTS','').split(',') if h.strip()]
-manager=TestManager(DB);recorder_worker=RecorderWorker();app=FastAPI(title='Fusion Test Automation & Assurance Studio',version='0.1.0')
+manager=TestManager(DB);extension_bridge=ExtensionBridge(DB,manager);recorder_worker=RecorderWorker();app=FastAPI(title='Fusion Test Automation & Assurance Studio',version='0.2.0')
+app.add_middleware(CORSMiddleware,allow_origin_regex=r"chrome-extension://[a-p]{32}",allow_credentials=False,allow_methods=['GET','POST'],allow_headers=['Authorization','Content-Type'])
 
 class CaseIn(BaseModel):
  project:str;title:str=Field(min_length=2,max_length=200);tags:List[str]=Field(default_factory=list);flow:Optional[Dict]=None
@@ -29,9 +32,37 @@ class CaseUpdateIn(BaseModel):
  title:str=Field(min_length=2,max_length=200);tags:List[str]=Field(default_factory=list);flow:Dict;expected_revision:int=Field(ge=1)
 class CaseApproveIn(BaseModel):
  project:str;expected_revision:int=Field(ge=1)
+class ExtensionPairingIn(BaseModel):project:str=Field(min_length=1,max_length=120)
+class ExtensionClaimIn(BaseModel):code:str=Field(min_length=17,max_length=17);extension_id:str=Field(min_length=32,max_length=32)
+class ExtensionStartIn(BaseModel):name:str;pillar:str;module:str;process:str
+class ExtensionEventsIn(BaseModel):events:List[Dict]
+
+def _extension_token(authorization:str=Header(default='')):
+ if not authorization.startswith('Bearer '):raise HTTPException(401,'extension bearer token is required')
+ return authorization[7:]
 
 @app.get('/health')
 def health():return {'status':'ok','service':'fusion-test-studio','portal_connected':False}
+@app.post('/api/extension/pairings',status_code=201)
+def create_extension_pairing(body:ExtensionPairingIn):
+ try:return extension_bridge.create_pairing(body.project)
+ except ExtensionBridgeError as e:raise HTTPException(422,str(e))
+@app.post('/api/extension/pairings/claim')
+def claim_extension_pairing(body:ExtensionClaimIn):
+ try:return extension_bridge.claim(body.code,body.extension_id)
+ except ExtensionBridgeError as e:raise HTTPException(401,str(e))
+@app.post('/api/extension/recordings',status_code=201)
+def start_extension_recording(body:ExtensionStartIn,authorization:str=Header(default='')):
+ try:return extension_bridge.start(_extension_token(authorization),body.dict())
+ except ExtensionBridgeError as e:raise HTTPException(422,str(e))
+@app.post('/api/extension/recordings/{recording_id}/events')
+def append_extension_events(recording_id:str,body:ExtensionEventsIn,authorization:str=Header(default='')):
+ try:return extension_bridge.append_events(_extension_token(authorization),recording_id,body.events)
+ except ExtensionBridgeError as e:raise HTTPException(422,str(e))
+@app.post('/api/extension/recordings/{recording_id}/finish',status_code=201)
+def finish_extension_recording(recording_id:str,authorization:str=Header(default='')):
+ try:return extension_bridge.finish(_extension_token(authorization),recording_id)
+ except ExtensionBridgeError as e:raise HTTPException(422,str(e))
 @app.post('/api/cases',status_code=201)
 def create_case(body:CaseIn):return manager.create_case(body.project,body.title,body.tags,body.flow)
 @app.get('/api/cases')

@@ -4,17 +4,32 @@ This directory is a standalone feasibility implementation for an Oracle-focused
 test management and browser automation product. It deliberately has no imports
 from the Oracle AI Portal and does not write to the portal database.
 
-TM-0 proves five boundaries:
+The Studio now provides the complete governed lifecycle:
 
-1. immutable recording events can be normalized into readable automation steps;
+1. browser-extension and managed-browser recording normalize immutable events into readable automation steps;
 2. locator candidates are ranked without trusting dynamic Oracle-generated IDs;
 3. captured values are classified and secrets are never exported as values;
 4. flow packages are canonical, content-hashed, and HMAC signed;
 5. playback validates readiness and records deterministic evidence.
 
-The package contract is the future integration seam. Import into the portal must
-always create a DRAFT and must never bypass its existing review, environment,
-activation, or execution gates.
+Every completed extension recording is saved directly into the Studio as a DRAFT.
+It must pass review and approval before execution, suite membership, plan execution,
+or published evidence can treat it as ready.
+
+## Browser extension recorder
+
+1. Open `chrome://extensions`, enable Developer mode, and choose **Load unpacked**.
+2. Select `fusion_test_studio/browser_extension`.
+3. In Automation Studio, choose **Record a test** then **Connect browser extension**.
+4. Enter the one-time pairing code in the extension.
+5. Open the HTTPS application, enter the test metadata, and start recording.
+6. Finish in the extension. The new DRAFT opens from Automation Studio or Test Manager.
+
+The extension requests access per application origin. It can follow same-origin pages
+and explicitly permitted popup tabs, including connected non-Oracle applications.
+Tokens, passwords, cookies, authorization values, query strings, and browser storage
+are not persisted as test data. The portal reclassifies every received value rather
+than trusting the browser's sensitivity label.
 
 Run the standalone tests from this worktree root:
 
@@ -57,7 +72,8 @@ RUN_PLAYWRIGHT_TESTS=true .venv/bin/python -m unittest \
   fusion_test_studio.tests.test_browser_runtime -v
 ```
 
-Open `http://localhost:8090`. Simulated runs are labelled and never count as
+Open `http://localhost:8090`. The managed Chromium runtime is the execution engine
+and a local recording fallback. Simulated runs are labelled and never count as
 verified evidence.
 
 Commercial deployment will bundle this runtime inside the InfoBeans execution

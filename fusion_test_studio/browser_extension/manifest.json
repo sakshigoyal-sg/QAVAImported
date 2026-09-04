@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "InfoBeans Test Recorder",
+  "version": "0.1.0",
+  "description": "Record reviewable business-process tests into InfoBeans Test Studio.",
+  "permissions": ["activeTab", "scripting", "storage", "tabs"],
+  "host_permissions": ["http://127.0.0.1:8090/*"],
+  "optional_host_permissions": ["https://*/*"],
+  "background": {"service_worker": "service-worker.js"},
+  "action": {"default_popup": "popup.html", "default_title": "InfoBeans Test Recorder"}
+}

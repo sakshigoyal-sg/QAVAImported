@@ -8,16 +8,19 @@ Recording is one producer of an `AutomationFlow`; it is not the product root.
 Test cases can also originate from manual authoring, requirements, FDDs, release
 impact, governed libraries, or imports.
 
-## Isolation rule
+## Isolation and integration rule
 
-TM-0 runs in this standalone package. It imports no Oracle AI Portal modules,
-uses no portal routes, and writes no portal data. Future integration is through
-a versioned, hashed, signed package whose disposition is always `DRAFT_ONLY`.
+The implementation remains contained in `fusion_test_studio/` so it can be reviewed
+and integrated without colliding with concurrent Oracle AI Portal work. Within the
+Studio, extension recordings are project-bound and become DRAFT test cases. A later
+Oracle AI Portal integration must preserve the same review, environment, activation,
+execution, evidence, and tenant gates.
 
 ## Component boundary
 
 ```text
-Recorder -> immutable events -> Normalizer -> semantic flow
+Browser extension -> one-time pairing -> durable immutable events
+Managed fallback ---------------------> Normalizer -> semantic flow
                                               |      |
                                      Review Studio  Playback
                                               |      |
@@ -28,8 +31,8 @@ Recorder -> immutable events -> Normalizer -> semantic flow
 
 ## Decisions
 
-1. A Playwright-managed browser is the initial capture runtime. The capture
-   protocol is runtime-neutral so a browser extension can be added later.
+1. A Manifest V3 browser extension is the primary capture runtime. Playwright is
+   the managed playback runtime and local recording fallback.
 2. Semantic actions are authoritative; raw clicks and generated code are not.
 3. Multiple locator candidates are retained and ranked. Dynamic IDs, absolute
    XPath, positional CSS, and coordinates are not trusted identities.
@@ -44,11 +47,13 @@ Recorder -> immutable events -> Normalizer -> semantic flow
    bundles Chromium and the runtime in a signed execution agent; end users are
    never expected to install developer tooling.
 
-## Deferred after TM-0
+## Remaining integration boundary
 
-- durable standalone persistence and migrations;
-- Playwright browser process and injected capture script;
-- Test Manager and Review Studio interfaces;
-- suite/plan scheduler and parallel execution workers;
-- governed self-healing implementation;
-- portal import adapter and Knowledge Graph lineage.
+The standalone Studio has durable test cases, suites, plans, runs, immutable reports,
+managed playback, locator candidates, healing proposals, and extension ingestion.
+Embedding these screens and records into the main Oracle AI Portal remains a separate
+merge packet because that portal is undergoing concurrent development. Authentication,
+organization/project authorization, signed extension distribution, enterprise device
+policy, scheduling, and Knowledge Graph lineage must use the portal's existing governed
+services during that integration; the standalone pairing endpoint is local-development
+only and is not a production authentication boundary.

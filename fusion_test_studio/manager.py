@@ -30,6 +30,9 @@ class TestManager:
   cid=_id('TC')
   with self.db() as c:c.execute('INSERT INTO cases VALUES(?,?,?,?,?,?,?)',(cid,project,title,_json(sorted(set(tags or []))),_json(flow) if flow else None,'DRAFT',1))
   return self.case(project,cid)
+ def insert_case(self,conn,cid,project,title,tags=None,flow=None):
+  """Insert a case in a caller-owned transaction for atomic integrations."""
+  conn.execute('INSERT INTO cases VALUES(?,?,?,?,?,?,?)',(cid,project,title,_json(sorted(set(tags or []))),_json(flow) if flow else None,'DRAFT',1))
  def case(self,project,cid):
   with self.db() as c:r=c.execute('SELECT * FROM cases WHERE project=? AND id=?',(project,cid)).fetchone()
   if not r:raise KeyError('case not found')
