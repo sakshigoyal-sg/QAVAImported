@@ -7,6 +7,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel,Field
 from .manager import TestManager
 from .agent_runtime import RecorderWorker
+from .security import normalize_recording_url, SecurityPolicyError
 
 DB=os.environ.get('FUSION_STUDIO_DB',os.path.join(tempfile.gettempdir(),'fusion-test-studio.db'))
 ALLOWED_RECORDING_HOSTS=[h.strip().casefold() for h in os.environ.get('FUSION_STUDIO_ALLOWED_HOSTS','').split(',') if h.strip()]
@@ -49,7 +50,8 @@ def report(plan_id:str,body:ReportIn):
 @app.post('/api/recordings/{session_id}/start',status_code=201)
 def start_recording(session_id:str,body:RecordingStartIn):
  if not ALLOWED_RECORDING_HOSTS:raise HTTPException(503,'No approved Fusion recording environment is configured')
- try:return recorder_worker.call('start',session_id,body.project,body.start_url,ALLOWED_RECORDING_HOSTS,body.headless)
+ try:return recorder_worker.call('start',session_id,body.project,normalize_recording_url(body.start_url),ALLOWED_RECORDING_HOSTS,body.headless)
+ except SecurityPolicyError as e:raise HTTPException(422,str(e))
  except Exception as e:raise HTTPException(422,str(e))
 
 @app.post('/api/recordings/{session_id}/finish',status_code=201)

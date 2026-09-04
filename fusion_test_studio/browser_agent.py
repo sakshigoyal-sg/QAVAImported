@@ -5,7 +5,7 @@ from urllib.parse import urlparse
 
 from .contracts import RecordingEvent, ValueBinding
 from .recorder import RecorderService
-from .security import classify_value, sanitize_attributes, validate_recording_url
+from .security import classify_value, normalize_recording_url, sanitize_attributes, validate_recording_url
 
 
 CAPTURE_SCRIPT = r"""
@@ -58,6 +58,7 @@ class ManagedRecorderAgent:
               allowed_hosts: List[str], headless: bool = False) -> Dict[str, Any]:
         if self._session_id:
             raise RuntimeError("another recording is already active")
+        start_url = normalize_recording_url(start_url)
         validate_recording_url(start_url, allowed_hosts)
         from playwright.sync_api import sync_playwright
         self.recorder.create(session_id, project_ref, start_url, allowed_hosts)

@@ -13,8 +13,25 @@ class SecurityPolicyError(ValueError):
     pass
 
 
+def normalize_recording_url(value: str) -> str:
+    raw = str(value or "").strip()
+    if not raw:
+        raise SecurityPolicyError("Enter your Fusion test-environment URL or hostname")
+    if any(char in raw for char in ("\r", "\n", "\t")):
+        raise SecurityPolicyError("The Fusion URL contains invalid characters")
+    if "://" not in raw:
+        raw = "https://" + raw
+    parsed = urlparse(raw)
+    if parsed.scheme != "https" or not parsed.hostname or not re.fullmatch(r"[A-Za-z0-9.-]+", parsed.hostname):
+        raise SecurityPolicyError("Enter a valid HTTPS Fusion URL, for example https://tenant.fa.oraclecloud.com")
+    if parsed.username or parsed.password:
+        raise SecurityPolicyError("Do not include credentials in the Fusion URL")
+    path = parsed.path or ""
+    return f"https://{parsed.hostname}{(':' + str(parsed.port)) if parsed.port else ''}{path}"
+
+
 def validate_recording_url(url: str, allowed_hosts: Iterable[str]) -> str:
-    parsed = urlparse(url)
+    parsed = urlparse(normalize_recording_url(url))
     hosts = {host.casefold().strip(".") for host in allowed_hosts}
     if parsed.scheme != "https" or not parsed.hostname:
         raise SecurityPolicyError("recording requires an absolute HTTPS URL")
@@ -40,4 +57,3 @@ def sanitize_attributes(attributes: Dict[str, str]) -> Dict[str, str]:
         if len(key) <= 100 and len(str(value)) <= 500:
             safe[str(key)] = str(value)
     return safe
-

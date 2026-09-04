@@ -10,7 +10,7 @@ from fusion_test_studio.healing import propose_healing
 from fusion_test_studio.normalizer import normalize_events
 from fusion_test_studio.package import PackageIntegrityError, export_flow_package, verify_flow_package
 from fusion_test_studio.playback import StepResult, run_flow
-from fusion_test_studio.security import SecurityPolicyError, classify_value, sanitize_attributes, validate_recording_url
+from fusion_test_studio.security import SecurityPolicyError, classify_value, normalize_recording_url, sanitize_attributes, validate_recording_url
 from fusion_test_studio.session import RecordingSession
 
 
@@ -70,6 +70,15 @@ class TM0Tests(unittest.TestCase):
         self.assertEqual(validate_recording_url("https://fusion.example.com/fscmUI", ["fusion.example.com"]), "fusion.example.com")
         with self.assertRaises(SecurityPolicyError):
             validate_recording_url("https://fusion.example.com.attacker.test", ["fusion.example.com"])
+
+    def test_hostname_is_normalized_to_https(self):
+        self.assertEqual(normalize_recording_url(" fusion.example.com/fscmUI "), "https://fusion.example.com/fscmUI")
+        self.assertEqual(validate_recording_url("fusion.example.com", ["fusion.example.com"]), "fusion.example.com")
+
+    def test_bad_url_has_controlled_error(self):
+        for value in ("", "not a host", "http://fusion.example.com", "https://user:pass@fusion.example.com"):
+            with self.assertRaises(SecurityPolicyError):
+                normalize_recording_url(value)
 
     def test_signed_package_round_trip(self):
         package = export_flow_package(flow(), KEY)
