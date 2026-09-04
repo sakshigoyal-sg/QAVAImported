@@ -63,6 +63,14 @@ class ExtensionBridge:
                          (pairing_id, self._hash(code), None, project, None, "PENDING", expires, int(time.time())))
         return {"pairing_id": pairing_id, "pairing_code": code, "expires_at": expires, "project": project}
 
+    def pairing_status(self, pairing_id: str) -> Dict:
+        with self.db() as conn:
+            row = conn.execute("SELECT id,project,status,expires_at FROM extension_pairings WHERE id=?", (pairing_id,)).fetchone()
+        if not row:
+            raise ExtensionBridgeError("pairing is unavailable")
+        status = "EXPIRED" if row["expires_at"] <= int(time.time()) and row["status"] == "PENDING" else row["status"]
+        return {"pairing_id": row["id"], "project": row["project"], "status": status, "expires_at": row["expires_at"]}
+
     def claim(self, code: str, extension_id: str) -> Dict:
         if not re.fullmatch(r"[a-p]{32}", extension_id or ""):
             raise ExtensionBridgeError("invalid extension identity")

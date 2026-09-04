@@ -59,16 +59,26 @@ class ExtensionRuntimeTests(unittest.TestCase):
                 popup.wait_for_timeout(1500)
                 self.assertFalse(popup.locator("#finish").is_hidden(), popup.locator("#status").inner_text())
                 target.bring_to_front()
+                target.locator("#__infobeans-recorder-overlay").wait_for(state="visible")
+                self.assertIn("captured", target.locator("#__infobeans-recorder-overlay").inner_text())
                 target.locator("a").click()
-                target.wait_for_timeout(300)
-                popup.locator("#finish").click()
-                popup.locator("#status").get_by_text("Draft", exact=False).wait_for()
+                target.locator("#__infobeans-recorder-overlay").wait_for(state="visible")
+                target.locator("#__infobeans-recorder-overlay [data-rec-action='finish']").click()
+                target.get_by_text("Recording saved", exact=True).wait_for()
+                self.assertIn("Test Manager › Automated Tests › TC-", target.locator("#__infobeans-recorder-overlay").inner_text())
                 with urllib.request.urlopen("http://127.0.0.1:8090/api/cases?project=workspace-project", timeout=5) as response:
                     cases = json.load(response)
                 created = [item for item in cases if item["title"] == title]
                 self.assertEqual(len(created), 1)
                 self.assertEqual(created[0]["status"], "DRAFT")
                 self.assertIn("source:browser-extension", created[0]["tags"])
+                page_count = len(context.pages)
+                target.get_by_role("button", name="Open saved test").click()
+                context.wait_for_event("page") if len(context.pages) == page_count else None
+                studio = context.pages[-1]
+                studio.wait_for_load_state("domcontentloaded")
+                self.assertIn(f"case={created[0]['id']}", studio.url)
+                studio.locator("#reviewDialog[open]").wait_for()
             finally:
                 context.close()
 

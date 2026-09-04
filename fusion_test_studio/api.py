@@ -47,6 +47,10 @@ def health():return {'status':'ok','service':'fusion-test-studio','portal_connec
 def create_extension_pairing(body:ExtensionPairingIn):
  try:return extension_bridge.create_pairing(body.project)
  except ExtensionBridgeError as e:raise HTTPException(422,str(e))
+@app.get('/api/extension/pairings/{pairing_id}')
+def extension_pairing_status(pairing_id:str):
+ try:return extension_bridge.pairing_status(pairing_id)
+ except ExtensionBridgeError as e:raise HTTPException(404,str(e))
 @app.post('/api/extension/pairings/claim')
 def claim_extension_pairing(body:ExtensionClaimIn):
  try:return extension_bridge.claim(body.code,body.extension_id)
