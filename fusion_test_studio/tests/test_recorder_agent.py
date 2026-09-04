@@ -1,0 +1,153 @@
+import os
+import unittest
+
+from fusion_test_studio.browser_agent import CAPTURE_SCRIPT, ManagedRecorderAgent, _ManagedBrowserPlaybackDriver
+from fusion_test_studio.contracts import LocatorCandidate, SemanticStep
+
+
+@unittest.skipUnless(os.environ.get("RUN_PLAYWRIGHT_TESTS") == "true", "managed recorder test is opt-in")
+class RecorderAgentTests(unittest.TestCase):
+    def test_browser_actions_become_secret_safe_draft_steps(self):
+        agent = ManagedRecorderAgent()
+        try:
+            agent.start("session-e2e", "project-a", "https://example.com", ["example.com"], headless=True)
+            agent._page.set_content(
+                '<label>Supplier<input aria-label="Supplier"></label>'
+                '<label>Password<input type="password" aria-label="Password"></label>'
+                '<button data-testid="submit-po">Submit</button>'
+            )
+            agent._page.evaluate(CAPTURE_SCRIPT)
+            agent._page.get_by_label("Supplier").fill("Synthetic Supplier")
+            agent._page.get_by_label("Supplier").press("Tab")
+            agent._page.get_by_label("Password").fill("NeverPersistThis")
+            agent._page.get_by_label("Password").press("Tab")
+            agent._page.get_by_role("button", name="Submit").click()
+            agent._page.wait_for_timeout(100)
+            flow = agent.finish("session-e2e", "Create PO", "SCM", "Procurement", "P2P")
+            serialized = str(flow.to_dict())
+            self.assertGreaterEqual(len(flow.steps), 3)
+            self.assertNotIn("NeverPersistThis", serialized)
+            self.assertIn("Synthetic Supplier", serialized)
+            self.assertEqual(flow.project_ref, "project-a")
+        finally:
+            agent.close()
+
+    def test_wrong_session_cannot_finish_recording(self):
+        agent = ManagedRecorderAgent()
+        try:
+            agent.start("session-a", "project-a", "https://example.com", ["example.com"], headless=True)
+            with self.assertRaises(RuntimeError):
+                agent.finish("session-b", "Flow", "SCM", "Orders", "O2C")
+        finally:
+            agent.close()
+
+    def test_finish_is_safe_after_blocked_navigation(self):
+        agent = ManagedRecorderAgent()
+        try:
+            agent.start("session-policy", "project-a", "https://example.com", ["example.com"], headless=True)
+            agent._page.set_content('<button aria-label="Save">Save</button>')
+            agent._page.evaluate(CAPTURE_SCRIPT)
+            agent._page.get_by_role("button", name="Save").click()
+            with self.assertRaises(Exception):
+                agent._page.goto("https://example.org/not-approved")
+            self.assertEqual(agent.policy_violations[0]["type"], "UNAUTHORIZED_MAIN_FRAME_NAVIGATION")
+            self.assertEqual(agent.policy_violations[0]["host"], "example.org")
+            flow = agent.finish("session-policy", "Safe finish", "SCM", "Orders", "O2C")
+            self.assertGreaterEqual(len(flow.steps), 1)
+        finally:
+            agent.close()
+
+    def test_www_and_apex_redirect_hosts_can_both_be_approved(self):
+        agent = ManagedRecorderAgent()
+        try:
+            agent.start(
+                "session-hosts", "project-a", "https://example.com",
+                ["example.com", "www.example.com"], headless=True,
+            )
+            agent._guard_url("https://www.example.com/redirected")
+            agent._guard_url("https://example.com/final")
+            agent.close()
+        finally:
+            agent.close()
+
+    def test_multiple_approved_pages_form_one_recording(self):
+        agent = ManagedRecorderAgent()
+        try:
+            agent.start(
+                "session-multi", "project-a", "https://example.com",
+                ["example.com", "www.example.com"], headless=True,
+            )
+            second = agent._context.new_page()
+            second.goto("https://www.example.com")
+            second.set_content('<label>Order reference<input aria-label="Order reference"></label>')
+            second.evaluate(CAPTURE_SCRIPT)
+            second.get_by_label("Order reference").fill("ORD-1042")
+            second.get_by_label("Order reference").press("Tab")
+            second.wait_for_timeout(50)
+            live = agent.status()
+            self.assertEqual(live["open_pages"], 2)
+            self.assertEqual(set(live["visited_hosts"]), {"example.com", "www.example.com"})
+            flow = agent.finish("session-multi", "Cross portal order", "SCM", "Orders", "O2C")
+            completion = agent.last_completion()
+            self.assertEqual(set(completion["visited_hosts"]), {"example.com", "www.example.com"})
+            self.assertTrue(any(item["value"] == "ORD-1042" for item in completion["test_data"]))
+            self.assertGreaterEqual(len([step for step in flow.steps if step.action == "NAVIGATE"]), 2)
+        finally:
+            agent.close()
+
+    def test_completion_summary_never_contains_password(self):
+        agent = ManagedRecorderAgent()
+        try:
+            agent.start("session-secret", "project-a", "https://example.com", ["example.com"], headless=True)
+            agent._page.set_content('<label>Password<input type="password" aria-label="Password"></label>')
+            agent._page.evaluate(CAPTURE_SCRIPT)
+            agent._page.get_by_label("Password").fill("DoNotStore-123")
+            agent._page.get_by_label("Password").press("Tab")
+            agent._page.wait_for_timeout(50)
+            agent.finish("session-secret", "Secret safe", "ERP", "Security", "Login")
+            summary = str(agent.last_completion())
+            self.assertNotIn("DoNotStore-123", summary)
+            self.assertIn("SENSITIVE_REDACTED", summary)
+            self.assertNotIn("cookies", summary.casefold())
+        finally:
+            agent.close()
+
+    def test_recorded_navigation_can_play_back_in_managed_browser(self):
+        agent = ManagedRecorderAgent()
+        try:
+            agent.start("session-play", "project-a", "https://example.com", ["example.com"], headless=True)
+            flow = agent.finish("session-play", "Replay navigation", "ERP", "General", "Smoke")
+            result = agent.playback(flow.to_dict(), ["example.com"], headless=True)
+            self.assertEqual(result["status"], "PASSED")
+            self.assertEqual(result["mode"], "MANAGED_BROWSER")
+            self.assertEqual(result["visited_hosts"], ["example.com"])
+        finally:
+            agent.close()
+
+    def test_playback_blocks_click_triggered_navigation_to_unapproved_host(self):
+        driver = _ManagedBrowserPlaybackDriver(["example.com"], headless=True)
+        try:
+            driver.page.set_content('<a href="https://example.org/private">Leave</a>')
+            step = SemanticStep(
+                "step_001", 1, "CLICK", "Leave the approved application", "auto.leave",
+                [LocatorCandidate("role", "link:Leave", .9, .9, .9, "test")],
+                review_required=False, confidence=.9,
+            )
+            result = driver.execute(step)
+            self.assertEqual(result.status, "FAILED")
+            self.assertIn("blocked", result.message)
+            self.assertEqual(driver.policy_violations, ["example.org"])
+        finally:
+            driver.close()
+
+    def test_finish_captures_the_last_focused_field(self):
+        agent = ManagedRecorderAgent()
+        try:
+            agent.start("session-blur", "project-a", "https://example.com", ["example.com"], headless=True)
+            agent._page.set_content('<label>Order number<input aria-label="Order number"></label>')
+            agent._page.evaluate(CAPTURE_SCRIPT)
+            agent._page.get_by_label("Order number").fill("ORDER-9001")
+            agent.finish("session-blur", "Capture final value", "SCM", "Orders", "O2C")
+            self.assertIn("ORDER-9001", str(agent.last_completion()))
+        finally:
+            agent.close()

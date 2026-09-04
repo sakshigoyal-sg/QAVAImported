@@ -1,0 +1,186 @@
+import copy
+import unittest
+
+from fusion_test_studio.contracts import (
+    ContractError, FlowDefinition, LocatorCandidate, PublishedReportManifest, RecordingEvent, flow_from_dict,
+    TestCaseDefinition, TestPlanDefinition, TestSuiteDefinition, ValueBinding,
+)
+from fusion_test_studio.locators import build_locator_candidates
+from fusion_test_studio.healing import propose_healing
+from fusion_test_studio.normalizer import normalize_events
+from fusion_test_studio.package import PackageIntegrityError, export_flow_package, verify_flow_package
+from fusion_test_studio.playback import StepResult, run_flow
+from fusion_test_studio.security import SecurityPolicyError, classify_value, normalize_recording_url, sanitize_attributes, validate_recording_url
+from fusion_test_studio.session import RecordingSession
+
+
+KEY = b"k" * 32
+
+
+def event(seq=1, action="CLICK", binding=None, attributes=None):
+    return RecordingEvent(
+        event_id=f"event-{seq}", session_id="session-1", sequence=seq,
+        event_type=action, page_title="Create Purchase Order",
+        url_pattern="/fscmUI/*", ui_profile="REDWOOD", element_role="button",
+        element_name="Submit", element_label="Submit Purchase Order",
+        attributes=attributes or {"id": "pt1:dyn:983747", "data-testid": "po-submit"},
+        value_binding=binding or ValueBinding(),
+    )
+
+
+def flow(review_required=False, action="CLICK"):
+    steps = normalize_events([event(action=action)])
+    step = steps[0]
+    object.__setattr__(step, "review_required", review_required)
+    return FlowDefinition("flow-1", "Create PO", 1, "project-1", "SCM", "Procurement", "Procure to Pay", "REDWOOD", steps, ["phase:SIT"])
+
+
+class Driver:
+    def __init__(self, status="PASSED"):
+        self.status = status
+
+    def execute(self, step):
+        locator = step.locator_candidates[0]
+        return StepResult(step.step_id, self.status, f"{locator.strategy}:{locator.value}", "done")
+
+
+class TM0Tests(unittest.TestCase):
+    def test_noise_removed_and_sequence_compacted(self):
+        result = normalize_events([event(1, "FOCUS"), event(2, "CLICK")])
+        self.assertEqual([step.sequence for step in result], [1])
+        self.assertEqual(result[0].source_event_ids, ["event-2"])
+
+    def test_duplicate_consecutive_navigation_is_compacted(self):
+        first = event(1, "NAVIGATE")
+        second = event(2, "NAVIGATE")
+        result = normalize_events([first, second])
+        self.assertEqual(len(result), 1)
+
+    def test_dynamic_id_penalized_and_test_id_wins(self):
+        candidates = build_locator_candidates("button", "Submit", "Submit PO", {"id": "pt1:dyn:983747", "data-testid": "po-submit"})
+        self.assertEqual(candidates[0].strategy, "test_id")
+        self.assertFalse(any(candidate.value.startswith("id=") for candidate in candidates))
+
+    def test_secret_never_persisted(self):
+        classified = classify_value("Password", "SuperSecret123")
+        self.assertEqual(classified["classification"], "SENSITIVE_REDACTED")
+        self.assertIsNone(classified["value"])
+        binding = ValueBinding(**classified)
+        self.assertNotIn("SuperSecret123", repr(binding))
+
+    def test_auth_headers_removed_from_attributes(self):
+        result = sanitize_attributes({"aria-label": "Supplier", "Authorization": "Bearer abc.def"})
+        self.assertEqual(result, {"aria-label": "Supplier"})
+
+    def test_recording_host_exact_allowlist(self):
+        self.assertEqual(validate_recording_url("https://fusion.example.com/fscmUI", ["fusion.example.com"]), "fusion.example.com")
+        with self.assertRaises(SecurityPolicyError):
+            validate_recording_url("https://fusion.example.com.attacker.test", ["fusion.example.com"])
+
+    def test_hostname_is_normalized_to_https(self):
+        self.assertEqual(normalize_recording_url(" fusion.example.com/fscmUI "), "https://fusion.example.com/fscmUI")
+        self.assertEqual(validate_recording_url("fusion.example.com", ["fusion.example.com"]), "fusion.example.com")
+
+    def test_bad_url_has_controlled_error(self):
+        for value in ("", "not a host", "http://fusion.example.com", "https://user:pass@fusion.example.com"):
+            with self.assertRaises(SecurityPolicyError):
+                normalize_recording_url(value)
+
+    def test_signed_package_round_trip(self):
+        package = export_flow_package(flow(), KEY)
+        verify_flow_package(package, KEY)
+        self.assertEqual(package["import_disposition"], "DRAFT_ONLY")
+
+    def test_editor_payload_round_trips_through_strict_flow_contract(self):
+        original = flow()
+        rebuilt = flow_from_dict(original.to_dict())
+        self.assertEqual(rebuilt.to_dict(), original.to_dict())
+
+    def test_package_tampering_detected(self):
+        package = export_flow_package(flow(), KEY)
+        tampered = copy.deepcopy(package)
+        tampered["payload"]["name"] = "Changed"
+        with self.assertRaises(PackageIntegrityError):
+            verify_flow_package(tampered, KEY)
+
+    def test_unknown_package_contract_rejected_even_when_resigned(self):
+        package = export_flow_package(flow(), KEY)
+        package["schema_version"] = "99.0.0"
+        with self.assertRaises(PackageIntegrityError):
+            verify_flow_package(package, KEY)
+
+    def test_unreviewed_step_blocks_playback(self):
+        result = run_flow(flow(review_required=True), Driver())
+        self.assertEqual(result["status"], "BLOCKED")
+
+    def test_sensitive_step_requires_explicit_approval(self):
+        result = run_flow(flow(review_required=False, action="SUBMIT"), Driver())
+        self.assertEqual(result["status"], "BLOCKED")
+        approved = run_flow(flow(review_required=False, action="SUBMIT"), Driver(), approved_for_sensitive_actions=True)
+        self.assertEqual(approved["status"], "PASSED")
+
+    def test_execution_stops_on_failure_and_keeps_evidence(self):
+        result = run_flow(flow(), Driver("FAILED"))
+        self.assertEqual(result["status"], "FAILED")
+        self.assertEqual(len(result["steps"]), 1)
+
+    def test_recording_session_is_ordered_and_append_only(self):
+        session = RecordingSession("session-1", "project-1", "fusion.example.com")
+        session.start()
+        session.append(event(1))
+        with self.assertRaises(ContractError):
+            session.append(event(1))
+        snapshot = session.finish()
+        snapshot.clear()
+        self.assertEqual(len(session.events), 1)
+
+    def test_recording_session_has_a_bounded_event_limit(self):
+        session = RecordingSession("session-1", "project-1", "fusion.example.com")
+        session.start()
+        for sequence in range(1, 5001):
+            session.append(event(sequence))
+        with self.assertRaisesRegex(ContractError, "event limit reached"):
+            session.append(event(5001))
+
+    def test_test_manager_hierarchy_contracts(self):
+        case = TestCaseDefinition(
+            "TC-001", "Create purchase order", "project-1", "AUTOMATED",
+            "SCM", "Procurement", "Procure to Pay", "HIGH", "HIGH",
+            ["release:26D", "phase:SIT"], "flow-1",
+        )
+        suite = TestSuiteDefinition("SUITE-001", "Procurement regression", "project-1", [case.test_case_id])
+        plan = TestPlanDefinition("PLAN-001", "26D validation", "project-1", "26D", "env-test", [suite.suite_id])
+        case.validate()
+        suite.validate()
+        plan.validate()
+
+    def test_empty_test_plan_is_rejected(self):
+        plan = TestPlanDefinition("PLAN-001", "Empty", "project-1", "26D", "env-test", [])
+        with self.assertRaises(ContractError):
+            plan.validate()
+
+    def test_published_report_requires_run_lineage(self):
+        report = PublishedReportManifest(
+            "REPORT-1", "RELEASE_SIGN_OFF", "project-1", "PLAN-1", [],
+            "scope-hash", "content-hash", "2026-09-03T00:00:00Z", "user-1",
+        )
+        with self.assertRaises(ContractError):
+            report.validate()
+
+    def test_high_confidence_healing_is_runtime_only(self):
+        candidates = [LocatorCandidate("test_id", "search", 1.0, 1.0, 1.0, "environment-validated stable id", 1)]
+        proposal = propose_healing("step-1", "CLICK", "old", candidates)
+        self.assertEqual(proposal.disposition, "RUNTIME_RECOVERY")
+        self.assertTrue(proposal.may_continue_this_run)
+        self.assertTrue(proposal.requires_human_review)
+
+    def test_sensitive_and_production_healing_never_auto_continues(self):
+        candidates = build_locator_candidates("button", "Submit", "Submit", {"data-testid": "submit"})
+        for action, production in (("SUBMIT", False), ("CLICK", True)):
+            proposal = propose_healing("step-1", action, "old", candidates, production)
+            self.assertEqual(proposal.disposition, "REVIEW_REQUIRED")
+            self.assertFalse(proposal.may_continue_this_run)
+
+
+if __name__ == "__main__":
+    unittest.main()
