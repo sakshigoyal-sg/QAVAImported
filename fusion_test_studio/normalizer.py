@@ -48,7 +48,7 @@ def normalize_events(events: List[RecordingEvent]) -> List[SemanticStep]:
             expected={"url": event.url_pattern} if event.event_type == "NAVIGATE" else None,
             review_required=event.event_type in SENSITIVE_ACTIONS or confidence < 0.85,
             confidence=confidence, source_event_ids=[event.event_id],
-            frame_path=event.frame_path, page_url=event.url_pattern,
+            frame_path=event.frame_path, page_url=event.url_pattern, ancestor_context=event.ancestor_context,
         ))
     return steps
 

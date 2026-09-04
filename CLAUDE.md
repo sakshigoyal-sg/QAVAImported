@@ -426,6 +426,102 @@ via grep necessary rather than trusting a doc.
 
 ---
 
+## Fusion Test Studio (`fusion_test_studio/`)
+
+**Undocumented here until 2026-09-05** — another real drift gap, same shape as
+Platform Services Layer above: `fusion_test_studio/` is a substantial (29
+files) standalone record-and-playback test-management module, built and
+merged (`ba64823` "Merge standalone Fusion Test Studio" through later Packet
+work), with zero prior mention in this file despite the Definition of Done
+requiring architecture changes to be documented here.
+
+**Deliberately isolated from the main portal** — its own `README.md` states
+it explicitly: no imports from the Oracle AI Portal, no writes to
+`data/portal.db` (`manager.py`/`sync_outbox.py` both hard-reject any DB path
+ending in `portal.db`). Its own SQLite file defaults to
+`<tempdir>/fusion-test-studio.db`, overridable via `FUSION_STUDIO_DB`. Its own
+FastAPI app (`fusion_test_studio/api.py:app`) runs on a separate port (8090
+by convention) via `uvicorn fusion_test_studio.api:app --port 8090` — no
+watchdog/restart script exists for it (unlike the main portal's
+`start_server.sh`), and it is never mounted into or imported by the main
+`app.py`.
+
+**Pipeline**: browser-extension or managed-Chromium recording
+(`extension_bridge.py` / `browser_agent.py::ManagedRecorderAgent`) → semantic
+normalization (`normalizer.py`, DOM events → `SemanticStep`s with ranked
+`LocatorCandidate`s) → governed DRAFT→READY approval (`manager.py::TestManager`,
+every step's `review_required` must be explicitly cleared before `approve_case()`
+succeeds; `run_case()` refuses execution unless `READY`) → managed-browser
+Playwright playback (`browser_agent.py::_ManagedBrowserPlaybackDriver`) →
+suites/plans/immutable evidence reports (`reports` table has DB-level
+`RAISE(ABORT,...)` triggers on UPDATE/DELETE).
+
+**Locator resolution** (`_resolve_recorded_locator`, `browser_agent.py`) polls
+a bounded timeout across the full ranked candidate bundle and succeeds only on
+a unique match or exactly-one-currently-visible match — it never falls back to
+`.first()` on genuine ambiguity (2+ simultaneously visible matches → fails
+closed with a `RuntimeError` naming every candidate's match/visibility count).
+Fixed (commit `c3ca33d`) for responsive UIs that keep duplicate desktop/mobile
+DOM copies of the same element, revealing one after a menu animation.
+
+**2026-09 hardening pass** (verified live against a real production defect,
+RUN-1d81329f4306/step_005, and a real responsive site) added, all additive/
+backward-compatible:
+- **Action-retry hardening** (`_resolve_and_act`/`_perform_action`) — once a
+  locator is uniquely resolved, the action itself (click/fill/etc.) is
+  retried within the step's bounded timeout on a transient actionability
+  failure (e.g. a menu-close backdrop/scrim still covering the target) — a
+  distinct failure mode from locator ambiguity, found via live testing.
+- **Frame identity** — `RecordingEvent`/`SemanticStep.frame_path` (ordered
+  frame-index path, e.g. `"0/2"`), captured via `allFrames:true` extension
+  injection, resolved at playback via chained `page.frame_locator(...)` up to
+  depth 2 (fails closed with a clear error beyond that — never guessed).
+- **Shadow-DOM-aware capture** — `event.composedPath()[0]` instead of
+  `event.target` in both the extension's `content.js` and the managed
+  recorder's `CAPTURE_SCRIPT`, fixing attribution for elements inside open
+  shadow roots (closed roots remain a documented, platform-level limitation).
+- **Ancestor-landmark context** (`RecordingEvent`/`SemanticStep.ancestor_context`,
+  bounded to 3 entries) — used only as a deterministic, capped tie-break
+  scoring bonus (`locators.py::locator_score_with_context`), never a
+  standalone selector strategy; `locator_score()` itself is untouched.
+- **Bounding-box/visibility snapshot** — captured but deliberately
+  diagnostic-only (never fed into playback resolution or scoring — a
+  different viewport at playback time makes recorded pixel positions
+  incomparable to record time).
+- **Normalized absolute-href candidate** — added alongside (never replacing)
+  the raw recorded `href` literal, so relative/absolute drift between
+  recording and playback doesn't break resolution.
+- **Governed self-healing, now actually wired** — `healing.py::propose_healing()`
+  previously existed but was never called anywhere outside its own tests.
+  Now: when `_resolve_recorded_locator` exhausts its bounded wait and
+  `ENABLE_LOCATOR_HEALING`/`FUSION_STUDIO_ENABLE_LOCATOR_HEALING` is on
+  (off by default — zero behavior change unless opted in), one live-DOM
+  rediscovery pass runs (`_attempt_healing`, simple deterministic text
+  containment against the step's own `business_description`/`object_key` —
+  no ML/fuzzy matching), and the result is handed to `propose_healing()`.
+  `RUNTIME_RECOVERY` (confidence ≥0.95 and a live-unique match) may continue
+  *that run only* — the step's stored candidates are never mutated by a
+  runtime-only recovery. Every proposal (any disposition) is durably
+  persisted to a new `locator_healing_events` table
+  (`manager.py::record_healing_event()`/`pending_healing_events()`/
+  `review_healing_event()`). A human approving a `REVIEW_REQUIRED` proposal
+  (`POST /api/healing-events/{id}/review`, Studio UI: Healing Centre) causes
+  the healed candidate to be **appended** (never replacing) the step's
+  `locator_candidates` — preserving the original as locator history — and
+  demotes the case `READY→DRAFT` if needed, re-arming `review_required` so a
+  human must explicitly re-run `approve_case()`. A case can never silently
+  return to `READY` after a healing approval.
+
+**Known limitations, this pass**: closed-shadow-DOM traversal beyond the
+click-target fix itself; iframe nesting depth >2 (capture records the full
+path, playback fails closed with a reviewable error); no visual/pixel
+diffing; `page_url`/ancestor-context never influence scoring outside the
+opt-in healing-rediscovery path; healing rediscovery is scoped to the main
+frame only (a step with a non-empty `frame_path` skips rediscovery, per
+`_attempt_healing`'s own guard) — nested-frame healing is deferred.
+
+---
+
 ## API Routes
 
 **This table is illustrative, not exhaustive** — `app.py` has ~150 routes as of

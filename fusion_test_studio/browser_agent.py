@@ -301,21 +301,29 @@ class ManagedRecorderAgent:
     def last_completion(self) -> Dict[str, Any]:
         return dict(self._last_completion)
 
-    def playback(self, flow_payload: Dict[str, Any], allowed_hosts: List[str], headless: bool = True) -> Dict[str, Any]:
+    def playback(self, flow_payload: Dict[str, Any], allowed_hosts: List[str], headless: bool = True,
+                 enable_healing: bool = False, production_environment: bool = False) -> Dict[str, Any]:
         if self._session_id:
             raise RuntimeError("finish the active recording before execution")
         flow = flow_from_dict(flow_payload)
         storage_state = self._ephemeral_storage_state if time.monotonic() - self._ephemeral_storage_state_at <= 900 else None
         if storage_state is None:
             self._ephemeral_storage_state = None
-        driver = _ManagedBrowserPlaybackDriver(allowed_hosts, headless, storage_state)
+        driver = _ManagedBrowserPlaybackDriver(allowed_hosts, headless, storage_state,
+                                                enable_healing=enable_healing, production_environment=production_environment)
         try:
             result = run_flow(flow, driver)
             result["mode"] = "MANAGED_BROWSER"
             result["visited_hosts"] = driver.visited_hosts
+            result["healing_events"] = [self._serialize_healing_proposal(p) for p in result.get("healing_events", [])]
             return result
         finally:
             driver.close()
+
+    @staticmethod
+    def _serialize_healing_proposal(proposal) -> Dict[str, Any]:
+        from dataclasses import asdict
+        return asdict(proposal)
 
     def close(self) -> None:
         self._closing = True
@@ -331,7 +339,8 @@ class ManagedRecorderAgent:
 
 
 class _ManagedBrowserPlaybackDriver:
-    def __init__(self, allowed_hosts: List[str], headless: bool, storage_state: Optional[Dict[str, Any]] = None):
+    def __init__(self, allowed_hosts: List[str], headless: bool, storage_state: Optional[Dict[str, Any]] = None,
+                 enable_healing: bool = False, production_environment: bool = False):
         from playwright.sync_api import sync_playwright
         self.allowed_hosts = allowed_hosts
         self.runtime = sync_playwright().start()
@@ -341,6 +350,9 @@ class _ManagedBrowserPlaybackDriver:
         self.context.route("**/*", self._route_request)
         self.page = self.context.new_page()
         self.visited_hosts: List[str] = []
+        self.enable_healing = enable_healing
+        self.production_environment = production_environment
+        self.healing_events: List[Any] = []  # HealingProposal objects, one per rediscovery attempt (any disposition)
 
     def _route_request(self, route):
         request = route.request
@@ -470,6 +482,104 @@ class _ManagedBrowserPlaybackDriver:
                     raise
                 self.page.wait_for_timeout(150)
 
+    # Same interactive-element set the extension/managed-recorder capture
+    # scripts already listen on -- reused here so rediscovery yields the same
+    # kind of signal build_locator_candidates() was designed for, not a
+    # different ad-hoc shape.
+    _REDISCOVERY_QUERY = r"""
+    () => {
+      const ancestorContext = el => {
+        const out = [];
+        let node = el.parentElement, hops = 0;
+        while (node && out.length < 3 && hops < 8) {
+          hops++;
+          const heading = node.querySelector && node.querySelector(':scope > h1, :scope > h2, :scope > h3');
+          const isLandmark = node.getAttribute && (node.getAttribute('role') === 'region' || node.getAttribute('role') === 'navigation' || node.tagName === 'NAV');
+          const labelledBy = isLandmark && node.getAttribute('aria-labelledby');
+          const landmarkText = isLandmark ? (node.getAttribute('aria-label') || (labelledBy && document.getElementById(labelledBy) && document.getElementById(labelledBy).innerText) || '') : '';
+          const text = ((heading && heading.innerText) || landmarkText || '').trim().slice(0, 120);
+          if (text) out.push(text);
+          node = node.parentElement;
+        }
+        return out;
+      };
+      return Array.from(document.querySelectorAll('button,a,[role="button"],[role="option"],[role="row"],input,select,textarea'))
+        .slice(0, 400)
+        .map(el => {
+          const role = el.getAttribute('role') || ({A:'link',BUTTON:'button',SELECT:'combobox',TEXTAREA:'textbox'}[el.tagName]
+            || (el.tagName === 'INPUT' ? ({checkbox:'checkbox',radio:'radio',range:'slider',button:'button',submit:'button'}[el.type] || 'textbox') : el.tagName.toLowerCase()));
+          const name = (el.innerText || el.getAttribute('aria-label') || el.value || '').trim().slice(0, 200);
+          const attrs = {};
+          for (const key of ['id','name','data-testid','data-test-id','data-automation-id','data-oj-subid','href','placeholder']) {
+            const v = el.getAttribute(key);
+            if (v) attrs[key] = v;
+          }
+          return {role, name, attributes: attrs, ancestor_context: ancestorContext(el)};
+        })
+        .filter(item => item.name);
+    }
+    """
+
+    def _attempt_healing(self, step, failed_locator: str):
+        """Live-DOM rediscovery, only when explicitly opted in. This never
+        selects a replacement on its own -- it only builds a candidate list
+        from elements CURRENTLY on the page (simple, deterministic text
+        containment against the step's own business_description/object_key,
+        no ML/fuzzy matching) and hands it to healing.propose_healing(), the
+        already-correct governance function that was previously never called
+        anywhere. Every attempt (any disposition) is recorded in
+        self.healing_events so there is always a durable audit trail, even
+        when nothing is auto-continued. Scoped to the main frame only --
+        rediscovering inside a nested frame is deferred, not attempted here.
+        """
+        if not self.enable_healing or step.frame_path:
+            return None
+        from functools import partial
+        from .healing import propose_healing
+        from .locators import build_locator_candidates, locator_score_with_context
+        try:
+            elements = self.page.evaluate(self._REDISCOVERY_QUERY) or []
+        except Exception:
+            return None
+        target_text = (step.business_description or "").casefold()
+        object_key = (step.object_key or "").casefold()
+        plausible = [
+            item for item in elements
+            if len(item.get("name", "")) > 1
+            and (item["name"].casefold() in target_text or item["name"].casefold() in object_key)
+        ][:5]
+        if not plausible:
+            return None
+        from dataclasses import replace as _replace
+        # Per-candidate ancestor context, keyed by (strategy, value) -- every
+        # candidate built from one plausible element shares that element's own
+        # recorded-time-comparable ancestor context.
+        candidate_ancestor_context: Dict[tuple, List[str]] = {}
+        scored_candidates = []
+        for item in plausible:
+            item_candidates = build_locator_candidates(item["role"], item["name"], "", item.get("attributes") or {},
+                                                         page_url=self.page.url)
+            for candidate in item_candidates:
+                try:
+                    count = self._locator(candidate, self.page).count()
+                except Exception:
+                    continue
+                dated = _replace(candidate, match_count=count)
+                scored_candidates.append(dated)
+                candidate_ancestor_context[(dated.strategy, dated.value)] = item.get("ancestor_context") or []
+        if not scored_candidates:
+            return None
+        scorer = partial(
+            lambda candidate, recorded: locator_score_with_context(
+                candidate, recorded, candidate_ancestor_context.get((candidate.strategy, candidate.value))
+            ),
+            recorded=step.ancestor_context,
+        )
+        proposal = propose_healing(step.step_id, step.action, failed_locator, scored_candidates,
+                                    production_environment=self.production_environment, scorer=scorer)
+        self.healing_events.append(proposal)
+        return proposal
+
     def execute(self, step) -> StepResult:
         try:
             violations_before = len(self.policy_violations)
@@ -480,11 +590,27 @@ class _ManagedBrowserPlaybackDriver:
                 host = urlparse(url).hostname or ""
                 if host and host not in self.visited_hosts:self.visited_hosts.append(host)
                 return StepResult(step.step_id, "PASSED", "navigation", f"Opened {host}")
-            candidate_used, candidate_index, original_count = self._resolve_and_act(step)[1:]
+            healed_this_step = False
+            try:
+                candidate_used, candidate_index, original_count = self._resolve_and_act(step)[1:]
+            except Exception as exc:
+                proposal = self._attempt_healing(step, str(exc)[:300])
+                if not proposal or proposal.disposition != "RUNTIME_RECOVERY":
+                    raise
+                scope = self._frame_scope(step.frame_path)
+                locator = self._locator(proposal.candidate, scope)
+                self._perform_action(step, locator, step.value_binding.value or "")
+                candidate_used, candidate_index, original_count = proposal.candidate, 0, 1
+                healed_this_step = True
             if len(self.policy_violations) > violations_before:
                 raise SecurityPolicyError(f"navigation to {self.policy_violations[-1]} was blocked")
             recovered = candidate_index > 0 or original_count > 1
-            message = "Completed with governed locator recovery; review suggested" if recovered else "Completed"
+            if healed_this_step:
+                message = "Completed via runtime-only healing recovery; review required before next run"
+            elif recovered:
+                message = "Completed with governed locator recovery; review suggested"
+            else:
+                message = "Completed"
             return StepResult(step.step_id, "PASSED", f"{candidate_used.strategy}:{candidate_used.value}", message)
         except Exception as exc:
             return StepResult(step.step_id, "FAILED", "", f"{type(exc).__name__}: {str(exc)[:300]}")

@@ -1,5 +1,7 @@
 import tempfile,unittest
 from fusion_test_studio.manager import TestManager
+from fusion_test_studio.healing import propose_healing
+from fusion_test_studio.contracts import LocatorCandidate
 
 class ManagerTests(unittest.TestCase):
  def setUp(self):
@@ -51,5 +53,60 @@ class ManagerTests(unittest.TestCase):
    self.m.run_case('p1',case['id'],lambda _case:{'status':'PASSED'})
   with self.assertRaisesRegex(ValueError,'review is still required'):
    self.m.approve_case('p1',case['id'],1)
+
+ def _draft_with_step(self):
+  return self.m.create_case('p1','Recorded',['source:browser-extension','status:draft'],{'name':'flow','steps':[
+   {'step_id':'step_005','sequence':5,'action':'CLICK','business_description':'Select Registration Forms',
+    'object_key':'auto.registration_forms','locator_candidates':[
+     {'strategy':'attribute','value':'href=/old','stability':.8,'uniqueness':.8,'readability':.8,'reason':'r','match_count':None,'frame_path':''}],
+    'review_required':False,'confidence':.9,'timeout_seconds':30}]})
+ def test_healing_approval_appends_candidate_preserves_history_and_demotes_ready_to_draft(self):
+  case=self._draft_with_step()
+  ready=self.m.approve_case('p1',case['id'],1)
+  self.assertEqual(ready['status'],'READY')
+  candidate=LocatorCandidate('attribute','href=/new',.9,.9,.9,'rediscovered',match_count=1)
+  proposal=propose_healing('step_005','CLICK','href=/old',[candidate])
+  self.assertEqual(proposal.disposition,'REVIEW_REQUIRED')
+  eid=self.m.record_healing_event('p1',case['id'],'step_005','RUN-1',proposal,page_url='https://x/',ancestor_context=['Solutions'])
+  pending=self.m.pending_healing_events('p1')
+  self.assertEqual(len(pending),1);self.assertEqual(pending[0]['id'],eid)
+  result=self.m.review_healing_event('p1',eid,'reviewer@x','APPROVE',expected_revision=2)
+  self.assertEqual(result['status'],'APPROVED');self.assertEqual(result['case_status'],'DRAFT')
+  healed=self.m.case('p1',case['id'])
+  self.assertEqual(healed['status'],'DRAFT')
+  self.assertNotIn('status:ready',healed['tags']);self.assertIn('status:draft',healed['tags'])
+  candidates=healed['flow']['steps'][0]['locator_candidates']
+  self.assertEqual(len(candidates),2)
+  self.assertEqual(candidates[0]['value'],'href=/old')
+  self.assertEqual(candidates[1]['value'],'href=/new')
+  self.assertTrue(healed['flow']['steps'][0]['review_required'])
+  self.assertEqual(self.m.pending_healing_events('p1'),[])
+ def test_healing_dismiss_never_touches_the_case(self):
+  case=self._draft_with_step()
+  candidate=LocatorCandidate('attribute','href=/new',.9,.9,.9,'rediscovered',match_count=1)
+  proposal=propose_healing('step_005','CLICK','href=/old',[candidate])
+  eid=self.m.record_healing_event('p1',case['id'],'step_005','RUN-1',proposal)
+  result=self.m.review_healing_event('p1',eid,'reviewer@x','DISMISS')
+  self.assertEqual(result['status'],'DISMISSED')
+  unchanged=self.m.case('p1',case['id'])
+  self.assertEqual(unchanged['revision'],1)
+  self.assertEqual(len(unchanged['flow']['steps'][0]['locator_candidates']),1)
+ def test_dismiss_never_needs_expected_revision_approve_always_does(self):
+  case=self._draft_with_step()
+  candidate=LocatorCandidate('attribute','href=/new',.9,.9,.9,'rediscovered',match_count=1)
+  proposal=propose_healing('step_005','CLICK','href=/old',[candidate])
+  eid=self.m.record_healing_event('p1',case['id'],'step_005','RUN-1',proposal)
+  self.m.review_healing_event('p1',eid,'reviewer@x','DISMISS')  # no expected_revision, must not raise
+  eid2=self.m.record_healing_event('p1',case['id'],'step_005','RUN-2',proposal)
+  with self.assertRaisesRegex(ValueError,'expected_revision is required'):
+   self.m.review_healing_event('p1',eid2,'reviewer@x','APPROVE')
+ def test_reviewing_an_already_reviewed_event_is_rejected(self):
+  case=self._draft_with_step()
+  candidate=LocatorCandidate('attribute','href=/new',.9,.9,.9,'rediscovered',match_count=1)
+  proposal=propose_healing('step_005','CLICK','href=/old',[candidate])
+  eid=self.m.record_healing_event('p1',case['id'],'step_005','RUN-1',proposal)
+  self.m.review_healing_event('p1',eid,'reviewer@x','DISMISS')
+  with self.assertRaisesRegex(ValueError,'not found or already reviewed'):
+   self.m.review_healing_event('p1',eid,'reviewer@x','APPROVE',expected_revision=1)
 
 if __name__=='__main__':unittest.main()

@@ -36,12 +36,16 @@ def readiness_errors(flow: FlowDefinition, approved_for_sensitive_actions: bool 
 def run_flow(flow: FlowDefinition, driver: PlaybackDriver, approved_for_sensitive_actions: bool = False) -> Dict[str, object]:
     errors = readiness_errors(flow, approved_for_sensitive_actions)
     if errors:
-        return {"status": "BLOCKED", "readiness_errors": errors, "steps": []}
+        return {"status": "BLOCKED", "readiness_errors": errors, "steps": [], "healing_events": []}
     results: List[StepResult] = []
+    healing_events = list(getattr(driver, "healing_events", []))
     for step in flow.steps:
         result = driver.execute(step)
         results.append(result)
+        healing_events = list(getattr(driver, "healing_events", []))
         if result.status != "PASSED":
-            return {"status": "FAILED", "readiness_errors": [], "steps": [result.__dict__ for result in results]}
-    return {"status": "PASSED", "readiness_errors": [], "steps": [result.__dict__ for result in results]}
+            return {"status": "FAILED", "readiness_errors": [], "steps": [result.__dict__ for result in results],
+                    "healing_events": healing_events}
+    return {"status": "PASSED", "readiness_errors": [], "steps": [result.__dict__ for result in results],
+            "healing_events": healing_events}
 

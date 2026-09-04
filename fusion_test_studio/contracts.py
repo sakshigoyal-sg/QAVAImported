@@ -125,6 +125,7 @@ class SemanticStep:
     source_event_ids: List[str] = field(default_factory=list)
     frame_path: str = ""
     page_url: str = ""
+    ancestor_context: List[str] = field(default_factory=list)
 
     def validate(self) -> None:
         if self.action not in ALLOWED_ACTIONS:
@@ -143,6 +144,8 @@ class SemanticStep:
         _validate_frame_path(self.frame_path)
         if len(self.page_url) > 1000:
             raise ContractError("invalid page url")
+        if len(self.ancestor_context) > 3 or any(not isinstance(item, str) or len(item) > 200 for item in self.ancestor_context):
+            raise ContractError("invalid ancestor context")
 
 
 @dataclass(frozen=True)
@@ -199,6 +202,7 @@ def flow_from_dict(payload: Dict[str, Any]) -> FlowDefinition:
             review_required=raw.get("review_required", True), confidence=raw.get("confidence", 0.0),
             source_event_ids=list(raw.get("source_event_ids", [])),
             frame_path=raw.get("frame_path", ""), page_url=raw.get("page_url", ""),
+            ancestor_context=list(raw.get("ancestor_context", [])),
         ))
     flow = FlowDefinition(
         flow_id=payload["flow_id"], name=payload["name"], version=payload["version"],

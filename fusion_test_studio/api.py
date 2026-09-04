@@ -12,9 +12,13 @@ from .security import normalize_recording_url, SecurityPolicyError
 from .contracts import flow_from_dict
 from .playback import readiness_errors
 from .extension_bridge import ExtensionBridge, ExtensionBridgeError
+from .healing import HealingProposal
+from .contracts import LocatorCandidate as _LocatorCandidate
 
 DB=os.environ.get('FUSION_STUDIO_DB',os.path.join(tempfile.gettempdir(),'fusion-test-studio.db'))
 ALLOWED_RECORDING_HOSTS=[h.strip().casefold() for h in os.environ.get('FUSION_STUDIO_ALLOWED_HOSTS','').split(',') if h.strip()]
+ENABLE_LOCATOR_HEALING=os.environ.get('FUSION_STUDIO_ENABLE_LOCATOR_HEALING','').strip().lower() in ('1','true','yes')
+PRODUCTION_ENVIRONMENT=os.environ.get('FUSION_STUDIO_PRODUCTION_ENV','').strip().lower() in ('1','true','yes')
 manager=TestManager(DB);extension_bridge=ExtensionBridge(DB,manager);recorder_worker=RecorderWorker();app=FastAPI(title='Fusion Test Automation & Assurance Studio',version='0.2.0')
 app.add_middleware(CORSMiddleware,allow_origin_regex=r"chrome-extension://[a-p]{32}",allow_credentials=False,allow_methods=['GET','POST'],allow_headers=['Authorization','Content-Type'])
 
@@ -36,10 +40,28 @@ class ExtensionPairingIn(BaseModel):project:str=Field(min_length=1,max_length=12
 class ExtensionClaimIn(BaseModel):code:str=Field(min_length=17,max_length=17);extension_id:str=Field(min_length=32,max_length=32)
 class ExtensionStartIn(BaseModel):name:str;pillar:str;module:str;process:str
 class ExtensionEventsIn(BaseModel):events:List[Dict]
+class HealingReviewIn(BaseModel):
+ project:str;reviewer:str=Field(min_length=1,max_length=120);decision:str;expected_revision:Optional[int]=Field(default=None,ge=1)
 
 def _extension_token(authorization:str=Header(default='')):
  if not authorization.startswith('Bearer '):raise HTTPException(401,'extension bearer token is required')
  return authorization[7:]
+
+def _persist_healing_events(project:str,case_id:str,run_id:str,healing_events_payload):
+ """healing_events_payload is the JSON-serialized list produced by
+ ManagedRecorderAgent.playback() (asdict(HealingProposal) per entry). Every
+ attempt -- any disposition -- gets a durable, reviewable row; RUNTIME_RECOVERY
+ already only affected the one run that already completed."""
+ for item in healing_events_payload or []:
+  try:
+   candidate=_LocatorCandidate(**item['candidate'])
+   proposal=HealingProposal(step_id=item['step_id'],failed_locator=item['failed_locator'],candidate=candidate,
+    confidence=item['confidence'],disposition=item['disposition'],
+    may_continue_this_run=item['may_continue_this_run'],requires_human_review=item['requires_human_review'],
+    reason=item['reason'])
+   manager.record_healing_event(project,case_id,proposal.step_id,run_id,proposal)
+  except (KeyError,TypeError):
+   continue  # a malformed entry must never abort an otherwise-successful run
 
 @app.get('/health')
 def health():return {'status':'ok','service':'fusion-test-studio','portal_connected':False}
@@ -107,7 +129,11 @@ def execute_case(case_id:str,project:str,headless:bool=True):
  if not ALLOWED_RECORDING_HOSTS:raise HTTPException(503,'No approved execution environment is configured')
  try:
   case=manager.case(project,case_id);flow=flow_from_dict(case['flow'])
-  result=manager.run_case(project,case_id,lambda _case:recorder_worker.call('playback',flow.to_dict(),ALLOWED_RECORDING_HOSTS,headless,timeout=300))
+  result=manager.run_case(project,case_id,lambda _case:recorder_worker.call(
+   'playback',flow.to_dict(),ALLOWED_RECORDING_HOSTS,headless,
+   enable_healing=ENABLE_LOCATOR_HEALING,production_environment=PRODUCTION_ENVIRONMENT,timeout=300))
+  for entry in result.get('results',[]):
+   _persist_healing_events(project,case_id,result.get('id',''),entry.get('healing_events'))
   return result
  except KeyError as e:raise HTTPException(404,str(e))
  except (ValueError,TypeError,RuntimeError) as e:raise HTTPException(422,str(e))
@@ -125,9 +151,21 @@ def run(plan_id:str,body:RunIn):
  def execute(case):
   if case['status']!='READY':raise ValueError('test case is not READY')
   flow=flow_from_dict(case['flow'])
-  return recorder_worker.call('playback',flow.to_dict(),ALLOWED_RECORDING_HOSTS,True,timeout=300)
- try:return manager.run(body.project,plan_id,execute,body.selected)
+  return recorder_worker.call('playback',flow.to_dict(),ALLOWED_RECORDING_HOSTS,True,
+   enable_healing=ENABLE_LOCATOR_HEALING,production_environment=PRODUCTION_ENVIRONMENT,timeout=300)
+ try:
+  result=manager.run(body.project,plan_id,execute,body.selected)
+  for entry in result.get('results',[]):
+   _persist_healing_events(body.project,entry.get('case_id',''),result.get('id',''),entry.get('healing_events'))
+  return result
  except (ValueError,TypeError,KeyError) as e:raise HTTPException(422,str(e))
+@app.get('/api/healing-events')
+def healing_events(project:str):return manager.pending_healing_events(project)
+@app.post('/api/healing-events/{event_id}/review')
+def review_healing_event(event_id:str,body:HealingReviewIn):
+ if body.decision not in ('APPROVE','DISMISS'):raise HTTPException(422,'decision must be APPROVE or DISMISS')
+ try:return manager.review_healing_event(body.project,event_id,body.reviewer,body.decision,body.expected_revision)
+ except (ValueError,KeyError) as e:raise HTTPException(422,str(e))
 @app.post('/api/plans/{plan_id}/reports',status_code=201)
 def report(plan_id:str,body:ReportIn):
  try:return manager.publish(body.project,plan_id,body.run_ids,body.approved_by)

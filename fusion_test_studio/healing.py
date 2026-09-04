@@ -1,7 +1,7 @@
 """Governed self-healing decisions; healing never overwrites locator history."""
 
 from dataclasses import dataclass
-from typing import List
+from typing import Callable, List, Optional
 
 from .contracts import LocatorCandidate, SENSITIVE_ACTIONS
 from .locators import locator_score
@@ -20,12 +20,20 @@ class HealingProposal:
 
 
 def propose_healing(step_id: str, action: str, failed_locator: str,
-                    candidates: List[LocatorCandidate], production_environment: bool = False) -> HealingProposal:
+                    candidates: List[LocatorCandidate], production_environment: bool = False,
+                    scorer: Optional[Callable[[LocatorCandidate], float]] = None) -> HealingProposal:
+    """scorer defaults to locators.locator_score (unchanged behavior for every
+    existing caller). A caller doing context-aware rediscovery ranking (see
+    browser_agent.py's _attempt_healing) may pass locators.locator_score_with_context
+    bound to the specific recorded/current ancestor context via functools.partial
+    -- ancestor context still only ever breaks ties within the same governed
+    thresholds below, it never bypasses them."""
     if not candidates:
         raise ValueError("healing requires at least one candidate")
-    ranked = sorted(candidates, key=locator_score, reverse=True)
+    scorer = scorer or locator_score
+    ranked = sorted(candidates, key=scorer, reverse=True)
     best = ranked[0]
-    confidence = locator_score(best)
+    confidence = scorer(best)
     sensitive = action in SENSITIVE_ACTIONS
     if sensitive or production_environment:
         disposition = "REVIEW_REQUIRED"

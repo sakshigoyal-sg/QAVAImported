@@ -11,7 +11,13 @@ CREATE TABLE IF NOT EXISTS plan_suites(plan_id TEXT REFERENCES plans(id),suite_i
 CREATE TABLE IF NOT EXISTS runs(id TEXT PRIMARY KEY,project TEXT,plan_id TEXT,status TEXT,selection TEXT,results TEXT);
 CREATE TABLE IF NOT EXISTS reports(id TEXT PRIMARY KEY,project TEXT,plan_id TEXT,manifest TEXT,content TEXT,content_hash TEXT);
 CREATE TRIGGER IF NOT EXISTS reports_no_update BEFORE UPDATE ON reports BEGIN SELECT RAISE(ABORT,'reports are immutable'); END;
-CREATE TRIGGER IF NOT EXISTS reports_no_delete BEFORE DELETE ON reports BEGIN SELECT RAISE(ABORT,'reports are immutable'); END;"""
+CREATE TRIGGER IF NOT EXISTS reports_no_delete BEFORE DELETE ON reports BEGIN SELECT RAISE(ABORT,'reports are immutable'); END;
+CREATE TABLE IF NOT EXISTS locator_healing_events(
+ id TEXT PRIMARY KEY,project TEXT NOT NULL,case_id TEXT NOT NULL,step_id TEXT NOT NULL,run_id TEXT,
+ failed_locator TEXT NOT NULL,proposed_strategy TEXT NOT NULL,proposed_value TEXT NOT NULL,proposed_reason TEXT NOT NULL,
+ confidence REAL NOT NULL,disposition TEXT NOT NULL,page_url TEXT,ancestor_context TEXT,
+ status TEXT NOT NULL DEFAULT 'PENDING',created_at INTEGER NOT NULL,
+ reviewed_by TEXT,reviewed_at INTEGER,review_decision TEXT);"""
 
 def _id(prefix): return prefix+'-'+uuid.uuid4().hex[:12]
 def _json(v): return json.dumps(v,sort_keys=True,separators=(',',':'))
@@ -121,6 +127,70 @@ class TestManager:
   status=result.get('status','ERROR')
   with self.db() as c:c.execute('INSERT INTO runs VALUES(?,?,?,?,?,?)',(rid,project,'ADHOC:'+cid,status,_json([cid]),_json([{'case_id':cid,**result}])))
   return {'id':rid,'status':status,'mode':result.get('mode','UNKNOWN'),'results':[{'case_id':cid,**result}]}
+ def record_healing_event(self,project,case_id,step_id,run_id,proposal,page_url='',ancestor_context=None):
+  """Persist one governed healing proposal (from healing.propose_healing).
+  disposition RUNTIME_RECOVERY is durably logged even though it only ever
+  affected one run in-flight (see browser_agent.py) -- there is always an
+  audit trail. REVIEW_REQUIRED lands PENDING for a human to act on via
+  review_healing_event(); REJECTED_LOW_CONFIDENCE is logged REJECTED and
+  never surfaced for review."""
+  status={'RUNTIME_RECOVERY':'AUTO_RUNTIME','REVIEW_REQUIRED':'PENDING','REJECTED_LOW_CONFIDENCE':'REJECTED'}.get(proposal.disposition,'PENDING')
+  import time as _time
+  eid=_id('HEAL')
+  with self.db() as c:
+   c.execute('INSERT INTO locator_healing_events VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)',
+    (eid,project,case_id,step_id,run_id,proposal.failed_locator,proposal.candidate.strategy,proposal.candidate.value,
+     proposal.reason,proposal.confidence,proposal.disposition,page_url,_json(list(ancestor_context or [])),
+     status,int(_time.time()),None,None,None))
+  return eid
+ def pending_healing_events(self,project):
+  with self.db() as c:rows=c.execute("SELECT * FROM locator_healing_events WHERE project=? AND status='PENDING' ORDER BY created_at DESC",(project,)).fetchall()
+  result=[]
+  for r in rows:
+   d=dict(r);d['ancestor_context']=json.loads(d['ancestor_context']) if d['ancestor_context'] else []
+   result.append(d)
+  return result
+ def review_healing_event(self,project,event_id,reviewer,decision,expected_revision=None):
+  """APPROVE appends (never replaces) the healed candidate to the target
+  step's locator_candidates -- preserving the original as locator history --
+  re-arms that step's review_required, and demotes the case READY->DRAFT if
+  needed so a human must explicitly re-run approve_case(). A case can never
+  silently return to READY after a healing approval."""
+  if decision not in ('APPROVE','DISMISS'):raise ValueError('decision must be APPROVE or DISMISS')
+  if decision=='APPROVE' and expected_revision is None:raise ValueError('expected_revision is required to approve')
+  import time as _time
+  with self.db() as c:
+   c.execute('BEGIN IMMEDIATE')
+   event=c.execute("SELECT * FROM locator_healing_events WHERE project=? AND id=? AND status='PENDING'",(project,event_id)).fetchone()
+   if not event:raise ValueError('healing event not found or already reviewed')
+   if decision=='DISMISS':
+    c.execute("UPDATE locator_healing_events SET status='DISMISSED',reviewed_by=?,reviewed_at=?,review_decision='DISMISS' WHERE id=?",
+     (reviewer,int(_time.time()),event_id))
+    return {'event_id':event_id,'status':'DISMISSED'}
+   case_row=c.execute('SELECT * FROM cases WHERE project=? AND id=?',(project,event['case_id'])).fetchone()
+   if not case_row:raise ValueError('case not found')
+   if case_row['status'] not in ('DRAFT','READY'):raise ValueError('case is not in an editable state')
+   if expected_revision is not None and case_row['revision']!=expected_revision:
+    raise ValueError('case changed elsewhere; reload before reviewing')
+   flow=json.loads(case_row['flow'])
+   steps=flow.get('steps') or []
+   target=next((s for s in steps if s.get('step_id')==event['step_id']),None)
+   if target is None:raise ValueError('target step no longer exists on this case')
+   healed_candidate={'strategy':event['proposed_strategy'],'value':event['proposed_value'],
+    'stability':0.0,'uniqueness':0.0,'readability':0.0,'reason':'healed: '+event['proposed_reason'],
+    'match_count':None,'frame_path':target.get('frame_path','')}
+   # Appended at the END -- lowest resolution priority -- so a healed
+   # candidate is only ever tried once every original candidate fails, and
+   # the original recorded order (the audit trail) is never reordered.
+   target['locator_candidates']=list(target.get('locator_candidates') or [])+[healed_candidate]
+   target['review_required']=True
+   tags=[t for t in json.loads(case_row['tags']) if t!='status:ready']
+   if 'status:draft' not in tags:tags.append('status:draft')
+   c.execute('UPDATE cases SET status=?,tags=?,flow=?,revision=revision+1 WHERE project=? AND id=?',
+    ('DRAFT',_json(sorted(set(tags))),_json(flow),project,event['case_id']))
+   c.execute("UPDATE locator_healing_events SET status='APPROVED',reviewed_by=?,reviewed_at=?,review_decision='APPROVE' WHERE id=?",
+    (reviewer,int(_time.time()),event_id))
+  return {'event_id':event_id,'status':'APPROVED','case_id':event['case_id'],'case_status':'DRAFT'}
  def publish(self,project,pid,run_ids,approved_by):
   if not run_ids:raise ValueError('at least one completed run is required')
   with self.db() as c:

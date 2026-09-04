@@ -187,6 +187,82 @@ class RecorderAgentTests(unittest.TestCase):
         finally:
             driver.close()
 
+    def test_healing_is_off_by_default_step_still_fails(self):
+        driver = _ManagedBrowserPlaybackDriver(["example.com"], headless=True)
+        try:
+            driver.page.set_content('<button id="new-btn">Approve Order</button>')
+            step = SemanticStep(
+                "step_012", 12, "CLICK", "Approve Order", "auto.approve_order",
+                [LocatorCandidate("attribute", "id=gone", .8, .8, .8, "stale recorded id")],
+                review_required=False, confidence=.9, timeout_seconds=1,
+            )
+            result = driver.execute(step)
+            self.assertEqual(result.status, "FAILED")
+            self.assertEqual(driver.healing_events, [])
+        finally:
+            driver.close()
+
+    def test_healing_rediscovery_without_matching_ancestor_context_requires_review_not_auto_continue(self):
+        """A bare role+name rediscovered candidate (no corroborating ancestor
+        context) never clears the 0.95 auto-continue bar on its own -- this is
+        deliberately strict: structural plausibility alone is not enough
+        evidence to run an action automatically."""
+        driver = _ManagedBrowserPlaybackDriver(["example.com"], headless=True, enable_healing=True)
+        try:
+            driver.page.set_content('<button id="new-btn">Registration Forms</button>')
+            step = SemanticStep(
+                "step_013", 13, "CLICK", "Select Registration Forms", "auto.registration_forms",
+                [LocatorCandidate("attribute", "id=old-stale-id", .8, .8, .8, "stale recorded id")],
+                review_required=False, confidence=.9, timeout_seconds=1,
+            )
+            result = driver.execute(step)
+            self.assertEqual(result.status, "FAILED")
+            self.assertEqual(len(driver.healing_events), 1)
+            self.assertEqual(driver.healing_events[0].disposition, "REVIEW_REQUIRED")
+        finally:
+            driver.close()
+
+    def test_healing_rediscovery_with_matching_ancestor_context_may_auto_continue_this_run(self):
+        """When the rediscovered element's live ancestor landmark matches what
+        was recorded for this step, the ancestor-context tie-break bonus (Unit
+        6) can push a role+name candidate over the RUNTIME_RECOVERY bar --
+        real corroborating evidence, not just structural plausibility."""
+        driver = _ManagedBrowserPlaybackDriver(["example.com"], headless=True, enable_healing=True)
+        try:
+            driver.page.set_content(
+                '<nav role="navigation" aria-label="Solutions"><button id="new-btn">Registration Forms</button></nav>'
+            )
+            step = SemanticStep(
+                "step_013", 13, "CLICK", "Select Registration Forms", "auto.registration_forms",
+                [LocatorCandidate("attribute", "id=old-stale-id", .8, .8, .8, "stale recorded id")],
+                review_required=False, confidence=.9, timeout_seconds=1,
+                ancestor_context=["Solutions"],
+            )
+            result = driver.execute(step)
+            self.assertEqual(result.status, "PASSED")
+            self.assertIn("runtime-only healing recovery", result.message)
+            self.assertEqual(len(driver.healing_events), 1)
+            self.assertEqual(driver.healing_events[0].disposition, "RUNTIME_RECOVERY")
+        finally:
+            driver.close()
+
+    def test_healing_in_a_production_environment_never_auto_continues_even_when_rediscovered(self):
+        driver = _ManagedBrowserPlaybackDriver(["example.com"], headless=True, enable_healing=True,
+                                                production_environment=True)
+        try:
+            driver.page.set_content('<button id="new-btn">Registration Forms</button>')
+            step = SemanticStep(
+                "step_014", 14, "CLICK", "Select Registration Forms", "auto.registration_forms",
+                [LocatorCandidate("attribute", "id=old-stale-id", .8, .8, .8, "stale recorded id")],
+                review_required=False, confidence=.9, timeout_seconds=1,
+            )
+            result = driver.execute(step)
+            self.assertEqual(result.status, "FAILED")
+            self.assertEqual(len(driver.healing_events), 1)
+            self.assertEqual(driver.healing_events[0].disposition, "REVIEW_REQUIRED")
+        finally:
+            driver.close()
+
     def test_browser_actions_become_secret_safe_draft_steps(self):
         agent = ManagedRecorderAgent()
         try:
