@@ -22,6 +22,40 @@ class RecorderAgentTests(unittest.TestCase):
         finally:
             driver.close()
 
+    def test_duplicate_link_names_choose_the_only_visible_match(self):
+        driver = _ManagedBrowserPlaybackDriver(["example.com"], headless=True)
+        try:
+            driver.page.set_content(
+                '<nav style="display:none"><a href="#wrong">Enterprise</a></nav>'
+                '<main><a href="#enterprise">Enterprise</a></main>'
+            )
+            step = SemanticStep(
+                "step_007", 7, "CLICK", "Select Enterprise", "auto.enterprise",
+                [LocatorCandidate("role", "link:Enterprise", .9, .9, .9, "recorded")],
+                review_required=False, confidence=.9,
+            )
+            result = driver.execute(step)
+            self.assertEqual(result.status, "PASSED")
+            self.assertEqual(driver.page.url.split("#")[-1], "enterprise")
+        finally:
+            driver.close()
+
+    def test_two_visible_duplicate_links_fail_instead_of_clicking_first(self):
+        driver = _ManagedBrowserPlaybackDriver(["example.com"], headless=True)
+        try:
+            driver.page.set_content('<a href="#one">Enterprise</a><a href="#two">Enterprise</a>')
+            step = SemanticStep(
+                "step_007", 7, "CLICK", "Select Enterprise", "auto.enterprise",
+                [LocatorCandidate("role", "link:Enterprise", .9, .9, .9, "recorded")],
+                review_required=False, confidence=.9,
+            )
+            result = driver.execute(step)
+            self.assertEqual(result.status, "FAILED")
+            self.assertIn("2 visible", result.message)
+            self.assertNotIn("#one", driver.page.url)
+        finally:
+            driver.close()
+
     def test_browser_actions_become_secret_safe_draft_steps(self):
         agent = ManagedRecorderAgent()
         try:

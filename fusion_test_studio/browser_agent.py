@@ -306,6 +306,24 @@ class _ManagedBrowserPlaybackDriver:
         if candidate.strategy in {"css", "xpath"}: return self.page.locator(candidate.value)
         raise RuntimeError("recorded locator strategy is not executable")
 
+    def _resolve_recorded_locator(self, candidates):
+        """Select a unique actionable match without silently choosing first()."""
+        failures = []
+        for candidate in candidates:
+            try:
+                locator = self._locator(candidate)
+                count = locator.count()
+                if count == 1:
+                    return locator, candidate
+                visible = [locator.nth(index) for index in range(count) if locator.nth(index).is_visible()]
+                if len(visible) == 1:
+                    return visible[0], candidate
+                failures.append(f"{candidate.strategy}:{candidate.value} matched {count} element(s), {len(visible)} visible")
+            except Exception as exc:
+                failures.append(f"{candidate.strategy}:{candidate.value} could not resolve ({type(exc).__name__})")
+        detail = "; ".join(failures[:5])
+        raise RuntimeError(f"no unique recorded locator was available; {detail}")
+
     def execute(self, step) -> StepResult:
         try:
             violations_before = len(self.policy_violations)
@@ -316,7 +334,7 @@ class _ManagedBrowserPlaybackDriver:
                 host = urlparse(url).hostname or ""
                 if host and host not in self.visited_hosts:self.visited_hosts.append(host)
                 return StepResult(step.step_id, "PASSED", "navigation", f"Opened {host}")
-            locator = self._locator(step.locator_candidates[0])
+            locator, candidate_used = self._resolve_recorded_locator(step.locator_candidates)
             binding = step.value_binding.value or ""
             if step.action == "ENTER_TEXT": locator.fill(binding)
             elif step.action == "SELECT_VALUE": locator.select_option(binding)
@@ -327,7 +345,7 @@ class _ManagedBrowserPlaybackDriver:
             else:raise RuntimeError(f"{step.action} requires a specialized playback adapter")
             if len(self.policy_violations) > violations_before:
                 raise SecurityPolicyError(f"navigation to {self.policy_violations[-1]} was blocked")
-            return StepResult(step.step_id, "PASSED", f"{step.locator_candidates[0].strategy}:{step.locator_candidates[0].value}", "Completed")
+            return StepResult(step.step_id, "PASSED", f"{candidate_used.strategy}:{candidate_used.value}", "Completed")
         except Exception as exc:
             return StepResult(step.step_id, "FAILED", "", f"{type(exc).__name__}: {str(exc)[:300]}")
 
