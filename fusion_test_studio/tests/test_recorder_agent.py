@@ -68,3 +68,56 @@ class RecorderAgentTests(unittest.TestCase):
             agent.close()
         finally:
             agent.close()
+
+    def test_multiple_approved_pages_form_one_recording(self):
+        agent = ManagedRecorderAgent()
+        try:
+            agent.start(
+                "session-multi", "project-a", "https://example.com",
+                ["example.com", "www.example.com"], headless=True,
+            )
+            second = agent._context.new_page()
+            second.goto("https://www.example.com")
+            second.set_content('<label>Order reference<input aria-label="Order reference"></label>')
+            second.evaluate(CAPTURE_SCRIPT)
+            second.get_by_label("Order reference").fill("ORD-1042")
+            second.get_by_label("Order reference").press("Tab")
+            second.wait_for_timeout(50)
+            live = agent.status()
+            self.assertEqual(live["open_pages"], 2)
+            self.assertEqual(set(live["visited_hosts"]), {"example.com", "www.example.com"})
+            flow = agent.finish("session-multi", "Cross portal order", "SCM", "Orders", "O2C")
+            completion = agent.last_completion()
+            self.assertEqual(set(completion["visited_hosts"]), {"example.com", "www.example.com"})
+            self.assertTrue(any(item["value"] == "ORD-1042" for item in completion["test_data"]))
+            self.assertGreaterEqual(len([step for step in flow.steps if step.action == "NAVIGATE"]), 2)
+        finally:
+            agent.close()
+
+    def test_completion_summary_never_contains_password(self):
+        agent = ManagedRecorderAgent()
+        try:
+            agent.start("session-secret", "project-a", "https://example.com", ["example.com"], headless=True)
+            agent._page.set_content('<label>Password<input type="password" aria-label="Password"></label>')
+            agent._page.evaluate(CAPTURE_SCRIPT)
+            agent._page.get_by_label("Password").fill("DoNotStore-123")
+            agent._page.get_by_label("Password").press("Tab")
+            agent._page.wait_for_timeout(50)
+            agent.finish("session-secret", "Secret safe", "ERP", "Security", "Login")
+            summary = str(agent.last_completion())
+            self.assertNotIn("DoNotStore-123", summary)
+            self.assertIn("SENSITIVE_REDACTED", summary)
+        finally:
+            agent.close()
+
+    def test_finish_captures_the_last_focused_field(self):
+        agent = ManagedRecorderAgent()
+        try:
+            agent.start("session-blur", "project-a", "https://example.com", ["example.com"], headless=True)
+            agent._page.set_content('<label>Order number<input aria-label="Order number"></label>')
+            agent._page.evaluate(CAPTURE_SCRIPT)
+            agent._page.get_by_label("Order number").fill("ORDER-9001")
+            agent.finish("session-blur", "Capture final value", "SCM", "Orders", "O2C")
+            self.assertIn("ORDER-9001", str(agent.last_completion()))
+        finally:
+            agent.close()

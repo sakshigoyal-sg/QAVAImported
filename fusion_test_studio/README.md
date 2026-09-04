@@ -33,8 +33,16 @@ Authorize recording hosts in the local agent configuration, never in a browser
 request:
 
 ```bash
-export FUSION_STUDIO_ALLOWED_HOSTS="your-test.fa.oraclecloud.com"
+export FUSION_STUDIO_ALLOWED_HOSTS="your-test.fa.oraclecloud.com,connected-order-portal.example.com"
 ```
+
+The allowlist accepts multiple exact hostnames and remains server-controlled. One recording
+can span approved redirects, tabs, popups, Fusion, and connected customer applications.
+Unapproved top-level navigation is blocked and recorded as a policy event; third-party
+subresources are not mistaken for user navigation. Finishing flushes the currently focused
+field, converts captured events into semantic steps, saves a DRAFT test case, and opens the
+completed flow in Studio for review. Passwords, tokens, cookies, and other sensitive values
+are redacted before persistence.
 
 Provision and verify the managed Chromium runtime:
 

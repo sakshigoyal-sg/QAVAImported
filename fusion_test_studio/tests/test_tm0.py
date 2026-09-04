@@ -123,6 +123,14 @@ class TM0Tests(unittest.TestCase):
         snapshot.clear()
         self.assertEqual(len(session.events), 1)
 
+    def test_recording_session_has_a_bounded_event_limit(self):
+        session = RecordingSession("session-1", "project-1", "fusion.example.com")
+        session.start()
+        for sequence in range(1, 5001):
+            session.append(event(sequence))
+        with self.assertRaisesRegex(ContractError, "event limit reached"):
+            session.append(event(5001))
+
     def test_test_manager_hierarchy_contracts(self):
         case = TestCaseDefinition(
             "TC-001", "Create purchase order", "project-1", "AUTOMATED",

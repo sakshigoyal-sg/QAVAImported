@@ -1,0 +1,22 @@
+.record-live { display:grid; gap:5px; background:#eef4ee; border-left:3px solid #2b7a47; padding:12px; margin-top:12px; }
+.record-live strong { font-size:14px; }
+.record-live span { font-size:12px; color:#565665; }
+.record-live em { font-size:12px; color:#9b5c00; font-style:normal; }
+.approved-hosts { color:#686875; font-size:11px; line-height:1.45; margin:-4px 0 12px; }
+.review-dialog { width:min(1080px,94vw); padding:24px; }
+.review-summary { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin:18px 0; }
+.review-summary article { border:1px solid #dedee4; padding:14px; display:grid; gap:5px; }
+.review-summary b { font-size:21px; }
+.review-summary span { font-size:11px; color:#686875; }
+.step-head,.step-row { display:grid; grid-template-columns:42px 2.4fr 1fr 1.2fr 90px; gap:12px; align-items:center; padding:12px; border-bottom:1px solid #e7e7ec; }
+.step-head { font-size:11px; color:#757581; background:#f6f6f8; }
+.step-row { font-size:12px; }
+.step-row b { display:block; font-size:13px; }
+.step-row small { display:block; margin-top:4px; }
+.review-needed { color:#9b5c00; }
+.review-ready { color:#27643a; }
+@media(max-width:800px) {
+  .review-summary { grid-template-columns:1fr 1fr; }
+  .step-head,.step-row { grid-template-columns:30px 1fr; }
+  .step-head span:nth-child(n+3),.step-row>span:nth-child(n+3) { display:none; }
+}

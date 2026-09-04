@@ -39,6 +39,8 @@ class RecordingSession:
             raise ContractError("recording event sequence must be strictly increasing")
         if any(item.event_id == event.event_id for item in self._events):
             raise ContractError("duplicate event id")
+        if len(self._events) >= 5000:
+            raise ContractError("recording event limit reached; finish and review this flow")
         self._events.append(event)
 
     def finish(self) -> List[RecordingEvent]:
@@ -50,4 +52,3 @@ class RecordingSession:
     @property
     def events(self) -> List[RecordingEvent]:
         return list(self._events)
-

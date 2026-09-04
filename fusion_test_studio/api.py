@@ -58,8 +58,16 @@ def start_recording(session_id:str,body:RecordingStartIn):
 def finish_recording(session_id:str,body:RecordingFinishIn):
  try:
   flow=recorder_worker.call('finish',session_id,body.name,body.pillar,body.module,body.process,body.tags)
+  recording_summary=recorder_worker.call('last_completion')
   case=manager.create_case(flow.project_ref,body.name,body.tags,flow.to_dict())
-  return {'status':'DRAFT_CREATED','test_case':case,'flow':flow.to_dict(),'executable':False}
+  return {'status':'DRAFT_CREATED','test_case':case,'flow':flow.to_dict(),'recording_summary':recording_summary,'executable':False}
  except Exception as e:raise HTTPException(422,str(e))
+
+@app.get('/api/recordings/status')
+def recording_status():return recorder_worker.call('status')
+
+@app.get('/api/recordings/capabilities')
+def recording_capabilities():
+ return {'approved_hosts':ALLOWED_RECORDING_HOSTS,'multi_application':True,'max_events':5000,'sensitive_values':'REDACTED'}
 
 app.mount('/',StaticFiles(directory=str(Path(__file__).parent/'static'),html=True),name='studio')

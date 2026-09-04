@@ -37,6 +37,20 @@ CAPTURE_SCRIPT = r"""
     label: label(el).slice(0, 200), attributes: attrs(el),
     field_type: el.getAttribute?.('type') || '', value
   });
+  const emitNavigation = () => window.__ibCapture({
+    kind: 'NAVIGATE', title: document.title, url: location.href,
+    role: 'page', name: location.hostname, label: location.href,
+    attributes: {}, field_type: '', value: null
+  });
+  for (const method of ['pushState', 'replaceState']) {
+    const original = history[method];
+    history[method] = function(...args) {
+      const result = original.apply(this, args);
+      queueMicrotask(emitNavigation);
+      return result;
+    };
+  }
+  addEventListener('popstate', emitNavigation);
   document.addEventListener('click', e => {
     const el = e.target.closest('button,a,[role="button"],[role="option"],[role="row"]');
     if (el) emit('CLICK', el, null);
@@ -44,7 +58,12 @@ CAPTURE_SCRIPT = r"""
   document.addEventListener('change', e => {
     const el = e.target;
     if (!el.matches('input,textarea,select,[role="combobox"]')) return;
-    emit(el.matches('select,[role="combobox"]') ? 'SELECT_VALUE' : 'ENTER_TEXT', el, el.value);
+    const kind = el.matches('input[type="file"]') ? 'UPLOAD_FILE' :
+      el.matches('select,[role="combobox"]') ? 'SELECT_VALUE' : 'ENTER_TEXT';
+    const value = el.matches('input[type="file"]') ?
+      Array.from(el.files || []).map(file => file.name).join(', ') :
+      el.matches('input[type="checkbox"],input[type="radio"]') ? String(el.checked) : el.value;
+    emit(kind, el, value);
   }, true);
 })();
 """
@@ -55,11 +74,14 @@ class ManagedRecorderAgent:
     def __init__(self, recorder: Optional[RecorderService] = None):
         self.recorder = recorder or RecorderService()
         self._runtime = self._browser = self._context = self._page = None
+        self._pages: List[Any] = []
         self._session_id: Optional[str] = None
         self._allowed_hosts: List[str] = []
         self._policy_violations: List[Dict[str, str]] = []
         self._closing = False
         self._sequence = 0
+        self._visited_hosts: List[str] = []
+        self._last_completion: Dict[str, Any] = {}
         self._lock = threading.Lock()
 
     def start(self, session_id: str, project_ref: str, start_url: str,
@@ -73,15 +95,23 @@ class ManagedRecorderAgent:
         self._runtime = sync_playwright().start()
         self._browser = self._runtime.chromium.launch(headless=headless)
         self._context = self._browser.new_context()
-        self._page = self._context.new_page()
         self._session_id, self._allowed_hosts, self._sequence = session_id, allowed_hosts, 0
-        self._policy_violations, self._closing = [], False
-        self._page.expose_binding("__ibCapture", lambda _source, payload: self._capture(payload))
-        self._page.add_init_script(CAPTURE_SCRIPT)
-        self._page.route("**/*", self._route_request)
+        self._policy_violations, self._visited_hosts, self._closing = [], [], False
+        self._context.expose_binding("__ibCapture", lambda source, payload: self._capture(payload, source.get("page")))
+        self._context.add_init_script(CAPTURE_SCRIPT)
+        self._context.route("**/*", self._route_request)
+        self._context.on("page", self._attach_page)
+        self._page = self._context.new_page()
+        self._attach_page(self._page)
         self._page.goto(start_url)
         self._page.evaluate(CAPTURE_SCRIPT)
-        return {"session_id": session_id, "status": "RECORDING", "browser": "chromium", "host": urlparse(start_url).hostname}
+        return self.status()
+
+    def _attach_page(self, page) -> None:
+        if page in self._pages:
+            return
+        self._pages.append(page)
+        page.on("framenavigated", lambda frame: self._capture_navigation(frame) if frame == page.main_frame else None)
 
     def _guard_url(self, url: str) -> None:
         if self._closing or not url or url == "about:blank" or url.startswith("chrome-error://"):
@@ -90,7 +120,7 @@ class ManagedRecorderAgent:
 
     def _route_request(self, route) -> None:
         request = route.request
-        if self._closing or not request.is_navigation_request() or request.frame != self._page.main_frame:
+        if self._closing or not request.is_navigation_request() or request.frame != request.frame.page.main_frame:
             route.continue_()
             return
         try:
@@ -106,11 +136,27 @@ class ManagedRecorderAgent:
             return
         route.continue_()
 
+    def _capture_navigation(self, frame) -> None:
+        if self._closing:
+            return
+        try:
+            self._guard_url(frame.url)
+        except SecurityPolicyError:
+            return
+        host = urlparse(frame.url).hostname
+        if host and host.casefold() not in self._visited_hosts:
+            self._visited_hosts.append(host.casefold())
+        self._capture({
+            "kind": "NAVIGATE", "title": frame.page.title(), "url": frame.url,
+            "role": "page", "name": host or "page", "label": frame.url,
+            "attributes": {}, "field_type": "", "value": None,
+        }, frame.page)
+
     @property
     def policy_violations(self) -> List[Dict[str, str]]:
         return list(self._policy_violations)
 
-    def _capture(self, payload: Dict[str, Any]) -> None:
+    def _capture(self, payload: Dict[str, Any], page=None) -> None:
         with self._lock:
             self._sequence += 1
             field_name = payload.get("label") or payload.get("name") or payload.get("field_type") or "field"
@@ -126,6 +172,19 @@ class ManagedRecorderAgent:
             )
             self.recorder.capture(self._session_id or "", event)
 
+    def status(self) -> Dict[str, Any]:
+        active = bool(self._session_id)
+        events = self.recorder.sessions[self._session_id].events if active and self._session_id in self.recorder.sessions else []
+        return {
+            "session_id": self._session_id,
+            "status": "RECORDING" if active else "IDLE",
+            "browser": "chromium", "event_count": len(events),
+            "open_pages": len([page for page in self._pages if not page.is_closed()]) if active else 0,
+            "visited_hosts": list(self._visited_hosts),
+            "policy_violations": self.policy_violations,
+            "approved_hosts": list(self._allowed_hosts) if active else [],
+        }
+
     def _safe_url(self, url: str) -> str:
         parsed = urlparse(url)
         return f"{parsed.scheme}://{parsed.hostname}{parsed.path}" if parsed.hostname else ""
@@ -133,9 +192,29 @@ class ManagedRecorderAgent:
     def finish(self, session_id: str, name: str, pillar: str, module: str, process: str, tags: Optional[List[str]] = None):
         if not self._session_id or session_id != self._session_id:
             raise RuntimeError("no active recording")
+        for page in self._pages:
+            if not page.is_closed():
+                try:
+                    page.evaluate("document.activeElement && document.activeElement.blur()")
+                except Exception:
+                    pass
         flow = self.recorder.finish(self._session_id, name, pillar, module, process, tags)
+        self._last_completion = {
+            "event_count": len(self.recorder.sessions[self._session_id].events),
+            "step_count": len(flow.steps), "visited_hosts": list(self._visited_hosts),
+            "policy_violations": self.policy_violations,
+            "test_data": [
+                {"step_id": step.step_id, "object_key": step.object_key,
+                 "classification": step.value_binding.classification,
+                 "reference": step.value_binding.reference, "value": step.value_binding.value}
+                for step in flow.steps if step.value_binding.classification != "NONE"
+            ],
+        }
         self.close()
         return flow
+
+    def last_completion(self) -> Dict[str, Any]:
+        return dict(self._last_completion)
 
     def close(self) -> None:
         self._closing = True
@@ -145,5 +224,6 @@ class ManagedRecorderAgent:
             if self._runtime: self._runtime.stop()
         finally:
             self._runtime = self._browser = self._context = self._page = None
+            self._pages = []
             self._session_id = None
             self._allowed_hosts = []
