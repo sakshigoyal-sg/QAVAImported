@@ -75,6 +75,28 @@ class RecorderAgentTests(unittest.TestCase):
         finally:
             driver.close()
 
+    def test_duplicate_hidden_links_wait_for_one_menu_copy_to_become_visible(self):
+        driver = _ManagedBrowserPlaybackDriver(["example.com"], headless=True)
+        try:
+            driver.page.set_content(
+                '<button id="solutions">Solutions</button>'
+                '<div id="desktop" hidden><a href="#registration">Registration Forms</a></div>'
+                '<div id="mobile" hidden><a href="#registration">Registration Forms</a></div>'
+                '<script>solutions.onclick=()=>setTimeout(()=>desktop.hidden=false,200)</script>'
+            )
+            driver.page.locator("#solutions").click()
+            step = SemanticStep(
+                "step_005", 5, "CLICK", "Select Registration Forms", "auto.registration_forms",
+                [LocatorCandidate("attribute", "href=#registration", .84, .86, .82, "recorded href")],
+                review_required=False, confidence=.9, timeout_seconds=2,
+            )
+            result = driver.execute(step)
+            self.assertEqual(result.status, "PASSED")
+            self.assertTrue(driver.page.url.endswith("#registration"))
+            self.assertIn("governed locator recovery", result.message)
+        finally:
+            driver.close()
+
     def test_browser_actions_become_secret_safe_draft_steps(self):
         agent = ManagedRecorderAgent()
         try:

@@ -310,23 +310,37 @@ class _ManagedBrowserPlaybackDriver:
         if candidate.strategy in {"css", "xpath"}: return self.page.locator(candidate.value)
         raise RuntimeError("recorded locator strategy is not executable")
 
-    def _resolve_recorded_locator(self, candidates):
-        """Select a unique actionable match without silently choosing first()."""
+    def _resolve_recorded_locator(self, candidates, timeout_seconds=30):
+        """Wait for one actionable match without silently choosing ``first()``.
+
+        Responsive applications commonly keep duplicate desktop/mobile elements in
+        the DOM and reveal one after a menu animation.  Resolution therefore polls
+        the complete locator bundle for a bounded period when every match is still
+        hidden.  Multiple visible matches remain an ambiguity and are never chosen
+        arbitrarily.
+        """
+        deadline = time.monotonic() + max(0.1, float(timeout_seconds))
         failures = []
-        for index, candidate in enumerate(candidates):
-            try:
-                locator = self._locator(candidate)
-                count = locator.count()
-                if count == 1:
-                    return locator, candidate, index, count
-                visible = [locator.nth(index) for index in range(count) if locator.nth(index).is_visible()]
-                if len(visible) == 1:
-                    return visible[0], candidate, index, count
-                failures.append(f"{candidate.strategy}:{candidate.value} matched {count} element(s), {len(visible)} visible")
-            except Exception as exc:
-                failures.append(f"{candidate.strategy}:{candidate.value} could not resolve ({type(exc).__name__})")
-        detail = "; ".join(failures[:5])
-        raise RuntimeError(f"no unique recorded locator was available; {detail}")
+        while True:
+            failures = []
+            waiting_for_visibility = False
+            for candidate_index, candidate in enumerate(candidates):
+                try:
+                    locator = self._locator(candidate)
+                    count = locator.count()
+                    if count == 1:
+                        return locator, candidate, candidate_index, count
+                    visible = [locator.nth(match_index) for match_index in range(count) if locator.nth(match_index).is_visible()]
+                    if len(visible) == 1:
+                        return visible[0], candidate, candidate_index, count
+                    waiting_for_visibility = waiting_for_visibility or count == 0 or (count > 1 and not visible)
+                    failures.append(f"{candidate.strategy}:{candidate.value} matched {count} element(s), {len(visible)} visible")
+                except Exception as exc:
+                    failures.append(f"{candidate.strategy}:{candidate.value} could not resolve ({type(exc).__name__})")
+            if not waiting_for_visibility or time.monotonic() >= deadline:
+                detail = "; ".join(failures[:5])
+                raise RuntimeError(f"no unique recorded locator was available; {detail}")
+            self.page.wait_for_timeout(100)
 
     def execute(self, step) -> StepResult:
         try:
@@ -338,7 +352,9 @@ class _ManagedBrowserPlaybackDriver:
                 host = urlparse(url).hostname or ""
                 if host and host not in self.visited_hosts:self.visited_hosts.append(host)
                 return StepResult(step.step_id, "PASSED", "navigation", f"Opened {host}")
-            locator, candidate_used, candidate_index, original_count = self._resolve_recorded_locator(step.locator_candidates)
+            locator, candidate_used, candidate_index, original_count = self._resolve_recorded_locator(
+                step.locator_candidates, step.timeout_seconds
+            )
             binding = step.value_binding.value or ""
             if step.action == "ENTER_TEXT": locator.fill(binding)
             elif step.action == "SELECT_VALUE": locator.select_option(binding)
