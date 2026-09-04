@@ -29,6 +29,13 @@ pip install -r fusion_test_studio/requirements.txt
 uvicorn fusion_test_studio.api:app --port 8090
 ```
 
+Authorize recording hosts in the local agent configuration, never in a browser
+request:
+
+```bash
+export FUSION_STUDIO_ALLOWED_HOSTS="your-test.fa.oraclecloud.com"
+```
+
 Provision and verify the managed Chromium runtime:
 
 ```bash

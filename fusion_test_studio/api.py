@@ -6,9 +6,11 @@ from fastapi import FastAPI,HTTPException
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel,Field
 from .manager import TestManager
+from .agent_runtime import RecorderWorker
 
 DB=os.environ.get('FUSION_STUDIO_DB',os.path.join(tempfile.gettempdir(),'fusion-test-studio.db'))
-manager=TestManager(DB);app=FastAPI(title='Fusion Test Automation & Assurance Studio',version='0.1.0')
+ALLOWED_RECORDING_HOSTS=[h.strip().casefold() for h in os.environ.get('FUSION_STUDIO_ALLOWED_HOSTS','').split(',') if h.strip()]
+manager=TestManager(DB);recorder_worker=RecorderWorker();app=FastAPI(title='Fusion Test Automation & Assurance Studio',version='0.1.0')
 
 class CaseIn(BaseModel):
  project:str;title:str=Field(min_length=2,max_length=200);tags:List[str]=Field(default_factory=list);flow:Optional[Dict]=None
@@ -16,6 +18,10 @@ class SuiteIn(BaseModel): project:str;name:str;case_ids:List[str];groups:Dict[st
 class PlanIn(BaseModel): project:str;name:str;release:str;environment:str;suite_ids:List[str]
 class RunIn(BaseModel): project:str;selected:Optional[List[str]]=None
 class ReportIn(BaseModel): project:str;run_ids:List[str];approved_by:str
+class RecordingStartIn(BaseModel):
+ project:str;start_url:str;headless:bool=False
+class RecordingFinishIn(BaseModel):
+ name:str;pillar:str;module:str;process:str;tags:List[str]=Field(default_factory=list)
 
 @app.get('/health')
 def health():return {'status':'ok','service':'fusion-test-studio','portal_connected':False}
@@ -39,5 +45,19 @@ def run(plan_id:str,body:RunIn):
 def report(plan_id:str,body:ReportIn):
  try:return manager.publish(body.project,plan_id,body.run_ids,body.approved_by)
  except ValueError as e:raise HTTPException(422,str(e))
+
+@app.post('/api/recordings/{session_id}/start',status_code=201)
+def start_recording(session_id:str,body:RecordingStartIn):
+ if not ALLOWED_RECORDING_HOSTS:raise HTTPException(503,'No approved Fusion recording environment is configured')
+ try:return recorder_worker.call('start',session_id,body.project,body.start_url,ALLOWED_RECORDING_HOSTS,body.headless)
+ except Exception as e:raise HTTPException(422,str(e))
+
+@app.post('/api/recordings/{session_id}/finish',status_code=201)
+def finish_recording(session_id:str,body:RecordingFinishIn):
+ try:
+  flow=recorder_worker.call('finish',session_id,body.name,body.pillar,body.module,body.process,body.tags)
+  case=manager.create_case(flow.project_ref,body.name,body.tags,flow.to_dict())
+  return {'status':'DRAFT_CREATED','test_case':case,'flow':flow.to_dict(),'executable':False}
+ except Exception as e:raise HTTPException(422,str(e))
 
 app.mount('/',StaticFiles(directory=str(Path(__file__).parent/'static'),html=True),name='studio')
