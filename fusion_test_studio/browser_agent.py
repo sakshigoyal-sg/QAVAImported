@@ -582,7 +582,7 @@ class _ManagedBrowserPlaybackDriver:
             return None
         from functools import partial
         from .healing import propose_healing
-        from .locators import build_locator_candidates, locator_score_with_context
+        from .locators import build_locator_candidates, locator_score_with_context, text_similarity
         target_frame = self._frame_object(step.frame_path)
         if target_frame is None:
             return None
@@ -592,11 +592,27 @@ class _ManagedBrowserPlaybackDriver:
             return None
         target_text = (step.business_description or "").casefold()
         object_key = (step.object_key or "").casefold()
-        plausible = [
-            item for item in elements
-            if len(item.get("name", "")) > 1
-            and (item["name"].casefold() in target_text or item["name"].casefold() in object_key)
-        ][:5]
+        # Plausibility, not confidence: this only decides which live elements
+        # are worth building candidates for at all -- propose_healing()'s
+        # unchanged thresholds still gate the actual RUNTIME_RECOVERY/
+        # REVIEW_REQUIRED/REJECTED_LOW_CONFIDENCE decision below. Literal
+        # substring containment (kept as an OR, never removed) catches an
+        # unchanged label; token-overlap similarity additionally catches a
+        # routine rewording ("Submit Order" -> "Submit the Order") that
+        # substring containment misses outright.
+        _PLAUSIBILITY_THRESHOLD = 0.34
+
+        def _plausibility(name: str) -> float:
+            folded = name.casefold()
+            if folded in target_text or folded in object_key:
+                return 1.0
+            return max(text_similarity(name, target_text), text_similarity(name, object_key))
+
+        plausible = sorted(
+            (item for item in elements if len(item.get("name", "")) > 1
+             and _plausibility(item["name"]) >= _PLAUSIBILITY_THRESHOLD),
+            key=lambda item: _plausibility(item["name"]), reverse=True,
+        )[:5]
         if not plausible:
             return None
         try:

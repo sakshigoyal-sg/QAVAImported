@@ -9,6 +9,27 @@ from .contracts import LocatorCandidate
 
 DYNAMIC_ID_RE = re.compile(r"(^|[:_-])(\d{3,}|[a-f0-9]{8,})(?:$|[:_-])", re.I)
 
+_WORD_RE = re.compile(r"[a-z0-9]+")
+
+
+def _tokenize(text: str) -> set:
+    return set(_WORD_RE.findall((text or "").casefold()))
+
+
+def text_similarity(a: str, b: str) -> float:
+    """Deterministic, bounded token-overlap (Jaccard) similarity -- explicitly
+    NOT ML/embedding-based or fuzzy edit-distance, consistent with this
+    module's "no ML" constraint. Used only to decide whether a live-DOM
+    element is a plausible healing-rediscovery candidate worth scoring at
+    all (see browser_agent.py's _attempt_healing); it never influences
+    locator_score()/propose_healing()'s actual confidence gating, which stays
+    unchanged. Catches routine label rewording ("Submit Order" -> "Submit
+    the Order") that literal substring containment misses outright."""
+    tokens_a, tokens_b = _tokenize(a), _tokenize(b)
+    if not tokens_a or not tokens_b:
+        return 0.0
+    return len(tokens_a & tokens_b) / len(tokens_a | tokens_b)
+
 HTML_TAG_TO_ARIA_ROLE = {
     "a": "link",
     "button": "button",

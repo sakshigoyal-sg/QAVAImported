@@ -265,6 +265,31 @@ class RecorderAgentTests(unittest.TestCase):
         finally:
             driver.close()
 
+    def test_healing_finds_a_reworded_label_that_exact_substring_matching_missed(self):
+        """A routine label rewording ("Submit Order" -> "Submit the Order")
+        previously produced no proposal at all -- _attempt_healing's old
+        exact-substring-containment check requires the ENTIRE live element
+        name to appear verbatim in the recorded business_description/
+        object_key, so inserting one filler word broke matching outright and
+        the step failed with zero audit trail. Token-overlap plausibility
+        (Unit 6) catches this: a proposal is now recorded even though
+        governance may still require human review before it can run."""
+        driver = _ManagedBrowserPlaybackDriver(["example.com"], headless=True, enable_healing=True)
+        try:
+            driver.page.set_content('<button id="new-btn">Submit the Order</button>')
+            step = SemanticStep(
+                "step_016", 16, "CLICK", "Select Submit Order", "auto.submit_order",
+                [LocatorCandidate("attribute", "id=old-stale-id", .8, .8, .8, "stale recorded id")],
+                review_required=False, confidence=.9, timeout_seconds=1,
+            )
+            result = driver.execute(step)
+            self.assertEqual(result.status, "FAILED")
+            self.assertEqual(len(driver.healing_events), 1,
+                              "a reworded label must still surface a reviewable healing proposal")
+            self.assertIn(driver.healing_events[0].disposition, ("REVIEW_REQUIRED", "RUNTIME_RECOVERY"))
+        finally:
+            driver.close()
+
     def test_healing_rediscovery_with_matching_ancestor_context_may_auto_continue_this_run(self):
         """When the rediscovered element's live ancestor landmark matches what
         was recorded for this step, the ancestor-context tie-break bonus (Unit
