@@ -1,8 +1,9 @@
 const PORTAL = 'http://127.0.0.1:8090';
 const state = {token:null,project:null,recordingId:null,sequence:0,queue:[],tabs:new Set()};
+function detailMessage(detail){if(!detail)return 'Recorder request failed';if(typeof detail==='string')return detail;return detail.hint?`${detail.message} — ${detail.hint}`:(detail.message||'Recorder request failed')}
 async function api(path, options={}) {
   const response = await fetch(PORTAL+path,{...options,headers:{'Content-Type':'application/json',...(state.token?{Authorization:`Bearer ${state.token}`}:{})}});
-  const body = await response.json(); if(!response.ok)throw Error(body.detail||'Recorder request failed'); return body;
+  const body = await response.json(); if(!response.ok)throw Error(detailMessage(body.detail)); return body;
 }
 async function restore(){const saved=await chrome.storage.local.get(['token','project']);state.token=saved.token||null;state.project=saved.project||null;const session=await chrome.storage.session.get(['recordingId','sequence','queue','tabs']);state.recordingId=session.recordingId||null;state.sequence=session.sequence||0;state.queue=session.queue||[];state.tabs=new Set(session.tabs||[])}
 async function persist(){await chrome.storage.session.set({recordingId:state.recordingId,sequence:state.sequence,queue:state.queue,tabs:[...state.tabs]})}

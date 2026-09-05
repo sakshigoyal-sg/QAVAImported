@@ -46,8 +46,16 @@ class HealingReviewIn(BaseModel):
  project:str;reviewer:str=Field(min_length=1,max_length=120);decision:str;expected_revision:Optional[int]=Field(default=None,ge=1)
 
 def _extension_token(authorization:str=Header(default='')):
- if not authorization.startswith('Bearer '):raise HTTPException(401,'extension bearer token is required')
+ if not authorization.startswith('Bearer '):
+  raise HTTPException(401,{'message':'extension bearer token is required','hint':'Reload the extension and pair it again from Test Studio.'})
  return authorization[7:]
+
+def _bridge_detail(e:ExtensionBridgeError):
+ """Keeps the wire contract backward compatible: detail stays a plain
+ string (str(e)) unless the raise site attached a hint, in which case it
+ becomes {message,hint} -- callers that only ever read a string (older
+ extension builds, existing tests) still get a usable message either way."""
+ return {'message':str(e),'hint':e.hint} if getattr(e,'hint',None) else str(e)
 
 def _persist_healing_events(project:str,case_id:str,run_id:str,healing_events_payload):
  """healing_events_payload is the JSON-serialized list produced by
@@ -71,27 +79,27 @@ def health():return {'status':'ok','service':'fusion-test-studio','portal_connec
 @app.post('/api/extension/pairings',status_code=201)
 def create_extension_pairing(body:ExtensionPairingIn):
  try:return extension_bridge.create_pairing(body.project)
- except ExtensionBridgeError as e:raise HTTPException(422,str(e))
+ except ExtensionBridgeError as e:raise HTTPException(422,_bridge_detail(e))
 @app.get('/api/extension/pairings/{pairing_id}')
 def extension_pairing_status(pairing_id:str):
  try:return extension_bridge.pairing_status(pairing_id)
- except ExtensionBridgeError as e:raise HTTPException(404,str(e))
+ except ExtensionBridgeError as e:raise HTTPException(404,_bridge_detail(e))
 @app.post('/api/extension/pairings/claim')
 def claim_extension_pairing(body:ExtensionClaimIn):
  try:return extension_bridge.claim(body.code,body.extension_id)
- except ExtensionBridgeError as e:raise HTTPException(401,str(e))
+ except ExtensionBridgeError as e:raise HTTPException(401,_bridge_detail(e))
 @app.post('/api/extension/recordings',status_code=201)
 def start_extension_recording(body:ExtensionStartIn,authorization:str=Header(default='')):
  try:return extension_bridge.start(_extension_token(authorization),body.dict())
- except ExtensionBridgeError as e:raise HTTPException(422,str(e))
+ except ExtensionBridgeError as e:raise HTTPException(422,_bridge_detail(e))
 @app.post('/api/extension/recordings/{recording_id}/events')
 def append_extension_events(recording_id:str,body:ExtensionEventsIn,authorization:str=Header(default='')):
  try:return extension_bridge.append_events(_extension_token(authorization),recording_id,body.events)
- except ExtensionBridgeError as e:raise HTTPException(422,str(e))
+ except ExtensionBridgeError as e:raise HTTPException(422,_bridge_detail(e))
 @app.post('/api/extension/recordings/{recording_id}/finish',status_code=201)
 def finish_extension_recording(recording_id:str,authorization:str=Header(default='')):
  try:return extension_bridge.finish(_extension_token(authorization),recording_id)
- except ExtensionBridgeError as e:raise HTTPException(422,str(e))
+ except ExtensionBridgeError as e:raise HTTPException(422,_bridge_detail(e))
 @app.post('/api/cases',status_code=201)
 def create_case(body:CaseIn):return manager.create_case(body.project,body.title,body.tags,body.flow)
 @app.get('/api/cases')

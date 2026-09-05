@@ -7,7 +7,7 @@ import time
 import uuid
 import re
 from pathlib import Path
-from typing import Dict, List
+from typing import Dict, List, Optional
 from urllib.parse import urlsplit, urlunsplit
 
 from .contracts import FlowDefinition, RecordingEvent, ValueBinding
@@ -16,7 +16,15 @@ from .security import classify_value, sanitize_attributes
 
 
 class ExtensionBridgeError(ValueError):
-    pass
+    """message is the existing, unchanged wire contract (str(e)). hint is
+    purely additive recovery guidance for the small, enumerable set of
+    failure causes a user can actually act on -- never a generic catch-all,
+    and never required (defaults None so every existing raise site and every
+    existing caller/test that only reads str(e) keeps working unchanged)."""
+
+    def __init__(self, message: str, hint: Optional[str] = None):
+        super().__init__(message)
+        self.hint = hint
 
 
 class ExtensionBridge:
@@ -77,7 +85,8 @@ class ExtensionBridge:
         with self.db() as conn:
             row = conn.execute("SELECT * FROM extension_pairings WHERE code_hash=?", (self._hash(code.strip().upper()),)).fetchone()
             if not row or row["status"] != "PENDING" or row["expires_at"] <= int(time.time()):
-                raise ExtensionBridgeError("pairing code is invalid or expired")
+                raise ExtensionBridgeError("pairing code is invalid or expired",
+                                            hint="Generate a new pairing code in Test Studio and enter it again.")
             token = secrets.token_urlsafe(32)
             token_expires = int(time.time()) + 28800
             conn.execute("UPDATE extension_pairings SET token_hash=?,extension_id=?,status='CLAIMED',expires_at=? WHERE id=?",
@@ -88,7 +97,8 @@ class ExtensionBridge:
         with self.db() as conn:
             row = conn.execute("SELECT * FROM extension_pairings WHERE token_hash=?", (self._hash(token),)).fetchone()
         if not row or row["status"] != "CLAIMED" or row["expires_at"] <= int(time.time()):
-            raise ExtensionBridgeError("extension session is unauthorized or expired")
+            raise ExtensionBridgeError("extension session is unauthorized or expired",
+                                        hint="Reload the extension and pair it again from Test Studio.")
         return row
 
     def start(self, token: str, metadata: Dict) -> Dict:
@@ -112,10 +122,12 @@ class ExtensionBridge:
             recording = conn.execute("SELECT * FROM extension_recordings WHERE id=? AND pairing_id=? AND status='RECORDING'",
                                      (recording_id, pairing["id"])).fetchone()
             if not recording:
-                raise ExtensionBridgeError("recording is unavailable")
+                raise ExtensionBridgeError("recording is unavailable",
+                                            hint="Start a new recording session from Test Studio.")
             count = conn.execute("SELECT COUNT(*) FROM extension_events WHERE recording_id=?", (recording_id,)).fetchone()[0]
             if count + len(events) > 5000:
-                raise ExtensionBridgeError("recording event limit reached")
+                raise ExtensionBridgeError("recording event limit reached",
+                                            hint="Finish this recording and start a new one to continue.")
             for raw in events:
                 event = _event_from_extension(recording_id, raw)
                 payload = json.dumps({
@@ -154,16 +166,19 @@ class ExtensionBridge:
             recording = conn.execute("SELECT * FROM extension_recordings WHERE id=? AND pairing_id=?",
                                      (recording_id, pairing["id"])).fetchone()
             if not recording:
-                raise ExtensionBridgeError("recording is unavailable")
+                raise ExtensionBridgeError("recording is unavailable",
+                                            hint="Start a new recording session from Test Studio.")
             if recording["status"] == "COMPLETED" and recording["result_json"]:
                 return json.loads(recording["result_json"])
             if recording["status"] != "RECORDING":
-                raise ExtensionBridgeError("recording is unavailable")
+                raise ExtensionBridgeError("recording is unavailable",
+                                            hint="Start a new recording session from Test Studio.")
             rows = conn.execute("SELECT payload FROM extension_events WHERE recording_id=? ORDER BY sequence", (recording_id,)).fetchall()
             events = [_event_from_extension(recording_id, json.loads(row["payload"])) for row in rows]
             steps = normalize_events(events)
             if not steps:
-                raise ExtensionBridgeError("recording contains no usable actions")
+                raise ExtensionBridgeError("recording contains no usable actions",
+                                            hint="Record at least one click, entry, or navigation before finishing.")
             flow = FlowDefinition(
                 "FLOW-" + recording_id, recording["name"], 1, pairing["project"],
                 recording["pillar"], recording["module"], recording["process"],

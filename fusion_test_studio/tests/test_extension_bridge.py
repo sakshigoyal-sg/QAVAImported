@@ -41,6 +41,23 @@ class ExtensionBridgeTests(unittest.TestCase):
         with self.assertRaises(ExtensionBridgeError):
             self.bridge.claim(pairing["pairing_code"], "c" * 32)
 
+    def test_recoverable_bridge_errors_carry_actionable_hints(self):
+        """A user hitting these can actually do something about them --
+        confirmed a real gap where the API only ever surfaced the raw
+        message string with no recovery guidance."""
+        pairing = self.bridge.create_pairing("project-c")
+        with self.assertRaises(ExtensionBridgeError) as reused_code:
+            self.bridge.claim("00000000-00000000", "d" * 32)
+        self.assertIsNotNone(reused_code.exception.hint)
+        with self.assertRaises(ExtensionBridgeError) as bad_token:
+            self.bridge.authorize("not-a-real-token")
+        self.assertIsNotNone(bad_token.exception.hint)
+        # A structural/programming-error case (not a raise site we annotated)
+        # must still work with no hint -- hint is additive, never required.
+        with self.assertRaises(ExtensionBridgeError) as invalid_identity:
+            self.bridge.claim(pairing["pairing_code"], "too-short")
+        self.assertIsNone(invalid_identity.exception.hint)
+
     def test_events_are_idempotent_and_query_secrets_are_removed(self):
         recording = self.start()
         self.bridge.append_events(self.token, recording["recording_id"], [event()])
