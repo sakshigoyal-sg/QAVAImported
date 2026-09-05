@@ -74,6 +74,41 @@ def _run_once(steps: List[SemanticStep], driver: PlaybackDriver) -> Dict[str, ob
             "healing_events": healing_events}
 
 
+# Deliberately an ALLOWlist, not a denylist: "TimeoutError" is Playwright's
+# own actionability-timeout exception (type(exc).__name__), the exact same
+# signal _resolve_and_act's existing step-level retry already targets --
+# never a broader "assume transient unless proven otherwise" heuristic.
+# RuntimeError, for instance, covers both a genuinely-ambiguous locator
+# (retrying won't help -- the duplicate is real) and structural/config
+# errors (invalid frame depth, unsafe attribute name) that retrying would
+# just repeat; AssertionError/SecurityPolicyError are real logic/policy
+# failures. None of those are retried here.
+_TRANSIENT_EXCEPTION_TYPES = {"TimeoutError"}
+
+
+def _is_transient_failure(step_result: Dict[str, object]) -> bool:
+    exception_type = str(step_result.get("message", "")).split(":", 1)[0]
+    return step_result.get("status") == "FAILED" and exception_type in _TRANSIENT_EXCEPTION_TYPES
+
+
+def _run_once_with_retry(steps: List[SemanticStep], driver: PlaybackDriver) -> Dict[str, object]:
+    """Run-level retry, deliberately narrow: only ever retries when the run
+    failed on its VERY FIRST step. Nothing else in the flow has executed yet
+    at that point, so re-running from the top can never double-execute a
+    side-effecting step (a SUBMIT that already fired, a row already
+    created) -- the risk a broader "retry the whole failed run" would carry.
+    A transient failure further into the flow is deliberately never retried
+    here; that is what the existing per-action retry inside
+    _resolve_and_act already covers, within the single step's own timeout.
+    """
+    result = _run_once(steps, driver)
+    if result["status"] == "FAILED" and len(result["steps"]) == 1 and _is_transient_failure(result["steps"][0]):
+        retried = _run_once(steps, driver)
+        retried["auto_retried"] = True
+        return retried
+    return result
+
+
 def run_flow(flow: FlowDefinition, driver: PlaybackDriver, approved_for_sensitive_actions: bool = False,
              data_table: Optional[List[Dict[str, str]]] = None) -> Dict[str, object]:
     errors = readiness_errors(flow, approved_for_sensitive_actions)
@@ -82,7 +117,7 @@ def run_flow(flow: FlowDefinition, driver: PlaybackDriver, approved_for_sensitiv
     if not data_table:
         # Unchanged shape/behavior for every existing caller that doesn't
         # pass data_table -- a single run, recorded literals, one flat result.
-        return _run_once(flow.steps, driver)
+        return _run_once_with_retry(flow.steps, driver)
     row_results = []
     for row_index, row in enumerate(data_table):
         try:
@@ -91,7 +126,7 @@ def run_flow(flow: FlowDefinition, driver: PlaybackDriver, approved_for_sensitiv
             row_results.append({"row_index": row_index, "status": "ERROR", "readiness_errors": [str(exc)],
                                  "steps": [], "healing_events": []})
             continue
-        row_result = _run_once(resolved_steps, driver)
+        row_result = _run_once_with_retry(resolved_steps, driver)
         row_result["row_index"] = row_index
         row_results.append(row_result)
     overall_status = "PASSED" if row_results and all(row["status"] == "PASSED" for row in row_results) else "FAILED"

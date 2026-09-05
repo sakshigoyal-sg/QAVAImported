@@ -254,6 +254,73 @@ class TM0Tests(unittest.TestCase):
         self.assertNotIn("rows", result)
         self.assertEqual(result["status"], "PASSED")
 
+    def test_run_level_retry_recovers_from_a_transient_first_step_timeout(self):
+        """A Playwright TimeoutError on the very first step -- the same
+        actionability-interception signal the existing per-action retry
+        already targets -- gets one automatic whole-run retry, clearly
+        labeled, since nothing has executed yet and a retry can't
+        double-execute a side effect."""
+        class FlakyOnceDriver:
+            def __init__(self):
+                self.calls = 0
+
+            def execute(self, step):
+                self.calls += 1
+                locator = step.locator_candidates[0]
+                if self.calls == 1:
+                    return StepResult(step.step_id, "FAILED", "", "TimeoutError: locator resolved late")
+                return StepResult(step.step_id, "PASSED", f"{locator.strategy}:{locator.value}", "done")
+
+        driver = FlakyOnceDriver()
+        result = run_flow(flow(), driver)
+        self.assertEqual(result["status"], "PASSED")
+        self.assertTrue(result.get("auto_retried"))
+        self.assertEqual(driver.calls, 2)
+
+    def test_run_level_retry_never_fires_past_the_first_step(self):
+        """A transient failure on a LATER step is never retried at the run
+        level -- only the per-action retry inside _resolve_and_act (within
+        that single step's own timeout) ever applies there, to avoid
+        re-executing steps that already succeeded."""
+        class FailsOnSecondStepDriver:
+            def __init__(self):
+                self.calls = 0
+
+            def execute(self, step):
+                self.calls += 1
+                if self.calls == 1:
+                    return StepResult(step.step_id, "PASSED", "role:x", "done")
+                return StepResult(step.step_id, "FAILED", "", "TimeoutError: locator resolved late")
+
+        two_step_flow = flow()
+        second_step = copy.deepcopy(two_step_flow.steps[0])
+        object.__setattr__(second_step, "step_id", "step_002")
+        object.__setattr__(second_step, "sequence", 2)
+        object.__setattr__(two_step_flow, "steps", [two_step_flow.steps[0], second_step])
+        driver = FailsOnSecondStepDriver()
+        result = run_flow(two_step_flow, driver)
+        self.assertEqual(result["status"], "FAILED")
+        self.assertNotIn("auto_retried", result)
+        self.assertEqual(driver.calls, 2)
+
+    def test_run_level_retry_never_fires_for_an_assertion_failure(self):
+        """A genuine logic failure (the recorded flow's own assertion) is
+        never retried, even on the first step -- retrying would mask a real
+        defect rather than route around a flaky environment."""
+        class AssertionFailsDriver:
+            def __init__(self):
+                self.calls = 0
+
+            def execute(self, step):
+                self.calls += 1
+                return StepResult(step.step_id, "FAILED", "", "AssertionError: recorded value did not match")
+
+        driver = AssertionFailsDriver()
+        result = run_flow(flow(), driver)
+        self.assertEqual(result["status"], "FAILED")
+        self.assertNotIn("auto_retried", result)
+        self.assertEqual(driver.calls, 1)
+
     def test_recording_session_is_ordered_and_append_only(self):
         session = RecordingSession("session-1", "project-1", "fusion.example.com")
         session.start()
