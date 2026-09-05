@@ -218,6 +218,42 @@ class TM0Tests(unittest.TestCase):
         self.assertEqual(result["status"], "FAILED")
         self.assertEqual(len(result["steps"]), 1)
 
+    def test_data_driven_run_substitutes_variable_bindings_per_row(self):
+        """ValueBinding.classification == VARIABLE existed since the initial
+        hardening pass but nothing resolved it -- a data-driven test always
+        replayed its recorded literal. Confirms the substitution actually
+        reaches the driver, once per row."""
+        variable_flow = flow()
+        object.__setattr__(variable_flow.steps[0], "value_binding",
+                            ValueBinding(classification="VARIABLE", reference="supplier_name"))
+        seen_values = []
+
+        class RecordingDriver:
+            def execute(self, step):
+                seen_values.append(step.value_binding.value)
+                locator = step.locator_candidates[0]
+                return StepResult(step.step_id, "PASSED", f"{locator.strategy}:{locator.value}", "done")
+
+        result = run_flow(variable_flow, RecordingDriver(),
+                           data_table=[{"supplier_name": "Acme"}, {"supplier_name": "Globex"}])
+        self.assertEqual(result["status"], "PASSED")
+        self.assertEqual(len(result["rows"]), 2)
+        self.assertEqual(seen_values, ["Acme", "Globex"])
+
+    def test_data_driven_run_fails_that_row_closed_on_missing_variable(self):
+        variable_flow = flow()
+        object.__setattr__(variable_flow.steps[0], "value_binding",
+                            ValueBinding(classification="VARIABLE", reference="supplier_name"))
+        result = run_flow(variable_flow, Driver(), data_table=[{"wrong_key": "Acme"}])
+        self.assertEqual(result["status"], "FAILED")
+        self.assertEqual(result["rows"][0]["status"], "ERROR")
+        self.assertIn("supplier_name", result["rows"][0]["readiness_errors"][0])
+
+    def test_omitting_data_table_keeps_the_original_single_run_shape(self):
+        result = run_flow(flow(), Driver())
+        self.assertNotIn("rows", result)
+        self.assertEqual(result["status"], "PASSED")
+
     def test_recording_session_is_ordered_and_append_only(self):
         session = RecordingSession("session-1", "project-1", "fusion.example.com")
         session.start()

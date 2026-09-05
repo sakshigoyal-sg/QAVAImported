@@ -28,7 +28,9 @@ class CaseIn(BaseModel):
  project:str;title:str=Field(min_length=2,max_length=200);tags:List[str]=Field(default_factory=list);flow:Optional[Dict]=None
 class SuiteIn(BaseModel): project:str;name:str;case_ids:List[str];groups:Dict[str,str]=Field(default_factory=dict)
 class PlanIn(BaseModel): project:str;name:str;release:str;environment:str;suite_ids:List[str]
-class RunIn(BaseModel): project:str;selected:Optional[List[str]]=None;confirm_sensitive_actions:bool=False
+class RunIn(BaseModel):
+ project:str;selected:Optional[List[str]]=None;confirm_sensitive_actions:bool=False
+ data_table:Optional[List[Dict[str,str]]]=Field(default=None,max_length=200)
 class ReportIn(BaseModel): project:str;run_ids:List[str];approved_by:str
 class RecordingStartIn(BaseModel):
  project:str;start_url:str;headless:bool=False
@@ -167,7 +169,7 @@ def run(plan_id:str,body:RunIn):
   flow=flow_from_dict(case['flow'])
   return recorder_worker.call('playback',flow.to_dict(),ALLOWED_RECORDING_HOSTS,True,
    enable_healing=ENABLE_LOCATOR_HEALING,production_environment=PRODUCTION_ENVIRONMENT,
-   approved_for_sensitive_actions=body.confirm_sensitive_actions,timeout=300)
+   approved_for_sensitive_actions=body.confirm_sensitive_actions,data_table=body.data_table,timeout=300)
  try:
   result=manager.run(body.project,plan_id,execute,body.selected)
   for entry in result.get('results',[]):

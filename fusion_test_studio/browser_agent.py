@@ -344,7 +344,8 @@ class ManagedRecorderAgent:
 
     def playback(self, flow_payload: Dict[str, Any], allowed_hosts: List[str], headless: bool = True,
                  enable_healing: bool = False, production_environment: bool = False,
-                 approved_for_sensitive_actions: bool = False) -> Dict[str, Any]:
+                 approved_for_sensitive_actions: bool = False,
+                 data_table: Optional[List[Dict[str, str]]] = None) -> Dict[str, Any]:
         if self._session_id:
             raise RuntimeError("finish the active recording before execution")
         flow = flow_from_dict(flow_payload)
@@ -354,7 +355,8 @@ class ManagedRecorderAgent:
         driver = _ManagedBrowserPlaybackDriver(allowed_hosts, headless, storage_state,
                                                 enable_healing=enable_healing, production_environment=production_environment)
         try:
-            result = run_flow(flow, driver, approved_for_sensitive_actions=approved_for_sensitive_actions)
+            result = run_flow(flow, driver, approved_for_sensitive_actions=approved_for_sensitive_actions,
+                               data_table=data_table)
             result["mode"] = "MANAGED_BROWSER"
             result["visited_hosts"] = driver.visited_hosts
             result["healing_events"] = [self._serialize_healing_proposal(p) for p in result.get("healing_events", [])]
