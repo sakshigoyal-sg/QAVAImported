@@ -73,6 +73,26 @@ class TM0Tests(unittest.TestCase):
         self.assertIn(("text", "Enterprise"), values)
         self.assertFalse(any(value.startswith("id=") for _, value in values))
 
+    def test_row_context_adds_a_row_scoped_candidate_ranked_above_generic_fallbacks(self):
+        """An element with no stable identity of its own (the common ADF/
+        Redwood repeating-row pattern) gets a row_cell candidate scoped to
+        the row's own stable attribute plus its position -- ranked above the
+        plain id/name/placeholder/text fallbacks it would otherwise fall
+        back to."""
+        candidates = build_locator_candidates(
+            "button", "Edit", "", {"id": "pt1:dyn:99887766"},
+            row_context={"attribute": "data-oj-subid", "value": "row[3]", "cell_index": 2},
+        )
+        values = {(candidate.strategy, candidate.value): candidate for candidate in (candidates)}
+        self.assertIn(("row_cell", "data-oj-subid=row[3]::2"), values)
+        row_candidate = values[("row_cell", "data-oj-subid=row[3]::2")]
+        text_candidate = next(c for c in candidates if c.strategy == "text")
+        self.assertGreater(locator_score(row_candidate), locator_score(text_candidate))
+
+    def test_no_row_context_means_no_row_cell_candidate(self):
+        candidates = build_locator_candidates("button", "Edit", "", {})
+        self.assertFalse(any(candidate.strategy == "row_cell" for candidate in candidates))
+
     def test_unsafe_href_is_not_recorded_as_locator(self):
         candidates = build_locator_candidates("a", "Bad", "", {"href": "javascript:alert(1)"})
         self.assertFalse(any(candidate.value.startswith("href=") for candidate in candidates))

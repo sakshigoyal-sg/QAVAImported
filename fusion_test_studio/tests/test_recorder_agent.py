@@ -203,6 +203,36 @@ class RecorderAgentTests(unittest.TestCase):
         finally:
             driver.close()
 
+    def test_row_cell_candidate_disambiguates_a_repeating_table_row(self):
+        """The common ADF/Redwood pattern: three rows each have an
+        identically-named 'Edit' button, so a plain role/text candidate is
+        genuinely ambiguous (3 visible matches, never resolved by picking
+        .first()). The row_cell candidate -- scoped to row 2's own stable
+        data-oj-subid plus its cell position -- disambiguates correctly."""
+        driver = _ManagedBrowserPlaybackDriver(["example.com"], headless=True)
+        try:
+            driver.page.set_content(
+                '<table>'
+                '<tr data-oj-subid="row-1"><td>Alice</td><td><button>Edit</button></td></tr>'
+                '<tr data-oj-subid="row-2"><td>Bob</td><td><button>Edit</button></td></tr>'
+                '<tr data-oj-subid="row-3"><td>Carol</td><td><button>Edit</button></td></tr>'
+                '</table>'
+            )
+            step = SemanticStep(
+                "step_017", 17, "CLICK", "Select Edit for Bob", "auto.edit",
+                [
+                    LocatorCandidate("role", "button:Edit", .94, .90, .98, "accessible role and name"),
+                    LocatorCandidate("row_cell", "data-oj-subid=row-2::1", .80, .85, .65,
+                                      "stable row identity plus relative cell position"),
+                ],
+                review_required=False, confidence=.9, timeout_seconds=2,
+            )
+            result = driver.execute(step)
+            self.assertEqual(result.status, "PASSED")
+            self.assertIn("row_cell:data-oj-subid=row-2::1", result.locator_used)
+        finally:
+            driver.close()
+
     def test_captured_click_inside_open_shadow_root_attributes_the_real_element(self):
         """Playback-side proof that a locator built from the true inner element
         (not the shadow host) resolves correctly -- the capture-side fix itself

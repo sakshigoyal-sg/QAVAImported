@@ -66,7 +66,8 @@ def _candidate(strategy: str, value: str, stability: float, uniqueness: float, r
 
 
 def build_locator_candidates(role: str, name: str, label: str, attributes: Dict[str, str],
-                              page_url: Optional[str] = None) -> List[LocatorCandidate]:
+                              page_url: Optional[str] = None,
+                              row_context: Optional[Dict[str, object]] = None) -> List[LocatorCandidate]:
     candidates: List[LocatorCandidate] = []
     role = normalize_accessible_role(role, attributes)
     if role and name:
@@ -98,6 +99,17 @@ def build_locator_candidates(role: str, name: str, label: str, attributes: Dict[
                                               "normalized absolute link target"))
     if name:
         candidates.append(_candidate("text", name, 0.55, 0.55, 0.90, "visible text last resort"))
+    if row_context:
+        # Addresses the common ADF/Redwood pattern where a cell's own control
+        # (a link, an inline button) has no stable identity of its own, but
+        # the repeating row it lives in does. Ranked above the generic
+        # id/name/placeholder/text fallbacks (0.70-0.74) since a row-scoped
+        # lookup is specifically more targeted for exactly the case where
+        # those fallbacks are the only alternative; still below a direct
+        # stable-attribute match on the element itself (0.95).
+        row_value = f"{row_context['attribute']}={row_context['value']}::{row_context['cell_index']}"
+        candidates.append(_candidate("row_cell", row_value, 0.80, 0.85, 0.65,
+                                      "stable row identity plus relative cell position"))
     deduped = {(item.strategy, item.value): item for item in candidates}
     return sorted(deduped.values(), key=locator_score, reverse=True)
 

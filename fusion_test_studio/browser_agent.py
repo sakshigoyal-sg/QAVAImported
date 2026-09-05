@@ -9,7 +9,7 @@ import uuid
 from typing import Any, Dict, List, Optional
 from urllib.parse import urlparse
 
-from .contracts import RecordingEvent, SENSITIVE_ACTIONS, ValueBinding, flow_from_dict
+from .contracts import RecordingEvent, ROW_CONTEXT_ATTRIBUTE_KEYS, SENSITIVE_ACTIONS, ValueBinding, flow_from_dict
 from .locators import normalize_accessible_role
 from .playback import StepResult, run_flow
 from .recorder import RecorderService
@@ -98,13 +98,35 @@ CAPTURE_SCRIPT = r"""
     return { x: Math.round(r.x), y: Math.round(r.y), width: Math.round(r.width), height: Math.round(r.height),
              viewport_width: window.innerWidth, viewport_height: window.innerHeight };
   };
+  // Same rule as the browser extension's content.js: fails closed (null) unless
+  // the row ancestor carries one of the known stable attributes -- a
+  // text-derived row key is never used. cell_index counts only direct element
+  // children of the row, matching playback's ":scope > *" rule exactly.
+  const ROW_CONTEXT_ATTRIBUTE_KEYS = ['data-oj-subid', 'data-testid', 'data-test-id', 'data-automation-id', 'id'];
+  const rowContext = el => {
+    const row = el.closest?.('tr, [role="row"], [data-oj-subid]');
+    if (!row) return null;
+    let attribute = null, value = null;
+    for (const key of ROW_CONTEXT_ATTRIBUTE_KEYS) {
+      const candidate = row.getAttribute(key);
+      if (candidate) { attribute = key; value = candidate; break; }
+    }
+    if (!attribute) return null;
+    let cell = el;
+    while (cell && cell.parentElement !== row) cell = cell.parentElement;
+    if (!cell) return null;
+    const cellIndex = Array.prototype.indexOf.call(row.children, cell);
+    if (cellIndex < 0) return null;
+    return { attribute, value: value.slice(0, 300), cell_index: cellIndex };
+  };
   const emit = (kind, el, value) => window.__ibCapture({
     kind, title: document.title, url: location.href,
     role: semanticRole(el),
     name: el.innerText?.trim().slice(0, 200) || el.getAttribute?.('aria-label') || '',
     label: label(el).slice(0, 200), attributes: attrs(el),
     field_type: el.getAttribute?.('type') || '', value,
-    frame_path: framePath, ancestor_context: ancestorContext(el), bounding_box: boundingBox(el)
+    frame_path: framePath, ancestor_context: ancestorContext(el), bounding_box: boundingBox(el),
+    row_context: rowContext(el)
   });
   const emitNavigation = () => window.__ibCapture({
     kind: 'NAVIGATE', title: document.title, url: location.href,
@@ -254,6 +276,13 @@ class ManagedRecorderAgent:
                     } or None
                 except (TypeError, ValueError):
                     bounding_box = None
+            raw_row = payload.get("row_context")
+            row_context = None
+            if isinstance(raw_row, dict):
+                attribute, value, cell_index = raw_row.get("attribute"), raw_row.get("value"), raw_row.get("cell_index")
+                if (attribute in ROW_CONTEXT_ATTRIBUTE_KEYS and isinstance(value, str) and value
+                        and isinstance(cell_index, int) and not isinstance(cell_index, bool) and 0 <= cell_index < 200):
+                    row_context = {"attribute": attribute, "value": value[:300], "cell_index": cell_index}
             event = RecordingEvent(
                 event_id=f"{self._session_id}-{self._sequence}", session_id=self._session_id or "",
                 sequence=self._sequence, event_type=payload.get("kind", "CLICK"),
@@ -262,6 +291,7 @@ class ManagedRecorderAgent:
                 element_name=str(payload.get("name", ""))[:200], element_label=str(payload.get("label", ""))[:200],
                 attributes=sanitize_attributes(payload.get("attributes") or {}), value_binding=binding,
                 frame_path=frame_path, ancestor_context=ancestor_context, bounding_box=bounding_box,
+                row_context=row_context,
             )
             self.recorder.capture(self._session_id or "", event)
 
@@ -438,6 +468,19 @@ class _ManagedBrowserPlaybackDriver:
                 raise RuntimeError("recorded attribute name is unsafe")
             return scope.locator(f"[{key}={json.dumps(value)}]")
         if candidate.strategy == "text": return scope.get_by_text(candidate.value)
+        if candidate.strategy == "row_cell":
+            key, rest = candidate.value.split("=", 1)
+            if not re.fullmatch(r"[a-zA-Z][a-zA-Z0-9_-]{0,63}", key):
+                raise RuntimeError("recorded row attribute name is unsafe")
+            row_value, _, index_str = rest.rpartition("::")
+            if not index_str.isdigit():
+                raise RuntimeError("recorded row cell index is invalid")
+            # ":scope > *" (direct element children only) is the SAME rule
+            # the capture side uses to compute cell_index -- one canonical
+            # counting scheme, never two, so the index always means the same
+            # thing on both ends. See contracts.py's ROW_CONTEXT_ATTRIBUTE_KEYS.
+            row = scope.locator(f"[{key}={json.dumps(row_value)}]")
+            return row.locator(":scope > *").nth(int(index_str))
         if candidate.strategy in {"css", "xpath"}: return scope.locator(candidate.value)
         raise RuntimeError("recorded locator strategy is not executable")
 

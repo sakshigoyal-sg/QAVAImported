@@ -144,11 +144,37 @@
     return { x: Math.round(r.x), y: Math.round(r.y), width: Math.round(r.width), height: Math.round(r.height),
              viewport_width: window.innerWidth, viewport_height: window.innerHeight };
   };
+  // Addresses the common ADF/Redwood pattern where a cell's own control (a
+  // link, an inline icon button) has no stable identity of its own, but the
+  // repeating row it lives in does. Fails closed -- returns null (no
+  // row_context captured at all) unless the row ancestor carries one of the
+  // known stable attributes; a text-derived row key is deliberately never
+  // used (row text like a customer name legitimately differs between
+  // recording and playback environments). cell_index counts ONLY direct
+  // element children of the row -- the exact same rule playback uses
+  // (":scope > *"), so the index means the same thing on both ends.
+  const ROW_CONTEXT_ATTRIBUTE_KEYS = ['data-oj-subid', 'data-testid', 'data-test-id', 'data-automation-id', 'id'];
+  const rowContext = element => {
+    const row = element.closest?.('tr, [role="row"], [data-oj-subid]');
+    if (!row) return null;
+    let attribute = null, value = null;
+    for (const key of ROW_CONTEXT_ATTRIBUTE_KEYS) {
+      const candidate = row.getAttribute(key);
+      if (candidate) { attribute = key; value = candidate; break; }
+    }
+    if (!attribute) return null;
+    let cell = element;
+    while (cell && cell.parentElement !== row) cell = cell.parentElement;
+    if (!cell) return null;
+    const cellIndex = Array.prototype.indexOf.call(row.children, cell);
+    if (cellIndex < 0) return null;
+    return { attribute, value: value.slice(0, 300), cell_index: cellIndex };
+  };
   const send = (kind, element, value = null) => {
     if (!active || paused || element.closest?.(`[data-ib-recorder-ui]`)) return;
     const fieldName = label(element) || element.innerText?.trim() || element.type || '';
     const sensitive = /password|passwd|secret|token|authorization|cookie|api.?key|session/i.test(fieldName) || element.type === 'password';
-    chrome.runtime.sendMessage({type:'CAPTURE_EVENT',event:{kind,title:document.title,url:location.href,ui_profile:'AUTO',role:role(element),name:(element.innerText?.trim() || element.getAttribute?.('aria-label') || '').slice(0,200),label:label(element).slice(0,200),attributes:safeAttributes(element),field_type:element.type || '',classification:sensitive?'SENSITIVE_REDACTED':(value === null?'NONE':'CONSTANT'),value:sensitive?null:value,frame_path:framePath,ancestor_context:ancestorContext(element),bounding_box:boundingBox(element)}}, response => {
+    chrome.runtime.sendMessage({type:'CAPTURE_EVENT',event:{kind,title:document.title,url:location.href,ui_profile:'AUTO',role:role(element),name:(element.innerText?.trim() || element.getAttribute?.('aria-label') || '').slice(0,200),label:label(element).slice(0,200),attributes:safeAttributes(element),field_type:element.type || '',classification:sensitive?'SENSITIVE_REDACTED':(value === null?'NONE':'CONSTANT'),value:sensitive?null:value,frame_path:framePath,ancestor_context:ancestorContext(element),bounding_box:boundingBox(element),row_context:rowContext(element)}}, response => {
       if (response?.ok) {
         eventCount = response.eventCount || eventCount + 1;
         // Only the target's name/label is ever shown here -- never the

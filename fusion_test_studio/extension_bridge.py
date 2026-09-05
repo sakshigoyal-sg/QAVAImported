@@ -10,7 +10,7 @@ from pathlib import Path
 from typing import Dict, List, Optional
 from urllib.parse import urlsplit, urlunsplit
 
-from .contracts import FlowDefinition, RecordingEvent, ValueBinding
+from .contracts import FlowDefinition, RecordingEvent, ROW_CONTEXT_ATTRIBUTE_KEYS, ValueBinding
 from .normalizer import normalize_events
 from .security import classify_value, sanitize_attributes
 
@@ -139,7 +139,7 @@ class ExtensionBridge:
                     "classification": event.value_binding.classification,
                     "value": event.value_binding.value,
                     "frame_path": event.frame_path, "ancestor_context": event.ancestor_context,
-                    "bounding_box": event.bounding_box,
+                    "bounding_box": event.bounding_box, "row_context": event.row_context,
                 }, sort_keys=True)
                 existing = conn.execute("SELECT payload FROM extension_events WHERE recording_id=? AND event_id=?",
                                         (recording_id, event.event_id)).fetchone()
@@ -231,6 +231,13 @@ def _event_from_extension(session_id: str, raw: Dict) -> RecordingEvent:
             }
         except (TypeError, ValueError):
             bounding_box = None
+    raw_row = raw.get("row_context")
+    row_context = None
+    if isinstance(raw_row, dict):
+        attribute, row_value, cell_index = raw_row.get("attribute"), raw_row.get("value"), raw_row.get("cell_index")
+        if (attribute in ROW_CONTEXT_ATTRIBUTE_KEYS and isinstance(row_value, str) and row_value
+                and isinstance(cell_index, int) and not isinstance(cell_index, bool) and 0 <= cell_index < 200):
+            row_context = {"attribute": attribute, "value": row_value[:300], "cell_index": cell_index}
     event = RecordingEvent(
         event_id=str(raw.get("event_id", ""))[:160], session_id=session_id, sequence=sequence,
         event_type=str(raw.get("kind", "")), page_title=str(raw.get("title", ""))[:300],
@@ -239,6 +246,7 @@ def _event_from_extension(session_id: str, raw: Dict) -> RecordingEvent:
         element_label=str(raw.get("label", ""))[:200], attributes=sanitize_attributes(dict(raw.get("attributes") or {})),
         value_binding=ValueBinding(**binding_data),
         frame_path=frame_path, ancestor_context=ancestor_context, bounding_box=bounding_box or None,
+        row_context=row_context,
     )
     event.validate()
     return event

@@ -25,6 +25,29 @@ class ContractError(ValueError):
 
 FRAME_PATH_RE = re.compile(r"^[0-9]+(?:/[0-9]+)*$")
 
+# Only a stable, attribute-based row key is ever captured -- never a
+# text-derived one. Row text (e.g. a customer name in the first cell) is
+# exactly the kind of thing that legitimately differs between recording and
+# playback (different seed data, different environment), so a text-keyed row
+# candidate would be actively misleading rather than merely low-stability.
+# Fails closed instead: no row_context is captured at all when none of these
+# attributes exist on the row ancestor.
+ROW_CONTEXT_ATTRIBUTE_KEYS = {"data-oj-subid", "data-testid", "data-test-id", "data-automation-id", "id"}
+
+
+def _validate_row_context(row_context: Optional[Dict[str, Any]]) -> None:
+    if row_context is None:
+        return
+    if set(row_context.keys()) != {"attribute", "value", "cell_index"}:
+        raise ContractError("invalid row context")
+    attribute, value, cell_index = row_context["attribute"], row_context["value"], row_context["cell_index"]
+    if attribute not in ROW_CONTEXT_ATTRIBUTE_KEYS:
+        raise ContractError("invalid row context attribute")
+    if not isinstance(value, str) or not value or len(value) > 300:
+        raise ContractError("invalid row context value")
+    if isinstance(cell_index, bool) or not isinstance(cell_index, int) or not 0 <= cell_index < 200:
+        raise ContractError("invalid row context cell index")
+
 
 def _validate_frame_path(frame_path: str) -> None:
     if frame_path and (len(frame_path) > 200 or not FRAME_PATH_RE.match(frame_path)):
@@ -43,7 +66,7 @@ class LocatorCandidate:
     frame_path: str = ""
 
     def validate(self) -> None:
-        if self.strategy not in {"role", "label", "test_id", "attribute", "relative", "text", "css", "xpath"}:
+        if self.strategy not in {"role", "label", "test_id", "attribute", "relative", "text", "css", "xpath", "row_cell"}:
             raise ContractError("unsupported locator strategy")
         if not self.value or len(self.value) > 2000:
             raise ContractError("invalid locator value")
@@ -89,6 +112,7 @@ class RecordingEvent:
     frame_path: str = ""
     ancestor_context: List[str] = field(default_factory=list)
     bounding_box: Optional[Dict[str, float]] = None
+    row_context: Optional[Dict[str, Any]] = None
 
     def validate(self) -> None:
         if not self.event_id or not self.session_id or self.sequence < 0:
@@ -107,6 +131,7 @@ class RecordingEvent:
             for key, value in self.bounding_box.items():
                 if isinstance(value, bool) or not isinstance(value, (int, float)) or not -100000 <= value <= 100000:
                     raise ContractError("invalid bounding box value")
+        _validate_row_context(self.row_context)
 
 
 @dataclass(frozen=True)
@@ -126,6 +151,7 @@ class SemanticStep:
     frame_path: str = ""
     page_url: str = ""
     ancestor_context: List[str] = field(default_factory=list)
+    row_context: Optional[Dict[str, Any]] = None
 
     def validate(self) -> None:
         if self.action not in ALLOWED_ACTIONS:
@@ -146,6 +172,7 @@ class SemanticStep:
             raise ContractError("invalid page url")
         if len(self.ancestor_context) > 3 or any(not isinstance(item, str) or len(item) > 200 for item in self.ancestor_context):
             raise ContractError("invalid ancestor context")
+        _validate_row_context(self.row_context)
 
 
 @dataclass(frozen=True)
@@ -203,6 +230,7 @@ def flow_from_dict(payload: Dict[str, Any]) -> FlowDefinition:
             source_event_ids=list(raw.get("source_event_ids", [])),
             frame_path=raw.get("frame_path", ""), page_url=raw.get("page_url", ""),
             ancestor_context=list(raw.get("ancestor_context", [])),
+            row_context=raw.get("row_context"),
         ))
     flow = FlowDefinition(
         flow_id=payload["flow_id"], name=payload["name"], version=payload["version"],
