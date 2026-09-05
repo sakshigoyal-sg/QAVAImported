@@ -542,6 +542,134 @@ resolution and healing rediscovery); no visual/pixel diffing; `page_url`/
 ancestor-context never influence scoring outside the opt-in
 healing-rediscovery path.
 
+**2026-09 record & playback UX hardening pass** — a full 3-agent UX
+evaluation (recording flow, review/playback flow, real-Oracle-Fusion locator
+reliability) found the *engine* (above) had pulled ahead of the surrounding
+*product experience*. Nine additive, backward-compatible units closed the
+highest-leverage gaps:
+- **Screenshot evidence, previously nonexistent** — the UI already claimed
+  "Evidence policy: Recorded runs only," but `StepResult` had no screenshot/
+  timing field at all. `StepResult` gained `screenshot_path`/`duration_ms`
+  (both `Optional`, default `None`); every playback step (pass or fail) now
+  gets a best-effort `page.screenshot()` into a per-driver-instance folder
+  under `EVIDENCE_ROOT` (tempdir default, `FUSION_STUDIO_EVIDENCE_DIR`
+  override), served via a new path-traversal-checked `GET
+  /api/evidence/{relative_path}` route.
+- **Review/run UX now uses data the backend already computed** —
+  `static/studio.js`'s run results render a full per-step table (status/
+  message/duration/screenshot) instead of only the first failure; the review
+  screen shows a live readiness checklist computed from the in-memory draft
+  as steps are checked off (not only a pre-run `confirm()` gate); a "Mark all
+  steps reviewed" bulk action; Healing Centre shows a real before/after
+  locator diff plus where it was found. This also surfaced a real gap:
+  `HealingProposal.page_url`/`ancestor_context` existed on
+  `record_healing_event()`'s signature but nothing ever populated them —
+  fixed by adding them to `HealingProposal` itself (additive/defaulted) and
+  threading them from `_attempt_healing`'s live rediscovery through to
+  storage.
+- **Actionable error hints** — `ExtensionBridgeError` gained an optional
+  `hint` field for the small, enumerable set of recoverable causes (expired
+  pairing code, unauthorized session, recording unavailable, event limit,
+  empty recording). Wire-compatible: `HTTPException` detail stays a plain
+  string unless a hint is attached, in which case it becomes
+  `{message, hint}`; both frontend error paths (`studio.js`'s `apiJson`, the
+  extension's `service-worker.js api()`) combine them into one string,
+  unchanged when there's no hint.
+- **Recording overlay: undo, drag, badge** — capture is now debounced 600ms
+  before flushing to the server (was: flushed immediately), giving a real
+  window for a new `DELETE_LAST_EVENT` message to pop a misclick before it's
+  ever sent (only ever pops a still-buffered event — an already-flushed one
+  is corrected via the existing post-hoc Studio review edit, never
+  retroactively deleted). The overlay is now draggable, position persisted
+  per-origin in `chrome.storage.local`. `chrome.action.setBadgeText` shows
+  "REC" while recording, clearing on finish. All three verified against the
+  real unpacked extension via Playwright (`launch_persistent_context` +
+  `--load-extension`, the existing opt-in `RUN_EXTENSION_TESTS` harness) —
+  including a real bug caught live: the drag listener was only bound on the
+  overlay's first creation, but its `innerHTML` (and therefore its header
+  element) is rebuilt on every re-render, so dragging silently stopped
+  working after the very next captured action; fixed by rebinding every
+  render, matching how every other overlay button handler already works.
+- **Live action preview during recording** — the overlay shows the last 3
+  captured actions in readable form ("Navigate to example.com", "Select
+  Submit Order") instead of only a running count, using the same phrasing
+  table as `normalizer.py::ACTION_DESCRIPTIONS`. Only the target's name/
+  label is ever shown, never an entered value. This is the first place
+  page-authored text is rendered into the overlay's `innerHTML`, so it's now
+  HTML-escaped — a real XSS surface the count-only overlay never had,
+  verified via a live element with markup in its accessible name.
+- **Healing rediscovery survives routine label rewording** —
+  `_attempt_healing`'s plausibility filter required a live element's ENTIRE
+  name to appear as a literal substring of the recorded
+  `business_description`/`object_key`; a one-word rewording ("Submit Order"
+  → "Submit the Order") broke matching outright, with zero audit trail.
+  `locators.py::text_similarity()` adds deterministic, bounded token-overlap
+  (Jaccard) plausibility — explicitly **not** ML/embedding-based or fuzzy
+  edit-distance — as an OR alongside (never replacing) exact substring
+  containment. `propose_healing()`'s confidence thresholds are completely
+  unchanged; this only widens what gets a chance to be scored.
+- **Row/cell-aware locator strategy** — addresses the ADF/Redwood
+  dynamic-row-id gap: a cell's own control (an inline Edit/Delete link) often
+  has no stable identity, and every row repeats the same control with an
+  identical accessible name, making role/text candidates genuinely
+  ambiguous, not just low-confidence. A new `row_cell` candidate activates
+  when the recorded element sits inside a row ancestor (`tr`,
+  `[role="row"]`, or `[data-oj-subid]`) that itself carries a known stable
+  attribute (`data-oj-subid`/`data-testid`/`data-test-id`/
+  `data-automation-id`/`id`) — scoped to that attribute plus the target's
+  position among the row's direct children. Fails closed by design: a
+  text-derived row key (e.g. a customer name) is deliberately never used,
+  since row text legitimately differs between recording and playback
+  environments. `RecordingEvent`/`SemanticStep.row_context` (additive,
+  validated, defaulted `None`) threaded identically through the extension,
+  managed-recorder, and normalizer paths. Verified both via a Playwright
+  fixture (three identically-named "Edit" buttons across three table rows,
+  genuinely ambiguous via role/text alone, correctly disambiguated via
+  `row_cell`) and live through the real extension end-to-end.
+- **Data-driven (parameterized) execution, previously a name with no
+  engine** — `ValueBinding.classification == "VARIABLE"` existed since the
+  initial hardening pass but nothing resolved it. `playback.py::run_flow()`
+  gained an optional `data_table` param: each `VARIABLE` step's value is
+  looked up by its `reference` from the current row, and the flow runs once
+  per row against the same browser session. A row missing a referenced
+  variable fails that row closed (`status: "ERROR"`) without aborting the
+  rest of the run. Every caller that omits `data_table` gets the exact same
+  single-flat-result shape as before; the data-driven path returns a new
+  top-level `rows` list instead, so the two shapes are never ambiguous.
+  Wired into `POST /api/plans/{id}/runs`' `RunIn.data_table` (capped at 200
+  rows) — deliberately not the single-case ad-hoc execute route, which takes
+  query params only and has no natural home for a row-list body.
+- **Bounded run-level retry, narrowly scoped** — extends the existing
+  step-level action-retry (within `_resolve_and_act`) with a run-level retry
+  for a Playwright `TimeoutError` on the run's **very first step only**,
+  labeled `auto_retried` in the result. Deliberately narrow as a safety
+  constraint: nothing else has executed yet at that point, so a retry can
+  never double-execute a side-effecting step already completed further into
+  the flow (a `SUBMIT` that already fired, a row already created) — a
+  transient failure later in the flow is never retried at the run level.
+  Classification is an ALLOWlist (`{"TimeoutError"}`), not a denylist:
+  `RuntimeError` covers both a genuinely-ambiguous locator (retrying won't
+  help) and structural/config errors that retrying would just repeat;
+  `AssertionError`/`SecurityPolicyError` are real logic/policy failures,
+  never retried at any position.
+
+**Known limitations, this pass**: no drag-and-drop or multi-select step
+type (both common in Fusion — Kanban-style approval boards, multi-row bulk
+actions — neither has an `ALLOWED_ACTIONS` entry); no visual/pixel
+regression diffing (still, as above); closed-shadow-DOM traversal and
+iframe depth >2 (still, as above); no cross-browser or parallel execution
+(Playwright/Chromium only, single-threaded); no CI/scheduling integration
+(standalone FastAPI app, no webhook/cron trigger); no environment-variable
+substitution wired at the contract level (the `ENVIRONMENT_VALUE`
+classification exists but nothing resolves it, unlike `VARIABLE` above); the
+row-context attribute allowlist doesn't filter out a dynamic-looking row
+`id` the way `locators.py::DYNAMIC_ID_RE` does for a plain element `id` — a
+dynamic row key just wastes one candidate-resolution attempt rather than
+causing incorrect behavior, but isn't as robust as it could be. All logged
+as real gaps from the UX evaluation, not attempted in this pass to keep it
+scoped — see `.claude/plans/crystalline-drifting-sloth.md` for the full
+evaluation and the explicit backlog.
+
 ---
 
 ## API Routes
