@@ -2,6 +2,18 @@
   if (globalThis.__infoBeansRecorderInstalled) return;
   globalThis.__infoBeansRecorderInstalled = true;
   let active = false, paused = false, eventCount = 0;
+  // Same phrasing table as normalizer.py's ACTION_DESCRIPTIONS -- kept in
+  // sync deliberately so the live preview reads the same way the eventual
+  // Studio review table will describe the same step. Bounded to the last 3
+  // so the overlay never grows unbounded during a long recording.
+  const ACTION_DESCRIPTIONS = { CLICK: 'Select {target}', ENTER_TEXT: 'Enter a value in {target}', SELECT_VALUE: 'Select a value for {target}', NAVIGATE: 'Navigate to {target}' };
+  const recentActions = [];
+  const describeAction = (kind, target) => (ACTION_DESCRIPTIONS[kind] || '{target}').replace('{target}', target || 'this element');
+  // Action descriptions are built from page-authored text (element labels,
+  // aria-label, visible text) and rendered into the overlay's innerHTML --
+  // escape before interpolating, since this is otherwise a live XSS surface
+  // the count-only overlay never had.
+  const escapeHtml = value => String(value).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
   const OVERLAY_ID = '__infobeans-recorder-overlay';
   const overlay = () => document.getElementById(OVERLAY_ID);
   // Persisted per-origin so the overlay doesn't reopen on top of whatever it
@@ -27,14 +39,15 @@
     root.innerHTML = `<div class="ib-rec-head"><span class="ib-rec-dot"></span><b>${saved ? 'Recording saved' : paused ? 'Recording paused' : 'Recording'}</b><button data-rec-action="minimize" aria-label="Minimize recorder">−</button></div>
       <div class="ib-rec-body"><strong>${saved ? saved.title : `${eventCount} action${eventCount === 1 ? '' : 's'} captured`}</strong>
       <small>${saved ? `Test Manager › Automated Tests › ${saved.id}` : 'You can navigate normally. Test data is captured safely.'}</small>
+      ${(!saved && recentActions.length) ? `<ul class="ib-rec-recent">${recentActions.slice(-3).reverse().map(text => `<li>${escapeHtml(text)}</li>`).join('')}</ul>` : ''}
       ${error ? `<em>${error}</em>` : ''}<div class="ib-rec-actions">
       ${saved ? `<button data-rec-action="open">Open saved test</button>` : `${eventCount > 0 ? `<button data-rec-action="undo">Undo last</button>` : ''}<button data-rec-action="pause">${paused ? 'Resume' : 'Pause'}</button><button class="finish" data-rec-action="finish">Finish</button>`}</div></div>`;
-    const style = document.createElement('style'); style.textContent = `#${OVERLAY_ID} *{box-sizing:border-box}#${OVERLAY_ID} .ib-rec-head{display:flex;align-items:center;gap:8px;padding:11px 13px;background:#373742;color:#fff;cursor:move;user-select:none}#${OVERLAY_ID} .ib-rec-dot{width:9px;height:9px;border-radius:50%;background:#ea1b3d;box-shadow:0 0 0 4px #ea1b3d33}#${OVERLAY_ID} .ib-rec-head b{flex:1}#${OVERLAY_ID} button{border:0;border-radius:6px;padding:8px 11px;cursor:pointer;font:600 12px system-ui}#${OVERLAY_ID} .ib-rec-head button{background:transparent;color:#fff;font-size:18px;padding:0 4px;cursor:pointer}#${OVERLAY_ID} .ib-rec-body{display:grid;gap:8px;padding:14px}#${OVERLAY_ID} .ib-rec-body small{color:#676775;line-height:1.4}#${OVERLAY_ID} .ib-rec-body em{color:#a71930;font-style:normal}#${OVERLAY_ID} .ib-rec-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:4px}#${OVERLAY_ID} .ib-rec-actions button{background:#eeeef2;color:#30303a}#${OVERLAY_ID} .ib-rec-actions .finish,#${OVERLAY_ID} [data-rec-action=open]{background:#ea1b3d;color:#fff}`; root.appendChild(style);
+    const style = document.createElement('style'); style.textContent = `#${OVERLAY_ID} *{box-sizing:border-box}#${OVERLAY_ID} .ib-rec-head{display:flex;align-items:center;gap:8px;padding:11px 13px;background:#373742;color:#fff;cursor:move;user-select:none}#${OVERLAY_ID} .ib-rec-dot{width:9px;height:9px;border-radius:50%;background:#ea1b3d;box-shadow:0 0 0 4px #ea1b3d33}#${OVERLAY_ID} .ib-rec-head b{flex:1}#${OVERLAY_ID} button{border:0;border-radius:6px;padding:8px 11px;cursor:pointer;font:600 12px system-ui}#${OVERLAY_ID} .ib-rec-head button{background:transparent;color:#fff;font-size:18px;padding:0 4px;cursor:pointer}#${OVERLAY_ID} .ib-rec-body{display:grid;gap:8px;padding:14px}#${OVERLAY_ID} .ib-rec-body small{color:#676775;line-height:1.4}#${OVERLAY_ID} .ib-rec-body em{color:#a71930;font-style:normal}#${OVERLAY_ID} .ib-rec-recent{margin:0;padding:0;list-style:none;display:grid;gap:3px}#${OVERLAY_ID} .ib-rec-recent li{color:#565665;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#${OVERLAY_ID} .ib-rec-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:4px}#${OVERLAY_ID} .ib-rec-actions button{background:#eeeef2;color:#30303a}#${OVERLAY_ID} .ib-rec-actions .finish,#${OVERLAY_ID} [data-rec-action=open]{background:#ea1b3d;color:#fff}`; root.appendChild(style);
     root.querySelector('[data-rec-action="minimize"]')?.addEventListener('click', () => root.querySelector('.ib-rec-body').hidden = !root.querySelector('.ib-rec-body').hidden);
     root.querySelector('[data-rec-action="pause"]')?.addEventListener('click', () => { paused = !paused; renderOverlay(); });
     root.querySelector('[data-rec-action="undo"]')?.addEventListener('click', async () => {
       const response = await chrome.runtime.sendMessage({type:'DELETE_LAST_EVENT'});
-      if (response?.ok) { eventCount = response.eventCount; renderOverlay('recording', null, ''); }
+      if (response?.ok) { eventCount = response.eventCount; recentActions.pop(); renderOverlay('recording', null, ''); }
       else renderOverlay('recording', null, response?.error || 'Unable to undo the last action');
     });
     root.querySelector('[data-rec-action="finish"]')?.addEventListener('click', async () => {
@@ -135,10 +148,19 @@
     if (!active || paused || element.closest?.(`[data-ib-recorder-ui]`)) return;
     const fieldName = label(element) || element.innerText?.trim() || element.type || '';
     const sensitive = /password|passwd|secret|token|authorization|cookie|api.?key|session/i.test(fieldName) || element.type === 'password';
-    chrome.runtime.sendMessage({type:'CAPTURE_EVENT',event:{kind,title:document.title,url:location.href,ui_profile:'AUTO',role:role(element),name:(element.innerText?.trim() || element.getAttribute?.('aria-label') || '').slice(0,200),label:label(element).slice(0,200),attributes:safeAttributes(element),field_type:element.type || '',classification:sensitive?'SENSITIVE_REDACTED':(value === null?'NONE':'CONSTANT'),value:sensitive?null:value,frame_path:framePath,ancestor_context:ancestorContext(element),bounding_box:boundingBox(element)}}, response => { if (response?.ok) { eventCount = response.eventCount || eventCount + 1; renderOverlay(); } });
+    chrome.runtime.sendMessage({type:'CAPTURE_EVENT',event:{kind,title:document.title,url:location.href,ui_profile:'AUTO',role:role(element),name:(element.innerText?.trim() || element.getAttribute?.('aria-label') || '').slice(0,200),label:label(element).slice(0,200),attributes:safeAttributes(element),field_type:element.type || '',classification:sensitive?'SENSITIVE_REDACTED':(value === null?'NONE':'CONSTANT'),value:sensitive?null:value,frame_path:framePath,ancestor_context:ancestorContext(element),bounding_box:boundingBox(element)}}, response => {
+      if (response?.ok) {
+        eventCount = response.eventCount || eventCount + 1;
+        // Only the target's name/label is ever shown here -- never the
+        // entered value, sensitive or not, keeping this consistent with the
+        // classification redaction already applied above.
+        recentActions.push(describeAction(kind, (fieldName || '').slice(0, 60)));
+        renderOverlay();
+      }
+    });
   };
   chrome.runtime.onMessage.addListener(message => {
-    if (message.type === 'RECORDER_START') { active = true; paused = false; positionReady.then(() => { renderOverlay(); chrome.runtime.sendMessage({type:'CAPTURE_NAVIGATION',event:{kind:'NAVIGATE',title:document.title,url:location.href,ui_profile:'AUTO',role:'page',name:location.hostname,label:location.href,attributes:{},classification:'NONE',value:null,frame_path:framePath}}, response => { if (response?.ok) { eventCount = response.eventCount || eventCount + 1; renderOverlay(); } }); }); }
+    if (message.type === 'RECORDER_START') { active = true; paused = false; positionReady.then(() => { renderOverlay(); chrome.runtime.sendMessage({type:'CAPTURE_NAVIGATION',event:{kind:'NAVIGATE',title:document.title,url:location.href,ui_profile:'AUTO',role:'page',name:location.hostname,label:location.href,attributes:{},classification:'NONE',value:null,frame_path:framePath}}, response => { if (response?.ok) { eventCount = response.eventCount || eventCount + 1; recentActions.push(describeAction('NAVIGATE', location.hostname)); renderOverlay(); } }); }); }
     if (message.type === 'RECORDER_STOP') { active = false; overlay()?.remove(); }
   });
   // event.composedPath()[0] (rather than event.target) gives the true

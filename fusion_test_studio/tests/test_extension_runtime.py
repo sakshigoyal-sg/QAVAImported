@@ -230,6 +230,75 @@ class ExtensionRuntimeTests(unittest.TestCase):
             finally:
                 context.close()
 
+    def test_live_action_preview_shows_readable_text_and_escapes_page_content(self):
+        """The overlay now shows the last few captured actions in readable
+        form (was: only a running count, per the recording-UX review). The
+        preview text comes straight from page-authored element labels, so it
+        must be HTML-escaped rather than trusted -- confirmed via a real
+        element whose accessible name contains markup."""
+        from playwright.sync_api import sync_playwright
+
+        title = "Live preview acceptance"
+        db_path = os.environ.get("FUSION_STUDIO_DB", str(Path(tempfile.gettempdir()) / "fusion-test-studio.db"))
+        with sqlite3.connect(db_path) as conn:
+            conn.execute("DELETE FROM extension_recordings WHERE name=?", (title,))
+        request = urllib.request.Request(
+            "http://127.0.0.1:8090/api/extension/pairings",
+            data=json.dumps({"project": "workspace-project"}).encode(),
+            headers={"Content-Type": "application/json"}, method="POST",
+        )
+        with urllib.request.urlopen(request, timeout=5) as response:
+            pairing = json.load(response)
+        extension = str((Path(__file__).parents[1] / "browser_extension").resolve())
+
+        def cleanup():
+            with sqlite3.connect(db_path) as conn:
+                recording_ids = [row[0] for row in conn.execute("SELECT id FROM extension_recordings WHERE name=?", (title,))]
+                for recording_id in recording_ids:
+                    conn.execute("DELETE FROM extension_events WHERE recording_id=?", (recording_id,))
+                conn.execute("DELETE FROM extension_recordings WHERE name=?", (title,))
+                conn.execute("DELETE FROM extension_pairings WHERE id=?", (pairing["pairing_id"],))
+                conn.execute("DELETE FROM cases WHERE title=? AND project='workspace-project'", (title,))
+        self.addCleanup(cleanup)
+        with tempfile.TemporaryDirectory() as profile, sync_playwright() as runtime:
+            context = runtime.chromium.launch_persistent_context(
+                profile, headless=False,
+                args=[f"--disable-extensions-except={extension}", f"--load-extension={extension}"],
+            )
+            try:
+                worker = context.service_workers[0] if context.service_workers else context.wait_for_event("serviceworker")
+                extension_id = worker.url.split("/")[2]
+                popup = context.new_page()
+                popup.goto(f"chrome-extension://{extension_id}/popup.html")
+                popup.locator("#code").fill(pairing["pairing_code"])
+                popup.locator("#pairButton").click()
+                popup.locator("#project").get_by_text("Workspace: workspace-project", exact=True).wait_for()
+                target = context.new_page()
+                target.goto("https://example.com", wait_until="domcontentloaded")
+                popup.locator("#name").fill(title)
+                popup.locator("#start").click()
+                popup.wait_for_timeout(1500)
+                target.bring_to_front()
+                target.locator("#__infobeans-recorder-overlay").wait_for(state="visible")
+                self.assertIn("Navigate to example.com",
+                              target.locator("#__infobeans-recorder-overlay .ib-rec-recent").inner_text())
+                # A button whose accessible name contains HTML-significant
+                # characters must render as literal text, never markup.
+                target.evaluate("""() => {
+                    const b = document.createElement('button');
+                    b.id = '__preview_test_btn';
+                    b.textContent = '<b>Bold</b> & "quoted"';
+                    document.body.appendChild(b);
+                }""")
+                target.locator("#__preview_test_btn").click()
+                target.locator("#__infobeans-recorder-overlay .ib-rec-recent").get_by_text(
+                    'Select <b>Bold</b> & "quoted"', exact=False).wait_for()
+                recent_html = target.locator("#__infobeans-recorder-overlay .ib-rec-recent").inner_html()
+                self.assertNotIn("<b>Bold</b>", recent_html)
+                self.assertIn("&lt;b&gt;Bold&lt;/b&gt;", recent_html)
+            finally:
+                context.close()
+
 
 if __name__ == "__main__":
     unittest.main()
