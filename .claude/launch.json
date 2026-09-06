@@ -7,6 +7,13 @@
       "runtimeArgs": ["app.py"],
       "port": 8000,
       "autoPort": false
+    },
+    {
+      "name": "fusion_test_studio",
+      "runtimeExecutable": "sh",
+      "runtimeArgs": ["fusion_test_studio/dev_server.sh"],
+      "port": 8090,
+      "autoPort": false
     }
   ]
 }

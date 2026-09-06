@@ -96,6 +96,7 @@ class KnowledgeGraph:
         props: Optional[dict] = None,
         project_id: str = "",
         entity_id: Optional[str] = None,
+        governed_global: bool = False,
     ) -> str:
         """
         Upsert an entity node. Returns the entity id.
@@ -115,6 +116,24 @@ class KnowledgeGraph:
         use the `_meta` convention (existing KB-ingestion callers) are unaffected — this
         bookkeeping is a no-op if `_meta` is never present in props.
 
+        Wave 3 Packet 1G, second follow-up review requirement #1 — every
+        entity now also carries an explicit `entity_scope`
+        ('PROJECT'/'GOVERNED_GLOBAL'/'UNCLASSIFIED'), computed HERE from
+        `project_id` and `governed_global`, never left implicit:
+        `project_id` non-blank -> 'PROJECT' (governed_global is ignored in
+        this case — a project-scoped entity can never be governed-global,
+        regardless of what a caller passes); `project_id` blank AND
+        `governed_global=True` -> 'GOVERNED_GLOBAL' (an explicit,
+        deliberate declaration — reserved for genuine platform-wide
+        reference entities like MODULE/RELEASE, set by their producers);
+        `project_id` blank AND `governed_global=False` (the default) ->
+        'UNCLASSIFIED' — this is the fail-closed state for a producer that
+        simply omitted tenant identity, which is NOT the same thing as a
+        deliberate governance decision. Recomputed on every upsert
+        (including the conflict/re-observation path), so an entity's
+        classification tracks the latest write's intent rather than
+        freezing whatever it was on first insert.
+
         Raises KGWriteError if the write genuinely fails to persist (see that class's
         docstring) — this function never silently returns an id for data that isn't
         actually in the table. Callers that can tolerate one entity failing inside a
@@ -124,13 +143,20 @@ class KnowledgeGraph:
         eid = entity_id or str(uuid.uuid4())[:16]
         props_json = json.dumps(props or {}, default=str)
         now = time.time()
+        if project_id:
+            entity_scope = "PROJECT"
+        elif governed_global:
+            entity_scope = "GOVERNED_GLOBAL"
+        else:
+            entity_scope = "UNCLASSIFIED"
         conn = _conn()
         try:
             _execute_write(conn, """
-                INSERT INTO kg_entities (id, type, name, props_json, project_id, created_at)
-                VALUES (?,?,?,?,?,?)
+                INSERT INTO kg_entities (id, type, name, props_json, project_id, created_at, entity_scope)
+                VALUES (?,?,?,?,?,?,?)
                 ON CONFLICT(id) DO UPDATE SET
                     name = excluded.name,
+                    entity_scope = excluded.entity_scope,
                     props_json = json_set(
                         json_patch(kg_entities.props_json, excluded.props_json),
                         '$._meta.observation_count',
@@ -144,7 +170,7 @@ class KnowledgeGraph:
                             COALESCE(json_extract(excluded.props_json, '$._meta.confidence'), 0)
                         )
                     )
-            """, (eid, entity_type.value, name, props_json, project_id, now, now, now))
+            """, (eid, entity_type.value, name, props_json, project_id, now, entity_scope, now, now))
         except Exception as e:
             raise KGWriteError(f"add_entity failed for {entity_type.value}:{name[:60]!r}: {e}") from e
         finally:
@@ -300,19 +326,34 @@ class KnowledgeGraph:
             conn.close()
 
     def find_or_create(self, entity_type: EntityType, name: str,
-                       props: Optional[dict] = None, project_id: str = "") -> str:
-        """Find an entity by type+name, creating it if it doesn't exist."""
+                       props: Optional[dict] = None, project_id: str = "",
+                       governed_global: bool = False) -> str:
+        """Find an entity by type+name, creating it if it doesn't exist.
+
+        `governed_global` (Wave 3 Packet 1G, second follow-up review
+        requirement #1): when a caller passes True and an existing row is
+        found but is NOT already classified GOVERNED_GLOBAL, this still
+        routes through add_entity()'s upsert path to reclassify it —
+        otherwise a legacy row created before this fix (or before a
+        producer started declaring governed_global=True) would stay
+        UNCLASSIFIED forever, since a bare `return row["id"]` never
+        touches entity_scope. A plain re-fetch of an already-correctly-
+        classified row (the common case after the first reclassifying
+        write) skips the upsert entirely — no unnecessary write per call."""
         conn = _conn()
         try:
             row = conn.execute(
-                "SELECT id FROM kg_entities WHERE type=? AND name=? LIMIT 1",
+                "SELECT id, entity_scope FROM kg_entities WHERE type=? AND name=? LIMIT 1",
                 (entity_type.value, name)
             ).fetchone()
             if row:
+                if governed_global and row["entity_scope"] != "GOVERNED_GLOBAL":
+                    return self.add_entity(entity_type, name, props, project_id,
+                                            entity_id=row["id"], governed_global=governed_global)
                 return row["id"]
         finally:
             conn.close()
-        return self.add_entity(entity_type, name, props, project_id)
+        return self.add_entity(entity_type, name, props, project_id, governed_global=governed_global)
 
     # ── Edge CRUD ─────────────────────────────────────────────────────────────
 
@@ -324,20 +365,84 @@ class KnowledgeGraph:
         document) should keep passing weight=1.0 per observation, not a running total;
         the running total is computed here, not by the caller.
 
+        Packet 1G follow-up review, requirement #2 — every edge's provenance
+        (edge_scope/edge_project_id) is derived HERE, from the two endpoints'
+        OWN project_id at write time, never accepted as a caller-supplied
+        argument (a caller claiming "this is global" would be exactly the
+        kind of unenforced self-report this fix exists to remove). Both
+        endpoints must already exist. GOVERNED_GLOBAL only when BOTH
+        endpoints are themselves global (project_id==''); PROJECT (owned by
+        whichever endpoint is non-blank) when exactly one is; PROJECT
+        (owned by the shared value) when both are non-blank and equal;
+        endpoints belonging to two DIFFERENT real projects is refused
+        outright (KGWriteError) — that would be a genuine cross-tenant
+        link, never a legitimate write. Re-derived on every upsert
+        (including the weight-accumulate conflict path), so scope tracks
+        the endpoints' current classification rather than freezing
+        whatever it was on first insert.
+
         Raises KGWriteError if the write genuinely fails to persist — see
-        add_entity()'s docstring for the same contract."""
+        add_entity()'s docstring for the same contract — or if the
+        endpoints don't exist, or belong to two different real projects."""
         conn = _conn()
         try:
+            scope, owner_project_id = self._derive_edge_scope(conn, from_id, to_id)
             _execute_write(conn, """
-                INSERT INTO kg_edges (from_id, to_id, relation, weight, created_at)
-                VALUES (?,?,?,?,?)
+                INSERT INTO kg_edges (from_id, to_id, relation, weight, created_at, edge_scope, edge_project_id)
+                VALUES (?,?,?,?,?,?,?)
                 ON CONFLICT(from_id, to_id, relation) DO UPDATE SET
-                    weight = kg_edges.weight + excluded.weight
-            """, (from_id, to_id, relation.value, weight, time.time()))
+                    weight = kg_edges.weight + excluded.weight,
+                    edge_scope = excluded.edge_scope,
+                    edge_project_id = excluded.edge_project_id
+            """, (from_id, to_id, relation.value, weight, time.time(), scope, owner_project_id))
+        except KGWriteError:
+            raise
         except Exception as e:
             raise KGWriteError(f"add_edge failed for {from_id}->{to_id} ({relation.value}): {e}") from e
         finally:
             conn.close()
+
+    @staticmethod
+    def _derive_edge_scope(conn, from_id: str, to_id: str):
+        """Wave 3 Packet 1G, second follow-up review requirement #1 —
+        GOVERNED_GLOBAL is now reachable ONLY when both endpoints are
+        THEMSELVES explicitly classified entity_scope='GOVERNED_GLOBAL'.
+        Two entities that both merely have a blank project_id (the
+        legacy/default value, not a governance decision) no longer qualify
+        — that pair now classifies as UNCLASSIFIED, matching this
+        function's own pre-existing fail-closed treatment of endpoints
+        that don't exist or belong to two different real projects."""
+        from_row = conn.execute(
+            "SELECT project_id, entity_scope FROM kg_entities WHERE id=?", (from_id,)
+        ).fetchone()
+        to_row = conn.execute(
+            "SELECT project_id, entity_scope FROM kg_entities WHERE id=?", (to_id,)
+        ).fetchone()
+        if not from_row or not to_row:
+            raise KGWriteError(
+                f"add_edge refused: endpoint(s) do not exist (from_id={from_id!r} exists="
+                f"{bool(from_row)}, to_id={to_id!r} exists={bool(to_row)})"
+            )
+        fp = from_row["project_id"] or ""
+        tp = to_row["project_id"] or ""
+        if fp and tp:
+            if fp == tp:
+                return "PROJECT", fp
+            raise KGWriteError(
+                f"add_edge refused: endpoints belong to two different projects ({fp!r} vs {tp!r}) — "
+                f"a real cross-tenant edge is never a legitimate write."
+            )
+        if fp:
+            return "PROJECT", fp
+        if tp:
+            return "PROJECT", tp
+        # Both endpoints have a blank project_id — GOVERNED_GLOBAL only if
+        # BOTH are explicitly, individually classified that way. Anything
+        # else (either or both UNCLASSIFIED) fails closed rather than
+        # assuming "blank + blank = shared reference data."
+        if from_row["entity_scope"] == "GOVERNED_GLOBAL" and to_row["entity_scope"] == "GOVERNED_GLOBAL":
+            return "GOVERNED_GLOBAL", ""
+        return "UNCLASSIFIED", ""
 
     def has_edge(self, from_id: str, to_id: str, relation: Relation) -> bool:
         conn = _conn()
@@ -376,10 +481,30 @@ class KnowledgeGraph:
         direction: str = "outgoing",   # "outgoing" | "incoming" | "both"
         depth: int = 2,
         entity_type_filter: Optional[EntityType] = None,
+        project_id: str = "",
     ) -> List[dict]:
         """
         BFS traversal from start_id following the given relation type.
         Returns list of entity dicts (deduplicated).
+
+        project_id (Packet 1G structural isolation fix): when supplied, this
+        is not a post-hoc filter on the final result — every hop's SQL
+        (_get_neighbors) excludes any entity that is neither owned by this
+        project NOR explicitly classified entity_scope='GOVERNED_GLOBAL'
+        (second follow-up review requirement #1 — a blank project_id alone
+        is NOT sufficient; that's also the legacy/default value a producer
+        gets by simply omitting tenant identity, not proof of deliberate
+        governance), so a traversal can never even VISIT another project's
+        entity, or an unclassified one, let alone return one. The start
+        entity itself is validated first (fail closed) with the identical
+        rule: if start_id doesn't resolve, or resolves to an entity that is
+        neither this project's nor explicitly GOVERNED_GLOBAL, traversal
+        returns [] immediately rather than silently traversing from an
+        unscoped/foreign/unclassified node. Passing project_id="" preserves
+        the exact prior unscoped behavior for every other existing caller
+        (otm_scenario_library's graph projection, impact_propagation(),
+        etc.) — this is additive, not a behavior change for callers that
+        don't opt in.
         """
         visited = {start_id}
         queue = [start_id]
@@ -387,10 +512,18 @@ class KnowledgeGraph:
 
         conn = _conn()
         try:
+            if project_id:
+                start_row = conn.execute(
+                    "SELECT project_id, entity_scope FROM kg_entities WHERE id=?", (start_id,)
+                ).fetchone()
+                if not start_row or (start_row["project_id"] != project_id
+                                      and start_row["entity_scope"] != "GOVERNED_GLOBAL"):
+                    return []
+
             for _ in range(depth):
                 next_queue = []
                 for node_id in queue:
-                    neighbors = self._get_neighbors(conn, node_id, relation, direction)
+                    neighbors = self._get_neighbors(conn, node_id, relation, direction, project_id)
                     for nb in neighbors:
                         if nb["id"] not in visited:
                             visited.add(nb["id"])
@@ -407,20 +540,51 @@ class KnowledgeGraph:
         return result
 
     def _get_neighbors(self, conn, node_id: str, relation: Relation,
-                       direction: str) -> list:
+                       direction: str, project_id: str = "") -> list:
         rel = relation.value
+        # Packet 1G: entity-level scoping applied at the JOIN itself, on
+        # every hop, so a foreign-project or unclassified entity is
+        # structurally excluded from ever being a neighbor, not merely
+        # filtered out of the caller's final result. Second follow-up
+        # review requirement #1 — the OR-clause checks entity_scope=
+        # 'GOVERNED_GLOBAL', NOT project_id=''; a blank project_id alone
+        # (the legacy/default value for a producer that omitted tenant
+        # identity) no longer implicitly admits an entity into every
+        # project's traversal.
+        #
+        # Follow-up review requirement #2 — the entity-level clause above is
+        # necessary but not sufficient: two entities that are BOTH
+        # legitimately global (e.g. two taxonomy nodes) can still be linked
+        # by an edge that is really an artifact of one specific project's
+        # ingestion, not a genuinely governed platform-wide relationship. So
+        # the EDGE itself is also scoped, using its own edge_scope/
+        # edge_project_id (set at write time by add_edge(), never inferred
+        # here): governed-global edges always pass; project-owned edges
+        # pass only for their own project; UNCLASSIFIED edges (every edge
+        # written before this fix, or by any path that bypassed add_edge())
+        # are EXCLUDED from every project-scoped traversal — fail closed,
+        # never treated as if they were governed-global.
+        entity_scope_clause = " AND (e.project_id=? OR e.entity_scope='GOVERNED_GLOBAL')" if project_id else ""
+        edge_scope_clause = (
+            " AND (g.edge_scope='GOVERNED_GLOBAL' OR (g.edge_scope='PROJECT' AND g.edge_project_id=?))"
+            if project_id else ""
+        )
+        scope_clause = entity_scope_clause + edge_scope_clause
         if direction == "outgoing":
-            q = "SELECT e.* FROM kg_entities e JOIN kg_edges g ON e.id=g.to_id WHERE g.from_id=? AND g.relation=?"
+            q = f"SELECT e.* FROM kg_entities e JOIN kg_edges g ON e.id=g.to_id WHERE g.from_id=? AND g.relation=?{scope_clause}"
         elif direction == "incoming":
-            q = "SELECT e.* FROM kg_entities e JOIN kg_edges g ON e.id=g.from_id WHERE g.to_id=? AND g.relation=?"
+            q = f"SELECT e.* FROM kg_entities e JOIN kg_edges g ON e.id=g.from_id WHERE g.to_id=? AND g.relation=?{scope_clause}"
         else:  # both
-            q = """
-                SELECT e.* FROM kg_entities e JOIN kg_edges g ON e.id=g.to_id WHERE g.from_id=? AND g.relation=?
+            q = f"""
+                SELECT e.* FROM kg_entities e JOIN kg_edges g ON e.id=g.to_id WHERE g.from_id=? AND g.relation=?{scope_clause}
                 UNION
-                SELECT e.* FROM kg_entities e JOIN kg_edges g ON e.id=g.from_id WHERE g.to_id=? AND g.relation=?
+                SELECT e.* FROM kg_entities e JOIN kg_edges g ON e.id=g.from_id WHERE g.to_id=? AND g.relation=?{scope_clause}
             """
-            return [dict(r) for r in conn.execute(q, (node_id, rel, node_id, rel)).fetchall()]
-        return [dict(r) for r in conn.execute(q, (node_id, rel)).fetchall()]
+            params = ((node_id, rel, project_id, project_id, node_id, rel, project_id, project_id)
+                      if project_id else (node_id, rel, node_id, rel))
+            return [dict(r) for r in conn.execute(q, params).fetchall()]
+        params = (node_id, rel, project_id, project_id) if project_id else (node_id, rel)
+        return [dict(r) for r in conn.execute(q, params).fetchall()]
 
     # ── High-Level Queries ─────────────────────────────────────────────────────
 
@@ -653,7 +817,8 @@ def seed_from_kb_entry(kg: KnowledgeGraph, entry: dict) -> int:
     mod_eid = None
     if module and module not in ("", "All", "Other"):
         try:
-            mod_eid = kg.find_or_create(EntityType.MODULE, module, {"pillar": _module_pillar(module)})
+            mod_eid = kg.find_or_create(EntityType.MODULE, module, {"pillar": _module_pillar(module)},
+                                         governed_global=True)
             kg.add_edge(kb_eid, mod_eid, Relation.BELONGS_TO)
             edge_count += 1
         except KGWriteError as e:
@@ -663,7 +828,8 @@ def seed_from_kb_entry(kg: KnowledgeGraph, entry: dict) -> int:
     # Release entity
     if release:
         try:
-            rel_eid = kg.find_or_create(EntityType.RELEASE, release, {"version": release})
+            rel_eid = kg.find_or_create(EntityType.RELEASE, release, {"version": release},
+                                         governed_global=True)
             kg.add_edge(kb_eid, rel_eid, Relation.INTRODUCED_IN)
             edge_count += 1
         except KGWriteError as e:

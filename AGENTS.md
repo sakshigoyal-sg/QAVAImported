@@ -561,6 +561,32 @@ POST /api/copilot/chat  (session-based — create/resume via POST /api/copilot/s
 
 ## Design System (InfoBeans)
 
+### Portal product shell and Release Assurance workspace (Packet UX-1)
+
+Every production page sits inside the shared product shell defined by
+`static/pages/product-shell.js` and `static/style.css`. The shell provides the
+current workspace/page label, project/release/environment context controls,
+and an authorization-aware command palette. Sidebar sections are organized by
+customer workflow: Overview, Design & Build, Release Assurance, Knowledge &
+Insight, Execution, and Platform. Keep page-specific behavior in its existing
+module; the shell is navigation/context chrome and is never an authorization
+boundary. Initialize it after `_applyFeatureScope()` so scoped accounts show
+the page they actually land on.
+
+The existing Release Intelligence (`page-platform-intel`), Taxonomy Coverage
+(`page-taxonomy-coverage`), and Automation (`page-automation`) surfaces form
+one customer journey in the frontend: release decision → business-process
+coverage → automation operations. They share the `assurance-page` and
+`assurance-journey` primitives in `static/style.css`; keep their underlying
+API contracts and evidence semantics independent.
+
+UI composition must not manufacture unavailable product evidence. In
+particular, customer applicability still comes from Impact Analysis, taxonomy
+coverage is not a project-scoped taxonomy/KG bridge, and automation execution
+evidence must retain the fail-closed states established in ADR-085. Any future
+process map, recommendation, or live-run visualization must use governed data
+or display an explicit unavailable/unassessed state.
+
 | Token | Value | Usage |
 |---|---|---|
 | `--ib-red` | `#ea1b3d` | Primary brand, CTA buttons |
@@ -944,8 +970,259 @@ only from this field plus the pre-existing `client_context.active_modules_source
 pre-packet job with no `scope_provenance` recorded shows a "legacy, source
 unknown" state rather than being mislabeled generic.
 
-**Known limitation**: "project-derived scope" (a project's own
-`copilot_projects.modules_scope`) is still never read anywhere in the
-impact-analysis request flow — no label for it exists in the scope model
-yet, and none is fabricated; it will only appear once a future packet
-wires that field in.
+**Update (Wave 3 Packet 1F, ADR-084)** — a project's own
+`copilot_projects.modules_scope` is now read as a third, independent
+provenance source (`project_selected_modules`/`project_selected_unverified_labels`
+— these exact names, never `project_derived_modules`). It is fetched from
+the SAME already-authorized project record `/impact/analyze` and
+`/enterprise/impact` already resolve via `get_project(project_id,
+current_user["id"])` at request time — never a second, independent,
+unscoped lookup by `project_id` alone. See the Packet 1F section below for
+the full evidence model this feeds.
+
+### Wave 3 Packet 1F — per-finding evidence classification (ADR-084)
+
+Extends Packet 1E's *input*-scope discipline to *output*-finding
+classification. Every finding in `impacted_modules`/`impacted_configurations`/
+`impacted_integrations` gets a `finding["evidence"]` block, computed by
+`core.impact_analyzer._classify_finding_evidence()`/`_apply_evidence_classification()`
+in one pass after citation grounding completes — additive, alongside the
+frozen, unchanged legacy `impact_confidence` field (still drives Excel/Word
+exports; the two are never derived from each other).
+
+**Four independent axes per finding**:
+- `resolution_status` — `RESOLVED_MODULE` / `RESOLVED_PILLAR` / `UNRESOLVED`
+  (how precisely the finding's own module text resolved against
+  `core.knowledge_service.resolve_module()`, independent of customer scope).
+- `match_strength` — `MODULE_SCOPE_MATCH` / `PILLAR_SCOPE_MATCH` / `NO_MATCH`
+  (overlap against the three verified scope-provenance sources).
+- `applicability_status` — `REVIEW_REQUIRED` / `POTENTIAL` (derived from the
+  two axes above; a finding can never reach `REVIEW_REQUIRED` from
+  `NO_MATCH` alone).
+- `integration.status` — `NOT_REQUIRED` / `PLATFORM_CATALOG_MATCH` /
+  `REQUIRED_NOT_CONFIRMED`.
+
+**Structurally unreachable states** — `RESOLVED_CONFIG`, `DIRECT_CONFIG_MATCH`,
+`CONFIRMED_IMPACT`, `NOT_APPLICABLE`, and `integration.CUSTOMER_CONFIRMED`
+are all defined in the schema (Option B, forward compatibility) but no code
+path in this packet ever produces them — each would require a governed
+evidence input (exact configuration-match records, an affirmative
+exclusion record, or a customer/project integration-confirmation record)
+that does not exist anywhere in this codebase today. The "Confirmed
+Customer Impact" and "Not Applicable" portal buckets are therefore expected
+to render empty for every job this packet produces — an honest state, not
+a bug.
+
+**Three independent scope-provenance sources** feed `match_strength`:
+`user_selected_modules` (typed into the form), `workbook_detected_modules`
+(parsed from an uploaded config workbook), `project_selected_modules`
+(the project's own `modules_scope`, read-only, added this packet). Only the
+verified-module lists ever participate in a match — the parallel
+`*_unverified_labels` lists can never produce a match or appear in
+`decision_reason`/`customer_scope_evidence` (binding security rule, tested
+explicitly).
+
+**`RegressionPredictor` security boundary — updated by Wave 3 Packet 1G
+(ADR-085)**. `RegressionPredictor`'s KG traversal is no longer unscoped —
+see the "Wave 3 Packet 1G" section below. `core.impact_analyzer` now calls
+`core.regression_predictor.RegressionPredictor` exactly once per job (never
+once per finding), but only when the job carries a real `project_id`:
+`_apply_evidence_classification(..., project_id=...)` calls
+`RegressionPredictor().predict(..., project_id=str(project_id))` once and
+indexes the result by lowercased module name into
+`regression_candidates_by_module`; `_linked_regression_tests_for_finding()`
+is then a pure O(1) dict lookup per finding, not a new KG call.
+`finding["evidence"]["linked_regression_tests"]` carries real
+`tc_entity_id`/`tc_id`/`tc_name`/`risk_score`/`reason`/`source` candidates
+for a project-scoped job whose module resolved to at least one candidate;
+it stays exactly the frozen Packet 1F stub
+(`{"available": false, "reason": "PROJECT_SCOPING_REQUIRED"}`) only when the
+job has no `project_id` at all — the same condition that already leaves
+`project_selected_modules` empty in `scope_provenance` — or when the
+`RegressionPredictor` call itself raises (caught and logged, never
+propagated to fail the whole analysis). This is safe to expose in the
+downloadable job JSON now specifically because `RegressionPredictor`'s KG
+traversal is structurally, not just UI-, scoped to the job's own
+`project_id`.
+
+**Platform-catalog-is-not-customer-confirmation rule** — `integration.status`
+checks `core.integration_status.get_integration_status_dashboard()`'s
+platform-wide (not per-project) catalog, `grounded=true` rows only.
+`PLATFORM_CATALOG_MATCH` requires BOTH a canonical module match AND a
+conservative exact normalized integration-name match
+(`_normalize_integration_name()` — case-folding and whitespace collapsing
+only, never fuzzy/semantic) against that same catalog row — a module-only
+match was an Oracle-SME-confirmed overclaim (the same module can carry many
+catalog touchpoints; matching on module alone would mark an unrelated
+integration for that module as if the specific one were documented). A
+`impacted_modules` finding's free-text `integration_impact` flag can never
+establish that exact touchpoint identity, so it always resolves to
+`REQUIRED_NOT_CONFIRMED`, never `PLATFORM_CATALOG_MATCH`. Even when matched,
+`PLATFORM_CATALOG_MATCH` proves the touchpoint is real and documented at
+platform level — never that the customer implemented it or that it's
+currently healthy.
+
+## Wave 3 Packet 1G — project-scoped regression prediction + regression-suite path (added 2026-09-02, ADR-085)
+
+Closes a real, previously-exploitable tenant-isolation gap:
+`RegressionPredictor.predict()` traversed the Knowledge Graph without ever
+threading `project_id` through, and `graph.py::traverse()` had no
+`project_id` parameter at all. Also adds the human-reviewed path from a
+completed Release Impact Analysis job to a real, executable
+`automation_suite`. Committed at `8004151`.
+
+**SQL-level project isolation — entities and edges, not a post-hoc filter.**
+`core/knowledge_graph/graph.py::traverse()`/`_get_neighbors()` now accept
+`project_id` and apply it as a SQL join predicate on **every hop** (never a
+filter applied after the fact to already-fetched rows), plus a fail-closed
+check that the start entity itself belongs to `{project_id, GOVERNED_GLOBAL}`
+before traversing at all — a foreign start entity returns `[]` immediately.
+`kg_entities` gained an `entity_scope` column (`PROJECT` / `GOVERNED_GLOBAL`
+/ `UNCLASSIFIED`), computed by `add_entity()` from `project_id` plus an
+explicit `governed_global` opt-in flag — a blank `project_id` alone is
+**never** enough to make an entity globally visible; a producer must pass
+`governed_global=True` (as `seed_from_kb_entry()`'s MODULE/RELEASE entities
+and the OTM Scenario Library's Transportation Management module now do).
+`kg_edges` gained matching `edge_scope`/`edge_project_id` columns, populated
+by `add_edge()` itself from its two endpoints' *current* scope — an edge is
+`GOVERNED_GLOBAL` only when **both** endpoints are explicitly governed
+global; a genuinely cross-project edge is refused outright (`KGWriteError`);
+every pre-existing/`UNCLASSIFIED` edge is excluded entirely from
+project-scoped traversal, fail-closed, never treated as governed-global.
+`project_id=""` (the default) preserves prior unscoped behavior byte-for-byte
+for every caller that hasn't opted in — see
+`docs/architecture/knowledge-graph.md`'s "Global vs. project-scoped
+entities" section for the full mechanism.
+
+**Required `project_id` contract for regression prediction.**
+`core/regression_predictor.py::RegressionPredictor.predict()` takes a
+required (no-default) `project_id` and threads it into every
+`core.knowledge_graph.graph.KnowledgeGraph` call — a caller that forgets to
+pass one now fails at the call site (`TypeError`), never silently reads
+unscoped. A falsy `project_id` at runtime still fails closed to an empty
+report (never raises), matching this codebase's "validation never crashes"
+convention. Response fields were renamed for clarity: `at_risk` →
+`candidate_tests`, `safe` → `lower_priority`, `coverage_score` →
+`module_match_coverage`; every candidate now carries an immutable
+`tc_entity_id` (the KG entity id — never `tc_id`/`tc_name`, which are free
+text and unsafe as a suite-membership identity). `core/impact_analyzer.py`
+now calls this exactly once per job when `project_id` is available — see the
+updated "No-`RegressionPredictor` security boundary" note above.
+
+**Authorized regression-suite preview; owner-only approval.**
+`POST /api/copilot/projects/{id}/impact-jobs/{job_id}/regression-suite/preview`
+(`core/regression_suite_lineage.py::build_preview()`, persists nothing) uses
+org-visibility authorization (`core.database.get_project_for_user`'s rule —
+same-org `org_admin`, or `super_admin`, or the owner), while
+`POST .../regression-suite/approve` stays strictly owner-scoped
+(`core.database.get_project`). The preview response additionally carries a
+server-derived `can_approve`/`approval_restriction_reason` pair, computed by
+the exact same owner-scoped policy the approval route enforces
+(`app.py::_regression_suite_can_approve()`) — the frontend's Create
+Regression Suite button is gated on this field, not on role alone, closing a
+gap where an org-visible non-owner saw an enabled button that 404'd on
+click. This is presentation guidance only: the approve route re-derives and
+enforces ownership itself regardless of what the frontend sends, and a
+forged/extra field in the approve request body is rejected outright
+(`RegressionSuiteApprove`'s `extra="forbid"`).
+
+**Immutable suite lineage, preview/approval hashes, stale-preview
+protection.** `create_regression_suite_with_lineage()`
+(`core/database.py`) is one atomic `BEGIN IMMEDIATE` transaction that
+inserts the `automation_suite`, its members, and a new
+`impact_regression_suite_lineage` row together — a failure at any point
+rolls back all three, never a partial suite. The lineage table is
+append-only by DB trigger (`trg_irsl_no_update`/`trg_irsl_no_delete`), so
+this holds even against a caller that bypasses the ORM-level function
+entirely. `approve_regression_suite()` checks for an existing lineage row
+FIRST: an exact retry (same `preview_hash` **and** the same
+`approval_context_hash` — name + description + selected ids, so a changed
+name/description on an otherwise-identical selection correctly 409s instead
+of being silently discarded) returns the original suite (HTTP 200, not 201)
+without rebuilding anything; a preview that has genuinely changed since it
+was shown raises `StalePreviewMismatchError` (HTTP 409, "refresh and review
+again"); a different selection already approved for the same job raises
+`RegressionSuiteAlreadyExistsError` (HTTP 409, pointing at what exists). A
+definition that was superseded between preview and commit (re-approved with
+a new id/version for the same `tc_entity_id`) is caught by an inner,
+same-transaction re-resolution against the exact `{id, version}` snapshot
+the reviewer actually reviewed, not merely "whichever definition is ACTIVE
+right now" — raises `StalePreviewError`, rolling back the whole transaction.
+
+**Environment-approved execution-evidence classification.**
+`core/database.py::_derive_execution_evidence()` computes a suite's evidence
+state from `execution_runs`/`execution_steps`, never persisted as its own
+column. `REAL_EXECUTION_EVIDENCE` requires, for every contributing run: the
+real adapter (`playwright_fusion_v1`), a terminal `overall_status='PASSED'`,
+a non-blank `trace_path`, a verified per-step `screenshot_path`, an
+independently hash-verified `evidence_metadata` row via
+`core.evidence_service.verify_evidence()` (artifact exists on disk, hash
+matches — checked now, not merely at write time), **and** resolution (via
+`get_environment_profile_by_name`) to an `environment_profiles` row that is
+active, explicitly approved (`approval_owner_id` set — distinct from merely
+`is_active`), unexpired, and whose `allowed_adapter` matches. Any one of
+these missing falls back to `REAL_EXECUTION_ATTEMPT` — "a recorded evidence
+reference whose artifact verification is not established" — never silently
+upgraded. A still-`RUNNING` or completed-but-`FAILED`/`ERROR`/`ABORTED` real
+run is its own distinct `REAL_EXECUTION_FAILURE` state, never blended into
+either "evidence" or a bare "attempt." An unrecognized/missing state renders
+a visible "Unknown — not evidence" badge in the UI, never an empty one.
+
+**Current limitations (documented in ADR-085; not resolved by this
+packet):**
+- `graph.py::find_entities()` still does **not** enforce project isolation
+  itself — the `project_id` filter is opt-in per caller. Only `traverse()`
+  gained the structural, non-opt-out fix. A caller of `find_entities` that
+  omits `project_id` still gets an unscoped read, same as before this
+  packet.
+- No type-level guard distinguishes "this `EntityType` is allowed to be
+  global" from "this one must always carry a real `project_id`" — that
+  distinction lives only in producer discipline (a producer that
+  accidentally writes a project-scoped entity type with a blank
+  `project_id` and no `governed_global=True` makes it `UNCLASSIFIED`, not
+  silently global, but still wrong data).
+- `impact_regression_suite_lineage` carries no cross-domain DB-level foreign
+  key to `job_history` (JOBS domain) or `copilot_projects`/`users` (IDENTITY
+  domain, PostgreSQL) — this codebase's staged multi-backend migration does
+  not provide a same-database guarantee across domains. Those ids are
+  snapshot columns, validated in application code at write time
+  (`core.database._validate_regression_suite_write_context()`) instead of by
+  FK.
+- `executable_test_definitions`, `automation_suites`, and
+  `impact_regression_suite_lineage` are AUTOMATION domain, but AUTOMATION's
+  schema is still created via the SYSTEM-domain bootstrap connection in
+  `init_db()`, not its own domain-scoped bootstrap — this depends on
+  AUTOMATION and SYSTEM sharing the same physical SQLite database file, and
+  must be separated before AUTOMATION could ever move to a different
+  backend than SYSTEM.
+- `execution_evidence` is deliberately **not** wired into
+  `core/readiness_engine.py` this packet — that engine doesn't read
+  `execution_runs` at all today, and adding the integration without
+  carrying this same mock/real/environment-approved distinction into the
+  readiness score would be a new overclaiming risk.
+- Regression-suite **execution** is unchanged and separate: creating a
+  suite via the approve route never runs it — running remains the existing
+  `POST .../automation-suites/{suite_id}/run` action, requiring an explicit
+  human step.
+
+**Known dev-only residue: one orphaned `TEMP-PACKET1G-QA` lineage row.**
+The third follow-up review round's browser-acceptance walkthrough (see
+`docs/DECISIONS.md` ADR-085) seeded temporary data on the real dev
+`data/portal.db`/PostgreSQL IDENTITY database to drive the actual UI
+end-to-end, then cleaned it up. Every row was deleted except one
+`impact_regression_suite_lineage` row: `impact_job_id
+1a5349db-50f8-434d-ba38-fedf2ee59c39`, `project_id 673`,
+`automation_suite_id 9` — all three referring to a project, job, and suite
+that no longer exist (the project, its users, and the suite were all
+deleted as part of cleanup). This row **cannot be deleted through supported
+behavior**: `impact_regression_suite_lineage` carries a DB-level
+`trg_irsl_no_delete` trigger by design (the same append-only guarantee this
+packet's stale-preview/idempotency protection depends on everywhere else),
+and the correct response to that is to leave it, not to disable or bypass
+the trigger. The row is inert — the table carries no cross-domain foreign
+key to the now-deleted `project_id`/`job_id` (see "Current limitations"
+above), so nothing can ever join back to it, and its ids can never be
+reissued to a real project/job/suite. It must **never** be treated as
+customer or product evidence, and must never be used as a template for
+production data — it exists solely as residue of this packet's own
+acceptance testing.
