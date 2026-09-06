@@ -1528,7 +1528,8 @@ async def project_into_knowledge_graph(collection_id: int, actor_id: int) -> dic
 
     # 1. Module (shared, global — find_or_create is the existing idempotent
     # lookup-or-insert every module entity already goes through).
-    module_eid = kg.find_or_create(_EntityType.MODULE, KG_MODULE_NAME, {"pillar": KG_MODULE_PILLAR})
+    module_eid = kg.find_or_create(_EntityType.MODULE, KG_MODULE_NAME, {"pillar": KG_MODULE_PILLAR},
+                                    governed_global=True)
 
     # 2. The 88 reviewed test cases — reuse seed_from_kb_entry verbatim,
     # but ONLY for a KB entry that has no test_case entity linked to this

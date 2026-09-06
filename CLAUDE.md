@@ -109,7 +109,7 @@ oracle_test_framework/
 │       └── database-change.md      # process skill: safe core/database.py migrations
 │
 ├── core/                           # Pure business logic — no HTTP, no agents
-│   ├── impact_analyzer.py          ★ Release impact analysis (main workhorse)
+│   ├── impact_analyzer.py          ★ Release impact analysis (main workhorse). Wave 3 Packet 1F (ADR-084) added a per-finding `evidence` block — `resolution_status`/`match_strength`/`applicability_status`/`integration.status`, four independent axes, computed by `_classify_finding_evidence()`/`_apply_evidence_classification()` — additive alongside the frozen, unchanged legacy `impact_confidence` field. `RESOLVED_CONFIG`/`DIRECT_CONFIG_MATCH`/`CONFIRMED_IMPACT`/`NOT_APPLICABLE`/`integration.CUSTOMER_CONFIRMED` are defined but deliberately unreachable this packet — no exact-governed-configuration-evidence input or governed-exclusion-record/customer-integration-record exists in this codebase yet (Option B, deferred). `RegressionPredictor` is never called; `linked_regression_tests` is always a static `{"available": false, "reason": "PROJECT_SCOPING_REQUIRED"}` stub (Packet 1G owns building real project-scoping first)
 │   ├── test_generator.py           ★ AI test-case generation
 │   ├── video_analyzer.py           ★ Video-to-test-case extraction
 │   ├── knowledge_base.py           ★ KB CRUD (file-based JSON + SQLite metadata)
@@ -117,7 +117,7 @@ oracle_test_framework/
 │   ├── cost_tracker.py             # P0: token + daily cost + RPM tracking singleton
 │   ├── debate_engine.py            # P1: multi-model debate (parallel gen → critique → synthesis)
 │   ├── document_parser.py          # PDF/Word/text extraction
-│   ├── database.py                 # aiosqlite persistence; connections route through core/repository.py's domain-aware RepositoryRouter (Wave 1 Packet 1.1, ADR-049). IDENTITY domain cut over to PostgreSQL in this environment (Packet 1.4, ADR-055) via a compatibility shim in core/repository.py — the 15 IDENTITY functions here are unchanged; JOBS/AUTOMATION/KNOWLEDGE/SYSTEM remain on SQLite
+│   ├── database.py                 # aiosqlite persistence; connections route through core/repository.py's domain-aware RepositoryRouter (Wave 1 Packet 1.1, ADR-049). IDENTITY domain cut over to PostgreSQL in this environment (Packet 1.4, ADR-055) via a compatibility shim in core/repository.py — the 15 IDENTITY functions here are unchanged; JOBS/AUTOMATION/KNOWLEDGE/SYSTEM remain on SQLite. Packet UX-1 Part 2 Packet A (2026-09) added `execution_runs.suite_id` (nullable INTEGER, additive migration alongside the pre-existing `suite_run_id`) — unlike `suite_run_id`/`automation_suites.last_run_id` (only the MOST RECENT run is retained, overwritten on the suite's next run), `suite_id` persists for the row's life, set by `set_run_suite_id()` at suite-run creation time (`app.py`'s `copilot_run_automation_suite`). This is what makes a real `get_suite_pass_rate_trend()` possible — but only for runs queued AFTER this migration; there is no way to backfill which suite an older run belonged to, so the trend honestly reports "not enough run history yet" rather than fabricating one from partial data. `_derive_execution_evidence()`'s 6-state rule set (unchanged, still the one all-or-nothing verdict `get_automation_suites()`'s `execution_evidence` field uses) was refactored — not rewritten — into a shared `_classify_execution_rows()` helper so `get_suite_evidence_distribution()` can apply the identical rules to ONE run at a time (a real per-test distribution, e.g. "6 verified · 2 attempt-only · 1 mock", instead of one shared verdict for the whole suite). `get_suite_failure_triage()` groups a suite's last run's real failures by `automation/runner.py`'s actual `failure_classification` column (never a fabricated/hash-based category — see the note on the old `_categorizeFailure()` heuristic below)
 │   ├── repository.py                # ConnectionProvider/SQLiteConnectionProvider + DatabaseDomain/RepositoryRouter — the connection-factory + per-domain backend-selection seam ADR-039's staged PostgreSQL migration builds on (ADR-049)
 │   ├── repository_scope.py         # Wave 1 Packet 1.8 (ADR-054) — require_scope()/UnscopedRepositoryCallError, an enforcement primitive not yet wired into any call site (no domain has an operation-level repository yet — see the ADR)
 │   ├── durable_jobs.py             # Wave 1 Packet 1.3 (ADR-051) — PostgreSQL-only jobs table DDL + atomic-claim SQL (CLAIM_SQL/RECLAIM_STALE_SQL); CLAIM_SQL/RECLAIM_STALE_SQL themselves remain unused (built for a future multi-worker deployment) — Packet 1.5 uses the DDL only, via core/job_queue.py
@@ -153,18 +153,19 @@ oracle_test_framework/
 │   ├── chat_router.py              # Test Chat: classify_intent()
 │   ├── chat_test_generator.py      # Test Chat: generate_for_scope()
 │   ├── cross_feature_signals.py    # Impact-analysis findings ↔ existing test-case mapping
-│   ├── evidence_engine.py          # Aggregates KG evidence → test/requirement/process status
+│   ├── evidence_engine.py          # Aggregates KG evidence → test/requirement/process status. `get_project_attention_queue()` (sync, run via `asyncio.to_thread`) is unchanged — test-case/requirement level only. Packet UX-1 Part 2 Packet C (2026-09) added `get_release_assurance_attention_items()` (async, separate function — the two can't be merged internally since one is sync/KG-backed and the other async/`core.database`-backed) covering the release-assurance half: real `environment_profiles` blockers (same inactive/unapproved/expiring-in-14-days rule as Automation Operations' readiness panel, Packet A — one rule, not two) and real `SUITE_EXECUTION_FAILURE` items (a suite whose last real run's `execution_evidence` is `REAL_EXECUTION_FAILURE` — never a mock-adapter failure). `app.py`'s `GET .../attention-queue` route is the one place both lists are fetched (`asyncio.gather`) and merged, sorted by the shared `_SEVERITY_RANK` table (still the single ordering decision — `ENVIRONMENT_BLOCKED`/`SUITE_EXECUTION_FAILURE` rank ahead of every test-case status, since a suite/environment blocker affects every test that depends on it). This is Packet C's actual scope: Release Command Centre's own prototype vision (evidence inspector, regression funnel, next-action) turned out to already be built — split across `impact-detail.js`, `regression-suite-review.js`, and `platform-intel`'s existing next-action banner — so Packet C adds the one genuinely missing real piece instead of duplicating what already exists
 │   ├── l3_gap_closer.py            # Taxonomy L3 coverage gap-closing generation
 │   ├── nav_resolver.py             # ENABLE_NAV_RESOLVER — retrieval-grounded Redwood navigation
 │   ├── process_map.py              # Per-job requirements/test-case process map
 │   ├── readiness_engine.py         # 5-dimension 0–100 readiness score
-│   ├── regression_predictor.py     # KG traversal + semantic regression-impact prediction
+│   ├── regression_predictor.py     # KG traversal + semantic regression-impact prediction. Wave 3 Packet 1G (ADR-085) — `project_id` is now REQUIRED (no default) and threaded into every `core.knowledge_graph.graph.KnowledgeGraph` call; `traverse()`/`find_entities()` themselves enforce project scope at the SQL level on every hop (not a post-hoc filter) via `core/knowledge_graph/graph.py`'s `_get_neighbors()`. Response fields renamed for clarity: `at_risk`→`candidate_tests`, `safe`→`lower_priority`, `coverage_score`→`module_match_coverage`; every candidate carries an immutable `tc_entity_id` (the KG entity id — never `tc_id`/`tc_name` for suite-membership identity). Fails closed to an empty report when `project_id` is falsy
+│   ├── regression_suite_lineage.py # Wave 3 Packet 1G (ADR-085) — the human-reviewed path from a completed Release Impact Analysis job's regression predictions to a real `automation_suite`. `build_preview()` persists nothing; resolves `RegressionPredictor` candidates against project-scoped ACTIVE `executable_test_definitions` (`core/database.py::find_active_executable_definitions_for_tc_entities()`, the repository-boundary function) and returns a `preview_hash` covering candidate ids/reasons/executable-definition id+version. `approve_regression_suite()` re-derives the preview fresh and requires the caller's `preview_hash` to still match (`StalePreviewMismatchError` → 409 otherwise); the actual suite/members/lineage insert is one atomic transaction (`core/database.py::create_regression_suite_with_lineage()`, mirroring `flow_scenario_lineage.py`'s pattern) that RE-RESOLVES every selected id again at commit time (`StalePreviewError` on mismatch — closes the TOCTOU window). New `impact_regression_suite_lineage` table (`UNIQUE(impact_job_id)` + content-hash idempotency — identical retry returns the same suite, a different selection for the same job raises `RegressionSuiteAlreadyExistsError` → 409) deliberately carries NO cross-domain foreign keys (job_history is JOBS domain, copilot_projects/users are IDENTITY — already split-backend per ADR-055) and no `ON DELETE CASCADE` on its `automation_suite_id` reference (suite deletion must never erase the approval record). Routes: `POST/GET .../impact-jobs/{job_id}/regression-suite/{preview,approve}` and `GET .../regression-suite` in `app.py`, gated by `Permission.APPROVE_AUTOMATION` + the durable `_load_authorized_completed_impact_job()` helper (never JOB_STORE) — rejects a job with no `project_id`, a job whose `project_id` doesn't match the URL's, or a job not owned by the caller. Never auto-runs the created suite — running remains the separate, unchanged `POST .../automation-suites/{suite_id}/run`. Frontend: `static/pages/regression-suite-review.js` (new page, reached via a "Build/Review Regression Suite" button on the Impact Analysis Detail page)
 │   ├── release_diff.py             # Release-over-release structural diff (older path)
 │   ├── release_whats_new.py        # Per-release "What's New" catalog reader — see Data Flows
 │   ├── scenario_builder.py         # P2P/H2R/O2C/R2R/S2P/CUSTOM end-to-end scenario builder
 │   ├── seed_accounts.py            # Fixed internal-account provisioning (super_admin, demo1/2)
 │   ├── source_catalog.py           # Governed Oracle-docs source catalog (SourceCatalog)
-│   ├── taxonomy_coverage.py        # L0/L1/L2/L3 taxonomy coverage engine
+│   ├── taxonomy_coverage.py        # L0/L1/L2/L3 taxonomy coverage engine — global/platform-wide, NOT project-scoped (no taxonomy↔Knowledge Graph bridge exists). Packet UX-1 Part 2 Packet B (2026-09) added a second, genuinely project-scoped section to `static/index.html`'s Business Process Coverage page below this global tree — it does NOT extend this engine; it surfaces two already-real per-project sources instead: `core/knowledge_graph/project_process_map.py`'s existing graph-native process map (same data `pmOpenForProject()` already rendered elsewhere in a modal — reused, not reimplemented) and `core/otm_scenario_library.py`'s real `classification_totals`. Deliberately NOT a branching Pillar→Module tree (would need the taxonomy↔KG bridge, which doesn't exist) and NOT a "18 of 24 governed scenarios covered" figure (no such denominator exists in the OTM library data — confirmed by a fresh grounding pass this packet, correcting an earlier prototype assumption). `static/portal.js::_taxCovProjectSelected()` renders both sources plainly, with a `pmOpenForProject()` button reusing the existing full-graph modal rather than re-rendering the SVG inline
 │   ├── tc_semantic_index.py        # Semantic test-case index (embedding-based KB-first match)
 │   │
 │   ├── output_builder.py           # Test-case → Excel/Word/JSON
@@ -174,7 +175,7 @@ oracle_test_framework/
 │   ├── estimation_output_builder.py
 │   │
 │   ├── knowledge_graph/            # Project-scoped entity graph — see docs/architecture/knowledge-graph.md
-│   │   ├── graph.py                # Atomic upsert (add_entity/add_edge, raise KGWriteError on genuine write failure — never swallowed), traverse/find_entities, find_entity_by_prop/find_entities_by_prop (exact project-scoped lookup, no global fallback — for write paths, see docs/architecture/knowledge-graph.md)
+│   │   ├── graph.py                # Atomic upsert (add_entity/add_edge, raise KGWriteError on genuine write failure — never swallowed), traverse/find_entities, find_entity_by_prop/find_entities_by_prop (exact project-scoped lookup, no global fallback — for write paths, see docs/architecture/knowledge-graph.md). Wave 3 Packet 1G (ADR-085) — traverse()/_get_neighbors() now accept project_id, structurally excluding foreign-project entities AND edges on every hop (not a post-hoc filter); add_edge() derives kg_edges.edge_scope/edge_project_id (PROJECT/GOVERNED_GLOBAL/UNCLASSIFIED) from its endpoints' own project_id, never a caller-supplied value, and refuses a genuinely cross-project edge outright (KGWriteError). Pre-existing/UNCLASSIFIED edges fail closed — excluded from project-scoped traversal, never treated as governed-global. See docs/architecture/knowledge-graph.md
 │   │   ├── entity_types.py / relations.py
 │   │   ├── identity.py             # resolve_identity() — dedup, read-only
 │   │   ├── ingestion.py            # submit_observations() — the one write path producers use
@@ -425,6 +426,252 @@ via grep necessary rather than trusting a doc.
 
 ---
 
+## Fusion Test Studio (`fusion_test_studio/`)
+
+**Undocumented here until 2026-09-05** — another real drift gap, same shape as
+Platform Services Layer above: `fusion_test_studio/` is a substantial (29
+files) standalone record-and-playback test-management module, built and
+merged (`ba64823` "Merge standalone Fusion Test Studio" through later Packet
+work), with zero prior mention in this file despite the Definition of Done
+requiring architecture changes to be documented here.
+
+**Deliberately isolated from the main portal** — its own `README.md` states
+it explicitly: no imports from the Oracle AI Portal, no writes to
+`data/portal.db` (`manager.py`/`sync_outbox.py` both hard-reject any DB path
+ending in `portal.db`). Its own SQLite file defaults to
+`<tempdir>/fusion-test-studio.db`, overridable via `FUSION_STUDIO_DB`. Its own
+FastAPI app (`fusion_test_studio/api.py:app`) runs on a separate port (8090
+by convention) via `uvicorn fusion_test_studio.api:app --port 8090` — no
+watchdog/restart script exists for it (unlike the main portal's
+`start_server.sh`), and it is never mounted into or imported by the main
+`app.py`.
+
+**Pipeline**: browser-extension or managed-Chromium recording
+(`extension_bridge.py` / `browser_agent.py::ManagedRecorderAgent`) → semantic
+normalization (`normalizer.py`, DOM events → `SemanticStep`s with ranked
+`LocatorCandidate`s) → governed DRAFT→READY approval (`manager.py::TestManager`,
+every step's `review_required` must be explicitly cleared before `approve_case()`
+succeeds; `run_case()` refuses execution unless `READY`) → managed-browser
+Playwright playback (`browser_agent.py::_ManagedBrowserPlaybackDriver`) →
+suites/plans/immutable evidence reports (`reports` table has DB-level
+`RAISE(ABORT,...)` triggers on UPDATE/DELETE).
+
+**Locator resolution** (`_resolve_recorded_locator`, `browser_agent.py`) polls
+a bounded timeout across the full ranked candidate bundle and succeeds only on
+a unique match or exactly-one-currently-visible match — it never falls back to
+`.first()` on genuine ambiguity (2+ simultaneously visible matches → fails
+closed with a `RuntimeError` naming every candidate's match/visibility count).
+Fixed (commit `c3ca33d`) for responsive UIs that keep duplicate desktop/mobile
+DOM copies of the same element, revealing one after a menu animation.
+
+**2026-09 hardening pass** (verified live against a real production defect,
+RUN-1d81329f4306/step_005, and a real responsive site) added, all additive/
+backward-compatible:
+- **Action-retry hardening** (`_resolve_and_act`/`_perform_action`) — once a
+  locator is uniquely resolved, the action itself (click/fill/etc.) is
+  retried within the step's bounded timeout on a transient actionability
+  failure (e.g. a menu-close backdrop/scrim still covering the target) — a
+  distinct failure mode from locator ambiguity, found via live testing.
+- **Frame identity** — `RecordingEvent`/`SemanticStep.frame_path` (ordered
+  frame-index path, e.g. `"0/2"`), captured via `allFrames:true` extension
+  injection, resolved at playback via chained `page.frame_locator(...)` up to
+  depth 2 (fails closed with a clear error beyond that — never guessed).
+- **Shadow-DOM-aware capture** — `event.composedPath()[0]` instead of
+  `event.target` in both the extension's `content.js` and the managed
+  recorder's `CAPTURE_SCRIPT`, fixing attribution for elements inside open
+  shadow roots (closed roots remain a documented, platform-level limitation).
+- **Ancestor-landmark context** (`RecordingEvent`/`SemanticStep.ancestor_context`,
+  bounded to 3 entries) — used only as a deterministic, capped tie-break
+  scoring bonus (`locators.py::locator_score_with_context`), never a
+  standalone selector strategy; `locator_score()` itself is untouched.
+- **Bounding-box/visibility snapshot** — captured but deliberately
+  diagnostic-only (never fed into playback resolution or scoring — a
+  different viewport at playback time makes recorded pixel positions
+  incomparable to record time).
+- **Normalized absolute-href candidate** — added alongside (never replacing)
+  the raw recorded `href` literal, so relative/absolute drift between
+  recording and playback doesn't break resolution.
+- **Governed self-healing, now actually wired** — `healing.py::propose_healing()`
+  previously existed but was never called anywhere outside its own tests.
+  Now: when `_resolve_recorded_locator` exhausts its bounded wait and
+  `ENABLE_LOCATOR_HEALING`/`FUSION_STUDIO_ENABLE_LOCATOR_HEALING` is on
+  (off by default — zero behavior change unless opted in), one live-DOM
+  rediscovery pass runs (`_attempt_healing`, simple deterministic text
+  containment against the step's own `business_description`/`object_key` —
+  no ML/fuzzy matching), and the result is handed to `propose_healing()`.
+  `RUNTIME_RECOVERY` (confidence ≥0.95 and a live-unique match) may continue
+  *that run only* — the step's stored candidates are never mutated by a
+  runtime-only recovery. Every proposal (any disposition) is durably
+  persisted to a new `locator_healing_events` table
+  (`manager.py::record_healing_event()`/`pending_healing_events()`/
+  `review_healing_event()`). A human approving a `REVIEW_REQUIRED` proposal
+  (`POST /api/healing-events/{id}/review`, Studio UI: Healing Centre) causes
+  the healed candidate to be **appended** (never replacing) the step's
+  `locator_candidates` — preserving the original as locator history — and
+  demotes the case `READY→DRAFT` if needed, re-arming `review_required` so a
+  human must explicitly re-run `approve_case()`. A case can never silently
+  return to `READY` after a healing approval. Rediscovery works within the
+  step's own recorded frame too (`_frame_object()`/`_frame_scope()`, same
+  depth-≤2 limit as ordinary resolution) — not main-frame-only.
+- **Sensitive-action execution, previously entirely unreachable** — `SUBMIT`/
+  `APPROVE`/`REJECT`/`DELETE`/`CANCEL` steps are correctly fail-closed-gated
+  by `playback.py::readiness_errors()` behind an explicit
+  `approved_for_sensitive_actions` flag, but that flag was never passed
+  `True` anywhere in the codebase, and `_perform_action` had no handler for
+  any of the five actions — so a governed, fully-approved sensitive-action
+  test case could never actually execute even once. Fixed: `_perform_action`
+  now treats them as a click on the recorded control (they are mechanically
+  a click; the governance is the separate readiness gate, unchanged).
+  `approved_for_sensitive_actions` is threaded end-to-end —
+  `ManagedRecorderAgent.playback()` → `POST /api/cases/{id}/execute` and
+  `POST /api/plans/{id}/runs`' new `confirm_sensitive_actions` query
+  param/body field (default `False` — no behavior change unless the caller
+  explicitly opts in per execution). `GET /api/cases/{id}/readiness` also
+  gained `has_sensitive_actions` so a caller (UI) can decide whether to
+  prompt for confirmation before executing.
+
+`static/studio.js`'s run flow checks `GET .../readiness?confirm_sensitive_actions=true`'s
+new `has_sensitive_actions` field before executing and prompts for an explicit
+confirmation if the test contains one, only then passing
+`confirm_sensitive_actions=true` to the execute call.
+
+**Known limitations, this pass**: closed-shadow-DOM traversal beyond the
+click-target fix itself; iframe nesting depth >2 (capture records the full
+path, playback fails closed with a reviewable error, for both ordinary
+resolution and healing rediscovery); no visual/pixel diffing; `page_url`/
+ancestor-context never influence scoring outside the opt-in
+healing-rediscovery path.
+
+**2026-09 record & playback UX hardening pass** — a full 3-agent UX
+evaluation (recording flow, review/playback flow, real-Oracle-Fusion locator
+reliability) found the *engine* (above) had pulled ahead of the surrounding
+*product experience*. Nine additive, backward-compatible units closed the
+highest-leverage gaps:
+- **Screenshot evidence, previously nonexistent** — the UI already claimed
+  "Evidence policy: Recorded runs only," but `StepResult` had no screenshot/
+  timing field at all. `StepResult` gained `screenshot_path`/`duration_ms`
+  (both `Optional`, default `None`); every playback step (pass or fail) now
+  gets a best-effort `page.screenshot()` into a per-driver-instance folder
+  under `EVIDENCE_ROOT` (tempdir default, `FUSION_STUDIO_EVIDENCE_DIR`
+  override), served via a new path-traversal-checked `GET
+  /api/evidence/{relative_path}` route.
+- **Review/run UX now uses data the backend already computed** —
+  `static/studio.js`'s run results render a full per-step table (status/
+  message/duration/screenshot) instead of only the first failure; the review
+  screen shows a live readiness checklist computed from the in-memory draft
+  as steps are checked off (not only a pre-run `confirm()` gate); a "Mark all
+  steps reviewed" bulk action; Healing Centre shows a real before/after
+  locator diff plus where it was found. This also surfaced a real gap:
+  `HealingProposal.page_url`/`ancestor_context` existed on
+  `record_healing_event()`'s signature but nothing ever populated them —
+  fixed by adding them to `HealingProposal` itself (additive/defaulted) and
+  threading them from `_attempt_healing`'s live rediscovery through to
+  storage.
+- **Actionable error hints** — `ExtensionBridgeError` gained an optional
+  `hint` field for the small, enumerable set of recoverable causes (expired
+  pairing code, unauthorized session, recording unavailable, event limit,
+  empty recording). Wire-compatible: `HTTPException` detail stays a plain
+  string unless a hint is attached, in which case it becomes
+  `{message, hint}`; both frontend error paths (`studio.js`'s `apiJson`, the
+  extension's `service-worker.js api()`) combine them into one string,
+  unchanged when there's no hint.
+- **Recording overlay: undo, drag, badge** — capture is now debounced 600ms
+  before flushing to the server (was: flushed immediately), giving a real
+  window for a new `DELETE_LAST_EVENT` message to pop a misclick before it's
+  ever sent (only ever pops a still-buffered event — an already-flushed one
+  is corrected via the existing post-hoc Studio review edit, never
+  retroactively deleted). The overlay is now draggable, position persisted
+  per-origin in `chrome.storage.local`. `chrome.action.setBadgeText` shows
+  "REC" while recording, clearing on finish. All three verified against the
+  real unpacked extension via Playwright (`launch_persistent_context` +
+  `--load-extension`, the existing opt-in `RUN_EXTENSION_TESTS` harness) —
+  including a real bug caught live: the drag listener was only bound on the
+  overlay's first creation, but its `innerHTML` (and therefore its header
+  element) is rebuilt on every re-render, so dragging silently stopped
+  working after the very next captured action; fixed by rebinding every
+  render, matching how every other overlay button handler already works.
+- **Live action preview during recording** — the overlay shows the last 3
+  captured actions in readable form ("Navigate to example.com", "Select
+  Submit Order") instead of only a running count, using the same phrasing
+  table as `normalizer.py::ACTION_DESCRIPTIONS`. Only the target's name/
+  label is ever shown, never an entered value. This is the first place
+  page-authored text is rendered into the overlay's `innerHTML`, so it's now
+  HTML-escaped — a real XSS surface the count-only overlay never had,
+  verified via a live element with markup in its accessible name.
+- **Healing rediscovery survives routine label rewording** —
+  `_attempt_healing`'s plausibility filter required a live element's ENTIRE
+  name to appear as a literal substring of the recorded
+  `business_description`/`object_key`; a one-word rewording ("Submit Order"
+  → "Submit the Order") broke matching outright, with zero audit trail.
+  `locators.py::text_similarity()` adds deterministic, bounded token-overlap
+  (Jaccard) plausibility — explicitly **not** ML/embedding-based or fuzzy
+  edit-distance — as an OR alongside (never replacing) exact substring
+  containment. `propose_healing()`'s confidence thresholds are completely
+  unchanged; this only widens what gets a chance to be scored.
+- **Row/cell-aware locator strategy** — addresses the ADF/Redwood
+  dynamic-row-id gap: a cell's own control (an inline Edit/Delete link) often
+  has no stable identity, and every row repeats the same control with an
+  identical accessible name, making role/text candidates genuinely
+  ambiguous, not just low-confidence. A new `row_cell` candidate activates
+  when the recorded element sits inside a row ancestor (`tr`,
+  `[role="row"]`, or `[data-oj-subid]`) that itself carries a known stable
+  attribute (`data-oj-subid`/`data-testid`/`data-test-id`/
+  `data-automation-id`/`id`) — scoped to that attribute plus the target's
+  position among the row's direct children. Fails closed by design: a
+  text-derived row key (e.g. a customer name) is deliberately never used,
+  since row text legitimately differs between recording and playback
+  environments. `RecordingEvent`/`SemanticStep.row_context` (additive,
+  validated, defaulted `None`) threaded identically through the extension,
+  managed-recorder, and normalizer paths. Verified both via a Playwright
+  fixture (three identically-named "Edit" buttons across three table rows,
+  genuinely ambiguous via role/text alone, correctly disambiguated via
+  `row_cell`) and live through the real extension end-to-end.
+- **Data-driven (parameterized) execution, previously a name with no
+  engine** — `ValueBinding.classification == "VARIABLE"` existed since the
+  initial hardening pass but nothing resolved it. `playback.py::run_flow()`
+  gained an optional `data_table` param: each `VARIABLE` step's value is
+  looked up by its `reference` from the current row, and the flow runs once
+  per row against the same browser session. A row missing a referenced
+  variable fails that row closed (`status: "ERROR"`) without aborting the
+  rest of the run. Every caller that omits `data_table` gets the exact same
+  single-flat-result shape as before; the data-driven path returns a new
+  top-level `rows` list instead, so the two shapes are never ambiguous.
+  Wired into `POST /api/plans/{id}/runs`' `RunIn.data_table` (capped at 200
+  rows) — deliberately not the single-case ad-hoc execute route, which takes
+  query params only and has no natural home for a row-list body.
+- **Bounded run-level retry, narrowly scoped** — extends the existing
+  step-level action-retry (within `_resolve_and_act`) with a run-level retry
+  for a Playwright `TimeoutError` on the run's **very first step only**,
+  labeled `auto_retried` in the result. Deliberately narrow as a safety
+  constraint: nothing else has executed yet at that point, so a retry can
+  never double-execute a side-effecting step already completed further into
+  the flow (a `SUBMIT` that already fired, a row already created) — a
+  transient failure later in the flow is never retried at the run level.
+  Classification is an ALLOWlist (`{"TimeoutError"}`), not a denylist:
+  `RuntimeError` covers both a genuinely-ambiguous locator (retrying won't
+  help) and structural/config errors that retrying would just repeat;
+  `AssertionError`/`SecurityPolicyError` are real logic/policy failures,
+  never retried at any position.
+
+**Known limitations, this pass**: no drag-and-drop or multi-select step
+type (both common in Fusion — Kanban-style approval boards, multi-row bulk
+actions — neither has an `ALLOWED_ACTIONS` entry); no visual/pixel
+regression diffing (still, as above); closed-shadow-DOM traversal and
+iframe depth >2 (still, as above); no cross-browser or parallel execution
+(Playwright/Chromium only, single-threaded); no CI/scheduling integration
+(standalone FastAPI app, no webhook/cron trigger); no environment-variable
+substitution wired at the contract level (the `ENVIRONMENT_VALUE`
+classification exists but nothing resolves it, unlike `VARIABLE` above); the
+row-context attribute allowlist doesn't filter out a dynamic-looking row
+`id` the way `locators.py::DYNAMIC_ID_RE` does for a plain element `id` — a
+dynamic row key just wastes one candidate-resolution attempt rather than
+causing incorrect behavior, but isn't as robust as it could be. All logged
+as real gaps from the UX evaluation, not attempted in this pass to keep it
+scoped — see `.claude/plans/crystalline-drifting-sloth.md` for the full
+evaluation and the explicit backlog.
+
+---
+
 ## API Routes
 
 **This table is illustrative, not exhaustive** — `app.py` has ~150 routes as of
@@ -455,6 +702,20 @@ guesses) are correct as of that date.
 | `GET` | `/api/v1/workflows` | List available workflows |
 | `GET` | `/api/copilot/projects` | Org-visibility-aware project list (`get_visible_projects`) |
 | `GET`/`POST` | `/api/copilot/projects/{id}/...` | Large route family — process-map, executions, test-cases, automation-suites, upload, jobs (Analysis History tab); see `backend-api-change.md` skill and `docs/architecture/knowledge-graph.md` before adding to it |
+| `GET` | `/api/copilot/projects/{id}/automation-suites/{suite_id}/operations` | Packet UX-1 Part 2 Packet A (2026-09) — Automation Operations inspector data for one suite: `failure_triage` (real `automation/runner.py` `failure_classification`, bucketed into Mapping issue/Environment mismatch/Real failure/Needs review via `core/database.py::get_suite_failure_triage()`), `evidence_distribution` (each suite member's LAST run classified individually via `_classify_execution_rows()` — not one shared batch verdict like `get_automation_suites()`'s `execution_evidence` field), `pass_rate_trend` (`get_suite_pass_rate_trend()`, only over runs tagged with the new `execution_runs.suite_id` column — see below), and `members` (trimmed `get_suite_member_definitions()` rows — tc_id/environment_binding/version/status only, steps_json dropped). Deliberately a separate route from the list route (4 extra queries per suite, only needed once an inspector is opened). Frontend: `static/portal.js`'s `automationInspectorOpen()` renders this across a 6-tab panel (Overview/Tests/Evidence/Failure Triage/Run History/Actions) — Overview/Tests/Actions render from data already in hand (the cached suite row + this route's `members`), no fabricated "recommended action" or live-progress ticker (none exists — see the Automation Operations non-goals below). The suites list itself is grouped by `scope_label` (the only real grouping dimension `automation_suites` has — there is no release/process column) |
+| `GET` | `/api/copilot/projects/{id}/environments` | `active_only` query param now defaults `true` (unchanged contract) but the frontend's new Automation Operations readiness panel passes `?active_only=false` to also see inactive/never-approved profiles, rendered as real blockers (`_automationRenderEnvironmentReadiness()` in `portal.js`) |
+
+**Known limitation, Packet A (2026-09):** `static/portal.js`'s pre-existing top-level
+"View Failures" modal (`automationFailuresModalOpen`, fed by `getLastRunFailures()`/
+`_categorizeFailure()`) still assigns each failure a category via a deterministic
+**hash of the test-case id** — a stable-looking but fabricated categorization, not
+`automation/runner.py`'s real `failure_classification` column. The NEW per-suite
+"Failure Triage" tab in the suite operations inspector (added this packet) uses the
+real column and is honest. The two are not yet reconciled — the old modal was left
+as-is to keep this packet's diff scoped to the suite inspector, not a rewrite of the
+existing top-of-page failures modal. Do not treat the old modal's categories as real
+when working nearby; replacing `_categorizeFailure()` with the real per-run
+classification is legitimate, scoped follow-up work, not done here.
 | `GET`/`POST`/`PATCH` | `/api/copilot/projects/{id}/flows`, `/flow-versions/*`, `/objects/*` | Wave 3 Packet 3.5 (ADR-069) — Flow Builder: create/list/get flows; get/patch/submit/approve/reject/activate/new-draft flow versions + version compare; create/list/get objects + locator updates. Thin HTTP layer over `core/automation_flow_engine.py`/`core/automation_object_repository.py` — `CREATE_JOB` gates authoring, `APPROVE_AUTOMATION` gates approve/reject/activate |
 | `POST` | `/api/admin/otm-scenario-library/register`, `/rollback`; `GET` `/inspect-dependents` | Wave 3 Packet 1C (ADR-080) — admin-only (`MANAGE_INGESTION`) idempotent registration / confirmed rollback / dependents-report for the governed OTM Scenario Library ("Global 3PL and Transportation Operations") collection. No project scope — registers the shared collection once. Registration also idempotently projects Transportation Management into the existing Knowledge Graph — see `core/otm_scenario_library.py` above |
 | `GET` | `/api/copilot/projects/{id}/otm-scenario-library` | Org-visibility-checked read of the 28-scenario collection (titles + Oracle source snapshots) + frozen conceptual journey + this project's overlay + journey draft. No Run/Automate action exists here — nothing in this collection is executable |

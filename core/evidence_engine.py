@@ -34,17 +34,70 @@ DEFAULT_STALENESS_DAYS = 90
 
 # Severity rank for attention-queue ordering — lower number sorts first.
 # This is the one and only place ordering is decided; it is a fixed,
-# readable table, not a weighted/learned score.
+# readable table, not a weighted/learned score. ENVIRONMENT_BLOCKED and
+# SUITE_EXECUTION_FAILURE (Packet UX-1 Part 2, Packet C) sort ahead of every
+# test-case-level status: a release-assurance blocker at the environment or
+# suite level affects every test that depends on it, not just one.
 _SEVERITY_RANK = {
-    "UNKNOWN_REQUIRES_REVIEW": 0,
-    "FAILED_EVIDENCE": 1,
-    "STALE_EVIDENCE": 2,
-    "DESIGNED_NOT_EXECUTED": 3,
-    "NO_DESIGNED_COVERAGE": 4,
-    "PARTIAL_EVIDENCE": 5,
-    "UNVERIFIED": 6,
-    "CURRENT_PASSING_EVIDENCE": 7,
+    "ENVIRONMENT_BLOCKED": 0,
+    "SUITE_EXECUTION_FAILURE": 1,
+    "UNKNOWN_REQUIRES_REVIEW": 2,
+    "FAILED_EVIDENCE": 3,
+    "STALE_EVIDENCE": 4,
+    "DESIGNED_NOT_EXECUTED": 5,
+    "NO_DESIGNED_COVERAGE": 6,
+    "PARTIAL_EVIDENCE": 7,
+    "UNVERIFIED": 8,
+    "CURRENT_PASSING_EVIDENCE": 9,
 }
+
+# Same 14-day/expired/unapproved/inactive rule static/portal.js's
+# _automationRenderEnvironmentReadiness() already uses in the Automation
+# Operations readiness panel (Packet A) — one rule, two surfaces, not a
+# second independently-drifting threshold.
+_ENVIRONMENT_APPROVAL_WARNING_DAYS = 14
+
+
+async def get_release_assurance_attention_items(project_id: int) -> List[Dict]:
+    """The release-assurance half of the attention queue that
+    get_project_attention_queue() (test-case/requirement level, sync,
+    KG-backed) cannot cover — environment blockers and automation-suite
+    execution failures. Kept as a separate async function (rather than
+    folded into get_project_attention_queue) because both underlying
+    sources are async (core.database), while get_project_attention_queue
+    is synchronous and run via asyncio.to_thread — merging the two lists
+    is the caller's (app.py route) job, sorted by the shared _SEVERITY_RANK
+    table so there is still exactly one ordering decision, not two."""
+    import time as _time
+    from core.database import list_environment_profiles, get_automation_suites
+
+    items: List[Dict] = []
+    now = _time.time()
+
+    profiles = await list_environment_profiles(project_id, active_only=False)
+    for p in profiles:
+        reason = None
+        if not p.get("is_active"):
+            reason = f"{p['name']} is deactivated — no run here can become verified evidence"
+        elif not p.get("approval_owner_id"):
+            reason = f"{p['name']} is active but was never explicitly approved"
+        elif p.get("approval_expires_at") and p["approval_expires_at"] < now:
+            reason = f"{p['name']}'s approval expired"
+        elif p.get("approval_expires_at") and (p["approval_expires_at"] - now) / 86400 <= _ENVIRONMENT_APPROVAL_WARNING_DAYS:
+            days_left = round((p["approval_expires_at"] - now) / 86400)
+            reason = f"{p['name']}'s approval expires in {days_left} day{'s' if days_left != 1 else ''}"
+        if reason:
+            items.append({"status": "ENVIRONMENT_BLOCKED", "reason": reason, "entity_type": "environment",
+                           "entity_id": str(p["id"]), "name": p["name"], "release_exposure": True, "recency": 0})
+
+    suites = await get_automation_suites(project_id)
+    for s in suites:
+        if s.get("execution_evidence") == "REAL_EXECUTION_FAILURE":
+            items.append({"status": "SUITE_EXECUTION_FAILURE",
+                           "reason": "Most recent real execution did not pass", "entity_type": "automation_suite",
+                           "entity_id": str(s["id"]), "name": s["name"], "release_exposure": True,
+                           "recency": s.get("last_run") or 0})
+    return items
 
 
 @dataclass

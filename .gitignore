@@ -71,3 +71,14 @@ agent_memory/*.log
 # Server watchdog runtime log
 watchdog.log
 data/backups/
+
+# Ad-hoc marketing/presentation exports and agent scratch work generated at
+# the repo root by unrelated sessions — never part of the shipped app, and
+# never previously tracked (confirmed: zero .pptx/.pdf/.inspect.ndjson files
+# exist anywhere in git history as of this line being added).
+.codex/
+.tmp/
+/*.pptx
+/*.pdf
+/*.inspect.ndjson
+/InfoBeans_Oracle_AI_Accelerator_Team_Deck_v2/

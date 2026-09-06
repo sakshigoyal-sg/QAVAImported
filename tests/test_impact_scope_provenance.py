@@ -90,6 +90,7 @@ class TestComputeScopeProvenance:
         assert result == {
             "user_selected_modules": [], "user_selected_unverified_labels": [],
             "workbook_detected_modules": [], "workbook_detected_unverified_labels": [],
+            "project_selected_modules": [], "project_selected_unverified_labels": [],
         }
 
     async def test_canonicalizes_recognized_aliases(self):
@@ -159,17 +160,41 @@ class TestComputeScopeProvenance:
 
     async def test_E_call_sites_never_pass_credentials_or_paths(self):
         """Structural guarantee: grep both route handlers' source for the
-        call to _compute_scope_provenance and confirm its two arguments are
-        always (active_modules, config_derived_modules) — never api_key,
-        file_path, or raw workbook data."""
+        call to _compute_scope_provenance and confirm the arguments are
+        always active_modules/config_derived_modules/(Packet 1F) the
+        already-authorized project's own modules_scope — never api_key,
+        file_path, or raw workbook data, and never a fresh/unscoped lookup
+        by project_id alone.
+
+        Correction pass (2026-09-01): /enterprise/impact now ALSO supports
+        project-derived scope on the same terms as /impact/analyze — both
+        call sites must use the identical already-authorized-project
+        pattern, not a bare 2-arg form for one of them."""
         import inspect
         src = inspect.getsource(_app)
-        calls = [line for line in src.splitlines() if "_compute_scope_provenance(" in line and "def " not in line]
-        assert len(calls) == 2, f"expected exactly 2 call sites, found {calls}"
-        for line in calls:
-            assert "api_key" not in line
-            assert "file_path" not in line
-            assert line.strip() == "scope_provenance = _compute_scope_provenance(active_modules, config_derived_modules)"
+        lines = src.splitlines()
+        call_starts = [i for i, line in enumerate(lines)
+                       if "_compute_scope_provenance(" in line and "def " not in line]
+        assert len(call_starts) == 2, f"expected exactly 2 call sites, found at lines {call_starts}"
+
+        call_blocks = []
+        for start in call_starts:
+            block, depth = [], 0
+            for line in lines[start:]:
+                block.append(line)
+                depth += line.count("(") - line.count(")")
+                if depth <= 0:
+                    break
+            call_blocks.append("\n".join(block))
+
+        for block in call_blocks:
+            assert "api_key" not in block
+            assert "file_path" not in block
+            # Both /impact/analyze and /enterprise/impact must source
+            # project scope from the SAME already-authorized project record
+            # fetched earlier in that route — never a second/independent
+            # lookup by project_id alone.
+            assert 'project_modules_scope=(_authorized_project or {}).get("modules_scope")' in block, block
 
 
 # ── F, G: full route -> job -> persisted JSON -> durable summary route ─────
@@ -181,7 +206,8 @@ def _fake_create_ai_client(provider, api_key):
     return object()
 
 
-def _fake_analyze_release_impact(client, provider, model, release_text, params, kb_examples=None):
+def _fake_analyze_release_impact(client, provider, model, release_text, params, kb_examples=None,
+                                  scope_provenance=None, project_integration_rows=None):
     active_modules_source = "explicit" if (params.get("active_modules") or "").strip() else "kg_test_coverage (proxy)"
     return {
         "impacted_modules": [],
@@ -256,6 +282,8 @@ class TestRouteToPersistedProvenance:
             "user_selected_unverified_labels": [],
             "workbook_detected_modules": [],
             "workbook_detected_unverified_labels": [],
+            "project_selected_modules": [],
+            "project_selected_unverified_labels": [],
         }
 
         with open(job.output_json_path) as f:
@@ -276,9 +304,11 @@ class TestRouteToPersistedProvenance:
         captured_runtime_params = {}
         real_analyze = _fake_analyze_release_impact
 
-        def _capturing_analyze(client, provider, model, release_text, params, kb_examples=None):
+        def _capturing_analyze(client, provider, model, release_text, params, kb_examples=None,
+                                scope_provenance=None, project_integration_rows=None):
             captured_runtime_params.update(params)
-            return real_analyze(client, provider, model, release_text, params, kb_examples)
+            return real_analyze(client, provider, model, release_text, params, kb_examples,
+                                 scope_provenance, project_integration_rows)
 
         import app as _app_mod
         import unittest.mock as _mock
@@ -339,7 +369,92 @@ class TestRouteToPersistedProvenance:
             "user_selected_unverified_labels": [],
             "workbook_detected_modules": [],
             "workbook_detected_unverified_labels": [],
+            "project_selected_modules": [],
+            "project_selected_unverified_labels": [],
         }
+        # No project_id was supplied — behavior identical to before this
+        # correction pass, and job.project_id must remain unset.
+        assert job.project_id is None
+
+    async def test_enterprise_impact_persists_project_scope_independently(self, monkeypatch):
+        """Correction pass — /enterprise/impact must ALSO support
+        project-derived scope, sourced from the same owner-scoped
+        authorization check as /impact/analyze, persisted independently of
+        user/workbook scope."""
+        from core.database import create_project
+
+        monkeypatch.setattr(_app, "is_enterprise_available", lambda: True)
+        monkeypatch.setattr(_app, "get_enterprise_providers", lambda video=False: [("anthropic", "test-key-not-real", "")])
+        user, token = await _ctx_user()
+        project = await create_project(user["id"], "Enterprise Scope Project", "Acme", ["Payroll", "Benefits"])
+
+        async with httpx.AsyncClient(transport=httpx.ASGITransport(app=_app.app), base_url="http://test") as c:
+            res = await c.post(
+                "/enterprise/impact",
+                data={"oracle_release": "26C", "module": "All", "release_text": "",
+                      "active_modules": "", "project_id": str(project["id"])},
+                headers={"Authorization": f"Bearer {token}"},
+            )
+        assert res.status_code == 202, res.text
+        job_id = res.json()["job_id"]
+        job = _app.JOB_STORE[job_id]
+        assert job.status == _app.JobStatus.COMPLETE, job.message
+        assert job.project_id == project["id"]
+        assert sorted(job.params["scope_provenance"]["project_selected_modules"]) == ["Benefits", "Payroll"]
+        assert job.params["scope_provenance"]["user_selected_modules"] == []
+        assert job.params["scope_provenance"]["workbook_detected_modules"] == []
+
+    async def test_enterprise_impact_rejects_unauthorized_project(self, monkeypatch):
+        """A project_id the caller does not own must 404, matching
+        /impact/analyze's exact rejection behavior — never an unscoped
+        lookup that would leak another user's modules_scope."""
+        from core.database import create_project
+
+        monkeypatch.setattr(_app, "is_enterprise_available", lambda: True)
+        monkeypatch.setattr(_app, "get_enterprise_providers", lambda video=False: [("anthropic", "test-key-not-real", "")])
+        owner, _owner_token = await _ctx_user()
+        project = await create_project(owner["id"], "Not Yours", "Acme", ["Payroll"])
+
+        _other_user, other_token = await _ctx_user()
+        async with httpx.AsyncClient(transport=httpx.ASGITransport(app=_app.app), base_url="http://test") as c:
+            res = await c.post(
+                "/enterprise/impact",
+                data={"oracle_release": "26C", "module": "All", "release_text": "",
+                      "active_modules": "", "project_id": str(project["id"])},
+                headers={"Authorization": f"Bearer {other_token}"},
+            )
+        assert res.status_code == 404, res.text
+
+    async def test_impact_analyze_and_enterprise_impact_share_six_key_provenance_schema(self, monkeypatch):
+        """Both entry points must produce the identical 6-key scope_provenance
+        shape whether or not a project is supplied — schema parity, not just
+        value parity."""
+        from core.database import create_project
+
+        monkeypatch.setattr(_app, "is_enterprise_available", lambda: True)
+        monkeypatch.setattr(_app, "get_enterprise_providers", lambda video=False: [("anthropic", "test-key-not-real", "")])
+        user, token = await _ctx_user()
+        project = await create_project(user["id"], "Schema Parity Project", "Acme", ["Payroll"])
+
+        res_normal = await self._post("/impact/analyze", token, "Payables")
+        job_normal = _app.JOB_STORE[res_normal.json()["job_id"]]
+
+        async with httpx.AsyncClient(transport=httpx.ASGITransport(app=_app.app), base_url="http://test") as c:
+            res_enterprise = await c.post(
+                "/enterprise/impact",
+                data={"oracle_release": "26C", "module": "All", "release_text": "",
+                      "active_modules": "Payables", "project_id": str(project["id"])},
+                headers={"Authorization": f"Bearer {token}"},
+            )
+        job_enterprise = _app.JOB_STORE[res_enterprise.json()["job_id"]]
+
+        expected_keys = {
+            "user_selected_modules", "user_selected_unverified_labels",
+            "workbook_detected_modules", "workbook_detected_unverified_labels",
+            "project_selected_modules", "project_selected_unverified_labels",
+        }
+        assert set(job_normal.params["scope_provenance"].keys()) == expected_keys
+        assert set(job_enterprise.params["scope_provenance"].keys()) == expected_keys
 
     async def test_G_summary_route_survives_simulated_restart(self):
         user, token = await _ctx_user()
@@ -368,6 +483,7 @@ class TestRouteToPersistedProvenance:
         assert full["analysis"]["scope_provenance"] == {
             "user_selected_modules": ["Accounts Payable"], "user_selected_unverified_labels": [],
             "workbook_detected_modules": [], "workbook_detected_unverified_labels": [],
+            "project_selected_modules": [], "project_selected_unverified_labels": [],
         }
 
     async def test_G_summary_route_rejects_other_users_job(self):
