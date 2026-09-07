@@ -876,7 +876,7 @@
                 <div class="drop-sub" id="ia-drop-sub">PDF &middot; DOCX &middot; XLSX &middot; CSV &mdash; up to 30 MB each &middot; or <span class="drop-link">browse files</span></div>
               </div>
               <div id="ia-file-info" class="file-info-bar hidden"></div>
-              <div id="ia-config-handoff-banner" class="hidden" style="margin-top:12px;padding:12px 14px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;color:#1e3a8a;font-size:13px;">
+              <div id="ia-config-handoff-banner" class="hidden" style="margin-top:12px;padding:12px 14px;background:var(--gray-bg);border:1px solid var(--border);border-radius:var(--radius-lg);color:var(--ib-text);font-size:13px;">
                 <div style="margin-bottom:8px;"><strong id="ia-config-handoff-filename">This file</strong> looks like an Oracle config workbook. It will be analyzed as part of this release-impact job — its configured modules and completeness are folded into the report, so you don't need a separate pass.</div>
                 <div style="display:flex;gap:8px;">
                   <button class="btn-ghost" style="padding:6px 12px;font-size:13px;" onclick="iaDismissConfigHandoff()">Got it</button>
@@ -1827,14 +1827,14 @@
 
           <!-- Download bar — always visible once results are shown -->
           <div id="cr-download-bar">
-            <span style="font-size:12px;font-weight:600;color:#64748b;flex:1">&#128190; Download Review Outputs:</span>
+            <span style="font-size:12px;font-weight:600;color:var(--ib-text-2);flex:1">&#128190; Download Review Outputs:</span>
             <button class="btn-primary" id="cr-download-excel-btn" onclick="crDownloadExcel()" disabled>
               &#128229; Excel Report
             </button>
             <button class="btn-outline" id="cr-download-word-btn" onclick="crDownloadWord()" disabled>
               &#128196; Word Report
             </button>
-            <span id="cr-download-status" style="font-size:11px;color:#94a3b8">Generating files&hellip;</span>
+            <span id="cr-download-status" style="font-size:11px;color:var(--ib-text-2)">Generating files&hellip;</span>
           </div>
 
           <div class="stats-row" id="cr-stats-grid"></div>
@@ -1873,7 +1873,7 @@
                automation-suites list + run endpoints; no new workflow. -->
           <div id="cr-suite-box" class="hidden" style="margin-top:14px">
             <div class="cr-section-label">Suggested Regression Suite</div>
-            <div style="background:#f0f9ff;border:1px solid #bae6fd;border-radius:var(--radius-lg);padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+            <div style="background:var(--gray-bg);border:1px solid var(--border);border-radius:var(--radius-lg);padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
               <div>
                 <div id="cr-suite-name" style="font-weight:700;font-size:13px"></div>
                 <div id="cr-suite-desc" style="font-size:12px;color:var(--ib-text-2);margin-top:2px"></div>
@@ -1893,7 +1893,7 @@
                real preview/approve/run pipeline once it's available here. -->
           <div id="cr-trigger-suite-box" class="hidden" style="margin-top:14px">
             <div class="cr-section-label">Automation Suite</div>
-            <div style="background:#f0f9ff;border:1px solid #bae6fd;border-radius:var(--radius-lg);padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+            <div style="background:var(--gray-bg);border:1px solid var(--border);border-radius:var(--radius-lg);padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
               <div>
                 <div style="font-weight:700;font-size:13px">No automation suite linked to this project yet</div>
                 <div style="font-size:12px;color:var(--ib-text-2);margin-top:2px" id="cr-trigger-suite-desc"></div>
@@ -3633,7 +3633,7 @@
 </main>
 
 <script src="automation_data.js?v=20260731a"></script>
-<script src="portal.js?v=20260907a"></script>
+<script src="portal.js?v=20260908a"></script>
 <script src="pages/flow-builder.js?v=20260826b"></script>
 <script src="pages/impact-detail.js?v=20260901b"></script>
 <script src="pages/regression-suite-review.js?v=20260901c"></script>

@@ -144,6 +144,12 @@
   color: var(--assurance-ink);
 }
 .assurance-journey button.active span { background: var(--ib-red); color: #fff; }
+/* A scoped demo account whose curated sidebar doesn't include one of these
+   three surfaces would otherwise see a live-looking step that dead-ends
+   outside its own nav — see _gateAssuranceJourneySteps() in portal.js. */
+.assurance-journey button[disabled] { color: var(--assurance-line); cursor: default; }
+.assurance-journey button[disabled]:hover { background: transparent; color: var(--assurance-line); }
+.assurance-journey button[disabled] span { background: var(--gray-bg); color: var(--assurance-line); }
 
 .assurance-page .card {
   border-color: var(--assurance-line);
@@ -3385,7 +3391,19 @@ body[data-portal-mode="enterprise"] #ng-key-panel {
   box-shadow: var(--shadow-sm);
 }
 .cr-workbook-card:active { transform: translateY(0); }
-.cr-workbook-card-icon { font-size: 20px; line-height: 1; margin-bottom: 6px; }
+.cr-workbook-card-icon {
+  align-items: center;
+  background: var(--ib-cream, #f7f5f0);
+  border: 1px solid #e4e1da;
+  border-radius: 4px;
+  display: flex;
+  font-size: 16px;
+  height: 32px;
+  justify-content: center;
+  line-height: 1;
+  margin-bottom: 10px;
+  width: 32px;
+}
 .cr-workbook-card-title { font-weight: 700; font-size: 13px; color: var(--ib-charcoal); }
 .cr-workbook-card-meta {
   font-size: 10.5px;
@@ -3401,8 +3419,8 @@ body[data-portal-mode="enterprise"] #ng-key-panel {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.03em;
-  background: var(--ib-red-bg, #fee2e2);
-  color: var(--ib-red);
+  background: var(--amber-soft);
+  color: var(--amber);
   border-radius: 10px;
   padding: 1px 7px;
 }

@@ -306,6 +306,29 @@ function _hasApproveAutomationRole() {
   return ['project_admin', 'org_admin', 'super_admin'].includes(window._currentUserRole);
 }
 
+// The Release Command Centre / Business Process Coverage / Automation
+// Operations trio (platform-intel/taxonomy-coverage/automation) share a
+// 3-step ".assurance-journey" breadcrumb. Both demo1 and demo2's curated
+// allowed_features lists predate that trio and only include 'automation' —
+// so without this, a scoped demo account viewing Automation Operations sees
+// two "Release decision"/"Business process coverage" steps that look live
+// but navigate to pages hidden from its own sidebar (a dead end). This
+// disables (never removes) a step whose target isn't in the account's own
+// allowed_features, leaving it visible as an inert progress marker instead.
+// Full-access accounts (allowed.length === 0) are completely unaffected.
+function _gateAssuranceJourneySteps(allowed) {
+  if (!allowed || !allowed.length) return;
+  document.querySelectorAll('.assurance-journey button[onclick]').forEach(btn => {
+    const m = btn.getAttribute('onclick').match(/navigateTo\('([^']+)'\)/);
+    const targetPage = m && m[1];
+    if (targetPage && !allowed.includes(targetPage)) {
+      btn.removeAttribute('onclick');
+      btn.disabled = true;
+      btn.title = 'Not part of this account\'s current toolkit';
+    }
+  });
+}
+
 // Client-scoped demo accounts (e.g. DEMO) carry an `allowed_features` list of
 // nav data-page values. Empty/absent list = full access (every existing user).
 function _applyFeatureScope(user) {
@@ -315,6 +338,7 @@ function _applyFeatureScope(user) {
     const page = navEl.getAttribute('data-page');
     navEl.classList.toggle('hidden', allowed.length > 0 && !allowed.includes(page));
   });
+  _gateAssuranceJourneySteps(allowed);
 
   // Section labels ("COPILOT", "LEARN", ...) and their preceding divider aren't
   // tied to a data-page, so hiding nav-items above doesn't hide them — a scoped
