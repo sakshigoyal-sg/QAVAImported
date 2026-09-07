@@ -698,6 +698,36 @@
     <div id="ia-release-assurance-card" class="card hidden" style="border-top:3px solid var(--ib-charcoal)">
       <div class="card-title" style="margin-bottom:2px">Release Assurance Cycle</div>
       <div style="font-size:11.5px;color:var(--ib-text-2);margin-bottom:10px">Analyze the release, cross-check it against the config book, then track pre- and post-release testing — one continuous loop, not a one-off report.</div>
+
+      <!-- Quick Start: connect a config workbook right here (Demo2 journey) —
+           reuses the existing Configuration Review upload+analyze flow; this
+           just gives it a one-click entry point from Release Assurance. -->
+      <div id="ia-quickstart-workbook" class="hidden" style="margin-bottom:14px">
+        <div style="font-size:12px;font-weight:600;color:var(--ib-text-2);margin-bottom:8px">
+          Start here — connect a preloaded config workbook
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px">
+          <div class="card cr-workbook-card" onclick="iaQuickAnalyzeWorkbook('/sample_data/demo2_core_hr_payroll_workbook.xlsx','Core_HR_Payroll_Config_Workbook.xlsx')">
+            <div class="cr-workbook-card-icon">👤</div>
+            <div class="cr-workbook-card-title">Core HR &amp; Payroll</div>
+            <div class="cr-workbook-card-meta">2 sheets &middot; 8 config items</div>
+            <div class="cr-workbook-card-desc">Position hierarchy, approval workflow, pay run setup</div>
+          </div>
+          <div class="card cr-workbook-card" onclick="iaQuickAnalyzeWorkbook('/sample_data/demo2_procurement_payables_workbook.xlsx','Procurement_Payables_Config_Workbook.xlsx')">
+            <div class="cr-workbook-card-icon">🛒</div>
+            <div class="cr-workbook-card-title">Procurement &amp; Payables</div>
+            <div class="cr-workbook-card-meta">2 sheets &middot; 8 config items</div>
+            <div class="cr-workbook-card-desc">Approval hierarchy, supplier onboarding, invoice matching</div>
+          </div>
+          <div class="card cr-workbook-card" onclick="iaQuickAnalyzeWorkbook('/sample_data/demo2_order_to_cash_financials_workbook.xlsx','Order_to_Cash_Financials_Config_Workbook.xlsx')">
+            <div class="cr-workbook-card-icon">💰</div>
+            <div class="cr-workbook-card-title">Order to Cash &amp; Financials</div>
+            <div class="cr-workbook-card-meta">4 sheets &middot; 27 config items <span class="cr-workbook-card-badge">Complex</span></div>
+            <div class="cr-workbook-card-desc">Order Management, Receivables, GL &amp; Consolidation, Tax &amp; Intercompany</div>
+          </div>
+        </div>
+      </div>
+
       <div id="ia-release-assurance-body"><div style="color:var(--ib-text-2);font-size:13px">Loading…</div></div>
     </div>
 
@@ -1685,23 +1715,31 @@
           <div class="card">
             <div class="card-title">Upload Config Workbook</div>
 
-            <!-- Demo2-only: pick from 2 pre-authored sample workbooks instead of
-                 uploading your own. Hidden by default; shown only for
+            <!-- Demo2-only: pick from 3 pre-authored preloaded workbooks instead
+                 of uploading your own. Hidden by default; shown only for
                  demo2@infobeans.com via _applyDemo2JourneyDefaults() in portal.js. -->
             <div id="cr-sample-workbook-picker" class="hidden" style="margin-bottom:14px">
               <div style="font-size:12px;font-weight:600;color:var(--ib-text-2);margin-bottom:8px">
-                Or connect from a sample config workbook
+                Or connect from a preloaded config workbook
               </div>
-              <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
-                <div class="card" style="cursor:pointer;padding:12px;margin:0"
-                     onclick="crSelectSampleWorkbook('/sample_data/demo2_core_hr_payroll_workbook.xlsx','Core_HR_Payroll_Config_Workbook.xlsx')">
-                  <div style="font-weight:600;font-size:13px">Core HR &amp; Payroll</div>
-                  <div style="font-size:11px;color:var(--ib-text-2);margin-top:2px">Position hierarchy, approval workflow, pay run setup</div>
+              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px">
+                <div class="card cr-workbook-card" onclick="crSelectSampleWorkbook('/sample_data/demo2_core_hr_payroll_workbook.xlsx','Core_HR_Payroll_Config_Workbook.xlsx')">
+                  <div class="cr-workbook-card-icon">👤</div>
+                  <div class="cr-workbook-card-title">Core HR &amp; Payroll</div>
+                  <div class="cr-workbook-card-meta">2 sheets &middot; 8 config items</div>
+                  <div class="cr-workbook-card-desc">Position hierarchy, approval workflow, pay run setup</div>
                 </div>
-                <div class="card" style="cursor:pointer;padding:12px;margin:0"
-                     onclick="crSelectSampleWorkbook('/sample_data/demo2_procurement_payables_workbook.xlsx','Procurement_Payables_Config_Workbook.xlsx')">
-                  <div style="font-weight:600;font-size:13px">Procurement &amp; Payables</div>
-                  <div style="font-size:11px;color:var(--ib-text-2);margin-top:2px">Approval hierarchy, supplier onboarding, invoice matching</div>
+                <div class="card cr-workbook-card" onclick="crSelectSampleWorkbook('/sample_data/demo2_procurement_payables_workbook.xlsx','Procurement_Payables_Config_Workbook.xlsx')">
+                  <div class="cr-workbook-card-icon">🛒</div>
+                  <div class="cr-workbook-card-title">Procurement &amp; Payables</div>
+                  <div class="cr-workbook-card-meta">2 sheets &middot; 8 config items</div>
+                  <div class="cr-workbook-card-desc">Approval hierarchy, supplier onboarding, invoice matching</div>
+                </div>
+                <div class="card cr-workbook-card" onclick="crSelectSampleWorkbook('/sample_data/demo2_order_to_cash_financials_workbook.xlsx','Order_to_Cash_Financials_Config_Workbook.xlsx')">
+                  <div class="cr-workbook-card-icon">💰</div>
+                  <div class="cr-workbook-card-title">Order to Cash &amp; Financials</div>
+                  <div class="cr-workbook-card-meta">4 sheets &middot; 27 config items <span class="cr-workbook-card-badge">Complex</span></div>
+                  <div class="cr-workbook-card-desc">Order Management, Receivables, GL &amp; Consolidation, Tax &amp; Intercompany</div>
                 </div>
               </div>
             </div>
@@ -1723,6 +1761,29 @@
             </div>
           </div>
         </div>
+
+      </div><!-- /work-panel -->
+    </div><!-- /portal-layout -->
+  </div><!-- /page-config -->
+
+  <!-- ═══════════════════ PAGE: CONFIG REVIEW RESULTS ═══════════════════
+       Dedicated results page, separate from the upload/options page (page-
+       config) — reached automatically when a review starts. Same render
+       functions (_crShowResults, etc.) target the same element ids; only
+       the ids' page container changed. -->
+  <div id="page-config-results" class="page hidden">
+
+    <div class="page-header">
+      <div>
+        <div class="page-eyebrow">Setup &amp; Configuration Intelligence</div>
+        <h1 class="page-title">Config Workbook Review — Results</h1>
+        <p class="page-subtitle"><a href="#" onclick="navigateTo('config');return false" style="color:var(--ib-red)">&#8617; Back to Config Review</a></p>
+      </div>
+      <div class="header-badge" id="cr-score-badge" style="display:none"></div>
+    </div>
+
+    <div class="portal-layout" style="grid-template-columns:1fr">
+      <div class="work-panel">
 
         <!-- Processing -->
         <div class="card hidden" id="cr-progress-state">
@@ -1759,6 +1820,11 @@
             <span class="elapsed-pill" id="cr-results-time">0s</span>
           </div>
 
+          <!-- Executive Summary — leads with impact, matching the original
+               Excel output's "Executive Summary" sheet emphasis, not a
+               test-case count. -->
+          <div id="cr-exec-summary" class="hidden" style="font-size:13px;line-height:1.5;color:var(--ib-text);background:var(--gray-bg);border:1px solid var(--border);border-radius:var(--radius-lg);padding:12px 14px;margin-bottom:14px"></div>
+
           <!-- Download bar — always visible once results are shown -->
           <div id="cr-download-bar">
             <span style="font-size:12px;font-weight:600;color:#64748b;flex:1">&#128190; Download Review Outputs:</span>
@@ -1781,13 +1847,77 @@
           </div>
 
           <div id="cr-highrisk-box" class="cr-highrisk-box hidden">
-            <div class="cr-issues-title cr-red">&#128683; High-Risk TBD Items &mdash; Must Resolve Before UAT</div>
+            <div class="cr-issues-title cr-red">&#128683; High-Risk Pending Decisions &mdash; Must Resolve Before UAT</div>
             <ul id="cr-highrisk-list" class="cr-issues-list"></ul>
           </div>
 
           <div id="cr-impact-box" class="hidden">
             <div class="cr-section-label">Release Impact &amp; Impacted Areas</div>
             <div id="cr-impact-content" class="cr-impact-content"></div>
+          </div>
+
+          <!-- New Features in This Release + New AI Capabilities — reuses the
+               existing core/release_whats_new.py catalog (data/release_features/
+               {release}.json + KNOWN_AI_AGENTS_BY_RELEASE). No new pipeline. -->
+          <div id="cr-features-box" class="hidden" style="margin-top:14px">
+            <div class="cr-section-label">New Features in This Release</div>
+            <div id="cr-features-content" class="cr-impact-content"></div>
+          </div>
+
+          <div id="cr-ai-capabilities-box" class="hidden" style="margin-top:14px">
+            <div class="cr-section-label">New AI Capabilities</div>
+            <div id="cr-ai-capabilities-content" class="cr-impact-content"></div>
+          </div>
+
+          <!-- Suggested Regression Suite (Demo2 journey) — reuses the existing
+               automation-suites list + run endpoints; no new workflow. -->
+          <div id="cr-suite-box" class="hidden" style="margin-top:14px">
+            <div class="cr-section-label">Suggested Regression Suite</div>
+            <div style="background:#f0f9ff;border:1px solid #bae6fd;border-radius:var(--radius-lg);padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+              <div>
+                <div id="cr-suite-name" style="font-weight:700;font-size:13px"></div>
+                <div id="cr-suite-desc" style="font-size:12px;color:var(--ib-text-2);margin-top:2px"></div>
+                <div id="cr-suite-status" style="font-size:11px;color:var(--ib-text-2);margin-top:4px"></div>
+              </div>
+              <button id="cr-suite-run-btn" class="btn-primary" style="white-space:nowrap">Run Suite</button>
+            </div>
+          </div>
+
+          <!-- Trigger Automation Suite (Demo2 journey, interim) — shown only
+               when cr-suite-box above stays hidden, i.e. no real automation
+               suite exists for this project yet. Simulated execution over the
+               review's own real generated test cases (test names are real;
+               the pass/fail outcome is a paced simulation, clearly labeled
+               as such) — same precedent as the Automation page's own
+               "Run Regression Automation" simulated button. Swap for the
+               real preview/approve/run pipeline once it's available here. -->
+          <div id="cr-trigger-suite-box" class="hidden" style="margin-top:14px">
+            <div class="cr-section-label">Automation Suite</div>
+            <div style="background:#f0f9ff;border:1px solid #bae6fd;border-radius:var(--radius-lg);padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+              <div>
+                <div style="font-weight:700;font-size:13px">No automation suite linked to this project yet</div>
+                <div style="font-size:12px;color:var(--ib-text-2);margin-top:2px" id="cr-trigger-suite-desc"></div>
+                <div style="font-size:11px;color:var(--ib-text-2);margin-top:4px" id="cr-trigger-suite-status"></div>
+              </div>
+              <button id="cr-trigger-suite-btn" class="btn-primary" style="white-space:nowrap" onclick="crTriggerSuite()">Trigger Automation Suite</button>
+            </div>
+
+            <div style="margin-top:14px">
+              <div class="cr-section-label">Previous Executions</div>
+              <div style="overflow-x:auto">
+                <table class="data-table" id="cr-suite-runs-table">
+                  <thead>
+                    <tr>
+                      <th>Run</th><th>Date</th><th>Environment</th><th>Tests</th>
+                      <th>Passed</th><th>Failed</th><th>Pass Rate</th><th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="cr-suite-runs-tbody">
+                    <tr><td colspan="8" style="text-align:center;color:var(--ib-text-2);padding:16px">No executions yet — trigger the suite above to start one.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
           </div>
 
           <details class="cr-report-details">
@@ -3234,6 +3364,20 @@
   </div>
 </div><!-- /whats-new-modal -->
 
+<!-- Config Review — Automation Suite run detail modal (Demo2 journey, interim
+     simulated execution — see cr-trigger-suite-box above) -->
+<div id="cr-suite-run-modal" class="modal-overlay hidden">
+  <div class="modal-box" style="max-width:640px">
+    <div class="modal-header">
+      <div class="card-title" style="margin:0">Execution Detail</div>
+      <button class="modal-close" onclick="crSuiteRunModalClose()">&times;</button>
+    </div>
+    <div class="modal-body" id="cr-suite-run-modal-body" style="max-height:70vh;overflow-y:auto">
+      <div style="color:var(--ib-text-2);font-size:13px;padding:8px">Loading…</div>
+    </div>
+  </div>
+</div><!-- /cr-suite-run-modal -->
+
 
 <!-- ─────────────── PAGE: TAXONOMY COVERAGE ─────────────── -->
 <div id="page-taxonomy-coverage" class="page hidden assurance-page">
@@ -3489,7 +3633,7 @@
 </main>
 
 <script src="automation_data.js?v=20260731a"></script>
-<script src="portal.js?v=20260904b"></script>
+<script src="portal.js?v=20260907a"></script>
 <script src="pages/flow-builder.js?v=20260826b"></script>
 <script src="pages/impact-detail.js?v=20260901b"></script>
 <script src="pages/regression-suite-review.js?v=20260901c"></script>

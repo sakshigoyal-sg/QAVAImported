@@ -3370,6 +3370,49 @@ body[data-portal-mode="enterprise"] #ng-key-panel {
   margin-top: 8px;
 }
 
+/* Preloaded config workbook picker cards (Config Review + Release Assurance
+   quick-start) — replaces the old bare inline-styled card with a proper
+   hover/press state and room for an icon + item-count/complexity meta line. */
+.cr-workbook-card {
+  cursor: pointer;
+  padding: 14px;
+  margin: 0;
+  transition: border-color 0.15s ease, transform 0.1s ease, box-shadow 0.15s ease;
+}
+.cr-workbook-card:hover {
+  border-color: var(--ib-red);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
+}
+.cr-workbook-card:active { transform: translateY(0); }
+.cr-workbook-card-icon { font-size: 20px; line-height: 1; margin-bottom: 6px; }
+.cr-workbook-card-title { font-weight: 700; font-size: 13px; color: var(--ib-charcoal); }
+.cr-workbook-card-meta {
+  font-size: 10.5px;
+  color: var(--ib-text-2);
+  margin-top: 3px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.cr-workbook-card-badge {
+  font-size: 9.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  background: var(--ib-red-bg, #fee2e2);
+  color: var(--ib-red);
+  border-radius: 10px;
+  padding: 1px 7px;
+}
+.cr-workbook-card-desc {
+  font-size: 11px;
+  color: var(--ib-text-2);
+  margin-top: 5px;
+  line-height: 1.4;
+}
+
 /* Checkbox label */
 .checkbox-label {
   display: flex;

@@ -358,10 +358,16 @@ async def _run(preset: str, dry_run: bool) -> None:
         # cycle," not a flat repeat of the same story.
         c_prerelease_members = full_members[: round(n * 0.99)]
         c_postissues_members = full_members[: round(n * 0.995)]
-        c_postfixed_members = full_members  # 100% — matches suite total, latest state
+        c_postfixed_members = full_members  # matches suite total, latest state
 
         n_fail_c_prerelease = max(1, round(len(c_prerelease_members) * 0.003))
         n_fail_c_postrelease = max(3, round(len(c_postissues_members) * 0.03))
+        # Latest state is "much more stable," not statistically perfect — a
+        # 0-failure final wave read as internally inconsistent next to a
+        # non-zero "items need attention" count elsewhere on the dashboard.
+        # ~5% residual (explicit product direction, 2026-09-03) lands the
+        # final wave's pass rate at ~94-95%, not a suspiciously-clean 98%+.
+        n_fail_c_postfixed = max(10, round(len(c_postfixed_members) * 0.05))
 
         plan += [
             ("26C pre-release regression", full_suite, c_prerelease_members, RELEASE_C, "pre_release", "UAT",
@@ -371,7 +377,8 @@ async def _run(preset: str, dry_run: bool) -> None:
              now - 3 * DAY, c_postissues_members[len(c_postissues_members) // 4:len(c_postissues_members) // 4 + n_fail_c_postrelease],
              "Behavior differs from the prior release under this new build — identified post-release."),
             ("26C post-release — validation after fixes", full_suite, c_postfixed_members, RELEASE_C, "post_release", "UAT",
-             now - 1 * DAY, [], ""),
+             now - 1 * DAY, c_postfixed_members[-n_fail_c_postfixed:],
+             "A small number of low-priority edge cases remain under investigation; core flows are verified stable."),
         ]
     else:
         # Every other preset (demo1 today): unchanged from before this

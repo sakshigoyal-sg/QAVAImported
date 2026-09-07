@@ -46,6 +46,52 @@ PROCUREMENT_PAYABLES_SHEETS = {
     ],
 }
 
+# Deliberately the "complex" preloaded workbook: 4 sheets, ~30 rows, spanning
+# Order Management -> Receivables -> Financials (GL/Consolidation) -> Tax &
+# Intercompany, with realistic cross-module dependencies and several
+# high-risk TBD items (multi-currency, tax jurisdiction mapping, intercompany
+# elimination) so the resulting impact analysis has real depth to show off.
+# All three field-catalog modules used here (Order Management, Receivables,
+# Finance) are covered in data/config_field_catalog.json, so completeness
+# scoring stays "verified" rather than falling back to "partial/unverified".
+ORDER_TO_CASH_FINANCIALS_SHEETS = {
+    "Order Management Setup": [
+        ("Business Unit Structure", "US Commercial BU, EMEA BU, APAC BU", "Confirmed", "Order Management"),
+        ("Order Types", "Standard Sales Order, Return Order, Drop Ship Order", "Confirmed", "Order Management"),
+        ("Shipping Rules", "Ship complete per line, backorder allowed", "Confirmed", "Order Management"),
+        ("Customer Hierarchy", "3-tier: Parent Account > Bill-To > Ship-To", "Confirmed", "Order Management"),
+        ("Pricing Strategy Assignment", "Segment-based price lists by customer class", "Confirmed", "Order Management"),
+        ("Hold Codes and Release Rules", "Credit hold, fraud hold — manual release only", "Confirmed", "Order Management"),
+        ("Drop Ship Supplier Mapping", "TBD", "Under Review", "Order Management"),
+    ],
+    "Receivables Setup": [
+        ("Customer Master Data Source", "Synced from CRM, no manual creation in Fusion", "Confirmed", "Receivables"),
+        ("Payment Method Defaults", "ACH for US, wire for international", "Confirmed", "Receivables"),
+        ("Price List Structure", "Segment-based, one price list per customer class", "Confirmed", "Receivables"),
+        ("Revenue Category Mapping", "TBD", "Pending", "Receivables"),
+        ("Revenue Recognition Rules", "TBD — depends on Revenue Category Mapping", "Open", "Receivables"),
+        ("Dunning Letter Cadence", "3-stage: 15/30/45 days past due", "Confirmed", "Receivables"),
+        ("Credit Memo Approval Routing", "Amount-based: Collections Analyst then AR Manager", "Confirmed", "Receivables"),
+    ],
+    "Financials — GL & Consolidation": [
+        ("Chart of Accounts Structure", "Company-Cost Center-Account-Product-Intercompany", "Confirmed", "Finance"),
+        ("Primary Ledger", "US Primary Ledger, USD, Corporate Accounting Calendar", "Confirmed", "Finance"),
+        ("Secondary Ledger (Statutory)", "One per legal entity — local GAAP reporting", "Confirmed", "Finance"),
+        ("Accounting Calendar", "Standard 12-month, Jan-Dec fiscal year", "Confirmed", "Finance"),
+        ("Multi-Currency Consolidation Rules", "TBD", "Under Review", "Finance"),
+        ("Journal Approval Thresholds", "Auto-post under $10,000, manual approval above", "Confirmed", "Finance"),
+        ("Period Close Checklist Owner", "Corporate Controller — sign-off required each period", "Confirmed", "Finance"),
+    ],
+    "Tax & Intercompany": [
+        ("Tax Jurisdiction Mapping", "TBD", "Pending", "Finance"),
+        ("Tax Determination Rules", "TBD — depends on Tax Jurisdiction Mapping", "Open", "Finance"),
+        ("Intercompany Elimination Rules", "TBD", "Under Review", "Finance"),
+        ("Intercompany Transaction Routing", "Auto-generated from Chart of Accounts intercompany segment", "Confirmed", "Finance"),
+        ("Withholding Tax by Jurisdiction", "Configured for US and Canada only — EU rollout scheduled for a later phase", "Confirmed", "Finance"),
+        ("Statutory Reporting Currency", "Local currency per legal entity, USD for consolidation", "Confirmed", "Finance"),
+    ],
+}
+
 
 def _author(sheets: dict, out_path: Path) -> None:
     import openpyxl
@@ -72,6 +118,10 @@ def main() -> None:
     procurement_payables_path = OUT_DIR / "demo2_procurement_payables_workbook.xlsx"
     _author(PROCUREMENT_PAYABLES_SHEETS, procurement_payables_path)
     print(f"Wrote {procurement_payables_path}")
+
+    order_to_cash_path = OUT_DIR / "demo2_order_to_cash_financials_workbook.xlsx"
+    _author(ORDER_TO_CASH_FINANCIALS_SHEETS, order_to_cash_path)
+    print(f"Wrote {order_to_cash_path}")
 
 
 if __name__ == "__main__":

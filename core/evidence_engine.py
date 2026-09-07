@@ -43,12 +43,13 @@ _SEVERITY_RANK = {
     "SUITE_EXECUTION_FAILURE": 1,
     "UNKNOWN_REQUIRES_REVIEW": 2,
     "FAILED_EVIDENCE": 3,
-    "STALE_EVIDENCE": 4,
-    "DESIGNED_NOT_EXECUTED": 5,
-    "NO_DESIGNED_COVERAGE": 6,
-    "PARTIAL_EVIDENCE": 7,
-    "UNVERIFIED": 8,
-    "CURRENT_PASSING_EVIDENCE": 9,
+    "REGRESSED_EVIDENCE": 4,
+    "STALE_EVIDENCE": 5,
+    "DESIGNED_NOT_EXECUTED": 6,
+    "NO_DESIGNED_COVERAGE": 7,
+    "PARTIAL_EVIDENCE": 8,
+    "UNVERIFIED": 9,
+    "CURRENT_PASSING_EVIDENCE": 10,
 }
 
 # Same 14-day/expired/unapproved/inactive rule static/portal.js's
@@ -215,6 +216,12 @@ def get_project_attention_queue(project_id: str, int_project_id: int,
 
     for row in eq.find_tests_with_only_failed_results(int_project_id):
         items.append({"status": "FAILED_EVIDENCE", "reason": "Every recorded execution failed",
+                       "entity_type": "test_case", "entity_id": f"{row['job_id']}:{row['tc_id']}",
+                       "name": row.get("tc_name", ""), "release_exposure": False,
+                       "recency": row.get("last_attempt") or 0})
+
+    for row in eq.find_regressed_tests(int_project_id):
+        items.append({"status": "REGRESSED_EVIDENCE", "reason": "Passed previously, latest execution failed",
                        "entity_type": "test_case", "entity_id": f"{row['job_id']}:{row['tc_id']}",
                        "name": row.get("tc_name", ""), "release_exposure": False,
                        "recency": row.get("last_attempt") or 0})

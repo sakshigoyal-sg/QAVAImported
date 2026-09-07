@@ -38,6 +38,7 @@ def build_config_excel(
     test_cases: list,
     impact: Optional[dict],
     output_dir: str,
+    release_whats_new: Optional[dict] = None,
 ) -> str:
     """Build a 4-sheet Config Review Excel workbook. Returns file path."""
     from openpyxl import Workbook
@@ -440,6 +441,72 @@ def build_config_excel(
                 ws5.row_dimensions[ri5].height = 18
 
         set_col_widths(ws5, widths5)
+
+    # ── Sheet 6: New Features & AI Capabilities (optional — only when the
+    # caller supplied a release_whats_new payload from core/release_whats_new.py) ──
+    if release_whats_new and release_whats_new.get("available"):
+        ws6 = wb.create_sheet("New Features & AI")
+        ws6.freeze_panes = "A3"
+
+        counts = release_whats_new.get("counts", {})
+        ws6.merge_cells("A1:E1")
+        c = ws6["A1"]
+        c.value = (f"RELEASE {release_whats_new.get('release','')} — "
+                   f"{counts.get('total',0)} feature(s), {counts.get('opt_in',0)} opt-in, "
+                   f"{counts.get('mandatory',0)} mandatory")
+        c.fill = blue_fill; c.font = Font(bold=True, size=12, color="FFFFFF")
+        c.alignment = Alignment(horizontal="center", vertical="center")
+        ws6.row_dimensions[1].height = 24
+
+        headers6 = ["Module", "Feature", "Type", "Opt-In / Mandatory", "Description"]
+        widths6 = {1: 18, 2: 34, 3: 12, 4: 16, 5: 60}
+        for ci, h in enumerate(headers6, 1):
+            hdr(ws6.cell(row=2, column=ci, value=h), fill=blue_fill)
+        ws6.row_dimensions[2].height = 18
+
+        ri6 = 3
+        for module, feats in (release_whats_new.get("modules") or {}).items():
+            for f in feats:
+                opt_in = bool(f.get("opt_in_required"))
+                row_fill = amber_soft if opt_in else green_soft
+                vals = [
+                    module, f.get("feature_name", ""), f.get("change_type", ""),
+                    "Opt-In" if opt_in else "Mandatory", f.get("description", ""),
+                ]
+                for ci, v in enumerate(vals, 1):
+                    dat(ws6.cell(row=ri6, column=ci, value=v), fill=row_fill)
+                ri6 += 1
+        set_col_widths(ws6, widths6)
+
+        # AI capabilities block, appended below the feature table.
+        ai = release_whats_new.get("ai_summary") or {}
+        agents = ai.get("agents") or []
+        ri6 += 1
+        ws6.merge_cells(f"A{ri6}:E{ri6}")
+        carried = ai.get("agents_carried_from")
+        title = (f"AI CAPABILITIES — {len(agents)} agent(s)"
+                 + (f" (carried forward from {carried})" if carried else ""))
+        c = ws6.cell(row=ri6, column=1, value=title)
+        c.fill = red_fill; c.font = Font(bold=True, size=10, color="FFFFFF")
+        c.alignment = Alignment(horizontal="left", vertical="center"); c.border = thin
+        ws6.row_dimensions[ri6].height = 20
+        ri6 += 1
+        headers_ai = ["Agent", "Module", "Risk", "Enablement", "Description"]
+        for ci, h in enumerate(headers_ai, 1):
+            hdr(ws6.cell(row=ri6, column=ci, value=h), fill=red_fill)
+        ws6.row_dimensions[ri6].height = 18
+        for a in agents:
+            ri6 += 1
+            vals = [a.get("agent_name", ""), a.get("module", ""), a.get("risk_level", ""),
+                    a.get("enablement", ""), a.get("description", "")]
+            for ci, v in enumerate(vals, 1):
+                dat(ws6.cell(row=ri6, column=ci, value=v), fill=blue_soft)
+        if not agents:
+            ri6 += 1
+            ws6.merge_cells(f"A{ri6}:E{ri6}")
+            dat(ws6.cell(row=ri6, column=1,
+                         value=f"No curated AI-agent entries for {release_whats_new.get('release','')} yet."),
+                fill=PatternFill("solid", fgColor="FFFFFF"))
 
     # ── Save ──────────────────────────────────────────────────────────────────
     Path(output_dir).mkdir(parents=True, exist_ok=True)

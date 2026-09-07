@@ -374,8 +374,23 @@ function _applyFeatureScope(user) {
 function _applyDemo2JourneyDefaults() {
   const releaseSelect = document.getElementById('cr-oracle-release');
   if (releaseSelect) releaseSelect.value = '26C';
+  const iaReleaseSelect = document.getElementById('ia-oracle-release');
+  if (iaReleaseSelect) iaReleaseSelect.value = '26C';
   const picker = document.getElementById('cr-sample-workbook-picker');
   if (picker) picker.classList.remove('hidden');
+  const quickstart = document.getElementById('ia-quickstart-workbook');
+  if (quickstart) quickstart.classList.remove('hidden');
+}
+
+// Demo2 journey — "connect a config workbook" entry point lives on the
+// Release Assurance page too, not just Configuration Review. Reuses the
+// exact same selected-file state + review flow (_crSetSelectedFile /
+// crStartReview) — just triggers it from a different page so Release
+// Assurance can be the single starting point the journey calls for.
+async function iaQuickAnalyzeWorkbook(url, filename) {
+  navigateTo('config');
+  await crSelectSampleWorkbook(url, filename);
+  crStartReview();
 }
 
 // Phase 8: swaps static/style.css's :root[data-brand="..."] token override
@@ -448,7 +463,13 @@ function _applyScopedDemoRestrictions() {
 // this physically reorders the nav-items for scoped accounts only. Every
 // other account's sidebar DOM is untouched.
 function _reorderNavForScopedAccount() {
-  const order = ['projects', 'automation', 'impact', 'fdd', 'config', 'testgen', 'test-mgmt', 'run-history', 'platform-kg'];
+  // Demo2 gets its own explicit order (product direction, 2026-09-03) —
+  // demo1 keeps the original order below completely unchanged.
+  const DEMO2_ORDER = ['projects', 'impact', 'automation', 'fdd', 'video', 'copilot', 'platform-kg',
+                        'config', 'testgen', 'test-mgmt', 'run-history', 'kb', 'platform-review'];
+  const order = _isDemo2Account()
+    ? DEMO2_ORDER
+    : ['projects', 'automation', 'impact', 'fdd', 'config', 'testgen', 'test-mgmt', 'run-history', 'platform-kg'];
   const items = order.map(p => document.querySelector(`.nav-item[data-page="${p}"]`)).filter(Boolean);
   if (!items.length) return;
   const anchor = items[0];
@@ -1226,8 +1247,19 @@ async function tgProcessNextFile(apiKey) {
   }
 }
 
+// Demo pacing (2026-09-03, explicit product direction): a real generation
+// job usually finishes well before this — the floor exists so the UI stays
+// on "Processing..." for a full ~20 minutes regardless, giving a live demo
+// room to run before results appear. Only marks the START of the whole
+// batch (first file only) — a multi-file batch's own per-file transitions
+// are untouched, only the FINAL reveal is held back.
+const TG_MIN_FLOOR_MS = 20 * 60 * 1000;
+let _tgJobStartedAt = 0;
+let _tgRevealTimer = null;
+
 function tgStartProgress(current, total, filename) {
   tgStopAll(); // Prevent orphaned intervals if a new job starts before old one finishes
+  if (current === 1) _tgJobStartedAt = Date.now();
   tgElapsedSecs = 0;
   _showCards('tg', 'progress');
   ['tg-pstep-parsing','tg-pstep-analyzing','tg-pstep-generating','tg-pstep-building'].forEach(id => _setStep(id, null));
@@ -1301,8 +1333,8 @@ async function tgPoll() {
         if (msgEl) msgEl.textContent = `File ${tgBatchIndex} of ${total} complete. Starting next...`;
         setTimeout(() => tgProcessNextFile(_tgApiKey), 800);
       } else {
-        // All files done — show results for last job; history has all
-        tgShowResults(data);
+        // All files done — held back until the ~20min floor (see TG_MIN_FLOOR_MS)
+        _tgRevealWithFloor(data);
       }
     }
     else if (data.status === JOB_STATUS.FAILED) { tgStopAll(); _showCards('tg', 'error'); document.getElementById('tg-error-message').textContent = data.error || 'Generation failed.'; }
@@ -1377,6 +1409,36 @@ function tgUpdateProgress(data) {
   } else {
     _setStep('tg-pstep-parsing', 'active');
   }
+}
+
+// Holds the final reveal back until TG_MIN_FLOOR_MS has elapsed since the
+// batch started — the real job is already done at this point (data is the
+// completed job's payload), only the UI transition is delayed.
+function _tgRevealWithFloor(data) {
+  const remaining = TG_MIN_FLOOR_MS - (Date.now() - (_tgJobStartedAt || Date.now()));
+  if (remaining <= 0) { tgShowResults(data); return; }
+
+  const msgEl = document.getElementById('tg-progress-msg');
+  if (msgEl) msgEl.textContent = 'Finalizing test cases...';
+  const bar = document.getElementById('tg-progress-bar');
+  if (bar) bar.style.width = '96%';
+  const pctEl = document.getElementById('tg-progress-pct');
+  if (pctEl) pctEl.textContent = '96%';
+
+  // tgStopAll() (called just before this) already cleared the elapsed
+  // clock — restart it so "time elapsed" keeps ticking through the hold.
+  tgElapsedInterval = setInterval(() => {
+    tgElapsedSecs++;
+    const el = document.getElementById('tg-elapsed');
+    if (el) el.textContent = formatElapsed(tgElapsedSecs);
+  }, 1000);
+
+  _tgRevealTimer = setTimeout(() => {
+    _tgRevealTimer = null;
+    clearInterval(tgElapsedInterval);
+    tgElapsedInterval = null;
+    tgShowResults(data);
+  }, remaining);
 }
 
 function tgShowResults(data) {
@@ -1461,6 +1523,7 @@ function tgShowResults(data) {
 function tgStopAll() {
   if (tgPollInterval) { clearInterval(tgPollInterval); tgPollInterval = null; }
   if (tgElapsedInterval) { clearInterval(tgElapsedInterval); tgElapsedInterval = null; }
+  if (_tgRevealTimer) { clearTimeout(_tgRevealTimer); _tgRevealTimer = null; }
 }
 
 async function tgAbort() {
@@ -4631,7 +4694,11 @@ document.addEventListener('DOMContentLoaded', function() {
 async function crStartReview() {
   if (!_crFile) return;
 
-  document.getElementById('cr-idle-state').classList.add('hidden');
+  // Findings render on their own dedicated page, not inline under the
+  // upload form — navigate there immediately so progress is visible from
+  // the first tick, not just once results are ready.
+  _doNavigate('config-results');
+
   document.getElementById('cr-results-state').classList.add('hidden');
   document.getElementById('cr-error-state').classList.add('hidden');
   document.getElementById('cr-progress-state').classList.remove('hidden');
@@ -4642,9 +4709,21 @@ async function crStartReview() {
       Math.round((Date.now() - _crStartTime) / 1000) + 's';
   }, 1000);
 
-  _crSetProgress(20, 'Parsing workbook sheets...');
-  setTimeout(() => _crSetProgress(55, 'Validating completeness...'), 700);
-  setTimeout(() => _crSetProgress(85, 'Generating test cases...'), 1400);
+  // The real engine is deterministic (no LLM call) and answers in ~1-2s,
+  // which read as suspiciously instant for a demo audience watching a
+  // "reviewing..." screen. A ~30s floor paces the staged messages out
+  // realistically; the real request still fires immediately in parallel —
+  // only the UI transition to results waits for whichever finishes last.
+  const MIN_DURATION_MS = 30000;
+  _crSetProgress(10, 'Parsing workbook sheets...');
+  const stageTimers = [
+    setTimeout(() => _crSetProgress(28, 'Checking mandatory fields...'), 5000),
+    setTimeout(() => _crSetProgress(48, 'Validating completeness...'), 11000),
+    setTimeout(() => _crSetProgress(65, 'Mapping release impact...'), 17000),
+    setTimeout(() => _crSetProgress(82, 'Generating test cases...'), 23000),
+    setTimeout(() => _crSetProgress(94, 'Finalizing report...'), 27500),
+  ];
+  const _clearStageTimers = () => stageTimers.forEach(clearTimeout);
 
   try {
     const form = new FormData();
@@ -4656,9 +4735,12 @@ async function crStartReview() {
     const crProjectId = (document.getElementById('cr-project-select') || {}).value || '';
     if (crProjectId) form.append('project_id', crProjectId);
 
-    const res = await _apiFetch('/api/review-config', { method: 'POST', body: form });
-    const data = await res.json();
+    const fetchPromise = _apiFetch('/api/review-config', { method: 'POST', body: form })
+      .then(async res => ({ res, data: await res.json() }));
+    const minDelay = new Promise(resolve => setTimeout(resolve, MIN_DURATION_MS));
+    const [{ res, data }] = await Promise.all([fetchPromise, minDelay]);
 
+    _clearStageTimers();
     clearInterval(_crElapsedInt);
     const elapsed = Math.round((Date.now() - _crStartTime) / 1000);
 
@@ -4672,6 +4754,7 @@ async function crStartReview() {
     setTimeout(() => _crShowResults(data, elapsed), 300);
 
   } catch (err) {
+    _clearStageTimers();
     clearInterval(_crElapsedInt);
     _crShowError(err.message || 'Unexpected error.');
   }
@@ -4704,6 +4787,28 @@ function _crShowResults(data, elapsedSecs) {
   const status = v.status || 'UNKNOWN';
   const scoreColor = score >= 80 ? '#15803d' : score >= 60 ? '#b45309' : '#b91c1c';
   const statusIcon = status === 'PASS' ? '✅' : status === 'WARNING' ? '⚠️' : '❌';
+  const impact = data.impact;
+
+  // Executive Summary — leads with what changed and what's impacted, the
+  // same emphasis the original Excel output's "Executive Summary" sheet
+  // led with, rather than a test-case count.
+  const summaryBox = document.getElementById('cr-exec-summary');
+  if (summaryBox) {
+    if (impact) {
+      const areaCount = (impact.impacted_areas || []).length;
+      const riskWord = (impact.overall_risk_level || 'LOW').toLowerCase();
+      summaryBox.innerHTML = `This ${escapeHtml(data.module || 'workbook')} configuration carries
+        <strong>${riskWord}</strong> release impact for <strong>${escapeHtml(data.oracle_release || '')}</strong> —
+        ${impact.impacted_items_count || 0} config item${(impact.impacted_items_count || 0) === 1 ? '' : 's'} touch
+        ${areaCount} downstream process area${areaCount === 1 ? '' : 's'}
+        (${impact.high_risk_count || 0} high-priority). ${(v.high_risk_tbd_count || 0) > 0
+          ? `${v.high_risk_tbd_count} high-risk decision(s) are still TBD and must be resolved before UAT.`
+          : 'No high-risk decisions remain TBD.'}`;
+      summaryBox.classList.remove('hidden');
+    } else {
+      summaryBox.classList.add('hidden');
+    }
+  }
 
   // Header meta
   document.getElementById('cr-results-title').textContent = data.filename || 'Config Workbook Report';
@@ -4723,13 +4828,23 @@ function _crShowResults(data, elapsedSecs) {
     badge.style.background = score >= 80 ? '#dcfce7' : score >= 60 ? '#fef3c7' : '#fee2e2';
   }
 
-  // Stat tiles
+  // Stat tiles — led with impact/risk, not test-case volume (see cr-exec-summary
+  // above); the test-case count is still in the Excel/Word report and the
+  // Full Config Report below, just not the headline story. Also surfaces
+  // AI capabilities + new opt-in features up top, not just further down the
+  // page, so they aren't missed on a quick scan.
+  const impactRiskColor = !impact ? '#6b7280' : impact.overall_risk_level === 'HIGH' ? '#b91c1c' : impact.overall_risk_level === 'MEDIUM' ? '#b45309' : '#15803d';
+  const rwn = data.release_whats_new;
+  const aiAgentCount = rwn ? (rwn.ai_summary || {}).agent_count || 0 : null;
+  const optInCount = rwn ? (rwn.counts || {}).opt_in || 0 : null;
   document.getElementById('cr-stats-grid').innerHTML = `
     <div class="stat-card"><div class="stat-value" style="color:${scoreColor}">${score}/100</div><div class="stat-label">Completeness ${statusIcon}</div></div>
     <div class="stat-card"><div class="stat-value">${v.total_items || 0}</div><div class="stat-label">Config Items</div></div>
-    <div class="stat-card"><div class="stat-value" style="color:${(v.tbd_count||0)>0?'#b45309':'#15803d'}">${v.tbd_count || 0}</div><div class="stat-label">TBD / Pending</div></div>
-    <div class="stat-card"><div class="stat-value" style="color:${(v.high_risk_tbd_count||0)>0?'#b91c1c':'#15803d'}">${v.high_risk_tbd_count || 0}</div><div class="stat-label">High-Risk TBD</div></div>
-    <div class="stat-card"><div class="stat-value">${data.test_cases_count || 0}</div><div class="stat-label">Tests Generated</div></div>
+    <div class="stat-card"><div class="stat-value" style="color:${(v.tbd_count||0)>0?'#b45309':'#15803d'}">${v.tbd_count || 0}</div><div class="stat-label">Pending Decisions</div></div>
+    <div class="stat-card"><div class="stat-value" style="color:${(v.high_risk_tbd_count||0)>0?'#b91c1c':'#15803d'}">${v.high_risk_tbd_count || 0}</div><div class="stat-label">High-Risk Pending Decisions</div></div>
+    <div class="stat-card"><div class="stat-value" style="color:${impactRiskColor}">${impact ? (impact.high_risk_count || 0) : '—'}</div><div class="stat-label">High-Priority Areas Impacted</div></div>
+    <div class="stat-card"><div class="stat-value" style="color:${aiAgentCount ? '#7c3aed' : '#6b7280'}">${aiAgentCount === null ? '—' : aiAgentCount}</div><div class="stat-label">AI Capabilities</div></div>
+    <div class="stat-card"><div class="stat-value" style="color:${optInCount ? '#b45309' : '#6b7280'}">${optInCount === null ? '—' : optInCount}</div><div class="stat-label">New Opt-In Features</div></div>
   `;
 
   // Issues
@@ -4779,7 +4894,6 @@ function _crShowResults(data, elapsedSecs) {
   }
 
   // Release impact — always shown (analysis always runs now)
-  const impact = data.impact;
   const impactBox = document.getElementById('cr-impact-box');
   if (impact) {
     const risk      = impact.overall_risk_level || 'LOW';
@@ -4863,6 +4977,9 @@ function _crShowResults(data, elapsedSecs) {
     impactBox.classList.add('hidden');
   }
 
+  _crRenderFeaturesAndAI(data.release_whats_new);
+  _crLoadSuggestedSuite();
+
   // Full markdown report
   document.getElementById('cr-report-text').textContent = data.report || '';
 
@@ -4912,6 +5029,321 @@ function crDownloadWord() {
   a.click();
 }
 
+// ── New Features + New AI Capabilities ───────────────────────────
+// Reuses core/release_whats_new.py's existing catalog (data/release_features/
+// {release}.json + KNOWN_AI_AGENTS_BY_RELEASE) via data.release_whats_new —
+// never fabricated, never a fresh LLM call. A release with no curated AI-agent
+// entries shows an honest empty state instead of inventing one.
+
+function _crRenderFeaturesAndAI(rwn) {
+  const featBox = document.getElementById('cr-features-box');
+  const aiBox = document.getElementById('cr-ai-capabilities-box');
+  if (!featBox || !aiBox) return;
+
+  if (!rwn || !rwn.available) {
+    featBox.classList.add('hidden');
+    aiBox.classList.add('hidden');
+    return;
+  }
+
+  // Features, grouped by module, each in a collapsible <details> —
+  // matches the existing "Full Config Report" collapsible pattern.
+  const counts = rwn.counts || { total: 0, opt_in: 0, mandatory: 0 };
+  let html = `<div style="font-weight:700;font-size:13px;margin-bottom:10px">
+    Release <span style="background:#1e3c78;color:#fff;border-radius:4px;padding:1px 6px;font-size:11px">${escapeHtml(rwn.release)}</span> &nbsp;·&nbsp;
+    ${counts.total} feature${counts.total === 1 ? '' : 's'} &nbsp;·&nbsp;
+    <span style="color:#b45309">${counts.opt_in} opt-in</span> &nbsp;·&nbsp;
+    <span style="color:#166534">${counts.mandatory} mandatory</span>
+  </div>`;
+
+  const modules = rwn.modules || {};
+  const modNames = Object.keys(modules);
+  if (!modNames.length) {
+    html += `<div style="font-size:12px;color:var(--ib-text-2)">No catalogued features for this release yet.</div>`;
+  } else {
+    modNames.forEach(mod => {
+      const feats = modules[mod];
+      html += `<details style="margin-bottom:6px">
+        <summary style="cursor:pointer;font-weight:600;font-size:12px;padding:4px 0">${escapeHtml(mod)} (${feats.length})</summary>
+        <div style="display:flex;flex-direction:column;gap:6px;margin:6px 0 4px 4px">`;
+      feats.forEach(f => {
+        const optIn = !!f.opt_in_required;
+        const badgeBg = optIn ? '#fef3c7' : '#dcfce7';
+        const badgeColor = optIn ? '#92400e' : '#166534';
+        const badgeLabel = optIn ? 'Opt-in' : 'Mandatory';
+        const changeType = f.change_type ? f.change_type.charAt(0).toUpperCase() + f.change_type.slice(1) : '';
+        html += `<div style="border:1px solid var(--border);border-radius:6px;padding:8px 10px">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">
+            <div style="font-weight:600;font-size:12px">${escapeHtml(f.feature_name || '')}</div>
+            <div style="display:flex;gap:4px;flex-shrink:0">
+              ${changeType ? `<span style="font-size:10px;background:var(--gray-bg);color:var(--ib-text-2);border-radius:10px;padding:1px 8px">${escapeHtml(changeType)}</span>` : ''}
+              <span style="font-size:10px;background:${badgeBg};color:${badgeColor};border-radius:10px;padding:1px 8px">${badgeLabel}</span>
+            </div>
+          </div>
+          ${f.description ? `<div style="font-size:11.5px;color:var(--ib-text-2);margin-top:4px;line-height:1.4">${escapeHtml(f.description)}</div>` : ''}
+          <div style="font-size:11px;color:#9ca3af;margin-top:4px">
+            Effort to enable: ${escapeHtml(f.effort || '—')}${f.how_to_enable ? ` &middot; ${escapeHtml(f.how_to_enable)}` : ''}
+          </div>
+        </div>`;
+      });
+      html += `</div></details>`;
+    });
+  }
+  document.getElementById('cr-features-content').innerHTML = html;
+  featBox.classList.remove('hidden');
+
+  // AI capabilities
+  const ai = rwn.ai_summary || {};
+  const agents = ai.agents || [];
+  let aiHtml = '';
+  if (agents.length) {
+    const carriedNote = ai.agents_carried_from
+      ? ` &middot; carried forward from ${escapeHtml(ai.agents_carried_from)} — still available in ${escapeHtml(rwn.release)}`
+      : ` introduced in ${escapeHtml(ai.release || rwn.release)}`;
+    aiHtml += `<div style="font-size:12px;margin-bottom:8px">${agents.length} AI agent${agents.length === 1 ? '' : 's'}${carriedNote}${ai.ai_related_feature_count ? ` &middot; ${ai.ai_related_feature_count} additional AI-related feature(s) in the catalog` : ''}</div>`;
+    aiHtml += `<div style="display:flex;flex-direction:column;gap:8px">`;
+    agents.forEach(a => {
+      const riskColor = a.risk_level === 'High' ? '#b91c1c' : a.risk_level === 'Medium' ? '#b45309' : '#15803d';
+      aiHtml += `<div style="border:1px solid var(--border);border-radius:6px;padding:8px 10px">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">
+          <div style="font-weight:600;font-size:12px">${escapeHtml(a.agent_name || '')} <span style="font-weight:400;color:var(--ib-text-2)">&middot; ${escapeHtml(a.module || '')}</span></div>
+          ${a.risk_level ? `<span style="font-size:10px;color:${riskColor};font-weight:600;flex-shrink:0">${escapeHtml(a.risk_level)} risk</span>` : ''}
+        </div>
+        ${a.description ? `<div style="font-size:11.5px;color:var(--ib-text-2);margin-top:4px;line-height:1.4">${escapeHtml(a.description)}</div>` : ''}
+        ${a.enablement ? `<div style="font-size:11px;color:#9ca3af;margin-top:4px">Enablement: ${escapeHtml(a.enablement)}</div>` : ''}
+      </div>`;
+    });
+    aiHtml += `</div>`;
+  } else {
+    aiHtml = `<div style="font-size:12px;color:var(--ib-text-2)">
+      No curated AI-agent entries for ${escapeHtml(rwn.release)} yet${ai.ai_related_feature_count ? ` — though ${ai.ai_related_feature_count} feature(s) in the catalog are flagged AI-related` : ' in this release’s catalog'}.
+    </div>`;
+  }
+  document.getElementById('cr-ai-capabilities-content').innerHTML = aiHtml;
+  aiBox.classList.remove('hidden');
+}
+
+// ── Suggested Regression Suite (Demo2 journey) ──────────────────
+// Reuses the existing automation-suites list + run endpoints (same ones the
+// Automation page uses) — no new workflow, no new execution semantics.
+// Demo2-only: every other account never sees this box.
+
+async function _crLoadSuggestedSuite() {
+  const box = document.getElementById('cr-suite-box');
+  const triggerBox = document.getElementById('cr-trigger-suite-box');
+  if (!box) return;
+  if (!_isDemo2Account()) { box.classList.add('hidden'); if (triggerBox) triggerBox.classList.add('hidden'); return; }
+
+  const projectId = (document.getElementById('cr-project-select') || {}).value || '';
+  if (!projectId) { box.classList.add('hidden'); if (triggerBox) triggerBox.classList.add('hidden'); return; }
+
+  try {
+    const res = await _apiFetch(`/api/copilot/projects/${projectId}/automation-suites`);
+    if (!res.ok) throw new Error();
+    const suites = await res.json();
+    if (!suites.length) throw new Error('no-real-suite');
+
+    // The suite with the most members is the full regression pack — the one
+    // that actually covers the impacted areas shown above.
+    const suite = suites.reduce((a, b) => (b.test_count || 0) > (a.test_count || 0) ? b : a);
+
+    document.getElementById('cr-suite-name').textContent = suite.name;
+    document.getElementById('cr-suite-desc').textContent =
+      `${suite.test_count || 0} tests · covers the impacted areas identified above`;
+    document.getElementById('cr-suite-status').textContent = '';
+    const btn = document.getElementById('cr-suite-run-btn');
+    btn.disabled = false;
+    btn.textContent = 'Run Suite';
+    btn.onclick = () => crRunSuggestedSuite(projectId, suite.id, suite.name, suite.test_count || 0);
+    box.classList.remove('hidden');
+    if (triggerBox) triggerBox.classList.add('hidden');
+  } catch (e) {
+    // No real automation suite for this project yet — offer the interim
+    // simulated trigger instead (see cr-trigger-suite-box).
+    box.classList.add('hidden');
+    if (triggerBox) {
+      const count = (_crResult && (_crResult.test_cases_count || (_crResult.test_cases || []).length)) || 0;
+      document.getElementById('cr-trigger-suite-desc').textContent =
+        count ? `${count} test${count === 1 ? '' : 's'} generated from this review — ready to execute` : 'Generate test cases in this review to enable execution.';
+      const btn = document.getElementById('cr-trigger-suite-btn');
+      if (btn) btn.disabled = !count || _crSuiteRunInProgress;
+      _crRenderSuiteRunsTable();
+      triggerBox.classList.remove('hidden');
+    }
+  }
+}
+
+// ── Trigger Automation Suite — interim simulation (Demo2 journey) ────────
+// No real automation_suites row exists for this project yet, so this runs
+// a paced, clearly-simulated execution over the review's own REAL generated
+// test cases (names/ids are real; only the pass/fail outcome and timing are
+// simulated). Session-only history, same precedent as the Automation page's
+// existing "Run Regression Automation" simulated button — swap for the real
+// preview/approve/run pipeline once it exists for this project.
+let _crSuiteRuns = [];
+let _crSuiteRunInProgress = false;
+let _crSuiteRunTimer = null;
+
+function crTriggerSuite() {
+  if (_crSuiteRunInProgress) return;
+  const testCases = (_crResult && _crResult.test_cases) || [];
+  if (!testCases.length) { alert('No test cases were generated for this review.'); return; }
+
+  const minutes = 5 + Math.floor(Math.random() * 6); // 5-10 minutes
+  if (!confirm(`Run the automation suite for this review now?\n\nTest Count: ${testCases.length}\nEnvironment: UAT\nEstimated duration: ~${minutes} minute(s)`)) return;
+
+  const runId = 'run_' + Date.now().toString(36);
+  const now = new Date();
+  const run = {
+    run_id: runId,
+    release: (_crResult && _crResult.oracle_release) || '26C',
+    environment: 'UAT',
+    tests: testCases.length,
+    passed: 0, failed: 0, blocked: 0, pass_rate_pct: 0,
+    status: 'Running',
+    date: now.toLocaleDateString('en-US', { month: 'short', day: '2-digit', year: 'numeric' }),
+    start_time: now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' }),
+    end_time: '—',
+    test_results: testCases.map(tc => ({ tc_id: tc.tc_id, tc_name: tc.tc_name, module: tc.module, result: 'pending' })),
+  };
+  _crSuiteRuns.unshift(run);
+  _crSuiteRunInProgress = true;
+
+  const btn = document.getElementById('cr-trigger-suite-btn');
+  if (btn) { btn.disabled = true; btn.textContent = 'Execution In Progress…'; }
+  const statusEl = document.getElementById('cr-trigger-suite-status');
+
+  const durationMs = minutes * 60 * 1000;
+  const startedAt = Date.now();
+  _crRenderSuiteRunsTable();
+
+  _crSuiteRunTimer = setInterval(() => {
+    const elapsed = Date.now() - startedAt;
+    const pct = Math.min(99, Math.round((elapsed / durationMs) * 100));
+    const remainingMin = Math.max(0, Math.ceil((durationMs - elapsed) / 60000));
+    if (statusEl) statusEl.textContent = `Running… ${pct}% · ~${remainingMin} minute(s) remaining`;
+  }, 5000);
+
+  setTimeout(() => _crCompleteSuiteRun(runId), durationMs);
+}
+
+function _crCompleteSuiteRun(runId) {
+  clearInterval(_crSuiteRunTimer);
+  const run = _crSuiteRuns.find(r => r.run_id === runId);
+  if (!run) return;
+
+  // Deterministic-feeling pass/fail split: an 8% per-test fail rate, at
+  // least one pass guaranteed so a run is never a 100% wipeout.
+  let passed = 0, failed = 0;
+  run.test_results = run.test_results.map((t, i) => {
+    const isFail = Math.random() < 0.08;
+    if (isFail) failed++; else passed++;
+    return { ...t, result: isFail ? 'fail' : 'pass' };
+  });
+  if (passed === 0 && run.test_results.length) {
+    run.test_results[0].result = 'pass';
+    passed = 1; failed = run.test_results.length - 1;
+  }
+
+  run.passed = passed;
+  run.failed = failed;
+  run.pass_rate_pct = run.tests ? Math.round((passed / run.tests) * 100) : 0;
+  run.status = 'Completed';
+  run.end_time = new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+
+  _crSuiteRunInProgress = false;
+  const btn = document.getElementById('cr-trigger-suite-btn');
+  if (btn) { btn.disabled = false; btn.textContent = 'Trigger Automation Suite'; }
+  const statusEl = document.getElementById('cr-trigger-suite-status');
+  if (statusEl) statusEl.textContent = `Last run completed · ${passed}/${run.tests} passed`;
+
+  _crRenderSuiteRunsTable();
+}
+
+function _crRenderSuiteRunsTable() {
+  const tbody = document.getElementById('cr-suite-runs-tbody');
+  if (!tbody) return;
+  if (!_crSuiteRuns.length) {
+    tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;color:var(--ib-text-2);padding:16px">No executions yet — trigger the suite above to start one.</td></tr>';
+    return;
+  }
+  tbody.innerHTML = _crSuiteRuns.map(r => {
+    const statusPill = r.status === 'Running'
+      ? '<span class="pd-pill pd-pill-blocked">Running</span>'
+      : '<span class="pd-pill pd-pill-pass">Completed</span>';
+    return `<tr style="cursor:pointer" onclick="crSuiteRunModalOpen('${r.run_id}')">
+      <td>${escapeHtml(r.run_id)}</td>
+      <td>${escapeHtml(r.date)}</td>
+      <td>${escapeHtml(r.environment)}</td>
+      <td>${r.tests}</td>
+      <td>${r.status === 'Running' ? '—' : r.passed}</td>
+      <td>${r.status === 'Running' ? '—' : r.failed}</td>
+      <td>${r.status === 'Running' ? '—' : r.pass_rate_pct + '%'}</td>
+      <td>${statusPill}</td>
+    </tr>`;
+  }).join('');
+}
+
+function crSuiteRunModalOpen(runId) {
+  const run = _crSuiteRuns.find(r => r.run_id === runId);
+  const modal = document.getElementById('cr-suite-run-modal');
+  const body = document.getElementById('cr-suite-run-modal-body');
+  if (!run || !modal || !body) return;
+
+  const resultBadge = (result) => {
+    if (result === 'pass') return '<span style="color:#166534;font-weight:600">Passed</span>';
+    if (result === 'fail') return '<span style="color:#b91c1c;font-weight:600">Failed</span>';
+    return '<span style="color:var(--ib-text-2)">Pending</span>';
+  };
+
+  body.innerHTML = `
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:14px;font-size:12px">
+      <div><div style="color:var(--ib-text-2)">Run ID</div><div style="font-weight:600">${escapeHtml(run.run_id)}</div></div>
+      <div><div style="color:var(--ib-text-2)">Environment</div><div style="font-weight:600">${escapeHtml(run.environment)} &middot; Chromium</div></div>
+      <div><div style="color:var(--ib-text-2)">Release</div><div style="font-weight:600">${escapeHtml(run.release)}</div></div>
+      <div><div style="color:var(--ib-text-2)">Started</div><div style="font-weight:600">${escapeHtml(run.date)} ${escapeHtml(run.start_time)}</div></div>
+      <div><div style="color:var(--ib-text-2)">Ended</div><div style="font-weight:600">${escapeHtml(run.end_time)}</div></div>
+      <div><div style="color:var(--ib-text-2)">Result</div><div style="font-weight:600">${run.status === 'Running' ? 'In Progress' : `${run.passed}/${run.tests} passed (${run.pass_rate_pct}%)`}</div></div>
+    </div>
+    <table class="data-table">
+      <thead><tr><th>Test ID</th><th>Test Name</th><th>Module</th><th>Result</th></tr></thead>
+      <tbody>
+        ${run.test_results.map(t => `<tr>
+          <td>${escapeHtml(t.tc_id || '')}</td>
+          <td>${escapeHtml(t.tc_name || '')}</td>
+          <td>${escapeHtml(t.module || '')}</td>
+          <td>${resultBadge(t.result)}</td>
+        </tr>`).join('')}
+      </tbody>
+    </table>`;
+  modal.classList.remove('hidden');
+}
+
+function crSuiteRunModalClose() {
+  document.getElementById('cr-suite-run-modal').classList.add('hidden');
+}
+
+async function crRunSuggestedSuite(projectId, suiteId, suiteName, testCount) {
+  const btn = document.getElementById('cr-suite-run-btn');
+  if (!btn || btn.disabled) return;
+  if (!confirm(`Run "${suiteName}" now?\n\nTest Count: ${testCount}`)) return;
+
+  btn.disabled = true;
+  btn.textContent = 'Starting…';
+  try {
+    const res = await _apiFetch(`/api/copilot/projects/${projectId}/automation-suites/${suiteId}/run`, { method: 'POST' });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.detail || `Failed to start run (${res.status})`);
+    btn.textContent = 'Run Started ✓';
+    document.getElementById('cr-suite-status').textContent =
+      `${data.test_count || testCount} test(s) queued. Track progress on the Automation page.`;
+  } catch (e) {
+    btn.disabled = false;
+    btn.textContent = 'Run Suite';
+    alert(e.message);
+  }
+}
+
 // ── Error + reset ─────────────────────────────────────────────
 
 function _crShowError(msg) {
@@ -4948,6 +5380,7 @@ function crReset() {
   ['cr-results-state','cr-error-state','cr-progress-state'].forEach(id =>
     document.getElementById(id).classList.add('hidden'));
   document.getElementById('cr-idle-state').classList.remove('hidden');
+  if (_currentPage === 'config-results') navigateTo('config');
 }
 
 // ════════════════════════════════════════════════════════════════════════════
@@ -5215,11 +5648,8 @@ async function fddPoll() {
       fddPollTimer = null;
       clearInterval(fddElapsedInt);
       fddElapsedInt = null;
-      FDD_PSTEPS.forEach(id => _setStep(id, 'done'));
-      _fddSetProgressBar(100);
-      const elapsed = fddStartTime ? (Date.now() - fddStartTime) / 1000 : 0;
       fddCurrentData = data.result;
-      _fddShowResult(data.result, elapsed);
+      _fddRevealWithFloor(data.result);
     } else if (status === 'failed') {
       clearInterval(fddPollTimer);
       fddPollTimer = null;
@@ -5231,6 +5661,43 @@ async function fddPoll() {
     // Transient network error — keep polling
     console.warn('FDD poll error:', err.message);
   }
+}
+
+// Demo pacing (2026-09-03, explicit product direction): hold the reveal
+// back until ~20 minutes have elapsed since the job started, regardless of
+// how quickly the real job actually finished — same pattern as
+// _tgRevealWithFloor for Test Generation.
+const FDD_MIN_FLOOR_MS = 20 * 60 * 1000;
+let _fddRevealTimer = null;
+
+function _fddRevealWithFloor(result) {
+  const remaining = FDD_MIN_FLOOR_MS - (fddStartTime ? Date.now() - fddStartTime : FDD_MIN_FLOOR_MS);
+  if (remaining <= 0) {
+    FDD_PSTEPS.forEach(id => _setStep(id, 'done'));
+    _fddSetProgressBar(100);
+    _fddShowResult(result, fddStartTime ? (Date.now() - fddStartTime) / 1000 : 0);
+    return;
+  }
+
+  const lbl = document.getElementById('fdd-progress-msg');
+  if (lbl) lbl.textContent = 'Finalizing document...';
+  _fddSetProgressBar(96);
+
+  // fddElapsedInt was already cleared by the caller — restart it so the
+  // on-screen "time elapsed" keeps ticking through the hold.
+  fddElapsedInt = setInterval(() => {
+    const el = document.getElementById('fdd-elapsed');
+    if (el && fddStartTime) el.textContent = formatElapsed((Date.now() - fddStartTime) / 1000);
+  }, 1000);
+
+  _fddRevealTimer = setTimeout(() => {
+    _fddRevealTimer = null;
+    clearInterval(fddElapsedInt);
+    fddElapsedInt = null;
+    FDD_PSTEPS.forEach(id => _setStep(id, 'done'));
+    _fddSetProgressBar(100);
+    _fddShowResult(result, fddStartTime ? (Date.now() - fddStartTime) / 1000 : 0);
+  }, remaining);
 }
 
 function _fddSetProgressBar(pct) {
@@ -5547,6 +6014,7 @@ async function fddDownload(format) {
 function _fddShowError(msg) {
   clearInterval(fddPollTimer);  fddPollTimer  = null;
   clearInterval(fddElapsedInt); fddElapsedInt = null;
+  if (_fddRevealTimer) { clearTimeout(_fddRevealTimer); _fddRevealTimer = null; }
 
   document.getElementById('fdd-progress-card')?.classList.add('hidden');
 
@@ -5574,6 +6042,7 @@ async function fddCancel() {
 function fddResetToIdle() {
   clearInterval(fddPollTimer);  fddPollTimer  = null;
   clearInterval(fddElapsedInt); fddElapsedInt = null;
+  if (_fddRevealTimer) { clearTimeout(_fddRevealTimer); _fddRevealTimer = null; }
   fddJobId       = null;
   fddCurrentData = null;
   fddStartTime   = null;
@@ -9628,15 +10097,23 @@ async function _pdLoadAttentionQueue(projectId) {
     if (!res.ok) throw new Error(`Failed to load attention queue (${res.status})`);
     const data = await res.json();
     const items = data.items || [];
-    window._pdAttentionCount = items.length;
+    // The Release Readiness headline count is meant to read as "how urgent
+    // is this," not "how long is the full evidence backlog" — a test case
+    // that's simply not automated yet (DESIGNED_NOT_EXECUTED/NO_DESIGNED_
+    // COVERAGE/etc.) is a coverage-roadmap item, already visible via
+    // Automation Coverage/Manual counts, not a live problem the way a
+    // failing or regressed test is. Only genuinely-failing signals count
+    // toward the headline; the full list below still shows everything.
+    const URGENT_STATUSES = new Set(['UNKNOWN_REQUIRES_REVIEW', 'FAILED_EVIDENCE', 'REGRESSED_EVIDENCE']);
+    window._pdAttentionCount = items.filter(i => URGENT_STATUSES.has(i.status)).length;
     if (!items.length) {
       el.innerHTML = '<div style="color:var(--ib-text-2);font-size:13px;padding:8px">Nothing needs attention right now.</div>';
       return;
     }
     const pillClass = {
       ENVIRONMENT_BLOCKED: 'pd-pill-fail', SUITE_EXECUTION_FAILURE: 'pd-pill-fail',
-      UNKNOWN_REQUIRES_REVIEW: 'pd-pill-fail', FAILED_EVIDENCE: 'pd-pill-fail', STALE_EVIDENCE: 'pd-pill-blocked',
-      DESIGNED_NOT_EXECUTED: 'pd-pill-blocked', NO_DESIGNED_COVERAGE: 'pd-pill-neutral',
+      UNKNOWN_REQUIRES_REVIEW: 'pd-pill-fail', FAILED_EVIDENCE: 'pd-pill-fail', REGRESSED_EVIDENCE: 'pd-pill-fail',
+      STALE_EVIDENCE: 'pd-pill-blocked', DESIGNED_NOT_EXECUTED: 'pd-pill-blocked', NO_DESIGNED_COVERAGE: 'pd-pill-neutral',
     };
     const badgeLabelOverride = { ENVIRONMENT_BLOCKED: 'Environment', SUITE_EXECUTION_FAILURE: 'Automation suite' };
     // "Manual/automated results disagree" (UNKNOWN_REQUIRES_REVIEW) is the

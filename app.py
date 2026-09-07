@@ -4508,13 +4508,29 @@ async def review_config_workbook(
                 _build_config_diff_section, version_diff, test_impact
             )
 
+        # What's New in this release (features + AI capabilities) — reuses the
+        # existing release_whats_new.py catalog (data/release_features/{release}.json
+        # + KNOWN_AI_AGENTS_BY_RELEASE), never a fresh LLM call. Whole-release
+        # scope, not filtered to this workbook's module, since a config change
+        # in one area can be affected by mandatory features anywhere. Computed
+        # before the Excel build so that output can include the same sheet.
+        release_whats_new = None
+        try:
+            from core.release_whats_new import get_release_catalog
+            release_whats_new = await asyncio.to_thread(
+                get_release_catalog, workbook_data["oracle_release"]
+            )
+        except Exception as _rwn_err:
+            logger.warning("[ConfigReview] Release What's New lookup skipped: %s", _rwn_err)
+
         # Build Excel + Word output files
         import traceback as _tb
         excel_path, word_path = None, None
         excel_error, word_error = None, None
         try:
             excel_path = await asyncio.to_thread(
-                build_config_excel, workbook_data, validation, test_cases, impact, str(OUTPUT_DIR)
+                build_config_excel, workbook_data, validation, test_cases, impact, str(OUTPUT_DIR),
+                release_whats_new,
             )
         except Exception as ex:
             excel_error = f"{type(ex).__name__}: {ex}"
@@ -4572,6 +4588,7 @@ async def review_config_workbook(
             "word_error": word_error,
             "version_diff": version_diff,
             "test_impact": test_impact,
+            "release_whats_new": release_whats_new,
         })
 
     except HTTPException:
