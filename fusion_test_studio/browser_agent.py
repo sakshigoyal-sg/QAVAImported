@@ -571,6 +571,57 @@ class _ManagedBrowserPlaybackDriver:
                     raise
                 self.page.wait_for_timeout(150)
 
+    def _resolve_and_drag(self, step):
+        """Resolve both ends of a DRAG_AND_DROP step within ONE shared
+        deadline (step.timeout_seconds total, not doubled), then perform the
+        drag via Playwright's native drag_to() -- no manual pointer-event
+        simulation, matching how the extension only captures native HTML5
+        drag-and-drop. Fails closed naming which side failed; drag_to() is
+        never called unless BOTH locators resolved -- no partial drag.
+        """
+        deadline = time.monotonic() + max(0.1, float(step.timeout_seconds))
+        try:
+            remaining = max(0.1, deadline - time.monotonic())
+            source, source_candidate, source_index, source_count = self._resolve_recorded_locator(
+                step.locator_candidates, remaining, step.frame_path)
+        except Exception as exc:
+            raise RuntimeError(f"drag source could not be resolved: {exc}") from exc
+        try:
+            remaining = max(0.1, deadline - time.monotonic())
+            target, _target_candidate, _target_index, _target_count = self._resolve_recorded_locator(
+                step.target_locator_candidates, remaining, step.frame_path)
+        except Exception as exc:
+            raise RuntimeError(f"drag target could not be resolved: {exc}") from exc
+        source.drag_to(target, timeout=5000)
+        return source_candidate, source_index, source_count
+
+    def _resolve_and_multi_select(self, step):
+        """Resolve ALL N locators (first from locator_candidates, the rest
+        from additional_targets) in a read-only first pass -- if any single
+        one fails, no click has happened yet. Only after every locator
+        resolves does a second pass click each one, in order. This two-pass
+        split is what makes "no partial selection" structural rather than
+        best-effort: a version that clicked as it resolved could leave 2 of 3
+        checkboxes checked on a mid-sequence failure, which is worse than no
+        selection at all for a caller about to fire a bulk DELETE/APPROVE on
+        whatever ended up selected.
+        """
+        deadline = time.monotonic() + max(0.1, float(step.timeout_seconds))
+        bundles = [step.locator_candidates] + list(step.additional_targets)
+        resolved = []
+        for index, bundle in enumerate(bundles):
+            remaining = max(0.1, deadline - time.monotonic())
+            try:
+                locator, candidate, candidate_index, count = self._resolve_recorded_locator(
+                    bundle, remaining, step.frame_path)
+            except Exception as exc:
+                raise RuntimeError(f"multi-select target {index + 1} of {len(bundles)} could not be resolved: {exc}") from exc
+            resolved.append((locator, candidate, candidate_index, count))
+        for locator, _candidate, _candidate_index, _count in resolved:
+            locator.click(timeout=5000)
+        _first_locator, first_candidate, first_index, first_count = resolved[0]
+        return first_candidate, first_index, first_count
+
     # Same interactive-element set the extension/managed-recorder capture
     # scripts already listen on -- reused here so rediscovery yields the same
     # kind of signal build_locator_candidates() was designed for, not a
@@ -730,17 +781,30 @@ class _ManagedBrowserPlaybackDriver:
                 duration_ms = (time.monotonic() - start) * 1000
                 return StepResult(step.step_id, "PASSED", "navigation", f"Opened {host}", screenshot, duration_ms)
             healed_this_step = False
-            try:
-                candidate_used, candidate_index, original_count = self._resolve_and_act(step)[1:]
-            except Exception as exc:
-                proposal = self._attempt_healing(step, str(exc)[:300])
-                if not proposal or proposal.disposition != "RUNTIME_RECOVERY":
-                    raise
-                scope = self._frame_scope(step.frame_path)
-                locator = self._locator(proposal.candidate, scope)
-                self._perform_action(step, locator, step.value_binding.value or "")
-                candidate_used, candidate_index, original_count = proposal.candidate, 0, 1
-                healed_this_step = True
+            if step.action == "DRAG_AND_DROP":
+                # No healing fallback here yet -- _attempt_healing/
+                # propose_healing and the RUNTIME_RECOVERY branch below are
+                # shaped for a single resolved locator, and DRAG_AND_DROP
+                # has two. A failure here flows straight to execute()'s
+                # outer except (below) as an ordinary FAILED step.
+                candidate_used, candidate_index, original_count = self._resolve_and_drag(step)
+            elif step.action == "MULTI_SELECT":
+                # Also no healing fallback -- multi-select healing across N
+                # independent targets is a larger, separate scope decision,
+                # not attempted here. Same outer-except fail path as above.
+                candidate_used, candidate_index, original_count = self._resolve_and_multi_select(step)
+            else:
+                try:
+                    candidate_used, candidate_index, original_count = self._resolve_and_act(step)[1:]
+                except Exception as exc:
+                    proposal = self._attempt_healing(step, str(exc)[:300])
+                    if not proposal or proposal.disposition != "RUNTIME_RECOVERY":
+                        raise
+                    scope = self._frame_scope(step.frame_path)
+                    locator = self._locator(proposal.candidate, scope)
+                    self._perform_action(step, locator, step.value_binding.value or "")
+                    candidate_used, candidate_index, original_count = proposal.candidate, 0, 1
+                    healed_this_step = True
             if len(self.policy_violations) > violations_before:
                 raise SecurityPolicyError(f"navigation to {self.policy_violations[-1]} was blocked")
             recovered = candidate_index > 0 or original_count > 1
