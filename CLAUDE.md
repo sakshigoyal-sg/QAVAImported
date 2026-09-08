@@ -654,7 +654,8 @@ highest-leverage gaps:
   never retried at any position.
 
 **Known limitations, this pass**: no drag-and-drop or multi-select step
-type (both common in Fusion — Kanban-style approval boards, multi-row bulk
+type **(closed — see the 2026-09 drag-and-drop & multi-select pass below)**
+(both common in Fusion — Kanban-style approval boards, multi-row bulk
 actions — neither has an `ALLOWED_ACTIONS` entry); no visual/pixel
 regression diffing (still, as above); closed-shadow-DOM traversal and
 iframe depth >2 (still, as above); no cross-browser or parallel execution
@@ -669,6 +670,73 @@ causing incorrect behavior, but isn't as robust as it could be. All logged
 as real gaps from the UX evaluation, not attempted in this pass to keep it
 scoped — see `.claude/plans/crystalline-drifting-sloth.md` for the full
 evaluation and the explicit backlog.
+
+**2026-09 drag-and-drop & multi-select step-type pass** — the first backlog
+item from the UX hardening pass above. Both step types were previously
+impossible to record or play back at all (`ALLOWED_ACTIONS` had no entry for
+either). Seven additive units:
+
+- **Schema** — `SemanticStep` gains `target_locator_candidates` (the
+  `DRAG_AND_DROP` drop target; `locator_candidates` continues to mean the
+  drag source) and `additional_targets` (a list of locator-candidate bundles,
+  one per `MULTI_SELECT` element after the first). `RecordingEvent` gains a
+  `target_role`/`target_name`/`target_label`/`target_attributes` quartet used
+  only by `DRAG_AND_DROP` capture. Every field defaults empty, so existing
+  single-target steps and stored flows round-trip unchanged; a fail-closed
+  cross-check rejects the new fields being populated on the wrong action.
+- **Extension capture** (`content.js`) — new `dragstart`/`drop`/`dragend`
+  listeners paired via a single module-scoped slot (HTML5 drag is
+  one-at-a-time per spec). A cancelled drag (`dragstart` → `dragend`, no
+  `drop`) sends nothing — fail-closed. Captures **native HTML5
+  drag-and-drop only** (a `draggable` element plus native events); Oracle
+  Redwood's `oj-list-view`/table row-reorder generally use native DnD, but a
+  custom pointer/mousedown-based drag simulation is not captured — a known,
+  documented gap, not attempted via pointer-event simulation. `MULTI_SELECT`
+  has no dedicated capture: it's synthesized post-hoc (see below), so
+  `content.js` needed no new listener for it.
+- **Playback** (`browser_agent.py`) — `_resolve_and_drag()` resolves source
+  then target within one shared step timeout (not doubled), naming which
+  side failed on error, and never calls Playwright's native `drag_to()`
+  unless both resolved. `_resolve_and_multi_select()` resolves **all** N
+  locators in a read-only first pass before clicking any of them — a
+  resolution failure partway through means zero clicks happened, never a
+  partial selection (worse than none for a caller about to fire a bulk
+  DELETE/APPROVE on whatever ended up selected).
+- **Healing, both sides of a drag** — `HealingProposal`/`propose_healing()`
+  gain a `side` param (`"source"` default, `"target"` for a drop-target
+  failure) — audit/routing metadata only, never affects confidence or
+  disposition. `_resolve_and_drag()` owns its own healing fallback for
+  either side; `manager.py`'s `locator_healing_events` table gains a `side`
+  column (migrated, defaulted `'source'`) and `review_healing_event()`
+  branches on it to append an approved candidate into the correct locator
+  field (`locator_candidates` vs. `target_locator_candidates`), never the
+  wrong one. `MULTI_SELECT` gets no healing wrapping at all — a larger,
+  separate scope decision not attempted here (see backlog below).
+- **Multi-select is a post-hoc Studio merge, not live-captured** — during
+  recording, each checkbox click is an ordinary `CLICK` step (zero
+  extension changes for capture). In Studio review, selecting 2+ contiguous
+  `CLICK` steps and clicking "Combine into multi-select"
+  (`TestManager.combine_into_multi_select()`, `POST
+  /api/cases/{case_id}/combine-multi-select`) merges them into one
+  `MULTI_SELECT` step, demoting `READY`→`DRAFT` the same way healing
+  approval already does. Deliberately **terminal**: a selection containing
+  any non-`CLICK` step — including an existing `MULTI_SELECT` step — is
+  rejected outright; to change a selection, delete and re-combine from
+  scratch rather than adding a second, incremental-mutation code path. The
+  Studio checkbox/button gating is convenience only; the manager call is
+  the actual enforcement, same principle `readiness_errors()` already
+  applies to the Run button.
+
+**Known limitations, this pass**: multi-select healing is out of scope
+(drag-and-drop healing covers both sides, but a multi-select's several
+independent targets are not — logged, not attempted); drag-and-drop capture
+is native-HTML5-only, a custom pointer-based drag simulation is not
+captured; a `MULTI_SELECT` merge cannot be extended or un-merged in place
+(delete and re-combine instead); every other backlog item from the 2026-09
+UX hardening pass above (visual/pixel regression diffing, closed-shadow-DOM
+traversal, iframe depth >2, parallel/cross-browser execution, CI
+integration, environment-variable substitution, full ADF locator library)
+remains open and unattempted.
 
 ---
 
