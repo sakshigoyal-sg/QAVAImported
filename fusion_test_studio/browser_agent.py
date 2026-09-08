@@ -353,7 +353,7 @@ class ManagedRecorderAgent:
     def playback(self, flow_payload: Dict[str, Any], allowed_hosts: List[str], headless: bool = True,
                  enable_healing: bool = False, production_environment: bool = False,
                  approved_for_sensitive_actions: bool = False,
-                 data_table: Optional[List[Dict[str, str]]] = None) -> Dict[str, Any]:
+                 data_table: Optional[List[Dict[str, str]]] = None, browser_type: str = "chromium") -> Dict[str, Any]:
         if self._session_id:
             raise RuntimeError("finish the active recording before execution")
         flow = flow_from_dict(flow_payload)
@@ -361,11 +361,13 @@ class ManagedRecorderAgent:
         if storage_state is None:
             self._ephemeral_storage_state = None
         driver = _ManagedBrowserPlaybackDriver(allowed_hosts, headless, storage_state,
-                                                enable_healing=enable_healing, production_environment=production_environment)
+                                                enable_healing=enable_healing, production_environment=production_environment,
+                                                browser_type=browser_type)
         try:
             result = run_flow(flow, driver, approved_for_sensitive_actions=approved_for_sensitive_actions,
                                data_table=data_table)
             result["mode"] = "MANAGED_BROWSER"
+            result["browser"] = browser_type
             result["visited_hosts"] = driver.visited_hosts
             result["healing_events"] = [self._serialize_healing_proposal(p) for p in result.get("healing_events", [])]
             return result
@@ -390,13 +392,25 @@ class ManagedRecorderAgent:
             self._allowed_hosts = []
 
 
+SUPPORTED_BROWSER_TYPES = {"chromium", "firefox", "webkit"}
+
+
 class _ManagedBrowserPlaybackDriver:
     def __init__(self, allowed_hosts: List[str], headless: bool, storage_state: Optional[Dict[str, Any]] = None,
-                 enable_healing: bool = False, production_environment: bool = False):
+                 enable_healing: bool = False, production_environment: bool = False, browser_type: str = "chromium"):
+        # Playback/execution only -- recording (ManagedRecorderAgent above, and
+        # the separate browser-extension path) stays Chromium-only: recording
+        # is about building good locators against one reference browser, not
+        # about exercising cross-browser compatibility. Nothing in this driver
+        # relies on a Chromium-only API -- launch/new_context/route/Locator/
+        # FrameLocator are identical across chromium/firefox/webkit in
+        # Playwright's sync API.
+        if browser_type not in SUPPORTED_BROWSER_TYPES:
+            raise ValueError(f"unsupported browser_type {browser_type!r}; must be one of {sorted(SUPPORTED_BROWSER_TYPES)}")
         from playwright.sync_api import sync_playwright
         self.allowed_hosts = allowed_hosts
         self.runtime = sync_playwright().start()
-        self.browser = self.runtime.chromium.launch(headless=headless)
+        self.browser = getattr(self.runtime, browser_type).launch(headless=headless)
         self.context = self.browser.new_context(storage_state=storage_state)
         self.policy_violations: List[str] = []
         self.context.route("**/*", self._route_request)

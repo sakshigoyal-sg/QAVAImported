@@ -802,3 +802,37 @@ class RecorderAgentTests(unittest.TestCase):
             self.assertIn("ORDER-9001", str(agent.last_completion()))
         finally:
             agent.close()
+
+    def test_playback_resolves_a_recorded_click_on_firefox(self):
+        driver = _ManagedBrowserPlaybackDriver(["example.com"], headless=True, browser_type="firefox")
+        try:
+            driver.page.set_content('<a href="#enterprise">Enterprise</a>')
+            step = SemanticStep(
+                "step_020", 20, "CLICK", "Select Enterprise", "auto.enterprise",
+                [LocatorCandidate("role", "link:Enterprise", .9, .9, .9, "recorded")],
+                review_required=False, confidence=.9,
+            )
+            result = driver.execute(step)
+            self.assertEqual(result.status, "PASSED")
+            self.assertEqual(driver.page.url.split("#")[-1], "enterprise")
+        finally:
+            driver.close()
+
+    def test_playback_resolves_a_recorded_click_on_webkit(self):
+        driver = _ManagedBrowserPlaybackDriver(["example.com"], headless=True, browser_type="webkit")
+        try:
+            driver.page.set_content('<a href="#enterprise">Enterprise</a>')
+            step = SemanticStep(
+                "step_021", 21, "CLICK", "Select Enterprise", "auto.enterprise",
+                [LocatorCandidate("role", "link:Enterprise", .9, .9, .9, "recorded")],
+                review_required=False, confidence=.9,
+            )
+            result = driver.execute(step)
+            self.assertEqual(result.status, "PASSED")
+            self.assertEqual(driver.page.url.split("#")[-1], "enterprise")
+        finally:
+            driver.close()
+
+    def test_unsupported_browser_type_is_rejected_clearly(self):
+        with self.assertRaisesRegex(ValueError, "unsupported browser_type"):
+            _ManagedBrowserPlaybackDriver(["example.com"], headless=True, browser_type="netscape")

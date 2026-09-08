@@ -15,7 +15,7 @@ from .playback import readiness_errors
 from .extension_bridge import ExtensionBridge, ExtensionBridgeError
 from .healing import HealingProposal
 from .contracts import LocatorCandidate as _LocatorCandidate
-from .browser_agent import EVIDENCE_ROOT
+from .browser_agent import EVIDENCE_ROOT, SUPPORTED_BROWSER_TYPES
 
 DB=os.environ.get('FUSION_STUDIO_DB',os.path.join(tempfile.gettempdir(),'fusion-test-studio.db'))
 ALLOWED_RECORDING_HOSTS=[h.strip().casefold() for h in os.environ.get('FUSION_STUDIO_ALLOWED_HOSTS','').split(',') if h.strip()]
@@ -31,6 +31,7 @@ class PlanIn(BaseModel): project:str;name:str;release:str;environment:str;suite_
 class RunIn(BaseModel):
  project:str;selected:Optional[List[str]]=None;confirm_sensitive_actions:bool=False
  data_table:Optional[List[Dict[str,str]]]=Field(default=None,max_length=200)
+ browser:str='chromium'
 class ReportIn(BaseModel): project:str;run_ids:List[str];approved_by:str
 class RecordingStartIn(BaseModel):
  project:str;start_url:str;headless:bool=False
@@ -148,14 +149,15 @@ def combine_multi_select(case_id:str,body:CombineStepsIn):
  except KeyError as e:raise HTTPException(404,str(e))
  except ValueError as e:raise HTTPException(422,str(e))
 @app.post('/api/cases/{case_id}/execute',status_code=201)
-def execute_case(case_id:str,project:str,headless:bool=True,confirm_sensitive_actions:bool=False):
+def execute_case(case_id:str,project:str,headless:bool=True,confirm_sensitive_actions:bool=False,browser:str='chromium'):
  if not ALLOWED_RECORDING_HOSTS:raise HTTPException(503,'No approved execution environment is configured')
+ if browser not in SUPPORTED_BROWSER_TYPES:raise HTTPException(422,f"browser must be one of {sorted(SUPPORTED_BROWSER_TYPES)}")
  try:
   case=manager.case(project,case_id);flow=flow_from_dict(case['flow'])
   result=manager.run_case(project,case_id,lambda _case:recorder_worker.call(
    'playback',flow.to_dict(),ALLOWED_RECORDING_HOSTS,headless,
    enable_healing=ENABLE_LOCATOR_HEALING,production_environment=PRODUCTION_ENVIRONMENT,
-   approved_for_sensitive_actions=confirm_sensitive_actions,timeout=300))
+   approved_for_sensitive_actions=confirm_sensitive_actions,browser_type=browser,timeout=300))
   for entry in result.get('results',[]):
    _persist_healing_events(project,case_id,result.get('id',''),entry.get('healing_events'))
   return result
@@ -172,12 +174,14 @@ def plan(body:PlanIn):
 @app.post('/api/plans/{plan_id}/runs',status_code=201)
 def run(plan_id:str,body:RunIn):
  if not ALLOWED_RECORDING_HOSTS:raise HTTPException(503,'No approved execution environment is configured')
+ if body.browser not in SUPPORTED_BROWSER_TYPES:raise HTTPException(422,f"browser must be one of {sorted(SUPPORTED_BROWSER_TYPES)}")
  def execute(case):
   if case['status']!='READY':raise ValueError('test case is not READY')
   flow=flow_from_dict(case['flow'])
   return recorder_worker.call('playback',flow.to_dict(),ALLOWED_RECORDING_HOSTS,True,
    enable_healing=ENABLE_LOCATOR_HEALING,production_environment=PRODUCTION_ENVIRONMENT,
-   approved_for_sensitive_actions=body.confirm_sensitive_actions,data_table=body.data_table,timeout=300)
+   approved_for_sensitive_actions=body.confirm_sensitive_actions,data_table=body.data_table,
+   browser_type=body.browser,timeout=300)
  try:
   result=manager.run(body.project,plan_id,execute,body.selected)
   for entry in result.get('results',[]):
