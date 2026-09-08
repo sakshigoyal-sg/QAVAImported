@@ -29,6 +29,14 @@ EVIDENCE_ROOT = os.environ.get(
     "FUSION_STUDIO_EVIDENCE_DIR", os.path.join(tempfile.gettempdir(), "fusion-test-studio-evidence")
 )
 
+# Playback-side bound on nested-iframe depth. Capture (content.js/CAPTURE_SCRIPT) and
+# contracts.py's FRAME_PATH_RE are already unbounded -- this is the only place depth is
+# capped, and the cap is a chosen constant, not a structural Playwright limit (FrameLocator
+# chains arbitrarily deep). No known real Oracle Fusion page nests iframes anywhere close to
+# this deep; a generous-but-still-bounded cap keeps the fail-closed philosophy (a
+# pathological/malformed frame_path still fails clearly) rather than resolving unbounded depth.
+MAX_FRAME_DEPTH = 5
+
 
 CAPTURE_SCRIPT = r"""
 (() => {
@@ -417,15 +425,15 @@ class _ManagedBrowserPlaybackDriver:
         """Resolve a recorded frame_path ("" = main frame, "0/2" = frame 2 nested
         inside frame 0) to a Page/FrameLocator scope. Playwright's Page and
         FrameLocator expose the same get_by_*/locator surface, so callers can
-        treat the return value uniformly. Depth beyond 2 is refused outright --
-        never silently guessed -- since arbitrarily-nested-iframe playback needs
-        its own review, not a best-effort chain.
+        treat the return value uniformly. Depth beyond MAX_FRAME_DEPTH is refused
+        outright -- never silently guessed -- since arbitrarily-nested-iframe
+        playback needs its own review, not a best-effort chain.
         """
         if not frame_path:
             return self.page
         segments = frame_path.split("/")
-        if len(segments) > 2:
-            raise RuntimeError(f"nested frame depth {len(segments)} beyond 2 is not supported for playback; step requires manual review")
+        if len(segments) > MAX_FRAME_DEPTH:
+            raise RuntimeError(f"nested frame depth {len(segments)} beyond {MAX_FRAME_DEPTH} is not supported for playback; step requires manual review")
         scope = self.page
         for segment in segments:
             if not segment.isdigit():
@@ -443,7 +451,7 @@ class _ManagedBrowserPlaybackDriver:
         if not frame_path:
             return self.page.main_frame
         segments = frame_path.split("/")
-        if len(segments) > 2:
+        if len(segments) > MAX_FRAME_DEPTH:
             return None
         frame = self.page.main_frame
         for segment in segments:

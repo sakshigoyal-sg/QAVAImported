@@ -188,18 +188,57 @@ class RecorderAgentTests(unittest.TestCase):
         finally:
             driver.close()
 
-    def test_frame_depth_beyond_two_fails_closed_with_a_clear_error(self):
+    def test_frame_depth_beyond_the_configured_max_fails_closed_with_a_clear_error(self):
         driver = _ManagedBrowserPlaybackDriver(["example.com"], headless=True)
         try:
             driver.page.set_content('<a href="#x">X</a>')
             step = SemanticStep(
                 "step_010", 10, "CLICK", "Select X", "auto.x",
                 [LocatorCandidate("attribute", "href=#x", .84, .86, .82, "recorded href")],
-                review_required=False, confidence=.9, frame_path="0/1/2", timeout_seconds=1,
+                review_required=False, confidence=.9, frame_path="0/1/2/3/4/5", timeout_seconds=1,
             )
             result = driver.execute(step)
             self.assertEqual(result.status, "FAILED")
             self.assertIn("nested frame depth", result.message)
+        finally:
+            driver.close()
+
+    def test_frame_depth_of_three_resolves_now_that_the_cap_was_raised(self):
+        """The depth-2 cap was arbitrary on the playback side only -- capture and
+        contracts.py already recorded/accepted arbitrary depth. Proves the raised
+        MAX_FRAME_DEPTH actually resolves a real 3-level-nested iframe, not just
+        that the old cap's error message changed."""
+        driver = _ManagedBrowserPlaybackDriver(["example.com"], headless=True)
+        try:
+            driver.page.set_content(
+                '<div id="host"></div>'
+                '<script>'
+                '(function() {'
+                '  let container = document.getElementById("host");'
+                '  for (let i = 0; i < 3; i++) {'
+                '    const iframe = document.createElement("iframe");'
+                '    container.appendChild(iframe);'
+                '    iframe.contentDocument.open();'
+                '    if (i < 2) {'
+                '      iframe.contentDocument.write(\'<div id="inner-host"></div>\');'
+                '      iframe.contentDocument.close();'
+                '      container = iframe.contentDocument.getElementById("inner-host");'
+                '    } else {'
+                '      iframe.contentDocument.write(\'<a href="#registration">Registration Forms</a>\');'
+                '      iframe.contentDocument.close();'
+                '    }'
+                '  }'
+                '})();'
+                '</script>'
+            )
+            driver.page.wait_for_timeout(200)
+            step = SemanticStep(
+                "step_011", 11, "CLICK", "Select Registration Forms", "auto.registration_forms",
+                [LocatorCandidate("attribute", "href=#registration", .84, .86, .82, "recorded href")],
+                review_required=False, confidence=.9, frame_path="0/0/0",
+            )
+            result = driver.execute(step)
+            self.assertEqual(result.status, "PASSED")
         finally:
             driver.close()
 
