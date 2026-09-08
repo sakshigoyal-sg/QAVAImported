@@ -182,6 +182,88 @@ class TM0Tests(unittest.TestCase):
         rebuilt = flow_from_dict(original.to_dict())
         self.assertEqual(rebuilt.to_dict(), original.to_dict())
 
+    def test_drag_and_drop_step_round_trips_with_target_locator_candidates(self):
+        candidate = LocatorCandidate("role", "button:Submit", 0.9, 0.9, 0.9, "role match")
+        target = LocatorCandidate("attribute", "data-testid=column-in-progress", 0.9, 0.9, 0.9, "test id match")
+        f = flow()
+        step = f.steps[0]
+        object.__setattr__(step, "action", "DRAG_AND_DROP")
+        object.__setattr__(step, "locator_candidates", [candidate])
+        object.__setattr__(step, "target_locator_candidates", [target])
+        rebuilt = flow_from_dict(f.to_dict())
+        self.assertEqual(rebuilt.steps[0].target_locator_candidates[0].value, "data-testid=column-in-progress")
+        self.assertEqual(rebuilt.to_dict(), f.to_dict())
+
+    def test_drag_and_drop_step_without_target_locators_is_rejected(self):
+        candidate = LocatorCandidate("role", "button:Submit", 0.9, 0.9, 0.9, "role match")
+        f = flow()
+        step = f.steps[0]
+        object.__setattr__(step, "action", "DRAG_AND_DROP")
+        object.__setattr__(step, "locator_candidates", [candidate])
+        with self.assertRaises(ContractError):
+            f.validate()
+
+    def test_multi_select_step_round_trips_with_additional_targets(self):
+        first = LocatorCandidate("attribute", "data-testid=row-1-select", 0.9, 0.9, 0.9, "test id match")
+        second = LocatorCandidate("attribute", "data-testid=row-2-select", 0.9, 0.9, 0.9, "test id match")
+        third = LocatorCandidate("attribute", "data-testid=row-3-select", 0.9, 0.9, 0.9, "test id match")
+        f = flow()
+        step = f.steps[0]
+        object.__setattr__(step, "action", "MULTI_SELECT")
+        object.__setattr__(step, "locator_candidates", [first])
+        object.__setattr__(step, "additional_targets", [[second], [third]])
+        rebuilt = flow_from_dict(f.to_dict())
+        self.assertEqual(len(rebuilt.steps[0].additional_targets), 2)
+        self.assertEqual(rebuilt.steps[0].additional_targets[1][0].value, "data-testid=row-3-select")
+        self.assertEqual(rebuilt.to_dict(), f.to_dict())
+
+    def test_multi_select_step_without_additional_targets_is_rejected(self):
+        candidate = LocatorCandidate("attribute", "data-testid=row-1-select", 0.9, 0.9, 0.9, "test id match")
+        f = flow()
+        step = f.steps[0]
+        object.__setattr__(step, "action", "MULTI_SELECT")
+        object.__setattr__(step, "locator_candidates", [candidate])
+        with self.assertRaises(ContractError):
+            f.validate()
+
+    def test_target_locator_candidates_rejected_on_a_non_drag_action(self):
+        target = LocatorCandidate("attribute", "data-testid=column-in-progress", 0.9, 0.9, 0.9, "test id match")
+        f = flow()
+        object.__setattr__(f.steps[0], "target_locator_candidates", [target])
+        with self.assertRaises(ContractError):
+            f.validate()
+
+    def test_additional_targets_rejected_on_a_non_multi_select_action(self):
+        target = LocatorCandidate("attribute", "data-testid=row-2-select", 0.9, 0.9, 0.9, "test id match")
+        f = flow()
+        object.__setattr__(f.steps[0], "additional_targets", [[target]])
+        with self.assertRaises(ContractError):
+            f.validate()
+
+    def test_drag_and_drop_recording_event_requires_a_captured_drop_target(self):
+        drag_event = event(action="DRAG_AND_DROP")
+        with self.assertRaises(ContractError):
+            drag_event.validate()
+
+    def test_drag_and_drop_recording_event_with_target_fields_validates(self):
+        drag_event = RecordingEvent(
+            event_id="event-1", session_id="session-1", sequence=1,
+            event_type="DRAG_AND_DROP", page_title="Kanban Board",
+            url_pattern="/fscmUI/*", ui_profile="REDWOOD", element_role="listitem",
+            element_name="Card 1", element_label="Card 1",
+            attributes={"data-testid": "card-1"},
+            target_role="region", target_name="In Progress", target_label="In Progress column",
+            target_attributes={"data-testid": "column-in-progress"},
+        )
+        drag_event.validate()
+
+    def test_target_fields_rejected_on_a_non_drag_recording_event(self):
+        click_event = event(action="CLICK")
+        object.__setattr__(click_event, "target_role", "region")
+        object.__setattr__(click_event, "target_attributes", {"data-testid": "column-in-progress"})
+        with self.assertRaises(ContractError):
+            click_event.validate()
+
     def test_legacy_recorded_navigation_recovers_url_from_description(self):
         payload = flow().to_dict()
         payload["steps"][0]["action"] = "NAVIGATE"

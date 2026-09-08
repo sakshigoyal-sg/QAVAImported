@@ -11,6 +11,7 @@ ALLOWED_ACTIONS = {
     "NAVIGATE", "CLICK", "ENTER_TEXT", "SELECT_VALUE", "SELECT_ROW",
     "UPLOAD_FILE", "WAIT_FOR", "ASSERT_VALUE", "ASSERT_VISIBLE",
     "EXTRACT_VALUE", "SUBMIT", "APPROVE", "REJECT", "DELETE", "CANCEL",
+    "DRAG_AND_DROP", "MULTI_SELECT",
 }
 SENSITIVE_ACTIONS = {"SUBMIT", "APPROVE", "REJECT", "DELETE", "CANCEL"}
 VALUE_CLASSES = {
@@ -113,6 +114,15 @@ class RecordingEvent:
     ancestor_context: List[str] = field(default_factory=list)
     bounding_box: Optional[Dict[str, float]] = None
     row_context: Optional[Dict[str, Any]] = None
+    # DRAG_AND_DROP only -- the drop-target element, captured symmetrically
+    # to the element_role/element_name/element_label/attributes quartet
+    # above (which for a DRAG_AND_DROP event describes the drag SOURCE).
+    # Every other event type must leave these empty -- validated below --
+    # so this is purely additive for every pre-existing event type.
+    target_role: str = ""
+    target_name: str = ""
+    target_label: str = ""
+    target_attributes: Dict[str, str] = field(default_factory=dict)
 
     def validate(self) -> None:
         if not self.event_id or not self.session_id or self.sequence < 0:
@@ -132,6 +142,12 @@ class RecordingEvent:
                 if isinstance(value, bool) or not isinstance(value, (int, float)) or not -100000 <= value <= 100000:
                     raise ContractError("invalid bounding box value")
         _validate_row_context(self.row_context)
+        has_target = bool(self.target_role or self.target_name or self.target_label or self.target_attributes)
+        if self.event_type == "DRAG_AND_DROP":
+            if not self.target_role or not self.target_attributes:
+                raise ContractError("DRAG_AND_DROP requires a captured drop target")
+        elif has_target:
+            raise ContractError("target_* fields are only valid on a DRAG_AND_DROP event")
 
 
 @dataclass(frozen=True)
@@ -152,6 +168,15 @@ class SemanticStep:
     page_url: str = ""
     ancestor_context: List[str] = field(default_factory=list)
     row_context: Optional[Dict[str, Any]] = None
+    # DRAG_AND_DROP only -- the drop-target's own ranked locator candidates.
+    # locator_candidates (above) continues to mean the drag SOURCE for this
+    # action, unchanged in meaning for every other action.
+    target_locator_candidates: List[LocatorCandidate] = field(default_factory=list)
+    # MULTI_SELECT only -- one locator-candidate bundle per selected element
+    # AFTER the first (the first element's candidates live in
+    # locator_candidates, so the existing "interactive steps require
+    # locator_candidates" check below already covers it for free).
+    additional_targets: List[List[LocatorCandidate]] = field(default_factory=list)
 
     def validate(self) -> None:
         if self.action not in ALLOWED_ACTIONS:
@@ -173,6 +198,25 @@ class SemanticStep:
         if len(self.ancestor_context) > 3 or any(not isinstance(item, str) or len(item) > 200 for item in self.ancestor_context):
             raise ContractError("invalid ancestor context")
         _validate_row_context(self.row_context)
+        if self.action == "DRAG_AND_DROP":
+            if not self.target_locator_candidates:
+                raise ContractError("DRAG_AND_DROP requires target locator candidates")
+            if self.additional_targets:
+                raise ContractError("DRAG_AND_DROP does not use additional_targets")
+        elif self.action == "MULTI_SELECT":
+            if not self.additional_targets:
+                raise ContractError("MULTI_SELECT requires at least one additional target")
+            if self.target_locator_candidates:
+                raise ContractError("MULTI_SELECT does not use target_locator_candidates")
+        elif self.target_locator_candidates or self.additional_targets:
+            raise ContractError("target_locator_candidates/additional_targets are only valid for DRAG_AND_DROP/MULTI_SELECT")
+        for locator in self.target_locator_candidates:
+            locator.validate()
+        for bundle in self.additional_targets:
+            if not bundle:
+                raise ContractError("additional_targets entries must be non-empty")
+            for locator in bundle:
+                locator.validate()
 
 
 @dataclass(frozen=True)
@@ -216,6 +260,8 @@ def flow_from_dict(payload: Dict[str, Any]) -> FlowDefinition:
     for raw in payload.get("steps", []):
         binding = ValueBinding(**(raw.get("value_binding") or {}))
         locators = [LocatorCandidate(**item) for item in raw.get("locator_candidates", [])]
+        target_locators = [LocatorCandidate(**item) for item in raw.get("target_locator_candidates", [])]
+        additional_targets = [[LocatorCandidate(**item) for item in bundle] for bundle in raw.get("additional_targets", [])]
         expected = raw.get("expected")
         if raw.get("action") == "NAVIGATE" and not (expected or {}).get("url"):
             legacy_url = re.search(r"https://[^\s]+", str(raw.get("business_description", "")))
@@ -231,6 +277,7 @@ def flow_from_dict(payload: Dict[str, Any]) -> FlowDefinition:
             frame_path=raw.get("frame_path", ""), page_url=raw.get("page_url", ""),
             ancestor_context=list(raw.get("ancestor_context", [])),
             row_context=raw.get("row_context"),
+            target_locator_candidates=target_locators, additional_targets=additional_targets,
         ))
     flow = FlowDefinition(
         flow_id=payload["flow_id"], name=payload["name"], version=payload["version"],
