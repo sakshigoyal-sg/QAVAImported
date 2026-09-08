@@ -7,6 +7,19 @@ import unittest
 import urllib.request
 from pathlib import Path
 
+# The server this suite drives is started externally (dev_server.sh by
+# convention), which now requires FUSION_STUDIO_API_KEYS -- dev_server.sh's
+# own default dev key ("dev-local-key:admin:dev-user") is used here too, so
+# `RUN_EXTENSION_TESTS=true` keeps working against the standard dev launcher
+# with no extra setup. Override via FUSION_STUDIO_TEST_API_KEY if the server
+# under test was started with a different key.
+_TEST_API_KEY = os.environ.get("FUSION_STUDIO_TEST_API_KEY", "dev-local-key")
+_AUTH_HEADERS = {"Authorization": f"Bearer {_TEST_API_KEY}"}
+
+
+def _get(url, timeout=5):
+    return urllib.request.urlopen(urllib.request.Request(url, headers=_AUTH_HEADERS), timeout=timeout)
+
 
 @unittest.skipUnless(os.environ.get("RUN_EXTENSION_TESTS") == "true", "extension runtime test is opt-in")
 class ExtensionRuntimeTests(unittest.TestCase):
@@ -24,7 +37,7 @@ class ExtensionRuntimeTests(unittest.TestCase):
         request = urllib.request.Request(
             "http://127.0.0.1:8090/api/extension/pairings",
             data=json.dumps({"project": "workspace-project"}).encode(),
-            headers={"Content-Type": "application/json"}, method="POST",
+            headers={"Content-Type": "application/json", **_AUTH_HEADERS}, method="POST",
         )
         with urllib.request.urlopen(request, timeout=5) as response:
             pairing = json.load(response)
@@ -43,6 +56,10 @@ class ExtensionRuntimeTests(unittest.TestCase):
                 profile, headless=False,
                 args=[f"--disable-extensions-except={extension}", f"--load-extension={extension}"],
             )
+            # Pre-seed the Studio page's stored API key so it never shows its
+            # sign-in dialog during this suite -- matches dev_server.sh's
+            # default dev key set at the top of this file.
+            context.add_init_script(f"try{{localStorage.setItem('fts_api_key','{_TEST_API_KEY}')}}catch(e){{}}")
             try:
                 worker = context.service_workers[0] if context.service_workers else context.wait_for_event("serviceworker")
                 extension_id = worker.url.split("/")[2]
@@ -66,7 +83,7 @@ class ExtensionRuntimeTests(unittest.TestCase):
                 target.locator("#__infobeans-recorder-overlay [data-rec-action='finish']").click()
                 target.get_by_text("Recording saved", exact=True).wait_for()
                 self.assertIn("Test Manager › Automated Tests › TC-", target.locator("#__infobeans-recorder-overlay").inner_text())
-                with urllib.request.urlopen("http://127.0.0.1:8090/api/cases?project=workspace-project", timeout=5) as response:
+                with _get("http://127.0.0.1:8090/api/cases?project=workspace-project") as response:
                     cases = json.load(response)
                 created = [item for item in cases if item["title"] == title]
                 self.assertEqual(len(created), 1)
@@ -96,7 +113,7 @@ class ExtensionRuntimeTests(unittest.TestCase):
         request = urllib.request.Request(
             "http://127.0.0.1:8090/api/extension/pairings",
             data=json.dumps({"project": "workspace-project"}).encode(),
-            headers={"Content-Type": "application/json"}, method="POST",
+            headers={"Content-Type": "application/json", **_AUTH_HEADERS}, method="POST",
         )
         with urllib.request.urlopen(request, timeout=5) as response:
             pairing = json.load(response)
@@ -116,6 +133,10 @@ class ExtensionRuntimeTests(unittest.TestCase):
                 profile, headless=False,
                 args=[f"--disable-extensions-except={extension}", f"--load-extension={extension}"],
             )
+            # Pre-seed the Studio page's stored API key so it never shows its
+            # sign-in dialog during this suite -- matches dev_server.sh's
+            # default dev key set at the top of this file.
+            context.add_init_script(f"try{{localStorage.setItem('fts_api_key','{_TEST_API_KEY}')}}catch(e){{}}")
             try:
                 worker = context.service_workers[0] if context.service_workers else context.wait_for_event("serviceworker")
                 extension_id = worker.url.split("/")[2]
@@ -150,7 +171,7 @@ class ExtensionRuntimeTests(unittest.TestCase):
                 target.get_by_text("Recording saved", exact=True).wait_for()
                 self.assertEqual(worker.evaluate("chrome.action.getBadgeText({})"), "",
                                   "badge must clear once the recording finishes")
-                with urllib.request.urlopen("http://127.0.0.1:8090/api/cases?project=workspace-project", timeout=5) as response:
+                with _get("http://127.0.0.1:8090/api/cases?project=workspace-project") as response:
                     cases = json.load(response)
                 created = [item for item in cases if item["title"] == title]
                 self.assertEqual(len(created), 1)
@@ -172,7 +193,7 @@ class ExtensionRuntimeTests(unittest.TestCase):
         request = urllib.request.Request(
             "http://127.0.0.1:8090/api/extension/pairings",
             data=json.dumps({"project": "workspace-project"}).encode(),
-            headers={"Content-Type": "application/json"}, method="POST",
+            headers={"Content-Type": "application/json", **_AUTH_HEADERS}, method="POST",
         )
         with urllib.request.urlopen(request, timeout=5) as response:
             pairing = json.load(response)
@@ -192,6 +213,10 @@ class ExtensionRuntimeTests(unittest.TestCase):
                 profile, headless=False,
                 args=[f"--disable-extensions-except={extension}", f"--load-extension={extension}"],
             )
+            # Pre-seed the Studio page's stored API key so it never shows its
+            # sign-in dialog during this suite -- matches dev_server.sh's
+            # default dev key set at the top of this file.
+            context.add_init_script(f"try{{localStorage.setItem('fts_api_key','{_TEST_API_KEY}')}}catch(e){{}}")
             try:
                 worker = context.service_workers[0] if context.service_workers else context.wait_for_event("serviceworker")
                 extension_id = worker.url.split("/")[2]
@@ -245,7 +270,7 @@ class ExtensionRuntimeTests(unittest.TestCase):
         request = urllib.request.Request(
             "http://127.0.0.1:8090/api/extension/pairings",
             data=json.dumps({"project": "workspace-project"}).encode(),
-            headers={"Content-Type": "application/json"}, method="POST",
+            headers={"Content-Type": "application/json", **_AUTH_HEADERS}, method="POST",
         )
         with urllib.request.urlopen(request, timeout=5) as response:
             pairing = json.load(response)
@@ -265,6 +290,10 @@ class ExtensionRuntimeTests(unittest.TestCase):
                 profile, headless=False,
                 args=[f"--disable-extensions-except={extension}", f"--load-extension={extension}"],
             )
+            # Pre-seed the Studio page's stored API key so it never shows its
+            # sign-in dialog during this suite -- matches dev_server.sh's
+            # default dev key set at the top of this file.
+            context.add_init_script(f"try{{localStorage.setItem('fts_api_key','{_TEST_API_KEY}')}}catch(e){{}}")
             try:
                 worker = context.service_workers[0] if context.service_workers else context.wait_for_event("serviceworker")
                 extension_id = worker.url.split("/")[2]
@@ -314,7 +343,7 @@ class ExtensionRuntimeTests(unittest.TestCase):
         request = urllib.request.Request(
             "http://127.0.0.1:8090/api/extension/pairings",
             data=json.dumps({"project": "workspace-project"}).encode(),
-            headers={"Content-Type": "application/json"}, method="POST",
+            headers={"Content-Type": "application/json", **_AUTH_HEADERS}, method="POST",
         )
         with urllib.request.urlopen(request, timeout=5) as response:
             pairing = json.load(response)
@@ -334,6 +363,10 @@ class ExtensionRuntimeTests(unittest.TestCase):
                 profile, headless=False,
                 args=[f"--disable-extensions-except={extension}", f"--load-extension={extension}"],
             )
+            # Pre-seed the Studio page's stored API key so it never shows its
+            # sign-in dialog during this suite -- matches dev_server.sh's
+            # default dev key set at the top of this file.
+            context.add_init_script(f"try{{localStorage.setItem('fts_api_key','{_TEST_API_KEY}')}}catch(e){{}}")
             try:
                 worker = context.service_workers[0] if context.service_workers else context.wait_for_event("serviceworker")
                 extension_id = worker.url.split("/")[2]
@@ -377,7 +410,7 @@ class ExtensionRuntimeTests(unittest.TestCase):
                     "Drag Card 1 to In Progress", exact=False).wait_for()
                 target.locator("#__infobeans-recorder-overlay [data-rec-action='finish']").click()
                 target.get_by_text("Recording saved", exact=True).wait_for()
-                with urllib.request.urlopen("http://127.0.0.1:8090/api/cases?project=workspace-project", timeout=5) as response:
+                with _get("http://127.0.0.1:8090/api/cases?project=workspace-project") as response:
                     cases = json.load(response)
                 created = [item for item in cases if item["title"] == title]
                 self.assertEqual(len(created), 1)

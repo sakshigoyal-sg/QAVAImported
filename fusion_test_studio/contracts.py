@@ -18,6 +18,11 @@ VALUE_CLASSES = {
     "NONE", "CONSTANT", "VARIABLE", "GENERATED", "EXTRACTED",
     "ENVIRONMENT_VALUE", "SECRET_REFERENCE", "SENSITIVE_REDACTED",
 }
+# A named, generous bound (no real Fusion flow approaches this) -- fails
+# closed against a pathological/oversized payload the same way every other
+# bound in this module already works, rather than leaving flow.steps
+# entirely unbounded.
+MAX_STEPS_PER_FLOW = 500
 
 
 class ContractError(ValueError):
@@ -237,6 +242,8 @@ class FlowDefinition:
             raise ContractError("invalid flow identity")
         if not self.steps:
             raise ContractError("flow must contain at least one step")
+        if len(self.steps) > MAX_STEPS_PER_FLOW:
+            raise ContractError(f"flow exceeds the maximum of {MAX_STEPS_PER_FLOW} steps")
         sequences = [step.sequence for step in self.steps]
         if sequences != list(range(1, len(self.steps) + 1)):
             raise ContractError("step sequence must be contiguous")
