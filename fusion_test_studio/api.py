@@ -40,6 +40,8 @@ class CaseUpdateIn(BaseModel):
  title:str=Field(min_length=2,max_length=200);tags:List[str]=Field(default_factory=list);flow:Dict;expected_revision:int=Field(ge=1)
 class CaseApproveIn(BaseModel):
  project:str;expected_revision:int=Field(ge=1)
+class CombineStepsIn(BaseModel):
+ project:str;step_ids:List[str]=Field(min_length=2);expected_revision:int=Field(ge=1)
 class ExtensionPairingIn(BaseModel):project:str=Field(min_length=1,max_length=120)
 class ExtensionClaimIn(BaseModel):code:str=Field(min_length=17,max_length=17);extension_id:str=Field(min_length=32,max_length=32)
 class ExtensionStartIn(BaseModel):name:str;pillar:str;module:str;process:str
@@ -138,6 +140,11 @@ def case_readiness(case_id:str,project:str,confirm_sensitive_actions:bool=False)
 @app.post('/api/cases/{case_id}/approve')
 def approve_case(case_id:str,body:CaseApproveIn):
  try:return manager.approve_case(body.project,case_id,body.expected_revision)
+ except KeyError as e:raise HTTPException(404,str(e))
+ except ValueError as e:raise HTTPException(422,str(e))
+@app.post('/api/cases/{case_id}/combine-multi-select')
+def combine_multi_select(case_id:str,body:CombineStepsIn):
+ try:return manager.combine_into_multi_select(body.project,case_id,body.step_ids,body.expected_revision)
  except KeyError as e:raise HTTPException(404,str(e))
  except ValueError as e:raise HTTPException(422,str(e))
 @app.post('/api/cases/{case_id}/execute',status_code=201)

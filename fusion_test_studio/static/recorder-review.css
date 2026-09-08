@@ -8,7 +8,7 @@
 .review-summary article { border:1px solid #dedee4; padding:14px; display:grid; gap:5px; }
 .review-summary b { font-size:21px; }
 .review-summary span { font-size:11px; color:#686875; }
-.step-head,.step-row { display:grid; grid-template-columns:42px 2.4fr 1fr 1.2fr 90px; gap:12px; align-items:center; padding:12px; border-bottom:1px solid #e7e7ec; }
+.step-head,.step-row { display:grid; grid-template-columns:32px 42px 2.4fr 1fr 1.2fr 90px; gap:12px; align-items:center; padding:12px; border-bottom:1px solid #e7e7ec; }
 .step-head { font-size:11px; color:#757581; background:#f6f6f8; }
 .step-row { font-size:12px; }
 .step-row b { display:block; font-size:13px; }

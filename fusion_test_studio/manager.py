@@ -199,6 +199,57 @@ class TestManager:
    c.execute("UPDATE locator_healing_events SET status='APPROVED',reviewed_by=?,reviewed_at=?,review_decision='APPROVE' WHERE id=?",
     (reviewer,int(_time.time()),event_id))
   return {'event_id':event_id,'status':'APPROVED','case_id':event['case_id'],'case_status':'DRAFT'}
+ def combine_into_multi_select(self,project,case_id,step_ids,expected_revision):
+  """Merges an ordered, contiguous run of CLICK steps into one MULTI_SELECT
+  step. Terminal by design (confirmed with the user): a MULTI_SELECT step
+  can never be extended or un-merged in place -- to change a selection,
+  delete the step and re-combine from scratch, rather than adding a second,
+  incremental-mutation code path. Rejects (never silently drops or
+  partially merges) unless: 2+ distinct step_ids, all contiguous in the
+  flow's current order, all currently action=='CLICK' -- a MULTI_SELECT
+  step anywhere in the selection is rejected too, which is what makes the
+  merge terminal. Same demote-READY-to-DRAFT/optimistic-concurrency shape
+  as review_healing_event() above. The client-side "which checkboxes look
+  selectable" UI is convenience only -- this is the actual enforcement,
+  the same principle readiness_errors() already applies to the Run button
+  even though the UI also gates it."""
+  if len(step_ids)<2 or len(set(step_ids))!=len(step_ids):
+   raise ValueError('combine requires at least two distinct steps')
+  with self.db() as c:
+   c.execute('BEGIN IMMEDIATE')
+   case_row=c.execute('SELECT * FROM cases WHERE project=? AND id=?',(project,case_id)).fetchone()
+   if not case_row:raise KeyError('case not found')
+   if case_row['status'] not in ('DRAFT','READY'):raise ValueError('case is not in an editable state')
+   if case_row['revision']!=expected_revision:raise ValueError('case changed elsewhere; reload before combining')
+   flow=json.loads(case_row['flow']) if case_row['flow'] else None
+   steps=(flow or {}).get('steps') or []
+   index_by_id={s['step_id']:i for i,s in enumerate(steps)}
+   if not set(step_ids).issubset(index_by_id):raise ValueError('unknown step_id in selection')
+   positions=sorted(index_by_id[sid] for sid in step_ids)
+   if positions!=list(range(positions[0],positions[-1]+1)):
+    raise ValueError('selected steps must be contiguous')
+   selected=[steps[i] for i in positions]
+   if any(s.get('action')!='CLICK' for s in selected):
+    raise ValueError('only CLICK steps can be combined into a multi-select')
+   merged=dict(selected[0])
+   merged['action']='MULTI_SELECT'
+   merged['business_description']=f'Select {len(selected)} rows'
+   merged['additional_targets']=[s['locator_candidates'] for s in selected[1:]]
+   merged['target_locator_candidates']=[]
+   merged['review_required']=True
+   merged['source_event_ids']=[eid for s in selected for eid in (s.get('source_event_ids') or [])]
+   new_steps=steps[:positions[0]]+[merged]+steps[positions[-1]+1:]
+   # Renumbered across the WHOLE flow so FlowDefinition.validate()'s
+   # contiguous-sequence invariant holds after the splice -- must happen
+   # inside this same transaction, not left to the caller.
+   for n,s in enumerate(new_steps,1):
+    s['step_id']=f'step_{n:03d}';s['sequence']=n
+   flow['steps']=new_steps
+   tags=[t for t in json.loads(case_row['tags']) if t!='status:ready']
+   if 'status:draft' not in tags:tags.append('status:draft')
+   c.execute('UPDATE cases SET status=?,tags=?,flow=?,revision=revision+1 WHERE project=? AND id=?',
+    ('DRAFT',_json(sorted(set(tags))),_json(flow),project,case_id))
+  return self.case(project,case_id)
  def publish(self,project,pid,run_ids,approved_by):
   if not run_ids:raise ValueError('at least one completed run is required')
   with self.db() as c:

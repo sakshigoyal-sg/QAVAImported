@@ -1,4 +1,4 @@
-import tempfile,unittest
+import json,tempfile,unittest
 from fusion_test_studio.manager import TestManager
 from fusion_test_studio.healing import propose_healing
 from fusion_test_studio.contracts import LocatorCandidate
@@ -115,6 +115,60 @@ class ManagerTests(unittest.TestCase):
   self.assertEqual(len(step['target_locator_candidates']),2)
   self.assertEqual(step['target_locator_candidates'][1]['value'],'data-testid=new-column')
   self.assertEqual(len(step['locator_candidates']),1,'the source side must be untouched by a target-side approval')
+ def _draft_with_three_click_rows(self):
+  def click_step(n):
+   return {'step_id':f'step_{n:03d}','sequence':n,'action':'CLICK','business_description':f'Select row {n}',
+    'object_key':f'auto.row_{n}','locator_candidates':[
+     {'strategy':'attribute','value':f'data-testid=row-{n}-select','stability':.95,'uniqueness':.95,'readability':.82,
+      'reason':'stable test id','match_count':None,'frame_path':''}],
+    'review_required':False,'confidence':.9,'timeout_seconds':30}
+  return self.m.create_case('p1','Recorded',['status:draft'],{'name':'flow','steps':[click_step(1),click_step(2),click_step(3)]})
+ def test_combine_contiguous_click_steps_into_one_multi_select_and_demotes_ready(self):
+  case=self._draft_with_three_click_rows()
+  ready=self.m.approve_case('p1',case['id'],1)
+  self.assertEqual(ready['status'],'READY')
+  result=self.m.combine_into_multi_select('p1',case['id'],['step_001','step_002'],2)
+  self.assertEqual(result['status'],'DRAFT')
+  self.assertIn('status:draft',result['tags']);self.assertNotIn('status:ready',result['tags'])
+  steps=result['flow']['steps']
+  self.assertEqual(len(steps),2,'two CLICK steps must collapse into one MULTI_SELECT plus the untouched third')
+  self.assertEqual(steps[0]['action'],'MULTI_SELECT')
+  self.assertEqual(steps[0]['step_id'],'step_001');self.assertEqual(steps[0]['sequence'],1)
+  self.assertEqual(len(steps[0]['additional_targets']),1)
+  self.assertTrue(steps[0]['review_required'])
+  self.assertEqual(steps[1]['action'],'CLICK')
+  self.assertEqual(steps[1]['step_id'],'step_002','the untouched third step must be renumbered after the merge')
+ def test_combine_rejects_non_contiguous_selection(self):
+  case=self._draft_with_three_click_rows()
+  with self.assertRaisesRegex(ValueError,'contiguous'):
+   self.m.combine_into_multi_select('p1',case['id'],['step_001','step_003'],1)
+ def test_combine_rejects_a_non_click_step_in_the_selection(self):
+  case=self._draft_with_three_click_rows()
+  with self.m.db() as c:
+   row=c.execute('SELECT flow FROM cases WHERE id=?',(case['id'],)).fetchone()
+   flow=json.loads(row['flow']);flow['steps'][1]['action']='SUBMIT'
+   c.execute('UPDATE cases SET flow=? WHERE id=?',(json.dumps(flow),case['id']))
+  with self.assertRaisesRegex(ValueError,'only CLICK steps'):
+   self.m.combine_into_multi_select('p1',case['id'],['step_001','step_002'],1)
+ def test_combine_rejects_fewer_than_two_or_duplicate_step_ids(self):
+  case=self._draft_with_three_click_rows()
+  with self.assertRaises(ValueError):
+   self.m.combine_into_multi_select('p1',case['id'],['step_001'],1)
+  with self.assertRaises(ValueError):
+   self.m.combine_into_multi_select('p1',case['id'],['step_001','step_001'],1)
+ def test_combine_rejects_stale_revision(self):
+  case=self._draft_with_three_click_rows()
+  with self.assertRaisesRegex(ValueError,'changed elsewhere'):
+   self.m.combine_into_multi_select('p1',case['id'],['step_001','step_002'],99)
+ def test_combine_is_terminal_a_multi_select_step_cannot_be_extended(self):
+  case=self._draft_with_three_click_rows()
+  once=self.m.combine_into_multi_select('p1',case['id'],['step_001','step_002'],1)
+  self.assertEqual(once['revision'],2)
+  with self.assertRaisesRegex(ValueError,'only CLICK steps'):
+   self.m.combine_into_multi_select('p1',case['id'],['step_001','step_002'],2)
+ def test_combine_unknown_case_raises_keyerror(self):
+  with self.assertRaises(KeyError):
+   self.m.combine_into_multi_select('p1','TC-missing',['step_001','step_002'],1)
  def test_healing_dismiss_never_touches_the_case(self):
   case=self._draft_with_step()
   candidate=LocatorCandidate('attribute','href=/new',.9,.9,.9,'rediscovered',match_count=1)
