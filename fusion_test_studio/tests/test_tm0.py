@@ -264,6 +264,53 @@ class TM0Tests(unittest.TestCase):
         with self.assertRaises(ContractError):
             click_event.validate()
 
+    def test_normalize_events_builds_both_source_and_target_locators_for_a_drag(self):
+        drag_event = RecordingEvent(
+            event_id="event-1", session_id="session-1", sequence=1,
+            event_type="DRAG_AND_DROP", page_title="Kanban Board",
+            url_pattern="/fscmUI/*", ui_profile="REDWOOD", element_role="listitem",
+            element_name="Card 1", element_label="Card 1",
+            attributes={"data-testid": "card-1"},
+            target_role="region", target_name="In Progress", target_label="In Progress column",
+            target_attributes={"data-testid": "column-in-progress"},
+        )
+        steps = normalize_events([drag_event])
+        self.assertEqual(len(steps), 1)
+        step = steps[0]
+        self.assertEqual(step.action, "DRAG_AND_DROP")
+        self.assertTrue(step.locator_candidates)
+        self.assertTrue(step.target_locator_candidates)
+        self.assertIn("Card 1", step.business_description)
+        self.assertIn("In Progress column", step.business_description)
+        step.validate()
+
+    def test_normalize_events_confidence_reflects_the_weaker_of_source_and_target(self):
+        # Weak source (only a visible name -> "text last resort" candidate),
+        # strong target (a stable data-testid) -- deliberately asymmetric so
+        # min(source, target) is unambiguous regardless of which side it is.
+        drag_event = RecordingEvent(
+            event_id="event-1", session_id="session-1", sequence=1,
+            event_type="DRAG_AND_DROP", page_title="Kanban Board",
+            url_pattern="/fscmUI/*", ui_profile="REDWOOD", element_role="",
+            element_name="Card 1", element_label="", attributes={},
+            target_role="region", target_name="In Progress", target_label="In Progress column",
+            target_attributes={"data-testid": "column-in-progress"},
+        )
+        step = normalize_events([drag_event])[0]
+        from fusion_test_studio.locators import locator_score
+        source_score = locator_score(step.locator_candidates[0])
+        target_score = locator_score(step.target_locator_candidates[0])
+        self.assertLess(source_score, target_score)
+        self.assertEqual(step.confidence, min(source_score, target_score))
+        self.assertTrue(step.review_required)
+
+    def test_every_existing_action_still_normalizes_without_a_keyerror(self):
+        from fusion_test_studio.contracts import ALLOWED_ACTIONS
+        for action in ALLOWED_ACTIONS - {"NAVIGATE", "DRAG_AND_DROP", "MULTI_SELECT"}:
+            steps = normalize_events([event(action=action)])
+            self.assertEqual(len(steps), 1, action)
+            self.assertNotIn("{", steps[0].business_description, action)
+
     def test_legacy_recorded_navigation_recovers_url_from_description(self):
         payload = flow().to_dict()
         payload["steps"][0]["action"] = "NAVIGATE"
