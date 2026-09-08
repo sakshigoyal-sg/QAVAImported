@@ -81,6 +81,40 @@ class ManagerTests(unittest.TestCase):
   self.assertEqual(candidates[1]['value'],'href=/new')
   self.assertTrue(healed['flow']['steps'][0]['review_required'])
   self.assertEqual(self.m.pending_healing_events('p1'),[])
+ def _draft_with_drag_step(self):
+  return self.m.create_case('p1','Recorded',['source:browser-extension','status:draft'],{'name':'flow','steps':[
+   {'step_id':'step_005','sequence':5,'action':'DRAG_AND_DROP','business_description':'Drag Card 1 to In Progress',
+    'object_key':'auto.card_1','locator_candidates':[
+     {'strategy':'text','value':'Card 1','stability':.55,'uniqueness':.55,'readability':.9,'reason':'r','match_count':None,'frame_path':''}],
+    'target_locator_candidates':[
+     {'strategy':'attribute','value':'data-testid=column-in-progress','stability':.95,'uniqueness':.95,'readability':.82,'reason':'r','match_count':None,'frame_path':''}],
+    'review_required':False,'confidence':.7,'timeout_seconds':30}]})
+ def test_source_side_healing_approval_appends_into_locator_candidates(self):
+  case=self._draft_with_drag_step()
+  ready=self.m.approve_case('p1',case['id'],1)
+  candidate=LocatorCandidate('attribute','id=new-card',.9,.9,.9,'rediscovered',match_count=1)
+  proposal=propose_healing('step_005','DRAG_AND_DROP','text:Card 1',[candidate],side='source')
+  self.assertEqual(proposal.side,'source')
+  eid=self.m.record_healing_event('p1',case['id'],'step_005','RUN-1',proposal)
+  self.m.review_healing_event('p1',eid,'reviewer@x','APPROVE',expected_revision=2)
+  healed=self.m.case('p1',case['id'])
+  step=healed['flow']['steps'][0]
+  self.assertEqual(len(step['locator_candidates']),2)
+  self.assertEqual(step['locator_candidates'][1]['value'],'id=new-card')
+  self.assertEqual(len(step['target_locator_candidates']),1,'the target side must be untouched by a source-side approval')
+ def test_target_side_healing_approval_appends_into_target_locator_candidates(self):
+  case=self._draft_with_drag_step()
+  ready=self.m.approve_case('p1',case['id'],1)
+  candidate=LocatorCandidate('attribute','data-testid=new-column',.9,.9,.9,'rediscovered',match_count=1)
+  proposal=propose_healing('step_005','DRAG_AND_DROP','attribute:data-testid=column-in-progress',[candidate],side='target')
+  self.assertEqual(proposal.side,'target')
+  eid=self.m.record_healing_event('p1',case['id'],'step_005','RUN-1',proposal)
+  self.m.review_healing_event('p1',eid,'reviewer@x','APPROVE',expected_revision=2)
+  healed=self.m.case('p1',case['id'])
+  step=healed['flow']['steps'][0]
+  self.assertEqual(len(step['target_locator_candidates']),2)
+  self.assertEqual(step['target_locator_candidates'][1]['value'],'data-testid=new-column')
+  self.assertEqual(len(step['locator_candidates']),1,'the source side must be untouched by a target-side approval')
  def test_healing_dismiss_never_touches_the_case(self):
   case=self._draft_with_step()
   candidate=LocatorCandidate('attribute','href=/new',.9,.9,.9,'rediscovered',match_count=1)

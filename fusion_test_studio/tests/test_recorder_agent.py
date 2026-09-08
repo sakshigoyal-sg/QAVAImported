@@ -308,6 +308,63 @@ class RecorderAgentTests(unittest.TestCase):
         finally:
             driver.close()
 
+    def test_drag_source_healing_rediscovers_and_still_completes_the_drag(self):
+        """A source-locator failure attempts source-side healing while the
+        target is still resolved normally -- both HealingProposal.side and
+        the actual drag must reflect that the SOURCE, not the target, was
+        rediscovered."""
+        driver = _ManagedBrowserPlaybackDriver(["example.com"], headless=True, enable_healing=True)
+        try:
+            driver.page.set_content(
+                '<nav role="navigation" aria-label="Solutions"><div id="card" draggable="true" role="option">Card 1</div></nav>'
+                '<div id="column" data-testid="column-in-progress" style="min-height:60px">In Progress</div>'
+                '<script>column.addEventListener("dragover", e => e.preventDefault());'
+                'column.addEventListener("drop", () => column.appendChild(card));</script>'
+            )
+            step = SemanticStep(
+                "step_drag_heal1", 1, "DRAG_AND_DROP", "Drag Card 1 to In Progress", "auto.card_1",
+                [LocatorCandidate("attribute", "id=stale-card-id", .8, .8, .8, "stale recorded id")],
+                target_locator_candidates=[LocatorCandidate("attribute", "data-testid=column-in-progress", .95, .95, .82, "stable test id")],
+                review_required=False, confidence=.7, timeout_seconds=1, ancestor_context=["Solutions"],
+            )
+            result = driver.execute(step)
+            self.assertEqual(result.status, "PASSED")
+            self.assertIn("runtime-only healing recovery", result.message)
+            self.assertEqual(driver.page.eval_on_selector("#column", "el => el.contains(document.getElementById('card'))"), True)
+            self.assertEqual(len(driver.healing_events), 1)
+            self.assertEqual(driver.healing_events[0].side, "source")
+            self.assertEqual(driver.healing_events[0].disposition, "RUNTIME_RECOVERY")
+        finally:
+            driver.close()
+
+    def test_drag_target_healing_rediscovers_and_still_completes_the_drag(self):
+        """A target-locator failure attempts target-side healing while the
+        source is still resolved normally."""
+        driver = _ManagedBrowserPlaybackDriver(["example.com"], headless=True, enable_healing=True)
+        try:
+            driver.page.set_content(
+                '<div id="card" draggable="true">Card 1</div>'
+                '<nav role="navigation" aria-label="Solutions">'
+                '<div id="column" role="row" data-testid="new-column-id" style="min-height:60px">In Progress</div></nav>'
+                '<script>column.addEventListener("dragover", e => e.preventDefault());'
+                'column.addEventListener("drop", () => column.appendChild(card));</script>'
+            )
+            step = SemanticStep(
+                "step_drag_heal2", 1, "DRAG_AND_DROP", "Drag Card 1 to In Progress", "auto.card_1",
+                [LocatorCandidate("text", "Card 1", .55, .55, .9, "visible text last resort")],
+                target_locator_candidates=[LocatorCandidate("attribute", "data-testid=stale-column-id", .95, .95, .82, "stale recorded id")],
+                review_required=False, confidence=.7, timeout_seconds=1, ancestor_context=["Solutions"],
+            )
+            result = driver.execute(step)
+            self.assertEqual(result.status, "PASSED")
+            self.assertIn("runtime-only healing recovery", result.message)
+            self.assertEqual(driver.page.eval_on_selector("#column", "el => el.contains(document.getElementById('card'))"), True)
+            self.assertEqual(len(driver.healing_events), 1)
+            self.assertEqual(driver.healing_events[0].side, "target")
+            self.assertEqual(driver.healing_events[0].disposition, "RUNTIME_RECOVERY")
+        finally:
+            driver.close()
+
     def test_row_cell_candidate_disambiguates_a_repeating_table_row(self):
         """The common ADF/Redwood pattern: three rows each have an
         identically-named 'Edit' button, so a plain role/text candidate is

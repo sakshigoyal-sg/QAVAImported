@@ -578,6 +578,16 @@ class _ManagedBrowserPlaybackDriver:
         simulation, matching how the extension only captures native HTML5
         drag-and-drop. Fails closed naming which side failed; drag_to() is
         never called unless BOTH locators resolved -- no partial drag.
+
+        Healing covers BOTH sides (unlike MULTI_SELECT, which has none): a
+        source-resolution failure attempts source-side healing while the
+        target is resolved normally; a target-resolution failure attempts
+        target-side healing while the source is resolved normally. Either
+        attempt only continues this run on a RUNTIME_RECOVERY disposition --
+        otherwise the original failure propagates unchanged. Returns a 4th
+        value (healed: bool) so execute() can pick the right result message,
+        mirroring how the default single-locator path already reports a
+        healing recovery differently from a governed candidate recovery.
         """
         deadline = time.monotonic() + max(0.1, float(step.timeout_seconds))
         try:
@@ -585,15 +595,31 @@ class _ManagedBrowserPlaybackDriver:
             source, source_candidate, source_index, source_count = self._resolve_recorded_locator(
                 step.locator_candidates, remaining, step.frame_path)
         except Exception as exc:
-            raise RuntimeError(f"drag source could not be resolved: {exc}") from exc
+            proposal = self._attempt_healing(step, f"drag source could not be resolved: {exc}"[:300], side="source")
+            if not proposal or proposal.disposition != "RUNTIME_RECOVERY":
+                raise RuntimeError(f"drag source could not be resolved: {exc}") from exc
+            scope = self._frame_scope(step.frame_path)
+            source = self._locator(proposal.candidate, scope)
+            source_candidate, source_index, source_count = proposal.candidate, 0, 1
+            remaining = max(0.1, deadline - time.monotonic())
+            target, _tc, _ti, _tcount = self._resolve_recorded_locator(
+                step.target_locator_candidates, remaining, step.frame_path)
+            source.drag_to(target, timeout=5000)
+            return source_candidate, source_index, source_count, True
         try:
             remaining = max(0.1, deadline - time.monotonic())
             target, _target_candidate, _target_index, _target_count = self._resolve_recorded_locator(
                 step.target_locator_candidates, remaining, step.frame_path)
         except Exception as exc:
-            raise RuntimeError(f"drag target could not be resolved: {exc}") from exc
+            proposal = self._attempt_healing(step, f"drag target could not be resolved: {exc}"[:300], side="target")
+            if not proposal or proposal.disposition != "RUNTIME_RECOVERY":
+                raise RuntimeError(f"drag target could not be resolved: {exc}") from exc
+            scope = self._frame_scope(step.frame_path)
+            healed_target = self._locator(proposal.candidate, scope)
+            source.drag_to(healed_target, timeout=5000)
+            return source_candidate, source_index, source_count, True
         source.drag_to(target, timeout=5000)
-        return source_candidate, source_index, source_count
+        return source_candidate, source_index, source_count, False
 
     def _resolve_and_multi_select(self, step):
         """Resolve ALL N locators (first from locator_candidates, the rest
@@ -660,7 +686,7 @@ class _ManagedBrowserPlaybackDriver:
     }
     """
 
-    def _attempt_healing(self, step, failed_locator: str):
+    def _attempt_healing(self, step, failed_locator: str, side: str = "source"):
         """Live-DOM rediscovery, only when explicitly opted in. This never
         selects a replacement on its own -- it only builds a candidate list
         from elements CURRENTLY on the page (simple, deterministic text
@@ -673,6 +699,17 @@ class _ManagedBrowserPlaybackDriver:
         frame (depth <=2, same limit as ordinary resolution) -- resolves via
         _frame_object() for the DOM query and _frame_scope() for live
         match-counting, never guessing across frame boundaries.
+
+        side identifies which of a DRAG_AND_DROP step's two locators this
+        attempt is for (every other action implicitly has side="source", its
+        default) -- threaded straight into the returned proposal so
+        manager.py's approval path knows which locator field to append the
+        healed candidate into. Plausibility/scoring reuse the step's own
+        business_description/object_key/ancestor_context for both sides
+        (there is no separate target-side ancestor context captured) --
+        target-side healing is therefore a slightly coarser match than
+        source-side, a deliberate, documented simplification rather than
+        adding a whole new capture field for this pass.
         """
         if not self.enable_healing:
             return None
@@ -742,7 +779,7 @@ class _ManagedBrowserPlaybackDriver:
         )
         proposal = propose_healing(step.step_id, step.action, failed_locator, scored_candidates,
                                     production_environment=self.production_environment, scorer=scorer,
-                                    page_url=target_frame.url)
+                                    page_url=target_frame.url, side=side)
         best_ancestor_context = candidate_ancestor_context.get(
             (proposal.candidate.strategy, proposal.candidate.value), []
         )
@@ -782,12 +819,11 @@ class _ManagedBrowserPlaybackDriver:
                 return StepResult(step.step_id, "PASSED", "navigation", f"Opened {host}", screenshot, duration_ms)
             healed_this_step = False
             if step.action == "DRAG_AND_DROP":
-                # No healing fallback here yet -- _attempt_healing/
-                # propose_healing and the RUNTIME_RECOVERY branch below are
-                # shaped for a single resolved locator, and DRAG_AND_DROP
-                # has two. A failure here flows straight to execute()'s
-                # outer except (below) as an ordinary FAILED step.
-                candidate_used, candidate_index, original_count = self._resolve_and_drag(step)
+                # _resolve_and_drag owns its own healing fallback for BOTH
+                # sides (see its docstring) -- a plain propagated failure
+                # here still flows to execute()'s outer except as an
+                # ordinary FAILED step, same as every other action.
+                candidate_used, candidate_index, original_count, healed_this_step = self._resolve_and_drag(step)
             elif step.action == "MULTI_SELECT":
                 # Also no healing fallback -- multi-select healing across N
                 # independent targets is a larger, separate scope decision,

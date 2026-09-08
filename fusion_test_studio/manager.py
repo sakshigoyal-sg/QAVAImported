@@ -17,7 +17,7 @@ CREATE TABLE IF NOT EXISTS locator_healing_events(
  failed_locator TEXT NOT NULL,proposed_strategy TEXT NOT NULL,proposed_value TEXT NOT NULL,proposed_reason TEXT NOT NULL,
  confidence REAL NOT NULL,disposition TEXT NOT NULL,page_url TEXT,ancestor_context TEXT,
  status TEXT NOT NULL DEFAULT 'PENDING',created_at INTEGER NOT NULL,
- reviewed_by TEXT,reviewed_at INTEGER,review_decision TEXT);"""
+ reviewed_by TEXT,reviewed_at INTEGER,review_decision TEXT,side TEXT NOT NULL DEFAULT 'source');"""
 
 def _id(prefix): return prefix+'-'+uuid.uuid4().hex[:12]
 def _json(v): return json.dumps(v,sort_keys=True,separators=(',',':'))
@@ -30,6 +30,8 @@ class TestManager:
    c.executescript(SCHEMA)
    if 'revision' not in {r[1] for r in c.execute('PRAGMA table_info(cases)')}:
     c.execute('ALTER TABLE cases ADD COLUMN revision INTEGER NOT NULL DEFAULT 1')
+   if 'side' not in {r[1] for r in c.execute('PRAGMA table_info(locator_healing_events)')}:
+    c.execute("ALTER TABLE locator_healing_events ADD COLUMN side TEXT NOT NULL DEFAULT 'source'")
  def db(self):
   c=sqlite3.connect(self.path);c.row_factory=sqlite3.Row;c.execute('PRAGMA foreign_keys=ON');return c
  def create_case(self,project,title,tags=None,flow=None):
@@ -137,11 +139,12 @@ class TestManager:
   status={'RUNTIME_RECOVERY':'AUTO_RUNTIME','REVIEW_REQUIRED':'PENDING','REJECTED_LOW_CONFIDENCE':'REJECTED'}.get(proposal.disposition,'PENDING')
   import time as _time
   eid=_id('HEAL')
+  side=getattr(proposal,'side','source')
   with self.db() as c:
-   c.execute('INSERT INTO locator_healing_events VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)',
+   c.execute('INSERT INTO locator_healing_events VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)',
     (eid,project,case_id,step_id,run_id,proposal.failed_locator,proposal.candidate.strategy,proposal.candidate.value,
      proposal.reason,proposal.confidence,proposal.disposition,page_url,_json(list(ancestor_context or [])),
-     status,int(_time.time()),None,None,None))
+     status,int(_time.time()),None,None,None,side))
   return eid
  def pending_healing_events(self,project):
   with self.db() as c:rows=c.execute("SELECT * FROM locator_healing_events WHERE project=? AND status='PENDING' ORDER BY created_at DESC",(project,)).fetchall()
@@ -182,7 +185,12 @@ class TestManager:
    # Appended at the END -- lowest resolution priority -- so a healed
    # candidate is only ever tried once every original candidate fails, and
    # the original recorded order (the audit trail) is never reordered.
-   target['locator_candidates']=list(target.get('locator_candidates') or [])+[healed_candidate]
+   # side (default 'source' -- every pre-existing row, single-locator
+   # actions) picks which of the step's two locator fields gets the healed
+   # candidate; only a DRAG_AND_DROP target-side proposal ever writes into
+   # target_locator_candidates instead.
+   field='target_locator_candidates' if event['side']=='target' else 'locator_candidates'
+   target[field]=list(target.get(field) or [])+[healed_candidate]
    target['review_required']=True
    tags=[t for t in json.loads(case_row['tags']) if t!='status:ready']
    if 'status:draft' not in tags:tags.append('status:draft')

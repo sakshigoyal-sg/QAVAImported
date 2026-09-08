@@ -500,6 +500,20 @@ class TM0Tests(unittest.TestCase):
         self.assertTrue(proposal.may_continue_this_run)
         self.assertTrue(proposal.requires_human_review)
 
+    def test_healing_side_defaults_to_source_and_never_affects_disposition(self):
+        candidates = [LocatorCandidate("test_id", "search", 1.0, 1.0, 1.0, "environment-validated stable id", 1)]
+        default_proposal = propose_healing("step-1", "CLICK", "old", candidates)
+        target_proposal = propose_healing("step-1", "CLICK", "old", candidates, side="target")
+        self.assertEqual(default_proposal.side, "source")
+        self.assertEqual(target_proposal.side, "target")
+        self.assertEqual(default_proposal.disposition, target_proposal.disposition)
+        self.assertEqual(default_proposal.confidence, target_proposal.confidence)
+
+    def test_healing_side_must_be_source_or_target(self):
+        candidates = [LocatorCandidate("test_id", "search", 1.0, 1.0, 1.0, "environment-validated stable id", 1)]
+        with self.assertRaises(ValueError):
+            propose_healing("step-1", "CLICK", "old", candidates, side="drop_target")
+
     def test_sensitive_and_production_healing_never_auto_continues(self):
         candidates = build_locator_candidates("button", "Submit", "Submit", {"data-testid": "submit"})
         for action, production in (("SUBMIT", False), ("CLICK", True)):

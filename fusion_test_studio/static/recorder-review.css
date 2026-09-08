@@ -42,7 +42,9 @@
 #evidenceDialog { width:min(900px,92vw); padding:20px; }
 #evidenceImage { width:100%; display:block; border:1px solid #e7e7ec; }
 .heal-card { display:grid; grid-template-columns:1fr; gap:8px; padding:14px 16px; }
-.heal-card > div:first-child { display:flex; justify-content:space-between; align-items:center; }
+.heal-card > div:first-child { display:flex; justify-content:space-between; align-items:center; gap:8px; }
+.heal-card > div:first-child > b { flex:1; }
+.heal-side { background:#eef1f8; color:#31456b; }
 .healing-diff { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:4px; }
 .healing-diff div { padding:6px 8px; background:#f6f6f8; word-break:break-all; font-size:12px; }
 .healing-diff .before { border-left:3px solid #ea1b3d; }
