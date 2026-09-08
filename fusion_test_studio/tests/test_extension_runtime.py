@@ -299,6 +299,94 @@ class ExtensionRuntimeTests(unittest.TestCase):
             finally:
                 context.close()
 
+    def test_native_drag_and_drop_is_captured_and_a_cancelled_drag_sends_nothing(self):
+        """Covers the drag-and-drop capture unit: a real dragstart->drop
+        sequence on a native-draggable element must be captured as one
+        DRAG_AND_DROP step carrying both source and target locators, and a
+        cancelled drag (dragstart -> dragend, no drop) must send nothing --
+        fail-closed, not a half-formed event."""
+        from playwright.sync_api import sync_playwright
+
+        title = "Drag and drop acceptance"
+        db_path = os.environ.get("FUSION_STUDIO_DB", str(Path(tempfile.gettempdir()) / "fusion-test-studio.db"))
+        with sqlite3.connect(db_path) as conn:
+            conn.execute("DELETE FROM extension_recordings WHERE name=?", (title,))
+        request = urllib.request.Request(
+            "http://127.0.0.1:8090/api/extension/pairings",
+            data=json.dumps({"project": "workspace-project"}).encode(),
+            headers={"Content-Type": "application/json"}, method="POST",
+        )
+        with urllib.request.urlopen(request, timeout=5) as response:
+            pairing = json.load(response)
+        extension = str((Path(__file__).parents[1] / "browser_extension").resolve())
+
+        def cleanup():
+            with sqlite3.connect(db_path) as conn:
+                recording_ids = [row[0] for row in conn.execute("SELECT id FROM extension_recordings WHERE name=?", (title,))]
+                for recording_id in recording_ids:
+                    conn.execute("DELETE FROM extension_events WHERE recording_id=?", (recording_id,))
+                conn.execute("DELETE FROM extension_recordings WHERE name=?", (title,))
+                conn.execute("DELETE FROM extension_pairings WHERE id=?", (pairing["pairing_id"],))
+                conn.execute("DELETE FROM cases WHERE title=? AND project='workspace-project'", (title,))
+        self.addCleanup(cleanup)
+        with tempfile.TemporaryDirectory() as profile, sync_playwright() as runtime:
+            context = runtime.chromium.launch_persistent_context(
+                profile, headless=False,
+                args=[f"--disable-extensions-except={extension}", f"--load-extension={extension}"],
+            )
+            try:
+                worker = context.service_workers[0] if context.service_workers else context.wait_for_event("serviceworker")
+                extension_id = worker.url.split("/")[2]
+                popup = context.new_page()
+                popup.goto(f"chrome-extension://{extension_id}/popup.html")
+                popup.locator("#code").fill(pairing["pairing_code"])
+                popup.locator("#pairButton").click()
+                popup.locator("#project").get_by_text("Workspace: workspace-project", exact=True).wait_for()
+                target = context.new_page()
+                target.goto("https://example.com", wait_until="domcontentloaded")
+                popup.locator("#name").fill(title)
+                popup.locator("#start").click()
+                popup.wait_for_timeout(1500)
+                target.bring_to_front()
+                target.locator("#__infobeans-recorder-overlay").wait_for(state="visible")
+                target.evaluate("""() => {
+                    const source = document.createElement('div');
+                    source.id = '__drag_source'; source.draggable = true; source.textContent = 'Card 1';
+                    document.body.appendChild(source);
+                    const dest = document.createElement('div');
+                    dest.id = '__drag_dest'; dest.setAttribute('data-testid', 'column-in-progress');
+                    dest.textContent = 'In Progress'; dest.style.minHeight = '40px';
+                    document.body.appendChild(dest);
+                    dest.addEventListener('dragover', e => e.preventDefault());
+                }""")
+                before_count = target.locator("#__infobeans-recorder-overlay").inner_text()
+                # A cancelled drag (dragstart -> dragend, no drop) must send
+                # nothing -- dispatched directly for deterministic control
+                # over the no-drop path, which a real OS-level drag can't
+                # reliably reproduce headfully in CI.
+                target.evaluate("""() => {
+                    const source = document.getElementById('__drag_source');
+                    source.dispatchEvent(new DragEvent('dragstart', {bubbles: true, cancelable: true, composed: true}));
+                    source.dispatchEvent(new DragEvent('dragend', {bubbles: true, cancelable: true, composed: true}));
+                }""")
+                target.wait_for_timeout(300)
+                self.assertEqual(target.locator("#__infobeans-recorder-overlay").inner_text(), before_count,
+                                  "a cancelled drag (no drop) must not be captured")
+                target.locator("#__drag_source").drag_to(target.locator("#__drag_dest"))
+                target.locator("#__infobeans-recorder-overlay .ib-rec-recent").get_by_text(
+                    "Drag Card 1 to In Progress", exact=False).wait_for()
+                target.locator("#__infobeans-recorder-overlay [data-rec-action='finish']").click()
+                target.get_by_text("Recording saved", exact=True).wait_for()
+                with urllib.request.urlopen("http://127.0.0.1:8090/api/cases?project=workspace-project", timeout=5) as response:
+                    cases = json.load(response)
+                created = [item for item in cases if item["title"] == title]
+                self.assertEqual(len(created), 1)
+                drag_steps = [step for step in created[0]["flow"]["steps"] if step["action"] == "DRAG_AND_DROP"]
+                self.assertEqual(len(drag_steps), 1)
+                self.assertTrue(drag_steps[0]["target_locator_candidates"])
+            finally:
+                context.close()
+
 
 if __name__ == "__main__":
     unittest.main()

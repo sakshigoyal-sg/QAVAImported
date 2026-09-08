@@ -120,6 +120,39 @@ class ExtensionBridgeTests(unittest.TestCase):
         step = result["flow"]["steps"][0]
         self.assertEqual(step["frame_path"], "0")
 
+    def test_drag_and_drop_target_survives_append_and_finish_round_trip(self):
+        recording = self.start()
+        drag_event = event(kind="DRAG_AND_DROP")
+        drag_event["target_role"] = "region"
+        drag_event["target_name"] = "In Progress"
+        drag_event["target_label"] = "In Progress column"
+        drag_event["target_attributes"] = {"data-testid": "column-in-progress"}
+        self.bridge.append_events(self.token, recording["recording_id"], [drag_event])
+        with sqlite3.connect(self.path) as conn:
+            payload = json.loads(conn.execute("SELECT payload FROM extension_events").fetchone()[0])
+        self.assertEqual(payload["target_role"], "region")
+        self.assertEqual(payload["target_attributes"], {"data-testid": "column-in-progress"})
+        result = self.bridge.finish(self.token, recording["recording_id"])
+        step = result["flow"]["steps"][0]
+        self.assertEqual(step["action"], "DRAG_AND_DROP")
+        self.assertTrue(step["target_locator_candidates"])
+
+    def test_drag_and_drop_event_without_a_captured_target_is_rejected(self):
+        recording = self.start()
+        drag_event = event(kind="DRAG_AND_DROP")
+        with self.assertRaises(ExtensionBridgeError):
+            self.bridge.append_events(self.token, recording["recording_id"], [drag_event])
+
+    def test_target_fields_are_ignored_for_a_reload_of_an_ordinary_click_recording(self):
+        """Regression guard for the payload round-trip fix -- appending
+        target_* keys to every stored payload must not resurrect them on a
+        non-drag event after a reload (recording -> finish re-parses the
+        stored payload through the same code path)."""
+        recording = self.start()
+        self.bridge.append_events(self.token, recording["recording_id"], [event()])
+        result = self.bridge.finish(self.token, recording["recording_id"])
+        self.assertEqual(result["flow"]["steps"][0]["target_locator_candidates"], [])
+
     def test_malformed_frame_path_from_a_hostile_client_is_dropped_not_trusted(self):
         recording = self.start()
         bad = event()
