@@ -733,10 +733,85 @@ independent targets are not — logged, not attempted); drag-and-drop capture
 is native-HTML5-only, a custom pointer-based drag simulation is not
 captured; a `MULTI_SELECT` merge cannot be extended or un-merged in place
 (delete and re-combine instead); every other backlog item from the 2026-09
-UX hardening pass above (visual/pixel regression diffing, closed-shadow-DOM
-traversal, iframe depth >2, parallel/cross-browser execution, CI
-integration, environment-variable substitution, full ADF locator library)
-remains open and unattempted.
+UX hardening pass above **(iframe depth and cross-browser playback closed —
+see the pass immediately below; closed-shadow-DOM and the ADF locator
+library backlog items were investigated and dropped — see the same pass)**
+(visual/pixel regression diffing, parallel execution, CI integration,
+environment-variable substitution) remains open and unattempted.
+
+**2026-09 iframe depth, closed-shadow investigation, and cross-browser
+playback pass** — three of four originally-requested backlog items; the
+fourth (full ADF component-aware locator library) was investigated and
+dropped before any code was written — see below.
+
+- **Iframe depth cap raised, 2 → `MAX_FRAME_DEPTH = 5`** — the "2" turned
+  out to be an arbitrary constant on the *playback side only*
+  (`browser_agent.py`'s `_frame_scope()`/`_frame_object()`); capture
+  (`content.js`, `CAPTURE_SCRIPT`) and `contracts.py`'s `FRAME_PATH_RE`
+  already recorded/accepted arbitrary depth, and nothing in Playwright's
+  `FrameLocator` structurally breaks past depth 2 — confirmed by raising the
+  cap and resolving a real 3-level-nested-iframe fixture that previously
+  failed. `MAX_FRAME_DEPTH` is a named module constant now, not a bare
+  literal, kept bounded (not unbounded) to preserve the existing
+  fail-closed behavior for a pathological or malformed `frame_path`.
+- **Closed-shadow-DOM: investigated, corrected, and dropped — not just
+  "hard," genuinely undetectable.** The original plan for this item assumed
+  `composedPath()[0]` still exposes the true element inside a *closed*
+  shadow root (only `.shadowRoot` being access-restricted). Direct testing
+  against real Chromium disproved this: for a closed root, **both**
+  `event.target` and `composedPath()[0]` retarget to the shadow host —
+  identical to how a plain element with no shadow root at all looks from
+  outside. There is no standard DOM API that distinguishes "this host just
+  silently ate a click meant for its closed-shadow internals" from "this
+  was an ordinary non-interactive click" — closed mode is designed to make
+  exactly that distinction unavailable. A heuristic (e.g. custom-element-tag
+  detection) was considered and explicitly rejected — it would produce
+  false positives on ordinary non-interactive clicks, conflicting with this
+  tool's consistent no-fuzzy-matching standard for anything user-facing.
+  Today's actual behavior (the host usually doesn't match capture selectors,
+  so nothing is captured, silently) is already the least-bad available
+  outcome; no code change was made. Do not re-attempt a
+  `composedPath()`/`getRootNode()`-based detection approach in a future
+  pass — it has been tried and conclusively disproven, not merely
+  deprioritized.
+- **Cross-browser playback (Firefox/WebKit), scoped to execution only** —
+  `_ManagedBrowserPlaybackDriver` gained a `browser_type` param
+  (`"chromium"` default) launching via `getattr(runtime, browser_type)`;
+  nothing in the driver relied on a Chromium-only API, confirmed by running
+  real recorded-click playback against all three engines. Deliberately
+  **not** applied to `ManagedRecorderAgent`'s own recording path (still
+  Chromium-only, matching the also-Chrome-only extension recording path) —
+  recording is about building good locators against one reference browser,
+  not exercising cross-browser compatibility. Threaded through as an
+  execution-time parameter (`POST .../execute`'s `browser` query param,
+  `RunIn.browser`), the same pattern `headless` already uses — not a new
+  `contracts.py` schema field, since browser choice is a property of one
+  run, not of the recorded test itself.
+- **Full ADF component-aware locator library — dropped before
+  implementation.** Research found no real Oracle ADF/Redwood/OJET
+  component taxonomy anywhere in this repo (`data/oracle_taxonomy.json` is
+  a business-process taxonomy, not a UI-component one), and no
+  currently-documented locator pain point left unaddressed beyond what
+  `row_cell` (dynamic rows) and the drag-and-drop pass (native-only
+  capture) already cover — no LOV-popup/tab-strip/accordion/date-picker gap
+  is named anywhere in code comments or this file. Building a "library"
+  without a real Oracle document to ground new component types in would
+  mean inventing behavior — the opposite of how every existing locator
+  strategy here was built. If a real, named Oracle Redwood component starts
+  causing locator failures, scope a strategy for that specific component
+  the same way `row_cell` was built (a new candidate in
+  `build_locator_candidates()`, scored to fit the existing stability/
+  uniqueness/readability weighting) — not a speculative general "library."
+
+**Known limitations, this pass**: parallel execution (today every run
+funnels through one single-threaded background `RecorderWorker` holding
+one shared `ManagedRecorderAgent` instance, fully serialized — a
+worker-pool restructure, not a small change, deliberately deferred to its
+own future pass rather than bundled here) and a Studio UI browser-select
+control (cross-browser playback is API/engine-only this pass) both remain
+open. Closed-shadow-DOM and the ADF locator library are not "open" in the
+usual sense — see above, both were actively investigated and found not
+worth attempting, not merely skipped for time.
 
 ---
 
