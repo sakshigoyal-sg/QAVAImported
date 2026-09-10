@@ -5072,104 +5072,112 @@ body[data-portal-mode="enterprise"] #ng-key-panel {
 /* Project Health Dashboard — its own top-level tab (Health Dashboard),
    opened by default when a project loads, directly under the hero stat
    band (above "What You Can Do", which moved to the bottom of the page).
-   A dark command-center panel (distinct from the plain white cards
-   elsewhere on this page, on purpose — this is the one screen meant to
-   read as a presentation-grade summary) holding a grid of pseudo-3D
-   donut/pie cards plus one bar-list card. Reuses .pd-hero-band/.pd-stat-tile
-   for the stat row (added inline via that same class), restyled with
-   light-on-dark tokens scoped to this panel only. */
+   Enterprise-dashboard layout: header with context chips → KPI cards
+   (tinted icon, big value, progress bar) → four ring donuts with a
+   centered headline → per-suite performance table. Light surface only —
+   a dark command-center variant and a 3D-pie variant were both tried and
+   reverted per feedback. Chart colors are a fixed categorical palette
+   (--hd-*) so pass/fail/coverage read identically under the InfoBeans
+   and Opkey brand tokens; only "brand" tone follows --ib-red. */
 .pd-health-dashboard {
-  background: linear-gradient(165deg, var(--ib-charcoal) 0%, #1c1c24 100%);
+  --hd-green:  #16a34a; --hd-green-bg:  #dcfce7;
+  --hd-blue:   #2563eb; --hd-blue-bg:   #dbeafe;
+  --hd-violet: #7c3aed; --hd-violet-bg: #ede9fe;
+  --hd-amber:  #d97706; --hd-amber-bg:  #fef3c7;
+  --hd-red:    #dc2626; --hd-red-bg:    #fee2e2;
+  --hd-brand:  var(--ib-red); --hd-brand-bg: var(--ib-red-bg);
+  --hd-neutral: #cbd5e1;
+  --hd-track:  var(--border-soft);
+  background: var(--white);
+  border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 26px 28px 28px;
+  padding: 24px 26px 26px;
   margin-bottom: 16px;
   box-shadow: var(--shadow-card);
 }
-.pd-health-dashboard-head { margin-bottom: 18px; }
-.pd-health-dashboard-head .card-title { color: #fff; letter-spacing: 0.06em; }
-.pd-health-dashboard-head > div:last-child { color: rgba(255,255,255,0.6); }
-.pd-health-dashboard .pd-stat-tile {
-  background: rgba(255,255,255,0.06);
-  border-color: rgba(255,255,255,0.1);
+.pd-hd-head {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  gap: 16px; flex-wrap: wrap; margin-bottom: 20px;
 }
-.pd-health-dashboard .pd-stat-tile:hover { box-shadow: 0 6px 20px rgba(0,0,0,0.25); }
-.pd-health-dashboard .pd-stat-tile-value { color: #fff; }
-.pd-health-dashboard .pd-stat-tile-label { color: rgba(255,255,255,0.55); }
-.pd-health-dashboard .pd-stat-icon { background: rgba(255,255,255,0.1); color: var(--ib-red); }
+.pd-hd-title { font-size: 18px; font-weight: 700; color: var(--ib-text); letter-spacing: -0.01em; }
+.pd-hd-subtitle { font-size: 12.5px; color: var(--ib-text-2); margin-top: 3px; }
+.pd-hd-chips { display: flex; gap: 8px; flex-wrap: wrap; }
+.pd-chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 5px 11px; border-radius: 999px;
+  background: var(--gray-bg); border: 1px solid var(--border);
+  font-size: 12px; font-weight: 600; color: var(--ib-text);
+}
+.pd-chip-k { color: var(--ib-text-2); font-weight: 500; }
 
-.pd-health-charts-row {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 18px;
-  margin-top: 22px;
+/* KPI cards */
+.pd-kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; }
+.pd-kpi {
+  position: relative; min-width: 0;
+  background: var(--white); border: 1px solid var(--border); border-radius: 10px;
+  padding: 16px 18px 14px; box-shadow: var(--shadow-sm);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
-.pd-donut-card {
-  position: relative;
-  overflow: hidden;
-  background: rgba(255,255,255,0.05);
-  border: 1px solid rgba(255,255,255,0.09);
-  border-radius: 6px;
-  padding: 20px 20px 18px;
-  display: flex;
-  align-items: center;
-  gap: 20px;
+.pd-kpi:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(0,0,0,0.08); }
+.pd-kpi-green  { --kpi: var(--hd-green);  --kpi-bg: var(--hd-green-bg); }
+.pd-kpi-blue   { --kpi: var(--hd-blue);   --kpi-bg: var(--hd-blue-bg); }
+.pd-kpi-violet { --kpi: var(--hd-violet); --kpi-bg: var(--hd-violet-bg); }
+.pd-kpi-amber  { --kpi: var(--hd-amber);  --kpi-bg: var(--hd-amber-bg); }
+.pd-kpi-red    { --kpi: var(--hd-red);    --kpi-bg: var(--hd-red-bg); }
+.pd-kpi-brand  { --kpi: var(--hd-brand);  --kpi-bg: var(--hd-brand-bg); }
+.pd-kpi-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.pd-kpi-label { font-size: 12px; font-weight: 600; color: var(--ib-text-2); }
+.pd-kpi-icon {
+  width: 34px; height: 34px; border-radius: 10px; flex-shrink: 0;
+  background: var(--kpi-bg); color: var(--kpi);
+  display: flex; align-items: center; justify-content: center;
 }
-.pd-donut-card::before {
-  content: '';
-  position: absolute;
-  top: 0; left: 0; right: 0;
-  height: 3px;
-  background: var(--pd-accent, var(--ib-red));
+.pd-kpi-icon svg { width: 17px; height: 17px; }
+.pd-kpi-value {
+  font-size: 28px; font-weight: 700; color: var(--ib-text); line-height: 1.1;
+  letter-spacing: -0.02em; margin-top: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  font-variant-numeric: tabular-nums;
 }
-.pd-donut-card-title {
-  font-size: 11px;
-  font-weight: 700;
-  color: rgba(255,255,255,0.5);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  margin-bottom: 14px;
-}
-.pd-donut-chart-wrap { flex-shrink: 0; }
-.pd-donut-legend { display: flex; flex-direction: column; gap: 8px; font-size: 12.5px; flex: 1; min-width: 90px; }
-.pd-donut-legend-row { display: flex; align-items: center; gap: 8px; }
-.pd-donut-legend-swatch { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
-.pd-donut-legend-label { color: rgba(255,255,255,0.65); white-space: nowrap; }
-.pd-donut-legend-value { font-weight: 700; color: #fff; margin-left: auto; padding-left: 12px; font-variant-numeric: tabular-nums; }
+.pd-kpi-sub { font-size: 11.5px; color: var(--ib-text-2); margin-top: 5px; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 32px; }
+.pd-kpi-bar { height: 5px; border-radius: 3px; background: var(--hd-track); margin-top: 12px; overflow: hidden; }
+.pd-kpi-bar-fill { height: 100%; border-radius: 3px; background: var(--kpi); }
 
-/* Flat 2D ring donut — plain SVG stroke-dasharray segments with round line
-   caps and a soft drop-shadow. Reverted from an earlier pseudo-3D tilted
-   treatment per direct feedback that it looked unpolished. */
-.pd-donut-svg-wrap { position: relative; }
-.pd-donut-svg { display: block; filter: drop-shadow(0 4px 10px rgba(0,0,0,0.3)); }
-.pd-donut-empty {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 11.5px;
-  color: rgba(255,255,255,0.4);
-  text-align: center;
-  padding: 0 10px;
+/* Chart cards */
+.pd-hd-charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-top: 14px; }
+.pd-dc {
+  background: var(--white); border: 1px solid var(--border); border-radius: 10px;
+  padding: 18px 20px; box-shadow: var(--shadow-sm); min-width: 0;
 }
-.pd-donut-center-label {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  font-size: 15px;
-  font-weight: 800;
-  color: #fff;
-  pointer-events: none;
-}
+.pd-dc-head { margin-bottom: 14px; }
+.pd-dc-title { font-size: 13.5px; font-weight: 700; color: var(--ib-text); }
+.pd-dc-subtitle { font-size: 11.5px; color: var(--ib-text-2); margin-top: 2px; }
+.pd-dc-body { display: flex; flex-direction: column; align-items: stretch; gap: 16px; }
+.pd-dc-empty { font-size: 12.5px; color: var(--ib-text-2); padding: 18px 0; }
+.pd-donut-svg { display: block; flex-shrink: 0; margin: 4px auto 0; }
+.pd-donut-center-value { font-size: 24px; font-weight: 700; fill: var(--ib-text); letter-spacing: -0.02em; }
+.pd-donut-center-caption { font-size: 10.5px; font-weight: 500; fill: var(--ib-text-2); text-transform: uppercase; letter-spacing: 0.06em; }
+.pd-legend { display: flex; flex-direction: column; gap: 8px; padding: 0 6px; }
+.pd-legend-row { display: grid; grid-template-columns: 8px 1fr auto 42px; align-items: center; gap: 9px; font-size: 12.5px; padding-bottom: 8px; border-bottom: 1px solid var(--border-soft); }
+.pd-legend-row:last-child { border-bottom: none; padding-bottom: 0; }
+.pd-legend-dot { width: 8px; height: 8px; border-radius: 50%; }
+.pd-legend-label { color: var(--ib-text-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pd-legend-value { font-weight: 700; color: var(--ib-text); font-variant-numeric: tabular-nums; }
+.pd-legend-pct { color: var(--ib-text-2); text-align: right; font-variant-numeric: tabular-nums; font-size: 11.5px; }
 
-/* Bar-list card — a second chart shape alongside the pies, so the dashboard
-   isn't one chart type repeated. Reuses .pd-donut-card's outer frame. */
-.pd-barlist-card { flex-direction: column; align-items: stretch; gap: 0; }
-.pd-barlist { display: flex; flex-direction: column; gap: 12px; }
-.pd-barlist-row { display: grid; grid-template-columns: 1fr 3fr auto; align-items: center; gap: 10px; }
-.pd-barlist-label { font-size: 11.5px; color: rgba(255,255,255,0.6); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.pd-barlist-track { height: 7px; border-radius: 4px; background: rgba(255,255,255,0.1); overflow: hidden; }
-.pd-barlist-fill { height: 100%; border-radius: 4px; box-shadow: 0 0 8px currentColor; }
-.pd-barlist-value { font-size: 11.5px; font-weight: 700; color: #fff; text-align: right; min-width: 34px; font-variant-numeric: tabular-nums; }
+/* Suite performance table */
+.pd-suite-card { margin-top: 14px; }
+.pd-suite-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.pd-suite-link { align-self: center; font-size: 12px; padding: 7px 12px; }
+.pd-suite-table-wrap { overflow-x: auto; border: 1px solid var(--border-soft); border-radius: 8px; }
+.pd-suite-table thead th { background: var(--gray-bg); }
+.pd-suite-name { font-weight: 600; color: var(--ib-text); }
+.pd-td-muted { color: var(--ib-text-2); white-space: nowrap; }
+.pd-td-num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pd-stack { display: flex; height: 8px; border-radius: 4px; overflow: hidden; background: var(--hd-track); min-width: 140px; }
+.pd-stack-seg { display: block; height: 100%; }
+.pd-stack-seg.pass    { background: var(--hd-green); }
+.pd-stack-seg.fail    { background: var(--hd-red); }
+.pd-stack-seg.blocked { background: var(--hd-amber); }
 
 /* Calmer list rows (Attention Required / Test Cases / Recent Activity) —
    small leading icon + tightened padding so a dense list doesn't compete

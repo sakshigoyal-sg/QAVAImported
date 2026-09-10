@@ -3200,12 +3200,16 @@
          project genuinely has no data yet. -->
     <div id="pd-detail-panel-health" class="pd-tabpanel">
       <div id="pd-health-dashboard" class="pd-health-dashboard">
-        <div class="pd-health-dashboard-head">
-          <div class="card-title" style="margin-bottom:2px">Project Health Dashboard</div>
-          <div style="font-size:12.5px;color:var(--ib-text-2)">Automation, integration, and release-readiness signals for this implementation.</div>
+        <div class="pd-hd-head">
+          <div>
+            <div class="pd-hd-title">Project Health Dashboard</div>
+            <div class="pd-hd-subtitle">Automation, integration, and release-readiness signals for this implementation.</div>
+          </div>
+          <div id="pd-health-chips" class="pd-hd-chips"></div>
         </div>
-        <div id="pd-health-stats" class="pd-hero-band" style="margin-bottom:0"></div>
-        <div id="pd-health-charts" class="pd-health-charts-row"></div>
+        <div id="pd-health-stats" class="pd-kpi-row"></div>
+        <div id="pd-health-charts" class="pd-hd-charts"></div>
+        <div id="pd-health-suites"></div>
       </div>
     </div>
 
@@ -3673,7 +3677,7 @@
 </main>
 
 <script src="automation_data.js?v=20260731a"></script>
-<script src="portal.js?v=20260910e"></script>
+<script src="portal.js?v=20260910h"></script>
 <script src="pages/flow-builder.js?v=20260826b"></script>
 <script src="pages/impact-detail.js?v=20260901b"></script>
 <script src="pages/regression-suite-review.js?v=20260901c"></script>
