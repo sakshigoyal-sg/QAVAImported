@@ -3185,6 +3185,20 @@
       <div id="pd-feature-strip" class="pd-feature-strip"></div>
     </div>
 
+    <!-- Project Health Dashboard — automation + integration health at a
+         glance. Reuses the same automation-suites / integration-status /
+         environments endpoints already used elsewhere on this page
+         (Automation Operations, the Integrations tab below) - no new
+         backend routes, no fabricated numbers; an honest empty state
+         renders wherever a project genuinely has no data yet. -->
+    <div class="card" id="pd-health-dashboard" style="margin-bottom:14px">
+      <div class="card-title">Project Health Dashboard</div>
+      <div style="font-size:12px;color:var(--ib-text-2);margin-bottom:4px">Automation, integration, and release-readiness signals for this implementation.</div>
+      <div id="pd-health-stats" class="pd-hero-band" style="margin-bottom:0;padding-top:16px"></div>
+      <div id="pd-health-charts" class="pd-health-charts-row"></div>
+      <div id="pd-health-environments" class="pd-health-env-summary"></div>
+    </div>
+
     <!-- Project workspace tabs (Part D) — Test Management & Run History moved
          in from top-level nav (they already keyed off this project's context
          via window._pdCurrentProjectId), plus the new Analysis History tab. -->
@@ -3650,7 +3664,7 @@
 </main>
 
 <script src="automation_data.js?v=20260731a"></script>
-<script src="portal.js?v=20260910a"></script>
+<script src="portal.js?v=20260910b"></script>
 <script src="pages/flow-builder.js?v=20260826b"></script>
 <script src="pages/impact-detail.js?v=20260901b"></script>
 <script src="pages/regression-suite-review.js?v=20260901c"></script>
