@@ -9767,7 +9767,7 @@ async function pdOpenDetail(projectId) {
     metaEl.innerHTML = `<div style="color:#991b1b;font-size:13px;padding:8px">${escapeHtml(e.message)}</div>`;
   }
 
-  pdShowTab('overview');  // always reset to Overview when opening a project
+  pdShowTab('health');  // always reset to the Health Dashboard when opening a project
   await _pdLoadAttentionQueue(projectId);
   await _pdLoadExecutions(projectId);
   await _pdRenderCommandCenter(project);
@@ -9779,6 +9779,7 @@ async function pdOpenDetail(projectId) {
 // the right panel and lazily loads it. Overview is always safe to show.
 function pdShowTab(tab) {
   const panels = {
+    health:          'pd-detail-panel-health',
     overview:        'pd-detail-panel-overview',
     testmgmt:        'pd-detail-panel-testmgmt',
     runhistory:      'pd-detail-panel-runhistory',
@@ -9789,7 +9790,7 @@ function pdShowTab(tab) {
     const el = document.getElementById(id);
     if (el) el.classList.add('hidden');
   });
-  const active = document.getElementById(panels[tab] || panels.overview);
+  const active = document.getElementById(panels[tab] || panels.health);
   if (active) active.classList.remove('hidden');
 
   document.querySelectorAll('#pd-tabbar .toggle-btn').forEach(btn => {
@@ -10030,7 +10031,10 @@ async function _pdRenderCommandCenter(project) {
   `;
 
   _pdRenderFeatureStrip({ total, automated, failed, openAttention, readiness });
-  _pdRenderHealthDashboard(project.id, { automationCoveragePct, openAttention, release: pres.release || '' });
+  _pdRenderHealthDashboard(project.id, {
+    automationCoveragePct, openAttention, release: pres.release || '',
+    total, automated, passed, failed, blocked, notRun, passRate,
+  });
 }
 
 // ── Project Health Dashboard ─────────────────────────────────────────────
@@ -10039,29 +10043,41 @@ async function _pdRenderCommandCenter(project) {
 // no new backend routes, no invented numbers. Any tile with genuinely no
 // data yet renders an honest empty state rather than a placeholder chart
 // with fake values, same discipline used throughout this app.
-function _buildDonutSvg(segments, opts) {
+// Pseudo-3D pie/donut — a tilted (rotateX) conic-gradient disc plus a darker
+// "wall" clone offset downward and clipped to its bottom half, the same
+// flat-disc-plus-extruded-wall trick classic desktop-BI 3D pie charts use.
+// Pure CSS, zero new dependencies/canvas/WebGL — matches this app's existing
+// "no external chart library" constraint while giving the tilted, extruded
+// look the user asked for.
+function _buildPie3d(segments, opts) {
   opts = opts || {};
-  const size = opts.size || 120;
-  const stroke = opts.stroke || 16;
-  const r = (size - stroke) / 2;
-  const cx = size / 2, cy = size / 2;
-  const circumference = 2 * Math.PI * r;
+  const size = opts.size || 150;
+  const holePct = opts.holePct != null ? opts.holePct : 46;
   const total = segments.reduce((sum, s) => sum + (s.value || 0), 0);
   if (!total) {
-    return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}"><circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="var(--border)" stroke-width="${stroke}"/></svg>`;
+    return `<div class="pd-pie3d-wrap" style="width:${size}px;height:${size}px"><div class="pd-pie3d-empty">No data recorded yet</div></div>`;
   }
-  let offset = 0;
-  const arcs = segments.filter(s => s.value > 0).map(s => {
-    const frac = s.value / total;
-    const dash = frac * circumference;
-    const circle = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${s.color}" stroke-width="${stroke}" stroke-dasharray="${dash} ${circumference - dash}" stroke-dashoffset="${-offset}" transform="rotate(-90 ${cx} ${cy})"><title>${escapeHtml(s.label)}: ${s.value}</title></circle>`;
-    offset += dash;
-    return circle;
-  }).join('');
-  return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}">${arcs}</svg>`;
+  let acc = 0;
+  const stops = segments.filter(s => s.value > 0).map(s => {
+    const start = (acc / total) * 360;
+    acc += s.value;
+    const end = (acc / total) * 360;
+    return `${s.color} ${start.toFixed(2)}deg ${end.toFixed(2)}deg`;
+  }).join(', ');
+  const gradient = `conic-gradient(${stops})`;
+  const holeHtml = holePct
+    ? `<div class="pd-pie3d-hole" style="width:${holePct}%;height:${holePct}%"></div>`
+    : '';
+  return `
+    <div class="pd-pie3d-wrap" style="width:${size}px;height:${size}px">
+      <div class="pd-pie3d-wall" style="background:${gradient}"></div>
+      <div class="pd-pie3d-disc" style="background:${gradient}"></div>
+      ${holeHtml}
+    </div>`;
 }
 
-function _pdDonutCard(title, segments) {
+function _pdDonutCard(title, segments, opts) {
+  opts = opts || {};
   const total = segments.reduce((sum, s) => sum + (s.value || 0), 0);
   const legend = segments.map(s => `
     <div class="pd-donut-legend-row">
@@ -10069,35 +10085,65 @@ function _pdDonutCard(title, segments) {
       <span class="pd-donut-legend-label">${escapeHtml(s.label)}</span>
       <span class="pd-donut-legend-value">${s.value}</span>
     </div>`).join('');
+  const centerLabel = opts.centerLabel;
+  // Accent bar picks the largest segment's color — the dominant signal a
+  // presenter should read first (mostly-green pass rate, mostly-red
+  // failures, etc.) rather than always defaulting to the brand color.
+  const accent = total ? segments.reduce((a, b) => (b.value > a.value ? b : a), segments[0]).color : 'var(--border)';
   return `
-    <div class="pd-donut-card">
-      <div>
+    <div class="pd-donut-card" style="--pd-accent:${accent}">
+      <div style="position:relative">
         <div class="pd-donut-card-title">${escapeHtml(title)}</div>
-        ${total ? _buildDonutSvg(segments) : '<div style="font-size:12px;color:var(--ib-text-2);max-width:120px">No data recorded yet.</div>'}
+        ${_buildPie3d(segments, { holePct: opts.holePct })}
+        ${(total && centerLabel != null) ? `<div class="pd-pie3d-center-label">${escapeHtml(String(centerLabel))}</div>` : ''}
       </div>
       ${total ? `<div class="pd-donut-legend">${legend}</div>` : ''}
+    </div>`;
+}
+
+// Small horizontal bar-chart card — used for per-suite pass-rate comparison,
+// a distinct chart shape from the pie/donut cards above so the dashboard
+// reads as genuinely chart-heavy rather than one chart type repeated.
+function _pdBarListCard(title, rows) {
+  if (!rows.length) {
+    return `
+      <div class="pd-donut-card pd-barlist-card" style="--pd-accent:var(--border)">
+        <div class="pd-donut-card-title">${escapeHtml(title)}</div>
+        <div style="font-size:12px;color:rgba(255,255,255,0.4)">No suite runs recorded yet.</div>
+      </div>`;
+  }
+  const avgPct = Math.round(rows.reduce((s, r) => s + r.pct, 0) / rows.length);
+  const accent = avgPct >= 80 ? 'var(--green)' : (avgPct >= 50 ? 'var(--amber)' : 'var(--danger)');
+  const bars = rows.map(r => `
+    <div class="pd-barlist-row">
+      <div class="pd-barlist-label" title="${escapeHtml(r.label)}">${escapeHtml(r.label)}</div>
+      <div class="pd-barlist-track">
+        <div class="pd-barlist-fill" style="width:${Math.max(2, r.pct)}%;background:${r.color};color:${r.color}"></div>
+      </div>
+      <div class="pd-barlist-value">${r.pct}%</div>
+    </div>`).join('');
+  return `
+    <div class="pd-donut-card pd-barlist-card" style="--pd-accent:${accent}">
+      <div class="pd-donut-card-title">${escapeHtml(title)}</div>
+      <div class="pd-barlist">${bars}</div>
     </div>`;
 }
 
 async function _pdRenderHealthDashboard(projectId, ctx) {
   const statsEl = document.getElementById('pd-health-stats');
   const chartsEl = document.getElementById('pd-health-charts');
-  const envEl = document.getElementById('pd-health-environments');
-  if (!statsEl || !chartsEl || !envEl || !projectId) return;
+  if (!statsEl || !chartsEl || !projectId) return;
 
   statsEl.innerHTML = '<div style="color:var(--ib-text-2);font-size:13px;grid-column:1/-1">Loading…</div>';
   chartsEl.innerHTML = '';
-  envEl.innerHTML = '';
 
-  const [suitesRes, integrationRes, envRes] = await Promise.all([
+  const [suitesRes, integrationRes] = await Promise.all([
     _apiFetch(`/api/copilot/projects/${projectId}/automation-suites`).catch(() => null),
     _apiFetch(`/api/copilot/projects/${projectId}/integration-status`).catch(() => null),
-    _apiFetch(`/api/copilot/projects/${projectId}/environments?active_only=false`).catch(() => null),
   ]);
 
   const suites = (suitesRes && suitesRes.ok) ? await suitesRes.json().catch(() => []) : [];
   const integration = (integrationRes && integrationRes.ok) ? await integrationRes.json().catch(() => null) : null;
-  const environments = (envRes && envRes.ok) ? await envRes.json().catch(() => []) : [];
 
   // Most-recently-run suite across the whole project, if any.
   const runSuites = suites.filter(s => s.last_run);
@@ -10125,6 +10171,7 @@ async function _pdRenderHealthDashboard(projectId, ctx) {
     <div class="pd-stat-tile">${icon(ICONS.release)}<div class="pd-stat-tile-value" style="font-size:16px">${escapeHtml(ctx.release || '—')}</div><div class="pd-stat-tile-label">Verified Against</div></div>
     <div class="pd-stat-tile">${icon(ICONS.integration)}<div class="pd-stat-tile-value">${integrationLabel}</div><div class="pd-stat-tile-label">Integration Health</div></div>
     <div class="pd-stat-tile">${icon(ICONS.coverage)}<div class="pd-stat-tile-value">${ctx.automationCoveragePct}%</div><div class="pd-stat-tile-label">Automation Coverage</div></div>
+    <div class="pd-stat-tile">${icon(ICONS.run)}<div class="pd-stat-tile-value">${ctx.passRate != null ? ctx.passRate + '%' : '—'}</div><div class="pd-stat-tile-label">Overall Pass Rate</div></div>
     <div class="pd-stat-tile">${icon(ICONS.attention)}<div class="pd-stat-tile-value" ${ctx.openAttention > 0 ? 'style="color:var(--danger)"' : ''}>${ctx.openAttention}</div><div class="pd-stat-tile-label">Attention Items</div></div>
   `;
 
@@ -10137,21 +10184,37 @@ async function _pdRenderHealthDashboard(projectId, ctx) {
     { label: 'Passing', value: integration.passing || 0, color: 'var(--green)' },
     { label: 'Failing', value: integration.failing || 0, color: 'var(--danger)' },
   ] : [];
+  const coverageSegments = ctx.total ? [
+    { label: 'Automated', value: ctx.automated || 0, color: 'var(--ib-red)' },
+    { label: 'Manual', value: (ctx.total || 0) - (ctx.automated || 0), color: 'var(--border)' },
+  ] : [];
+  const executionSegments = ctx.total ? [
+    { label: 'Passed',  value: ctx.passed || 0,  color: 'var(--green)' },
+    { label: 'Failed',  value: ctx.failed || 0,  color: 'var(--danger)' },
+    { label: 'Blocked', value: ctx.blocked || 0, color: 'var(--amber)' },
+    { label: 'Not Run', value: ctx.notRun || 0,  color: 'var(--border)' },
+  ] : [];
+
+  // Per-suite pass-rate bar list — a second chart shape (not another pie),
+  // covering every suite that has run at least once, most-recent first.
+  const suiteBars = runSuites
+    .slice()
+    .sort((a, b) => b.last_run - a.last_run)
+    .slice(0, 6)
+    .map(s => {
+      const r = s.last_result || {};
+      const suiteTotal = (r.passed || 0) + (r.failed || 0) + (r.blocked || 0);
+      const pct = suiteTotal ? Math.round(((r.passed || 0) / suiteTotal) * 100) : 0;
+      return { label: s.name, pct, color: pct >= 80 ? 'var(--green)' : (pct >= 50 ? 'var(--amber)' : 'var(--danger)') };
+    });
 
   chartsEl.innerHTML = [
     _pdDonutCard(`Pass/Fail Breakdown${lastSuite ? ` — ${escapeHtml(lastSuite.name)}` : ''}`, passFailSegments),
-    _pdDonutCard('Integration Health', integrationSegments),
+    _pdDonutCard('Integration Health', integrationSegments, { centerLabel: integration ? `${integration.passing}/${integration.total}` : null }),
+    _pdDonutCard('Automation Coverage', coverageSegments, { centerLabel: ctx.total ? `${ctx.automationCoveragePct}%` : null }),
+    _pdDonutCard('Execution Status (All Test Cases)', executionSegments),
+    _pdBarListCard('Suite Pass Rate — Most Recent Runs', suiteBars),
   ].join('');
-
-  if (!environments.length) {
-    envEl.innerHTML = 'No environments configured for this project yet — real execution evidence requires at least one approved environment.';
-  } else {
-    const now = Date.now() / 1000;
-    const ready = environments.filter(p => p.is_active && p.approval_owner_id && !(p.approval_expires_at && p.approval_expires_at < now));
-    envEl.innerHTML = ready.length === environments.length
-      ? `<span style="color:var(--green);font-weight:600">&#10003;</span> All ${environments.length} environment${environments.length === 1 ? '' : 's'} active and approved.`
-      : `<span style="color:var(--amber);font-weight:600">&#9888;</span> ${ready.length} of ${environments.length} environment${environments.length === 1 ? '' : 's'} ready — see Automation Operations for details.`;
-  }
 }
 
 // "What You Can Do" strip (Phase 8, merged from the old separate Quick
