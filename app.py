@@ -4557,8 +4557,8 @@ async def review_config_workbook(
                 await asyncio.to_thread(save_presentation_config, project_id, {
                     "latest_config_review": {
                         "completeness_score": validation.get("completeness_score"),
-                        "missing_fields_count": len(validation.get("missing_fields", [])),
-                        "high_risk_tbd_count": len(validation.get("high_risk_tbd", [])),
+                        "missing_fields_count": len(validation.get("missing_mandatory_fields", [])),
+                        "high_risk_tbd_count": len(validation.get("high_risk_tbd_items", [])),
                         "overall_risk": impact.get("overall_risk", ""),
                         "module": workbook_data.get("module_detected"),
                         "oracle_release": workbook_data.get("oracle_release"),
@@ -5770,7 +5770,12 @@ async def copilot_release_assurance(
 
     stage_status = {
         "impact_analysis": _stage_status(impact_analysis),
-        "config_review": _stage_status(config_review),
+        # A config review that ran but still has high-risk items pending is
+        # not "done" - it's the same "must resolve before UAT" bar the
+        # High-Risk Pending Decisions box elsewhere on this page already
+        # uses. Without this, a 63%-complete workbook with real open
+        # decisions read as "Complete" just because a review had been run.
+        "config_review": _stage_status(config_review, extra_ok=config_review.get("high_risk_tbd_count", 0) == 0),
         "pre_release": _stage_status(pre_release, extra_ok=pre_release.get("executed", 0) > 0),
         "post_release": _stage_status(post_release, extra_ok=post_release.get("executed", 0) > 0),
     }

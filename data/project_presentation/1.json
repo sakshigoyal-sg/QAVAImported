@@ -1,17 +1,17 @@
 {
   "latest_config_review": {
-    "completeness_score": 63,
+    "completeness_score": 58,
     "missing_fields_count": 0,
-    "high_risk_tbd_count": 0,
+    "high_risk_tbd_count": 8,
     "overall_risk": "",
     "module": "Mixed: Finance, Order Management, Receivables",
     "oracle_release": "26C",
-    "filename": "Order_to_Cash_Financials_Config_Workbook.xlsx",
-    "reviewed_at": 1788508069.5477
+    "filename": "demo2_order_to_cash_financials_workbook.xlsx",
+    "reviewed_at": 1789003652.821825
   },
   "application": "Oracle Fusion Cloud",
   "release": "Oracle 26C Quarterly Update",
   "test_cycle": "Year-End Close Readiness",
   "environment": "Test",
-  "latest_release_assessment_job_id": "13f50f34-0a6e-4a11-898d-f6aa673b351f"
+  "latest_release_assessment_job_id": "4fbc93b7-0472-41b4-9cb0-a95d683a2577"
 }
