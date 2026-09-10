@@ -101,14 +101,14 @@ CORE_ACCOUNTS = [
         "org_name": "Acme Manufacturing",
     },
     {
-        # Second scoped client-demo persona (Phase 8) — "Marcus Chen, QA
-        # Director" for a distinct HCM/Finance implementation story
+        # Second scoped client-demo persona (Phase 8) — displayed as
+        # "InfoBeans Admin" for a distinct HCM/Finance implementation story
         # (InfoBeans GBU), rendered in the opkey-inspired purple/
         # lavender theme instead of InfoBeans red/charcoal. See
         # static/style.css's :root[data-brand="opkey"] block and
         # static/portal.js's _applyThemeVariant().
         "email": "demo2@infobeans.com",
-        "username": "Marcus Chen",
+        "username": "InfoBeans Admin",
         "role": "project_admin",
         "password_env": "DEMO2_PASSWORD",
         "default_password": "Oracle@2026",

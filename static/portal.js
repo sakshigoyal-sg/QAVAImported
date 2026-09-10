@@ -9994,46 +9994,12 @@ async function _pdRenderCommandCenter(project) {
       <div><div style="color:var(--ib-text-2);font-size:11px;text-transform:uppercase">Environment</div><div style="font-weight:600">${escapeHtml(pres.environment || 'UAT')}</div></div>
     </div>`;
 
-  // One consolidated row, not two overlapping ones (Total/Executed/Failed/
-  // Automated were shown twice before) — six tiles carry everything a
-  // presenter needs at a glance; the rest (Passed/Blocked/Not Run/Manual)
-  // is still visible via the numbers already show through Execution
-  // Progress + Pass Rate, and in full in the Test Repository tab.
   const automationCoveragePct = total ? Math.round((automated / total) * 100) : 0;
-  const readinessPillClass = { 'Failures Present': 'pd-pill-fail', 'In Progress': 'pd-pill-blocked', 'Ready': 'pd-pill-pass' };
-  const icon = (svg) => `<div class="pd-stat-icon">${svg}</div>`;
-  const ICONS = {
-    readiness: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>',
-    progress: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>',
-    pass: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>',
-    coverage: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="M12 7v4M8.5 17l3.5-6M15.5 17l-3.5-6"/></svg>',
-    fail: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>',
-    attention: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>',
-  };
-  // Release Readiness and Attention Required used to be two separate
-  // tiles, but their numbers can't both be read at a glance next to each
-  // other (e.g. "last run: 10 failures" next to "103 attention required"
-  // reads as contradictory even though they're different things — pass/
-  // fail state vs. a running evidence-gap count). One tile, one clear
-  // headline state, with the evidence-gap count folded in as a small
-  // supporting line instead of its own competing number.
-  const needsAttention = readiness !== 'Ready' || openAttention > 0;
-  const attentionNote = openAttention > 0
-    ? `${openAttention} item${openAttention === 1 ? '' : 's'} need${openAttention === 1 ? 's' : ''} attention`
-    : (readiness === 'Ready' ? 'No open issues' : '');
-  const statusEl = document.getElementById('pd-cc-status-row');
-  statusEl.innerHTML = `
-    <div class="pd-stat-tile pd-stat-tile-hero ${needsAttention ? 'pd-stat-tile-danger' : ''}">${icon(ICONS.readiness)}<div><span class="pd-pill ${readinessPillClass[readiness]}">${escapeHtml(readiness)}</span></div><div class="pd-stat-tile-label" style="margin-top:8px">Release Readiness</div>${attentionNote ? `<div style="font-size:11px;font-weight:600;color:${needsAttention ? 'var(--danger)' : 'var(--green)'};margin-top:4px">${escapeHtml(attentionNote)}</div>` : ''}</div>
-    <div class="pd-stat-tile">${icon(ICONS.progress)}<div class="pd-stat-tile-value">${executed}/${total}</div><div class="pd-stat-tile-label">Execution Progress</div></div>
-    <div class="pd-stat-tile">${icon(ICONS.pass)}<div class="pd-stat-tile-value">${passRate}%</div><div class="pd-stat-tile-label">Pass Rate</div></div>
-    <div class="pd-stat-tile">${icon(ICONS.coverage)}<div class="pd-stat-tile-value">${automationCoveragePct}%</div><div class="pd-stat-tile-label">Automation Coverage</div></div>
-    <div class="pd-stat-tile">${icon(ICONS.fail)}<div class="pd-stat-tile-value" ${failed > 0 ? 'style="color:var(--danger)"' : ''}>${failed}</div><div class="pd-stat-tile-label">Failed</div></div>
-  `;
 
   _pdRenderFeatureStrip({ total, automated, failed, openAttention, readiness });
   _pdRenderHealthDashboard(project.id, {
     automationCoveragePct, openAttention, release: pres.release || '',
-    total, automated, passed, failed, blocked, notRun, passRate,
+    total, automated, passed, failed, blocked, notRun, passRate, readiness,
   });
 }
 
@@ -10214,7 +10180,14 @@ async function _pdRenderHealthDashboard(projectId, ctx) {
   const intPct = integration && integration.total ? Math.round((integration.passing / integration.total) * 100) : null;
 
   if (chipsEl) {
+    // Release Readiness used to be its own tile in a hero band shown above
+    // every tab; that band was dropped as pure duplication once this
+    // dashboard existed (Pass Rate/Coverage/Execution/Failed all render
+    // below already) — the one thing it said that isn't repeated anywhere
+    // else on this page is the verdict itself, so it moves here as a chip.
+    const READINESS_TONE = { 'Failures Present': 'pd-chip-fail', 'In Progress': 'pd-chip-blocked', 'Ready': 'pd-chip-pass' };
     const chips = [];
+    if (ctx.readiness) chips.push(`<span class="pd-chip ${READINESS_TONE[ctx.readiness] || ''}">${escapeHtml(ctx.readiness)}${ctx.openAttention > 0 ? ` · ${ctx.openAttention} to review` : ''}</span>`);
     if (ctx.release) chips.push(`<span class="pd-chip"><span class="pd-chip-k">Release</span>${escapeHtml(ctx.release)}</span>`);
     if (lastSuite) chips.push(`<span class="pd-chip"><span class="pd-chip-k">Last run</span>${_pdFmtDate(lastSuite.last_run)}</span>`);
     chipsEl.innerHTML = chips.join('');
