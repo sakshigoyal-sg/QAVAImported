@@ -2623,13 +2623,13 @@
 
   <!-- Active Automation Suites (Phase 5) -->
   <div class="card assurance-workspace" id="automation-suites-card" style="margin-top:14px">
-    <div class="assurance-section-heading"><span class="assurance-section-index">02</span><div><div class="card-title">Active automation suites</div><p>Release-aligned suites, readiness and latest execution evidence. Click a suite for its full operations detail.</p></div></div>
+    <div class="assurance-section-heading"><span class="assurance-section-index" id="automation-suites-index">02</span><div><div class="card-title">Active automation suites</div><p>Release-aligned suites, readiness and latest execution evidence. Click a suite for its full operations detail.</p></div></div>
     <div id="automation-suites-list"><div style="color:var(--ib-text-2);font-size:13px">Loading…</div></div>
   </div>
 
   <!-- ═══ RUN HISTORY (always visible, directly under the dashboard) ═══ -->
   <div class="card assurance-workspace" style="margin-top:14px">
-    <div class="assurance-section-heading"><span class="assurance-section-index">03</span><div><div class="card-title">Execution history</div><p>Most recent evidence first. Simulated, attempted and verified runs remain distinct.</p></div></div>
+    <div class="assurance-section-heading"><span class="assurance-section-index" id="automation-history-index">03</span><div><div class="card-title">Execution history</div><p>Most recent evidence first. Simulated, attempted and verified runs remain distinct.</p></div></div>
     <div style="overflow:auto;max-height:520px;border:1px solid var(--border);border-radius:6px">
       <table class="tc-steps-table" style="width:100%">
         <thead>
@@ -2741,6 +2741,23 @@
       <div id="automation-inspector-panel-failures" class="hidden"></div>
       <div id="automation-inspector-panel-history" class="hidden"></div>
       <div id="automation-inspector-panel-actions" class="hidden"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Automation suite -> Tests tab -> one test's real recorded steps/test data
+     (GET .../test-definitions/{id}, executable_test_definitions.steps_json). -->
+<div class="product-command-overlay hidden" id="automation-tc-detail-overlay" role="dialog" aria-modal="true" aria-label="Test case detail" onclick="if(event.target===this)automationTestCaseDetailClose()">
+  <div class="assurance-inspector-panel">
+    <div class="assurance-inspector-header">
+      <div>
+        <div class="assurance-inspector-eyebrow">Test case detail</div>
+        <strong id="automation-tc-detail-title">Test Case</strong>
+      </div>
+      <button class="assurance-inspector-close" onclick="automationTestCaseDetailClose()" aria-label="Close">&times;</button>
+    </div>
+    <div class="assurance-inspector-body">
+      <div id="automation-tc-detail-body"></div>
     </div>
   </div>
 </div>
@@ -3633,7 +3650,7 @@
 </main>
 
 <script src="automation_data.js?v=20260731a"></script>
-<script src="portal.js?v=20260908a"></script>
+<script src="portal.js?v=20260910a"></script>
 <script src="pages/flow-builder.js?v=20260826b"></script>
 <script src="pages/impact-detail.js?v=20260901b"></script>
 <script src="pages/regression-suite-review.js?v=20260901c"></script>
