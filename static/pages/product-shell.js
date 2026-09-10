@@ -51,6 +51,25 @@ function productShellPageChanged(page) {
   document.title = `${meta[1]} · Oracle AI Assistant`;
 }
 
+// Topbar environment pill. Reflects the open project's presentation
+// environment (the same field the Project Overview header shows) — it is
+// only ever set from a real stored value; with none it keeps the honest
+// "not selected" state rather than inventing an environment name.
+function productShellSetEnvironment(name) {
+  const pill = document.getElementById("product-environment-context");
+  if (!pill) return;
+  const label = pill.querySelector("span");
+  const clean = (name || "").trim();
+  if (!label) return;
+  if (clean) {
+    label.textContent = `Environment · ${clean}`;
+    pill.title = `Environment context: ${clean}`;
+  } else {
+    label.textContent = "Environment not selected";
+    pill.title = "Environment context is shown when available";
+  }
+}
+
 async function productShellInit(user) {
   productShellPageChanged(typeof _currentPage === "string" ? _currentPage : "testgen");
   const select = document.getElementById("product-project-context");
@@ -71,6 +90,16 @@ async function productShellInit(user) {
       navigateTo("projects");
       if (typeof pdOpenDetail === "function") pdOpenDetail(Number(select.value));
     });
+    // Seed the environment pill before any project is opened: the list route
+    // doesn't carry presentation fields, so fetch the first project's detail
+    // (demo accounts have exactly one project, so this is their environment).
+    if (projects.length) {
+      const detail = await _apiFetch(`/api/copilot/projects/${projects[0].id}`);
+      if (detail.ok) {
+        const project = await detail.json();
+        productShellSetEnvironment(project.presentation && project.presentation.environment);
+      }
+    }
   } catch (error) {
     console.warn("[product-shell] project context unavailable", error);
   }
