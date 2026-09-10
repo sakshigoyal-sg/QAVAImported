@@ -5129,69 +5129,35 @@ body[data-portal-mode="enterprise"] #ng-key-panel {
   letter-spacing: 0.05em;
   margin-bottom: 14px;
 }
-.pd-donut-legend { display: flex; flex-direction: column; gap: 8px; font-size: 12.5px; flex: 1; min-width: 0; }
+.pd-donut-chart-wrap { flex-shrink: 0; }
+.pd-donut-legend { display: flex; flex-direction: column; gap: 8px; font-size: 12.5px; flex: 1; min-width: 90px; }
 .pd-donut-legend-row { display: flex; align-items: center; gap: 8px; }
 .pd-donut-legend-swatch { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
-.pd-donut-legend-label { color: rgba(255,255,255,0.65); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pd-donut-legend-label { color: rgba(255,255,255,0.65); white-space: nowrap; }
 .pd-donut-legend-value { font-weight: 700; color: #fff; margin-left: auto; padding-left: 12px; font-variant-numeric: tabular-nums; }
 
-/* Pseudo-3D pie/donut — a tilted (rotateX) conic-gradient disc plus a
-   softly-shaded "wall" clone offset downward and clipped to its bottom
-   half, with a top gloss highlight — the same flat-disc-plus-extruded-wall
-   trick classic desktop-BI 3D pie charts use. Pure CSS, no canvas/WebGL/
-   external chart library. */
-.pd-pie3d-wrap {
-  position: relative;
-  margin: 4px 0 10px;
-  perspective: 800px;
-  flex-shrink: 0;
-  filter: drop-shadow(0 8px 16px rgba(0,0,0,0.35));
-}
-.pd-pie3d-disc,
-.pd-pie3d-wall {
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  transform: rotateX(42deg);
-}
-.pd-pie3d-wall {
-  transform: rotateX(42deg) translateY(7px);
-  filter: brightness(0.68) saturate(1.05);
-  clip-path: inset(50% 0 0 0);
-  z-index: 0;
-}
-.pd-pie3d-disc {
-  z-index: 1;
-  box-shadow: inset 0 2px 4px rgba(255,255,255,0.35), inset 0 -6px 10px rgba(0,0,0,0.18);
-}
-.pd-pie3d-hole {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%) rotateX(42deg);
-  background: #1c1c24;
-  border-radius: 50%;
-  z-index: 2;
-}
-.pd-pie3d-empty {
+/* Flat 2D ring donut — plain SVG stroke-dasharray segments with round line
+   caps and a soft drop-shadow. Reverted from an earlier pseudo-3D tilted
+   treatment per direct feedback that it looked unpolished. */
+.pd-donut-svg-wrap { position: relative; }
+.pd-donut-svg { display: block; filter: drop-shadow(0 4px 10px rgba(0,0,0,0.3)); }
+.pd-donut-empty {
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 100%;
   font-size: 11.5px;
   color: rgba(255,255,255,0.4);
   text-align: center;
   padding: 0 10px;
 }
-.pd-pie3d-center-label {
+.pd-donut-center-label {
   position: absolute;
   left: 50%;
-  top: 56%;
+  top: 50%;
   transform: translate(-50%, -50%);
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 800;
   color: #fff;
-  z-index: 3;
   pointer-events: none;
 }
 

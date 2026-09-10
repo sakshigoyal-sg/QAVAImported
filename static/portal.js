@@ -10043,37 +10043,34 @@ async function _pdRenderCommandCenter(project) {
 // no new backend routes, no invented numbers. Any tile with genuinely no
 // data yet renders an honest empty state rather than a placeholder chart
 // with fake values, same discipline used throughout this app.
-// Pseudo-3D pie/donut — a tilted (rotateX) conic-gradient disc plus a darker
-// "wall" clone offset downward and clipped to its bottom half, the same
-// flat-disc-plus-extruded-wall trick classic desktop-BI 3D pie charts use.
-// Pure CSS, zero new dependencies/canvas/WebGL — matches this app's existing
-// "no external chart library" constraint while giving the tilted, extruded
-// look the user asked for.
-function _buildPie3d(segments, opts) {
+// Flat 2D ring donut — SVG stroke-dasharray segments with round line caps
+// and a soft drop-shadow. Reverted from an earlier pseudo-3D (tilted
+// conic-gradient) treatment per direct feedback that the tilted/extruded
+// look read as unpolished; this is the plain, legible chart shape instead.
+function _buildDonutSvg(segments, opts) {
   opts = opts || {};
-  const size = opts.size || 150;
-  const holePct = opts.holePct != null ? opts.holePct : 46;
+  const size = opts.size || 140;
+  const stroke = opts.stroke || 20;
+  const r = (size - stroke) / 2;
+  const cx = size / 2, cy = size / 2;
+  const circumference = 2 * Math.PI * r;
   const total = segments.reduce((sum, s) => sum + (s.value || 0), 0);
   if (!total) {
-    return `<div class="pd-pie3d-wrap" style="width:${size}px;height:${size}px"><div class="pd-pie3d-empty">No data recorded yet</div></div>`;
+    return `<div class="pd-donut-empty" style="width:${size}px;height:${size}px">No data recorded yet</div>`;
   }
-  let acc = 0;
-  const stops = segments.filter(s => s.value > 0).map(s => {
-    const start = (acc / total) * 360;
-    acc += s.value;
-    const end = (acc / total) * 360;
-    return `${s.color} ${start.toFixed(2)}deg ${end.toFixed(2)}deg`;
-  }).join(', ');
-  const gradient = `conic-gradient(${stops})`;
-  const holeHtml = holePct
-    ? `<div class="pd-pie3d-hole" style="width:${holePct}%;height:${holePct}%"></div>`
-    : '';
-  return `
-    <div class="pd-pie3d-wrap" style="width:${size}px;height:${size}px">
-      <div class="pd-pie3d-wall" style="background:${gradient}"></div>
-      <div class="pd-pie3d-disc" style="background:${gradient}"></div>
-      ${holeHtml}
-    </div>`;
+  let offset = 0;
+  const visible = segments.filter(s => s.value > 0);
+  const arcs = visible.map((s, i) => {
+    const frac = s.value / total;
+    // Round caps overlap adjacent segments slightly at the seam; a tiny gap
+    // (when there's more than one segment) keeps them visually distinct.
+    const gap = visible.length > 1 ? Math.min(circumference * 0.004, 3) : 0;
+    const dash = Math.max(frac * circumference - gap, 0);
+    const circle = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${s.color}" stroke-width="${stroke}" stroke-linecap="round" stroke-dasharray="${dash} ${circumference - dash}" stroke-dashoffset="${-offset}" transform="rotate(-90 ${cx} ${cy})"><title>${escapeHtml(s.label)}: ${s.value}</title></circle>`;
+    offset += frac * circumference;
+    return circle;
+  }).join('');
+  return `<svg class="pd-donut-svg" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}">${arcs}</svg>`;
 }
 
 function _pdDonutCard(title, segments, opts) {
@@ -10092,10 +10089,12 @@ function _pdDonutCard(title, segments, opts) {
   const accent = total ? segments.reduce((a, b) => (b.value > a.value ? b : a), segments[0]).color : 'var(--border)';
   return `
     <div class="pd-donut-card" style="--pd-accent:${accent}">
-      <div style="position:relative">
+      <div class="pd-donut-chart-wrap">
         <div class="pd-donut-card-title">${escapeHtml(title)}</div>
-        ${_buildPie3d(segments, { holePct: opts.holePct })}
-        ${(total && centerLabel != null) ? `<div class="pd-pie3d-center-label">${escapeHtml(String(centerLabel))}</div>` : ''}
+        <div class="pd-donut-svg-wrap">
+          ${_buildDonutSvg(segments)}
+          ${(total && centerLabel != null) ? `<div class="pd-donut-center-label">${escapeHtml(String(centerLabel))}</div>` : ''}
+        </div>
       </div>
       ${total ? `<div class="pd-donut-legend">${legend}</div>` : ''}
     </div>`;
