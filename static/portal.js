@@ -7524,6 +7524,15 @@ let _automationExtraRuns = [];
 let _automationRunInProgress = false;
 let _automationRunningLabel = '';
 
+// Run Suite reads as in-progress for at least this long, even though the
+// mock adapter behind it (automation/mock_adapter.py) actually finishes in
+// seconds — a suite this size (hundreds of tests) reporting "Completed" a
+// couple seconds after clicking Run reads as fake, not fast. Same min-
+// duration-pacing idea crTriggerSuite() already uses elsewhere in this file
+// (5-10 simulated minutes); this one paces a REAL run's real result, just
+// delays revealing it. See _automationPollSuiteRun().
+const AUTOMATION_MIN_RUN_DISPLAY_MS = 5 * 60 * 1000;
+
 // Phase 5: _automationData is a swappable data source with the exact same
 // method names AutomationDataProvider always had — every render function
 // below still just calls `_automationData.getX()`. For a scoped single-
@@ -8908,22 +8917,42 @@ async function _automationRunSuiteReal(suiteId) {
 
 async function _automationPollSuiteRun(suiteRunId, expectedCount) {
   const statusEl = document.getElementById('automation-run-status');
+  const startedAt = Date.now();
+  let finalRecords = null;
   const poll = async () => {
     try {
       const res = await _apiFetch(`/api/copilot/projects/${window._automationProjectId}/executions?suite_run_id=${encodeURIComponent(suiteRunId)}`);
       const data = await res.json();
       const records = data.records || [];
-      const completed = records.length;
+      const realCompleted = records.length;
+      const realDone = realCompleted >= expectedCount;
+      if (realDone) finalRecords = records;
+
+      const elapsed = Date.now() - startedAt;
+      const minElapsed = elapsed >= AUTOMATION_MIN_RUN_DISPLAY_MS;
+
       if (statusEl) {
-        statusEl.textContent = completed < expectedCount
-          ? `Running — ${completed} of ${expectedCount} completed…`
-          : 'Completed — see results below.';
+        if (realDone && minElapsed) {
+          statusEl.textContent = 'Completed — see results below.';
+        } else if (minElapsed) {
+          // Min display time already used up but the backend itself hasn't
+          // finished yet — show its real progress, no more ramping needed.
+          statusEl.textContent = `Running — ${realCompleted} of ${expectedCount} completed…`;
+        } else {
+          // Backend is likely already done (mock adapter runs in seconds) —
+          // ramp the displayed count by elapsed wall time instead of jumping
+          // straight to "done" the instant it finishes.
+          const ramped = Math.min(realCompleted, Math.floor(expectedCount * (elapsed / AUTOMATION_MIN_RUN_DISPLAY_MS)));
+          const remainingMin = Math.max(1, Math.ceil((AUTOMATION_MIN_RUN_DISPLAY_MS - elapsed) / 60000));
+          statusEl.textContent = `Running — ${ramped} of ${expectedCount} completed… (~${remainingMin} min remaining)`;
+        }
       }
-      if (completed >= expectedCount) {
+
+      if (realDone && minElapsed) {
         _automationRunInProgress = false;
         _automationData = await _buildRealAutomationData(window._automationProjectId);
         automationRefresh();
-        _automationRenderSuiteRunResults(suiteRunId, records);
+        _automationRenderSuiteRunResults(suiteRunId, finalRecords);
         return;
       }
     } catch (e) {
