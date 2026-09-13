@@ -8052,34 +8052,42 @@ async function automationTestCaseDetailOpen(definitionId) {
     const d = await res.json();
     title.textContent = d.tc_id || 'Test Case';
     const steps = d.steps || [];
+    // Older/never-enriched definitions have no `locator` key on their steps
+    // at all (see automation/executable_step.py's ExecutableStep.from_dict —
+    // it never required one; execution never used it) — the Object column
+    // just shows the element name alone for those, no locator line/badge.
+    const hasLocatorData = steps.some(s => s.locator);
+    const elementsMapped = steps.filter(s => s.target).length;
+    const dataBindings = steps.filter(s => s.value).length;
+
+    // Mirrors fusion_test_studio/static/recorder-review.css's own recorded-
+    // flow review layout (.review-summary + .step-head/.step-row) rather
+    // than a plain data table, so this reads the same way a genuinely
+    // recorded/reviewed Fusion Test Studio case does.
     const rows = steps.length
       ? steps.map(s => `
-        <tr>
-          <td style="padding:8px 10px;border-bottom:1px solid var(--ib-border);color:var(--ib-red);font-weight:700">${escapeHtml(String(s.step_no ?? ''))}</td>
-          <td style="padding:8px 10px;border-bottom:1px solid var(--ib-border)">${escapeHtml(s.action || '')}</td>
-          <td style="padding:8px 10px;border-bottom:1px solid var(--ib-border)">${escapeHtml(s.target || '')}</td>
-          <td style="padding:8px 10px;border-bottom:1px solid var(--ib-border);font-family:monospace;font-size:11px;color:#15803d">${escapeHtml(String(s.value || ''))}</td>
-          <td style="padding:8px 10px;border-bottom:1px solid var(--ib-border);color:var(--ib-text-2);font-size:12px">${escapeHtml(s.expected || '')}</td>
-        </tr>`).join('')
-      : `<tr><td colspan="5" style="padding:12px;color:var(--ib-text-2)">No steps recorded for this test case.</td></tr>`;
+        <div class="tc-recorder-row">
+          <span class="tc-recorder-step-no">${escapeHtml(String(s.step_no ?? ''))}</span>
+          <span><b>${escapeHtml(s.business_description || s.action || '')}</b><small>${escapeHtml([s.business_description ? s.action : '', s.target].filter(Boolean).join(' · '))}</small></span>
+          <span>${s.locator ? `<span class="tc-recorder-locator">${escapeHtml(s.locator)}</span><span class="tc-recorder-demo-badge">DEMO</span>` : (s.target ? '<span class="tc-recorder-locator">—</span>' : '')}</span>
+          <span class="tc-recorder-value">${escapeHtml(String(s.value || '')) || '—'}</span>
+          <span class="tc-recorder-expected">${escapeHtml(s.expected || '')}</span>
+        </div>`).join('')
+      : `<div class="tc-recorder-row"><span></span><span style="color:var(--ib-text-2)">No steps recorded for this test case.</span><span></span><span></span><span></span></div>`;
+
     body.innerHTML = `
-      <div class="assurance-inspector-fields" style="margin-bottom:14px">
-        <div class="assurance-inspector-field"><span>Environment</span><strong>${escapeHtml(d.environment_binding || '—')}</strong></div>
-        <div class="assurance-inspector-field"><span>Version</span><strong>v${escapeHtml(String(d.version))}</strong></div>
-        <div class="assurance-inspector-field"><span>Status</span><strong>${escapeHtml(d.status || '—')}</strong></div>
+      <div class="tc-recorder-summary">
+        <article><b>${steps.length}</b><span>Recorded steps</span></article>
+        <article><b>${elementsMapped}</b><span>Elements mapped</span></article>
+        <article><b>${dataBindings}</b><span>Test-data bindings</span></article>
+        <article><b>${escapeHtml(d.status || '—')}</b><span>${escapeHtml(d.environment_binding || '—')} &middot; v${escapeHtml(String(d.version))}</span></article>
       </div>
-      <table class="tc-steps-table" style="width:100%">
-        <thead>
-          <tr>
-            <th style="padding:8px 10px;text-align:left;border-bottom:2px solid var(--ib-border)">#</th>
-            <th style="padding:8px 10px;text-align:left;border-bottom:2px solid var(--ib-border)">Action</th>
-            <th style="padding:8px 10px;text-align:left;border-bottom:2px solid var(--ib-border)">Target</th>
-            <th style="padding:8px 10px;text-align:left;border-bottom:2px solid var(--ib-border)">Test Data</th>
-            <th style="padding:8px 10px;text-align:left;border-bottom:2px solid var(--ib-border)">Expected Result</th>
-          </tr>
-        </thead>
-        <tbody>${rows}</tbody>
-      </table>`;
+      <div class="tc-recorder-steps">
+        <div class="tc-recorder-head">
+          <span>#</span><span>Business step</span><span>Object${hasLocatorData ? ' / Locator' : ''}</span><span>Test data</span><span>Expected result</span>
+        </div>
+        ${rows}
+      </div>`;
   } catch (e) {
     title.textContent = 'Test Case';
     body.innerHTML = `<div class="assurance-inspector-empty">${escapeHtml(e.message)}</div>`;

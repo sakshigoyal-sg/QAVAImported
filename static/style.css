@@ -305,6 +305,47 @@
 .assurance-failure-row { border-top: 1px solid var(--assurance-line); font-size: 12px; padding: 8px 0; }
 .assurance-failure-row:first-child { border-top: 0; }
 
+/* Test Case Detail overlay reuses the shared inspector-panel chrome but
+   needs more room for the recorder-style step grid below — scoped to this
+   one overlay so the suite operations inspector and other panels sharing
+   .assurance-inspector-panel are unaffected. */
+#automation-tc-detail-overlay .assurance-inspector-panel { max-width: 960px; }
+
+/* Recorder-style step display for the Test Case Detail overlay — deliberately
+   mirrors fusion_test_studio/static/recorder-review.css's own
+   .review-summary/.step-head/.step-row layout (that tool's real recorded-flow
+   review screen) rather than a plain data table, so a test case here reads
+   the same way a genuinely recorded/reviewed case does in Fusion Test Studio.
+   Scoped under tc-recorder- so it never collides with the unrelated, already-
+   used .tc-steps-table/.tc-modal-body classes elsewhere in this file. */
+.tc-recorder-summary { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 0 0 16px; }
+.tc-recorder-summary article { border: 1px solid var(--ib-border); border-radius: 4px; padding: 12px 14px; background: var(--white); }
+.tc-recorder-summary b { display: block; font-size: 20px; color: var(--ib-charcoal); }
+.tc-recorder-summary span { font-size: 11px; color: var(--ib-text-2); letter-spacing: .02em; }
+.tc-recorder-steps { border: 1px solid var(--ib-border); border-radius: 4px; overflow: hidden; }
+.tc-recorder-head, .tc-recorder-row {
+  display: grid; grid-template-columns: 42px 2.2fr 1.3fr 1fr 1.2fr;
+  gap: 12px; align-items: start; padding: 12px 14px; border-bottom: 1px solid var(--ib-border);
+}
+.tc-recorder-head { background: var(--ib-charcoal); color: var(--white); font-size: 10px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.tc-recorder-row { font-size: 12px; background: var(--white); }
+.tc-recorder-row:last-child { border-bottom: 0; }
+.tc-recorder-row:hover { background: var(--gray-bg); }
+.tc-recorder-step-no { color: var(--ib-red); font-weight: 700; font-size: 13px; }
+.tc-recorder-row b { display: block; font-size: 13px; color: var(--ib-text); font-weight: 600; }
+.tc-recorder-row small { display: block; margin-top: 4px; color: var(--ib-text-2); font-size: 11px; }
+.tc-recorder-locator { font-family: monospace; font-size: 11px; color: var(--ib-text-2); word-break: break-all; }
+.tc-recorder-value { font-family: monospace; font-size: 11px; color: #15803d; white-space: pre-wrap; word-break: break-word; }
+.tc-recorder-expected { color: var(--ib-text-2); font-size: 12px; }
+.tc-recorder-demo-badge {
+  font-size: 9px; font-weight: 700; letter-spacing: .04em; color: var(--ib-red);
+  border: 1px solid var(--ib-red); border-radius: 2px; padding: 1px 4px; margin-left: 6px;
+}
+@media (max-width: 900px) {
+  #automation-tc-detail-body { overflow-x: auto; }
+  .tc-recorder-head, .tc-recorder-row { min-width: 820px; }
+}
+
 .assurance-inspector-panel {
   background: #fff;
   border-radius: 5px;
