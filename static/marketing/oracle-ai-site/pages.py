@@ -175,7 +175,7 @@ def build_all(g):
   </div>
 </section>
 
-{testimonials(1, tag="impl", title="What implementation teams say")}
+{testimonials(1, tag="impl", title="What programme leadership says")}
 {proof(1)}
 {security_teaser(1)}
 
@@ -248,7 +248,7 @@ def build_all(g):
 
 
 
-{testimonials(1, tag="release", title="What release teams say")}
+{testimonials(1, tag="release", title="What platform owners say")}
 {proof(1)}
 {security_teaser(1)}
 
@@ -320,7 +320,7 @@ def build_all(g):
   </div>
 </section>
 
-{testimonials(1, tag="fdd", title="What design teams say")}
+{testimonials(1, tag="fdd", title="What architecture leadership says")}
 {proof(1)}
 {security_teaser(1)}
 
@@ -375,7 +375,7 @@ def build_all(g):
   </div>
 </section>
 
-{testimonials(1, tag="security", title="What technical reviewers say")}
+{testimonials(1, tag="security", title="What security leadership says")}
 {proof(1)}
 {security_teaser(1)}
 
@@ -411,7 +411,7 @@ def build_all(g):
   </div>
 </section>
 
-{testimonials(1, tag="security", title="What technical reviewers say")}
+{testimonials(1, tag="security", title="What security leadership says")}
 {proof(1)}
 
 {cta("Send this to your security reviewer",

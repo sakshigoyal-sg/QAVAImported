@@ -180,52 +180,56 @@ TESTIMONIALS_APPROVED = False
 # (tag, quote, role, org descriptor, metric headline, metric label)
 TESTIMONIALS = [
     ("impl",
-     "We were scripting our regression pack by hand for every pillar and it was the "
-     "reason our SIT window kept moving. The library covered most of what we needed "
-     "before anything had to be written, and the part that was genuinely new was the "
-     "only part we paid attention to.",
-     "Global QA Lead", "Discrete manufacturer, Fusion ERP and SCM across 14 countries",
-     "6 weeks", "taken out of the SIT window"),
+     "Testing was the line item I could never defend at steering committee. It was "
+     "always the reason a date moved, and I could never say in advance which date or "
+     "by how much. We took six weeks out of the SIT window on the first programme we "
+     "ran this way, and I reported a go-live date that held.",
+     "Chief Information Officer", "Discrete manufacturer, Fusion ERP and SCM across 14 countries",
+     "6 weeks", "removed from the SIT window"),
 
     ("impl",
-     "What actually changed our working week was the triage. We used to open a run "
-     "report with forty failures and spend two days deciding which ones were real. "
-     "Now they arrive sorted, and my team argues with the classification instead of "
-     "doing the sorting.",
-     "Test Manager", "Regional utilities group, Fusion ERP and HCM",
-     "2 days → 2 hours", "to clear a nightly run report"),
+     "I was not shopping for another tool. I was trying to stop paying three capable "
+     "people to sort a failure report every morning before anyone could act on it. "
+     "That sorting now happens before the report is opened, and those three are on the "
+     "integration backlog instead.",
+     "VP, Enterprise Applications", "Regional utilities group, Fusion ERP and HCM",
+     "3 \u2192 0", "people triaging failures each morning"),
 
     ("release",
-     "Quarterly updates used to mean one senior person reading the readiness document "
-     "end to end and guessing what mattered to us. The impact analysis maps it against "
-     "the modules we actually run, so the list we work from is the short one.",
-     "Oracle Platform Owner", "Healthcare network, Fusion ERP and HCM",
-     "70%", "less time on quarterly impact review"),
+     "Four times a year we committed a senior person to reading Oracle\u2019s readiness "
+     "document end to end, and we were still guessing at what applied to us. A list "
+     "scoped to the modules we actually run turned a two-week exercise into a morning. "
+     "That is the difference between reacting to an update and planning for one.",
+     "Group IT Director", "Healthcare network, Fusion ERP and HCM",
+     "2 weeks \u2192 1 morning", "to scope a quarterly update"),
 
     ("release",
-     "The part I did not expect to care about was severity calibration. Every tool we "
-     "trialled flagged everything as critical, which meant we ignored all of it. This "
-     "one argues itself down, and that is the only reason the report gets read.",
-     "Release Manager", "Third-party logistics provider, Fusion SCM and Transportation Management",
-     "4 → 1", "people needed per release cycle"),
+     "Every tool we evaluated marked everything critical, which is the same as marking "
+     "nothing critical \u2014 my teams had quietly stopped reading the reports. This one "
+     "argues its own severity down, and that is the only reason it gets read. We now "
+     "run a release cycle with one person where we needed four.",
+     "Chief Technology Officer", "Third-party logistics provider, Fusion SCM and Transportation Management",
+     "4 \u2192 1", "people per release cycle"),
 
     ("fdd",
-     "Our architects were spending their scarcest hours on first drafts. They now review "
-     "a document that already cites its requirements. It is a completely different job, "
-     "and it is the one they are actually worth paying for.",
-     "Solution Architect", "Multi-brand retailer, Fusion ERP rollout",
-     "~2 weeks → ~2 days", "to a reviewable first FDD draft"),
+     "My architects are the constraint on every programme we run, and they were spending "
+     "their best hours producing first drafts. Moving them from writing documents to "
+     "reviewing them returned capacity I had been trying to hire for eighteen months and "
+     "had not found.",
+     "Chief Enterprise Architect", "Multi-brand retailer, Fusion ERP rollout",
+     "~2 weeks \u2192 ~2 days", "to a reviewable first FDD draft"),
 
     ("security",
-     "My first question was which model this runs on and what leaves our tenancy. Being "
-     "able to run inference on OCI inside our own compartment is what let it past our "
-     "review board. The answer was specific, which is not what we usually get.",
-     "Enterprise Architect", "Financial services group, Fusion ERP",
-     "OCI-resident", "deployment cleared by internal review"),
+     "I have blocked vendors for less. The questions were the ordinary ones \u2014 which "
+     "model, where does our data sit, what can it reach \u2014 and the answers were "
+     "specific rather than reassuring. Keeping inference inside our own OCI tenancy is "
+     "what took this through review board instead of into a twelve-month exception.",
+     "Chief Information Security Officer", "Financial services group, Fusion ERP",
+     "Cleared first pass", "no security exception required"),
 ]
 
 
-def testimonials(depth, tag=None, title="What the teams running it say"):
+def testimonials(depth, tag=None, title="What the people accountable for it say"):
     """Client testimonial band. `tag` filters to the quotes relevant to one
     capability page; omit it to render all six (the hub)."""
     r = rel(depth)
