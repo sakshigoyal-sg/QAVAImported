@@ -741,17 +741,18 @@ function _autoDetectProvider(prefix) {
     // the wrong provider entirely. Now this is loud instead of silent: warn
     // and force the manual picker open so the user must pick correctly
     // rather than unknowingly sending the wrong key to the wrong provider.
+    // The manual picker this used to point at no longer exists, so the old
+    // "select it manually below" wording would send the user looking for a
+    // control that isn't there. The warning itself must stay loud: the
+    // original incident was an unrecognized key being sent silently to the
+    // wrong provider, and removing the picker does not remove that risk.
     if (badge) {
       const hasKey = keyInput.value.trim().length > 0;
       badge.classList.toggle('hidden', !hasKey);
       if (hasKey) {
-        badge.textContent = "Couldn't detect provider from this key — select it manually below";
+        badge.textContent = "This doesn't look like a key for the configured provider — check the key before running.";
         badge.style.color = '#b91c1c';
       }
-    }
-    if (keyInput.value.trim().length > 0) {
-      const picker = document.getElementById(`${prefix}-provider-picker`);
-      if (picker && picker.classList.contains('hidden')) _toggleManualProvider(prefix);
     }
     return;
   }
@@ -764,22 +765,15 @@ function _autoDetectProvider(prefix) {
   }
 }
 
-/** Reveals/hides the manual provider-tab picker. Collapsed by default in every
- * mode — auto-detection handles the common case of "I have one provider's key
- * and I'm pasting it in" without asking the user to pick first. The picker is
- * the escape hatch for Oracle OCI (needs a JSON config, not a key, so it can
- * never be auto-detected) and for a deliberate manual override. */
-function _toggleManualProvider(prefix) {
-  const picker = document.getElementById(`${prefix}-provider-picker`);
-  const link = document.getElementById(`${prefix}-manual-provider-link`);
-  if (!picker) return;
-  const willShow = picker.classList.contains('hidden');
-  picker.classList.toggle('hidden', !willShow);
-  if (link) {
-    if (willShow && !link.dataset.origText) link.dataset.origText = link.textContent;
-    link.textContent = willShow ? 'Hide provider selector' : link.dataset.origText;
-  }
-}
+/** Retired. The AI provider is a deployment decision now, not a per-job one,
+ * so there is no manual picker to reveal — every entry point is hidden in CSS
+ * for all modes (see "AI provider selection removed portal-wide" in
+ * style.css). Kept as a no-op rather than deleted because it is still
+ * referenced by inline onclick handlers on markup that may be cached in a
+ * browser that has not picked up the new index.html yet; removing the
+ * function outright would throw a ReferenceError there instead of doing
+ * nothing. */
+function _toggleManualProvider(_prefix) { /* no-op — provider picker removed */ }
 
 // Data privacy notes shown under provider selector
 const PROVIDER_PRIVACY = {
@@ -8676,30 +8670,46 @@ async function iaLoadReleaseAssurance() {
   }
 }
 
-// Phase 9 — 4-stage continuous cycle: Impact Analysis -> Config Book
-// Cross-Check -> Pre-Release Testing -> Post-Release Testing. Each stage
-// pill/metric comes straight from its own "available" flag in the API
-// response — a stage with no linked data honestly reads "Not Started"
-// rather than showing a fabricated number.
-const _IA_STAGE_STATUS_PILL = {
-  complete: 'pd-pill-pass', in_progress: 'pd-pill-blocked', not_started: 'pd-pill-neutral',
-};
-const _IA_STAGE_STATUS_LABEL = {
-  complete: 'Complete', in_progress: 'In Progress', not_started: 'Not Started',
-};
+// Phase 9 — Release Assurance. Four panels fed by THREE unrelated sources:
+// the linked impact-analysis job, the linked config-review summary, and
+// execution_runs bucketed by go_live_date. Nothing sequences them and nothing
+// depends on anything else.
+//
+// This used to render them as a numbered "1 -> 2 -> 3 -> 4" cycle with
+// Complete / In Progress / Not Started pills, which produced a genuinely
+// misleading screen: post-release testing read "Complete" while impact
+// analysis read "Not Started", and a phase with 40 real failures still read
+// "Complete" — because the backend's _stage_status() means only "a go-live
+// date is set AND at least one run exists", never "this work is finished and
+// signed off".
+//
+// Every number on this panel was correct. The numbering and the word
+// "Complete" were the lie. So: no step numbers (they implied a pipeline that
+// does not exist), grouped by what the data actually is (analysis inputs vs
+// recorded execution evidence), and a status derived from the real figures —
+// a phase with failures can never read as passed.
+//
+// NOTE: the API still returns stage_status with complete/in_progress/
+// not_started. It is deliberately no longer used for the execution phases
+// here; changing the route's response shape is a separate call. Do not
+// reintroduce it as a completion claim.
+const _IA_PILL_NEUTRAL = 'pd-pill-neutral';
 
 function _iaRenderCycleStages(d) {
-  const stageCard = (title, desc, status, metricsHtml, onClick) => `
+  // `pill` is {cls, label} computed from the real figures by each caller —
+  // never a generic completion word.
+  const stageCard = (title, desc, pill, metricsHtml, onClick) => `
     <div class="pd-feature-tile" ${onClick ? `onclick="${onClick}" style="cursor:pointer"` : ''}>
       <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">
         <div style="font-weight:700;font-size:13px">${escapeHtml(title)}</div>
-        <span class="pd-pill ${_IA_STAGE_STATUS_PILL[status]}">${_IA_STAGE_STATUS_LABEL[status]}</span>
+        <span class="pd-pill ${pill.cls}">${escapeHtml(pill.label)}</span>
       </div>
       <div style="font-size:11px;color:var(--ib-text-2);margin:4px 0 8px">${escapeHtml(desc)}</div>
       ${metricsHtml}
     </div>`;
 
-  const s = d.stage_status || {};
+  // d.stage_status is deliberately not read — see the note above the pill
+  // helpers on why its "complete" is not a completion claim.
   const ia = d.impact_analysis || {};
   const cr = d.config_review || {};
   const pre = d.pre_release || {};
@@ -8712,18 +8722,24 @@ function _iaRenderCycleStages(d) {
   const whatsNewLink = ia.release
     ? `<div style="margin-top:6px"><a href="javascript:void(0)" onclick="event.stopPropagation(); whatsNewOpen('${escapeHtml(ia.release)}')" style="font-size:11px;color:var(--ib-red);font-weight:700">View What's New in ${escapeHtml(ia.release)} &rarr;</a></div>`
     : `<div style="margin-top:6px"><a href="javascript:void(0)" onclick="event.stopPropagation(); whatsNewOpenLatest()" style="font-size:11px;color:var(--ib-red);font-weight:700">View What's New in the latest release &rarr;</a></div>`;
-  const stage1 = stageCard('1. Release Impact Analysis',
-    'What changed in this Oracle release and what it touches.', s.impact_analysis,
+  const stage1 = stageCard('Release Impact Analysis',
+    'What changed in this Oracle release and what it touches.',
+    ia.available ? { cls: 'pd-pill-pass', label: 'Analysed' }
+                 : { cls: _IA_PILL_NEUTRAL, label: 'No analysis linked' },
     ia.available
       ? `<div style="font-size:12px"><strong>${escapeHtml(ia.release || '—')}</strong> &middot; ${ia.impacted_module_count} module${ia.impacted_module_count === 1 ? '' : 's'} impacted &middot; risk: ${escapeHtml(ia.overall_risk || '—')}</div>${whatsNewLink}`
-      : `<div style="font-size:12px;color:var(--ib-text-2)">Run an Oracle Release Analysis below to establish this stage.</div>${whatsNewLink}`,
+      : `<div style="font-size:12px;color:var(--ib-text-2)">Run an Oracle Release Analysis below to populate this.</div>${whatsNewLink}`,
     "navigateTo('impact')");
 
-  const stage2 = stageCard('2. Config Book Cross-Check',
-    'Configuration workbook completeness and risk for this release.', s.config_review,
+  const _crOpen = cr.high_risk_tbd_count || 0;
+  const stage2 = stageCard('Config Book Cross-Check',
+    'Configuration workbook completeness and risk for this release.',
+    !cr.available ? { cls: _IA_PILL_NEUTRAL, label: 'No workbook linked' }
+      : _crOpen > 0 ? { cls: 'pd-pill-blocked', label: `${_crOpen} open decision${_crOpen === 1 ? '' : 's'}` }
+                    : { cls: 'pd-pill-pass', label: 'Reviewed' },
     cr.available
       ? `<div style="font-size:12px"><strong>${cr.completeness_score}%</strong> complete &middot; ${cr.high_risk_tbd_count} high-risk/TBD item${cr.high_risk_tbd_count === 1 ? '' : 's'} &middot; ${escapeHtml(cr.module || '—')}</div>`
-      : `<div style="font-size:12px;color:var(--ib-text-2)">Review a config workbook and link it to this project to establish this stage.</div>`,
+      : `<div style="font-size:12px;color:var(--ib-text-2)">Review a config workbook and link it to this project to populate this.</div>`,
     "navigateTo('config')");
 
   const phaseMetrics = (phase, emptyText) => phase.available
@@ -8732,21 +8748,44 @@ function _iaRenderCycleStages(d) {
         : `<div style="font-size:12px;color:var(--ib-text-2)">${escapeHtml(emptyText)}</div>`)
     : `<div style="font-size:12px;color:var(--ib-text-2)">Set a go-live date on this project to enable pre/post-release tracking.</div>`;
 
-  const stage3 = stageCard('3. Pre-Release Testing',
-    'Regression evidence recorded before go-live.', s.pre_release,
+  // Describes the evidence on hand, never whether the testing is "done".
+  // A phase with real failures must never read as passed.
+  const phasePill = (phase) => {
+    if (!phase.available) return { cls: _IA_PILL_NEUTRAL, label: 'Not tracked' };
+    if (!phase.executed) return { cls: _IA_PILL_NEUTRAL, label: 'No runs recorded' };
+    if (phase.failed > 0) return { cls: 'pd-pill-fail', label: `${phase.failed} failing` };
+    if (phase.blocked > 0) return { cls: 'pd-pill-blocked', label: `${phase.blocked} blocked` };
+    return { cls: 'pd-pill-pass', label: 'All passing' };
+  };
+
+  const stage3 = stageCard('Pre-Release Testing',
+    'Regression evidence recorded before go-live.', phasePill(pre),
     phaseMetrics(pre, 'No pre-release runs recorded yet.'));
 
-  const stage4 = stageCard('4. Post-Release Testing',
-    'Regression evidence recorded after go-live, confirming production stability.', s.post_release,
+  const stage4 = stageCard('Post-Release Testing',
+    'Regression evidence recorded after go-live, confirming production stability.', phasePill(post),
     phaseMetrics(post, 'No post-release runs recorded yet.'));
 
   const goLive = d.go_live_date
     ? `<div style="font-size:11px;color:var(--ib-text-2);margin-top:10px">Go-live date: <strong>${escapeHtml(d.go_live_date)}</strong> — runs before this date are Pre-Release, on/after are Post-Release.</div>`
     : '';
 
+  // Two groups, not one numbered chain. The left pair is what was analysed
+  // going in; the right pair is what execution actually recorded. They are
+  // independent, which is exactly why a numbered sequence misread.
+  const group = (label, hint, cards) => `
+    <div>
+      <div style="display:flex;align-items:baseline;gap:8px;margin-bottom:6px">
+        <div style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ib-text-2)">${escapeHtml(label)}</div>
+        <div style="font-size:11px;color:var(--ib-text-2)">${escapeHtml(hint)}</div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px">${cards}</div>
+    </div>`;
+
   return `
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px">
-      ${stage1}${stage2}${stage3}${stage4}
+    <div style="display:grid;gap:16px">
+      ${group('Analysis', 'what we know going in', stage1 + stage2)}
+      ${group('Recorded evidence', 'what execution actually produced', stage3 + stage4)}
     </div>${goLive}`;
 }
 
@@ -10494,6 +10533,54 @@ window._pdExecByTc = {};
 
 window._pdAttentionCount = 0;
 
+// tc_id -> test-case row, for resolving attention-queue entities to something
+// a human can read. The attention queue's own `name` field comes back as ""
+// for every item in this deployment, so without this join the list rendered
+// raw entity ids ("e4367255-33d5-4036-b237-6f2c4f2f72da:e4367255-001") — 30
+// rows of UUID, which is what made this panel unreadable. The queue's
+// entity_id ends in the tc_id, so the suffix after the last ":" joins
+// cleanly against /test-cases (verified: 115 of 115 items resolve).
+window._pdTcLookup = { projectId: null, promise: null };
+function _pdTcLookup_get(projectId) {
+  if (window._pdTcLookup.projectId !== projectId) {
+    window._pdTcLookup = {
+      projectId,
+      promise: (async () => {
+        const map = {};
+        try {
+          const res = await _apiFetch(`/api/copilot/projects/${projectId}/test-cases?limit=2000`);
+          if (res.ok) {
+            const d = await res.json();
+            for (const r of (d.items || d.test_cases || [])) {
+              if (r.tc_id && !map[r.tc_id]) map[r.tc_id] = r;
+            }
+          }
+        } catch (e) { /* label falls back to the id — never blocks the panel */ }
+        return map;
+      })(),
+    };
+  }
+  return window._pdTcLookup.promise;
+}
+
+// Severity order for the grouped attention panel. Anything not listed sorts
+// last, so a new status from the backend still renders rather than vanishing.
+const _PD_ATTENTION_GROUPS = [
+  ['ENVIRONMENT_BLOCKED',      'Environment blocked'],
+  ['SUITE_EXECUTION_FAILURE',  'Automation suite failing'],
+  ['FAILED_EVIDENCE',          'Failing — every run failed'],
+  ['REGRESSED_EVIDENCE',       'Regressed — passed before, failing now'],
+  ['UNKNOWN_REQUIRES_REVIEW',  'Manual and automated results disagree'],
+  ['STALE_EVIDENCE',           'Evidence is stale'],
+  ['DESIGNED_NOT_EXECUTED',    'Designed, never executed'],
+  ['NO_DESIGNED_COVERAGE',     'No designed coverage'],
+];
+window._pdAttentionExpanded = {};
+function pdAttentionToggleGroup(status) {
+  window._pdAttentionExpanded[status] = !window._pdAttentionExpanded[status];
+  if (window._pdAttentionRender) window._pdAttentionRender();
+}
+
 async function _pdLoadAttentionQueue(projectId) {
   const el = document.getElementById('pd-attention-list');
   try {
@@ -10527,23 +10614,68 @@ async function _pdLoadAttentionQueue(projectId) {
     // Failures modal (_categorizeFailure) so the exact same test case gets
     // the exact same reasoning in both places, instead of two disconnected
     // stories for one failure.
-    el.innerHTML = items.slice(0, 30).map(i => {
-      const isUnknown = i.status === 'UNKNOWN_REQUIRES_REVIEW';
-      const cat = isUnknown ? _categorizeFailure(i.name, i.name, null) : null;
-      const badgeClass = cat ? '' : (pillClass[i.status] || 'pd-pill-neutral');
-      const badgeLabel = cat ? cat.category : (badgeLabelOverride[i.status] || (i.status || '').replace(/_/g, ' '));
-      const badgeStyle = cat ? `background:${cat.categoryBg};color:${cat.categoryColor}` : '';
-      const reasonText = cat ? cat.reasonText : (i.reason || '');
-      return `
-      <div class="pd-list-row">
-        <div class="pd-list-row-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
-        <div style="min-width:0;flex:1">
-          <div style="font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${escapeHtml(i.name || i.entity_id)}</div>
-          <div style="font-size:11px;color:var(--ib-text-2);margin-top:3px">${escapeHtml(reasonText)}</div>
-        </div>
-        <span class="pd-pill ${badgeClass}" style="flex-shrink:0${badgeStyle ? ';' + badgeStyle : ''}">${escapeHtml(badgeLabel)}</span>
-      </div>
-    `; }).join('');
+    const tcMap = await _pdTcLookup_get(projectId);
+
+    // Resolve each item to a readable label once, up front.
+    for (const i of items) {
+      const tcId = String(i.entity_id || '').split(':').pop();
+      const tc = tcMap[tcId];
+      i._tcId = tcId;
+      i._label = i.name || (tc && tc.name) || tcId || i.entity_id;
+      i._module = tc && tc.module ? tc.module : '';
+    }
+
+    const PER_GROUP = 5;
+    // Rendering is a named function so a group's "show all" toggle can re-run
+    // it without re-fetching anything.
+    window._pdAttentionRender = () => {
+      const seen = new Set();
+      const blocks = [];
+      const ordered = _PD_ATTENTION_GROUPS.filter(([st]) => items.some(i => i.status === st));
+      const extraStatuses = [...new Set(items.map(i => i.status))]
+        .filter(st => !_PD_ATTENTION_GROUPS.some(([g]) => g === st))
+        .map(st => [st, (st || '').replace(/_/g, ' ')]);
+
+      for (const [status, groupLabel] of [...ordered, ...extraStatuses]) {
+        const rows = items.filter(i => i.status === status);
+        if (!rows.length) continue;
+        rows.forEach(r => seen.add(r));
+        const expanded = !!window._pdAttentionExpanded[status];
+        const shown = expanded ? rows : rows.slice(0, PER_GROUP);
+        const hidden = rows.length - shown.length;
+        const badgeClass = pillClass[status] || 'pd-pill-neutral';
+
+        const rowHtml = shown.map(i => {
+          const isUnknown = i.status === 'UNKNOWN_REQUIRES_REVIEW';
+          const cat = isUnknown ? _categorizeFailure(i._label, i._label, null) : null;
+          const reasonText = cat ? cat.reasonText : (i.reason || '');
+          const meta = [i._tcId, i._module].filter(Boolean).join(' · ');
+          return `
+          <div class="pd-list-row">
+            <div class="pd-list-row-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
+            <div style="min-width:0;flex:1">
+              <div style="font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${escapeHtml(i._label)}</div>
+              <div style="font-size:11px;color:var(--ib-text-2);margin-top:3px">${escapeHtml(meta)}${meta && reasonText ? ' — ' : ''}${escapeHtml(reasonText)}</div>
+            </div>
+          </div>`;
+        }).join('');
+
+        const more = hidden > 0 || expanded
+          ? `<div style="padding:6px 8px"><a href="javascript:void(0)" onclick="pdAttentionToggleGroup('${status}')" style="font-size:11.5px;color:var(--ib-red);font-weight:700">${expanded ? 'Show fewer' : `Show all ${rows.length}`}</a></div>`
+          : '';
+
+        blocks.push(`
+          <div style="margin-bottom:14px">
+            <div style="display:flex;align-items:center;gap:8px;margin:0 0 6px">
+              <span class="pd-pill ${badgeClass}" style="flex-shrink:0">${escapeHtml(badgeLabelOverride[status] || groupLabel)}</span>
+              <span style="font-size:12px;color:var(--ib-text-2)">${rows.length} test case${rows.length === 1 ? '' : 's'}</span>
+            </div>
+            ${rowHtml}${more}
+          </div>`);
+      }
+      el.innerHTML = blocks.join('');
+    };
+    window._pdAttentionRender();
   } catch (e) {
     el.innerHTML = `<div style="color:#991b1b;font-size:13px;padding:8px">${escapeHtml(e.message)}</div>`;
   }
@@ -10590,7 +10722,17 @@ async function _pdLoadExecutions(projectId) {
       return;
     }
     const pillClass = { pass: 'pd-pill-pass', fail: 'pd-pill-fail', blocked: 'pd-pill-blocked' };
-    el.innerHTML = records.slice(0, 25).map(r => {
+    // Was 25. On a project with a full automated suite that is 25 consecutive
+    // rows of "pass / Execution completed successfully", which buried the
+    // Attention panel above it and roughly doubled the page. Anything that
+    // did not pass is pulled to the front so a failure can never be pushed
+    // off the end of the list by a run of green; the "View all" link beside
+    // this heading already goes to the full, filterable Run History.
+    const RECENT_LIMIT = 8;
+    const notPassed = records.filter(r => r.result !== 'pass');
+    const passed = records.filter(r => r.result === 'pass');
+    const recent = [...notPassed, ...passed].slice(0, RECENT_LIMIT);
+    el.innerHTML = recent.map(r => {
       const isAutomated = r.source === 'automated' && r.run_id;
       const sourceTag = `<span style="font-size:10px;text-transform:uppercase;color:var(--ib-text-2);margin-right:6px">${r.source === 'automated' ? 'Automated' : 'Manual'}</span>`;
       const nameLine = isAutomated

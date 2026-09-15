@@ -5752,10 +5752,16 @@ async def copilot_release_assurance(
         passed = sum(1 for r in recs if r["result"] == "pass")
         failed = sum(1 for r in recs if r["result"] == "fail")
         blocked = sum(1 for r in recs if r["result"] == "blocked")
+        # round() takes 790/792 (99.75%) to a flat "100% pass rate" while two
+        # tests are sitting there failed — the panel then contradicts itself.
+        # A pass rate may only read 100 when nothing failed or was blocked.
+        pass_rate = round(passed / executed * 100) if executed else 0
+        if pass_rate >= 100 and passed < executed:
+            pass_rate = 99
         return {
             "available": True, "executed": executed, "passed": passed,
             "failed": failed, "blocked": blocked,
-            "pass_rate_pct": round(passed / executed * 100) if executed else 0,
+            "pass_rate_pct": pass_rate,
         }
 
     pre_release = await _phase_rollup("pre_release")
