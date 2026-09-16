@@ -8701,7 +8701,13 @@ async function iaLoadReleaseAssurance() {
     const res = await _apiFetch(`/api/copilot/projects/${projectId}/release-assurance`);
     if (!res.ok) throw new Error(`Failed to load release assurance (${res.status})`);
     const d = await res.json();
-    body.innerHTML = _iaRenderCycleStages(d);
+    // Cached so switching steps re-renders from data already in hand instead
+    // of re-fetching the whole assurance payload on every click.
+    window._iaRenderAssurance = () => {
+      body.innerHTML = _iaRenderCycleStages(d);
+      _iaMountWorkbookPicker();
+    };
+    window._iaRenderAssurance();
   } catch (e) {
     body.innerHTML = `<div style="color:#991b1b;font-size:13px">${escapeHtml(e.message)}</div>`;
   }
@@ -8732,99 +8738,137 @@ async function iaLoadReleaseAssurance() {
 // reintroduce it as a completion claim.
 const _IA_PILL_NEUTRAL = 'pd-pill-neutral';
 
+// Which step's detail panel is open. Persisted across re-renders so a refresh
+// of the data does not throw the reader back to step 1.
+window._iaActiveStep = window._iaActiveStep || 'impact';
+function iaSelectStep(step) {
+  window._iaActiveStep = step;
+  if (window._iaRenderAssurance) window._iaRenderAssurance();
+}
+
 function _iaRenderCycleStages(d) {
-  // `pill` is {cls, label} computed from the real figures by each caller —
-  // never a generic completion word.
-  const stageCard = (title, desc, pill, metricsHtml, onClick) => `
-    <div class="pd-feature-tile" ${onClick ? `onclick="${onClick}" style="cursor:pointer"` : ''}>
-      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">
-        <div style="font-weight:700;font-size:13px">${escapeHtml(title)}</div>
-        <span class="pd-pill ${pill.cls}">${escapeHtml(pill.label)}</span>
-      </div>
-      <div style="font-size:11px;color:var(--ib-text-2);margin:4px 0 8px">${escapeHtml(desc)}</div>
-      ${metricsHtml}
-    </div>`;
+  const ia   = d.impact_analysis || {};
+  const cr   = d.config_review   || {};
+  const pre  = d.pre_release     || {};
+  const post = d.post_release    || {};
 
-  // d.stage_status is deliberately not read — see the note above the pill
-  // helpers on why its "complete" is not a completion claim.
-  const ia = d.impact_analysis || {};
-  const cr = d.config_review || {};
-  const pre = d.pre_release || {};
-  const post = d.post_release || {};
-
-  // Always shown — the What's New catalog is release-level reference data,
-  // not derived from this project's Impact Analysis job, so it must not wait
-  // on that job existing. Uses the project's known release when available,
-  // otherwise opens the most recently ingested release.
-  const whatsNewLink = ia.release
-    ? `<div style="margin-top:6px"><a href="javascript:void(0)" onclick="event.stopPropagation(); whatsNewOpen('${escapeHtml(ia.release)}')" style="font-size:11px;color:var(--ib-red);font-weight:700">View What's New in ${escapeHtml(ia.release)} &rarr;</a></div>`
-    : `<div style="margin-top:6px"><a href="javascript:void(0)" onclick="event.stopPropagation(); whatsNewOpenLatest()" style="font-size:11px;color:var(--ib-red);font-weight:700">View What's New in the latest release &rarr;</a></div>`;
-  const stage1 = stageCard('Release Impact Analysis',
-    'What changed in this Oracle release and what it touches.',
-    ia.available ? { cls: 'pd-pill-pass', label: 'Analysed' }
-                 : { cls: _IA_PILL_NEUTRAL, label: 'No analysis linked' },
-    ia.available
-      ? `<div style="font-size:12px"><strong>${escapeHtml(ia.release || '—')}</strong> &middot; ${ia.impacted_module_count} module${ia.impacted_module_count === 1 ? '' : 's'} impacted &middot; risk: ${escapeHtml(ia.overall_risk || '—')}</div>${whatsNewLink}`
-      : `<div style="font-size:12px;color:var(--ib-text-2)">Run an Oracle Release Analysis below to populate this.</div>${whatsNewLink}`,
-    "navigateTo('impact')");
-
-  const _crOpen = cr.high_risk_tbd_count || 0;
-  const stage2 = stageCard('Config Book Cross-Check',
-    'Configuration workbook completeness and risk for this release.',
-    !cr.available ? { cls: _IA_PILL_NEUTRAL, label: 'No workbook linked' }
-      : _crOpen > 0 ? { cls: 'pd-pill-blocked', label: `${_crOpen} open decision${_crOpen === 1 ? '' : 's'}` }
-                    : { cls: 'pd-pill-pass', label: 'Reviewed' },
-    cr.available
-      ? `<div style="font-size:12px"><strong>${cr.completeness_score}%</strong> complete &middot; ${cr.high_risk_tbd_count} high-risk/TBD item${cr.high_risk_tbd_count === 1 ? '' : 's'} &middot; ${escapeHtml(cr.module || '—')}</div>`
-      : `<div style="font-size:12px;color:var(--ib-text-2)">Review a config workbook and link it to this project to populate this.</div>`,
-    "navigateTo('config')");
-
-  const phaseMetrics = (phase, emptyText) => phase.available
-    ? (phase.executed > 0
-        ? `<div style="font-size:12px">${phase.executed} executed &middot; <span style="color:#166534">${phase.passed} passed</span>${phase.failed > 0 ? ` &middot; <span style="color:#991b1b">${phase.failed} failed</span>` : ''} &middot; ${phase.pass_rate_pct}% pass rate</div>`
-        : `<div style="font-size:12px;color:var(--ib-text-2)">${escapeHtml(emptyText)}</div>`)
-    : `<div style="font-size:12px;color:var(--ib-text-2)">Set a go-live date on this project to enable pre/post-release tracking.</div>`;
-
-  // Describes the evidence on hand, never whether the testing is "done".
-  // A phase with real failures must never read as passed.
-  const phasePill = (phase) => {
-    if (!phase.available) return { cls: _IA_PILL_NEUTRAL, label: 'Not tracked' };
-    if (!phase.executed) return { cls: _IA_PILL_NEUTRAL, label: 'No runs recorded' };
-    if (phase.failed > 0) return { cls: 'pd-pill-fail', label: `${phase.failed} failing` };
-    if (phase.blocked > 0) return { cls: 'pd-pill-blocked', label: `${phase.blocked} blocked` };
-    return { cls: 'pd-pill-pass', label: 'All passing' };
+  // ── State per step, derived from the real figures. Never a generic
+  // completion word: app.py's _stage_status() only means "a go-live date is
+  // set and at least one run exists", so a phase with 40 failures used to
+  // render "Complete". Each pill below says what is actually known.
+  const crOpen = cr.high_risk_tbd_count || 0;
+  const phaseState = (ph) => {
+    if (!ph.available)  return { cls: _IA_PILL_NEUTRAL,  label: 'Not tracked',      done: false };
+    if (!ph.executed)   return { cls: _IA_PILL_NEUTRAL,  label: 'No runs recorded', done: false };
+    if (ph.failed > 0)  return { cls: 'pd-pill-fail',    label: `${ph.failed} failing`, done: true };
+    if (ph.blocked > 0) return { cls: 'pd-pill-blocked', label: `${ph.blocked} blocked`, done: true };
+    return { cls: 'pd-pill-pass', label: 'All passing', done: true };
   };
 
-  const stage3 = stageCard('Pre-Release Testing',
-    'Regression evidence recorded before go-live.', phasePill(pre),
-    phaseMetrics(pre, 'No pre-release runs recorded yet.'));
+  const steps = [
+    { key: 'impact', n: 1, title: 'Release Impact Analysis',
+      state: ia.available ? { cls: 'pd-pill-pass', label: 'Analysed', done: true }
+                          : { cls: _IA_PILL_NEUTRAL, label: 'Not started', done: false } },
+    { key: 'config', n: 2, title: 'Config Book Cross-Check',
+      state: !cr.available ? { cls: _IA_PILL_NEUTRAL, label: 'Not started', done: false }
+             : crOpen > 0  ? { cls: 'pd-pill-blocked', label: `${crOpen} open decision${crOpen === 1 ? '' : 's'}`, done: true }
+                           : { cls: 'pd-pill-pass', label: 'Reviewed', done: true } },
+    { key: 'pre',  n: 3, title: 'Pre-Release Testing',  state: phaseState(pre) },
+    { key: 'post', n: 4, title: 'Post-Release Testing', state: phaseState(post) },
+  ];
 
-  const stage4 = stageCard('Post-Release Testing',
-    'Regression evidence recorded after go-live, confirming production stability.', phasePill(post),
-    phaseMetrics(post, 'No post-release runs recorded yet.'));
+  const active = steps.some(s => s.key === window._iaActiveStep) ? window._iaActiveStep : 'impact';
+  window._iaActiveStep = active;
+
+  // The tick is reserved for a genuinely clean state. Marking a step "done"
+  // because evidence exists would put a checkmark beside "40 failing" — the
+  // same absence-of-evidence-as-success trap the old "Complete" pill fell
+  // into. A step with failures keeps its number and shows the count.
+  const rail = steps.map(s => {
+    const clean = s.state.cls === 'pd-pill-pass';
+    return `
+    <button type="button" class="ra-step${s.key === active ? ' is-active' : ''}${clean ? ' is-done' : ''}"
+            onclick="iaSelectStep('${s.key}')" aria-current="${s.key === active ? 'step' : 'false'}">
+      <span class="ra-step-num">${clean ? '&#10003;' : s.n}</span>
+      <span class="ra-step-text">
+        <span class="ra-step-title">${escapeHtml(s.title)}</span>
+        <span class="pd-pill ${s.state.cls} ra-step-pill">${escapeHtml(s.state.label)}</span>
+      </span>
+    </button>`;
+  }).join('<span class="ra-step-link" aria-hidden="true"></span>');
+
+  // ── Detail panel for the selected step ────────────────────────────────────
+  const metricLine = (ph) => ph.available && ph.executed
+    ? `<div class="ra-metrics">
+         <div><b>${ph.executed}</b><span>executed</span></div>
+         <div class="ok"><b>${ph.passed}</b><span>passed</span></div>
+         <div class="bad"><b>${ph.failed}</b><span>failed</span></div>
+         <div><b>${ph.pass_rate_pct}%</b><span>pass rate</span></div>
+       </div>`
+    : `<div class="ra-empty">${ph.available ? 'No runs recorded in this phase yet.'
+        : 'Set a go-live date on this project to enable pre/post-release tracking.'}</div>`;
+
+  const whatsNew = ia.release
+    ? `<a href="javascript:void(0)" onclick="whatsNewOpen('${escapeHtml(ia.release)}')" class="ra-link">View What's New in ${escapeHtml(ia.release)} &rarr;</a>`
+    : `<a href="javascript:void(0)" onclick="whatsNewOpenLatest()" class="ra-link">View What's New in the latest release &rarr;</a>`;
+
+  let panel = '';
+  if (active === 'impact') {
+    panel = `
+      <div class="ra-panel-head"><h4>Release Impact Analysis</h4>
+        <p>What changed in this Oracle release, and which of your configured modules it touches.</p></div>
+      ${ia.available
+        ? `<div class="ra-facts">
+             <div><span>Release</span><b>${escapeHtml(ia.release || '—')}</b></div>
+             <div><span>Modules impacted</span><b>${ia.impacted_module_count}</b></div>
+             <div><span>Overall risk</span><b>${escapeHtml(ia.overall_risk || '—')}</b></div>
+           </div>`
+        : `<div class="ra-empty">No analysis is linked to this project yet. Run an Oracle Release Analysis below and it will appear here.</div>`}
+      <div class="ra-actions">${whatsNew}</div>`;
+  } else if (active === 'config') {
+    panel = `
+      <div class="ra-panel-head"><h4>Config Book Cross-Check</h4>
+        <p>Configuration workbook completeness and the decisions still open for this release.</p></div>
+      ${cr.available
+        ? `<div class="ra-facts">
+             <div><span>Completeness</span><b>${cr.completeness_score}%</b></div>
+             <div><span>High-risk / TBD</span><b>${crOpen}</b></div>
+             <div><span>Scope</span><b>${escapeHtml(cr.module || '—')}</b></div>
+           </div>`
+        : `<div class="ra-empty">No workbook is linked yet. Pick one below to run the cross-check.</div>`}
+      <div id="ia-workbook-slot"></div>
+      <div class="ra-actions"><a href="javascript:void(0)" onclick="navigateTo('config')" class="ra-link">Open Configuration Review &rarr;</a></div>`;
+  } else {
+    const ph = active === 'pre' ? pre : post;
+    const title = active === 'pre' ? 'Pre-Release Testing' : 'Post-Release Testing';
+    const desc = active === 'pre'
+      ? 'Regression evidence recorded before go-live.'
+      : 'Regression evidence recorded after go-live, confirming production stability.';
+    panel = `
+      <div class="ra-panel-head"><h4>${title}</h4><p>${desc}</p></div>
+      ${metricLine(ph)}
+      <div class="ra-actions"><a href="javascript:void(0)" onclick="navigateTo('projects');setTimeout(()=>{if(typeof pdShowTab==='function')pdShowTab('runhistory')},400)" class="ra-link">Open Run History &rarr;</a></div>`;
+  }
 
   const goLive = d.go_live_date
-    ? `<div style="font-size:11px;color:var(--ib-text-2);margin-top:10px">Go-live date: <strong>${escapeHtml(d.go_live_date)}</strong> — runs before this date are Pre-Release, on/after are Post-Release.</div>`
+    ? `<div class="ra-foot">Go-live date: <b>${escapeHtml(d.go_live_date)}</b> — runs before this date count as Pre-Release, on or after as Post-Release.</div>`
     : '';
 
-  // Two groups, not one numbered chain. The left pair is what was analysed
-  // going in; the right pair is what execution actually recorded. They are
-  // independent, which is exactly why a numbered sequence misread.
-  const group = (label, hint, cards) => `
-    <div>
-      <div style="display:flex;align-items:baseline;gap:8px;margin-bottom:6px">
-        <div style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ib-text-2)">${escapeHtml(label)}</div>
-        <div style="font-size:11px;color:var(--ib-text-2)">${escapeHtml(hint)}</div>
-      </div>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px">${cards}</div>
-    </div>`;
-
-  return `
-    <div style="display:grid;gap:16px">
-      ${group('Analysis', 'what we know going in', stage1 + stage2)}
-      ${group('Recorded evidence', 'what execution actually produced', stage3 + stage4)}
-    </div>${goLive}`;
+  return `<div class="ra-rail">${rail}</div><div class="ra-panel">${panel}</div>${goLive}`;
 }
+
+// The workbook picker markup lives outside the panel (it is shared with the
+// Configuration Review page's own flow and carries inline handlers), so it is
+// MOVED into the Config step's slot rather than duplicated — appendChild
+// relocates the live node and keeps those handlers intact.
+function _iaMountWorkbookPicker() {
+  const slot = document.getElementById('ia-workbook-slot');
+  const picker = document.getElementById('ia-quickstart-workbook');
+  if (!slot || !picker) return;
+  slot.appendChild(picker);
+  picker.classList.remove('hidden');
+}
+
 
 // ── What's New in Release modal (Part C) ─────────────────────────────────────
 // Canonical per-release feature catalog, opened from the Release Assurance
