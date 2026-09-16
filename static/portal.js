@@ -9440,6 +9440,7 @@ async function _pdRenderCommandCenter(project) {
   // never-executed tests); this pill is the pass/fail readiness state.
   // Both saying "Attention Required" made them read as one duplicated tile.
   const readiness = failed > 0 || blocked > 0 ? 'Failures Present' : (notRun > 0 ? 'In Progress' : 'Ready');
+  if (typeof productShellSetEnvironment === 'function') productShellSetEnvironment(pres.environment);
 
   headerEl.innerHTML = `
     <div style="display:flex;flex-wrap:wrap;gap:24px;font-size:13px">
