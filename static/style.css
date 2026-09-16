@@ -5327,3 +5327,23 @@ body { background: #f7f5f0; color: var(--ib-text); }
   .product-command-trigger { min-width: 42px; width: 42px; }
   .product-command-trigger span { display: none; }
 }
+
+/* ── AI provider selection removed portal-wide ──────────────────────────────
+   Previously the provider picker was only hidden in enterprise mode (see the
+   body[data-portal-mode="enterprise"] block above), so a lite-mode user could
+   still open a tab strip and send the job to OpenAI/Groq/Gemini/etc. The
+   provider is now a deployment decision, not a per-job one: these rules hide
+   every entry point in every mode.
+
+   Deliberately NOT hidden here: the hidden <input id="*-provider"> fields.
+   They still carry the configured default to the backend, so /upload,
+   /impact/analyze, /video/upload and /fdd/generate keep the same request
+   shape and no route contract changes. */
+#tg-provider-picker, #ia-provider-picker, #vc-provider-picker,
+#ng-provider-picker, #fdd-provider-picker,
+#tg-manual-provider-link, #ia-manual-provider-link, #vc-manual-provider-link,
+#ng-manual-provider-link, #fdd-manual-provider-link,
+.provider-tabs, .provider-tabs-inline, .provider-tab,
+#ia-provider-card, #vc-provider-card, #ng-provider-card, #fdd-provider-card {
+  display: none !important;
+}
