@@ -206,10 +206,12 @@ TESTIMONIALS = [
     ("release",
      "Every tool we evaluated marked everything critical, which is the same as marking "
      "nothing critical \u2014 my teams had quietly stopped reading the reports. This one "
-     "argues its own severity down, and that is the only reason it gets read. We now "
-     "run a release cycle with one person where we needed four.",
+     "argues its own severity down, and that is the only reason it gets read now, with "
+     "one person running what used to need four. When finance asked what the whole "
+     "programme actually saved on testing, the honest number came back north of $500K "
+     "across the full rollout.",
      "Chief Technology Officer", "Third-party logistics provider, Fusion SCM and Transportation Management",
-     "4 \u2192 1", "people per release cycle"),
+     "$500K+", "saved on testing across the full rollout"),
 
     ("fdd",
      "My architects are the constraint on every programme we run, and they were spending "

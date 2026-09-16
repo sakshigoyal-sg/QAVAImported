@@ -1375,7 +1375,7 @@
    floating in space. Tied to the card grid's width with a hairline rule so
    they read as a footnote to the cards. */
 .hero-foot {
-  max-width: 1200px;
+  max-width: 1400px;
   margin: 26px auto 0;
   padding: 16px 40px 0;
   border-top: 1px solid var(--border);
@@ -1635,3 +1635,8 @@ section { padding: var(--band-y) var(--band-x); }
 .page-hero + .offer-zone { padding-top: 56px; }
 .page-hero .section-inner::before { bottom: 0; }
 @media (max-width: 760px) { .page-hero + .offer-zone { padding-top: 36px; } }
+
+/* ── 18. Hub hero's footnote strip already closes the section with its own
+   hairline rule and padding — the default 88px section padding on top of
+   that read as a dead gap before "Positioning". ────────────────────────── */
+.hero-section + .offer-zone { padding-top: 40px; }
