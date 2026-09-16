@@ -9224,7 +9224,7 @@ async function pdOpenDetail(projectId) {
     metaEl.innerHTML = `<div style="color:#991b1b;font-size:13px;padding:8px">${escapeHtml(e.message)}</div>`;
   }
 
-  pdShowTab('overview');  // always reset to Overview when opening a project
+  pdShowTab('health');  // always reset to the Health Dashboard when opening a project
   await _pdLoadAttentionQueue(projectId);
   await _pdLoadExecutions(projectId);
   await _pdRenderCommandCenter(project);
@@ -9236,6 +9236,7 @@ async function pdOpenDetail(projectId) {
 // the right panel and lazily loads it. Overview is always safe to show.
 function pdShowTab(tab) {
   const panels = {
+    health:          'pd-detail-panel-health',
     overview:        'pd-detail-panel-overview',
     testmgmt:        'pd-detail-panel-testmgmt',
     runhistory:      'pd-detail-panel-runhistory',
@@ -9246,7 +9247,7 @@ function pdShowTab(tab) {
     const el = document.getElementById(id);
     if (el) el.classList.add('hidden');
   });
-  const active = document.getElementById(panels[tab] || panels.overview);
+  const active = document.getElementById(panels[tab] || panels.health);
   if (active) active.classList.remove('hidden');
 
   document.querySelectorAll('#pd-tabbar .toggle-btn').forEach(btn => {
@@ -9487,7 +9488,10 @@ async function _pdRenderCommandCenter(project) {
   `;
 
   _pdRenderFeatureStrip({ total, automated, failed, openAttention, readiness });
-  _pdRenderHealthDashboard(project.id, { automationCoveragePct, openAttention, release: pres.release || '' });
+  _pdRenderHealthDashboard(project.id, {
+    automationCoveragePct, openAttention, release: pres.release || '',
+    total, automated, passed, failed, blocked, notRun, passRate,
+  });
 }
 
 // ── Project Health Dashboard ─────────────────────────────────────────────
@@ -9496,119 +9500,252 @@ async function _pdRenderCommandCenter(project) {
 // no new backend routes, no invented numbers. Any tile with genuinely no
 // data yet renders an honest empty state rather than a placeholder chart
 // with fake values, same discipline used throughout this app.
+// Chart + card builders. Pure SVG/HTML — no external chart library (none
+// exists anywhere in this app, deliberately). Colors come from the
+// --hd-* palette scoped on .pd-health-dashboard in style.css so the same
+// markup renders correctly under both the InfoBeans and Opkey brand tokens.
+function _pdFmtDate(epoch) {
+  if (!epoch) return '—';
+  return new Date(epoch * 1000).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+}
+
+// Ring donut with a light track behind the data arcs and a two-line
+// headline (value + caption) in the center — the chart shape every
+// enterprise QA dashboard (Opkey, Tricentis, Datadog) leads with.
 function _buildDonutSvg(segments, opts) {
   opts = opts || {};
-  const size = opts.size || 120;
-  const stroke = opts.stroke || 16;
+  const size = opts.size || 148;
+  const stroke = opts.stroke || 18;
   const r = (size - stroke) / 2;
   const cx = size / 2, cy = size / 2;
   const circumference = 2 * Math.PI * r;
   const total = segments.reduce((sum, s) => sum + (s.value || 0), 0);
-  if (!total) {
-    return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}"><circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="var(--border)" stroke-width="${stroke}"/></svg>`;
+  const track = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="var(--hd-track)" stroke-width="${stroke}"/>`;
+  let arcs = '';
+  if (total) {
+    const visible = segments.filter(s => s.value > 0);
+    const gap = visible.length > 1 ? 2.5 : 0;
+    let offset = 0;
+    arcs = visible.map(s => {
+      const len = (s.value / total) * circumference;
+      const dash = Math.max(len - gap, 0.5);
+      const el = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${s.color}" stroke-width="${stroke}" stroke-dasharray="${dash.toFixed(2)} ${(circumference - dash).toFixed(2)}" stroke-dashoffset="${(-offset).toFixed(2)}" transform="rotate(-90 ${cx} ${cy})"><title>${escapeHtml(s.label)}: ${s.value}</title></circle>`;
+      offset += len;
+      return el;
+    }).join('');
   }
-  let offset = 0;
-  const arcs = segments.filter(s => s.value > 0).map(s => {
-    const frac = s.value / total;
-    const dash = frac * circumference;
-    const circle = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${s.color}" stroke-width="${stroke}" stroke-dasharray="${dash} ${circumference - dash}" stroke-dashoffset="${-offset}" transform="rotate(-90 ${cx} ${cy})"><title>${escapeHtml(s.label)}: ${s.value}</title></circle>`;
-    offset += dash;
-    return circle;
-  }).join('');
-  return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}">${arcs}</svg>`;
+  const center = opts.center
+    ? `<text x="${cx}" y="${cy - 4}" text-anchor="middle" class="pd-donut-center-value">${escapeHtml(String(opts.center.value))}</text>
+       <text x="${cx}" y="${cy + 14}" text-anchor="middle" class="pd-donut-center-caption">${escapeHtml(opts.center.caption || '')}</text>`
+    : '';
+  return `<svg class="pd-donut-svg" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" role="img">${track}${arcs}${center}</svg>`;
 }
 
-function _pdDonutCard(title, segments) {
-  const total = segments.reduce((sum, s) => sum + (s.value || 0), 0);
-  const legend = segments.map(s => `
-    <div class="pd-donut-legend-row">
-      <span class="pd-donut-legend-swatch" style="background:${s.color}"></span>
-      <span class="pd-donut-legend-label">${escapeHtml(s.label)}</span>
-      <span class="pd-donut-legend-value">${s.value}</span>
-    </div>`).join('');
+function _pdKpiCard(o) {
+  const bar = o.pct != null
+    ? `<div class="pd-kpi-bar"><div class="pd-kpi-bar-fill" style="width:${Math.max(0, Math.min(100, o.pct))}%"></div></div>`
+    : '';
   return `
-    <div class="pd-donut-card">
-      <div>
-        <div class="pd-donut-card-title">${escapeHtml(title)}</div>
-        ${total ? _buildDonutSvg(segments) : '<div style="font-size:12px;color:var(--ib-text-2);max-width:120px">No data recorded yet.</div>'}
+    <div class="pd-kpi pd-kpi-${o.tone}">
+      <div class="pd-kpi-top">
+        <div class="pd-kpi-label">${escapeHtml(o.label)}</div>
+        <div class="pd-kpi-icon">${o.icon}</div>
       </div>
-      ${total ? `<div class="pd-donut-legend">${legend}</div>` : ''}
+      <div class="pd-kpi-value">${escapeHtml(String(o.value))}</div>
+      <div class="pd-kpi-sub" title="${escapeHtml(o.sub || '')}">${escapeHtml(o.sub || '')}</div>
+      ${bar}
+    </div>`;
+}
+
+function _pdDonutCard(o) {
+  const total = o.segments.reduce((sum, s) => sum + (s.value || 0), 0);
+  const legend = o.segments.map(s => {
+    const pct = total ? Math.round((s.value / total) * 100) : 0;
+    return `
+      <div class="pd-legend-row">
+        <span class="pd-legend-dot" style="background:${s.color}"></span>
+        <span class="pd-legend-label">${escapeHtml(s.label)}</span>
+        <span class="pd-legend-value">${s.value}</span>
+        <span class="pd-legend-pct">${pct}%</span>
+      </div>`;
+  }).join('');
+  const body = total
+    ? `<div class="pd-dc-body">
+         ${_buildDonutSvg(o.segments, { center: o.center })}
+         <div class="pd-legend">${legend}</div>
+       </div>`
+    : `<div class="pd-dc-empty">${escapeHtml(o.empty || 'No data recorded yet.')}</div>`;
+  return `
+    <div class="pd-dc">
+      <div class="pd-dc-head">
+        <div class="pd-dc-title">${escapeHtml(o.title)}</div>
+        ${o.subtitle ? `<div class="pd-dc-subtitle">${escapeHtml(o.subtitle)}</div>` : ''}
+      </div>
+      ${body}
+    </div>`;
+}
+
+// Per-suite performance table. Status is derived only from real fields
+// (execution_evidence / last_result) — a suite that has never run says so.
+function _pdSuiteTable(suites) {
+  const executed = suites.filter(s => s.last_result);
+  const head = `
+    <div class="pd-dc-head pd-suite-head">
+      <div>
+        <div class="pd-dc-title">Automation Suites</div>
+        <div class="pd-dc-subtitle">${suites.length} suite${suites.length === 1 ? '' : 's'} configured · ${executed.length} with a recorded run</div>
+      </div>
+      <button class="btn-outline pd-suite-link" onclick="navigateTo('automation');automationInit()">Open Automation Operations &rarr;</button>
+    </div>`;
+  if (!suites.length) {
+    return `<div class="pd-dc pd-suite-card">${head}<div class="pd-dc-empty">No automation suites configured for this project yet.</div></div>`;
+  }
+  const rows = suites
+    .slice()
+    .sort((a, b) => (b.last_run || 0) - (a.last_run || 0))
+    .map(s => {
+      const r = s.last_result;
+      const n = r ? (r.passed || 0) + (r.failed || 0) + (r.blocked || 0) : 0;
+      const pct = n ? Math.round(((r.passed || 0) / n) * 100) : null;
+      const seg = (v, cls) => n && v ? `<span class="pd-stack-seg ${cls}" style="width:${(v / n) * 100}%"></span>` : '';
+      const bar = r
+        ? `<div class="pd-stack">${seg(r.passed, 'pass')}${seg(r.failed, 'fail')}${seg(r.blocked, 'blocked')}</div>`
+        : `<div class="pd-stack pd-stack-empty"></div>`;
+      let pill;
+      if (!r) pill = '<span class="pd-pill pd-pill-neutral">Not run</span>';
+      else if (r.failed > 0) pill = `<span class="pd-pill pd-pill-fail">${r.failed} failed</span>`;
+      else if (r.blocked > 0) pill = `<span class="pd-pill pd-pill-blocked">${r.blocked} blocked</span>`;
+      else pill = '<span class="pd-pill pd-pill-pass">Passing</span>';
+      return `
+        <tr>
+          <td><div class="pd-suite-name">${escapeHtml(s.name)}</div></td>
+          <td class="pd-td-muted">${escapeHtml(s.scope_label || '—')}</td>
+          <td class="pd-td-num">${s.test_count != null ? s.test_count : '—'}</td>
+          <td class="pd-td-muted">${_pdFmtDate(s.last_run)}</td>
+          <td>${bar}</td>
+          <td class="pd-td-num"><strong>${pct != null ? pct + '%' : '—'}</strong></td>
+          <td>${pill}</td>
+        </tr>`;
+    }).join('');
+  return `
+    <div class="pd-dc pd-suite-card">
+      ${head}
+      <div class="pd-suite-table-wrap">
+        <table class="data-table pd-suite-table">
+          <thead><tr>
+            <th>Suite</th><th>Scope</th><th class="pd-td-num">Tests</th><th>Last Run</th><th style="min-width:160px">Last Result</th><th class="pd-td-num">Pass Rate</th><th>Status</th>
+          </tr></thead>
+          <tbody>${rows}</tbody>
+        </table>
+      </div>
     </div>`;
 }
 
 async function _pdRenderHealthDashboard(projectId, ctx) {
   const statsEl = document.getElementById('pd-health-stats');
   const chartsEl = document.getElementById('pd-health-charts');
-  const envEl = document.getElementById('pd-health-environments');
-  if (!statsEl || !chartsEl || !envEl || !projectId) return;
+  const suitesEl = document.getElementById('pd-health-suites');
+  const chipsEl = document.getElementById('pd-health-chips');
+  if (!statsEl || !chartsEl || !suitesEl || !projectId) return;
 
-  statsEl.innerHTML = '<div style="color:var(--ib-text-2);font-size:13px;grid-column:1/-1">Loading…</div>';
+  statsEl.innerHTML = '<div class="pd-dc-empty" style="grid-column:1/-1">Loading…</div>';
   chartsEl.innerHTML = '';
-  envEl.innerHTML = '';
+  suitesEl.innerHTML = '';
+  if (chipsEl) chipsEl.innerHTML = '';
 
-  const [suitesRes, integrationRes, envRes] = await Promise.all([
+  const [suitesRes, integrationRes] = await Promise.all([
     _apiFetch(`/api/copilot/projects/${projectId}/automation-suites`).catch(() => null),
     _apiFetch(`/api/copilot/projects/${projectId}/integration-status`).catch(() => null),
-    _apiFetch(`/api/copilot/projects/${projectId}/environments?active_only=false`).catch(() => null),
   ]);
-
   const suites = (suitesRes && suitesRes.ok) ? await suitesRes.json().catch(() => []) : [];
   const integration = (integrationRes && integrationRes.ok) ? await integrationRes.json().catch(() => null) : null;
-  const environments = (envRes && envRes.ok) ? await envRes.json().catch(() => []) : [];
 
-  // Most-recently-run suite across the whole project, if any.
   const runSuites = suites.filter(s => s.last_run);
-  const lastSuite = runSuites.length
-    ? runSuites.reduce((a, b) => (a.last_run > b.last_run ? a : b))
-    : null;
+  const lastSuite = runSuites.length ? runSuites.reduce((a, b) => (a.last_run > b.last_run ? a : b)) : null;
+  const lr = lastSuite && lastSuite.last_result ? lastSuite.last_result : null;
+  const lrTotal = lr ? (lr.passed || 0) + (lr.failed || 0) + (lr.blocked || 0) : 0;
+  const lrPct = lrTotal ? Math.round(((lr.passed || 0) / lrTotal) * 100) : null;
 
-  const icon = (svg) => `<div class="pd-stat-icon">${svg}</div>`;
-  const ICONS = {
-    run: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>',
-    release: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>',
-    integration: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="M12 7v4M8.5 17l3.5-6M15.5 17l-3.5-6"/></svg>',
-    coverage: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>',
-    attention: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>',
+  const total = ctx.total || 0;
+  const executed = total - (ctx.notRun || 0);
+  const intPct = integration && integration.total ? Math.round((integration.passing / integration.total) * 100) : null;
+
+  if (chipsEl) {
+    const chips = [];
+    if (ctx.release) chips.push(`<span class="pd-chip"><span class="pd-chip-k">Release</span>${escapeHtml(ctx.release)}</span>`);
+    if (lastSuite) chips.push(`<span class="pd-chip"><span class="pd-chip-k">Last run</span>${_pdFmtDate(lastSuite.last_run)}</span>`);
+    chipsEl.innerHTML = chips.join('');
+  }
+
+  const I = {
+    pass: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>',
+    bolt: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>',
+    link: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg>',
+    clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>',
+    alert: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>',
   };
 
-  const lastRunLabel = lastSuite
-    ? new Date(lastSuite.last_run * 1000).toLocaleDateString()
-    : '—';
-  const lastRunSub = lastSuite ? escapeHtml(lastSuite.name) : 'No suites run yet';
-  const integrationLabel = integration ? `${integration.passing}/${integration.total}` : '—';
-
-  statsEl.innerHTML = `
-    <div class="pd-stat-tile">${icon(ICONS.run)}<div class="pd-stat-tile-value" style="font-size:16px">${lastRunLabel}</div><div class="pd-stat-tile-label">Last Automation Run</div><div style="font-size:10.5px;color:var(--ib-text-2);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%">${lastRunSub}</div></div>
-    <div class="pd-stat-tile">${icon(ICONS.release)}<div class="pd-stat-tile-value" style="font-size:16px">${escapeHtml(ctx.release || '—')}</div><div class="pd-stat-tile-label">Verified Against</div></div>
-    <div class="pd-stat-tile">${icon(ICONS.integration)}<div class="pd-stat-tile-value">${integrationLabel}</div><div class="pd-stat-tile-label">Integration Health</div></div>
-    <div class="pd-stat-tile">${icon(ICONS.coverage)}<div class="pd-stat-tile-value">${ctx.automationCoveragePct}%</div><div class="pd-stat-tile-label">Automation Coverage</div></div>
-    <div class="pd-stat-tile">${icon(ICONS.attention)}<div class="pd-stat-tile-value" ${ctx.openAttention > 0 ? 'style="color:var(--danger)"' : ''}>${ctx.openAttention}</div><div class="pd-stat-tile-label">Attention Items</div></div>
-  `;
-
-  const passFailSegments = lastSuite && lastSuite.last_result ? [
-    { label: 'Passed', value: lastSuite.last_result.passed || 0, color: 'var(--green)' },
-    { label: 'Failed', value: lastSuite.last_result.failed || 0, color: 'var(--danger)' },
-    { label: 'Blocked', value: lastSuite.last_result.blocked || 0, color: 'var(--amber)' },
-  ] : [];
-  const integrationSegments = integration ? [
-    { label: 'Passing', value: integration.passing || 0, color: 'var(--green)' },
-    { label: 'Failing', value: integration.failing || 0, color: 'var(--danger)' },
-  ] : [];
-
-  chartsEl.innerHTML = [
-    _pdDonutCard(`Pass/Fail Breakdown${lastSuite ? ` — ${escapeHtml(lastSuite.name)}` : ''}`, passFailSegments),
-    _pdDonutCard('Integration Health', integrationSegments),
+  statsEl.innerHTML = [
+    _pdKpiCard({ tone: 'green', icon: I.pass, label: 'Overall Pass Rate',
+      value: total ? `${ctx.passRate}%` : '—', pct: total ? ctx.passRate : null,
+      sub: total ? `${ctx.passed} of ${executed} executed passed` : 'No test cases in this project yet' }),
+    _pdKpiCard({ tone: 'blue', icon: I.bolt, label: 'Automation Coverage',
+      value: total ? `${ctx.automationCoveragePct}%` : '—', pct: total ? ctx.automationCoveragePct : null,
+      sub: total ? `${ctx.automated} of ${total} test cases automated` : 'No test cases yet' }),
+    _pdKpiCard({ tone: 'violet', icon: I.link, label: 'Integration Health',
+      value: integration ? `${integration.passing}/${integration.total}` : '—', pct: intPct,
+      sub: integration ? `${integration.grounded_count} documented · ${integration.modeled_count} modeled` : 'No integration scan available' }),
+    _pdKpiCard({ tone: 'brand', icon: I.clock, label: 'Last Automation Run',
+      value: lastSuite ? _pdFmtDate(lastSuite.last_run) : '—', pct: lrPct,
+      sub: lastSuite ? `${lastSuite.name}${lrPct != null ? ` · ${lrPct}% passed` : ''}` : 'No suite has been run yet' }),
+    _pdKpiCard({ tone: ctx.openAttention > 0 ? 'amber' : 'green', icon: I.alert, label: 'Attention Items',
+      value: ctx.openAttention || 0,
+      sub: ctx.openAttention > 0 ? 'Evidence gaps to resolve — see Overview' : 'No open evidence gaps' }),
   ].join('');
 
-  if (!environments.length) {
-    envEl.innerHTML = 'No environments configured for this project yet — real execution evidence requires at least one approved environment.';
-  } else {
-    const now = Date.now() / 1000;
-    const ready = environments.filter(p => p.is_active && p.approval_owner_id && !(p.approval_expires_at && p.approval_expires_at < now));
-    envEl.innerHTML = ready.length === environments.length
-      ? `<span style="color:var(--green);font-weight:600">&#10003;</span> All ${environments.length} environment${environments.length === 1 ? '' : 's'} active and approved.`
-      : `<span style="color:var(--amber);font-weight:600">&#9888;</span> ${ready.length} of ${environments.length} environment${environments.length === 1 ? '' : 's'} ready — see Automation Operations for details.`;
-  }
+  chartsEl.innerHTML = [
+    _pdDonutCard({
+      title: 'Execution Status', subtitle: `All ${total} test cases in this project`,
+      segments: total ? [
+        { label: 'Passed',  value: ctx.passed || 0,  color: 'var(--hd-green)' },
+        { label: 'Failed',  value: ctx.failed || 0,  color: 'var(--hd-red)' },
+        { label: 'Blocked', value: ctx.blocked || 0, color: 'var(--hd-amber)' },
+        { label: 'Not Run', value: ctx.notRun || 0,  color: 'var(--hd-neutral)' },
+      ] : [],
+      center: { value: `${ctx.passRate || 0}%`, caption: 'pass rate' },
+      empty: 'No test cases in this project yet.',
+    }),
+    _pdDonutCard({
+      title: 'Last Run Result', subtitle: lastSuite ? `${lastSuite.name} · ${_pdFmtDate(lastSuite.last_run)}` : 'Most recent automation suite run',
+      segments: lr ? [
+        { label: 'Passed',  value: lr.passed || 0,  color: 'var(--hd-green)' },
+        { label: 'Failed',  value: lr.failed || 0,  color: 'var(--hd-red)' },
+        { label: 'Blocked', value: lr.blocked || 0, color: 'var(--hd-amber)' },
+      ] : [],
+      center: { value: lrPct != null ? `${lrPct}%` : '—', caption: 'passed' },
+      empty: 'No automation suite has been run yet.',
+    }),
+    _pdDonutCard({
+      title: 'Automation Coverage', subtitle: 'Automated vs. manual test cases',
+      segments: total ? [
+        { label: 'Automated', value: ctx.automated || 0,          color: 'var(--hd-blue)' },
+        { label: 'Manual',    value: total - (ctx.automated || 0), color: 'var(--hd-neutral)' },
+      ] : [],
+      center: { value: `${ctx.automationCoveragePct || 0}%`, caption: 'automated' },
+      empty: 'No test cases in this project yet.',
+    }),
+    _pdDonutCard({
+      title: 'Integration Health', subtitle: integration ? `${integration.total} Oracle Fusion touchpoints` : 'Oracle Fusion integration touchpoints',
+      segments: integration ? [
+        { label: 'Passing', value: integration.passing || 0, color: 'var(--hd-violet)' },
+        { label: 'Failing', value: integration.failing || 0, color: 'var(--hd-red)' },
+      ] : [],
+      center: { value: intPct != null ? `${intPct}%` : '—', caption: 'healthy' },
+      empty: 'No integration scan available.',
+    }),
+  ].join('');
+
+  suitesEl.innerHTML = _pdSuiteTable(suites);
 }
 
 // "What You Can Do" strip (Phase 8, merged from the old separate Quick
