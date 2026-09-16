@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="style.css?v=20260916g" />
+<link rel="stylesheet" href="style.css?v=20260916i" />
 </head>
 <body>
 
@@ -2336,15 +2336,6 @@
         </select>
       </div>
 
-      <div class="copilot-role-wrap" style="margin-top:8px">
-        <div class="copilot-label">AI Provider</div>
-        <select id="cp-provider-select" class="copilot-role-select">
-          <option value="openai">OpenAI (GPT-4o)</option>
-          <option value="anthropic">Anthropic (Claude)</option>
-          <option value="oci">Oracle OCI</option>
-        </select>
-      </div>
-
       <button class="cp-new-btn" onclick="copilotNewSession()">+ New Chat</button>
 
       <div class="copilot-label">Recent Chats</div>
@@ -2609,8 +2600,8 @@
     <div id="automation-run-status" style="font-size:13px;color:var(--ib-text-2);min-height:18px;width:100%"></div>
   </div>
 
-  <!-- Executive KPI row -->
-  <div class="stats-row assurance-metrics" id="automation-kpi-row" style="grid-template-columns:repeat(auto-fill,minmax(150px,1fr));margin-top:14px"></div>
+  <!-- Dashboard charts (was a six-tile KPI row) -->
+  <div class="ac-chart-row" id="automation-kpi-row"></div>
 
   <!-- Environment readiness (Packet UX-1 Part 2, Packet A) — real environment_profiles
        data (is_active / approval_expires_at / allowed_adapter), never surfaced in any
@@ -3673,7 +3664,7 @@
 </main>
 
 <script src="automation_data.js?v=20260731a"></script>
-<script src="portal.js?v=20260916g"></script>
+<script src="portal.js?v=20260916i"></script>
 <script src="pages/flow-builder.js?v=20260826b"></script>
 <script src="pages/impact-detail.js?v=20260901b"></script>
 <script src="pages/regression-suite-review.js?v=20260901c"></script>
@@ -3830,6 +3821,12 @@
 
     <!-- Body -->
     <div class="tc-modal-body">
+
+      <!-- Preconditions (hidden when the source test case records none) -->
+      <div id="tc-preconditions-section" class="tc-section hidden">
+        <h3 class="tc-section-title">Preconditions</h3>
+        <ul id="tc-preconditions-list" class="tc-precondition-list"></ul>
+      </div>
 
       <!-- Steps table -->
       <div class="tc-table-wrapper">

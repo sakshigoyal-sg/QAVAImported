@@ -335,6 +335,15 @@ function _gateAssuranceJourneySteps(allowed) {
       btn.title = 'Not part of this account\'s current toolkit';
     }
   });
+
+  // A journey with only one reachable stop isn't a journey — for demo1/demo2,
+  // whose toolkit is 'automation' alone, this left a numbered 3-step bar with
+  // steps 1 and 2 permanently greyed out on every page: pure furniture that
+  // reads as broken. Drop the whole bar unless at least two steps are live.
+  document.querySelectorAll('.assurance-journey').forEach(nav => {
+    const live = nav.querySelectorAll('button:not([disabled])').length;
+    nav.classList.toggle('hidden', live < 2);
+  });
 }
 
 // Client-scoped demo accounts (e.g. DEMO) carry an `allowed_features` list of
@@ -2917,6 +2926,7 @@ let _tcModalData = [];
 let _tcModalIndex = 0;
 let _tcJobId = '';
 let _tcStepStatus = {};  // key: "jobId:tcIdx:stepIdx" → "pass"|"fail"|""
+let _tcDetail = null;   // payload from the /detail route, when opened from the repository
 
 async function tcModalOpen(jobId, tcIndex) {
   tcIndex = tcIndex || 0;
@@ -2991,7 +3001,17 @@ function _tcRender(idx) {
     const c = prioColors[priority] || 'var(--ib-text)';
     badges += '<span class="tc-badge" style="background:' + c + '20;color:' + c + ';border-color:' + c + '40">' + escapeHtml(priority) + '</span>';
   }
-  if (precondition) badges += '<span class="tc-badge tc-badge-pre" title="' + escapeHtml(precondition) + '">Pre-condition</span>';
+  if (precondition && precondition.length) badges += '<span class="tc-badge tc-badge-pre">Pre-conditions</span>';
+
+  // Preconditions get their own readable list rather than a badge tooltip —
+  // they are setup a tester has to actually perform before step 1.
+  const preSection = document.getElementById('tc-preconditions-section');
+  const preList = document.getElementById('tc-preconditions-list');
+  if (preSection && preList) {
+    const items = Array.isArray(precondition) ? precondition : (precondition ? [precondition] : []);
+    preList.innerHTML = items.map(x => '<li>' + escapeHtml(String(x)) + '</li>').join('');
+    preSection.classList.toggle('hidden', !items.length);
+  }
   const badgesEl = document.getElementById('tc-modal-badges');
   if (badgesEl) badgesEl.innerHTML = badges;
 
@@ -3005,7 +3025,18 @@ function _tcRender(idx) {
       tbody.innerHTML = steps.map(function(step, si) {
         const key = _tcJobId + ':' + _tcModalIndex + ':' + si;
         const status = _tcStepStatus[key] || '';
-        const action   = escapeHtml(step.action || step.step || step.description || '');
+        // Generated Oracle test cases carry the navigation path, the UI element
+        // and the per-step test data alongside the action — showing only the
+        // action threw away most of what makes a step executable by a human.
+        const actionText = escapeHtml(step.action || step.step || step.description || '');
+        const navPath  = escapeHtml(step.navigation_path || step.navigation || '');
+        const uiEl     = escapeHtml(step.ui_element || '');
+        const stepData = escapeHtml(typeof step.test_data === 'object'
+          ? JSON.stringify(step.test_data) : (step.test_data || ''));
+        const action = actionText +
+          (navPath  ? '<div class="tc-step-sub"><span>Path</span>' + navPath + '</div>' : '') +
+          (uiEl     ? '<div class="tc-step-sub"><span>Element</span>' + uiEl + '</div>' : '') +
+          (stepData ? '<div class="tc-step-sub"><span>Data</span>' + stepData + '</div>' : '');
         const expected = escapeHtml(step.expected_result || step.expected || step.expected_outcome || '');
         const actual   = escapeHtml(step._actual_result || '');
         const stepNum  = step.step_number || step.step_num || (si + 1);
@@ -3055,10 +3086,12 @@ function _tcRender(idx) {
   // Screenshot section - show if any failed step
   _tcUpdateScreenshotSection();
 
-  // Execution History (Phase 5) — only when opened from a project context
-  // (tcModalOpenForEntity), never for the plain job-array modal (no project
-  // to scope executions to).
-  if (window._tcProjectId) _tcLoadExecutionHistory(tcId);
+  // Execution History (Phase 5) — only when opened from a project context,
+  // never for the plain job-array modal (no project to scope executions to).
+  // The /detail route already returned this project's real records for this
+  // case, so render from that rather than re-fetching the same rows.
+  if (_tcDetail) _tcRenderRunHistory(_tcDetail.execution_summary);
+  else if (window._tcProjectId) _tcLoadExecutionHistory(tcId);
 
   // Nav
   const counter = document.getElementById('tc-modal-counter');
@@ -3076,20 +3109,123 @@ function tcModalClose() {
   _tcModalData = [];
   _tcModalIndex = 0;
   _tcJobId = '';
+  _tcDetail = null;
   window._tcProjectId = null;
   document.getElementById('tc-exec-history-section')?.classList.add('hidden');
 }
 
-// Phase 5: entity-addressable entry point for the Test Repository — rows
-// there are KG-entity-addressable (job_id + tc_id), not job-array-index-
-// addressable, so this resolves the index inside that job's downloaded
-// array and opens the exact same modal/renderer as tcModalOpen. No second
-// case-detail UI.
-async function tcModalOpenForEntity(jobId, tcId) {
-  window._tcProjectId = window._pdCurrentProjectId;
-  await tcModalOpen(jobId, 0);
-  const idx = _tcModalData.findIndex(tc => (tc.tc_id || tc.id) === tcId);
-  if (idx >= 0 && idx !== _tcModalIndex) _tcRender(idx);
+// Entity-addressable entry point for the Test Repository. This used to open
+// tcModalOpen(jobId), which reads step detail out of the generation job's
+// downloaded OUTPUT FILE — but every test case seeded straight into the
+// Knowledge Graph has a source_ref job id with no job_history row behind it,
+// so that call 404'd and the modal showed "Error / HTTP 404" for the entire
+// repository. It now reads the dedicated detail route, which joins the KG
+// entity, its originating KB entry (steps) and the real execution records
+// server-side. Same modal, same renderer — no second case-detail UI.
+async function tcModalOpenForEntity(tcEntityId) {
+  const projectId = window._pdCurrentProjectId;
+  window._tcProjectId = projectId;
+
+  const modal = document.getElementById('tc-detail-modal');
+  if (!modal) return;
+  modal.classList.remove('hidden');
+  document.body.style.overflow = 'hidden';
+
+  const titleEl = document.getElementById('tc-modal-title');
+  if (titleEl) titleEl.textContent = 'Loading\u2026';
+  const tbody = document.getElementById('tc-steps-tbody');
+  if (tbody) tbody.innerHTML = '<tr><td colspan="5" class="tc-loading-cell">Loading test case\u2026</td></tr>';
+
+  try {
+    const res = await _apiFetch(
+      `/api/copilot/projects/${projectId}/test-cases/${encodeURIComponent(tcEntityId)}/detail`
+    );
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const d = await res.json();
+    _tcJobId = d.job_id || '';
+    _tcDetail = d;
+    _tcModalData = [{
+      tc_id:           d.tc_id,
+      tc_name:         d.tc_name,
+      module:          d.module,
+      test_type:       d.test_type,
+      priority:        d.priority,
+      oracle_release:  d.oracle_release,
+      preconditions:   d.preconditions,
+      expected_result: d.expected_result,
+      steps:           d.steps || [],
+    }];
+    _tcRender(0);
+  } catch (err) {
+    _tcDetail = null;
+    if (titleEl) titleEl.textContent = 'Could not load this test case';
+    if (tbody) {
+      tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:var(--ib-red);padding:24px">' +
+        escapeHtml(err.message) + '</td></tr>';
+    }
+  }
+}
+
+// Renders the run-history half of the detail modal from the /detail route's
+// execution_summary: a headline strip (last result, when, pass/fail counts
+// over every recorded run) plus the existing per-run table. Every figure is
+// a count of real test_execution_records rows — an unrun case shows "Never
+// run" and an empty table, never a zeroed-out chart implying a clean pass.
+function _tcRenderRunHistory(summary) {
+  const section = document.getElementById('tc-exec-history-section');
+  const tbody = document.getElementById('tc-exec-history-tbody');
+  if (!section || !tbody) return;
+  section.classList.remove('hidden');
+
+  const s = summary || {};
+  const recent = (s.recent || []).slice().reverse();   // newest first for the table
+
+  // Headline strip, injected once directly under the section title.
+  let strip = document.getElementById('tc-run-strip');
+  if (!strip) {
+    strip = document.createElement('div');
+    strip.id = 'tc-run-strip';
+    strip.className = 'tc-run-strip';
+    section.querySelector('.tc-section-title')?.insertAdjacentElement('afterend', strip);
+  }
+  const tone = { pass: 'pd-pill-pass', fail: 'pd-pill-fail', blocked: 'pd-pill-blocked' };
+  const lastLabel = s.last_result
+    ? `<span class="pd-pill ${tone[s.last_result] || 'pd-pill-neutral'}">${escapeHtml(s.last_result)}</span>`
+    : '<span class="pd-pill pd-pill-neutral">Never run</span>';
+  const lastWhen = s.last_executed ? new Date(s.last_executed * 1000).toLocaleString() : '\u2014';
+  // Oldest \u2192 newest, so the strip reads left-to-right like a timeline.
+  const dots = (s.recent || []).map(r =>
+    `<span class="tc-run-dot tc-run-${escapeHtml(r.result || 'unknown')}" title="${escapeHtml(
+      (r.result || '') + ' \u00b7 ' + (r.executed_at ? new Date(r.executed_at * 1000).toLocaleString() : '')
+    )}"></span>`).join('');
+
+  strip.innerHTML =
+    `<div class="tc-run-cell"><span class="tc-run-k">Last result</span><span class="tc-run-v">${lastLabel}</span></div>` +
+    `<div class="tc-run-cell"><span class="tc-run-k">Last run</span><span class="tc-run-v">${escapeHtml(lastWhen)}</span></div>` +
+    `<div class="tc-run-cell"><span class="tc-run-k">Recorded runs</span><span class="tc-run-v">${s.executed || 0}</span></div>` +
+    `<div class="tc-run-cell"><span class="tc-run-k">Passed / failed</span><span class="tc-run-v">${s.passed || 0} / ${s.failed || 0}</span></div>` +
+    (dots ? `<div class="tc-run-cell tc-run-cell-wide"><span class="tc-run-k">Last ${(s.recent || []).length} runs</span><span class="tc-run-dots">${dots}</span></div>` : '');
+
+  if (!recent.length) {
+    tbody.innerHTML = '<tr><td colspan="8" style="padding:8px;color:var(--ib-text-2)">No executions recorded for this test case yet.</td></tr>';
+    return;
+  }
+  tbody.innerHTML = recent.map(r => {
+    const date = r.executed_at ? new Date(r.executed_at * 1000).toLocaleString() : '\u2014';
+    const evidence = r.run_id
+      ? `<a href="#" onclick="execRunDetail('${escapeHtml(r.run_id)}');return false">View</a>`
+      : '\u2014';
+    return `<tr>
+      <td>${escapeHtml(date)}</td>
+      <td>\u2014</td>
+      <td>${escapeHtml(r.environment || '\u2014')}</td>
+      <td><span class="pd-pill pd-pill-neutral">${escapeHtml(r.source === 'automated' ? 'Automated' : 'Manual')}</span></td>
+      <td><span class="pd-pill ${tone[r.result] || 'pd-pill-neutral'}">${escapeHtml(r.result || '\u2014')}</span></td>
+      <td>\u2014</td>
+      <td>${escapeHtml(r.executed_by_name || '\u2014')}</td>
+      <td>${evidence}</td>
+    </tr>`;
+  }).join('');
 }
 
 async function _tcLoadExecutionHistory(tcId) {
@@ -6630,10 +6766,10 @@ async function copilotSend() {
   const message = (input?.value || '').trim();
   if (!message) return;
 
-  const role     = document.getElementById('cp-role-select')?.value    || 'functional_consultant';
-  const provider = document.getElementById('cp-provider-select')?.value || 'openai';
-  const modelMap = { openai: 'gpt-4o', anthropic: 'claude-sonnet-4-5', oci: 'cohere.command-r-plus' };
-  const model    = modelMap[provider] || 'gpt-4o';
+  const role = document.getElementById('cp-role-select')?.value || 'functional_consultant';
+  // No provider/model is sent: the server picks them from COPILOT_LLM_PROVIDER /
+  // COPILOT_LLM_MODEL. Letting the browser name a model meant the deployment's own
+  // configuration could be silently overridden by a stale dropdown value.
 
   // Clear welcome screen on first message
   const msgEl = document.getElementById('cp-messages');
@@ -6660,8 +6796,6 @@ async function copilotSend() {
       body: JSON.stringify({
         message,
         role,
-        provider,
-        model,
         session_id: _cpSessionId || null,
       }),
     });
@@ -7879,19 +8013,7 @@ function automationRefresh() {
   const runBar = document.getElementById('automation-run-bar');
   if (runBar) runBar.classList.toggle('hidden', !!window._automationProjectId);
 
-  const kpis = _automationData.getKpis();
-  const kpiRow = document.getElementById('automation-kpi-row');
-  if (kpiRow) {
-    const card = (label, value, color) => `<div class="stat-card" style="--color:${color}"><div class="stat-value" style="color:${color}">${_esc(String(value))}</div><div class="stat-label">${_esc(label)}</div></div>`;
-    kpiRow.innerHTML = [
-      card('Total Test Assets', kpis.total_tests.toLocaleString(), '#475569'),
-      card('Automated', kpis.automated_tests.toLocaleString(), '#16a34a'),
-      card('Automation Ready', kpis.automation_ready.toLocaleString(), '#d97706'),
-      card('Manual', kpis.manual_tests.toLocaleString(), '#2563eb'),
-      card('Automation Coverage', kpis.automation_coverage_pct + '%', '#0d9488'),
-      card('Last Execution Pass Rate', kpis.last_pass_rate_pct + '%', 'var(--ib-red)'),
-    ].join('');
-  }
+  _automationRenderCharts();
 
   const suiteSelect = document.getElementById('automation-suite-select');
   if (suiteSelect && !suiteSelect.dataset.filled) {
@@ -7911,6 +8033,111 @@ function automationRefresh() {
   _automationRenderImpacted();
   _automationRenderRuns();
   _automationRenderSuitesList();
+}
+
+// ─── Dashboard charts ──────────────────────────────────────────────────
+// Replaced the six flat KPI tiles. Same numbers, same single source
+// (_automationData.getKpis() / .getRecentRuns()) — nothing new is computed
+// here and nothing is synthesized; a shape that showed six unrelated
+// integers side by side just made none of them mean anything. Three
+// questions instead: how much is automated, how did the last run go, and
+// is the pass rate holding.
+
+const _AUTO_CHART_COLORS = {
+  automated: '#15803d',
+  ready:     '#b45309',
+  manual:    '#5b6472',
+  pass:      '#15803d',
+  fail:      'var(--ib-red)',
+  blocked:   '#b45309',
+  empty:     '#ded8cc',
+};
+
+// Inline donut via stroke-dasharray on concentric circles — no chart library,
+// no new dependency. Segments with a zero value are skipped entirely rather
+// than drawn as a hairline.
+function _donutSvg(segments, centreValue, centreLabel) {
+  const total = segments.reduce((a, sg) => a + (sg.value || 0), 0);
+  const R = 54, C = 2 * Math.PI * R;
+  let offset = 0;
+  const ring = total > 0
+    ? segments.filter(sg => sg.value > 0).map(sg => {
+        const len = (sg.value / total) * C;
+        const dash = `<circle cx="70" cy="70" r="${R}" fill="none" stroke="${sg.color}" stroke-width="18"
+          stroke-dasharray="${len.toFixed(2)} ${(C - len).toFixed(2)}"
+          stroke-dashoffset="${(-offset).toFixed(2)}" transform="rotate(-90 70 70)"></circle>`;
+        offset += len;
+        return dash;
+      }).join('')
+    : `<circle cx="70" cy="70" r="${R}" fill="none" stroke="${_AUTO_CHART_COLORS.empty}" stroke-width="18"></circle>`;
+  return `<svg class="ac-donut" viewBox="0 0 140 140" role="img" aria-label="${_esc(centreLabel)}">
+    ${ring}
+    <text x="70" y="68" class="ac-donut-value">${_esc(String(centreValue))}</text>
+    <text x="70" y="86" class="ac-donut-label">${_esc(centreLabel)}</text>
+  </svg>`;
+}
+
+function _chartLegend(items) {
+  return '<ul class="ac-legend">' + items.map(i =>
+    `<li><span class="ac-swatch" style="background:${i.color}"></span>
+       <span class="ac-legend-k">${_esc(i.label)}</span>
+       <span class="ac-legend-v">${_esc(String(i.value))}</span></li>`).join('') + '</ul>';
+}
+
+function _automationRenderCharts() {
+  const row = document.getElementById('automation-kpi-row');
+  if (!row) return;
+  const kpis = _automationData.getKpis();
+
+  // 1 — Automation coverage. The three states partition every test asset.
+  const coverage = [
+    { label: 'Automated',       value: kpis.automated_tests,  color: _AUTO_CHART_COLORS.automated },
+    { label: 'Automation ready', value: kpis.automation_ready, color: _AUTO_CHART_COLORS.ready },
+    { label: 'Manual',          value: kpis.manual_tests,     color: _AUTO_CHART_COLORS.manual },
+  ];
+
+  // 2 — Last execution outcome, straight off the most recent completed run.
+  const runs = (typeof _automationData.getRecentRuns === 'function' ? _automationData.getRecentRuns() : [])
+    .filter(r => r.status !== 'Running');
+  const last = runs[0];
+  const outcome = last ? [
+    { label: 'Passed',  value: last.passed || 0,  color: _AUTO_CHART_COLORS.pass },
+    { label: 'Failed',  value: last.failed || 0,  color: _AUTO_CHART_COLORS.fail },
+    { label: 'Blocked', value: last.blocked || 0, color: _AUTO_CHART_COLORS.blocked },
+  ] : [];
+
+  // 3 — Pass-rate trend over the runs actually on record. Fewer than two
+  // completed runs is not a trend, so it says so instead of drawing one bar.
+  const trend = runs.slice(0, 8).reverse();
+  const bars = trend.length >= 2
+    ? `<div class="ac-bars">${trend.map(r => {
+        const pct = Math.max(0, Math.min(100, r.pass_rate_pct || 0));
+        const color = pct >= 95 ? _AUTO_CHART_COLORS.pass : (pct >= 80 ? _AUTO_CHART_COLORS.blocked : _AUTO_CHART_COLORS.fail);
+        return `<div class="ac-bar-col" title="${_esc(r.run_id + ' \u00b7 ' + r.date + ' \u00b7 ' + pct + '%')}">
+            <div class="ac-bar-track"><div class="ac-bar-fill" style="height:${pct}%;background:${color}"></div></div>
+            <div class="ac-bar-x">${_esc(String(pct))}%</div>
+          </div>`;
+      }).join('')}</div>`
+    : `<div class="ac-empty">Not enough completed runs on record to show a trend yet.</div>`;
+
+  const panel = (title, sub, body) =>
+    `<div class="ac-panel"><div class="ac-panel-title">${_esc(title)}</div>
+       <div class="ac-panel-sub">${_esc(sub)}</div>${body}</div>`;
+
+  row.innerHTML =
+    panel('Automation coverage',
+          kpis.total_tests.toLocaleString() + ' test assets in this project',
+          `<div class="ac-donut-wrap">${_donutSvg(coverage, kpis.automation_coverage_pct + '%', 'automated')}
+             ${_chartLegend(coverage)}</div>`) +
+    panel('Last execution',
+          last ? (last.run_id + ' \u00b7 ' + last.date) : 'No completed run on record',
+          last
+            ? `<div class="ac-donut-wrap">${_donutSvg(outcome, last.pass_rate_pct + '%', 'pass rate')}
+                 ${_chartLegend(outcome)}</div>`
+            : `<div class="ac-empty">Nothing has been executed for this project yet.</div>`) +
+    panel('Pass rate trend',
+          trend.length >= 2 ? ('Last ' + trend.length + ' completed runs, oldest first') : 'Needs at least two completed runs',
+          bars);
 }
 
 // Active Automation Suites card (Phase 5) — real suites only; hidden for
@@ -10525,8 +10752,8 @@ function _pdRenderRepoTable(rows, tbodyId) {
     const nameEsc = escapeHtml(r.name).replace(/'/g, "\\'");
     return `
     <tr>
-      <td style="cursor:pointer" onclick="tcModalOpenForEntity('${escapeHtml(r.job_id)}','${escapeHtml(r.tc_id)}')">${escapeHtml(r.tc_id || r.tc_entity_id)}</td>
-      <td style="cursor:pointer" onclick="tcModalOpenForEntity('${escapeHtml(r.job_id)}','${escapeHtml(r.tc_id)}')">${escapeHtml(r.name)}</td>
+      <td style="cursor:pointer" onclick="tcModalOpenForEntity('${escapeHtml(r.tc_entity_id)}')">${escapeHtml(r.tc_id || r.tc_entity_id)}</td>
+      <td style="cursor:pointer" onclick="tcModalOpenForEntity('${escapeHtml(r.tc_entity_id)}')">${escapeHtml(r.name)}</td>
       <td>${escapeHtml(r.module || '—')}</td>
       <td>${escapeHtml(r.test_type || '—')}</td>
       <td><span class="pd-pill ${autoPill(r)}">${escapeHtml(r.automation_status)}</span></td>
