@@ -4917,59 +4917,6 @@ body[data-portal-mode="enterprise"] #ng-key-panel {
    --shadow-stat, --green/--amber). Nothing above is renamed or removed, so
    every existing page keeps its current look; these classes are opt-in. */
 
-/* Hero stat band — more breathing room than the dense .stats-row grid it
-   sits alongside elsewhere in the app. */
-.pd-hero-band {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: 16px;
-  padding: 20px 4px 4px;
-  margin-bottom: 20px;
-  border-top: 1px solid var(--border);
-}
-
-/* Icon-led stat tile. Quiet by default (--shadow-sm) — only .pd-stat-tile-hero
-   carries the brand's bold flat offset shadow, so one tile reads as the
-   headline and the other five don't compete with it. */
-.pd-stat-tile {
-  background: var(--white);
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  padding: 18px 16px;
-  box-shadow: var(--shadow-sm);
-  min-width: 0;
-  max-width: 260px;
-  margin: 0 auto;
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
-}
-.pd-stat-tile:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.08); }
-.pd-stat-tile-hero { box-shadow: var(--shadow-stat); border-color: var(--ib-red-soft); }
-/* Danger variant for the merged Release Readiness tile — always red, not
-   themed (unlike .pd-stat-tile-hero's --ib-red-soft border, which follows
-   the opkey brand into teal). Only applied when the project actually has
-   failures or open attention items; a fully "Ready" project keeps the
-   normal hero styling. */
-.pd-stat-tile-danger { border-color: var(--danger); background: var(--danger-bg); box-shadow: 0 8px 24px rgba(220,38,38,0.12); }
-.pd-stat-tile-danger .pd-stat-icon { background: #fff; color: var(--danger); }
-.pd-stat-icon {
-  width: 30px; height: 30px; border-radius: 50%;
-  background: var(--ib-red-bg); color: var(--ib-red);
-  display: flex; align-items: center; justify-content: center;
-  margin-bottom: 12px;
-}
-.pd-stat-icon svg { width: 16px; height: 16px; }
-.pd-stat-tile-value {
-  font-size: 24px; font-weight: 700; color: var(--ib-charcoal); line-height: 1.1;
-  letter-spacing: -0.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-  width: 100%;
-}
-.pd-stat-tile-label { font-size: 11.5px; color: var(--ib-text-2); margin-top: 4px; font-weight: 400; }
-
 /* Status pill: colored dot + label, one component reused for every
    readiness/result/status value across the Command Center, Automation,
    Release Assurance, Repository and Execution History surfaces. */
@@ -5063,6 +5010,11 @@ body[data-portal-mode="enterprise"] #ng-key-panel {
   font-size: 12px; font-weight: 600; color: var(--ib-text);
 }
 .pd-chip-k { color: var(--ib-text-2); font-weight: 500; }
+/* Release Readiness verdict, moved into the header chip row from the
+   now-removed hero band (see portal.js's _pdRenderHealthDashboard). */
+.pd-chip-pass    { background: var(--hd-green-bg, var(--green-soft));  border-color: transparent; color: var(--hd-green, var(--green)); }
+.pd-chip-blocked { background: var(--hd-amber-bg, var(--amber-soft));  border-color: transparent; color: var(--hd-amber, var(--amber)); }
+.pd-chip-fail    { background: var(--hd-red-bg, var(--danger-bg));     border-color: transparent; color: var(--hd-red, var(--danger)); }
 
 /* KPI cards */
 .pd-kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; }
