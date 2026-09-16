@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="style.css?v=20260916g" />
+<link rel="stylesheet" href="style.css?v=20260916i" />
 </head>
 <body>
 
@@ -850,7 +850,7 @@
                 <div class="drop-sub" id="ia-drop-sub">PDF &middot; DOCX &middot; XLSX &middot; CSV &mdash; up to 30 MB each &middot; or <span class="drop-link">browse files</span></div>
               </div>
               <div id="ia-file-info" class="file-info-bar hidden"></div>
-              <div id="ia-config-handoff-banner" class="hidden" style="margin-top:12px;padding:12px 14px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;color:#1e3a8a;font-size:13px;">
+              <div id="ia-config-handoff-banner" class="hidden" style="margin-top:12px;padding:12px 14px;background:var(--gray-bg);border:1px solid var(--border);border-radius:var(--radius-lg);color:var(--ib-text);font-size:13px;">
                 <div style="margin-bottom:8px;"><strong id="ia-config-handoff-filename">This file</strong> looks like an Oracle config workbook. It will be analyzed as part of this release-impact job — its configured modules and completeness are folded into the report, so you don't need a separate pass.</div>
                 <div style="display:flex;gap:8px;">
                   <button class="btn-ghost" style="padding:6px 12px;font-size:13px;" onclick="iaDismissConfigHandoff()">Got it</button>
@@ -1743,14 +1743,14 @@
 
           <!-- Download bar — always visible once results are shown -->
           <div id="cr-download-bar">
-            <span style="font-size:12px;font-weight:600;color:#64748b;flex:1">&#128190; Download Review Outputs:</span>
+            <span style="font-size:12px;font-weight:600;color:var(--ib-text-2);flex:1">&#128190; Download Review Outputs:</span>
             <button class="btn-primary" id="cr-download-excel-btn" onclick="crDownloadExcel()" disabled>
               &#128229; Excel Report
             </button>
             <button class="btn-outline" id="cr-download-word-btn" onclick="crDownloadWord()" disabled>
               &#128196; Word Report
             </button>
-            <span id="cr-download-status" style="font-size:11px;color:#94a3b8">Generating files&hellip;</span>
+            <span id="cr-download-status" style="font-size:11px;color:var(--ib-text-2)">Generating files&hellip;</span>
           </div>
 
           <div class="stats-row" id="cr-stats-grid"></div>
@@ -2189,15 +2189,6 @@
         </select>
       </div>
 
-      <div class="copilot-role-wrap" style="margin-top:8px">
-        <div class="copilot-label">AI Provider</div>
-        <select id="cp-provider-select" class="copilot-role-select">
-          <option value="openai">OpenAI (GPT-4o)</option>
-          <option value="anthropic">Anthropic (Claude)</option>
-          <option value="oci">Oracle OCI</option>
-        </select>
-      </div>
-
       <button class="cp-new-btn" onclick="copilotNewSession()">+ New Chat</button>
 
       <div class="copilot-label">Recent Chats</div>
@@ -2462,8 +2453,8 @@
     <div id="automation-run-status" style="font-size:13px;color:var(--ib-text-2);min-height:18px;width:100%"></div>
   </div>
 
-  <!-- Executive KPI row -->
-  <div class="stats-row assurance-metrics" id="automation-kpi-row" style="grid-template-columns:repeat(auto-fill,minmax(150px,1fr));margin-top:14px"></div>
+  <!-- Dashboard charts (was a six-tile KPI row) -->
+  <div class="ac-chart-row" id="automation-kpi-row"></div>
 
   <!-- Environment readiness (Packet UX-1 Part 2, Packet A) — real environment_profiles
        data (is_active / approval_expires_at / allowed_adapter), never surfaced in any
@@ -3679,7 +3670,7 @@
 </main>
 
 <script src="automation_data.js?v=20260731a"></script>
-<script src="portal.js?v=20260916g"></script>
+<script src="portal.js?v=20260916i"></script>
 <script src="pages/flow-builder.js?v=20260826b"></script>
 <script src="pages/automation-pricing.js?v=20260914a"></script>
 <script src="pages/impact-detail.js?v=20260901b"></script>
@@ -3837,6 +3828,12 @@
 
     <!-- Body -->
     <div class="tc-modal-body">
+
+      <!-- Preconditions (hidden when the source test case records none) -->
+      <div id="tc-preconditions-section" class="tc-section hidden">
+        <h3 class="tc-section-title">Preconditions</h3>
+        <ul id="tc-preconditions-list" class="tc-precondition-list"></ul>
+      </div>
 
       <!-- Steps table -->
       <div class="tc-table-wrapper">

@@ -5207,8 +5207,12 @@ class CopilotChatRequest(BaseModel):
     role:       str = Field(default="functional_consultant", max_length=50)
     project_id: Optional[int] = None
     session_id: Optional[int] = None   # if None, creates a new session
-    provider:   str = Field(default="openai", max_length=30)
-    model:      str = Field(default="gpt-4o",  max_length=80)
+    # Both optional and None by default: the deployment's configured provider
+    # (COPILOT_LLM_PROVIDER / COPILOT_LLM_MODEL, read by query_engine) is the
+    # source of truth. Kept on the wire so an older client that still sends
+    # them keeps working, but nothing in the portal sends them any more.
+    provider:   Optional[str] = Field(default=None, max_length=30)
+    model:      Optional[str] = Field(default=None, max_length=80)
 
 
 class CopilotSessionCreate(BaseModel):
@@ -5659,6 +5663,95 @@ async def copilot_list_test_cases(
         "not_run": sum(1 for r in rows if r["latest_result"] == "not_run"),
     }
     return {"test_cases": rows[offset:offset + limit], "total": total, "aggregate": aggregate}
+
+
+@app.get("/api/copilot/projects/{project_id}/test-cases/{tc_entity_id}/detail")
+async def copilot_test_case_detail(
+    project_id: int,
+    tc_entity_id: str,
+    current_user: dict = Depends(get_current_user),
+):
+    """Everything the Test Case detail view needs, in one call.
+
+    Replaces the old frontend path, which read step detail from
+    `/download/{job_id}?format=json` — the generated job's output FILE. That
+    404s for every test case seeded into the Knowledge Graph directly (all 878
+    of this project's cases: their `source_ref` job id has no `job_history`
+    row at all), so the detail modal was unusable rather than degraded.
+
+    Three real sources, joined here instead of client-side:
+      * the KG entity          → identity, module, type, priority
+      * its originating KB entry → preconditions + numbered steps
+        (`core/knowledge_base.py::find_test_case_detail`, matched on the
+        exact test-case NAME — see that function for why not tc_id)
+      * `test_execution_records` → the real run history for this case
+
+    `steps` is [] with `steps_source: "unavailable"` when the KB entry can't
+    be resolved. Nothing here is synthesized to fill a gap.
+    """
+    project = await _db.get_project_for_user(project_id, current_user)
+    if not project:
+        raise HTTPException(404, "Project not found")
+
+    from core.knowledge_graph.evidence_queries import find_test_cases_for_project
+    from core.knowledge_base import find_test_case_detail
+
+    entity = next(
+        (e for e in find_test_cases_for_project(str(project_id)) if e["id"] == tc_entity_id),
+        None,
+    )
+    if not entity:
+        raise HTTPException(404, "Test case not found in this project")
+
+    props = entity.get("props") or {}
+    name = entity.get("name", "")
+    tc_id = props.get("tc_id", "")
+    job_id = (props.get("_meta") or {}).get("source_ref", "")
+
+    kb_case = find_test_case_detail(props.get("kb_entry_id", ""), name) or {}
+    steps = kb_case.get("steps") or []
+
+    # Real run history for this case, newest first.
+    records = await _db.get_execution_records(project_id, job_id=job_id, tc_id=tc_id, limit=50)
+    records.sort(key=lambda r: r.get("executed_at") or 0, reverse=True)
+    executed = len(records)
+    passed = sum(1 for r in records if r.get("result") == "pass")
+    failed = sum(1 for r in records if r.get("result") == "fail")
+
+    active_ids = await _db.get_active_definition_tc_entity_ids(project_id)
+
+    return {
+        "tc_entity_id": tc_entity_id,
+        "tc_id": tc_id,
+        "job_id": job_id,
+        "tc_name": name,
+        "module": props.get("module", ""),
+        "test_type": kb_case.get("test_type") or props.get("tc_type", ""),
+        "priority": kb_case.get("priority") or props.get("priority", ""),
+        "oracle_release": props.get("oracle_release", ""),
+        "preconditions": kb_case.get("preconditions") or [],
+        "expected_result": kb_case.get("expected_result", ""),
+        "steps": steps,
+        "steps_source": "knowledge_base" if steps else "unavailable",
+        "automation_status": "Automated" if tc_entity_id in active_ids else "Manual",
+        "execution_summary": {
+            "executed": executed,
+            "passed": passed,
+            "failed": failed,
+            "last_result": records[0]["result"] if records else None,
+            "last_executed": records[0].get("executed_at") if records else None,
+            # Oldest-to-newest so the frontend can render it left-to-right as
+            # a run-history strip without re-sorting.
+            "recent": [
+                {"result": r.get("result"), "executed_at": r.get("executed_at"),
+                 "source": r.get("source"), "run_id": r.get("run_id"),
+                 "environment": r.get("run_environment"),
+                 "executed_by_name": r.get("executed_by_name"),
+                 "notes": r.get("notes")}
+                for r in reversed(records[:10])
+            ],
+        },
+    }
 
 
 # ── Release Assurance (Phase 5) ─────────────────────────────────────────────────
@@ -6769,7 +6862,9 @@ async def copilot_chat(
       embed → search ChromaDB → role prompt → LLM → return answer + sources.
     Creates a new session automatically if session_id is not provided.
     """
-    from core.copilot.rag.query_engine import answer_query
+    from core.copilot.rag.query_engine import (
+        answer_query, DEFAULT_LLM_PROVIDER, DEFAULT_LLM_MODEL,
+    )
 
     # Resolve / create session
     session_id = body.session_id
@@ -6809,8 +6904,8 @@ async def copilot_chat(
             question=body.message,
             role=role,
             project_id=body.project_id,
-            provider=body.provider,
-            model=body.model,
+            provider=body.provider or DEFAULT_LLM_PROVIDER,
+            model=body.model or DEFAULT_LLM_MODEL,
             session_context=session_context,
         )
     except RuntimeError as exc:
