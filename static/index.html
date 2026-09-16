@@ -87,6 +87,10 @@
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/><line x1="7" y1="8" x2="7" y2="13"/><line x1="12" y1="6" x2="12" y2="13"/><line x1="17" y1="10" x2="17" y2="13"/></svg>
     Test Estimation
   </a>
+  <a class="nav-item" onclick="navigateTo('automation-pricing'); apInit();" data-page="automation-pricing">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="10" y2="10"/><line x1="12" y1="10" x2="14" y2="10"/><line x1="16" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="10" y2="14"/><line x1="12" y1="14" x2="14" y2="14"/><line x1="16" y1="14" x2="16" y2="14"/><line x1="8" y1="18" x2="10" y2="18"/><line x1="12" y1="18" x2="14" y2="18"/><line x1="16" y1="18" x2="16" y2="18"/></svg>
+    Automation Pricing
+  </a>
   <a class="nav-item" onclick="navigateTo('flow-builder'); fbInit();" data-page="flow-builder">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><path d="M10 6.5h4a2 2 0 012 2V14"/><path d="M14 17.5H10a2 2 0 01-2-2V10"/></svg>
     Flow Builder
@@ -2594,6 +2598,173 @@
 </div>
 
 
+<!-- ─────────────── PAGE: AUTOMATION PRICING ─────────────── -->
+<!-- Standalone client-side calculator (no API calls) — all behavior lives
+     in pages/automation-pricing.js, this container just hosts it. -->
+<div id="page-automation-pricing" class="page hidden">
+  <div class="page-header">
+    <div>
+      <div class="page-eyebrow">Risk-Based Test Automation Offering</div>
+      <h1 class="page-title">Automation Pricing</h1>
+      <p class="page-subtitle">Three ways to price automation scripts at 100 / 200 / 300 volume, plus the enablement
+        and support costs that sit outside the per-script number. Edit the assumptions and every table recalculates.</p>
+    </div>
+    <span class="header-badge">Working draft, not a quote</span>
+  </div>
+
+  <div class="card" style="margin-bottom:24px;">
+    <div class="card-title">Assumptions</div>
+    <div style="font-size:12px;color:var(--ib-text-2);margin-bottom:18px;">Placeholder figures, set your own day rate and effort-per-script before this leaves the building.</div>
+
+    <div class="field-group" style="max-width:220px;margin-bottom:20px;">
+      <label class="field-label">Day rate (USD / day)</label>
+      <input type="number" class="field-input" id="ap-rate" value="160" min="0" step="10">
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;">
+      <div class="ap-tier-box ap-tier-low">
+        <div class="ap-tier-box-head"><span class="header-badge risk-low">Low</span></div>
+        <div class="field-group">
+          <label class="field-label">Build effort (days / script)</label>
+          <input type="number" class="field-input" id="ap-eff-low" value="0.25" min="0" step="0.05">
+        </div>
+        <div class="field-group">
+          <label class="field-label">Execution effort (days / run)</label>
+          <input type="number" class="field-input" id="ap-exec-low" value="0.05" min="0" step="0.01">
+        </div>
+        <div class="field-group">
+          <label class="field-label">Blended mix (%)</label>
+          <input type="number" class="field-input" id="ap-mix-low" value="60" min="0" max="100" step="5">
+        </div>
+      </div>
+      <div class="ap-tier-box ap-tier-medium">
+        <div class="ap-tier-box-head"><span class="header-badge risk-medium">Medium</span></div>
+        <div class="field-group">
+          <label class="field-label">Build effort (days / script)</label>
+          <input type="number" class="field-input" id="ap-eff-med" value="0.75" min="0" step="0.05">
+        </div>
+        <div class="field-group">
+          <label class="field-label">Execution effort (days / run)</label>
+          <input type="number" class="field-input" id="ap-exec-med" value="0.10" min="0" step="0.01">
+        </div>
+        <div class="field-group">
+          <label class="field-label">Blended mix (%)</label>
+          <input type="number" class="field-input" id="ap-mix-med" value="30" min="0" max="100" step="5">
+        </div>
+      </div>
+      <div class="ap-tier-box ap-tier-high">
+        <div class="ap-tier-box-head"><span class="header-badge risk-high">High</span></div>
+        <div class="field-group">
+          <label class="field-label">Build effort (days / script)</label>
+          <input type="number" class="field-input" id="ap-eff-high" value="1.5" min="0" step="0.05">
+        </div>
+        <div class="field-group">
+          <label class="field-label">Execution effort (days / run)</label>
+          <input type="number" class="field-input" id="ap-exec-high" value="0.20" min="0" step="0.01">
+        </div>
+        <div class="field-group">
+          <label class="field-label">Blended mix (%)</label>
+          <input type="number" class="field-input" id="ap-mix-high" value="10" min="0" max="100" step="5">
+        </div>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px;padding-top:18px;border-top:1px solid var(--border);">
+      <div>
+        <span class="header-badge risk-low" style="margin-bottom:8px;display:inline-block;">Low</span>
+        <p style="font-size:12.5px;color:var(--ib-text-2);line-height:1.5;margin:0;">Vanilla Fusion scripts reused from the existing 3,000+ library. Environment and data tuning only, no new build.</p>
+      </div>
+      <div>
+        <span class="header-badge risk-medium" style="margin-bottom:8px;display:inline-block;">Medium</span>
+        <p style="font-size:12.5px;color:var(--ib-text-2);line-height:1.5;margin:0;">One functional category, standard OOTB flow, built new but no cross-system logic.</p>
+      </div>
+      <div>
+        <span class="header-badge risk-high" style="margin-bottom:8px;display:inline-block;">High</span>
+        <p style="font-size:12.5px;color:var(--ib-text-2);line-height:1.5;margin:0;">Complex, multi-step, or touches an integration. New build plus integration validation.</p>
+      </div>
+    </div>
+    <p style="font-size:12px;color:var(--ib-text-2);margin:14px 0 0;">Framework build itself, environment tuning, test data prep, and sanity checks are <strong>not</strong> in the build-cost numbers below, see the Enablement &amp; Support breakup. Running the scripts once they're built is also priced separately, see Execution Cost at the bottom.</p>
+  </div>
+
+  <div class="card" style="margin-bottom:24px;">
+    <div class="card-title">Variation 1 &mdash; Rate Card</div>
+    <div style="font-size:12.5px;color:var(--ib-text-2);margin-bottom:12px;max-width:70ch;">Straight per-script price by tier at each volume. No mix assumption, the client picks the tier per script.</div>
+    <div style="overflow-x:auto;">
+      <table class="data-table">
+        <thead>
+          <tr><th>Tier</th><th style="text-align:right;">Effort / script</th><th style="text-align:right;">$ / script</th><th style="text-align:right;">100 scripts</th><th style="text-align:right;">200 scripts</th><th style="text-align:right;">300 scripts</th></tr>
+        </thead>
+        <tbody id="ap-v1-body"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:24px;">
+    <div class="card-title">Variation 2 &mdash; Blended Package</div>
+    <div style="font-size:12.5px;color:var(--ib-text-2);margin-bottom:12px;max-width:70ch;">One bundled price per volume tier, assuming the blended mix above. Matches the classic Option A / Option B framing: one number per package.</div>
+    <div style="overflow-x:auto;">
+      <table class="data-table">
+        <thead>
+          <tr><th>Package</th><th style="text-align:right;">Low</th><th style="text-align:right;">Medium</th><th style="text-align:right;">High</th><th style="text-align:right;">Total effort</th><th style="text-align:right;">Total cost</th><th style="text-align:right;">Blended $ / script</th></tr>
+        </thead>
+        <tbody id="ap-v2-body"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:24px;">
+    <div class="card-title">Variation 3 &mdash; Effort Build-Up</div>
+    <div style="font-size:12.5px;color:var(--ib-text-2);margin-bottom:12px;max-width:70ch;">Same blended assumption as Variation 2, shown as a line-item build-up per package rather than one total. Best for a procurement conversation that wants to see the math, and closest to the original Option A / B table shape.</div>
+    <div id="ap-v3-container" style="overflow-x:auto;"></div>
+  </div>
+
+  <div class="card" style="margin-bottom:24px;">
+    <div class="card-title">Enablement &amp; Support Cost Breakup</div>
+    <div style="font-size:12.5px;color:var(--ib-text-2);margin-bottom:12px;max-width:70ch;">Framework tuning, data, and validation, separate from the per-script numbers above. Edit the day counts per line.</div>
+    <div style="overflow-x:auto;">
+      <table class="data-table">
+        <thead>
+          <tr><th>Activity</th><th>What it covers</th><th style="text-align:right;">100-script pkg</th><th style="text-align:right;">200-script pkg</th><th style="text-align:right;">300-script pkg</th></tr>
+        </thead>
+        <tbody id="ap-breakup-body"></tbody>
+        <tfoot>
+          <tr style="font-weight:700;border-top:2px solid var(--ib-text);">
+            <td colspan="2" style="padding:10px 12px;">Total enablement &amp; support</td>
+            <td style="text-align:right;padding:10px 12px;" id="ap-bu-total-100"></td>
+            <td style="text-align:right;padding:10px 12px;" id="ap-bu-total-200"></td>
+            <td style="text-align:right;padding:10px 12px;" id="ap-bu-total-300"></td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+    <div style="font-size:12px;color:var(--ib-text-2);background:var(--gray-bg);border:1px solid var(--border);border-radius:6px;padding:10px 14px;margin-top:12px;">
+      We already own the framework; this line is tuning it to the client's environment, not building it from
+      scratch. Days below are editable; defaults assume a single Fusion environment and one round of data refresh.
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Execution Cost</div>
+    <div style="font-size:12.5px;color:var(--ib-text-2);margin-bottom:12px;max-width:70ch;">Once the scripts are built, tuned, and sanity-checked, running them is a separate, much smaller cost, and it recurs every time the suite runs again (a release regression cycle, a scheduled run, and so on). This prices one execution pass.</div>
+    <div style="overflow-x:auto;">
+      <table class="data-table">
+        <thead>
+          <tr><th>Tier</th><th style="text-align:right;">Execution effort / script</th><th style="text-align:right;">$ / script / run</th><th style="text-align:right;">100 scripts</th><th style="text-align:right;">200 scripts</th><th style="text-align:right;">300 scripts</th></tr>
+        </thead>
+        <tbody id="ap-exec-body"></tbody>
+        <tfoot>
+          <tr style="font-weight:700;border-top:2px solid var(--ib-text);" id="ap-exec-blended-row"></tr>
+        </tfoot>
+      </table>
+    </div>
+    <div style="font-size:12px;color:var(--ib-text-2);background:var(--gray-bg);border:1px solid var(--border);border-radius:6px;padding:10px 14px;margin-top:12px;">
+      Priced per pass, not one-time. Multiply by the number of run cycles the client expects (per release, per
+      sprint, on demand) to get a period cost, this table intentionally shows one pass only.
+    </div>
+  </div>
+</div>
+
+
 <!-- ─────────────── PAGE: FLOW BUILDER (Wave 3 Packet 3.5) ─────────────── -->
 <!-- First real application of ADR-046's page-module pattern — all behavior
      lives in pages/flow-builder.js, this container just hosts it. -->
@@ -3469,6 +3640,7 @@
 <script src="automation_data.js?v=20260731a"></script>
 <script src="portal.js?v=20260904b"></script>
 <script src="pages/flow-builder.js?v=20260826b"></script>
+<script src="pages/automation-pricing.js?v=20260914a"></script>
 <script src="pages/impact-detail.js?v=20260901b"></script>
 <script src="pages/regression-suite-review.js?v=20260901c"></script>
 <script src="pages/product-shell.js?v=20260903c"></script>

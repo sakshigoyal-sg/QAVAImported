@@ -1535,6 +1535,21 @@ body {
 .fb-step-row input, .fb-step-row select { font-size: 12px; padding: 5px 7px; border: 1px solid var(--border); border-radius: 4px; }
 .fb-empty-state { color: var(--ib-text-2); font-size: 13px; padding: 24px; text-align: center; }
 
+/* Automation Pricing page (static/pages/automation-pricing.js) */
+.ap-tier-box {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 14px;
+  background: var(--gray-bg);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.ap-tier-box-head { display: flex; }
+.ap-tier-low    { border-top: 3px solid var(--green); }
+.ap-tier-medium { border-top: 3px solid var(--amber); }
+.ap-tier-high   { border-top: 3px solid var(--ib-red); }
+
 .step-list { display: flex; flex-direction: column; gap: 2px; min-width: 200px; max-width: 260px; }
 .step-list div { font-size: 11px; color: #374151; line-height: 1.4; }
 
