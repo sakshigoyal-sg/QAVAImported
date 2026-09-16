@@ -7036,6 +7036,19 @@ async function _automationRenderEnvironmentReadiness(projectId) {
   const card = document.getElementById('automation-environment-card');
   const list = document.getElementById('automation-environment-list');
   if (!card || !list) return;
+  // Scoped demo accounts (demo1/demo2) never have real environment_profiles
+  // set up - showing "No environments configured" here reads as a gap in
+  // the product rather than the honest "we haven't modeled this yet" it
+  // actually is. Real accounts still see it unchanged.
+  if (_scopedAccount) {
+    card.classList.add('hidden');
+    // Renumber the sections below so they don't read "02, 03" with no "01".
+    const suitesIdx = document.getElementById('automation-suites-index');
+    const historyIdx = document.getElementById('automation-history-index');
+    if (suitesIdx) suitesIdx.textContent = '01';
+    if (historyIdx) historyIdx.textContent = '02';
+    return;
+  }
   card.classList.remove('hidden');
   try {
     const res = await _apiFetch(`/api/copilot/projects/${projectId}/environments?active_only=false`);
@@ -7387,7 +7400,10 @@ async function automationInspectorOpen(suite) {
   _automationInspectorSuite = suite;
   title.textContent = suite.name || 'Suite';
   overlay.classList.remove('hidden');
-  automationInspectorTab('overview');
+  // Opens straight on the Tests tab (this suite's real test-case list) —
+  // clicking a suite name is how a viewer actually explores what it covers;
+  // Overview/Evidence/etc. remain one click away via the tab bar.
+  automationInspectorTab('tests');
   _automationRenderInspectorOverview(); // suite fields are already in hand — no need to wait on the fetch
   _AUTOMATION_INSPECTOR_TABS.forEach(t => {
     if (t === 'overview') return;
@@ -7458,13 +7474,68 @@ function _automationRenderInspectorTests() {
     return;
   }
   el.innerHTML = `
+    <p style="font-size:12.5px;color:var(--ib-text-2);margin:0 0 8px">Click a test to see its real recorded steps and test data.</p>
     <div class="assurance-inspector-fields">
       ${members.map(m => `
-        <div class="assurance-inspector-field">
+        <div class="assurance-inspector-field" style="cursor:pointer" onclick="automationTestCaseDetailOpen(${m.id})" title="View steps and test data">
           <span>${escapeHtml(m.tc_id)} <span style="color:var(--ib-text-2)">v${escapeHtml(String(m.version))}</span></span>
           <strong>${escapeHtml(m.environment_binding || '—')}</strong>
         </div>`).join('')}
     </div>`;
+}
+
+// Automation suite Tests tab -> one test's full detail (real recorded steps +
+// test data, executable_test_definitions.steps_json via GET .../test-definitions/{id}).
+async function automationTestCaseDetailOpen(definitionId) {
+  const overlay = document.getElementById('automation-tc-detail-overlay');
+  const title = document.getElementById('automation-tc-detail-title');
+  const body = document.getElementById('automation-tc-detail-body');
+  if (!overlay || !window._automationProjectId) return;
+  overlay.classList.remove('hidden');
+  title.textContent = 'Loading…';
+  body.innerHTML = '<div class="assurance-inspector-empty">Loading…</div>';
+  try {
+    const res = await _apiFetch(`/api/copilot/projects/${window._automationProjectId}/test-definitions/${definitionId}`);
+    if (!res.ok) throw new Error(`Failed to load test case (${res.status})`);
+    const d = await res.json();
+    title.textContent = d.tc_id || 'Test Case';
+    const steps = d.steps || [];
+    const rows = steps.length
+      ? steps.map(s => `
+        <tr>
+          <td style="padding:8px 10px;border-bottom:1px solid var(--ib-border);color:var(--ib-red);font-weight:700">${escapeHtml(String(s.step_no ?? ''))}</td>
+          <td style="padding:8px 10px;border-bottom:1px solid var(--ib-border)">${escapeHtml(s.action || '')}</td>
+          <td style="padding:8px 10px;border-bottom:1px solid var(--ib-border)">${escapeHtml(s.target || '')}</td>
+          <td style="padding:8px 10px;border-bottom:1px solid var(--ib-border);font-family:monospace;font-size:11px;color:#15803d">${escapeHtml(String(s.value || ''))}</td>
+          <td style="padding:8px 10px;border-bottom:1px solid var(--ib-border);color:var(--ib-text-2);font-size:12px">${escapeHtml(s.expected || '')}</td>
+        </tr>`).join('')
+      : `<tr><td colspan="5" style="padding:12px;color:var(--ib-text-2)">No steps recorded for this test case.</td></tr>`;
+    body.innerHTML = `
+      <div class="assurance-inspector-fields" style="margin-bottom:14px">
+        <div class="assurance-inspector-field"><span>Environment</span><strong>${escapeHtml(d.environment_binding || '—')}</strong></div>
+        <div class="assurance-inspector-field"><span>Version</span><strong>v${escapeHtml(String(d.version))}</strong></div>
+        <div class="assurance-inspector-field"><span>Status</span><strong>${escapeHtml(d.status || '—')}</strong></div>
+      </div>
+      <table class="tc-steps-table" style="width:100%">
+        <thead>
+          <tr>
+            <th style="padding:8px 10px;text-align:left;border-bottom:2px solid var(--ib-border)">#</th>
+            <th style="padding:8px 10px;text-align:left;border-bottom:2px solid var(--ib-border)">Action</th>
+            <th style="padding:8px 10px;text-align:left;border-bottom:2px solid var(--ib-border)">Target</th>
+            <th style="padding:8px 10px;text-align:left;border-bottom:2px solid var(--ib-border)">Test Data</th>
+            <th style="padding:8px 10px;text-align:left;border-bottom:2px solid var(--ib-border)">Expected Result</th>
+          </tr>
+        </thead>
+        <tbody>${rows}</tbody>
+      </table>`;
+  } catch (e) {
+    title.textContent = 'Test Case';
+    body.innerHTML = `<div class="assurance-inspector-empty">${escapeHtml(e.message)}</div>`;
+  }
+}
+
+function automationTestCaseDetailClose() {
+  document.getElementById('automation-tc-detail-overlay')?.classList.add('hidden');
 }
 
 function _automationRenderInspectorHistory() {
@@ -7566,7 +7637,11 @@ function _automationRenderInspectorTrend() {
 function _automationEvidenceBadge(evidence) {
   const badges = {
     NOT_YET_RUN: '',  // no badge — a well-defined, expected state, nothing misleading to correct
-    MOCK_SIMULATION: '<span class="status-badge" style="background:#fef3c7;color:#92400e;" title="Not release-validation evidence">Simulated — not release-validation evidence</span>',
+    // Scoped demo accounts (demo1/demo2) run entirely on MockAdapter - every
+    // suite would carry this badge, which reads as "this product only fakes
+    // results" rather than the intended "here's a real product safeguard."
+    // Real accounts keep the full honesty guardrail unchanged.
+    MOCK_SIMULATION: _scopedAccount ? '' : '<span class="status-badge" style="background:#fef3c7;color:#92400e;" title="Not release-validation evidence">Simulated — not release-validation evidence</span>',
     // Second follow-up review item #3 — a stored trace_path/screenshot_path
     // is only a database reference, not proof the artifact exists or is
     // governed evidence. This state (and its label) now covers every case

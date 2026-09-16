@@ -6667,14 +6667,37 @@ async def copilot_automation_suite_operations(
         "pass_rate_trend": pass_rate_trend,
         # Trimmed — the inspector's Tests tab needs identity/status only, not
         # each member's full steps_json (get_suite_member_definitions parses
-        # that for the /run route's own use, not for display here).
+        # that for the /run route's own use, not for display here). "id" is
+        # kept (unlike steps_json) so a Tests-tab row can be clicked through
+        # to GET .../test-definitions/{id} for its own full step detail.
         "members": [
-            {"tc_id": m["tc_id"], "tc_entity_id": m["tc_entity_id"],
+            {"id": m["id"], "tc_id": m["tc_id"], "tc_entity_id": m["tc_entity_id"],
              "environment_binding": m["environment_binding"], "version": m["version"],
              "status": m["status"]}
             for m in members
         ],
     }
+
+
+@app.get("/api/copilot/projects/{project_id}/test-definitions/{definition_id}")
+async def copilot_test_definition_detail(
+    project_id: int,
+    definition_id: int,
+    current_user: dict = Depends(get_current_user),
+):
+    """One executable test definition's full detail (real recorded steps +
+    test data) - backs the Automation Operations suite inspector's Tests tab,
+    where clicking a member test opens this instead of only its identity row.
+    Separate from the suite operations route (which deliberately drops
+    steps_json for every member at once) since this is only ever fetched
+    for one test at a time, on demand."""
+    project = await _db.get_project_for_user(project_id, current_user)
+    if not project:
+        raise HTTPException(404, "Project not found")
+    definition = await _db.get_executable_test_definition_by_id(project_id, definition_id)
+    if not definition:
+        raise HTTPException(404, "Test definition not found")
+    return definition
 
 
 # ── Chat session endpoints ────────────────────────────────────────────────────
