@@ -7517,7 +7517,7 @@ async function automationTestCaseDetailOpen(definitionId) {
         <div class="tc-recorder-row">
           <span class="tc-recorder-step-no">${escapeHtml(String(s.step_no ?? ''))}</span>
           <span><b>${escapeHtml(s.business_description || s.action || '')}</b><small>${escapeHtml([s.business_description ? s.action : '', s.target].filter(Boolean).join(' · '))}</small></span>
-          <span>${s.locator ? `<span class="tc-recorder-locator">${escapeHtml(s.locator)}</span><span class="tc-recorder-demo-badge">DEMO</span>` : (s.target ? '<span class="tc-recorder-locator">—</span>' : '')}</span>
+          <span class="tc-recorder-locator">${s.locator ? escapeHtml(s.locator) : (s.target ? '—' : '')}</span>
           <span class="tc-recorder-value">${escapeHtml(String(s.value || '')) || '—'}</span>
           <span class="tc-recorder-expected">${escapeHtml(s.expected || '')}</span>
         </div>`).join('')
@@ -7532,7 +7532,7 @@ async function automationTestCaseDetailOpen(definitionId) {
       </div>
       <div class="tc-recorder-steps">
         <div class="tc-recorder-head">
-          <span>#</span><span>Business step</span><span>Object${hasLocatorData ? ' / Locator' : ''}</span><span>Test data</span><span>Expected result</span>
+          <span>#</span><span>Business step</span><span>Object${hasLocatorData ? ` / Locator <span class="tc-recorder-demo-badge">DEMO</span>` : ''}</span><span>Test data</span><span>Expected result</span>
         </div>
         ${rows}
       </div>`;
@@ -9520,8 +9520,12 @@ function _pdKpiCard(o) {
   const bar = o.pct != null
     ? `<div class="pd-kpi-bar"><div class="pd-kpi-bar-fill" style="width:${Math.max(0, Math.min(100, o.pct))}%"></div></div>`
     : '';
+  // o.onClick is always a hardcoded JS call this file constructs, never
+  // user-supplied data — inserted raw (escapeHtml would mangle the quotes
+  // an onclick="..." attribute needs).
+  const clickable = o.onClick ? ` pd-clickable" onclick="${o.onClick}" role="button" tabindex="0"` : '"';
   return `
-    <div class="pd-kpi pd-kpi-${o.tone}">
+    <div class="pd-kpi pd-kpi-${o.tone}${clickable}>
       <div class="pd-kpi-top">
         <div class="pd-kpi-label">${escapeHtml(o.label)}</div>
         <div class="pd-kpi-icon">${o.icon}</div>
@@ -9550,8 +9554,11 @@ function _pdDonutCard(o) {
          <div class="pd-legend">${legend}</div>
        </div>`
     : `<div class="pd-dc-empty">${escapeHtml(o.empty || 'No data recorded yet.')}</div>`;
+  // o.onClick is always a hardcoded JS call this file constructs, never
+  // user-supplied data — inserted raw into the attribute.
+  const clickable = o.onClick ? ` pd-clickable" onclick="${o.onClick}" role="button" tabindex="0"` : '"';
   return `
-    <div class="pd-dc">
+    <div class="pd-dc${clickable}>
       <div class="pd-dc-head">
         <div class="pd-dc-title">${escapeHtml(o.title)}</div>
         ${o.subtitle ? `<div class="pd-dc-subtitle">${escapeHtml(o.subtitle)}</div>` : ''}
@@ -9667,22 +9674,39 @@ async function _pdRenderHealthDashboard(projectId, ctx) {
     alert: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>',
   };
 
+  // Every card below routes to the real page/tab that actually backs its
+  // number — Automation Operations for anything suite/run-based (same
+  // destination the suite table's own "Open Automation Operations" link
+  // already uses), the in-page Test Management/Integrations tabs (switched
+  // via pdShowTab, no navigateTo — they live on this same Project Overview
+  // page) for per-test-case and per-touchpoint detail, and the Overview tab
+  // for the attention queue backing the Attention Items count.
+  const GOTO_AUTOMATION = `navigateTo('automation');automationInit()`;
+  const GOTO_TESTMGMT = `pdShowTab('testmgmt')`;
+  const GOTO_INTEGRATIONS = `pdShowTab('integrations')`;
+  const GOTO_OVERVIEW = `pdShowTab('overview')`;
+
   statsEl.innerHTML = [
     _pdKpiCard({ tone: 'green', icon: I.pass, label: 'Overall Pass Rate',
       value: total ? `${ctx.passRate}%` : '—', pct: total ? ctx.passRate : null,
-      sub: total ? `${ctx.passed} of ${executed} executed passed` : 'No test cases in this project yet' }),
+      sub: total ? `${ctx.passed} of ${executed} executed passed` : 'No test cases in this project yet',
+      onClick: GOTO_AUTOMATION }),
     _pdKpiCard({ tone: 'blue', icon: I.bolt, label: 'Automation Coverage',
       value: total ? `${ctx.automationCoveragePct}%` : '—', pct: total ? ctx.automationCoveragePct : null,
-      sub: total ? `${ctx.automated} of ${total} test cases automated` : 'No test cases yet' }),
+      sub: total ? `${ctx.automated} of ${total} test cases automated` : 'No test cases yet',
+      onClick: GOTO_TESTMGMT }),
     _pdKpiCard({ tone: 'violet', icon: I.link, label: 'Integration Health',
       value: integration ? `${integration.passing}/${integration.total}` : '—', pct: intPct,
-      sub: integration ? `${integration.grounded_count} documented · ${integration.modeled_count} modeled` : 'No integration scan available' }),
+      sub: integration ? `${integration.grounded_count} documented · ${integration.modeled_count} modeled` : 'No integration scan available',
+      onClick: GOTO_INTEGRATIONS }),
     _pdKpiCard({ tone: 'brand', icon: I.clock, label: 'Last Automation Run',
       value: lastSuite ? _pdFmtDate(lastSuite.last_run) : '—', pct: lrPct,
-      sub: lastSuite ? `${lastSuite.name}${lrPct != null ? ` · ${lrPct}% passed` : ''}` : 'No suite has been run yet' }),
+      sub: lastSuite ? `${lastSuite.name}${lrPct != null ? ` · ${lrPct}% passed` : ''}` : 'No suite has been run yet',
+      onClick: GOTO_AUTOMATION }),
     _pdKpiCard({ tone: ctx.openAttention > 0 ? 'amber' : 'green', icon: I.alert, label: 'Attention Items',
       value: ctx.openAttention || 0,
-      sub: ctx.openAttention > 0 ? 'Evidence gaps to resolve — see Overview' : 'No open evidence gaps' }),
+      sub: ctx.openAttention > 0 ? 'Evidence gaps to resolve — see Overview' : 'No open evidence gaps',
+      onClick: GOTO_OVERVIEW }),
   ].join('');
 
   chartsEl.innerHTML = [
@@ -9696,6 +9720,7 @@ async function _pdRenderHealthDashboard(projectId, ctx) {
       ] : [],
       center: { value: `${ctx.passRate || 0}%`, caption: 'pass rate' },
       empty: 'No test cases in this project yet.',
+      onClick: GOTO_TESTMGMT,
     }),
     _pdDonutCard({
       title: 'Last Run Result', subtitle: lastSuite ? `${lastSuite.name} · ${_pdFmtDate(lastSuite.last_run)}` : 'Most recent automation suite run',
@@ -9706,6 +9731,7 @@ async function _pdRenderHealthDashboard(projectId, ctx) {
       ] : [],
       center: { value: lrPct != null ? `${lrPct}%` : '—', caption: 'passed' },
       empty: 'No automation suite has been run yet.',
+      onClick: GOTO_AUTOMATION,
     }),
     _pdDonutCard({
       title: 'Automation Coverage', subtitle: 'Automated vs. manual test cases',
@@ -9715,6 +9741,7 @@ async function _pdRenderHealthDashboard(projectId, ctx) {
       ] : [],
       center: { value: `${ctx.automationCoveragePct || 0}%`, caption: 'automated' },
       empty: 'No test cases in this project yet.',
+      onClick: GOTO_TESTMGMT,
     }),
     _pdDonutCard({
       title: 'Integration Health', subtitle: integration ? `${integration.total} Oracle Fusion touchpoints` : 'Oracle Fusion integration touchpoints',
@@ -9724,6 +9751,7 @@ async function _pdRenderHealthDashboard(projectId, ctx) {
       ] : [],
       center: { value: intPct != null ? `${intPct}%` : '—', caption: 'healthy' },
       empty: 'No integration scan available.',
+      onClick: GOTO_INTEGRATIONS,
     }),
   ].join('');
 

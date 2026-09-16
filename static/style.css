@@ -5066,6 +5066,12 @@ body[data-portal-mode="enterprise"] #ng-key-panel {
   transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 .pd-kpi:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(0,0,0,0.08); }
+/* Every Health Dashboard card (KPI tile or donut) that carries an onClick
+   routes to the real page/tab backing its number — see _pdRenderHealthDashboard. */
+.pd-clickable { cursor: pointer; }
+.pd-clickable:focus-visible { outline: 2px solid var(--ib-red); outline-offset: 2px; }
+.pd-dc.pd-clickable { transition: transform 0.15s ease, box-shadow 0.15s ease; }
+.pd-dc.pd-clickable:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(0,0,0,0.08); }
 .pd-kpi-green  { --kpi: var(--hd-green);  --kpi-bg: var(--hd-green-bg); }
 .pd-kpi-blue   { --kpi: var(--hd-blue);   --kpi-bg: var(--hd-blue-bg); }
 .pd-kpi-violet { --kpi: var(--hd-violet); --kpi-bg: var(--hd-violet-bg); }
