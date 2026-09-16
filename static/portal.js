@@ -9068,6 +9068,13 @@ async function pdCreateProject() {
     // two only ever populate once at login, so refresh them explicitly now.
     _loadProjectOptions(document.getElementById('tg-project-select'));
     _loadProjectOptions(document.getElementById('vc-project-select'));
+    // Reset the Automation/Release Assurance page's single-project cache too -
+    // it silently pins to whatever project existed when that page first loaded
+    // and otherwise keeps rendering the OLD project's real data forever after
+    // a new project is created (iaLoadReleaseAssurance/automationInit both
+    // prefer this cached value over a fresh lookup).
+    window._automationProjectId = null;
+    _automationRealDataResolved = false;
     await pdInit(true);
   } catch (e) {
     errEl.textContent = e.message;
@@ -9405,6 +9412,128 @@ async function _pdRenderCommandCenter(project) {
   `;
 
   _pdRenderFeatureStrip({ total, automated, failed, openAttention, readiness });
+  _pdRenderHealthDashboard(project.id, { automationCoveragePct, openAttention, release: pres.release || '' });
+}
+
+// ── Project Health Dashboard ─────────────────────────────────────────────
+// Reuses the exact endpoints already used elsewhere on this page/app
+// (GET .../automation-suites, .../integration-status, .../environments) -
+// no new backend routes, no invented numbers. Any tile with genuinely no
+// data yet renders an honest empty state rather than a placeholder chart
+// with fake values, same discipline used throughout this app.
+function _buildDonutSvg(segments, opts) {
+  opts = opts || {};
+  const size = opts.size || 120;
+  const stroke = opts.stroke || 16;
+  const r = (size - stroke) / 2;
+  const cx = size / 2, cy = size / 2;
+  const circumference = 2 * Math.PI * r;
+  const total = segments.reduce((sum, s) => sum + (s.value || 0), 0);
+  if (!total) {
+    return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}"><circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="var(--border)" stroke-width="${stroke}"/></svg>`;
+  }
+  let offset = 0;
+  const arcs = segments.filter(s => s.value > 0).map(s => {
+    const frac = s.value / total;
+    const dash = frac * circumference;
+    const circle = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${s.color}" stroke-width="${stroke}" stroke-dasharray="${dash} ${circumference - dash}" stroke-dashoffset="${-offset}" transform="rotate(-90 ${cx} ${cy})"><title>${escapeHtml(s.label)}: ${s.value}</title></circle>`;
+    offset += dash;
+    return circle;
+  }).join('');
+  return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}">${arcs}</svg>`;
+}
+
+function _pdDonutCard(title, segments) {
+  const total = segments.reduce((sum, s) => sum + (s.value || 0), 0);
+  const legend = segments.map(s => `
+    <div class="pd-donut-legend-row">
+      <span class="pd-donut-legend-swatch" style="background:${s.color}"></span>
+      <span class="pd-donut-legend-label">${escapeHtml(s.label)}</span>
+      <span class="pd-donut-legend-value">${s.value}</span>
+    </div>`).join('');
+  return `
+    <div class="pd-donut-card">
+      <div>
+        <div class="pd-donut-card-title">${escapeHtml(title)}</div>
+        ${total ? _buildDonutSvg(segments) : '<div style="font-size:12px;color:var(--ib-text-2);max-width:120px">No data recorded yet.</div>'}
+      </div>
+      ${total ? `<div class="pd-donut-legend">${legend}</div>` : ''}
+    </div>`;
+}
+
+async function _pdRenderHealthDashboard(projectId, ctx) {
+  const statsEl = document.getElementById('pd-health-stats');
+  const chartsEl = document.getElementById('pd-health-charts');
+  const envEl = document.getElementById('pd-health-environments');
+  if (!statsEl || !chartsEl || !envEl || !projectId) return;
+
+  statsEl.innerHTML = '<div style="color:var(--ib-text-2);font-size:13px;grid-column:1/-1">Loading…</div>';
+  chartsEl.innerHTML = '';
+  envEl.innerHTML = '';
+
+  const [suitesRes, integrationRes, envRes] = await Promise.all([
+    _apiFetch(`/api/copilot/projects/${projectId}/automation-suites`).catch(() => null),
+    _apiFetch(`/api/copilot/projects/${projectId}/integration-status`).catch(() => null),
+    _apiFetch(`/api/copilot/projects/${projectId}/environments?active_only=false`).catch(() => null),
+  ]);
+
+  const suites = (suitesRes && suitesRes.ok) ? await suitesRes.json().catch(() => []) : [];
+  const integration = (integrationRes && integrationRes.ok) ? await integrationRes.json().catch(() => null) : null;
+  const environments = (envRes && envRes.ok) ? await envRes.json().catch(() => []) : [];
+
+  // Most-recently-run suite across the whole project, if any.
+  const runSuites = suites.filter(s => s.last_run);
+  const lastSuite = runSuites.length
+    ? runSuites.reduce((a, b) => (a.last_run > b.last_run ? a : b))
+    : null;
+
+  const icon = (svg) => `<div class="pd-stat-icon">${svg}</div>`;
+  const ICONS = {
+    run: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>',
+    release: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>',
+    integration: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="M12 7v4M8.5 17l3.5-6M15.5 17l-3.5-6"/></svg>',
+    coverage: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>',
+    attention: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>',
+  };
+
+  const lastRunLabel = lastSuite
+    ? new Date(lastSuite.last_run * 1000).toLocaleDateString()
+    : '—';
+  const lastRunSub = lastSuite ? escapeHtml(lastSuite.name) : 'No suites run yet';
+  const integrationLabel = integration ? `${integration.passing}/${integration.total}` : '—';
+
+  statsEl.innerHTML = `
+    <div class="pd-stat-tile">${icon(ICONS.run)}<div class="pd-stat-tile-value" style="font-size:16px">${lastRunLabel}</div><div class="pd-stat-tile-label">Last Automation Run</div><div style="font-size:10.5px;color:var(--ib-text-2);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%">${lastRunSub}</div></div>
+    <div class="pd-stat-tile">${icon(ICONS.release)}<div class="pd-stat-tile-value" style="font-size:16px">${escapeHtml(ctx.release || '—')}</div><div class="pd-stat-tile-label">Verified Against</div></div>
+    <div class="pd-stat-tile">${icon(ICONS.integration)}<div class="pd-stat-tile-value">${integrationLabel}</div><div class="pd-stat-tile-label">Integration Health</div></div>
+    <div class="pd-stat-tile">${icon(ICONS.coverage)}<div class="pd-stat-tile-value">${ctx.automationCoveragePct}%</div><div class="pd-stat-tile-label">Automation Coverage</div></div>
+    <div class="pd-stat-tile">${icon(ICONS.attention)}<div class="pd-stat-tile-value" ${ctx.openAttention > 0 ? 'style="color:var(--danger)"' : ''}>${ctx.openAttention}</div><div class="pd-stat-tile-label">Attention Items</div></div>
+  `;
+
+  const passFailSegments = lastSuite && lastSuite.last_result ? [
+    { label: 'Passed', value: lastSuite.last_result.passed || 0, color: 'var(--green)' },
+    { label: 'Failed', value: lastSuite.last_result.failed || 0, color: 'var(--danger)' },
+    { label: 'Blocked', value: lastSuite.last_result.blocked || 0, color: 'var(--amber)' },
+  ] : [];
+  const integrationSegments = integration ? [
+    { label: 'Passing', value: integration.passing || 0, color: 'var(--green)' },
+    { label: 'Failing', value: integration.failing || 0, color: 'var(--danger)' },
+  ] : [];
+
+  chartsEl.innerHTML = [
+    _pdDonutCard(`Pass/Fail Breakdown${lastSuite ? ` — ${escapeHtml(lastSuite.name)}` : ''}`, passFailSegments),
+    _pdDonutCard('Integration Health', integrationSegments),
+  ].join('');
+
+  if (!environments.length) {
+    envEl.innerHTML = 'No environments configured for this project yet — real execution evidence requires at least one approved environment.';
+  } else {
+    const now = Date.now() / 1000;
+    const ready = environments.filter(p => p.is_active && p.approval_owner_id && !(p.approval_expires_at && p.approval_expires_at < now));
+    envEl.innerHTML = ready.length === environments.length
+      ? `<span style="color:var(--green);font-weight:600">&#10003;</span> All ${environments.length} environment${environments.length === 1 ? '' : 's'} active and approved.`
+      : `<span style="color:var(--amber);font-weight:600">&#9888;</span> ${ready.length} of ${environments.length} environment${environments.length === 1 ? '' : 's'} ready — see Automation Operations for details.`;
+  }
 }
 
 // "What You Can Do" strip (Phase 8, merged from the old separate Quick

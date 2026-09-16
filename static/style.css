@@ -5023,6 +5023,39 @@ body[data-portal-mode="enterprise"] #ng-key-panel {
 .pd-feature-tile-desc  { font-size: 11.5px; color: var(--ib-text-2); line-height: 1.5; font-weight: 300; }
 .pd-feature-tile-metric { font-size: 12px; color: var(--ib-red); font-weight: 600; line-height: 1.4; }
 
+/* Project Health Dashboard (Project Overview page) — two donut charts
+   side by side, each with a legend, plus a compact environment-readiness
+   summary line underneath. Reuses .pd-hero-band/.pd-stat-tile for the stat
+   row above it (added inline via that same class) — these are the two
+   pieces that layout doesn't already cover. */
+.pd-health-charts-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+  margin-top: 18px;
+}
+.pd-donut-card {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 18px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.pd-donut-card-title { font-size: 12.5px; font-weight: 700; color: var(--ib-text); margin-bottom: 10px; }
+.pd-donut-legend { display: flex; flex-direction: column; gap: 6px; font-size: 12px; }
+.pd-donut-legend-row { display: flex; align-items: center; gap: 7px; }
+.pd-donut-legend-swatch { width: 9px; height: 9px; border-radius: 2px; flex-shrink: 0; }
+.pd-donut-legend-label { color: var(--ib-text-2); }
+.pd-donut-legend-value { font-weight: 700; color: var(--ib-text); margin-left: auto; padding-left: 12px; }
+.pd-health-env-summary {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  font-size: 12.5px;
+  color: var(--ib-text-2);
+}
+
 /* Calmer list rows (Attention Required / Test Cases / Recent Activity) —
    small leading icon + tightened padding so a dense list doesn't compete
    visually with the pills/tiles above it. */
