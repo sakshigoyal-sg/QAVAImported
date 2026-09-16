@@ -5056,6 +5056,8 @@ body[data-portal-mode="enterprise"] #ng-key-panel {
 .pd-chip-pass    { background: var(--hd-green-bg, var(--green-soft));  border-color: transparent; color: var(--hd-green, var(--green)); }
 .pd-chip-blocked { background: var(--hd-amber-bg, var(--amber-soft));  border-color: transparent; color: var(--hd-amber, var(--amber)); }
 .pd-chip-fail    { background: var(--hd-red-bg, var(--danger-bg));     border-color: transparent; color: var(--hd-red, var(--danger)); }
+/* Zero-data state — must not borrow the pass tone; an empty project is not a healthy one. */
+.pd-chip-neutral { background: var(--gray-bg, #f3f4f6); border-color: transparent; color: var(--ib-text-2); }
 
 /* KPI cards */
 .pd-kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; }

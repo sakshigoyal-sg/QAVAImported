@@ -82,6 +82,14 @@ function _applyPortalMode(mode) {
     if (notice) notice.classList.toggle('hidden', _scopedAccount || mode !== 'enterprise');
   });
 
+  // In enterprise mode every control left in the Generate Tests config bar
+  // (provider, API key, model) is hidden, and Document Type now lives in the
+  // client-context card below it. What remained was an empty bordered card
+  // with a heading and nothing in it — one of four stacked cards for what is
+  // really one short form. Drop the whole bar when it has nothing to show.
+  const tgBar = document.querySelector('.tg-config-bar');
+  if (tgBar) tgBar.classList.toggle('hidden', mode === 'enterprise');
+
   // Update button state (api key may no longer be required)
   if (typeof tgUpdateButton === 'function') tgUpdateButton();
   if (typeof iaUpdateButton === 'function') iaUpdateButton();
@@ -3651,7 +3659,20 @@ function kbApplyFilters() {
   if (module) filtered = filtered.filter(e => (e.meta || {}).module === module);
   const countEl = document.getElementById('kb-filter-count');
   if (countEl) countEl.textContent = filtered.length + ' entries';
+  window._kbShown = KB_PAGE_SIZE;   // a new filter starts from the top again
   kbRenderList(filtered);
+}
+
+// The list used to render every KB entry in one pass. With this deployment's
+// entry count that produced a 91,533px page — tens of thousands of pixels of
+// scroll, and a long main-thread block building the markup. Rendered in pages
+// instead, matching how Test Management and Run History already page.
+const KB_PAGE_SIZE = 24;
+window._kbShown = KB_PAGE_SIZE;
+window._kbLastFiltered = [];
+function kbShowMore() {
+  window._kbShown += KB_PAGE_SIZE;
+  kbRenderList(window._kbLastFiltered);
 }
 
 function kbRenderList(entries) {
@@ -3664,7 +3685,10 @@ function kbRenderList(entries) {
     return;
   }
   if (empty) empty.classList.add('hidden');
-  list.innerHTML = entries.map(e => {
+  window._kbLastFiltered = entries;
+  const total = entries.length;
+  const shown = Math.min(window._kbShown, total);
+  list.innerHTML = entries.slice(0, shown).map(e => {
     const meta = e.meta || {};
     const summary = e.summary || {};
     const isVA = e.entry_type === 'video_analysis';
@@ -3768,6 +3792,19 @@ function kbRenderList(entries) {
         </div>
       </div>`;
   }).join('');
+
+  // Paging control lives after the grid, outside it, so the grid's own CSS
+  // columns are not thrown off by a full-width child.
+  let more = document.getElementById('kb-show-more');
+  if (!more) {
+    more = document.createElement('div');
+    more.id = 'kb-show-more';
+    more.style.cssText = 'margin-top:14px;text-align:center';
+    list.parentNode.insertBefore(more, list.nextSibling);
+  }
+  more.innerHTML = shown < total
+    ? `<button class="btn-secondary" onclick="kbShowMore()">Show ${Math.min(KB_PAGE_SIZE, total - shown)} more &middot; ${shown} of ${total} shown</button>`
+    : (total > KB_PAGE_SIZE ? `<div style="font-size:12px;color:var(--ib-text-2)">All ${total} entries shown</div>` : '');
 }
 
 function kbDownloadTemplate() {
@@ -9486,7 +9523,13 @@ async function _pdRenderCommandCenter(project) {
   // one is a fixed evidence-gap count (stale evidence, disagreements,
   // never-executed tests); this pill is the pass/fail readiness state.
   // Both saying "Attention Required" made them read as one duplicated tile.
-  const readiness = failed > 0 || blocked > 0 ? 'Failures Present' : (notRun > 0 ? 'In Progress' : 'Ready');
+  // A project with no test cases at all has total/failed/blocked/notRun all
+  // zero, which fell through every branch to "Ready" — an empty project was
+  // reporting itself release-ready. Same shape of bug as Release Assurance's
+  // "Complete": absence of evidence rendering as evidence of success.
+  const readiness = total === 0 ? 'No tests yet'
+    : (failed > 0 || blocked > 0 ? 'Failures Present'
+      : (notRun > 0 ? 'In Progress' : 'Ready'));
   if (typeof productShellSetEnvironment === 'function') productShellSetEnvironment(pres.environment);
 
   headerEl.innerHTML = `
@@ -9697,7 +9740,7 @@ async function _pdRenderHealthDashboard(projectId, ctx) {
     // dashboard existed (Pass Rate/Coverage/Execution/Failed all render
     // below already) — the one thing it said that isn't repeated anywhere
     // else on this page is the verdict itself, so it moves here as a chip.
-    const READINESS_TONE = { 'Failures Present': 'pd-chip-fail', 'In Progress': 'pd-chip-blocked', 'Ready': 'pd-chip-pass' };
+    const READINESS_TONE = { 'Failures Present': 'pd-chip-fail', 'In Progress': 'pd-chip-blocked', 'Ready': 'pd-chip-pass', 'No tests yet': 'pd-chip-neutral' };
     const chips = [];
     if (ctx.readiness) chips.push(`<span class="pd-chip ${READINESS_TONE[ctx.readiness] || ''}">${escapeHtml(ctx.readiness)}${ctx.openAttention > 0 ? ` · ${ctx.openAttention} to review` : ''}</span>`);
     if (ctx.release) chips.push(`<span class="pd-chip"><span class="pd-chip-k">Release</span>${escapeHtml(ctx.release)}</span>`);
@@ -9812,7 +9855,7 @@ function _pdRenderFeatureStrip(stats) {
     ? `${s.failed} failing test case${s.failed === 1 ? '' : 's'} to resolve`
     : (s.openAttention > 0 ? `${s.openAttention} item${s.openAttention === 1 ? '' : 's'} awaiting review` : 'No open issues');
   const features = [
-    { icon: '<path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/>', title: 'Test Generation', metric: s.total ? `${s.total} test case${s.total === 1 ? '' : 's'} generated for this project` : null, desc: 'AI-drafted, implementation-ready test cases from your requirements.', page: 'testgen' },
+    { icon: '<path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/>', title: 'Test Generation', metric: s.total ? `${s.total} test case${s.total === 1 ? '' : 's'} generated for this project` : null, desc: 'Implementation-ready test cases drafted from your requirements.', page: 'testgen' },
     { icon: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>', title: 'Test Management', metric: s.total ? `Browse, filter and record results across all ${s.total}` : null, desc: 'Search, filter, and record results for every test case in this project.', page: 'test-mgmt' },
     { icon: '<polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/>', title: 'Automation', metric: s.total ? `${s.automated}/${s.total} test cases automated` : null, desc: 'Approved test suites run automatically, with real execution evidence.', page: 'automation' },
     { icon: '<circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>', title: 'Release Assurance', metric: s.total ? readinessMetric : null, desc: 'What changed in a release and exactly what to regression-test.', page: 'impact' },
