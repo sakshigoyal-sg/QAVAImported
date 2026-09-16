@@ -410,8 +410,11 @@ function _applyDemo2JourneyDefaults() {
   if (iaReleaseSelect) iaReleaseSelect.value = '26C';
   const picker = document.getElementById('cr-sample-workbook-picker');
   if (picker) picker.classList.remove('hidden');
+  // #ia-quickstart-workbook is superseded by the workbook picker rendered
+  // inside the Release Assurance card (_IA_WORKBOOKS). Left in the markup but
+  // never unhidden, so there is only ever one list on screen.
   const quickstart = document.getElementById('ia-quickstart-workbook');
-  if (quickstart) quickstart.classList.remove('hidden');
+  if (quickstart) quickstart.classList.add('hidden');
 }
 
 // Demo2 journey — "connect a config workbook" entry point lives on the
@@ -8703,10 +8706,7 @@ async function iaLoadReleaseAssurance() {
     const d = await res.json();
     // Cached so switching steps re-renders from data already in hand instead
     // of re-fetching the whole assurance payload on every click.
-    window._iaRenderAssurance = () => {
-      body.innerHTML = _iaRenderCycleStages(d);
-      _iaMountWorkbookPicker();
-    };
+    window._iaRenderAssurance = () => { body.innerHTML = _iaRenderCycleStages(d); };
     window._iaRenderAssurance();
   } catch (e) {
     body.innerHTML = `<div style="color:#991b1b;font-size:13px">${escapeHtml(e.message)}</div>`;
@@ -8738,12 +8738,40 @@ async function iaLoadReleaseAssurance() {
 // reintroduce it as a completion claim.
 const _IA_PILL_NEUTRAL = 'pd-pill-neutral';
 
-// Which step's detail panel is open. Persisted across re-renders so a refresh
-// of the data does not throw the reader back to step 1.
-window._iaActiveStep = window._iaActiveStep || 'impact';
-function iaSelectStep(step) {
-  window._iaActiveStep = step;
+// The preloaded config workbooks offered on this page. Single source of truth
+// for the picker — the markup that used to carry these lives in index.html as
+// #ia-quickstart-workbook and is now hidden, since two copies of the same list
+// drift the moment one is edited.
+const _IA_WORKBOOKS = [
+  { id: 'hr',  url: '/sample_data/demo2_core_hr_payroll_workbook.xlsx',
+    file: 'Core_HR_Payroll_Config_Workbook.xlsx', name: 'Core HR & Payroll',
+    meta: '2 sheets · 8 config items',
+    desc: 'Position hierarchy, approval workflow, pay run setup' },
+  { id: 'p2p', url: '/sample_data/demo2_procurement_payables_workbook.xlsx',
+    file: 'Procurement_Payables_Config_Workbook.xlsx', name: 'Procurement & Payables',
+    meta: '2 sheets · 8 config items',
+    desc: 'Approval hierarchy, supplier onboarding, invoice matching' },
+  { id: 'o2c', url: '/sample_data/demo2_order_to_cash_financials_workbook.xlsx',
+    file: 'Order_to_Cash_Financials_Config_Workbook.xlsx',
+    name: 'Order to Cash & Financials — Global Multi-BU',
+    meta: '5 sheets · 67 config items', badge: 'Multi-BU',
+    desc: '3 operating units, 7 legal entities — US, EMEA (UK/Germany/France), APAC (India/Australia/Singapore)' },
+];
+
+// Which workbook option is picked. Exactly one at a time — picking a preloaded
+// book deselects "upload a new one" and vice versa, which is what the previous
+// layout got wrong by leaving both live simultaneously.
+window._iaWorkbookChoice = window._iaWorkbookChoice || null;
+function iaPickWorkbook(id) {
+  window._iaWorkbookChoice = (window._iaWorkbookChoice === id) ? null : id;
   if (window._iaRenderAssurance) window._iaRenderAssurance();
+}
+function iaStartWorkbookRun() {
+  const choice = window._iaWorkbookChoice;
+  if (!choice) return;
+  if (choice === 'new') { navigateTo('config'); return; }
+  const wb = _IA_WORKBOOKS.find(w => w.id === choice);
+  if (wb) iaQuickAnalyzeWorkbook(wb.url, wb.file);
 }
 
 function _iaRenderCycleStages(d) {
@@ -8751,122 +8779,110 @@ function _iaRenderCycleStages(d) {
   const cr   = d.config_review   || {};
   const pre  = d.pre_release     || {};
   const post = d.post_release    || {};
+  const release = ia.release || d.release || '26C';
 
-  // ── State per step, derived from the real figures. Never a generic
-  // completion word: app.py's _stage_status() only means "a go-live date is
-  // set and at least one run exists", so a phase with 40 failures used to
-  // render "Complete". Each pill below says what is actually known.
+  // ── Section 1: where this release currently stands ────────────────────────
+  // Read-only status of the last pass. Every figure is real; nothing here says
+  // "complete", because app.py's stage_status only means "a go-live date is set
+  // and at least one run exists" — a phase with 40 failures satisfied that.
+  const latest = (post.available && post.executed) ? post
+               : ((pre.available && pre.executed) ? pre : null);
+  const latestLabel = (post.available && post.executed) ? 'Post-release run'
+                    : ((pre.available && pre.executed) ? 'Pre-release run' : null);
+
+  const statusCells = [];
+  if (latest) {
+    const bad = latest.failed > 0;
+    statusCells.push(`
+      <div class="ras-cell">
+        <span class="ras-k">${latestLabel}</span>
+        <span class="ras-v">${latest.executed} executed</span>
+        <span class="ras-sub"><b class="ok">${latest.passed} passed</b>${latest.failed ? ` · <b class="bad">${latest.failed} failed</b>` : ''} · ${latest.pass_rate_pct}% pass rate</span>
+      </div>`);
+    statusCells.push(`
+      <div class="ras-cell">
+        <span class="ras-k">Verdict</span>
+        <span class="ras-v ${bad ? 'bad' : 'ok'}">${bad ? 'Failures outstanding' : 'All passing'}</span>
+        <span class="ras-sub">${bad ? 'Review before sign-off.' : 'No failures in the last run.'}</span>
+      </div>`);
+  } else {
+    statusCells.push(`
+      <div class="ras-cell">
+        <span class="ras-k">Last run</span>
+        <span class="ras-v muted">None recorded</span>
+        <span class="ras-sub">${pre.available || post.available ? 'No runs recorded for this release yet.' : 'Set a go-live date to enable pre/post-release tracking.'}</span>
+      </div>`);
+  }
   const crOpen = cr.high_risk_tbd_count || 0;
-  const phaseState = (ph) => {
-    if (!ph.available)  return { cls: _IA_PILL_NEUTRAL,  label: 'Not tracked',      done: false };
-    if (!ph.executed)   return { cls: _IA_PILL_NEUTRAL,  label: 'No runs recorded', done: false };
-    if (ph.failed > 0)  return { cls: 'pd-pill-fail',    label: `${ph.failed} failing`, done: true };
-    if (ph.blocked > 0) return { cls: 'pd-pill-blocked', label: `${ph.blocked} blocked`, done: true };
-    return { cls: 'pd-pill-pass', label: 'All passing', done: true };
-  };
-
-  const steps = [
-    { key: 'impact', n: 1, title: 'Release Impact Analysis',
-      state: ia.available ? { cls: 'pd-pill-pass', label: 'Analysed', done: true }
-                          : { cls: _IA_PILL_NEUTRAL, label: 'Not started', done: false } },
-    { key: 'config', n: 2, title: 'Config Book Cross-Check',
-      state: !cr.available ? { cls: _IA_PILL_NEUTRAL, label: 'Not started', done: false }
-             : crOpen > 0  ? { cls: 'pd-pill-blocked', label: `${crOpen} open decision${crOpen === 1 ? '' : 's'}`, done: true }
-                           : { cls: 'pd-pill-pass', label: 'Reviewed', done: true } },
-    { key: 'pre',  n: 3, title: 'Pre-Release Testing',  state: phaseState(pre) },
-    { key: 'post', n: 4, title: 'Post-Release Testing', state: phaseState(post) },
-  ];
-
-  const active = steps.some(s => s.key === window._iaActiveStep) ? window._iaActiveStep : 'impact';
-  window._iaActiveStep = active;
-
-  // The tick is reserved for a genuinely clean state. Marking a step "done"
-  // because evidence exists would put a checkmark beside "40 failing" — the
-  // same absence-of-evidence-as-success trap the old "Complete" pill fell
-  // into. A step with failures keeps its number and shows the count.
-  const rail = steps.map(s => {
-    const clean = s.state.cls === 'pd-pill-pass';
-    return `
-    <button type="button" class="ra-step${s.key === active ? ' is-active' : ''}${clean ? ' is-done' : ''}"
-            onclick="iaSelectStep('${s.key}')" aria-current="${s.key === active ? 'step' : 'false'}">
-      <span class="ra-step-num">${clean ? '&#10003;' : s.n}</span>
-      <span class="ra-step-text">
-        <span class="ra-step-title">${escapeHtml(s.title)}</span>
-        <span class="pd-pill ${s.state.cls} ra-step-pill">${escapeHtml(s.state.label)}</span>
-      </span>
-    </button>`;
-  }).join('<span class="ra-step-link" aria-hidden="true"></span>');
-
-  // ── Detail panel for the selected step ────────────────────────────────────
-  const metricLine = (ph) => ph.available && ph.executed
-    ? `<div class="ra-metrics">
-         <div><b>${ph.executed}</b><span>executed</span></div>
-         <div class="ok"><b>${ph.passed}</b><span>passed</span></div>
-         <div class="bad"><b>${ph.failed}</b><span>failed</span></div>
-         <div><b>${ph.pass_rate_pct}%</b><span>pass rate</span></div>
-       </div>`
-    : `<div class="ra-empty">${ph.available ? 'No runs recorded in this phase yet.'
-        : 'Set a go-live date on this project to enable pre/post-release tracking.'}</div>`;
+  statusCells.push(`
+    <div class="ras-cell">
+      <span class="ras-k">Config book</span>
+      <span class="ras-v ${cr.available ? (crOpen ? 'warn' : 'ok') : 'muted'}">${cr.available ? `${cr.completeness_score}% complete` : 'Not cross-checked'}</span>
+      <span class="ras-sub">${cr.available ? (crOpen ? `${crOpen} high-risk decision${crOpen === 1 ? '' : 's'} still open` : 'No open high-risk decisions') : 'Pick a workbook below to run the cross-check.'}</span>
+    </div>`);
+  statusCells.push(`
+    <div class="ras-cell">
+      <span class="ras-k">Impact analysis</span>
+      <span class="ras-v ${ia.available ? 'ok' : 'muted'}">${ia.available ? `${ia.impacted_module_count} module${ia.impacted_module_count === 1 ? '' : 's'} impacted` : 'Not run'}</span>
+      <span class="ras-sub">${ia.available ? `Risk: ${escapeHtml(ia.overall_risk || '—')}` : 'Run one from the form below.'}</span>
+    </div>`);
 
   const whatsNew = ia.release
-    ? `<a href="javascript:void(0)" onclick="whatsNewOpen('${escapeHtml(ia.release)}')" class="ra-link">View What's New in ${escapeHtml(ia.release)} &rarr;</a>`
-    : `<a href="javascript:void(0)" onclick="whatsNewOpenLatest()" class="ra-link">View What's New in the latest release &rarr;</a>`;
+    ? `<a href="javascript:void(0)" onclick="whatsNewOpen('${escapeHtml(ia.release)}')" class="ra-link">What's New in ${escapeHtml(ia.release)} &rarr;</a>`
+    : `<a href="javascript:void(0)" onclick="whatsNewOpenLatest()" class="ra-link">What's New in the latest release &rarr;</a>`;
 
-  let panel = '';
-  if (active === 'impact') {
-    panel = `
-      <div class="ra-panel-head"><h4>Release Impact Analysis</h4>
-        <p>What changed in this Oracle release, and which of your configured modules it touches.</p></div>
-      ${ia.available
-        ? `<div class="ra-facts">
-             <div><span>Release</span><b>${escapeHtml(ia.release || '—')}</b></div>
-             <div><span>Modules impacted</span><b>${ia.impacted_module_count}</b></div>
-             <div><span>Overall risk</span><b>${escapeHtml(ia.overall_risk || '—')}</b></div>
-           </div>`
-        : `<div class="ra-empty">No analysis is linked to this project yet. Run an Oracle Release Analysis below and it will appear here.</div>`}
-      <div class="ra-actions">${whatsNew}</div>`;
-  } else if (active === 'config') {
-    panel = `
-      <div class="ra-panel-head"><h4>Config Book Cross-Check</h4>
-        <p>Configuration workbook completeness and the decisions still open for this release.</p></div>
-      ${cr.available
-        ? `<div class="ra-facts">
-             <div><span>Completeness</span><b>${cr.completeness_score}%</b></div>
-             <div><span>High-risk / TBD</span><b>${crOpen}</b></div>
-             <div><span>Scope</span><b>${escapeHtml(cr.module || '—')}</b></div>
-           </div>`
-        : `<div class="ra-empty">No workbook is linked yet. Pick one below to run the cross-check.</div>`}
-      <div id="ia-workbook-slot"></div>
-      <div class="ra-actions"><a href="javascript:void(0)" onclick="navigateTo('config')" class="ra-link">Open Configuration Review &rarr;</a></div>`;
-  } else {
-    const ph = active === 'pre' ? pre : post;
-    const title = active === 'pre' ? 'Pre-Release Testing' : 'Post-Release Testing';
-    const desc = active === 'pre'
-      ? 'Regression evidence recorded before go-live.'
-      : 'Regression evidence recorded after go-live, confirming production stability.';
-    panel = `
-      <div class="ra-panel-head"><h4>${title}</h4><p>${desc}</p></div>
-      ${metricLine(ph)}
-      <div class="ra-actions"><a href="javascript:void(0)" onclick="navigateTo('projects');setTimeout(()=>{if(typeof pdShowTab==='function')pdShowTab('runhistory')},400)" class="ra-link">Open Run History &rarr;</a></div>`;
-  }
+  const section1 = `
+    <section class="ras-block">
+      <div class="ras-head">
+        <h4>Where ${escapeHtml(release)} stands</h4>
+        <span class="ras-head-meta">${d.go_live_date ? `Go-live ${escapeHtml(d.go_live_date)}` : 'No go-live date set'}</span>
+      </div>
+      <div class="ras-grid">${statusCells.join('')}</div>
+      <div class="ra-actions" style="margin-top:12px">${whatsNew}</div>
+    </section>`;
 
-  const goLive = d.go_live_date
-    ? `<div class="ra-foot">Go-live date: <b>${escapeHtml(d.go_live_date)}</b> — runs before this date count as Pre-Release, on or after as Post-Release.</div>`
-    : '';
+  // ── Section 2: start a new run ────────────────────────────────────────────
+  const choice = window._iaWorkbookChoice;
+  const opts = _IA_WORKBOOKS.map(w => `
+    <button type="button" class="ras-wb${choice === w.id ? ' is-picked' : ''}" onclick="iaPickWorkbook('${w.id}')">
+      <span class="ras-radio" aria-hidden="true"></span>
+      <span class="ras-wb-body">
+        <span class="ras-wb-name">${escapeHtml(w.name)}${w.badge ? ` <span class="ras-wb-badge">${escapeHtml(w.badge)}</span>` : ''}</span>
+        <span class="ras-wb-meta">${escapeHtml(w.meta)}</span>
+        <span class="ras-wb-desc">${escapeHtml(w.desc)}</span>
+      </span>
+    </button>`).join('');
 
-  return `<div class="ra-rail">${rail}</div><div class="ra-panel">${panel}</div>${goLive}`;
-}
+  const uploadOpt = `
+    <button type="button" class="ras-wb ras-wb-new${choice === 'new' ? ' is-picked' : ''}" onclick="iaPickWorkbook('new')">
+      <span class="ras-radio" aria-hidden="true"></span>
+      <span class="ras-wb-body">
+        <span class="ras-wb-name">Upload a new workbook</span>
+        <span class="ras-wb-meta">XLSX · up to 30 MB</span>
+        <span class="ras-wb-desc">Opens Configuration Review, where you choose the file and start the cross-check.</span>
+      </span>
+    </button>`;
 
-// The workbook picker markup lives outside the panel (it is shared with the
-// Configuration Review page's own flow and carries inline handlers), so it is
-// MOVED into the Config step's slot rather than duplicated — appendChild
-// relocates the live node and keeps those handlers intact.
-function _iaMountWorkbookPicker() {
-  const slot = document.getElementById('ia-workbook-slot');
-  const picker = document.getElementById('ia-quickstart-workbook');
-  if (!slot || !picker) return;
-  slot.appendChild(picker);
-  picker.classList.remove('hidden');
+  const picked = choice === 'new' ? null : _IA_WORKBOOKS.find(w => w.id === choice);
+  const cta = choice
+    ? `<button class="btn-primary" onclick="iaStartWorkbookRun()">${choice === 'new'
+        ? 'Choose a file and start &rarr;'
+        : `Cross-check ${escapeHtml(picked ? picked.name : '')} against ${escapeHtml(release)} &rarr;`}</button>`
+    : `<button class="btn-primary" disabled>Select a workbook to continue</button>`;
+
+  const section2 = `
+    <section class="ras-block">
+      <div class="ras-head">
+        <h4>Start a new run against ${escapeHtml(release)}</h4>
+        <span class="ras-head-meta">Cross-checks the workbook's configuration against this release</span>
+      </div>
+      <div class="ras-wb-grid">${opts}${uploadOpt}</div>
+      <div class="ras-cta">${cta}
+        <span class="ras-cta-note">Running a full release impact analysis instead? Use the analysis form below this card.</span>
+      </div>
+    </section>`;
+
+  return section1 + section2;
 }
 
 
