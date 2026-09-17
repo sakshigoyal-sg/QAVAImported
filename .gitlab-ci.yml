@@ -45,13 +45,10 @@ deploy_demo:
     - demo
   script:
     - Write-Host "Deploying to Demo..."
-    - cd C:\erp-ai-demo
-    - git fetch origin demo
-    - git checkout demo
-    - git pull origin demo
-    - Write-Host "Restarting Demo app..."
+    - Write-Host "Stopping old demo app..."
     - Get-Process python -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowTitle -like "*erp-ai-demo*" } | Stop-Process -Force -ErrorAction SilentlyContinue
     - Start-Sleep -Seconds 2
+    - Write-Host "Starting new demo app..."
     - Start-Process C:\erp-ai-demo\start.bat -WindowStyle Hidden
     - Write-Host "Demo deployment complete"
   after_script:
