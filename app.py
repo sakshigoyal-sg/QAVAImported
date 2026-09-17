@@ -10950,3 +10950,5 @@ if __name__ == "__main__":
 # Pipeline test 13:35:33
 
 # Cleanup test 13:43:21
+
+# GIT_CLONE_PATH fix test 13:53:43
