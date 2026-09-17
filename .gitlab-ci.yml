@@ -1,0 +1,54 @@
+﻿stages:
+  - deploy
+
+variables:
+  GIT_STRATEGY: none
+  GIT_SUBMODULE_STRATEGY: none
+  PATH: "C:\\Users\\InfoAdmin\\PortableTools\\git\\cmd;C:\\Users\\InfoAdmin\\PortableTools\\git\\bin;C:\\Users\\InfoAdmin\\PortableTools\\python;C:\\Users\\InfoAdmin\\PortableTools\\node;${PATH}"
+
+# Deploy to Production on main branch
+deploy_production:
+  stage: deploy
+  only:
+    - main
+  tags:
+    - windows
+    - production
+  script:
+    - echo "Deploying to Production..."
+    - cd C:\erp-ai-portal
+    - git fetch origin main
+    - git checkout main
+    - git pull origin main
+    - echo "Restarting Production app..."
+    - taskkill /F /IM python.exe /FI "WINDOWTITLE eq*erp-ai-portal*" 2>nul || true
+    - timeout /t 2
+    - start /B C:\erp-ai-portal\start.bat
+    - echo "Production deployment complete"
+  after_script:
+    - echo "Deployment finished at %date% %time%"
+  environment:
+    name: production
+    url: https://oracleai.creatingwow.in
+
+# Deploy to Demo on demo branch
+deploy_demo:
+  stage: deploy
+  only:
+    - demo
+  tags:
+    - windows
+    - demo
+  script:
+    - Write-Host "Deploying to Demo..."
+    - Write-Host "Stopping old demo app..."
+    - Get-Process python -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowTitle -like "*erp-ai-demo*" } | Stop-Process -Force -ErrorAction SilentlyContinue
+    - Start-Sleep -Seconds 2
+    - Write-Host "Starting new demo app..."
+    - Start-Process C:\erp-ai-demo\start.bat -WindowStyle Hidden
+    - Write-Host "Demo deployment complete"
+  after_script:
+    - Write-Host "Deployment finished at $(Get-Date)"
+  environment:
+    name: demo
+    url: https://demo.oracleai.creatingwow.in

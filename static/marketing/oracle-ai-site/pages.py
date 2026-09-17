@@ -1,0 +1,495 @@
+#!/usr/bin/env python3
+"""
+Page content for the Fusion Assurance marketing site.
+
+Separated from build_site.py so the chrome and the copy can be edited without
+tripping over each other. build_site.py passes its helpers in as `g` rather
+than this module importing it back, which would double-execute the builder.
+
+Copy rules applied throughout, from the site review:
+  - Every page states who it is for (the ICP line).
+  - Every page carries the social-proof band and a link into Security.
+  - Every CTA says what actually happens next, never "Get Started".
+  - Any number that is modeled rather than measured says so where it appears.
+  - No competitor is named.
+"""
+
+ICP = ("For Oracle Fusion implementation, QA and release teams running SIT, UAT "
+       "and quarterly regression across ERP, SCM, HCM and Transportation Management.")
+
+
+def build_all(g):
+    build, page_head, zone, cta = g["build"], g["page_head"], g["zone"], g["cta"]
+    proof, security_teaser, icp = g["proof"], g["security_teaser"], g["icp"]
+    testimonials = g["testimonials"]
+    comparison, security_ledger = g["comparison"], g["security_ledger"]
+    written = []
+
+    # ══════════════════════════════════════════════════════════ HUB ══════════
+    caps = [
+        ("implementation-testing", "Implementation Testing",
+         "Coverage planned across every Oracle pillar, proven scripts pulled from our automation library, executed unattended overnight, with broken locators repaired and held for review.",
+         "90%", "less time writing test scripts by hand"),
+        ("release-validation", "Quarterly Release Validation",
+         "Every Oracle release read and mapped to the modules you actually run, regression re-used rather than rewritten, and each update certified before it reaches your users.",
+         "70%", "faster release impact review"),
+        ("fdd-generation", "FDD Generation",
+         "Requirements go in and a structured, traceable Functional Design Document comes out, built on your own templates and ready for your SME to review rather than redraft.",
+         "85%", "faster first FDD draft"),
+    ]
+    cards = "".join(
+        f'<a href="{s}/" class="hero-preview-card">'
+        f'<div class="hero-preview-title">{t}</div>'
+        f'<div class="hero-preview-desc">{d}</div>'
+        f'<div class="hero-preview-num">{n}</div>'
+        f'<div class="hero-preview-num-label">{lbl}</div>'
+        f'<div class="hero-preview-link">See how it works &rarr;</div></a>'
+        for s, t, d, n, lbl in caps
+    )
+
+    hub = f"""<section class="hero-section" style="padding:0">
+  <div class="hero-turn" style="padding-top:64px">
+    <h1 class="hero-title hero-title-fit">Oracle Fusion testing that <strong>keeps your go-live date</strong></h1>
+    <p class="hub-sub">InfoBeans plans the test scope, pulls or builds the scripts, runs them unattended against your Fusion environment and drafts the FDDs, so testing stops being the thing that slips the date. Your team reviews the results instead of producing them.</p>
+  </div>
+  <div class="hero-preview">{cards}</div>
+  <!-- Anchored to the card grid as a footnote rather than floating loose
+       between two sections. -->
+  <div class="hero-foot">
+    <div class="hero-foot-note">All three figures are modeled against a representative Fusion regression suite. They are not yet measured client outcomes. <a href="resources/#methodology">See how they are calculated.</a></div>
+    <div class="hero-foot-icp"><span class="hero-foot-icp-k">Built for</span> Oracle Fusion implementation, QA and release teams running SIT, UAT and quarterly regression across ERP, SCM, HCM and Transportation Management.</div>
+  </div>
+</section>
+
+<section class="offer-zone" style="background:var(--gray-bg)">
+  <div class="section-inner">
+    {zone("Positioning", "Where this fits", "Most teams already own a scripting tool. The question is what decides which scripts should run.")}
+    {comparison()}
+    <p style="margin-top:22px"><a href="approach/" class="inline-link">How it actually works, stage by stage &rarr;</a></p>
+  </div>
+</section>
+
+<section class="offer-zone">
+  <div class="section-inner">
+    {zone("The product", "Where the release actually stands, in one view", "Execution progress, pass rate, automation coverage, and the failures still waiting on a human, with each one already classified.")}
+    <div class="shot">
+      <img src="assets/product-implementation-view.png" alt="Implementation tracking screen showing 534 tests executed, 98.5% pass rate, 89% automation coverage, and eight failures classified into three real defects, four environment issues and one mapping issue" loading="lazy" />
+      <div class="shot-cap">Product interface. Figures are representative of a mid-sized Fusion implementation rather than a specific client.</div>
+    </div>
+  </div>
+</section>
+
+{testimonials(0)}
+{proof(0)}
+{security_teaser(0)}
+
+<section class="stats-band">
+  <div class="stats-inner">
+    <div><div class="stat-num">1,077</div><div class="stat-label">Oracle L3 process areas covered</div></div>
+    <div><div class="stat-num">125</div><div class="stat-label">Oracle Fusion modules mapped</div></div>
+    <div><div class="stat-num">28</div><div class="stat-label">governed OTM scenarios in the pilot library</div></div>
+  </div>
+  <div class="stats-note">Counted directly from the platform's own taxonomy and module registry. These are coverage figures, not outcome claims.</div>
+</section>
+
+{cta("Bring us a release you are worried about",
+     "We will run the impact analysis on your actual release notes and show you what it flags, on a call, inside a week.",
+     "Book a working session", 0)}
+"""
+    written.append(build("", "Oracle Fusion Test Assurance | InfoBeans",
+                         "Test assurance for Oracle Fusion implementation and QA teams. Coverage planning, unattended execution, release impact analysis and FDD generation, built by InfoBeans.",
+                         hub, depth=0, active=""))
+
+    # ═══════════════════════════════════════════ IMPLEMENTATION TESTING ══════
+    # The full seven-stage rail, restored from the single-page variant. The
+    # earlier four-card version dropped Initiation, Business Sign-off and
+    # Go-Live, which is most of the story: the rail is meant to show the chain
+    # running from the moment testing starts through to hypercare.
+    rail = [
+        ("trigger", "Initiation", "Implementation reaches the testing phase and the pipeline takes over."),
+        ("", "Coverage &amp; Library", "Decides what already exists, pulls matching scripts from our pre-built Oracle test library, and generates only the rest."),
+        ("", "Unattended Execution", "Runs the full suite overnight without a person watching it, adjusting as it goes."),
+        ("", "Failure Triage", "Root-cause analysis on every failure, classified into a real defect, an environment issue or a mapping issue."),
+        ("", "Closure Regression", "Re-runs the affected scripts after fixes and confirms closure, with no manual re-trigger."),
+        ("", "Business Sign-off", "Stakeholders review the results and approve."),
+        ("result", "Go-Live", "Hassle-free go-live, then hypercare with automated daily checks running against your system."),
+    ]
+    rail_html = "".join(
+        f'<div class="rail-step {cls}"><div class="rail-card"><span class="k">{k}</span><span class="d">{d}</span></div></div>'
+        for cls, k, d in rail
+    )
+    extras = [
+        ("Cross-pillar coverage, including integrations and extensions",
+         "ERP, SCM, HCM and Transportation Management are usually tested in silos, so cross-pillar flows and custom integrations get missed. Coverage is planned across them together, in one pass."),
+        ("From the library first",
+         "Most projects script every test from zero. Our Oracle automation library is checked before anything is generated, which turns weeks of scripting into hours."),
+        ("Unattended, self-healing execution",
+         "Runs end to end overnight, from FDD to go-live. A broken locator is rediscovered and the repair proposed rather than stopping the run."),
+        ("Risk-based, human-gated",
+         "High-impact flows are triaged first, but an SME still approves scope before generation and results before sign-off."),
+        ("Full traceability",
+         "Every executed step and test case is linked back to its FDD requirement."),
+    ]
+    extras_html = "".join(
+        f'<div class="rail-extra-row"><span class="dot"></span><span><strong>{h}:</strong> {d}</span></div>'
+        for h, d in extras
+    )
+    body = page_head(
+        "Implementation Testing",
+        "Testing that keeps up with your go-live date",
+        "SIT, E2E and UAT across ERP, SCM, HCM and Transportation Management is still scripted and run by hand, one pillar at a time. This takes that over and runs it as one pipeline.",
+        ICP) + f"""
+<section class="offer-zone">
+  <div class="section-inner">
+    <div class="rail-layout">
+      <div class="rail-left">
+        <div class="section-eyebrow">The chain, end to end</div>
+        <h2>From the testing phase through to <strong>hypercare</strong></h2>
+        <div class="rail-stat" style="margin-bottom:24px;">
+          <div class="num">90%</div>
+          <div class="label">less time writing test scripts by hand</div>
+        </div>
+        <p style="margin-bottom:16px;">Seven stages run without a person kicking off each one. A human enters at sign-off by design, not because the run stalled.</p>
+        <div class="rail-extras" style="margin-top:0; padding-top:0; border-top:none;">{extras_html}</div>
+      </div>
+      <div class="rail-right">
+        <div class="rail">{rail_html}</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="offer-zone" style="background:var(--gray-bg)">
+  <div class="section-inner">
+    {zone("Capabilities", "What is in the platform", "Named capabilities rather than adjectives, so you can check them off against whatever else you are evaluating.")}
+    <div class="cap-grid">
+      <div class="cap"><div class="cap-h">Prebuilt Oracle test library</div><div class="cap-d">Proven scripts across ERP, SCM, HCM and Transportation Management, reused before anything is generated.</div></div>
+      <div class="cap"><div class="cap-h">Test discovery</div><div class="cap-d">Coverage planned against your configured modules and process taxonomy, not a generic checklist.</div></div>
+      <div class="cap"><div class="cap-h">Self-healing execution</div><div class="cap-d">A broken locator is rediscovered and the repair proposed, then held for human review before a later run trusts it.</div></div>
+      <div class="cap"><div class="cap-h">Record and playback studio</div><div class="cap-d">Capture a flow in the browser, normalise it into reviewable steps, and approve it before it can execute.</div></div>
+      <div class="cap"><div class="cap-h">Failure triage</div><div class="cap-d">Failures are classified into mapping issue, environment mismatch, or a real defect, so the report is already sorted.</div></div>
+      <div class="cap"><div class="cap-h">Evidence and traceability</div><div class="cap-d">Screenshots, timings and per-step results captured on every run, linked back to the originating requirement.</div></div>
+      <div class="cap"><div class="cap-h">Data-driven runs</div><div class="cap-d">One approved flow executed across a table of test data, each row passing or failing on its own.</div></div>
+      <div class="cap"><div class="cap-h">Cross-browser playback</div><div class="cap-d">Execution against Chromium, Firefox or WebKit, chosen per run rather than baked into the recorded test.</div></div>
+    </div>
+  </div>
+</section>
+
+{testimonials(1, tag="impl", title="What programme leadership says")}
+{proof(1)}
+{security_teaser(1)}
+
+{cta("Point it at one pillar and see",
+     "Pick the pillar you trust least right now. We will generate and run coverage against it and walk you through what came back.",
+     "Set up a pilot run", 1)}
+"""
+    written.append(build("implementation-testing",
+                         "Implementation Testing | InfoBeans Fusion Assurance",
+                         "Unattended Oracle Fusion SIT, E2E and UAT testing across ERP, SCM, HCM and Transportation Management.",
+                         body))
+
+    # ═══════════════════════════════════════════════ RELEASE VALIDATION ══════
+    body = page_head(
+        "Quarterly Release Validation",
+        "A standing process, running every quarter, on its own",
+        "Oracle's release cadence is a cycle, not a one-off event. What handles it should be a standing process, not a checklist somebody dusts off four times a year.",
+        ICP) + f"""
+<section class="offer-zone">
+  <div class="section-inner">
+    <div class="cycle-wrap">
+      <div class="cycle-side">
+        <div class="section-eyebrow">The cycle</div>
+        <h2 style="font-size:clamp(24px, 3vw, 34px); font-weight:600; letter-spacing:-.02em; line-height:1.18; margin:10px 0 14px;">Four stages around <strong style="color:var(--red)">every update</strong></h2>
+        <p style="font-size:14.5px; font-weight:300; color:var(--text-2); line-height:1.7; margin-bottom:24px;">They plan, execute and adapt around each release without a human kicking off the run. Release verified is what the four produce together, not a fifth stage.</p>
+        <div class="rail-stat">
+          <div class="num">70%</div>
+          <div class="label">faster release impact review</div>
+        </div>
+      </div>
+      <div class="orbit">
+        <div class="orbit-ring"></div>
+        <div class="orbit-hub">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M23 4v6h-6M1 20v-6h6"/><path d="M3.51 9a9 9 0 0114.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0020.49 15"/></svg>
+          <span class="t">Oracle Quarterly Release</span>
+        </div>
+        <div class="orbit-node n1"><span class="k">Release Analysis</span><span class="d">Reads the readiness document and maps each change to your configured modules</span></div>
+        <div class="orbit-node n2"><span class="k">Regression Run</span><span class="d">Plans and runs regression against the affected areas unattended</span></div>
+        <div class="orbit-node n3"><span class="k">Risk Ranking</span><span class="d">Works through the impact and ranks it by risk to your estate</span></div>
+        <div class="orbit-node n4"><span class="k">Evidence Pack</span><span class="d">Assembles the certified, ready-to-review report with evidence attached</span></div>
+      </div>
+    </div>
+    <div class="result-banner">Release verified, with the evidence trail attached and a human reviewing before sign-off.</div>
+  </div>
+</section>
+
+<section class="offer-zone" style="background:var(--gray-bg)">
+  <div class="section-inner">
+    {zone("Grounding", "Why it does not hallucinate a feature that is not in the release")}
+    <p class="prose">Release analysis is only useful if it is anchored to the actual document. The platform extracts a structured feature catalogue from the Oracle readiness document at ingestion time, and effort, enablement steps and benefits stay empty unless that document stated them. Nothing is filled in from a model's general knowledge of Oracle.</p>
+    <p class="prose">Findings are then checked against your configured module list, so a change to something you do not run does not arrive as an action item. Severity is calibrated by a rules pass, because models inflate severity and a report where everything is critical gets ignored.</p>
+  </div>
+</section>
+
+<section class="offer-zone">
+  <div class="section-inner">
+    {zone("Capabilities", "What runs each quarter", "The same named capabilities you would compare against any other Oracle release tool.")}
+    <!-- Six items: 3-up divides evenly, where the default 4-up leaves a ragged
+         second row of two. -->
+    <div class="cap-grid cap-grid-3">
+      <div class="cap"><div class="cap-h">Release impact analysis</div><div class="cap-d">Each Oracle change mapped against your configured module list, so changes to things you do not run never reach your backlog.</div></div>
+      <div class="cap"><div class="cap-h">Change intelligence</div><div class="cap-d">Opt-in versus mandatory changes separated, with the enablement steps Oracle actually documented.</div></div>
+      <div class="cap"><div class="cap-h">Severity calibration</div><div class="cap-d">A rules pass corrects inflated severity, because a report where everything is critical gets ignored.</div></div>
+      <div class="cap"><div class="cap-h">Regression suite building</div><div class="cap-d">Predicted at-risk tests resolved into a real, reviewable suite that a human approves before it runs.</div></div>
+      <div class="cap"><div class="cap-h">Redwood readiness</div><div class="cap-d">Redwood UI changes surfaced separately, since they break navigation rather than logic.</div></div>
+      <div class="cap"><div class="cap-h">What's New catalogue</div><div class="cap-d">A structured per-release feature catalogue, extracted from the Oracle document and never filled in from general knowledge.</div></div>
+    </div>
+  </div>
+</section>
+
+
+
+{testimonials(1, tag="release", title="What platform owners say")}
+{proof(1)}
+{security_teaser(1)}
+
+{cta("Use your next release as the test",
+     "Send us the readiness document for the release you are preparing for. We will return the impact analysis and you can judge it against what your own team found.",
+     "Send us a release document", 1)}
+"""
+    written.append(build("release-validation",
+                         "Quarterly Release Validation | InfoBeans Fusion Assurance",
+                         "Reads each Oracle Fusion release, maps impact to your configured modules and runs the regression unattended.",
+                         body))
+
+    # ══════════════════════════════════════════════════ FDD GENERATION ═══════
+    body = page_head(
+        "FDD Generation",
+        "The same FDD, a review cycle instead of a drafting cycle",
+        "A design document either starts as a blank page and gets filled in by hand, or it starts as a structured first draft that already cites the requirements it came from.",
+        ICP) + f"""
+<section class="offer-zone">
+  <div class="section-inner">
+    {zone("Both ways", "The same document, produced two ways")}
+    <!-- The hub card promises 85% here, so the page has to carry that figure
+         and show the arithmetic behind it. -->
+    <div class="rail-stat" style="margin-bottom:22px;max-width:420px">
+      <div class="num">85%</div>
+      <div class="label">faster first FDD draft</div>
+    </div>
+    <div class="lane lane-old">
+      <div class="lane-tag">Manual, today</div>
+      <div class="lane-steps">
+        <span class="lane-step">Architect drafts the outline</span><span class="lane-sep">&rarr;</span>
+        <span class="lane-step">Business analyst fills in detail</span><span class="lane-sep">&rarr;</span>
+        <span class="lane-step">Business lead reviews and edits</span><span class="lane-sep">&rarr;</span>
+        <span class="lane-step">Drafts go back and forth</span>
+      </div>
+      <div class="lane-time">~2 weeks</div>
+    </div>
+    <div class="lane lane-new">
+      <div class="lane-tag">With the platform</div>
+      <div class="lane-steps">
+        <span class="lane-step">Generated structured first draft</span><span class="lane-sep">&rarr;</span>
+        <span class="lane-step">Traceability engine confirms full requirement coverage</span><span class="lane-sep">&rarr;</span>
+        <span class="lane-step">SME reviews the draft</span><span class="lane-sep">&rarr;</span>
+        <span class="lane-step">SME approves final version</span>
+      </div>
+      <div class="lane-time">~2 days</div>
+    </div>
+    <div class="modeled-note" style="text-align:left;margin-left:0">Around fourteen days of elapsed drafting time down to around two is the 85% above. Both figures are modeled against a representative document set, not a measured client outcome. <a href="../resources/#methodology">See the methodology.</a></div>
+  </div>
+</section>
+
+<section class="offer-zone" style="background:var(--gray-bg)">
+  <div class="section-inner">
+    {zone("Capabilities", "What is in the generator", "The same named-capability view as the other two offerings, so the three pages compare like for like.")}
+    <div class="cap-grid">
+      <div class="cap"><div class="cap-h">Requirement traceability</div><div class="cap-d">Every section of the document links back to the requirement that produced it, so coverage gaps are visible rather than discovered at review.</div></div>
+      <div class="cap"><div class="cap-h">Your own templates</div><div class="cap-d">Output follows your existing FDD structure rather than imposing ours. Word, Excel and PDF.</div></div>
+      <div class="cap"><div class="cap-h">Verified role and report catalogue</div><div class="cap-d">Role and report references resolve against a verified catalogue, so the document never cites an Oracle report that does not exist.</div></div>
+      <div class="cap"><div class="cap-h">Gap flagging</div><div class="cap-d">Anything the requirements did not answer is marked for an SME instead of being filled in plausibly.</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="offer-zone" style="background:var(--gray-bg)">
+  <div class="section-inner">
+    {zone("The part that matters", "The SME reviews, rather than redrafts")}
+    <p class="prose">The difference is not that a document appears faster. It is where your SME enters the process. Reviewing a structured draft that already cites its requirements is a different job from writing one from a blank page, and it is the job SMEs are actually scarce for.</p>
+    <p class="prose">Output formats are Word, Excel and PDF, on your own templates. Role and report references are resolved against a verified catalogue rather than generated, so the document does not cite an Oracle report that does not exist.</p>
+  </div>
+</section>
+
+{testimonials(1, tag="fdd", title="What architecture leadership says")}
+{proof(1)}
+{security_teaser(1)}
+
+{cta("Give it a requirement set you have already written",
+     "The fastest way to judge this is against an FDD your team produced by hand. Send one requirement set and compare the draft to what you wrote.",
+     "Compare against your own FDD", 1)}
+"""
+    written.append(build("fdd-generation",
+                         "FDD Generation | InfoBeans Fusion Assurance",
+                         "Functional Design Document generation for Oracle Fusion, traceable to requirements and built on your own templates.",
+                         body))
+
+    # ══════════════════════════════════════════════════════════ APPROACH ═════
+    body = page_head(
+        "Approach",
+        "How it works, and where it stops",
+        "The useful question about an automated system is not what it can do unsupervised. It is what it refuses to do unsupervised, and whether it tells you when it is unsure.",
+        ICP) + f"""
+<section class="offer-zone">
+  <div class="section-inner">
+    {zone("Positioning", "One layer above the tools you already run", "The hub states this briefly. Here is the longer version, stage by stage.")}
+    {comparison()}
+    <p class="prose" style="margin-top:20px">None of this replaces a scripting tool. If you have one, it keeps running, and the platform decides what it should be executing. What changes is who does the deciding, and how often that decision gets revisited: once a quarter by a person with a spreadsheet, or continuously by something reading the same release notes they would have read.</p>
+  </div>
+</section>
+
+<section class="offer-zone">
+  <div class="section-inner">
+    {zone("Plain answer", "Yes, there are language models in here")}
+    <p class="prose">We have deliberately stopped leading with that word, because "AI-powered" tells an Oracle architect nothing about whether the output can be trusted. So, plainly: language models do the reading and the drafting. They read release documents and requirements, and they draft test cases and FDD sections. Which model is your choice, including Oracle's own OCI Generative AI running inside your tenancy.</p>
+    <p class="prose">What they do <em>not</em> do is decide what counts as verified. Scope resolution, severity calibration, failure classification and execution are deterministic code working against governed reference data. A model proposes; the rules and the reference data constrain; a person signs off. That split is the whole design, and it is the reason the rest of this page can make specific promises instead of adjectives.</p>
+  </div>
+</section>
+
+<section class="offer-zone" style="background:var(--gray-bg)">
+  <div class="section-inner">
+    {zone("Design principle", "Grounded, or it does not answer")}
+    <p class="prose">Every Oracle entity the platform refers to resolves against governed reference data: a process taxonomy, a module registry and a verified source catalogue. If a navigation path, module or report cannot be resolved, it is raised as a gap for an SME rather than generated. That is a deliberate constraint, and it is the reason output is reviewable.</p>
+    <p class="prose">The same rule applies to numbers. Effort and enablement detail in a release analysis stay empty unless the Oracle document stated them. A confident invention is worse than a blank field, because a blank field gets chased and an invention gets signed off.</p>
+  </div>
+</section>
+
+<section class="offer-zone">
+  <div class="section-inner">
+    {zone("Control", "The four places a human signs off")}
+    <div class="steps-grid">
+      <div class="step-card"><div class="step-title">Before generation</div><div class="step-desc">An SME approves the scope the platform is about to work from.</div></div>
+      <div class="step-card"><div class="step-title">Before a sensitive action</div><div class="step-desc">Anything classified as submit, approve or delete requires explicit confirmation before it executes.</div></div>
+      <div class="step-card"><div class="step-title">Before sign-off</div><div class="step-desc">A person reviews results before they count toward release sign-off.</div></div>
+      <div class="step-card"><div class="step-title">Before a repair is trusted</div><div class="step-desc">A locator the self-healing engine repaired is held for review. A test cannot quietly return to a passing state.</div></div>
+    </div>
+  </div>
+</section>
+
+{testimonials(1, tag="security", title="What security leadership says")}
+{proof(1)}
+{security_teaser(1)}
+
+{cta("Ask us the hard version of these questions",
+     "Bring your architect and your QA lead. We will go through the grounding rules, the sign-off gates and the failure modes in detail.",
+     "Book a technical session", 1)}
+"""
+    written.append(build("approach", "Our Approach | InfoBeans Fusion Assurance",
+                         "How the InfoBeans Oracle Fusion pipeline works, what grounds it, and the four points where a human signs off.",
+                         body))
+
+    # ══════════════════════════════════════════════════════════ SECURITY ═════
+    body = page_head(
+        "Security &amp; Architecture",
+        "What the platform is allowed to touch",
+        "The questions a technical evaluator asks before a demo, answered here rather than in the call.",
+        ICP) + f"""
+<section class="offer-zone">
+  <div class="section-inner">
+    {zone("Straight answers", "The six questions we get asked most", "Asked in roughly this order by every security reviewer so far.")}
+    {security_ledger()}
+    <p class="sec-foot">This describes how the platform is built today. For a due-diligence packet, ask and we will send the real document rather than leaving you to take a web page's word for it.</p>
+  </div>
+</section>
+
+<section class="offer-zone" style="background:var(--gray-bg)">
+  <div class="section-inner">
+    {zone("Deployment", "Two ways to run it")}
+    <div class="steps-grid two">
+      <div class="step-card"><div class="step-title">Inside your OCI tenancy</div><div class="step-desc">Model inference runs on Oracle's own OCI Generative AI service. Extracted document text and test artifacts stay inside your compartment. This is the configuration to choose when the data boundary is the deciding factor.</div></div>
+      <div class="step-card"><div class="step-title">InfoBeans-hosted</div><div class="step-desc">We run the platform and you choose the model provider. What leaves your environment is extracted text only: release notes, requirements and test metadata. Faster to start, and the usual choice for a pilot.</div></div>
+    </div>
+  </div>
+</section>
+
+{testimonials(1, tag="security", title="What security leadership says")}
+{proof(1)}
+
+{cta("Send this to your security reviewer",
+     "This page is meant to be forwarded. If your reviewer needs the certificates, the architecture diagram or a completed questionnaire, ask and we will send them.",
+     "Request the security pack", 1)}
+"""
+    written.append(build("security", "Security &amp; Architecture | InfoBeans Fusion Assurance",
+                         "Where the InfoBeans Oracle Fusion platform runs, what data leaves your environment, and where a human has to sign off.",
+                         body))
+
+    # ═════════════════════════════════════════════════════════ RESOURCES ═════
+    body = page_head(
+        "Resources",
+        "What we can send you",
+        "Everything on this list exists. Where something is available on request rather than as a download, it says so.",
+        ICP) + f"""
+<section class="offer-zone">
+  <div class="section-inner">
+    {zone("Methodology", "How our figures are calculated", "The 90%, 70% and 85% on this site are modeled. Here is exactly what that means.")}
+    <div id="methodology"></div>
+    <p class="prose">The 90%, 70% and 85% figures on this site are modeled, not measured client outcomes, and we would rather say that plainly than have you discover it in a reference call.</p>
+    <p class="prose">They are produced by comparing the hand-scripting effort for a representative Oracle Fusion regression suite against the same suite produced through the platform, using the delivery effort our own Oracle practice recorded. The coverage figures elsewhere on the site, 1,077 L3 process areas and 125 modules, are different in kind: those are counted directly from the platform's taxonomy and module registry, so they are exact rather than modeled.</p>
+    <p class="prose">Ask us and we will send the working: the suite composition, the recorded per-script effort and the arithmetic. If your own baseline differs, the honest answer is that your numbers will differ too.</p>
+  </div>
+</section>
+
+<section class="offer-zone" style="background:var(--gray-bg)">
+  <div class="section-inner">
+    {zone("Available", "Documentation and samples")}
+    <div class="steps-grid">
+      <div class="step-card"><div class="step-title">Security documentation<span class="avail">On request</span></div><div class="step-desc">SOC 2 and ISO certificates with their scope, the platform architecture note, and a completed security questionnaire if your reviewer works from one.</div></div>
+      <div class="step-card"><div class="step-title">Sample outputs<span class="avail">On request</span></div><div class="step-desc">A generated FDD, a release impact analysis and a test case export, all from real project work with client detail removed.</div></div>
+      <div class="step-card"><div class="step-title">Effort and pricing basis<span class="avail">On request</span></div><div class="step-desc">The per-script effort figures behind our automation estimates and how a package price is built from them.</div></div>
+      <div class="step-card"><div class="step-title">Live walkthrough<span class="avail">Book a session</span></div><div class="step-desc">The product against a real implementation project, including the parts that are still rough. Not a recorded demo.</div></div>
+    </div>
+  </div>
+</section>
+
+{proof(1)}
+{security_teaser(1)}
+
+{cta("Tell us which one you need",
+     "Say what you are evaluating and who needs to be convinced, and we will send the relevant material rather than a generic pack.",
+     "Request materials", 1)}
+"""
+    written.append(build("resources", "Resources | InfoBeans Fusion Assurance",
+                         "Documentation, sample outputs and the methodology behind the figures on this site.",
+                         body))
+
+    # ═══════════════════════════════════════════════════════════ CONTACT ═════
+    body = page_head(
+        "Contact",
+        "Start with a real problem, not a demo",
+        "The most useful first conversation is about a release you are worried about or a pillar you do not trust. We will work on that rather than present slides.",
+        ICP) + f"""
+<section class="offer-zone">
+  <div class="section-inner">
+    {zone("What happens next", "Three steps, about a week")}
+    <div class="steps-grid three">
+      <div class="step-card"><div class="step-title">1. A short call</div><div class="step-desc">Your release cadence, which pillars are in scope, and where testing is actually hurting. Thirty minutes, your architect and QA lead welcome.</div></div>
+      <div class="step-card"><div class="step-title">2. We run something real</div><div class="step-desc">Your release notes through the impact analysis, or one pillar through test generation. Your material, not a sample.</div></div>
+      <div class="step-card"><div class="step-title">3. You judge the output</div><div class="step-desc">We walk through what it found, what it missed, and what it flagged for a human. You decide from that whether a pilot is worth it.</div></div>
+    </div>
+    <div class="contact-row">
+      <a href="https://infobeans.ai/contact" target="_blank" rel="noopener" class="btn btn-red" style="padding:13px 30px;">Contact InfoBeans</a>
+      <span class="contact-note">Evaluating for a security review instead? The <a href="../security/">security and architecture page</a> is built to be forwarded.</span>
+    </div>
+  </div>
+</section>
+
+{proof(1)}
+
+{cta("Or just send the release notes",
+     "If a call is premature, send the readiness document for your next Oracle release and we will come back with the impact analysis.",
+     "Contact InfoBeans", 1, href="https://infobeans.ai/contact")}
+"""
+    written.append(build("contact", "Contact | InfoBeans Fusion Assurance",
+                         "Talk to the InfoBeans Oracle practice about Fusion test automation, release validation and FDD generation.",
+                         body))
+
+    return written
