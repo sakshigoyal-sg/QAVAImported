@@ -178,7 +178,20 @@ def proof(depth):
 TESTIMONIALS_APPROVED = False
 
 # (tag, quote, role, org descriptor, metric headline, metric label)
+# TESTIMONIALS[0] is also the hub page's featured pull-quote (see
+# testimonial_feature() below) \u2014 keep the program-cost story first.
 TESTIMONIALS = [
+    ("release",
+     "Every tool we evaluated marked everything critical, which is the same as marking "
+     "nothing critical \u2014 my teams had quietly stopped reading the reports. This one "
+     "argues its own severity down, and that is the only reason it gets read now, with a "
+     "fraction of the review effort it used to take. When finance asked what the whole "
+     "programme actually saved on testing, the honest number came back north of $500K "
+     "across the full rollout \u2014 money that went back into the integration budget, not "
+     "out the door.",
+     "Chief Technology Officer", "Third-party logistics provider, Fusion SCM and Transportation Management",
+     "$500K+", "saved on testing across the full rollout"),
+
     ("impl",
      "Testing was the line item I could never defend at steering committee. It was "
      "always the reason a date moved, and I could never say in advance which date or "
@@ -188,12 +201,12 @@ TESTIMONIALS = [
      "6 weeks", "removed from the SIT window"),
 
     ("impl",
-     "I was not shopping for another tool. I was trying to stop paying three capable "
-     "people to sort a failure report every morning before anyone could act on it. "
-     "That sorting now happens before the report is opened, and those three are on the "
-     "integration backlog instead.",
+     "I was not shopping for another tool. I was trying to get three capable people off "
+     "a failure report they sorted by hand every morning before anyone could act on it. "
+     "That sorting happens before the report is opened now, and all three moved onto the "
+     "integration backlog \u2014 work we never had the hours for before.",
      "VP, Enterprise Applications", "Regional utilities group, Fusion ERP and HCM",
-     "3 \u2192 0", "people triaging failures each morning"),
+     "3 people", "redeployed from morning triage to the integration backlog"),
 
     ("release",
      "Four times a year we committed a senior person to reading Oracle\u2019s readiness "
@@ -204,14 +217,13 @@ TESTIMONIALS = [
      "2 weeks \u2192 1 morning", "to scope a quarterly update"),
 
     ("release",
-     "Every tool we evaluated marked everything critical, which is the same as marking "
-     "nothing critical \u2014 my teams had quietly stopped reading the reports. This one "
-     "argues its own severity down, and that is the only reason it gets read now, with "
-     "one person running what used to need four. When finance asked what the whole "
-     "programme actually saved on testing, the honest number came back north of $500K "
-     "across the full rollout.",
-     "Chief Technology Officer", "Third-party logistics provider, Fusion SCM and Transportation Management",
-     "$500K+", "saved on testing across the full rollout"),
+     "We did not leave our last automation vendor because it stopped working. We left "
+     "because every extra run cost more, and the contract capped us at a fixed number of "
+     "executions per quarter \u2014 so my team rationed testing instead of running it when "
+     "we actually needed to. Reruns during the contract just happen here. Nobody is "
+     "counting them, and nobody is billing us for counting them.",
+     "Head of QA Engineering", "Consumer goods manufacturer, Fusion ERP and SCM",
+     "Unlimited reruns", "no per-execution cost, no quarterly cap"),
 
     ("fdd",
      "My architects are the constraint on every programme we run, and they were spending "
@@ -231,11 +243,39 @@ TESTIMONIALS = [
 ]
 
 
-def testimonials(depth, tag=None, title="What the people accountable for it say"):
+def testimonial_feature():
+    """The single most important client outcome — the program-wide cost
+    story — as its own full-width pull-quote, above the regular grid on the
+    hub. Always TESTIMONIALS[0]; see the note on that list."""
+    _, q, role, org, n, lbl = TESTIMONIALS[0]
+    draft = ("" if TESTIMONIALS_APPROVED else
+             '<div class="tm-draft">Draft wording — not yet cleared for external use.</div>')
+    return f"""<section class="tm-feature">
+  <div class="section-inner tm-feature-inner">
+    {draft}
+    <blockquote class="tm-feature-quote">{q}</blockquote>
+    <div class="tm-feature-row">
+      <figcaption class="tm-attr">
+        <span class="tm-role">{role}</span>
+        <span class="tm-org">{org}</span>
+      </figcaption>
+      <div class="tm-metric tm-feature-metric"><span class="tm-metric-n">{n}</span>
+      <span class="tm-metric-l">{lbl}</span></div>
+    </div>
+  </div>
+</section>
+"""
+
+
+def testimonials(depth, tag=None, title="What the people accountable for it say", exclude_featured=False):
     """Client testimonial band. `tag` filters to the quotes relevant to one
-    capability page; omit it to render all six (the hub)."""
+    capability page; omit it to render all seven (the hub). `exclude_featured`
+    drops TESTIMONIALS[0] — use on the hub, which already leads with it via
+    testimonial_feature(), so the same quote doesn't repeat twice on one page."""
     r = rel(depth)
     items = [t for t in TESTIMONIALS if tag is None or t[0] == tag]
+    if exclude_featured:
+        items = [t for t in items if t is not TESTIMONIALS[0]]
     cards = "".join(
         f'<figure class="tm-card">'
         f'<blockquote class="tm-quote">{q}</blockquote>'

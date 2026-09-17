@@ -1265,6 +1265,32 @@
   letter-spacing: .06em; text-transform: uppercase;
 }
 
+/* ── Featured pull-quote ─────────────────────────────────────────────────
+   The one program-cost outcome (TESTIMONIALS[0]) gets its own band above
+   the regular card grid rather than competing for attention inside it —
+   charcoal ground, oversized quote, the metric set large and red. */
+.tm-feature { padding: 56px 40px 0; background: var(--gray-bg); }
+.tm-feature-inner { max-width: 860px; margin: 0 auto; text-align: center; }
+.tm-feature .tm-draft { margin-bottom: 22px; }
+.tm-feature-quote {
+  margin: 0; font-size: clamp(20px, 2.4vw, 27px); font-weight: 400;
+  line-height: 1.5; letter-spacing: -.01em; color: var(--charcoal);
+}
+.tm-feature-quote::before { content: "\201C"; }
+.tm-feature-quote::after  { content: "\201D"; }
+.tm-feature-row {
+  margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--band-line, var(--border));
+  display: flex; align-items: center; justify-content: center; gap: 28px; flex-wrap: wrap;
+}
+.tm-feature-row .tm-attr { border-top: none; padding-top: 0; text-align: left; }
+.tm-feature-metric { margin-top: 0; padding-top: 0; border-top: none; }
+.tm-feature-metric .tm-metric-n { font-size: 38px; }
+.tm-feature-metric .tm-metric-l { font-size: 13px; }
+@media (max-width: 760px) {
+  .tm-feature { padding: 40px 20px 0; }
+  .tm-feature-row { flex-direction: column; align-items: flex-start; gap: 16px; }
+}
+
 .tm-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
 /* Filtered bands carry fewer cards; keep them centred rather than leaving
    empty columns on the right. */

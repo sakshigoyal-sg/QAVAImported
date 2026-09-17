@@ -21,7 +21,7 @@ ICP = ("For Oracle Fusion implementation, QA and release teams running SIT, UAT 
 def build_all(g):
     build, page_head, zone, cta = g["build"], g["page_head"], g["zone"], g["cta"]
     proof, security_teaser, icp = g["proof"], g["security_teaser"], g["icp"]
-    testimonials = g["testimonials"]
+    testimonials, testimonial_feature = g["testimonials"], g["testimonial_feature"]
     comparison, security_ledger = g["comparison"], g["security_ledger"]
     written = []
 
@@ -79,15 +79,16 @@ def build_all(g):
   </div>
 </section>
 
-{testimonials(0)}
+{testimonial_feature()}
+{testimonials(0, exclude_featured=True)}
 {proof(0)}
 {security_teaser(0)}
 
 <section class="stats-band">
   <div class="stats-inner">
-    <div><div class="stat-num">1,077</div><div class="stat-label">Oracle L3 process areas covered</div></div>
+    <div><div class="stat-num">1,077</div><div class="stat-label">Oracle L3 process areas covered &mdash; the complete Fusion taxonomy, not a sample</div></div>
     <div><div class="stat-num">125</div><div class="stat-label">Oracle Fusion modules mapped</div></div>
-    <div><div class="stat-num">28</div><div class="stat-label">governed OTM scenarios in the pilot library</div></div>
+    <div><div class="stat-num">28</div><div class="stat-label">Transportation Management scenarios, hand-built and Oracle-source-cited &mdash; not generated</div></div>
   </div>
   <div class="stats-note">Counted directly from the platform's own taxonomy and module registry. These are coverage figures, not outcome claims.</div>
 </section>
