@@ -10654,7 +10654,7 @@ async function _pdRenderHealthDashboard(projectId, ctx) {
         { label: 'Blocked', value: ctx.blocked || 0, color: 'var(--hd-amber)' },
         { label: 'Not Run', value: ctx.notRun || 0,  color: 'var(--hd-neutral)' },
       ] : [],
-      center: { value: `${ctx.passRate || 0}%`, caption: 'pass rate' },
+      center: { value: `${ctx.passRate || 0}%`, caption: 'of executed' },
       empty: 'No test cases in this project yet.',
       onClick: GOTO_TESTMGMT,
     }),
