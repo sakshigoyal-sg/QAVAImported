@@ -41,6 +41,21 @@ deploy_demo:
     - demo
   script:
     - Write-Host "Deploying to Demo..."
+    - cd C:\erp-ai-demo
+    - git fetch origin demo
+    - git checkout demo
+    - git pull origin demo
+    - Write-Host "Importing any pending project data exports (non-fatal on failure -- a data problem must never block the app deploy)..."
+    - |
+      if (Test-Path "data\project_exports") {
+        Get-ChildItem "data\project_exports\*.json" -ErrorAction SilentlyContinue | ForEach-Object {
+          Write-Host "  Importing $($_.Name)..."
+          & .\.venv\Scripts\python.exe scripts\import_project.py --file $_.FullName
+          if ($LASTEXITCODE -ne 0) {
+            Write-Host "  WARNING: import failed for $($_.Name) (exit $LASTEXITCODE) -- continuing deploy"
+          }
+        }
+      }
     - Write-Host "Stopping old demo app..."
     - Get-Process python -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowTitle -like "*erp-ai-demo*" } | Stop-Process -Force -ErrorAction SilentlyContinue
     - Start-Sleep -Seconds 2
