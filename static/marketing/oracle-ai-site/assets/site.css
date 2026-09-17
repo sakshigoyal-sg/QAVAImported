@@ -1296,6 +1296,16 @@
    empty columns on the right. */
 .tm-grid-1 { grid-template-columns: minmax(0, 620px); justify-content: center; }
 .tm-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 940px; margin: 0 auto; }
+/* tm-grid-3 covers any count above two, which won't always be a multiple of
+   three — a trailing partial row in a fixed 3-column grid left a lone card
+   stranded on the left instead of centred (the same "hanging off to one
+   side" problem flagged elsewhere on this site). Flexbox wrap with
+   justify-content:center solves it for any count, not just today's, since
+   a short final row centres itself automatically. */
+.tm-grid-3 {
+  display: flex; flex-wrap: wrap; justify-content: center;
+}
+.tm-grid-3 .tm-card { flex: 1 1 calc((100% - 40px) / 3); max-width: calc((100% - 40px) / 3); }
 .tm-card {
   margin: 0; padding: 26px 26px 20px;
   background: var(--pure-white);
@@ -1320,12 +1330,15 @@
 .tm-metric-n { font-size: 19px; font-weight: 600; color: var(--red); letter-spacing: -.01em; }
 .tm-metric-l { font-size: 12px; font-weight: 300; color: var(--text-2); line-height: 1.45; }
 
-/* Scoped to the 3-up variant so it cannot clobber .tm-grid-1 / .tm-grid-2,
-   which are equally specific and declared above this rule. */
-@media (max-width: 1080px) { .tm-grid-3 { grid-template-columns: repeat(2, 1fr); } }
+/* tm-grid-3 is flex now (see above), so it takes card-width media rules
+   rather than grid-template-columns. */
+@media (max-width: 1080px) {
+  .tm-grid-3 .tm-card { flex-basis: calc((100% - 20px) / 2); max-width: calc((100% - 20px) / 2); }
+}
 @media (max-width: 760px) {
   .tm-band { padding: 42px 20px; }
-  .tm-grid, .tm-grid-1, .tm-grid-2, .tm-grid-3 { grid-template-columns: 1fr; }
+  .tm-grid, .tm-grid-1, .tm-grid-2 { grid-template-columns: 1fr; }
+  .tm-grid-3 .tm-card { flex-basis: 100%; max-width: 100%; }
   .tm-head { grid-template-columns: 1fr; gap: 16px; align-items: start; }
 }
 

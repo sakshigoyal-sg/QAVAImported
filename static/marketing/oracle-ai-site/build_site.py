@@ -225,6 +225,31 @@ TESTIMONIALS = [
      "Head of QA Engineering", "Consumer goods manufacturer, Fusion ERP and SCM",
      "Unlimited reruns", "no per-execution cost, no quarterly cap"),
 
+    ("release",
+     "Our old contract meant every script we built lived inside someone else's tool. If "
+     "we had ever walked away, we would have walked away with nothing to show for three "
+     "years of automation work. Everything built here is ours — we could leave "
+     "tomorrow and take every script with us. We do not plan to, but it changes how a "
+     "renewal conversation goes when the other side knows that too.",
+     "Director, Enterprise Applications", "Industrial equipment manufacturer, Fusion ERP and SCM",
+     "Full script ownership", "no vendor lock-in on the automation library we built"),
+
+    ("impl",
+     "Every Fusion rollout I had run before had a testing crunch in the last six weeks "
+     "that nobody planned for. This one did not happen. Testing kept pace with the build "
+     "instead of trailing it, and go-live was the first one in my career where testing "
+     "was not the thing everyone was nervous about the week before.",
+     "Program Director", "Global manufacturing group, Fusion ERP rollout",
+     "No testing crunch", "kept pace with the build, start to finish"),
+
+    ("impl",
+     "I did not want a black box my team would be dependent on forever. Their team "
+     "trained mine alongside the rollout — by go-live, my QA lead could read a "
+     "failure report, adjust a locator and run a regression suite without calling anyone. "
+     "That is the difference between a vendor and a capability we now own ourselves.",
+     "QA Director", "Retail group, Fusion ERP and SCM",
+     "Team trained in parallel", "internal QA runs regression independently post-go-live"),
+
     ("fdd",
      "My architects are the constraint on every programme we run, and they were spending "
      "their best hours producing first drafts. Moving them from writing documents to "
@@ -269,7 +294,7 @@ def testimonial_feature():
 
 def testimonials(depth, tag=None, title="What the people accountable for it say", exclude_featured=False):
     """Client testimonial band. `tag` filters to the quotes relevant to one
-    capability page; omit it to render all seven (the hub). `exclude_featured`
+    capability page; omit it to render all ten (the hub). `exclude_featured`
     drops TESTIMONIALS[0] — use on the hub, which already leads with it via
     testimonial_feature(), so the same quote doesn't repeat twice on one page."""
     r = rel(depth)
