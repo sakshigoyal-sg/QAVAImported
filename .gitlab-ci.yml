@@ -40,18 +40,18 @@ deploy_demo:
     - windows
     - demo
   script:
-    - echo "Deploying to Demo..."
+    - Write-Host "Deploying to Demo..."
     - cd C:\erp-ai-demo
     - git fetch origin demo
     - git checkout demo
     - git pull origin demo
-    - echo "Restarting Demo app..."
-    - taskkill /F /IM python.exe /FI "WINDOWTITLE eq*erp-ai-demo*" 2>nul || true
-    - timeout /t 2
-    - start /B C:\erp-ai-demo\start.bat
-    - echo "Demo deployment complete"
+    - Write-Host "Restarting Demo app..."
+    - Get-Process python -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowTitle -like "*erp-ai-demo*" } | Stop-Process -Force -ErrorAction SilentlyContinue
+    - Start-Sleep -Seconds 2
+    - Start-Process C:\erp-ai-demo\start.bat -WindowStyle Hidden
+    - Write-Host "Demo deployment complete"
   after_script:
-    - echo "Deployment finished at %date% %time%"
+    - Write-Host "Deployment finished at $(Get-Date)"
   environment:
     name: demo
     url: https://demo.oracleai.creatingwow.in
