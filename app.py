@@ -10942,3 +10942,5 @@ if __name__ == "__main__":
     print(f"  API Docs:  http://localhost:{_port}/docs")
     print("=" * 60 + "\n")
     uvicorn.run("app:app", host="0.0.0.0", port=_port, reload=False)
+
+# Test commit for CI/CD pipeline verification - 2026-09-17 12:54:22
