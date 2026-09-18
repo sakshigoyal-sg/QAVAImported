@@ -1264,7 +1264,6 @@
   margin: 0; padding: 26px 26px 20px;
   background: var(--pure-white);
   border: 1px solid var(--border);
-  border-left: 3px solid var(--red);
   border-radius: var(--radius);
   display: flex; flex-direction: column;
 }
