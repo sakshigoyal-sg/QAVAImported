@@ -215,21 +215,21 @@ TESTIMONIALS = [
 
     ("release",
      "Every tool we evaluated marked everything critical, which is the same as marking "
-     "nothing critical \u2014 my teams had quietly stopped reading the reports. This one "
+     "nothing critical. My teams had quietly stopped reading the reports. This one "
      "argues its own severity down, which is the only reason it still gets read. We run "
      "a release cycle with 1 person now where we needed 4.",
      "Chief Technology Officer", "Third-party logistics provider, Fusion SCM and Transportation Management"),
 
     ("fdd",
      "My architects are the constraint on every programme we run, and they were spending "
-     "their best hours producing first drafts \u2014 close to 2 weeks to get one FDD to a "
+     "their best hours producing first drafts. Close to 2 weeks to get one FDD to a "
      "reviewable state, now about 2 days. Moving them from writing documents to reviewing "
      "them got me capacity I had been trying to hire for 18 months and hadn\u2019t found.",
      "Chief Enterprise Architect", "Multi-brand retailer, Fusion ERP rollout"),
 
     ("security",
-     "I have blocked vendors for less. The questions were the ordinary ones \u2014 which "
-     "model, where does our data sit, what can it reach \u2014 and the answers were "
+     "I have blocked vendors for less. The questions were the ordinary ones: which "
+     "model, where does our data sit, what can it reach. And the answers were "
      "specific rather than reassuring. Keeping inference inside our own OCI tenancy is "
      "what got this through review board on the first pass instead of the 12-month "
      "security-exception process every other vendor triggered.",

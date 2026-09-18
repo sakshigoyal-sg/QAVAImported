@@ -42,7 +42,7 @@ def build_all(g):
          "signed off.",
          "70%", "faster release impact review"),
         ("fdd-generation", "FDD Generation",
-         "Send us the requirements and get back a structured FDD on your own templates — "
+         "Send us the requirements and get back a structured FDD on your own templates, "
          "something your SME reviews line by line, instead of redrafting from a blank page.",
          "85%", "faster first FDD draft"),
     ]
@@ -59,7 +59,7 @@ def build_all(g):
     hub = f"""<section class="hero-section" style="padding:0">
   <div class="hero-turn" style="padding-top:64px">
     <h1 class="hero-title hero-title-fit">Oracle Fusion testing that <strong>keeps your go-live date</strong></h1>
-    <p class="hub-sub">We plan the scope, pull or build the scripts, and run them unattended — your team just reviews the results.</p>
+    <p class="hub-sub">We plan the scope, pull or build the scripts, and run them unattended, so your team just reviews the results.</p>
   </div>
   <div class="hero-preview">{cards}</div>
 </section>
