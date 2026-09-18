@@ -240,7 +240,6 @@ TESTIMONIALS = [
 def testimonials(depth, tag=None, title="What the people accountable for it say"):
     """Client testimonial band. `tag` filters to the quotes relevant to one
     capability page; omit it to render all six (the hub)."""
-    r = rel(depth)
     items = [t for t in TESTIMONIALS if tag is None or t[0] == tag]
     cards = "".join(
         f'<figure class="tm-card">'
@@ -260,17 +259,16 @@ def testimonials(depth, tag=None, title="What the people accountable for it say"
     # A filtered band can hold one or two quotes. Without this the single card
     # sits in the first of three columns and reads as a broken grid.
     span = f" tm-grid-{min(len(items), 3)}"
+    # 2026-09-18: dropped the "Named on request under NDA..." explainer
+    # paragraph per explicit request, and with it the two-column .tm-head
+    # grid it justified (title left, note right) — a single heading no
+    # longer needs a second column, and keeping the grid empty-handed was
+    # exactly what read as "too much empty space" above the cards.
     return f"""<section class="tm-band">
   <div class="section-inner">
     <div class="tm-head">
-      <div>
-        <div class="section-eyebrow">Client feedback</div>
-        <h2 class="tm-title">{title}</h2>
-      </div>
-      <p class="tm-note">Named on request under NDA. Clients running Oracle Fusion rarely
-        clear their name for a vendor website, so we quote the role and the shape of the
-        estate instead of inventing a logo wall.
-        <a href="{r}contact/">Ask for a reference call.</a></p>
+      <div class="section-eyebrow">Client feedback</div>
+      <h2 class="tm-title">{title}</h2>
     </div>
     <div class="tm-grid{span}">{cards}</div>
   </div>

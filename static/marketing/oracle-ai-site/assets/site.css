@@ -1245,16 +1245,15 @@
    device the existing .lane-new and .result-banner use, so the band reads as
    part of this site rather than a bolted-on widget. */
 .tm-band { padding: 62px 40px; background: var(--gray-bg); border-top: 1px solid var(--border); }
-.tm-head {
-  display: grid; grid-template-columns: 1fr minmax(0, 420px);
-  gap: 32px; align-items: end; margin-bottom: 26px;
-}
+/* Was a 2-column grid (title left, NDA-explainer note right) — the note
+   paragraph was removed 2026-09-18 per explicit request, and the grid with
+   it: an empty second column read as the "too much empty space" above the
+   card grid. */
+.tm-head { margin-bottom: 14px; }
 .tm-title {
   font-size: clamp(22px, 2.6vw, 30px); font-weight: 600;
   letter-spacing: -.02em; line-height: 1.2; margin: 8px 0 0;
 }
-.tm-note { font-size: 13px; font-weight: 300; line-height: 1.65; color: var(--text-2); }
-.tm-note a { color: var(--red); text-decoration: underline; }
 
 .tm-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
 /* Filtered bands carry fewer cards; keep them centred rather than leaving
@@ -1285,7 +1284,6 @@
 @media (max-width: 760px) {
   .tm-band { padding: 42px 20px; }
   .tm-grid, .tm-grid-1, .tm-grid-2, .tm-grid-3 { grid-template-columns: 1fr; }
-  .tm-head { grid-template-columns: 1fr; gap: 16px; align-items: start; }
 }
 
 /* ── Responsive ── */
@@ -1319,6 +1317,23 @@
 /* Sub-page hero sits directly on the first content section; drop the
    doubled vertical padding between them. */
 .page-hero + .offer-zone { padding-top: 12px; }
+
+/* Hub page only. The hero-preview cards end and Positioning was getting the
+   full --band-y (96px) on top of the hero's own bottom space with nothing
+   in between to fill it, reading as a dead gap. Product then immediately
+   follows Positioning's comparison table with the sitewide
+   `.offer-zone + .offer-zone { padding-top: 0 }` collapse (2026-09-18: that
+   rule assumes adjacent zones share a background band and would otherwise
+   double-pad; here Positioning is gray and Product is white, two visually
+   distinct sections, so zeroing the gap crowded them instead of tidying
+   them). Scoped to the hub's own zones, not the shared rule everywhere
+   else on the site. */
+/* `section.` prefix bumps specificity above the sitewide
+   `.offer-zone + .offer-zone { padding-top: 0 }` rule below (two classes
+   would tie on specificity and lose on source order, since that rule comes
+   later in the file). */
+section.hub-positioning { padding-top: 48px; }
+section.hub-product { padding-top: 64px; }
 
 /* ── Mobile navigation ──────────────────────────────────────────────────
    The single-page variant simply hid .nav-links on small screens, which is
@@ -1437,7 +1452,7 @@ section { padding: var(--band-y) var(--band-x); }
 .prose          { font-size: 15.5px; font-weight: 400; line-height: 1.78; color: var(--text-2); }
 .zone-head p    { font-size: 15.5px; font-weight: 400; line-height: 1.72; }
 .page-sub       { font-size: 18.5px; font-weight: 400; line-height: 1.62; }
-.hub-sub        { font-size: 19px;   font-weight: 400; line-height: 1.68; max-width: 68ch; }
+.hub-sub        { font-size: 19px;   font-weight: 400; line-height: 1.68; max-width: 92ch; }
 .cap-d          { font-size: 14px;   font-weight: 400; line-height: 1.68; }
 .proof-item p   { font-size: 14.5px; font-weight: 400; line-height: 1.7; }
 .cmp-them, .cmp-ours { font-size: 14.5px; font-weight: 400; line-height: 1.66; }
@@ -1496,21 +1511,25 @@ section { padding: var(--band-y) var(--band-x); }
 /* ── 6. Stats band: charcoal, not solid red ────────────────────────────────
    A full-bleed red band immediately after the charcoal security teaser was
    the loudest moment on the page and sat where the review said the stat wall
-   was "undifferentiated noise". Charcoal ground, red numerals, and the three
-   figures separated by rules so they read as three distinct facts. */
-.stats-band { background: var(--charcoal); color: #fff; border: none; }
-.stats-inner { gap: 0; text-align: left; }
-.stats-inner > div { padding: 0 34px; border-left: 1px solid rgba(255,255,255,.14); }
-.stats-inner > div:first-child { padding-left: 0; border-left: none; }
-.stat-num { font-size: 46px; font-weight: 700; color: var(--red); margin-bottom: 10px; }
-.stat-label { font-size: 13.5px; font-weight: 400; opacity: .78; line-height: 1.55; }
+   was "undifferentiated noise". 2026-09-18: moved off charcoal-with-red-
+   numerals onto a solid red band with white numerals per explicit
+   reference — bolder, and it makes this band read as a distinct visual
+   beat from the dark .sec-teaser directly above it instead of blending
+   into it. Dropped the vertical divider rules and centred each stat;
+   with only 3 figures the dividers read as ruled-off ledger cells rather
+   than a confident statement. */
+.stats-band { background: var(--red); color: #fff; border: none; }
+.stats-inner { gap: 0; text-align: center; }
+.stats-inner > div { padding: 0 34px; }
+.stat-num { font-size: 48px; font-weight: 700; color: #fff; margin-bottom: 10px; }
+.stat-label { font-size: 13.5px; font-weight: 400; opacity: .88; line-height: 1.55; }
 .stats-note {
   max-width: 1200px; margin: 32px auto 0; padding-top: 20px;
-  border-top: 1px solid rgba(255,255,255,.14);
-  font-size: 12.5px; color: rgba(255,255,255,.6);
+  border-top: 1px solid rgba(255,255,255,.28);
+  font-size: 12.5px; color: rgba(255,255,255,.75); text-align: center;
 }
 @media (max-width: 900px) {
-  .stats-inner > div { padding: 0; border-left: none; padding-bottom: 22px; }
+  .stats-inner > div { padding-bottom: 22px; }
 }
 
 /* ── 7. CTA band: a panel with weight, not centred text on a tint ──────── */

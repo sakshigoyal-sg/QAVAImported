@@ -59,12 +59,12 @@ def build_all(g):
     hub = f"""<section class="hero-section" style="padding:0">
   <div class="hero-turn" style="padding-top:64px">
     <h1 class="hero-title hero-title-fit">Oracle Fusion testing that <strong>keeps your go-live date</strong></h1>
-    <p class="hub-sub">InfoBeans plans the test scope, pulls or builds the scripts, runs them unattended against your Fusion environment and drafts the FDDs, so testing stops being the thing that slips the date. Your team reviews the results instead of producing them.</p>
+    <p class="hub-sub">We plan the scope, pull or build the scripts, and run them unattended — your team just reviews the results.</p>
   </div>
   <div class="hero-preview">{cards}</div>
 </section>
 
-<section class="offer-zone" style="background:var(--gray-bg)">
+<section class="offer-zone hub-positioning" style="background:var(--gray-bg)">
   <div class="section-inner">
     {zone("Positioning", "Where this fits", "Most teams already own a scripting tool. The question is what decides which scripts should run.")}
     {comparison()}
@@ -72,7 +72,7 @@ def build_all(g):
   </div>
 </section>
 
-<section class="offer-zone">
+<section class="offer-zone hub-product">
   <div class="section-inner">
     {zone("The product", "Where the release actually stands, in one view", "Execution progress, pass rate, automation coverage, and the failures still waiting on a human, with each one already classified.")}
     <div class="shot">
@@ -90,9 +90,9 @@ def build_all(g):
   <div class="stats-inner">
     <div><div class="stat-num">1,077</div><div class="stat-label">Oracle L3 process areas covered</div></div>
     <div><div class="stat-num">125</div><div class="stat-label">Oracle Fusion modules mapped</div></div>
-    <div><div class="stat-num">28</div><div class="stat-label">governed OTM scenarios in the pilot library</div></div>
+    <div><div class="stat-num">438</div><div class="stat-label">test cases already in our Oracle Fusion knowledge base</div></div>
   </div>
-  <div class="stats-note">Counted directly from the platform's own taxonomy and module registry. These are coverage figures, not outcome claims.</div>
+  <div class="stats-note">Counted directly from the platform's own taxonomy, module registry and knowledge base. These are coverage figures, not outcome claims.</div>
 </section>
 
 {cta("Bring us a release you are worried about",

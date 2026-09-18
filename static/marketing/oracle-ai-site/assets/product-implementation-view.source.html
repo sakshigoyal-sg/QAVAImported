@@ -19,7 +19,13 @@ body{font-family:'Lexend',-apple-system,sans-serif;background:var(--white);width
 .side{width:252px;background:var(--ink);flex:0 0 252px;display:flex;flex-direction:column;padding:22px 0}
 .brand{padding:0 22px 26px;display:flex;align-items:center;gap:11px}
 .brand-mark{font-size:21px;font-weight:700;color:#fff;letter-spacing:-.02em}
-.brand-mark span{color:var(--red)}
+/* The "o" is the brand's own two-tone mark — half white, half red, split
+   down the middle — not a plain solid-red letter. Built with a hard-edge
+   (50/50, no feather) linear-gradient clipped to the text. */
+.brand-mark span{
+  background:linear-gradient(90deg,#fff 0%,#fff 50%,var(--red) 50%,var(--red) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
 .brand-sub{font-size:8.5px;letter-spacing:.16em;color:rgba(255,255,255,.42);line-height:1.5;text-transform:uppercase;border-left:1px solid rgba(255,255,255,.16);padding-left:11px}
 .nav-grp{font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.3);padding:0 22px;margin:16px 0 7px;font-weight:600}
 .n{display:flex;align-items:center;gap:12px;padding:9px 22px;font-size:13.5px;color:rgba(255,255,255,.66);font-weight:300}
@@ -67,6 +73,16 @@ h1{font-size:27px;font-weight:600;letter-spacing:-.02em;color:var(--ink)}
 .card.att .big{color:var(--red);font-size:22px}
 .badge{display:inline-flex;align-items:center;gap:6px;background:var(--amber-bg);color:var(--amber);font-size:10.5px;font-weight:600;border-radius:20px;padding:3px 9px;margin-top:9px}
 .badge .d{width:6px;height:6px;border-radius:50%;background:var(--amber)}
+/* Ring donut, same construction as the live app's _donutSvg() (portal.js) —
+   stroke-dasharray segments on concentric circles, no chart library. Colors
+   match _AUTO_CHART_COLORS exactly (pass #15803d, fail var(--red), ready/
+   manual #b45309/#5b6472) so this mockup reads as the same product, not an
+   approximation of it. */
+.donut-row{display:flex;align-items:center;gap:12px;margin-top:9px}
+.donut-svg{flex:0 0 auto}
+.donut-legend{display:flex;flex-direction:column;gap:5px}
+.donut-legend li{list-style:none;display:flex;align-items:center;gap:6px;font-size:10.5px;color:var(--text-2);font-weight:400}
+.donut-legend .sw{width:8px;height:8px;border-radius:50%;flex:0 0 8px}
 .card.fail{border-color:var(--red-soft)}
 .card.fail .big{color:var(--red)}
 .mini{margin-top:11px;display:inline-block;background:var(--red);color:#fff;font-size:11.5px;font-weight:500;border-radius:3px;padding:6px 12px}
@@ -117,8 +133,8 @@ td.nm{color:var(--text);font-weight:400}
   <div class="n"><i></i>Configuration Review</div>
   <div class="n"><i></i>Process Map</div>
   <div class="side-foot">
-    <div class="av">M</div>
-    <div class="who">Marcus Chen<small>Test Lead</small></div>
+    <div class="av">IA</div>
+    <div class="who">InfoBeans Admin<small>Test Lead</small></div>
   </div>
 </div>
 
@@ -164,15 +180,33 @@ td.nm{color:var(--text);font-weight:400}
       </div>
       <div class="card">
         <div class="lab">Pass rate</div>
-        <div class="big">98.5%</div>
-        <div class="cap">526 passed of 534 run</div>
-        <div class="bar g"><i style="width:98.5%"></i></div>
+        <div class="donut-row">
+          <svg class="donut-svg" viewBox="0 0 140 140" width="72" height="72">
+            <circle cx="70" cy="70" r="54" fill="none" stroke="#15803d" stroke-width="18" stroke-dasharray="334.24 5.05" stroke-dashoffset="0" transform="rotate(-90 70 70)"></circle>
+            <circle cx="70" cy="70" r="54" fill="none" stroke="#ea1b3d" stroke-width="18" stroke-dasharray="5.05 334.24" stroke-dashoffset="-334.24" transform="rotate(-90 70 70)"></circle>
+            <text x="70" y="66" text-anchor="middle" font-size="21" font-weight="700" fill="#2f2f39">98.5%</text>
+            <text x="70" y="85" text-anchor="middle" font-size="10.5" fill="#676775">pass rate</text>
+          </svg>
+          <ul class="donut-legend">
+            <li><span class="sw" style="background:#15803d"></span>526 passed</li>
+            <li><span class="sw" style="background:#ea1b3d"></span>8 failed</li>
+          </ul>
+        </div>
       </div>
       <div class="card">
         <div class="lab">Automation coverage</div>
-        <div class="big">89%</div>
-        <div class="cap">534 of 600 test cases automated</div>
-        <div class="bar"><i style="width:89%"></i></div>
+        <div class="donut-row">
+          <svg class="donut-svg" viewBox="0 0 140 140" width="72" height="72">
+            <circle cx="70" cy="70" r="54" fill="none" stroke="#15803d" stroke-width="18" stroke-dasharray="302.17 37.12" stroke-dashoffset="0" transform="rotate(-90 70 70)"></circle>
+            <circle cx="70" cy="70" r="54" fill="none" stroke="#5b6472" stroke-width="18" stroke-dasharray="37.12 302.17" stroke-dashoffset="-302.17" transform="rotate(-90 70 70)"></circle>
+            <text x="70" y="66" text-anchor="middle" font-size="21" font-weight="700" fill="#2f2f39">89%</text>
+            <text x="70" y="85" text-anchor="middle" font-size="10.5" fill="#676775">automated</text>
+          </svg>
+          <ul class="donut-legend">
+            <li><span class="sw" style="background:#15803d"></span>534 automated</li>
+            <li><span class="sw" style="background:#5b6472"></span>66 manual</li>
+          </ul>
+        </div>
       </div>
       <div class="card fail">
         <div class="lab">Failed</div>
