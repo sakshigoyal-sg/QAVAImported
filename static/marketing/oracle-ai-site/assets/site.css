@@ -1354,31 +1354,6 @@
   .nav-logo-tag { padding-left: 12px; }
 }
 
-/* ── Hero footnote strip ────────────────────────────────────────────────
-   The modeled-figures disclosure and the "built for" line previously sat
-   loose between the card grid and the next section, reading as text
-   floating in space. Tied to the card grid's width with a hairline rule so
-   they read as a footnote to the cards. */
-.hero-foot {
-  max-width: 1200px;
-  margin: 26px auto 0;
-  padding: 16px 40px 0;
-  border-top: 1px solid var(--border);
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 32px;
-  align-items: start;
-}
-.hero-foot-note, .hero-foot-icp {
-  font-size: 12.5px; line-height: 1.6; color: var(--text-2); text-align: left;
-}
-.hero-foot-note a { color: var(--red); text-decoration: underline; }
-.hero-foot-icp-k {
-  display: block; font-size: 10.5px; letter-spacing: .12em;
-  text-transform: uppercase; font-weight: 600; color: var(--text);
-  margin-bottom: 4px;
-}
-
 /* ── Named-capability grid ──────────────────────────────────────────────
    Density on the offering pages: concrete capability names an evaluator can
    compare line by line against whatever else is on their shortlist. */
@@ -1402,7 +1377,6 @@
 
 @media (max-width: 1080px) { .cap-grid { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 900px) {
-  .hero-foot { grid-template-columns: 1fr; gap: 16px; padding: 16px 20px 0; }
   .cap-grid { grid-template-columns: 1fr; }
 }
 

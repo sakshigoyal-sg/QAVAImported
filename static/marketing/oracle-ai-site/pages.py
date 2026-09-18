@@ -62,12 +62,6 @@ def build_all(g):
     <p class="hub-sub">InfoBeans plans the test scope, pulls or builds the scripts, runs them unattended against your Fusion environment and drafts the FDDs, so testing stops being the thing that slips the date. Your team reviews the results instead of producing them.</p>
   </div>
   <div class="hero-preview">{cards}</div>
-  <!-- Anchored to the card grid as a footnote rather than floating loose
-       between two sections. -->
-  <div class="hero-foot">
-    <div class="hero-foot-note">All three figures are modeled against a representative Fusion regression suite. They are not yet measured client outcomes. <a href="resources/#methodology">See how they are calculated.</a></div>
-    <div class="hero-foot-icp"><span class="hero-foot-icp-k">Built for</span> Oracle Fusion implementation, QA and release teams running SIT, UAT and quarterly regression across ERP, SCM, HCM and Transportation Management.</div>
-  </div>
 </section>
 
 <section class="offer-zone" style="background:var(--gray-bg)">
