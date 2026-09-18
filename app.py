@@ -10901,7 +10901,15 @@ async def serve_landing():
     from fastapi.responses import FileResponse, RedirectResponse
     oracle_ai_site = static_dir / "marketing" / "oracle-ai-site" / "index.html"
     if oracle_ai_site.exists():
-        return RedirectResponse(url="/marketing/oracle-ai-site/", status_code=307)
+        # Explicit no-cache: a bare redirect response has no validator of its
+        # own, and browsers will happily cache a 307 indefinitely with no
+        # Cache-Control header telling them not to — observed live (2026-09-18)
+        # as "I don't see the changes at /" after the marketing page was
+        # edited, even though the server was serving the new content on every
+        # actual request.
+        return RedirectResponse(
+            url="/marketing/oracle-ai-site/", status_code=307, headers=_NO_CACHE_HEADERS
+        )
     # Fallback to the previous landing page, then the app, if the new site is missing.
     landing = static_dir / "marketing" / "variant-l-agentic-stat-bottom-v2.html"
     if landing.exists():
