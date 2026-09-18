@@ -10886,12 +10886,26 @@ _NO_CACHE_HEADERS = {"Cache-Control": "no-cache"}
 
 @app.get("/", include_in_schema=False)
 async def serve_landing():
-    """Public marketing/landing page — no auth required."""
-    from fastapi.responses import FileResponse
+    """Public marketing/landing page — no auth required.
+
+    Default changed 2026-09-18 to the newer multi-page `oracle-ai-site`
+    (de-AI'd copy, real testimonial band, security/approach pages) in place
+    of the older single-page `variant-l-agentic-stat-bottom-v2.html`. This is
+    a REDIRECT, not a FileResponse of the new page's bytes: oracle-ai-site's
+    HTML uses paths relative to its own directory (`assets/site.css`,
+    `implementation-testing/`, ...) via build_site.py's `rel(depth)` — those
+    only resolve correctly when the browser's URL is actually
+    `/marketing/oracle-ai-site/`. Serving the same bytes directly at `/`
+    would silently break every stylesheet and nav link on the page.
+    """
+    from fastapi.responses import FileResponse, RedirectResponse
+    oracle_ai_site = static_dir / "marketing" / "oracle-ai-site" / "index.html"
+    if oracle_ai_site.exists():
+        return RedirectResponse(url="/marketing/oracle-ai-site/", status_code=307)
+    # Fallback to the previous landing page, then the app, if the new site is missing.
     landing = static_dir / "marketing" / "variant-l-agentic-stat-bottom-v2.html"
     if landing.exists():
         return FileResponse(str(landing), media_type="text/html", headers=_NO_CACHE_HEADERS)
-    # Fallback to app if landing not found
     return FileResponse(str(static_dir / "index.html"), media_type="text/html", headers=_NO_CACHE_HEADERS)
 
 
