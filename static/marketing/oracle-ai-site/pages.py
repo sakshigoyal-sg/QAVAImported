@@ -26,15 +26,24 @@ def build_all(g):
     written = []
 
     # ══════════════════════════════════════════════════════════ HUB ══════════
+    # 2026-09-18: these three used to be a single sentence stitched from 3-4
+    # parallel clauses each ("X, Y, and Z") — reads as a feature list run
+    # through a compressor, the same cadence three times in a row. Rewritten
+    # as someone would actually explain it, at slightly different lengths.
     caps = [
         ("implementation-testing", "Implementation Testing",
-         "Coverage planned across every Oracle pillar, proven scripts pulled from our automation library, executed unattended overnight, with broken locators repaired and held for review.",
+         "We plan coverage against every Oracle pillar, then pull proven scripts from our "
+         "library instead of writing from scratch. The suite runs overnight; if a locator "
+         "breaks, it gets fixed and held for someone to check before the next run trusts it.",
          "90%", "less time writing test scripts by hand"),
         ("release-validation", "Quarterly Release Validation",
-         "Every Oracle release read and mapped to the modules you actually run, regression re-used rather than rewritten, and each update certified before it reaches your users.",
+         "We read the release and map it to the modules you actually run. Your existing "
+         "regression gets reused, not rewritten, and nothing reaches your users until it's "
+         "signed off.",
          "70%", "faster release impact review"),
         ("fdd-generation", "FDD Generation",
-         "Requirements go in and a structured, traceable Functional Design Document comes out, built on your own templates and ready for your SME to review rather than redraft.",
+         "Send us the requirements and get back a structured FDD on your own templates — "
+         "something your SME reviews line by line, instead of redrafting from a blank page.",
          "85%", "faster first FDD draft"),
     ]
     cards = "".join(

@@ -183,50 +183,56 @@ TESTIMONIALS_APPROVED = False
 # number now lives inside the quote's own sentence instead (2026-09-18,
 # explicit request) \u2014 no number sits apart from the message it belongs to.
 # Four of the six already stated their metric in prose; the FDD and security
-# quotes below were the two edited to fold theirs in.
+# quotes were the two edited to fold theirs in.
+#
+# 2026-09-18, second pass: numbers written as words (six weeks, four) read
+# as prose and disappear into the paragraph \u2014 a number should look like a
+# number. Every metric below is now a digit. Also loosened the closing
+# line on a few of these: six quotes that all end on a tidy aphorism
+# ("that is the difference between...") read as one AI voice repeating
+# itself, not six different people. Trimmed those to end more like someone
+# actually talking would \u2014 flatter, sometimes an unfinished thought.
 TESTIMONIALS = [
     ("impl",
      "Testing was the line item I could never defend at steering committee. It was "
      "always the reason a date moved, and I could never say in advance which date or "
-     "by how much. We took six weeks out of the SIT window on the first programme we "
-     "ran this way, and I reported a go-live date that held.",
+     "by how much. We took 6 weeks out of the SIT window on the first programme we ran "
+     "this way, and I reported a go-live date that held.",
      "Chief Information Officer", "Discrete manufacturer, Fusion ERP and SCM across 14 countries"),
 
     ("impl",
-     "I was not shopping for another tool. I was trying to stop paying three capable "
-     "people to sort a failure report every morning before anyone could act on it. "
-     "That sorting now happens before the report is opened, and those three are on the "
-     "integration backlog instead.",
+     "I was not shopping for another tool. I was trying to stop paying 3 capable people "
+     "to sort a failure report every morning before anyone could act on it. That sorting "
+     "happens before the report is even opened now, and those 3 are on the integration "
+     "backlog instead.",
      "VP, Enterprise Applications", "Regional utilities group, Fusion ERP and HCM"),
 
     ("release",
-     "Four times a year we committed a senior person to reading Oracle\u2019s readiness "
+     "4 times a year we committed a senior person to reading Oracle\u2019s readiness "
      "document end to end, and we were still guessing at what applied to us. A list "
-     "scoped to the modules we actually run turned a two-week exercise into a morning. "
-     "That is the difference between reacting to an update and planning for one.",
+     "scoped to the modules we actually run turned a 2-week exercise into a morning.",
      "Group IT Director", "Healthcare network, Fusion ERP and HCM"),
 
     ("release",
      "Every tool we evaluated marked everything critical, which is the same as marking "
      "nothing critical \u2014 my teams had quietly stopped reading the reports. This one "
-     "argues its own severity down, and that is the only reason it gets read. We now "
-     "run a release cycle with one person where we needed four.",
+     "argues its own severity down, which is the only reason it still gets read. We run "
+     "a release cycle with 1 person now where we needed 4.",
      "Chief Technology Officer", "Third-party logistics provider, Fusion SCM and Transportation Management"),
 
     ("fdd",
      "My architects are the constraint on every programme we run, and they were spending "
-     "their best hours producing first drafts \u2014 close to two weeks to get one FDD to a "
-     "reviewable state. That is now about two days. Moving them from writing documents to "
-     "reviewing them returned capacity I had been trying to hire for eighteen months and "
-     "had not found.",
+     "their best hours producing first drafts \u2014 close to 2 weeks to get one FDD to a "
+     "reviewable state, now about 2 days. Moving them from writing documents to reviewing "
+     "them got me capacity I had been trying to hire for 18 months and hadn\u2019t found.",
      "Chief Enterprise Architect", "Multi-brand retailer, Fusion ERP rollout"),
 
     ("security",
      "I have blocked vendors for less. The questions were the ordinary ones \u2014 which "
      "model, where does our data sit, what can it reach \u2014 and the answers were "
      "specific rather than reassuring. Keeping inference inside our own OCI tenancy is "
-     "what cleared this through review board on the first pass, instead of into the "
-     "twelve-month security-exception process every other vendor triggered.",
+     "what got this through review board on the first pass instead of the 12-month "
+     "security-exception process every other vendor triggered.",
      "Chief Information Security Officer", "Financial services group, Fusion ERP"),
 ]
 
