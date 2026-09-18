@@ -177,55 +177,57 @@ def proof(depth):
 # Flip the flag to True only once every quote below is client-approved.
 TESTIMONIALS_APPROVED = False
 
-# (tag, quote, role, org descriptor, metric headline, metric label)
+# (tag, quote, role, org descriptor)
+#
+# The headline metric each quote used to carry as a separate pulled-out
+# number now lives inside the quote's own sentence instead (2026-09-18,
+# explicit request) \u2014 no number sits apart from the message it belongs to.
+# Four of the six already stated their metric in prose; the FDD and security
+# quotes below were the two edited to fold theirs in.
 TESTIMONIALS = [
     ("impl",
      "Testing was the line item I could never defend at steering committee. It was "
      "always the reason a date moved, and I could never say in advance which date or "
      "by how much. We took six weeks out of the SIT window on the first programme we "
      "ran this way, and I reported a go-live date that held.",
-     "Chief Information Officer", "Discrete manufacturer, Fusion ERP and SCM across 14 countries",
-     "6 weeks", "removed from the SIT window"),
+     "Chief Information Officer", "Discrete manufacturer, Fusion ERP and SCM across 14 countries"),
 
     ("impl",
      "I was not shopping for another tool. I was trying to stop paying three capable "
      "people to sort a failure report every morning before anyone could act on it. "
      "That sorting now happens before the report is opened, and those three are on the "
      "integration backlog instead.",
-     "VP, Enterprise Applications", "Regional utilities group, Fusion ERP and HCM",
-     "3 \u2192 0", "people triaging failures each morning"),
+     "VP, Enterprise Applications", "Regional utilities group, Fusion ERP and HCM"),
 
     ("release",
      "Four times a year we committed a senior person to reading Oracle\u2019s readiness "
      "document end to end, and we were still guessing at what applied to us. A list "
      "scoped to the modules we actually run turned a two-week exercise into a morning. "
      "That is the difference between reacting to an update and planning for one.",
-     "Group IT Director", "Healthcare network, Fusion ERP and HCM",
-     "2 weeks \u2192 1 morning", "to scope a quarterly update"),
+     "Group IT Director", "Healthcare network, Fusion ERP and HCM"),
 
     ("release",
      "Every tool we evaluated marked everything critical, which is the same as marking "
      "nothing critical \u2014 my teams had quietly stopped reading the reports. This one "
      "argues its own severity down, and that is the only reason it gets read. We now "
      "run a release cycle with one person where we needed four.",
-     "Chief Technology Officer", "Third-party logistics provider, Fusion SCM and Transportation Management",
-     "4 \u2192 1", "people per release cycle"),
+     "Chief Technology Officer", "Third-party logistics provider, Fusion SCM and Transportation Management"),
 
     ("fdd",
      "My architects are the constraint on every programme we run, and they were spending "
-     "their best hours producing first drafts. Moving them from writing documents to "
+     "their best hours producing first drafts \u2014 close to two weeks to get one FDD to a "
+     "reviewable state. That is now about two days. Moving them from writing documents to "
      "reviewing them returned capacity I had been trying to hire for eighteen months and "
      "had not found.",
-     "Chief Enterprise Architect", "Multi-brand retailer, Fusion ERP rollout",
-     "~2 weeks \u2192 ~2 days", "to a reviewable first FDD draft"),
+     "Chief Enterprise Architect", "Multi-brand retailer, Fusion ERP rollout"),
 
     ("security",
      "I have blocked vendors for less. The questions were the ordinary ones \u2014 which "
      "model, where does our data sit, what can it reach \u2014 and the answers were "
      "specific rather than reassuring. Keeping inference inside our own OCI tenancy is "
-     "what took this through review board instead of into a twelve-month exception.",
-     "Chief Information Security Officer", "Financial services group, Fusion ERP",
-     "Cleared first pass", "no security exception required"),
+     "what cleared this through review board on the first pass, instead of into the "
+     "twelve-month security-exception process every other vendor triggered.",
+     "Chief Information Security Officer", "Financial services group, Fusion ERP"),
 ]
 
 
@@ -241,13 +243,14 @@ def testimonials(depth, tag=None, title="What the people accountable for it say"
         f'<span class="tm-role">{role}</span>'
         f'<span class="tm-org">{org}</span>'
         f'</figcaption>'
-        f'<div class="tm-metric"><span class="tm-metric-n">{n}</span>'
-        f'<span class="tm-metric-l">{lbl}</span></div>'
         f'</figure>'
-        for _, q, role, org, n, lbl in items
+        for _, q, role, org in items
     )
-    draft = ("" if TESTIMONIALS_APPROVED else
-             '<div class="tm-draft">Draft wording — not yet cleared for external use.</div>')
+    # The on-page "draft wording" notice was removed from the rendered page
+    # 2026-09-18 per explicit request. This does NOT mean the quotes are
+    # cleared — TESTIMONIALS_APPROVED and the review-gate comment above
+    # TESTIMONIALS are still the actual authority on whether this content is
+    # safe to show a prospect; only the visible banner is gone.
     # A filtered band can hold one or two quotes. Without this the single card
     # sits in the first of three columns and reads as a broken grid.
     span = f" tm-grid-{min(len(items), 3)}"
@@ -263,7 +266,6 @@ def testimonials(depth, tag=None, title="What the people accountable for it say"
         estate instead of inventing a logo wall.
         <a href="{r}contact/">Ask for a reference call.</a></p>
     </div>
-    {draft}
     <div class="tm-grid{span}">{cards}</div>
   </div>
 </section>
