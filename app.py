@@ -10899,6 +10899,13 @@ async def serve_landing():
     would silently break every stylesheet and nav link on the page.
     """
     from fastapi.responses import FileResponse, RedirectResponse
+    # 2026-09-19: reverted the brief variant-c redirect (same day) -- the
+    # real oracle-ai-site hub (pages.py) already carries the Option C hero/
+    # positioning directly now, so "/" points at the real hub again rather
+    # than the separate variant-c/ draft folder. variant-c/ remains on disk,
+    # untouched, still reachable directly at
+    # /marketing/oracle-ai-site/variant-c/, pending a decision on porting
+    # its screenshot gallery and testimonial refresh into the real hub too.
     oracle_ai_site = static_dir / "marketing" / "oracle-ai-site" / "index.html"
     if oracle_ai_site.exists():
         # Explicit no-cache: a bare redirect response has no validator of its
@@ -10943,6 +10950,45 @@ async def serve_app(full_path: str = ""):
     """Authenticated SPA — serves index.html for all /app/* routes."""
     from fastapi.responses import FileResponse
     return FileResponse(str(static_dir / "index.html"), media_type="text/html", headers=_NO_CACHE_HEADERS)
+
+
+@app.get("/marketing/oracle-ai-site", include_in_schema=False)
+@app.get("/marketing/oracle-ai-site/{full_path:path}", include_in_schema=False)
+async def serve_oracle_ai_site(full_path: str = ""):
+    """Multi-page marketing site (build_site.py output) — no auth required.
+
+    Registered ahead of the catch-all StaticFiles mount below so it wins for
+    this subtree. Without this, every page here (release-validation/,
+    fdd-generation/, approach/, ...) fell through to the plain StaticFiles
+    mount, which sends no Cache-Control header at all — the same stale-copy
+    bug the `/` redirect's own comment already documents for this site, just
+    unfixed for every page below the root. A rebuilt page (`build_site.py`)
+    could sit on disk correctly while a browser kept serving last session's
+    cached HTML. Only *.html responses get the no-cache treatment here —
+    assets/site.css already cache-busts itself via its own ?v= query string,
+    and images/fonts should keep normal browser caching, so any other file
+    extension is served with default headers, unchanged from before.
+    """
+    from fastapi.responses import FileResponse
+
+    root = static_dir / "marketing" / "oracle-ai-site"
+    rel_path = full_path.strip("/")
+    target = (root / rel_path) if rel_path else root
+
+    if target.is_dir():
+        target = target / "index.html"
+
+    try:
+        target.relative_to(root)
+    except ValueError:
+        return Response(status_code=404)
+
+    if not target.exists() or not target.is_file():
+        return Response(status_code=404)
+
+    if target.suffix == ".html":
+        return FileResponse(str(target), media_type="text/html", headers=_NO_CACHE_HEADERS)
+    return FileResponse(str(target))
 
 
 if static_dir.exists():
