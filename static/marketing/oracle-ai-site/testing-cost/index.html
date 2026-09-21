@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@200;300;400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../assets/site.css?v=20260921b" />
+  <link rel="stylesheet" href="../assets/site.css?v=20260921d" />
 </head>
 <body>
 <nav class="nav">
@@ -45,57 +45,30 @@
     <div class="zone-head"><div class="section-eyebrow">Inputs</div><h2>What you're testing</h2><p>Every field below changes the result. Pick the process areas you actually run.</p></div>
     <div class="calc-shell" id="tc-calculator">
       <div class="calc-field">
-        <label class="calc-label">Oracle process areas in scope</label>
-        <div class="calc-checkbox-list" id="tc-scope"></div>
-        <div class="calc-help">Selecting more L1 process areas increases the computed script count and, in turn, every day figure below — not a flat per-module guess.</div>
+        <label class="calc-label">Which Oracle pillars do you run?</label>
+        <div class="calc-checkbox-list" id="tc-pillars"></div>
       </div>
       <div class="calc-row">
+        <div class="calc-field">
+          <label class="calc-label">How many modules total?</label>
+          <input class="calc-input" type="number" id="tc-modules" value="12" min="0" />
+          <div class="calc-help">Scales the computed script count against each selected pillar's real module total &mdash; more modules means more scripts, proportionally.</div>
+        </div>
         <div class="calc-field">
           <label class="calc-label">Do you run Payroll?</label>
           <div class="calc-toggle-group">
             <div class="calc-toggle" id="tc-payroll">No</div>
           </div>
-          <div class="calc-help">Payroll carries the highest test-density weight in the model (5 scripts per process, vs. 3-4 elsewhere) — toggling this actually adds or removes the Payroll process area above.</div>
-        </div>
-        <div class="calc-field">
-          <label class="calc-label">Coverage depth</label>
-          <select class="calc-select" id="tc-coverage">
-            <option value="full">Full coverage</option>
-            <option value="critical_path">Critical path only</option>
-            <option value="happy_path">Happy path only</option>
-          </select>
-        </div>
-      </div>
-      <div class="calc-row">
-        <div class="calc-field">
-          <label class="calc-label">Team experience</label>
-          <select class="calc-select" id="tc-experience">
-            <option value="expert">Expert</option>
-            <option value="experienced" selected>Experienced</option>
-            <option value="new">New to Oracle testing</option>
-          </select>
-        </div>
-        <div class="calc-field">
-          <label class="calc-label">SME availability</label>
-          <select class="calc-select" id="tc-sme">
-            <option value="good" selected>Good</option>
-            <option value="limited">Limited</option>
-            <option value="poor">Poor</option>
-          </select>
+          <div class="calc-help">Payroll carries the highest test-density weight in the model &mdash; toggling this selects HCM and applies that real weight.</div>
         </div>
       </div>
       <div class="calc-field">
-        <label class="calc-label">Test phases to include</label>
-        <div class="calc-toggle-group" style="gap:16px;">
-          <label style="display:flex;align-items:center;gap:8px;font-size:13.5px;"><input type="checkbox" id="tc-phase-sit" checked /> SIT</label>
-          <label style="display:flex;align-items:center;gap:8px;font-size:13.5px;"><input type="checkbox" id="tc-phase-e2e" checked /> E2E</label>
-          <label style="display:flex;align-items:center;gap:8px;font-size:13.5px;"><input type="checkbox" id="tc-phase-uat" checked /> UAT</label>
-        </div>
-      </div>
-      <div class="calc-field">
-        <label class="calc-label">Day rate (USD/day)</label>
-        <input class="calc-input" type="number" id="tc-rate" value="160" min="0" style="max-width:180px" />
-        <div class="calc-help">Seeded from the same default already used on this site's automation pricing page — edit it to your own blended rate. Changes cost, never effort.</div>
+        <label class="calc-label">Coverage depth</label>
+        <select class="calc-select" id="tc-coverage" style="max-width:280px;">
+          <option value="full">Full coverage</option>
+          <option value="critical_path">Critical path only</option>
+          <option value="happy_path">Happy path only</option>
+        </select>
       </div>
     </div>
   </div>
@@ -193,5 +166,5 @@
 </footer>
 </body>
 </html>
-<script src="../assets/estimation-model.js?v=20260921b"></script>
-<script src="../assets/testing-cost-calculator.js?v=20260921b"></script>
+<script src="../assets/estimation-model.js?v=20260921d"></script>
+<script src="../assets/testing-cost-calculator.js?v=20260921d"></script>

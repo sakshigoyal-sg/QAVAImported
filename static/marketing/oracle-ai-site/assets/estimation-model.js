@@ -37,6 +37,53 @@ const TAXONOMY_SUMMARY = {
 const PAYROLL_L0 = "Hire to Retire";
 const PAYROLL_L1 = "Rewards Lifecycle - Payroll";
 
+// ─── Pillar-simplified scope (2026-09-21) ──────────────────────────────────
+// Buyer-facing "which Oracle pillars do you run" is data/oracle_module_registry.json's
+// language (9 pillars, 125 real modules), which is NOT what calculate_estimation()
+// consumes (that's data/oracle_taxonomy.json's L0/L1 process chains — a different,
+// more technical taxonomy). This maps each pillar to the ONE L0 chain that is its
+// closest real match, so a pillar checkbox still drives the real engine (every L1
+// under the mapped L0 is included), rather than asking the buyer to pick L0/L1
+// process areas directly. Not every taxonomy L0 has a pillar (Acquire to Retire,
+// Lead to Order, Product Lifecycle Management, Risk and Compliance, Target to Lead
+// are real L0s with no clean 1:1 pillar equivalent) -- those simply aren't
+// reachable from the simplified picker, which is an acceptable narrowing, not a
+// fabrication.
+const PILLAR_TO_L0 = {
+  CX: "Request to Resolution",
+  EPM: "Plan to Perform",
+  Finance: "Record to Report",
+  HCM: "Hire to Retire",
+  Manufacturing: "Plan to Produce",
+  Platform: "Cloud Service Management",
+  Procurement: "Source to Pay",
+  Projects: "Project to Result",
+  SCM: "Order to Cash",
+};
+
+// Real per-pillar module counts, data/oracle_module_registry.json (125 modules
+// total across 9 pillars) -- generated via:
+//   python3 -c "import json; d=json.load(open('data/oracle_module_registry.json'));
+//   ... count modules per m['pillar']"
+// This is the denominator "number of modules you run" scales against: if a buyer
+// selects HCM (24 real modules) and says they run 8, the computed script count for
+// HCM's mapped scope is scaled by 8/24 -- a real ratio against a real registry
+// count, not an invented per-module constant.
+const PILLAR_MODULE_COUNTS = {
+  CX: 19, EPM: 3, Finance: 21, HCM: 24, Manufacturing: 6,
+  Platform: 14, Procurement: 9, Projects: 8, SCM: 21,
+};
+
+function pillarsToScope(selectedPillars) {
+  const scope = {};
+  selectedPillars.forEach((pillar) => {
+    const l0 = PILLAR_TO_L0[pillar];
+    if (!l0 || !TAXONOMY_SUMMARY[l0]) return;
+    scope[l0] = Object.keys(TAXONOMY_SUMMARY[l0].l1s);
+  });
+  return scope;
+}
+
 // ─── Effort benchmarks (core/estimation_engine.py:53-70, copied exactly) ────────
 const WRITE_MINS_AI = 2;
 const WRITE_MINS_MANUAL = 55;
@@ -298,5 +345,6 @@ if (typeof module !== "undefined" && module.exports) {
     calculateEstimation, TAXONOMY_SUMMARY, PAYROLL_L0, PAYROLL_L1,
     COVERAGE_MULTIPLIERS, SME_MULTIPLIERS, EXPERIENCE_MULTIPLIERS,
     WRITE_MINS_AI, WRITE_MINS_MANUAL, MINS_PER_DAY,
+    PILLAR_TO_L0, PILLAR_MODULE_COUNTS, pillarsToScope,
   };
 }

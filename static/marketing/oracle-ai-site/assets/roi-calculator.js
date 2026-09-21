@@ -8,18 +8,25 @@
  * anywhere in this repo (confirmed during planning), so each ships as an
  * editable day-band, seeded but never disguised as derived -- ASSUMPTION.
  * Results never blend the two tiers into one unlabeled number.
+ *
+ * Simplified 2026-09-21: scope picker is now pillars + module count (same
+ * mechanism as testing-cost-calculator.js, via estimation-model.js's
+ * pillarsToScope()), and team experience / SME availability / test phases /
+ * day rate are no longer asked -- each uses a fixed, documented default
+ * instead (see DEFAULT_* below), same rationale as the Testing Cost
+ * Calculator's own simplification.
  */
 (function () {
   function money(n) { return "$" + Math.round(n).toLocaleString("en-US"); }
   function daysFmt(n) { return (Math.round(n * 10) / 10).toLocaleString("en-US"); }
   function tier(cls, label) { return `<span class="tier-badge ${cls}">${label}</span>`; }
 
+  const DEFAULT_EXPERIENCE = "experienced";
+  const DEFAULT_SME = "good";
+  const DEFAULT_PHASES = ["sit", "e2e", "uat"];
+  const DEFAULT_RATE = 160; // same seed as automation-pricing.js's ap-rate default
+
   // ── Implementation activities: seeded, editable day bands ──────────────────
-  // Seed values are explicitly-labeled planning placeholders (this repo has no
-  // prior engagement data to source them from -- see the plan's own note on
-  // this). Every row is rendered with its low/high inputs live-editable; the
-  // model recalculates from whatever the viewer has in the fields, never the
-  // seed silently.
   const IMPL_ACTIVITIES = [
     { key: "assessment", label: "Assessment / Discovery", low: 8, high: 15, withLow: 3, withHigh: 6,
       note: "Config Workbook Review reads the current tenant and flags gaps." },
@@ -32,9 +39,9 @@
     { key: "config_migration", label: "Configuration Migration", low: 12, high: 25, withLow: 3, withHigh: 7,
       note: "Config Diffing — one workbook version compared against the next." },
     { key: "personalizations", label: "Personalizations / Extensions", low: 5, high: 15, withLow: 2, withHigh: 6,
-      note: "Scales with your personalization count below.", scalesWith: "personalizations" },
+      note: "Scales with your personalization count in Step 2.", scalesWith: "personalizations" },
     { key: "integrations", label: "Integrations", low: 8, high: 20, withLow: 4, withHigh: 10,
-      note: "Scales with your integration count below.", scalesWith: "integrations" },
+      note: "Scales with your integration count in Step 2.", scalesWith: "integrations" },
     { key: "reports", label: "Reports", low: 5, high: 12, withLow: 3, withHigh: 8,
       note: "No effort-days model exists for this in the platform today." },
     { key: "data_migration", label: "Data Migration / Validation", low: 10, high: 25, withLow: 6, withHigh: 15,
@@ -45,28 +52,44 @@
       note: "The ongoing Release Validation capability is real; this one-time go-live activity itself has no day-cost model." },
   ];
 
-  function buildScopePicker(container, prefix) {
-    const l0Names = Object.keys(TAXONOMY_SUMMARY);
-    container.innerHTML = l0Names.map((l0) => {
-      const l1s = TAXONOMY_SUMMARY[l0].l1s;
-      const rows = Object.keys(l1s).map((l1) => {
-        const id = `${prefix}-l1-${l0}-${l1}`.replace(/[^a-zA-Z0-9]/g, "_");
-        return `<label class="calc-checkbox-row" for="${id}">
-          <input type="checkbox" id="${id}" data-l0="${l0}" data-l1="${l1}" class="${prefix}-l1-check" />
-          <span>${l1} <span class="l3-count">(${l1s[l1]} processes)</span></span>
-        </label>`;
-      }).join("");
-      return `<div class="calc-l0-group"><div class="calc-l0-label">${l0}</div>${rows}</div>`;
+  function pillarLabel(p) {
+    return `${p} <span class="l3-count">(maps to ${PILLAR_TO_L0[p]}, ${PILLAR_MODULE_COUNTS[p]} real modules)</span>`;
+  }
+
+  function buildPillarPicker(container) {
+    container.innerHTML = Object.keys(PILLAR_TO_L0).map((p) => {
+      const id = `roi-pillar-${p}`;
+      return `<label class="calc-checkbox-row" for="${id}">
+        <input type="checkbox" id="${id}" data-pillar="${p}" class="roi-pillar-check" />
+        <span>${pillarLabel(p)}</span>
+      </label>`;
     }).join("");
   }
 
-  function readScope(container, prefix) {
-    const scope = {};
-    container.querySelectorAll(`.${prefix}-l1-check:checked`).forEach((cb) => {
-      const l0 = cb.dataset.l0, l1 = cb.dataset.l1;
-      (scope[l0] = scope[l0] || []).push(l1);
-    });
-    return scope;
+  function readSelectedPillars(container) {
+    return Array.from(container.querySelectorAll(".roi-pillar-check:checked")).map((cb) => cb.dataset.pillar);
+  }
+
+  function computeTesting(pillars, moduleCount, payrollOn, coverage) {
+    const scope = pillarsToScope(pillars);
+    if (payrollOn) {
+      const l1s = scope[PAYROLL_L0] || (scope[PAYROLL_L0] = []);
+      if (!l1s.includes(PAYROLL_L1)) l1s.push(PAYROLL_L1);
+    }
+    if (Object.keys(scope).length === 0) return null;
+
+    const base = {
+      selectedScope: scope, phases: DEFAULT_PHASES, coverage,
+      teamExperience: DEFAULT_EXPERIENCE, smeAvailability: DEFAULT_SME,
+    };
+    const natural = calculateEstimation({ ...base, aiAssisted: true });
+    const pillarSum = pillars.reduce((s, p) => s + (PILLAR_MODULE_COUNTS[p] || 0), 0);
+    const fraction = pillarSum > 0 && moduleCount > 0 ? moduleCount / pillarSum : 1;
+    const scaledScripts = Math.max(1, Math.round(natural.combined.totalScripts * fraction));
+
+    const withAI = calculateEstimation({ ...base, aiAssisted: true, manualScriptCount: scaledScripts });
+    const manual = calculateEstimation({ ...base, aiAssisted: false, manualScriptCount: scaledScripts });
+    return { withAI, manual };
   }
 
   function buildActivityRows() {
@@ -90,33 +113,23 @@
     const root = document.getElementById("roi-calculator");
     if (!root) return;
 
-    const scopeBox = root.querySelector("#roi-scope");
-    buildScopePicker(scopeBox, "roi");
-    ["Purchasing", "Payables"].forEach((l1) => {
-      const id = `roi-l1-Source to Pay-${l1}`.replace(/[^a-zA-Z0-9]/g, "_");
-      const cb = document.getElementById(id);
-      if (cb) cb.checked = true;
-    });
+    const pillarBox = root.querySelector("#roi-pillars");
+    buildPillarPicker(pillarBox);
+    ["HCM", "Finance"].forEach((p) => { const cb = document.getElementById(`roi-pillar-${p}`); if (cb) cb.checked = true; });
 
     root.querySelector("#roi-activity-rows").innerHTML = buildActivityRows();
 
     const els = {
       payroll: root.querySelector("#roi-payroll"),
       coverage: root.querySelector("#roi-coverage"),
-      experience: root.querySelector("#roi-experience"),
-      sme: root.querySelector("#roi-sme"),
-      rate: root.querySelector("#roi-rate"),
+      modules: root.querySelector("#roi-modules"),
       personalizations: root.querySelector("#roi-personalizations"),
       integrations: root.querySelector("#roi-integrations"),
-      phaseSit: root.querySelector("#roi-phase-sit"),
-      phaseE2e: root.querySelector("#roi-phase-e2e"),
-      phaseUat: root.querySelector("#roi-phase-uat"),
       out: document.getElementById("roi-output"),
     };
 
     // ── Step navigation (visual grouping only -- every field recalculates
-    // live regardless of which step is showing, so nothing is hidden behind
-    // "Next"). ──
+    // live regardless of which step is showing). ──
     const steps = Array.from(root.querySelectorAll(".calc-step"));
     const pills = Array.from(root.querySelectorAll(".calc-step-pill"));
     let current = 0;
@@ -138,40 +151,17 @@
     pills.forEach((p, idx) => p.addEventListener("click", () => showStep(idx)));
     showStep(0);
 
-    function setPayrollChecked(on) {
-      const cb = scopeBox.querySelector(`.roi-l1-check[data-l0="${PAYROLL_L0}"][data-l1="${PAYROLL_L1}"]`);
-      if (cb) cb.checked = on;
-    }
-    function isPayrollChecked() {
-      const cb = scopeBox.querySelector(`.roi-l1-check[data-l0="${PAYROLL_L0}"][data-l1="${PAYROLL_L1}"]`);
-      return cb ? cb.checked : false;
-    }
-
+    function isPayrollOn() { return els.payroll.classList.contains("on"); }
     els.payroll.addEventListener("click", () => {
-      const nowOn = !els.payroll.classList.contains("on");
+      const nowOn = !isPayrollOn();
       els.payroll.classList.toggle("on", nowOn);
       els.payroll.textContent = nowOn ? "Yes" : "No";
-      setPayrollChecked(nowOn);
+      if (nowOn) { const cb = document.getElementById("roi-pillar-HCM"); if (cb) cb.checked = true; }
       render();
     });
-    scopeBox.addEventListener("change", (e) => {
-      if (e.target.matches(".roi-l1-check")) {
-        els.payroll.classList.toggle("on", isPayrollChecked());
-        els.payroll.textContent = isPayrollChecked() ? "Yes" : "No";
-        render();
-      }
-    });
-    [els.coverage, els.experience, els.sme, els.rate, els.personalizations, els.integrations,
-     els.phaseSit, els.phaseE2e, els.phaseUat].forEach((el) => el.addEventListener("input", render));
+    pillarBox.addEventListener("change", render);
+    [els.coverage, els.modules, els.personalizations, els.integrations].forEach((el) => el.addEventListener("input", render));
     root.querySelector("#roi-activity-rows").addEventListener("input", render);
-
-    function currentPhases() {
-      const p = [];
-      if (els.phaseSit.checked) p.push("sit");
-      if (els.phaseE2e.checked) p.push("e2e");
-      if (els.phaseUat.checked) p.push("uat");
-      return p.length ? p : ["sit"];
-    }
 
     function readBands() {
       const bands = {};
@@ -183,12 +173,13 @@
     }
 
     function render() {
-      const scope = readScope(scopeBox, "roi");
-      if (Object.keys(scope).length === 0) {
-        els.out.innerHTML = `<div class="calc-result-card"><div class="calc-result-sub">Select at least one process area in Step 1 to see an estimate.</div></div>`;
+      const pillars = readSelectedPillars(pillarBox);
+      if (pillars.length === 0) {
+        els.out.innerHTML = `<div class="calc-result-card"><div class="calc-result-sub">Select at least one pillar in Step 1 to see an estimate.</div></div>`;
         return;
       }
-      const rate = Math.max(0, +els.rate.value || 0);
+      const moduleCount = Math.max(0, +els.modules.value || 0);
+      const rate = DEFAULT_RATE;
       const bands = readBands();
       const persCount = Math.max(0, +els.personalizations.value || 0);
       const intCount = Math.max(0, +els.integrations.value || 0);
@@ -220,14 +211,10 @@
         </div>`;
       }).join("");
 
-      const testBase = {
-        selectedScope: scope, phases: currentPhases(),
-        coverage: els.coverage.value, teamExperience: els.experience.value, smeAvailability: els.sme.value,
-      };
-      const testWith = calculateEstimation({ ...testBase, aiAssisted: true });
-      const testManual = calculateEstimation({ ...testBase, aiAssisted: false });
-      const testDaysWith = testWith.combined.totalDays;
-      const testDaysManual = testManual.combined.totalDays;
+      const testing = computeTesting(pillars, moduleCount, isPayrollOn(), els.coverage.value);
+      if (!testing) { els.out.innerHTML = ""; return; }
+      const testDaysWith = testing.withAI.combined.totalDays;
+      const testDaysManual = testing.manual.combined.totalDays;
 
       const totalLow = implLow + testDaysManual;
       const totalHigh = implHigh + testDaysManual;
@@ -278,7 +265,7 @@
             <div class="calc-band-total">${daysFmt(totalLow)}–${daysFmt(totalHigh)}d</div>
           </div>
           <div class="calc-band-row" style="grid-template-columns:1fr auto;">
-            <div class="calc-band-name">Indicative Cost</div>
+            <div class="calc-band-name">Indicative Cost <span class="calc-help" style="display:inline;">(at $${rate}/day)</span></div>
             <div class="calc-band-total">${money(totalLow * rate)}–${money(totalHigh * rate)}</div>
           </div>
         </div>
@@ -304,9 +291,8 @@
         <p class="calc-disclaimer">
           This is a planning estimate, not a quote. Every Implementation row above is an
           editable assumption with a seeded starting range — not sourced from a prior
-          InfoBeans engagement yet — while Testing is computed from your actual scope
-          selections. Edit any field, including the Implementation bands, and every total
-          recalculates.
+          InfoBeans engagement yet — while Testing is computed from your pillar and
+          module selections. Edit any field and every total recalculates.
         </p>
       `;
     }

@@ -388,57 +388,30 @@ def build_all(g):
     {zone("Inputs", "What you're testing", "Every field below changes the result. Pick the process areas you actually run.")}
     <div class="calc-shell" id="tc-calculator">
       <div class="calc-field">
-        <label class="calc-label">Oracle process areas in scope</label>
-        <div class="calc-checkbox-list" id="tc-scope"></div>
-        <div class="calc-help">Selecting more L1 process areas increases the computed script count and, in turn, every day figure below — not a flat per-module guess.</div>
+        <label class="calc-label">Which Oracle pillars do you run?</label>
+        <div class="calc-checkbox-list" id="tc-pillars"></div>
       </div>
       <div class="calc-row">
+        <div class="calc-field">
+          <label class="calc-label">How many modules total?</label>
+          <input class="calc-input" type="number" id="tc-modules" value="12" min="0" />
+          <div class="calc-help">Scales the computed script count against each selected pillar's real module total &mdash; more modules means more scripts, proportionally.</div>
+        </div>
         <div class="calc-field">
           <label class="calc-label">Do you run Payroll?</label>
           <div class="calc-toggle-group">
             <div class="calc-toggle" id="tc-payroll">No</div>
           </div>
-          <div class="calc-help">Payroll carries the highest test-density weight in the model (5 scripts per process, vs. 3-4 elsewhere) — toggling this actually adds or removes the Payroll process area above.</div>
-        </div>
-        <div class="calc-field">
-          <label class="calc-label">Coverage depth</label>
-          <select class="calc-select" id="tc-coverage">
-            <option value="full">Full coverage</option>
-            <option value="critical_path">Critical path only</option>
-            <option value="happy_path">Happy path only</option>
-          </select>
-        </div>
-      </div>
-      <div class="calc-row">
-        <div class="calc-field">
-          <label class="calc-label">Team experience</label>
-          <select class="calc-select" id="tc-experience">
-            <option value="expert">Expert</option>
-            <option value="experienced" selected>Experienced</option>
-            <option value="new">New to Oracle testing</option>
-          </select>
-        </div>
-        <div class="calc-field">
-          <label class="calc-label">SME availability</label>
-          <select class="calc-select" id="tc-sme">
-            <option value="good" selected>Good</option>
-            <option value="limited">Limited</option>
-            <option value="poor">Poor</option>
-          </select>
+          <div class="calc-help">Payroll carries the highest test-density weight in the model &mdash; toggling this selects HCM and applies that real weight.</div>
         </div>
       </div>
       <div class="calc-field">
-        <label class="calc-label">Test phases to include</label>
-        <div class="calc-toggle-group" style="gap:16px;">
-          <label style="display:flex;align-items:center;gap:8px;font-size:13.5px;"><input type="checkbox" id="tc-phase-sit" checked /> SIT</label>
-          <label style="display:flex;align-items:center;gap:8px;font-size:13.5px;"><input type="checkbox" id="tc-phase-e2e" checked /> E2E</label>
-          <label style="display:flex;align-items:center;gap:8px;font-size:13.5px;"><input type="checkbox" id="tc-phase-uat" checked /> UAT</label>
-        </div>
-      </div>
-      <div class="calc-field">
-        <label class="calc-label">Day rate (USD/day)</label>
-        <input class="calc-input" type="number" id="tc-rate" value="160" min="0" style="max-width:180px" />
-        <div class="calc-help">Seeded from the same default already used on this site's automation pricing page — edit it to your own blended rate. Changes cost, never effort.</div>
+        <label class="calc-label">Coverage depth</label>
+        <select class="calc-select" id="tc-coverage" style="max-width:280px;">
+          <option value="full">Full coverage</option>
+          <option value="critical_path">Critical path only</option>
+          <option value="happy_path">Happy path only</option>
+        </select>
       </div>
     </div>
   </div>
@@ -488,23 +461,36 @@ def build_all(g):
 </noscript>
 <section class="offer-zone">
   <div class="section-inner">
-    {zone("Inputs", "Four steps, not one long form", "Every field changes the result below, whichever step you're on.")}
+    {zone("Inputs", "Three steps, not one long form", "Every field changes the result below, whichever step you're on.")}
     <div class="calc-shell" id="roi-calculator">
       <div class="calc-steps-nav">
         <div class="calc-step-pill">1. Oracle Scope</div>
         <div class="calc-step-pill">2. Implementation Complexity</div>
-        <div class="calc-step-pill">3. Testing Profile</div>
-        <div class="calc-step-pill">4. Cost Assumptions</div>
+        <div class="calc-step-pill">3. Cost Assumptions</div>
       </div>
 
       <div class="calc-step">
         <div class="calc-field">
-          <label class="calc-label">Oracle process areas in scope</label>
-          <div class="calc-checkbox-list" id="roi-scope"></div>
+          <label class="calc-label">Which Oracle pillars do you run?</label>
+          <div class="calc-checkbox-list" id="roi-pillars"></div>
+        </div>
+        <div class="calc-row">
+          <div class="calc-field">
+            <label class="calc-label">How many modules total?</label>
+            <input class="calc-input" type="number" id="roi-modules" value="12" min="0" />
+          </div>
+          <div class="calc-field">
+            <label class="calc-label">Do you run Payroll?</label>
+            <div class="calc-toggle-group"><div class="calc-toggle" id="roi-payroll">No</div></div>
+          </div>
         </div>
         <div class="calc-field">
-          <label class="calc-label">Do you run Payroll?</label>
-          <div class="calc-toggle-group"><div class="calc-toggle" id="roi-payroll">No</div></div>
+          <label class="calc-label">Coverage depth</label>
+          <select class="calc-select" id="roi-coverage" style="max-width:280px;">
+            <option value="full">Full coverage</option>
+            <option value="critical_path">Critical path only</option>
+            <option value="happy_path">Happy path only</option>
+          </select>
         </div>
       </div>
 
@@ -524,52 +510,9 @@ def build_all(g):
       </div>
 
       <div class="calc-step">
-        <div class="calc-row">
-          <div class="calc-field">
-            <label class="calc-label">Coverage depth</label>
-            <select class="calc-select" id="roi-coverage">
-              <option value="full">Full coverage</option>
-              <option value="critical_path">Critical path only</option>
-              <option value="happy_path">Happy path only</option>
-            </select>
-          </div>
-          <div class="calc-field">
-            <label class="calc-label">Team experience</label>
-            <select class="calc-select" id="roi-experience">
-              <option value="expert">Expert</option>
-              <option value="experienced" selected>Experienced</option>
-              <option value="new">New to Oracle testing</option>
-            </select>
-          </div>
-        </div>
-        <div class="calc-row">
-          <div class="calc-field">
-            <label class="calc-label">SME availability</label>
-            <select class="calc-select" id="roi-sme">
-              <option value="good" selected>Good</option>
-              <option value="limited">Limited</option>
-              <option value="poor">Poor</option>
-            </select>
-          </div>
-          <div class="calc-field">
-            <label class="calc-label">Test phases to include</label>
-            <div class="calc-toggle-group" style="gap:16px;">
-              <label style="display:flex;align-items:center;gap:8px;font-size:13.5px;"><input type="checkbox" id="roi-phase-sit" checked /> SIT</label>
-              <label style="display:flex;align-items:center;gap:8px;font-size:13.5px;"><input type="checkbox" id="roi-phase-e2e" checked /> E2E</label>
-              <label style="display:flex;align-items:center;gap:8px;font-size:13.5px;"><input type="checkbox" id="roi-phase-uat" checked /> UAT</label>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="calc-step">
-        <div class="calc-field">
-          <label class="calc-label">Day rate (USD/day)</label>
-          <input class="calc-input" type="number" id="roi-rate" value="160" min="0" style="max-width:180px" />
-        </div>
         <div class="calc-field">
           <label class="calc-label">Implementation activity day bands (editable)</label>
-          <div class="calc-help" style="margin-bottom:10px;">Seeded planning ranges, not sourced from a prior engagement yet. Edit any field — the result recalculates immediately, on this step or any other.</div>
+          <div class="calc-help" style="margin-bottom:10px;">Seeded planning ranges, not sourced from a prior engagement yet. Edit any field — the result recalculates immediately, on this step or any other. Cost figures use an indicative $160/day rate.</div>
           <div id="roi-activity-rows"></div>
         </div>
       </div>
