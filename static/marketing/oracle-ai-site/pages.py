@@ -145,11 +145,12 @@ def build_all(g):
     #     shared testimonials(0)/TESTIMONIALS, which carries the same
     #     TESTIMONIALS_APPROVED = False gate in build_site.py; that gate is
     #     still open and unrelated to this change.
-    # The 9,000+/3,000+ library figures back every phase, not just testing —
-    # Release Validation's regression reuses the same library and FDD's own
-    # generation draws on the same proven-pattern base — so the same proof
-    # line renders on all three cards, and again on each phase's own page.
-    LIBRARY_PROOF = "9,000+ strong script library &middot; 3,000+ pre-automated test scripts"
+    # 2026-09-22, reverted the identical "9,000+/3,000+" line under all three
+    # cards -- direct feedback: repeating the exact same fact verbatim three
+    # times reads as copy-paste filler, not three considered cards, and the
+    # figure is specifically a testing-library stat, not something Release
+    # Validation or FDD Generation actually draw on. It now lives in exactly
+    # one place, the Fusion Testing page, where it is the operative fact.
     caps = [
         ("implementation-testing", "Fusion Testing",
          "We plan coverage against every Oracle pillar, then pull proven scripts from our "
@@ -173,7 +174,6 @@ def build_all(g):
         f'<div class="hero-preview-desc">{d}</div>'
         f'<div class="hero-preview-num">{n}</div>'
         f'<div class="hero-preview-num-label">{lbl}</div>'
-        f'<div class="hero-preview-proof">{LIBRARY_PROOF}</div>'
         f'</a>'
         for s, t, d, n, lbl in caps
     )
@@ -207,7 +207,7 @@ def build_all(g):
     # Category comparison, not a named-competitor one: this site's own rule
     # (see the module docstring) is that no competitor is named, so the two
     # left columns are categories a technical evaluator would already
-    # recognize -- record-and-playback tools and rules-based test managers --
+    # recognize -- record-and-playback tools and test management platforms --
     # rather than Opkey/ATP/Provar/Functionize by name. Every InfoBeans row is
     # a capability already claimed elsewhere on this site (self-healing,
     # taxonomy-driven coverage, script library size, failure classification),
@@ -233,7 +233,7 @@ def build_all(g):
     )
     competitive_positioning = f"""<div class="compet-grid">
   <table class="compet-table">
-    <thead><tr><th></th><th>Record-and-playback tools</th><th>Rules-based test managers</th><th class="compet-us">InfoBeans {g["PRODUCT"]}</th></tr></thead>
+    <thead><tr><th></th><th>Record-and-playback tools</th><th>Test management platforms</th><th class="compet-us">InfoBeans {g["PRODUCT"]}</th></tr></thead>
     <tbody>{compet_rows_html}</tbody>
   </table>
 </div>
@@ -292,7 +292,7 @@ def build_all(g):
 
 <section class="offer-zone">
   <div class="section-inner">
-    {zone("Competitive positioning", "Where this sits next to what you already evaluate", "Record-and-playback tools and rules-based test managers solve a different problem. We do not name any by name here, but if you are choosing between categories, this is the comparison to run.")}
+    {zone("Competitive positioning", "Where this sits next to what you already evaluate", "Record-and-playback tools and test management platforms solve a different problem. We do not name any by name here, but if you are choosing between categories, this is the comparison to run.")}
     {competitive_positioning}
   </div>
 </section>
@@ -371,8 +371,7 @@ def build_all(g):
             anchor_id="config-review",
             reverse=True),
         feature_row("play", "03 &middot; Test &amp; Automate", "Coverage planned, scripts pulled from the library first",
-            "Coverage is planned against your configured modules from the same taxonomy the FDD used. Matching scripts come from the automation library before anything is generated, and the suite runs unattended overnight."
-            + library_proof_strip(),
+            "Coverage is planned against your configured modules from the same taxonomy the FDD used. Matching scripts come from the automation library before anything is generated, and the suite runs unattended overnight.",
             stat=("60%", "overall testing effort reduction"),
             media="../assets/product-implementation-view.png",
             media_cap="Product interface. Figures are representative of a mid-sized Fusion implementation rather than a specific client."),
@@ -718,7 +717,6 @@ def build_all(g):
           <div class="num">70%</div>
           <div class="label">faster release impact review</div>
         </div>
-        {library_proof_strip()}
       </div>
       <div class="orbit">
         <div class="orbit-ring"></div>
@@ -798,7 +796,6 @@ def build_all(g):
       <div class="num">85%</div>
       <div class="label">faster first FDD draft</div>
     </div>
-    {library_proof_strip()}
     <div class="lane lane-old">
       <div class="lane-tag">Manual, today</div>
       <div class="lane-steps">

@@ -1498,17 +1498,11 @@ section { padding: var(--band-y) var(--band-x); }
   font-size: 13px; font-weight: 400; text-align: center;
   min-height: 0; margin-top: 4px; line-height: 1.5;
 }
-.hero-preview-proof {
-  display: flex; justify-content: center; gap: 14px; flex-wrap: wrap;
-  font-size: 11.5px; font-weight: 500; color: var(--text-2);
-  text-align: center; margin-top: 14px; padding-top: 12px;
-  border-top: 1px dashed var(--border);
-}
-
-/* Shared 9,000+/3,000+ automation-library proof line — appears on every
-   phase page (see pages.py::library_proof_strip()), not just on Fusion
-   Testing, since the same library backs regression reuse and FDD drafting
-   too. */
+/* 9,000+/3,000+ automation-library proof line (pages.py::library_proof_strip()).
+   2026-09-22: pulled off the hub cards and the Release Validation/FDD pages —
+   repeating the identical fact under all three read as copy-paste filler,
+   and the figure is specifically a testing-library stat. Lives in exactly
+   one place now: the Fusion Testing page. */
 .lib-proof-strip {
   display: flex; gap: 22px; flex-wrap: wrap;
   margin: 4px 0 20px;
