@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --red:#ea1b3d; --red-dark:#c4162f; --red-bg:#fff0f3; --red-soft:#ffd0d8;
+  --ink:#2f2f39; --text:#373742; --text-2:#676775; --text-3:#9a9aa8;
+  --border:#e5e7eb; --border-soft:#f0f0f5;
+  --page:#f7f7fa; --white:#fff;
+  --green:#15803d; --green-bg:#e9f7ee;
+  --amber:#b45309; --amber-bg:#fef3c7;
+  --charcoal:#2f2f39;
+}
+body{font-family:'Lexend',-apple-system,sans-serif;background:var(--white);width:1760px;height:742px;display:flex;overflow:hidden;color:var(--text)}
+.side{width:252px;background:var(--ink);flex:0 0 252px;display:flex;flex-direction:column;padding:22px 0}
+.brand{padding:0 22px 26px;display:flex;align-items:center;gap:11px}
+.brand-mark{font-size:21px;font-weight:700;color:#fff;letter-spacing:-.02em}
+.brand-mark span{background:linear-gradient(90deg,#fff 0%,#fff 50%,var(--red) 50%,var(--red) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand-sub{font-size:8.5px;letter-spacing:.16em;color:rgba(255,255,255,.42);line-height:1.5;text-transform:uppercase;border-left:1px solid rgba(255,255,255,.16);padding-left:11px}
+.nav-grp{font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.3);padding:0 22px;margin:16px 0 7px;font-weight:600}
+.n{display:flex;align-items:center;gap:12px;padding:9px 22px;font-size:13.5px;color:rgba(255,255,255,.66);font-weight:300}
+.n.on{background:rgba(255,255,255,.07);color:#fff;font-weight:500;border-left:3px solid var(--red);padding-left:19px}
+.n i{width:15px;height:15px;border:1.4px solid currentColor;border-radius:3px;opacity:.75;flex:0 0 15px}
+.n.on i{border-color:var(--red);opacity:1}
+.side-foot{margin-top:auto;padding:16px 22px 0;border-top:1px solid rgba(255,255,255,.09);display:flex;align-items:center;gap:10px}
+.av{width:31px;height:31px;border-radius:50%;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600}
+.who{font-size:12.5px;color:#fff;font-weight:500;line-height:1.3}
+.who small{display:block;font-size:10.5px;color:rgba(255,255,255,.4);font-weight:300}
+.main{flex:1;display:flex;flex-direction:column;background:var(--page);min-width:0}
+.top{height:58px;background:var(--white);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px;padding:0 26px;flex:0 0 58px}
+.sel{display:flex;align-items:center;gap:9px;border:1px solid var(--border);border-radius:4px;padding:7px 13px;font-size:12.5px;background:var(--white)}
+.sel b{font-weight:500;color:var(--text)}
+.sel em{font-style:normal;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--text-3);font-weight:600}
+.pill-ok{display:flex;align-items:center;gap:7px;border:1px solid #cfe9d8;background:var(--green-bg);color:var(--green);border-radius:4px;padding:7px 13px;font-size:12.5px;font-weight:500}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--green)}
+.search{margin-left:auto;display:flex;align-items:center;justify-content:space-between;width:250px;border:1px solid var(--border);border-radius:4px;padding:7px 12px;font-size:12.5px;color:var(--text-3)}
+.kbd{font-size:10.5px;border:1px solid var(--border);border-radius:3px;padding:1px 5px;color:var(--text-3)}
+.body{padding:24px 30px;overflow:hidden}
+.eyebrow{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--red);font-weight:600}
+.h1row{display:flex;align-items:flex-end;justify-content:space-between;margin:7px 0 3px}
+h1{font-size:27px;font-weight:600;letter-spacing:-.02em;color:var(--ink)}
+.sub{font-size:13px;color:var(--text-2);font-weight:300}
+.btns{display:flex;gap:9px}
+.btn{border-radius:3px;padding:9px 17px;font-size:13px;font-weight:500}
+.btn-r{background:var(--red);color:#fff}
+.btn-o{border:1px solid var(--border);color:var(--text-2);background:var(--white)}
+.meta{background:var(--white);border:1px solid var(--border);border-radius:5px;padding:16px 20px;margin-top:17px;display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.meta div span{display:block;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--text-3);font-weight:600;margin-bottom:4px}
+.meta div b{font-size:13px;font-weight:500;color:var(--text)}
+/* ── Estimate layout: a comparison bar-chart body instead of the
+   donut+table language used on the other product screens, paired with a
+   dark summary strip -- closer in spirit to the site's own ROI calculator,
+   presented here as the in-product screen behind it. ── */
+.split2{display:grid;grid-template-columns:1.6fr 1fr;gap:15px;margin-top:16px}
+.panel{background:var(--white);border:1px solid var(--border);border-radius:5px;padding:18px 20px}
+.ph{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.ph b{font-size:13.5px;font-weight:600;color:var(--ink)}
+.ph a{font-size:11.5px;color:var(--red);font-weight:500}
+.legend{display:flex;gap:16px;font-size:11px;color:var(--text-2);margin-bottom:14px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:9px;height:9px;border-radius:2px;display:inline-block}
+.brow{display:grid;grid-template-columns:170px 1fr;align-items:center;gap:12px;margin-bottom:13px}
+.brow .k{font-size:12px;color:var(--text-2);font-weight:400}
+.btrack{position:relative;height:20px;background:var(--border-soft);border-radius:4px;overflow:hidden}
+.btrack .without{position:absolute;top:0;left:0;height:100%;background:#cfd1db;border-radius:4px}
+.btrack .with{position:absolute;top:0;left:0;height:100%;background:var(--red);border-radius:4px}
+.btrack .lab{position:absolute;top:50%;transform:translateY(-50%);font-size:10px;font-weight:600;color:var(--ink)}
+.summary{background:var(--charcoal);color:#fff;border-radius:5px;padding:20px}
+.summary .lab{font-size:10px;letter-spacing:.11em;text-transform:uppercase;color:rgba(255,255,255,.55);font-weight:600}
+.summary .big{font-size:36px;font-weight:700;letter-spacing:-.02em;margin-top:8px}
+.summary .cap{font-size:11.5px;color:rgba(255,255,255,.6);font-weight:300;margin-top:4px}
+.sumrow{display:flex;justify-content:space-between;padding:11px 0;border-top:1px solid rgba(255,255,255,.12);font-size:12px}
+.sumrow b{font-weight:600}
+.tierbadge{display:inline-block;font-size:9.5px;font-weight:700;border-radius:3px;padding:2px 7px;text-transform:uppercase;letter-spacing:.03em}
+.tierbadge.assume{background:rgba(255,255,255,.12);color:rgba(255,255,255,.8)}
+</style>
+</head>
+<body>
+
+<div class="side">
+  <div class="brand">
+    <div class="brand-mark">Inf<span>o</span>Beans</div>
+    <div class="brand-sub">Oracle AI<br/>Assistant</div>
+  </div>
+  <div class="nav-grp">Implementation</div>
+  <div class="n"><i></i>Project Overview</div>
+  <div class="n"><i></i>Test Generation</div>
+  <div class="n"><i></i>Test Management</div>
+  <div class="n"><i></i>Automation</div>
+  <div class="nav-grp">Release</div>
+  <div class="n"><i></i>Release Assurance</div>
+  <div class="n"><i></i>Impact Analysis</div>
+  <div class="nav-grp">Plan</div>
+  <div class="n on"><i></i>Effort Estimation</div>
+  <div class="n"><i></i>Configuration Review</div>
+  <div class="n"><i></i>Process Map</div>
+  <div class="side-foot">
+    <div class="av">IA</div>
+    <div class="who">InfoBeans Admin<small>Test Lead</small></div>
+  </div>
+</div>
+
+<div class="main">
+  <div class="top">
+    <div class="sel"><em>Project</em><b>Oracle HCM &amp; Finance Transformation</b></div>
+    <div class="sel"><em>Scope</em><b>Financials + Procurement</b></div>
+    <div class="pill-ok"><span class="dot"></span>Sized from taxonomy + delivery constants</div>
+    <div class="search"><span>Search pages and actions</span><span class="kbd">&#8984;K</span></div>
+  </div>
+
+  <div class="body">
+    <div class="eyebrow">Effort Estimation</div>
+    <div class="h1row">
+      <h1>Financials + Procurement testing push</h1>
+      <div class="btns">
+        <div class="btn btn-o">Adjust scope</div>
+        <div class="btn btn-r">Send to steering committee</div>
+      </div>
+    </div>
+    <div class="sub">A planning input for your steering committee, sized from the same Oracle process taxonomy the rest of the platform uses.</div>
+
+    <div class="meta">
+      <div><span>Client</span><b>InfoBeans GBU</b></div>
+      <div><span>Modules in scope</span><b>Financials, Procurement</b></div>
+      <div><span>Coverage depth</span><b>Full coverage</b></div>
+      <div><span>Team experience</span><b>Experienced</b></div>
+      <div><span>Day rate basis</span><b>$160/day, indicative</b></div>
+      <div><span>Sized</span><b>Today, 10:12</b></div>
+    </div>
+
+    <div class="split2">
+      <div class="panel">
+        <div class="ph"><b>Effort by activity</b><a>Edit assumptions &rarr;</a></div>
+        <div class="legend"><span><i style="background:#cfd1db"></i>Without InfoBeans</span><span><i style="background:var(--red)"></i>With InfoBeans</span></div>
+        <div class="brow"><div class="k">Assessment / Discovery</div><div class="btrack"><div class="without" style="width:88%"></div><div class="with" style="width:35%"></div></div></div>
+        <div class="brow"><div class="k">Requirements / FDD</div><div class="btrack"><div class="without" style="width:100%"></div><div class="with" style="width:40%"></div></div></div>
+        <div class="brow"><div class="k">Configuration review</div><div class="btrack"><div class="without" style="width:70%"></div><div class="with" style="width:18%"></div></div></div>
+        <div class="brow"><div class="k">Test design &amp; scripting</div><div class="btrack"><div class="without" style="width:95%"></div><div class="with" style="width:22%"></div></div></div>
+        <div class="brow"><div class="k">Execution</div><div class="btrack"><div class="without" style="width:60%"></div><div class="with" style="width:30%"></div></div></div>
+        <div class="brow"><div class="k">Go-live validation</div><div class="btrack"><div class="without" style="width:38%"></div><div class="with" style="width:20%"></div></div></div>
+      </div>
+      <div class="summary">
+        <div class="lab">Total effort, with InfoBeans</div>
+        <div class="big">61&ndash;97 days</div>
+        <div class="cap">vs. 151&ndash;225 days without &mdash; illustrative planning range</div>
+        <div class="sumrow"><span>Indicative cost <span class="tierbadge assume">at $160/day</span></span><b>$9,760&ndash;$15,520</b></div>
+        <div class="sumrow"><span>Testing effort</span><b>Computed</b></div>
+        <div class="sumrow"><span>Implementation effort</span><b>Assumption</b></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

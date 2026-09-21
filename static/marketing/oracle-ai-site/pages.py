@@ -279,12 +279,16 @@ def build_all(g):
     # review and diff, and claiming live tenant connectivity would be the
     # confident-invention failure mode this whole site otherwise refuses to
     # ship (see the Approach page's "Grounded, or it does not answer").
-    # The five stages, as rich alternating feature-rows
-    # requested 2026-09-21 -- real/illustrative screenshots where we have one
-    # (Requirements & Design and Go-Live use the honestly-labeled "in
-    # development" screens already on this site; Test & Automate uses the one
-    # genuinely live product screen), text-only rows where we don't
-    # (Configuration Review, Estimation -- no fabricated screenshot).
+    # The five stages, as rich alternating feature-rows requested 2026-09-21.
+    # Every stage now carries a screenshot -- Configuration Review and
+    # Estimate & Plan previously had none, flagged directly as a gap
+    # ("screenshot missing for 2 stages") along with the three that existed
+    # reading as too visually similar to each other. All five illustrative
+    # screens now use genuinely different layouts (a document outline tree,
+    # a workbook diff view, a quarterly release timeline, a bar-chart effort
+    # comparison) instead of variations on the same donut+table template, so
+    # browsing stage to stage doesn't feel like the same picture recurring.
+    # Test & Automate keeps the one genuinely live product screen, unchanged.
     impl_feature_rows = "".join([
         feature_row("doc", "01 &middot; Requirements &amp; Design", "Requirements in, a structured FDD out",
             "Every section of the generated FDD traces back to the requirement that produced it, on your own document templates &mdash; your SME reviews it line by line instead of drafting from a blank page.",
@@ -293,16 +297,21 @@ def build_all(g):
             media_cap="FDD Generation. In development &mdash; this screen shows the direction, not a shipped feature."),
         feature_row("check", "02 &middot; Configuration Review", "Configuration review, not just test review",
             "The platform reviews your Fusion configuration workbook against known-good patterns and flags gaps before that configuration ever reaches a test script. It is not connected to a live DEV, TEST or PROD tenant &mdash; what it does today is review and diff the workbooks you give it, and one version can be compared against the next.",
-            anchor_id="config-review"),
+            media="../assets/variant-config-review-view.png",
+            media_cap="Configuration Review. In development &mdash; this screen shows the direction, not a shipped feature.",
+            anchor_id="config-review",
+            reverse=True),
         feature_row("play", "03 &middot; Test &amp; Automate", "Coverage planned, scripts pulled from the library first",
             "Coverage is planned against your configured modules from the same taxonomy the FDD used. Matching scripts come from the automation library before anything is generated, and the suite runs unattended overnight.",
             stat=("90%", "less time writing test scripts by hand"),
             media="../assets/product-implementation-view.png",
-            media_cap="Product interface. Figures are representative of a mid-sized Fusion implementation rather than a specific client.",
-            reverse=True),
+            media_cap="Product interface. Figures are representative of a mid-sized Fusion implementation rather than a specific client."),
         feature_row("chart", "04 &middot; Estimate &amp; Plan", "Effort sized before you commit the team",
             "Effort for a testing or configuration push is estimated from the same Oracle process taxonomy the rest of the platform uses, combined with delivery constants tuned from real engagements. A planning input for your steering committee, not a contractual commitment.",
-            anchor_id="estimation"),
+            media="../assets/variant-estimate-view.png",
+            media_cap="Effort Estimation. In development &mdash; this screen shows the direction, not a shipped feature.",
+            anchor_id="estimation",
+            reverse=True),
         feature_row("cycle", "05 &middot; Go-Live &amp; Every Release", "Hypercare, then every quarterly release after it",
             "Automated checks keep running against the live system through hypercare, not just at go-live. Every quarterly release after that gets read and mapped to the modules you actually run before anyone opens a ticket.",
             stat=("70%", "faster release impact review"),

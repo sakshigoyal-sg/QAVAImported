@@ -113,6 +113,26 @@ td.nm{color:var(--text);font-weight:400}
 .tr .track{flex:1;height:7px;border-radius:4px;background:var(--border-soft);overflow:hidden}
 .tr .track i{display:block;height:100%}
 .tr .v{font-size:11.5px;font-weight:600;color:var(--text);width:16px;text-align:right}
+/* ── Release timeline: the genuinely different centerpiece for this
+   screen's right panel, replacing a second table/bar-list with a
+   quarterly-cadence strip -- distinct from every other product screen. ── */
+.timeline{display:flex;flex-direction:column;gap:0;margin-top:2px}
+.trow{display:flex;gap:13px;position:relative;padding-bottom:20px}
+.trow:last-child{padding-bottom:0}
+.trow .rail{display:flex;flex-direction:column;align-items:center;flex:0 0 14px}
+.trow .dot2{width:12px;height:12px;border-radius:50%;background:var(--border);border:2px solid var(--white);box-shadow:0 0 0 1px var(--border);flex:0 0 12px}
+.trow .line{width:2px;flex:1;background:var(--border);margin-top:2px}
+.trow:last-child .line{display:none}
+.trow.now .dot2{background:var(--red);box-shadow:0 0 0 1px var(--red)}
+.trow.done .dot2{background:var(--green);box-shadow:0 0 0 1px var(--green)}
+.trow .content{flex:1;padding-top:-2px}
+.trow .rel{font-size:12.5px;font-weight:600;color:var(--ink)}
+.trow.now .rel{color:var(--red)}
+.trow .rd{font-size:11px;color:var(--text-2);font-weight:300;margin-top:1px}
+.trow .stat{display:inline-block;margin-top:5px;font-size:10px;font-weight:600;border-radius:20px;padding:2px 8px}
+.trow.done .stat{background:var(--green-bg);color:var(--green)}
+.trow.now .stat{background:var(--red-bg);color:var(--red)}
+.trow.next .stat{background:var(--border-soft);color:var(--text-2)}
 </style>
 </head>
 <body>
@@ -222,16 +242,24 @@ td.nm{color:var(--text);font-weight:400}
         </table>
       </div>
       <div class="panel">
-        <div class="ph"><b>Where the effort is</b><a>Baselines &rarr;</a></div>
-        <div class="tr"><span class="k">Financials</span><span class="track"><i style="width:82%;background:var(--red)"></i></span><span class="v">14</span></div>
-        <div class="tr"><span class="k">Procurement</span><span class="track"><i style="width:53%;background:#7c1fa8"></i></span><span class="v">9</span></div>
-        <div class="tr"><span class="k">HCM</span><span class="track"><i style="width:47%;background:#4646a0"></i></span><span class="v">8</span></div>
-        <div class="tr"><span class="k">SCM</span><span class="track"><i style="width:35%;background:#0f766e"></i></span><span class="v">6</span></div>
-        <div class="tr"><span class="k">Redwood UI</span><span class="track"><i style="width:24%;background:var(--amber)"></i></span><span class="v">4</span></div>
-        <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border)">
-          <div class="ph" style="margin-bottom:9px"><b style="font-size:12.5px">Regression suite</b></div>
-          <div class="tr"><span class="k">Reused, unchanged</span><span class="track g"><i style="width:78%;background:var(--green)"></i></span><span class="v">340</span></div>
-          <div class="tr"><span class="k">Needs a new case</span><span class="track"><i style="width:21%;background:var(--text-3)"></i></span><span class="v">96</span></div>
+        <div class="ph"><b>Quarterly cadence</b><a>Release history &rarr;</a></div>
+        <div class="timeline">
+          <div class="trow done">
+            <div class="rail"><div class="dot2"></div><div class="line"></div></div>
+            <div class="content"><div class="rel">26B &middot; Feb 2026</div><div class="rd">48 features read, 340 regression cases reused</div><div class="stat">Verified</div></div>
+          </div>
+          <div class="trow now">
+            <div class="rail"><div class="dot2"></div><div class="line"></div></div>
+            <div class="content"><div class="rel">26C &middot; May 2026</div><div class="rd">51 features read, 6 changes awaiting sign-off</div><div class="stat">In review</div></div>
+          </div>
+          <div class="trow next">
+            <div class="rail"><div class="dot2"></div><div class="line"></div></div>
+            <div class="content"><div class="rel">26D &middot; Aug 2026</div><div class="rd">Readiness document not yet published by Oracle</div><div class="stat">Not started</div></div>
+          </div>
+          <div class="trow next">
+            <div class="rail"><div class="dot2"></div></div>
+            <div class="content"><div class="rel">26E &middot; Nov 2026</div><div class="rd">Next in the standing quarterly cycle</div><div class="stat">Not started</div></div>
+          </div>
         </div>
       </div>
     </div>
