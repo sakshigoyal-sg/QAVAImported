@@ -47,8 +47,10 @@ def feature_row(icon, eyebrow, title, desc, stat=None, media=None, media_cap=Non
         if stat else ""
     )
     text_html = f"""<div class="feature-row-text">
-      <div class="feature-icon">{ICONS[icon]}</div>
-      <div class="section-eyebrow">{eyebrow}</div>
+      <div class="feature-row-kicker">
+        <div class="feature-icon">{ICONS[icon]}</div>
+        <div class="section-eyebrow" style="margin:0">{eyebrow}</div>
+      </div>
       <div class="feature-row-title">{title}</div>
       <div class="feature-row-desc">{desc}</div>
       {stat_html}
@@ -75,30 +77,35 @@ def feature_row(icon, eyebrow, title, desc, stat=None, media=None, media_cap=Non
 # 23 (data/integration_catalog.json real touchpoints, core/integration_status.py
 # / ADR-081), $500K (the CFO testimonial already live in TESTIMONIALS below).
 # The other three are qualitative on purpose — no measured baseline exists
-# for them yet, and an unmeasured number doesn't get a stat tile here.
+# for them yet. All six cards now read the same way (heading + body, no giant
+# stat tile) -- previously only 3 of 6 carried a big standalone digit, which
+# read as an inconsistent grid rather than six examples of the same thing,
+# and made "23" look like an oversized headline claim rather than the
+# supporting detail it actually is. The real numbers stay, folded into the
+# sentence instead of blown up -- never inflated to something rounder like
+# "100+", which none of the underlying data supports.
 LIFECYCLE_PROBLEMS = [
-    ("51", "One quarter, one release, 51 features",
-     "That's 26C alone, just the features Oracle documented well enough to extract. Read every readiness doc by hand and you're doing this every quarter, indefinitely."),
-    ("23", "Real integrations, one patch away from breaking",
+    ("One quarter, one release, 51 features",
+     "That's 51 features in 26C alone, just the ones Oracle documented well enough to extract. Read every readiness doc by hand and you're doing this every quarter, indefinitely."),
+    ("Real integrations, one patch away from breaking",
      "A typical Fusion implementation runs around two dozen real integration touchpoints. One release changes an API shape and you find out when the integration fails, not before."),
-    ("", "Configuration that drifts between exports, not environments",
+    ("Configuration that drifts between exports, not environments",
      "Nobody keeps two workbook versions side by side by hand. A gap between what was reviewed and what shipped usually surfaces in testing, if it surfaces at all."),
-    ("", "Every &ldquo;small&rdquo; change ripples further than expected",
+    ("Every &ldquo;small&rdquo; change ripples further than expected",
      "A new approval rule or a changed ledger segment touches more downstream tests than whoever made the change usually realizes at the time."),
-    ("", "Documentation that's accurate on the day it's written",
+    ("Documentation that's accurate on the day it's written",
      "Requirements, FDDs and test cases drift out of sync as scope changes, unless something keeps the link between them alive on its own."),
-    ("$500K", "A real client's real number, not a projection",
-     "One client's actual annual Fusion testing budget swing, tooling included, once two of their own people started running what used to need a much bigger team."),
+    ("A real client's real number, not a projection",
+     "One client's actual annual Fusion testing budget swing, tooling included, was close to $500,000, once two of their own people started running what used to need a much bigger team."),
 ]
 
 
 def problem_grid(items):
     cards = "".join(
         f'<div class="problem-card">'
-        + (f'<div class="problem-stat">{stat}</div>' if stat else '')
-        + f'<div class="problem-title">{title}</div>'
+        f'<div class="problem-title">{title}</div>'
         f'<div class="problem-desc">{desc}</div></div>'
-        for stat, title, desc in items
+        for title, desc in items
     )
     return f'<div class="problem-grid">{cards}</div>'
 
@@ -128,7 +135,7 @@ def build_all(g):
     #     TESTIMONIALS_APPROVED = False gate in build_site.py; that gate is
     #     still open and unrelated to this change.
     caps = [
-        ("implementation-testing", "Implementation Testing",
+        ("implementation-testing", "Fusion Testing",
          "We plan coverage against every Oracle pillar, then pull proven scripts from our "
          "library instead of writing from scratch. The suite runs overnight, and a broken "
          "locator gets fixed and held for review before the next run trusts it.",
@@ -188,7 +195,7 @@ def build_all(g):
 """
 
     hub_feature_rows = "".join([
-        feature_row("play", "Implementation Testing", "Coverage planned, scripts pulled from the library first",
+        feature_row("play", "Fusion Testing", "Coverage planned, scripts pulled from the library first",
             "We plan coverage against every Oracle pillar, then pull proven scripts from our library instead of writing from scratch. The suite runs overnight, and a broken locator gets fixed and held for review before the next run trusts it.",
             stat=("90%", "less time writing test scripts by hand"),
             media="assets/product-implementation-view.png",
@@ -212,13 +219,6 @@ def build_all(g):
     <p class="hub-sub">We turn requirements into FDDs, test your Fusion implementation before it ships, and read every quarterly release so nothing reaches your users unverified.</p>
   </div>
   <div class="hero-preview">{cards}</div>
-</section>
-
-<section class="offer-zone" style="background:var(--gray-bg)">
-  <div class="section-inner">
-    {zone("The reality", "The Oracle lifecycle problems teams actually have", "Not edge cases. The ordinary weekly shape of running Fusion.")}
-    {problem_grid(LIFECYCLE_PROBLEMS)}
-  </div>
 </section>
 
 <section class="offer-zone hub-product">
@@ -383,7 +383,7 @@ def build_all(g):
     body = page_head(
         "ROI Analysis",
         "Estimate the effort and cost with InfoBeans",
-        "Two calculators: testing effort alone, or the whole Oracle implementation lifecycle. Every testing number is computed live from your selections, nothing here is a fixed scenario picked from a bucket.",
+        "See what InfoBeans could save you, computed live from your own Oracle scope.",
         ICP) + f"""
 <section class="offer-zone">
   <div class="section-inner">
@@ -558,7 +558,7 @@ def build_all(g):
         for h, d in extras
     )
     body = page_head(
-        "Implementation Testing",
+        "Fusion Testing",
         "Testing that keeps up with your go-live date",
         "SIT, E2E and UAT across ERP, SCM, HCM and Transportation Management is still scripted and run by hand, one pillar at a time. This takes that over and runs it as one pipeline.",
         ICP) + f"""
@@ -616,7 +616,7 @@ def build_all(g):
      "Set up a pilot run", 1)}
 """
     written.append(build("implementation-testing",
-                         "Implementation Testing | InfoBeans Fusion Assurance",
+                         "Fusion Testing | InfoBeans Fusion Assurance",
                          "Unattended Oracle Fusion SIT, E2E and UAT testing across ERP, SCM, HCM and Transportation Management.",
                          body))
 

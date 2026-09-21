@@ -590,7 +590,14 @@
 
 
     /* ---- Quarterly Cycle orbit (Quarterly Release Testing) ---- */
-    .cycle-wrap { display: grid; grid-template-columns: 1fr 460px; gap: 40px; align-items: start; }
+    /* align-items:stretch (the grid default) so .cycle-side's own height
+       matches the 460px orbit column; .cycle-side then uses
+       justify-content:space-between to pin its stat to the bottom instead
+       of leaving ~230px of dead space below it -- a real reported gap, not
+       a re-run of the earlier bug this replaced (align-items:center, which
+       instead pushed the heading down from the top; stretch doesn't move
+       the top-anchored content, only the box's own height). */
+    .cycle-wrap { display: grid; grid-template-columns: 1fr 460px; gap: 40px; }
     .orbit { position: relative; width: 460px; height: 460px; margin: 0 auto; }
     .orbit-ring { position: absolute; inset: 60px; border: 2.5px dashed var(--red-soft); border-radius: 50%; }
     .orbit-hub { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); width: 128px; height: 128px; border-radius: 50%; background: var(--charcoal); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 10px; z-index: 2; }
@@ -603,6 +610,7 @@
     .orbit-node.n2 { top: 50%; right: -18px; transform: translateY(-50%); }
     .orbit-node.n3 { bottom: -4px; left: 50%; transform: translateX(-50%); }
     .orbit-node.n4 { top: 50%; left: -18px; transform: translateY(-50%); }
+    .cycle-side { display: flex; flex-direction: column; justify-content: space-between; }
     .cycle-side .rail-stat { margin-bottom: 0; }
 
     /* ---- Before / After Lanes (FDD Generation) ---- */
@@ -1142,7 +1150,7 @@
 .page-hero { padding: 68px 40px 40px; background: var(--white); }
 .page-title {
   font-size: 42px; font-weight: 600; line-height: 1.12; letter-spacing: -.025em;
-  color: var(--text); max-width: 38ch; margin-bottom: 16px; text-wrap: balance;
+  color: var(--text); max-width: 60ch; margin-bottom: 16px; text-wrap: balance;
 }
 .page-sub {
   font-size: 18px; font-weight: 300; line-height: 1.6; color: var(--text-2);
@@ -1670,23 +1678,20 @@ section { padding: var(--band-y) var(--band-x); }
    number would be worse than none. */
 .problem-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(3, 1fr);
   gap: 20px;
+}
+@media (max-width: 860px) {
+  .problem-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 560px) {
+  .problem-grid { grid-template-columns: 1fr; }
 }
 .problem-card {
   background: var(--pure-white);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 26px 24px;
-}
-.problem-stat {
-  font-size: 32px;
-  font-weight: 700;
-  color: var(--red);
-  letter-spacing: -.02em;
-  line-height: 1;
-  margin-bottom: 12px;
-  font-variant-numeric: tabular-nums;
 }
 .problem-title {
   font-size: 15.5px;
@@ -1721,17 +1726,20 @@ section { padding: var(--band-y) var(--band-x); }
 .feature-row.reverse { flex-direction: row-reverse; }
 .feature-row-text { flex: 1 1 380px; }
 .feature-row-media { flex: 1 1 460px; }
-.feature-row-text-only .feature-row-text { flex: 1 1 100%; max-width: 720px; margin: 0 auto; text-align: center; }
-.feature-row-text-only .feature-icon { margin-left: auto; margin-right: auto; }
+.feature-row-text-only { padding: 36px 0; }
+.feature-row-text-only .feature-row-text { flex: 1 1 100%; max-width: 640px; margin: 0 auto; text-align: center; }
+.feature-row-text-only .feature-row-kicker { justify-content: center; }
+/* Icon sits beside its eyebrow label, not stacked above it -- a real,
+   reported alignment bug (icon on its own line, label on the next). */
+.feature-row-kicker { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
 .feature-icon {
-  width: 44px; height: 44px;
+  width: 30px; height: 30px; flex-shrink: 0;
   border-radius: var(--radius);
   background: var(--red-bg);
   display: flex; align-items: center; justify-content: center;
-  margin-bottom: 18px;
   color: var(--red);
 }
-.feature-icon svg { width: 22px; height: 22px; }
+.feature-icon svg { width: 16px; height: 16px; }
 .feature-row-title {
   font-size: 23px; font-weight: 600; letter-spacing: -.015em;
   line-height: 1.25; margin-bottom: 10px; color: var(--text);
@@ -1794,7 +1802,14 @@ section { padding: var(--band-y) var(--band-x); }
    cards. Module count stays as a plain subtitle line; the L0/L1 mapping
    itself is still real (estimation-model.js's pillarsToScope()) but is no
    longer surfaced inline. */
-.calc-pillar-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+/* Fixed 3 columns rather than auto-fill -- with 9 pillars, auto-fill's
+   column count depends on container width and produced an uneven last row
+   (7 cards on one row, 2 orphaned on the next, a real reported issue).
+   3 columns x 3 rows divides evenly with no remainder. */
+.calc-pillar-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+@media (max-width: 640px) {
+  .calc-pillar-grid { grid-template-columns: repeat(2, 1fr); }
+}
 .calc-pillar-card {
   position: relative; display: flex; flex-direction: column; gap: 3px;
   padding: 14px 34px 14px 14px; border: 1.5px solid var(--border); border-radius: 10px;
@@ -1908,6 +1923,13 @@ section { padding: var(--band-y) var(--band-x); }
 .roi-tab + .roi-tab { margin-left: 28px; }
 .roi-tab.current { color: var(--red); border-bottom-color: var(--red); }
 .roi-tab-panel[hidden] { display: none; }
+/* The tabs' own .offer-zone and each panel's first .offer-zone are no longer
+   direct siblings (the panel div sits between them), so the sitewide
+   ".offer-zone + .offer-zone { padding-top:0 }" collapse rule never matches
+   here -- both sections keep their full 96px band padding, doubling to a
+   real, reported ~190px dead gap under the tabs. Re-establish the collapse
+   across the wrapper. */
+.offer-zone + .roi-tab-panel > section.offer-zone:first-of-type { padding-top: 0; }
 
 /* Total row for the by-activity table -- distinct from an ordinary data row. */
 .calc-band-row-3-total {

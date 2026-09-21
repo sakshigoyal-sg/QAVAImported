@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@200;300;400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../assets/site.css?v=20260921f" />
+  <link rel="stylesheet" href="../assets/site.css?v=20260922a" />
 </head>
 <body>
 <nav class="nav">
@@ -19,7 +19,7 @@
       <span class="nav-logo-tag">Fusion Assurance</span>
     </a>
   </div>
-  <div class="nav-links"><a href="../implementation/" class="nav-link is-active">Implementation</a><a href="../implementation-testing/" class="nav-link">Implementation Testing</a><a href="../release-validation/" class="nav-link">Release Validation</a><a href="../fdd-generation/" class="nav-link">FDD Generation</a><a href="../roi-analysis/" class="nav-link">ROI Analysis</a><a href="../approach/" class="nav-link">Approach</a></div>
+  <div class="nav-links"><a href="../implementation/" class="nav-link is-active">Implementation</a><a href="../implementation-testing/" class="nav-link">Fusion Testing</a><a href="../release-validation/" class="nav-link">Release Validation</a><a href="../fdd-generation/" class="nav-link">FDD Generation</a><a href="../roi-analysis/" class="nav-link">ROI Analysis</a><a href="../approach/" class="nav-link">Approach</a></div>
   <div class="nav-actions" style="display:flex;align-items:center;gap:10px;">
     <a href="/app" class="btn btn-outline" style="padding:8px 18px;font-size:13.5px;">Sign In</a>
     <a href="../contact/" class="btn btn-red" style="padding:8px 18px;font-size:13.5px;">Talk to us</a>
@@ -37,7 +37,7 @@
 <section class="offer-zone" style="background:var(--gray-bg)">
   <div class="section-inner">
     <div class="zone-head"><div class="section-eyebrow">The reality</div><h2>The Oracle lifecycle problems teams actually have</h2><p>Not edge cases. The ordinary weekly shape of running Fusion.</p></div>
-    <div class="problem-grid"><div class="problem-card"><div class="problem-stat">51</div><div class="problem-title">One quarter, one release, 51 features</div><div class="problem-desc">That's 26C alone, just the features Oracle documented well enough to extract. Read every readiness doc by hand and you're doing this every quarter, indefinitely.</div></div><div class="problem-card"><div class="problem-stat">23</div><div class="problem-title">Real integrations, one patch away from breaking</div><div class="problem-desc">A typical Fusion implementation runs around two dozen real integration touchpoints. One release changes an API shape and you find out when the integration fails, not before.</div></div><div class="problem-card"><div class="problem-title">Configuration that drifts between exports, not environments</div><div class="problem-desc">Nobody keeps two workbook versions side by side by hand. A gap between what was reviewed and what shipped usually surfaces in testing, if it surfaces at all.</div></div><div class="problem-card"><div class="problem-title">Every &ldquo;small&rdquo; change ripples further than expected</div><div class="problem-desc">A new approval rule or a changed ledger segment touches more downstream tests than whoever made the change usually realizes at the time.</div></div><div class="problem-card"><div class="problem-title">Documentation that's accurate on the day it's written</div><div class="problem-desc">Requirements, FDDs and test cases drift out of sync as scope changes, unless something keeps the link between them alive on its own.</div></div><div class="problem-card"><div class="problem-stat">$500K</div><div class="problem-title">A real client's real number, not a projection</div><div class="problem-desc">One client's actual annual Fusion testing budget swing, tooling included, once two of their own people started running what used to need a much bigger team.</div></div></div>
+    <div class="problem-grid"><div class="problem-card"><div class="problem-title">One quarter, one release, 51 features</div><div class="problem-desc">That's 51 features in 26C alone, just the ones Oracle documented well enough to extract. Read every readiness doc by hand and you're doing this every quarter, indefinitely.</div></div><div class="problem-card"><div class="problem-title">Real integrations, one patch away from breaking</div><div class="problem-desc">A typical Fusion implementation runs around two dozen real integration touchpoints. One release changes an API shape and you find out when the integration fails, not before.</div></div><div class="problem-card"><div class="problem-title">Configuration that drifts between exports, not environments</div><div class="problem-desc">Nobody keeps two workbook versions side by side by hand. A gap between what was reviewed and what shipped usually surfaces in testing, if it surfaces at all.</div></div><div class="problem-card"><div class="problem-title">Every &ldquo;small&rdquo; change ripples further than expected</div><div class="problem-desc">A new approval rule or a changed ledger segment touches more downstream tests than whoever made the change usually realizes at the time.</div></div><div class="problem-card"><div class="problem-title">Documentation that's accurate on the day it's written</div><div class="problem-desc">Requirements, FDDs and test cases drift out of sync as scope changes, unless something keeps the link between them alive on its own.</div></div><div class="problem-card"><div class="problem-title">A real client's real number, not a projection</div><div class="problem-desc">One client's actual annual Fusion testing budget swing, tooling included, was close to $500,000, once two of their own people started running what used to need a much bigger team.</div></div></div>
   </div>
 </section>
 
@@ -45,8 +45,10 @@
   <div class="section-inner">
     <div class="zone-head"><div class="section-eyebrow">The stages</div><h2>Five stages, one platform</h2><p>Each stage is a real, shipped capability, shown against the actual product where one exists.</p></div>
     <div class="feature-row"><div class="feature-row-text">
-      <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/></svg></div>
-      <div class="section-eyebrow">01 &middot; Requirements &amp; Design</div>
+      <div class="feature-row-kicker">
+        <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/></svg></div>
+        <div class="section-eyebrow" style="margin:0">01 &middot; Requirements &amp; Design</div>
+      </div>
       <div class="feature-row-title">Requirements in, a structured FDD out</div>
       <div class="feature-row-desc">Every section of the generated FDD traces back to the requirement that produced it, on your own document templates &mdash; your SME reviews it line by line instead of drafting from a blank page.</div>
       <div class="feature-row-stat"><b>85%</b><span>faster first FDD draft</span></div>
@@ -56,14 +58,18 @@
         <div class="shot-cap">FDD Generation. In development &mdash; this screen shows the direction, not a shipped feature.</div>
       </div>
     </div></div><div class="feature-row feature-row-text-only" id="config-review"><div class="feature-row-text">
-      <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 12l2 2 4-4"/></svg></div>
-      <div class="section-eyebrow">02 &middot; Configuration Review</div>
+      <div class="feature-row-kicker">
+        <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 12l2 2 4-4"/></svg></div>
+        <div class="section-eyebrow" style="margin:0">02 &middot; Configuration Review</div>
+      </div>
       <div class="feature-row-title">Configuration review, not just test review</div>
       <div class="feature-row-desc">The platform reviews your Fusion configuration workbook against known-good patterns and flags gaps before that configuration ever reaches a test script. It is not connected to a live DEV, TEST or PROD tenant &mdash; what it does today is review and diff the workbooks you give it, and one version can be compared against the next.</div>
       
     </div></div><div class="feature-row reverse"><div class="feature-row-text">
-      <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M10 8l6 4-6 4z"/></svg></div>
-      <div class="section-eyebrow">03 &middot; Test &amp; Automate</div>
+      <div class="feature-row-kicker">
+        <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M10 8l6 4-6 4z"/></svg></div>
+        <div class="section-eyebrow" style="margin:0">03 &middot; Test &amp; Automate</div>
+      </div>
       <div class="feature-row-title">Coverage planned, scripts pulled from the library first</div>
       <div class="feature-row-desc">Coverage is planned against your configured modules from the same taxonomy the FDD used. Matching scripts come from the automation library before anything is generated, and the suite runs unattended overnight.</div>
       <div class="feature-row-stat"><b>90%</b><span>less time writing test scripts by hand</span></div>
@@ -73,14 +79,18 @@
         <div class="shot-cap">Product interface. Figures are representative of a mid-sized Fusion implementation rather than a specific client.</div>
       </div>
     </div></div><div class="feature-row feature-row-text-only" id="estimation"><div class="feature-row-text">
-      <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M12 20V4M20 20v-7"/></svg></div>
-      <div class="section-eyebrow">04 &middot; Estimate &amp; Plan</div>
+      <div class="feature-row-kicker">
+        <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M12 20V4M20 20v-7"/></svg></div>
+        <div class="section-eyebrow" style="margin:0">04 &middot; Estimate &amp; Plan</div>
+      </div>
       <div class="feature-row-title">Effort sized before you commit the team</div>
       <div class="feature-row-desc">Effort for a testing or configuration push is estimated from the same Oracle process taxonomy the rest of the platform uses, combined with delivery constants tuned from real engagements. A planning input for your steering committee, not a contractual commitment.</div>
       
     </div></div><div class="feature-row"><div class="feature-row-text">
-      <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 4v6h-6M1 20v-6h6"/><path d="M3.51 9a9 9 0 0114.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0020.49 15"/></svg></div>
-      <div class="section-eyebrow">05 &middot; Go-Live &amp; Every Release</div>
+      <div class="feature-row-kicker">
+        <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 4v6h-6M1 20v-6h6"/><path d="M3.51 9a9 9 0 0114.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0020.49 15"/></svg></div>
+        <div class="section-eyebrow" style="margin:0">05 &middot; Go-Live &amp; Every Release</div>
+      </div>
       <div class="feature-row-title">Hypercare, then every quarterly release after it</div>
       <div class="feature-row-desc">Automated checks keep running against the live system through hypercare, not just at go-live. Every quarterly release after that gets read and mapped to the modules you actually run before anyone opens a ticket.</div>
       <div class="feature-row-stat"><b>70%</b><span>faster release impact review</span></div>
@@ -166,7 +176,7 @@
       <div>
         <div class="footer-col-title">Capabilities</div>
         <div class="footer-links">
-          <a href="../implementation-testing/">Implementation Testing</a>
+          <a href="../implementation-testing/">Fusion Testing</a>
           <a href="../release-validation/">Release Validation</a>
           <a href="../fdd-generation/">FDD Generation</a>
         </div>

@@ -20,7 +20,7 @@ import re
 # load, including a brand-new tab, because the browser's shared cache (not
 # per-tab) had the old assets/site.css cached from earlier in the session.
 # Bump this string any time site.css changes.
-CSS_VERSION = "20260921f"
+CSS_VERSION = "20260922a"
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 LOGO = open(os.path.join(HERE, "assets", "infobeans-logo-white.svg"), encoding="utf-8").read()
@@ -29,11 +29,12 @@ LOGO = open(os.path.join(HERE, "assets", "infobeans-logo-white.svg"), encoding="
 NAV = [
     # "Implementation" added 2026-09-21 as the umbrella page across the whole
     # lifecycle (requirements, config review, testing, estimation, go-live) --
-    # listed first since it is the umbrella; "Implementation Testing" stays
-    # as its own page (one stage, covered in depth) rather than being merged
-    # or renamed, per the explicit request to add a page, not replace one.
+    # listed first since it is the umbrella; the "implementation-testing"
+    # page stays separate (one stage, covered in depth) rather than being
+    # merged, per the explicit request to add a page, not replace one.
+    # Relabeled "Fusion Testing" same day -- slug/URL unchanged.
     ("implementation", "Implementation"),
-    ("implementation-testing", "Implementation Testing"),
+    ("implementation-testing", "Fusion Testing"),
     ("release-validation", "Release Validation"),
     ("fdd-generation", "FDD Generation"),
     # Two calculators, previously two separate nav entries/pages, merged
@@ -126,7 +127,7 @@ def footer(depth):
       <div>
         <div class="footer-col-title">Capabilities</div>
         <div class="footer-links">
-          <a href="{r}implementation-testing/">Implementation Testing</a>
+          <a href="{r}implementation-testing/">Fusion Testing</a>
           <a href="{r}release-validation/">Release Validation</a>
           <a href="{r}fdd-generation/">FDD Generation</a>
         </div>

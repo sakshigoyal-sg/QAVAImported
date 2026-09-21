@@ -103,16 +103,37 @@
       const reductionDays = Math.max(0, manualDays - aiDays);
       const reductionCost = reductionDays * DEFAULT_RATE;
 
-      const phaseRows = ["sit", "e2e", "uat"].map((p) => {
-        const r = withAI[p];
-        if (!r) return "";
-        return `<div class="calc-band-row" style="grid-template-columns:1fr auto;">
-          <div class="calc-band-name">${p.toUpperCase()} ${tier("computed", "Computed")}</div>
-          <div class="calc-band-total">${days(r.totalDays)} days</div>
+      // Per-phase table, Opkey-style: same shared row classes the ROI
+      // Analysis tab's by-activity table uses, so both calculators line up
+      // the same way -- replaces the former flat "Phase breakdown
+      // (AI-assisted)" list, which only ever showed one side of the
+      // comparison.
+      const phaseRowsHtml = ["sit", "e2e", "uat"].map((p) => {
+        const withRow = withAI[p], manualRow = manual[p];
+        if (!withRow || !manualRow) return "";
+        return `<div class="calc-band-row-3">
+          <div class="calc-band-name">${p.toUpperCase()}</div>
+          <div class="calc-band-total">${days(manualRow.totalDays)}d</div>
+          <div class="calc-band-total" style="color:var(--red)">${days(withRow.totalDays)}d</div>
         </div>`;
       }).join("");
+      const phaseTotalRowHtml = `<div class="calc-band-row-3 calc-band-row-3-total">
+        <div class="calc-band-name">Total</div>
+        <div class="calc-band-total">${days(manualDays)}d</div>
+        <div class="calc-band-total" style="color:var(--red)">${days(aiDays)}d</div>
+      </div>`;
 
       els.out.innerHTML = `
+        <div class="calc-total-strip calc-savings-hero">
+          <div>
+            <div class="calc-total-label">Potential effort saved with InfoBeans ${tier("computed", "Computed")}</div>
+            <div class="calc-savings-pct">${reductionPct}%</div>
+            <div class="calc-total-label" style="margin-top:6px;">
+              ${days(reductionDays)} days, ${money(reductionCost)} at $${DEFAULT_RATE}/day
+            </div>
+          </div>
+        </div>
+
         <div class="calc-result-card">
           <div class="calc-result-head">
             <span class="calc-result-label">Estimated Testing Effort (AI-assisted)</span>
@@ -124,30 +145,23 @@
 
         <div class="calc-result-card">
           <div class="calc-result-head">
-            <span class="calc-result-label">Manual scripting (same scope, same formula)</span>
+            <span class="calc-result-label">Without InfoBeans (same scope, same formula)</span>
             ${tier("computed", "Computed")}
           </div>
           <div class="calc-result-value">${days(manualDays)} <span style="font-size:15px;font-weight:400;color:var(--text-2)">person-days</span></div>
         </div>
 
-        <div class="calc-total-strip">
-          <div>
-            <div class="calc-total-label">Potential effort reduction</div>
-            <div class="calc-total-value">${reductionPct}%</div>
+        <div class="calc-result-card">
+          <div class="calc-result-label" style="margin-bottom:10px;">By phase</div>
+          <div class="calc-band-row-3 calc-band-row-3-head">
+            <div>Phase</div><div>Without InfoBeans</div><div style="color:var(--red)">With InfoBeans</div>
           </div>
-          <div>
-            <div class="calc-total-label">Potential savings, at $${DEFAULT_RATE}/day</div>
-            <div class="calc-total-value">${money(reductionCost)}</div>
-          </div>
-        </div>
-
-        <div class="calc-result-card" style="margin-top:14px;">
-          <div class="calc-result-label" style="margin-bottom:10px;">Phase breakdown (AI-assisted)</div>
-          ${phaseRows}
+          ${phaseRowsHtml}
+          ${phaseTotalRowHtml}
         </div>
 
         <p class="calc-disclaimer">
-          This is a planning estimate, not a quote. "Potential effort reduction" is the
+          This is a planning estimate, not a quote. "Potential effort saved" is the
           real difference between two runs of the same formula (AI-assisted vs. manual
           scripting) &mdash; it is not a fixed percentage, and it is not diluted or
           inflated to hit any particular number. Pillars map to real Oracle process

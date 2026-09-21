@@ -247,7 +247,7 @@
         <div class="calc-result-card">
           <div class="calc-result-label" style="margin-bottom:10px;">Implementation Effort, by activity</div>
           <div class="calc-band-row-3 calc-band-row-3-head">
-            <div>Activity</div><div>Current / traditional</div><div style="color:var(--red)">With InfoBeans</div>
+            <div>Activity</div><div>Without InfoBeans</div><div style="color:var(--red)">With InfoBeans</div>
           </div>
           ${implRowsHtml}
           ${implTotalRowHtml}
