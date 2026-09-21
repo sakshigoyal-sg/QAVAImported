@@ -35,6 +35,17 @@ ICONS = {
 }
 
 
+def library_proof_strip():
+    """The 9,000+/3,000+ automation-library figures, shared across every phase
+    page (Fusion Testing, Release Validation, FDD Generation, Implementation)
+    rather than restated per-page, since it is one fact about the platform's
+    asset base, not a per-phase measurement."""
+    return """<div class="lib-proof-strip">
+  <div class="lib-proof-item"><span class="n">9,000+</span><span class="l">strong script library</span></div>
+  <div class="lib-proof-item"><span class="n">3,000+</span><span class="l">pre-automated test scripts</span></div>
+</div>"""
+
+
 def feature_row(icon, eyebrow, title, desc, stat=None, media=None, media_cap=None, reverse=False, anchor_id=None):
     """One alternating icon+copy(+stat) row, optionally paired with a screenshot.
 
@@ -134,12 +145,17 @@ def build_all(g):
     #     shared testimonials(0)/TESTIMONIALS, which carries the same
     #     TESTIMONIALS_APPROVED = False gate in build_site.py; that gate is
     #     still open and unrelated to this change.
+    # The 9,000+/3,000+ library figures back every phase, not just testing —
+    # Release Validation's regression reuses the same library and FDD's own
+    # generation draws on the same proven-pattern base — so the same proof
+    # line renders on all three cards, and again on each phase's own page.
+    LIBRARY_PROOF = "9,000+ strong script library &middot; 3,000+ pre-automated test scripts"
     caps = [
         ("implementation-testing", "Fusion Testing",
          "We plan coverage against every Oracle pillar, then pull proven scripts from our "
          "library instead of writing from scratch. The suite runs overnight, and a broken "
          "locator gets fixed and held for review before the next run trusts it.",
-         "90%", "less time writing test scripts by hand"),
+         "60%", "overall testing effort reduction"),
         ("release-validation", "Quarterly Release Validation",
          "Every release gets read and mapped to the modules you actually run, not tested "
          "in the abstract. Your existing regression gets reused, not rewritten, and "
@@ -157,7 +173,8 @@ def build_all(g):
         f'<div class="hero-preview-desc">{d}</div>'
         f'<div class="hero-preview-num">{n}</div>'
         f'<div class="hero-preview-num-label">{lbl}</div>'
-        f'<div class="hero-preview-link">See how it works &rarr;</div></a>'
+        f'<div class="hero-preview-proof">{LIBRARY_PROOF}</div>'
+        f'</a>'
         for s, t, d, n, lbl in caps
     )
 
@@ -197,7 +214,7 @@ def build_all(g):
     hub_feature_rows = "".join([
         feature_row("play", "Fusion Testing", "Coverage planned, scripts pulled from the library first",
             "We plan coverage against every Oracle pillar, then pull proven scripts from our library instead of writing from scratch. The suite runs overnight, and a broken locator gets fixed and held for review before the next run trusts it.",
-            stat=("90%", "less time writing test scripts by hand"),
+            stat=("60%", "overall testing effort reduction"),
             media="assets/product-implementation-view.png",
             media_cap="Product interface. Figures are representative of a mid-sized Fusion implementation rather than a specific client."),
         feature_row("cycle", "Quarterly Release Validation", "Every release read and mapped before anyone opens a ticket",
@@ -302,8 +319,9 @@ def build_all(g):
             anchor_id="config-review",
             reverse=True),
         feature_row("play", "03 &middot; Test &amp; Automate", "Coverage planned, scripts pulled from the library first",
-            "Coverage is planned against your configured modules from the same taxonomy the FDD used. Matching scripts come from the automation library before anything is generated, and the suite runs unattended overnight.",
-            stat=("90%", "less time writing test scripts by hand"),
+            "Coverage is planned against your configured modules from the same taxonomy the FDD used. Matching scripts come from the automation library before anything is generated, and the suite runs unattended overnight."
+            + library_proof_strip(),
+            stat=("60%", "overall testing effort reduction"),
             media="../assets/product-implementation-view.png",
             media_cap="Product interface. Figures are representative of a mid-sized Fusion implementation rather than a specific client."),
         feature_row("chart", "04 &middot; Estimate &amp; Plan", "Effort sized before you commit the team",
@@ -578,9 +596,10 @@ def build_all(g):
         <div class="section-eyebrow">The chain, end to end</div>
         <h2>From the testing phase through to <strong>hypercare</strong></h2>
         <div class="rail-stat" style="margin-bottom:24px;">
-          <div class="num">90%</div>
-          <div class="label">less time writing test scripts by hand</div>
+          <div class="num">60%</div>
+          <div class="label">overall testing effort reduction</div>
         </div>
+        {library_proof_strip()}
         <p style="margin-bottom:16px;">Seven stages run without a person kicking off each one. A human enters at sign-off by design, not because the run stalled.</p>
         <div class="rail-extras" style="margin-top:0; padding-top:0; border-top:none;">{extras_html}</div>
       </div>
@@ -646,6 +665,7 @@ def build_all(g):
           <div class="num">70%</div>
           <div class="label">faster release impact review</div>
         </div>
+        {library_proof_strip()}
       </div>
       <div class="orbit">
         <div class="orbit-ring"></div>
@@ -724,6 +744,7 @@ def build_all(g):
       <div class="num">85%</div>
       <div class="label">faster first FDD draft</div>
     </div>
+    {library_proof_strip()}
     <div class="lane lane-old">
       <div class="lane-tag">Manual, today</div>
       <div class="lane-steps">
