@@ -212,14 +212,21 @@ def build_all(g):
     # a capability already claimed elsewhere on this site (self-healing,
     # taxonomy-driven coverage, script library size, failure classification),
     # not a new, unverifiable claim invented for this table.
+    # 2026-09-22, direct correction: an all-X sweep against both categories
+    # read as a false claim, not confidence -- record-and-playback tools do
+    # market self-healing and scheduled runs, and test management platforms
+    # do own requirement traceability. Crediting what the categories
+    # genuinely do, and reserving a plain X for what they genuinely don't,
+    # is the more defensible table to a technical buyer who already knows
+    # both categories.
     COMPET_ROWS = [
-        ("Coverage decided from your Oracle process taxonomy, not a checklist someone maintains", False, False, True),
-        ("Matching scripts pulled from a 9,000+ script library before anything is generated", False, False, True),
-        ("Runs unattended overnight, not scheduled-and-watched", False, "partial", True),
-        ("A broken locator is rediscovered and the repair proposed, not a failed run needing a person", False, False, True),
+        ("Coverage decided from your Oracle process taxonomy, not a checklist someone maintains", False, "partial", True),
+        ("Matching scripts pulled from a 9,000+ script library before anything is generated", "partial", False, True),
+        ("Runs unattended overnight, not scheduled-and-watched", "partial", "partial", True),
+        ("A broken locator is rediscovered and the repair proposed, not a failed run needing a person", "partial", False, True),
         ("Failures classified by root cause before a human ever reads the log", False, "partial", True),
         ("Every quarterly Oracle release read and mapped to your modules automatically", False, False, True),
-        ("A generated FDD traces every section back to its source requirement", False, False, True),
+        ("A generated FDD traces every section back to its source requirement", False, "partial", True),
     ]
     def _mark(v):
         if v is True:
@@ -237,7 +244,7 @@ def build_all(g):
     <tbody>{compet_rows_html}</tbody>
   </table>
 </div>
-<p class="cmp-close">Both categories are good at running a script you already wrote. Neither decides what should be tested this quarter, catches its own broken locators, or reads Oracle's release notes for you &mdash; that is the layer this sits at.</p>
+<p class="cmp-close">Both categories do real things well &mdash; some record-and-playback tools self-heal a locator, some test management platforms already trace requirements to tests. What neither does is decide what to test from your actual Oracle taxonomy or read Oracle's own release notes for you &mdash; that is the layer this sits at.</p>
 """
 
     lifecycle_comparison = f"""<div class="spec-label">Across your Oracle Fusion program</div>
