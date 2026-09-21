@@ -17,6 +17,91 @@ Copy rules applied throughout, from the site review:
 ICP = ("For Oracle Fusion implementation, QA and release teams running SIT, UAT "
        "and quarterly regression across ERP, SCM, HCM and Transportation Management.")
 
+# ── Feature-row system (draft, 2026-09-21) ─────────────────────────────────
+# Alternating icon+copy+stat paired with a screenshot, replacing the flatter
+# step-card/cap-grid treatment for the handful of capabilities that have a
+# real (or honestly-labeled illustrative) screen to show. Icons are hand-drawn
+# inline SVG, stroke-only, matching the existing .orbit-hub icon's style —
+# no icon font/CDN added, keeping this self-contained like the rest of the
+# site. Never invents a screenshot: a stage with no real or illustrative
+# screen (Configuration Review, Estimation) renders text-only via
+# feature_row(media=None), not a placeholder image.
+ICONS = {
+    "doc": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/></svg>',
+    "check": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 12l2 2 4-4"/></svg>',
+    "play": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M10 8l6 4-6 4z"/></svg>',
+    "chart": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M12 20V4M20 20v-7"/></svg>',
+    "cycle": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 4v6h-6M1 20v-6h6"/><path d="M3.51 9a9 9 0 0114.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0020.49 15"/></svg>',
+}
+
+
+def feature_row(icon, eyebrow, title, desc, stat=None, media=None, media_cap=None, reverse=False, anchor_id=None):
+    """One alternating icon+copy(+stat) row, optionally paired with a screenshot.
+
+    `stat` is a (number, label) tuple or None -- omit it rather than invent one.
+    `media`/`media_cap` are an image src + caption, or None for a text-only row
+    (used where no real or honestly-labeled illustrative screen exists yet).
+    """
+    stat_html = (
+        f'<div class="feature-row-stat"><b>{stat[0]}</b><span>{stat[1]}</span></div>'
+        if stat else ""
+    )
+    text_html = f"""<div class="feature-row-text">
+      <div class="feature-icon">{ICONS[icon]}</div>
+      <div class="section-eyebrow">{eyebrow}</div>
+      <div class="feature-row-title">{title}</div>
+      <div class="feature-row-desc">{desc}</div>
+      {stat_html}
+    </div>"""
+    if media:
+        media_html = f"""<div class="feature-row-media">
+      <div class="shot" style="margin-top:0">
+        <img src="{media}" alt="{title}" loading="lazy" />
+        <div class="shot-cap">{media_cap or ""}</div>
+      </div>
+    </div>"""
+        cls = "feature-row" + (" reverse" if reverse else "")
+        inner = text_html + media_html  # DOM order fixed; .reverse flips it visually via CSS
+    else:
+        cls = "feature-row feature-row-text-only"
+        inner = text_html
+    id_attr = f' id="{anchor_id}"' if anchor_id else ""
+    return f'<div class="{cls}"{id_attr}>{inner}</div>'
+
+
+# Shared between the hub and the Implementation page so the two don't drift
+# into two different lists of "real problems" — same grounding as noted
+# where this is used: 51 (data/release_features/26C.json total features),
+# 23 (data/integration_catalog.json real touchpoints, core/integration_status.py
+# / ADR-081), $500K (the CFO testimonial already live in TESTIMONIALS below).
+# The other three are qualitative on purpose — no measured baseline exists
+# for them yet, and an unmeasured number doesn't get a stat tile here.
+LIFECYCLE_PROBLEMS = [
+    ("51", "One quarter, one release, 51 features",
+     "That's 26C alone, just the features Oracle documented well enough to extract. Read every readiness doc by hand and you're doing this every quarter, indefinitely."),
+    ("23", "Real integrations, one patch away from breaking",
+     "A typical Fusion implementation runs around two dozen real integration touchpoints. One release changes an API shape and you find out when the integration fails, not before."),
+    ("", "Configuration that drifts between exports, not environments",
+     "Nobody keeps two workbook versions side by side by hand. A gap between what was reviewed and what shipped usually surfaces in testing, if it surfaces at all."),
+    ("", "Every &ldquo;small&rdquo; change ripples further than expected",
+     "A new approval rule or a changed ledger segment touches more downstream tests than whoever made the change usually realizes at the time."),
+    ("", "Documentation that's accurate on the day it's written",
+     "Requirements, FDDs and test cases drift out of sync as scope changes, unless something keeps the link between them alive on its own."),
+    ("$500K", "A real client's real number, not a projection",
+     "One client's actual annual Fusion testing budget swing, tooling included, once two of their own people started running what used to need a much bigger team."),
+]
+
+
+def problem_grid(items):
+    cards = "".join(
+        f'<div class="problem-card">'
+        + (f'<div class="problem-stat">{stat}</div>' if stat else '')
+        + f'<div class="problem-title">{title}</div>'
+        f'<div class="problem-desc">{desc}</div></div>'
+        for stat, title, desc in items
+    )
+    return f'<div class="problem-grid">{cards}</div>'
+
 
 def build_all(g):
     build, page_head, zone, cta = g["build"], g["page_head"], g["zone"], g["cta"]
@@ -102,6 +187,25 @@ def build_all(g):
 <p class="cmp-close">This sits across the whole program, not just this quarter's tests.</p>
 """
 
+    hub_feature_rows = "".join([
+        feature_row("play", "Implementation Testing", "Coverage planned, scripts pulled from the library first",
+            "We plan coverage against every Oracle pillar, then pull proven scripts from our library instead of writing from scratch. The suite runs overnight, and a broken locator gets fixed and held for review before the next run trusts it.",
+            stat=("90%", "less time writing test scripts by hand"),
+            media="assets/product-implementation-view.png",
+            media_cap="Product interface. Figures are representative of a mid-sized Fusion implementation rather than a specific client."),
+        feature_row("cycle", "Quarterly Release Validation", "Every release read and mapped before anyone opens a ticket",
+            "Every release gets read and mapped to the modules you actually run, not tested in the abstract. Your existing regression gets reused, not rewritten, and nothing reaches your users until it's signed off.",
+            stat=("70%", "faster release impact review"),
+            media="assets/product-release-validation-view.png",
+            media_cap="Illustrative. This screen is not built yet. It shows the direction the Release Validation product view is headed, not a shipped feature.",
+            reverse=True),
+        feature_row("doc", "FDD Generation", "Requirements in, a structured first draft out",
+            "Send us the requirements and get back a structured FDD on your own templates. Your SME reviews it line by line instead of drafting from a blank page, and every section traces back to the requirement it came from.",
+            stat=("85%", "faster first FDD draft"),
+            media="assets/variant-fdd-view.png",
+            media_cap="FDD Generation. In development &mdash; this screen shows the direction, not a shipped feature."),
+    ])
+
     hub = f"""<section class="hero-section" style="padding:0">
   <div class="hero-turn" style="padding-top:64px">
     <h1 class="hero-title hero-title-fit">From requirements to go&#8209;live&nbsp;to <strong>every release after it</strong></h1>
@@ -110,21 +214,25 @@ def build_all(g):
   <div class="hero-preview">{cards}</div>
 </section>
 
-<section class="offer-zone hub-positioning" style="background:var(--gray-bg)">
+<section class="offer-zone" style="background:var(--gray-bg)">
   <div class="section-inner">
-    {zone("Positioning", "Where this fits", "Most teams already own a scripting tool. The question is what decides which scripts should run.")}
-    {lifecycle_comparison}
-    <p style="margin-top:22px"><a href="approach/" class="inline-link">How it actually works, stage by stage &rarr;</a></p>
+    {zone("The reality", "The Oracle lifecycle problems teams actually have", "Not edge cases. The ordinary weekly shape of running Fusion.")}
+    {problem_grid(LIFECYCLE_PROBLEMS)}
   </div>
 </section>
 
 <section class="offer-zone hub-product">
   <div class="section-inner">
-    {zone("The product", "Where the release actually stands, in one view", "Execution progress, pass rate, automation coverage, and the failures still waiting on a human, with each one already classified.")}
-    <div class="shot">
-      <img src="assets/product-implementation-view.png" alt="Implementation tracking screen showing 534 tests executed, 98.5% pass rate, 89% automation coverage, and eight failures classified as functional issues, config issues, roles and permissions, integration failures or environment issues" loading="lazy" />
-      <div class="shot-cap">Product interface. Figures are representative of a mid-sized Fusion implementation rather than a specific client.</div>
-    </div>
+    {zone("The product", "Three capabilities, one platform", "Execution progress, release impact and FDD generation, shown against the actual product where one exists.")}
+    {hub_feature_rows}
+  </div>
+</section>
+
+<section class="offer-zone hub-positioning" style="background:var(--gray-bg)">
+  <div class="section-inner">
+    {zone("Positioning", "Where this fits", "Most teams already own a scripting tool. The question is what decides which scripts should run.")}
+    {lifecycle_comparison}
+    <p style="margin-top:22px"><a href="approach/" class="inline-link">How it actually works, stage by stage &rarr;</a></p>
   </div>
 </section>
 
@@ -171,46 +279,59 @@ def build_all(g):
     # review and diff, and claiming live tenant connectivity would be the
     # confident-invention failure mode this whole site otherwise refuses to
     # ship (see the Approach page's "Grounded, or it does not answer").
-    impl_stages = [
-        ("Requirements &amp; Design", "requirements-and-design",
-         "Requirements come in and a structured FDD goes out, with every section tracing back to the requirement that produced it.",
-         "../fdd-generation/"),
-        ("Configuration Review", "config-review",
-         "Your Fusion configuration workbook gets reviewed against known-good patterns before it reaches testing, and one version can be diffed against the next.",
-         "#config-review"),
-        ("Test &amp; Automate", "test-and-automate",
-         "Coverage is planned from the same taxonomy the FDD used, matching scripts come from the library, and the suite runs unattended.",
-         "../implementation-testing/"),
-        ("Estimate &amp; Plan", "estimate-and-plan",
-         "Effort for a testing or configuration push is sized from real delivery constants before anyone commits a team to it.",
-         "#estimation"),
-        ("Go-Live &amp; Every Release", "go-live-and-every-release",
-         "Hypercare runs automated checks against the live system, and every quarterly release after that gets read and mapped before anyone opens a ticket.",
-         "../release-validation/"),
-    ]
-    impl_stage_cards = "".join(
-        f'<div class="step-card"><div class="step-title">{title}</div>'
-        f'<div class="step-desc">{desc}</div>'
-        f'<a href="{href}" class="inline-link" style="display:inline-block;margin-top:12px;font-size:12.5px;font-weight:500;">'
-        f'{"See how it works" if not href.startswith("#") else "Read more"} &rarr;</a></div>'
-        for title, _id, desc, href in impl_stages
-    )
+    # The five stages, as rich alternating feature-rows
+    # requested 2026-09-21 -- real/illustrative screenshots where we have one
+    # (Requirements & Design and Go-Live use the honestly-labeled "in
+    # development" screens already on this site; Test & Automate uses the one
+    # genuinely live product screen), text-only rows where we don't
+    # (Configuration Review, Estimation -- no fabricated screenshot).
+    impl_feature_rows = "".join([
+        feature_row("doc", "01 &middot; Requirements &amp; Design", "Requirements in, a structured FDD out",
+            "Every section of the generated FDD traces back to the requirement that produced it, on your own document templates &mdash; your SME reviews it line by line instead of drafting from a blank page.",
+            stat=("85%", "faster first FDD draft"),
+            media="../assets/variant-fdd-view.png",
+            media_cap="FDD Generation. In development &mdash; this screen shows the direction, not a shipped feature."),
+        feature_row("check", "02 &middot; Configuration Review", "Configuration review, not just test review",
+            "The platform reviews your Fusion configuration workbook against known-good patterns and flags gaps before that configuration ever reaches a test script. It is not connected to a live DEV, TEST or PROD tenant &mdash; what it does today is review and diff the workbooks you give it, and one version can be compared against the next.",
+            anchor_id="config-review"),
+        feature_row("play", "03 &middot; Test &amp; Automate", "Coverage planned, scripts pulled from the library first",
+            "Coverage is planned against your configured modules from the same taxonomy the FDD used. Matching scripts come from the automation library before anything is generated, and the suite runs unattended overnight.",
+            stat=("90%", "less time writing test scripts by hand"),
+            media="../assets/product-implementation-view.png",
+            media_cap="Product interface. Figures are representative of a mid-sized Fusion implementation rather than a specific client.",
+            reverse=True),
+        feature_row("chart", "04 &middot; Estimate &amp; Plan", "Effort sized before you commit the team",
+            "Effort for a testing or configuration push is estimated from the same Oracle process taxonomy the rest of the platform uses, combined with delivery constants tuned from real engagements. A planning input for your steering committee, not a contractual commitment.",
+            anchor_id="estimation"),
+        feature_row("cycle", "05 &middot; Go-Live &amp; Every Release", "Hypercare, then every quarterly release after it",
+            "Automated checks keep running against the live system through hypercare, not just at go-live. Every quarterly release after that gets read and mapped to the modules you actually run before anyone opens a ticket.",
+            stat=("70%", "faster release impact review"),
+            media="../assets/product-release-validation-view.png",
+            media_cap="Illustrative. This screen is not built yet. It shows the direction the Release Validation product view is headed, not a shipped feature."),
+    ])
 
     body = page_head(
         "Implementation",
         "One platform across the whole implementation, not just the tests",
         "Requirements, configuration, testing and estimation usually live in separate tools and separate spreadsheets that never talk to each other. Here they read from the same Oracle taxonomy and hand off to each other automatically.",
         ICP) + f"""
+<section class="offer-zone" style="background:var(--gray-bg)">
+  <div class="section-inner">
+    {zone("The reality", "The Oracle lifecycle problems teams actually have", "Not edge cases. The ordinary weekly shape of running Fusion.")}
+    {problem_grid(LIFECYCLE_PROBLEMS)}
+  </div>
+</section>
+
 <section class="offer-zone">
   <div class="section-inner">
-    {zone("The stages", "Five stages, one platform", "Each stage is a real, shipped capability. None of this is a roadmap slide.")}
-    <div class="steps-grid">{impl_stage_cards}</div>
+    {zone("The stages", "Five stages, one platform", "Each stage is a real, shipped capability, shown against the actual product where one exists.")}
+    {impl_feature_rows}
   </div>
 </section>
 
 <section class="offer-zone" style="background:var(--gray-bg)">
   <div class="section-inner">
-    {zone("Capabilities", "What runs at each stage", "Named capabilities rather than adjectives, the same way every other page on this site does it.")}
+    {zone("Capabilities", "Everything, named", "The full list, for checking off against whatever else you are evaluating.")}
     <div class="cap-grid cap-grid-3">
       <div class="cap"><div class="cap-h">FDD generation</div><div class="cap-d">Requirements in, a structured first draft out, traceable to the requirement it came from.</div></div>
       <div class="cap"><div class="cap-h">Config workbook review</div><div class="cap-d">Gaps and risks flagged against known-good patterns before they reach testing.</div></div>
@@ -225,31 +346,6 @@ def build_all(g):
   </div>
 </section>
 
-<section class="offer-zone" id="config-review">
-  <div class="section-inner">
-    {zone("Configuration", "Configuration review, not just test review", "A configuration mistake found in testing has already cost you the testing cycle. Finding it earlier is the point.")}
-    <p class="prose">The platform reviews your Fusion configuration workbook against known-good patterns and flags gaps or risks before that configuration ever reaches a test script. It is not connected to a live DEV, TEST or PROD tenant and does not claim to detect drift against a running environment &mdash; what it does today is review and diff the workbooks you give it, which is where most configuration mistakes are actually caught.</p>
-    <p class="prose">One workbook version can be compared against the next, so a change made between two exports is visible on its own, not buried inside a full re-review.</p>
-  </div>
-</section>
-
-<section class="offer-zone" style="background:var(--gray-bg)" id="estimation">
-  <div class="section-inner">
-    {zone("Estimation", "Effort sized before you commit the team", "A planning input for your steering committee, not a contractual commitment.")}
-    <p class="prose">Effort for a testing or configuration push is estimated from the same Oracle process taxonomy the rest of the platform uses, combined with delivery constants tuned from real engagements rather than a flat per-test guess. It is meant to size a decision before resources are committed to it, alongside the rest of your own estimation process, not to replace your own judgment on a specific engagement.</p>
-  </div>
-</section>
-
-<section class="offer-zone">
-  <div class="section-inner">
-    {zone("The product", "What this looks like on a real implementation", "Execution progress, pass rate, automation coverage, and failures waiting on a human, with each one already classified.")}
-    <div class="shot">
-      <img src="../assets/product-implementation-view.png" alt="Implementation tracking screen showing 534 tests executed, 98.5% pass rate, 89% automation coverage, and eight failures classified as functional issues, config issues, roles and permissions, integration failures or environment issues" loading="lazy" />
-      <div class="shot-cap">Product interface. Figures are representative of a mid-sized Fusion implementation rather than a specific client.</div>
-    </div>
-  </div>
-</section>
-
 {proof(1)}
 {security_teaser(1)}
 
@@ -260,6 +356,252 @@ def build_all(g):
     written.append(build("implementation",
                          "Implementation | InfoBeans Fusion Assurance",
                          "Agentic capabilities across the whole Oracle Fusion implementation: requirements, configuration review, testing and effort estimation, built by InfoBeans.",
+                         body))
+
+    # ═══════════════════════════════════════ TESTING COST CALCULATOR ═════════
+    # Reverse-engineered against a competitor's (Opkey) public "ROI Analysis"
+    # calculator, then deliberately NOT copied -- their JS branches purely on
+    # a module-count threshold to pick one of three hardcoded scenario tables;
+    # the Payroll/personalizations/testing-tool questions it asks are captured
+    # but never referenced by the display logic. Every input on this page is
+    # wired to a real parameter of core/estimation_engine.py::calculate_estimation()
+    # (ported faithfully to assets/estimation-model.js, cross-checked against
+    # the Python engine by scripts/verify_estimation_model_js.py). The
+    # "Potential effort reduction" figure is the real difference between two
+    # calls to the identical formula (ai_assisted=true vs false), never the
+    # WRITE_MINS_AI/WRITE_MINS_MANUAL 96% authoring-only ratio applied to the
+    # whole engagement -- that ratio is real but only measures script writing,
+    # a fraction of total_days once execution/review/data/buffer are included.
+    body = page_head(
+        "Testing Cost Calculator",
+        "Estimate your Oracle testing effort, honestly",
+        "Estimate your Oracle testing effort and understand where AI-assisted testing can reduce manual effort. Every number below is computed live from your selections — nothing here is a fixed scenario picked from a bucket.",
+        ICP) + f"""
+<noscript>
+  <style>#tc-calculator, #tc-output {{ display: none !important; }}</style>
+  <section class="offer-zone"><div class="section-inner"><div class="calc-shell" style="text-align:center;">
+    <p class="calc-result-sub">This calculator needs JavaScript to compute your estimate live. Please enable it, or <a href="../contact/" class="inline-link">talk to us directly</a> for a scoped estimate.</p>
+  </div></div></section>
+</noscript>
+<section class="offer-zone">
+  <div class="section-inner">
+    {zone("Inputs", "What you're testing", "Every field below changes the result. Pick the process areas you actually run.")}
+    <div class="calc-shell" id="tc-calculator">
+      <div class="calc-field">
+        <label class="calc-label">Oracle process areas in scope</label>
+        <div class="calc-checkbox-list" id="tc-scope"></div>
+        <div class="calc-help">Selecting more L1 process areas increases the computed script count and, in turn, every day figure below — not a flat per-module guess.</div>
+      </div>
+      <div class="calc-row">
+        <div class="calc-field">
+          <label class="calc-label">Do you run Payroll?</label>
+          <div class="calc-toggle-group">
+            <div class="calc-toggle" id="tc-payroll">No</div>
+          </div>
+          <div class="calc-help">Payroll carries the highest test-density weight in the model (5 scripts per process, vs. 3-4 elsewhere) — toggling this actually adds or removes the Payroll process area above.</div>
+        </div>
+        <div class="calc-field">
+          <label class="calc-label">Coverage depth</label>
+          <select class="calc-select" id="tc-coverage">
+            <option value="full">Full coverage</option>
+            <option value="critical_path">Critical path only</option>
+            <option value="happy_path">Happy path only</option>
+          </select>
+        </div>
+      </div>
+      <div class="calc-row">
+        <div class="calc-field">
+          <label class="calc-label">Team experience</label>
+          <select class="calc-select" id="tc-experience">
+            <option value="expert">Expert</option>
+            <option value="experienced" selected>Experienced</option>
+            <option value="new">New to Oracle testing</option>
+          </select>
+        </div>
+        <div class="calc-field">
+          <label class="calc-label">SME availability</label>
+          <select class="calc-select" id="tc-sme">
+            <option value="good" selected>Good</option>
+            <option value="limited">Limited</option>
+            <option value="poor">Poor</option>
+          </select>
+        </div>
+      </div>
+      <div class="calc-field">
+        <label class="calc-label">Test phases to include</label>
+        <div class="calc-toggle-group" style="gap:16px;">
+          <label style="display:flex;align-items:center;gap:8px;font-size:13.5px;"><input type="checkbox" id="tc-phase-sit" checked /> SIT</label>
+          <label style="display:flex;align-items:center;gap:8px;font-size:13.5px;"><input type="checkbox" id="tc-phase-e2e" checked /> E2E</label>
+          <label style="display:flex;align-items:center;gap:8px;font-size:13.5px;"><input type="checkbox" id="tc-phase-uat" checked /> UAT</label>
+        </div>
+      </div>
+      <div class="calc-field">
+        <label class="calc-label">Day rate (USD/day)</label>
+        <input class="calc-input" type="number" id="tc-rate" value="160" min="0" style="max-width:180px" />
+        <div class="calc-help">Seeded from the same default already used on this site's automation pricing page — edit it to your own blended rate. Changes cost, never effort.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="offer-zone" style="background:var(--gray-bg)">
+  <div class="section-inner">
+    {zone("Result", "Your estimate", "Recalculates live as you change any input above.")}
+    <div id="tc-output"></div>
+  </div>
+</section>
+
+{proof(1)}
+{security_teaser(1)}
+
+{cta("Send us your actual scope",
+     "This calculator gives you a planning number in seconds. Send us your real requirements and we'll return a scoped estimate, not just a formula.",
+     "Talk to us about your scope", 1)}
+"""
+    # Extra scripts this page needs -- must be set before calling build(),
+    # which reads EXTRA_SCRIPTS.get(slug) at write time (see build_site.py).
+    g["EXTRA_SCRIPTS"]["testing-cost"] = [
+        "assets/estimation-model.js", "assets/testing-cost-calculator.js",
+    ]
+    written.append(build("testing-cost",
+                         "Testing Cost Calculator | InfoBeans Fusion Assurance",
+                         "Estimate Oracle Fusion testing effort and cost live, with a real AI-assisted vs. manual scripting comparison — not a fixed scenario table.",
+                         body))
+
+    # ═════════════════════════════ IMPLEMENTATION & TESTING EFFORT CALCULATOR ═
+    # Answers a different question than Testing Cost Calculator: the whole
+    # lifecycle (assessment through go-live), not testing alone. Reuses the
+    # same real calculate_estimation() call for its Testing section rather
+    # than a second formula; every other activity is an editable assumption
+    # band, never presented as computed (see assets/roi-calculator.js's own
+    # header comment and this repo's plan doc for the full grounding pass).
+    body = page_head(
+        "Implementation &amp; Testing ROI",
+        "Effort and cost, across the whole Oracle implementation",
+        "Estimate the effort and cost across your Oracle implementation lifecycle — from assessment and design through configuration, integrations and testing. Testing is computed from your real scope; every other activity is an editable planning assumption, clearly labeled as one.",
+        ICP) + f"""
+<noscript>
+  <style>#roi-calculator, #roi-output {{ display: none !important; }}</style>
+  <section class="offer-zone"><div class="section-inner"><div class="calc-shell" style="text-align:center;">
+    <p class="calc-result-sub">This calculator needs JavaScript to compute your estimate live. Please enable it, or <a href="../contact/" class="inline-link">talk to us directly</a> for a scoped estimate.</p>
+  </div></div></section>
+</noscript>
+<section class="offer-zone">
+  <div class="section-inner">
+    {zone("Inputs", "Four steps, not one long form", "Every field changes the result below, whichever step you're on.")}
+    <div class="calc-shell" id="roi-calculator">
+      <div class="calc-steps-nav">
+        <div class="calc-step-pill">1. Oracle Scope</div>
+        <div class="calc-step-pill">2. Implementation Complexity</div>
+        <div class="calc-step-pill">3. Testing Profile</div>
+        <div class="calc-step-pill">4. Cost Assumptions</div>
+      </div>
+
+      <div class="calc-step">
+        <div class="calc-field">
+          <label class="calc-label">Oracle process areas in scope</label>
+          <div class="calc-checkbox-list" id="roi-scope"></div>
+        </div>
+        <div class="calc-field">
+          <label class="calc-label">Do you run Payroll?</label>
+          <div class="calc-toggle-group"><div class="calc-toggle" id="roi-payroll">No</div></div>
+        </div>
+      </div>
+
+      <div class="calc-step">
+        <div class="calc-row">
+          <div class="calc-field">
+            <label class="calc-label">Number of personalizations / customizations</label>
+            <input class="calc-input" type="number" id="roi-personalizations" value="10" min="0" />
+            <div class="calc-help">Above 20, the Personalizations activity band scales up — an editable assumption, not a per-item formula.</div>
+          </div>
+          <div class="calc-field">
+            <label class="calc-label">Number of integrations</label>
+            <input class="calc-input" type="number" id="roi-integrations" value="3" min="0" />
+            <div class="calc-help">Above 5, the Integrations activity band scales up, same treatment.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="calc-step">
+        <div class="calc-row">
+          <div class="calc-field">
+            <label class="calc-label">Coverage depth</label>
+            <select class="calc-select" id="roi-coverage">
+              <option value="full">Full coverage</option>
+              <option value="critical_path">Critical path only</option>
+              <option value="happy_path">Happy path only</option>
+            </select>
+          </div>
+          <div class="calc-field">
+            <label class="calc-label">Team experience</label>
+            <select class="calc-select" id="roi-experience">
+              <option value="expert">Expert</option>
+              <option value="experienced" selected>Experienced</option>
+              <option value="new">New to Oracle testing</option>
+            </select>
+          </div>
+        </div>
+        <div class="calc-row">
+          <div class="calc-field">
+            <label class="calc-label">SME availability</label>
+            <select class="calc-select" id="roi-sme">
+              <option value="good" selected>Good</option>
+              <option value="limited">Limited</option>
+              <option value="poor">Poor</option>
+            </select>
+          </div>
+          <div class="calc-field">
+            <label class="calc-label">Test phases to include</label>
+            <div class="calc-toggle-group" style="gap:16px;">
+              <label style="display:flex;align-items:center;gap:8px;font-size:13.5px;"><input type="checkbox" id="roi-phase-sit" checked /> SIT</label>
+              <label style="display:flex;align-items:center;gap:8px;font-size:13.5px;"><input type="checkbox" id="roi-phase-e2e" checked /> E2E</label>
+              <label style="display:flex;align-items:center;gap:8px;font-size:13.5px;"><input type="checkbox" id="roi-phase-uat" checked /> UAT</label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="calc-step">
+        <div class="calc-field">
+          <label class="calc-label">Day rate (USD/day)</label>
+          <input class="calc-input" type="number" id="roi-rate" value="160" min="0" style="max-width:180px" />
+        </div>
+        <div class="calc-field">
+          <label class="calc-label">Implementation activity day bands (editable)</label>
+          <div class="calc-help" style="margin-bottom:10px;">Seeded planning ranges, not sourced from a prior engagement yet. Edit any field — the result recalculates immediately, on this step or any other.</div>
+          <div id="roi-activity-rows"></div>
+        </div>
+      </div>
+
+      <div class="calc-actions">
+        <button type="button" id="roi-prev" class="btn btn-outline" style="padding:10px 20px;">&larr; Back</button>
+        <button type="button" id="roi-next" class="btn btn-red" style="padding:10px 24px;">Next</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="offer-zone" style="background:var(--gray-bg)">
+  <div class="section-inner">
+    {zone("Result", "Your estimate", "Recalculates live from every input above, on every step.")}
+    <div id="roi-output"></div>
+  </div>
+</section>
+
+{proof(1)}
+{security_teaser(1)}
+
+{cta("Send us your actual scope",
+     "This calculator gives you a planning range in minutes. Send us your real requirements and we'll return a scoped estimate.",
+     "Talk to us about your scope", 1)}
+"""
+    g["EXTRA_SCRIPTS"]["roi-analysis"] = [
+        "assets/estimation-model.js", "assets/roi-calculator.js",
+    ]
+    written.append(build("roi-analysis",
+                         "Implementation & Testing ROI | InfoBeans Fusion Assurance",
+                         "Estimate effort and cost across the whole Oracle implementation lifecycle — assessment through go-live, with testing computed from your real scope.",
                          body))
 
     # ═══════════════════════════════════════════ IMPLEMENTATION TESTING ══════

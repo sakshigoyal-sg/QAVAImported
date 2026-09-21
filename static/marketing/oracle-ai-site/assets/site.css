@@ -1660,3 +1660,191 @@ section { padding: var(--band-y) var(--band-x); }
    correctly; these caps were narrowing it further for no reason. */
 .sec-a { max-width: none; }
 .sec-foot { max-width: none; }
+
+/* ── 23. Problem-framing cards (Implementation page, draft) ───────────────
+   Same card language as .cap (white surface, border, radius) so it reads
+   as part of this site rather than a bolted-on new component, plus an
+   optional big stat when the card carries a real, grounded number
+   (see pages.py's own comment on where each number comes from). No stat
+   line at all for the three qualitative cards -- an empty/placeholder
+   number would be worse than none. */
+.problem-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+.problem-card {
+  background: var(--pure-white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 26px 24px;
+}
+.problem-stat {
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--red);
+  letter-spacing: -.02em;
+  line-height: 1;
+  margin-bottom: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.problem-title {
+  font-size: 15.5px;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.35;
+  margin-bottom: 8px;
+}
+.problem-desc {
+  font-size: 13.5px;
+  font-weight: 300;
+  color: var(--text-2);
+  line-height: 1.65;
+}
+
+/* ── 24. Feature rows (alternating icon+copy+stat / screenshot) ──────────
+   The richer, Opkey-style capability presentation requested 2026-09-21 --
+   icon, eyebrow, title, description and an optional stat, paired with a
+   real (or honestly-labeled illustrative) product screenshot, alternating
+   sides down the page instead of a flat card grid. A row with no screenshot
+   (feature-row-text-only) centers its text block instead of leaving a
+   blank column -- never a placeholder image. */
+.feature-row {
+  display: flex;
+  align-items: center;
+  gap: 56px;
+  padding: 52px 0;
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+.feature-row:last-child { border-bottom: none; }
+.feature-row.reverse { flex-direction: row-reverse; }
+.feature-row-text { flex: 1 1 380px; }
+.feature-row-media { flex: 1 1 460px; }
+.feature-row-text-only .feature-row-text { flex: 1 1 100%; max-width: 720px; margin: 0 auto; text-align: center; }
+.feature-row-text-only .feature-icon { margin-left: auto; margin-right: auto; }
+.feature-icon {
+  width: 44px; height: 44px;
+  border-radius: var(--radius);
+  background: var(--red-bg);
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 18px;
+  color: var(--red);
+}
+.feature-icon svg { width: 22px; height: 22px; }
+.feature-row-title {
+  font-size: 23px; font-weight: 600; letter-spacing: -.015em;
+  line-height: 1.25; margin-bottom: 10px; color: var(--text);
+}
+.feature-row-desc {
+  font-size: 14.5px; font-weight: 300; color: var(--text-2);
+  line-height: 1.7; margin-bottom: 18px;
+}
+.feature-row-stat {
+  display: inline-flex; align-items: baseline; gap: 8px;
+  background: var(--charcoal); color: #fff;
+  padding: 9px 16px; border-radius: 999px; font-size: 12.5px;
+}
+.feature-row-stat b { font-size: 19px; font-weight: 700; font-variant-numeric: tabular-nums; }
+@media (max-width: 900px) {
+  .feature-row, .feature-row.reverse { flex-direction: column; }
+  .feature-row-media { width: 100%; }
+}
+
+/* ── 25. Calculators (Testing Cost / Implementation & Testing Effort) ────
+   First form-input styling on this site -- everything before this was static
+   content. Tokens reused from the existing palette (--red/--charcoal/--radius/
+   --gray-bg/--border), no new colors introduced. */
+.calc-shell { background: var(--pure-white); border: 1px solid var(--border); border-radius: var(--radius); padding: 32px; }
+.calc-step { display: none; }
+.calc-step.active { display: block; }
+.calc-steps-nav { display: flex; gap: 8px; margin-bottom: 28px; flex-wrap: wrap; }
+.calc-step-pill {
+  font-size: 12px; font-weight: 600; padding: 6px 14px; border-radius: 999px;
+  background: var(--gray-bg); color: var(--text-2); border: 1px solid transparent;
+}
+.calc-step-pill.current { background: var(--charcoal); color: #fff; }
+.calc-step-pill.done { background: var(--red-bg); color: var(--red); }
+
+.calc-field { margin-bottom: 22px; }
+.calc-field:last-child { margin-bottom: 0; }
+.calc-label {
+  display: block; font-size: 13px; font-weight: 600; color: var(--text);
+  margin-bottom: 8px;
+}
+.calc-help { font-size: 12px; font-weight: 300; color: var(--text-2); margin-top: 6px; line-height: 1.55; }
+.calc-input, .calc-select {
+  width: 100%; font: inherit; font-size: 14px; color: var(--text);
+  background: var(--pure-white); border: 1.5px solid var(--border);
+  border-radius: 8px; padding: 11px 14px; appearance: none;
+}
+.calc-input:focus, .calc-select:focus { outline: none; border-color: var(--red); }
+.calc-input[type="number"] { font-variant-numeric: tabular-nums; }
+.calc-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; }
+.calc-toggle-group { display: flex; gap: 10px; }
+.calc-toggle {
+  flex: 1; text-align: center; padding: 11px 14px; border-radius: 8px;
+  border: 1.5px solid var(--border); background: var(--pure-white); color: var(--text-2);
+  font-size: 13.5px; font-weight: 500; cursor: pointer; user-select: none;
+}
+.calc-toggle.on { background: var(--charcoal); border-color: var(--charcoal); color: #fff; }
+.calc-checkbox-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 8px; max-height: 280px; overflow-y: auto; padding: 4px; border: 1px solid var(--border-soft); border-radius: 8px; }
+.calc-checkbox-row { display: flex; align-items: flex-start; gap: 8px; font-size: 13px; padding: 6px 8px; border-radius: 6px; }
+.calc-checkbox-row:hover { background: var(--gray-bg); }
+.calc-checkbox-row input { margin-top: 2px; accent-color: var(--red); }
+.calc-checkbox-row .l3-count { color: var(--text-2); font-size: 11px; }
+.calc-l0-group { margin-bottom: 10px; }
+.calc-l0-label { font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--red); padding: 6px 8px 2px; }
+
+.calc-actions { display: flex; justify-content: space-between; margin-top: 28px; gap: 12px; }
+
+/* Tier badges -- COMPUTED / ASSUMPTION / INFOBEANS IMPACT. The one piece of
+   visual language shared by every number on both calculator pages. */
+.tier-badge {
+  display: inline-flex; align-items: center; gap: 5px; font-size: 10.5px;
+  font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
+  padding: 3px 9px; border-radius: 999px; white-space: nowrap;
+}
+.tier-badge.computed { background: var(--red-bg); color: var(--red); }
+.tier-badge.assumption { background: var(--gray-bg); color: #8a6d1f; }
+.tier-badge.impact { background: var(--charcoal); color: #fff; }
+
+.calc-result-card {
+  background: var(--pure-white); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 22px 24px; margin-bottom: 14px;
+}
+.calc-result-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 6px; flex-wrap: wrap; }
+.calc-result-label { font-size: 13px; font-weight: 600; color: var(--text); }
+.calc-result-value { font-size: 30px; font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+.calc-result-value.accent { color: var(--red); }
+.calc-result-sub { font-size: 12.5px; color: var(--text-2); margin-top: 4px; }
+.calc-result-editable { display: flex; align-items: center; gap: 10px; }
+.calc-result-editable input { width: 76px; }
+
+.calc-band-row {
+  display: grid; grid-template-columns: 1fr 110px 90px; gap: 14px; align-items: center;
+  padding: 12px 0; border-bottom: 1px solid var(--border-soft);
+}
+.calc-band-row:last-child { border-bottom: none; }
+.calc-band-name { font-size: 13.5px; font-weight: 500; color: var(--text); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.calc-band-inputs { display: flex; align-items: center; gap: 6px; font-size: 12.5px; }
+.calc-band-inputs input { width: 52px; padding: 6px 8px; font-size: 12.5px; }
+.calc-band-total { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+.calc-total-strip {
+  display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 10px;
+  background: var(--charcoal); color: #fff; padding: 20px 24px; border-radius: var(--radius-md); margin-top: 10px;
+}
+.calc-total-strip .calc-total-label { font-size: 13px; color: rgba(255,255,255,.75); }
+.calc-total-strip .calc-total-value { font-size: 28px; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+.calc-disclaimer {
+  font-size: 12px; color: var(--text-2); margin-top: 18px; padding-top: 14px;
+  border-top: 1px solid var(--border); line-height: 1.6;
+}
+
+@media (max-width: 680px) {
+  .calc-shell { padding: 20px; }
+  .calc-band-row { grid-template-columns: 1fr; gap: 8px; }
+  .calc-band-total { text-align: left; }
+}

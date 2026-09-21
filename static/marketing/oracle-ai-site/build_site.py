@@ -20,7 +20,7 @@ import re
 # load, including a brand-new tab, because the browser's shared cache (not
 # per-tab) had the old assets/site.css cached from earlier in the session.
 # Bump this string any time site.css changes.
-CSS_VERSION = "20260920f"
+CSS_VERSION = "20260921b"
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 LOGO = open(os.path.join(HERE, "assets", "infobeans-logo-white.svg"), encoding="utf-8").read()
@@ -36,6 +36,12 @@ NAV = [
     ("implementation-testing", "Implementation Testing"),
     ("release-validation", "Release Validation"),
     ("fdd-generation", "FDD Generation"),
+    # Two separate calculators added 2026-09-21, answering two different buyer
+    # questions -- see pages.py's own comment above each for why they are not
+    # one page. Both real/computed, not the bucket-theater pattern reverse-
+    # engineered from a competitor's calculator.
+    ("testing-cost", "Testing Cost Calculator"),
+    ("roi-analysis", "Implementation & Testing ROI"),
     ("approach", "Approach"),
     # "Security" removed from nav 2026-09-19, explicit request ("remove
     # security page for now") -- the page itself is untouched and still
@@ -48,6 +54,14 @@ NAV = [
 # is exactly what the copy pass below is moving away from. One constant, so
 # reverting is a one-line change.
 PRODUCT = "Fusion Assurance"
+
+# Per-page extra <script> tags, keyed by slug. Populated by pages.py (which
+# receives this dict via build_all(globals())) for the two calculator pages,
+# which are the first pages on this site to need any client-side JS at all --
+# every other page is static content. build() below reads this after writing
+# each page's body, so a page that doesn't need scripts is completely
+# unaffected.
+EXTRA_SCRIPTS = {}
 
 
 def rel(depth):
@@ -424,7 +438,14 @@ def security_ledger():
 
 
 def build(slug, title, desc, body, depth=1, active=None):
-    html = head(title, desc, depth) + nav(active if active is not None else slug, depth) + body + footer(depth)
+    # Same cache-bust rationale as assets/site.css's own ?v= query string
+    # (see CSS_VERSION's comment) -- a JS file has no other cache-control
+    # here, so a browser that loaded an earlier version keeps it indefinitely.
+    scripts = "".join(
+        f'<script src="{rel(depth)}{src}?v={CSS_VERSION}"></script>\n'
+        for src in EXTRA_SCRIPTS.get(slug, [])
+    )
+    html = head(title, desc, depth) + nav(active if active is not None else slug, depth) + body + footer(depth) + scripts
     out = os.path.join(HERE, slug, "index.html") if slug else os.path.join(HERE, "index.html")
     os.makedirs(os.path.dirname(out), exist_ok=True)
     open(out, "w", encoding="utf-8").write(html)
