@@ -149,6 +149,119 @@ def build_all(g):
                          "Test assurance for Oracle Fusion implementation and QA teams. Coverage planning, unattended execution, release impact analysis and FDD generation, built by InfoBeans.",
                          hub, depth=0, active=""))
 
+    # ═══════════════════════════════════════════════════ IMPLEMENTATION ══════
+    # The umbrella page requested explicitly (2026-09-21): "Implementation
+    # Testing" and "FDD Generation" each cover one stage well, but nothing
+    # showed the platform across the *whole* implementation as one connected
+    # set of capabilities the way a prospect comparing full-lifecycle tools
+    # expects. Structured as a stage sequence (discovery/requirements,
+    # configuration, testing, estimation, go-live) rather than a feature
+    # list, because that is the actual shape of an implementation.
+    #
+    # Two capabilities get their first dedicated copy anywhere on this site:
+    # Config Workbook Review and Effort Estimation. Both are real, shipped
+    # features (agent/config_workbook_reviewer.py + config_diff_engine.py;
+    # core/estimation_engine.py) but neither carries a modeled percentage
+    # here the way testing/release/FDD do elsewhere — there is no comparable
+    # before/after baseline for either yet, and this site's own rule is that
+    # an unmeasured number does not get a stat tile. Described qualitatively
+    # instead. Config review is also deliberately NOT described as live
+    # DEV/TEST/PROD environment connectivity or drift detection against a
+    # running Oracle tenant — the real capability is workbook-to-workbook
+    # review and diff, and claiming live tenant connectivity would be the
+    # confident-invention failure mode this whole site otherwise refuses to
+    # ship (see the Approach page's "Grounded, or it does not answer").
+    impl_stages = [
+        ("Requirements &amp; Design", "requirements-and-design",
+         "Requirements come in and a structured FDD goes out, with every section tracing back to the requirement that produced it.",
+         "../fdd-generation/"),
+        ("Configuration Review", "config-review",
+         "Your Fusion configuration workbook gets reviewed against known-good patterns before it reaches testing, and one version can be diffed against the next.",
+         "#config-review"),
+        ("Test &amp; Automate", "test-and-automate",
+         "Coverage is planned from the same taxonomy the FDD used, matching scripts come from the library, and the suite runs unattended.",
+         "../implementation-testing/"),
+        ("Estimate &amp; Plan", "estimate-and-plan",
+         "Effort for a testing or configuration push is sized from real delivery constants before anyone commits a team to it.",
+         "#estimation"),
+        ("Go-Live &amp; Every Release", "go-live-and-every-release",
+         "Hypercare runs automated checks against the live system, and every quarterly release after that gets read and mapped before anyone opens a ticket.",
+         "../release-validation/"),
+    ]
+    impl_stage_cards = "".join(
+        f'<div class="step-card"><div class="step-title">{title}</div>'
+        f'<div class="step-desc">{desc}</div>'
+        f'<a href="{href}" class="inline-link" style="display:inline-block;margin-top:12px;font-size:12.5px;font-weight:500;">'
+        f'{"See how it works" if not href.startswith("#") else "Read more"} &rarr;</a></div>'
+        for title, _id, desc, href in impl_stages
+    )
+
+    body = page_head(
+        "Implementation",
+        "One platform across the whole implementation, not just the tests",
+        "Requirements, configuration, testing and estimation usually live in separate tools and separate spreadsheets that never talk to each other. Here they read from the same Oracle taxonomy and hand off to each other automatically.",
+        ICP) + f"""
+<section class="offer-zone">
+  <div class="section-inner">
+    {zone("The stages", "Five stages, one platform", "Each stage is a real, shipped capability. None of this is a roadmap slide.")}
+    <div class="steps-grid">{impl_stage_cards}</div>
+  </div>
+</section>
+
+<section class="offer-zone" style="background:var(--gray-bg)">
+  <div class="section-inner">
+    {zone("Capabilities", "What runs at each stage", "Named capabilities rather than adjectives, the same way every other page on this site does it.")}
+    <div class="cap-grid cap-grid-3">
+      <div class="cap"><div class="cap-h">FDD generation</div><div class="cap-d">Requirements in, a structured first draft out, traceable to the requirement it came from.</div></div>
+      <div class="cap"><div class="cap-h">Config workbook review</div><div class="cap-d">Gaps and risks flagged against known-good patterns before they reach testing.</div></div>
+      <div class="cap"><div class="cap-h">Config diffing</div><div class="cap-d">One workbook version compared against the next, so a configuration change is visible before it causes a test failure.</div></div>
+      <div class="cap"><div class="cap-h">Test case generation</div><div class="cap-d">Coverage planned against your configured modules, matching scripts pulled from the library first.</div></div>
+      <div class="cap"><div class="cap-h">Self-healing execution</div><div class="cap-d">A broken locator is rediscovered and the repair proposed, then held for review before a later run trusts it.</div></div>
+      <div class="cap"><div class="cap-h">Effort estimation</div><div class="cap-d">A testing or configuration push sized from real delivery constants before a team is committed to it.</div></div>
+      <div class="cap"><div class="cap-h">Release impact analysis</div><div class="cap-d">Every quarterly release read and mapped to the modules you actually run.</div></div>
+      <div class="cap"><div class="cap-h">Regression suite building</div><div class="cap-d">Predicted at-risk tests resolved into a real, reviewable suite that a human approves before it runs.</div></div>
+      <div class="cap"><div class="cap-h">Full traceability</div><div class="cap-d">Every executed step, test case and FDD section links back to the requirement it came from.</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="offer-zone" id="config-review">
+  <div class="section-inner">
+    {zone("Configuration", "Configuration review, not just test review", "A configuration mistake found in testing has already cost you the testing cycle. Finding it earlier is the point.")}
+    <p class="prose">The platform reviews your Fusion configuration workbook against known-good patterns and flags gaps or risks before that configuration ever reaches a test script. It is not connected to a live DEV, TEST or PROD tenant and does not claim to detect drift against a running environment &mdash; what it does today is review and diff the workbooks you give it, which is where most configuration mistakes are actually caught.</p>
+    <p class="prose">One workbook version can be compared against the next, so a change made between two exports is visible on its own, not buried inside a full re-review.</p>
+  </div>
+</section>
+
+<section class="offer-zone" style="background:var(--gray-bg)" id="estimation">
+  <div class="section-inner">
+    {zone("Estimation", "Effort sized before you commit the team", "A planning input for your steering committee, not a contractual commitment.")}
+    <p class="prose">Effort for a testing or configuration push is estimated from the same Oracle process taxonomy the rest of the platform uses, combined with delivery constants tuned from real engagements rather than a flat per-test guess. It is meant to size a decision before resources are committed to it, alongside the rest of your own estimation process, not to replace your own judgment on a specific engagement.</p>
+  </div>
+</section>
+
+<section class="offer-zone">
+  <div class="section-inner">
+    {zone("The product", "What this looks like on a real implementation", "Execution progress, pass rate, automation coverage, and failures waiting on a human, with each one already classified.")}
+    <div class="shot">
+      <img src="../assets/product-implementation-view.png" alt="Implementation tracking screen showing 534 tests executed, 98.5% pass rate, 89% automation coverage, and eight failures classified as functional issues, config issues, roles and permissions, integration failures or environment issues" loading="lazy" />
+      <div class="shot-cap">Product interface. Figures are representative of a mid-sized Fusion implementation rather than a specific client.</div>
+    </div>
+  </div>
+</section>
+
+{proof(1)}
+{security_teaser(1)}
+
+{cta("Bring us one stage, or all of them",
+     "Send a requirement, a config workbook, or a release document. We will show you what the platform does with it, on a call, inside a week.",
+     "Book a working session", 1)}
+"""
+    written.append(build("implementation",
+                         "Implementation | InfoBeans Fusion Assurance",
+                         "Agentic capabilities across the whole Oracle Fusion implementation: requirements, configuration review, testing and effort estimation, built by InfoBeans.",
+                         body))
+
     # ═══════════════════════════════════════════ IMPLEMENTATION TESTING ══════
     # The full seven-stage rail, restored from the single-page variant. The
     # earlier four-card version dropped Initiation, Business Sign-off and

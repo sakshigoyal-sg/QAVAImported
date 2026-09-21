@@ -27,6 +27,12 @@ LOGO = open(os.path.join(HERE, "assets", "infobeans-logo-white.svg"), encoding="
 
 # ── Site map. Order drives the nav. ───────────────────────────────────────────
 NAV = [
+    # "Implementation" added 2026-09-21 as the umbrella page across the whole
+    # lifecycle (requirements, config review, testing, estimation, go-live) --
+    # listed first since it is the umbrella; "Implementation Testing" stays
+    # as its own page (one stage, covered in depth) rather than being merged
+    # or renamed, per the explicit request to add a page, not replace one.
+    ("implementation", "Implementation"),
     ("implementation-testing", "Implementation Testing"),
     ("release-validation", "Release Validation"),
     ("fdd-generation", "FDD Generation"),
