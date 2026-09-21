@@ -84,6 +84,39 @@ function pillarsToScope(selectedPillars) {
   return scope;
 }
 
+// ─── Shared pillar picker UI (2026-09-21 redesign) ─────────────────────────
+// Replaces the old checkbox-list-with-parenthetical-mapping-text picker used
+// by both calculator pages. Renders selectable cards; the L0/L1 mapping is
+// still real (see pillarsToScope above) but is no longer shown to the buyer
+// inline -- it was reviewed as clutter, not useful information at a glance.
+// Module count stays, as a plain small line, since it is the number the
+// buyer is asked to size their own "how many modules" answer against.
+function buildPillarCardPicker(container, checkClass, idPrefix) {
+  container.innerHTML = Object.keys(PILLAR_TO_L0).map((p) => {
+    const id = `${idPrefix}-${p}`;
+    return `<label class="calc-pillar-card" for="${id}">
+      <input type="checkbox" id="${id}" data-pillar="${p}" class="${checkClass}" />
+      <span class="pillar-check" aria-hidden="true"></span>
+      <span class="pillar-name">${p}</span>
+      <span class="pillar-meta">${PILLAR_MODULE_COUNTS[p]} modules</span>
+    </label>`;
+  }).join("");
+  container.addEventListener("change", (e) => {
+    const card = e.target.closest(".calc-pillar-card");
+    if (card) card.classList.toggle("selected", e.target.checked);
+  });
+}
+
+// Call after programmatically setting .checked on any card's input (e.g. a
+// seeded default) -- that doesn't fire "change", so the visual state needs a
+// manual sync.
+function syncPillarCardSelection(container) {
+  container.querySelectorAll(".calc-pillar-card").forEach((card) => {
+    const cb = card.querySelector("input");
+    card.classList.toggle("selected", !!(cb && cb.checked));
+  });
+}
+
 // ─── Effort benchmarks (core/estimation_engine.py:53-70, copied exactly) ────────
 const WRITE_MINS_AI = 2;
 const WRITE_MINS_MANUAL = 55;

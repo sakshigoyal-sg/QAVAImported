@@ -20,7 +20,7 @@ import re
 # load, including a brand-new tab, because the browser's shared cache (not
 # per-tab) had the old assets/site.css cached from earlier in the session.
 # Bump this string any time site.css changes.
-CSS_VERSION = "20260921d"
+CSS_VERSION = "20260921f"
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 LOGO = open(os.path.join(HERE, "assets", "infobeans-logo-white.svg"), encoding="utf-8").read()
@@ -36,12 +36,12 @@ NAV = [
     ("implementation-testing", "Implementation Testing"),
     ("release-validation", "Release Validation"),
     ("fdd-generation", "FDD Generation"),
-    # Two separate calculators added 2026-09-21, answering two different buyer
-    # questions -- see pages.py's own comment above each for why they are not
-    # one page. Both real/computed, not the bucket-theater pattern reverse-
-    # engineered from a competitor's calculator.
-    ("testing-cost", "Testing Cost Calculator"),
-    ("roi-analysis", "Implementation & Testing ROI"),
+    # Two calculators, previously two separate nav entries/pages, merged
+    # 2026-09-21 into one "ROI Analysis" page/nav entry per explicit request
+    # -- both tools answer a "what would this cost/save me" question and
+    # belong under one label, switched via an in-page tab rather than two
+    # links. See pages.py's own comment above the merged section.
+    ("roi-analysis", "ROI Analysis"),
     ("approach", "Approach"),
     # "Security" removed from nav 2026-09-19, explicit request ("remove
     # security page for now") -- the page itself is untouched and still

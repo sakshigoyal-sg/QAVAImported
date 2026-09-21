@@ -358,25 +358,43 @@ def build_all(g):
                          "Agentic capabilities across the whole Oracle Fusion implementation: requirements, configuration review, testing and effort estimation, built by InfoBeans.",
                          body))
 
-    # ═══════════════════════════════════════ TESTING COST CALCULATOR ═════════
-    # Reverse-engineered against a competitor's (Opkey) public "ROI Analysis"
-    # calculator, then deliberately NOT copied -- their JS branches purely on
-    # a module-count threshold to pick one of three hardcoded scenario tables;
-    # the Payroll/personalizations/testing-tool questions it asks are captured
-    # but never referenced by the display logic. Every input on this page is
-    # wired to a real parameter of core/estimation_engine.py::calculate_estimation()
-    # (ported faithfully to assets/estimation-model.js, cross-checked against
-    # the Python engine by scripts/verify_estimation_model_js.py). The
-    # "Potential effort reduction" figure is the real difference between two
-    # calls to the identical formula (ai_assisted=true vs false), never the
-    # WRITE_MINS_AI/WRITE_MINS_MANUAL 96% authoring-only ratio applied to the
-    # whole engagement -- that ratio is real but only measures script writing,
-    # a fraction of total_days once execution/review/data/buffer are included.
+    # ═══════════════════════════════════════════════ ROI ANALYSIS ════════════
+    # Two calculators, one page, switched by an in-page tab -- merged
+    # 2026-09-21 per explicit request (previously two separate nav entries/
+    # pages). They still answer two different buyer questions and share no
+    # state: Testing Cost is testing effort alone (pillars + modules +
+    # integrations, all real parameters of calculate_estimation()); ROI
+    # Analysis is the whole implementation lifecycle, reusing the same real
+    # Testing computation for its Testing line and a fixed, seeded band per
+    # other activity (Assessment, Configuration, etc. -- no effort-days model
+    # exists for those anywhere in this repo). Reverse-engineered against a
+    # competitor's (Opkey) public "ROI Analysis" calculator, then deliberately
+    # NOT copied -- their JS branches purely on a module-count threshold to
+    # pick one of three hardcoded scenario tables.
+    #
+    # Payroll removed from both calculators 2026-09-21 (explicit request):
+    # selecting the HCM pillar already includes every Hire-to-Retire L1,
+    # Payroll's included, via pillarsToScope() -- the toggle only mattered
+    # for someone running Payroll without HCM selected, an edge case not
+    # worth the extra field. Testing Cost gained the same "Number of
+    # integrations" field ROI Analysis already had, wired to the engine's
+    # real oicFlows parameter (previously asked only on the ROI Analysis
+    # side, despite being just as real a Testing Cost input).
     body = page_head(
-        "Testing Cost Calculator",
-        "Estimate your Oracle testing effort, honestly",
-        "Estimate your Oracle testing effort and understand where AI-assisted testing can reduce manual effort. Every number below is computed live from your selections — nothing here is a fixed scenario picked from a bucket.",
+        "ROI Analysis",
+        "Estimate the effort and cost with InfoBeans",
+        "Two calculators: testing effort alone, or the whole Oracle implementation lifecycle. Every testing number is computed live from your selections, nothing here is a fixed scenario picked from a bucket.",
         ICP) + f"""
+<section class="offer-zone">
+  <div class="section-inner">
+    <div class="roi-tabs">
+      <button type="button" class="roi-tab current" data-roi-tab="testing-cost">Testing Cost Calculator</button>
+      <button type="button" class="roi-tab" data-roi-tab="implementation-roi">Implementation &amp; Testing ROI</button>
+    </div>
+  </div>
+</section>
+
+<div class="roi-tab-panel" data-roi-panel="testing-cost">
 <noscript>
   <style>#tc-calculator, #tc-output {{ display: none !important; }}</style>
   <section class="offer-zone"><div class="section-inner"><div class="calc-shell" style="text-align:center;">
@@ -389,7 +407,7 @@ def build_all(g):
     <div class="calc-shell" id="tc-calculator">
       <div class="calc-field">
         <label class="calc-label">Which Oracle pillars do you run?</label>
-        <div class="calc-checkbox-list" id="tc-pillars"></div>
+        <div class="calc-pillar-grid" id="tc-pillars"></div>
       </div>
       <div class="calc-row">
         <div class="calc-field">
@@ -398,11 +416,9 @@ def build_all(g):
           <div class="calc-help">Scales the computed script count against each selected pillar's real module total &mdash; more modules means more scripts, proportionally.</div>
         </div>
         <div class="calc-field">
-          <label class="calc-label">Do you run Payroll?</label>
-          <div class="calc-toggle-group">
-            <div class="calc-toggle" id="tc-payroll">No</div>
-          </div>
-          <div class="calc-help">Payroll carries the highest test-density weight in the model &mdash; toggling this selects HCM and applies that real weight.</div>
+          <label class="calc-label">Number of integrations</label>
+          <input class="calc-input" type="number" id="tc-integrations" value="3" min="0" />
+          <div class="calc-help">Real Oracle Integration Cloud flow count &mdash; feeds the engine's own integration-scenario scripts, not a separate estimate.</div>
         </div>
       </div>
       <div class="calc-field">
@@ -423,36 +439,9 @@ def build_all(g):
     <div id="tc-output"></div>
   </div>
 </section>
+</div>
 
-{proof(1)}
-{security_teaser(1)}
-
-{cta("Send us your actual scope",
-     "This calculator gives you a planning number in seconds. Send us your real requirements and we'll return a scoped estimate, not just a formula.",
-     "Talk to us about your scope", 1)}
-"""
-    # Extra scripts this page needs -- must be set before calling build(),
-    # which reads EXTRA_SCRIPTS.get(slug) at write time (see build_site.py).
-    g["EXTRA_SCRIPTS"]["testing-cost"] = [
-        "assets/estimation-model.js", "assets/testing-cost-calculator.js",
-    ]
-    written.append(build("testing-cost",
-                         "Testing Cost Calculator | InfoBeans Fusion Assurance",
-                         "Estimate Oracle Fusion testing effort and cost live, with a real AI-assisted vs. manual scripting comparison — not a fixed scenario table.",
-                         body))
-
-    # ═════════════════════════════ IMPLEMENTATION & TESTING EFFORT CALCULATOR ═
-    # Answers a different question than Testing Cost Calculator: the whole
-    # lifecycle (assessment through go-live), not testing alone. Reuses the
-    # same real calculate_estimation() call for its Testing section rather
-    # than a second formula; every other activity is an editable assumption
-    # band, never presented as computed (see assets/roi-calculator.js's own
-    # header comment and this repo's plan doc for the full grounding pass).
-    body = page_head(
-        "Implementation &amp; Testing ROI",
-        "Effort and cost, across the whole Oracle implementation",
-        "Estimate the effort and cost across your Oracle implementation lifecycle — from assessment and design through configuration, integrations and testing. Testing is computed from your real scope; every other activity is an editable planning assumption, clearly labeled as one.",
-        ICP) + f"""
+<div class="roi-tab-panel" data-roi-panel="implementation-roi" hidden>
 <noscript>
   <style>#roi-calculator, #roi-output {{ display: none !important; }}</style>
   <section class="offer-zone"><div class="section-inner"><div class="calc-shell" style="text-align:center;">
@@ -461,28 +450,21 @@ def build_all(g):
 </noscript>
 <section class="offer-zone">
   <div class="section-inner">
-    {zone("Inputs", "Three steps, not one long form", "Every field changes the result below, whichever step you're on.")}
+    {zone("Inputs", "Two quick questions", "Tell us your Oracle scope and we'll show you where InfoBeans can cut effort — no long form to fill in.")}
     <div class="calc-shell" id="roi-calculator">
       <div class="calc-steps-nav">
         <div class="calc-step-pill">1. Oracle Scope</div>
         <div class="calc-step-pill">2. Implementation Complexity</div>
-        <div class="calc-step-pill">3. Cost Assumptions</div>
       </div>
 
       <div class="calc-step">
         <div class="calc-field">
           <label class="calc-label">Which Oracle pillars do you run?</label>
-          <div class="calc-checkbox-list" id="roi-pillars"></div>
+          <div class="calc-pillar-grid" id="roi-pillars"></div>
         </div>
-        <div class="calc-row">
-          <div class="calc-field">
-            <label class="calc-label">How many modules total?</label>
-            <input class="calc-input" type="number" id="roi-modules" value="12" min="0" />
-          </div>
-          <div class="calc-field">
-            <label class="calc-label">Do you run Payroll?</label>
-            <div class="calc-toggle-group"><div class="calc-toggle" id="roi-payroll">No</div></div>
-          </div>
+        <div class="calc-field">
+          <label class="calc-label">How many modules total?</label>
+          <input class="calc-input" type="number" id="roi-modules" value="12" min="0" />
         </div>
         <div class="calc-field">
           <label class="calc-label">Coverage depth</label>
@@ -499,21 +481,13 @@ def build_all(g):
           <div class="calc-field">
             <label class="calc-label">Number of personalizations / customizations</label>
             <input class="calc-input" type="number" id="roi-personalizations" value="10" min="0" />
-            <div class="calc-help">Above 20, the Personalizations activity band scales up — an editable assumption, not a per-item formula.</div>
+            <div class="calc-help">Above 20, the Personalizations activity band scales up — a seeded planning band, not a per-item formula.</div>
           </div>
           <div class="calc-field">
             <label class="calc-label">Number of integrations</label>
             <input class="calc-input" type="number" id="roi-integrations" value="3" min="0" />
-            <div class="calc-help">Above 5, the Integrations activity band scales up, same treatment.</div>
+            <div class="calc-help">Feeds both the Integrations activity band and the real Testing computation.</div>
           </div>
-        </div>
-      </div>
-
-      <div class="calc-step">
-        <div class="calc-field">
-          <label class="calc-label">Implementation activity day bands (editable)</label>
-          <div class="calc-help" style="margin-bottom:10px;">Seeded planning ranges, not sourced from a prior engagement yet. Edit any field — the result recalculates immediately, on this step or any other. Cost figures use an indicative $160/day rate.</div>
-          <div id="roi-activity-rows"></div>
         </div>
       </div>
 
@@ -527,24 +501,26 @@ def build_all(g):
 
 <section class="offer-zone" style="background:var(--gray-bg)">
   <div class="section-inner">
-    {zone("Result", "Your estimate", "Recalculates live from every input above, on every step.")}
+    {zone("Result", "Your estimate", "Recalculates live from every input above, on either step.")}
     <div id="roi-output"></div>
   </div>
 </section>
+</div>
 
 {proof(1)}
 {security_teaser(1)}
 
 {cta("Send us your actual scope",
-     "This calculator gives you a planning range in minutes. Send us your real requirements and we'll return a scoped estimate.",
+     "Both calculators give you a planning number in minutes. Send us your real requirements and we'll return a scoped estimate, not just a formula.",
      "Talk to us about your scope", 1)}
 """
     g["EXTRA_SCRIPTS"]["roi-analysis"] = [
-        "assets/estimation-model.js", "assets/roi-calculator.js",
+        "assets/estimation-model.js", "assets/testing-cost-calculator.js",
+        "assets/roi-calculator.js", "assets/roi-tabs.js",
     ]
     written.append(build("roi-analysis",
-                         "Implementation & Testing ROI | InfoBeans Fusion Assurance",
-                         "Estimate effort and cost across the whole Oracle implementation lifecycle — assessment through go-live, with testing computed from your real scope.",
+                         "ROI Analysis | InfoBeans Fusion Assurance",
+                         "Estimate Oracle Fusion testing effort, or effort and cost across the whole implementation lifecycle, live and computed from your real scope.",
                          body))
 
     # ═══════════════════════════════════════════ IMPLEMENTATION TESTING ══════

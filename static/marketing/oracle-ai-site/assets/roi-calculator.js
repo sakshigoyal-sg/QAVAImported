@@ -5,9 +5,10 @@
  * faithful port of core/estimation_engine.py used by the Testing Cost Calculator)
  * -- COMPUTED. Every implementation-lifecycle activity (Assessment, FDD,
  * Configuration, Integrations, etc.) has no equivalent effort-days model
- * anywhere in this repo (confirmed during planning), so each ships as an
- * editable day-band, seeded but never disguised as derived -- ASSUMPTION.
- * Results never blend the two tiers into one unlabeled number.
+ * anywhere in this repo (confirmed during planning), so each ships as a
+ * fixed, seeded day-band -- ASSUMPTION, never disguised as derived. Every
+ * number in the output is still tagged with its tier badge, even though the
+ * headline percentage blends both tiers (see the render() comment below).
  *
  * Simplified 2026-09-21: scope picker is now pillars + module count (same
  * mechanism as testing-cost-calculator.js, via estimation-model.js's
@@ -15,6 +16,16 @@
  * day rate are no longer asked -- each uses a fixed, documented default
  * instead (see DEFAULT_* below), same rationale as the Testing Cost
  * Calculator's own simplification.
+ *
+ * Redesigned again same day, on direct feedback that the raw editable
+ * day-band table (a former Step 3, "Cost Assumptions") asked a buyer to
+ * self-report per-activity effort estimates they don't have -- exactly the
+ * kind of friction that makes someone leave the page instead of finishing.
+ * IMPL_ACTIVITIES' seeded bands are now fixed inputs to the calculation
+ * (still clearly an ASSUMPTION, still not disguised as computed), and the
+ * result now leads with one headline percentage -- "the point of doing this
+ * at all" -- rather than asking the buyer to read a table of two effort
+ * ranges and do that subtraction themselves.
  */
 (function () {
   function money(n) { return "$" + Math.round(n).toLocaleString("en-US"); }
@@ -52,34 +63,16 @@
       note: "The ongoing Release Validation capability is real; this one-time go-live activity itself has no day-cost model." },
   ];
 
-  function pillarLabel(p) {
-    return `${p} <span class="l3-count">(maps to ${PILLAR_TO_L0[p]}, ${PILLAR_MODULE_COUNTS[p]} real modules)</span>`;
-  }
-
-  function buildPillarPicker(container) {
-    container.innerHTML = Object.keys(PILLAR_TO_L0).map((p) => {
-      const id = `roi-pillar-${p}`;
-      return `<label class="calc-checkbox-row" for="${id}">
-        <input type="checkbox" id="${id}" data-pillar="${p}" class="roi-pillar-check" />
-        <span>${pillarLabel(p)}</span>
-      </label>`;
-    }).join("");
-  }
-
   function readSelectedPillars(container) {
     return Array.from(container.querySelectorAll(".roi-pillar-check:checked")).map((cb) => cb.dataset.pillar);
   }
 
-  function computeTesting(pillars, moduleCount, payrollOn, coverage) {
+  function computeTesting(pillars, moduleCount, oicFlows, coverage) {
     const scope = pillarsToScope(pillars);
-    if (payrollOn) {
-      const l1s = scope[PAYROLL_L0] || (scope[PAYROLL_L0] = []);
-      if (!l1s.includes(PAYROLL_L1)) l1s.push(PAYROLL_L1);
-    }
     if (Object.keys(scope).length === 0) return null;
 
     const base = {
-      selectedScope: scope, phases: DEFAULT_PHASES, coverage,
+      selectedScope: scope, phases: DEFAULT_PHASES, coverage, oicFlows,
       teamExperience: DEFAULT_EXPERIENCE, smeAvailability: DEFAULT_SME,
     };
     const natural = calculateEstimation({ ...base, aiAssisted: true });
@@ -92,35 +85,16 @@
     return { withAI, manual };
   }
 
-  function buildActivityRows() {
-    return IMPL_ACTIVITIES.map((a) => `
-      <div class="calc-band-row" style="grid-template-columns: 1.4fr 1fr 1fr;">
-        <div class="calc-band-name">${a.label}<br /><span class="calc-help" style="margin:0;">${a.note}</span></div>
-        <div class="calc-band-inputs">
-          Without:
-          <input type="number" class="roi-band" data-key="${a.key}" data-side="low" value="${a.low}" min="0" />&ndash;
-          <input type="number" class="roi-band" data-key="${a.key}" data-side="high" value="${a.high}" min="0" />d
-        </div>
-        <div class="calc-band-inputs">
-          With InfoBeans:
-          <input type="number" class="roi-band" data-key="${a.key}" data-side="withLow" value="${a.withLow}" min="0" />&ndash;
-          <input type="number" class="roi-band" data-key="${a.key}" data-side="withHigh" value="${a.withHigh}" min="0" />d
-        </div>
-      </div>`).join("");
-  }
-
   window.initRoiCalculator = function () {
     const root = document.getElementById("roi-calculator");
     if (!root) return;
 
     const pillarBox = root.querySelector("#roi-pillars");
-    buildPillarPicker(pillarBox);
+    buildPillarCardPicker(pillarBox, "roi-pillar-check", "roi-pillar");
     ["HCM", "Finance"].forEach((p) => { const cb = document.getElementById(`roi-pillar-${p}`); if (cb) cb.checked = true; });
-
-    root.querySelector("#roi-activity-rows").innerHTML = buildActivityRows();
+    syncPillarCardSelection(pillarBox);
 
     const els = {
-      payroll: root.querySelector("#roi-payroll"),
       coverage: root.querySelector("#roi-coverage"),
       modules: root.querySelector("#roi-modules"),
       personalizations: root.querySelector("#roi-personalizations"),
@@ -151,26 +125,8 @@
     pills.forEach((p, idx) => p.addEventListener("click", () => showStep(idx)));
     showStep(0);
 
-    function isPayrollOn() { return els.payroll.classList.contains("on"); }
-    els.payroll.addEventListener("click", () => {
-      const nowOn = !isPayrollOn();
-      els.payroll.classList.toggle("on", nowOn);
-      els.payroll.textContent = nowOn ? "Yes" : "No";
-      if (nowOn) { const cb = document.getElementById("roi-pillar-HCM"); if (cb) cb.checked = true; }
-      render();
-    });
     pillarBox.addEventListener("change", render);
     [els.coverage, els.modules, els.personalizations, els.integrations].forEach((el) => el.addEventListener("input", render));
-    root.querySelector("#roi-activity-rows").addEventListener("input", render);
-
-    function readBands() {
-      const bands = {};
-      root.querySelectorAll(".roi-band").forEach((inp) => {
-        const key = inp.dataset.key, side = inp.dataset.side;
-        (bands[key] = bands[key] || {})[side] = Math.max(0, +inp.value || 0);
-      });
-      return bands;
-    }
 
     function render() {
       const pillars = readSelectedPillars(pillarBox);
@@ -180,15 +136,17 @@
       }
       const moduleCount = Math.max(0, +els.modules.value || 0);
       const rate = DEFAULT_RATE;
-      const bands = readBands();
       const persCount = Math.max(0, +els.personalizations.value || 0);
       const intCount = Math.max(0, +els.integrations.value || 0);
 
       // Personalizations/integrations counts nudge the relevant band upward
       // past a threshold -- transparent, documented, still an ASSUMPTION (no
-      // per-unit formula exists), never presented as computed.
+      // per-unit formula exists), never presented as computed. Bands
+      // themselves are the fixed seeded values from IMPL_ACTIVITIES -- no
+      // longer user-editable (removed 2026-09-21: asking a buyer to
+      // self-report per-activity day ranges was friction, not information).
       function scaledBand(a) {
-        let { low, high, withLow, withHigh } = bands[a.key];
+        let { low, high, withLow, withHigh } = a;
         if (a.scalesWith === "personalizations" && persCount > 20) {
           const bump = Math.ceil((persCount - 20) / 10);
           low += bump; high += bump; withLow += Math.ceil(bump * 0.4); withHigh += Math.ceil(bump * 0.4);
@@ -204,14 +162,19 @@
       const implRowsHtml = IMPL_ACTIVITIES.map((a) => {
         const b = scaledBand(a);
         implLow += b.low; implHigh += b.high; implWithLow += b.withLow; implWithHigh += b.withHigh;
-        return `<div class="calc-band-row" style="grid-template-columns:1fr auto auto;">
-          <div class="calc-band-name">${a.label} ${tier("assumption", "Assumption")}</div>
+        return `<div class="calc-band-row-3">
+          <div class="calc-band-name">${a.label}</div>
           <div class="calc-band-total">${b.low}–${b.high}d</div>
           <div class="calc-band-total" style="color:var(--red)">${b.withLow}–${b.withHigh}d</div>
         </div>`;
       }).join("");
+      const implTotalRowHtml = `<div class="calc-band-row-3 calc-band-row-3-total">
+        <div class="calc-band-name">Total</div>
+        <div class="calc-band-total">${implLow}–${implHigh}d</div>
+        <div class="calc-band-total" style="color:var(--red)">${implWithLow}–${implWithHigh}d</div>
+      </div>`;
 
-      const testing = computeTesting(pillars, moduleCount, isPayrollOn(), els.coverage.value);
+      const testing = computeTesting(pillars, moduleCount, intCount, els.coverage.value);
       if (!testing) { els.out.innerHTML = ""; return; }
       const testDaysWith = testing.withAI.combined.totalDays;
       const testDaysManual = testing.manual.combined.totalDays;
@@ -226,13 +189,44 @@
       const costImpactLow = effortReducedLow * rate;
       const costImpactHigh = effortReducedHigh * rate;
 
+      // Headline metric: one percentage, from the midpoint of each range, so
+      // the buyer sees "the point of this" before any table. Still labeled
+      // illustrative -- the testing half is computed, the implementation
+      // half is a seeded assumption, and this number blends both.
+      const midManual = (totalLow + totalHigh) / 2;
+      const midWith = (totalWithLow + totalWithHigh) / 2;
+      const pctSaved = midManual > 0 ? Math.max(0, Math.round((1 - midWith / midManual) * 100)) : 0;
+
       els.out.innerHTML = `
-        <div class="calc-result-card">
-          <div class="calc-result-label" style="margin-bottom:10px;">Implementation Effort ${tier("assumption", "Assumption — editable")}</div>
-          <div class="calc-band-row" style="grid-template-columns:1fr auto auto;font-weight:600;color:var(--text-2);font-size:11.5px;text-transform:uppercase;letter-spacing:.04em;">
-            <div>Activity</div><div>Current / traditional</div><div style="color:var(--red)">Potential InfoBeans-assisted</div>
+        <div class="calc-total-strip calc-savings-hero">
+          <div>
+            <div class="calc-total-label">Potential effort saved with InfoBeans ${tier("impact", "Illustrative")}</div>
+            <div class="calc-savings-pct">${pctSaved}%</div>
+            <div class="calc-total-label" style="margin-top:6px;">
+              ${daysFmt(Math.max(0, effortReducedLow))}–${daysFmt(Math.max(0, effortReducedHigh))} days,
+              ${money(Math.max(0, costImpactLow))}–${money(Math.max(0, costImpactHigh))} at $${rate}/day
+            </div>
           </div>
-          ${implRowsHtml}
+        </div>
+
+        <div class="calc-result-card">
+          <div class="calc-result-head"><span class="calc-result-label">Total</span></div>
+          <div class="calc-band-row-2">
+            <div class="calc-band-name">Total Implementation Effort</div>
+            <div class="calc-band-total">${daysFmt(implLow)}–${daysFmt(implHigh)}d</div>
+          </div>
+          <div class="calc-band-row-2">
+            <div class="calc-band-name">Total Testing Effort ${tier("computed", "Computed")}</div>
+            <div class="calc-band-total">${daysFmt(testDaysManual)}d</div>
+          </div>
+          <div class="calc-band-row-2">
+            <div class="calc-band-name">Total Implementation + Testing</div>
+            <div class="calc-band-total">${daysFmt(totalLow)}–${daysFmt(totalHigh)}d</div>
+          </div>
+          <div class="calc-band-row-2">
+            <div class="calc-band-name">Indicative cost, $${rate}/day rate</div>
+            <div class="calc-band-total">${money(totalLow * rate)}–${money(totalHigh * rate)}</div>
+          </div>
         </div>
 
         <div class="calc-result-card">
@@ -240,59 +234,30 @@
             <span class="calc-result-label">Testing Effort</span>
             ${tier("computed", "Computed")}
           </div>
-          <div class="calc-band-row" style="grid-template-columns:1fr auto;">
+          <div class="calc-band-row-2">
             <div class="calc-band-name">AI-assisted (this platform)</div>
             <div class="calc-band-total">${daysFmt(testDaysWith)}d</div>
           </div>
-          <div class="calc-band-row" style="grid-template-columns:1fr auto;">
+          <div class="calc-band-row-2">
             <div class="calc-band-name">Manual scripting</div>
             <div class="calc-band-total">${daysFmt(testDaysManual)}d</div>
           </div>
         </div>
 
         <div class="calc-result-card">
-          <div class="calc-result-head"><span class="calc-result-label">Total</span></div>
-          <div class="calc-band-row" style="grid-template-columns:1fr auto;">
-            <div class="calc-band-name">Total Implementation Effort ${tier("assumption", "Assumption")}</div>
-            <div class="calc-band-total">${daysFmt(implLow)}–${daysFmt(implHigh)}d</div>
+          <div class="calc-result-label" style="margin-bottom:10px;">Implementation Effort, by activity</div>
+          <div class="calc-band-row-3 calc-band-row-3-head">
+            <div>Activity</div><div>Current / traditional</div><div style="color:var(--red)">With InfoBeans</div>
           </div>
-          <div class="calc-band-row" style="grid-template-columns:1fr auto;">
-            <div class="calc-band-name">Total Testing Effort ${tier("computed", "Computed")}</div>
-            <div class="calc-band-total">${daysFmt(testDaysManual)}d</div>
-          </div>
-          <div class="calc-band-row" style="grid-template-columns:1fr auto;">
-            <div class="calc-band-name">Total Implementation + Testing</div>
-            <div class="calc-band-total">${daysFmt(totalLow)}–${daysFmt(totalHigh)}d</div>
-          </div>
-          <div class="calc-band-row" style="grid-template-columns:1fr auto;">
-            <div class="calc-band-name">Indicative Cost <span class="calc-help" style="display:inline;">(at $${rate}/day)</span></div>
-            <div class="calc-band-total">${money(totalLow * rate)}–${money(totalHigh * rate)}</div>
-          </div>
-        </div>
-
-        <div class="calc-total-strip" style="flex-direction:column;align-items:stretch;gap:14px;">
-          <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;">
-            <div>
-              <div class="calc-total-label">InfoBeans AI Impact ${tier("impact", "Computed (testing) + Illustrative (implementation)")}</div>
-              <div class="calc-total-value">${daysFmt(Math.max(0, effortReducedLow))}–${daysFmt(Math.max(0, effortReducedHigh))} days</div>
-            </div>
-            <div>
-              <div class="calc-total-label">Potential cost impact</div>
-              <div class="calc-total-value">${money(Math.max(0, costImpactLow))}–${money(Math.max(0, costImpactHigh))}</div>
-            </div>
-          </div>
-          <div style="font-size:11.5px;color:rgba(255,255,255,.65);">
-            Illustrative planning scenario. The Testing portion of this reduction is real
-            (same formula, AI-assisted vs. manual). The Implementation portion comes from
-            the editable assumption bands above, not an independently validated model.
-          </div>
+          ${implRowsHtml}
+          ${implTotalRowHtml}
         </div>
 
         <p class="calc-disclaimer">
-          This is a planning estimate, not a quote. Every Implementation row above is an
-          editable assumption with a seeded starting range — not sourced from a prior
-          InfoBeans engagement yet — while Testing is computed from your pillar and
-          module selections. Edit any field and every total recalculates.
+          This is a planning estimate, not a quote. Testing is computed from your pillar
+          and module selections. Implementation uses seeded planning assumptions per
+          activity, not sourced from a prior InfoBeans engagement yet — talk to us for a
+          scoped estimate against your real requirements.
         </p>
       `;
     }

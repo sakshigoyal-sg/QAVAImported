@@ -5,13 +5,22 @@
  * for a buyer-facing calculator) in favor of pillars + a module count, and
  * dropped team experience / SME availability / phase selection / day rate as
  * user inputs -- each now uses a fixed, documented default internally instead
- * of asking. Every remaining input still changes the result: pillars and
- * module count both feed calculate_estimation() (via estimation-model.js's
- * pillarsToScope() + a manual_script_count scaled by real module_registry
- * counts), and Payroll still applies the engine's real complexity weight.
+ * of asking. Every remaining input still changes the result: pillars, module
+ * count and integration count all feed calculate_estimation() directly (via
+ * estimation-model.js's pillarsToScope() + a manual_script_count scaled by
+ * real module_registry counts, and oicFlows respectively).
+ *
+ * Payroll toggle removed same day (explicit request): selecting HCM already
+ * includes every Hire-to-Retire L1 via pillarsToScope() -- Payroll's L1
+ * included -- so the toggle only ever mattered for the edge case of running
+ * Payroll without HCM selected at all, not worth the extra field. Integration
+ * count added same day: oicFlows was already a real, wired calculateEstimation()
+ * parameter (used on the ROI Analysis calculator's Implementation Complexity
+ * step) that this calculator simply never asked for.
  */
 (function () {
   function days(n) { return (Math.round(n * 10) / 10).toLocaleString("en-US"); }
+  function money(n) { return "$" + Math.round(n).toLocaleString("en-US"); }
   function tier(cls, label) { return `<span class="tier-badge ${cls}">${label}</span>`; }
 
   // Fixed defaults for the inputs this calculator no longer asks the user for.
@@ -21,21 +30,7 @@
   const DEFAULT_EXPERIENCE = "experienced";
   const DEFAULT_SME = "good";
   const DEFAULT_PHASES = ["sit", "e2e", "uat"];
-
-  function pillarLabel(p) {
-    const l0 = PILLAR_TO_L0[p];
-    return `${p} <span class="l3-count">(maps to ${l0}, ${PILLAR_MODULE_COUNTS[p]} real modules)</span>`;
-  }
-
-  function buildPillarPicker(container) {
-    container.innerHTML = Object.keys(PILLAR_TO_L0).map((p) => {
-      const id = `tc-pillar-${p}`;
-      return `<label class="calc-checkbox-row" for="${id}">
-        <input type="checkbox" id="${id}" data-pillar="${p}" class="tc-pillar-check" />
-        <span>${pillarLabel(p)}</span>
-      </label>`;
-    }).join("");
-  }
+  const DEFAULT_RATE = 160; // same seed as roi-calculator.js's DEFAULT_RATE
 
   function readSelectedPillars(container) {
     return Array.from(container.querySelectorAll(".tc-pillar-check:checked")).map((cb) => cb.dataset.pillar);
@@ -44,17 +39,12 @@
   /** Compute a scaled calculate_estimation() result for the given pillars +
    * module count, for both ai_assisted true/false, sharing one manual-script-
    * count override so the two are directly comparable. */
-  function computeForPillars(pillars, moduleCount, payrollOn, coverage) {
+  function computeForPillars(pillars, moduleCount, oicFlows, coverage) {
     const scope = pillarsToScope(pillars);
-    if (payrollOn) {
-      const l1s = scope[PAYROLL_L0] || (scope[PAYROLL_L0] = []);
-      if (!l1s.includes(PAYROLL_L1)) l1s.push(PAYROLL_L1);
-    }
-
     if (Object.keys(scope).length === 0) return null;
 
     const base = {
-      selectedScope: scope, phases: DEFAULT_PHASES, coverage,
+      selectedScope: scope, phases: DEFAULT_PHASES, coverage, oicFlows,
       teamExperience: DEFAULT_EXPERIENCE, smeAvailability: DEFAULT_SME,
     };
     // Natural (unscaled) run, just to read off the real script count this
@@ -76,48 +66,42 @@
     if (!root) return;
 
     const pillarBox = root.querySelector("#tc-pillars");
-    buildPillarPicker(pillarBox);
+    buildPillarCardPicker(pillarBox, "tc-pillar-check", "tc-pillar");
     // Seed a sensible default so the page never opens on an empty result.
     ["HCM", "Finance"].forEach((p) => {
       const cb = document.getElementById(`tc-pillar-${p}`);
       if (cb) cb.checked = true;
     });
+    syncPillarCardSelection(pillarBox);
 
     const els = {
-      payroll: root.querySelector("#tc-payroll"),
       coverage: root.querySelector("#tc-coverage"),
       modules: root.querySelector("#tc-modules"),
+      integrations: root.querySelector("#tc-integrations"),
       out: document.getElementById("tc-output"),
     };
 
-    function isPayrollOn() { return els.payroll.classList.contains("on"); }
-
-    els.payroll.addEventListener("click", () => {
-      const nowOn = !isPayrollOn();
-      els.payroll.classList.toggle("on", nowOn);
-      els.payroll.textContent = nowOn ? "Yes" : "No";
-      if (nowOn) { const cb = document.getElementById("tc-pillar-HCM"); if (cb) cb.checked = true; }
-      render();
-    });
-
     pillarBox.addEventListener("change", render);
-    [els.coverage, els.modules].forEach((el) => el.addEventListener("input", render));
+    [els.coverage, els.modules, els.integrations].forEach((el) => el.addEventListener("input", render));
 
     function render() {
       const pillars = readSelectedPillars(pillarBox);
       const moduleCount = Math.max(0, +els.modules.value || 0);
+      const oicFlows = Math.max(0, +els.integrations.value || 0);
 
       if (pillars.length === 0) {
         els.out.innerHTML = `<div class="calc-result-card"><div class="calc-result-sub">Select at least one pillar above to see an estimate.</div></div>`;
         return;
       }
 
-      const result = computeForPillars(pillars, moduleCount, isPayrollOn(), els.coverage.value);
+      const result = computeForPillars(pillars, moduleCount, oicFlows, els.coverage.value);
       if (!result) { els.out.innerHTML = ""; return; }
       const { withAI, manual, scaledScripts, pillarSum } = result;
       const aiDays = withAI.combined.totalDays;
       const manualDays = manual.combined.totalDays;
       const reductionPct = manualDays > 0 ? Math.round((1 - aiDays / manualDays) * 1000) / 10 : 0;
+      const reductionDays = Math.max(0, manualDays - aiDays);
+      const reductionCost = reductionDays * DEFAULT_RATE;
 
       const phaseRows = ["sit", "e2e", "uat"].map((p) => {
         const r = withAI[p];
@@ -150,6 +134,10 @@
           <div>
             <div class="calc-total-label">Potential effort reduction</div>
             <div class="calc-total-value">${reductionPct}%</div>
+          </div>
+          <div>
+            <div class="calc-total-label">Potential savings, at $${DEFAULT_RATE}/day</div>
+            <div class="calc-total-value">${money(reductionCost)}</div>
           </div>
         </div>
 
