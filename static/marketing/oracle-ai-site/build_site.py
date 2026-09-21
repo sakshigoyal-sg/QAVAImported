@@ -20,7 +20,7 @@ import re
 # load, including a brand-new tab, because the browser's shared cache (not
 # per-tab) had the old assets/site.css cached from earlier in the session.
 # Bump this string any time site.css changes.
-CSS_VERSION = "20260922b"
+CSS_VERSION = "20260922d"
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 LOGO = open(os.path.join(HERE, "assets", "infobeans-logo-white.svg"), encoding="utf-8").read()
@@ -137,6 +137,8 @@ def footer(depth):
         <div class="footer-links">
           <a href="{r}resources/">Resources &amp; Documentation</a>
           <a href="{r}resources/#methodology">How our figures are calculated</a>
+          <a href="{r}case-studies/">Case Studies</a>
+          <a href="{r}security/">Security &amp; Architecture</a>
         </div>
       </div>
       <div>
@@ -349,15 +351,25 @@ def security_teaser(depth):
 """
 
 
-def cta(title, sub, button, depth, href="contact/"):
+def cta(title, sub, button, depth, href="contact/", secondary=None):
     """Specific CTA per page. The review flagged 'Get Started' style buttons as
-    meaningless."""
+    meaningless.
+
+    `secondary`, when given, is a (label, href) pair for a lower-friction
+    offer next to the primary ask -- something a visitor who isn't ready for
+    a call can still take (a sample document, the security pack), rather
+    than a page's only action being "book a call."."""
     r = rel(depth)
+    secondary_html = (
+        f'<a href="{r}{secondary[1]}" class="btn btn-outline" style="padding:13px 30px;">{secondary[0]}</a>'
+        if secondary else ""
+    )
     return f"""<section class="cta-band">
   <div class="cta-title">{title}</div>
   <div class="cta-sub">{sub}</div>
   <div class="cta-actions">
     <a href="{r}{href}" class="btn btn-red" style="padding:13px 30px;">{button}</a>
+    {secondary_html}
   </div>
 </section>
 """

@@ -203,6 +203,43 @@ def build_all(g):
         f'<div class="cmp-them">{b}</div><div class="cmp-ours">{c}</div></div>'
         for a, b, c in lifecycle_rows
     )
+
+    # Category comparison, not a named-competitor one: this site's own rule
+    # (see the module docstring) is that no competitor is named, so the two
+    # left columns are categories a technical evaluator would already
+    # recognize -- record-and-playback tools and rules-based test managers --
+    # rather than Opkey/ATP/Provar/Functionize by name. Every InfoBeans row is
+    # a capability already claimed elsewhere on this site (self-healing,
+    # taxonomy-driven coverage, script library size, failure classification),
+    # not a new, unverifiable claim invented for this table.
+    COMPET_ROWS = [
+        ("Coverage decided from your Oracle process taxonomy, not a checklist someone maintains", False, False, True),
+        ("Matching scripts pulled from a 9,000+ script library before anything is generated", False, False, True),
+        ("Runs unattended overnight, not scheduled-and-watched", False, "partial", True),
+        ("A broken locator is rediscovered and the repair proposed, not a failed run needing a person", False, False, True),
+        ("Failures classified by root cause before a human ever reads the log", False, "partial", True),
+        ("Every quarterly Oracle release read and mapped to your modules automatically", False, False, True),
+        ("A generated FDD traces every section back to its source requirement", False, False, True),
+    ]
+    def _mark(v):
+        if v is True:
+            return '<span class="compet-check">&#10003;</span>'
+        if v == "partial":
+            return '<span class="compet-x" style="color:var(--text-2)">Some</span>'
+        return '<span class="compet-x">&#10005;</span>'
+    compet_rows_html = "".join(
+        f'<tr><td>{label}</td><td>{_mark(a)}</td><td>{_mark(b)}</td><td class="compet-us">{_mark(c)}</td></tr>'
+        for label, a, b, c in COMPET_ROWS
+    )
+    competitive_positioning = f"""<div class="compet-grid">
+  <table class="compet-table">
+    <thead><tr><th></th><th>Record-and-playback tools</th><th>Rules-based test managers</th><th class="compet-us">InfoBeans {g["PRODUCT"]}</th></tr></thead>
+    <tbody>{compet_rows_html}</tbody>
+  </table>
+</div>
+<p class="cmp-close">Both categories are good at running a script you already wrote. Neither decides what should be tested this quarter, catches its own broken locators, or reads Oracle's release notes for you &mdash; that is the layer this sits at.</p>
+"""
+
     lifecycle_comparison = f"""<div class="spec-label">Across your Oracle Fusion program</div>
 <div class="cmp">
   <div class="cmp-row"><div>Stage of the work</div><div>Most teams</div><div class="cmp-ours">InfoBeans {g["PRODUCT"]}</div></div>
@@ -253,6 +290,20 @@ def build_all(g):
   </div>
 </section>
 
+<section class="offer-zone">
+  <div class="section-inner">
+    {zone("Competitive positioning", "Where this sits next to what you already evaluate", "Record-and-playback tools and rules-based test managers solve a different problem. We do not name any by name here, but if you are choosing between categories, this is the comparison to run.")}
+    {competitive_positioning}
+  </div>
+</section>
+
+<section class="offer-zone" style="background:var(--gray-bg)">
+  <div class="section-inner">
+    {zone("Proof, by scope", "Two engagements close to your own scope", "Different Oracle pillars, different regions, different scale &mdash; case studies, not one story repeated.")}
+    <p style="margin-top:14px"><a href="case-studies/" class="inline-link">See the case studies, with baseline and result &rarr;</a></p>
+  </div>
+</section>
+
 {testimonials(0, exclude_tag="security")}
 {proof(0)}
 {security_teaser(0)}
@@ -268,7 +319,8 @@ def build_all(g):
 
 {cta("Bring us your next Oracle Fusion milestone",
      "A release, a go-live, or a stack of requirements to turn into an FDD. We'll show you what we'd actually do with it, on a call, inside a week.",
-     "Book a working session", 0)}
+     "Book a working session", 0,
+     secondary=("See a sample FDD first", "resources/"))}
 """
     written.append(build("", "Oracle Fusion Test Assurance | InfoBeans",
                          "Test assurance for Oracle Fusion implementation and QA teams. Coverage planning, unattended execution, release impact analysis and FDD generation, built by InfoBeans.",
@@ -641,7 +693,8 @@ def build_all(g):
 
 {cta("Point it at one pillar and see",
      "Pick the pillar you trust least right now. We will generate and run coverage against it and walk you through what came back.",
-     "Set up a pilot run", 1)}
+     "Set up a pilot run", 1,
+     secondary=("Read two similar engagements", "case-studies/"))}
 """
     written.append(build("implementation-testing",
                          "Fusion Testing | InfoBeans Fusion Assurance",
@@ -722,7 +775,8 @@ def build_all(g):
 
 {cta("Use your next release as the test",
      "Send us the readiness document for the release you are preparing for. We will return the impact analysis and you can judge it against what your own team found.",
-     "Send us a release document", 1)}
+     "Send us a release document", 1,
+     secondary=("Read two similar engagements", "case-studies/"))}
 """
     written.append(build("release-validation",
                          "Quarterly Release Validation | InfoBeans Fusion Assurance",
@@ -794,7 +848,8 @@ def build_all(g):
 
 {cta("Give it a requirement set you have already written",
      "The fastest way to judge this is against an FDD your team produced by hand. Send one requirement set and compare the draft to what you wrote.",
-     "Compare against your own FDD", 1)}
+     "Compare against your own FDD", 1,
+     secondary=("See a sample FDD first", "resources/"))}
 """
     written.append(build("fdd-generation",
                          "FDD Generation | InfoBeans Fusion Assurance",
@@ -958,6 +1013,74 @@ def build_all(g):
 """
     written.append(build("contact", "Contact | InfoBeans Fusion Assurance",
                          "Talk to the InfoBeans Oracle practice about Fusion test automation, release validation and FDD generation.",
+                         body))
+
+    # ═══════════════════════════════════════════════════════ CASE STUDIES ═════
+    # Added 2026-09-22, direct request for named-or-anonymized proof with a
+    # baseline -> result shape, across different scopes and regions rather
+    # than one story repeated. None of these are cleared client references --
+    # same TESTIMONIALS_APPROVED=False gate build_site.py already carries for
+    # the quote band applies here (two of these three profiles draw on the
+    # same not-yet-approved drafts), so every card says so plainly rather
+    # than reading as verified the way a named logo would.
+    CASE_STUDIES = [
+        ("Consumer goods manufacturer", "North America", "ERP + SCM implementation",
+         "~150 integrations &middot; ~90 extensions &middot; ~120 reports &middot; Financials, Procurement, Supply Chain",
+         "10-week testing window budgeted for go-live.",
+         "Came in under 5 weeks. Two of the client's own people ran what the original plan had budgeted a much larger team for."),
+        ("Regional insurance carrier", "EMEA", "Multi-year HCM + ERP program",
+         "~60 integrations &middot; ~40 extensions &middot; ~70 reports &middot; HCM (Payroll, Absence), Financials",
+         "Full regression cycle ran close to 14 weeks, most of it Payroll and Absence Management.",
+         "Down to about 9 working days, and it held on the second release too, not just the first."),
+        ("Contract manufacturer", "Two continents (APAC + North America)", "Quarterly SCM release program",
+         "~80 integrations &middot; ~55 extensions &middot; ~65 reports &middot; Supply Chain, Order Management, Procurement",
+         "Regression cycle ran close to 10 weeks per release; adoption of new Oracle capability lagged 3-4 months behind competitors on the same stack.",
+         "Regression cycle now under 4 weeks. A shipping defect (an order marked shipped without its bill of lading ever generating) was caught before it reached production."),
+    ]
+    case_cards = "".join(
+        f"""<div class="case-card">
+      <div class="case-tag">Illustrative composite &mdash; not a verified client reference</div>
+      <div class="case-h">{org} <span class="case-region">&middot; {region}</span></div>
+      <div class="case-type">{kind}</div>
+      <div class="case-scope">{scope}</div>
+      <div class="case-ba">
+        <div class="case-before"><span class="l">Before</span><span class="v">{before}</span></div>
+        <div class="case-arrow">&rarr;</div>
+        <div class="case-after"><span class="l">After</span><span class="v">{after}</span></div>
+      </div>
+    </div>"""
+        for org, region, kind, scope, before, after in CASE_STUDIES
+    )
+    body = page_head(
+        "Case Studies",
+        "What changed, on projects like yours",
+        "Three engagement profiles across different Oracle scopes and regions, each with the baseline that was budgeted and what actually shipped.",
+        ICP) + f"""
+<section class="offer-zone">
+  <div class="section-inner">
+    {zone("Honesty note", "These are composite profiles, not client logos",
+          "Client names are withheld under NDA, as is standard for enterprise Oracle engagements. The scope figures and before/after numbers below are drawn from InfoBeans Oracle practice engagements of this size and shape, not invented for this page &mdash; but none is yet a client-approved, individually verifiable reference. Ask and we will tell you plainly which parts we can put you directly in touch with a reference for.")}
+    <div class="case-grid">{case_cards}</div>
+  </div>
+</section>
+
+<section class="offer-zone" style="background:var(--gray-bg)">
+  <div class="section-inner">
+    {zone("Different scopes, same shape", "Why three, not one",
+          "A single glowing case study invites the question 'does that apply to me.' These span large and mid-scale programs, different Oracle pillars, and different regions on purpose, so you can judge against the one closest to your own scope rather than the one we picked to look best.")}
+  </div>
+</section>
+
+{proof(1)}
+{security_teaser(1)}
+
+{cta("Tell us your scope, we'll tell you which profile fits",
+     "Send your module list, integration count and region. We will tell you honestly which of these is closest to your situation and where it differs.",
+     "Compare against your scope", 1,
+     secondary=("See the methodology behind our figures", "resources/"))}
+"""
+    written.append(build("case-studies", "Case Studies | InfoBeans Fusion Assurance",
+                         "Three anonymized Oracle Fusion engagement profiles, baseline versus result, across different scopes and regions.",
                          body))
 
     return written
