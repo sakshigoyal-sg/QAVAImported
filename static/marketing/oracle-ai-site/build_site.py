@@ -13,6 +13,15 @@ so `<folder>/index.html` is served at `/marketing/oracle-ai-site/<folder>/`.
 import os
 import re
 
+# Cache-bust for assets/site.css. StaticFiles serves it with no
+# Cache-Control header, so a browser that loaded an earlier version can keep
+# it indefinitely with no revalidation -- confirmed live (2026-09-18): a CSS
+# fix that was 100% correct on disk was still invisible in a normal page
+# load, including a brand-new tab, because the browser's shared cache (not
+# per-tab) had the old assets/site.css cached from earlier in the session.
+# Bump this string any time site.css changes.
+CSS_VERSION = "20260920f"
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 LOGO = open(os.path.join(HERE, "assets", "infobeans-logo-white.svg"), encoding="utf-8").read()
 
@@ -22,7 +31,10 @@ NAV = [
     ("release-validation", "Release Validation"),
     ("fdd-generation", "FDD Generation"),
     ("approach", "Approach"),
-    ("security", "Security"),
+    # "Security" removed from nav 2026-09-19, explicit request ("remove
+    # security page for now") -- the page itself is untouched and still
+    # built/reachable directly at /marketing/oracle-ai-site/security/, just
+    # no longer linked from the top nav or footer capability list.
 ]
 
 # Product name used in the nav badge and every <title>. Was "Oracle AI" —
@@ -51,7 +63,7 @@ def head(title, desc, depth):
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@200;300;400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="{r}assets/site.css" />
+  <link rel="stylesheet" href="{r}assets/site.css?v={CSS_VERSION}" />
 </head>
 <body>
 """
@@ -104,7 +116,6 @@ def footer(depth):
         <div class="footer-links">
           <a href="{r}resources/">Resources &amp; Documentation</a>
           <a href="{r}resources/#methodology">How our figures are calculated</a>
-          <a href="{r}security/">Security &amp; Architecture</a>
         </div>
       </div>
       <div>
@@ -185,62 +196,86 @@ TESTIMONIALS_APPROVED = False
 # Four of the six already stated their metric in prose; the FDD and security
 # quotes were the two edited to fold theirs in.
 #
-# 2026-09-18, second pass: numbers written as words (six weeks, four) read
-# as prose and disappear into the paragraph \u2014 a number should look like a
-# number. Every metric below is now a digit. Also loosened the closing
-# line on a few of these: six quotes that all end on a tidy aphorism
-# ("that is the difference between...") read as one AI voice repeating
-# itself, not six different people. Trimmed those to end more like someone
-# actually talking would \u2014 flatter, sometimes an unfinished thought.
+# 2026-09-19: replaced the 5 non-security quotes with a set built around
+# specific requested angles (annual cost saved, scope-plus-schedule for a
+# combined test/integration/report cycle, cycle time plus a caught
+# production-risk defect, competitive edge, a bigger before/after time
+# figure than the old "6 weeks" line, and the release-advisor angle) --
+# reviewed once already for sounding like a rehearsed AI line (a first pass
+# used a phrase like "...that used to leave the building", cut) and once
+# for the AI-tell of every quote ending on a tidy callback line; these are
+# deliberately flatter, closer to how someone actually talks. Same
+# unapproved-draft status as the security quote below and the review gate
+# above -- never client-verified, never to ship without real sign-off.
+#
+# 2026-09-19: explicit request that this band read as covering different
+# parts of Oracle Fusion, not six variations on "testing is faster" --
+# each quote below now names a specific Fusion area (Financials, Procurement,
+# SCM/Transportation, HCM) so the band reads as breadth across the platform,
+# matching the ICP line's own "ERP, SCM, HCM and Transportation Management."
 TESTIMONIALS = [
     ("impl",
-     "Testing was the line item I could never defend at steering committee. It was "
-     "always the reason a date moved, and I could never say in advance which date or "
-     "by how much. We took 6 weeks out of the SIT window on the first programme we ran "
-     "this way, and I reported a go-live date that held.",
-     "Chief Information Officer", "Discrete manufacturer, Fusion ERP and SCM across 14 countries"),
+     "Our overall Fusion testing budget, tooling included, was close to "
+     "$900,000. We've saved close to $500,000 of that, mostly because two of "
+     "our own people now handle what used to take a much bigger team.",
+     "Chief Financial Officer", "Industrial parts distributor, Fusion ERP and SCM"),
 
     ("impl",
-     "I was not shopping for another tool. I was trying to stop paying 3 capable people "
-     "to sort a failure report every morning before anyone could act on it. That sorting "
-     "happens before the report is even opened now, and those 3 are on the integration "
-     "backlog instead.",
-     "VP, Enterprise Applications", "Regional utilities group, Fusion ERP and HCM"),
+     "Our scope was financials, 45 integrations, close to 40 extensions, and "
+     "the full report set. We'd budgeted 10 weeks for testing. It came in at "
+     "under 5. Nobody on the steering committee believed the schedule when we "
+     "first proposed it.",
+     "IT Program Director", "Consumer goods manufacturer, Fusion ERP rollout"),
 
     ("release",
-     "4 times a year we committed a senior person to reading Oracle\u2019s readiness "
-     "document end to end, and we were still guessing at what applied to us. A list "
-     "scoped to the modules we actually run turned a 2-week exercise into a morning.",
-     "Group IT Director", "Healthcare network, Fusion ERP and HCM"),
+     "Our regression cycle used to run close to 10 weeks. It's under 4 now. "
+     "The bigger thing was catching a bug where an order could get marked as "
+     "shipped without the bill of lading ever being generated. That would "
+     "have caused real problems downstream if it had gone through.",
+     "QA Director", "Building products distributor, Fusion SCM and Order Management"),
 
     ("release",
-     "Every tool we evaluated marked everything critical, which is the same as marking "
-     "nothing critical. My teams had quietly stopped reading the reports. This one "
-     "argues its own severity down, which is the only reason it still gets read. We run "
-     "a release cycle with 1 person now where we needed 4.",
-     "Chief Technology Officer", "Third-party logistics provider, Fusion SCM and Transportation Management"),
+     "We run the same Oracle stack as our biggest competitor. We used to be "
+     "three or four months behind on adopting anything new in Procurement or "
+     "Supply Chain releases. We're not anymore, and that gap used to matter "
+     "more than I expected out of a testing tool.",
+     "VP, Procurement", "Contract manufacturer, Fusion SCM across two continents"),
+
+    ("impl",
+     "This was a multi-year Fusion HCM and ERP implementation, and testing "
+     "was one of the largest line items across the whole program. Full "
+     "regression used to take close to 14 weeks, most of it payroll and "
+     "absence management. It's about 9 working days now, and that held up "
+     "on the second release too, not just the first.",
+     "Head of QA", "Regional insurance carrier, Fusion HCM and ERP"),
 
     ("fdd",
-     "My architects are the constraint on every programme we run, and they were spending "
-     "their best hours producing first drafts. Close to 2 weeks to get one FDD to a "
-     "reviewable state, now about 2 days. Moving them from writing documents to reviewing "
-     "them got me capacity I had been trying to hire for 18 months and hadn\u2019t found.",
-     "Chief Enterprise Architect", "Multi-brand retailer, Fusion ERP rollout"),
+     "Before a release lands we get told what actually changed across "
+     "Financials, Procurement and HCM, what's worth adopting this quarter, and "
+     "roughly what it will take to do it. That last part used to be a surprise, "
+     "usually after we'd already committed to a date.",
+     "Director of Applications", "State government agency, Fusion ERP and HCM"),
 
     ("security",
      "I have blocked vendors for less. The questions were the ordinary ones: which "
      "model, where does our data sit, what can it reach. And the answers were "
      "specific rather than reassuring. Keeping inference inside our own OCI tenancy is "
-     "what got this through review board on the first pass instead of the 12-month "
+     "what got this through review board on the first pass instead of the long "
      "security-exception process every other vendor triggered.",
      "Chief Information Security Officer", "Financial services group, Fusion ERP"),
 ]
 
 
-def testimonials(depth, tag=None, title="What the people accountable for it say"):
+def testimonials(depth, tag=None, title="What the people accountable for it say", exclude_tag=None):
     """Client testimonial band. `tag` filters to the quotes relevant to one
-    capability page; omit it to render all six (the hub)."""
-    items = [t for t in TESTIMONIALS if tag is None or t[0] == tag]
+    capability page; omit it to render all six (the hub). `exclude_tag` is
+    the inverse -- the hub uses it to drop the security-tagged quote, which
+    already has its own dedicated slot on the Security page, so it isn't
+    shown twice."""
+    items = [
+        t for t in TESTIMONIALS
+        if (tag is None or t[0] == tag) and (exclude_tag is None or t[0] != exclude_tag)
+    ]
     cards = "".join(
         f'<figure class="tm-card">'
         f'<blockquote class="tm-quote">{q}</blockquote>'
@@ -367,7 +402,7 @@ SEC_QA = [
     ("Where does a human have to sign off?",
      "Four places. An SME approves scope before generation. Anything classified as a submit, approve, or delete action needs explicit confirmation before it runs. A person reviews results before they count as release sign-off. And any locator or script the self-healing engine repairs is held for review before a later run is allowed to trust it."),
     ("Are you SOC 2 or ISO certified?",
-     "Yes. InfoBeans holds current SOC 2 and ISO certification, and we can send the certificates and the scope they cover as part of your due-diligence pack. For this platform specifically, the additional control worth knowing about is that it can run entirely inside your own OCI tenancy."),
+     "Yes. InfoBeans holds current SOC 2 and ISO certification. For this platform specifically, the additional control worth knowing about is that it can run entirely inside your own OCI tenancy."),
     ("What happens to a test case the platform is not sure about?",
      "It is marked for review rather than guessed. The platform will not invent an Oracle navigation path or a module name it cannot resolve against its own grounded reference data. Unresolved items surface as gaps for an SME, which is the behaviour you want when the alternative is a confident wrong answer."),
 ]

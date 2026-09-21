@@ -26,24 +26,37 @@ def build_all(g):
     written = []
 
     # ══════════════════════════════════════════════════════════ HUB ══════════
-    # 2026-09-18: these three used to be a single sentence stitched from 3-4
-    # parallel clauses each ("X, Y, and Z") — reads as a feature list run
-    # through a compressor, the same cadence three times in a row. Rewritten
-    # as someone would actually explain it, at slightly different lengths.
+    # 2026-09-19: "Option C" promoted from static/marketing/oracle-ai-site/
+    # variant-c/ into the real hub, per the review decision to sequence the
+    # story as requirements -> go-live -> every release after, instead of
+    # leading with testing alone. Two pieces of that variant were NOT ported:
+    #   - The "One platform, three screens" 3-screenshot gallery. Two of the
+    #     three images are illustrative mockups that read as visually
+    #     identical to the one real product screenshot at this size —
+    #     flagged as not usable as-is. The single real screenshot below is
+    #     kept until the two mockup screens are redone as clearly distinct,
+    #     legible previews.
+    #   - variant-c's own six local testimonial quotes. They are explicitly
+    #     unapproved/never client-verified drafts (see build_variant_c.py) —
+    #     not something to fold into the live hub. The hub keeps calling the
+    #     shared testimonials(0)/TESTIMONIALS, which carries the same
+    #     TESTIMONIALS_APPROVED = False gate in build_site.py; that gate is
+    #     still open and unrelated to this change.
     caps = [
         ("implementation-testing", "Implementation Testing",
          "We plan coverage against every Oracle pillar, then pull proven scripts from our "
-         "library instead of writing from scratch. The suite runs overnight; if a locator "
-         "breaks, it gets fixed and held for someone to check before the next run trusts it.",
+         "library instead of writing from scratch. The suite runs overnight, and a broken "
+         "locator gets fixed and held for review before the next run trusts it.",
          "90%", "less time writing test scripts by hand"),
         ("release-validation", "Quarterly Release Validation",
-         "We read the release and map it to the modules you actually run. Your existing "
-         "regression gets reused, not rewritten, and nothing reaches your users until it's "
-         "signed off.",
+         "Every release gets read and mapped to the modules you actually run, not tested "
+         "in the abstract. Your existing regression gets reused, not rewritten, and "
+         "nothing reaches your users until it's signed off.",
          "70%", "faster release impact review"),
         ("fdd-generation", "FDD Generation",
-         "Send us the requirements and get back a structured FDD on your own templates, "
-         "something your SME reviews line by line, instead of redrafting from a blank page.",
+         "Send us the requirements and get back a structured FDD on your own templates. "
+         "Your SME reviews it line by line instead of drafting from a blank page, and "
+         "every section traces back to the requirement it came from.",
          "85%", "faster first FDD draft"),
     ]
     cards = "".join(
@@ -56,10 +69,43 @@ def build_all(g):
         for s, t, d, n, lbl in caps
     )
 
+    # Local to the hub only — deliberately NOT merged into build_site.py's
+    # shared comparison()/CMP_ROWS, which the Approach page still uses
+    # unchanged. This lifecycle framing (implementation / go-live & hypercare
+    # / quarterly release / ongoing documentation) is what backs the new
+    # "end to end" hero; the tool-vs-us framing on Approach answers a
+    # different question and stays as-is.
+    lifecycle_rows = [
+        ("Implementation",
+         "Testing gets scoped by hand once requirements are signed off.",
+         "Coverage is planned against every Oracle pillar from the same requirements the FDDs came from."),
+        ("Go-live &amp; hypercare",
+         "Everyone watches dashboards for the first few weeks and hopes nothing breaks.",
+         "Automated checks keep running against the live system through hypercare, not just at go-live."),
+        ("Quarterly release",
+         "Someone reads Oracle's readiness doc and decides what to test by hand.",
+         "The release gets read and mapped to the modules you run before anyone opens a ticket."),
+        ("Ongoing documentation",
+         "Requirements and FDDs drift out of sync as scope changes.",
+         "Every generated FDD and executed test case ties back to the requirement it came from."),
+    ]
+    lifecycle_rows_html = "".join(
+        f'<div class="cmp-row"><div class="cmp-stage">{a}</div>'
+        f'<div class="cmp-them">{b}</div><div class="cmp-ours">{c}</div></div>'
+        for a, b, c in lifecycle_rows
+    )
+    lifecycle_comparison = f"""<div class="spec-label">Across your Oracle Fusion program</div>
+<div class="cmp">
+  <div class="cmp-row"><div>Stage of the work</div><div>Most teams</div><div class="cmp-ours">InfoBeans {g["PRODUCT"]}</div></div>
+  {lifecycle_rows_html}
+</div>
+<p class="cmp-close">This sits across the whole program, not just this quarter's tests.</p>
+"""
+
     hub = f"""<section class="hero-section" style="padding:0">
   <div class="hero-turn" style="padding-top:64px">
-    <h1 class="hero-title hero-title-fit">Oracle Fusion testing that <strong>keeps your go-live date</strong></h1>
-    <p class="hub-sub">We plan the scope, pull or build the scripts, and run them unattended, so your team just reviews the results.</p>
+    <h1 class="hero-title hero-title-fit">From requirements to go&#8209;live&nbsp;to <strong>every release after it</strong></h1>
+    <p class="hub-sub">We turn requirements into FDDs, test your Fusion implementation before it ships, and read every quarterly release so nothing reaches your users unverified.</p>
   </div>
   <div class="hero-preview">{cards}</div>
 </section>
@@ -67,7 +113,7 @@ def build_all(g):
 <section class="offer-zone hub-positioning" style="background:var(--gray-bg)">
   <div class="section-inner">
     {zone("Positioning", "Where this fits", "Most teams already own a scripting tool. The question is what decides which scripts should run.")}
-    {comparison()}
+    {lifecycle_comparison}
     <p style="margin-top:22px"><a href="approach/" class="inline-link">How it actually works, stage by stage &rarr;</a></p>
   </div>
 </section>
@@ -76,13 +122,13 @@ def build_all(g):
   <div class="section-inner">
     {zone("The product", "Where the release actually stands, in one view", "Execution progress, pass rate, automation coverage, and the failures still waiting on a human, with each one already classified.")}
     <div class="shot">
-      <img src="assets/product-implementation-view.png" alt="Implementation tracking screen showing 534 tests executed, 98.5% pass rate, 89% automation coverage, and eight failures classified into three real defects, four environment issues and one mapping issue" loading="lazy" />
+      <img src="assets/product-implementation-view.png" alt="Implementation tracking screen showing 534 tests executed, 98.5% pass rate, 89% automation coverage, and eight failures classified as functional issues, config issues, roles and permissions, integration failures or environment issues" loading="lazy" />
       <div class="shot-cap">Product interface. Figures are representative of a mid-sized Fusion implementation rather than a specific client.</div>
     </div>
   </div>
 </section>
 
-{testimonials(0)}
+{testimonials(0, exclude_tag="security")}
 {proof(0)}
 {security_teaser(0)}
 
@@ -95,8 +141,8 @@ def build_all(g):
   <div class="stats-note">Counted directly from the platform's own taxonomy, module registry and knowledge base. These are coverage figures, not outcome claims.</div>
 </section>
 
-{cta("Bring us a release you are worried about",
-     "We will run the impact analysis on your actual release notes and show you what it flags, on a call, inside a week.",
+{cta("Bring us your next Oracle Fusion milestone",
+     "A release, a go-live, or a stack of requirements to turn into an FDD. We'll show you what we'd actually do with it, on a call, inside a week.",
      "Book a working session", 0)}
 """
     written.append(build("", "Oracle Fusion Test Assurance | InfoBeans",
@@ -112,7 +158,7 @@ def build_all(g):
         ("trigger", "Initiation", "Implementation reaches the testing phase and the pipeline takes over."),
         ("", "Coverage &amp; Library", "Decides what already exists, pulls matching scripts from our pre-built Oracle test library, and generates only the rest."),
         ("", "Unattended Execution", "Runs the full suite overnight without a person watching it, adjusting as it goes."),
-        ("", "Failure Triage", "Root-cause analysis on every failure, classified into a real defect, an environment issue or a mapping issue."),
+        ("", "Failure Triage", "Root-cause analysis on every failure, classified as a functional issue, a config issue, a permissions problem, an integration failure or an environment issue."),
         ("", "Closure Regression", "Re-runs the affected scripts after fixes and confirms closure, with no manual re-trigger."),
         ("", "Business Sign-off", "Stakeholders review the results and approve."),
         ("result", "Go-Live", "Hassle-free go-live, then hypercare with automated daily checks running against your system."),
@@ -122,8 +168,8 @@ def build_all(g):
         for cls, k, d in rail
     )
     extras = [
-        ("Cross-pillar coverage, including integrations and extensions",
-         "ERP, SCM, HCM and Transportation Management are usually tested in silos, so cross-pillar flows and custom integrations get missed. Coverage is planned across them together, in one pass."),
+        ("Cross-pillar coverage, including integrations, extensions and reports",
+         "ERP, SCM, HCM and Transportation Management are usually tested in silos, so cross-pillar flows, custom integrations, extensions and reports get missed. Coverage is planned across all of it together, in one pass."),
         ("From the library first",
          "Most projects script every test from zero. Our Oracle automation library is checked before anything is generated, which turns weeks of scripting into hours."),
         ("Unattended, self-healing execution",
@@ -164,21 +210,30 @@ def build_all(g):
 
 <section class="offer-zone" style="background:var(--gray-bg)">
   <div class="section-inner">
+    {zone("The product", "What this looks like on a real implementation", "Execution progress, pass rate, automation coverage, and failures waiting on a human, with each one already classified.")}
+    <div class="shot">
+      <img src="../assets/product-implementation-view.png" alt="Implementation tracking screen showing 534 tests executed, 98.5% pass rate, 89% automation coverage, and eight failures classified as functional issues, config issues, roles and permissions, integration failures or environment issues" loading="lazy" />
+      <div class="shot-cap">Product interface. Figures are representative of a mid-sized Fusion implementation rather than a specific client.</div>
+    </div>
+  </div>
+</section>
+
+<section class="offer-zone">
+  <div class="section-inner">
     {zone("Capabilities", "What is in the platform", "Named capabilities rather than adjectives, so you can check them off against whatever else you are evaluating.")}
     <div class="cap-grid">
       <div class="cap"><div class="cap-h">Prebuilt Oracle test library</div><div class="cap-d">Proven scripts across ERP, SCM, HCM and Transportation Management, reused before anything is generated.</div></div>
       <div class="cap"><div class="cap-h">Test discovery</div><div class="cap-d">Coverage planned against your configured modules and process taxonomy, not a generic checklist.</div></div>
       <div class="cap"><div class="cap-h">Self-healing execution</div><div class="cap-d">A broken locator is rediscovered and the repair proposed, then held for human review before a later run trusts it.</div></div>
-      <div class="cap"><div class="cap-h">Record and playback studio</div><div class="cap-d">Capture a flow in the browser, normalise it into reviewable steps, and approve it before it can execute.</div></div>
-      <div class="cap"><div class="cap-h">Failure triage</div><div class="cap-d">Failures are classified into mapping issue, environment mismatch, or a real defect, so the report is already sorted.</div></div>
+      <div class="cap"><div class="cap-h">Record and playback studio</div><div class="cap-d">Capture a flow in the browser, normalise it into reviewable steps, and approve it before it can execute, across Chromium, Firefox or WebKit.</div></div>
+      <div class="cap"><div class="cap-h">Failure triage</div><div class="cap-d">Failures are classified as a functional issue, a config issue, a permissions problem, an integration failure or an environment issue, so the report is already sorted.</div></div>
       <div class="cap"><div class="cap-h">Evidence and traceability</div><div class="cap-d">Screenshots, timings and per-step results captured on every run, linked back to the originating requirement.</div></div>
       <div class="cap"><div class="cap-h">Data-driven runs</div><div class="cap-d">One approved flow executed across a table of test data, each row passing or failing on its own.</div></div>
-      <div class="cap"><div class="cap-h">Cross-browser playback</div><div class="cap-d">Execution against Chromium, Firefox or WebKit, chosen per run rather than baked into the recorded test.</div></div>
+      <div class="cap"><div class="cap-h">Full-scope coverage</div><div class="cap-d">Integrations, extensions, custom reports and multi-step processes like procure-to-pay tested alongside core Fusion flows, not left out.</div></div>
     </div>
   </div>
 </section>
 
-{testimonials(1, tag="impl", title="What programme leadership says")}
 {proof(1)}
 {security_teaser(1)}
 
@@ -249,9 +304,16 @@ def build_all(g):
   </div>
 </section>
 
+<section class="offer-zone">
+  <div class="section-inner">
+    {zone("The product", "What a release impact review looks like", "New capabilities, enhancements and retirements mapped to your modules, with the effort broken out by area.")}
+    <div class="shot">
+      <img src="../assets/product-release-validation-view.png" alt="Release impact analysis screen showing new, enhanced and retiring changes broken down by module, with module coverage and where the testing effort falls" loading="lazy" />
+      <div class="shot-cap">Illustrative. This screen is not built yet. It shows the direction the Release Validation product view is headed, not a shipped feature.</div>
+    </div>
+  </div>
+</section>
 
-
-{testimonials(1, tag="release", title="What platform owners say")}
 {proof(1)}
 {security_teaser(1)}
 
@@ -323,7 +385,6 @@ def build_all(g):
   </div>
 </section>
 
-{testimonials(1, tag="fdd", title="What architecture leadership says")}
 {proof(1)}
 {security_teaser(1)}
 
@@ -378,7 +439,6 @@ def build_all(g):
   </div>
 </section>
 
-{testimonials(1, tag="security", title="What security leadership says")}
 {proof(1)}
 {security_teaser(1)}
 
@@ -413,6 +473,7 @@ def build_all(g):
     </div>
   </div>
 </section>
+
 
 {testimonials(1, tag="security", title="What security leadership says")}
 {proof(1)}

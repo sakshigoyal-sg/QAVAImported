@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow">
+  <title>Implementation Testing | InfoBeans Fusion Assurance (draft variant)</title>
+  <meta name="description" content="Unattended Oracle Fusion SIT, E2E and UAT testing across ERP, SCM, HCM and Transportation Management." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@200;300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../assets/site.css?v=20260918-c1" />
+</head>
+<body>
+<style>
+  section.offer-zone.hub-positioning { padding-top: 48px; }
+  section.offer-zone.hub-product { padding-top: 64px; }
+  .hub-product + .tm-band { padding-top: 48px; }
+
+  /* Remove the decorative red side/top rules the real site still carries
+     (sub-page hero left rule, capability-card top rule, comparison-table
+     "ours" column left rule) -- explicit request: they read as a generic
+     template accent, not something that means anything, the same reason
+     the testimonial card's red left border was dropped earlier. Removing
+     the rule alone would leave the padding it was making room for as dead
+     space, so each one drops its matching padding too instead of just
+     hiding the bar. */
+  .page-hero .section-inner::before { display: none; }
+  .page-hero .section-inner { padding-left: 0; }
+  .cap { border-top: none; }
+  .cmp-row > .cmp-ours::after { display: none; }
+  .cmp-row > .cmp-ours { padding-left: 0; }
+
+  /* Multi-screenshot gallery for "The product" -- 3 across on desktop,
+     stacked on narrow screens, each .shot-cap noting live vs. in-development
+     so a reader never mistakes an illustrative future screen for a shipped
+     feature. */
+  .shot-gallery {
+    margin-top: 26px; display: grid;
+    grid-template-columns: repeat(3, 1fr); gap: 20px;
+  }
+  .shot-gallery .shot { margin-top: 0; height: 100%; display: flex; flex-direction: column; }
+  .shot-gallery .shot img { flex: 1; object-fit: cover; }
+  @media (max-width: 900px) { .shot-gallery { grid-template-columns: 1fr; } }
+
+  /* The ICP line ("For Oracle Fusion implementation, QA and release teams
+     running...") on every sub-page hero was capped at max-width:86ch --
+     roughly 600px -- well short of the page's real ~1200px width, forcing
+     an awkward mid-sentence wrap ("...across ERP, / SCM, HCM...") for no
+     layout reason. The section it sits in is already width-constrained by
+     .section-inner; this cap was redundant on top of that. */
+  .icp-line { max-width: none; }
+</style>
+<nav class="nav">
+  <div class="nav-logo">
+    <a href="../../" style="display:flex;align-items:center;gap:16px;text-decoration:none;">
+      <img src="../../assets/infobeans-logo-white.svg" alt="InfoBeans" width="120" height="38" style="display:block;" />
+      <span class="nav-logo-tag">Fusion Assurance</span>
+    </a>
+  </div>
+  <div class="nav-links"><a href="../implementation-testing/" class="nav-link is-active">Implementation Testing</a><a href="../release-validation/" class="nav-link">Release Validation</a><a href="../fdd-generation/" class="nav-link">FDD Generation</a><a href="../../approach/" class="nav-link">Approach</a></div>
+  <div class="nav-actions" style="display:flex;align-items:center;gap:10px;">
+    <a href="/app" class="btn btn-outline" style="padding:8px 18px;font-size:13.5px;">Sign In</a>
+    <a href="../../contact/" class="btn btn-red" style="padding:8px 18px;font-size:13.5px;">Talk to us</a>
+  </div>
+</nav>
+<section class="page-hero">
+  <div class="section-inner">
+    <div class="section-eyebrow">Implementation Testing</div>
+    <h1 class="page-title">Testing that keeps up with your go-live date</h1>
+    <p class="page-sub">SIT, E2E and UAT across ERP, SCM, HCM and Transportation Management is still scripted and run by hand, one pillar at a time. This takes that over and runs it as one pipeline.</p>
+    <div class="icp-line">For Oracle Fusion implementation, QA and release teams running SIT, UAT and quarterly regression across ERP, SCM, HCM and Transportation Management.</div>
+  </div>
+</section>
+
+<section class="offer-zone">
+  <div class="section-inner">
+    <div class="rail-layout">
+      <div class="rail-left">
+        <div class="section-eyebrow">The chain, end to end</div>
+        <h2>From the testing phase through to <strong>hypercare</strong></h2>
+        <div class="rail-stat" style="margin-bottom:24px;">
+          <div class="num">90%</div>
+          <div class="label">less time writing test scripts by hand</div>
+        </div>
+        <p style="margin-bottom:16px;">Seven stages run without a person kicking off each one. A human enters at sign-off by design, not because the run stalled.</p>
+        <div class="rail-extras" style="margin-top:0; padding-top:0; border-top:none;"><div class="rail-extra-row"><span class="dot"></span><span><strong>Cross-pillar coverage, including integrations and extensions:</strong> ERP, SCM, HCM and Transportation Management are usually tested in silos, so cross-pillar flows and custom integrations get missed. Coverage is planned across them together, in one pass.</span></div><div class="rail-extra-row"><span class="dot"></span><span><strong>From the library first:</strong> Most projects script every test from zero. Our Oracle automation library is checked before anything is generated, which turns weeks of scripting into hours.</span></div><div class="rail-extra-row"><span class="dot"></span><span><strong>Unattended, self-healing execution:</strong> Runs end to end overnight, from FDD to go-live. A broken locator is rediscovered and the repair proposed rather than stopping the run.</span></div><div class="rail-extra-row"><span class="dot"></span><span><strong>Risk-based, human-gated:</strong> High-impact flows are triaged first, but an SME still approves scope before generation and results before sign-off.</span></div><div class="rail-extra-row"><span class="dot"></span><span><strong>Full traceability:</strong> Every executed step and test case is linked back to its FDD requirement.</span></div></div>
+      </div>
+      <div class="rail-right">
+        <div class="rail"><div class="rail-step trigger"><div class="rail-card"><span class="k">Initiation</span><span class="d">Implementation reaches the testing phase and the pipeline takes over.</span></div></div><div class="rail-step "><div class="rail-card"><span class="k">Coverage &amp; Library</span><span class="d">Decides what already exists, pulls matching scripts from our pre-built Oracle test library, and generates only the rest.</span></div></div><div class="rail-step "><div class="rail-card"><span class="k">Unattended Execution</span><span class="d">Runs the full suite overnight without a person watching it, adjusting as it goes.</span></div></div><div class="rail-step "><div class="rail-card"><span class="k">Failure Triage</span><span class="d">Root-cause analysis on every failure, classified into a real defect, an environment issue or a mapping issue.</span></div></div><div class="rail-step "><div class="rail-card"><span class="k">Closure Regression</span><span class="d">Re-runs the affected scripts after fixes and confirms closure, with no manual re-trigger.</span></div></div><div class="rail-step "><div class="rail-card"><span class="k">Business Sign-off</span><span class="d">Stakeholders review the results and approve.</span></div></div><div class="rail-step result"><div class="rail-card"><span class="k">Go-Live</span><span class="d">Hassle-free go-live, then hypercare with automated daily checks running against your system.</span></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="offer-zone" style="background:var(--gray-bg)">
+  <div class="section-inner">
+    <div class="zone-head"><div class="section-eyebrow">Capabilities</div><h2>What is in the platform</h2><p>Named capabilities rather than adjectives, so you can check them off against whatever else you are evaluating.</p></div>
+    <div class="cap-grid">
+      <div class="cap"><div class="cap-h">Prebuilt Oracle test library</div><div class="cap-d">Proven scripts across ERP, SCM, HCM and Transportation Management, reused before anything is generated.</div></div>
+      <div class="cap"><div class="cap-h">Test discovery</div><div class="cap-d">Coverage planned against your configured modules and process taxonomy, not a generic checklist.</div></div>
+      <div class="cap"><div class="cap-h">Self-healing execution</div><div class="cap-d">A broken locator is rediscovered and the repair proposed, then held for human review before a later run trusts it.</div></div>
+      <div class="cap"><div class="cap-h">Record and playback studio</div><div class="cap-d">Capture a flow in the browser, normalise it into reviewable steps, and approve it before it can execute.</div></div>
+      <div class="cap"><div class="cap-h">Failure triage</div><div class="cap-d">Failures are classified into mapping issue, environment mismatch, or a real defect, so the report is already sorted.</div></div>
+      <div class="cap"><div class="cap-h">Evidence and traceability</div><div class="cap-d">Screenshots, timings and per-step results captured on every run, linked back to the originating requirement.</div></div>
+      <div class="cap"><div class="cap-h">Data-driven runs</div><div class="cap-d">One approved flow executed across a table of test data, each row passing or failing on its own.</div></div>
+      <div class="cap"><div class="cap-h">Cross-browser playback</div><div class="cap-d">Execution against Chromium, Firefox or WebKit, chosen per run rather than baked into the recorded test.</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="proof-band">
+  <div class="section-inner">
+    <div class="proof-label">In practice</div>
+    <div class="proof-grid">
+      <div class="proof-item">
+        <div class="proof-h">Built on delivery work, not a lab</div>
+        <p>The platform was built by the same InfoBeans Oracle practice that runs Fusion implementations. Every automation in the library came out of a real project before it was offered to anyone else.</p>
+      </div>
+      <div class="proof-item">
+        <div class="proof-h">Running against live Fusion environments</div>
+        <p>Not a prototype against sample data. The screens and figures on this site come from our own implementation projects, executing against real Fusion instances in approved test environments.</p>
+      </div>
+      <div class="proof-item">
+        <div class="proof-h">Judge it on your own release</div>
+        <p>We would rather run it on your release notes than show you a canned demo. You will see what it flags, what it misses, and where it stops and asks a human.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec-teaser">
+  <div class="section-inner sec-teaser-inner">
+    <div>
+      <div class="spec-label">Before your security team asks</div>
+      <h3 class="sec-teaser-h">Nothing runs against production, and a human signs off in four places.</h3>
+      <p class="sec-teaser-p">Choice of model provider including Oracle's own OCI Generative AI, so document text can stay inside your tenancy. Execution is scoped to a test environment you approve explicitly.</p>
+    </div>
+    <div class="sec-teaser-cta">
+      <a href="../../security/" class="btn btn-outline-dark">Read the security detail</a>
+    </div>
+  </div>
+</section>
+
+
+<section class="cta-band">
+  <div class="cta-title">Point it at one pillar and see</div>
+  <div class="cta-sub">Pick the pillar you trust least right now. We will generate and run coverage against it and walk you through what came back.</div>
+  <div class="cta-actions">
+    <a href="../../contact/" class="btn btn-red" style="padding:13px 30px;">Set up a pilot run</a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top footer-top-4">
+      <div>
+        <img src="../../assets/infobeans-logo-white.svg" alt="InfoBeans" height="22"
+             style="display:block;height:22px;width:auto;opacity:.85;margin-bottom:12px;" />
+        <div class="footer-brand-desc">A test assurance platform for Oracle Fusion, built by
+          <a href="https://infobeans.ai/" target="_blank" rel="noopener" style="color:rgba(255,255,255,.6);text-decoration:underline">InfoBeans</a>.
+          Implementation testing, quarterly release validation and FDD generation, run unattended and reviewed by your team.</div>
+      </div>
+      <div>
+        <div class="footer-col-title">Capabilities</div>
+        <div class="footer-links">
+          <a href="../implementation-testing/">Implementation Testing</a>
+          <a href="../release-validation/">Release Validation</a>
+          <a href="../fdd-generation/">FDD Generation</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Resources</div>
+        <div class="footer-links">
+          <a href="../../resources/">Resources &amp; Documentation</a>
+          <a href="../../resources/#methodology">How our figures are calculated</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Company</div>
+        <div class="footer-links">
+          <a href="../../approach/">Our Approach</a>
+          <a href="../../contact/">Contact</a>
+          <a href="https://infobeans.ai/" target="_blank" rel="noopener">infobeans.ai</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 InfoBeans Technologies Ltd. All rights reserved.</span>
+      <span style="opacity:.6">SOC 2 and ISO certified. Certificates and scope available on request.</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

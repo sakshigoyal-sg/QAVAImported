@@ -590,7 +590,7 @@
 
 
     /* ---- Quarterly Cycle orbit (Quarterly Release Testing) ---- */
-    .cycle-wrap { display: grid; grid-template-columns: 1fr 460px; gap: 40px; align-items: center; }
+    .cycle-wrap { display: grid; grid-template-columns: 1fr 460px; gap: 40px; align-items: start; }
     .orbit { position: relative; width: 460px; height: 460px; margin: 0 auto; }
     .orbit-ring { position: absolute; inset: 60px; border: 2.5px dashed var(--red-soft); border-radius: 50%; }
     .orbit-hub { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); width: 128px; height: 128px; border-radius: 50%; background: var(--charcoal); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 10px; z-index: 2; }
@@ -1142,7 +1142,7 @@
 .page-hero { padding: 68px 40px 40px; background: var(--white); }
 .page-title {
   font-size: 42px; font-weight: 600; line-height: 1.12; letter-spacing: -.025em;
-  color: var(--text); max-width: 20ch; margin-bottom: 16px; text-wrap: balance;
+  color: var(--text); max-width: 38ch; margin-bottom: 16px; text-wrap: balance;
 }
 .page-sub {
   font-size: 18px; font-weight: 300; line-height: 1.6; color: var(--text-2);
@@ -1176,7 +1176,7 @@
 /* ── Prose blocks ── */
 .prose {
   font-size: 15px; line-height: 1.75; color: var(--text-2);
-  max-width: 82ch; margin-bottom: 14px;
+  max-width: 95ch; margin-bottom: 14px;
 }
 
 /* ── Product screenshot ── */
@@ -1308,7 +1308,7 @@
   white-space: normal;
   font-size: clamp(26px, 3.1vw, 40px);
   text-wrap: balance;
-  max-width: 24ch;
+  max-width: 40ch;
   margin-left: auto;
   margin-right: auto;
 }
@@ -1612,3 +1612,51 @@ section { padding: var(--band-y) var(--band-x); }
 .page-hero + .offer-zone { padding-top: 56px; }
 .page-hero .section-inner::before { bottom: 0; }
 @media (max-width: 760px) { .page-hero + .offer-zone { padding-top: 36px; } }
+
+/* ── 18. Remove decorative red side/top accent lines ─────────────────────
+   Sub-page hero left rule, capability-card top rule, and the comparison
+   table's "ours" column left rule all read as a generic template accent
+   rather than something that means anything -- the same reason the
+   testimonial card's red left border was dropped earlier (2026-09-18,
+   commit f7ceee8). Verified first on a self-contained draft page before
+   applying here. Each removed rule also drops the padding it was making
+   room for, so no dead space is left behind. */
+.page-hero .section-inner::before { display: none; }
+.page-hero .section-inner { padding-left: 0; }
+.cap { border-top: none; }
+.cmp-row > .cmp-ours::after { display: none; }
+.cmp-row > .cmp-ours { padding-left: 0; }
+
+/* ── 19. ICP line: let it use the real page width ─────────────────────────
+   max-width:86ch (~600-700px) was well short of the page's actual
+   ~1200px .section-inner width, forcing an awkward mid-sentence wrap
+   ("...across ERP, / SCM, HCM...") for no layout reason -- the section
+   this line sits in is already width-constrained upstream. */
+.icp-line { max-width: none; }
+
+/* ── 20. Zone sub-heads and page-subs: same problem, same fix ─────────────
+   .zone-head's 680px cap forced a short one-line sentence like "Most teams
+   already own a scripting tool. The question is what decides which scripts
+   should run." into an awkward 2-line wrap with roughly half the section's
+   real ~1200px width sitting empty beside it. .page-sub's 72ch cap did the
+   same to the sub-page hero paragraphs. Both widened rather than removed,
+   so a genuinely long paragraph elsewhere still gets a readable line
+   length -- this just stops it kicking in on a sentence that fits fine at
+   the section's real width. */
+.zone-head { max-width: 900px; }
+.page-sub { max-width: 90ch; }
+
+/* ── 21. Client feedback: same dead-space bug as "The product" earlier ────
+   tm-band was getting the sitewide --band-y (96px) top padding with
+   nothing to fill the gap above it -- same root cause the hub-product fix
+   (rule 8 area, section.offer-zone.hub-product) already addressed for the
+   section before it. Halved here for the same reason. */
+.hub-product + .tm-band { padding-top: 48px; }
+
+/* ── 22. Security Q&A ledger: same narrow-column bug ──────────────────────
+   .sec-a's 70ch cap and .sec-foot's 72ch cap left ~130px of dead space
+   inside their own grid cell on every answer row -- the grid
+   (.sec-row: 2.2rem 0.95fr 1.6fr) already proportions the answer column
+   correctly; these caps were narrowing it further for no reason. */
+.sec-a { max-width: none; }
+.sec-foot { max-width: none; }

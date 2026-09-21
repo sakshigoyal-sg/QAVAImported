@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@200;300;400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../assets/site.css" />
+  <link rel="stylesheet" href="../assets/site.css?v=20260920f" />
 </head>
 <body>
 <nav class="nav">
@@ -19,7 +19,7 @@
       <span class="nav-logo-tag">Fusion Assurance</span>
     </a>
   </div>
-  <div class="nav-links"><a href="../implementation-testing/" class="nav-link">Implementation Testing</a><a href="../release-validation/" class="nav-link">Release Validation</a><a href="../fdd-generation/" class="nav-link">FDD Generation</a><a href="../approach/" class="nav-link">Approach</a><a href="../security/" class="nav-link is-active">Security</a></div>
+  <div class="nav-links"><a href="../implementation-testing/" class="nav-link">Implementation Testing</a><a href="../release-validation/" class="nav-link">Release Validation</a><a href="../fdd-generation/" class="nav-link">FDD Generation</a><a href="../approach/" class="nav-link">Approach</a></div>
   <div class="nav-actions" style="display:flex;align-items:center;gap:10px;">
     <a href="/app" class="btn btn-outline" style="padding:8px 18px;font-size:13.5px;">Sign In</a>
     <a href="../contact/" class="btn btn-red" style="padding:8px 18px;font-size:13.5px;">Talk to us</a>
@@ -37,7 +37,7 @@
 <section class="offer-zone">
   <div class="section-inner">
     <div class="zone-head"><div class="section-eyebrow">Straight answers</div><h2>The six questions we get asked most</h2><p>Asked in roughly this order by every security reviewer so far.</p></div>
-    <div class="sec-ledger"><div class="sec-row"><div class="sec-num">01</div><div class="sec-q">Which model does the platform run on?</div><div class="sec-a">Configurable. The default is Anthropic Claude. The platform also supports OpenAI, Google Gemini, Groq, and Oracle's own OCI Generative AI service. If your compliance team needs the model to run inside your existing Oracle Cloud tenancy, that is a supported configuration rather than a custom build.</div></div><div class="sec-row"><div class="sec-num">02</div><div class="sec-q">Where does our data go?</div><div class="sec-a">It depends on the provider you pick. On OCI Generative AI, extracted document text and test artifacts stay inside your OCI compartment. On any other provider, what leaves is extracted text only: release notes, requirements, test metadata. There is no live connection to production data in either case.</div></div><div class="sec-row"><div class="sec-num">03</div><div class="sec-q">Does any of this ever touch production?</div><div class="sec-a">No. Execution is scoped to a test or sandbox environment you approve explicitly. There is no path from the platform to a production Fusion instance.</div></div><div class="sec-row"><div class="sec-num">04</div><div class="sec-q">Where does a human have to sign off?</div><div class="sec-a">Four places. An SME approves scope before generation. Anything classified as a submit, approve, or delete action needs explicit confirmation before it runs. A person reviews results before they count as release sign-off. And any locator or script the self-healing engine repairs is held for review before a later run is allowed to trust it.</div></div><div class="sec-row"><div class="sec-num">05</div><div class="sec-q">Are you SOC 2 or ISO certified?</div><div class="sec-a">Yes. InfoBeans holds current SOC 2 and ISO certification, and we can send the certificates and the scope they cover as part of your due-diligence pack. For this platform specifically, the additional control worth knowing about is that it can run entirely inside your own OCI tenancy.</div></div><div class="sec-row"><div class="sec-num">06</div><div class="sec-q">What happens to a test case the platform is not sure about?</div><div class="sec-a">It is marked for review rather than guessed. The platform will not invent an Oracle navigation path or a module name it cannot resolve against its own grounded reference data. Unresolved items surface as gaps for an SME, which is the behaviour you want when the alternative is a confident wrong answer.</div></div></div>
+    <div class="sec-ledger"><div class="sec-row"><div class="sec-num">01</div><div class="sec-q">Which model does the platform run on?</div><div class="sec-a">Configurable. The default is Anthropic Claude. The platform also supports OpenAI, Google Gemini, Groq, and Oracle's own OCI Generative AI service. If your compliance team needs the model to run inside your existing Oracle Cloud tenancy, that is a supported configuration rather than a custom build.</div></div><div class="sec-row"><div class="sec-num">02</div><div class="sec-q">Where does our data go?</div><div class="sec-a">It depends on the provider you pick. On OCI Generative AI, extracted document text and test artifacts stay inside your OCI compartment. On any other provider, what leaves is extracted text only: release notes, requirements, test metadata. There is no live connection to production data in either case.</div></div><div class="sec-row"><div class="sec-num">03</div><div class="sec-q">Does any of this ever touch production?</div><div class="sec-a">No. Execution is scoped to a test or sandbox environment you approve explicitly. There is no path from the platform to a production Fusion instance.</div></div><div class="sec-row"><div class="sec-num">04</div><div class="sec-q">Where does a human have to sign off?</div><div class="sec-a">Four places. An SME approves scope before generation. Anything classified as a submit, approve, or delete action needs explicit confirmation before it runs. A person reviews results before they count as release sign-off. And any locator or script the self-healing engine repairs is held for review before a later run is allowed to trust it.</div></div><div class="sec-row"><div class="sec-num">05</div><div class="sec-q">Are you SOC 2 or ISO certified?</div><div class="sec-a">Yes. InfoBeans holds current SOC 2 and ISO certification. For this platform specifically, the additional control worth knowing about is that it can run entirely inside your own OCI tenancy.</div></div><div class="sec-row"><div class="sec-num">06</div><div class="sec-q">What happens to a test case the platform is not sure about?</div><div class="sec-a">It is marked for review rather than guessed. The platform will not invent an Oracle navigation path or a module name it cannot resolve against its own grounded reference data. Unresolved items surface as gaps for an SME, which is the behaviour you want when the alternative is a confident wrong answer.</div></div></div>
     <p class="sec-foot">This describes how the platform is built today. For a due-diligence packet, ask and we will send the real document rather than leaving you to take a web page's word for it.</p>
   </div>
 </section>
@@ -52,13 +52,14 @@
   </div>
 </section>
 
+
 <section class="tm-band">
   <div class="section-inner">
     <div class="tm-head">
       <div class="section-eyebrow">Client feedback</div>
       <h2 class="tm-title">What security leadership says</h2>
     </div>
-    <div class="tm-grid tm-grid-1"><figure class="tm-card"><blockquote class="tm-quote">I have blocked vendors for less. The questions were the ordinary ones: which model, where does our data sit, what can it reach. And the answers were specific rather than reassuring. Keeping inference inside our own OCI tenancy is what got this through review board on the first pass instead of the 12-month security-exception process every other vendor triggered.</blockquote><figcaption class="tm-attr"><span class="tm-role">Chief Information Security Officer</span><span class="tm-org">Financial services group, Fusion ERP</span></figcaption></figure></div>
+    <div class="tm-grid tm-grid-1"><figure class="tm-card"><blockquote class="tm-quote">I have blocked vendors for less. The questions were the ordinary ones: which model, where does our data sit, what can it reach. And the answers were specific rather than reassuring. Keeping inference inside our own OCI tenancy is what got this through review board on the first pass instead of the long security-exception process every other vendor triggered.</blockquote><figcaption class="tm-attr"><span class="tm-role">Chief Information Security Officer</span><span class="tm-org">Financial services group, Fusion ERP</span></figcaption></figure></div>
   </div>
 </section>
 
@@ -115,7 +116,6 @@
         <div class="footer-links">
           <a href="../resources/">Resources &amp; Documentation</a>
           <a href="../resources/#methodology">How our figures are calculated</a>
-          <a href="../security/">Security &amp; Architecture</a>
         </div>
       </div>
       <div>
