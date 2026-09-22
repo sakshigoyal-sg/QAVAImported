@@ -219,6 +219,13 @@ def build_all(g):
     # genuinely do, and reserving a plain X for what they genuinely don't,
     # is the more defensible table to a technical buyer who already knows
     # both categories.
+    # Same pass, second correction: added three commercial rows (asset
+    # ownership, license cost, execution scaling) and a dedicated FDD-
+    # generation row -- both real, valid differentiators the first draft of
+    # this table missed. FDD generation gets a plain X for both categories
+    # (not partial credit): generating the design document itself is a
+    # different capability from linking an existing test to a requirement,
+    # which is what a test management platform's traceability actually does.
     COMPET_ROWS = [
         ("Coverage decided from your Oracle process taxonomy, not a checklist someone maintains", False, "partial", True),
         ("Matching scripts pulled from a 9,000+ script library before anything is generated", "partial", False, True),
@@ -226,7 +233,17 @@ def build_all(g):
         ("A broken locator is rediscovered and the repair proposed, not a failed run needing a person", "partial", False, True),
         ("Failures classified by root cause before a human ever reads the log", False, "partial", True),
         ("Every quarterly Oracle release read and mapped to your modules automatically", False, False, True),
-        ("A generated FDD traces every section back to its source requirement", False, "partial", True),
+        # FDD generation specifically -- not partial credit for generic
+        # requirement-to-test traceability, which is a different capability.
+        # Nobody in either category generates the design document itself.
+        ("A structured FDD generated from your requirements, not just linked to them", False, False, True),
+        # Commercial terms, not technical ones -- added per direct request.
+        # Both categories are typically sold as a per-seat or per-license
+        # tool you keep paying to keep using; the assets you build usually
+        # live inside that vendor's platform.
+        ("You own the test assets you build — no lock-in to keep using them", False, False, True),
+        ("No per-seat or per-license tool cost to buy and renew", False, False, True),
+        ("Execution scales with your scope, not a licensed seat or session cap", False, False, True),
     ]
     def _mark(v):
         if v is True:
