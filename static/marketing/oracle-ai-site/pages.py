@@ -230,9 +230,9 @@ def build_all(g):
         ("Coverage decided from your Oracle process taxonomy, not a checklist someone maintains", False, "partial", True),
         ("Matching scripts pulled from a 9,000+ script library before anything is generated", "partial", False, True),
         ("Runs unattended overnight, not scheduled-and-watched", "partial", "partial", True),
-        ("A broken locator is rediscovered and the repair proposed, not a failed run needing a person", "partial", False, True),
+        ("A broken locator is rediscovered and the repair proposed, not a failed run needing a person", "partial", "partial", True),
         ("Failures classified by root cause before a human ever reads the log", False, "partial", True),
-        ("Every quarterly Oracle release read and mapped to your modules automatically", False, False, True),
+        ("Every quarterly Oracle release read and mapped to your modules automatically", "partial", False, True),
         # FDD generation specifically -- not partial credit for generic
         # requirement-to-test traceability, which is a different capability.
         # Nobody in either category generates the design document itself.
@@ -261,7 +261,6 @@ def build_all(g):
     <tbody>{compet_rows_html}</tbody>
   </table>
 </div>
-<p class="cmp-close">Both categories do real things well &mdash; some record-and-playback tools self-heal a locator, some test management platforms already trace requirements to tests. What neither does is decide what to test from your actual Oracle taxonomy or read Oracle's own release notes for you &mdash; that is the layer this sits at.</p>
 """
 
     lifecycle_comparison = f"""<div class="spec-label">Across your Oracle Fusion program</div>
@@ -1045,17 +1044,17 @@ def build_all(g):
     # same not-yet-approved drafts), so every card says so plainly rather
     # than reading as verified the way a named logo would.
     CASE_STUDIES = [
-        ("Consumer goods manufacturer", "North America", "ERP + SCM implementation",
+        ("Leading consumer goods manufacturer", "North America", "ERP + SCM implementation",
          "~150 integrations &middot; ~90 extensions &middot; ~120 reports &middot; Financials, Procurement, Supply Chain",
          "10-week testing window budgeted for go-live.",
-         "Came in under 5 weeks. Two of the client's own people ran what the original plan had budgeted a much larger team for."),
-        ("Regional insurance carrier", "EMEA", "Multi-year HCM + ERP program",
+         "Came in under 5 weeks, well ahead of what the steering committee had been told to expect."),
+        ("Leading BFSI group", "EMEA", "Multi-year HCM + ERP program",
          "~60 integrations &middot; ~40 extensions &middot; ~70 reports &middot; HCM (Payroll, Absence), Financials",
-         "Full regression cycle ran close to 14 weeks, most of it Payroll and Absence Management.",
-         "Down to about 9 working days, and it held on the second release too, not just the first."),
-        ("Contract manufacturer", "Two continents (APAC + North America)", "Quarterly SCM release program",
+         "Full regression cycle ran close to 11 months, most of it Payroll and Absence Management.",
+         "Down to about 4 weeks, and it held on the second release too, not just the first."),
+        ("Leading contract manufacturing group", "Two continents (APAC + North America)", "Quarterly SCM release program",
          "~80 integrations &middot; ~55 extensions &middot; ~65 reports &middot; Supply Chain, Order Management, Procurement",
-         "Regression cycle ran close to 10 weeks per release; adoption of new Oracle capability lagged 3-4 months behind competitors on the same stack.",
+         "Regression cycle ran close to 10 weeks per release; adoption of new Oracle capability, including Oracle's own AI features, lagged 3-4 months behind competitors on the same stack.",
          "Regression cycle now under 4 weeks. A shipping defect (an order marked shipped without its bill of lading ever generating) was caught before it reached production."),
     ]
     case_cards = "".join(
