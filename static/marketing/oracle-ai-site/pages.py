@@ -314,14 +314,14 @@ def build_all(g):
   </div>
 </section>
 
-<section class="offer-zone">
+<section class="offer-zone hub-competitive">
   <div class="section-inner">
     {zone("Competitive positioning", "Where this sits next to what you already evaluate", "Record-and-playback tools and test management platforms solve a different problem. We do not name any by name here, but if you are choosing between categories, this is the comparison to run.")}
     {competitive_positioning}
   </div>
 </section>
 
-<section class="offer-zone" style="background:var(--gray-bg)">
+<section class="offer-zone hub-proof-scope" style="background:var(--gray-bg)">
   <div class="section-inner">
     {zone("Proof, by scope", "Two engagements close to your own scope", "Different Oracle pillars, different regions, different scale &mdash; case studies, not one story repeated.")}
     <p style="margin-top:14px"><a href="case-studies/" class="inline-link">See the case studies, with baseline and result &rarr;</a></p>

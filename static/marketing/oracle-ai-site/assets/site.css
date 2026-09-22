@@ -1068,7 +1068,7 @@
     }
     .cmp-row:first-child > * {
       font-size: 11px; letter-spacing: .1em; text-transform: uppercase;
-      font-weight: 600; color: var(--text);
+      font-weight: 600; color: var(--text); text-align: center;
     }
     .cmp-row:first-child .cmp-ours { color: var(--red); }
     .cmp-stage { font-size: 14.5px; font-weight: 500; color: var(--text); }
@@ -1311,12 +1311,16 @@
 
 /* The inherited .hero-title-fit pinned the headline to one line with
    white-space:nowrap, which overflows and visually clips it at 1440px.
-   Let it wrap and balance instead — robust at every width. */
+   Wrap-if-needed instead of clipping — robust at every width. 2026-09-22:
+   the 40ch cap was the actual bug, not the wrap itself — it forced a wrap
+   at ~380px of text even on a wide desktop where the full headline fits on
+   one line easily. Widened so it only wraps when the viewport genuinely
+   can't fit it, same fix as .page-title's 38ch->60ch earlier this session. */
 .hero-section .hero-title-fit {
   white-space: normal;
   font-size: clamp(26px, 3.1vw, 40px);
   text-wrap: balance;
-  max-width: 40ch;
+  max-width: 60ch;
   margin-left: auto;
   margin-right: auto;
 }
@@ -1339,8 +1343,26 @@
    `.offer-zone + .offer-zone { padding-top: 0 }` rule below (two classes
    would tie on specificity and lose on source order, since that rule comes
    later in the file). */
-section.hub-positioning { padding-top: 48px; }
-section.hub-product { padding-top: 64px; }
+/* 2026-09-22: the trailing space after "The product"'s last feature row was
+   double-counted -- the row's own 52px bottom padding, PLUS this section's
+   full default 96px bottom, PLUS the next section's 48px top -- ~196px of
+   dead cream before the "Positioning" eyebrow even started, while the
+   eyebrow itself still read as cramped against that top padding. Trimmed
+   each section's own bottom padding since its trailing content (a feature
+   row, a table+link) already supplies visual closure; kept a modest top
+   padding on the section that follows so its own heading isn't flush
+   against the seam. Same pattern applied to the two sections after it. */
+/* `section.offer-zone.` (not just `section.`) so this genuinely outranks
+   `.offer-zone + .offer-zone` below on specificity (0,2,1) vs (0,2,0) --
+   two classes plus the element tag beats two classes alone regardless of
+   source order. The earlier `section.` version tied at a LOWER specificity
+   (0,1,1) and was silently losing to the collapse rule the whole time,
+   which is exactly the "too little space above Positioning" bug: these
+   paddings were computing to 0 even before today's edit. */
+section.offer-zone.hub-positioning { padding-top: 40px; padding-bottom: 32px; }
+section.offer-zone.hub-product { padding-top: 40px; padding-bottom: 0; }
+section.offer-zone.hub-competitive { padding-top: 40px; padding-bottom: 32px; }
+section.offer-zone.hub-proof-scope { padding-top: 40px; }
 
 /* ── Mobile navigation ──────────────────────────────────────────────────
    The single-page variant simply hid .nav-links on small screens, which is
@@ -1671,8 +1693,11 @@ section { padding: var(--band-y) var(--band-x); }
    tm-band was getting the sitewide --band-y (96px) top padding with
    nothing to fill the gap above it -- same root cause the hub-product fix
    (rule 8 area, section.offer-zone.hub-product) already addressed for the
-   section before it. Halved here for the same reason. */
-.hub-product + .tm-band { padding-top: 48px; }
+   section before it. Halved here for the same reason.
+   2026-09-22: retargeted from `.hub-product + .tm-band` -- two new sections
+   (Competitive positioning, Proof by scope) now sit between them, so that
+   selector stopped matching anything the moment they were added. */
+.hub-proof-scope + .tm-band { padding-top: 48px; }
 
 /* ── 22. Security Q&A ledger: same narrow-column bug ──────────────────────
    .sec-a's 70ch cap and .sec-foot's 72ch cap left ~130px of dead space
@@ -1732,10 +1757,12 @@ section { padding: var(--band-y) var(--band-x); }
   align-items: center;
   gap: 56px;
   padding: 52px 0;
-  border-bottom: 1px solid var(--border);
   flex-wrap: wrap;
 }
-.feature-row:last-child { border-bottom: none; }
+/* The first row right under a section's own heading doesn't need the full
+   inter-row gap on top of the heading's own margin-bottom -- that stacked
+   to a ~90px gap after a one-line subtitle. */
+.zone-head + .feature-row { padding-top: 16px; }
 .feature-row.reverse { flex-direction: row-reverse; }
 .feature-row-text { flex: 1 1 380px; }
 .feature-row-media { flex: 1 1 460px; }
