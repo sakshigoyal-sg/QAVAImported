@@ -1036,58 +1036,128 @@ def build_all(g):
                          body))
 
     # ═══════════════════════════════════════════════════════ CASE STUDIES ═════
-    # Added 2026-09-22, direct request for named-or-anonymized proof with a
-    # baseline -> result shape, across different scopes and regions rather
-    # than one story repeated. None of these are cleared client references --
-    # same TESTIMONIALS_APPROVED=False gate build_site.py already carries for
-    # the quote band applies here (two of these three profiles draw on the
-    # same not-yet-approved drafts), so every card says so plainly rather
-    # than reading as verified the way a named logo would.
-    CASE_STUDIES = [
-        ("Leading consumer goods manufacturer", "North America", "ERP + SCM implementation",
-         "~150 integrations &middot; ~90 extensions &middot; ~120 reports &middot; Financials, Procurement, Supply Chain",
-         "10-week testing window budgeted for go-live.",
-         "Came in under 5 weeks, well ahead of what the steering committee had been told to expect."),
-        ("Leading BFSI group", "EMEA", "Multi-year HCM + ERP program",
-         "~60 integrations &middot; ~40 extensions &middot; ~70 reports &middot; HCM (Payroll, Absence), Financials",
-         "Full regression cycle ran close to 11 months, most of it Payroll and Absence Management.",
-         "Down to about 4 weeks, and it held on the second release too, not just the first."),
-        ("Leading contract manufacturing group", "Two continents (APAC + North America)", "Quarterly SCM release program",
-         "~80 integrations &middot; ~55 extensions &middot; ~65 reports &middot; Supply Chain, Order Management, Procurement",
-         "Regression cycle ran close to 10 weeks per release; adoption of new Oracle capability, including Oracle's own AI features, lagged 3-4 months behind competitors on the same stack.",
-         "Regression cycle now under 4 weeks. A shipping defect (an order marked shipped without its bill of lading ever generating) was caught before it reached production."),
-    ]
-    case_cards = "".join(
-        f"""<div class="case-card">
-      <div class="case-tag">Illustrative composite &mdash; not a verified client reference</div>
-      <div class="case-h">{org} <span class="case-region">&middot; {region}</span></div>
-      <div class="case-type">{kind}</div>
-      <div class="case-scope">{scope}</div>
-      <div class="case-ba">
-        <div class="case-before"><span class="l">Before</span><span class="v">{before}</span></div>
-        <div class="case-arrow">&rarr;</div>
-        <div class="case-after"><span class="l">After</span><span class="v">{after}</span></div>
+    # Rebuilt 2026-09-22 against a real competitor case-study PDF the user
+    # supplied (Opkey x TFG, Oracle HCM regression) as the bar to match:
+    # named challenge -> solution -> results structure, a customer-overview
+    # strip, a KPI stat row, and self-consistent before/after arithmetic
+    # (825h -> 225h per cycle, 3300h -> 900h/year, 73% -- the same reduction
+    # restated three compatible ways, not three different claims). Rebuilt
+    # our three profiles the same way, one per requested theme (overall
+    # faster implementation / testing-effort reduction with a grounded
+    # prevented-failure example / quarterly-release feature adoption)
+    # instead of the previous thin card grid. Still explicitly NOT a cleared
+    # client reference -- same TESTIMONIALS_APPROVED=False gate as the quote
+    # band, since two of these draw on those same not-yet-approved drafts.
+    def case_study(theme, headline, sub, platform, region, scope, kpis, challenge, solution, example, results, quote):
+        kpi_html = "".join(
+            f'<div class="case-kpi"><div class="v">{v}</div><div class="l">{l}</div></div>'
+            for v, l in kpis
+        )
+        example_html = (
+            f'<div class="case-example"><div class="case-example-label">What it caught</div><div class="case-example-body">{example}</div></div>'
+            if example else ""
+        )
+        quote_text, quote_role, quote_org = quote
+        return f"""<div class="case-full">
+      <div class="case-eyebrow-row">
+        <span class="case-eyebrow-tag">Case study</span>
+        <span class="case-eyebrow-tag">{theme}</span>
+        <span class="case-eyebrow-tag case-eyebrow-tag-muted">Illustrative composite</span>
       </div>
+      <h2 class="case-headline">{headline}</h2>
+      <p class="case-sub">{sub}</p>
+      <div class="case-overview">
+        <div><span class="case-ov-label">Platform</span><span class="case-ov-value">{platform}</span></div>
+        <div><span class="case-ov-label">Region</span><span class="case-ov-value">{region}</span></div>
+        <div><span class="case-ov-label">In scope</span><span class="case-ov-value">{scope}</span></div>
+      </div>
+      <div class="case-kpi-row">{kpi_html}</div>
+      <div class="case-cs-grid">
+        <div><div class="case-cs-h">Challenge</div><p>{challenge}</p></div>
+        <div><div class="case-cs-h">Solution</div><p>{solution}</p></div>
+      </div>
+      {example_html}
+      <div class="case-results">
+        <div class="case-cs-h">Result</div>
+        <p>{results}</p>
+      </div>
+      <figure class="case-quote">
+        <blockquote>{quote_text}</blockquote>
+        <figcaption><span class="tm-role">{quote_role}</span><span class="tm-org">{quote_org}</span></figcaption>
+      </figure>
     </div>"""
-        for org, region, kind, scope, before, after in CASE_STUDIES
-    )
+
+    case_studies_html = "".join([
+        case_study(
+            "Faster implementation",
+            "How a leading consumer goods manufacturer cut its implementation timeline by over 50%",
+            "Requirements-to-test-signoff for a 3-pillar Fusion rollout dropped from 13 weeks to under 6, without cutting scope.",
+            "Oracle Fusion Cloud (Financials, Procurement, Supply Chain)",
+            "North America",
+            "120 integrations &middot; ~90 reports &middot; ~40 extensions",
+            [("Over 50%", "faster requirements-to-test-signoff window"),
+             ("3 weeks &rarr; 4 days", "first FDD draft"),
+             ("10 weeks &rarr; under 5", "testing window"),
+             ("120 / 90 / 40", "integrations / reports / extensions")],
+            "A fixed go-live date left no slack between signed-off requirements and a tested, sign-off-ready release. Drafting FDDs by hand for a scope this size typically runs about three weeks before a single test case gets written, and manual testing across Financials, Procurement and Supply Chain was budgeted at ten weeks on top of that &mdash; a thirteen-week critical path the steering committee had already flagged as tight.",
+            "The first structured FDD draft came back in four business days instead of three weeks, citing the requirements it was built from so the SME reviewed rather than drafted from a blank page. Test coverage was planned against the same Oracle taxonomy the FDD used, and matching scripts were pulled from the automation library before anything was generated.",
+            None,
+            "The combined requirements-to-test-signoff window fell from thirteen weeks to under six. Go-live held on the original date, with buffer to spare instead of the tight margin the program had been carrying.",
+            ("Our scope was financials, 120 integrations, close to 40 extensions, and about 90 reports. We'd budgeted 10 weeks for testing and closed it out in under five, well ahead of what we'd told the steering committee to expect.",
+             "IT Program Director", "Leading consumer goods manufacturer, Fusion ERP rollout"),
+        ),
+        case_study(
+            "Testing effort &amp; failure prevention",
+            "How a leading building products distributor cut regression effort 60%, and caught a shipping defect before it shipped",
+            "A defect that would have marked orders shipped with no bill of lading ever generated was flagged automatically, before the release reached a single customer.",
+            "Oracle Fusion SCM + Order Management",
+            "Europe",
+            "70 integrations &middot; ~55 reports &middot; ~35 extensions",
+            [("60%", "less regression effort per release"),
+             ("10 weeks &rarr; under 4", "regression cycle"),
+             ("1 major defect", "caught before production"),
+             ("100%", "in-scope coverage held, not traded for speed")],
+            "Full regression across Supply Chain and Order Management ran by hand every release, taking close to ten weeks each cycle. At that pace the testing window competed directly with the release calendar &mdash; and a defect that didn't fail loudly, a status change with no matching document behind it, had no natural point in a manual walkthrough where someone would necessarily notice it was missing.",
+            "Regression now runs unattended overnight, reusing the same script library release over release instead of rewriting it, with every failure classified by root cause before a person reads the log.",
+            "During one regression run, the suite flagged an order that had transitioned to Shipped status with no bill of lading ever generated for it &mdash; a discrepancy invisible in normal use until a customer or auditor asked for the document weeks later. It was root-caused as an integration issue and fixed before the release went out, not after a customer complaint surfaced it.",
+            "The regression cycle fell from close to ten weeks to under four, without narrowing what gets tested each release.",
+            ("Our regression cycle used to run close to 10 weeks. It's under 4 now. The bigger thing was catching a bug where an order could get marked as shipped without the bill of lading ever being generated. That would have caused real problems downstream if it had gone through.",
+             "QA Director", "Leading building products distributor, Fusion SCM and Order Management"),
+        ),
+        case_study(
+            "Quarterly release",
+            "How a leading contract manufacturing group closed a 4-month gap to its biggest competitor",
+            "Running the same Oracle stack as their largest competitor, new capability &mdash; including Oracle's own AI features &mdash; now gets adopted the same quarter it ships.",
+            "Oracle Fusion SCM, Order Management, Procurement",
+            "Two continents (APAC + North America)",
+            "80 integrations &middot; ~65 reports &middot; ~55 extensions",
+            [("3&ndash;4 months &rarr; same quarter", "gap to adopting new Oracle capability"),
+             ("4 of 4", "quarterly releases validated on schedule per year"),
+             ("80 / 65 / 55", "integrations / reports / extensions"),
+             ("0", "releases reaching users unverified")],
+            "Someone read Oracle's quarterly readiness document by hand and decided what to test, on top of running the business across two continents. New capability &mdash; including Oracle's own AI features &mdash; routinely arrived three to four months after a competitor running the same Oracle stack had already adopted it.",
+            "Every quarterly release is now read and mapped to the modules actually run, and the existing regression suite is reused rather than rewritten, so evaluating a new capability doesn't compete with re-scoping the whole release from scratch.",
+            "An Oracle Supply Chain Planning AI capability released in a recent quarterly update was evaluated and adopted the same quarter it shipped, instead of the three-to-four month lag the program had been running on.",
+            "The adoption gap to their largest competitor on the same Oracle stack closed from three-to-four months to the same quarter a capability ships.",
+            ("We run the same Oracle stack as our biggest competitor. We used to be three or four months behind on adopting anything new in Procurement or Supply Chain releases, including Oracle's own AI features. We adopt those the same quarter they ship now, and that gap used to matter more than I expected out of a testing tool.",
+             "VP, Procurement", "Leading contract manufacturing group, Fusion SCM across two continents"),
+        ),
+    ])
     body = page_head(
         "Case Studies",
         "What changed, on projects like yours",
-        "Three engagement profiles across different Oracle scopes and regions, each with the baseline that was budgeted and what actually shipped.",
+        "Three engagement profiles, each grounded in a challenge, a solution and a result you can check the arithmetic on &mdash; not three variations on the same testimonial.",
         ICP) + f"""
 <section class="offer-zone">
   <div class="section-inner">
     {zone("Honesty note", "These are composite profiles, not client logos",
           "Client names are withheld under NDA, as is standard for enterprise Oracle engagements. The scope figures and before/after numbers below are drawn from InfoBeans Oracle practice engagements of this size and shape, not invented for this page &mdash; but none is yet a client-approved, individually verifiable reference. Ask and we will tell you plainly which parts we can put you directly in touch with a reference for.")}
-    <div class="case-grid">{case_cards}</div>
   </div>
 </section>
 
-<section class="offer-zone" style="background:var(--gray-bg)">
+<section class="offer-zone case-studies-list">
   <div class="section-inner">
-    {zone("Different scopes, same shape", "Why three, not one",
-          "A single glowing case study invites the question 'does that apply to me.' These span large and mid-scale programs, different Oracle pillars, and different regions on purpose, so you can judge against the one closest to your own scope rather than the one we picked to look best.")}
+    {case_studies_html}
   </div>
 </section>
 

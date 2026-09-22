@@ -1988,27 +1988,63 @@ section { padding: var(--band-y) var(--band-x); }
   .calc-band-row-2 .calc-band-total, .calc-band-row-3 .calc-band-total { text-align: left; }
 }
 
-/* ── Case studies ─────────────────────────────────────────────────────────── */
-.case-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 22px; }
-@media (max-width: 980px) { .case-grid { grid-template-columns: 1fr; } }
-.case-card {
-  background: var(--white, #fff); border: 1px solid var(--border);
-  border-radius: var(--radius-md); padding: 22px 22px 24px;
+/* ── Case studies ─────────────────────────────────────────────────────────────
+   Rebuilt 2026-09-22 against a real competitor case-study PDF the user
+   supplied as the bar to match (Opkey x TFG): named challenge/solution/
+   result structure, a customer-overview strip, a KPI stat row, and a
+   grounded-example callout for the profile whose theme is failure
+   prevention. Each .case-full is a full-width stacked block, not a thin
+   card in a 3-up grid -- there's too much structure per profile now to
+   compress into a card. */
+.case-studies-list .case-full + .case-full {
+  margin-top: 64px; padding-top: 56px; border-top: 1px solid var(--border);
 }
-.case-tag {
-  font-size: 10.5px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase;
-  color: var(--text-2); margin-bottom: 12px;
+.case-eyebrow-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+.case-eyebrow-tag {
+  font-size: 10.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+  color: var(--red); background: var(--red-bg, #fff0f3); border-radius: 999px;
+  padding: 5px 12px;
 }
-.case-h { font-size: 17px; font-weight: 700; color: var(--text); letter-spacing: -.01em; }
-.case-region { font-weight: 400; color: var(--text-2); font-size: 14px; }
-.case-type { font-size: 13px; color: var(--red); font-weight: 500; margin-top: 4px; }
-.case-scope { font-size: 12.5px; color: var(--text-2); margin-top: 10px; line-height: 1.6; padding-bottom: 16px; border-bottom: 1px solid var(--border); }
-.case-ba { margin-top: 16px; display: flex; flex-direction: column; gap: 14px; }
-.case-before, .case-after { display: flex; flex-direction: column; gap: 4px; }
-.case-before .l, .case-after .l { font-size: 10.5px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--text-2); }
-.case-before .v { font-size: 13.5px; color: var(--text-2); line-height: 1.55; }
-.case-after .v { font-size: 13.5px; color: var(--text); font-weight: 500; line-height: 1.55; }
-.case-arrow { font-size: 13px; color: var(--red); font-weight: 700; }
+.case-eyebrow-tag-muted { color: var(--text-2); background: var(--border-soft, #f0f0f5); }
+.case-headline {
+  font-size: clamp(22px, 2.6vw, 30px); font-weight: 700; letter-spacing: -.015em;
+  line-height: 1.25; color: var(--text); max-width: 46ch; margin-bottom: 10px;
+}
+.case-sub { font-size: 15.5px; color: var(--text-2); line-height: 1.65; max-width: 68ch; margin-bottom: 26px; }
+.case-overview {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
+  background: var(--gray-bg); border-radius: var(--radius-md);
+  padding: 18px 22px; margin-bottom: 22px;
+}
+.case-overview > div { display: flex; flex-direction: column; gap: 4px; }
+.case-ov-label { font-size: 10.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--text-2); }
+.case-ov-value { font-size: 14px; font-weight: 500; color: var(--text); line-height: 1.5; }
+.case-kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 32px; }
+.case-kpi {
+  border: 1px solid var(--border); border-radius: var(--radius-md);
+  padding: 16px 14px; text-align: center;
+}
+.case-kpi .v { font-size: 19px; font-weight: 800; color: var(--red); letter-spacing: -.01em; line-height: 1.2; }
+.case-kpi .l { font-size: 11.5px; color: var(--text-2); margin-top: 6px; line-height: 1.4; }
+.case-cs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-bottom: 24px; }
+.case-cs-h { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--red); margin-bottom: 8px; }
+.case-cs-grid p, .case-results p { font-size: 14.5px; color: var(--text-2); line-height: 1.72; }
+.case-example {
+  background: var(--charcoal, #2f2f39); color: #fff; border-radius: var(--radius-md);
+  padding: 20px 24px; margin-bottom: 24px;
+}
+.case-example-label { font-size: 10.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: rgba(255,255,255,.6); margin-bottom: 8px; }
+.case-example-body { font-size: 14.5px; line-height: 1.7; color: rgba(255,255,255,.92); }
+.case-results { margin-bottom: 24px; }
+.case-quote { border-left: 3px solid var(--red); padding-left: 18px; }
+.case-quote blockquote { font-size: 15px; font-style: italic; color: var(--text); line-height: 1.65; margin-bottom: 8px; }
+.case-quote figcaption { display: flex; flex-direction: column; font-size: 12.5px; }
+.case-quote .tm-role { font-weight: 600; color: var(--text); }
+.case-quote .tm-org { color: var(--text-2); }
+@media (max-width: 860px) {
+  .case-overview, .case-kpi-row { grid-template-columns: 1fr 1fr; }
+  .case-cs-grid { grid-template-columns: 1fr; gap: 20px; }
+}
 
 /* ── Competitive positioning (category comparison, no vendor named) ────────── */
 .compet-grid { margin-top: 22px; overflow-x: auto; }
