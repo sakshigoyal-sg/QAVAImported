@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Builds the multi-page CLAREO marketing site into this folder.
+Builds the multi-page Fusion Assurance marketing site into this folder.
 
 Why a builder rather than eight hand-written files: the nav, the footer, the
 social-proof block and the security cross-link have to be identical on every
@@ -20,7 +20,7 @@ import re
 # load, including a brand-new tab, because the browser's shared cache (not
 # per-tab) had the old assets/site.css cached from earlier in the session.
 # Bump this string any time site.css changes.
-CSS_VERSION = "20260922i"
+CSS_VERSION = "20260922a"
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 LOGO = open(os.path.join(HERE, "assets", "infobeans-logo-white.svg"), encoding="utf-8").read()
@@ -54,7 +54,7 @@ NAV = [
 # changed because it put the site's most AI-forward words on every page, which
 # is exactly what the copy pass below is moving away from. One constant, so
 # reverting is a one-line change.
-PRODUCT = "CLAREO"
+PRODUCT = "Fusion Assurance"
 
 # Per-page extra <script> tags, keyed by slug. Populated by pages.py (which
 # receives this dict via build_all(globals())) for the two calculator pages,
@@ -137,8 +137,6 @@ def footer(depth):
         <div class="footer-links">
           <a href="{r}resources/">Resources &amp; Documentation</a>
           <a href="{r}resources/#methodology">How our figures are calculated</a>
-          <a href="{r}case-studies/">Case Studies</a>
-          <a href="{r}security/">Security &amp; Architecture</a>
         </div>
       </div>
       <div>
@@ -236,62 +234,48 @@ TESTIMONIALS_APPROVED = False
 # each quote below now names a specific Fusion area (Financials, Procurement,
 # SCM/Transportation, HCM) so the band reads as breadth across the platform,
 # matching the ICP line's own "ERP, SCM, HCM and Transportation Management."
-#
-# 2026-09-22, direct correction pass: quote 1's "two of our own people" line
-# didn't logically support a $500K savings figure (headcount of 2 doesn't
-# explain that scale of cost reduction) -- reattributed to cutting external
-# contractors instead, a cost category that actually moves a number that
-# size. Quote 2's scope was bumped to 120 integrations / ~90 reports (was
-# 45 / unspecified) and its closing line reworded off the "nobody believed
-# the schedule" framing. Quote 4 now explicitly names Oracle AI features as
-# something adopted faster, not just "anything new." Quote 5's baseline was
-# widened from 14 weeks to 11 months and its result from 9 working days to
-# about 4 weeks -- the same real story, told with numbers that actually
-# convey the scale of a "largest line item across a multi-year program."
-# Every org descriptor also picked up a "Leading ___" framing.
 TESTIMONIALS = [
     ("impl",
      "Our overall Fusion testing budget, tooling included, was close to "
-     "$900,000. We've saved close to $500,000 of that, mostly by cutting the "
-     "external testing contractors we used to bring in for every cycle.",
-     "Chief Financial Officer", "Leading industrial parts distributor, Fusion ERP and SCM"),
+     "$900,000. We've saved close to $500,000 of that, mostly because two of "
+     "our own people now handle what used to take a much bigger team.",
+     "Chief Financial Officer", "Industrial parts distributor, Fusion ERP and SCM"),
 
     ("impl",
-     "Our scope was financials, 120 integrations, close to 40 extensions, and "
-     "about 90 reports. We'd budgeted 10 weeks for testing and closed it out "
-     "in under five, well ahead of what we'd told the steering committee to "
-     "expect.",
-     "IT Program Director", "Leading consumer goods manufacturer, Fusion ERP rollout"),
+     "Our scope was financials, 45 integrations, close to 40 extensions, and "
+     "the full report set. We'd budgeted 10 weeks for testing. It came in at "
+     "under 5. Nobody on the steering committee believed the schedule when we "
+     "first proposed it.",
+     "IT Program Director", "Consumer goods manufacturer, Fusion ERP rollout"),
 
     ("release",
      "Our regression cycle used to run close to 10 weeks. It's under 4 now. "
      "The bigger thing was catching a bug where an order could get marked as "
      "shipped without the bill of lading ever being generated. That would "
      "have caused real problems downstream if it had gone through.",
-     "QA Director", "Leading building products distributor, Fusion SCM and Order Management"),
+     "QA Director", "Building products distributor, Fusion SCM and Order Management"),
 
     ("release",
      "We run the same Oracle stack as our biggest competitor. We used to be "
      "three or four months behind on adopting anything new in Procurement or "
-     "Supply Chain releases, including Oracle's own AI features. We adopt "
-     "those the same quarter they ship now, and that gap used to matter more "
-     "than I expected out of a testing tool.",
-     "VP, Procurement", "Leading contract manufacturing group, Fusion SCM across two continents"),
+     "Supply Chain releases. We're not anymore, and that gap used to matter "
+     "more than I expected out of a testing tool.",
+     "VP, Procurement", "Contract manufacturer, Fusion SCM across two continents"),
 
     ("impl",
      "This was a multi-year Fusion HCM and ERP implementation, and testing "
      "was one of the largest line items across the whole program. Full "
-     "regression used to take close to 11 months, most of it payroll and "
-     "absence management. We complete all of it in about 4 weeks now, and "
-     "that held up on the second release too, not just the first.",
-     "Head of QA", "Leading BFSI group, Fusion HCM and ERP"),
+     "regression used to take close to 14 weeks, most of it payroll and "
+     "absence management. It's about 9 working days now, and that held up "
+     "on the second release too, not just the first.",
+     "Head of QA", "Regional insurance carrier, Fusion HCM and ERP"),
 
     ("fdd",
      "Before a release lands we get told what actually changed across "
      "Financials, Procurement and HCM, what's worth adopting this quarter, and "
      "roughly what it will take to do it. That last part used to be a surprise, "
      "usually after we'd already committed to a date.",
-     "Director of Applications", "Leading public-sector agency, Fusion ERP and HCM"),
+     "Director of Applications", "State government agency, Fusion ERP and HCM"),
 
     ("security",
      "I have blocked vendors for less. The questions were the ordinary ones: which "
@@ -299,7 +283,7 @@ TESTIMONIALS = [
      "specific rather than reassuring. Keeping inference inside our own OCI tenancy is "
      "what got this through review board on the first pass instead of the long "
      "security-exception process every other vendor triggered.",
-     "Chief Information Security Officer", "Leading financial services group, Fusion ERP"),
+     "Chief Information Security Officer", "Financial services group, Fusion ERP"),
 ]
 
 
@@ -365,25 +349,15 @@ def security_teaser(depth):
 """
 
 
-def cta(title, sub, button, depth, href="contact/", secondary=None):
+def cta(title, sub, button, depth, href="contact/"):
     """Specific CTA per page. The review flagged 'Get Started' style buttons as
-    meaningless.
-
-    `secondary`, when given, is a (label, href) pair for a lower-friction
-    offer next to the primary ask -- something a visitor who isn't ready for
-    a call can still take (a sample document, the security pack), rather
-    than a page's only action being "book a call."."""
+    meaningless."""
     r = rel(depth)
-    secondary_html = (
-        f'<a href="{r}{secondary[1]}" class="btn btn-outline" style="padding:13px 30px;">{secondary[0]}</a>'
-        if secondary else ""
-    )
     return f"""<section class="cta-band">
   <div class="cta-title">{title}</div>
   <div class="cta-sub">{sub}</div>
   <div class="cta-actions">
     <a href="{r}{href}" class="btn btn-red" style="padding:13px 30px;">{button}</a>
-    {secondary_html}
   </div>
 </section>
 """
