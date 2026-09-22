@@ -1158,7 +1158,7 @@
 }
 .hub-sub {
   font-size: 21px; font-weight: 300; color: var(--text-2); line-height: 1.6;
-  margin: 14px 0 26px; max-width: 78ch; text-align: left;
+  margin: 14px auto 26px; max-width: 78ch; text-align: center;
 }
 
 /* ── ICP line. Every page says who it is for. ── */
