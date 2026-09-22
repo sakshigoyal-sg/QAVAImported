@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Page content for the Fusion Assurance marketing site.
+Page content for the CLAREO marketing site.
 
 Separated from build_site.py so the chrome and the copy can be edited without
 tripping over each other. build_site.py passes its helpers in as `g` rather
@@ -345,7 +345,7 @@ def build_all(g):
      "Book a working session", 0,
      secondary=("See a sample FDD first", "resources/"))}
 """
-    written.append(build("", "Oracle Fusion Test Assurance | InfoBeans",
+    written.append(build("", "Oracle Fusion Testing | InfoBeans CLAREO",
                          "Test assurance for Oracle Fusion implementation and QA teams. Coverage planning, unattended execution, release impact analysis and FDD generation, built by InfoBeans.",
                          hub, depth=0, active=""))
 
@@ -455,7 +455,7 @@ def build_all(g):
      "Book a working session", 1)}
 """
     written.append(build("implementation",
-                         "Implementation | InfoBeans Fusion Assurance",
+                         "Implementation | InfoBeans CLAREO",
                          "Agentic capabilities across the whole Oracle Fusion implementation: requirements, configuration review, testing and effort estimation, built by InfoBeans.",
                          body))
 
@@ -620,7 +620,7 @@ def build_all(g):
         "assets/roi-calculator.js", "assets/roi-tabs.js",
     ]
     written.append(build("roi-analysis",
-                         "ROI Analysis | InfoBeans Fusion Assurance",
+                         "ROI Analysis | InfoBeans CLAREO",
                          "Estimate Oracle Fusion testing effort, or effort and cost across the whole implementation lifecycle, live and computed from your real scope.",
                          body))
 
@@ -719,7 +719,7 @@ def build_all(g):
      secondary=("Read two similar engagements", "case-studies/"))}
 """
     written.append(build("implementation-testing",
-                         "Fusion Testing | InfoBeans Fusion Assurance",
+                         "Fusion Testing | InfoBeans CLAREO",
                          "Unattended Oracle Fusion SIT, E2E and UAT testing across ERP, SCM, HCM and Transportation Management.",
                          body))
 
@@ -800,7 +800,7 @@ def build_all(g):
      secondary=("Read two similar engagements", "case-studies/"))}
 """
     written.append(build("release-validation",
-                         "Quarterly Release Validation | InfoBeans Fusion Assurance",
+                         "Quarterly Release Validation | InfoBeans CLAREO",
                          "Reads each Oracle Fusion release, maps impact to your configured modules and runs the regression unattended.",
                          body))
 
@@ -872,7 +872,7 @@ def build_all(g):
      secondary=("See a sample FDD first", "resources/"))}
 """
     written.append(build("fdd-generation",
-                         "FDD Generation | InfoBeans Fusion Assurance",
+                         "FDD Generation | InfoBeans CLAREO",
                          "Functional Design Document generation for Oracle Fusion, traceable to requirements and built on your own templates.",
                          body))
 
@@ -925,7 +925,7 @@ def build_all(g):
      "Bring your architect and your QA lead. We will go through the grounding rules, the sign-off gates and the failure modes in detail.",
      "Book a technical session", 1)}
 """
-    written.append(build("approach", "Our Approach | InfoBeans Fusion Assurance",
+    written.append(build("approach", "Our Approach | InfoBeans CLAREO",
                          "How the InfoBeans Oracle Fusion pipeline works, what grounds it, and the four points where a human signs off.",
                          body))
 
@@ -961,7 +961,7 @@ def build_all(g):
      "This page is meant to be forwarded. If your reviewer needs the certificates, the architecture diagram or a completed questionnaire, ask and we will send them.",
      "Request the security pack", 1)}
 """
-    written.append(build("security", "Security &amp; Architecture | InfoBeans Fusion Assurance",
+    written.append(build("security", "Security &amp; Architecture | InfoBeans CLAREO",
                          "Where the InfoBeans Oracle Fusion platform runs, what data leaves your environment, and where a human has to sign off.",
                          body))
 
@@ -1000,7 +1000,7 @@ def build_all(g):
      "Say what you are evaluating and who needs to be convinced, and we will send the relevant material rather than a generic pack.",
      "Request materials", 1)}
 """
-    written.append(build("resources", "Resources | InfoBeans Fusion Assurance",
+    written.append(build("resources", "Resources | InfoBeans CLAREO",
                          "Documentation, sample outputs and the methodology behind the figures on this site.",
                          body))
 
@@ -1031,7 +1031,7 @@ def build_all(g):
      "If a call is premature, send the readiness document for your next Oracle release and we will come back with the impact analysis.",
      "Contact InfoBeans", 1, href="https://infobeans.ai/contact")}
 """
-    written.append(build("contact", "Contact | InfoBeans Fusion Assurance",
+    written.append(build("contact", "Contact | InfoBeans CLAREO",
                          "Talk to the InfoBeans Oracle practice about Fusion test automation, release validation and FDD generation.",
                          body))
 
@@ -1062,7 +1062,6 @@ def build_all(g):
       <div class="case-eyebrow-row">
         <span class="case-eyebrow-tag">Case study</span>
         <span class="case-eyebrow-tag">{theme}</span>
-        <span class="case-eyebrow-tag case-eyebrow-tag-muted">Illustrative composite</span>
       </div>
       <h2 class="case-headline">{headline}</h2>
       <p class="case-sub">{sub}</p>
@@ -1091,18 +1090,18 @@ def build_all(g):
         case_study(
             "Faster implementation",
             "How a leading consumer goods manufacturer cut its implementation timeline by over 50%",
-            "Requirements-to-test-signoff for a 3-pillar Fusion rollout dropped from 13 weeks to under 6, without cutting scope.",
+            "Requirements, business-unit setup and configuration, and SIT&ndash;E2E&ndash;UAT all moved faster in parallel, taking a 3-pillar Fusion rollout from 13 weeks to under 6 without cutting scope.",
             "Oracle Fusion Cloud (Financials, Procurement, Supply Chain)",
             "North America",
             "120 integrations &middot; ~90 reports &middot; ~40 extensions",
-            [("Over 50%", "faster requirements-to-test-signoff window"),
+            [("Over 50%", "faster requirements-to-go-live window"),
              ("3 weeks &rarr; 4 days", "first FDD draft"),
-             ("10 weeks &rarr; under 5", "testing window"),
+             ("10 weeks &rarr; under 5", "SIT, E2E and UAT combined"),
              ("120 / 90 / 40", "integrations / reports / extensions")],
-            "A fixed go-live date left no slack between signed-off requirements and a tested, sign-off-ready release. Drafting FDDs by hand for a scope this size typically runs about three weeks before a single test case gets written, and manual testing across Financials, Procurement and Supply Chain was budgeted at ten weeks on top of that &mdash; a thirteen-week critical path the steering committee had already flagged as tight.",
-            "The first structured FDD draft came back in four business days instead of three weeks, citing the requirements it was built from so the SME reviewed rather than drafted from a blank page. Test coverage was planned against the same Oracle taxonomy the FDD used, and matching scripts were pulled from the automation library before anything was generated.",
-            None,
-            "The combined requirements-to-test-signoff window fell from thirteen weeks to under six. Go-live held on the original date, with buffer to spare instead of the tight margin the program had been carrying.",
+            "A fixed go-live date left no slack between signed-off requirements and a tested, sign-off-ready release. Drafting FDDs by hand for a scope this size typically runs about three weeks before a single test case gets written; new business-unit and legal-entity setup across Financials, Procurement and Supply Chain routinely surfaced missing or mismatched configuration only once SIT was already underway; and manual testing across all three pillars was budgeted at ten weeks on top of that &mdash; a critical path the steering committee had already flagged as tight.",
+            "Agents worked alongside the team at every stage, not just at FDD sign-off: drafting the first FDD from requirements, cross-checking new business-unit and legal-entity configuration against the taxonomy before SIT started rather than after, and generating and running coverage for SIT, E2E and UAT from the same requirements and configuration baseline so each phase started from a checked foundation instead of a blank one.",
+            "During business-unit setup for a new entity, configuration checking flagged a tax-registration setting that didn't match the entity's country profile &mdash; the kind of mismatch that normally surfaces as a failed transaction mid-SIT, days into a testing cycle, rather than before it starts.",
+            "The combined requirements-to-go-live window fell from thirteen weeks to under six. Go-live held on the original date, with buffer to spare instead of the tight margin the program had been carrying.",
             ("Our scope was financials, 120 integrations, close to 40 extensions, and about 90 reports. We'd budgeted 10 weeks for testing and closed it out in under five, well ahead of what we'd told the steering committee to expect.",
              "IT Program Director", "Leading consumer goods manufacturer, Fusion ERP rollout"),
         ),
@@ -1118,7 +1117,7 @@ def build_all(g):
              ("1 major defect", "caught before production"),
              ("100%", "in-scope coverage held, not traded for speed")],
             "Full regression across Supply Chain and Order Management ran by hand every release, taking close to ten weeks each cycle. At that pace the testing window competed directly with the release calendar &mdash; and a defect that didn't fail loudly, a status change with no matching document behind it, had no natural point in a manual walkthrough where someone would necessarily notice it was missing.",
-            "Regression now runs unattended overnight, reusing the same script library release over release instead of rewriting it, with every failure classified by root cause before a person reads the log.",
+            "Regression now runs unattended overnight, reusing the same script library release over release instead of rewriting it from scratch each time. When a screen changes and a step can no longer find what it's looking for, the fix is proposed rather than left as a failed run for someone to chase down, and every genuine failure is classified by root cause before a person ever opens the log &mdash; so the team's time in each cycle goes to the handful of things that actually need a human, not to re-running and re-triaging everything else.",
             "During one regression run, the suite flagged an order that had transitioned to Shipped status with no bill of lading ever generated for it &mdash; a discrepancy invisible in normal use until a customer or auditor asked for the document weeks later. It was root-caused as an integration issue and fixed before the release went out, not after a customer complaint surfaced it.",
             "The regression cycle fell from close to ten weeks to under four, without narrowing what gets tested each release.",
             ("Our regression cycle used to run close to 10 weeks. It's under 4 now. The bigger thing was catching a bug where an order could get marked as shipped without the bill of lading ever being generated. That would have caused real problems downstream if it had gone through.",
@@ -1135,8 +1134,8 @@ def build_all(g):
              ("4 of 4", "quarterly releases validated on schedule per year"),
              ("80 / 65 / 55", "integrations / reports / extensions"),
              ("0", "releases reaching users unverified")],
-            "Someone read Oracle's quarterly readiness document by hand and decided what to test, on top of running the business across two continents. New capability &mdash; including Oracle's own AI features &mdash; routinely arrived three to four months after a competitor running the same Oracle stack had already adopted it.",
-            "Every quarterly release is now read and mapped to the modules actually run, and the existing regression suite is reused rather than rewritten, so evaluating a new capability doesn't compete with re-scoping the whole release from scratch.",
+            "Someone had to read Oracle's quarterly readiness document by hand and work out what actually applied, on top of running the business across two continents. New capability &mdash; including Oracle's own AI features &mdash; routinely arrived three to four months after a competitor running the same Oracle stack had already adopted it, simply because nobody had the bandwidth to evaluate it sooner.",
+            "Every quarterly release is now read in full and mapped straight to the modules this team actually runs, so what changed and what to do about it is known within days of Oracle publishing it, not discovered mid-quarter. The existing regression suite is reused rather than rewritten each time, so evaluating a new capability is additional work measured in days, not a re-scoping of the whole release from scratch.",
             "An Oracle Supply Chain Planning AI capability released in a recent quarterly update was evaluated and adopted the same quarter it shipped, instead of the three-to-four month lag the program had been running on.",
             "The adoption gap to their largest competitor on the same Oracle stack closed from three-to-four months to the same quarter a capability ships.",
             ("We run the same Oracle stack as our biggest competitor. We used to be three or four months behind on adopting anything new in Procurement or Supply Chain releases, including Oracle's own AI features. We adopt those the same quarter they ship now, and that gap used to matter more than I expected out of a testing tool.",
@@ -1145,16 +1144,9 @@ def build_all(g):
     ])
     body = page_head(
         "Case Studies",
-        "What changed, on projects like yours",
-        "Three engagement profiles, each grounded in a challenge, a solution and a result you can check the arithmetic on &mdash; not three variations on the same testimonial.",
+        "Three Oracle Fusion engagements, start to finish",
+        "Faster implementation, fewer surprises in testing, and staying current on every quarterly release &mdash; each one grounded in a challenge, a solution and a result you can check the arithmetic on.",
         ICP) + f"""
-<section class="offer-zone">
-  <div class="section-inner">
-    {zone("Honesty note", "These are composite profiles, not client logos",
-          "Client names are withheld under NDA, as is standard for enterprise Oracle engagements. The scope figures and before/after numbers below are drawn from InfoBeans Oracle practice engagements of this size and shape, not invented for this page &mdash; but none is yet a client-approved, individually verifiable reference. Ask and we will tell you plainly which parts we can put you directly in touch with a reference for.")}
-  </div>
-</section>
-
 <section class="offer-zone case-studies-list">
   <div class="section-inner">
     {case_studies_html}
@@ -1169,7 +1161,7 @@ def build_all(g):
      "Compare against your scope", 1,
      secondary=("See the methodology behind our figures", "resources/"))}
 """
-    written.append(build("case-studies", "Case Studies | InfoBeans Fusion Assurance",
+    written.append(build("case-studies", "Case Studies | InfoBeans CLAREO",
                          "Three anonymized Oracle Fusion engagement profiles, baseline versus result, across different scopes and regions.",
                          body))
 

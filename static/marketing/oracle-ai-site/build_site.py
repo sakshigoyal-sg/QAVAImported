@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Builds the multi-page Fusion Assurance marketing site into this folder.
+Builds the multi-page CLAREO marketing site into this folder.
 
 Why a builder rather than eight hand-written files: the nav, the footer, the
 social-proof block and the security cross-link have to be identical on every
@@ -54,7 +54,7 @@ NAV = [
 # changed because it put the site's most AI-forward words on every page, which
 # is exactly what the copy pass below is moving away from. One constant, so
 # reverting is a one-line change.
-PRODUCT = "Fusion Assurance"
+PRODUCT = "CLAREO"
 
 # Per-page extra <script> tags, keyed by slug. Populated by pages.py (which
 # receives this dict via build_all(globals())) for the two calculator pages,
