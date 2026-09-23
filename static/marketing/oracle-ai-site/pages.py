@@ -278,9 +278,9 @@ LIFECYCLE_STAGES = [
 LIFECYCLE_COLORS = ["#2f2f39", "#5e2a3a", "#8c253b", "#bb203c", "#ea1b3d"]
 LIFECYCLE_VERBS = ["Analyze", "Generate", "Recommend", "Execute", "Diagnose", "Validate"]
 LIFECYCLE_ECO = [
-    ("ORACLE FUSION CLOUD", "Applications", ["ERP", "HCM", "SCM", "EPM", "CX"]),
-    ("CONNECTS WITH", "Integrations", ["Jira", "Azure DevOps", "ServiceNow", "Power BI", "Microsoft Teams"]),
-    ("EXTEND", "Open API &middot; MCP", ["REST APIs", "MCP server", "Webhooks"]),
+    ("Oracle Fusion Cloud", "Applications", ["ERP", "HCM", "SCM", "EPM", "CX"]),
+    ("Connects with", "Integrations", ["Jira", "Azure DevOps", "ServiceNow", "Power BI", "Microsoft Teams"]),
+    ("Extend", "Open API &middot; MCP", ["REST APIs", "MCP server", "Webhooks"]),
 ]
 
 
@@ -326,20 +326,30 @@ def lifecycle_diagram():
       <div class="lc-wedge-items">{items_html}</div>
     </div>""")
 
+    # Verb labels moved onto a real SVG textPath along the ring's own
+    # midline radius, 2026-09-24 direct feedback ("should be better aligned
+    # in curved shape") -- previously 6 individually-rotated divs, each a
+    # flat label snapped to its own tangent angle, which reads as jagged
+    # rather than a single curve; a textPath lets the browser flow the text
+    # smoothly along the arc's real curvature instead. Same "M...A..." sweep
+    # direction as ring_d below (left -> right, over the top), already
+    # confirmed to render as an upward "smile" arc, which is what keeps
+    # textPath text upright and readable here.
     rm = (_LC_R1 + _LC_R2) / 2
-    verbs = []
-    for k, v in enumerate(LIFECYCLE_VERBS):
-        a = 180 - (k + 0.5) * 30
-        vx, vy = _lc_pt(rm, a)
-        rot = 90 - a
-        verbs.append(f'<div class="lc-verb" style="left:{_lc_pct_x(vx)};top:{_lc_pct_y(vy)};transform:translate(-50%,-50%) rotate({_lc_f(rot)}deg)">{v}</div>')
+    verbs_path_d = f"M{_LC_CX - rm},{_LC_CY} A{rm},{rm} 0 0 1 {_LC_CX + rm},{_LC_CY}"
+    verbs_text = " &middot; ".join(LIFECYCLE_VERBS)
 
     ring_d = (f"M{_LC_CX - _LC_R2},{_LC_CY} A{_LC_R2},{_LC_R2} 0 0 1 {_LC_CX + _LC_R2},{_LC_CY} "
               f"L{_LC_CX + _LC_R1},{_LC_CY} A{_LC_R1},{_LC_R1} 0 0 0 {_LC_CX - _LC_R1},{_LC_CY} Z")
 
-    eco_cards = "".join(f"""<div class="lc-eco-card">
-      <div class="lc-eco-label">{label}</div>
-      <div class="lc-eco-title">{title}</div>
+    # 2026-09-24: merged from 3 separate cards into one card with 3 rows,
+    # per direct feedback ("not looking good ... can be 3 row in a single
+    # box"). Same content, one shared border instead of three.
+    eco_rows = "".join(f"""<div class="lc-eco-row">
+      <div class="lc-eco-row-head">
+        <span class="lc-eco-label">{label}</span>
+        <span class="lc-eco-title">{title}</span>
+      </div>
       <div class="lc-eco-items">{"".join(f'<span>{t}</span>' for t in items)}</div>
     </div>""" for label, title, items in LIFECYCLE_ECO)
 
@@ -351,24 +361,23 @@ def lifecycle_diagram():
 
     <div class="lc-diagram">
       <svg viewBox="0 0 1200 560" class="lc-svg" role="img" aria-label="The InfoBeans Oracle Assure lifecycle: implement, test, release, adopt, assure">
+        <defs><path id="lcVerbsPath" d="{verbs_path_d}" /></defs>
         {"".join(wedges)}
         <path d="{ring_d}" fill="var(--red)" />
+        <text class="lc-verbs-text"><textPath href="#lcVerbsPath" startOffset="50%" text-anchor="middle">{verbs_text}</textPath></text>
         <circle cx="{_LC_CX}" cy="{_LC_CY}" r="196" fill="var(--white)" />
-        <text x="{_LC_CX}" y="432" text-anchor="middle" class="lc-center-tag">INFOBEANS</text>
+        <text x="{_LC_CX}" y="432" text-anchor="middle" class="lc-center-tag">InfoBeans</text>
         <text x="{_LC_CX}" y="480" text-anchor="middle" class="lc-center-word">Oracle</text>
         <text x="{_LC_CX}" y="524" text-anchor="middle" class="lc-center-word">Assure</text>
       </svg>
       {"".join(labels)}
-      {"".join(verbs)}
     </div>
 
     <div class="lc-ai-strip">
-      <span>AI intelligence across every stage</span>
-      <span class="lc-ai-div"></span>
-      <span class="lc-ai-verbs">{" &middot; ".join(LIFECYCLE_VERBS)}</span>
+      <span>One agentic platform, working across every stage of Oracle Fusion assurance.</span>
     </div>
 
-    <div class="lc-eco-grid">{eco_cards}</div>
+    <div class="lc-eco-card">{eco_rows}</div>
 
     <p class="lc-close">From implementation to every Oracle Fusion update &mdash; AI&#8209;assisted assurance with human governance.</p>
   </div>
@@ -669,8 +678,10 @@ def build_all(g):
   </div>
 </section>
 
-{proof(0)}
 {security_teaser(0)}
+<!-- 2026-09-24: proof()/"In practice" removed from the hub specifically,
+     per direct feedback -- it still runs on every other page (including
+     Approach, proof(1) below), just no longer repeated here too. -->
 
 <section class="stats-band">
   <div class="stats-inner">
