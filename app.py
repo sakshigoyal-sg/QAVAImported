@@ -10890,33 +10890,27 @@ async def serve_landing():
 
     Default changed 2026-09-18 to the newer multi-page `oracle-ai-site`
     (de-AI'd copy, real testimonial band, security/approach pages) in place
-    of the older single-page `variant-l-agentic-stat-bottom-v2.html`. This is
-    a REDIRECT, not a FileResponse of the new page's bytes: oracle-ai-site's
-    HTML uses paths relative to its own directory (`assets/site.css`,
-    `implementation-testing/`, ...) via build_site.py's `rel(depth)` — those
-    only resolve correctly when the browser's URL is actually
-    `/marketing/oracle-ai-site/`. Serving the same bytes directly at `/`
-    would silently break every stylesheet and nav link on the page.
+    of the older single-page `variant-l-agentic-stat-bottom-v2.html`.
+
+    2026-09-24, direct request ("why does the URL have marketing/oracle-ai-
+    site, it can be the default address"): this now serves the page's bytes
+    directly instead of 307-redirecting to /marketing/oracle-ai-site/ — the
+    visible URL is just `/`. This only works because oracle-ai-site's HTML
+    already used paths RELATIVE to its own directory (`assets/site.css`,
+    `implementation-testing/`, ...) via build_site.py's `rel(depth)`, never
+    absolute `/marketing/oracle-ai-site/...` paths — relative resolution
+    against `/` for the root page, and against the matching new routes below
+    for every subpage/asset, works out to the exact same resolved URLs the
+    old prefixed path produced. See serve_marketing_root_page/
+    serve_marketing_root_assets below — the old /marketing/oracle-ai-site/*
+    path (serve_oracle_ai_site) is left fully working, unchanged, so nothing
+    bookmarked at the old URL breaks.
     """
-    from fastapi.responses import FileResponse, RedirectResponse
-    # 2026-09-19: reverted the brief variant-c redirect (same day) -- the
-    # real oracle-ai-site hub (pages.py) already carries the Option C hero/
-    # positioning directly now, so "/" points at the real hub again rather
-    # than the separate variant-c/ draft folder. variant-c/ remains on disk,
-    # untouched, still reachable directly at
-    # /marketing/oracle-ai-site/variant-c/, pending a decision on porting
-    # its screenshot gallery and testimonial refresh into the real hub too.
+    from fastapi.responses import FileResponse
+
     oracle_ai_site = static_dir / "marketing" / "oracle-ai-site" / "index.html"
     if oracle_ai_site.exists():
-        # Explicit no-cache: a bare redirect response has no validator of its
-        # own, and browsers will happily cache a 307 indefinitely with no
-        # Cache-Control header telling them not to — observed live (2026-09-18)
-        # as "I don't see the changes at /" after the marketing page was
-        # edited, even though the server was serving the new content on every
-        # actual request.
-        return RedirectResponse(
-            url="/marketing/oracle-ai-site/", status_code=307, headers=_NO_CACHE_HEADERS
-        )
+        return FileResponse(str(oracle_ai_site), media_type="text/html", headers=_NO_CACHE_HEADERS)
     # Fallback to the previous landing page, then the app, if the new site is missing.
     landing = static_dir / "marketing" / "variant-l-agentic-stat-bottom-v2.html"
     if landing.exists():
@@ -10989,6 +10983,35 @@ async def serve_oracle_ai_site(full_path: str = ""):
     if target.suffix == ".html":
         return FileResponse(str(target), media_type="text/html", headers=_NO_CACHE_HEADERS)
     return FileResponse(str(target))
+
+
+# Marketing site pages/assets at their own clean root path, added 2026-09-24
+# alongside serve_landing's change above — /implementation/ instead of only
+# /marketing/oracle-ai-site/implementation/. Whitelisted to the real page
+# slugs rather than a generic `/{slug}/` catch-all, so this can never shadow
+# /v2, /automation, /app, or any other single-segment route registered above
+# it: a request for a non-whitelisted slug falls through to a plain 404,
+# exactly what happened before this route existed (nothing here removes or
+# changes any of those routes). `variant-c/` is deliberately left off this
+# whitelist — it's a never-linked side page (see build_variant_c.py), still
+# reachable only at its existing /marketing/oracle-ai-site/variant-c/ path.
+_MARKETING_ROOT_SLUGS = frozenset({
+    "approach", "case-studies", "comparison", "contact", "fdd-generation",
+    "implementation", "implementation-testing", "release-advisory",
+    "release-validation", "resources", "roi-analysis", "security",
+})
+
+
+@app.get("/{slug}/", include_in_schema=False)
+async def serve_marketing_root_page(slug: str):
+    if slug not in _MARKETING_ROOT_SLUGS:
+        return Response(status_code=404)
+    return await serve_oracle_ai_site(f"{slug}/")
+
+
+@app.get("/assets/{full_path:path}", include_in_schema=False)
+async def serve_marketing_root_assets(full_path: str):
+    return await serve_oracle_ai_site(f"assets/{full_path}")
 
 
 if static_dir.exists():
