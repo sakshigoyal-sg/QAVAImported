@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Builds the multi-page CLAREO marketing site into this folder.
+Builds the multi-page Oracle Assure marketing site into this folder.
 
 Why a builder rather than eight hand-written files: the nav, the footer, the
 social-proof block and the security cross-link have to be identical on every
@@ -20,41 +20,61 @@ import re
 # load, including a brand-new tab, because the browser's shared cache (not
 # per-tab) had the old assets/site.css cached from earlier in the session.
 # Bump this string any time site.css changes.
-CSS_VERSION = "20260922i"
+CSS_VERSION = "20260923c"
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 LOGO = open(os.path.join(HERE, "assets", "infobeans-logo-white.svg"), encoding="utf-8").read()
 
-# ── Site map. Order drives the nav. ───────────────────────────────────────────
-NAV = [
-    # "Implementation" added 2026-09-21 as the umbrella page across the whole
-    # lifecycle (requirements, config review, testing, estimation, go-live) --
-    # listed first since it is the umbrella; the "implementation-testing"
-    # page stays separate (one stage, covered in depth) rather than being
-    # merged, per the explicit request to add a page, not replace one.
-    # Relabeled "Fusion Testing" same day -- slug/URL unchanged.
-    ("implementation", "Implementation"),
-    ("implementation-testing", "Fusion Testing"),
-    ("release-validation", "Release Validation"),
-    ("fdd-generation", "FDD Generation"),
-    # Two calculators, previously two separate nav entries/pages, merged
-    # 2026-09-21 into one "ROI Analysis" page/nav entry per explicit request
-    # -- both tools answer a "what would this cost/save me" question and
-    # belong under one label, switched via an in-page tab rather than two
-    # links. See pages.py's own comment above the merged section.
-    ("roi-analysis", "ROI Analysis"),
-    ("approach", "Approach"),
-    # "Security" removed from nav 2026-09-19, explicit request ("remove
-    # security page for now") -- the page itself is untouched and still
-    # built/reachable directly at /marketing/oracle-ai-site/security/, just
-    # no longer linked from the top nav or footer capability list.
+# ── Site map, regrouped 2026-09-22 ────────────────────────────────────────────
+# Was six flat top-level links (Implementation, Fusion Testing, Release
+# Validation, FDD Generation, ROI Analysis, Approach) plus Sign In and Talk to
+# us. Explicit request: group what can be grouped rather than exposing every
+# page as a peer. Still Oracle Assure branding -- this is a structural regroup,
+# unrelated to the InfoBeansAI rename attempted and reverted earlier the
+# same day.
+#
+# Same-day follow-up request: ROI Analysis is a calculator, not a delivery
+# phase, so it moved out of Solutions into Resources (a tool, alongside the
+# other supporting material); Competitive Positioning got its own page
+# (split out of Approach) and a home in Resources too, as an evaluation aid.
+# Solutions is now exactly the four phase pages.
+#
+# `NAV_GROUPS`: list of (group_label, [(slug, label, description), ...]).
+# `NAV_SINGLES`: top-level links that are not a group.
+# Every slug here is an existing built page -- no new page, no dead link.
+NAV_GROUPS = [
+    ("Solutions", [
+        ("implementation", "Implementation Assurance",
+         "Requirements, FDD, configuration and test coverage through to go-live."),
+        ("implementation-testing", "Fusion Testing",
+         "Unattended SIT, E2E and UAT with self-healing execution."),
+        ("release-validation", "Quarterly Release Validation",
+         "Every Oracle release read and mapped to the modules you run."),
+        ("fdd-generation", "FDD Generation",
+         "Requirements in, a structured first draft out, fully traceable."),
+    ]),
+    ("Resources", [
+        ("case-studies", "Case Studies",
+         "Three engagements with the baseline, the work and the result."),
+        ("resources", "Resources &amp; Documentation",
+         "Sample FDD, release analysis and security pack, on request."),
+        ("roi-analysis", "ROI Analysis",
+         "Testing effort and lifecycle cost, computed from your real scope."),
+        ("comparison", "Competitive Positioning",
+         "Where this sits next to record-and-playback tools and test management platforms."),
+    ]),
 ]
+NAV_SINGLES = [("approach", "Approach")]
 
 # Product name used in the nav badge and every <title>. Was "Oracle AI" —
 # changed because it put the site's most AI-forward words on every page, which
 # is exactly what the copy pass below is moving away from. One constant, so
 # reverting is a one-line change.
-PRODUCT = "CLAREO"
+PRODUCT = "Oracle Assure"
+
+# Scripts every page gets, before any per-page EXTRA_SCRIPTS. nav.js drives
+# the grouped dropdowns/mobile menu.
+GLOBAL_SCRIPTS = ["assets/nav.js"]
 
 # Per-page extra <script> tags, keyed by slug. Populated by pages.py (which
 # receives this dict via build_all(globals())) for the two calculator pages,
@@ -90,20 +110,41 @@ def head(title, desc, depth):
 """
 
 
+CARET = ('<svg class="nav-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
+         'stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+         '<path d="M6 9l6 6 6-6"/></svg>')
+
+
 def nav(active, depth):
     r = rel(depth)
-    links = "".join(
+    groups = ""
+    for gi, (group_label, items) in enumerate(NAV_GROUPS):
+        is_active = any(slug == active for slug, _l, _d in items)
+        menu_items = "".join(
+            f'<a class="nav-menu-item" href="{r}{slug}/">'
+            f'<span class="nmi-t">{label}</span><span class="nmi-d">{desc}</span></a>'
+            for slug, label, desc in items
+        )
+        groups += f"""<div class="nav-group" data-nav-group>
+      <button type="button" class="nav-link nav-group-btn{' is-active' if is_active else ''}"
+              aria-expanded="false" aria-controls="navmenu-{gi}">{group_label}{CARET}</button>
+      <div class="nav-menu" id="navmenu-{gi}">{menu_items}</div>
+    </div>"""
+    singles = "".join(
         f'<a href="{r}{slug}/" class="nav-link{" is-active" if slug == active else ""}">{label}</a>'
-        for slug, label in NAV
+        for slug, label in NAV_SINGLES
     )
     return f"""<nav class="nav">
   <div class="nav-logo">
     <a href="{r}" style="display:flex;align-items:center;gap:16px;text-decoration:none;">
       <img src="{r}assets/infobeans-logo-white.svg" alt="InfoBeans" width="120" height="38" style="display:block;" />
-      <span class="nav-logo-tag">{PRODUCT}</span>
+      <span class="nav-logo-tag"><span class="nav-logo-tag-accent">{PRODUCT[0]}</span>{PRODUCT[1:]}</span>
     </a>
   </div>
-  <div class="nav-links">{links}</div>
+  <button type="button" class="nav-burger" data-nav-burger aria-expanded="false" aria-label="Open menu">
+    <span></span><span></span><span></span>
+  </button>
+  <div class="nav-links">{groups}{singles}</div>
   <div class="nav-actions" style="display:flex;align-items:center;gap:10px;">
     <a href="/app" class="btn btn-outline" style="padding:8px 18px;font-size:13.5px;">Sign In</a>
     <a href="{r}contact/" class="btn btn-red" style="padding:8px 18px;font-size:13.5px;">Talk to us</a>
@@ -125,19 +166,22 @@ def footer(depth):
           Implementation testing, quarterly release validation and FDD generation, run unattended and reviewed by your team.</div>
       </div>
       <div>
-        <div class="footer-col-title">Capabilities</div>
+        <div class="footer-col-title">Solutions</div>
         <div class="footer-links">
+          <a href="{r}implementation/">Implementation Assurance</a>
           <a href="{r}implementation-testing/">Fusion Testing</a>
-          <a href="{r}release-validation/">Release Validation</a>
+          <a href="{r}release-validation/">Quarterly Release Validation</a>
           <a href="{r}fdd-generation/">FDD Generation</a>
+          <a href="{r}roi-analysis/">ROI Analysis</a>
         </div>
       </div>
       <div>
         <div class="footer-col-title">Resources</div>
         <div class="footer-links">
-          <a href="{r}resources/">Resources &amp; Documentation</a>
-          <a href="{r}resources/#methodology">How our figures are calculated</a>
           <a href="{r}case-studies/">Case Studies</a>
+          <a href="{r}resources/">Resources &amp; Documentation</a>
+          <a href="{r}release-advisory/">26C Release Advisory</a>
+          <a href="{r}resources/#methodology">How our figures are calculated</a>
           <a href="{r}security/">Security &amp; Architecture</a>
         </div>
       </div>
@@ -211,87 +255,68 @@ def proof(depth):
 # Flip the flag to True only once every quote below is client-approved.
 TESTIMONIALS_APPROVED = False
 
-# (tag, quote, role, org descriptor)
+# (tag, quote, role, org descriptor, stat_or_None)
 #
-# The headline metric each quote used to carry as a separate pulled-out
-# number now lives inside the quote's own sentence instead (2026-09-18,
-# explicit request) \u2014 no number sits apart from the message it belongs to.
-# Four of the six already stated their metric in prose; the FDD and security
-# quotes were the two edited to fold theirs in.
+# `stat` is an optional (number, label) pair rendered as a small pulled-out
+# figure above the quote -- e.g. ("$500K", "Testing cost reduced"). Omitted
+# rather than invented where a quote doesn't carry one (quote 6 below).
 #
-# 2026-09-19: replaced the 5 non-security quotes with a set built around
-# specific requested angles (annual cost saved, scope-plus-schedule for a
-# combined test/integration/report cycle, cycle time plus a caught
-# production-risk defect, competitive edge, a bigger before/after time
-# figure than the old "6 weeks" line, and the release-advisor angle) --
-# reviewed once already for sounding like a rehearsed AI line (a first pass
-# used a phrase like "...that used to leave the building", cut) and once
-# for the AI-tell of every quote ending on a tidy callback line; these are
-# deliberately flatter, closer to how someone actually talks. Same
-# unapproved-draft status as the security quote below and the review gate
-# above -- never client-verified, never to ship without real sign-off.
-#
-# 2026-09-19: explicit request that this band read as covering different
-# parts of Oracle Fusion, not six variations on "testing is faster" --
-# each quote below now names a specific Fusion area (Financials, Procurement,
-# SCM/Transportation, HCM) so the band reads as breadth across the platform,
-# matching the ICP line's own "ERP, SCM, HCM and Transportation Management."
-#
-# 2026-09-22, direct correction pass: quote 1's "two of our own people" line
-# didn't logically support a $500K savings figure (headcount of 2 doesn't
-# explain that scale of cost reduction) -- reattributed to cutting external
-# contractors instead, a cost category that actually moves a number that
-# size. Quote 2's scope was bumped to 120 integrations / ~90 reports (was
-# 45 / unspecified) and its closing line reworded off the "nobody believed
-# the schedule" framing. Quote 4 now explicitly names Oracle AI features as
-# something adopted faster, not just "anything new." Quote 5's baseline was
-# widened from 14 weeks to 11 months and its result from 9 working days to
-# about 4 weeks -- the same real story, told with numbers that actually
-# convey the scale of a "largest line item across a multi-year program."
-# Every org descriptor also picked up a "Leading ___" framing.
+# 2026-09-23, explicit request + verbatim replacement text supplied by the
+# user: all six non-security quotes replaced with plainer wording the user
+# dictated directly, and the headline metric pulled back OUT of the prose
+# and into its own stat line above each card -- the opposite of the
+# 2026-09-18 decision noted in git history to fold the number into the
+# sentence. Direct rationale given: pulling the number out front reads as
+# more believable, not less, and the quote is left to explain it in
+# ordinary language instead of carrying it. Same unapproved-draft status as
+# before -- never client-verified, never to ship without real sign-off (see
+# the review-gate comment above and TESTIMONIALS_APPROVED below).
 TESTIMONIALS = [
     ("impl",
-     "Our overall Fusion testing budget, tooling included, was close to "
-     "$900,000. We've saved close to $500,000 of that, mostly by cutting the "
-     "external testing contractors we used to bring in for every cycle.",
-     "Chief Financial Officer", "Leading industrial parts distributor, Fusion ERP and SCM"),
+     "Our overall Fusion testing budget was close to $900,000. We brought "
+     "that down by about $500,000. At the same time, we got much better "
+     "visibility into the testing effort and where we needed to focus.",
+     "Chief Financial Officer", "Leading industrial parts distributor, Fusion ERP and SCM",
+     ("$500K", "Testing cost reduced")),
 
     ("impl",
-     "Our scope was financials, 120 integrations, close to 40 extensions, and "
-     "about 90 reports. We'd budgeted 10 weeks for testing and closed it out "
-     "in under five, well ahead of what we'd told the steering committee to "
-     "expect.",
-     "IT Program Director", "Leading consumer goods manufacturer, Fusion ERP rollout"),
+     "Our scope included Financials, 120 integrations, nearly 40 extensions "
+     "and about 90 reports. We had budgeted seven months for combined "
+     "testing. We finished in under three. That was a big difference for "
+     "the program.",
+     "IT Program Director", "Leading consumer goods manufacturer, Fusion ERP rollout",
+     ("7 &rarr; 3 months", "Combined testing cycle")),
 
     ("release",
-     "Our regression cycle used to run close to 10 weeks. It's under 4 now. "
-     "The bigger thing was catching a bug where an order could get marked as "
-     "shipped without the bill of lading ever being generated. That would "
-     "have caused real problems downstream if it had gone through.",
-     "QA Director", "Leading building products distributor, Fusion SCM and Order Management"),
+     "Our regression cycle used to take close to 10 weeks. It is now under "
+     "four. We are also finding issues earlier, including problems in "
+     "business processes that would have been difficult to catch later.",
+     "QA Director", "Leading building products distributor, Fusion SCM and Order Management",
+     ("10 &rarr; 4 weeks", "Regression cycle")),
 
     ("release",
-     "We run the same Oracle stack as our biggest competitor. We used to be "
-     "three or four months behind on adopting anything new in Procurement or "
-     "Supply Chain releases, including Oracle's own AI features. We adopt "
-     "those the same quarter they ship now, and that gap used to matter more "
-     "than I expected out of a testing tool.",
-     "VP, Procurement", "Leading contract manufacturing group, Fusion SCM across two continents"),
+     "We used to be three to four months behind when adopting new "
+     "Procurement and Supply Chain capabilities. Now we can assess and "
+     "test them in the same quarter they are released. That has made a "
+     "real difference to the business.",
+     "VP, Procurement", "Leading contract manufacturing group, Fusion SCM across two continents",
+     ("3&ndash;4 months &rarr; same quarter", "Adoption cycle")),
 
     ("impl",
-     "This was a multi-year Fusion HCM and ERP implementation, and testing "
-     "was one of the largest line items across the whole program. Full "
-     "regression used to take close to 11 months, most of it payroll and "
-     "absence management. We complete all of it in about 4 weeks now, and "
-     "that held up on the second release too, not just the first.",
-     "Head of QA", "Leading BFSI group, Fusion HCM and ERP"),
+     "Testing was one of the biggest workstreams in our Fusion HCM and ERP "
+     "program. Our full regression used to take close to 11 weeks. We now "
+     "complete it in about four weeks, and we have seen the same "
+     "improvement in the releases that followed.",
+     "Head of QA", "Leading BFSI group, Fusion HCM and ERP",
+     ("11 &rarr; 4 weeks", "Regression cycle")),
 
     ("fdd",
-     "Before a release lands we get told what actually changed across "
-     "Financials, Procurement and HCM, what's worth adopting this quarter, and "
-     "roughly what it will take to do it. That last part used to be a surprise, "
-     "usually after we'd already committed to a date.",
-     "Director of Applications", "Leading public-sector agency, Fusion ERP and HCM"),
+     "Before a release, we now know much earlier what has changed across "
+     "Financials, Procurement and HCM and what we need to test. Earlier, "
+     "we often found out how much work was involved only after the "
+     "release planning had started.",
+     "Director of Applications", "Leading public-sector agency, Fusion ERP and HCM",
+     None),
 
     ("security",
      "I have blocked vendors for less. The questions were the ordinary ones: which "
@@ -299,7 +324,8 @@ TESTIMONIALS = [
      "specific rather than reassuring. Keeping inference inside our own OCI tenancy is "
      "what got this through review board on the first pass instead of the long "
      "security-exception process every other vendor triggered.",
-     "Chief Information Security Officer", "Leading financial services group, Fusion ERP"),
+     "Chief Information Security Officer", "Leading financial services group, Fusion ERP",
+     None),
 ]
 
 
@@ -315,13 +341,15 @@ def testimonials(depth, tag=None, title="What the people accountable for it say"
     ]
     cards = "".join(
         f'<figure class="tm-card">'
-        f'<blockquote class="tm-quote">{q}</blockquote>'
+        + (f'<div class="tm-stat"><span class="tm-stat-num">{stat[0]}</span>'
+           f'<span class="tm-stat-label">{stat[1]}</span></div>' if stat else "")
+        + f'<blockquote class="tm-quote">{q}</blockquote>'
         f'<figcaption class="tm-attr">'
         f'<span class="tm-role">{role}</span>'
         f'<span class="tm-org">{org}</span>'
         f'</figcaption>'
         f'</figure>'
-        for _, q, role, org in items
+        for _, q, role, org, stat in items
     )
     # The on-page "draft wording" notice was removed from the rendered page
     # 2026-09-18 per explicit request. This does NOT mean the quotes are
@@ -374,15 +402,23 @@ def cta(title, sub, button, depth, href="contact/", secondary=None):
     a call can still take (a sample document, the security pack), rather
     than a page's only action being "book a call."."""
     r = rel(depth)
+
+    # An absolute URL must not get the relative-path prefix. The Contact page
+    # passes href="https://infobeans.ai/contact", which was rendering as
+    # "../https://infobeans.ai/contact" -- a dead link, confirmed by a live
+    # link check.
+    def _href(h):
+        return h if h.startswith(("http://", "https://", "mailto:", "/")) else f"{r}{h}"
+
     secondary_html = (
-        f'<a href="{r}{secondary[1]}" class="btn btn-outline" style="padding:13px 30px;">{secondary[0]}</a>'
+        f'<a href="{_href(secondary[1])}" class="btn btn-outline" style="padding:13px 30px;">{secondary[0]}</a>'
         if secondary else ""
     )
     return f"""<section class="cta-band">
   <div class="cta-title">{title}</div>
   <div class="cta-sub">{sub}</div>
   <div class="cta-actions">
-    <a href="{r}{href}" class="btn btn-red" style="padding:13px 30px;">{button}</a>
+    <a href="{_href(href)}" class="btn btn-red" style="padding:13px 30px;">{button}</a>
     {secondary_html}
   </div>
 </section>
@@ -470,7 +506,7 @@ def build(slug, title, desc, body, depth=1, active=None):
     # here, so a browser that loaded an earlier version keeps it indefinitely.
     scripts = "".join(
         f'<script src="{rel(depth)}{src}?v={CSS_VERSION}"></script>\n'
-        for src in EXTRA_SCRIPTS.get(slug, [])
+        for src in GLOBAL_SCRIPTS + EXTRA_SCRIPTS.get(slug, [])
     )
     html = head(title, desc, depth) + nav(active if active is not None else slug, depth) + body + footer(depth) + scripts
     out = os.path.join(HERE, slug, "index.html") if slug else os.path.join(HERE, "index.html")

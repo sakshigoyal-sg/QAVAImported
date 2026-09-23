@@ -1275,6 +1275,14 @@
   border-radius: var(--radius);
   display: flex; flex-direction: column;
 }
+/* 2026-09-23, direct request: the headline metric moved back out of the
+   quote's own sentence and into a small pulled-out stat above the card --
+   the opposite of the 2026-09-18 decision. Rationale given directly: the
+   number catches attention and the quote explains it in plain language,
+   which reads as more believable than folding the figure into the prose. */
+.tm-stat { margin-bottom: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--border-soft); }
+.tm-stat-num { display: block; font-size: 21px; font-weight: 700; color: var(--red); letter-spacing: -.01em; line-height: 1.2; }
+.tm-stat-label { display: block; font-size: 11.5px; font-weight: 500; color: var(--text-2); text-transform: uppercase; letter-spacing: .04em; margin-top: 3px; }
 .tm-quote {
   margin: 0 0 18px; font-size: 14.5px; font-weight: 300;
   line-height: 1.72; color: var(--text); flex: 1;
@@ -1331,40 +1339,20 @@
    doubled vertical padding between them. */
 .page-hero + .offer-zone { padding-top: 12px; }
 
-/* Hub page only. The hero-preview cards end and Positioning was getting the
-   full --band-y (96px) on top of the hero's own bottom space with nothing
-   in between to fill it, reading as a dead gap. Product then immediately
-   follows Positioning's comparison table with the sitewide
-   `.offer-zone + .offer-zone { padding-top: 0 }` collapse (2026-09-18: that
-   rule assumes adjacent zones share a background band and would otherwise
-   double-pad; here Positioning is gray and Product is white, two visually
-   distinct sections, so zeroing the gap crowded them instead of tidying
-   them). Scoped to the hub's own zones, not the shared rule everywhere
-   else on the site. */
-/* `section.` prefix bumps specificity above the sitewide
-   `.offer-zone + .offer-zone { padding-top: 0 }` rule below (two classes
-   would tie on specificity and lose on source order, since that rule comes
-   later in the file). */
-/* 2026-09-22: the trailing space after "The product"'s last feature row was
-   double-counted -- the row's own 52px bottom padding, PLUS this section's
-   full default 96px bottom, PLUS the next section's 48px top -- ~196px of
-   dead cream before the "Positioning" eyebrow even started, while the
-   eyebrow itself still read as cramped against that top padding. Trimmed
-   each section's own bottom padding since its trailing content (a feature
-   row, a table+link) already supplies visual closure; kept a modest top
-   padding on the section that follows so its own heading isn't flush
-   against the seam. Same pattern applied to the two sections after it. */
-/* `section.offer-zone.` (not just `section.`) so this genuinely outranks
-   `.offer-zone + .offer-zone` below on specificity (0,2,1) vs (0,2,0) --
-   two classes plus the element tag beats two classes alone regardless of
-   source order. The earlier `section.` version tied at a LOWER specificity
-   (0,1,1) and was silently losing to the collapse rule the whole time,
-   which is exactly the "too little space above Positioning" bug: these
-   paddings were computing to 0 even before today's edit. */
-section.offer-zone.hub-positioning { padding-top: 40px; padding-bottom: 32px; }
-section.offer-zone.hub-product { padding-top: 40px; padding-bottom: 0; }
-section.offer-zone.hub-competitive { padding-top: 40px; padding-bottom: 32px; }
-section.offer-zone.hub-proof-scope { padding-top: 40px; }
+/* Hub page only. `.hub-challenge` and `.hub-product` are adjacent
+   `.offer-zone`s with different grounds (gray, then white), so the sitewide
+   `.offer-zone + .offer-zone { padding-top: 0 }` collapse below would zero
+   the gap between two visually distinct sections. `section.offer-zone.`
+   (not just `.offer-zone.`) outranks that rule on specificity (0,2,1) vs
+   (0,2,0): two classes plus the element tag beats two classes alone
+   regardless of source order.
+   2026-09-22: superseded the earlier Positioning/Competitive-positioning/
+   Proof-by-scope version of this rule -- all three sections it targeted are
+   gone from the hub (Positioning removed outright, Competitive positioning
+   split to its own page, Proof-by-scope moved onto Case Studies earlier the
+   same day), so their padding overrides were dead weight. */
+section.offer-zone.hub-challenge { padding-top: 48px; padding-bottom: 48px; }
+section.offer-zone.hub-product { padding-top: 48px; padding-bottom: 0; }
 
 /* ── Mobile navigation ──────────────────────────────────────────────────
    The single-page variant simply hid .nav-links on small screens, which is
@@ -1696,10 +1684,11 @@ section { padding: var(--band-y) var(--band-x); }
    nothing to fill the gap above it -- same root cause the hub-product fix
    (rule 8 area, section.offer-zone.hub-product) already addressed for the
    section before it. Halved here for the same reason.
-   2026-09-22: retargeted from `.hub-product + .tm-band` -- two new sections
-   (Competitive positioning, Proof by scope) now sit between them, so that
-   selector stopped matching anything the moment they were added. */
-.hub-proof-scope + .tm-band { padding-top: 48px; }
+   2026-09-22: retargeted back to `.hub-product + .tm-band` -- the sections
+   that used to sit between them (Positioning, Competitive positioning,
+   Proof by scope) are all gone from the hub now, so Product and the
+   Client-feedback band are directly adjacent again. */
+.hub-product + .tm-band { padding-top: 48px; }
 
 /* ── 22. Security Q&A ledger: same narrow-column bug ──────────────────────
    .sec-a's 70ch cap and .sec-foot's 72ch cap left ~130px of dead space
@@ -2058,3 +2047,217 @@ section { padding: var(--band-y) var(--band-x); }
 .compet-table td:first-child { font-weight: 500; color: var(--text); }
 .compet-x { color: #c7c7d1; font-weight: 700; font-size: 16px; }
 .compet-check { color: var(--red); font-weight: 700; font-size: 17px; }
+/* 2026-09-23, direct request: "Some" read as filler -- replaced with a
+   plain-text "Partial" label, same partial-credit meaning, own class
+   instead of the inline style it used to carry. */
+.compet-partial { color: var(--text-2); font-weight: 600; font-size: 12px; letter-spacing: .02em; }
+
+/* ── feature_row's optional explore-link (Implementation Assurance card) ── */
+.feature-row-link {
+  display: inline-flex; align-items: center; gap: 5px;
+  margin-top: 16px; font-size: 13.5px; font-weight: 500; color: var(--red);
+}
+.feature-row-link:hover { text-decoration: underline; }
+
+/* ════════════════════════════════════════════════════════════════════════════
+   NAVIGATION + FOOTER REGROUP — 2026-09-22
+   Six flat top-level links collapsed to a Solutions dropdown (five phase
+   pages) plus Approach plus a small Resources dropdown, so the bar reads as
+   three groups instead of a six-item list. CLAREO branding unchanged --
+   this is a structural regroup only, not the InfoBeansAI rename attempted
+   and then reverted earlier the same day.
+   ═══════════════════════════════════════════════════════════════════════════ */
+.nav-group { position: relative; }
+.nav-group-btn {
+  display: inline-flex; align-items: center; gap: 5px;
+  background: none; border: 0; cursor: pointer;
+  font-family: 'Lexend', sans-serif; font-size: 14px; font-weight: 300;
+  color: rgba(255,255,255,.75); letter-spacing: .01em;
+  padding: 4px 0; border-bottom: 2px solid transparent;
+  transition: color .15s, border-color .15s;
+}
+.nav-group-btn:hover, .nav-group.open > .nav-group-btn { color: #fff; }
+.nav-group-btn.is-active { color: #fff; border-bottom-color: var(--red); }
+.nav-caret { width: 13px; height: 13px; opacity: .6; transition: transform .18s; }
+.nav-group.open .nav-caret { transform: rotate(180deg); }
+.nav-group::after { content: ""; position: absolute; top: 100%; left: 0; right: 0; height: 16px; }
+
+.nav-menu {
+  position: absolute; top: calc(100% + 14px); left: -16px;
+  min-width: 268px; padding: 8px;
+  background: var(--pure-white); border: 1px solid var(--border);
+  border-radius: var(--radius-md); box-shadow: 0 18px 44px rgba(20,20,28,.18);
+  opacity: 0; visibility: hidden; transform: translateY(-6px);
+  transition: opacity .16s ease, transform .16s ease, visibility .16s;
+  z-index: 200;
+}
+.nav-group:hover .nav-menu, .nav-group.open .nav-menu { opacity: 1; visibility: visible; transform: translateY(0); }
+.nav-menu-item { display: block; padding: 11px 14px; border-radius: 4px; transition: background .14s; }
+.nav-menu-item:hover { background: var(--red-bg); }
+.nmi-t { display: block; font-size: 14px; font-weight: 500; color: var(--text); letter-spacing: -.005em; }
+.nav-menu-item:hover .nmi-t { color: var(--red); }
+.nmi-d { display: block; font-size: 12.5px; font-weight: 300; color: var(--text-2); line-height: 1.5; margin-top: 2px; }
+
+.nav-burger { display: none; }
+
+@media (max-width: 1080px) {
+  .nav { padding: 0 24px; gap: 18px; }
+  .nav-links { gap: 20px; }
+}
+
+@media (max-width: 900px) {
+  .nav { flex-wrap: wrap; height: auto; padding: 12px 20px; row-gap: 0; }
+  .nav-logo { order: 1; }
+  .nav-burger {
+    order: 2; display: flex; flex-direction: column; justify-content: center; gap: 5px;
+    margin-left: auto; width: 40px; height: 36px; padding: 0 8px;
+    background: none; border: 1px solid rgba(255,255,255,.22); border-radius: 4px; cursor: pointer;
+  }
+  .nav-burger span { display: block; height: 2px; background: rgba(255,255,255,.85); border-radius: 2px; transition: transform .2s, opacity .2s; }
+  .nav.nav-open .nav-burger span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .nav.nav-open .nav-burger span:nth-child(2) { opacity: 0; }
+  .nav.nav-open .nav-burger span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  .nav-links {
+    order: 3; display: none; flex-direction: column; align-items: stretch; gap: 0;
+    width: 100%; padding: 8px 0 14px; margin-top: 10px;
+    border-top: 1px solid rgba(255,255,255,.12);
+  }
+  .nav.nav-open .nav-links { display: flex; }
+  .nav-group { width: 100%; }
+  .nav-group-btn { width: 100%; justify-content: space-between; padding: 13px 2px; font-size: 15px; border-bottom: 1px solid rgba(255,255,255,.08); }
+  .nav-group-btn.is-active { border-bottom-color: rgba(255,255,255,.08); color: var(--red); }
+  .nav-group::after { display: none; }
+  .nav-menu {
+    position: static; min-width: 0; width: 100%;
+    display: none; opacity: 1; visibility: visible; transform: none;
+    box-shadow: none; border: 0; border-radius: 0;
+    background: rgba(255,255,255,.05); padding: 4px 0 8px; margin: 0;
+  }
+  .nav-group:hover .nav-menu { display: none; }
+  .nav-group.open .nav-menu { display: block; }
+  .nav-menu-item { padding: 10px 14px; border-radius: 0; }
+  .nav-menu-item:hover { background: rgba(255,255,255,.06); }
+  .nmi-t { color: #fff; font-weight: 400; }
+  .nav-menu-item:hover .nmi-t { color: #fff; }
+  .nmi-d { color: rgba(255,255,255,.55); }
+  .nav-links > a.nav-link { padding: 13px 2px; font-size: 15px; border-bottom: 1px solid rgba(255,255,255,.08); }
+  .nav-actions { width: 100%; justify-content: flex-end; gap: 10px; order: 4; margin-top: 8px; }
+}
+
+/* ════════════════════════════════════════════════════════════════════════════
+   MINIMAL HERO + CHALLENGE GRID + CONCEPTUAL DIAGRAMS — 2026-09-22
+   Hero simplified to headline/subhead/one CTA (a competitor's minimal hero
+   was pointed to as the bar); the three-card strip that used to sit under it
+   is gone, replaced by a "Challenge" section directly below, modeled on the
+   same competitor's icon+figure+heading+desc grid. The three product-row
+   visuals that had no real screenshot are drawn diagrams, not photos.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ── Hero, minimal ───────────────────────────────────────────────────────── */
+.hero-min { padding: 0; }
+.hero-min-inner {
+  max-width: 780px; margin: 0 auto; padding: 88px 40px 72px;
+  text-align: center; position: relative; z-index: 1;
+}
+.hero-min-eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 12px; font-weight: 600; letter-spacing: .06em;
+  color: var(--red); background: var(--red-bg); border: 1px solid var(--red-soft);
+  border-radius: 999px; padding: 7px 16px; margin-bottom: 26px;
+}
+.hero-min .hero-title-fit { text-align: center; white-space: normal; max-width: none; }
+.hero-min .hub-sub { max-width: 62ch; margin-left: auto; margin-right: auto; text-align: center; }
+.hero-min-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 32px; }
+.hero-min-cta { padding: 15px 34px; font-size: 15px; font-weight: 500; box-shadow: 0 10px 24px rgba(234,27,61,.22); }
+.hero-min-secondary { padding: 15px 30px; font-size: 15px; color: var(--text); border-color: var(--border); background: var(--pure-white); }
+.hero-min-secondary:hover { border-color: var(--red); color: var(--red); opacity: 1; }
+@media (max-width: 480px) { .hero-min-actions .btn { width: 100%; justify-content: center; } }
+@media (max-width: 760px) {
+  .hero-min-inner { padding: 56px 20px 48px; }
+}
+
+/* ── Challenge grid (icon + heading + desc) ───────────────────────────────
+   2026-09-23: dropped the pulled-out .challenge-stat number per direct
+   feedback (only 3 of 6 cards carried one, reading as unfinished) and
+   redesigned the card head so the icon sits inline with its heading
+   instead of anchoring a now-empty top-right corner. */
+.challenge-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 6px; }
+.challenge-card {
+  background: var(--pure-white); border: 1px solid var(--border);
+  border-radius: var(--radius-md); padding: 26px 24px;
+}
+.challenge-card-head { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+.challenge-icon {
+  width: 40px; height: 40px; border-radius: 10px;
+  background: var(--red-bg); color: var(--red);
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.challenge-icon svg { width: 20px; height: 20px; }
+.challenge-title { font-size: 15.5px; font-weight: 600; color: var(--text); line-height: 1.35; }
+.challenge-desc { font-size: 13.5px; font-weight: 300; color: var(--text-2); line-height: 1.65; }
+@media (max-width: 860px) { .challenge-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .challenge-grid { grid-template-columns: 1fr; } }
+
+/* ── Conceptual diagrams (row-diagram wraps the Implementation dashboard) ── */
+.row-diagram {
+  display: flex; align-items: center; justify-content: center;
+  min-height: 260px; padding: 32px;
+  background: var(--pure-white); border: 1px solid var(--border); border-radius: var(--radius-md);
+}
+
+/* Implementation Assurance: a small program-status dashboard -- a stage
+   tracker with representative dates plus three progress metrics, replacing
+   the earlier generic icon-chain per direct feedback (2026-09-23). */
+.impl-dash { width: 100%; }
+.impl-dash-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 20px; }
+.impl-dash-eyebrow { font-size: 10.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--text-2); margin-bottom: 4px; }
+.impl-dash-name { font-size: 14.5px; font-weight: 600; color: var(--text); }
+.impl-dash-status {
+  font-size: 11.5px; font-weight: 600; color: var(--red); background: var(--red-bg);
+  padding: 5px 12px; border-radius: 100px; white-space: nowrap; flex-shrink: 0;
+}
+.impl-dash-stages {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 0;
+  padding-bottom: 22px; margin-bottom: 22px; border-bottom: 1px solid var(--border);
+  position: relative;
+}
+.impl-dash-stage { position: relative; text-align: center; padding-top: 22px; }
+.impl-dash-stage::before {
+  content: ""; position: absolute; top: 5px; left: -50%; width: 100%; height: 2px;
+  background: var(--border);
+}
+.impl-dash-stage:first-child::before { display: none; }
+.impl-dash-stage.is-done::before { background: var(--red); }
+.impl-dash-stage-dot {
+  position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+  width: 11px; height: 11px; border-radius: 50%;
+  background: var(--pure-white); border: 2px solid var(--border);
+}
+.impl-dash-stage.is-done .impl-dash-stage-dot { background: var(--red); border-color: var(--red); }
+.impl-dash-stage.is-active .impl-dash-stage-dot { border-color: var(--red); box-shadow: 0 0 0 3px var(--red-bg); }
+.impl-dash-stage-label { font-size: 12px; font-weight: 600; color: var(--text); }
+.impl-dash-stage-detail { font-size: 10.5px; font-weight: 400; color: var(--text-2); margin-top: 2px; }
+.impl-dash-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.impl-dash-metric-num { font-size: 20px; font-weight: 700; color: var(--text); letter-spacing: -.01em; }
+.impl-dash-metric-label { font-size: 11px; font-weight: 400; color: var(--text-2); margin-top: 3px; line-height: 1.4; }
+@media (max-width: 460px) {
+  .impl-dash-stages { grid-template-columns: repeat(2, 1fr); row-gap: 24px; }
+  .impl-dash-stage::before { display: none; }
+  .impl-dash-metrics { grid-template-columns: 1fr; text-align: center; }
+}
+
+/* ── Release Advisory: simple module bar-list (own visual, no severity
+   colour-coding -- deliberately plainer than a competitor's stacked-severity
+   chart, since we aren't claiming a severity call on data we didn't derive
+   ourselves) ────────────────────────────────────────────────────────────── */
+.advisory-bars { display: flex; flex-direction: column; gap: 14px; }
+.advisory-bar-row { display: grid; grid-template-columns: 120px 1fr 32px; align-items: center; gap: 14px; }
+.advisory-bar-label { font-size: 13.5px; font-weight: 500; color: var(--text); }
+.advisory-bar-track { height: 10px; border-radius: 6px; background: var(--gray-bg); overflow: hidden; }
+.advisory-bar-fill { height: 100%; background: var(--red); border-radius: 6px; }
+.advisory-bar-count { font-size: 13px; font-weight: 700; color: var(--text); text-align: right; }
+@media (max-width: 560px) {
+  .advisory-bar-row { grid-template-columns: 92px 1fr 26px; gap: 10px; }
+}
+

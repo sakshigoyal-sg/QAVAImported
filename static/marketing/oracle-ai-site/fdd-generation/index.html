@@ -4,22 +4,33 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow">
-  <title>FDD Generation | InfoBeans CLAREO</title>
+  <title>FDD Generation | InfoBeans Oracle Assure</title>
   <meta name="description" content="Functional Design Document generation for Oracle Fusion, traceable to requirements and built on your own templates." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@200;300;400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../assets/site.css?v=20260922i" />
+  <link rel="stylesheet" href="../assets/site.css?v=20260923c" />
 </head>
 <body>
 <nav class="nav">
   <div class="nav-logo">
     <a href="../" style="display:flex;align-items:center;gap:16px;text-decoration:none;">
       <img src="../assets/infobeans-logo-white.svg" alt="InfoBeans" width="120" height="38" style="display:block;" />
-      <span class="nav-logo-tag">CLAREO</span>
+      <span class="nav-logo-tag"><span class="nav-logo-tag-accent">O</span>racle Assure</span>
     </a>
   </div>
-  <div class="nav-links"><a href="../implementation/" class="nav-link">Implementation</a><a href="../implementation-testing/" class="nav-link">Fusion Testing</a><a href="../release-validation/" class="nav-link">Release Validation</a><a href="../fdd-generation/" class="nav-link is-active">FDD Generation</a><a href="../roi-analysis/" class="nav-link">ROI Analysis</a><a href="../approach/" class="nav-link">Approach</a></div>
+  <button type="button" class="nav-burger" data-nav-burger aria-expanded="false" aria-label="Open menu">
+    <span></span><span></span><span></span>
+  </button>
+  <div class="nav-links"><div class="nav-group" data-nav-group>
+      <button type="button" class="nav-link nav-group-btn is-active"
+              aria-expanded="false" aria-controls="navmenu-0">Solutions<svg class="nav-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+      <div class="nav-menu" id="navmenu-0"><a class="nav-menu-item" href="../implementation/"><span class="nmi-t">Implementation Assurance</span><span class="nmi-d">Requirements, FDD, configuration and test coverage through to go-live.</span></a><a class="nav-menu-item" href="../implementation-testing/"><span class="nmi-t">Fusion Testing</span><span class="nmi-d">Unattended SIT, E2E and UAT with self-healing execution.</span></a><a class="nav-menu-item" href="../release-validation/"><span class="nmi-t">Quarterly Release Validation</span><span class="nmi-d">Every Oracle release read and mapped to the modules you run.</span></a><a class="nav-menu-item" href="../fdd-generation/"><span class="nmi-t">FDD Generation</span><span class="nmi-d">Requirements in, a structured first draft out, fully traceable.</span></a></div>
+    </div><div class="nav-group" data-nav-group>
+      <button type="button" class="nav-link nav-group-btn"
+              aria-expanded="false" aria-controls="navmenu-1">Resources<svg class="nav-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+      <div class="nav-menu" id="navmenu-1"><a class="nav-menu-item" href="../case-studies/"><span class="nmi-t">Case Studies</span><span class="nmi-d">Three engagements with the baseline, the work and the result.</span></a><a class="nav-menu-item" href="../resources/"><span class="nmi-t">Resources &amp; Documentation</span><span class="nmi-d">Sample FDD, release analysis and security pack, on request.</span></a><a class="nav-menu-item" href="../roi-analysis/"><span class="nmi-t">ROI Analysis</span><span class="nmi-d">Testing effort and lifecycle cost, computed from your real scope.</span></a><a class="nav-menu-item" href="../comparison/"><span class="nmi-t">Competitive Positioning</span><span class="nmi-d">Where this sits next to record-and-playback tools and test management platforms.</span></a></div>
+    </div><a href="../approach/" class="nav-link">Approach</a></div>
   <div class="nav-actions" style="display:flex;align-items:center;gap:10px;">
     <a href="/app" class="btn btn-outline" style="padding:8px 18px;font-size:13.5px;">Sign In</a>
     <a href="../contact/" class="btn btn-red" style="padding:8px 18px;font-size:13.5px;">Talk to us</a>
@@ -142,19 +153,22 @@
           Implementation testing, quarterly release validation and FDD generation, run unattended and reviewed by your team.</div>
       </div>
       <div>
-        <div class="footer-col-title">Capabilities</div>
+        <div class="footer-col-title">Solutions</div>
         <div class="footer-links">
+          <a href="../implementation/">Implementation Assurance</a>
           <a href="../implementation-testing/">Fusion Testing</a>
-          <a href="../release-validation/">Release Validation</a>
+          <a href="../release-validation/">Quarterly Release Validation</a>
           <a href="../fdd-generation/">FDD Generation</a>
+          <a href="../roi-analysis/">ROI Analysis</a>
         </div>
       </div>
       <div>
         <div class="footer-col-title">Resources</div>
         <div class="footer-links">
-          <a href="../resources/">Resources &amp; Documentation</a>
-          <a href="../resources/#methodology">How our figures are calculated</a>
           <a href="../case-studies/">Case Studies</a>
+          <a href="../resources/">Resources &amp; Documentation</a>
+          <a href="../release-advisory/">26C Release Advisory</a>
+          <a href="../resources/#methodology">How our figures are calculated</a>
           <a href="../security/">Security &amp; Architecture</a>
         </div>
       </div>
@@ -175,3 +189,4 @@
 </footer>
 </body>
 </html>
+<script src="../assets/nav.js?v=20260923c"></script>

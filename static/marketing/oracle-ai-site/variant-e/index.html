@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow">
+  <title>Oracle Fusion Assurance, End to End | InfoBeans Oracle Assure</title>
+  <meta name="description" content="One platform for the whole Oracle Fusion program: requirements, FDD generation, configuration review, testing and quarterly release validation, built by InfoBeans." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@200;300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/site.css?v=20260923c" />
+</head>
+<body>
+<nav class="nav">
+  <div class="nav-logo">
+    <a href="../" style="display:flex;align-items:center;gap:16px;text-decoration:none;">
+      <img src="../assets/infobeans-logo-white.svg" alt="InfoBeans" width="120" height="38" style="display:block;" />
+      <span class="nav-logo-tag"><span class="nav-logo-tag-accent">O</span>racle Assure</span>
+    </a>
+  </div>
+  <button type="button" class="nav-burger" data-nav-burger aria-expanded="false" aria-label="Open menu">
+    <span></span><span></span><span></span>
+  </button>
+  <div class="nav-links"><div class="nav-group" data-nav-group>
+      <button type="button" class="nav-link nav-group-btn"
+              aria-expanded="false" aria-controls="navmenu-0">Solutions<svg class="nav-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+      <div class="nav-menu" id="navmenu-0"><a class="nav-menu-item" href="../implementation/"><span class="nmi-t">Implementation Assurance</span><span class="nmi-d">Requirements, FDD, configuration and test coverage through to go-live.</span></a><a class="nav-menu-item" href="../implementation-testing/"><span class="nmi-t">Fusion Testing</span><span class="nmi-d">Unattended SIT, E2E and UAT with self-healing execution.</span></a><a class="nav-menu-item" href="../release-validation/"><span class="nmi-t">Quarterly Release Validation</span><span class="nmi-d">Every Oracle release read and mapped to the modules you run.</span></a><a class="nav-menu-item" href="../fdd-generation/"><span class="nmi-t">FDD Generation</span><span class="nmi-d">Requirements in, a structured first draft out, fully traceable.</span></a></div>
+    </div><div class="nav-group" data-nav-group>
+      <button type="button" class="nav-link nav-group-btn"
+              aria-expanded="false" aria-controls="navmenu-1">Resources<svg class="nav-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+      <div class="nav-menu" id="navmenu-1"><a class="nav-menu-item" href="../case-studies/"><span class="nmi-t">Case Studies</span><span class="nmi-d">Three engagements with the baseline, the work and the result.</span></a><a class="nav-menu-item" href="../resources/"><span class="nmi-t">Resources &amp; Documentation</span><span class="nmi-d">Sample FDD, release analysis and security pack, on request.</span></a><a class="nav-menu-item" href="../roi-analysis/"><span class="nmi-t">ROI Analysis</span><span class="nmi-d">Testing effort and lifecycle cost, computed from your real scope.</span></a><a class="nav-menu-item" href="../comparison/"><span class="nmi-t">Competitive Positioning</span><span class="nmi-d">Where this sits next to record-and-playback tools and test management platforms.</span></a></div>
+    </div><a href="../approach/" class="nav-link">Approach</a></div>
+  <div class="nav-actions" style="display:flex;align-items:center;gap:10px;">
+    <a href="/app" class="btn btn-outline" style="padding:8px 18px;font-size:13.5px;">Sign In</a>
+    <a href="../contact/" class="btn btn-red" style="padding:8px 18px;font-size:13.5px;">Talk to us</a>
+  </div>
+</nav>
+<style>
+  /* Hero lead-capture row, replacing the old two-button CTA -- an email
+     field + one primary action, matching .hero-min-actions' own layout
+     rhythm (flex, centered, gap:14px, margin-top:32px). No local backend
+     exists to receive this on this static site, same as every other CTA
+     here (cta()'s own href goes to the real https://infobeans.ai/contact)
+     -- a plain GET form to that same real endpoint, honest about not
+     silently "capturing" an email with nowhere for it to go. */
+  .vE-lead-form { display:flex; flex-wrap:wrap; justify-content:center; gap:12px; margin-top:32px; }
+  .vE-lead-input {
+    font-family:inherit; font-size:15px; color:var(--text); background:var(--pure-white);
+    border:1px solid var(--border); border-radius:var(--radius); padding:15px 18px; width:280px; max-width:100%;
+  }
+  .vE-lead-input:focus { outline:none; border-color:var(--red); }
+  .vE-lead-submit { padding:15px 28px; font-size:15px; font-weight:500; box-shadow:0 10px 24px rgba(234,27,61,.22); }
+  .vE-lead-secondary {
+    display:inline-block; margin-top:18px; font-size:13.5px; font-weight:500; color:var(--text-2);
+    text-decoration:none;
+  }
+  .vE-lead-secondary:hover { color:var(--red); text-decoration:none; }
+  @media (max-width:480px) { .vE-lead-input { width:100%; } .vE-lead-submit { width:100%; justify-content:center; } }
+
+  .vE-tabs { display:grid; grid-template-columns:repeat(4, 1fr); gap:10px; margin:0 0 28px; }
+  .vE-tab {
+    font-family:inherit; font-size:13.5px; font-weight:500; color:var(--text-2); text-align:center;
+    background:var(--pure-white); border:1px solid var(--border); border-radius:var(--radius-md);
+    padding:13px 16px; cursor:pointer; transition:border-color .15s ease,color .15s ease,background .15s ease;
+  }
+  .vE-tab:hover { border-color:var(--red); color:var(--text); }
+  .vE-tab.is-active { background:var(--charcoal); border-color:var(--charcoal); color:#fff; }
+  @media (max-width:760px) { .vE-tabs { grid-template-columns:repeat(2, 1fr); } }
+  @media (max-width:480px) { .vE-tabs { grid-template-columns:1fr; } }
+
+  /* Flat brand colors, not gradients -- this site uses solid color blocks
+     everywhere else (proof/cta/tm bands, challenge cards); a gradient card
+     here was the one thing on the page that looked like a generic templated
+     "AI product" panel instead of this site's own sharper, flatter language. */
+  .vE-panels { position:relative; }
+  .vE-panel {
+    display:none; grid-template-columns: 1fr 1.15fr; gap:48px; align-items:center;
+    border-radius:var(--radius-md); padding:48px clamp(28px,4vw,56px); color:#fff; overflow:hidden;
+  }
+  .vE-panel.is-active { display:grid; }
+  .vE-panel-c1 { background:var(--charcoal); }
+  .vE-panel-c2 { background:var(--red-dark); }
+  .vE-panel-c3 { background:var(--amber); }
+  .vE-panel-c4 { background:var(--purple); }
+
+  .vE-panel-eyebrow { font-size:12.5px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; opacity:.75; margin-bottom:14px; }
+  .vE-panel-title { font-size:clamp(21px,2.4vw,28px); font-weight:600; line-height:1.25; letter-spacing:-.01em; margin-bottom:14px; }
+  .vE-panel-desc { font-size:14.5px; font-weight:300; line-height:1.7; color:rgba(255,255,255,.85); margin-bottom:20px; max-width:440px; }
+  .vE-panel-stat { margin-bottom:22px; }
+  .vE-panel-stat b { display:block; font-size:30px; font-weight:700; line-height:1; }
+  .vE-panel-stat span { font-size:12.5px; color:rgba(255,255,255,.7); }
+  .vE-panel-cta {
+    display:inline-flex; align-items:center; gap:8px; font-size:13.5px; font-weight:600;
+    color:var(--charcoal); background:#fff; border-radius:var(--radius); padding:12px 22px;
+    text-decoration:none; transition:opacity .15s ease;
+  }
+  .vE-panel-cta:hover { opacity:.85; }
+
+  .vE-panel-media { min-width:0; }
+  .vE-browser-chrome { background:#fff; border-radius:var(--radius-md); overflow:hidden; box-shadow:0 20px 50px rgba(0,0,0,.28); }
+  .vE-browser-bar { display:flex; gap:6px; padding:10px 14px; background:#e9e9ee; border-bottom:1px solid var(--border); }
+  .vE-browser-bar span { width:10px; height:10px; border-radius:50%; background:#c8c8d2; display:inline-block; }
+  .vE-browser-body-img { line-height:0; }
+  .vE-browser-body-img img { display:block; width:100%; height:auto; }
+  .vE-browser-body:not(.vE-browser-body-img) { padding:20px; }
+
+  /* site.css's .impl-dash-stages is hardcoded repeat(4, 1fr) -- the real
+     hub's only consumer has 4 stages. Scoped override for this variant's
+     6-stage version instead of editing the shared file. 3 columns x 2 rows
+     reads better at this panel's rendered width than 6 columns crammed into
+     one row; the connector line before each row's first tile is suppressed
+     the same way site.css already suppresses it for the true first tile. */
+  .vE-panel .impl-dash-stages { grid-template-columns:repeat(3, 1fr); row-gap:26px; }
+  .vE-panel .impl-dash-stage:nth-child(3n+1)::before { display:none; }
+  @media (max-width:560px) {
+    .vE-panel .impl-dash-stages { grid-template-columns:repeat(2, 1fr); row-gap:24px; }
+    .vE-panel .impl-dash-stage::before { display:none; }
+  }
+  .vE-panel-cap { font-size:11.5px; color:rgba(255,255,255,.65); margin-top:12px; line-height:1.5; }
+
+  @media (max-width: 860px) {
+    .vE-panel { grid-template-columns:1fr; padding:32px 24px; }
+    .vE-panel-desc { max-width:none; }
+  }
+
+  /* The real hub's `.hub-product` deliberately has padding-bottom:0 (see
+     site.css) -- correct for the old plain-text stacked rows, but this
+     panel is a large solid color block that needs its own breathing room
+     before the testimonials band's border-top separator right after it.
+     `.hub-product.vE-product` (3 classes) outranks that rule on
+     specificity without needing !important. */
+  section.offer-zone.hub-product.vE-product { padding-bottom: 56px; }
+
+  /* ── Lifecycle-arc hero (ported from the imported Claude Design canvas) ──
+     v1: plain white wedges on this site's own light cream tokens -- read
+     as dull. v2: full-section charcoal invert -- rejected ("dont use that
+     black background"). v3: 5 unrelated brand-token hues (charcoal/red/
+     amber/purple/green) on a white backdrop circle -- rejected as a
+     jarring "multicolor setup" and "the white background". v4: background
+     matched --gray-bg, the exact same shade as "The problem" section
+     directly above it -- with no visible seam between them, the two read
+     as one undifferentiated block ("both colors are same"). v5 (current):
+     section background is --white instead (this site's other light
+     token, distinct from --gray-bg -- the same alternation "The problem"
+     -> "The product" already uses elsewhere on this page), restoring a
+     visible section break; the backdrop-circle-free wedge gradient
+     (charcoal -> red, see _LIFECYCLE_COLORS) is unchanged from v4. */
+  .vE-hero-lifecycle { background:var(--white); padding:64px 24px 56px; }
+  .vE-hero-inner { max-width:1200px; margin:0 auto; display:flex; flex-direction:column; align-items:center; text-align:center; }
+  .vE-hero-eyebrow { font-size:11px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:var(--red); }
+  .vE-hero-title { margin:12px 0 0; font-size:clamp(28px,4vw,36px); font-weight:500; letter-spacing:-1px; line-height:1.2; color:var(--charcoal); max-width:760px; }
+  .vE-hero-sub { margin:16px 0 0; font-size:15px; font-weight:300; line-height:1.7; color:var(--text-2); max-width:640px; }
+
+  .vE-hero-diagram { position:relative; width:100%; max-width:1200px; aspect-ratio:1200/560; margin-top:44px; }
+  .vE-hero-svg { display:block; width:100%; height:100%; }
+  .vE-hero-wedge { cursor:pointer; transition:filter .12s ease; }
+  .vE-hero-wedge:hover, .vE-hero-wedge.is-active { filter:brightness(1.12); }
+  .vE-hero-wedge-0 { fill:var(--charcoal); }
+  .vE-hero-wedge-1 { fill:#5e2a3a; }
+  .vE-hero-wedge-2 { fill:#8c253b; }
+  .vE-hero-wedge-3 { fill:#bb203c; }
+  .vE-hero-wedge-4 { fill:var(--red); }
+  .vE-hero-center-tag { font:700 11px 'Lexend',sans-serif; letter-spacing:2px; fill:var(--red); }
+  .vE-hero-center-word { font:700 34px 'Lexend',sans-serif; letter-spacing:-1px; fill:var(--charcoal); }
+  .vE-hero-wedge-label {
+    position:absolute; transform:translate(-50%,-50%); display:flex; flex-direction:column; gap:6px;
+    align-items:center; text-align:center; pointer-events:none; width:15%; min-width:100px; max-width:180px;
+  }
+  .vE-hero-wedge-title { font-size:13px; font-weight:700; letter-spacing:2px; color:var(--pure-white); text-shadow:0 1px 3px rgba(0,0,0,.25); }
+  .vE-hero-wedge-items { font-size:12px; font-weight:400; line-height:1.5; color:rgba(255,255,255,.88); text-shadow:0 1px 3px rgba(0,0,0,.25); }
+  .vE-hero-verb {
+    position:absolute; font-size:13px; font-weight:600; letter-spacing:1px; color:var(--pure-white);
+    white-space:nowrap; pointer-events:none;
+  }
+
+  .vE-hero-ai-strip {
+    width:100%; max-width:1080px; margin-top:20px; background:var(--charcoal); border-radius:var(--radius-md);
+    padding:22px 32px; display:flex; align-items:center; justify-content:center; gap:20px; flex-wrap:wrap;
+    color:var(--pure-white); font-size:15px;
+  }
+  .vE-hero-ai-strip > span:first-child { font-weight:600; letter-spacing:-.25px; }
+  .vE-hero-ai-div { width:1px; height:20px; background:var(--text-2); }
+  .vE-hero-ai-verbs { font-weight:300; }
+
+  .vE-hero-eco-grid { width:100%; max-width:1080px; display:grid; grid-template-columns:repeat(3,1fr); gap:20px; margin-top:20px; }
+  .vE-hero-eco-card { background:var(--pure-white); border:1px solid var(--border); border-radius:var(--radius-md); padding:20px; text-align:left; }
+  .vE-hero-eco-label { font-size:10.5px; font-weight:700; letter-spacing:2px; color:var(--text-2); }
+  .vE-hero-eco-title { margin-top:4px; font-size:17px; font-weight:600; letter-spacing:-.25px; color:var(--charcoal); }
+  .vE-hero-eco-items { margin-top:14px; display:flex; flex-wrap:wrap; gap:8px; }
+  .vE-hero-eco-items span { font-size:12px; font-weight:500; color:var(--charcoal); background:var(--border-soft); border:1px solid var(--border); border-radius:var(--radius); padding:5px 9px; }
+
+  .vE-hero-close { margin:22px 0 0; font-size:13px; color:var(--text-2); max-width:640px; }
+
+  @media (max-width:900px) {
+    .vE-hero-eco-grid { grid-template-columns:1fr; }
+    .vE-hero-wedge-label { width:26%; min-width:70px; }
+    .vE-hero-wedge-items { display:none; }
+    .vE-hero-wedge-title { font-size:11px; letter-spacing:1px; }
+    .vE-hero-verb { font-size:11px; }
+  }
+  @media (max-width:640px) {
+    .vE-hero-diagram { aspect-ratio:1200/720; }
+  }
+</style>
+<script>
+(function(){
+  document.addEventListener("DOMContentLoaded", function(){
+    document.querySelectorAll(".vE-tabs").forEach(function(tabs){
+      var panels = tabs.nextElementSibling;
+      tabs.addEventListener("click", function(e){
+        var btn = e.target.closest(".vE-tab");
+        if (!btn) return;
+        tabs.querySelectorAll(".vE-tab").forEach(function(t){ t.classList.remove("is-active"); });
+        btn.classList.add("is-active");
+        var targetId = btn.getAttribute("data-target");
+        panels.querySelectorAll(".vE-panel").forEach(function(p){ p.classList.toggle("is-active", p.id === targetId); });
+      });
+    });
+
+    document.querySelectorAll(".vE-hero-diagram").forEach(function(diagram){
+      function setActive(i){
+        diagram.querySelectorAll(".vE-hero-wedge, .vE-hero-wedge-label").forEach(function(el){
+          el.classList.toggle("is-active", el.getAttribute("data-i") === String(i));
+        });
+      }
+      diagram.querySelectorAll("[data-i]").forEach(function(el){
+        var i = el.getAttribute("data-i");
+        el.addEventListener("mouseenter", function(){ setActive(i); });
+        el.addEventListener("mouseleave", function(){ setActive(-1); });
+      });
+    });
+  });
+})();
+</script>
+<section class="hero-section hero-min">
+  <div class="hero-min-inner">
+    <h1 class="hero-title hero-title-fit">From requirements to go&#8209;live&nbsp;to <strong>every release after it</strong></h1>
+    <p class="hub-sub">One platform for your whole Oracle Fusion program &mdash; requirements, FDDs, configuration and testing through go&#8209;live, then every quarterly release after it, without starting over each time.</p>
+    <form class="vE-lead-form" action="https://infobeans.ai/contact" method="get">
+      <input type="email" name="email" class="vE-lead-input" placeholder="Work email" required />
+      <button type="submit" class="btn btn-red vE-lead-submit">Talk to an expert</button>
+    </form>
+    <a href="#lifecycle" class="vE-lead-secondary">See Oracle Assure in action &darr;</a>
+  </div>
+</section>
+
+<section class="offer-zone hub-challenge" style="background:var(--gray-bg)">
+  <div class="section-inner">
+    <div class="zone-head"><div class="section-eyebrow">The problem</div><h2>Oracle Fusion doesn't stop changing after go-live</h2><p>From brittle scripts to configuration drift &mdash; these aren't edge cases. They're the ordinary weekly shape of running Fusion.</p></div>
+    <div class="challenge-grid"><div class="challenge-card"><div class="challenge-card-head"><div class="challenge-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/><path d="M12 9v4M12 17h.01"/></svg></div><div class="challenge-title">Quarterly updates you can't skim</div></div><div class="challenge-desc">An estimated 300+ documented changes in Oracle's 26C alone, across Financials, SCM and HCM before Procurement, Projects or Manufacturing are even counted. Read every readiness document by hand and you're doing this every quarter, indefinitely.</div></div><div class="challenge-card"><div class="challenge-card-head"><div class="challenge-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></div><div class="challenge-title">Integrations, one patch from breaking</div></div><div class="challenge-desc">A typical Fusion implementation runs around two dozen real integration touchpoints. One release changes an API shape and you find out when the integration fails, not before.</div></div><div class="challenge-card"><div class="challenge-card-head"><div class="challenge-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 12l2 2 4-4"/></svg></div><div class="challenge-title">Configuration that drifts between exports, not environments</div></div><div class="challenge-desc">Nobody keeps two workbook versions side by side by hand. A gap between what was reviewed and what shipped usually surfaces in testing, if it surfaces at all.</div></div><div class="challenge-card"><div class="challenge-card-head"><div class="challenge-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2"/><path d="M12 2a10 10 0 0 1 0 20M12 6a6 6 0 0 1 0 12"/></svg></div><div class="challenge-title">Every &ldquo;small&rdquo; change ripples further than expected</div></div><div class="challenge-desc">A new approval rule or a changed ledger segment touches more downstream tests than whoever made the change usually realizes at the time.</div></div><div class="challenge-card"><div class="challenge-card-head"><div class="challenge-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></div><div class="challenge-title">Documentation that's accurate on the day it's written</div></div><div class="challenge-desc">Requirements, FDDs and test cases drift out of sync as scope changes, unless something keeps the link between them alive on its own.</div></div><div class="challenge-card"><div class="challenge-card-head"><div class="challenge-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1v22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div><div class="challenge-title">A real client's real number, not a projection</div></div><div class="challenge-desc">One client's actual annual Fusion testing budget swing, tooling included, once two of their own people started running what used to need a much bigger team.</div></div></div>
+    <p class="prose" style="margin-top:18px"><a href="../release-advisory/" class="inline-link">Read our 26C Release Advisory &rarr;</a></p>
+  </div>
+</section>
+
+<section class="vE-hero-lifecycle" id="lifecycle">
+  <div class="vE-hero-inner">
+    <div class="vE-hero-eyebrow">InfoBeans Oracle Assure</div>
+    <h2 class="vE-hero-title">One connected lifecycle, five stages</h2>
+    <p class="vE-hero-sub">Implement, test, release, adopt and assure &mdash; one platform, one Oracle Fusion context, AI working across every stage.</p>
+
+    <div class="vE-hero-diagram">
+      <svg viewBox="0 0 1200 560" class="vE-hero-svg" role="img" aria-label="The InfoBeans Oracle Assure lifecycle: implement, test, release, adopt, assure">
+        <path d="M110.0,560.0 A490,490 0 0 1 203.6,272.0 L365.4,389.5 A290,290 0 0 0 310.0,560.0 Z" class="vE-hero-wedge vE-hero-wedge-0" data-i="0" stroke="var(--white)" stroke-width="10" stroke-linejoin="round" /><path d="M203.6,272.0 A490,490 0 0 1 448.6,94.0 L510.4,284.2 A290,290 0 0 0 365.4,389.5 Z" class="vE-hero-wedge vE-hero-wedge-1" data-i="1" stroke="var(--white)" stroke-width="10" stroke-linejoin="round" /><path d="M448.6,94.0 A490,490 0 0 1 751.4,94.0 L689.6,284.2 A290,290 0 0 0 510.4,284.2 Z" class="vE-hero-wedge vE-hero-wedge-2" data-i="2" stroke="var(--white)" stroke-width="10" stroke-linejoin="round" /><path d="M751.4,94.0 A490,490 0 0 1 996.4,272.0 L834.6,389.5 A290,290 0 0 0 689.6,284.2 Z" class="vE-hero-wedge vE-hero-wedge-3" data-i="3" stroke="var(--white)" stroke-width="10" stroke-linejoin="round" /><path d="M996.4,272.0 A490,490 0 0 1 1090.0,560.0 L890.0,560.0 A290,290 0 0 0 834.6,389.5 Z" class="vE-hero-wedge vE-hero-wedge-4" data-i="4" stroke="var(--white)" stroke-width="10" stroke-linejoin="round" />
+        <path d="M318,560 A282,282 0 0 1 882,560 L805,560 A205,205 0 0 0 395,560 Z" fill="var(--red)" />
+        <circle cx="600" cy="560" r="196" fill="var(--white)" />
+        <text x="600" y="432" text-anchor="middle" class="vE-hero-center-tag">INFOBEANS</text>
+        <text x="600" y="480" text-anchor="middle" class="vE-hero-center-word">Oracle</text>
+        <text x="600" y="524" text-anchor="middle" class="vE-hero-center-word">Assure</text>
+      </svg>
+      <div class="vE-hero-wedge-label" data-i="0" style="left:19.25%;top:78.59%">
+      <div class="vE-hero-wedge-title">IMPLEMENT</div>
+      <div class="vE-hero-wedge-items"><div class="vE-hero-wedge-item">FDD</div><div class="vE-hero-wedge-item">Configuration</div><div class="vE-hero-wedge-item">Process</div><div class="vE-hero-wedge-item">Readiness</div></div>
+    </div><div class="vE-hero-wedge-label" data-i="1" style="left:30.99%;top:43.95%">
+      <div class="vE-hero-wedge-title">TEST</div>
+      <div class="vE-hero-wedge-items"><div class="vE-hero-wedge-item">SIT</div><div class="vE-hero-wedge-item">E2E</div><div class="vE-hero-wedge-item">UAT</div><div class="vE-hero-wedge-item">Regression</div><div class="vE-hero-wedge-item">Automation</div></div>
+    </div><div class="vE-hero-wedge-label" data-i="2" style="left:50.00%;top:30.71%">
+      <div class="vE-hero-wedge-title">RELEASE</div>
+      <div class="vE-hero-wedge-items"><div class="vE-hero-wedge-item">Impact analysis</div><div class="vE-hero-wedge-item">Update validation</div><div class="vE-hero-wedge-item">Release readiness</div></div>
+    </div><div class="vE-hero-wedge-label" data-i="3" style="left:69.01%;top:43.95%">
+      <div class="vE-hero-wedge-title">ADOPT</div>
+      <div class="vE-hero-wedge-items"><div class="vE-hero-wedge-item">What's new</div><div class="vE-hero-wedge-item">Feature discovery</div><div class="vE-hero-wedge-item">AI adoption</div></div>
+    </div><div class="vE-hero-wedge-label" data-i="4" style="left:80.75%;top:78.59%">
+      <div class="vE-hero-wedge-title">ASSURE</div>
+      <div class="vE-hero-wedge-items"><div class="vE-hero-wedge-item">Continuous validation</div><div class="vE-hero-wedge-item">Monitoring</div><div class="vE-hero-wedge-item">RCA</div><div class="vE-hero-wedge-item">Evidence</div></div>
+    </div>
+      <div class="vE-hero-verb" style="left:30.40%;top:88.75%;transform:translate(-50%,-50%) rotate(-75.0deg)">Analyze</div><div class="vE-hero-verb" style="left:35.65%;top:69.25%;transform:translate(-50%,-50%) rotate(-45.0deg)">Generate</div><div class="vE-hero-verb" style="left:44.75%;top:58.00%;transform:translate(-50%,-50%) rotate(-15.0deg)">Recommend</div><div class="vE-hero-verb" style="left:55.25%;top:58.00%;transform:translate(-50%,-50%) rotate(15.0deg)">Execute</div><div class="vE-hero-verb" style="left:64.35%;top:69.25%;transform:translate(-50%,-50%) rotate(45.0deg)">Diagnose</div><div class="vE-hero-verb" style="left:69.60%;top:88.75%;transform:translate(-50%,-50%) rotate(75.0deg)">Validate</div>
+    </div>
+
+    <div class="vE-hero-ai-strip">
+      <span>AI intelligence across every stage</span>
+      <span class="vE-hero-ai-div"></span>
+      <span class="vE-hero-ai-verbs">Analyze &middot; Generate &middot; Recommend &middot; Execute &middot; Diagnose &middot; Validate</span>
+    </div>
+
+    <div class="vE-hero-eco-grid"><div class="vE-hero-eco-card">
+      <div class="vE-hero-eco-label">ORACLE FUSION CLOUD</div>
+      <div class="vE-hero-eco-title">Applications</div>
+      <div class="vE-hero-eco-items"><span>ERP</span><span>HCM</span><span>SCM</span><span>EPM</span><span>CX</span></div>
+    </div><div class="vE-hero-eco-card">
+      <div class="vE-hero-eco-label">CONNECTS WITH</div>
+      <div class="vE-hero-eco-title">Integrations</div>
+      <div class="vE-hero-eco-items"><span>Jira</span><span>Azure DevOps</span><span>ServiceNow</span><span>Power BI</span><span>Microsoft Teams</span></div>
+    </div><div class="vE-hero-eco-card">
+      <div class="vE-hero-eco-label">EXTEND</div>
+      <div class="vE-hero-eco-title">Open API &middot; MCP</div>
+      <div class="vE-hero-eco-items"><span>REST APIs</span><span>MCP server</span><span>Webhooks</span></div>
+    </div></div>
+
+    <p class="vE-hero-close">From implementation to every Oracle Fusion update &mdash; AI&#8209;assisted assurance with human governance.</p>
+  </div>
+</section>
+
+<section class="offer-zone hub-product vE-product" id="product">
+  <div class="section-inner">
+    <div class="zone-head"><div class="section-eyebrow">The product</div><h2>One platform, connected end to end</h2><p>Execution progress, release impact and FDD generation, shown against the actual product where one exists.</p></div>
+    <div class="vE-tabs" role="tablist"><button type="button" class="vE-tab is-active" data-target="vE-panel-0">Implementation Assurance</button><button type="button" class="vE-tab" data-target="vE-panel-1">Fusion Testing</button><button type="button" class="vE-tab" data-target="vE-panel-2">Quarterly Release Validation</button><button type="button" class="vE-tab" data-target="vE-panel-3">FDD Generation</button></div>
+    <div class="vE-panels"><div class="vE-panel vE-panel-c1 is-active" id="vE-panel-0" role="tabpanel">
+      <div class="vE-panel-text">
+        <div class="vE-panel-eyebrow">Implementation Assurance</div>
+        <h3 class="vE-panel-title">One connected platform across your whole implementation</h3>
+        <p class="vE-panel-desc">Requirements, configuration, testing and estimation read from the same Oracle taxonomy and hand off to each other automatically, instead of living in four disconnected tools and spreadsheets.</p>
+        
+        <a class="vE-panel-cta" href="../implementation/">Explore this solution &rarr;</a>
+      </div>
+      <div class="vE-panel-media">
+        <div class="vE-browser-chrome">
+          <div class="vE-browser-bar"><span></span><span></span><span></span></div>
+          <div class="vE-browser-body"><div class="impl-dash">
+      <div class="impl-dash-head">
+        <div>
+          <div class="impl-dash-eyebrow">Program status</div>
+          <div class="impl-dash-name">Fusion SCM &amp; Procurement &mdash; Wave 2</div>
+        </div>
+        <div class="impl-dash-status">On track</div>
+      </div>
+      <div class="impl-dash-stages"><div class="impl-dash-stage is-done"><span class="impl-dash-stage-dot"></span><div class="impl-dash-stage-label">Requirements</div><div class="impl-dash-stage-detail">128/128 mapped</div></div><div class="impl-dash-stage is-done"><span class="impl-dash-stage-dot"></span><div class="impl-dash-stage-label">Build &amp; CRP</div><div class="impl-dash-stage-detail">94% configured</div></div><div class="impl-dash-stage is-done"><span class="impl-dash-stage-dot"></span><div class="impl-dash-stage-label">Data Migration</div><div class="impl-dash-stage-detail">Mock 3 of 3 complete</div></div><div class="impl-dash-stage is-active"><span class="impl-dash-stage-dot"></span><div class="impl-dash-stage-label">SIT</div><div class="impl-dash-stage-detail">61% executed</div></div><div class="impl-dash-stage"><span class="impl-dash-stage-dot"></span><div class="impl-dash-stage-label">UAT</div><div class="impl-dash-stage-detail">Starts Feb 10</div></div><div class="impl-dash-stage"><span class="impl-dash-stage-dot"></span><div class="impl-dash-stage-label">Go-Live</div><div class="impl-dash-stage-detail">Targeted Mar 14</div></div></div>
+      <div class="impl-dash-metrics"><div class="impl-dash-metric"><div class="impl-dash-metric-num">128/128</div><div class="impl-dash-metric-label">Requirements mapped</div></div><div class="impl-dash-metric"><div class="impl-dash-metric-num">94%</div><div class="impl-dash-metric-label">Configuration complete</div></div><div class="impl-dash-metric"><div class="impl-dash-metric-num">61%</div><div class="impl-dash-metric-label">SIT executed</div></div></div>
+    </div></div>
+        </div>
+        <div class="vE-panel-cap">Illustrative program dashboard, not a shipped screen &mdash; representative of a mid-sized Fusion implementation, not a specific client.</div>
+      </div>
+    </div><div class="vE-panel vE-panel-c2" id="vE-panel-1" role="tabpanel">
+      <div class="vE-panel-text">
+        <div class="vE-panel-eyebrow">Fusion Testing</div>
+        <h3 class="vE-panel-title">Coverage planned, scripts pulled from the library first</h3>
+        <p class="vE-panel-desc">We plan coverage against every Oracle pillar, then pull proven scripts from our library instead of writing from scratch. The suite runs overnight, and a broken locator gets fixed and held for review before the next run trusts it.</p>
+        <div class="vE-panel-stat"><b>60%</b><span>overall testing effort reduction</span></div>
+        <a class="vE-panel-cta" href="../implementation-testing/">Explore this solution &rarr;</a>
+      </div>
+      <div class="vE-panel-media">
+        <div class="vE-browser-chrome">
+          <div class="vE-browser-bar"><span></span><span></span><span></span></div>
+          <div class="vE-browser-body vE-browser-body-img"><img src="../assets/product-implementation-view.png" alt="Coverage planned, scripts pulled from the library first" loading="lazy" /></div>
+        </div>
+        <div class="vE-panel-cap">Product interface. Figures are representative of a mid-sized Fusion implementation rather than a specific client.</div>
+      </div>
+    </div><div class="vE-panel vE-panel-c3" id="vE-panel-2" role="tabpanel">
+      <div class="vE-panel-text">
+        <div class="vE-panel-eyebrow">Quarterly Release Validation</div>
+        <h3 class="vE-panel-title">Every release read and mapped before anyone opens a ticket</h3>
+        <p class="vE-panel-desc">Every release gets read and mapped to the modules you actually run, not tested in the abstract. Your existing regression gets reused, not rewritten, and nothing reaches your users until it's signed off.</p>
+        <div class="vE-panel-stat"><b>70%</b><span>faster release impact review</span></div>
+        <a class="vE-panel-cta" href="../release-validation/">Explore this solution &rarr;</a>
+      </div>
+      <div class="vE-panel-media">
+        <div class="vE-browser-chrome">
+          <div class="vE-browser-bar"><span></span><span></span><span></span></div>
+          <div class="vE-browser-body vE-browser-body-img"><img src="../assets/product-release-validation-view.png" alt="Every release read and mapped before anyone opens a ticket" loading="lazy" /></div>
+        </div>
+        <div class="vE-panel-cap">Illustrative. This screen is not built yet. It shows the direction the Release Validation product view is headed, not a shipped feature.</div>
+      </div>
+    </div><div class="vE-panel vE-panel-c4" id="vE-panel-3" role="tabpanel">
+      <div class="vE-panel-text">
+        <div class="vE-panel-eyebrow">FDD Generation</div>
+        <h3 class="vE-panel-title">Requirements in, a structured first draft out</h3>
+        <p class="vE-panel-desc">Send us the requirements and get back a structured FDD on your own templates. Your SME reviews it line by line instead of drafting from a blank page, and every section traces back to the requirement it came from.</p>
+        <div class="vE-panel-stat"><b>85%</b><span>faster first FDD draft</span></div>
+        <a class="vE-panel-cta" href="../fdd-generation/">Explore this solution &rarr;</a>
+      </div>
+      <div class="vE-panel-media">
+        <div class="vE-browser-chrome">
+          <div class="vE-browser-bar"><span></span><span></span><span></span></div>
+          <div class="vE-browser-body vE-browser-body-img"><img src="../assets/variant-fdd-view.png" alt="Requirements in, a structured first draft out" loading="lazy" /></div>
+        </div>
+        <div class="vE-panel-cap">FDD Generation. In development &mdash; this screen shows the direction, not a shipped feature.</div>
+      </div>
+    </div></div>
+  </div>
+</section>
+
+<section class="proof-band">
+  <div class="section-inner">
+    <div class="proof-label">In practice</div>
+    <div class="proof-grid">
+      <div class="proof-item">
+        <div class="proof-h">Built on delivery work, not a lab</div>
+        <p>The platform was built by the same InfoBeans Oracle practice that runs Fusion implementations. Every automation in the library came out of a real project before it was offered to anyone else.</p>
+      </div>
+      <div class="proof-item">
+        <div class="proof-h">Running against live Fusion environments</div>
+        <p>Not a prototype against sample data. The screens and figures on this site come from our own implementation projects, executing against real Fusion instances in approved test environments.</p>
+      </div>
+      <div class="proof-item">
+        <div class="proof-h">Judge it on your own release</div>
+        <p>We would rather run it on your release notes than show you a canned demo. You will see what it flags, what it misses, and where it stops and asks a human.</p>
+      </div>
+    </div>
+    <div class="proof-slot">Client references are available under NDA. <a href="../contact/">Ask us who is running this today.</a></div>
+  </div>
+</section>
+
+<section class="sec-teaser">
+  <div class="section-inner sec-teaser-inner">
+    <div>
+      <div class="spec-label">Before your security team asks</div>
+      <h3 class="sec-teaser-h">Nothing runs against production, and a human signs off in four places.</h3>
+      <p class="sec-teaser-p">Choice of model provider including Oracle's own OCI Generative AI, so document text can stay inside your tenancy. Execution is scoped to a test environment you approve explicitly.</p>
+    </div>
+    <div class="sec-teaser-cta">
+      <a href="../security/" class="btn btn-outline-dark">Read the security detail</a>
+    </div>
+  </div>
+</section>
+
+
+<section class="stats-band">
+  <div class="stats-inner">
+    <div><div class="stat-num">1,077</div><div class="stat-label">Oracle L3 process areas covered</div></div>
+    <div><div class="stat-num">125</div><div class="stat-label">Oracle Fusion modules mapped</div></div>
+    <div><div class="stat-num">438</div><div class="stat-label">test cases already in our Oracle Fusion knowledge base</div></div>
+  </div>
+  <div class="stats-note">Counted directly from the platform's own taxonomy, module registry and knowledge base. These are coverage figures, not outcome claims.</div>
+</section>
+
+<section class="tm-band">
+  <div class="section-inner">
+    <div class="tm-head">
+      <div class="section-eyebrow">Client feedback</div>
+      <h2 class="tm-title">What the people accountable for it say</h2>
+    </div>
+    <div class="tm-grid tm-grid-3"><figure class="tm-card"><div class="tm-stat"><span class="tm-stat-num">$500K</span><span class="tm-stat-label">Testing cost reduced</span></div><blockquote class="tm-quote">Our overall Fusion testing budget was close to $900,000. We brought that down by about $500,000. At the same time, we got much better visibility into the testing effort and where we needed to focus.</blockquote><figcaption class="tm-attr"><span class="tm-role">Chief Financial Officer</span><span class="tm-org">Leading industrial parts distributor, Fusion ERP and SCM</span></figcaption></figure><figure class="tm-card"><div class="tm-stat"><span class="tm-stat-num">7 &rarr; 3 months</span><span class="tm-stat-label">Combined testing cycle</span></div><blockquote class="tm-quote">Our scope included Financials, 120 integrations, nearly 40 extensions and about 90 reports. We had budgeted seven months for combined testing. We finished in under three. That was a big difference for the program.</blockquote><figcaption class="tm-attr"><span class="tm-role">IT Program Director</span><span class="tm-org">Leading consumer goods manufacturer, Fusion ERP rollout</span></figcaption></figure><figure class="tm-card"><div class="tm-stat"><span class="tm-stat-num">10 &rarr; 4 weeks</span><span class="tm-stat-label">Regression cycle</span></div><blockquote class="tm-quote">Our regression cycle used to take close to 10 weeks. It is now under four. We are also finding issues earlier, including problems in business processes that would have been difficult to catch later.</blockquote><figcaption class="tm-attr"><span class="tm-role">QA Director</span><span class="tm-org">Leading building products distributor, Fusion SCM and Order Management</span></figcaption></figure><figure class="tm-card"><div class="tm-stat"><span class="tm-stat-num">3&ndash;4 months &rarr; same quarter</span><span class="tm-stat-label">Adoption cycle</span></div><blockquote class="tm-quote">We used to be three to four months behind when adopting new Procurement and Supply Chain capabilities. Now we can assess and test them in the same quarter they are released. That has made a real difference to the business.</blockquote><figcaption class="tm-attr"><span class="tm-role">VP, Procurement</span><span class="tm-org">Leading contract manufacturing group, Fusion SCM across two continents</span></figcaption></figure><figure class="tm-card"><div class="tm-stat"><span class="tm-stat-num">11 &rarr; 4 weeks</span><span class="tm-stat-label">Regression cycle</span></div><blockquote class="tm-quote">Testing was one of the biggest workstreams in our Fusion HCM and ERP program. Our full regression used to take close to 11 weeks. We now complete it in about four weeks, and we have seen the same improvement in the releases that followed.</blockquote><figcaption class="tm-attr"><span class="tm-role">Head of QA</span><span class="tm-org">Leading BFSI group, Fusion HCM and ERP</span></figcaption></figure><figure class="tm-card"><blockquote class="tm-quote">Before a release, we now know much earlier what has changed across Financials, Procurement and HCM and what we need to test. Earlier, we often found out how much work was involved only after the release planning had started.</blockquote><figcaption class="tm-attr"><span class="tm-role">Director of Applications</span><span class="tm-org">Leading public-sector agency, Fusion ERP and HCM</span></figcaption></figure></div>
+  </div>
+</section>
+
+
+<section class="cta-band">
+  <div class="cta-title">Bring us your next Oracle Fusion milestone</div>
+  <div class="cta-sub">A release, a go-live, or a stack of requirements to turn into an FDD. We'll show you what we'd actually do with it, on a call, inside a week.</div>
+  <div class="cta-actions">
+    <a href="../contact/" class="btn btn-red" style="padding:13px 30px;">Book a working session</a>
+    <a href="../resources/" class="btn btn-outline" style="padding:13px 30px;">See a sample FDD first</a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top footer-top-4">
+      <div>
+        <img src="../assets/infobeans-logo-white.svg" alt="InfoBeans" height="22"
+             style="display:block;height:22px;width:auto;opacity:.85;margin-bottom:12px;" />
+        <div class="footer-brand-desc">A test assurance platform for Oracle Fusion, built by
+          <a href="https://infobeans.ai/" target="_blank" rel="noopener" style="color:rgba(255,255,255,.6);text-decoration:underline">InfoBeans</a>.
+          Implementation testing, quarterly release validation and FDD generation, run unattended and reviewed by your team.</div>
+      </div>
+      <div>
+        <div class="footer-col-title">Solutions</div>
+        <div class="footer-links">
+          <a href="../implementation/">Implementation Assurance</a>
+          <a href="../implementation-testing/">Fusion Testing</a>
+          <a href="../release-validation/">Quarterly Release Validation</a>
+          <a href="../fdd-generation/">FDD Generation</a>
+          <a href="../roi-analysis/">ROI Analysis</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Resources</div>
+        <div class="footer-links">
+          <a href="../case-studies/">Case Studies</a>
+          <a href="../resources/">Resources &amp; Documentation</a>
+          <a href="../release-advisory/">26C Release Advisory</a>
+          <a href="../resources/#methodology">How our figures are calculated</a>
+          <a href="../security/">Security &amp; Architecture</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Company</div>
+        <div class="footer-links">
+          <a href="../approach/">Our Approach</a>
+          <a href="../contact/">Contact</a>
+          <a href="https://infobeans.ai/" target="_blank" rel="noopener">infobeans.ai</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 InfoBeans Technologies Ltd. All rights reserved.</span>
+      <span style="opacity:.6">SOC 2 and ISO certified. Certificates and scope available on request.</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
+<script src="../assets/nav.js?v=20260923c"></script>
