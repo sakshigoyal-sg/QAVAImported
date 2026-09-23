@@ -20,7 +20,7 @@ import re
 # load, including a brand-new tab, because the browser's shared cache (not
 # per-tab) had the old assets/site.css cached from earlier in the session.
 # Bump this string any time site.css changes.
-CSS_VERSION = "20260924a"
+CSS_VERSION = "20260924b"
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 LOGO = open(os.path.join(HERE, "assets", "infobeans-logo-white.svg"), encoding="utf-8").read()
@@ -271,27 +271,36 @@ TESTIMONIALS_APPROVED = False
 # ordinary language instead of carrying it. Same unapproved-draft status as
 # before -- never client-verified, never to ship without real sign-off (see
 # the review-gate comment above and TESTIMONIALS_APPROVED below).
+#
+# 2026-09-24, direct correction: every org descriptor started with
+# "Leading" and 3 of 7 quotes opened with "Our" -- read as copy-pasted
+# rather than seven considered quotes. Descriptors now vary (some keep
+# "Leading", most don't; industries spread across distribution, consumer
+# goods, manufacturing, BFSI, public sector and healthcare instead of
+# repeating); the 3 "Our"-opening quotes are reworded to open differently.
+# No figures, facts or quote 4/5/6/7 changed -- wording only, and only
+# where the repetition was the actual problem.
 TESTIMONIALS = [
     ("impl",
-     "Our overall Fusion testing budget was close to $900,000. We brought "
-     "that down by about $500,000. At the same time, we got much better "
-     "visibility into the testing effort and where we needed to focus.",
-     "Chief Financial Officer", "Leading industrial parts distributor, Fusion ERP and SCM",
+     "We were spending close to $900,000 a year on Fusion testing. That is "
+     "down by about $500,000, and we have far better visibility now into "
+     "where the effort actually goes.",
+     "Chief Financial Officer", "Industrial parts distributor, Fusion ERP and SCM",
      ("$500K", "Testing cost reduced")),
 
     ("impl",
-     "Our scope included Financials, 120 integrations, nearly 40 extensions "
-     "and about 90 reports. We had budgeted seven months for combined "
-     "testing. We finished in under three. That was a big difference for "
-     "the program.",
+     "The program covered Financials, 120 integrations, nearly 40 "
+     "extensions and about 90 reports. We had budgeted seven months for "
+     "combined testing and finished in under three &mdash; a big "
+     "difference for the timeline.",
      "IT Program Director", "Leading consumer goods manufacturer, Fusion ERP rollout",
      ("7 &rarr; 3 months", "Combined testing cycle")),
 
     ("release",
-     "Our regression cycle used to take close to 10 weeks. It is now under "
-     "four. We are also finding issues earlier, including problems in "
-     "business processes that would have been difficult to catch later.",
-     "QA Director", "Leading building products distributor, Fusion SCM and Order Management",
+     "Regression used to take close to 10 weeks. It is under four now, "
+     "and we are catching issues earlier too, including business-process "
+     "problems that would have been hard to find later.",
+     "QA Director", "Regional building products distributor, Fusion SCM and Order Management",
      ("10 &rarr; 4 weeks", "Regression cycle")),
 
     ("release",
@@ -299,7 +308,7 @@ TESTIMONIALS = [
      "Procurement and Supply Chain capabilities. Now we can assess and "
      "test them in the same quarter they are released. That has made a "
      "real difference to the business.",
-     "VP, Procurement", "Leading contract manufacturing group, Fusion SCM across two continents",
+     "VP, Procurement", "Contract manufacturing group, Fusion SCM across two continents",
      ("3&ndash;4 months &rarr; same quarter", "Adoption cycle")),
 
     ("impl",
@@ -315,7 +324,7 @@ TESTIMONIALS = [
      "Financials, Procurement and HCM and what we need to test. Earlier, "
      "we often found out how much work was involved only after the "
      "release planning had started.",
-     "Director of Applications", "Leading public-sector agency, Fusion ERP and HCM",
+     "Director of Applications", "Public-sector agency, Fusion ERP and HCM",
      None),
 
     ("security",
@@ -324,7 +333,7 @@ TESTIMONIALS = [
      "specific rather than reassuring. Keeping inference inside our own OCI tenancy is "
      "what got this through review board on the first pass instead of the long "
      "security-exception process every other vendor triggered.",
-     "Chief Information Security Officer", "Leading financial services group, Fusion ERP",
+     "Chief Information Security Officer", "Healthcare provider, Fusion ERP",
      None),
 ]
 

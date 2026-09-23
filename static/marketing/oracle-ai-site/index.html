@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@200;300;400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/site.css?v=20260924a" />
+  <link rel="stylesheet" href="assets/site.css?v=20260924b" />
 </head>
 <body>
 <nav class="nav">
@@ -96,26 +96,28 @@
     </div>
 
     <div class="lc-eco-card"><div class="lc-eco-row">
-      <div class="lc-eco-row-head">
-        <span class="lc-eco-label">Oracle Fusion Cloud</span>
-        <span class="lc-eco-title">Applications</span>
+      <div class="lc-eco-row-accent"></div>
+      <div class="lc-eco-row-body">
+        <div class="lc-eco-label">Oracle Fusion Cloud</div>
+        <div class="lc-eco-title">Applications</div>
+        <div class="lc-eco-items"><span>ERP</span><span>HCM</span><span>SCM</span><span>EPM</span><span>CX</span><span>Transportation Management</span></div>
       </div>
-      <div class="lc-eco-items"><span>ERP</span><span>HCM</span><span>SCM</span><span>EPM</span><span>CX</span></div>
     </div><div class="lc-eco-row">
-      <div class="lc-eco-row-head">
-        <span class="lc-eco-label">Connects with</span>
-        <span class="lc-eco-title">Integrations</span>
+      <div class="lc-eco-row-accent"></div>
+      <div class="lc-eco-row-body">
+        <div class="lc-eco-label">Connects with</div>
+        <div class="lc-eco-title">Integrations</div>
+        <div class="lc-eco-items"><span>Jira</span><span>Slack</span><span>Azure DevOps</span><span>ServiceNow</span><span>Power BI</span><span>Microsoft Teams</span></div>
       </div>
-      <div class="lc-eco-items"><span>Jira</span><span>Azure DevOps</span><span>ServiceNow</span><span>Power BI</span><span>Microsoft Teams</span></div>
     </div><div class="lc-eco-row">
-      <div class="lc-eco-row-head">
-        <span class="lc-eco-label">Extend</span>
-        <span class="lc-eco-title">Open API &middot; MCP</span>
+      <div class="lc-eco-row-accent"></div>
+      <div class="lc-eco-row-body">
+        <div class="lc-eco-label">Extend</div>
+        <div class="lc-eco-title">Open API &middot; MCP</div>
+        <div class="lc-eco-items"><span>REST APIs</span><span>MCP server</span><span>Webhooks</span></div>
       </div>
-      <div class="lc-eco-items"><span>REST APIs</span><span>MCP server</span><span>Webhooks</span></div>
     </div></div>
-
-    <p class="lc-close">From implementation to every Oracle Fusion update &mdash; AI&#8209;assisted assurance with human governance.</p>
+    <p class="lc-eco-note">Jira, Slack and webhooks are live today; the rest reflect where the open API already reaches and the platform roadmap is headed.</p>
   </div>
 </section>
 
@@ -197,22 +199,11 @@
   </div>
 </section>
 
-<section class="sec-teaser">
-  <div class="section-inner sec-teaser-inner">
-    <div>
-      <div class="spec-label">Before your security team asks</div>
-      <h3 class="sec-teaser-h">Nothing runs against production, and a human signs off in four places.</h3>
-      <p class="sec-teaser-p">Choice of model provider including Oracle's own OCI Generative AI, so document text can stay inside your tenancy. Execution is scoped to a test environment you approve explicitly.</p>
-    </div>
-    <div class="sec-teaser-cta">
-      <a href="security/" class="btn btn-outline-dark">Read the security detail</a>
-    </div>
-  </div>
-</section>
-
-<!-- 2026-09-24: proof()/"In practice" removed from the hub specifically,
-     per direct feedback -- it still runs on every other page (including
-     Approach, proof(1) below), just no longer repeated here too. -->
+<!-- 2026-09-24: proof()/"In practice" and security_teaser()/"Before your
+     security team asks" both removed from the hub specifically, per direct
+     feedback -- both still run on every other page (Approach and Security
+     carry security_teaser; Approach carries proof too), just no longer
+     repeated here on top of everything else the hub already covers. -->
 
 <section class="stats-band">
   <div class="stats-inner">
@@ -229,7 +220,7 @@
       <div class="section-eyebrow">Client feedback</div>
       <h2 class="tm-title">What the people accountable for it say</h2>
     </div>
-    <div class="tm-grid tm-grid-3"><figure class="tm-card"><div class="tm-stat"><span class="tm-stat-num">$500K</span><span class="tm-stat-label">Testing cost reduced</span></div><blockquote class="tm-quote">Our overall Fusion testing budget was close to $900,000. We brought that down by about $500,000. At the same time, we got much better visibility into the testing effort and where we needed to focus.</blockquote><figcaption class="tm-attr"><span class="tm-role">Chief Financial Officer</span><span class="tm-org">Leading industrial parts distributor, Fusion ERP and SCM</span></figcaption></figure><figure class="tm-card"><div class="tm-stat"><span class="tm-stat-num">7 &rarr; 3 months</span><span class="tm-stat-label">Combined testing cycle</span></div><blockquote class="tm-quote">Our scope included Financials, 120 integrations, nearly 40 extensions and about 90 reports. We had budgeted seven months for combined testing. We finished in under three. That was a big difference for the program.</blockquote><figcaption class="tm-attr"><span class="tm-role">IT Program Director</span><span class="tm-org">Leading consumer goods manufacturer, Fusion ERP rollout</span></figcaption></figure><figure class="tm-card"><div class="tm-stat"><span class="tm-stat-num">10 &rarr; 4 weeks</span><span class="tm-stat-label">Regression cycle</span></div><blockquote class="tm-quote">Our regression cycle used to take close to 10 weeks. It is now under four. We are also finding issues earlier, including problems in business processes that would have been difficult to catch later.</blockquote><figcaption class="tm-attr"><span class="tm-role">QA Director</span><span class="tm-org">Leading building products distributor, Fusion SCM and Order Management</span></figcaption></figure><figure class="tm-card"><div class="tm-stat"><span class="tm-stat-num">3&ndash;4 months &rarr; same quarter</span><span class="tm-stat-label">Adoption cycle</span></div><blockquote class="tm-quote">We used to be three to four months behind when adopting new Procurement and Supply Chain capabilities. Now we can assess and test them in the same quarter they are released. That has made a real difference to the business.</blockquote><figcaption class="tm-attr"><span class="tm-role">VP, Procurement</span><span class="tm-org">Leading contract manufacturing group, Fusion SCM across two continents</span></figcaption></figure><figure class="tm-card"><div class="tm-stat"><span class="tm-stat-num">11 &rarr; 4 weeks</span><span class="tm-stat-label">Regression cycle</span></div><blockquote class="tm-quote">Testing was one of the biggest workstreams in our Fusion HCM and ERP program. Our full regression used to take close to 11 weeks. We now complete it in about four weeks, and we have seen the same improvement in the releases that followed.</blockquote><figcaption class="tm-attr"><span class="tm-role">Head of QA</span><span class="tm-org">Leading BFSI group, Fusion HCM and ERP</span></figcaption></figure><figure class="tm-card"><blockquote class="tm-quote">Before a release, we now know much earlier what has changed across Financials, Procurement and HCM and what we need to test. Earlier, we often found out how much work was involved only after the release planning had started.</blockquote><figcaption class="tm-attr"><span class="tm-role">Director of Applications</span><span class="tm-org">Leading public-sector agency, Fusion ERP and HCM</span></figcaption></figure></div>
+    <div class="tm-grid tm-grid-3"><figure class="tm-card"><div class="tm-stat"><span class="tm-stat-num">$500K</span><span class="tm-stat-label">Testing cost reduced</span></div><blockquote class="tm-quote">We were spending close to $900,000 a year on Fusion testing. That is down by about $500,000, and we have far better visibility now into where the effort actually goes.</blockquote><figcaption class="tm-attr"><span class="tm-role">Chief Financial Officer</span><span class="tm-org">Industrial parts distributor, Fusion ERP and SCM</span></figcaption></figure><figure class="tm-card"><div class="tm-stat"><span class="tm-stat-num">7 &rarr; 3 months</span><span class="tm-stat-label">Combined testing cycle</span></div><blockquote class="tm-quote">The program covered Financials, 120 integrations, nearly 40 extensions and about 90 reports. We had budgeted seven months for combined testing and finished in under three &mdash; a big difference for the timeline.</blockquote><figcaption class="tm-attr"><span class="tm-role">IT Program Director</span><span class="tm-org">Leading consumer goods manufacturer, Fusion ERP rollout</span></figcaption></figure><figure class="tm-card"><div class="tm-stat"><span class="tm-stat-num">10 &rarr; 4 weeks</span><span class="tm-stat-label">Regression cycle</span></div><blockquote class="tm-quote">Regression used to take close to 10 weeks. It is under four now, and we are catching issues earlier too, including business-process problems that would have been hard to find later.</blockquote><figcaption class="tm-attr"><span class="tm-role">QA Director</span><span class="tm-org">Regional building products distributor, Fusion SCM and Order Management</span></figcaption></figure><figure class="tm-card"><div class="tm-stat"><span class="tm-stat-num">3&ndash;4 months &rarr; same quarter</span><span class="tm-stat-label">Adoption cycle</span></div><blockquote class="tm-quote">We used to be three to four months behind when adopting new Procurement and Supply Chain capabilities. Now we can assess and test them in the same quarter they are released. That has made a real difference to the business.</blockquote><figcaption class="tm-attr"><span class="tm-role">VP, Procurement</span><span class="tm-org">Contract manufacturing group, Fusion SCM across two continents</span></figcaption></figure><figure class="tm-card"><div class="tm-stat"><span class="tm-stat-num">11 &rarr; 4 weeks</span><span class="tm-stat-label">Regression cycle</span></div><blockquote class="tm-quote">Testing was one of the biggest workstreams in our Fusion HCM and ERP program. Our full regression used to take close to 11 weeks. We now complete it in about four weeks, and we have seen the same improvement in the releases that followed.</blockquote><figcaption class="tm-attr"><span class="tm-role">Head of QA</span><span class="tm-org">Leading BFSI group, Fusion HCM and ERP</span></figcaption></figure><figure class="tm-card"><blockquote class="tm-quote">Before a release, we now know much earlier what has changed across Financials, Procurement and HCM and what we need to test. Earlier, we often found out how much work was involved only after the release planning had started.</blockquote><figcaption class="tm-attr"><span class="tm-role">Director of Applications</span><span class="tm-org">Public-sector agency, Fusion ERP and HCM</span></figcaption></figure></div>
   </div>
 </section>
 
@@ -290,4 +281,4 @@
 </footer>
 </body>
 </html>
-<script src="assets/nav.js?v=20260924a"></script>
+<script src="assets/nav.js?v=20260924b"></script>

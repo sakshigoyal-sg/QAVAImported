@@ -277,9 +277,23 @@ LIFECYCLE_STAGES = [
 ]
 LIFECYCLE_COLORS = ["#2f2f39", "#5e2a3a", "#8c253b", "#bb203c", "#ea1b3d"]
 LIFECYCLE_VERBS = ["Analyze", "Generate", "Recommend", "Execute", "Diagnose", "Validate"]
+# 2026-09-24: the imported design canvas this was ported from listed Azure
+# DevOps/ServiceNow/Power BI/Microsoft Teams under "Connects with" and an
+# "MCP server" under Extend -- of those, only `plugins/jira/` and
+# `plugins/slack/` are actually wired in today (build_site.py's
+# load_builtin_plugins()); Webhooks is real (POST /api/webhooks/execution);
+# the rest are reachable through the real, documented REST API
+# (~150 routes) but have no dedicated built-in plugin yet. Direct
+# instruction: keep the fuller list -- "we have almost every major thing
+# ready, with API available, this is for future state of portal" -- but
+# that's a materially different claim from "already connected", so
+# lifecycle_diagram() adds one small honest caption under the card instead
+# of silently presenting API-reachable as identical to shipped-plugin, the
+# same pattern every illustrative screen elsewhere on this site already
+# uses (media_cap's "not a shipped feature" language).
 LIFECYCLE_ECO = [
-    ("Oracle Fusion Cloud", "Applications", ["ERP", "HCM", "SCM", "EPM", "CX"]),
-    ("Connects with", "Integrations", ["Jira", "Azure DevOps", "ServiceNow", "Power BI", "Microsoft Teams"]),
+    ("Oracle Fusion Cloud", "Applications", ["ERP", "HCM", "SCM", "EPM", "CX", "Transportation Management"]),
+    ("Connects with", "Integrations", ["Jira", "Slack", "Azure DevOps", "ServiceNow", "Power BI", "Microsoft Teams"]),
     ("Extend", "Open API &middot; MCP", ["REST APIs", "MCP server", "Webhooks"]),
 ]
 
@@ -344,13 +358,16 @@ def lifecycle_diagram():
 
     # 2026-09-24: merged from 3 separate cards into one card with 3 rows,
     # per direct feedback ("not looking good ... can be 3 row in a single
-    # box"). Same content, one shared border instead of three.
+    # box"). Label stacked above title (not inline) per a follow-up
+    # "text formatting" complaint -- inline read as an unclear pairing of
+    # two same-weight things rather than a caption over a heading.
     eco_rows = "".join(f"""<div class="lc-eco-row">
-      <div class="lc-eco-row-head">
-        <span class="lc-eco-label">{label}</span>
-        <span class="lc-eco-title">{title}</span>
+      <div class="lc-eco-row-accent"></div>
+      <div class="lc-eco-row-body">
+        <div class="lc-eco-label">{label}</div>
+        <div class="lc-eco-title">{title}</div>
+        <div class="lc-eco-items">{"".join(f'<span>{t}</span>' for t in items)}</div>
       </div>
-      <div class="lc-eco-items">{"".join(f'<span>{t}</span>' for t in items)}</div>
     </div>""" for label, title, items in LIFECYCLE_ECO)
 
     return f"""<section class="lc-section" id="lifecycle">
@@ -378,8 +395,7 @@ def lifecycle_diagram():
     </div>
 
     <div class="lc-eco-card">{eco_rows}</div>
-
-    <p class="lc-close">From implementation to every Oracle Fusion update &mdash; AI&#8209;assisted assurance with human governance.</p>
+    <p class="lc-eco-note">Jira, Slack and webhooks are live today; the rest reflect where the open API already reaches and the platform roadmap is headed.</p>
   </div>
 </section>"""
 
@@ -678,10 +694,11 @@ def build_all(g):
   </div>
 </section>
 
-{security_teaser(0)}
-<!-- 2026-09-24: proof()/"In practice" removed from the hub specifically,
-     per direct feedback -- it still runs on every other page (including
-     Approach, proof(1) below), just no longer repeated here too. -->
+<!-- 2026-09-24: proof()/"In practice" and security_teaser()/"Before your
+     security team asks" both removed from the hub specifically, per direct
+     feedback -- both still run on every other page (Approach and Security
+     carry security_teaser; Approach carries proof too), just no longer
+     repeated here on top of everything else the hub already covers. -->
 
 <section class="stats-band">
   <div class="stats-inner">

@@ -1287,7 +1287,7 @@
    which reads as more believable than folding the figure into the prose. */
 .tm-stat { margin-bottom: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--border-soft); }
 .tm-stat-num { display: block; font-size: 21px; font-weight: 700; color: var(--red); letter-spacing: -.01em; line-height: 1.2; }
-.tm-stat-label { display: block; font-size: 11.5px; font-weight: 500; color: var(--text-2); text-transform: uppercase; letter-spacing: .04em; margin-top: 3px; }
+.tm-stat-label { display: block; font-size: 11.5px; font-weight: 500; color: var(--text-2); letter-spacing: .04em; margin-top: 3px; }
 .tm-quote {
   margin: 0 0 18px; font-size: 14.5px; font-weight: 300;
   line-height: 1.72; color: var(--text); flex: 1;
@@ -2324,19 +2324,25 @@ section.offer-zone.hub-product { padding-bottom: 56px; }
   padding: 22px 32px; text-align: center; color: var(--pure-white); font-size: 15px; font-weight: 600; letter-spacing: -.25px;
 }
 
+/* 2026-09-24, redesigned per direct feedback ("better design for the white
+   box, text formatting"): label sat inline with title before, reading as
+   two same-weight things with no clear relationship. Now a small red
+   accent bar marks each row (this site's existing "left-accent" language,
+   same idea as .rail-stat elsewhere) and label/title/items stack in a
+   clear caption -> heading -> content order. */
 .lc-eco-card {
   width: 81.67%; max-width: 980px; margin-top: 20px; background: var(--pure-white);
-  border: 1px solid var(--border); border-radius: var(--radius-md); text-align: left;
+  border: 1px solid var(--border); border-radius: var(--radius-md); text-align: left; overflow: hidden;
 }
-.lc-eco-row { padding: 18px 24px; }
+.lc-eco-row { display: flex; gap: 18px; padding: 22px 26px; }
 .lc-eco-row + .lc-eco-row { border-top: 1px solid var(--border); }
-.lc-eco-row-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
-.lc-eco-label { font-size: 10.5px; font-weight: 700; letter-spacing: 2px; color: var(--text-2); }
-.lc-eco-title { font-size: 17px; font-weight: 600; letter-spacing: -.25px; color: var(--charcoal); }
-.lc-eco-items { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 8px; }
+.lc-eco-row-accent { flex-shrink: 0; width: 3px; border-radius: 2px; background: var(--red); }
+.lc-eco-row-body { min-width: 0; }
+.lc-eco-label { font-size: 10.5px; font-weight: 700; letter-spacing: 1.5px; color: var(--text-2); }
+.lc-eco-title { margin-top: 3px; font-size: 18px; font-weight: 600; letter-spacing: -.25px; color: var(--charcoal); }
+.lc-eco-items { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px; }
 .lc-eco-items span { font-size: 12px; font-weight: 500; color: var(--charcoal); background: var(--border-soft); border: 1px solid var(--border); border-radius: var(--radius); padding: 5px 9px; }
-
-.lc-close { margin: 22px 0 0; font-size: 13px; color: var(--text-2); max-width: 640px; }
+.lc-eco-note { margin: 14px 0 0; font-size: 12px; color: var(--text-2); max-width: 640px; }
 
 @media (max-width: 900px) {
   .lc-ai-strip, .lc-eco-card { width: 100%; }
@@ -2344,7 +2350,6 @@ section.offer-zone.hub-product { padding-bottom: 56px; }
   .lc-wedge-items { display: none; }
   .lc-wedge-title { font-size: 11px; letter-spacing: 1px; }
   .lc-verbs-text { font-size: 11px; }
-  .lc-eco-row-head { flex-direction: column; gap: 2px; }
 }
 @media (max-width: 640px) {
   .lc-diagram { aspect-ratio: 1200/720; }
