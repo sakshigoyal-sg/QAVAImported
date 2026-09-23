@@ -80,3 +80,45 @@
     else if (wide.addListener) wide.addListener(onChange);
   });
 })();
+
+/**
+ * Hub-page interactivity: "The product" tab switcher + the lifecycle-arc
+ * diagram's hover highlight. Promoted from variant-e 2026-09-23. Loaded on
+ * every page (this is the site's one shared script), but both selectors
+ * only ever match on the hub, so this is a safe no-op everywhere else.
+ */
+(function () {
+  "use strict";
+
+  function ready(fn) {
+    if (document.readyState !== "loading") fn();
+    else document.addEventListener("DOMContentLoaded", fn);
+  }
+
+  ready(function () {
+    document.querySelectorAll(".pt-tabs").forEach(function (tabs) {
+      var panels = tabs.nextElementSibling;
+      tabs.addEventListener("click", function (e) {
+        var btn = e.target.closest(".pt-tab");
+        if (!btn) return;
+        tabs.querySelectorAll(".pt-tab").forEach(function (t) { t.classList.remove("is-active"); });
+        btn.classList.add("is-active");
+        var targetId = btn.getAttribute("data-target");
+        panels.querySelectorAll(".pt-panel").forEach(function (p) { p.classList.toggle("is-active", p.id === targetId); });
+      });
+    });
+
+    document.querySelectorAll(".lc-diagram").forEach(function (diagram) {
+      function setActive(i) {
+        diagram.querySelectorAll(".lc-wedge, .lc-wedge-label").forEach(function (el) {
+          el.classList.toggle("is-active", el.getAttribute("data-i") === String(i));
+        });
+      }
+      diagram.querySelectorAll("[data-i]").forEach(function (el) {
+        var i = el.getAttribute("data-i");
+        el.addEventListener("mouseenter", function () { setActive(i); });
+        el.addEventListener("mouseleave", function () { setActive(-1); });
+      });
+    });
+  });
+})();

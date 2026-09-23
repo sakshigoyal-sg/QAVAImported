@@ -13,6 +13,7 @@ Copy rules applied throughout, from the site review:
   - Any number that is modeled rather than measured says so where it appears.
   - No competitor is named.
 """
+import math
 
 ICP = ("For Oracle Fusion implementation, QA and release teams running SIT, UAT "
        "and quarterly regression across ERP, SCM, HCM and Transportation Management.")
@@ -239,6 +240,253 @@ def implementation_dashboard(project_name, status, stages, metrics):
     </div>"""
 
 
+# ── Lifecycle-arc diagram ────────────────────────────────────────────────────
+# Ported from an imported Claude Design canvas ("Oracle Assure Platform.dc.html",
+# option "1a - Full lifecycle arc"), requested directly to redesign the
+# homepage around. That doc renders through a live templating runtime
+# (sc-for/{{ }} bindings + a DCLogic component computing hover state) this
+# static site has no use for; ported here is only the GEOMETRY (the DCLogic
+# component's renderVals() math, reproduced exactly: same cx/cy/Ro/Ri/Rt/r1/r2
+# constants and angle formulas) plus the content (stage names, AI verbs,
+# ecosystem cards), rendered as plain static SVG + vanilla-JS hover
+# (assets/nav.js) instead of the runtime's live template bindings.
+#
+# Color/background went through several rejected passes before landing here,
+# each per direct feedback: plain white wedges read as dull; a full-section
+# charcoal invert was rejected ("dont use that black background"); 5 unrelated
+# brand-token hues (charcoal/red/amber/purple/green) on a white backdrop
+# circle were rejected as a jarring "multicolor setup" and "the white
+# background"; a --gray-bg section immediately below a --gray-bg "The
+# problem" section had no visible seam ("both colors are same"). Landed on:
+# section background --white (distinct from "The problem"'s --gray-bg,
+# restoring a visible section break), no backdrop circle at all (wedges sit
+# directly on the section background), and the 5 wedges as a gradient sweep
+# between this site's own two dominant colors (--charcoal -> --red) rather
+# than unrelated hues -- a literal linear RGB interpolation between
+# var(--charcoal) (#2f2f39) and var(--red) (#ea1b3d), not new brand colors.
+_LC_CX, _LC_CY = 600, 560
+_LC_RO, _LC_RI, _LC_RT = 490, 290, 388
+_LC_R1, _LC_R2 = 205, 282
+
+LIFECYCLE_STAGES = [
+    ("IMPLEMENT", ["FDD", "Configuration", "Process", "Readiness"]),
+    ("TEST", ["SIT", "E2E", "UAT", "Regression", "Automation"]),
+    ("RELEASE", ["Impact analysis", "Update validation", "Release readiness"]),
+    ("ADOPT", ["What's new", "Feature discovery", "AI adoption"]),
+    ("ASSURE", ["Continuous validation", "Monitoring", "RCA", "Evidence"]),
+]
+LIFECYCLE_COLORS = ["#2f2f39", "#5e2a3a", "#8c253b", "#bb203c", "#ea1b3d"]
+LIFECYCLE_VERBS = ["Analyze", "Generate", "Recommend", "Execute", "Diagnose", "Validate"]
+LIFECYCLE_ECO = [
+    ("ORACLE FUSION CLOUD", "Applications", ["ERP", "HCM", "SCM", "EPM", "CX"]),
+    ("CONNECTS WITH", "Integrations", ["Jira", "Azure DevOps", "ServiceNow", "Power BI", "Microsoft Teams"]),
+    ("EXTEND", "Open API &middot; MCP", ["REST APIs", "MCP server", "Webhooks"]),
+]
+
+
+def _lc_pt(r, a):
+    rad = math.radians(a)
+    return _LC_CX + r * math.cos(rad), _LC_CY - r * math.sin(rad)
+
+
+def _lc_f(n):
+    return f"{n:.1f}"
+
+
+# Label/verb overlay divs are positioned as % of the 1200x560 viewBox, not raw
+# px -- the SVG scales responsively with its container (width:100%,
+# aspect-ratio locked), but a px-positioned sibling div does not scale with
+# it, so at any width other than exactly 1200px the overlays drift off their
+# wedges. Caught live: at ~800px wide, "TEST"'s label sat on the center
+# wordmark instead of over its own wedge.
+def _lc_pct_x(x):
+    return f"{x / 1200 * 100:.2f}%"
+
+
+def _lc_pct_y(y):
+    return f"{y / 560 * 100:.2f}%"
+
+
+def lifecycle_diagram():
+    wedges, labels = [], []
+    for i, (title, items) in enumerate(LIFECYCLE_STAGES):
+        a0, a1 = 180 - i * 36, 180 - i * 36 - 36
+        am = a0 - 18
+        o0x, o0y = _lc_pt(_LC_RO, a0)
+        o1x, o1y = _lc_pt(_LC_RO, a1)
+        i1x, i1y = _lc_pt(_LC_RI, a1)
+        i0x, i0y = _lc_pt(_LC_RI, a0)
+        d = (f"M{_lc_f(o0x)},{_lc_f(o0y)} A{_LC_RO},{_LC_RO} 0 0 1 {_lc_f(o1x)},{_lc_f(o1y)} "
+             f"L{_lc_f(i1x)},{_lc_f(i1y)} A{_LC_RI},{_LC_RI} 0 0 0 {_lc_f(i0x)},{_lc_f(i0y)} Z")
+        wedges.append(f'<path d="{d}" class="lc-wedge lc-wedge-{i}" data-i="{i}" stroke="var(--white)" stroke-width="10" stroke-linejoin="round" />')
+        lx, ly = _lc_pt(_LC_RT, am)
+        items_html = "".join(f'<div class="lc-wedge-item">{t}</div>' for t in items)
+        labels.append(f"""<div class="lc-wedge-label" data-i="{i}" style="left:{_lc_pct_x(lx)};top:{_lc_pct_y(ly)}">
+      <div class="lc-wedge-title">{title}</div>
+      <div class="lc-wedge-items">{items_html}</div>
+    </div>""")
+
+    rm = (_LC_R1 + _LC_R2) / 2
+    verbs = []
+    for k, v in enumerate(LIFECYCLE_VERBS):
+        a = 180 - (k + 0.5) * 30
+        vx, vy = _lc_pt(rm, a)
+        rot = 90 - a
+        verbs.append(f'<div class="lc-verb" style="left:{_lc_pct_x(vx)};top:{_lc_pct_y(vy)};transform:translate(-50%,-50%) rotate({_lc_f(rot)}deg)">{v}</div>')
+
+    ring_d = (f"M{_LC_CX - _LC_R2},{_LC_CY} A{_LC_R2},{_LC_R2} 0 0 1 {_LC_CX + _LC_R2},{_LC_CY} "
+              f"L{_LC_CX + _LC_R1},{_LC_CY} A{_LC_R1},{_LC_R1} 0 0 0 {_LC_CX - _LC_R1},{_LC_CY} Z")
+
+    eco_cards = "".join(f"""<div class="lc-eco-card">
+      <div class="lc-eco-label">{label}</div>
+      <div class="lc-eco-title">{title}</div>
+      <div class="lc-eco-items">{"".join(f'<span>{t}</span>' for t in items)}</div>
+    </div>""" for label, title, items in LIFECYCLE_ECO)
+
+    return f"""<section class="lc-section" id="lifecycle">
+  <div class="lc-inner">
+    <div class="lc-eyebrow">InfoBeans Oracle Assure</div>
+    <h2 class="lc-title">One connected lifecycle, five stages</h2>
+    <p class="lc-sub">Implement, test, release, adopt and assure &mdash; one platform, one Oracle Fusion context, AI working across every stage.</p>
+
+    <div class="lc-diagram">
+      <svg viewBox="0 0 1200 560" class="lc-svg" role="img" aria-label="The InfoBeans Oracle Assure lifecycle: implement, test, release, adopt, assure">
+        {"".join(wedges)}
+        <path d="{ring_d}" fill="var(--red)" />
+        <circle cx="{_LC_CX}" cy="{_LC_CY}" r="196" fill="var(--white)" />
+        <text x="{_LC_CX}" y="432" text-anchor="middle" class="lc-center-tag">INFOBEANS</text>
+        <text x="{_LC_CX}" y="480" text-anchor="middle" class="lc-center-word">Oracle</text>
+        <text x="{_LC_CX}" y="524" text-anchor="middle" class="lc-center-word">Assure</text>
+      </svg>
+      {"".join(labels)}
+      {"".join(verbs)}
+    </div>
+
+    <div class="lc-ai-strip">
+      <span>AI intelligence across every stage</span>
+      <span class="lc-ai-div"></span>
+      <span class="lc-ai-verbs">{" &middot; ".join(LIFECYCLE_VERBS)}</span>
+    </div>
+
+    <div class="lc-eco-grid">{eco_cards}</div>
+
+    <p class="lc-close">From implementation to every Oracle Fusion update &mdash; AI&#8209;assisted assurance with human governance.</p>
+  </div>
+</section>"""
+
+
+# ── "The product": tabbed solution switcher ─────────────────────────────────
+# Requested directly, pointing at two competitors' tab-selector +
+# colored-panel layouts as the visual bar to hit: a row of pill tabs above
+# one big color-coded panel (copy + CTA on the left, a browser-chrome-framed
+# screenshot on the right) instead of "The product"'s previous stacked
+# alternating rows. Visual PATTERN only -- no competitor logos, mascots, or
+# screenshots are used anywhere here; every screen inside the browser-chrome
+# frame is this site's own existing illustrative or real product image, with
+# the same honesty captions used everywhere else on this site.
+#
+# Panel colors are flat brand tokens, not gradients -- this site uses solid
+# color blocks everywhere else (proof/cta/tm bands, challenge cards); a
+# gradient card read as a generic templated "AI product" panel instead of
+# this site's own sharper, flatter language.
+PRODUCT_SOLUTIONS = [
+    dict(
+        key="c1", tab="Implementation Assurance",
+        eyebrow="Implementation Assurance",
+        title="One connected platform across your whole implementation",
+        desc="Requirements, configuration, testing and estimation read from the same Oracle taxonomy and hand off to each other automatically, instead of living in four disconnected tools and spreadsheets.",
+        stat=None, diagram=True, media=None,
+        media_cap="Illustrative program dashboard, not a shipped screen &mdash; representative of a mid-sized Fusion implementation, not a specific client.",
+        href="implementation/",
+    ),
+    dict(
+        key="c2", tab="Fusion Testing",
+        eyebrow="Fusion Testing",
+        title="Coverage planned, scripts pulled from the library first",
+        desc="We plan coverage against every Oracle pillar, then pull proven scripts from our library instead of writing from scratch. The suite runs overnight, and a broken locator gets fixed and held for review before the next run trusts it.",
+        stat=("60%", "overall testing effort reduction"), diagram=None,
+        media="assets/product-implementation-view.png",
+        media_cap="Product interface. Figures are representative of a mid-sized Fusion implementation rather than a specific client.",
+        href="implementation-testing/",
+    ),
+    dict(
+        key="c3", tab="Quarterly Release Validation",
+        eyebrow="Quarterly Release Validation",
+        title="Every release read and mapped before anyone opens a ticket",
+        desc="Every release gets read and mapped to the modules you actually run, not tested in the abstract. Your existing regression gets reused, not rewritten, and nothing reaches your users until it's signed off.",
+        stat=("70%", "faster release impact review"), diagram=None,
+        media="assets/product-release-validation-view.png",
+        media_cap="Illustrative. This screen is not built yet. It shows the direction the Release Validation product view is headed, not a shipped feature.",
+        href="release-validation/",
+    ),
+    dict(
+        key="c4", tab="FDD Generation",
+        eyebrow="FDD Generation",
+        title="Requirements in, a structured first draft out",
+        desc="Send us the requirements and get back a structured FDD on your own templates. Your SME reviews it line by line instead of drafting from a blank page, and every section traces back to the requirement it came from.",
+        stat=("85%", "faster first FDD draft"), diagram=None,
+        media="assets/variant-fdd-view.png",
+        media_cap="FDD Generation. In development &mdash; this screen shows the direction, not a shipped feature.",
+        href="fdd-generation/",
+    ),
+]
+
+
+def product_tabs(depth, rel):
+    """`rel`: build_site.py's rel(depth), passed in rather than imported to
+    keep this module's own no-self-import-of-build_site convention."""
+    r = rel(depth)
+    impl_dashboard = implementation_dashboard(
+        "Fusion SCM &amp; Procurement &mdash; Wave 2",
+        "On track",
+        [
+            ("Requirements", "done", "128/128 mapped"),
+            ("Build &amp; CRP", "done", "94% configured"),
+            ("Data Migration", "done", "Mock 3 of 3 complete"),
+            ("SIT", "active", "61% executed"),
+            ("UAT", "", "Starts Feb 10"),
+            ("Go-Live", "", "Targeted Mar 14"),
+        ],
+        [
+            ("128/128", "Requirements mapped"),
+            ("94%", "Configuration complete"),
+            ("61%", "SIT executed"),
+        ],
+    )
+    tabs = "".join(
+        f'<button type="button" class="pt-tab{" is-active" if i == 0 else ""}" data-target="pt-panel-{i}">{s["tab"]}</button>'
+        for i, s in enumerate(PRODUCT_SOLUTIONS)
+    )
+    panels = []
+    for i, s in enumerate(PRODUCT_SOLUTIONS):
+        stat_html = (
+            f'<div class="pt-panel-stat"><b>{s["stat"][0]}</b><span>{s["stat"][1]}</span></div>'
+            if s["stat"] else ""
+        )
+        if s["diagram"]:
+            media_inner, body_cls = impl_dashboard, "pt-browser-body"
+        else:
+            media_inner = f'<img src="{r}{s["media"]}" alt="{s["title"]}" loading="lazy" />'
+            body_cls = "pt-browser-body pt-browser-body-img"
+        panels.append(f"""<div class="pt-panel pt-panel-{s['key']}{' is-active' if i == 0 else ''}" id="pt-panel-{i}" role="tabpanel">
+      <div class="pt-panel-text">
+        <div class="pt-panel-eyebrow">{s['eyebrow']}</div>
+        <h3 class="pt-panel-title">{s['title']}</h3>
+        <p class="pt-panel-desc">{s['desc']}</p>
+        {stat_html}
+        <a class="pt-panel-cta" href="{r}{s['href']}">Explore this solution &rarr;</a>
+      </div>
+      <div class="pt-panel-media">
+        <div class="pt-browser-chrome">
+          <div class="pt-browser-bar"><span></span><span></span><span></span></div>
+          <div class="{body_cls}">{media_inner}</div>
+        </div>
+        <div class="pt-panel-cap">{s['media_cap']}</div>
+      </div>
+    </div>""")
+    return f'<div class="pt-tabs" role="tablist">{tabs}</div>\n    <div class="pt-panels">{"".join(panels)}</div>'
+
+
 def build_all(g):
     build, page_head, zone, cta = g["build"], g["page_head"], g["zone"], g["cta"]
     proof, security_teaser, icp = g["proof"], g["security_teaser"], g["icp"]
@@ -282,6 +530,18 @@ def build_all(g):
     # grid. Three of six genuinely have no measured figure -- see
     # LIFECYCLE_PROBLEMS' own note on this -- so those three render icon +
     # heading + desc only, same rule every stat on this site already follows.
+    #
+    # 2026-09-23: promoted from static/marketing/oracle-ai-site/variant-e/ --
+    # built and iterated there first (tabbed "The product", the lifecycle-arc
+    # diagram, the lead-capture hero), reviewed live, then ported into the
+    # real hub once settled. Superseded the 2026-09-22 "hero simplified to
+    # headline + subhead + one CTA" note above: the hero's single CTA is now
+    # a lead-capture form (email + "Talk to an expert"), and a lifecycle-arc
+    # diagram (lifecycle_diagram(), module level above) sits between "The
+    # problem" and "The product". Testimonials moved from directly after
+    # "The product" to just before the closing CTA band, so the lifecycle
+    # diagram has that slot instead. variant-e/ and build_variant_e.py are
+    # deleted post-promotion -- this is the only copy now.
     HUB_CHALLENGES = [
         ("warning", "Quarterly updates you can't skim",
          "An estimated 300+ documented changes in Oracle's 26C alone, across Financials, SCM and HCM before Procurement, Projects or Manufacturing are even counted. Read every readiness document by hand and you're doing this every quarter, indefinitely."),
@@ -297,56 +557,14 @@ def build_all(g):
          "One client's actual annual Fusion testing budget swing, tooling included, once two of their own people started running what used to need a much bigger team."),
     ]
 
-    # ── The four visuals for "The product" ──────────────────────────────────
-    # Implementation Assurance has no single overview screenshot to show (its
-    # five stages each have their own, on the Implementation page itself), so
-    # it keeps the conceptual flow diagram. Release Validation and FDD
-    # Generation are back on their original static illustrative screenshots,
-    # per explicit feedback that the drawn-diagram replacements weren't
-    # useful -- reverted, not iterated on further.
-    implementation_dashboard_html = implementation_dashboard(
-        "Fusion SCM &amp; Procurement &mdash; Wave 2",
-        "On track",
-        [
-            ("Requirements", "done", "128/128 mapped"),
-            ("Configuration", "done", "94% reviewed"),
-            ("Testing", "active", "61% executed"),
-            ("Go-live", "", "Targeted Mar 14"),
-        ],
-        [
-            ("128/128", "Requirements mapped"),
-            ("94%", "Configuration reviewed"),
-            ("61%", "Test coverage executed"),
-        ],
-    )
-
-    hub_feature_rows = "".join([
-        # Added 2026-09-22 as the first capability, ahead of the three
-        # shipped-screen rows below, per explicit request: lead with the
-        # umbrella (requirements through go-live, one taxonomy) rather than
-        # starting on testing alone.
-        feature_row("layers", "Implementation Assurance", "One connected platform across your whole implementation",
-            "Requirements, configuration, testing and estimation read from the same Oracle taxonomy and hand off to each other automatically, instead of living in four disconnected tools and spreadsheets.",
-            diagram=implementation_dashboard_html,
-            media_cap="Illustrative program dashboard, not a shipped screen &mdash; representative of a mid-sized Fusion implementation, not a specific client.",
-            link=("See all five stages", "implementation/")),
-        feature_row("play", "Fusion Testing", "Coverage planned, scripts pulled from the library first",
-            "We plan coverage against every Oracle pillar, then pull proven scripts from our library instead of writing from scratch. The suite runs overnight, and a broken locator gets fixed and held for review before the next run trusts it.",
-            stat=("60%", "overall testing effort reduction"),
-            media="assets/product-implementation-view.png",
-            media_cap="Product interface. Figures are representative of a mid-sized Fusion implementation rather than a specific client."),
-        feature_row("cycle", "Quarterly Release Validation", "Every release read and mapped before anyone opens a ticket",
-            "Every release gets read and mapped to the modules you actually run, not tested in the abstract. Your existing regression gets reused, not rewritten, and nothing reaches your users until it's signed off.",
-            stat=("70%", "faster release impact review"),
-            media="assets/product-release-validation-view.png",
-            media_cap="Illustrative. This screen is not built yet. It shows the direction the Release Validation product view is headed, not a shipped feature.",
-            reverse=True),
-        feature_row("doc", "FDD Generation", "Requirements in, a structured first draft out",
-            "Send us the requirements and get back a structured FDD on your own templates. Your SME reviews it line by line instead of drafting from a blank page, and every section traces back to the requirement it came from.",
-            stat=("85%", "faster first FDD draft"),
-            media="assets/variant-fdd-view.png",
-            media_cap="FDD Generation. In development &mdash; this screen shows the direction, not a shipped feature."),
-    ])
+    # "The product" -- promoted 2026-09-23 from static/marketing/oracle-ai-site/
+    # variant-e/build_variant_e.py into the real hub: a tabbed solution
+    # switcher (module-level product_tabs()/PRODUCT_SOLUTIONS above) replacing
+    # the four stacked alternating feature_row()s this section used to render.
+    # Implementation Assurance's conceptual dashboard is now a 6-stage version
+    # (Requirements/Build & CRP/Data Migration/SIT/UAT/Go-Live, modeled on a
+    # client's own phase table) instead of the original 4-stage one -- see
+    # product_tabs()'s own call to implementation_dashboard().
 
     # Category comparison, not a named-competitor one: this site's own rule
     # (see the module docstring) is that no competitor is named, so the two
@@ -413,15 +631,24 @@ def build_all(g):
 </div>
 """
 
+    # Hero CTA -- 2026-09-23, promoted from variant-e per direct feedback:
+    # the eyebrow line is gone outright, and the two-button CTA (book a call
+    # / scroll to product) is replaced by a lead-capture row (email + "Talk
+    # to an expert"), plus a lighter secondary link straight to the new
+    # lifecycle diagram. No local backend exists to receive this on this
+    # static site, same as every other CTA here (cta()'s own href already
+    # goes to the real https://infobeans.ai/contact) -- a plain GET form to
+    # that same real endpoint, honest about not silently "capturing" an
+    # email with nowhere for it to go.
     hub = f"""<section class="hero-section hero-min">
   <div class="hero-min-inner">
-    <div class="hero-min-eyebrow">InfoBeans Oracle Assure for Oracle Fusion</div>
     <h1 class="hero-title hero-title-fit">From requirements to go&#8209;live&nbsp;to <strong>every release after it</strong></h1>
     <p class="hub-sub">One platform for your whole Oracle Fusion program &mdash; requirements, FDDs, configuration and testing through go&#8209;live, then every quarterly release after it, without starting over each time.</p>
-    <div class="hero-min-actions">
-      <a href="contact/" class="btn btn-red hero-min-cta">Book a working session</a>
-      <a href="#product" class="btn btn-outline hero-min-secondary">See what we've built</a>
-    </div>
+    <form class="lead-form" action="https://infobeans.ai/contact" method="get">
+      <input type="email" name="email" class="lead-input" placeholder="Work email" required />
+      <button type="submit" class="btn btn-red lead-submit">Talk to an expert</button>
+    </form>
+    <a href="#lifecycle" class="lead-secondary">See Oracle Assure in action &darr;</a>
   </div>
 </section>
 
@@ -433,14 +660,15 @@ def build_all(g):
   </div>
 </section>
 
+{lifecycle_diagram()}
+
 <section class="offer-zone hub-product" id="product">
   <div class="section-inner">
     {zone("The product", "One platform, connected end to end", "Execution progress, release impact and FDD generation, shown against the actual product where one exists.")}
-    {hub_feature_rows}
+    {product_tabs(0, g["rel"])}
   </div>
 </section>
 
-{testimonials(0, exclude_tag="security")}
 {proof(0)}
 {security_teaser(0)}
 
@@ -452,6 +680,8 @@ def build_all(g):
   </div>
   <div class="stats-note">Counted directly from the platform's own taxonomy, module registry and knowledge base. These are coverage figures, not outcome claims.</div>
 </section>
+
+{testimonials(0, exclude_tag="security")}
 
 {cta("Bring us your next Oracle Fusion milestone",
      "A release, a go-live, or a stack of requirements to turn into an FDD. We'll show you what we'd actually do with it, on a call, inside a week.",
