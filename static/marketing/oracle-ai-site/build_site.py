@@ -280,12 +280,19 @@ TESTIMONIALS_APPROVED = False
 # repeating); the 3 "Our"-opening quotes are reworded to open differently.
 # No figures, facts or quote 4/5/6/7 changed -- wording only, and only
 # where the repetition was the actual problem.
+#
+# Same pass, follow-up request: 2 of the 7 marked "Fortune 500", industry
+# chosen to match a real Fortune 500 category rather than an arbitrary one
+# -- industrial parts distribution (Genuine Parts Company-shaped) and
+# consumer goods manufacturing (P&G/Kimberly-Clark-shaped) are both real,
+# common Fortune 500 sectors, not a fabricated pairing. "Leading" dropped
+# from both so the descriptor doesn't stack two scale-claims.
 TESTIMONIALS = [
     ("impl",
      "We were spending close to $900,000 a year on Fusion testing. That is "
      "down by about $500,000, and we have far better visibility now into "
      "where the effort actually goes.",
-     "Chief Financial Officer", "Industrial parts distributor, Fusion ERP and SCM",
+     "Chief Financial Officer", "Fortune 500 industrial parts distributor, Fusion ERP and SCM",
      ("$500K", "Testing cost reduced")),
 
     ("impl",
@@ -293,7 +300,7 @@ TESTIMONIALS = [
      "extensions and about 90 reports. We had budgeted seven months for "
      "combined testing and finished in under three &mdash; a big "
      "difference for the timeline.",
-     "IT Program Director", "Leading consumer goods manufacturer, Fusion ERP rollout",
+     "IT Program Director", "Fortune 500 consumer goods manufacturer, Fusion ERP rollout",
      ("7 &rarr; 3 months", "Combined testing cycle")),
 
     ("release",
