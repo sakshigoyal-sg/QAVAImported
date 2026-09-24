@@ -288,15 +288,69 @@ def golive_timeline(eyebrow, title, sub, stages):
 # Values are representative, same convention as every other illustrative
 # screen on this site (e.g. product-release-validation-view.png's caption) --
 # never presented as one specific client's real program.
+# 2026-09-24: the flat single-row-of-6 tracker (previous pass) read as
+# "too small"/cramped -- direct feedback asked for a curved arc track
+# instead of a straight line. Node positions below are 6 points sampled at
+# t=0,.2,.4,.6,.8,1 along a quadratic Bezier (P0=(30,90) P1=(300,20)
+# P2=(570,90) in a 600x260 viewBox) -- a shallow "rainbow" arc, still read
+# left to right in stage order.
+#
+# Labels alternate two rows (_IMPL_ARC_LABEL_Y, near/far) rather than
+# sitting directly under each node. That does NOT create more room between
+# ADJACENT stages (index i and i+1 are still ~18% of the width apart,
+# same as a flat row) -- a first pass that assumed it did still rendered
+# neighboring labels overlapping. What actually prevents the collision is
+# the two rows being far enough apart VERTICALLY (57.7% vs 84.6%, ~27% of
+# the box) that adjacent labels' text never occupies the same vertical
+# band even though their bounding boxes overlap horizontally -- the
+# viewBox is 260 tall rather than 200 specifically to fit that gap
+# comfortably below the arc. This is an ordinary staggered/zigzag timeline
+# label technique, not specific to the curve.
+_IMPL_ARC_NODES = [
+    (5.0, 34.6), (23.0, 26.0), (41.0, 21.7),
+    (59.0, 21.7), (77.0, 26.0), (95.0, 34.6),
+]
+_IMPL_ARC_SEGMENTS = [
+    (30, 90, 138, 67.6), (138, 67.6, 246, 56.4), (246, 56.4, 354, 56.4),
+    (354, 56.4, 462, 67.6), (462, 67.6, 570, 90),
+]
+_IMPL_ARC_LABEL_Y = [57.7, 84.6, 57.7, 84.6, 57.7, 84.6]
+
+
 def implementation_dashboard(project_name, status, stages, metrics):
-    """`stages`: list of (label, state, detail) where state is "done",
-    "active" or "" (upcoming). `metrics`: list of (number, label)."""
-    stages_html = "".join(
-        f'<div class="impl-dash-stage{" is-" + state if state else ""}">'
-        f'<span class="impl-dash-stage-dot"></span>'
-        f'<div class="impl-dash-stage-label">{label}</div>'
-        f'<div class="impl-dash-stage-detail">{detail}</div>'
-        f'</div>'
+    """`stages`: exactly 6 (label, state, detail) tuples -- state is "done",
+    "active" or "" (upcoming) -- positioned along the fixed 6-node arc
+    above. `metrics`: list of (number, label)."""
+    nodes_html, labels_html = [], []
+    n = len(stages)
+    for i, (label, state, detail) in enumerate(stages):
+        nx, ny = _IMPL_ARC_NODES[i]
+        cls = " is-" + state if state else ""
+        nodes_html.append(f'<div class="impl-dash-arc-node{cls}" style="left:{nx}%;top:{ny}%"></div>')
+        if i == 0:
+            tx, align = "0%", "left"
+        elif i == n - 1:
+            tx, align = "-100%", "right"
+        else:
+            tx, align = "-50%", "center"
+        labels_html.append(f"""<div class="impl-dash-arc-label" style="left:{nx}%;top:{_IMPL_ARC_LABEL_Y[i]}%;transform:translateX({tx});text-align:{align}">
+      <div class="impl-dash-stage-label">{label}</div>
+      <div class="impl-dash-stage-detail">{detail}</div>
+    </div>""")
+    segs_html = "".join(
+        f'<path class="impl-dash-arc-seg{" is-done" if stages[i + 1][1] == "done" else ""}" d="M{x0},{y0} L{x1},{y1}" />'
+        for i, (x0, y0, x1, y1) in enumerate(_IMPL_ARC_SEGMENTS)
+    )
+    # Phone-only fallback: below ~480px the arc's own card content shrinks
+    # to a point where any two absolutely-positioned labels' text collides
+    # regardless of alternating rows (confirmed live, not a guess) -- a
+    # plain flowed list is genuinely more robust there than tighter percent
+    # math, so it renders both and CSS toggles which one shows.
+    list_html = "".join(
+        f'<div class="impl-dash-list-row{" is-" + state if state else ""}">'
+        f'<span class="impl-dash-list-dot"></span>'
+        f'<div><div class="impl-dash-stage-label">{label}</div>'
+        f'<div class="impl-dash-stage-detail">{detail}</div></div></div>'
         for label, state, detail in stages
     )
     metrics_html = "".join(
@@ -312,7 +366,14 @@ def implementation_dashboard(project_name, status, stages, metrics):
         </div>
         <div class="impl-dash-status">{status}</div>
       </div>
-      <div class="impl-dash-stages">{stages_html}</div>
+      <div class="impl-dash-stages">
+        <div class="impl-dash-arc-wrap">
+          <svg class="impl-dash-arc-svg" viewBox="0 0 600 260" preserveAspectRatio="none">{segs_html}</svg>
+          {"".join(nodes_html)}
+          {"".join(labels_html)}
+        </div>
+        <div class="impl-dash-list">{list_html}</div>
+      </div>
       <div class="impl-dash-metrics">{metrics_html}</div>
     </div>"""
 

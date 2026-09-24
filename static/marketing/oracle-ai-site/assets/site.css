@@ -2469,41 +2469,62 @@ section.offer-zone.hub-product { padding-bottom: 56px; }
   font-size: 11.5px; font-weight: 600; color: var(--green); background: var(--green-soft);
   padding: 5px 12px; border-radius: 100px; white-space: nowrap; flex-shrink: 0;
 }
-.impl-dash-stages {
-  /* Single row of 6, not 3x2 -- direct feedback that two visually separate
-     rows read as a broken track rather than one continuous program. Each
-     stage's own ::before connector now forms one unbroken line across all
-     6, done stages red and the rest var(--border), same as before. */
-  display: grid; grid-template-columns: repeat(6, 1fr); gap: 0;
-  padding-bottom: 22px; margin-bottom: 22px; border-bottom: 1px solid var(--border);
-  position: relative;
-}
-.impl-dash-stage { position: relative; text-align: center; padding-top: 22px; }
-.impl-dash-stage::before {
-  content: ""; position: absolute; top: 5px; left: -50%; width: 100%; height: 2px;
-  background: var(--border);
-}
-.impl-dash-stage:first-child::before { display: none; }
-.impl-dash-stage.is-done::before { background: var(--red); }
-.impl-dash-stage-dot {
-  position: absolute; top: 0; left: 50%; transform: translateX(-50%);
-  width: 11px; height: 11px; border-radius: 50%;
+.impl-dash-stages { padding-bottom: 22px; margin-bottom: 22px; border-bottom: 1px solid var(--border); }
+/* Curved arc track, not a straight line or the earlier 3x2 grid -- direct
+   feedback that the straight single row still read "too small"/cramped.
+   aspect-ratio locks the box to the 600x260 viewBox's own proportions so
+   every node/label's percentage position lines up with the SVG arc under
+   it at any card width, same percentage-overlay convention the lifecycle
+   diagram already uses and for the same reason (a px-positioned sibling
+   div does not scale with a responsive SVG; percentages do). 260, not
+   200, tall specifically to give the two label rows below room to clear
+   each other -- see pages.py's own note on why the rows being tied to
+   each node's own arc height, not just the alternation, is what actually
+   prevents adjacent labels colliding. */
+.impl-dash-arc-wrap { position: relative; width: 100%; aspect-ratio: 600 / 260; }
+.impl-dash-arc-svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.impl-dash-arc-seg { stroke: var(--border); stroke-width: 3; fill: none; }
+.impl-dash-arc-seg.is-done { stroke: var(--red); }
+.impl-dash-arc-node {
+  position: absolute; width: 11px; height: 11px; border-radius: 50%;
   background: var(--pure-white); border: 2px solid var(--border);
+  transform: translate(-50%, -50%);
 }
-.impl-dash-stage.is-done .impl-dash-stage-dot { background: var(--red); border-color: var(--red); }
-.impl-dash-stage.is-active .impl-dash-stage-dot { border-color: var(--red); box-shadow: 0 0 0 3px var(--red-bg); }
-.impl-dash-stage-label { font-size: 11px; font-weight: 600; color: var(--text); padding: 0 2px; }
-.impl-dash-stage-detail { font-size: 9.5px; font-weight: 400; color: var(--text-2); margin-top: 2px; padding: 0 2px; }
+.impl-dash-arc-node.is-done { background: var(--red); border-color: var(--red); }
+.impl-dash-arc-node.is-active { border-color: var(--red); box-shadow: 0 0 0 3px var(--red-bg); }
+/* Labels alternate two rows ~27% of the box apart (see pages.py's
+   _IMPL_ARC_LABEL_Y) -- vertical clearance is what keeps adjacent labels
+   from colliding, not the horizontal gap between them (still ~18% of the
+   width, same as a flat row). Width is generous (112px) since it's fine
+   for a label's bounding box to horizontally overlap its neighbor's --
+   they're never in the same vertical band. */
+.impl-dash-arc-label { position: absolute; width: 112px; }
+/* Base rule, not scoped to .impl-dash-arc-label -- .impl-dash-list (the
+   phone fallback below) reuses these same two classes and needs the same
+   colors; without an unscoped rule they fell back to the dark panel's own
+   white body text, invisible on this white card (caught live). */
+.impl-dash-stage-label { font-size: 11px; font-weight: 600; color: var(--text); }
+.impl-dash-stage-detail { font-size: 9.5px; font-weight: 400; color: var(--text-2); margin-top: 2px; }
+/* Phone fallback (confirmed live, not a guess): below ~480px the card is
+   narrow enough that even the staggered rows' text collides -- verified
+   both same-row pairs (box width > the row's own spacing) and adjacent
+   different-row pairs (insufficient vertical clearance at that height).
+   Rather than chase ever-smaller percent math, .impl-dash-list is a
+   plain flowed list pages.py renders alongside the arc; only one of the
+   two is ever visible at a given width. */
+.impl-dash-list { display: none; }
+@media (max-width: 480px) {
+  .impl-dash-arc-wrap { display: none; }
+  .impl-dash-list { display: flex; flex-direction: column; gap: 14px; }
+  .impl-dash-list-row { display: flex; align-items: flex-start; gap: 10px; }
+  .impl-dash-list-dot { flex-shrink: 0; margin-top: 4px; width: 9px; height: 9px; border-radius: 50%; background: var(--pure-white); border: 2px solid var(--border); }
+  .impl-dash-list-row.is-done .impl-dash-list-dot { background: var(--red); border-color: var(--red); }
+  .impl-dash-list-row.is-active .impl-dash-list-dot { border-color: var(--red); box-shadow: 0 0 0 3px var(--red-bg); }
+}
 .impl-dash-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
 .impl-dash-metric-num { font-size: 20px; font-weight: 700; color: var(--text); letter-spacing: -.01em; }
 .impl-dash-metric-label { font-size: 11px; font-weight: 400; color: var(--text-2); margin-top: 3px; line-height: 1.4; }
-@media (max-width: 640px) {
-  .impl-dash-stages { grid-template-columns: repeat(3, 1fr); row-gap: 24px; }
-  .pt-panel .impl-dash-stage:nth-child(3n+1)::before { display: none; }
-}
 @media (max-width: 460px) {
-  .impl-dash-stages { grid-template-columns: repeat(2, 1fr); row-gap: 24px; }
-  .impl-dash-stage::before { display: none; }
   .impl-dash-metrics { grid-template-columns: 1fr; text-align: center; }
 }
 
