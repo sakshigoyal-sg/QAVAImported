@@ -200,7 +200,7 @@ GOLIVE_STAGES = [
         "Go/no go on gut feel; rollback never rehearsed",
     ]),
     dict(icon="bau", tone="red", name="Run BAU", headline="Small changes, wide impact", items=[
-        "One approval rule or ledger change touches dozens of flows",
+        "One rule change can ripple across dozens of flows.",
         "Configuration drifts from what was signed off",
         "Integrations break silently after a patch",
         "Documentation outdated a week after it's written",
