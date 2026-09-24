@@ -2375,27 +2375,45 @@ section.offer-zone.hub-product { padding-bottom: 56px; }
   .lc-diagram { aspect-ratio: 1200/720; }
 }
 
-/* ── Challenge grid (icon + heading + desc) ───────────────────────────────
-   2026-09-23: dropped the pulled-out .challenge-stat number per direct
-   feedback (only 3 of 6 cards carried one, reading as unfinished) and
-   redesigned the card head so the icon sits inline with its heading
-   instead of anchoring a now-empty top-right corner. */
-.challenge-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 6px; }
-.challenge-card {
+/* ── Go-live challenge table (Before/After go-live comparison) ────────────
+   2026-09-24: replaces the earlier .challenge-grid icon+heading+desc cards
+   -- same six pain points, now read against the four lifecycle stages
+   either side of go-live instead of an unordered grid. Card scrolls
+   horizontally below its own min-width rather than reflowing to fewer
+   columns -- the go-live divider only means something with all four stages
+   visible in one row. */
+.gl-scroll { overflow-x: auto; margin-top: 6px; }
+.gl-card {
+  min-width: 760px; box-sizing: border-box;
   background: var(--pure-white); border: 1px solid var(--border);
-  border-radius: var(--radius-md); padding: 26px 24px;
+  border-radius: var(--radius-md); padding: 28px 24px;
+  box-shadow: 0 2px 4px rgba(0,0,0,.04), 0 4px 6px rgba(0,0,0,.03);
 }
-.challenge-card-head { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
-.challenge-icon {
-  width: 40px; height: 40px; border-radius: 10px;
+.gl-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); position: relative; }
+.gl-divider { position: absolute; left: 50%; top: -8px; bottom: -8px; border-left: 1.5px dashed var(--red); }
+.gl-golive-pill {
+  position: absolute; left: 50%; top: -20px; transform: translateX(-50%);
+  background: var(--red); color: var(--pure-white); font: 600 11px 'Lexend', sans-serif;
+  letter-spacing: 1.5px; padding: 4px 10px; border-radius: 9999px;
+}
+.gl-phase-label { font-size: 11px; font-weight: 400; letter-spacing: 2px; color: var(--text-2); padding: 4px 0 16px; grid-row: 1; }
+.gl-phase-before { grid-column: 1 / span 2; }
+.gl-phase-after { grid-column: 3 / span 2; padding-left: 20px; }
+.gl-col { display: flex; flex-direction: column; gap: 14px; padding-right: 16px; }
+.gl-col-after-first { padding: 0 16px 0 20px; }
+.gl-col-last { padding-left: 4px; padding-right: 0; }
+.gl-col-head { display: flex; align-items: center; gap: 10px; }
+.gl-icon {
+  width: 32px; height: 32px; border-radius: 8px; flex-shrink: 0;
   background: var(--red-bg); color: var(--red);
-  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
 }
-.challenge-icon svg { width: 20px; height: 20px; }
-.challenge-title { font-size: 15.5px; font-weight: 600; color: var(--text); line-height: 1.35; }
-.challenge-desc { font-size: 13.5px; font-weight: 300; color: var(--text-2); line-height: 1.65; }
-@media (max-width: 860px) { .challenge-grid { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 560px) { .challenge-grid { grid-template-columns: 1fr; } }
+.gl-icon svg { width: 18px; height: 18px; }
+.gl-col-heading { display: flex; flex-direction: column; }
+.gl-num { font-size: 11px; font-weight: 500; letter-spacing: 1px; color: var(--text-2); }
+.gl-title { font-size: 16px; font-weight: 600; color: var(--text); }
+.gl-items { display: flex; flex-direction: column; gap: 8px; }
+.gl-item { font-size: 14px; font-weight: 400; line-height: 1.4; color: var(--text); padding: 8px 12px; background: var(--gray-bg); border-radius: 6px; }
 
 /* ── Conceptual diagrams (row-diagram wraps the Implementation dashboard) ── */
 .row-diagram {

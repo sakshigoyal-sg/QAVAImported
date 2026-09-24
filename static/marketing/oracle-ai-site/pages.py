@@ -152,39 +152,70 @@ def problem_grid(items):
     return f'<div class="problem-grid">{cards}</div>'
 
 
-# ── Challenge grid (icon + heading + desc) ─────────────────────────────────
-# Modeled on a competitor's "lifecycle challenges" grid the user pointed to.
-# 2026-09-23: the pulled-out big-digit stat (originally on 3 of the 6 cards)
-# was dropped per direct feedback -- three cards carrying a bold red number
-# and three not made the grid read as unevenly finished rather than six
-# considered cards, and the icon/number pairing at the top of a card sat
-# slightly off from the heading beneath it. The real figures those three
-# cards used to headline (51, ~24, $500K) aren't lost -- they're still
-# stated in the card's own body copy, same as LIFECYCLE_PROBLEMS already
-# does for the identical six facts on the Implementation page. Card header
-# is now icon + heading side by side, which also reads more consistently as
-# a matched pair regardless of whether the card behind it has a number.
-CHALLENGE_ICONS = {
-    "warning": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/><path d="M12 9v4M12 17h.01"/></svg>',
-    "link": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>',
-    "eye": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>',
-    "dollar": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1v22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>',
-    "ripple": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2"/><path d="M12 2a10 10 0 0 1 0 20M12 6a6 6 0 0 1 0 12"/></svg>',
+# ── Go-live challenge table (Before/After go-live comparison) ──────────────
+# Replaces the earlier flat challenge_grid()/HUB_CHALLENGES icon+heading+desc
+# grid, 2026-09-24, ported from a design canvas reviewed and refined directly
+# with the client ("Lifecycle Section.html"): the same six pain points, now
+# organized against the four lifecycle stages either side of go-live instead
+# of an unordered grid, so the reader sees risk *shift* rather than a list of
+# unrelated problems. Content is the design's own wording, not restated.
+GOLIVE_ICONS = {
+    "implement": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21v-7"/><path d="M4 10V3"/><path d="M12 21v-9"/><path d="M12 8V3"/><path d="M20 21v-5"/><path d="M20 12V3"/><path d="M2 14h4"/><path d="M10 8h4"/><path d="M18 16h4"/></svg>',
+    "validate": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>',
+    "bau": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>',
+    "evolve": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 3v6h-6"/></svg>',
 }
 
+GOLIVE_STAGES = [
+    ("implement", "01", "Implement", [
+        "Configuration errors found late in testing",
+        "Custom reports and extensions break silently",
+    ]),
+    ("validate", "02", "Validate", [
+        "Manual testing can't keep pace",
+        "Integrations fail after patches, not before",
+    ]),
+    ("bau", "03", "Run BAU", [
+        "Small BAU changes ripple downstream",
+        "Configuration drifts from what was approved",
+        "Documentation goes stale",
+    ]),
+    ("evolve", "04", "Evolve with releases", [
+        "Quarterly and monthly updates too large to review",
+        "Release impact unclear until something breaks",
+        "Regression cycles take weeks",
+        "New features go unadopted",
+    ]),
+]
 
-def challenge_grid(items):
-    """`items`: list of (icon_key, title, desc)."""
-    cards = "".join(
-        f'<div class="challenge-card">'
-        f'<div class="challenge-card-head">'
-        f'<div class="challenge-icon">{CHALLENGE_ICONS.get(icon, ICONS.get(icon, ""))}</div>'
-        f'<div class="challenge-title">{title}</div>'
-        f'</div>'
-        f'<div class="challenge-desc">{desc}</div></div>'
-        for icon, title, desc in items
-    )
-    return f'<div class="challenge-grid">{cards}</div>'
+
+def golive_challenge_table(stages):
+    """`stages`: list of (icon_key, number, title, items[]). Renders the
+    four-column Before/After go-live comparison card with a centered
+    go-live divider, matching the imported design 1:1."""
+    n = len(stages)
+    cols = []
+    for i, (icon, num, title, items) in enumerate(stages):
+        extra = " gl-col-after-first" if i == 2 else (" gl-col-last" if i == n - 1 else "")
+        items_html = "".join(f'<div class="gl-item">{t}</div>' for t in items)
+        cols.append(f"""<div class="gl-col{extra}">
+      <div class="gl-col-head">
+        <div class="gl-icon">{GOLIVE_ICONS[icon]}</div>
+        <div class="gl-col-heading"><span class="gl-num">{num}</span><span class="gl-title">{title}</span></div>
+      </div>
+      <div class="gl-items">{items_html}</div>
+    </div>""")
+    return f"""<div class="gl-scroll">
+  <div class="gl-card">
+    <div class="gl-grid">
+      <div class="gl-divider"></div>
+      <div class="gl-golive-pill">Go-live</div>
+      <div class="gl-phase-label gl-phase-before">Before go-live</div>
+      <div class="gl-phase-label gl-phase-after">After go-live</div>
+      {"".join(cols)}
+    </div>
+  </div>
+</div>"""
 
 
 # ── Conceptual dashboard (drawn, not photographed) ─────────────────────────
@@ -567,21 +598,6 @@ def build_all(g):
     # "The product" to just before the closing CTA band, so the lifecycle
     # diagram has that slot instead. variant-e/ and build_variant_e.py are
     # deleted post-promotion -- this is the only copy now.
-    HUB_CHALLENGES = [
-        ("warning", "Quarterly updates you can't skim",
-         "An estimated 300+ documented changes in Oracle's 26C alone, across Financials, SCM and HCM before Procurement, Projects or Manufacturing are even counted. Read every readiness document by hand and you're doing this every quarter, indefinitely."),
-        ("link", "Integrations, one patch from breaking",
-         "A typical Fusion implementation runs around two dozen real integration touchpoints. One release changes an API shape and you find out when the integration fails, not before."),
-        ("check", "Configuration that drifts between exports, not environments",
-         "Nobody keeps two workbook versions side by side by hand. A gap between what was reviewed and what shipped usually surfaces in testing, if it surfaces at all."),
-        ("ripple", "Every &ldquo;small&rdquo; change ripples further than expected",
-         "A new approval rule or a changed ledger segment touches more downstream tests than whoever made the change usually realizes at the time."),
-        ("eye", "Documentation that's accurate on the day it's written",
-         "Requirements, FDDs and test cases drift out of sync as scope changes, unless something keeps the link between them alive on its own."),
-        ("dollar", "A real client's real number, not a projection",
-         "One client's actual annual Fusion testing budget swing, tooling included, once two of their own people started running what used to need a much bigger team."),
-    ]
-
     # "The product" -- promoted 2026-09-23 from static/marketing/oracle-ai-site/
     # variant-e/build_variant_e.py into the real hub: a tabbed solution
     # switcher (module-level product_tabs()/PRODUCT_SOLUTIONS above) replacing
@@ -682,8 +698,8 @@ def build_all(g):
 
 <section class="offer-zone hub-challenge" style="background:var(--gray-bg)">
   <div class="section-inner">
-    {zone("The problem", "Oracle Fusion doesn't stop changing after go-live", "From brittle scripts to configuration drift &mdash; these aren't edge cases. They're the ordinary weekly shape of running Fusion.")}
-    {challenge_grid(HUB_CHALLENGES)}
+    {zone("The challenge", "Challenges most Oracle Fusion customers face", "Risk doesn't end at go-live. It shifts &mdash; from configuration and integrations to BAU changes and every Oracle release.")}
+    {golive_challenge_table(GOLIVE_STAGES)}
     <p class="prose" style="margin-top:18px"><a href="release-advisory/" class="inline-link">Read our 26C Release Advisory &rarr;</a></p>
   </div>
 </section>
