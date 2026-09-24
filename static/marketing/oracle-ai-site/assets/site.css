@@ -2172,27 +2172,47 @@ section { padding: var(--band-y) var(--band-x); }
 }
 
 /* ── Hero lead-capture row ─────────────────────────────────────────────────
-   2026-09-23, promoted from variant-e: replaces the old two-button CTA
-   (.hero-min-actions/.hero-min-cta/.hero-min-secondary, both removed --
-   .hero-min was the only consumer) with an email field + one primary
-   action, matching the old actions row's own layout rhythm (flex, centered,
-   gap:14px, margin-top:32px). No local backend exists to receive this on
-   this static site, same as every other CTA here (cta()'s own href goes to
-   the real https://infobeans.ai/contact) -- a plain GET form to that same
-   real endpoint, honest about not silently "capturing" an email with
-   nowhere for it to go. */
-.lead-form { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 32px; }
-.lead-input {
-  font-family: inherit; font-size: 15px; color: var(--text); background: var(--pure-white);
-  border: 1px solid var(--border); border-radius: var(--radius); padding: 15px 18px; width: 280px; max-width: 100%;
+   2026-09-23, promoted from variant-e, replacing the old two-button CTA.
+   No local backend exists to receive this on this static site, same as
+   every other CTA here (cta()'s own href goes to the real
+   https://infobeans.ai/contact) -- a plain GET form to that same real
+   endpoint, honest about not silently "capturing" an email with nowhere
+   for it to go.
+
+   2026-09-24, redesigned per direct feedback ("more aesthetic"): input and
+   button were two separate floating boxes with a gap between them, each
+   with their own border/shadow -- now one joined "pill" control (shared
+   border + single shadow on the outer .lead-form, no border/radius on the
+   input itself, an inset mail icon), matching how a single considered
+   control reads rather than two adjacent form fields. Still --radius, not
+   rounded -- this site's geometric language (see CLAUDE.md's own design
+   table) stays, only the joinery changed. */
+.lead-form {
+  display: flex; flex-wrap: wrap; max-width: 480px; margin: 32px auto 0;
+  background: var(--pure-white); border: 1px solid var(--border); border-radius: var(--radius-md);
+  box-shadow: 0 2px 4px rgba(0,0,0,.05), 0 10px 24px rgba(0,0,0,.06);
+  overflow: hidden; transition: border-color .15s ease, box-shadow .15s ease;
 }
-.lead-input:focus { outline: none; border-color: var(--red); }
-.lead-submit { padding: 15px 28px; font-size: 15px; font-weight: 500; box-shadow: 0 10px 24px rgba(234,27,61,.22); }
+.lead-form:focus-within { border-color: var(--red); box-shadow: 0 2px 4px rgba(0,0,0,.05), 0 10px 24px rgba(234,27,61,.16); }
+.lead-field { position: relative; display: flex; align-items: center; flex: 1 1 220px; }
+.lead-field-icon { position: absolute; left: 16px; width: 17px; height: 17px; color: var(--text-2); pointer-events: none; }
+.lead-input {
+  width: 100%; font-family: inherit; font-size: 15px; color: var(--text); background: transparent;
+  border: none; padding: 16px 18px 16px 44px;
+}
+.lead-input:focus { outline: none; }
+.lead-submit { flex: 0 0 auto; border-radius: 0; box-shadow: none; padding: 16px 26px; font-size: 15px; font-weight: 500; white-space: nowrap; }
 .lead-secondary { display: inline-block; margin-top: 18px; font-size: 13.5px; font-weight: 500; color: var(--text-2); text-decoration: none; }
 .lead-secondary:hover { color: var(--red); text-decoration: none; }
 @media (max-width: 480px) {
-  .lead-input { width: 100%; }
-  .lead-submit { width: 100%; justify-content: center; }
+  /* .lead-field's flex-basis:220px is a MAIN-AXIS basis -- once the form
+     flips to column, that axis is vertical, so the field was stretching
+     to fill the column's height instead of just wrapping its own content.
+     flex:none here removes the grow/shrink/basis entirely for the stacked
+     layout. */
+  .lead-form { flex-direction: column; max-width: 100%; }
+  .lead-field { flex: none; }
+  .lead-submit { width: 100%; justify-content: center; border-top: 1px solid var(--border); }
 }
 
 /* ── "The product": tabbed solution switcher ───────────────────────────────
