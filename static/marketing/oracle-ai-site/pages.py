@@ -152,67 +152,103 @@ def problem_grid(items):
     return f'<div class="problem-grid">{cards}</div>'
 
 
-# ── Go-live challenge table (Before/After go-live comparison) ──────────────
-# Replaces the earlier flat challenge_grid()/HUB_CHALLENGES icon+heading+desc
-# grid, 2026-09-24, ported from a design canvas reviewed and refined directly
-# with the client ("Lifecycle Section.html"): the same six pain points, now
-# organized against the four lifecycle stages either side of go-live instead
-# of an unordered grid, so the reader sees risk *shift* rather than a list of
-# unrelated problems. Content is the design's own wording, not restated.
+# ── Go-live challenge timeline (5-stage, Before/Cutover/After) ─────────────
+# Replaces the 4-column gl-* comparison table, 2026-09-24, ported from a
+# second design-canvas iteration ("Lifecycle Section.html", v2): splits the
+# old "Validate" stage into "Testing" and its own "Cutover" stage sitting
+# exactly at the go-live boundary, and adds a closing "the real test" callout
+# ("month-end close, weeks later, is the first true end-to-end run") that
+# came directly out of a go-live-challenges content pass. Content is the
+# design's own wording throughout, not restated.
 GOLIVE_ICONS = {
-    "implement": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21v-7"/><path d="M4 10V3"/><path d="M12 21v-9"/><path d="M12 8V3"/><path d="M20 21v-5"/><path d="M20 12V3"/><path d="M2 14h4"/><path d="M10 8h4"/><path d="M18 16h4"/></svg>',
-    "validate": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>',
-    "bau": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>',
-    "evolve": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 3v6h-6"/></svg>',
+    "implement": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21v-7"/><path d="M4 10V3"/><path d="M12 21v-9"/><path d="M12 8V3"/><path d="M20 21v-5"/><path d="M20 12V3"/><path d="M2 14h4"/><path d="M10 8h4"/><path d="M18 16h4"/></svg>',
+    "testing": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h6v3H9z"/><path d="M15 5h3v16H6V5h3"/><path d="m9 14 2 2 4-4"/></svg>',
+    "cutover": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/></svg>',
+    "bau": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>',
+    "evolve": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 3v6h-6"/></svg>',
 }
 
+# `tone`: "dark" (before go-live) | "golive" (the cutover stage itself,
+# always the 3rd of 5) | "red" (after go-live). Drives both the timeline
+# node's fill/outline and that column's item-bullet color.
 GOLIVE_STAGES = [
-    ("implement", "01", "Implement", [
-        "Configuration errors found late in testing",
-        "Custom reports and extensions break silently",
+    dict(icon="implement", tone="dark", name="Implement", headline="Designed right, built wrong", items=[
+        "Configuration doesn't match the approved design",
+        "Data migration cycles repeat on every reconciliation gap",
+        "Requirements, FDDs and test cases fall out of sync",
+        "Reports, extensions and integrations validated too late",
     ]),
-    ("validate", "02", "Validate", [
-        "Manual testing can't keep pace",
-        "Integrations fail after patches, not before",
+    dict(icon="testing", tone="dark", name="Testing &middot; SIT, E2E, UAT", headline="Testing becomes the bottleneck", items=[
+        "Weeks spent writing test cases by hand",
+        "Manual execution across SIT, E2E and UAT cycles",
+        "Business users pulled from day jobs for UAT",
+        "No traceability from requirement to test result",
     ]),
-    ("bau", "03", "Run BAU", [
-        "Small BAU changes ripple downstream",
-        "Configuration drifts from what was approved",
-        "Documentation goes stale",
+    dict(icon="cutover", tone="golive", name="Cutover", headline="Signed off by the date, not by readiness", items=[
+        "Opening balances don't tie out until cutover weekend",
+        "Mock cutover never rehearsed end to end under a clock",
+        "Access and SoD conflicts surface days before go-live",
+        "Go/no-go on gut feel; rollback never rehearsed",
     ]),
-    ("evolve", "04", "Evolve with releases", [
-        "Quarterly and monthly updates too large to review",
-        "Release impact unclear until something breaks",
-        "Regression cycles take weeks",
-        "New features go unadopted",
+    dict(icon="bau", tone="red", name="Run BAU", headline="Small changes, wide impact", items=[
+        "One approval rule or ledger change touches dozens of flows",
+        "Configuration drifts from what was signed off",
+        "Integrations break silently after a patch",
+        "Documentation outdated a week after it's written",
+    ]),
+    dict(icon="evolve", tone="red", name="Evolve with Oracle", headline="Every release is a mini-implementation", items=[
+        "300+ changes per quarterly update, reviewed by hand",
+        "Release impact unclear until something fails",
+        "Regression squeezed into a two-week test window",
+        "New features deferred instead of adopted",
     ]),
 ]
 
-
-def golive_challenge_table(stages):
-    """`stages`: list of (icon_key, number, title, items[]). Renders the
-    four-column Before/After go-live comparison card with a centered
-    go-live divider, matching the imported design 1:1."""
-    n = len(stages)
-    cols = []
-    for i, (icon, num, title, items) in enumerate(stages):
-        extra = " gl-col-after-first" if i == 2 else (" gl-col-last" if i == n - 1 else "")
-        items_html = "".join(f'<div class="gl-item">{t}</div>' for t in items)
-        cols.append(f"""<div class="gl-col{extra}">
-      <div class="gl-col-head">
-        <div class="gl-icon">{GOLIVE_ICONS[icon]}</div>
-        <div class="gl-col-heading"><span class="gl-num">{num}</span><span class="gl-title">{title}</span></div>
+def golive_timeline(eyebrow, title, sub, stages):
+    """Renders the header (eyebrow+title left, intro paragraph right, per
+    the imported design's own two-column layout -- not the sitewide zone())
+    plus the 5-stage go-live timeline below it as one unit: a dark->red
+    connector line switching exactly at the "golive" stage, a node per
+    stage, and 5 columns of pain-point bullets, matching the imported design
+    1:1. `stages`: list of dicts (icon, tone, name, headline, items[])."""
+    nodes, cols = [], []
+    for s in stages:
+        nodes.append(f'<div class="glt-node glt-node-{s["tone"]}">{GOLIVE_ICONS[s["icon"]]}</div>')
+        items_html = "".join(f'<div class="glt-item"><span class="glt-dot glt-dot-{s["tone"]}"></span><span>{t}</span></div>' for t in s["items"])
+        cols.append(f"""<div class="glt-col">
+      <div class="glt-col-head">
+        <div class="glt-col-name">{s["name"]}</div>
+        <div class="glt-col-headline">{s["headline"]}</div>
       </div>
-      <div class="gl-items">{items_html}</div>
+      <div class="glt-col-rule"></div>
+      <div class="glt-col-items">{items_html}</div>
     </div>""")
-    return f"""<div class="gl-scroll">
-  <div class="gl-card">
-    <div class="gl-grid">
-      <div class="gl-divider"></div>
-      <div class="gl-golive-pill">Go-live</div>
-      <div class="gl-phase-label gl-phase-before">Before go-live</div>
-      <div class="gl-phase-label gl-phase-after">After go-live</div>
-      {"".join(cols)}
+    return f"""<div class="glt-head">
+  <div class="glt-head-title">
+    <div class="section-eyebrow">{eyebrow}</div>
+    <h2 class="glt-h2">{title}</h2>
+  </div>
+  <p class="glt-head-sub">{sub}</p>
+</div>
+
+<div class="glt-scroll">
+  <div class="glt-wrap">
+    <div class="glt-phaserow">
+      <div class="glt-phase glt-phase-before">Before go-live</div>
+      <div class="glt-phase glt-phase-golive">Go-live</div>
+      <div class="glt-phase glt-phase-after">After go-live</div>
+    </div>
+    <div class="glt-linerow">
+      <div class="glt-line glt-line-dark"></div>
+      <div class="glt-line glt-line-red"></div>
+      {"".join(nodes)}
+    </div>
+    <div class="glt-cols">{"".join(cols)}</div>
+    <div class="glt-callout">
+      <div class="glt-callout-box">
+        <div class="glt-callout-eyebrow">The real test</div>
+        <div class="glt-callout-text">Month-end close, weeks later, is the first true end-to-end run. By then, it's too late to call it a go-live problem.</div>
+      </div>
     </div>
   </div>
 </div>"""
@@ -698,8 +734,7 @@ def build_all(g):
 
 <section class="offer-zone hub-challenge" style="background:var(--gray-bg)">
   <div class="section-inner">
-    {zone("The challenge", "Challenges most Oracle Fusion customers face", "Risk doesn't end at go-live. It shifts from configuration and integrations to BAU changes and every Oracle release.")}
-    {golive_challenge_table(GOLIVE_STAGES)}
+    {golive_timeline("The challenge", "Challenges most Oracle Fusion customers face", "Risk doesn't end at go-live. It compounds with every change and every release.", GOLIVE_STAGES)}
     <p class="prose" style="margin-top:18px"><a href="release-advisory/" class="inline-link">Read our 26C Release Advisory &rarr;</a></p>
   </div>
 </section>

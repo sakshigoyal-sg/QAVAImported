@@ -2374,45 +2374,72 @@ section.offer-zone.hub-product { padding-bottom: 56px; }
   .lc-diagram { aspect-ratio: 1200/720; }
 }
 
-/* ── Go-live challenge table (Before/After go-live comparison) ────────────
-   2026-09-24: replaces the earlier .challenge-grid icon+heading+desc cards
-   -- same six pain points, now read against the four lifecycle stages
-   either side of go-live instead of an unordered grid. Card scrolls
-   horizontally below its own min-width rather than reflowing to fewer
-   columns -- the go-live divider only means something with all four stages
-   visible in one row. */
-.gl-scroll { overflow-x: auto; margin-top: 6px; }
-.gl-card {
-  min-width: 760px; box-sizing: border-box;
-  background: var(--pure-white); border: 1px solid var(--border);
-  border-radius: var(--radius-md); padding: 28px 24px;
-  box-shadow: 0 2px 4px rgba(0,0,0,.04), 0 4px 6px rgba(0,0,0,.03);
+/* ── Go-live challenge timeline (5-stage, Before/Cutover/After) ───────────
+   2026-09-24: replaces the earlier 4-column .gl-* comparison table with a
+   horizontal timeline -- a connector line that switches from dark to red
+   exactly at "Cutover" (always the 3rd of 5 stages, sized and ringed
+   differently to read as the go-live moment itself), a node per stage, and
+   5 columns of pain points below. .glt-col uses CSS subgrid so a column's
+   divider/list all start at the same height regardless of how long its
+   neighbor's headline wraps -- this only works because none of them
+   declare grid-template-rows explicitly, letting every subgridding column
+   share and size the same 3 implicit row tracks. Scrolls horizontally
+   below its own min-width rather than reflowing to fewer columns, same
+   reasoning as the table it replaced: the timeline only reads correctly
+   with all 5 stages visible in one row. */
+.glt-head {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+  column-gap: 64px; row-gap: 20px; align-items: end; margin-bottom: 44px;
 }
-.gl-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); position: relative; }
-.gl-divider { position: absolute; left: 50%; top: -8px; bottom: -8px; border-left: 1.5px dashed var(--red); }
-.gl-golive-pill {
-  position: absolute; left: 50%; top: -20px; transform: translateX(-50%);
-  background: var(--red); color: var(--pure-white); font: 600 11px 'Lexend', sans-serif;
-  letter-spacing: 1.5px; padding: 4px 10px; border-radius: 9999px;
+.glt-head-title { display: flex; flex-direction: column; gap: 12px; }
+.glt-h2 { margin: 0; font-size: clamp(28px, 3.4vw, 42px); font-weight: 700; letter-spacing: -.03em; line-height: 1.12; color: var(--text); text-wrap: balance; }
+.glt-head-sub { margin: 0; max-width: 460px; font-size: 16.5px; font-weight: 300; line-height: 1.6; color: var(--text-2); text-wrap: pretty; }
+
+.glt-scroll { overflow-x: auto; }
+.glt-wrap { min-width: 980px; box-sizing: border-box; }
+
+.glt-phaserow {
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); column-gap: 28px;
+  padding-bottom: 18px; font-size: 11px; font-weight: 400; letter-spacing: 2px; text-transform: uppercase;
 }
-.gl-phase-label { font-size: 11px; font-weight: 400; letter-spacing: 2px; color: var(--text-2); padding: 4px 0 16px; grid-row: 1; }
-.gl-phase-before { grid-column: 1 / span 2; }
-.gl-phase-after { grid-column: 3 / span 2; padding-left: 20px; }
-.gl-col { display: flex; flex-direction: column; gap: 14px; padding-right: 16px; }
-.gl-col-after-first { padding: 0 16px 0 20px; }
-.gl-col-last { padding-left: 4px; padding-right: 0; }
-.gl-col-head { display: flex; align-items: center; gap: 10px; }
-.gl-icon {
-  width: 32px; height: 32px; border-radius: 8px; flex-shrink: 0;
-  background: var(--red-bg); color: var(--red);
+.glt-phase-before { grid-column: 1 / span 2; color: var(--text-2); }
+.glt-phase-golive { color: var(--red); font-weight: 700; }
+.glt-phase-after { grid-column: 4 / span 2; color: var(--red-dark); }
+
+.glt-linerow { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); column-gap: 28px; align-items: center; height: 48px; }
+.glt-line { position: absolute; top: 50%; height: 2px; }
+.glt-line-dark { left: 0; width: calc((100% - 112px) / 5 * 2 + 56px); background: var(--text); }
+.glt-line-red { left: calc((100% - 112px) / 5 * 2 + 56px); right: 0; background: var(--red); }
+.glt-node {
+  position: relative; width: 40px; height: 40px; border-radius: 9999px;
   display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 0 0 6px var(--gray-bg);
 }
-.gl-icon svg { width: 18px; height: 18px; }
-.gl-col-heading { display: flex; flex-direction: column; }
-.gl-num { font-size: 11px; font-weight: 500; letter-spacing: 1px; color: var(--text-2); }
-.gl-title { font-size: 16px; font-weight: 600; color: var(--text); }
-.gl-items { display: flex; flex-direction: column; gap: 8px; }
-.gl-item { font-size: 14px; font-weight: 400; line-height: 1.4; color: var(--text); padding: 8px 12px; background: var(--gray-bg); border-radius: 6px; }
+.glt-node svg { width: 18px; height: 18px; }
+.glt-node-dark { background: var(--charcoal); color: var(--pure-white); }
+.glt-node-red { background: var(--gray-bg); border: 2px solid var(--red); box-sizing: border-box; color: var(--red); }
+.glt-node-golive {
+  width: 48px; height: 48px; background: var(--red); color: var(--pure-white);
+  box-shadow: 0 0 0 6px var(--gray-bg), 0 0 0 8px var(--red-soft);
+}
+.glt-node-golive svg { width: 20px; height: 20px; }
+
+.glt-cols { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); column-gap: 28px; padding-top: 24px; }
+.glt-col { display: grid; grid-template-rows: subgrid; grid-row: span 3; row-gap: 0; }
+.glt-col-head { display: flex; flex-direction: column; gap: 6px; padding-bottom: 12px; }
+.glt-col-name { font-size: 12px; font-weight: 500; letter-spacing: 1px; text-transform: uppercase; color: var(--text-2); }
+.glt-col-headline { font-size: 19px; font-weight: 600; letter-spacing: -.3px; line-height: 1.3; color: var(--text); text-wrap: balance; }
+.glt-col-rule { height: 1px; background: var(--border); margin-bottom: 4px; }
+.glt-col-items { display: flex; flex-direction: column; }
+.glt-item { display: grid; grid-template-columns: 12px minmax(0, 1fr); gap: 6px; padding: 11px 0; border-bottom: 1px solid var(--border-soft); font-size: 14px; font-weight: 300; line-height: 1.5; color: var(--text-2); }
+.glt-dot { width: 6px; height: 6px; margin-top: 8px; }
+.glt-dot-dark { background: var(--text); }
+.glt-dot-golive, .glt-dot-red { background: var(--red); }
+
+.glt-callout { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); column-gap: 28px; padding-top: 32px; }
+.glt-callout-box { grid-column: 3 / span 3; display: flex; align-items: center; gap: 20px; background: var(--charcoal); color: var(--pure-white); border-radius: var(--radius-md); padding: 18px 24px; }
+.glt-callout-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--red-soft); white-space: nowrap; }
+.glt-callout-text { font-size: 15px; font-weight: 300; line-height: 1.5; color: var(--pure-white); }
 
 /* ── Conceptual diagrams (row-diagram wraps the Implementation dashboard) ── */
 .row-diagram {
