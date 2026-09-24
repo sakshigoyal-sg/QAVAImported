@@ -2387,7 +2387,7 @@ section.offer-zone.hub-product { padding-bottom: 56px; }
    below its own min-width rather than reflowing to fewer columns, same
    reasoning as the table it replaced: the timeline only reads correctly
    with all 5 stages visible in one row. */
-.glt-head { display: flex; flex-direction: column; gap: 10px; margin-bottom: 44px; }
+.glt-head { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; margin-bottom: 44px; }
 .glt-h2 { margin: 0; font-size: clamp(24px, 3.2vw, 42px); font-weight: 700; letter-spacing: -.03em; line-height: 1.15; color: var(--text); white-space: nowrap; }
 .glt-head-sub { margin: 0; font-size: 16.5px; font-weight: 300; line-height: 1.6; color: var(--text-2); white-space: nowrap; }
 @media (max-width: 700px) {
@@ -2397,9 +2397,12 @@ section.offer-zone.hub-product { padding-bottom: 56px; }
 .glt-scroll { overflow-x: auto; }
 .glt-wrap { min-width: 980px; box-sizing: border-box; }
 
+/* Before/Go live/After labels centered over the stage pair (or single
+   stage) they describe, not left-aligned within their grid-column span. */
 .glt-phaserow {
   display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); column-gap: 28px;
   padding-bottom: 18px; font-size: 11px; font-weight: 400; letter-spacing: 2px; text-transform: uppercase;
+  text-align: center;
 }
 .glt-phase-before { grid-column: 1 / span 2; color: var(--text-2); }
 .glt-phase-golive { color: var(--red); font-weight: 700; }
@@ -2410,7 +2413,11 @@ section.offer-zone.hub-product { padding-bottom: 56px; }
    are unaffected since their own left/width/right position them explicitly. */
 .glt-linerow { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); column-gap: 28px; justify-items: center; align-items: center; height: 48px; }
 .glt-line { position: absolute; top: 50%; height: 2px; }
-.glt-line-dark { left: 0; width: calc((100% - 112px) / 5 * 2 + 56px); background: var(--text); }
+/* Starts at the center of column 1 (the first node) instead of the row's
+   left edge -- a stub running further left than the first icon read as a
+   dangling line going nowhere. Ends where it always did, at the boundary
+   just before Cutover. */
+.glt-line-dark { left: calc((100% - 112px) * 0.1); width: calc((100% - 112px) * 0.3 + 56px); background: var(--text); }
 /* Stops exactly at the center of column 5 (the last node) instead of
    running to the row's far edge -- per direct feedback, no line should
    extend past "Evolve with Oracle". */

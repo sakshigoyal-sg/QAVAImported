@@ -196,8 +196,8 @@ GOLIVE_STAGES = [
     dict(icon="cutover", tone="golive", name="Cutover", headline="Signed off by the date, not by readiness", items=[
         "Opening balances don't tie out until cutover weekend",
         "Mock cutover never rehearsed end to end under a clock",
-        "Access and SoD conflicts surface days before go-live",
-        "Go/no-go on gut feel; rollback never rehearsed",
+        "Access and SoD conflicts surface days before go live",
+        "Go/no go on gut feel; rollback never rehearsed",
     ]),
     dict(icon="bau", tone="red", name="Run BAU", headline="Small changes, wide impact", items=[
         "One approval rule or ledger change touches dozens of flows",
@@ -205,10 +205,10 @@ GOLIVE_STAGES = [
         "Integrations break silently after a patch",
         "Documentation outdated a week after it's written",
     ]),
-    dict(icon="evolve", tone="red", name="Evolve with Oracle", headline="Every release is a mini-implementation", items=[
+    dict(icon="evolve", tone="red", name="Evolve with Oracle", headline="Every release is a mini implementation", items=[
         "300+ changes per quarterly update, reviewed by hand",
         "Release impact unclear until something fails",
-        "Regression squeezed into a two-week test window",
+        "Regression squeezed into a two week test window",
         "New features deferred instead of adopted",
     ]),
 ]
@@ -244,9 +244,9 @@ def golive_timeline(eyebrow, title, sub, stages):
 <div class="glt-scroll">
   <div class="glt-wrap">
     <div class="glt-phaserow">
-      <div class="glt-phase glt-phase-before">Before go-live</div>
-      <div class="glt-phase glt-phase-golive">Go-live</div>
-      <div class="glt-phase glt-phase-after">After go-live</div>
+      <div class="glt-phase glt-phase-before">Before go live</div>
+      <div class="glt-phase glt-phase-golive">Go live</div>
+      <div class="glt-phase glt-phase-after">After go live</div>
     </div>
     <div class="glt-linerow">
       <div class="glt-line glt-line-dark"></div>
@@ -257,7 +257,7 @@ def golive_timeline(eyebrow, title, sub, stages):
     <div class="glt-callout">
       <div class="glt-callout-box">
         <div class="glt-callout-eyebrow">The real test</div>
-        <div class="glt-callout-text">Month-end close, weeks later, is the first true end-to-end run. By then, it's too late to call it a go-live problem.</div>
+        <div class="glt-callout-text">Month end close, weeks later, is the first true end to end run. By then, it's too late to call it a go live problem.</div>
       </div>
     </div>
   </div>
@@ -744,7 +744,7 @@ def build_all(g):
 
 <section class="offer-zone hub-challenge" style="background:var(--gray-bg)">
   <div class="section-inner">
-    {golive_timeline("The challenge", "Challenges most Oracle Fusion customers face", "Risk doesn't end at go-live. It compounds with every change and every release.", GOLIVE_STAGES)}
+    {golive_timeline("The challenge", "Challenges most Oracle Fusion customers face", "Risk doesn't end at go live. It compounds with every change and every release.", GOLIVE_STAGES)}
     <p class="prose" style="margin-top:18px"><a href="release-advisory/" class="inline-link">Read our 26C Release Advisory &rarr;</a></p>
   </div>
 </section>
