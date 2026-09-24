@@ -2362,7 +2362,6 @@ section.offer-zone.hub-product { padding-bottom: 56px; }
 .lc-eco-title { margin-top: 3px; font-size: 18px; font-weight: 600; letter-spacing: -.25px; color: var(--charcoal); }
 .lc-eco-items { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px; }
 .lc-eco-items span { font-size: 12px; font-weight: 500; color: var(--charcoal); background: var(--border-soft); border: 1px solid var(--border); border-radius: var(--radius); padding: 5px 9px; }
-.lc-eco-note { margin: 14px 0 0; font-size: 12px; color: var(--text-2); max-width: 640px; }
 
 @media (max-width: 900px) {
   .lc-ai-strip, .lc-eco-card { width: 100%; }

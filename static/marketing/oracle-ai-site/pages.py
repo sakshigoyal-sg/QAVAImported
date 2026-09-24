@@ -317,11 +317,12 @@ LIFECYCLE_VERBS = ["Analyze", "Generate", "Recommend", "Execute", "Diagnose", "V
 # (~150 routes) but have no dedicated built-in plugin yet. Direct
 # instruction: keep the fuller list -- "we have almost every major thing
 # ready, with API available, this is for future state of portal" -- but
-# that's a materially different claim from "already connected", so
-# lifecycle_diagram() adds one small honest caption under the card instead
-# of silently presenting API-reachable as identical to shipped-plugin, the
-# same pattern every illustrative screen elsewhere on this site already
-# uses (media_cap's "not a shipped feature" language).
+# that's a materially different claim from "already connected", so this
+# originally carried a small honest caption under the card distinguishing
+# live vs. roadmap. Removed 2026-09-24 per direct instruction (the card's
+# own copy already frames this as ecosystem/roadmap, not a shipped-feature
+# list) -- if this list is ever presented as literally live/connected
+# elsewhere, it needs the same caveat back.
 LIFECYCLE_ECO = [
     ("Oracle Fusion Cloud", "Applications", ["ERP", "HCM", "SCM", "EPM", "CX", "Transportation Management"]),
     ("Connects with", "Integrations", ["Jira", "Slack", "Azure DevOps", "ServiceNow", "Power BI", "Microsoft Teams"]),
@@ -405,7 +406,7 @@ def lifecycle_diagram():
   <div class="lc-inner">
     <div class="lc-eyebrow">InfoBeans Oracle Assure</div>
     <h2 class="lc-title">One connected lifecycle, five stages</h2>
-    <p class="lc-sub">Implement, test, release, adopt and assure &mdash; one platform, one Oracle Fusion context, AI working across every stage.</p>
+    <p class="lc-sub">Implement, test, release, adopt and assure: one platform, one Oracle Fusion context, AI working across every stage.</p>
 
     <div class="lc-diagram">
       <svg viewBox="0 0 1200 560" class="lc-svg" role="img" aria-label="The InfoBeans Oracle Assure lifecycle: implement, test, release, adopt, assure">
@@ -426,7 +427,6 @@ def lifecycle_diagram():
     </div>
 
     <div class="lc-eco-card">{eco_rows}</div>
-    <p class="lc-eco-note">Jira, Slack and webhooks are live today; the rest reflect where the open API already reaches and the platform roadmap is headed.</p>
   </div>
 </section>"""
 
@@ -684,7 +684,7 @@ def build_all(g):
     hub = f"""<section class="hero-section hero-min">
   <div class="hero-min-inner">
     <h1 class="hero-title hero-title-fit">From requirements to go&#8209;live&nbsp;to <strong>every release after it</strong></h1>
-    <p class="hub-sub">One platform for your whole Oracle Fusion program &mdash; requirements, FDDs, configuration and testing through go&#8209;live, then every quarterly release after it, without starting over each time.</p>
+    <p class="hub-sub">One platform for your whole Oracle Fusion program: requirements, FDDs, configuration and testing through go&#8209;live, then every quarterly release after it, without starting over each time.</p>
     <form class="lead-form" action="https://infobeans.ai/contact" method="get">
       <div class="lead-field">
         <svg class="lead-field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
@@ -698,7 +698,7 @@ def build_all(g):
 
 <section class="offer-zone hub-challenge" style="background:var(--gray-bg)">
   <div class="section-inner">
-    {zone("The challenge", "Challenges most Oracle Fusion customers face", "Risk doesn't end at go-live. It shifts &mdash; from configuration and integrations to BAU changes and every Oracle release.")}
+    {zone("The challenge", "Challenges most Oracle Fusion customers face", "Risk doesn't end at go-live. It shifts from configuration and integrations to BAU changes and every Oracle release.")}
     {golive_challenge_table(GOLIVE_STAGES)}
     <p class="prose" style="margin-top:18px"><a href="release-advisory/" class="inline-link">Read our 26C Release Advisory &rarr;</a></p>
   </div>
@@ -730,10 +730,9 @@ def build_all(g):
 
 {testimonials(0, exclude_tag="security")}
 
-{cta("Bring us your next Oracle Fusion milestone",
-     "A release, a go-live, or a stack of requirements to turn into an FDD. We'll show you what we'd actually do with it, on a call, inside a week.",
-     "Book a working session", 0,
-     secondary=("See a sample FDD first", "resources/"))}
+{cta("Bring us the Oracle Fusion challenge in front of you",
+     "A release to validate, a go-live to prepare for, or requirements waiting to become an FDD: whatever it is, we'll show you exactly what we'd do with it on a call, inside a week.",
+     "Book a working session", 0)}
 """
     written.append(build("", "Oracle Fusion Assurance, End to End | InfoBeans Oracle Assure",
                          "One platform for the whole Oracle Fusion program: requirements, FDD generation, configuration review, testing and quarterly release validation, built by InfoBeans.",
