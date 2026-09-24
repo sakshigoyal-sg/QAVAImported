@@ -2387,13 +2387,12 @@ section.offer-zone.hub-product { padding-bottom: 56px; }
    below its own min-width rather than reflowing to fewer columns, same
    reasoning as the table it replaced: the timeline only reads correctly
    with all 5 stages visible in one row. */
-.glt-head {
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
-  column-gap: 64px; row-gap: 20px; align-items: end; margin-bottom: 44px;
+.glt-head { display: flex; flex-direction: column; gap: 10px; margin-bottom: 44px; }
+.glt-h2 { margin: 0; font-size: clamp(24px, 3.2vw, 42px); font-weight: 700; letter-spacing: -.03em; line-height: 1.15; color: var(--text); white-space: nowrap; }
+.glt-head-sub { margin: 0; font-size: 16.5px; font-weight: 300; line-height: 1.6; color: var(--text-2); white-space: nowrap; }
+@media (max-width: 700px) {
+  .glt-h2, .glt-head-sub { white-space: normal; }
 }
-.glt-head-title { display: flex; flex-direction: column; gap: 12px; }
-.glt-h2 { margin: 0; font-size: clamp(28px, 3.4vw, 42px); font-weight: 700; letter-spacing: -.03em; line-height: 1.12; color: var(--text); text-wrap: balance; }
-.glt-head-sub { margin: 0; max-width: 460px; font-size: 16.5px; font-weight: 300; line-height: 1.6; color: var(--text-2); text-wrap: pretty; }
 
 .glt-scroll { overflow-x: auto; }
 .glt-wrap { min-width: 980px; box-sizing: border-box; }
@@ -2406,10 +2405,16 @@ section.offer-zone.hub-product { padding-bottom: 56px; }
 .glt-phase-golive { color: var(--red); font-weight: 700; }
 .glt-phase-after { grid-column: 4 / span 2; color: var(--red-dark); }
 
-.glt-linerow { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); column-gap: 28px; align-items: center; height: 48px; }
+/* justify-items:center puts each node at its column's horizontal center,
+   directly above that column's heading/items below -- the row's line divs
+   are unaffected since their own left/width/right position them explicitly. */
+.glt-linerow { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); column-gap: 28px; justify-items: center; align-items: center; height: 48px; }
 .glt-line { position: absolute; top: 50%; height: 2px; }
 .glt-line-dark { left: 0; width: calc((100% - 112px) / 5 * 2 + 56px); background: var(--text); }
-.glt-line-red { left: calc((100% - 112px) / 5 * 2 + 56px); right: 0; background: var(--red); }
+/* Stops exactly at the center of column 5 (the last node) instead of
+   running to the row's far edge -- per direct feedback, no line should
+   extend past "Evolve with Oracle". */
+.glt-line-red { left: calc((100% - 112px) / 5 * 2 + 56px); width: calc((100% - 112px) / 2 + 56px); background: var(--red); }
 .glt-node {
   position: relative; width: 40px; height: 40px; border-radius: 9999px;
   display: flex; align-items: center; justify-content: center;
@@ -2432,12 +2437,14 @@ section.offer-zone.hub-product { padding-bottom: 56px; }
 .glt-col-rule { height: 1px; background: var(--border); margin-bottom: 4px; }
 .glt-col-items { display: flex; flex-direction: column; }
 .glt-item { display: grid; grid-template-columns: 12px minmax(0, 1fr); gap: 6px; padding: 11px 0; border-bottom: 1px solid var(--border-soft); font-size: 14px; font-weight: 300; line-height: 1.5; color: var(--text-2); }
-.glt-dot { width: 6px; height: 6px; margin-top: 8px; }
-.glt-dot-dark { background: var(--text); }
-.glt-dot-golive, .glt-dot-red { background: var(--red); }
+/* All bullets are red regardless of stage -- per direct feedback, dropped
+   the earlier dark/red split that followed the node's own before/after tone. */
+.glt-dot { width: 6px; height: 6px; margin-top: 8px; background: var(--red); }
 
 .glt-callout { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); column-gap: 28px; padding-top: 32px; }
-.glt-callout-box { grid-column: 3 / span 3; display: flex; align-items: center; gap: 20px; background: var(--charcoal); color: var(--pure-white); border-radius: var(--radius-md); padding: 18px 24px; }
+/* Left-aligned to column 1, matching the rest of the section, instead of
+   starting under "Cutover" -- per direct feedback. */
+.glt-callout-box { grid-column: 1 / span 3; display: flex; align-items: center; gap: 20px; background: var(--charcoal); color: var(--pure-white); border-radius: var(--radius-md); padding: 18px 24px; }
 .glt-callout-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--red-soft); white-space: nowrap; }
 .glt-callout-text { font-size: 15px; font-weight: 300; line-height: 1.5; color: var(--pure-white); }
 

@@ -161,16 +161,25 @@ def problem_grid(items):
 # came directly out of a go-live-challenges content pass. Content is the
 # design's own wording throughout, not restated.
 GOLIVE_ICONS = {
-    "implement": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21v-7"/><path d="M4 10V3"/><path d="M12 21v-9"/><path d="M12 8V3"/><path d="M20 21v-5"/><path d="M20 12V3"/><path d="M2 14h4"/><path d="M10 8h4"/><path d="M18 16h4"/></svg>',
-    "testing": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h6v3H9z"/><path d="M15 5h3v16H6V5h3"/><path d="m9 14 2 2 4-4"/></svg>',
-    "cutover": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/></svg>',
+    # Layers/stack -- reads as "build/configure" more clearly than the
+    # earlier sliders icon. Reuses ICONS["layers"]'s own paths.
+    "implement": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>',
+    # Flask -- a plainer "testing/QA" glyph than a checklist, which read too
+    # close to Cutover's own sign-off connotation.
+    "testing": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v6.29a2 2 0 0 1-.5 1.32L4.63 15.5A2 2 0 0 0 6 19h12a2 2 0 0 0 1.37-3.5l-4.87-5.89a2 2 0 0 1-.5-1.32V2"/><path d="M6.5 12h11"/><path d="M9 2h6"/></svg>',
+    # Rocket -- a launch metaphor for the go-live moment itself, stronger
+    # than the earlier flag.
+    "cutover": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg>',
     "bau": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>',
-    "evolve": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 3v6h-6"/></svg>',
+    # Trending-up -- forward momentum/continuous improvement reads better
+    # for "Evolve with Oracle" than a static refresh loop.
+    "evolve": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M23 6l-9.5 9.5-5-5L1 18"/><path d="M17 6h6v6"/></svg>',
 }
 
 # `tone`: "dark" (before go-live) | "golive" (the cutover stage itself,
-# always the 3rd of 5) | "red" (after go-live). Drives both the timeline
-# node's fill/outline and that column's item-bullet color.
+# always the 3rd of 5) | "red" (after go-live). Drives only the timeline
+# node's fill/outline -- item bullets are all red regardless of tone, per
+# direct feedback.
 GOLIVE_STAGES = [
     dict(icon="implement", tone="dark", name="Implement", headline="Designed right, built wrong", items=[
         "Configuration doesn't match the approved design",
@@ -205,16 +214,19 @@ GOLIVE_STAGES = [
 ]
 
 def golive_timeline(eyebrow, title, sub, stages):
-    """Renders the header (eyebrow+title left, intro paragraph right, per
-    the imported design's own two-column layout -- not the sitewide zone())
+    """Renders the header (eyebrow, title, intro -- stacked and each kept to
+    one line, per direct feedback; not the sitewide zone(), whose sub is
+    normal-weight body copy rather than this header's larger intro line)
     plus the 5-stage go-live timeline below it as one unit: a dark->red
-    connector line switching exactly at the "golive" stage, a node per
-    stage, and 5 columns of pain-point bullets, matching the imported design
-    1:1. `stages`: list of dicts (icon, tone, name, headline, items[])."""
+    connector line switching exactly at the "golive" stage and stopping at
+    the last node (no line beyond "Evolve with Oracle"), a node centered
+    over each column, and 5 columns of pain-point bullets, all red
+    regardless of stage. `stages`: list of dicts (icon, tone, name,
+    headline, items[])."""
     nodes, cols = [], []
     for s in stages:
         nodes.append(f'<div class="glt-node glt-node-{s["tone"]}">{GOLIVE_ICONS[s["icon"]]}</div>')
-        items_html = "".join(f'<div class="glt-item"><span class="glt-dot glt-dot-{s["tone"]}"></span><span>{t}</span></div>' for t in s["items"])
+        items_html = "".join(f'<div class="glt-item"><span class="glt-dot"></span><span>{t}</span></div>' for t in s["items"])
         cols.append(f"""<div class="glt-col">
       <div class="glt-col-head">
         <div class="glt-col-name">{s["name"]}</div>
@@ -224,10 +236,8 @@ def golive_timeline(eyebrow, title, sub, stages):
       <div class="glt-col-items">{items_html}</div>
     </div>""")
     return f"""<div class="glt-head">
-  <div class="glt-head-title">
-    <div class="section-eyebrow">{eyebrow}</div>
-    <h2 class="glt-h2">{title}</h2>
-  </div>
+  <div class="section-eyebrow">{eyebrow}</div>
+  <h2 class="glt-h2">{title}</h2>
   <p class="glt-head-sub">{sub}</p>
 </div>
 
