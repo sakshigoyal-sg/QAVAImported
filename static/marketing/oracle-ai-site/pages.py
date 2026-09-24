@@ -539,8 +539,8 @@ def product_tabs(depth, rel):
     keep this module's own no-self-import-of-build_site convention."""
     r = rel(depth)
     impl_dashboard = implementation_dashboard(
-        "Fusion SCM &amp; Procurement &mdash; Wave 2",
-        "On track",
+        "Fusion SCM &amp; Procurement Program",
+        "2 weeks ahead",
         [
             ("Requirements", "done", "128/128 mapped"),
             ("Build &amp; CRP", "done", "94% configured"),
