@@ -44,11 +44,11 @@
     { key: "requirements", label: "Requirements / FDD / Solution Design", low: 15, high: 30, withLow: 5, withHigh: 12,
       note: "FDD Generation drafts a structured first version from requirements." },
     { key: "configuration", label: "Configuration", low: 20, high: 45, withLow: 15, withHigh: 35,
-      note: "No InfoBeans capability configures Oracle for you — same team effort either way, band reflects typical execution time." },
+      note: "No InfoBeans capability configures Oracle for you. The team effort is the same either way; the band reflects typical execution time." },
     { key: "config_review", label: "Configuration Review / Validation", low: 10, high: 20, withLow: 2, withHigh: 5,
       note: "Config Workbook Review, directly." },
     { key: "config_migration", label: "Configuration Migration", low: 12, high: 25, withLow: 3, withHigh: 7,
-      note: "Config Diffing — one workbook version compared against the next." },
+      note: "Config diffing: one workbook version compared against the next." },
     { key: "personalizations", label: "Personalizations / Extensions", low: 5, high: 15, withLow: 2, withHigh: 6,
       note: "Scales with your personalization count in Step 2.", scalesWith: "personalizations" },
     { key: "integrations", label: "Integrations", low: 8, high: 20, withLow: 4, withHigh: 10,
@@ -58,9 +58,9 @@
     { key: "data_migration", label: "Data Migration / Validation", low: 10, high: 25, withLow: 6, withHigh: 15,
       note: "No effort-days model exists for this in the platform today." },
     { key: "platform_setup", label: "Platform / Environment Setup", low: 3, high: 8, withLow: 3, withHigh: 8,
-      note: "One-time setup cost — same either way, not an InfoBeans-accelerated activity." },
-    { key: "golive", label: "Go-Live / Release Validation", low: 5, high: 10, withLow: 3, withHigh: 6,
-      note: "The ongoing Release Validation capability is real; this one-time go-live activity itself has no day-cost model." },
+      note: "A one time setup cost, the same either way. InfoBeans doesn't speed this up." },
+    { key: "golive", label: "Go live and release validation", low: 5, high: 10, withLow: 3, withHigh: 6,
+      note: "The ongoing Release Validation capability is real; this one time go-live activity itself has no day-cost model." },
   ];
 
   function readSelectedPillars(container) {
@@ -200,7 +200,7 @@
       els.out.innerHTML = `
         <div class="calc-total-strip calc-savings-hero">
           <div>
-            <div class="calc-total-label">Potential effort saved with InfoBeans ${tier("impact", "Illustrative")}</div>
+            <div class="calc-total-label">Potential effort saved with InfoBeans</div>
             <div class="calc-savings-pct">${pctSaved}%</div>
             <div class="calc-total-label" style="margin-top:6px;">
               ${daysFmt(Math.max(0, effortReducedLow))}–${daysFmt(Math.max(0, effortReducedHigh))} days,
@@ -235,7 +235,7 @@
             ${tier("computed", "Computed")}
           </div>
           <div class="calc-band-row-2">
-            <div class="calc-band-name">AI-assisted (this platform)</div>
+            <div class="calc-band-name">AI assisted (this platform)</div>
             <div class="calc-band-total">${daysFmt(testDaysWith)}d</div>
           </div>
           <div class="calc-band-row-2">
@@ -256,7 +256,7 @@
         <p class="calc-disclaimer">
           This is a planning estimate, not a quote. Testing is computed from your pillar
           and module selections. Implementation uses seeded planning assumptions per
-          activity, not sourced from a prior InfoBeans engagement yet — talk to us for a
+          activity, not sourced from a prior InfoBeans engagement yet. Talk to us for a
           scoped estimate against your real requirements.
         </p>
       `;

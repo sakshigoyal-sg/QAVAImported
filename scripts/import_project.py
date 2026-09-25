@@ -35,7 +35,7 @@ from core.database import (
     init_db, get_user_by_email, ensure_organization, create_project,
     create_executable_test_definition, create_automation_suite, sync_suite_members,
     create_execution_run, create_execution_step, complete_execution_run,
-    set_run_suite_run_id, set_run_suite_id, DB_PATH,
+    set_run_suite_run_id, set_run_suite_id, create_execution_record, DB_PATH,
 )
 from core.repository import DatabaseDomain, router as _repo
 from core.knowledge_graph.graph import KnowledgeGraph, KGWriteError
@@ -304,6 +304,42 @@ async def import_project(bundle: dict, dry_run: bool) -> dict:
         job_created += 1
         counts["created"] += 1
     note(f"Job history: {len(bundle['job_history'])} in bundle, {job_created} created/would-create")
+
+    # ── test_execution_records ── (absent from bundles exported before this
+    # section existed; .get keeps those importable). No UUID key, so an
+    # existing row is recognised by (job_id, tc_id, executed_at, source),
+    # loaded once up front rather than one lookup per record.
+    records = bundle.get("test_execution_records", [])
+    existing_keys = set()
+    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
+        async with conn.execute(
+            "SELECT job_id, tc_id, executed_at, source FROM test_execution_records WHERE project_id=?",
+            (project_id,),
+        ) as cur:
+            for row in await cur.fetchall():
+                existing_keys.add((row[0], row[1], float(row[2]), row[3]))
+    rec_created = 0
+    for rec in records:
+        key = (rec["job_id"], rec["tc_id"], float(rec["executed_at"]), rec["source"])
+        if key in existing_keys:
+            counts["skipped"] += 1
+            continue
+        user_id = await resolve_email(rec["executed_by_email"])
+        if user_id is None:
+            print(f"  WARN: user {rec['executed_by_email']!r} not found, skipping execution record {rec['tc_id']}")
+            counts["warnings"] += 1
+            continue
+        if not dry_run:
+            await create_execution_record(
+                project_id, rec["job_id"], rec["tc_id"], rec["tc_name"], rec["bp_key"],
+                rec["result"], rec["notes"], user_id, executed_at=rec["executed_at"],
+                failure_type=rec["failure_type"], root_cause=rec["root_cause"],
+                source=rec["source"], run_id=rec["run_id"],
+            )
+        existing_keys.add(key)
+        rec_created += 1
+        counts["created"] += 1
+    note(f"Execution records: {len(records)} in bundle, {rec_created} created/would-create")
 
     # ── Knowledge Graph ──
     kg = KnowledgeGraph()
