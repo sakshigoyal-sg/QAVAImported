@@ -188,18 +188,219 @@ class RecorderAgentTests(unittest.TestCase):
         finally:
             driver.close()
 
-    def test_frame_depth_beyond_two_fails_closed_with_a_clear_error(self):
+    def test_frame_depth_beyond_the_configured_max_fails_closed_with_a_clear_error(self):
         driver = _ManagedBrowserPlaybackDriver(["example.com"], headless=True)
         try:
             driver.page.set_content('<a href="#x">X</a>')
             step = SemanticStep(
                 "step_010", 10, "CLICK", "Select X", "auto.x",
                 [LocatorCandidate("attribute", "href=#x", .84, .86, .82, "recorded href")],
-                review_required=False, confidence=.9, frame_path="0/1/2", timeout_seconds=1,
+                review_required=False, confidence=.9, frame_path="0/1/2/3/4/5", timeout_seconds=1,
             )
             result = driver.execute(step)
             self.assertEqual(result.status, "FAILED")
             self.assertIn("nested frame depth", result.message)
+        finally:
+            driver.close()
+
+    def test_frame_depth_of_three_resolves_now_that_the_cap_was_raised(self):
+        """The depth-2 cap was arbitrary on the playback side only -- capture and
+        contracts.py already recorded/accepted arbitrary depth. Proves the raised
+        MAX_FRAME_DEPTH actually resolves a real 3-level-nested iframe, not just
+        that the old cap's error message changed."""
+        driver = _ManagedBrowserPlaybackDriver(["example.com"], headless=True)
+        try:
+            driver.page.set_content(
+                '<div id="host"></div>'
+                '<script>'
+                '(function() {'
+                '  let container = document.getElementById("host");'
+                '  for (let i = 0; i < 3; i++) {'
+                '    const iframe = document.createElement("iframe");'
+                '    container.appendChild(iframe);'
+                '    iframe.contentDocument.open();'
+                '    if (i < 2) {'
+                '      iframe.contentDocument.write(\'<div id="inner-host"></div>\');'
+                '      iframe.contentDocument.close();'
+                '      container = iframe.contentDocument.getElementById("inner-host");'
+                '    } else {'
+                '      iframe.contentDocument.write(\'<a href="#registration">Registration Forms</a>\');'
+                '      iframe.contentDocument.close();'
+                '    }'
+                '  }'
+                '})();'
+                '</script>'
+            )
+            driver.page.wait_for_timeout(200)
+            step = SemanticStep(
+                "step_011", 11, "CLICK", "Select Registration Forms", "auto.registration_forms",
+                [LocatorCandidate("attribute", "href=#registration", .84, .86, .82, "recorded href")],
+                review_required=False, confidence=.9, frame_path="0/0/0",
+            )
+            result = driver.execute(step)
+            self.assertEqual(result.status, "PASSED")
+        finally:
+            driver.close()
+
+    def test_drag_and_drop_step_moves_the_element_via_native_drag_to(self):
+        driver = _ManagedBrowserPlaybackDriver(["example.com"], headless=True)
+        try:
+            driver.page.set_content(
+                '<div id="card" draggable="true">Card 1</div>'
+                '<div id="column" data-testid="column-in-progress" style="min-height:60px">In Progress</div>'
+                '<script>column.addEventListener("dragover", e => e.preventDefault());'
+                'column.addEventListener("drop", () => column.appendChild(card));</script>'
+            )
+            step = SemanticStep(
+                "step_drag1", 1, "DRAG_AND_DROP", "Drag Card 1 to In Progress", "auto.card_1",
+                [LocatorCandidate("text", "Card 1", .55, .55, .9, "visible text last resort")],
+                target_locator_candidates=[LocatorCandidate("attribute", "data-testid=column-in-progress", .95, .95, .82, "stable test id")],
+                review_required=False, confidence=.7,
+            )
+            result = driver.execute(step)
+            self.assertEqual(result.status, "PASSED")
+            self.assertEqual(driver.page.eval_on_selector("#column", "el => el.contains(document.getElementById('card'))"), True)
+        finally:
+            driver.close()
+
+    def test_drag_and_drop_fails_closed_naming_the_side_that_could_not_resolve(self):
+        driver = _ManagedBrowserPlaybackDriver(["example.com"], headless=True)
+        try:
+            driver.page.set_content('<div id="card" draggable="true">Card 1</div>')
+            step = SemanticStep(
+                "step_drag2", 1, "DRAG_AND_DROP", "Drag Card 1 to In Progress", "auto.card_1",
+                [LocatorCandidate("text", "Card 1", .55, .55, .9, "visible text last resort")],
+                target_locator_candidates=[LocatorCandidate("attribute", "data-testid=column-in-progress", .95, .95, .82, "stable test id")],
+                review_required=False, confidence=.7, timeout_seconds=1,
+            )
+            result = driver.execute(step)
+            self.assertEqual(result.status, "FAILED")
+            self.assertIn("drag target could not be resolved", result.message)
+        finally:
+            driver.close()
+
+    def test_drag_and_drop_never_drags_when_only_the_source_resolves_and_target_does_not(self):
+        """No partial drag: if the source resolves but the target never does,
+        Playwright's native drag_to() must never be attempted -- the source
+        element must remain exactly where it started."""
+        driver = _ManagedBrowserPlaybackDriver(["example.com"], headless=True)
+        try:
+            driver.page.set_content('<div id="card" draggable="true">Card 1</div>')
+            step = SemanticStep(
+                "step_drag3", 1, "DRAG_AND_DROP", "Drag Card 1 to In Progress", "auto.card_1",
+                [LocatorCandidate("text", "Card 1", .55, .55, .9, "visible text last resort")],
+                target_locator_candidates=[LocatorCandidate("attribute", "data-testid=missing-column", .95, .95, .82, "stable test id")],
+                review_required=False, confidence=.7, timeout_seconds=1,
+            )
+            result = driver.execute(step)
+            self.assertEqual(result.status, "FAILED")
+            self.assertEqual(driver.page.locator("#card").count(), 1)
+        finally:
+            driver.close()
+
+    def test_multi_select_clicks_every_target_within_one_shared_timeout(self):
+        driver = _ManagedBrowserPlaybackDriver(["example.com"], headless=True)
+        try:
+            driver.page.set_content(
+                '<input type="checkbox" data-testid="row-1-select">'
+                '<input type="checkbox" data-testid="row-2-select">'
+                '<input type="checkbox" data-testid="row-3-select">'
+            )
+            step = SemanticStep(
+                "step_ms1", 1, "MULTI_SELECT", "Select the required rows starting with row 1", "auto.row_1",
+                [LocatorCandidate("attribute", "data-testid=row-1-select", .95, .95, .82, "stable test id")],
+                additional_targets=[
+                    [LocatorCandidate("attribute", "data-testid=row-2-select", .95, .95, .82, "stable test id")],
+                    [LocatorCandidate("attribute", "data-testid=row-3-select", .95, .95, .82, "stable test id")],
+                ], review_required=False, confidence=.9,
+            )
+            result = driver.execute(step)
+            self.assertEqual(result.status, "PASSED")
+            for testid in ("row-1-select", "row-2-select", "row-3-select"):
+                self.assertTrue(driver.page.locator(f'[data-testid="{testid}"]').is_checked())
+        finally:
+            driver.close()
+
+    def test_multi_select_clicks_nothing_when_any_single_target_fails_to_resolve(self):
+        """Structural, not best-effort: a resolution failure on target 2 of 3
+        must mean target 1 was never clicked either, since resolution for
+        every target happens before any click."""
+        driver = _ManagedBrowserPlaybackDriver(["example.com"], headless=True)
+        try:
+            driver.page.set_content(
+                '<input type="checkbox" data-testid="row-1-select">'
+                '<input type="checkbox" data-testid="row-3-select">'
+            )
+            step = SemanticStep(
+                "step_ms2", 1, "MULTI_SELECT", "Select the required rows starting with row 1", "auto.row_1",
+                [LocatorCandidate("attribute", "data-testid=row-1-select", .95, .95, .82, "stable test id")],
+                additional_targets=[
+                    [LocatorCandidate("attribute", "data-testid=row-2-select", .95, .95, .82, "stable test id")],
+                    [LocatorCandidate("attribute", "data-testid=row-3-select", .95, .95, .82, "stable test id")],
+                ], review_required=False, confidence=.9, timeout_seconds=1,
+            )
+            result = driver.execute(step)
+            self.assertEqual(result.status, "FAILED")
+            self.assertIn("multi-select target 2 of 3", result.message)
+            self.assertFalse(driver.page.locator('[data-testid="row-1-select"]').is_checked(),
+                              "target 1 must never have been clicked once target 2 failed to resolve")
+        finally:
+            driver.close()
+
+    def test_drag_source_healing_rediscovers_and_still_completes_the_drag(self):
+        """A source-locator failure attempts source-side healing while the
+        target is still resolved normally -- both HealingProposal.side and
+        the actual drag must reflect that the SOURCE, not the target, was
+        rediscovered."""
+        driver = _ManagedBrowserPlaybackDriver(["example.com"], headless=True, enable_healing=True)
+        try:
+            driver.page.set_content(
+                '<nav role="navigation" aria-label="Solutions"><div id="card" draggable="true" role="option">Card 1</div></nav>'
+                '<div id="column" data-testid="column-in-progress" style="min-height:60px">In Progress</div>'
+                '<script>column.addEventListener("dragover", e => e.preventDefault());'
+                'column.addEventListener("drop", () => column.appendChild(card));</script>'
+            )
+            step = SemanticStep(
+                "step_drag_heal1", 1, "DRAG_AND_DROP", "Drag Card 1 to In Progress", "auto.card_1",
+                [LocatorCandidate("attribute", "id=stale-card-id", .8, .8, .8, "stale recorded id")],
+                target_locator_candidates=[LocatorCandidate("attribute", "data-testid=column-in-progress", .95, .95, .82, "stable test id")],
+                review_required=False, confidence=.7, timeout_seconds=1, ancestor_context=["Solutions"],
+            )
+            result = driver.execute(step)
+            self.assertEqual(result.status, "PASSED")
+            self.assertIn("runtime-only healing recovery", result.message)
+            self.assertEqual(driver.page.eval_on_selector("#column", "el => el.contains(document.getElementById('card'))"), True)
+            self.assertEqual(len(driver.healing_events), 1)
+            self.assertEqual(driver.healing_events[0].side, "source")
+            self.assertEqual(driver.healing_events[0].disposition, "RUNTIME_RECOVERY")
+        finally:
+            driver.close()
+
+    def test_drag_target_healing_rediscovers_and_still_completes_the_drag(self):
+        """A target-locator failure attempts target-side healing while the
+        source is still resolved normally."""
+        driver = _ManagedBrowserPlaybackDriver(["example.com"], headless=True, enable_healing=True)
+        try:
+            driver.page.set_content(
+                '<div id="card" draggable="true">Card 1</div>'
+                '<nav role="navigation" aria-label="Solutions">'
+                '<div id="column" role="row" data-testid="new-column-id" style="min-height:60px">In Progress</div></nav>'
+                '<script>column.addEventListener("dragover", e => e.preventDefault());'
+                'column.addEventListener("drop", () => column.appendChild(card));</script>'
+            )
+            step = SemanticStep(
+                "step_drag_heal2", 1, "DRAG_AND_DROP", "Drag Card 1 to In Progress", "auto.card_1",
+                [LocatorCandidate("text", "Card 1", .55, .55, .9, "visible text last resort")],
+                target_locator_candidates=[LocatorCandidate("attribute", "data-testid=stale-column-id", .95, .95, .82, "stale recorded id")],
+                review_required=False, confidence=.7, timeout_seconds=1, ancestor_context=["Solutions"],
+            )
+            result = driver.execute(step)
+            self.assertEqual(result.status, "PASSED")
+            self.assertIn("runtime-only healing recovery", result.message)
+            self.assertEqual(driver.page.eval_on_selector("#column", "el => el.contains(document.getElementById('card'))"), True)
+            self.assertEqual(len(driver.healing_events), 1)
+            self.assertEqual(driver.healing_events[0].side, "target")
+            self.assertEqual(driver.healing_events[0].disposition, "RUNTIME_RECOVERY")
         finally:
             driver.close()
 
@@ -601,3 +802,37 @@ class RecorderAgentTests(unittest.TestCase):
             self.assertIn("ORDER-9001", str(agent.last_completion()))
         finally:
             agent.close()
+
+    def test_playback_resolves_a_recorded_click_on_firefox(self):
+        driver = _ManagedBrowserPlaybackDriver(["example.com"], headless=True, browser_type="firefox")
+        try:
+            driver.page.set_content('<a href="#enterprise">Enterprise</a>')
+            step = SemanticStep(
+                "step_020", 20, "CLICK", "Select Enterprise", "auto.enterprise",
+                [LocatorCandidate("role", "link:Enterprise", .9, .9, .9, "recorded")],
+                review_required=False, confidence=.9,
+            )
+            result = driver.execute(step)
+            self.assertEqual(result.status, "PASSED")
+            self.assertEqual(driver.page.url.split("#")[-1], "enterprise")
+        finally:
+            driver.close()
+
+    def test_playback_resolves_a_recorded_click_on_webkit(self):
+        driver = _ManagedBrowserPlaybackDriver(["example.com"], headless=True, browser_type="webkit")
+        try:
+            driver.page.set_content('<a href="#enterprise">Enterprise</a>')
+            step = SemanticStep(
+                "step_021", 21, "CLICK", "Select Enterprise", "auto.enterprise",
+                [LocatorCandidate("role", "link:Enterprise", .9, .9, .9, "recorded")],
+                review_required=False, confidence=.9,
+            )
+            result = driver.execute(step)
+            self.assertEqual(result.status, "PASSED")
+            self.assertEqual(driver.page.url.split("#")[-1], "enterprise")
+        finally:
+            driver.close()
+
+    def test_unsupported_browser_type_is_rejected_clearly(self):
+        with self.assertRaisesRegex(ValueError, "unsupported browser_type"):
+            _ManagedBrowserPlaybackDriver(["example.com"], headless=True, browser_type="netscape")

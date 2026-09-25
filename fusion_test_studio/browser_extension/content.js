@@ -170,6 +170,54 @@
     if (cellIndex < 0) return null;
     return { attribute, value: value.slice(0, 300), cell_index: cellIndex };
   };
+  // HTML5 drag-and-drop is strictly one-at-a-time per spec, so a single
+  // module-scoped slot (not a stack) is enough. dragend always fires after
+  // drop (or instead of it, on a cancelled/dropped-outside-a-target drag) --
+  // clearing pendingDrag there unconditionally means a cancelled drag never
+  // calls sendDrag: nothing is transmitted, fail-closed, not a half-formed
+  // event. This only captures NATIVE HTML5 drag-and-drop (a "draggable"
+  // element plus dragstart/drop events) -- Oracle Redwood's oj-list-view and
+  // table row-reorder generally use native DnD and are captured, but a
+  // custom pointer/mousedown-based drag simulation is NOT native
+  // drag-and-drop and will not fire these events. That gap is a known,
+  // documented limitation, not attempted via pointer-event simulation
+  // (fragile, and playback replays via Playwright's native drag_to() anyway,
+  // so a non-native recording couldn't play back faithfully either).
+  let pendingDrag = null;
+  const sendDrag = (sourceElement, targetElement) => {
+    if (!active || paused) return;
+    const sourceLabel = label(sourceElement) || sourceElement.innerText?.trim() || '';
+    const targetLabel = label(targetElement) || targetElement.innerText?.trim() || '';
+    chrome.runtime.sendMessage({type:'CAPTURE_EVENT',event:{kind:'DRAG_AND_DROP',title:document.title,url:location.href,ui_profile:'AUTO',
+      role:role(sourceElement),name:(sourceElement.innerText?.trim() || sourceElement.getAttribute?.('aria-label') || '').slice(0,200),
+      label:sourceLabel.slice(0,200),attributes:safeAttributes(sourceElement),
+      target_role:role(targetElement),target_name:(targetElement.innerText?.trim() || targetElement.getAttribute?.('aria-label') || '').slice(0,200),
+      target_label:targetLabel.slice(0,200),target_attributes:safeAttributes(targetElement),
+      field_type:'',classification:'NONE',value:null,frame_path:framePath,
+      ancestor_context:ancestorContext(sourceElement),bounding_box:boundingBox(sourceElement),row_context:rowContext(sourceElement)}}, response => {
+      if (response?.ok) {
+        eventCount = response.eventCount || eventCount + 1;
+        recentActions.push(`Drag ${(sourceLabel || 'item').slice(0, 40)} to ${(targetLabel || 'target').slice(0, 40)}`);
+        renderOverlay();
+      }
+    });
+  };
+  document.addEventListener('dragstart', event => {
+    const target = innermostTarget(event);
+    const element = target.closest?.('[draggable="true"], [draggable=""]');
+    if (!element || element.closest?.('[data-ib-recorder-ui]')) { pendingDrag = null; return; }
+    pendingDrag = element;
+  }, true);
+  document.addEventListener('drop', event => {
+    if (!pendingDrag) return;
+    const source = pendingDrag;
+    pendingDrag = null;
+    const target = innermostTarget(event);
+    const dropTarget = target.closest?.('[data-oj-subid], tr, [role="row"], [role="listitem"], [role="option"]') || target;
+    if (!dropTarget || dropTarget.closest?.('[data-ib-recorder-ui]')) return;
+    sendDrag(source, dropTarget);
+  }, true);
+  document.addEventListener('dragend', () => { pendingDrag = null; }, true);
   const send = (kind, element, value = null) => {
     if (!active || paused || element.closest?.(`[data-ib-recorder-ui]`)) return;
     const fieldName = label(element) || element.innerText?.trim() || element.type || '';

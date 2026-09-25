@@ -43,11 +43,16 @@ DEMO1_ALLOWED_FEATURES = ",".join([
     "projects", "test-mgmt", "run-history", "automation", "impact", "config", "platform-kg", "testgen", "fdd",
 ])
 
-# demo2's feature scope (Phase 8 — second scoped client-demo account, same
-# page set as demo1, mirroring its pattern exactly. What differs is theme
-# (see theme_variant below) and which project/data it's tied to (assigned
-# separately — see scripts/reset_demo_presentation.py --account demo2).
-DEMO2_ALLOWED_FEATURES = DEMO1_ALLOWED_FEATURES
+# demo2's feature scope (Phase 8 — second scoped client-demo account, started
+# as demo1's exact page set; Demo2 Journey extension — 2026-09-03 — adds four
+# pages demo1 does NOT get, to also showcase Knowledge Base, Knowledge Graph
+# SME review, video-to-test-case analysis, and the RAG Copilot in this
+# account's walkthrough. Deliberately its own list now, not an alias of
+# DEMO1_ALLOWED_FEATURES, so demo1 stays byte-for-byte unaffected.
+DEMO2_ALLOWED_FEATURES = ",".join([
+    "projects", "test-mgmt", "run-history", "automation", "impact", "config", "platform-kg", "testgen", "fdd",
+    "kb", "platform-review", "video", "copilot",
+])
 
 # Org-level project visibility (Part A, 2026-08-11). Each account carries an
 # `org_name`; ensure_core_accounts() resolves it to a real organizations.id
@@ -96,14 +101,14 @@ CORE_ACCOUNTS = [
         "org_name": "Acme Manufacturing",
     },
     {
-        # Second scoped client-demo persona (Phase 8) — "Marcus Chen, QA
-        # Director" for a distinct HCM/Finance implementation story
+        # Second scoped client-demo persona (Phase 8) — displayed as
+        # "InfoBeans Admin" for a distinct HCM/Finance implementation story
         # (InfoBeans GBU), rendered in the opkey-inspired purple/
         # lavender theme instead of InfoBeans red/charcoal. See
         # static/style.css's :root[data-brand="opkey"] block and
         # static/portal.js's _applyThemeVariant().
         "email": "demo2@infobeans.com",
-        "username": "Marcus Chen",
+        "username": "InfoBeans Admin",
         "role": "project_admin",
         "password_env": "DEMO2_PASSWORD",
         "default_password": "Oracle@2026",

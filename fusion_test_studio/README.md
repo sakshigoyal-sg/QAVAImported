@@ -43,8 +43,16 @@ Run the standalone application:
 
 ```bash
 pip install -r fusion_test_studio/requirements.txt
+export FUSION_STUDIO_API_KEYS="your-key:admin:your-name"   # key:role:actor_name, comma-separated for more
 uvicorn fusion_test_studio.api:app --port 8090
 ```
+
+Every route except `GET /health` requires an `Authorization: Bearer <key>` header
+resolved against `FUSION_STUDIO_API_KEYS` (fails closed with 401 if the variable is
+unset — see `auth.py`). Roles are `viewer < operator < admin`; the Studio UI itself
+prompts once for a key on first load and stores it in the browser's `localStorage`.
+`dev_server.sh` sets its own local-only dev key so local iteration needs no extra
+setup — never reuse that value outside local development.
 
 Authorize recording hosts in the local agent configuration, never in a browser
 request:

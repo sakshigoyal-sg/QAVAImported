@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow">
+  <title>Oracle Cloud 26C Release Advisory | InfoBeans Oracle Assure</title>
+  <meta name="description" content="Scale, module breakdown, AI capability and opt-in windows for Oracle Cloud 26C, and how InfoBeans would triage it against a real regression suite." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@200;300;400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/site.css?v=20260925r" />
+</head>
+<body>
+<nav class="nav">
+  <div class="nav-logo">
+    <a href="../" style="display:flex;align-items:center;gap:16px;text-decoration:none;">
+      <img src="../assets/infobeans-logo-white.svg" alt="InfoBeans" width="120" height="38" style="display:block;" />
+      <span class="nav-logo-tag"><span class="nav-logo-tag-accent">O</span>racle Assure</span>
+    </a>
+  </div>
+  <button type="button" class="nav-burger" data-nav-burger aria-expanded="false" aria-label="Open menu">
+    <span></span><span></span><span></span>
+  </button>
+  <div class="nav-links"><div class="nav-group" data-nav-group>
+      <button type="button" class="nav-link nav-group-btn"
+              aria-expanded="false" aria-controls="navmenu-0">Solutions<svg class="nav-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+      <div class="nav-menu" id="navmenu-0"><a class="nav-menu-item" href="../implementation/"><span class="nmi-t">Implementation Assurance</span><span class="nmi-d">Requirements, FDD, configuration and test coverage through to go live.</span></a><a class="nav-menu-item" href="../implementation-testing/"><span class="nmi-t">Fusion Testing</span><span class="nmi-d">Unattended SIT, E2E and UAT with self-healing execution.</span></a><a class="nav-menu-item" href="../release-validation/"><span class="nmi-t">Quarterly Release Validation</span><span class="nmi-d">Every Oracle release read and mapped to the modules you run.</span></a><a class="nav-menu-item" href="../fdd-generation/"><span class="nmi-t">FDD Generation</span><span class="nmi-d">Requirements in, a structured first draft out, fully traceable.</span></a></div>
+    </div><div class="nav-group" data-nav-group>
+      <button type="button" class="nav-link nav-group-btn"
+              aria-expanded="false" aria-controls="navmenu-1">Resources<svg class="nav-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+      <div class="nav-menu" id="navmenu-1"><a class="nav-menu-item" href="../case-studies/"><span class="nmi-t">Case Studies</span><span class="nmi-d">Six engagements with the baseline, the work and the result.</span></a><a class="nav-menu-item" href="../resources/"><span class="nmi-t">Resources &amp; Documentation</span><span class="nmi-d">Sample FDD, release analysis and security pack, on request.</span></a><a class="nav-menu-item" href="../roi-analysis/"><span class="nmi-t">ROI Analysis</span><span class="nmi-d">Testing effort and lifecycle cost, computed from your real scope.</span></a><a class="nav-menu-item" href="../comparison/"><span class="nmi-t">Competitive Positioning</span><span class="nmi-d">Where this sits next to record-and-playback tools and test management platforms.</span></a></div>
+    </div><a href="../approach/" class="nav-link">Approach</a></div>
+  <div class="nav-actions" style="display:flex;align-items:center;gap:10px;">
+    <a href="/app" class="btn btn-outline" style="padding:8px 18px;font-size:13.5px;">Sign In</a>
+    <a href="../contact/" class="btn btn-red" style="padding:8px 18px;font-size:13.5px;">Talk to us</a>
+  </div>
+</nav>
+<section class="page-hero">
+  <div class="section-inner">
+    <nav class="ph-crumb" aria-label="Breadcrumb"><a href="../">Home</a><span aria-hidden="true">/</span><span>26C Release Advisory</span></nav>
+    <h1 class="page-title" data-fit-line>What's in Oracle Cloud 26C, and what it means for testing</h1>
+    <div class="ph-grid ph-grid-solo">
+      <p class="page-sub">Built the same way our platform reads every quarterly release for a live implementation: what changed, what's AI, what's opt-in, and what that means for your regression suite.</p>
+      
+    </div>
+    
+  </div>
+</section>
+
+<section class="offer-zone">
+  <div class="section-inner">
+    <div class="zone-head"><h2>This is a big release, like every Oracle quarter</h2><p>Oracle does not publish one master change count, so the two figures below are honestly different things, not one number restated twice.</p></div>
+    <div class="case-kpi-row">
+      <div class="case-kpi"><div class="v">51</div><div class="l">features we have structured so far, each mapped to a module and change type</div></div>
+      <div class="case-kpi"><div class="v">Approx. 300+</div><div class="l">our estimate of total documented changes across Financials, SCM and HCM alone &mdash; not a count we have verified line by line</div></div>
+      <div class="case-kpi"><div class="v">31 / 19 / 1</div><div class="l">new / enhanced / removed, across what we have structured</div></div>
+      <div class="case-kpi"><div class="v">8</div><div class="l">genuinely new AI agent or AI-assisted capabilities</div></div>
+    </div>
+    <p class="prose">The 51 is real and ours &mdash; it is exactly what is in our own Oracle Fusion knowledge base for this release, counted directly from that file. The 300+ is a scale estimate for how much larger a full quarterly catalog usually runs once every module and minor UI change is counted; we are not claiming to have extracted all of it ourselves.</p>
+  </div>
+</section>
+
+<section class="offer-zone" style="background:var(--gray-bg)">
+  <div class="section-inner">
+    <div class="zone-head"><h2>Which modules carry this release</h2><p>Counted from the 51 features in our own knowledge base for 26C, not the full catalog above.</p></div>
+    <div class="advisory-bars"><div class="advisory-bar-row"><span class="advisory-bar-label">Finance</span><div class="advisory-bar-track"><div class="advisory-bar-fill" style="width:100%"></div></div><span class="advisory-bar-count">11</span></div><div class="advisory-bar-row"><span class="advisory-bar-label">HCM</span><div class="advisory-bar-track"><div class="advisory-bar-fill" style="width:91%"></div></div><span class="advisory-bar-count">10</span></div><div class="advisory-bar-row"><span class="advisory-bar-label">SCM</span><div class="advisory-bar-track"><div class="advisory-bar-fill" style="width:91%"></div></div><span class="advisory-bar-count">10</span></div><div class="advisory-bar-row"><span class="advisory-bar-label">Projects</span><div class="advisory-bar-track"><div class="advisory-bar-fill" style="width:73%"></div></div><span class="advisory-bar-count">8</span></div><div class="advisory-bar-row"><span class="advisory-bar-label">Procurement</span><div class="advisory-bar-track"><div class="advisory-bar-fill" style="width:64%"></div></div><span class="advisory-bar-count">7</span></div><div class="advisory-bar-row"><span class="advisory-bar-label">Manufacturing</span><div class="advisory-bar-track"><div class="advisory-bar-fill" style="width:45%"></div></div><span class="advisory-bar-count">5</span></div></div>
+  </div>
+</section>
+
+<section class="offer-zone">
+  <div class="section-inner">
+    <div class="zone-head"><h2>Eight AI agents and AI-assisted workspaces, not routine configuration</h2><p>Each of these needs a decision from whoever owns the process, not a standard opt-in checkbox.</p></div>
+    <div class="ai-grid"><div class="ai-tile"><div class="ai-tile-top"><span class="ai-tile-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 17v4M17 19h4"/></svg></span><span class="ai-tile-mod">Procurement</span></div><div class="ai-tile-name">Supplier Qualification Workspace</div></div><div class="ai-tile"><div class="ai-tile-top"><span class="ai-tile-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 17v4M17 19h4"/></svg></span><span class="ai-tile-mod">SCM</span></div><div class="ai-tile-name">Inventory Reservation Assistant AI Agent</div></div><div class="ai-tile"><div class="ai-tile-top"><span class="ai-tile-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 17v4M17 19h4"/></svg></span><span class="ai-tile-mod">SCM</span></div><div class="ai-tile-name">Goods Return Assistant AI Agent</div></div><div class="ai-tile"><div class="ai-tile-top"><span class="ai-tile-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 17v4M17 19h4"/></svg></span><span class="ai-tile-mod">Finance</span></div><div class="ai-tile-name">Expenses Agent</div></div><div class="ai-tile"><div class="ai-tile-top"><span class="ai-tile-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 17v4M17 19h4"/></svg></span><span class="ai-tile-mod">Finance</span></div><div class="ai-tile-name">Payables Agent for Invoice Ingestion, Compliance and Control</div></div><div class="ai-tile"><div class="ai-tile-top"><span class="ai-tile-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 17v4M17 19h4"/></svg></span><span class="ai-tile-mod">Finance</span></div><div class="ai-tile-name">Payments Agent for Payment Options, Offers, and Execution</div></div><div class="ai-tile"><div class="ai-tile-top"><span class="ai-tile-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 17v4M17 19h4"/></svg></span><span class="ai-tile-mod">Manufacturing</span></div><div class="ai-tile-name">Manufacturing AI Agentic App: Production Shift Operations Workspace</div></div><div class="ai-tile"><div class="ai-tile-top"><span class="ai-tile-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 17v4M17 19h4"/></svg></span><span class="ai-tile-mod">Manufacturing</span></div><div class="ai-tile-name">Flow Manufacturing AI Agentic App: Kanban Administration Workspace</div></div></div>
+  </div>
+</section>
+
+<section class="offer-zone" style="background:var(--gray-bg)">
+  <div class="section-inner">
+    <div class="zone-head"><h2>One feature in our structured set closes its opt-in window with the next release</h2><p>Real-Time Information Encryption for Security Compliance, in HCM, is opt-in only until 26D production &mdash; after that it is on for everyone, whether or not it was reviewed.</p></div>
+    <p class="prose">This is the one we can confirm from what we have structured so far. A full opt-in audit against everything in scope for your own tenant is part of the module-by-module version below.</p>
+  </div>
+</section>
+
+<section class="offer-zone">
+  <div class="section-inner">
+    <div class="zone-head"><h2>Three tiers, not one blanket re-test</h2><p>The same triage our platform runs before a quarterly release reaches your test plan.</p></div>
+    <div class="steps-grid three">
+      <div class="step-card"><div class="step-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></div><div class="step-title">Needs full regression</div><div class="step-desc">Functional or process changes in a module you actually run in production &mdash; these get real test coverage before sign-off.</div></div>
+      <div class="step-card"><div class="step-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg></div><div class="step-title">Worth a spot-check</div><div class="step-desc">Auto-enabled or Redwood UI-only changes, where your existing coverage likely still holds but is worth confirming once.</div></div>
+      <div class="step-card"><div class="step-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></div><div class="step-title">Monitor only</div><div class="step-desc">Informational updates or changes to a module outside your scope &mdash; tracked, not tested.</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="proof-band">
+  <div class="section-inner">
+    <div class="proof-grid">
+      <div class="proof-item">
+        <div class="proof-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/></svg></div>
+        <div class="proof-h">Built on delivery work, not a lab</div>
+        <p>The platform was built by the same InfoBeans Oracle practice that runs Fusion implementations. Every automation in the library came out of a real project before it was offered to anyone else.</p>
+      </div>
+      <div class="proof-item">
+        <div class="proof-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></div>
+        <div class="proof-h">Running against live Fusion environments</div>
+        <p>Not a prototype against sample data. The screens and figures on this site come from our own implementation projects, executing against real Fusion instances in approved test environments.</p>
+      </div>
+      <div class="proof-item">
+        <div class="proof-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></div>
+        <div class="proof-h">Judge it on your own release</div>
+        <p>We would rather run it on your release notes than show you a canned demo. You will see what it flags, what it misses, and where it stops and asks a human.</p>
+      </div>
+    </div>
+    <div class="proof-slot">Client references are available under NDA. <a href="../contact/">Ask us who is running this today.</a></div>
+  </div>
+</section>
+
+
+<section class="cta-band">
+  <div class="cta-title">Get the module-by-module version for your own scope</div>
+  <div class="cta-sub">Send your module list and we will map this release against what you actually run, not a generic three-pillar summary.</div>
+  <div class="cta-actions">
+    <a href="../contact/" class="btn btn-red" style="padding:13px 30px;">Request the full advisory</a>
+    <a href="../release-validation/" class="btn btn-outline" style="padding:13px 30px;">See how quarterly release validation works</a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top footer-top-4">
+      <div>
+        <img src="../assets/infobeans-logo-white.svg" alt="InfoBeans" height="22"
+             style="display:block;height:22px;width:auto;opacity:.85;margin-bottom:12px;" />
+        <div class="footer-brand-desc">A test assurance platform for Oracle Fusion, built by
+          <a href="https://infobeans.ai/" target="_blank" rel="noopener" style="color:rgba(255,255,255,.6);text-decoration:underline">InfoBeans</a>.
+          Implementation testing, quarterly release validation and FDD generation, run unattended and reviewed by your team.</div>
+      </div>
+      <div>
+        <div class="footer-col-title">Solutions</div>
+        <div class="footer-links">
+          <a href="../implementation/">Implementation Assurance</a>
+          <a href="../implementation-testing/">Fusion Testing</a>
+          <a href="../release-validation/">Quarterly Release Validation</a>
+          <a href="../fdd-generation/">FDD Generation</a>
+          <a href="../roi-analysis/">ROI Analysis</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Resources</div>
+        <div class="footer-links">
+          <a href="../case-studies/">Case Studies</a>
+          <a href="../resources/">Resources &amp; Documentation</a>
+          <a href="../release-advisory/">26C Release Advisory</a>
+          <a href="../resources/#methodology">How our figures are calculated</a>
+          <a href="../security/">Security &amp; Architecture</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Company</div>
+        <div class="footer-links">
+          <a href="../approach/">Our Approach</a>
+          <a href="../contact/">Contact</a>
+          <a href="https://infobeans.ai/" target="_blank" rel="noopener">infobeans.ai</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 InfoBeans Technologies Ltd. All rights reserved.</span>
+      <span style="opacity:.6">SOC 2 and ISO certified. Certificates and scope available on request.</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
+<script src="../assets/nav.js?v=20260925r"></script>

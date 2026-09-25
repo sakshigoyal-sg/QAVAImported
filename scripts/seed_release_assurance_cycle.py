@@ -76,7 +76,7 @@ PRESETS = {
     },
     "demo2": {
         "email": "demo2@infobeans.com",
-        "oracle_release": "26B",
+        "oracle_release": "26C",
         "active_modules": "Core HR, Payroll",
         "config_sheets": {
             "Core HR Setup": [
@@ -126,9 +126,18 @@ async def _seed_impact_analysis(project_id: int, user_id: int, cfg: dict, dry_ru
     # codebase (e.g. core/enterprise_provider.py's cascade), so a usage-limit
     # or outage on one real provider doesn't block seeding on another.
     from core.test_generator import get_default_model
+    # OpenRouter added as a real fallback (2026-09-03) — Anthropic/Groq keys
+    # in this environment were confirmed invalid/unavailable, leaving Stage 1
+    # permanently "Not Started" while Stages 2-4 (no live LLM call needed)
+    # showed real completed data, an inconsistent-looking dashboard. A model
+    # override map sits alongside candidates since OpenRouter's own
+    # get_default_model() fallback (a free-tier model) isn't reliable enough
+    # for this schema-heavy a call — this doesn't touch that shared default.
+    _MODEL_OVERRIDE = {"openrouter": "anthropic/claude-3-haiku"}
     candidates = [
         (name, os.environ.get(env_var, "").strip())
-        for name, env_var in (("anthropic", "ANTHROPIC_API_KEY"), ("groq", "GROQ_API_KEY"))
+        for name, env_var in (("anthropic", "ANTHROPIC_API_KEY"), ("groq", "GROQ_API_KEY"),
+                               ("openrouter", "OPENROUTER_API_KEY"))
     ]
     candidates = [(name, key) for name, key in candidates if key]
     if not candidates:
@@ -141,7 +150,7 @@ async def _seed_impact_analysis(project_id: int, user_id: int, cfg: dict, dry_ru
 
     impact_data = None
     for provider, api_key in candidates:
-        model = get_default_model(provider)
+        model = _MODEL_OVERRIDE.get(provider) or get_default_model(provider)
         params = {
             "oracle_release": cfg["oracle_release"], "module": "AUTO",
             "provider": provider, "api_key": api_key, "model": model,

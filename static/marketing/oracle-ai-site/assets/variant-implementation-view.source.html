@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --red:#ea1b3d; --red-dark:#c4162f; --red-bg:#fff0f3; --red-soft:#ffd0d8;
+  --ink:#2f2f39; --text:#373742; --text-2:#676775; --text-3:#9a9aa8;
+  --border:#e5e7eb; --border-soft:#f0f0f5;
+  --page:#f7f7fa; --white:#fff;
+  --green:#15803d; --green-bg:#e9f7ee;
+  --amber:#b45309; --amber-bg:#fef3c7;
+}
+body{font-family:'Lexend',-apple-system,sans-serif;background:var(--white);width:1760px;height:742px;display:flex;overflow:hidden;color:var(--text)}
+
+/* ── Sidebar ── */
+.side{width:252px;background:var(--ink);flex:0 0 252px;display:flex;flex-direction:column;padding:22px 0}
+.brand{padding:0 22px 26px;display:flex;align-items:center;gap:11px}
+.brand-mark{font-size:21px;font-weight:700;color:#fff;letter-spacing:-.02em}
+/* The "o" is the brand's own two-tone mark — half white, half red, split
+   down the middle — not a plain solid-red letter. Built with a hard-edge
+   (50/50, no feather) linear-gradient clipped to the text. */
+.brand-mark span{
+  background:linear-gradient(90deg,#fff 0%,#fff 50%,var(--red) 50%,var(--red) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.brand-sub{font-size:8.5px;letter-spacing:.16em;color:rgba(255,255,255,.42);line-height:1.5;text-transform:uppercase;border-left:1px solid rgba(255,255,255,.16);padding-left:11px}
+.nav-grp{font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.3);padding:0 22px;margin:16px 0 7px;font-weight:600}
+.n{display:flex;align-items:center;gap:12px;padding:9px 22px;font-size:13.5px;color:rgba(255,255,255,.66);font-weight:300}
+.n.on{background:rgba(255,255,255,.07);color:#fff;font-weight:500;border-left:3px solid var(--red);padding-left:19px}
+.n i{width:15px;height:15px;border:1.4px solid currentColor;border-radius:3px;opacity:.75;flex:0 0 15px}
+.n.on i{border-color:var(--red);opacity:1}
+.side-foot{margin-top:auto;padding:16px 22px 0;border-top:1px solid rgba(255,255,255,.09);display:flex;align-items:center;gap:10px}
+.av{width:31px;height:31px;border-radius:50%;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600}
+.who{font-size:12.5px;color:#fff;font-weight:500;line-height:1.3}
+.who small{display:block;font-size:10.5px;color:rgba(255,255,255,.4);font-weight:300}
+
+/* ── Main ── */
+.main{flex:1;display:flex;flex-direction:column;background:var(--page);min-width:0}
+.top{height:58px;background:var(--white);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px;padding:0 26px;flex:0 0 58px}
+.sel{display:flex;align-items:center;gap:9px;border:1px solid var(--border);border-radius:4px;padding:7px 13px;font-size:12.5px;background:var(--white)}
+.sel b{font-weight:500;color:var(--text)}
+.sel em{font-style:normal;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--text-3);font-weight:600}
+.pill-ok{display:flex;align-items:center;gap:7px;border:1px solid #cfe9d8;background:var(--green-bg);color:var(--green);border-radius:4px;padding:7px 13px;font-size:12.5px;font-weight:500}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--green)}
+.search{margin-left:auto;display:flex;align-items:center;justify-content:space-between;width:250px;border:1px solid var(--border);border-radius:4px;padding:7px 12px;font-size:12.5px;color:var(--text-3)}
+.kbd{font-size:10.5px;border:1px solid var(--border);border-radius:3px;padding:1px 5px;color:var(--text-3)}
+
+.body{padding:24px 30px;overflow:hidden}
+.eyebrow{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--red);font-weight:600}
+.h1row{display:flex;align-items:flex-end;justify-content:space-between;margin:7px 0 3px}
+h1{font-size:27px;font-weight:600;letter-spacing:-.02em;color:var(--ink)}
+.sub{font-size:13px;color:var(--text-2);font-weight:300}
+.btns{display:flex;gap:9px}
+.btn{border-radius:3px;padding:9px 17px;font-size:13px;font-weight:500}
+.btn-r{background:var(--red);color:#fff}
+.btn-o{border:1px solid var(--border);color:var(--text-2);background:var(--white)}
+
+/* meta */
+.meta{background:var(--white);border:1px solid var(--border);border-radius:5px;padding:16px 20px;margin-top:17px;display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.meta div span{display:block;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--text-3);font-weight:600;margin-bottom:4px}
+.meta div b{font-size:13px;font-weight:500;color:var(--text)}
+
+/* stats */
+.stats{display:grid;grid-template-columns:1.35fr 1fr 1fr 1fr 1.15fr;gap:13px;margin-top:15px}
+.card{background:var(--white);border:1px solid var(--border);border-radius:5px;padding:15px 17px}
+.card .lab{font-size:10px;letter-spacing:.11em;text-transform:uppercase;color:var(--text-3);font-weight:600}
+.card .big{font-size:32px;font-weight:700;letter-spacing:-.025em;color:var(--ink);line-height:1.1;margin-top:8px}
+.card .cap{font-size:11.5px;color:var(--text-2);font-weight:300;margin-top:2px}
+.card.att{border-color:var(--red-soft);background:var(--red-bg)}
+.card.att .big{color:var(--red);font-size:22px}
+.badge{display:inline-flex;align-items:center;gap:6px;background:var(--amber-bg);color:var(--amber);font-size:10.5px;font-weight:600;border-radius:20px;padding:3px 9px;margin-top:9px}
+.badge .d{width:6px;height:6px;border-radius:50%;background:var(--amber)}
+/* Ring donut, same construction as the live app's _donutSvg() (portal.js) —
+   stroke-dasharray segments on concentric circles, no chart library. Colors
+   match _AUTO_CHART_COLORS exactly (pass #15803d, fail var(--red), ready/
+   manual #b45309/#5b6472) so this mockup reads as the same product, not an
+   approximation of it. */
+.donut-row{display:flex;align-items:center;gap:12px;margin-top:9px}
+.donut-svg{flex:0 0 auto}
+.donut-legend{display:flex;flex-direction:column;gap:5px}
+.donut-legend li{list-style:none;display:flex;align-items:center;gap:6px;font-size:10.5px;color:var(--text-2);font-weight:400}
+.donut-legend .sw{width:8px;height:8px;border-radius:50%;flex:0 0 8px}
+.card.fail{border-color:var(--red-soft)}
+.card.fail .big{color:var(--red)}
+.mini{margin-top:11px;display:inline-block;background:var(--red);color:#fff;font-size:11.5px;font-weight:500;border-radius:3px;padding:6px 12px}
+/* progress bar */
+.bar{height:5px;border-radius:3px;background:var(--border-soft);margin-top:11px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ink)}
+.bar.g i{background:var(--green)}
+
+/* split */
+.split{display:grid;grid-template-columns:1.5fr 1fr;gap:13px;margin-top:15px}
+.panel{background:var(--white);border:1px solid var(--border);border-radius:5px;padding:16px 18px}
+.ph{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.ph b{font-size:13.5px;font-weight:600;color:var(--ink)}
+.ph a{font-size:11.5px;color:var(--red);font-weight:500}
+table{width:100%;border-collapse:collapse}
+th{font-size:9.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--text-3);font-weight:600;text-align:left;padding:0 0 8px;border-bottom:1px solid var(--border)}
+td{font-size:12px;padding:9px 0;border-bottom:1px solid var(--border-soft);color:var(--text-2);font-weight:300}
+td.nm{color:var(--text);font-weight:400}
+.tag{display:inline-block;font-size:10px;font-weight:600;border-radius:3px;padding:2px 7px}
+.t-env{background:var(--amber-bg);color:var(--amber)}
+.t-map{background:#eef0fb;color:#4646a0}
+.t-real{background:var(--red-bg);color:var(--red)}
+.t-config{background:#f0e8fa;color:#7c1fa8}
+.t-integration{background:#e0f5f3;color:#0f766e}
+/* triage donut-ish rows */
+.tr{display:flex;align-items:center;gap:10px;margin-bottom:11px}
+.tr .k{font-size:11.5px;color:var(--text-2);width:118px;font-weight:300;flex:0 0 118px}
+.tr .track{flex:1;height:7px;border-radius:4px;background:var(--border-soft);overflow:hidden}
+.tr .track i{display:block;height:100%}
+.tr .v{font-size:11.5px;font-weight:600;color:var(--text);width:16px;text-align:right}
+</style>
+</head>
+<body>
+
+<div class="side">
+  <div class="brand">
+    <div class="brand-mark">Inf<span>o</span>Beans</div>
+    <div class="brand-sub">Oracle AI<br/>Assistant</div>
+  </div>
+  <div class="nav-grp">Implementation</div>
+  <div class="n on"><i></i>Project Overview</div>
+  <div class="n"><i></i>Test Generation</div>
+  <div class="n"><i></i>Test Management</div>
+  <div class="n"><i></i>Automation</div>
+  <div class="nav-grp">Release</div>
+  <div class="n"><i></i>Release Assurance</div>
+  <div class="n"><i></i>Impact Analysis</div>
+  <div class="nav-grp">Design</div>
+  <div class="n"><i></i>FDD Generation</div>
+  <div class="n"><i></i>Configuration Review</div>
+  <div class="n"><i></i>Process Map</div>
+  <div class="side-foot">
+    <div class="av">IA</div>
+    <div class="who">InfoBeans Admin<small>Test Lead</small></div>
+  </div>
+</div>
+
+<div class="main">
+  <div class="top">
+    <div class="sel"><em>Project</em><b>Oracle HCM &amp; Finance Transformation</b></div>
+    <div class="sel"><em>Release</em><b>26C</b></div>
+    <div class="pill-ok"><span class="dot"></span>Environment: Test &middot; connected</div>
+    <div class="search"><span>Search pages and actions</span><span class="kbd">&#8984;K</span></div>
+  </div>
+
+  <div class="body">
+    <div class="eyebrow">Implementation Tracking</div>
+    <div class="h1row">
+      <h1>Year-End Close Readiness</h1>
+      <div class="btns">
+        <div class="btn btn-o">Export evidence</div>
+        <div class="btn btn-r">Run regression suite</div>
+      </div>
+    </div>
+    <div class="sub">Knowledge graph, process coverage and test execution history for this implementation, in one place.</div>
+
+    <div class="meta">
+      <div><span>Client</span><b>InfoBeans GBU</b></div>
+      <div><span>Application</span><b>Oracle Fusion Cloud</b></div>
+      <div><span>Release</span><b>Oracle 26C Quarterly</b></div>
+      <div><span>Test cycle</span><b>Year-End Close</b></div>
+      <div><span>Environment</span><b>Test</b></div>
+      <div><span>Last run</span><b>Today, 04:12</b></div>
+    </div>
+
+    <div class="stats">
+      <div class="card att">
+        <div class="lab">Release readiness</div>
+        <div class="big">8 failures need triage</div>
+        <div class="badge"><span class="d"></span>In progress</div>
+      </div>
+      <div class="card">
+        <div class="lab">Tests executed</div>
+        <div class="big">534</div>
+        <div class="cap">the full automated set, last run 04:12</div>
+        <div class="bar"><i style="width:100%"></i></div>
+      </div>
+      <div class="card">
+        <div class="lab">Pass rate</div>
+        <div class="donut-row">
+          <svg class="donut-svg" viewBox="0 0 140 140" width="72" height="72">
+            <circle cx="70" cy="70" r="54" fill="none" stroke="#15803d" stroke-width="18" stroke-dasharray="334.24 5.05" stroke-dashoffset="0" transform="rotate(-90 70 70)"></circle>
+            <circle cx="70" cy="70" r="54" fill="none" stroke="#ea1b3d" stroke-width="18" stroke-dasharray="5.05 334.24" stroke-dashoffset="-334.24" transform="rotate(-90 70 70)"></circle>
+            <text x="70" y="66" text-anchor="middle" font-size="21" font-weight="700" fill="#2f2f39">98.5%</text>
+            <text x="70" y="85" text-anchor="middle" font-size="10.5" fill="#676775">pass rate</text>
+          </svg>
+          <ul class="donut-legend">
+            <li><span class="sw" style="background:#15803d"></span>526 passed</li>
+            <li><span class="sw" style="background:#ea1b3d"></span>8 failed</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card">
+        <div class="lab">Automation coverage</div>
+        <div class="donut-row">
+          <svg class="donut-svg" viewBox="0 0 140 140" width="72" height="72">
+            <circle cx="70" cy="70" r="54" fill="none" stroke="#15803d" stroke-width="18" stroke-dasharray="302.17 37.12" stroke-dashoffset="0" transform="rotate(-90 70 70)"></circle>
+            <circle cx="70" cy="70" r="54" fill="none" stroke="#5b6472" stroke-width="18" stroke-dasharray="37.12 302.17" stroke-dashoffset="-302.17" transform="rotate(-90 70 70)"></circle>
+            <text x="70" y="66" text-anchor="middle" font-size="21" font-weight="700" fill="#2f2f39">89%</text>
+            <text x="70" y="85" text-anchor="middle" font-size="10.5" fill="#676775">automated</text>
+          </svg>
+          <ul class="donut-legend">
+            <li><span class="sw" style="background:#15803d"></span>534 automated</li>
+            <li><span class="sw" style="background:#5b6472"></span>66 manual</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card fail">
+        <div class="lab">Failed</div>
+        <div class="big">8</div>
+        <div class="cap">3 functional, 2 config, 2 access/integration, 1 environment</div>
+        <div class="mini">Analyze failures &rarr;</div>
+      </div>
+    </div>
+
+    <div class="split">
+      <div class="panel">
+        <div class="ph"><b>Failures awaiting triage</b><a>View all 8 &rarr;</a></div>
+        <table>
+          <tr><th style="width:44%">Test case</th><th>Module</th><th>Classification</th><th style="text-align:right">Run</th></tr>
+          <tr><td class="nm">Period Close: GL reconciliation</td><td>Financials</td><td><span class="tag t-real">Functional issue</span></td><td style="text-align:right">04:12</td></tr>
+          <tr><td class="nm">Payroll costing distribution</td><td>HCM</td><td><span class="tag t-config">Config issue</span></td><td style="text-align:right">04:09</td></tr>
+          <tr><td class="nm">Supplier invoice approval routing</td><td>Procurement</td><td><span class="tag t-map">Roles &amp; permissions</span></td><td style="text-align:right">03:58</td></tr>
+          <tr><td class="nm">Shipment confirm: 3PL handoff</td><td>Transportation</td><td><span class="tag t-integration">Integration failure</span></td><td style="text-align:right">03:51</td></tr>
+          <tr><td class="nm">Absence accrual carryover</td><td>HCM</td><td><span class="tag t-env">Environment</span></td><td style="text-align:right">03:44</td></tr>
+        </table>
+      </div>
+      <div class="panel">
+        <div class="ph"><b>Failure triage</b><a>Last run &rarr;</a></div>
+        <div class="tr"><span class="k">Functional issue</span><span class="track"><i style="width:100%;background:var(--red)"></i></span><span class="v">3</span></div>
+        <div class="tr"><span class="k">Config issue</span><span class="track"><i style="width:67%;background:#7c1fa8"></i></span><span class="v">2</span></div>
+        <div class="tr"><span class="k">Roles &amp; permissions</span><span class="track"><i style="width:33%;background:#4646a0"></i></span><span class="v">1</span></div>
+        <div class="tr"><span class="k">Integration failure</span><span class="track"><i style="width:33%;background:#0f766e"></i></span><span class="v">1</span></div>
+        <div class="tr"><span class="k">Environment</span><span class="track"><i style="width:33%;background:var(--amber)"></i></span><span class="v">1</span></div>
+        <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border)">
+          <div class="ph" style="margin-bottom:9px"><b style="font-size:12.5px">Evidence captured</b></div>
+          <div class="tr"><span class="k">Verified runs</span><span class="track g"><i style="width:94%;background:var(--green)"></i></span><span class="v">502</span></div>
+          <div class="tr"><span class="k">Attempt only</span><span class="track"><i style="width:18%;background:var(--text-3)"></i></span><span class="v">32</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

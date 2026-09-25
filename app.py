@@ -2014,7 +2014,17 @@ app.add_middleware(
 async def add_security_headers(request: Request, call_next):
     response = await call_next(request)
     response.headers["X-Content-Type-Options"] = "nosniff"
-    response.headers["X-Frame-Options"] = "DENY"
+    # assets/videos/*.html (both at /assets/videos/... and the older
+    # /marketing/oracle-ai-site/assets/videos/... path) are self-contained
+    # animation bundles embedded via <iframe> inside the marketing site's
+    # own pages (product_tabs() in static/marketing/oracle-ai-site/pages.py).
+    # A blanket DENY blocks the browser from framing them at all, even
+    # same-origin -- SAMEORIGIN keeps every other route (and any
+    # cross-origin framing of these files) exactly as locked down as before.
+    if request.url.path.endswith(".html") and "/assets/videos/" in request.url.path:
+        response.headers["X-Frame-Options"] = "SAMEORIGIN"
+    else:
+        response.headers["X-Frame-Options"] = "DENY"
     response.headers["X-XSS-Protection"] = "1; mode=block"
     response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
     response.headers["Permissions-Policy"] = "geolocation=(), microphone=(), camera=()"
@@ -4508,13 +4518,29 @@ async def review_config_workbook(
                 _build_config_diff_section, version_diff, test_impact
             )
 
+        # What's New in this release (features + AI capabilities) — reuses the
+        # existing release_whats_new.py catalog (data/release_features/{release}.json
+        # + KNOWN_AI_AGENTS_BY_RELEASE), never a fresh LLM call. Whole-release
+        # scope, not filtered to this workbook's module, since a config change
+        # in one area can be affected by mandatory features anywhere. Computed
+        # before the Excel build so that output can include the same sheet.
+        release_whats_new = None
+        try:
+            from core.release_whats_new import get_release_catalog
+            release_whats_new = await asyncio.to_thread(
+                get_release_catalog, workbook_data["oracle_release"]
+            )
+        except Exception as _rwn_err:
+            logger.warning("[ConfigReview] Release What's New lookup skipped: %s", _rwn_err)
+
         # Build Excel + Word output files
         import traceback as _tb
         excel_path, word_path = None, None
         excel_error, word_error = None, None
         try:
             excel_path = await asyncio.to_thread(
-                build_config_excel, workbook_data, validation, test_cases, impact, str(OUTPUT_DIR)
+                build_config_excel, workbook_data, validation, test_cases, impact, str(OUTPUT_DIR),
+                release_whats_new,
             )
         except Exception as ex:
             excel_error = f"{type(ex).__name__}: {ex}"
@@ -4541,8 +4567,8 @@ async def review_config_workbook(
                 await asyncio.to_thread(save_presentation_config, project_id, {
                     "latest_config_review": {
                         "completeness_score": validation.get("completeness_score"),
-                        "missing_fields_count": len(validation.get("missing_fields", [])),
-                        "high_risk_tbd_count": len(validation.get("high_risk_tbd", [])),
+                        "missing_fields_count": len(validation.get("missing_mandatory_fields", [])),
+                        "high_risk_tbd_count": len(validation.get("high_risk_tbd_items", [])),
                         "overall_risk": impact.get("overall_risk", ""),
                         "module": workbook_data.get("module_detected"),
                         "oracle_release": workbook_data.get("oracle_release"),
@@ -4572,6 +4598,7 @@ async def review_config_workbook(
             "word_error": word_error,
             "version_diff": version_diff,
             "test_impact": test_impact,
+            "release_whats_new": release_whats_new,
         })
 
     except HTTPException:
@@ -5207,8 +5234,12 @@ class CopilotChatRequest(BaseModel):
     role:       str = Field(default="functional_consultant", max_length=50)
     project_id: Optional[int] = None
     session_id: Optional[int] = None   # if None, creates a new session
-    provider:   str = Field(default="openai", max_length=30)
-    model:      str = Field(default="gpt-4o",  max_length=80)
+    # Both optional and None by default: the deployment's configured provider
+    # (COPILOT_LLM_PROVIDER / COPILOT_LLM_MODEL, read by query_engine) is the
+    # source of truth. Kept on the wire so an older client that still sends
+    # them keeps working, but nothing in the portal sends them any more.
+    provider:   Optional[str] = Field(default=None, max_length=30)
+    model:      Optional[str] = Field(default=None, max_length=80)
 
 
 class CopilotSessionCreate(BaseModel):
@@ -5661,6 +5692,95 @@ async def copilot_list_test_cases(
     return {"test_cases": rows[offset:offset + limit], "total": total, "aggregate": aggregate}
 
 
+@app.get("/api/copilot/projects/{project_id}/test-cases/{tc_entity_id}/detail")
+async def copilot_test_case_detail(
+    project_id: int,
+    tc_entity_id: str,
+    current_user: dict = Depends(get_current_user),
+):
+    """Everything the Test Case detail view needs, in one call.
+
+    Replaces the old frontend path, which read step detail from
+    `/download/{job_id}?format=json` — the generated job's output FILE. That
+    404s for every test case seeded into the Knowledge Graph directly (all 878
+    of this project's cases: their `source_ref` job id has no `job_history`
+    row at all), so the detail modal was unusable rather than degraded.
+
+    Three real sources, joined here instead of client-side:
+      * the KG entity          → identity, module, type, priority
+      * its originating KB entry → preconditions + numbered steps
+        (`core/knowledge_base.py::find_test_case_detail`, matched on the
+        exact test-case NAME — see that function for why not tc_id)
+      * `test_execution_records` → the real run history for this case
+
+    `steps` is [] with `steps_source: "unavailable"` when the KB entry can't
+    be resolved. Nothing here is synthesized to fill a gap.
+    """
+    project = await _db.get_project_for_user(project_id, current_user)
+    if not project:
+        raise HTTPException(404, "Project not found")
+
+    from core.knowledge_graph.evidence_queries import find_test_cases_for_project
+    from core.knowledge_base import find_test_case_detail
+
+    entity = next(
+        (e for e in find_test_cases_for_project(str(project_id)) if e["id"] == tc_entity_id),
+        None,
+    )
+    if not entity:
+        raise HTTPException(404, "Test case not found in this project")
+
+    props = entity.get("props") or {}
+    name = entity.get("name", "")
+    tc_id = props.get("tc_id", "")
+    job_id = (props.get("_meta") or {}).get("source_ref", "")
+
+    kb_case = find_test_case_detail(props.get("kb_entry_id", ""), name) or {}
+    steps = kb_case.get("steps") or []
+
+    # Real run history for this case, newest first.
+    records = await _db.get_execution_records(project_id, job_id=job_id, tc_id=tc_id, limit=50)
+    records.sort(key=lambda r: r.get("executed_at") or 0, reverse=True)
+    executed = len(records)
+    passed = sum(1 for r in records if r.get("result") == "pass")
+    failed = sum(1 for r in records if r.get("result") == "fail")
+
+    active_ids = await _db.get_active_definition_tc_entity_ids(project_id)
+
+    return {
+        "tc_entity_id": tc_entity_id,
+        "tc_id": tc_id,
+        "job_id": job_id,
+        "tc_name": name,
+        "module": props.get("module", ""),
+        "test_type": kb_case.get("test_type") or props.get("tc_type", ""),
+        "priority": kb_case.get("priority") or props.get("priority", ""),
+        "oracle_release": props.get("oracle_release", ""),
+        "preconditions": kb_case.get("preconditions") or [],
+        "expected_result": kb_case.get("expected_result", ""),
+        "steps": steps,
+        "steps_source": "knowledge_base" if steps else "unavailable",
+        "automation_status": "Automated" if tc_entity_id in active_ids else "Manual",
+        "execution_summary": {
+            "executed": executed,
+            "passed": passed,
+            "failed": failed,
+            "last_result": records[0]["result"] if records else None,
+            "last_executed": records[0].get("executed_at") if records else None,
+            # Oldest-to-newest so the frontend can render it left-to-right as
+            # a run-history strip without re-sorting.
+            "recent": [
+                {"result": r.get("result"), "executed_at": r.get("executed_at"),
+                 "source": r.get("source"), "run_id": r.get("run_id"),
+                 "environment": r.get("run_environment"),
+                 "executed_by_name": r.get("executed_by_name"),
+                 "notes": r.get("notes")}
+                for r in reversed(records[:10])
+            ],
+        },
+    }
+
+
 # ── Release Assurance (Phase 5) ─────────────────────────────────────────────────
 
 @app.get("/api/copilot/projects/{project_id}/release-assurance")
@@ -5735,10 +5855,16 @@ async def copilot_release_assurance(
         passed = sum(1 for r in recs if r["result"] == "pass")
         failed = sum(1 for r in recs if r["result"] == "fail")
         blocked = sum(1 for r in recs if r["result"] == "blocked")
+        # round() takes 790/792 (99.75%) to a flat "100% pass rate" while two
+        # tests are sitting there failed — the panel then contradicts itself.
+        # A pass rate may only read 100 when nothing failed or was blocked.
+        pass_rate = round(passed / executed * 100) if executed else 0
+        if pass_rate >= 100 and passed < executed:
+            pass_rate = 99
         return {
             "available": True, "executed": executed, "passed": passed,
             "failed": failed, "blocked": blocked,
-            "pass_rate_pct": round(passed / executed * 100) if executed else 0,
+            "pass_rate_pct": pass_rate,
         }
 
     pre_release = await _phase_rollup("pre_release")
@@ -5753,7 +5879,12 @@ async def copilot_release_assurance(
 
     stage_status = {
         "impact_analysis": _stage_status(impact_analysis),
-        "config_review": _stage_status(config_review),
+        # A config review that ran but still has high-risk items pending is
+        # not "done" - it's the same "must resolve before UAT" bar the
+        # High-Risk Pending Decisions box elsewhere on this page already
+        # uses. Without this, a 63%-complete workbook with real open
+        # decisions read as "Complete" just because a review had been run.
+        "config_review": _stage_status(config_review, extra_ok=config_review.get("high_risk_tbd_count", 0) == 0),
         "pre_release": _stage_status(pre_release, extra_ok=pre_release.get("executed", 0) > 0),
         "post_release": _stage_status(post_release, extra_ok=post_release.get("executed", 0) > 0),
     }
@@ -6662,14 +6793,37 @@ async def copilot_automation_suite_operations(
         "pass_rate_trend": pass_rate_trend,
         # Trimmed — the inspector's Tests tab needs identity/status only, not
         # each member's full steps_json (get_suite_member_definitions parses
-        # that for the /run route's own use, not for display here).
+        # that for the /run route's own use, not for display here). "id" is
+        # kept (unlike steps_json) so a Tests-tab row can be clicked through
+        # to GET .../test-definitions/{id} for its own full step detail.
         "members": [
-            {"tc_id": m["tc_id"], "tc_entity_id": m["tc_entity_id"],
+            {"id": m["id"], "tc_id": m["tc_id"], "tc_entity_id": m["tc_entity_id"],
              "environment_binding": m["environment_binding"], "version": m["version"],
              "status": m["status"]}
             for m in members
         ],
     }
+
+
+@app.get("/api/copilot/projects/{project_id}/test-definitions/{definition_id}")
+async def copilot_test_definition_detail(
+    project_id: int,
+    definition_id: int,
+    current_user: dict = Depends(get_current_user),
+):
+    """One executable test definition's full detail (real recorded steps +
+    test data) - backs the Automation Operations suite inspector's Tests tab,
+    where clicking a member test opens this instead of only its identity row.
+    Separate from the suite operations route (which deliberately drops
+    steps_json for every member at once) since this is only ever fetched
+    for one test at a time, on demand."""
+    project = await _db.get_project_for_user(project_id, current_user)
+    if not project:
+        raise HTTPException(404, "Project not found")
+    definition = await _db.get_executable_test_definition_by_id(project_id, definition_id)
+    if not definition:
+        raise HTTPException(404, "Test definition not found")
+    return definition
 
 
 # ── Chat session endpoints ────────────────────────────────────────────────────
@@ -6735,7 +6889,9 @@ async def copilot_chat(
       embed → search ChromaDB → role prompt → LLM → return answer + sources.
     Creates a new session automatically if session_id is not provided.
     """
-    from core.copilot.rag.query_engine import answer_query
+    from core.copilot.rag.query_engine import (
+        answer_query, DEFAULT_LLM_PROVIDER, DEFAULT_LLM_MODEL,
+    )
 
     # Resolve / create session
     session_id = body.session_id
@@ -6775,8 +6931,8 @@ async def copilot_chat(
             question=body.message,
             role=role,
             project_id=body.project_id,
-            provider=body.provider,
-            model=body.model,
+            provider=body.provider or DEFAULT_LLM_PROVIDER,
+            model=body.model or DEFAULT_LLM_MODEL,
             session_context=session_context,
         )
     except RuntimeError as exc:
@@ -10740,12 +10896,35 @@ _NO_CACHE_HEADERS = {"Cache-Control": "no-cache"}
 
 @app.get("/", include_in_schema=False)
 async def serve_landing():
-    """Public marketing/landing page — no auth required."""
+    """Public marketing/landing page — no auth required.
+
+    Default changed 2026-09-18 to the newer multi-page `oracle-ai-site`
+    (de-AI'd copy, real testimonial band, security/approach pages) in place
+    of the older single-page `variant-l-agentic-stat-bottom-v2.html`.
+
+    2026-09-24, direct request ("why does the URL have marketing/oracle-ai-
+    site, it can be the default address"): this now serves the page's bytes
+    directly instead of 307-redirecting to /marketing/oracle-ai-site/ — the
+    visible URL is just `/`. This only works because oracle-ai-site's HTML
+    already used paths RELATIVE to its own directory (`assets/site.css`,
+    `implementation-testing/`, ...) via build_site.py's `rel(depth)`, never
+    absolute `/marketing/oracle-ai-site/...` paths — relative resolution
+    against `/` for the root page, and against the matching new routes below
+    for every subpage/asset, works out to the exact same resolved URLs the
+    old prefixed path produced. See serve_marketing_root_page/
+    serve_marketing_root_assets below — the old /marketing/oracle-ai-site/*
+    path (serve_oracle_ai_site) is left fully working, unchanged, so nothing
+    bookmarked at the old URL breaks.
+    """
     from fastapi.responses import FileResponse
+
+    oracle_ai_site = static_dir / "marketing" / "oracle-ai-site" / "index.html"
+    if oracle_ai_site.exists():
+        return FileResponse(str(oracle_ai_site), media_type="text/html", headers=_NO_CACHE_HEADERS)
+    # Fallback to the previous landing page, then the app, if the new site is missing.
     landing = static_dir / "marketing" / "variant-l-agentic-stat-bottom-v2.html"
     if landing.exists():
         return FileResponse(str(landing), media_type="text/html", headers=_NO_CACHE_HEADERS)
-    # Fallback to app if landing not found
     return FileResponse(str(static_dir / "index.html"), media_type="text/html", headers=_NO_CACHE_HEADERS)
 
 
@@ -10777,6 +10956,74 @@ async def serve_app(full_path: str = ""):
     return FileResponse(str(static_dir / "index.html"), media_type="text/html", headers=_NO_CACHE_HEADERS)
 
 
+@app.get("/marketing/oracle-ai-site", include_in_schema=False)
+@app.get("/marketing/oracle-ai-site/{full_path:path}", include_in_schema=False)
+async def serve_oracle_ai_site(full_path: str = ""):
+    """Multi-page marketing site (build_site.py output) — no auth required.
+
+    Registered ahead of the catch-all StaticFiles mount below so it wins for
+    this subtree. Without this, every page here (release-validation/,
+    fdd-generation/, approach/, ...) fell through to the plain StaticFiles
+    mount, which sends no Cache-Control header at all — the same stale-copy
+    bug the `/` redirect's own comment already documents for this site, just
+    unfixed for every page below the root. A rebuilt page (`build_site.py`)
+    could sit on disk correctly while a browser kept serving last session's
+    cached HTML. Only *.html responses get the no-cache treatment here —
+    assets/site.css already cache-busts itself via its own ?v= query string,
+    and images/fonts should keep normal browser caching, so any other file
+    extension is served with default headers, unchanged from before.
+    """
+    from fastapi.responses import FileResponse
+
+    root = static_dir / "marketing" / "oracle-ai-site"
+    rel_path = full_path.strip("/")
+    target = (root / rel_path) if rel_path else root
+
+    if target.is_dir():
+        target = target / "index.html"
+
+    try:
+        target.relative_to(root)
+    except ValueError:
+        return Response(status_code=404)
+
+    if not target.exists() or not target.is_file():
+        return Response(status_code=404)
+
+    if target.suffix == ".html":
+        return FileResponse(str(target), media_type="text/html", headers=_NO_CACHE_HEADERS)
+    return FileResponse(str(target))
+
+
+# Marketing site pages/assets at their own clean root path, added 2026-09-24
+# alongside serve_landing's change above — /implementation/ instead of only
+# /marketing/oracle-ai-site/implementation/. Whitelisted to the real page
+# slugs rather than a generic `/{slug}/` catch-all, so this can never shadow
+# /v2, /automation, /app, or any other single-segment route registered above
+# it: a request for a non-whitelisted slug falls through to a plain 404,
+# exactly what happened before this route existed (nothing here removes or
+# changes any of those routes). `variant-c/` is deliberately left off this
+# whitelist — it's a never-linked side page (see build_variant_c.py), still
+# reachable only at its existing /marketing/oracle-ai-site/variant-c/ path.
+_MARKETING_ROOT_SLUGS = frozenset({
+    "approach", "case-studies", "comparison", "contact", "fdd-generation",
+    "implementation", "implementation-testing", "release-advisory",
+    "release-validation", "resources", "roi-analysis", "security",
+})
+
+
+@app.get("/{slug}/", include_in_schema=False)
+async def serve_marketing_root_page(slug: str):
+    if slug not in _MARKETING_ROOT_SLUGS:
+        return Response(status_code=404)
+    return await serve_oracle_ai_site(f"{slug}/")
+
+
+@app.get("/assets/{full_path:path}", include_in_schema=False)
+async def serve_marketing_root_assets(full_path: str):
+    return await serve_oracle_ai_site(f"assets/{full_path}")
+
+
 if static_dir.exists():
     app.mount("/", StaticFiles(directory=str(static_dir), html=True), name="static")
 
@@ -10796,3 +11043,15 @@ if __name__ == "__main__":
     print(f"  API Docs:  http://localhost:{_port}/docs")
     print("=" * 60 + "\n")
     uvicorn.run("app:app", host="0.0.0.0", port=_port, reload=False)
+
+# Test commit for CI/CD pipeline verification - 2026-09-17 12:54:22
+
+# Fresh pipeline test after runner restart - 13:03:50
+
+# Pipeline test 13:35:33
+
+# Cleanup test 13:43:21
+
+# GIT_CLONE_PATH fix test 13:53:43
+
+# Final timeout test 14:02:42

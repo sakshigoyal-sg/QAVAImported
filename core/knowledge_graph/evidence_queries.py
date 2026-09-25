@@ -162,6 +162,37 @@ def find_tests_with_only_failed_results(project_id: int) -> List[dict]:
         conn.close()
 
 
+def find_regressed_tests(project_id: int) -> List[dict]:
+    """(job_id, tc_id) pairs whose MOST RECENT execution failed but at least
+    one EARLIER execution passed — a test that used to work and just broke,
+    as distinct from find_tests_with_only_failed_results' much narrower
+    "never once passed" case. Without this bucket a genuine regression from
+    the latest run (passed before, failing now) fell through the attention
+    queue entirely unless it happened to have zero passing history ever —
+    the two buckets are mutually exclusive by construction (this one
+    requires at least one pass; that one requires zero)."""
+    conn = _conn()
+    try:
+        rows = conn.execute("""
+            SELECT t1.job_id, t1.tc_id, t1.tc_name, MAX(t1.executed_at) AS last_attempt
+            FROM test_execution_records t1
+            WHERE t1.project_id=? AND t1.result='fail'
+              AND t1.executed_at = (
+                  SELECT MAX(t2.executed_at) FROM test_execution_records t2
+                  WHERE t2.project_id=t1.project_id AND t2.job_id=t1.job_id AND t2.tc_id=t1.tc_id
+              )
+              AND EXISTS (
+                  SELECT 1 FROM test_execution_records t3
+                  WHERE t3.project_id=t1.project_id AND t3.job_id=t1.job_id AND t3.tc_id=t1.tc_id
+                    AND t3.result='pass'
+              )
+            GROUP BY t1.job_id, t1.tc_id
+        """, (project_id,)).fetchall()
+        return [dict(r) for r in rows]
+    finally:
+        conn.close()
+
+
 def find_stale_evidence(project_id: int, staleness_days: int = 90) -> List[dict]:
     """(job_id, tc_id) pairs whose most recent execution (any source) is
     older than staleness_days — designed and once-verified, but the evidence

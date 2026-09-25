@@ -2,6 +2,7 @@
 import json
 import os
 import re
+import shutil
 import tempfile
 import threading
 import time
@@ -11,6 +12,7 @@ from urllib.parse import urlparse
 
 from .contracts import RecordingEvent, ROW_CONTEXT_ATTRIBUTE_KEYS, SENSITIVE_ACTIONS, ValueBinding, flow_from_dict
 from .locators import normalize_accessible_role
+from .logging_config import log
 from .playback import StepResult, run_flow
 from .recorder import RecorderService
 from .security import (
@@ -28,6 +30,51 @@ from .security import (
 EVIDENCE_ROOT = os.environ.get(
     "FUSION_STUDIO_EVIDENCE_DIR", os.path.join(tempfile.gettempdir(), "fusion-test-studio-evidence")
 )
+
+
+def prune_evidence(retention_days: Optional[int] = None) -> Dict[str, Any]:
+    """Deletes per-run evidence directories under EVIDENCE_ROOT whose newest
+    screenshot is older than the retention window. Evidence otherwise grows
+    forever -- there is no cron for this standalone module (none is invented
+    here either), so this is the operator-triggered lever until one exists;
+    see the admin-only POST /api/admin/evidence/prune route. Best-effort per
+    directory: a permission error or a directory deleted concurrently is
+    reported in "errors", never raised, so one bad directory can't abort the
+    whole prune."""
+    if retention_days is None:
+        retention_days = int(os.environ.get("FUSION_STUDIO_EVIDENCE_RETENTION_DAYS", "30"))
+    cutoff = time.time() - retention_days * 86400
+    deleted: List[str] = []
+    kept: List[str] = []
+    errors: List[Dict[str, str]] = []
+    if os.path.isdir(EVIDENCE_ROOT):
+        for name in os.listdir(EVIDENCE_ROOT):
+            path = os.path.join(EVIDENCE_ROOT, name)
+            if not os.path.isdir(path):
+                continue
+            try:
+                newest = max((entry.stat().st_mtime for entry in os.scandir(path)), default=os.path.getmtime(path))
+            except OSError as exc:
+                errors.append({"dir": name, "error": str(exc)})
+                continue
+            if newest < cutoff:
+                try:
+                    shutil.rmtree(path)
+                    deleted.append(name)
+                except OSError as exc:
+                    errors.append({"dir": name, "error": str(exc)})
+            else:
+                kept.append(name)
+    log.info("evidence_pruned", deleted=len(deleted), kept=len(kept), errors=len(errors), retention_days=retention_days)
+    return {"deleted": deleted, "kept": kept, "errors": errors, "retention_days": retention_days}
+
+# Playback-side bound on nested-iframe depth. Capture (content.js/CAPTURE_SCRIPT) and
+# contracts.py's FRAME_PATH_RE are already unbounded -- this is the only place depth is
+# capped, and the cap is a chosen constant, not a structural Playwright limit (FrameLocator
+# chains arbitrarily deep). No known real Oracle Fusion page nests iframes anywhere close to
+# this deep; a generous-but-still-bounded cap keeps the fail-closed philosophy (a
+# pathological/malformed frame_path still fails clearly) rather than resolving unbounded depth.
+MAX_FRAME_DEPTH = 5
 
 
 CAPTURE_SCRIPT = r"""
@@ -159,7 +206,8 @@ CAPTURE_SCRIPT = r"""
       el.matches('select,[role="combobox"]') ? 'SELECT_VALUE' : 'ENTER_TEXT';
     const value = el.matches('input[type="file"]') ?
       Array.from(el.files || []).map(file => file.name).join(', ') :
-      el.matches('input[type="checkbox"],input[type="radio"]') ? String(el.checked) : el.value;
+      el.matches('input[type="checkbox"],input[type="radio"]') ? String(el.checked) :
+      el.type === 'password' ? null : el.value;
     emit(kind, el, value);
   }, true);
 })();
@@ -190,20 +238,30 @@ class ManagedRecorderAgent:
         start_url = normalize_recording_url(start_url)
         validate_recording_url(start_url, allowed_hosts)
         from playwright.sync_api import sync_playwright
-        self.recorder.create(session_id, project_ref, start_url, allowed_hosts)
-        self._runtime = sync_playwright().start()
-        self._browser = self._runtime.chromium.launch(headless=headless)
-        self._context = self._browser.new_context()
-        self._session_id, self._allowed_hosts, self._sequence = session_id, allowed_hosts, 0
-        self._policy_violations, self._visited_hosts, self._closing = [], [], False
-        self._context.expose_binding("__ibCapture", lambda source, payload: self._capture(payload, source.get("page")))
-        self._context.add_init_script(CAPTURE_SCRIPT)
-        self._context.route("**/*", self._route_request)
-        self._context.on("page", self._attach_page)
-        self._page = self._context.new_page()
-        self._attach_page(self._page)
-        self._page.goto(start_url)
-        self._page.evaluate(CAPTURE_SCRIPT)
+        try:
+            self.recorder.create(session_id, project_ref, start_url, allowed_hosts)
+            self._runtime = sync_playwright().start()
+            self._browser = self._runtime.chromium.launch(headless=headless)
+            self._context = self._browser.new_context()
+            self._session_id, self._allowed_hosts, self._sequence = session_id, allowed_hosts, 0
+            self._policy_violations, self._visited_hosts, self._closing = [], [], False
+            self._context.expose_binding("__ibCapture", lambda source, payload: self._capture(payload, source.get("page")))
+            self._context.add_init_script(CAPTURE_SCRIPT)
+            self._context.route("**/*", self._route_request)
+            self._context.on("page", self._attach_page)
+            self._page = self._context.new_page()
+            self._attach_page(self._page)
+            self._page.goto(start_url)
+            self._page.evaluate(CAPTURE_SCRIPT)
+        except BaseException:
+            # A partial setup failure must never leave self._session_id set --
+            # the guard above would then permanently refuse all future
+            # recordings for the life of the process. close() already does
+            # the exact best-effort teardown + full state reset this needs.
+            log.exception("recording_start_failed", session_id=session_id, project=project_ref)
+            self.close()
+            raise
+        log.info("recording_started", session_id=session_id, project=project_ref, url=self._safe_url(start_url))
         return self.status()
 
     def _attach_page(self, page) -> None:
@@ -259,8 +317,16 @@ class ManagedRecorderAgent:
         with self._lock:
             self._sequence += 1
             field_name = payload.get("label") or payload.get("name") or payload.get("field_type") or "field"
-            classified = classify_value(field_name, payload.get("value"))
-            binding = ValueBinding(**classified) if payload.get("value") is not None else ValueBinding()
+            value = payload.get("value")
+            is_password_field = payload.get("field_type") == "password"
+            classified = classify_value(field_name, value)
+            # A password-type field's value is already nulled at the source
+            # (CAPTURE_SCRIPT's change listener) -- classify it anyway so the
+            # SENSITIVE_REDACTED signal survives for audit/review even though
+            # no value was ever sent. Every other value-less event (a CLICK,
+            # a NAVIGATE) is intentionally left ValueBinding() -- classifying
+            # those would falsely tag e.g. a "Delete Password" button click.
+            binding = ValueBinding(**classified) if (value is not None or is_password_field) else ValueBinding()
             frame_path = str(payload.get("frame_path", ""))[:200]
             if frame_path and not re.fullmatch(r"[0-9]+(?:/[0-9]+)*", frame_path):
                 frame_path = ""
@@ -337,6 +403,7 @@ class ManagedRecorderAgent:
             ],
         }
         self.close()
+        log.info("recording_finished", session_id=session_id, step_count=len(flow.steps))
         return flow
 
     def last_completion(self) -> Dict[str, Any]:
@@ -345,7 +412,7 @@ class ManagedRecorderAgent:
     def playback(self, flow_payload: Dict[str, Any], allowed_hosts: List[str], headless: bool = True,
                  enable_healing: bool = False, production_environment: bool = False,
                  approved_for_sensitive_actions: bool = False,
-                 data_table: Optional[List[Dict[str, str]]] = None) -> Dict[str, Any]:
+                 data_table: Optional[List[Dict[str, str]]] = None, browser_type: str = "chromium") -> Dict[str, Any]:
         if self._session_id:
             raise RuntimeError("finish the active recording before execution")
         flow = flow_from_dict(flow_payload)
@@ -353,14 +420,21 @@ class ManagedRecorderAgent:
         if storage_state is None:
             self._ephemeral_storage_state = None
         driver = _ManagedBrowserPlaybackDriver(allowed_hosts, headless, storage_state,
-                                                enable_healing=enable_healing, production_environment=production_environment)
+                                                enable_healing=enable_healing, production_environment=production_environment,
+                                                browser_type=browser_type)
+        log.info("playback_started", flow_id=flow.flow_id, browser=browser_type, step_count=len(flow.steps))
         try:
             result = run_flow(flow, driver, approved_for_sensitive_actions=approved_for_sensitive_actions,
                                data_table=data_table)
             result["mode"] = "MANAGED_BROWSER"
+            result["browser"] = browser_type
             result["visited_hosts"] = driver.visited_hosts
             result["healing_events"] = [self._serialize_healing_proposal(p) for p in result.get("healing_events", [])]
+            log.info("playback_finished", flow_id=flow.flow_id, browser=browser_type, status=result.get("status"))
             return result
+        except BaseException:
+            log.exception("playback_failed", flow_id=flow.flow_id, browser=browser_type)
+            raise
         finally:
             driver.close()
 
@@ -382,13 +456,25 @@ class ManagedRecorderAgent:
             self._allowed_hosts = []
 
 
+SUPPORTED_BROWSER_TYPES = {"chromium", "firefox", "webkit"}
+
+
 class _ManagedBrowserPlaybackDriver:
     def __init__(self, allowed_hosts: List[str], headless: bool, storage_state: Optional[Dict[str, Any]] = None,
-                 enable_healing: bool = False, production_environment: bool = False):
+                 enable_healing: bool = False, production_environment: bool = False, browser_type: str = "chromium"):
+        # Playback/execution only -- recording (ManagedRecorderAgent above, and
+        # the separate browser-extension path) stays Chromium-only: recording
+        # is about building good locators against one reference browser, not
+        # about exercising cross-browser compatibility. Nothing in this driver
+        # relies on a Chromium-only API -- launch/new_context/route/Locator/
+        # FrameLocator are identical across chromium/firefox/webkit in
+        # Playwright's sync API.
+        if browser_type not in SUPPORTED_BROWSER_TYPES:
+            raise ValueError(f"unsupported browser_type {browser_type!r}; must be one of {sorted(SUPPORTED_BROWSER_TYPES)}")
         from playwright.sync_api import sync_playwright
         self.allowed_hosts = allowed_hosts
         self.runtime = sync_playwright().start()
-        self.browser = self.runtime.chromium.launch(headless=headless)
+        self.browser = getattr(self.runtime, browser_type).launch(headless=headless)
         self.context = self.browser.new_context(storage_state=storage_state)
         self.policy_violations: List[str] = []
         self.context.route("**/*", self._route_request)
@@ -417,15 +503,15 @@ class _ManagedBrowserPlaybackDriver:
         """Resolve a recorded frame_path ("" = main frame, "0/2" = frame 2 nested
         inside frame 0) to a Page/FrameLocator scope. Playwright's Page and
         FrameLocator expose the same get_by_*/locator surface, so callers can
-        treat the return value uniformly. Depth beyond 2 is refused outright --
-        never silently guessed -- since arbitrarily-nested-iframe playback needs
-        its own review, not a best-effort chain.
+        treat the return value uniformly. Depth beyond MAX_FRAME_DEPTH is refused
+        outright -- never silently guessed -- since arbitrarily-nested-iframe
+        playback needs its own review, not a best-effort chain.
         """
         if not frame_path:
             return self.page
         segments = frame_path.split("/")
-        if len(segments) > 2:
-            raise RuntimeError(f"nested frame depth {len(segments)} beyond 2 is not supported for playback; step requires manual review")
+        if len(segments) > MAX_FRAME_DEPTH:
+            raise RuntimeError(f"nested frame depth {len(segments)} beyond {MAX_FRAME_DEPTH} is not supported for playback; step requires manual review")
         scope = self.page
         for segment in segments:
             if not segment.isdigit():
@@ -443,7 +529,7 @@ class _ManagedBrowserPlaybackDriver:
         if not frame_path:
             return self.page.main_frame
         segments = frame_path.split("/")
-        if len(segments) > 2:
+        if len(segments) > MAX_FRAME_DEPTH:
             return None
         frame = self.page.main_frame
         for segment in segments:
@@ -571,6 +657,83 @@ class _ManagedBrowserPlaybackDriver:
                     raise
                 self.page.wait_for_timeout(150)
 
+    def _resolve_and_drag(self, step):
+        """Resolve both ends of a DRAG_AND_DROP step within ONE shared
+        deadline (step.timeout_seconds total, not doubled), then perform the
+        drag via Playwright's native drag_to() -- no manual pointer-event
+        simulation, matching how the extension only captures native HTML5
+        drag-and-drop. Fails closed naming which side failed; drag_to() is
+        never called unless BOTH locators resolved -- no partial drag.
+
+        Healing covers BOTH sides (unlike MULTI_SELECT, which has none): a
+        source-resolution failure attempts source-side healing while the
+        target is resolved normally; a target-resolution failure attempts
+        target-side healing while the source is resolved normally. Either
+        attempt only continues this run on a RUNTIME_RECOVERY disposition --
+        otherwise the original failure propagates unchanged. Returns a 4th
+        value (healed: bool) so execute() can pick the right result message,
+        mirroring how the default single-locator path already reports a
+        healing recovery differently from a governed candidate recovery.
+        """
+        deadline = time.monotonic() + max(0.1, float(step.timeout_seconds))
+        try:
+            remaining = max(0.1, deadline - time.monotonic())
+            source, source_candidate, source_index, source_count = self._resolve_recorded_locator(
+                step.locator_candidates, remaining, step.frame_path)
+        except Exception as exc:
+            proposal = self._attempt_healing(step, f"drag source could not be resolved: {exc}"[:300], side="source")
+            if not proposal or proposal.disposition != "RUNTIME_RECOVERY":
+                raise RuntimeError(f"drag source could not be resolved: {exc}") from exc
+            scope = self._frame_scope(step.frame_path)
+            source = self._locator(proposal.candidate, scope)
+            source_candidate, source_index, source_count = proposal.candidate, 0, 1
+            remaining = max(0.1, deadline - time.monotonic())
+            target, _tc, _ti, _tcount = self._resolve_recorded_locator(
+                step.target_locator_candidates, remaining, step.frame_path)
+            source.drag_to(target, timeout=5000)
+            return source_candidate, source_index, source_count, True
+        try:
+            remaining = max(0.1, deadline - time.monotonic())
+            target, _target_candidate, _target_index, _target_count = self._resolve_recorded_locator(
+                step.target_locator_candidates, remaining, step.frame_path)
+        except Exception as exc:
+            proposal = self._attempt_healing(step, f"drag target could not be resolved: {exc}"[:300], side="target")
+            if not proposal or proposal.disposition != "RUNTIME_RECOVERY":
+                raise RuntimeError(f"drag target could not be resolved: {exc}") from exc
+            scope = self._frame_scope(step.frame_path)
+            healed_target = self._locator(proposal.candidate, scope)
+            source.drag_to(healed_target, timeout=5000)
+            return source_candidate, source_index, source_count, True
+        source.drag_to(target, timeout=5000)
+        return source_candidate, source_index, source_count, False
+
+    def _resolve_and_multi_select(self, step):
+        """Resolve ALL N locators (first from locator_candidates, the rest
+        from additional_targets) in a read-only first pass -- if any single
+        one fails, no click has happened yet. Only after every locator
+        resolves does a second pass click each one, in order. This two-pass
+        split is what makes "no partial selection" structural rather than
+        best-effort: a version that clicked as it resolved could leave 2 of 3
+        checkboxes checked on a mid-sequence failure, which is worse than no
+        selection at all for a caller about to fire a bulk DELETE/APPROVE on
+        whatever ended up selected.
+        """
+        deadline = time.monotonic() + max(0.1, float(step.timeout_seconds))
+        bundles = [step.locator_candidates] + list(step.additional_targets)
+        resolved = []
+        for index, bundle in enumerate(bundles):
+            remaining = max(0.1, deadline - time.monotonic())
+            try:
+                locator, candidate, candidate_index, count = self._resolve_recorded_locator(
+                    bundle, remaining, step.frame_path)
+            except Exception as exc:
+                raise RuntimeError(f"multi-select target {index + 1} of {len(bundles)} could not be resolved: {exc}") from exc
+            resolved.append((locator, candidate, candidate_index, count))
+        for locator, _candidate, _candidate_index, _count in resolved:
+            locator.click(timeout=5000)
+        _first_locator, first_candidate, first_index, first_count = resolved[0]
+        return first_candidate, first_index, first_count
+
     # Same interactive-element set the extension/managed-recorder capture
     # scripts already listen on -- reused here so rediscovery yields the same
     # kind of signal build_locator_candidates() was designed for, not a
@@ -609,7 +772,7 @@ class _ManagedBrowserPlaybackDriver:
     }
     """
 
-    def _attempt_healing(self, step, failed_locator: str):
+    def _attempt_healing(self, step, failed_locator: str, side: str = "source"):
         """Live-DOM rediscovery, only when explicitly opted in. This never
         selects a replacement on its own -- it only builds a candidate list
         from elements CURRENTLY on the page (simple, deterministic text
@@ -622,6 +785,17 @@ class _ManagedBrowserPlaybackDriver:
         frame (depth <=2, same limit as ordinary resolution) -- resolves via
         _frame_object() for the DOM query and _frame_scope() for live
         match-counting, never guessing across frame boundaries.
+
+        side identifies which of a DRAG_AND_DROP step's two locators this
+        attempt is for (every other action implicitly has side="source", its
+        default) -- threaded straight into the returned proposal so
+        manager.py's approval path knows which locator field to append the
+        healed candidate into. Plausibility/scoring reuse the step's own
+        business_description/object_key/ancestor_context for both sides
+        (there is no separate target-side ancestor context captured) --
+        target-side healing is therefore a slightly coarser match than
+        source-side, a deliberate, documented simplification rather than
+        adding a whole new capture field for this pass.
         """
         if not self.enable_healing:
             return None
@@ -691,7 +865,7 @@ class _ManagedBrowserPlaybackDriver:
         )
         proposal = propose_healing(step.step_id, step.action, failed_locator, scored_candidates,
                                     production_environment=self.production_environment, scorer=scorer,
-                                    page_url=target_frame.url)
+                                    page_url=target_frame.url, side=side)
         best_ancestor_context = candidate_ancestor_context.get(
             (proposal.candidate.strategy, proposal.candidate.value), []
         )
@@ -730,17 +904,29 @@ class _ManagedBrowserPlaybackDriver:
                 duration_ms = (time.monotonic() - start) * 1000
                 return StepResult(step.step_id, "PASSED", "navigation", f"Opened {host}", screenshot, duration_ms)
             healed_this_step = False
-            try:
-                candidate_used, candidate_index, original_count = self._resolve_and_act(step)[1:]
-            except Exception as exc:
-                proposal = self._attempt_healing(step, str(exc)[:300])
-                if not proposal or proposal.disposition != "RUNTIME_RECOVERY":
-                    raise
-                scope = self._frame_scope(step.frame_path)
-                locator = self._locator(proposal.candidate, scope)
-                self._perform_action(step, locator, step.value_binding.value or "")
-                candidate_used, candidate_index, original_count = proposal.candidate, 0, 1
-                healed_this_step = True
+            if step.action == "DRAG_AND_DROP":
+                # _resolve_and_drag owns its own healing fallback for BOTH
+                # sides (see its docstring) -- a plain propagated failure
+                # here still flows to execute()'s outer except as an
+                # ordinary FAILED step, same as every other action.
+                candidate_used, candidate_index, original_count, healed_this_step = self._resolve_and_drag(step)
+            elif step.action == "MULTI_SELECT":
+                # Also no healing fallback -- multi-select healing across N
+                # independent targets is a larger, separate scope decision,
+                # not attempted here. Same outer-except fail path as above.
+                candidate_used, candidate_index, original_count = self._resolve_and_multi_select(step)
+            else:
+                try:
+                    candidate_used, candidate_index, original_count = self._resolve_and_act(step)[1:]
+                except Exception as exc:
+                    proposal = self._attempt_healing(step, str(exc)[:300])
+                    if not proposal or proposal.disposition != "RUNTIME_RECOVERY":
+                        raise
+                    scope = self._frame_scope(step.frame_path)
+                    locator = self._locator(proposal.candidate, scope)
+                    self._perform_action(step, locator, step.value_binding.value or "")
+                    candidate_used, candidate_index, original_count = proposal.candidate, 0, 1
+                    healed_this_step = True
             if len(self.policy_violations) > violations_before:
                 raise SecurityPolicyError(f"navigation to {self.policy_violations[-1]} was blocked")
             recovered = candidate_index > 0 or original_count > 1
