@@ -53,15 +53,51 @@ def list_available_releases() -> list:
     return codes
 
 
+def _step_back_release(release: str) -> Optional[str]:
+    """One quarterly step back: 26C -> 26B -> 26A -> 25D -> 25C -> ...
+    Oracle's own naming scheme (YY + A/B/C/D). Returns None once it would
+    go earlier than year 00 quarter A — a hard floor, not an infinite walk."""
+    r = release.strip().upper()
+    if len(r) != 3 or not r[:2].isdigit() or r[2] not in "ABCD":
+        return None
+    year, quarter = int(r[:2]), r[2]
+    if quarter != "A":
+        return f"{year:02d}{chr(ord(quarter) - 1)}"
+    if year == 0:
+        return None
+    return f"{year - 1:02d}D"
+
+
 def get_release_ai_summary(release: str) -> dict:
     """AI-capability rollup for a release: the curated AI agents from
     KNOWN_AI_AGENTS_BY_RELEASE plus how many catalog features the extractor
-    flagged as AI-related."""
+    flagged as AI-related.
+
+    Oracle AI agents introduced in a prior quarterly release don't disappear
+    in the next one — so when the requested release has no curated entry of
+    its own, this walks backward (26C -> 26B -> 26A -> ...) to the nearest
+    release that does, and returns those agents explicitly labeled as
+    carried forward. This is never a fabricated 26C-specific agent; it is
+    the same real, already-curated 26B (or earlier) data, honestly
+    attributed to the release it actually came from."""
     try:
         from core.impact_analyzer import KNOWN_AI_AGENTS_BY_RELEASE
-        agents = KNOWN_AI_AGENTS_BY_RELEASE.get(release.upper(), []) or []
     except Exception:
-        agents = []
+        KNOWN_AI_AGENTS_BY_RELEASE = {}
+
+    requested = release.upper()
+    agents = KNOWN_AI_AGENTS_BY_RELEASE.get(requested, []) or []
+    carried_from = None
+    if not agents:
+        probe = _step_back_release(requested)
+        seen = {requested}
+        while probe and probe not in seen:
+            seen.add(probe)
+            found = KNOWN_AI_AGENTS_BY_RELEASE.get(probe, []) or []
+            if found:
+                agents, carried_from = found, probe
+                break
+            probe = _step_back_release(probe)
 
     modules = _load_release_file(release)
     ai_related = 0
@@ -71,8 +107,9 @@ def get_release_ai_summary(release: str) -> dict:
                 ai_related += 1
 
     return {
-        "release": release.upper(),
+        "release": requested,
         "agent_count": len(agents),
+        "agents_carried_from": carried_from,
         "agents": [
             {"agent_name": a.get("agent_name", ""), "module": a.get("module", ""),
              "description": a.get("description", ""), "enablement": a.get("enablement", ""),

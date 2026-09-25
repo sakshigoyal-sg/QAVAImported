@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --red:#ea1b3d; --red-dark:#c4162f; --red-bg:#fff0f3; --red-soft:#ffd0d8;
+  --ink:#2f2f39; --text:#373742; --text-2:#676775; --text-3:#9a9aa8;
+  --border:#e5e7eb; --border-soft:#f0f0f5;
+  --page:#f7f7fa; --white:#fff;
+  --green:#15803d; --green-bg:#e9f7ee;
+  --amber:#b45309; --amber-bg:#fef3c7;
+}
+body{font-family:'Lexend',-apple-system,sans-serif;background:var(--white);width:1760px;height:742px;display:flex;overflow:hidden;color:var(--text)}
+
+/* ── Sidebar (identical to the other product screens) ── */
+.side{width:252px;background:var(--ink);flex:0 0 252px;display:flex;flex-direction:column;padding:22px 0}
+.brand{padding:0 22px 26px;display:flex;align-items:center;gap:11px}
+.brand-mark{font-size:21px;font-weight:700;color:#fff;letter-spacing:-.02em}
+.brand-mark span{background:linear-gradient(90deg,#fff 0%,#fff 50%,var(--red) 50%,var(--red) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand-sub{font-size:8.5px;letter-spacing:.16em;color:rgba(255,255,255,.42);line-height:1.5;text-transform:uppercase;border-left:1px solid rgba(255,255,255,.16);padding-left:11px}
+.nav-grp{font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.3);padding:0 22px;margin:16px 0 7px;font-weight:600}
+.n{display:flex;align-items:center;gap:12px;padding:9px 22px;font-size:13.5px;color:rgba(255,255,255,.66);font-weight:300}
+.n.on{background:rgba(255,255,255,.07);color:#fff;font-weight:500;border-left:3px solid var(--red);padding-left:19px}
+.n i{width:15px;height:15px;border:1.4px solid currentColor;border-radius:3px;opacity:.75;flex:0 0 15px}
+.n.on i{border-color:var(--red);opacity:1}
+.side-foot{margin-top:auto;padding:16px 22px 0;border-top:1px solid rgba(255,255,255,.09);display:flex;align-items:center;gap:10px}
+.av{width:31px;height:31px;border-radius:50%;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600}
+.who{font-size:12.5px;color:#fff;font-weight:500;line-height:1.3}
+.who small{display:block;font-size:10.5px;color:rgba(255,255,255,.4);font-weight:300}
+
+/* ── Main ── */
+.main{flex:1;display:flex;flex-direction:column;background:var(--page);min-width:0}
+.top{height:58px;background:var(--white);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px;padding:0 26px;flex:0 0 58px}
+.sel{display:flex;align-items:center;gap:9px;border:1px solid var(--border);border-radius:4px;padding:7px 13px;font-size:12.5px;background:var(--white)}
+.sel b{font-weight:500;color:var(--text)}
+.sel em{font-style:normal;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--text-3);font-weight:600}
+.pill-ok{display:flex;align-items:center;gap:7px;border:1px solid #cfe9d8;background:var(--green-bg);color:var(--green);border-radius:4px;padding:7px 13px;font-size:12.5px;font-weight:500}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--green)}
+.search{margin-left:auto;display:flex;align-items:center;justify-content:space-between;width:250px;border:1px solid var(--border);border-radius:4px;padding:7px 12px;font-size:12.5px;color:var(--text-3)}
+.kbd{font-size:10.5px;border:1px solid var(--border);border-radius:3px;padding:1px 5px;color:var(--text-3)}
+
+.body{padding:20px 30px;overflow:hidden;flex:1;display:flex;flex-direction:column;min-height:0}
+.eyebrow{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--red);font-weight:600}
+.h1row{display:flex;align-items:flex-end;justify-content:space-between;margin:6px 0 0}
+h1{font-size:27px;font-weight:600;letter-spacing:-.02em;color:var(--ink)}
+.btns{display:flex;gap:9px}
+.btn{border-radius:3px;padding:9px 17px;font-size:13px;font-weight:500}
+.btn-r{background:var(--red);color:#fff}
+.btn-o{border:1px solid var(--border);color:var(--text-2);background:var(--white)}
+
+.panel{background:var(--white);border:1px solid var(--border);border-radius:5px;padding:16px 20px}
+.ph{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.ph b{font-size:14px;font-weight:600;color:var(--ink)}
+.ph a{font-size:12px;color:var(--red);font-weight:500}
+.lab{font-size:10.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--text-3);font-weight:600}
+
+/* ── Phase timeline: one horizontal track, seven phases ── */
+.phases{margin-top:14px;padding:16px 20px 14px;position:relative}
+.ptrack{position:relative;display:grid;grid-template-columns:repeat(7,1fr)}
+.ptrack .base,.ptrack .fill,.ptrack .now{position:absolute;top:13px;height:3px;border-radius:2px}
+.ptrack .base{left:calc(100%/14);right:calc(100%/14);background:var(--border)}
+.ptrack .fill{left:calc(100%/14);width:calc(100% * 3 / 7);background:var(--green)}
+.ptrack .now{left:calc(100% * 7 / 14);width:calc(100% * 0.62 / 7);background:var(--red)}
+.today{position:absolute;top:-2px;left:calc(100% * 7 / 14 + 100% * 0.62 / 7);transform:translateX(-50%);display:flex;flex-direction:column;align-items:center}
+.today span{width:2px;height:32px;background:var(--red)}
+.ph-col{display:flex;flex-direction:column;align-items:center;text-align:center;position:relative;z-index:1}
+.node{width:29px;height:29px;border-radius:50%;background:var(--white);border:2px solid var(--border);display:flex;align-items:center;justify-content:center}
+.done .node{background:var(--green);border-color:var(--green)}
+.active .node{border:3px solid var(--red)}
+.active .node::after{content:"";width:9px;height:9px;border-radius:50%;background:var(--red)}
+.golive .node{border-color:var(--ink)}
+.pname{font-size:14px;font-weight:600;color:var(--ink);margin-top:9px}
+.upcoming .pname{color:var(--text-2);font-weight:500}
+.pdate{font-size:12px;color:var(--text-2);font-weight:300;margin-top:2px}
+.pchip{display:inline-block;margin-top:6px;font-size:10.5px;font-weight:600;border-radius:20px;padding:2px 9px}
+.done .pchip{background:var(--green-bg);color:var(--green)}
+.active .pchip{background:var(--red-bg);color:var(--red)}
+.upcoming .pchip{background:var(--border-soft);color:var(--text-2)}
+.golive .pchip{background:var(--ink);color:#fff}
+
+/* ── Lower grid ── */
+.grid{display:grid;grid-template-columns:352px 1fr;gap:14px;margin-top:14px;flex:1;min-height:0}
+.right{display:flex;flex-direction:column;gap:14px;min-height:0}
+.lower{display:grid;grid-template-columns:1fr 1.22fr;gap:14px;flex:1;min-height:0}
+
+/* readiness */
+.ready{display:flex;flex-direction:column}
+.gauge{position:relative;height:124px;margin-top:10px}
+.gauge svg{display:block;margin:0 auto}
+.gauge .num{position:absolute;left:0;right:0;top:50px;text-align:center}
+.gauge .num b{font-size:46px;font-weight:700;color:var(--ink);letter-spacing:-.03em;line-height:1}
+.gauge .num span{font-size:16px;color:var(--text-3);font-weight:400}
+.rchip{align-self:center;margin-top:10px !important;display:inline-flex;align-items:center;gap:6px;background:var(--green-bg);color:var(--green);font-size:11.5px;font-weight:600;border-radius:20px;padding:4px 11px;margin-top:4px}
+.dims{margin-top:16px;display:flex;flex-direction:column;gap:12px}
+.dim{display:grid;grid-template-columns:112px 1fr 30px;align-items:center;gap:10px}
+.dim .k{font-size:13px;color:var(--text);font-weight:400}
+.dim .t{height:8px;border-radius:4px;background:var(--border-soft);overflow:hidden}
+.dim .t i{display:block;height:100%;border-radius:4px}
+.gate{margin-top:auto;border-top:1px solid var(--border);padding-top:12px;display:flex;align-items:center;gap:9px;font-size:12px;color:var(--text-2);font-weight:300}
+.gate b{color:var(--ink);font-weight:600}
+.dim .v{font-size:13px;font-weight:600;color:var(--ink);text-align:right}
+
+/* traceability strip */
+.trace{display:flex;align-items:stretch}
+.tcell{flex:1;padding:2px 4px 0 0}
+.tcell .big{font-size:30px;font-weight:700;color:var(--ink);letter-spacing:-.025em;line-height:1.05}
+.tcell .nm{font-size:13px;color:var(--text);font-weight:500;margin-top:3px}
+.tcell .cap{font-size:11.5px;color:var(--text-2);font-weight:300;margin-top:2px}
+.tcell.last .big{color:var(--green)}
+.arrow{flex:0 0 46px;display:flex;align-items:center;justify-content:center;padding-bottom:18px}
+
+/* chart */
+.chart-head{display:flex;align-items:baseline;gap:10px;margin:-2px 0 4px}
+.chart-head b{font-size:28px;font-weight:700;color:var(--ink);letter-spacing:-.02em}
+.gchip{font-size:11px;font-weight:600;border-radius:20px;padding:2px 9px;background:var(--green-bg);color:var(--green)}
+.leg{display:flex;gap:14px;font-size:11px;color:var(--text-2);margin-left:auto}
+.leg span{display:inline-flex;align-items:center;gap:6px}
+.leg i{width:14px;height:3px;border-radius:2px;display:inline-block}
+
+/* attention list */
+.att-row{display:grid;grid-template-columns:62px 1fr 128px;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--border-soft)}
+.att-row:first-of-type{border-top:1px solid var(--border)}
+.sev{display:inline-block;text-align:center;font-size:10.5px;font-weight:600;border-radius:3px;padding:3px 0;width:58px}
+.sev.hi{background:var(--red-bg);color:var(--red)}
+.sev.md{background:var(--amber-bg);color:var(--amber)}
+.att-row .ti{font-size:13px;color:var(--text);font-weight:500;line-height:1.3}
+.att-row .mt{font-size:11.5px;color:var(--text-2);font-weight:300;margin-top:2px}
+.owner{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--text-2)}
+.owner .oi{width:26px;height:26px;border-radius:50%;border:1.4px solid var(--text-3);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:600;color:var(--text-2);flex:0 0 26px}
+</style>
+</head>
+<body>
+
+<div class="side">
+  <div class="brand">
+    <div class="brand-mark">Inf<span>o</span>Beans</div>
+    <div class="brand-sub">Oracle AI<br/>Assistant</div>
+  </div>
+  <div class="nav-grp">Implementation</div>
+  <div class="n on"><i></i>Project Overview</div>
+  <div class="n"><i></i>Test Generation</div>
+  <div class="n"><i></i>Test Management</div>
+  <div class="n"><i></i>Automation</div>
+  <div class="nav-grp">Release</div>
+  <div class="n"><i></i>Release Assurance</div>
+  <div class="n"><i></i>Impact Analysis</div>
+  <div class="nav-grp">Design</div>
+  <div class="n"><i></i>FDD Generation</div>
+  <div class="n"><i></i>Configuration Review</div>
+  <div class="n"><i></i>Process Map</div>
+  <div class="side-foot">
+    <div class="av">IA</div>
+    <div class="who">InfoBeans Admin<small>Program Lead</small></div>
+  </div>
+</div>
+
+<div class="main">
+  <div class="top">
+    <div class="sel"><em>Program</em><b>Global Finance Transformation &middot; Wave 1</b></div>
+    <div class="sel"><em>Scope</em><b>Financials + Procurement</b></div>
+    <div class="pill-ok"><span class="dot"></span>Environment: SIT &middot; connected</div>
+    <div class="search"><span>Search pages and actions</span><span class="kbd">&#8984;K</span></div>
+  </div>
+
+  <div class="body">
+    <div class="eyebrow">Implementation Command Centre</div>
+    <div class="h1row">
+      <h1>Global Finance Transformation &middot; Wave 1</h1>
+      <div class="btns">
+        <div class="btn btn-o">Export status pack</div>
+        <div class="btn btn-r">Open go live checklist</div>
+      </div>
+    </div>
+
+    <!-- Phase timeline -->
+    <div class="panel phases">
+      <div class="ptrack">
+        <div class="base"></div><div class="fill"></div><div class="now"></div>
+        <div class="today"><span></span></div>
+
+        <div class="ph-col done">
+          <div class="node"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.4l2.6 2.6L11 4.4"/></svg></div>
+          <div class="pname">Requirements</div><div class="pdate">Feb 2 &ndash; Mar 13</div><div class="pchip">Signed off</div>
+        </div>
+        <div class="ph-col done">
+          <div class="node"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.4l2.6 2.6L11 4.4"/></svg></div>
+          <div class="pname">Design &amp; FDD</div><div class="pdate">Mar 16 &ndash; May 1</div><div class="pchip">Signed off</div>
+        </div>
+        <div class="ph-col done">
+          <div class="node"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.4l2.6 2.6L11 4.4"/></svg></div>
+          <div class="pname">Build &amp; CRP</div><div class="pdate">May 4 &ndash; Aug 28</div><div class="pchip">Complete</div>
+        </div>
+        <div class="ph-col active">
+          <div class="node"></div>
+          <div class="pname" style="color:var(--red)">SIT</div><div class="pdate">Aug 31 &ndash; Oct 2</div><div class="pchip">Week 3 of 5</div>
+        </div>
+        <div class="ph-col upcoming">
+          <div class="node"></div>
+          <div class="pname">UAT</div><div class="pdate">Oct 5 &ndash; Oct 16</div><div class="pchip">Upcoming</div>
+        </div>
+        <div class="ph-col upcoming">
+          <div class="node"></div>
+          <div class="pname">Cutover</div><div class="pdate">Oct 19 &ndash; Oct 23</div><div class="pchip">Upcoming</div>
+        </div>
+        <div class="ph-col upcoming golive">
+          <div class="node"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#2f2f39" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12.5V1.8"/><path d="M3.5 2.2h7l-1.6 2.6 1.6 2.6h-7"/></svg></div>
+          <div class="pname" style="color:var(--ink);font-weight:600">Go live</div><div class="pdate">Mon, Oct 26</div><div class="pchip">In 6 weeks</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid">
+      <!-- Readiness score -->
+      <div class="panel ready">
+        <div class="ph" style="margin-bottom:0"><b>Go live readiness</b><a>How it&rsquo;s scored &rarr;</a></div>
+        <div class="gauge">
+          <svg width="236" height="124" viewBox="0 0 236 124">
+            <path d="M 20 114 A 98 98 0 0 1 216 114" fill="none" stroke="#f0f0f5" stroke-width="16" stroke-linecap="round"/>
+            <path d="M 20 114 A 98 98 0 0 1 216 114" fill="none" stroke="#15803d" stroke-width="16" stroke-linecap="round" stroke-dasharray="252.5 400"/>
+          </svg>
+          <div class="num"><b>82</b><span> / 100</span></div>
+        </div>
+        <div class="rchip">
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 8.5l3-3 2 2 4-4"/><path d="M7.5 3.5h3v3"/></svg>
+          +6 since last week &middot; on track
+        </div>
+        <div class="dims">
+          <div class="dim"><span class="k">Requirements</span><span class="t"><i style="width:94%;background:var(--green)"></i></span><span class="v">94</span></div>
+          <div class="dim"><span class="k">Configuration</span><span class="t"><i style="width:88%;background:var(--green)"></i></span><span class="v">88</span></div>
+          <div class="dim"><span class="k">Test coverage</span><span class="t"><i style="width:86%;background:var(--green)"></i></span><span class="v">86</span></div>
+          <div class="dim"><span class="k">Defects</span><span class="t"><i style="width:64%;background:var(--amber)"></i></span><span class="v">64</span></div>
+          <div class="dim"><span class="k">Data</span><span class="t"><i style="width:76%;background:var(--amber)"></i></span><span class="v">76</span></div>
+        </div>
+        <div class="gate">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#b45309" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="6.3"/><path d="M8 4.8v3.6"/><path d="M8 11h.01"/></svg>
+          <span>Go live gate is <b>90</b> &middot; 2 dimensions below 80</span>
+        </div>
+      </div>
+
+      <div class="right">
+        <!-- Traceability strip -->
+        <div class="panel">
+          <div class="ph"><b>End-to-end traceability</b><a>Open trace map &rarr;</a></div>
+          <div class="trace">
+            <div class="tcell"><div class="big">412</div><div class="nm">Requirements</div><div class="cap">398 traced to a test (97%)</div></div>
+            <div class="arrow"><svg width="26" height="18" viewBox="0 0 26 18" fill="none" stroke="#9a9aa8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9h21"/><path d="M17 3l6 6-6 6"/></svg></div>
+            <div class="tcell"><div class="big">96</div><div class="nm">FDD sections</div><div class="cap">91 approved, 5 in review</div></div>
+            <div class="arrow"><svg width="26" height="18" viewBox="0 0 26 18" fill="none" stroke="#9a9aa8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9h21"/><path d="M17 3l6 6-6 6"/></svg></div>
+            <div class="tcell"><div class="big">1,284</div><div class="nm">Test cases</div><div class="cap">86% automated</div></div>
+            <div class="arrow"><svg width="26" height="18" viewBox="0 0 26 18" fill="none" stroke="#9a9aa8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9h21"/><path d="M17 3l6 6-6 6"/></svg></div>
+            <div class="tcell last"><div class="big">1,106</div><div class="nm">Executed</div><div class="cap">1,032 passed &middot; 74 failed</div></div>
+          </div>
+        </div>
+
+        <div class="lower">
+          <!-- Open defects chart -->
+          <div class="panel">
+            <div class="ph" style="margin-bottom:6px"><b>Open defects</b><a>Defect log &rarr;</a></div>
+            <div class="chart-head"><b>47</b><span class="gchip">&minus;14 vs last week</span>
+              <div class="leg"><span><i style="background:#2f2f39"></i>All open</span><span><i style="background:#ea1b3d"></i>Sev 1&ndash;2</span></div>
+            </div>
+            <svg width="100%" viewBox="0 0 470 178" style="display:block;overflow:visible">
+              <!-- gridlines -->
+              <g stroke="#f0f0f5" stroke-width="1">
+                <line x1="30" y1="12" x2="466" y2="12"/><line x1="30" y1="52" x2="466" y2="52"/><line x1="30" y1="92" x2="466" y2="92"/><line x1="30" y1="132" x2="466" y2="132"/>
+              </g>
+              <line x1="30" y1="152" x2="466" y2="152" stroke="#e5e7eb" stroke-width="1"/>
+              <g font-family="Lexend" font-size="11" fill="#9a9aa8" text-anchor="end">
+                <text x="22" y="16">75</text><text x="22" y="56">50</text><text x="22" y="96">25</text><text x="22" y="156">0</text>
+              </g>
+              <!-- SIT exit target: <=15 open  (y = 152 - 15*1.6 = 128) -->
+              <line x1="30" y1="128" x2="466" y2="128" stroke="#15803d" stroke-width="1.2" stroke-dasharray="4 4"/>
+              <text x="290" y="121" font-family="Lexend" font-size="10.5" fill="#15803d">SIT exit target &le; 15</text>
+              <!-- SIT start marker -->
+              <line x1="201" y1="12" x2="201" y2="152" stroke="#e5e7eb" stroke-width="1" stroke-dasharray="2 3"/>
+              <text x="205" y="24" font-family="Lexend" font-size="10.5" fill="#9a9aa8">SIT starts</text>
+              <!-- area + line: all open (x step 57, y = 152 - v*1.6) values 14 22 31 36 33 52 61 47 -->
+              <path d="M30 129.6 L87 116.8 L144 102.4 L201 94.4 L258 99.2 L315 68.8 L372 54.4 L429 76.8 L429 152 L30 152 Z" fill="#2f2f39" fill-opacity=".06"/>
+              <path d="M30 129.6 L87 116.8 L144 102.4 L201 94.4 L258 99.2 L315 68.8 L372 54.4 L429 76.8" fill="none" stroke="#2f2f39" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+              <!-- projection to SIT exit -->
+              <path d="M429 76.8 L466 118" fill="none" stroke="#2f2f39" stroke-width="2" stroke-dasharray="3 4" stroke-linecap="round"/>
+              <!-- sev 1-2: 3 5 6 8 7 14 17 9 -->
+              <path d="M30 147.2 L87 144 L144 142.4 L201 139.2 L258 140.8 L315 129.6 L372 124.8 L429 137.6" fill="none" stroke="#ea1b3d" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+              <circle cx="429" cy="76.8" r="4.5" fill="#fff" stroke="#2f2f39" stroke-width="2.2"/>
+              <circle cx="429" cy="137.6" r="4" fill="#fff" stroke="#ea1b3d" stroke-width="2"/>
+              <g font-family="Lexend" font-size="11" fill="#9a9aa8" text-anchor="middle">
+                <text x="30" y="171" text-anchor="start">Jul 27</text><text x="144" y="171">Aug 10</text><text x="258" y="171">Aug 24</text><text x="429" y="171">Sep 14</text>
+              </g>
+            </svg>
+          </div>
+
+          <!-- Needs attention -->
+          <div class="panel">
+            <div class="ph" style="margin-bottom:10px"><b>Needs attention</b><a>All 11 risks &rarr;</a></div>
+            <div class="att-row">
+              <span class="sev hi">High</span>
+              <div><div class="ti">Supplier bank accounts: 212 records fail validation</div><div class="mt">Data conversion &middot; due Sep 18</div></div>
+              <div class="owner"><span class="oi">DM</span>Data lead</div>
+            </div>
+            <div class="att-row">
+              <span class="sev hi">High</span>
+              <div><div class="ti">Intercompany balancing rules not signed off</div><div class="mt">Configuration &middot; due Sep 21</div></div>
+              <div class="owner"><span class="oi">FS</span>Finance SME</div>
+            </div>
+            <div class="att-row">
+              <span class="sev md">Medium</span>
+              <div><div class="ti">14 UAT scripts missing expected results</div><div class="mt">Testing &middot; due Sep 25</div></div>
+              <div class="owner"><span class="oi">TL</span>Test lead</div>
+            </div>
+            <div class="att-row">
+              <span class="sev md">Medium</span>
+              <div><div class="ti">Payables approver roles incomplete for 3 BUs</div><div class="mt">Security &middot; due Sep 28</div></div>
+              <div class="owner"><span class="oi">SA</span>Security admin</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

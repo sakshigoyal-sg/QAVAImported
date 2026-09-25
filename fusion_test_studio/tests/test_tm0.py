@@ -182,6 +182,135 @@ class TM0Tests(unittest.TestCase):
         rebuilt = flow_from_dict(original.to_dict())
         self.assertEqual(rebuilt.to_dict(), original.to_dict())
 
+    def test_drag_and_drop_step_round_trips_with_target_locator_candidates(self):
+        candidate = LocatorCandidate("role", "button:Submit", 0.9, 0.9, 0.9, "role match")
+        target = LocatorCandidate("attribute", "data-testid=column-in-progress", 0.9, 0.9, 0.9, "test id match")
+        f = flow()
+        step = f.steps[0]
+        object.__setattr__(step, "action", "DRAG_AND_DROP")
+        object.__setattr__(step, "locator_candidates", [candidate])
+        object.__setattr__(step, "target_locator_candidates", [target])
+        rebuilt = flow_from_dict(f.to_dict())
+        self.assertEqual(rebuilt.steps[0].target_locator_candidates[0].value, "data-testid=column-in-progress")
+        self.assertEqual(rebuilt.to_dict(), f.to_dict())
+
+    def test_drag_and_drop_step_without_target_locators_is_rejected(self):
+        candidate = LocatorCandidate("role", "button:Submit", 0.9, 0.9, 0.9, "role match")
+        f = flow()
+        step = f.steps[0]
+        object.__setattr__(step, "action", "DRAG_AND_DROP")
+        object.__setattr__(step, "locator_candidates", [candidate])
+        with self.assertRaises(ContractError):
+            f.validate()
+
+    def test_multi_select_step_round_trips_with_additional_targets(self):
+        first = LocatorCandidate("attribute", "data-testid=row-1-select", 0.9, 0.9, 0.9, "test id match")
+        second = LocatorCandidate("attribute", "data-testid=row-2-select", 0.9, 0.9, 0.9, "test id match")
+        third = LocatorCandidate("attribute", "data-testid=row-3-select", 0.9, 0.9, 0.9, "test id match")
+        f = flow()
+        step = f.steps[0]
+        object.__setattr__(step, "action", "MULTI_SELECT")
+        object.__setattr__(step, "locator_candidates", [first])
+        object.__setattr__(step, "additional_targets", [[second], [third]])
+        rebuilt = flow_from_dict(f.to_dict())
+        self.assertEqual(len(rebuilt.steps[0].additional_targets), 2)
+        self.assertEqual(rebuilt.steps[0].additional_targets[1][0].value, "data-testid=row-3-select")
+        self.assertEqual(rebuilt.to_dict(), f.to_dict())
+
+    def test_multi_select_step_without_additional_targets_is_rejected(self):
+        candidate = LocatorCandidate("attribute", "data-testid=row-1-select", 0.9, 0.9, 0.9, "test id match")
+        f = flow()
+        step = f.steps[0]
+        object.__setattr__(step, "action", "MULTI_SELECT")
+        object.__setattr__(step, "locator_candidates", [candidate])
+        with self.assertRaises(ContractError):
+            f.validate()
+
+    def test_target_locator_candidates_rejected_on_a_non_drag_action(self):
+        target = LocatorCandidate("attribute", "data-testid=column-in-progress", 0.9, 0.9, 0.9, "test id match")
+        f = flow()
+        object.__setattr__(f.steps[0], "target_locator_candidates", [target])
+        with self.assertRaises(ContractError):
+            f.validate()
+
+    def test_additional_targets_rejected_on_a_non_multi_select_action(self):
+        target = LocatorCandidate("attribute", "data-testid=row-2-select", 0.9, 0.9, 0.9, "test id match")
+        f = flow()
+        object.__setattr__(f.steps[0], "additional_targets", [[target]])
+        with self.assertRaises(ContractError):
+            f.validate()
+
+    def test_drag_and_drop_recording_event_requires_a_captured_drop_target(self):
+        drag_event = event(action="DRAG_AND_DROP")
+        with self.assertRaises(ContractError):
+            drag_event.validate()
+
+    def test_drag_and_drop_recording_event_with_target_fields_validates(self):
+        drag_event = RecordingEvent(
+            event_id="event-1", session_id="session-1", sequence=1,
+            event_type="DRAG_AND_DROP", page_title="Kanban Board",
+            url_pattern="/fscmUI/*", ui_profile="REDWOOD", element_role="listitem",
+            element_name="Card 1", element_label="Card 1",
+            attributes={"data-testid": "card-1"},
+            target_role="region", target_name="In Progress", target_label="In Progress column",
+            target_attributes={"data-testid": "column-in-progress"},
+        )
+        drag_event.validate()
+
+    def test_target_fields_rejected_on_a_non_drag_recording_event(self):
+        click_event = event(action="CLICK")
+        object.__setattr__(click_event, "target_role", "region")
+        object.__setattr__(click_event, "target_attributes", {"data-testid": "column-in-progress"})
+        with self.assertRaises(ContractError):
+            click_event.validate()
+
+    def test_normalize_events_builds_both_source_and_target_locators_for_a_drag(self):
+        drag_event = RecordingEvent(
+            event_id="event-1", session_id="session-1", sequence=1,
+            event_type="DRAG_AND_DROP", page_title="Kanban Board",
+            url_pattern="/fscmUI/*", ui_profile="REDWOOD", element_role="listitem",
+            element_name="Card 1", element_label="Card 1",
+            attributes={"data-testid": "card-1"},
+            target_role="region", target_name="In Progress", target_label="In Progress column",
+            target_attributes={"data-testid": "column-in-progress"},
+        )
+        steps = normalize_events([drag_event])
+        self.assertEqual(len(steps), 1)
+        step = steps[0]
+        self.assertEqual(step.action, "DRAG_AND_DROP")
+        self.assertTrue(step.locator_candidates)
+        self.assertTrue(step.target_locator_candidates)
+        self.assertIn("Card 1", step.business_description)
+        self.assertIn("In Progress column", step.business_description)
+        step.validate()
+
+    def test_normalize_events_confidence_reflects_the_weaker_of_source_and_target(self):
+        # Weak source (only a visible name -> "text last resort" candidate),
+        # strong target (a stable data-testid) -- deliberately asymmetric so
+        # min(source, target) is unambiguous regardless of which side it is.
+        drag_event = RecordingEvent(
+            event_id="event-1", session_id="session-1", sequence=1,
+            event_type="DRAG_AND_DROP", page_title="Kanban Board",
+            url_pattern="/fscmUI/*", ui_profile="REDWOOD", element_role="",
+            element_name="Card 1", element_label="", attributes={},
+            target_role="region", target_name="In Progress", target_label="In Progress column",
+            target_attributes={"data-testid": "column-in-progress"},
+        )
+        step = normalize_events([drag_event])[0]
+        from fusion_test_studio.locators import locator_score
+        source_score = locator_score(step.locator_candidates[0])
+        target_score = locator_score(step.target_locator_candidates[0])
+        self.assertLess(source_score, target_score)
+        self.assertEqual(step.confidence, min(source_score, target_score))
+        self.assertTrue(step.review_required)
+
+    def test_every_existing_action_still_normalizes_without_a_keyerror(self):
+        from fusion_test_studio.contracts import ALLOWED_ACTIONS
+        for action in ALLOWED_ACTIONS - {"NAVIGATE", "DRAG_AND_DROP", "MULTI_SELECT"}:
+            steps = normalize_events([event(action=action)])
+            self.assertEqual(len(steps), 1, action)
+            self.assertNotIn("{", steps[0].business_description, action)
+
     def test_legacy_recorded_navigation_recovers_url_from_description(self):
         payload = flow().to_dict()
         payload["steps"][0]["action"] = "NAVIGATE"
@@ -370,6 +499,20 @@ class TM0Tests(unittest.TestCase):
         self.assertEqual(proposal.disposition, "RUNTIME_RECOVERY")
         self.assertTrue(proposal.may_continue_this_run)
         self.assertTrue(proposal.requires_human_review)
+
+    def test_healing_side_defaults_to_source_and_never_affects_disposition(self):
+        candidates = [LocatorCandidate("test_id", "search", 1.0, 1.0, 1.0, "environment-validated stable id", 1)]
+        default_proposal = propose_healing("step-1", "CLICK", "old", candidates)
+        target_proposal = propose_healing("step-1", "CLICK", "old", candidates, side="target")
+        self.assertEqual(default_proposal.side, "source")
+        self.assertEqual(target_proposal.side, "target")
+        self.assertEqual(default_proposal.disposition, target_proposal.disposition)
+        self.assertEqual(default_proposal.confidence, target_proposal.confidence)
+
+    def test_healing_side_must_be_source_or_target(self):
+        candidates = [LocatorCandidate("test_id", "search", 1.0, 1.0, 1.0, "environment-validated stable id", 1)]
+        with self.assertRaises(ValueError):
+            propose_healing("step-1", "CLICK", "old", candidates, side="drop_target")
 
     def test_sensitive_and_production_healing_never_auto_continues(self):
         candidates = build_locator_candidates("button", "Submit", "Submit", {"data-testid": "submit"})

@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow">
+  <title>ROI Analysis | InfoBeans Oracle Assure</title>
+  <meta name="description" content="Estimate Oracle Fusion testing effort, or effort and cost across the whole implementation lifecycle, live and computed from your real scope." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@200;300;400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/site.css?v=20260925r" />
+</head>
+<body>
+<nav class="nav">
+  <div class="nav-logo">
+    <a href="../" style="display:flex;align-items:center;gap:16px;text-decoration:none;">
+      <img src="../assets/infobeans-logo-white.svg" alt="InfoBeans" width="120" height="38" style="display:block;" />
+      <span class="nav-logo-tag"><span class="nav-logo-tag-accent">O</span>racle Assure</span>
+    </a>
+  </div>
+  <button type="button" class="nav-burger" data-nav-burger aria-expanded="false" aria-label="Open menu">
+    <span></span><span></span><span></span>
+  </button>
+  <div class="nav-links"><div class="nav-group" data-nav-group>
+      <button type="button" class="nav-link nav-group-btn"
+              aria-expanded="false" aria-controls="navmenu-0">Solutions<svg class="nav-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+      <div class="nav-menu" id="navmenu-0"><a class="nav-menu-item" href="../implementation/"><span class="nmi-t">Implementation Assurance</span><span class="nmi-d">Requirements, FDD, configuration and test coverage through to go live.</span></a><a class="nav-menu-item" href="../implementation-testing/"><span class="nmi-t">Fusion Testing</span><span class="nmi-d">Unattended SIT, E2E and UAT with self-healing execution.</span></a><a class="nav-menu-item" href="../release-validation/"><span class="nmi-t">Quarterly Release Validation</span><span class="nmi-d">Every Oracle release read and mapped to the modules you run.</span></a><a class="nav-menu-item" href="../fdd-generation/"><span class="nmi-t">FDD Generation</span><span class="nmi-d">Requirements in, a structured first draft out, fully traceable.</span></a></div>
+    </div><div class="nav-group" data-nav-group>
+      <button type="button" class="nav-link nav-group-btn is-active"
+              aria-expanded="false" aria-controls="navmenu-1">Resources<svg class="nav-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+      <div class="nav-menu" id="navmenu-1"><a class="nav-menu-item" href="../case-studies/"><span class="nmi-t">Case Studies</span><span class="nmi-d">Six engagements with the baseline, the work and the result.</span></a><a class="nav-menu-item" href="../resources/"><span class="nmi-t">Resources &amp; Documentation</span><span class="nmi-d">Sample FDD, release analysis and security pack, on request.</span></a><a class="nav-menu-item" href="../roi-analysis/"><span class="nmi-t">ROI Analysis</span><span class="nmi-d">Testing effort and lifecycle cost, computed from your real scope.</span></a><a class="nav-menu-item" href="../comparison/"><span class="nmi-t">Competitive Positioning</span><span class="nmi-d">Where this sits next to record-and-playback tools and test management platforms.</span></a></div>
+    </div><a href="../approach/" class="nav-link">Approach</a></div>
+  <div class="nav-actions" style="display:flex;align-items:center;gap:10px;">
+    <a href="/app" class="btn btn-outline" style="padding:8px 18px;font-size:13.5px;">Sign In</a>
+    <a href="../contact/" class="btn btn-red" style="padding:8px 18px;font-size:13.5px;">Talk to us</a>
+  </div>
+</nav>
+<section class="page-hero">
+  <div class="section-inner">
+    <nav class="ph-crumb" aria-label="Breadcrumb"><a href="../">Home</a><span aria-hidden="true">/</span><span>ROI Analysis</span></nav>
+    <h1 class="page-title" data-fit-line>Estimate the effort and cost with InfoBeans</h1>
+    <div class="ph-grid ph-grid-solo">
+      <p class="page-sub">See what InfoBeans could save you, computed live from your own Oracle scope.</p>
+      
+    </div>
+    
+  </div>
+</section>
+
+<section class="offer-zone">
+  <div class="section-inner">
+    <div class="roi-tabs">
+      <button type="button" class="roi-tab current" data-roi-tab="testing-cost">Testing Cost Calculator</button>
+      <button type="button" class="roi-tab" data-roi-tab="implementation-roi">Implementation &amp; Testing ROI</button>
+    </div>
+  </div>
+</section>
+
+<div class="roi-tab-panel" data-roi-panel="testing-cost">
+<noscript>
+  <style>#tc-calculator, #tc-output { display: none !important; }</style>
+  <section class="offer-zone"><div class="section-inner"><div class="calc-shell" style="text-align:center;">
+    <p class="calc-result-sub">This calculator needs JavaScript to compute your estimate live. Please enable it, or <a href="../contact/" class="inline-link">talk to us directly</a> for a scoped estimate.</p>
+  </div></div></section>
+</noscript>
+<section class="offer-zone">
+  <div class="section-inner">
+    <div class="zone-head"><h2>What you're testing</h2><p>Every field below changes the result. Pick the process areas you actually run.</p></div>
+    <div class="calc-shell" id="tc-calculator">
+      <div class="calc-field">
+        <label class="calc-label">Which Oracle pillars do you run?</label>
+        <div class="calc-pillar-grid" id="tc-pillars"></div>
+      </div>
+      <div class="calc-row">
+        <div class="calc-field">
+          <label class="calc-label">How many modules total?</label>
+          <input class="calc-input" type="number" id="tc-modules" value="12" min="0" />
+          <div class="calc-help">Scales the computed script count against each selected pillar's real module total &mdash; more modules means more scripts, proportionally.</div>
+        </div>
+        <div class="calc-field">
+          <label class="calc-label">Number of integrations</label>
+          <input class="calc-input" type="number" id="tc-integrations" value="3" min="0" />
+          <div class="calc-help">Real Oracle Integration Cloud flow count &mdash; feeds the engine's own integration-scenario scripts, not a separate estimate.</div>
+        </div>
+      </div>
+      <div class="calc-field">
+        <label class="calc-label">Coverage depth</label>
+        <select class="calc-select" id="tc-coverage" style="max-width:280px;">
+          <option value="full">Full coverage</option>
+          <option value="critical_path">Critical path only</option>
+          <option value="happy_path">Happy path only</option>
+        </select>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="offer-zone" style="background:var(--gray-bg)">
+  <div class="section-inner">
+    <div class="zone-head"><h2>Your estimate</h2><p>Recalculates live as you change any input above.</p></div>
+    <div id="tc-output"></div>
+  </div>
+</section>
+</div>
+
+<div class="roi-tab-panel" data-roi-panel="implementation-roi" hidden>
+<noscript>
+  <style>#roi-calculator, #roi-output { display: none !important; }</style>
+  <section class="offer-zone"><div class="section-inner"><div class="calc-shell" style="text-align:center;">
+    <p class="calc-result-sub">This calculator needs JavaScript to compute your estimate live. Please enable it, or <a href="../contact/" class="inline-link">talk to us directly</a> for a scoped estimate.</p>
+  </div></div></section>
+</noscript>
+<section class="offer-zone">
+  <div class="section-inner">
+    <div class="zone-head"><h2>Two quick questions</h2><p>Tell us your Oracle scope and we'll show you where InfoBeans can cut effort — no long form to fill in.</p></div>
+    <div class="calc-shell" id="roi-calculator">
+      <div class="calc-steps-nav">
+        <div class="calc-step-pill">1. Oracle Scope</div>
+        <div class="calc-step-pill">2. Implementation Complexity</div>
+      </div>
+
+      <div class="calc-step">
+        <div class="calc-field">
+          <label class="calc-label">Which Oracle pillars do you run?</label>
+          <div class="calc-pillar-grid" id="roi-pillars"></div>
+        </div>
+        <div class="calc-field">
+          <label class="calc-label">How many modules total?</label>
+          <input class="calc-input" type="number" id="roi-modules" value="12" min="0" />
+        </div>
+        <div class="calc-field">
+          <label class="calc-label">Coverage depth</label>
+          <select class="calc-select" id="roi-coverage" style="max-width:280px;">
+            <option value="full">Full coverage</option>
+            <option value="critical_path">Critical path only</option>
+            <option value="happy_path">Happy path only</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="calc-step">
+        <div class="calc-row">
+          <div class="calc-field">
+            <label class="calc-label">Number of personalizations / customizations</label>
+            <input class="calc-input" type="number" id="roi-personalizations" value="10" min="0" />
+            <div class="calc-help">Above 20, the Personalizations activity band scales up — a seeded planning band, not a per-item formula.</div>
+          </div>
+          <div class="calc-field">
+            <label class="calc-label">Number of integrations</label>
+            <input class="calc-input" type="number" id="roi-integrations" value="3" min="0" />
+            <div class="calc-help">Feeds both the Integrations activity band and the real Testing computation.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="calc-actions">
+        <button type="button" id="roi-prev" class="btn btn-outline" style="padding:10px 20px;">&larr; Back</button>
+        <button type="button" id="roi-next" class="btn btn-red" style="padding:10px 24px;">Next</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="offer-zone" style="background:var(--gray-bg)">
+  <div class="section-inner">
+    <div class="zone-head"><h2>Your estimate</h2><p>Recalculates live from every input above, on either step.</p></div>
+    <div id="roi-output"></div>
+  </div>
+</section>
+</div>
+
+<section class="proof-band">
+  <div class="section-inner">
+    <div class="proof-grid">
+      <div class="proof-item">
+        <div class="proof-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/></svg></div>
+        <div class="proof-h">Built on delivery work, not a lab</div>
+        <p>The platform was built by the same InfoBeans Oracle practice that runs Fusion implementations. Every automation in the library came out of a real project before it was offered to anyone else.</p>
+      </div>
+      <div class="proof-item">
+        <div class="proof-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></div>
+        <div class="proof-h">Running against live Fusion environments</div>
+        <p>Not a prototype against sample data. The screens and figures on this site come from our own implementation projects, executing against real Fusion instances in approved test environments.</p>
+      </div>
+      <div class="proof-item">
+        <div class="proof-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></div>
+        <div class="proof-h">Judge it on your own release</div>
+        <p>We would rather run it on your release notes than show you a canned demo. You will see what it flags, what it misses, and where it stops and asks a human.</p>
+      </div>
+    </div>
+    <div class="proof-slot">Client references are available under NDA. <a href="../contact/">Ask us who is running this today.</a></div>
+  </div>
+</section>
+
+<section class="sec-teaser">
+  <div class="section-inner sec-teaser-inner">
+    <div class="sec-teaser-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+    <div>
+      <h3 class="sec-teaser-h">Nothing runs against production, and a human signs off in four places.</h3>
+      <p class="sec-teaser-p">We never use your data to train a model, and once a project is created its data stays inside it. Execution is scoped to a test environment you approve explicitly.</p>
+    </div>
+    <div class="sec-teaser-cta">
+      <a href="../security/" class="btn btn-outline-dark">Read the security detail</a>
+    </div>
+  </div>
+</section>
+
+
+<section class="cta-band">
+  <div class="cta-title">Send us your actual scope</div>
+  <div class="cta-sub">Both calculators give you a planning number in minutes. Send us your real requirements and we'll return a scoped estimate, not just a formula.</div>
+  <div class="cta-actions">
+    <a href="../contact/" class="btn btn-red" style="padding:13px 30px;">Talk to us about your scope</a>
+    
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top footer-top-4">
+      <div>
+        <img src="../assets/infobeans-logo-white.svg" alt="InfoBeans" height="22"
+             style="display:block;height:22px;width:auto;opacity:.85;margin-bottom:12px;" />
+        <div class="footer-brand-desc">A test assurance platform for Oracle Fusion, built by
+          <a href="https://infobeans.ai/" target="_blank" rel="noopener" style="color:rgba(255,255,255,.6);text-decoration:underline">InfoBeans</a>.
+          Implementation testing, quarterly release validation and FDD generation, run unattended and reviewed by your team.</div>
+      </div>
+      <div>
+        <div class="footer-col-title">Solutions</div>
+        <div class="footer-links">
+          <a href="../implementation/">Implementation Assurance</a>
+          <a href="../implementation-testing/">Fusion Testing</a>
+          <a href="../release-validation/">Quarterly Release Validation</a>
+          <a href="../fdd-generation/">FDD Generation</a>
+          <a href="../roi-analysis/">ROI Analysis</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Resources</div>
+        <div class="footer-links">
+          <a href="../case-studies/">Case Studies</a>
+          <a href="../resources/">Resources &amp; Documentation</a>
+          <a href="../release-advisory/">26C Release Advisory</a>
+          <a href="../resources/#methodology">How our figures are calculated</a>
+          <a href="../security/">Security &amp; Architecture</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Company</div>
+        <div class="footer-links">
+          <a href="../approach/">Our Approach</a>
+          <a href="../contact/">Contact</a>
+          <a href="https://infobeans.ai/" target="_blank" rel="noopener">infobeans.ai</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 InfoBeans Technologies Ltd. All rights reserved.</span>
+      <span style="opacity:.6">SOC 2 and ISO certified. Certificates and scope available on request.</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
+<script src="../assets/nav.js?v=20260925r"></script>
+<script src="../assets/estimation-model.js?v=20260925r"></script>
+<script src="../assets/testing-cost-calculator.js?v=20260925r"></script>
+<script src="../assets/roi-calculator.js?v=20260925r"></script>
+<script src="../assets/roi-tabs.js?v=20260925r"></script>

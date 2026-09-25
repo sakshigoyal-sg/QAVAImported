@@ -1,0 +1,369 @@
+#!/usr/bin/env python3
+"""Import a project bundle produced by scripts/export_project.py into THIS
+environment's databases (its own .env / Postgres+SQLite connections).
+
+Idempotent and safe to re-run: every row is matched by a natural key
+(project/org by name, users by email, test definitions by tc_entity_id,
+suites by name, runs by run_id, jobs by job_id, KG entities/edges by their
+existing id/from-to-relation) before anything is created — an already-present
+row is skipped, never duplicated or overwritten.
+
+Fails closed on identity: the project owner's email MUST already exist as a
+user in this environment, or the import aborts before writing anything (no
+account is ever fabricated). A missing approver/triggering-user email on an
+individual test definition, run, or job is not fatal to the whole import —
+that one row is skipped with a warning, since many different users can show
+up across hundreds of historical rows.
+
+Usage:
+    python3 scripts/import_project.py --file project_230.json [--dry-run]
+
+See .claude/plans/crystalline-drifting-sloth.md for the full design.
+"""
+import argparse
+import asyncio
+import json
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).parent.parent))
+
+from dotenv import load_dotenv
+load_dotenv(Path(__file__).parent.parent / ".env")  # must precede core.settings' first import
+
+from core.database import (
+    init_db, get_user_by_email, ensure_organization, create_project,
+    create_executable_test_definition, create_automation_suite, sync_suite_members,
+    create_execution_run, create_execution_step, complete_execution_run,
+    set_run_suite_run_id, set_run_suite_id, DB_PATH,
+)
+from core.repository import DatabaseDomain, router as _repo
+from core.knowledge_graph.graph import KnowledgeGraph, KGWriteError
+from core.knowledge_graph.entity_types import EntityType
+from core.knowledge_graph.relations import Relation
+import aiosqlite
+
+
+async def _find_org_id(name: str):
+    async with _repo.connection(DatabaseDomain.IDENTITY) as conn:
+        conn.row_factory = aiosqlite.Row
+        async with conn.execute("SELECT id FROM organizations WHERE name=?", (name,)) as cur:
+            row = await cur.fetchone()
+            return row["id"] if row else None
+
+
+async def _find_project(name: str, org_id):
+    async with _repo.connection(DatabaseDomain.IDENTITY) as conn:
+        conn.row_factory = aiosqlite.Row
+        if org_id is not None:
+            sql, params = "SELECT * FROM copilot_projects WHERE name=? AND org_id=?", (name, org_id)
+        else:
+            sql, params = "SELECT * FROM copilot_projects WHERE name=? AND org_id IS NULL", (name,)
+        async with conn.execute(sql, params) as cur:
+            row = await cur.fetchone()
+            return dict(row) if row else None
+
+
+async def _find_active_test_def(project_id: int, tc_entity_id: str):
+    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
+        conn.row_factory = aiosqlite.Row
+        async with conn.execute(
+            "SELECT id FROM executable_test_definitions WHERE project_id=? AND tc_entity_id=? AND status='ACTIVE'",
+            (project_id, tc_entity_id),
+        ) as cur:
+            row = await cur.fetchone()
+            return row["id"] if row else None
+
+
+async def _find_suite(project_id: int, name: str):
+    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
+        conn.row_factory = aiosqlite.Row
+        async with conn.execute(
+            "SELECT id FROM automation_suites WHERE project_id=? AND name=?", (project_id, name)
+        ) as cur:
+            row = await cur.fetchone()
+            return row["id"] if row else None
+
+
+async def _run_exists(run_id: str) -> bool:
+    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
+        async with conn.execute("SELECT 1 FROM execution_runs WHERE run_id=?", (run_id,)) as cur:
+            return (await cur.fetchone()) is not None
+
+
+async def _step_exists(run_id: str, step_no: int) -> bool:
+    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
+        async with conn.execute(
+            "SELECT 1 FROM execution_steps WHERE run_id=? AND step_no=?", (run_id, step_no)
+        ) as cur:
+            return (await cur.fetchone()) is not None
+
+
+async def _job_exists(job_id: str) -> bool:
+    async with _repo.connection(DatabaseDomain.JOBS) as conn:
+        async with conn.execute("SELECT 1 FROM job_history WHERE job_id=?", (job_id,)) as cur:
+            return (await cur.fetchone()) is not None
+
+
+async def _insert_job_history(project_id: int, user_id: int, j: dict) -> None:
+    async with _repo.connection(DatabaseDomain.JOBS) as conn:
+        await conn.execute("""
+            INSERT INTO job_history
+                (job_id, user_id, job_type, status, progress, message, error,
+                 created_at, completed_at, params_json, stats_json,
+                 output_excel_path, output_json_path, output_word_path, output_pdf_path, project_id)
+            VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+            ON CONFLICT(job_id) DO NOTHING
+        """, (
+            j["job_id"], user_id, j["job_type"], j["status"], j["progress"], j["message"], j["error"],
+            j["created_at"], j["completed_at"], json.dumps(j["params"], default=str),
+            json.dumps(j["stats"], default=str), j["output_excel_path"], j["output_json_path"],
+            j["output_word_path"], j["output_pdf_path"], project_id,
+        ))
+        await conn.commit()
+
+
+async def import_project(bundle: dict, dry_run: bool) -> dict:
+    await init_db()
+    counts = {"created": 0, "skipped": 0, "warnings": 0}
+
+    def note(msg):
+        print(("[dry-run] " if dry_run else "") + msg)
+
+    # ── organization ──
+    org_id = None
+    if bundle.get("organization"):
+        org_name = bundle["organization"]["name"]
+        org_id = await _find_org_id(org_name)
+        if org_id is not None:
+            note(f"Organization {org_name!r} already exists (id={org_id})")
+        elif dry_run:
+            note(f"Would create organization {org_name!r}")
+        else:
+            org_id = await ensure_organization(org_name)
+            note(f"Created organization {org_name!r} (id={org_id})")
+            counts["created"] += 1
+
+    # ── project owner ──
+    owner = await get_user_by_email(bundle["project"]["owner_email"])
+    if not owner:
+        raise SystemExit(
+            f"ABORT: project owner {bundle['project']['owner_email']!r} does not exist in this "
+            f"environment. Create that user account first, then re-run import."
+        )
+
+    # ── project ──
+    p = bundle["project"]
+    existing_project = await _find_project(p["name"], org_id)
+    if existing_project:
+        project_id = existing_project["id"]
+        note(f"Project {p['name']!r} already exists (id={project_id})")
+    elif dry_run:
+        note(f"Would create project {p['name']!r} under org_id={org_id}")
+        project_id = None
+    else:
+        created = await create_project(owner["id"], p["name"], p["client_name"],
+                                        p["modules_scope"], p["go_live_date"], org_id)
+        project_id = created["id"]
+        note(f"Created project {p['name']!r} (id={project_id})")
+        counts["created"] += 1
+
+    if project_id is None:
+        note("(dry-run, no project id yet — remaining checks report against nothing existing)")
+        # In dry-run with a not-yet-created project, nothing downstream can
+        # already exist for it either; still walk the bundle so counts are
+        # informative, but every existence check below naturally returns
+        # "not found" for a project_id of None (no rows anywhere reference it).
+
+    # ── executable_test_definitions ──
+    key_to_test_def_id = {}
+    user_cache = {}
+
+    async def resolve_email(email):
+        if not email:
+            return None
+        if email not in user_cache:
+            u = await get_user_by_email(email)
+            user_cache[email] = u["id"] if u else None
+        return user_cache[email]
+
+    for td in bundle["executable_test_definitions"]:
+        key = (td["tc_entity_id"], td["job_id"], td["tc_id"])
+        existing_id = await _find_active_test_def(project_id, td["tc_entity_id"]) if project_id else None
+        if existing_id:
+            key_to_test_def_id[key] = existing_id
+            counts["skipped"] += 1
+            continue
+        approved_by = await resolve_email(td["approved_by_email"])
+        if approved_by is None:
+            print(f"  WARN: approver {td['approved_by_email']!r} not found, skipping test def {td['tc_id']}")
+            counts["warnings"] += 1
+            continue
+        if dry_run:
+            note(f"Would create test definition {td['tc_id']} ({td['tc_entity_id']})")
+            counts["created"] += 1
+            continue
+        created = await create_executable_test_definition(
+            project_id, td["tc_entity_id"], td["job_id"], td["tc_id"], td["steps"],
+            td["environment_binding"], approved_by, td["force_fail_step"], td["force_fail_message"],
+        )
+        key_to_test_def_id[key] = created["id"]
+        counts["created"] += 1
+    note(f"Test definitions: {len(bundle['executable_test_definitions'])} in bundle")
+
+    # ── automation_suites ──
+    suite_name_to_id = {}
+    for s in bundle["automation_suites"]:
+        member_ids = [key_to_test_def_id[(mk["tc_entity_id"], mk["job_id"], mk["tc_id"])]
+                      for mk in s["member_keys"]
+                      if (mk["tc_entity_id"], mk["job_id"], mk["tc_id"]) in key_to_test_def_id]
+        existing_id = await _find_suite(project_id, s["name"]) if project_id else None
+        if existing_id:
+            suite_name_to_id[s["name"]] = existing_id
+            if dry_run:
+                note(f"Suite {s['name']!r} already exists (id={existing_id}), membership would be synced")
+            else:
+                if member_ids:
+                    await sync_suite_members(existing_id, member_ids)
+                note(f"Suite {s['name']!r} already exists (id={existing_id}), membership synced")
+            counts["skipped"] += 1
+            continue
+        if dry_run:
+            note(f"Would create suite {s['name']!r} with {len(member_ids)} members")
+            counts["created"] += 1
+            continue
+        created = await create_automation_suite(project_id, s["name"], s["description"],
+                                                  s["scope_label"], member_ids)
+        suite_name_to_id[s["name"]] = created["id"]
+        counts["created"] += 1
+    note(f"Automation suites: {len(bundle['automation_suites'])} in bundle")
+
+    # ── execution_runs + steps ──
+    run_created = 0
+    for r in bundle["execution_runs"]:
+        if await _run_exists(r["run_id"]):
+            counts["skipped"] += 1
+            continue
+        triggered_by = await resolve_email(r["triggered_by_email"])
+        if triggered_by is None:
+            print(f"  WARN: user {r['triggered_by_email']!r} not found, skipping run {r['run_id']}")
+            counts["warnings"] += 1
+            continue
+        if dry_run:
+            counts["created"] += 1
+            run_created += 1
+            continue
+        await create_execution_run(r["run_id"], project_id, r["tc_entity_id"], r["job_id"], r["tc_id"],
+                                    r["environment"], r["oracle_release"], r["adapter"], triggered_by,
+                                    r["release_phase"])
+        if r["overall_status"] != "RUNNING" and r["completed_at"]:
+            await complete_execution_run(r["run_id"], r["overall_status"], r["page_url"],
+                                          r["observed_message"], r["failure_classification"],
+                                          r["failure_classification_source"], r["trace_path"],
+                                          r["log_path"], r["data_context"])
+        if r["suite_run_id"]:
+            await set_run_suite_run_id(r["run_id"], r["suite_run_id"])
+        if r["suite_name"] and r["suite_name"] in suite_name_to_id:
+            await set_run_suite_id(r["run_id"], suite_name_to_id[r["suite_name"]])
+        run_created += 1
+        counts["created"] += 1
+    note(f"Execution runs: {len(bundle['execution_runs'])} in bundle, {run_created} created/would-create")
+
+    step_created = 0
+    for st in bundle["execution_steps"]:
+        if await _step_exists(st["run_id"], st["step_no"]):
+            counts["skipped"] += 1
+            continue
+        if dry_run:
+            counts["created"] += 1
+            step_created += 1
+            continue
+        await create_execution_step(st["run_id"], st["step_no"], st["action"], st["target_description"],
+                                     st["status"], st["started_at"], st["completed_at"],
+                                     st["error_message"], st["screenshot_path"], st["page_url"])
+        step_created += 1
+        counts["created"] += 1
+    note(f"Execution steps: {len(bundle['execution_steps'])} in bundle, {step_created} created/would-create")
+
+    # ── job_history ──
+    job_created = 0
+    for j in bundle["job_history"]:
+        if await _job_exists(j["job_id"]):
+            counts["skipped"] += 1
+            continue
+        user_id = await resolve_email(j["user_email"])
+        if user_id is None:
+            print(f"  WARN: user {j['user_email']!r} not found, skipping job {j['job_id']}")
+            counts["warnings"] += 1
+            continue
+        if dry_run:
+            counts["created"] += 1
+            job_created += 1
+            continue
+        await _insert_job_history(project_id, user_id, j)
+        job_created += 1
+        counts["created"] += 1
+    note(f"Job history: {len(bundle['job_history'])} in bundle, {job_created} created/would-create")
+
+    # ── Knowledge Graph ──
+    kg = KnowledgeGraph()
+    entity_created = 0
+    for e in bundle["kg_entities"]:
+        if kg.get_entity(e["id"]):
+            counts["skipped"] += 1
+            continue
+        if dry_run:
+            counts["created"] += 1
+            entity_created += 1
+            continue
+        try:
+            kg.add_entity(EntityType(e["type"]), e["name"], e["props"], project_id=str(project_id),
+                          entity_id=e["id"], governed_global=(e["entity_scope"] == "GOVERNED_GLOBAL"))
+            entity_created += 1
+            counts["created"] += 1
+        except KGWriteError as exc:
+            print(f"  WARN: KG entity {e['id']} failed to write: {exc}")
+            counts["warnings"] += 1
+    note(f"KG entities: {len(bundle['kg_entities'])} in bundle, {entity_created} created/would-create")
+
+    edge_created = 0
+    for ed in bundle["kg_edges"]:
+        async with aiosqlite.connect(str(DB_PATH)) as conn:
+            async with conn.execute(
+                "SELECT 1 FROM kg_edges WHERE from_id=? AND to_id=? AND relation=?",
+                (ed["from_id"], ed["to_id"], ed["relation"]),
+            ) as cur:
+                exists = (await cur.fetchone()) is not None
+        if exists:
+            counts["skipped"] += 1
+            continue
+        if dry_run:
+            counts["created"] += 1
+            edge_created += 1
+            continue
+        try:
+            kg.add_edge(ed["from_id"], ed["to_id"], Relation(ed["relation"]), ed["weight"])
+            edge_created += 1
+            counts["created"] += 1
+        except KGWriteError as exc:
+            print(f"  WARN: KG edge {ed['from_id']}->{ed['to_id']} failed to write: {exc}")
+            counts["warnings"] += 1
+    note(f"KG edges: {len(bundle['kg_edges'])} in bundle, {edge_created} created/would-create")
+
+    return counts
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--file", required=True, help="Export JSON file from export_project.py")
+    ap.add_argument("--dry-run", action="store_true", help="Report what would happen, write nothing")
+    args = ap.parse_args()
+
+    bundle = json.loads(Path(args.file).read_text())
+    counts = asyncio.run(import_project(bundle, args.dry_run))
+    print(f"\n{'[DRY RUN] ' if args.dry_run else ''}Done: "
+          f"{counts['created']} created, {counts['skipped']} already present, {counts['warnings']} warnings")
+
+
+if __name__ == "__main__":
+    main()

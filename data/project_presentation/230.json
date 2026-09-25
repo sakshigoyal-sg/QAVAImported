@@ -1,0 +1,17 @@
+{
+  "application": "Oracle Fusion Cloud",
+  "release": "Oracle 26C Quarterly Update",
+  "test_cycle": "Year-End Close Readiness",
+  "environment": "Test",
+  "latest_release_assessment_job_id": "8d24f2cf-11bb-4ef7-9d3d-8b53237d85b2",
+  "latest_config_review": {
+    "completeness_score": 56,
+    "missing_fields_count": 0,
+    "high_risk_tbd_count": 0,
+    "overall_risk": "",
+    "module": "Mixed: Core HR, Payroll",
+    "oracle_release": "26B",
+    "filename": "config_workbook_sample.xlsx",
+    "reviewed_at": 1786018022.277078
+  }
+}

@@ -1,0 +1,186 @@
+"use strict";
+
+// Portal-wide product shell. This is navigation and context chrome only;
+// backend authorization and project ownership remain enforced by each route.
+const PRODUCT_PAGE_META = {
+  projects: ["Overview", "Projects"],
+  "platform-intel": ["Release assurance", "Release Command Centre"],
+  impact: ["Release assurance", "Oracle Release Analysis"],
+  "taxonomy-coverage": ["Release assurance", "Business Process Coverage"],
+  automation: ["Release assurance", "Automation Operations"],
+  "automation-run-detail": ["Release assurance", "Execution Evidence"],
+  "regression-suite-review": ["Release assurance", "Regression Suite Review"],
+  testgen: ["Design & build", "Generate Test Cases"],
+  "test-chat": ["Design & build", "Scenario Workspace"],
+  "flow-builder": ["Design & build", "Flow Builder"],
+  config: ["Design & build", "Configuration Review"],
+  fdd: ["Design & build", "FDD Generation"],
+  video: ["Design & build", "Vision Analysis"],
+  est: ["Design & build", "Test Estimation"],
+  copilot: ["Knowledge & operations", "Implementation Copilot"],
+  "copilot-admin": ["Knowledge & operations", "Copilot Administration"],
+  kb: ["Knowledge & operations", "Knowledge Base"],
+  "platform-kg": ["Knowledge & operations", "Knowledge Graph"],
+  "platform-dash": ["Administration", "Platform Dashboard"],
+  "platform-review": ["Administration", "SME Review Queue"],
+  "platform-mesh": ["Administration", "Agent Mesh"],
+  history: ["Administration", "Job History"],
+};
+
+const PRODUCT_COMMANDS = [
+  ["Release Command Centre", "Compare Oracle releases and review material change", "platform-intel", "platformIntelInit"],
+  ["Oracle Release Analysis", "Assess customer-specific impact", "impact", ""],
+  ["Business Process Coverage", "Review governed process and test coverage", "taxonomy-coverage", "platformTaxonomyCoverageInit"],
+  ["Automation Operations", "Review suites, runs and execution evidence", "automation", "automationInit"],
+  ["Projects", "Open project command centres", "projects", "pdInit"],
+  ["Generate Test Cases", "Create implementation and regression tests", "testgen", ""],
+  ["Scenario Workspace", "Discover and compose business scenarios", "test-chat", "testChatInit"],
+  ["Flow Builder", "Design governed automation flows", "flow-builder", "fbInit"],
+  ["Configuration Review", "Review Oracle configuration workbooks", "config", ""],
+  ["FDD Generation", "Create functional design documents", "fdd", ""],
+  ["Implementation Copilot", "Search project and Oracle knowledge", "copilot", "copilotInit"],
+  ["Knowledge Graph", "Inspect governed entities and relationships", "platform-kg", "platformKgInit"],
+  ["Knowledge Base", "Review reusable evidence and test assets", "kb", "kbLoad"],
+];
+
+let _productCommandMatches = [];
+let _productCommandActive = 0;
+
+function productShellPageChanged(page) {
+  const meta = PRODUCT_PAGE_META[page] || ["Workspace", page || "Portal"];
+  document.title = `${meta[1]} · Oracle AI Assistant`;
+}
+
+// Topbar environment pill. Reflects the open project's presentation
+// environment (the same field the Project Overview header shows) — it is
+// only ever set from a real stored value; with none it keeps the honest
+// "not selected" state rather than inventing an environment name.
+function productShellSetEnvironment(name) {
+  const pill = document.getElementById("product-environment-context");
+  if (!pill) return;
+  const label = pill.querySelector("span");
+  const clean = (name || "").trim();
+  if (!label) return;
+  if (clean) {
+    label.textContent = `Environment · ${clean}`;
+    pill.title = `Environment context: ${clean}`;
+  } else {
+    label.textContent = "Environment not selected";
+    pill.title = "Environment context is shown when available";
+  }
+}
+
+async function productShellInit(user) {
+  productShellPageChanged(typeof _currentPage === "string" ? _currentPage : "testgen");
+  const select = document.getElementById("product-project-context");
+  if (!select || select.dataset.loaded === "1") return;
+  try {
+    const response = await _apiFetch("/api/copilot/projects");
+    if (!response.ok) return;
+    const projects = await response.json();
+    projects.forEach(project => {
+      const option = document.createElement("option");
+      option.value = String(project.id);
+      option.textContent = project.name || `Project ${project.id}`;
+      select.appendChild(option);
+    });
+    select.dataset.loaded = "1";
+    select.addEventListener("change", () => {
+      if (!select.value) return;
+      navigateTo("projects");
+      if (typeof pdOpenDetail === "function") pdOpenDetail(Number(select.value));
+    });
+    // Seed the environment pill before any project is opened: the list route
+    // doesn't carry presentation fields, so fetch the first project's detail
+    // (demo accounts have exactly one project, so this is their environment).
+    if (projects.length) {
+      const detail = await _apiFetch(`/api/copilot/projects/${projects[0].id}`);
+      if (detail.ok) {
+        const project = await detail.json();
+        productShellSetEnvironment(project.presentation && project.presentation.environment);
+      }
+    }
+  } catch (error) {
+    console.warn("[product-shell] project context unavailable", error);
+  }
+  const topbar = document.getElementById("product-topbar");
+  if (topbar && user && user.username) topbar.title = `Signed in as ${user.username}`;
+}
+
+function productCommandOpen() {
+  const overlay = document.getElementById("product-command-overlay");
+  const input = document.getElementById("product-command-input");
+  if (!overlay || !input) return;
+  overlay.classList.remove("hidden");
+  input.value = "";
+  _productCommandRender("");
+  setTimeout(() => input.focus(), 0);
+}
+
+
+function productCommandClose() {
+  document.getElementById("product-command-overlay")?.classList.add("hidden");
+}
+
+function _productCommandRender(query) {
+  const results = document.getElementById("product-command-results");
+  if (!results) return;
+  const visiblePages = new Set(Array.from(document.querySelectorAll(".nav-item[data-page]:not(.hidden)"), el => el.dataset.page));
+  const needle = String(query || "").trim().toLowerCase();
+  _productCommandMatches = PRODUCT_COMMANDS.filter(command => {
+    return visiblePages.has(command[2]) && (!needle || `${command[0]} ${command[1]}`.toLowerCase().includes(needle));
+  });
+  _productCommandActive = Math.min(_productCommandActive, Math.max(0, _productCommandMatches.length - 1));
+  results.replaceChildren();
+  if (!_productCommandMatches.length) {
+    const empty = document.createElement("div");
+    empty.className = "product-command-empty";
+    empty.textContent = "No matching page or action";
+    results.appendChild(empty);
+    return;
+  }
+  _productCommandMatches.forEach((command, index) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = `product-command-result${index === _productCommandActive ? " active" : ""}`;
+    const text = document.createElement("span");
+    const title = document.createElement("strong");
+    title.textContent = command[0];
+    const description = document.createElement("small");
+    description.textContent = command[1];
+    text.append(title, description);
+    const arrow = document.createElement("b");
+    arrow.textContent = "→";
+    button.append(text, arrow);
+    button.addEventListener("click", () => _productCommandRun(command));
+    results.appendChild(button);
+  });
+}
+
+function _productCommandRun(command) {
+  productCommandClose();
+  navigateTo(command[2]);
+  if (command[3] && typeof window[command[3]] === "function") window[command[3]]();
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  const input = document.getElementById("product-command-input");
+  input?.addEventListener("input", event => _productCommandRender(event.target.value));
+  input?.addEventListener("keydown", event => {
+    if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+      event.preventDefault();
+      const delta = event.key === "ArrowDown" ? 1 : -1;
+      _productCommandActive = (_productCommandActive + delta + _productCommandMatches.length) % Math.max(1, _productCommandMatches.length);
+      _productCommandRender(input.value);
+    } else if (event.key === "Enter" && _productCommandMatches[_productCommandActive]) {
+      _productCommandRun(_productCommandMatches[_productCommandActive]);
+    } else if (event.key === "Escape") productCommandClose();
+  });
+  document.addEventListener("keydown", event => {
+    if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+      event.preventDefault();
+      productCommandOpen();
+    } else if (event.key === "Escape") productCommandClose();
+  });
+});
+

@@ -3252,6 +3252,25 @@ async def get_active_executable_test_definition(project_id: int, tc_entity_id: s
             return d
 
 
+async def get_executable_test_definition_by_id(project_id: int, definition_id: int) -> Optional[dict]:
+    """One executable_test_definitions row by its own id, steps_json parsed -
+    backs the Automation Operations suite inspector's per-test detail view
+    (Tests tab -> one test's real steps/test data). project_id-scoped so a
+    caller can never fetch another project's definition by guessing an id."""
+    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
+        conn.row_factory = aiosqlite.Row
+        async with conn.execute(
+            "SELECT * FROM executable_test_definitions WHERE id=? AND project_id=?",
+            (definition_id, project_id),
+        ) as cur:
+            row = await cur.fetchone()
+            if not row:
+                return None
+            d = dict(row)
+            d["steps"] = json.loads(d.pop("steps_json"))
+            return d
+
+
 async def get_active_definition_tc_entity_ids(project_id: int) -> set:
     """Every tc_entity_id with a currently-ACTIVE executable_test_definitions
     row for this project — the Test Repository / Automation Dashboard's

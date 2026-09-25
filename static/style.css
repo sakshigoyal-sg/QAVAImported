@@ -144,6 +144,12 @@
   color: var(--assurance-ink);
 }
 .assurance-journey button.active span { background: var(--ib-red); color: #fff; }
+/* A scoped demo account whose curated sidebar doesn't include one of these
+   three surfaces would otherwise see a live-looking step that dead-ends
+   outside its own nav — see _gateAssuranceJourneySteps() in portal.js. */
+.assurance-journey button[disabled] { color: var(--assurance-line); cursor: default; }
+.assurance-journey button[disabled]:hover { background: transparent; color: var(--assurance-line); }
+.assurance-journey button[disabled] span { background: var(--gray-bg); color: var(--assurance-line); }
 
 .assurance-page .card {
   border-color: var(--assurance-line);
@@ -157,7 +163,6 @@
 
 .assurance-context-strip {
   border-top: 0 !important;
-  box-shadow: inset 3px 0 0 var(--ib-charcoal) !important;
   padding: 16px 20px !important;
 }
 
@@ -298,6 +303,47 @@
 .assurance-failure-group-body { padding: 4px 14px 10px; }
 .assurance-failure-row { border-top: 1px solid var(--assurance-line); font-size: 12px; padding: 8px 0; }
 .assurance-failure-row:first-child { border-top: 0; }
+
+/* Test Case Detail overlay reuses the shared inspector-panel chrome but
+   needs more room for the recorder-style step grid below — scoped to this
+   one overlay so the suite operations inspector and other panels sharing
+   .assurance-inspector-panel are unaffected. */
+#automation-tc-detail-overlay .assurance-inspector-panel { max-width: 960px; }
+
+/* Recorder-style step display for the Test Case Detail overlay — deliberately
+   mirrors fusion_test_studio/static/recorder-review.css's own
+   .review-summary/.step-head/.step-row layout (that tool's real recorded-flow
+   review screen) rather than a plain data table, so a test case here reads
+   the same way a genuinely recorded/reviewed case does in Fusion Test Studio.
+   Scoped under tc-recorder- so it never collides with the unrelated, already-
+   used .tc-steps-table/.tc-modal-body classes elsewhere in this file. */
+.tc-recorder-summary { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 0 0 16px; }
+.tc-recorder-summary article { border: 1px solid var(--ib-border); border-radius: 4px; padding: 12px 14px; background: var(--white); }
+.tc-recorder-summary b { display: block; font-size: 20px; color: var(--ib-charcoal); }
+.tc-recorder-summary span { font-size: 11px; color: var(--ib-text-2); letter-spacing: .02em; }
+.tc-recorder-steps { border: 1px solid var(--ib-border); border-radius: 4px; overflow: hidden; }
+.tc-recorder-head, .tc-recorder-row {
+  display: grid; grid-template-columns: 42px 2.2fr 1.3fr 1fr 1.2fr;
+  gap: 12px; align-items: start; padding: 12px 14px; border-bottom: 1px solid var(--ib-border);
+}
+.tc-recorder-head { background: var(--ib-charcoal); color: var(--white); font-size: 10px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.tc-recorder-row { font-size: 12px; background: var(--white); }
+.tc-recorder-row:last-child { border-bottom: 0; }
+.tc-recorder-row:hover { background: var(--gray-bg); }
+.tc-recorder-step-no { color: var(--ib-red); font-weight: 700; font-size: 13px; }
+.tc-recorder-row b { display: block; font-size: 13px; color: var(--ib-text); font-weight: 600; }
+.tc-recorder-row small { display: block; margin-top: 4px; color: var(--ib-text-2); font-size: 11px; }
+.tc-recorder-locator { font-family: monospace; font-size: 11px; color: var(--ib-text-2); word-break: break-all; }
+.tc-recorder-value { font-family: monospace; font-size: 11px; color: #15803d; white-space: pre-wrap; word-break: break-word; }
+.tc-recorder-expected { color: var(--ib-text-2); font-size: 12px; }
+.tc-recorder-demo-badge {
+  font-size: 9px; font-weight: 700; letter-spacing: .04em; color: var(--ib-red);
+  border: 1px solid var(--ib-red); border-radius: 2px; padding: 1px 4px; margin-left: 6px;
+}
+@media (max-width: 900px) {
+  #automation-tc-detail-body { overflow-x: auto; }
+  .tc-recorder-head, .tc-recorder-row { min-width: 820px; }
+}
 
 .assurance-inspector-panel {
   background: #fff;
@@ -707,6 +753,10 @@ body {
 }
 .field-input:focus { outline: none; border-color: var(--ib-red); }
 .field-hint { font-size: 11.5px; color: #aaaabc; font-weight: 300; }
+/* Multi-line fields never take the pill radius meant for single-line inputs
+   (--radius-md is 999px in the opkey theme) — a 6-row textarea at that
+   radius renders as a stadium/oval shape, not a text box. */
+textarea.field-input { border-radius: var(--radius); }
 
 /* Automation "Run a Suite" bar — select + button must share one height,
    or the row reads as two mismatched controls (thin select, tall button). */
@@ -1111,7 +1161,6 @@ body {
 .stat-card {
   background: var(--white);
   border: 1px solid var(--border);
-  border-top: 3px solid var(--color, var(--ib-red));
   border-radius: var(--radius);
   padding: 16px 12px;
   text-align: center;
@@ -1534,6 +1583,21 @@ body {
 .fb-step-row { display: grid; grid-template-columns: 130px 1fr 1fr 32px; gap: 8px; align-items: center; margin-bottom: 6px; }
 .fb-step-row input, .fb-step-row select { font-size: 12px; padding: 5px 7px; border: 1px solid var(--border); border-radius: 4px; }
 .fb-empty-state { color: var(--ib-text-2); font-size: 13px; padding: 24px; text-align: center; }
+
+/* Automation Pricing page (static/pages/automation-pricing.js) */
+.ap-tier-box {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 14px;
+  background: var(--gray-bg);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.ap-tier-box-head { display: flex; }
+.ap-tier-low    { border-top: 3px solid var(--green); }
+.ap-tier-medium { border-top: 3px solid var(--amber); }
+.ap-tier-high   { border-top: 3px solid var(--ib-red); }
 
 .step-list { display: flex; flex-direction: column; gap: 2px; min-width: 200px; max-width: 260px; }
 .step-list div { font-size: 11px; color: #374151; line-height: 1.4; }
@@ -2003,104 +2067,290 @@ details[open] .notify-summary::before { transform: rotate(90deg); }
 }
 
 /* ════════════════════════════════════════════════════════
-   AUTH OVERLAY
+   AUTH OVERLAY — sign-in screen
+   Matches the InfoBeans Oracle Assure marketing site
+   (static/marketing/oracle-ai-site/assets/site.css): Lexend, cream
+   surfaces, flat red CTA, 2px controls / 6px panels, line icons.
+   Every rule is prefixed with .auth-overlay so nothing here can leak
+   into the signed-in app (.field-input / .btn-primary are shared).
    ════════════════════════════════════════════════════════ */
 
 .auth-overlay {
+  --auth-cream:     #fff9ed;
+  --auth-cream-2:   #fbf1e0;
+  --auth-line:      #efe4d0;
+  --auth-border:    #e5e7eb;
+  --auth-red:       #ea1b3d;
+  --auth-red-dark:  #c4162f;
+  --auth-red-bg:    #fff0f3;
+  --auth-red-soft:  #ffd0d8;
+  --auth-text:      #373742;
+  --auth-text-2:    #676775;
+  --auth-charcoal:  #2f2f39;
+
   position: fixed;
   inset: 0;
   z-index: 9999;
-  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  background: var(--auth-cream);
+  color: var(--auth-text);
+  font-family: 'Lexend', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 300;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
 }
 
 .auth-overlay.hidden { display: none; }
 
-.auth-card {
-  background: #fff;
-  border-radius: 16px;
-  box-shadow: 0 24px 80px rgba(0,0,0,0.35);
-  padding: 36px 40px 40px;
-  width: 100%;
-  max-width: 420px;
+.auth-overlay .auth-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  min-height: 100%;
 }
 
-.auth-logo {
-  text-align: center;
-  margin-bottom: 28px;
-}
-
-.auth-logo-title {
-  font-size: 17px;
-  font-weight: 700;
-  color: #111827;
-  margin-top: 8px;
-}
-
-.auth-logo-sub {
-  font-size: 12px;
-  color: #9ca3af;
-  margin-top: 2px;
-}
-
-.auth-tabs {
+/* ── Left: product panel ── */
+.auth-overlay .auth-brand {
   display: flex;
-  gap: 6px;
-  margin-bottom: 24px;
-  background: #f3f4f6;
-  border-radius: 8px;
-  padding: 4px;
+  flex-direction: column;
+  justify-content: center;
+  gap: 32px;
+  padding: 56px clamp(40px, 6vw, 96px);
+  background: var(--auth-cream-2);
+  border-right: 1px solid var(--auth-line);
 }
 
-.auth-tab {
-  flex: 1;
-  padding: 8px;
-  border: none;
+.auth-overlay .auth-logo { display: flex; align-items: center; }
+.auth-overlay .auth-logo-mark { display: block; width: 132px; height: auto; }
+
+.auth-overlay .auth-brand-copy { max-width: 480px; }
+
+.auth-overlay .auth-brand-title {
+  font-size: clamp(30px, 3vw, 40px);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -.02em;
+  color: var(--auth-text);
+  margin: 0 0 14px;
+}
+
+.auth-overlay .auth-brand-lede {
+  font-size: 16px;
+  color: var(--auth-text-2);
+  line-height: 1.7;
+  margin: 0;
+}
+
+.auth-overlay .auth-points {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 16px;
+  max-width: 480px;
+}
+
+.auth-overlay .auth-points li {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--auth-text);
+  line-height: 1.55;
+}
+
+.auth-overlay .auth-point-icon {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  background: #fff;
+  border: 1px solid var(--auth-line);
   border-radius: 6px;
+  color: var(--auth-red);
+}
+.auth-overlay .auth-point-icon svg { width: 18px; height: 18px; }
+.auth-overlay .auth-points li > span:last-child { padding-top: 6px; }
+
+.auth-overlay .auth-brand-foot {
+  font-size: 12px;
+  color: var(--auth-text-2);
+  margin: 0;
+}
+
+/* ── Right: sign-in card ── */
+.auth-overlay .auth-main {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 56px 40px;
+}
+
+.auth-overlay .auth-card {
+  width: 100%;
+  max-width: 400px;
+  background: #fff;
+  border: 1px solid var(--auth-border);
+  border-radius: 6px;
+  box-shadow: 0 1px 2px rgba(47, 47, 57, .04);
+  padding: 36px 36px 28px;
+}
+
+.auth-overlay .auth-card-title {
+  font-size: 24px;
+  font-weight: 500;
+  letter-spacing: -.01em;
+  line-height: 1.25;
+  color: var(--auth-text);
+  margin: 0 0 6px;
+}
+
+.auth-overlay .auth-card-sub {
+  font-size: 14px;
+  color: var(--auth-text-2);
+  line-height: 1.55;
+  margin: 0 0 26px;
+}
+
+/* One tab left (register removed 2026-07-27) — a one-option switch is
+   noise, so the strip hides itself. It reappears if a second tab is added. */
+.auth-overlay .auth-tabs:has(> .auth-tab:only-child) { display: none; }
+
+.auth-overlay .auth-tabs {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 22px;
+  border-bottom: 1px solid var(--auth-border);
+}
+
+.auth-overlay .auth-tab {
+  flex: 1;
+  padding: 10px 8px;
+  margin-bottom: -1px;
+  border: none;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--auth-text-2);
+  cursor: pointer;
+}
+
+.auth-overlay .auth-tab.active {
+  color: var(--auth-text);
+  border-bottom-color: var(--auth-red);
+}
+
+.auth-overlay .auth-field { margin-bottom: 16px; }
+
+.auth-overlay .auth-label {
+  display: block;
   font-size: 13px;
   font-weight: 500;
-  cursor: pointer;
-  background: transparent;
-  color: #6b7280;
-  transition: all 0.15s;
+  color: var(--auth-text);
+  margin-bottom: 6px;
 }
 
-.auth-tab.active {
+.auth-overlay .field-input {
+  padding: 11px 14px;
+  border: 1px solid var(--auth-border);
+  border-radius: 2px;
   background: #fff;
-  color: #111827;
-  box-shadow: 0 1px 4px rgba(0,0,0,0.1);
-}
-
-.auth-field {
-  margin-bottom: 14px;
-}
-
-.auth-label {
-  display: block;
-  font-size: 12px;
-  font-weight: 600;
-  color: #374151;
-  margin-bottom: 5px;
-}
-
-.auth-error {
-  background: #fee2e2;
-  color: #991b1b;
-  border: 1px solid #fca5a5;
-  border-radius: 6px;
-  padding: 8px 12px;
-  font-size: 13px;
-  margin-bottom: 14px;
-}
-
-.auth-submit-btn {
-  width: 100%;
-  margin-top: 6px;
-  padding: 11px;
+  font-family: inherit;
   font-size: 14px;
+  font-weight: 300;
+  color: var(--auth-text);
+  transition: border-color .15s, box-shadow .15s;
+}
+.auth-overlay .field-input::placeholder { color: #9a9aa6; }
+.auth-overlay .field-input:hover { border-color: #d3d5da; }
+.auth-overlay .field-input:focus {
+  outline: none;
+  border-color: var(--auth-red);
+  box-shadow: 0 0 0 3px var(--auth-red-bg);
+}
+
+.auth-overlay .auth-error {
+  background: var(--auth-red-bg);
+  color: var(--auth-red-dark);
+  border: 1px solid var(--auth-red-soft);
+  border-radius: 2px;
+  padding: 10px 12px;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.5;
+  margin-bottom: 16px;
+}
+
+.auth-overlay .auth-submit-btn {
+  width: 100%;
+  justify-content: center;
+  margin-top: 4px;
+  padding: 12px 20px;
+  background: var(--auth-red);
+  border: 1px solid var(--auth-red);
+  border-radius: 2px;
+  font-family: inherit;
+  font-size: 14.5px;
+  font-weight: 500;
+  color: #fff;
+  transition: background-color .15s, border-color .15s;
+}
+.auth-overlay .auth-submit-btn:hover:not(:disabled) {
+  opacity: 1;
+  background: var(--auth-red-dark);
+  border-color: var(--auth-red-dark);
+}
+.auth-overlay .auth-submit-btn:focus-visible {
+  outline: 2px solid var(--auth-charcoal);
+  outline-offset: 2px;
+}
+.auth-overlay .auth-submit-btn:disabled { opacity: .55; }
+
+.auth-overlay .auth-note {
+  margin: 22px 0 0;
+  padding-top: 18px;
+  border-top: 1px solid var(--auth-border);
+  font-size: 12.5px;
+  color: var(--auth-text-2);
+  line-height: 1.55;
+}
+
+/* ── Tablet: tighten the split ── */
+@media (max-width: 1024px) {
+  .auth-overlay .auth-brand { padding: 48px 40px; gap: 28px; }
+  .auth-overlay .auth-main  { padding: 48px 28px; }
+}
+
+/* ── Phone: one column. Brand header → sign-in card → points, so the
+   form sits near the top instead of below three bullet points. ── */
+@media (max-width: 760px) {
+  .auth-overlay .auth-shell {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding: 28px 20px 32px;
+  }
+  .auth-overlay .auth-brand { display: contents; }
+  .auth-overlay .auth-logo       { order: 1; }
+  .auth-overlay .auth-brand-copy { order: 2; }
+  .auth-overlay .auth-main       { order: 3; padding: 0; }
+  .auth-overlay .auth-points     { order: 4; padding-top: 4px; }
+  .auth-overlay .auth-brand-foot { order: 5; }
+
+  .auth-overlay .auth-logo-mark   { width: 112px; }
+  .auth-overlay .auth-brand-title { font-size: 26px; margin-bottom: 8px; }
+  .auth-overlay .auth-brand-lede  { font-size: 14.5px; line-height: 1.6; }
+  .auth-overlay .auth-card { max-width: none; padding: 26px 20px 22px; }
+  .auth-overlay .auth-card-title { font-size: 22px; }
+  .auth-overlay .auth-card-sub   { margin-bottom: 20px; }
+  /* 16px stops iOS Safari zooming the page when an input takes focus. */
+  .auth-overlay .field-input { font-size: 16px; }
 }
 
 /* ── Sidebar user widget ─────────────────────────────── */
@@ -3368,6 +3618,61 @@ body[data-portal-mode="enterprise"] #ng-key-panel {
   max-height: 400px;
   overflow-y: auto;
   margin-top: 8px;
+}
+
+/* Preloaded config workbook picker cards (Config Review + Release Assurance
+   quick-start) — replaces the old bare inline-styled card with a proper
+   hover/press state and room for an icon + item-count/complexity meta line. */
+.cr-workbook-card {
+  cursor: pointer;
+  padding: 14px;
+  margin: 0;
+  transition: border-color 0.15s ease, transform 0.1s ease, box-shadow 0.15s ease;
+}
+.cr-workbook-card:hover {
+  border-color: var(--ib-red);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
+}
+.cr-workbook-card:active { transform: translateY(0); }
+.cr-workbook-card-icon {
+  align-items: center;
+  background: var(--ib-cream, #f7f5f0);
+  border: 1px solid #e4e1da;
+  border-radius: 4px;
+  display: flex;
+  font-size: 16px;
+  height: 32px;
+  justify-content: center;
+  line-height: 1;
+  margin-bottom: 10px;
+  width: 32px;
+}
+.cr-workbook-card-title { font-weight: 700; font-size: 13px; color: var(--ib-charcoal); }
+.cr-workbook-card-meta {
+  font-size: 10.5px;
+  color: var(--ib-text-2);
+  margin-top: 3px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.cr-workbook-card-badge {
+  font-size: 9.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  background: var(--amber-soft);
+  color: var(--amber);
+  border-radius: 10px;
+  padding: 1px 7px;
+}
+.cr-workbook-card-desc {
+  font-size: 11px;
+  color: var(--ib-text-2);
+  margin-top: 5px;
+  line-height: 1.4;
 }
 
 /* Checkbox label */
@@ -4902,59 +5207,6 @@ body[data-portal-mode="enterprise"] #ng-key-panel {
    --shadow-stat, --green/--amber). Nothing above is renamed or removed, so
    every existing page keeps its current look; these classes are opt-in. */
 
-/* Hero stat band — more breathing room than the dense .stats-row grid it
-   sits alongside elsewhere in the app. */
-.pd-hero-band {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: 16px;
-  padding: 20px 4px 4px;
-  margin-bottom: 20px;
-  border-top: 1px solid var(--border);
-}
-
-/* Icon-led stat tile. Quiet by default (--shadow-sm) — only .pd-stat-tile-hero
-   carries the brand's bold flat offset shadow, so one tile reads as the
-   headline and the other five don't compete with it. */
-.pd-stat-tile {
-  background: var(--white);
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  padding: 18px 16px;
-  box-shadow: var(--shadow-sm);
-  min-width: 0;
-  max-width: 260px;
-  margin: 0 auto;
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
-}
-.pd-stat-tile:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.08); }
-.pd-stat-tile-hero { box-shadow: var(--shadow-stat); border-color: var(--ib-red-soft); }
-/* Danger variant for the merged Release Readiness tile — always red, not
-   themed (unlike .pd-stat-tile-hero's --ib-red-soft border, which follows
-   the opkey brand into teal). Only applied when the project actually has
-   failures or open attention items; a fully "Ready" project keeps the
-   normal hero styling. */
-.pd-stat-tile-danger { border-color: var(--danger); background: var(--danger-bg); box-shadow: 0 8px 24px rgba(220,38,38,0.12); }
-.pd-stat-tile-danger .pd-stat-icon { background: #fff; color: var(--danger); }
-.pd-stat-icon {
-  width: 30px; height: 30px; border-radius: 50%;
-  background: var(--ib-red-bg); color: var(--ib-red);
-  display: flex; align-items: center; justify-content: center;
-  margin-bottom: 12px;
-}
-.pd-stat-icon svg { width: 16px; height: 16px; }
-.pd-stat-tile-value {
-  font-size: 24px; font-weight: 700; color: var(--ib-charcoal); line-height: 1.1;
-  letter-spacing: -0.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-  width: 100%;
-}
-.pd-stat-tile-label { font-size: 11.5px; color: var(--ib-text-2); margin-top: 4px; font-weight: 400; }
-
 /* Status pill: colored dot + label, one component reused for every
    readiness/result/status value across the Command Center, Automation,
    Release Assurance, Repository and Execution History surfaces. */
@@ -5007,6 +5259,129 @@ body[data-portal-mode="enterprise"] #ng-key-panel {
 .pd-feature-tile-title { font-size: 13.5px; font-weight: 600; color: var(--ib-text); }
 .pd-feature-tile-desc  { font-size: 11.5px; color: var(--ib-text-2); line-height: 1.5; font-weight: 300; }
 .pd-feature-tile-metric { font-size: 12px; color: var(--ib-red); font-weight: 600; line-height: 1.4; }
+
+/* Project Health Dashboard — its own top-level tab (Health Dashboard),
+   opened by default when a project loads, directly under the hero stat
+   band (above "What You Can Do", which moved to the bottom of the page).
+   Enterprise-dashboard layout: header with context chips → KPI cards
+   (tinted icon, big value, progress bar) → four ring donuts with a
+   centered headline → per-suite performance table. Light surface only —
+   a dark command-center variant and a 3D-pie variant were both tried and
+   reverted per feedback. Chart colors are a fixed categorical palette
+   (--hd-*) so pass/fail/coverage read identically under the InfoBeans
+   and Opkey brand tokens; only "brand" tone follows --ib-red. */
+.pd-health-dashboard {
+  --hd-green:  #16a34a; --hd-green-bg:  #dcfce7;
+  --hd-blue:   #2563eb; --hd-blue-bg:   #dbeafe;
+  --hd-violet: #7c3aed; --hd-violet-bg: #ede9fe;
+  --hd-amber:  #d97706; --hd-amber-bg:  #fef3c7;
+  --hd-red:    #dc2626; --hd-red-bg:    #fee2e2;
+  --hd-brand:  var(--ib-red); --hd-brand-bg: var(--ib-red-bg);
+  --hd-neutral: #cbd5e1;
+  --hd-track:  var(--border-soft);
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px 26px 26px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow-card);
+}
+.pd-hd-head {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  gap: 16px; flex-wrap: wrap; margin-bottom: 20px;
+}
+.pd-hd-title { font-size: 18px; font-weight: 700; color: var(--ib-text); letter-spacing: -0.01em; }
+.pd-hd-subtitle { font-size: 12.5px; color: var(--ib-text-2); margin-top: 3px; }
+.pd-hd-chips { display: flex; gap: 8px; flex-wrap: wrap; }
+.pd-chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 5px 11px; border-radius: 999px;
+  background: var(--gray-bg); border: 1px solid var(--border);
+  font-size: 12px; font-weight: 600; color: var(--ib-text);
+}
+.pd-chip-k { color: var(--ib-text-2); font-weight: 500; }
+/* Release Readiness verdict, moved into the header chip row from the
+   now-removed hero band (see portal.js's _pdRenderHealthDashboard). */
+.pd-chip-pass    { background: var(--hd-green-bg, var(--green-soft));  border-color: transparent; color: var(--hd-green, var(--green)); }
+.pd-chip-blocked { background: var(--hd-amber-bg, var(--amber-soft));  border-color: transparent; color: var(--hd-amber, var(--amber)); }
+.pd-chip-fail    { background: var(--hd-red-bg, var(--danger-bg));     border-color: transparent; color: var(--hd-red, var(--danger)); }
+/* Zero-data state — must not borrow the pass tone; an empty project is not a healthy one. */
+.pd-chip-neutral { background: var(--gray-bg, #f3f4f6); border-color: transparent; color: var(--ib-text-2); }
+
+/* KPI cards */
+.pd-kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; }
+.pd-kpi {
+  position: relative; min-width: 0;
+  background: var(--white); border: 1px solid var(--border); border-radius: 10px;
+  padding: 16px 18px 14px; box-shadow: var(--shadow-sm);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.pd-kpi:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(0,0,0,0.08); }
+/* Every Health Dashboard card (KPI tile or donut) that carries an onClick
+   routes to the real page/tab backing its number — see _pdRenderHealthDashboard. */
+.pd-clickable { cursor: pointer; }
+.pd-clickable:focus-visible { outline: 2px solid var(--ib-red); outline-offset: 2px; }
+.pd-dc.pd-clickable { transition: transform 0.15s ease, box-shadow 0.15s ease; }
+.pd-dc.pd-clickable:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(0,0,0,0.08); }
+.pd-kpi-green  { --kpi: var(--hd-green);  --kpi-bg: var(--hd-green-bg); }
+.pd-kpi-blue   { --kpi: var(--hd-blue);   --kpi-bg: var(--hd-blue-bg); }
+.pd-kpi-violet { --kpi: var(--hd-violet); --kpi-bg: var(--hd-violet-bg); }
+.pd-kpi-amber  { --kpi: var(--hd-amber);  --kpi-bg: var(--hd-amber-bg); }
+.pd-kpi-red    { --kpi: var(--hd-red);    --kpi-bg: var(--hd-red-bg); }
+.pd-kpi-brand  { --kpi: var(--hd-brand);  --kpi-bg: var(--hd-brand-bg); }
+.pd-kpi-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.pd-kpi-label { font-size: 12px; font-weight: 600; color: var(--ib-text-2); }
+.pd-kpi-icon {
+  width: 34px; height: 34px; border-radius: 10px; flex-shrink: 0;
+  background: var(--kpi-bg); color: var(--kpi);
+  display: flex; align-items: center; justify-content: center;
+}
+.pd-kpi-icon svg { width: 17px; height: 17px; }
+.pd-kpi-value {
+  font-size: 28px; font-weight: 700; color: var(--ib-text); line-height: 1.1;
+  letter-spacing: -0.02em; margin-top: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  font-variant-numeric: tabular-nums;
+}
+.pd-kpi-sub { font-size: 11.5px; color: var(--ib-text-2); margin-top: 5px; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 32px; }
+.pd-kpi-bar { height: 5px; border-radius: 3px; background: var(--hd-track); margin-top: 12px; overflow: hidden; }
+.pd-kpi-bar-fill { height: 100%; border-radius: 3px; background: var(--kpi); }
+
+/* Chart cards */
+.pd-hd-charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-top: 14px; }
+.pd-dc {
+  background: var(--white); border: 1px solid var(--border); border-radius: 10px;
+  padding: 18px 20px; box-shadow: var(--shadow-sm); min-width: 0;
+}
+.pd-dc-head { margin-bottom: 14px; }
+.pd-dc-title { font-size: 13.5px; font-weight: 700; color: var(--ib-text); }
+.pd-dc-subtitle { font-size: 11.5px; color: var(--ib-text-2); margin-top: 2px; }
+.pd-dc-body { display: flex; flex-direction: column; align-items: stretch; gap: 16px; }
+.pd-dc-empty { font-size: 12.5px; color: var(--ib-text-2); padding: 18px 0; }
+.pd-donut-svg { display: block; flex-shrink: 0; margin: 4px auto 0; }
+.pd-donut-center-value { font-size: 24px; font-weight: 700; fill: var(--ib-text); letter-spacing: -0.02em; }
+.pd-donut-center-caption { font-size: 10.5px; font-weight: 500; fill: var(--ib-text-2); text-transform: uppercase; letter-spacing: 0.06em; }
+.pd-legend { display: flex; flex-direction: column; gap: 8px; padding: 0 6px; }
+.pd-legend-row { display: grid; grid-template-columns: 8px 1fr auto 42px; align-items: center; gap: 9px; font-size: 12.5px; padding-bottom: 8px; border-bottom: 1px solid var(--border-soft); }
+.pd-legend-row:last-child { border-bottom: none; padding-bottom: 0; }
+.pd-legend-dot { width: 8px; height: 8px; border-radius: 50%; }
+.pd-legend-label { color: var(--ib-text-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pd-legend-value { font-weight: 700; color: var(--ib-text); font-variant-numeric: tabular-nums; }
+.pd-legend-pct { color: var(--ib-text-2); text-align: right; font-variant-numeric: tabular-nums; font-size: 11.5px; }
+
+/* Suite performance table */
+.pd-suite-card { margin-top: 14px; }
+.pd-suite-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.pd-suite-link { align-self: center; font-size: 12px; padding: 7px 12px; }
+.pd-suite-table-wrap { overflow-x: auto; border: 1px solid var(--border-soft); border-radius: 8px; }
+.pd-suite-table thead th { background: var(--gray-bg); }
+.pd-suite-name { font-weight: 600; color: var(--ib-text); }
+.pd-td-muted { color: var(--ib-text-2); white-space: nowrap; }
+.pd-td-num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pd-stack { display: flex; height: 8px; border-radius: 4px; overflow: hidden; background: var(--hd-track); min-width: 140px; }
+.pd-stack-seg { display: block; height: 100%; }
+.pd-stack-seg.pass    { background: var(--hd-green); }
+.pd-stack-seg.fail    { background: var(--hd-red); }
+.pd-stack-seg.blocked { background: var(--hd-amber); }
 
 /* Calmer list rows (Attention Required / Test Cases / Recent Activity) —
    small leading icon + tightened padding so a dense list doesn't compete
@@ -5202,4 +5577,258 @@ body { background: #f7f5f0; color: var(--ib-text); }
   .product-context-control { flex: 1; }
   .product-command-trigger { min-width: 42px; width: 42px; }
   .product-command-trigger span { display: none; }
+}
+
+/* ── AI provider selection removed portal-wide ──────────────────────────────
+   Previously the provider picker was only hidden in enterprise mode (see the
+   body[data-portal-mode="enterprise"] block above), so a lite-mode user could
+   still open a tab strip and send the job to OpenAI/Groq/Gemini/etc. The
+   provider is now a deployment decision, not a per-job one: these rules hide
+   every entry point in every mode.
+
+   Deliberately NOT hidden here: the hidden <input id="*-provider"> fields.
+   They still carry the configured default to the backend, so /upload,
+   /impact/analyze, /video/upload and /fdd/generate keep the same request
+   shape and no route contract changes. */
+#tg-provider-picker, #ia-provider-picker, #vc-provider-picker,
+#ng-provider-picker, #fdd-provider-picker,
+#tg-manual-provider-link, #ia-manual-provider-link, #vc-manual-provider-link,
+#ng-manual-provider-link, #fdd-manual-provider-link,
+.provider-tabs, .provider-tabs-inline, .provider-tab,
+#ia-provider-card, #vc-provider-card, #ng-provider-card, #fdd-provider-card {
+  display: none !important;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   RELEASE ASSURANCE — status readout + start-a-run
+   ──────────────────────────────────────────────────────────────────────────
+   Two sections, not four equal boxes: what the last pass produced, then the
+   one action you can take from here. The workbook options are an exclusive
+   picker — choosing a preloaded book deselects "upload a new one", which the
+   earlier layout got wrong by leaving both live at once.
+   ══════════════════════════════════════════════════════════════════════════ */
+.ras-block { padding: 16px 0; border-top: 1px solid var(--ib-border, #e5e5ea); }
+.ras-block:first-child { border-top: 0; padding-top: 4px; }
+.ras-head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+.ras-head h4 { margin: 0; font-size: 15px; font-weight: 700; color: var(--ib-text); }
+.ras-head-meta { font-size: 11.5px; color: var(--ib-text-2); }
+
+.ras-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 0; }
+.ras-cell {
+  display: flex; flex-direction: column; gap: 3px;
+  padding: 0 20px; border-left: 1px solid var(--ib-border, #e5e5ea);
+}
+.ras-cell:first-child { padding-left: 0; border-left: 0; }
+.ras-k { font-size: 10.5px; text-transform: uppercase; letter-spacing: .07em; color: var(--ib-text-2); }
+.ras-v { font-size: 17px; font-weight: 700; color: var(--ib-text); line-height: 1.2; }
+.ras-v.ok { color: var(--green, #15803d); }
+.ras-v.bad { color: var(--danger, #991b1b); }
+.ras-v.warn { color: var(--amber, #b45309); }
+.ras-v.muted { color: var(--ib-text-2); font-weight: 600; }
+.ras-sub { font-size: 11.5px; color: var(--ib-text-2); line-height: 1.5; }
+.ras-sub b { font-weight: 600; }
+.ras-sub .ok { color: var(--green, #15803d); }
+.ras-sub .bad { color: var(--danger, #991b1b); }
+
+.ras-wb-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; }
+.ras-wb {
+  display: flex; align-items: flex-start; gap: 10px; text-align: left;
+  padding: 13px 14px; font: inherit; cursor: pointer;
+  background: var(--ib-surface, #fff);
+  border: 1px solid var(--ib-border, #e5e5ea);
+  border-radius: var(--radius, 2px);
+  transition: border-color .12s, background .12s;
+}
+.ras-wb:hover { border-color: var(--ib-red); }
+.ras-wb.is-picked { border-color: var(--ib-red); background: var(--red-bg, #fff0f3); }
+.ras-wb-new { border-style: dashed; }
+.ras-radio {
+  flex-shrink: 0; width: 15px; height: 15px; margin-top: 2px; border-radius: 50%;
+  border: 2px solid var(--ib-border, #d4d4d8); background: transparent;
+}
+.ras-wb.is-picked .ras-radio { border-color: var(--ib-red); box-shadow: inset 0 0 0 3px var(--ib-red); }
+.ras-wb-body { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.ras-wb-name { font-size: 13px; font-weight: 700; color: var(--ib-text); line-height: 1.3; }
+.ras-wb-badge {
+  display: inline-block; padding: 1px 6px; border-radius: var(--radius, 2px);
+  background: var(--amber-soft, #fef3c7); color: var(--amber, #b45309);
+  font-size: 9.5px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase;
+  vertical-align: middle;
+}
+.ras-wb-meta { font-size: 11px; color: var(--ib-text-2); }
+.ras-wb-desc { font-size: 11.5px; color: var(--ib-text-2); line-height: 1.5; }
+
+.ras-cta { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-top: 14px; }
+.ras-cta .btn-primary:disabled { opacity: .45; cursor: not-allowed; }
+.ras-cta-note { font-size: 11.5px; color: var(--ib-text-2); }
+.ra-actions { display: flex; flex-wrap: wrap; gap: 18px; }
+.ra-link { font-size: 12px; font-weight: 700; color: var(--ib-red); text-decoration: none; }
+.ra-link:hover { text-decoration: underline; }
+
+@media (max-width: 760px) {
+  .ras-cell { padding: 10px 0; border-left: 0; border-top: 1px solid var(--ib-border, #e5e5ea); }
+  .ras-cell:first-child { border-top: 0; }
+}
+
+/* ─────────────────────────────────────────────────────────────────────────
+   TEST CASE DETAIL — preconditions, step sub-detail, run-history strip
+   Added with the /test-cases/{id}/detail route that replaced the modal's
+   404-ing /download/{job_id} fetch.
+   ───────────────────────────────────────────────────────────────────────── */
+
+.tc-precondition-list {
+  margin: 0;
+  padding-left: 18px;
+}
+.tc-precondition-list li {
+  color: var(--ib-text);
+  font-size: 13px;
+  line-height: 1.55;
+  margin-bottom: 4px;
+}
+
+.tc-step-sub {
+  color: var(--ib-text-2);
+  font-size: 11.5px;
+  line-height: 1.5;
+  margin-top: 3px;
+}
+.tc-step-sub span {
+  color: var(--ib-text-2);
+  display: inline-block;
+  font-weight: 700;
+  letter-spacing: .04em;
+  margin-right: 6px;
+  min-width: 52px;
+  opacity: .75;
+  text-transform: uppercase;
+}
+
+.tc-run-strip {
+  align-items: center;
+  background: var(--gray-bg, #fbf1e0);
+  border: 1px solid var(--ib-border, #e5e0d6);
+  border-radius: 4px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  margin: 0 0 14px;
+  padding: 12px 16px;
+}
+.tc-run-cell { display: flex; flex-direction: column; gap: 4px; }
+.tc-run-cell-wide { flex: 1; min-width: 160px; }
+.tc-run-k {
+  color: var(--ib-text-2);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.tc-run-v { color: var(--ib-text); font-size: 13px; font-weight: 600; }
+.tc-run-dots { display: flex; flex-wrap: wrap; gap: 4px; }
+.tc-run-dot {
+  border-radius: 2px;
+  display: inline-block;
+  height: 14px;
+  width: 8px;
+}
+.tc-run-pass    { background: #15803d; }
+.tc-run-fail    { background: var(--ib-red, #ea1b3d); }
+.tc-run-blocked { background: #b45309; }
+.tc-run-unknown { background: var(--ib-border, #d8d2c6); }
+
+/* ─────────────────────────────────────────────────────────────────────────
+   AUTOMATION DASHBOARD CHARTS
+   Replaced the six-tile KPI row on Automation Operations with three charts:
+   coverage donut, last-execution donut, pass-rate trend. Same numbers.
+   ───────────────────────────────────────────────────────────────────────── */
+
+.ac-chart-row {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  margin-top: 14px;
+}
+
+.ac-panel {
+  background: #fff;
+  border: 1px solid var(--ib-border, #e5e0d6);
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+  padding: 18px 20px 20px;
+}
+.ac-panel-title {
+  color: var(--ib-text);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -.01em;
+}
+.ac-panel-sub {
+  color: var(--ib-text-2);
+  font-size: 11.5px;
+  margin: 3px 0 16px;
+}
+
+.ac-donut-wrap {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+.ac-donut { flex: 0 0 auto; height: 140px; width: 140px; }
+.ac-donut-value {
+  fill: var(--ib-text);
+  font-size: 24px;
+  font-weight: 700;
+  text-anchor: middle;
+}
+.ac-donut-label {
+  fill: var(--ib-text-2);
+  font-size: 9.5px;
+  letter-spacing: .08em;
+  text-anchor: middle;
+  text-transform: uppercase;
+}
+
+.ac-legend { flex: 1; list-style: none; margin: 0; min-width: 120px; padding: 0; }
+.ac-legend li {
+  align-items: center;
+  border-bottom: 1px solid var(--ib-border, #eee8dd);
+  display: flex;
+  gap: 8px;
+  padding: 6px 0;
+}
+.ac-legend li:last-child { border-bottom: 0; }
+.ac-swatch { border-radius: 2px; flex: 0 0 auto; height: 10px; width: 10px; }
+.ac-legend-k { color: var(--ib-text-2); flex: 1; font-size: 12px; }
+.ac-legend-v { color: var(--ib-text); font-size: 13px; font-weight: 700; }
+
+.ac-bars {
+  align-items: flex-end;
+  display: flex;
+  gap: 8px;
+  height: 140px;
+}
+.ac-bar-col { display: flex; flex: 1; flex-direction: column; gap: 6px; height: 100%; }
+.ac-bar-track {
+  background: var(--gray-bg, #f4ede0);
+  border-radius: 2px;
+  display: flex;
+  flex: 1;
+  align-items: flex-end;
+  overflow: hidden;
+}
+.ac-bar-fill { border-radius: 2px 2px 0 0; width: 100%; }
+.ac-bar-x {
+  color: var(--ib-text-2);
+  font-size: 9.5px;
+  text-align: center;
+}
+
+.ac-empty {
+  color: var(--ib-text-2);
+  font-size: 12.5px;
+  line-height: 1.55;
+  padding: 24px 0;
 }

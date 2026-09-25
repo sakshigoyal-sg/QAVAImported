@@ -10,7 +10,7 @@ from pathlib import Path
 from typing import Dict, List, Optional
 from urllib.parse import urlsplit, urlunsplit
 
-from .contracts import FlowDefinition, RecordingEvent, ROW_CONTEXT_ATTRIBUTE_KEYS, ValueBinding
+from .contracts import ContractError, FlowDefinition, RecordingEvent, ROW_CONTEXT_ATTRIBUTE_KEYS, ValueBinding
 from .normalizer import normalize_events
 from .security import classify_value, sanitize_attributes
 
@@ -140,6 +140,12 @@ class ExtensionBridge:
                     "value": event.value_binding.value,
                     "frame_path": event.frame_path, "ancestor_context": event.ancestor_context,
                     "bounding_box": event.bounding_box, "row_context": event.row_context,
+                    # Round-tripped through _event_from_extension on reload
+                    # (line ~177 below re-parses this same stored payload) --
+                    # omitting these would silently strip a DRAG_AND_DROP
+                    # event's drop target every time a recording is reloaded.
+                    "target_role": event.target_role, "target_name": event.target_name,
+                    "target_label": event.target_label, "target_attributes": event.target_attributes,
                 }, sort_keys=True)
                 existing = conn.execute("SELECT payload FROM extension_events WHERE recording_id=? AND event_id=?",
                                         (recording_id, event.event_id)).fetchone()
@@ -247,6 +253,22 @@ def _event_from_extension(session_id: str, raw: Dict) -> RecordingEvent:
         value_binding=ValueBinding(**binding_data),
         frame_path=frame_path, ancestor_context=ancestor_context, bounding_box=bounding_box or None,
         row_context=row_context,
+        # DRAG_AND_DROP only -- sanitized the same way as the source
+        # role/name/label/attributes quartet above; every other event type
+        # leaves these at their empty defaults.
+        target_role=str(raw.get("target_role", ""))[:100], target_name=str(raw.get("target_name", ""))[:200],
+        target_label=str(raw.get("target_label", ""))[:200],
+        target_attributes=sanitize_attributes(dict(raw.get("target_attributes") or {})),
     )
-    event.validate()
+    try:
+        event.validate()
+    except ContractError as exc:
+        # Every other field reaching here is pre-sanitized/pre-filtered
+        # before validate() runs (frame_path, bounding_box, row_context,
+        # etc.), so validate() failing was previously near-unreachable.
+        # target_role/target_attributes are the first fields a client can
+        # send straight through to validate() unfiltered (e.g. a DRAG_AND_DROP
+        # event with no captured drop target) -- wrap so a malformed client
+        # payload surfaces as a clean 4xx, not a raw ContractError/500.
+        raise ExtensionBridgeError(str(exc)) from exc
     return event

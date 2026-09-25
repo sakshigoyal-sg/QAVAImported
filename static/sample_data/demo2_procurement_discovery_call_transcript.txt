@@ -1,0 +1,109 @@
+Meeting: Oracle Fusion Cloud Implementation — Procurement Discovery Call
+Project: InfoBeans GBU — Oracle Fusion Procurement Rollout
+Date: 2026-08-14
+Attendees: Marcus Chen (Client, VP Procurement), Priya Nair (Client, Procurement Manager),
+           Alan Reyes (Client, AP Manager), Divya Sharma (Consultant, Functional Lead)
+
+Divya Sharma: Thanks everyone for joining. Today we want to walk through your current
+purchase requisition to purchase order process so we can design the Oracle Fusion
+Purchasing configuration around it. Marcus, can you start with a high-level overview?
+
+Marcus Chen: Sure. Today requisitions get raised in a spreadsheet template, emailed to
+the category lead, then re-keyed into our legacy system once approved. It's slow and
+error-prone. In Fusion we want requesters to raise a requisition directly in the system,
+have it route automatically based on cost center and dollar amount, and convert
+approved requisitions into purchase orders without any manual re-entry.
+
+Priya Nair: Right. Our approval hierarchy is three tiers: the Buyer reviews for
+completeness, then the Cost Center Manager approves for budget, and anything over
+$50,000 also needs Category Lead sign-off. Below $5,000 we'd like it to skip straight
+to the Cost Center Manager — no need to burden the Buyer with small purchases.
+
+Divya Sharma: Understood. So the approval routing is amount-based with a $5,000 and a
+$50,000 threshold. What about supplier qualification — do all requisitions need to
+reference an approved supplier?
+
+Priya Nair: Yes, that's a hard requirement. We do not want anyone able to create a
+requisition against a supplier that hasn't completed our onboarding and compliance
+checks. New suppliers should go through a standard qualification workflow — W-9,
+insurance certificate, and a compliance questionnaire — before they're usable on a PO.
+
+Marcus Chen: And requisitions should auto-route based on cost center, not by manually
+picking an approver. If the requester picks the wrong cost center today, approvals go
+to the wrong person and it takes days to get redirected.
+
+Divya Sharma: Got it — cost-center-based auto-routing is a functional requirement, and
+supplier qualification gating is a business rule enforced before requisition submission.
+Let's talk about catalog content. Do you maintain a punch-out or internal catalog today?
+
+Priya Nair: We have an internal catalog for office supplies and IT hardware, but the
+content rules — who can publish an item, how pricing gets validated — are still being
+finalized with our category managers. That one's not ready to design yet; let's mark it
+as open and come back to it in a follow-up session.
+
+Divya Sharma: Noted as open. What about sourcing events — RFQs, RFPs?
+
+Priya Nair: Also still under review internally. We know we want templated sourcing
+events eventually, but the template structure hasn't been agreed yet across categories.
+
+Divya Sharma: Understood, we'll flag sourcing event templates as under review as well.
+Let's move to the requisition-to-PO conversion itself — walk me through what happens
+after final approval.
+
+Marcus Chen: Once the last required approval is granted, the requisition should
+automatically generate a purchase order against the approved supplier, using the
+already-negotiated pricing agreement where one exists. If there's no pricing agreement,
+the buyer manually enters the unit price and the PO stays in a pending-buyer-review
+status until they confirm it.
+
+Alan Reyes: From the AP side, once the PO is issued and goods are received, we do
+three-way matching — PO, receipt, and invoice — with a 2% quantity and price variance
+tolerance before it needs manual review. Anything within tolerance should post
+automatically for payment scheduling.
+
+Divya Sharma: And payment terms?
+
+Alan Reyes: Net 30 is our standard term for most suppliers. For our strategic suppliers
+— the ones on long-term contracts — we've negotiated Net 45. The system needs to pull
+the correct term from the supplier master automatically; we don't want AP clerks
+choosing terms manually, that's caused disputes in the past.
+
+Divya Sharma: Understood — payment terms default from the supplier record based on
+supplier classification, Net 30 standard and Net 45 for strategic suppliers. One more
+question — withholding tax. Does that apply here?
+
+Alan Reyes: We know we'll need it for a handful of international suppliers, but legal
+and tax haven't finalized the withholding percentages by jurisdiction yet. Let's mark
+that as pending — we'll bring requirements back once we have them.
+
+Divya Sharma: That's a great, thorough walkthrough. Let me summarize what I've captured
+as functional requirements for the Purchasing and Payables design:
+1. Requisitions must be raised directly in Fusion, not via spreadsheet.
+2. Approval routing is amount-based: under $5,000 skips Buyer review and goes straight
+   to Cost Center Manager; $5,000–$50,000 requires Buyer then Cost Center Manager;
+   over $50,000 additionally requires Category Lead approval.
+3. Approval routing is auto-derived from the requisition's cost center — never manually
+   assigned by the requester.
+4. A requisition cannot reference a supplier that has not completed the standard
+   onboarding and compliance qualification workflow (W-9, insurance certificate,
+   compliance questionnaire).
+5. Approved requisitions convert automatically into purchase orders against the
+   qualified supplier, using an existing pricing agreement when available; otherwise
+   the PO holds in pending-buyer-review status for manual pricing entry.
+6. Three-way matching (PO, receipt, invoice) applies a 2% quantity/price variance
+   tolerance; invoices within tolerance post automatically, others route for manual
+   review.
+7. Payment terms default automatically from the supplier master: Net 30 standard,
+   Net 45 for suppliers classified as strategic.
+8. Catalog content management rules are open — category managers have not finalized
+   publishing/pricing governance yet.
+9. Sourcing event (RFQ/RFP) templates are under review — template structure not yet
+   agreed across categories.
+10. Withholding tax configuration is pending — jurisdiction-specific rates not yet
+    provided by legal/tax.
+
+Marcus Chen: That matches our understanding. Let's schedule a follow-up once catalog
+governance and withholding tax requirements are finalized.
+
+Divya Sharma: Sounds good, I'll circulate this summary and we'll pick up sourcing and
+catalog content in the next session.

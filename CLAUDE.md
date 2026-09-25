@@ -654,7 +654,8 @@ highest-leverage gaps:
   never retried at any position.
 
 **Known limitations, this pass**: no drag-and-drop or multi-select step
-type (both common in Fusion — Kanban-style approval boards, multi-row bulk
+type **(closed — see the 2026-09 drag-and-drop & multi-select pass below)**
+(both common in Fusion — Kanban-style approval boards, multi-row bulk
 actions — neither has an `ALLOWED_ACTIONS` entry); no visual/pixel
 regression diffing (still, as above); closed-shadow-DOM traversal and
 iframe depth >2 (still, as above); no cross-browser or parallel execution
@@ -669,6 +670,280 @@ causing incorrect behavior, but isn't as robust as it could be. All logged
 as real gaps from the UX evaluation, not attempted in this pass to keep it
 scoped — see `.claude/plans/crystalline-drifting-sloth.md` for the full
 evaluation and the explicit backlog.
+
+**2026-09 drag-and-drop & multi-select step-type pass** — the first backlog
+item from the UX hardening pass above. Both step types were previously
+impossible to record or play back at all (`ALLOWED_ACTIONS` had no entry for
+either). Seven additive units:
+
+- **Schema** — `SemanticStep` gains `target_locator_candidates` (the
+  `DRAG_AND_DROP` drop target; `locator_candidates` continues to mean the
+  drag source) and `additional_targets` (a list of locator-candidate bundles,
+  one per `MULTI_SELECT` element after the first). `RecordingEvent` gains a
+  `target_role`/`target_name`/`target_label`/`target_attributes` quartet used
+  only by `DRAG_AND_DROP` capture. Every field defaults empty, so existing
+  single-target steps and stored flows round-trip unchanged; a fail-closed
+  cross-check rejects the new fields being populated on the wrong action.
+- **Extension capture** (`content.js`) — new `dragstart`/`drop`/`dragend`
+  listeners paired via a single module-scoped slot (HTML5 drag is
+  one-at-a-time per spec). A cancelled drag (`dragstart` → `dragend`, no
+  `drop`) sends nothing — fail-closed. Captures **native HTML5
+  drag-and-drop only** (a `draggable` element plus native events); Oracle
+  Redwood's `oj-list-view`/table row-reorder generally use native DnD, but a
+  custom pointer/mousedown-based drag simulation is not captured — a known,
+  documented gap, not attempted via pointer-event simulation. `MULTI_SELECT`
+  has no dedicated capture: it's synthesized post-hoc (see below), so
+  `content.js` needed no new listener for it.
+- **Playback** (`browser_agent.py`) — `_resolve_and_drag()` resolves source
+  then target within one shared step timeout (not doubled), naming which
+  side failed on error, and never calls Playwright's native `drag_to()`
+  unless both resolved. `_resolve_and_multi_select()` resolves **all** N
+  locators in a read-only first pass before clicking any of them — a
+  resolution failure partway through means zero clicks happened, never a
+  partial selection (worse than none for a caller about to fire a bulk
+  DELETE/APPROVE on whatever ended up selected).
+- **Healing, both sides of a drag** — `HealingProposal`/`propose_healing()`
+  gain a `side` param (`"source"` default, `"target"` for a drop-target
+  failure) — audit/routing metadata only, never affects confidence or
+  disposition. `_resolve_and_drag()` owns its own healing fallback for
+  either side; `manager.py`'s `locator_healing_events` table gains a `side`
+  column (migrated, defaulted `'source'`) and `review_healing_event()`
+  branches on it to append an approved candidate into the correct locator
+  field (`locator_candidates` vs. `target_locator_candidates`), never the
+  wrong one. `MULTI_SELECT` gets no healing wrapping at all — a larger,
+  separate scope decision not attempted here (see backlog below).
+- **Multi-select is a post-hoc Studio merge, not live-captured** — during
+  recording, each checkbox click is an ordinary `CLICK` step (zero
+  extension changes for capture). In Studio review, selecting 2+ contiguous
+  `CLICK` steps and clicking "Combine into multi-select"
+  (`TestManager.combine_into_multi_select()`, `POST
+  /api/cases/{case_id}/combine-multi-select`) merges them into one
+  `MULTI_SELECT` step, demoting `READY`→`DRAFT` the same way healing
+  approval already does. Deliberately **terminal**: a selection containing
+  any non-`CLICK` step — including an existing `MULTI_SELECT` step — is
+  rejected outright; to change a selection, delete and re-combine from
+  scratch rather than adding a second, incremental-mutation code path. The
+  Studio checkbox/button gating is convenience only; the manager call is
+  the actual enforcement, same principle `readiness_errors()` already
+  applies to the Run button.
+
+**Known limitations, this pass**: multi-select healing is out of scope
+(drag-and-drop healing covers both sides, but a multi-select's several
+independent targets are not — logged, not attempted); drag-and-drop capture
+is native-HTML5-only, a custom pointer-based drag simulation is not
+captured; a `MULTI_SELECT` merge cannot be extended or un-merged in place
+(delete and re-combine instead); every other backlog item from the 2026-09
+UX hardening pass above **(iframe depth and cross-browser playback closed —
+see the pass immediately below; closed-shadow-DOM and the ADF locator
+library backlog items were investigated and dropped — see the same pass)**
+(visual/pixel regression diffing, parallel execution, CI integration,
+environment-variable substitution) remains open and unattempted.
+
+**2026-09 iframe depth, closed-shadow investigation, and cross-browser
+playback pass** — three of four originally-requested backlog items; the
+fourth (full ADF component-aware locator library) was investigated and
+dropped before any code was written — see below.
+
+- **Iframe depth cap raised, 2 → `MAX_FRAME_DEPTH = 5`** — the "2" turned
+  out to be an arbitrary constant on the *playback side only*
+  (`browser_agent.py`'s `_frame_scope()`/`_frame_object()`); capture
+  (`content.js`, `CAPTURE_SCRIPT`) and `contracts.py`'s `FRAME_PATH_RE`
+  already recorded/accepted arbitrary depth, and nothing in Playwright's
+  `FrameLocator` structurally breaks past depth 2 — confirmed by raising the
+  cap and resolving a real 3-level-nested-iframe fixture that previously
+  failed. `MAX_FRAME_DEPTH` is a named module constant now, not a bare
+  literal, kept bounded (not unbounded) to preserve the existing
+  fail-closed behavior for a pathological or malformed `frame_path`.
+- **Closed-shadow-DOM: investigated, corrected, and dropped — not just
+  "hard," genuinely undetectable.** The original plan for this item assumed
+  `composedPath()[0]` still exposes the true element inside a *closed*
+  shadow root (only `.shadowRoot` being access-restricted). Direct testing
+  against real Chromium disproved this: for a closed root, **both**
+  `event.target` and `composedPath()[0]` retarget to the shadow host —
+  identical to how a plain element with no shadow root at all looks from
+  outside. There is no standard DOM API that distinguishes "this host just
+  silently ate a click meant for its closed-shadow internals" from "this
+  was an ordinary non-interactive click" — closed mode is designed to make
+  exactly that distinction unavailable. A heuristic (e.g. custom-element-tag
+  detection) was considered and explicitly rejected — it would produce
+  false positives on ordinary non-interactive clicks, conflicting with this
+  tool's consistent no-fuzzy-matching standard for anything user-facing.
+  Today's actual behavior (the host usually doesn't match capture selectors,
+  so nothing is captured, silently) is already the least-bad available
+  outcome; no code change was made. Do not re-attempt a
+  `composedPath()`/`getRootNode()`-based detection approach in a future
+  pass — it has been tried and conclusively disproven, not merely
+  deprioritized.
+- **Cross-browser playback (Firefox/WebKit), scoped to execution only** —
+  `_ManagedBrowserPlaybackDriver` gained a `browser_type` param
+  (`"chromium"` default) launching via `getattr(runtime, browser_type)`;
+  nothing in the driver relied on a Chromium-only API, confirmed by running
+  real recorded-click playback against all three engines. Deliberately
+  **not** applied to `ManagedRecorderAgent`'s own recording path (still
+  Chromium-only, matching the also-Chrome-only extension recording path) —
+  recording is about building good locators against one reference browser,
+  not exercising cross-browser compatibility. Threaded through as an
+  execution-time parameter (`POST .../execute`'s `browser` query param,
+  `RunIn.browser`), the same pattern `headless` already uses — not a new
+  `contracts.py` schema field, since browser choice is a property of one
+  run, not of the recorded test itself.
+- **Full ADF component-aware locator library — dropped before
+  implementation.** Research found no real Oracle ADF/Redwood/OJET
+  component taxonomy anywhere in this repo (`data/oracle_taxonomy.json` is
+  a business-process taxonomy, not a UI-component one), and no
+  currently-documented locator pain point left unaddressed beyond what
+  `row_cell` (dynamic rows) and the drag-and-drop pass (native-only
+  capture) already cover — no LOV-popup/tab-strip/accordion/date-picker gap
+  is named anywhere in code comments or this file. Building a "library"
+  without a real Oracle document to ground new component types in would
+  mean inventing behavior — the opposite of how every existing locator
+  strategy here was built. If a real, named Oracle Redwood component starts
+  causing locator failures, scope a strategy for that specific component
+  the same way `row_cell` was built (a new candidate in
+  `build_locator_candidates()`, scored to fit the existing stability/
+  uniqueness/readability weighting) — not a speculative general "library."
+
+**Known limitations, this pass**: parallel execution (today every run
+funnels through one single-threaded background `RecorderWorker` holding
+one shared `ManagedRecorderAgent` instance, fully serialized — a
+worker-pool restructure, not a small change, deliberately deferred to its
+own future pass rather than bundled here) and a Studio UI browser-select
+control (cross-browser playback is API/engine-only this pass) both remain
+open. Closed-shadow-DOM and the ADF locator library are not "open" in the
+usual sense — see above, both were actively investigated and found not
+worth attempting, not merely skipped for time.
+
+**2026-09 enterprise hardening pass** — three parallel research passes
+(reliability/concurrency, security/multi-tenancy, observability/UX) audited
+the whole record/playback pipeline against what a real QA/engineering org
+running this daily against production Oracle Fusion environments actually
+needs, cross-checked against every prior pass above so nothing already
+fixed was re-flagged. Found: **zero authentication anywhere** (`project`
+was a client-supplied free-text string with no tenant binding — anyone
+reaching port 8090 could read/execute/approve/publish anything), no audit
+trail, a plaintext-credential gap unique to the managed-recorder's capture
+path, an unbounded worker queue with no backpressure, a genuinely-hung
+Playwright call capable of wedging the single shared worker forever with no
+recovery, zero logging in any production code path, a hardcoded `/health`
+stub, unbounded evidence-screenshot growth, and no cap on `flow.steps`.
+Closed with ten additive units:
+
+- **Auth & RBAC** (`fusion_test_studio/auth.py`, new) — a self-contained
+  API-key + 3-tier role model (`viewer < operator < admin`), deliberately
+  *not* JWT/session-based: this standalone module has no user directory of
+  its own, and `DESIGN.md` already names bridging to the main portal's
+  `core/auth.py`/`core/rbac.py` as deliberate future integration work, not
+  something to improvise here. `FUSION_STUDIO_API_KEYS` (`key:role:actor_name`
+  triples, comma-separated) is parsed once at import; **fails closed** — every
+  gated route returns 401 if the variable is unset, matching the existing
+  `if not ALLOWED_RECORDING_HOSTS: raise HTTPException(503,...)` philosophy
+  rather than silently allowing everything through. `require_role(min_role)`
+  is a FastAPI dependency on every route in `api.py` except `GET /health`
+  and the extension's own pairing-derived bearer-token routes (`claim`/
+  `append_events`/`finish` — already single-use/expiring/scoped, a different,
+  already-reasonable device-auth mechanism, not a human operator).
+  `POST /api/extension/pairings` (creating a pairing code, a human/Studio
+  action) is now operator-gated, closing the "anyone can mint a pairing for
+  any project" hole. `ReportIn.approved_by`/`HealingReviewIn.reviewer` stay
+  in the request models for wire compatibility, but the value actually
+  **stored** is always the authenticated actor's name, never the
+  client-supplied string.
+- **Audit trail** (`manager.py`) — new append-only `audit_log` table (same
+  `RAISE(ABORT,...)` immutability-trigger pattern as `reports`):
+  `record_audit_event()`/`audit_events()`, called from `api.py` after every
+  state-changing route (case create/update/approve/combine, execute/run,
+  healing review, publish, evidence prune). `GET /api/audit?project=...`
+  (admin-only) lists a project's trail.
+- **Credential-capture parity fix** (`browser_agent.py`'s `CAPTURE_SCRIPT`)
+  — the managed-recorder's own `change` listener now nulls an
+  `input[type="password"]`'s value at the source, exactly matching the
+  browser extension's `content.js`, which already did this. `_capture()`
+  still classifies the field `SENSITIVE_REDACTED` from `field_type` even
+  though no value was ever sent, so the audit signal survives — only the
+  plaintext leak is closed, not the reviewability of "this step touched a
+  secret."
+- **Worker resilience** (`agent_runtime.py`, rewritten) — `RecorderWorker`
+  gains a **generation** concept. Python threads can't be forcibly killed,
+  so a genuinely wedged Playwright call can never be interrupted; the fix
+  stops routing new work to a worker that has proven itself stuck rather
+  than trying to un-stick it. Bounded `queue.Queue(maxsize=25)`; `call()`
+  raises `WorkerBusyError` (→ 503) on `queue.Full` instead of an unbounded
+  wait. On a `concurrent.futures.TimeoutError`, the worker checks whether
+  the generation that call was queued against is still active and, if so,
+  atomically swaps in a fresh queue/thread/`ManagedRecorderAgent` — every
+  *subsequent* call is served immediately by the new generation. The old,
+  stuck thread (and its now-orphaned browser instance) is abandoned rather
+  than allowed to block the whole app forever. Not true parallelism — a
+  single wedged call now costs one abandoned thread, not a permanent
+  outage. `status_snapshot()` (`{generation, queue_depth, last_error,
+  last_error_at}`) backs the real `/health` below.
+- **Clean state on a partial recording-start failure** (`browser_agent.py`)
+  — `ManagedRecorderAgent.start()` now resets fully (via the existing
+  `close()`) on any setup-time exception; previously a partial failure left
+  `self._session_id` set, and the existing "another recording is already
+  active" guard then permanently locked out all future recording for the
+  life of the process.
+- **Structured logging + real health** (`fusion_test_studio/logging_config.py`,
+  new) — a self-contained JSON logger (deliberately not importing
+  `core.logging_config`, matching this module's existing intentional
+  isolation from the main portal), same `ts/level/logger/msg` line shape as
+  the portal's production format. Logged at recording start/finish/error,
+  playback start/finish/error, and every busy/timeout path below. `GET
+  /health` now returns `{"status": "ok"|"degraded", "db": bool, "worker":
+  {...}}` — a real DB reachability check plus the worker's
+  `status_snapshot()` — instead of a hardcoded literal. A global
+  `@app.exception_handler(Exception)` guarantees every unanticipated
+  exception still returns `{"detail": {"message": "internal error",
+  "error_id": "..."}}`, never a raw traceback, logged with the same
+  `error_id` for correlation.
+- **Evidence retention & payload limits** — `browser_agent.py::prune_evidence()`
+  deletes per-run screenshot directories older than
+  `FUSION_STUDIO_EVIDENCE_RETENTION_DAYS` (default 30); `POST
+  /api/admin/evidence/prune` (admin-only) triggers it on demand, audited.
+  `contracts.py`'s `FlowDefinition.validate()` gained `MAX_STEPS_PER_FLOW =
+  500` — a named, generous bound (no real Fusion flow approaches this),
+  fail-closed the same way every other bound in that module already works.
+- **Rate limiting** (`fusion_test_studio/ratelimit.py`, new) — a small
+  in-memory token-bucket (no shared Redis — this is correctly a
+  single-process app, since `RecorderWorker` itself only makes sense with
+  exactly one), keyed by the authenticated actor's key (IP for the few
+  pre-auth routes). `FUSION_STUDIO_RATE_LIMIT_RPM` (default 120); exceeding
+  it returns 429.
+- **SQLite concurrency tuning** (`manager.py`) — `PRAGMA journal_mode=WAL`
+  (set once at `__init__`) and `PRAGMA busy_timeout=15000` (up from the 5s
+  driver default) reduce (not eliminate) `database is locked` risk under
+  concurrent writers hitting `combine_into_multi_select`/
+  `review_healing_event`'s `BEGIN IMMEDIATE` sections;
+  `sqlite3.OperationalError` is now also caught at the specific routes that
+  can raise it, alongside `WorkerBusyError`/`concurrent.futures.TimeoutError`
+  (a `_BUSY_EXCEPTIONS` tuple in `api.py`) → a clear 503, not an
+  unstructured 500.
+- **Studio UI carries the new auth requirement** — `static/studio.js` gates
+  app bootstrap on `ensureApiKey()`, a real `<dialog>` (reusing the same
+  pattern every other Studio dialog already uses, never a blocking native
+  `prompt()`) that stores the entered key in `localStorage` and attaches
+  `Authorization: Bearer <key>` to every request via a `fetchApi()` wrapper.
+  `dev_server.sh` exports its own clearly-labeled local dev key so local
+  iteration needs no extra setup; a real deployment always sets its own
+  `FUSION_STUDIO_API_KEYS`. The opt-in real-extension test harness
+  (`test_extension_runtime.py`) pre-seeds `localStorage` via
+  `context.add_init_script()` so it never hits the sign-in dialog, and its
+  raw `urllib.request` calls to `/api/extension/pairings` now carry the
+  same dev key.
+
+**Known limitations, this pass**: still one process / one `RecorderWorker`
+— hardened against a single stuck call, not immune to genuine load (a real
+capacity ceiling remains; true horizontal/multi-process execution is
+unchanged from the prior pass's own backlog). No portal SSO/JWT bridge —
+this pass's API-key/role model is this module's own boundary, a deliberate
+scope decision (see `DESIGN.md`), not a shortcut around building real
+shared identity. No frontend pagination/search UI for 500+ cases (the
+backend already supports `q`/`tag` search — wiring it into the UI, plus
+list pagination, is a separate frontend effort). No case export/import
+wiring (`package.py`/`integration.py` already have signed export primitives
+with zero routes/UI calling them) and no case version history/diff
+(`revision` remains optimistic-concurrency-only, no prior-revision
+storage) — both real, separately-scoped features, not attempted here.
 
 ---
 
