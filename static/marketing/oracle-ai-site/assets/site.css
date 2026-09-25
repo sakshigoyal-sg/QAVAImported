@@ -2245,94 +2245,81 @@ section.offer-zone.hub-product { padding-bottom: 56px; }
 }
 
 
-/* ── Go-live challenge timeline (5-stage, Before/Cutover/After) ───────────
-   2026-09-24: replaces the earlier 4-column .gl-* comparison table with a
-   horizontal timeline -- a connector line that switches from dark to red
-   exactly at "Cutover" (always the 3rd of 5 stages, sized and ringed
-   differently to read as the go-live moment itself), a node per stage, and
-   5 columns of pain points below. .glt-col uses CSS subgrid so a column's
-   divider/list all start at the same height regardless of how long its
-   neighbor's headline wraps -- this only works because none of them
-   declare grid-template-rows explicitly, letting every subgridding column
-   share and size the same 3 implicit row tracks. Scrolls horizontally
-   below its own min-width rather than reflowing to fewer columns, same
-   reasoning as the table it replaced: the timeline only reads correctly
-   with all 5 stages visible in one row. */
-.glt-head { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; margin-bottom: 44px; }
-.glt-h2 { margin: 0; font-size: clamp(24px, 3.2vw, 42px); font-weight: 700; letter-spacing: -.03em; line-height: 1.15; color: var(--text); white-space: nowrap; }
-.glt-head-sub { margin: 0; font-size: 16.5px; font-weight: 300; line-height: 1.6; color: var(--text-2); white-space: nowrap; }
-@media (max-width: 700px) {
-  .glt-h2, .glt-head-sub { white-space: normal; }
+/* ── Challenges section (pages.py challenges_section(), 2026-09-25 export) ──
+   Whole timeline in red (site request), panel and ring colours on the
+   site's warm palette. Behaviour in nav.js [data-ibl]. */
+.ibl { display: flex; flex-direction: column; gap: 48px; }
+.ibl-head { display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; }
+.ibl-head h2 { margin: 0; font: 700 clamp(30px, 4vw, 46px)/1.1 'Lexend', sans-serif; letter-spacing: -1.5px; color: var(--text); text-wrap: balance; }
+.ibl-head p { margin: 0; font: 400 18px/1.5 'Lexend', sans-serif; color: var(--text-2); }
+.ibl-body { display: flex; flex-direction: column; gap: 28px; }
+.ibl-row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); column-gap: 28px; }
+.ibl-phases { padding-bottom: 18px; font: 400 11px 'Lexend', sans-serif; letter-spacing: 2px; text-transform: uppercase; text-align: center; }
+.ibl-phases .b { grid-column: 1 / span 2; color: var(--red-dark); }
+.ibl-phases .g { color: var(--red); font-weight: 700; }
+.ibl-phases .a { grid-column: 4 / span 2; color: var(--red-dark); }
+.ibl-nodes { position: relative; align-items: center; justify-items: center; height: 52px; }
+.ibl-nodes::before { content: ""; position: absolute; top: 50%; left: 10%; right: 10%; height: 2px; background: var(--red); }
+.ibl-node {
+  position: relative; z-index: 1; width: 44px; height: 44px; border-radius: 9999px; padding: 0; cursor: pointer;
+  background: var(--gray-bg); border: 2px solid var(--red); color: var(--red);
+  display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 6px var(--gray-bg);
+  transition: background-color .15s ease, color .15s ease;
 }
-
-.glt-scroll { overflow-x: auto; }
-.glt-wrap { min-width: 980px; box-sizing: border-box; }
-
-/* Before/Go live/After labels centered over the stage pair (or single
-   stage) they describe, not left-aligned within their grid-column span. */
-.glt-phaserow {
-  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); column-gap: 28px;
-  padding-bottom: 18px; font-size: 11px; font-weight: 400; letter-spacing: 2px; text-transform: uppercase;
-  text-align: center;
+.ibl-node.is-live { width: 52px; height: 52px; box-shadow: 0 0 0 6px var(--gray-bg), 0 0 0 8px var(--red-soft); }
+.ibl-node.is-on { background: var(--red); color: #fff; }
+.ibl-node svg { width: 20px; height: 20px; }
+.ibl-node:focus-visible, .ibl-tab:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+.ibl-tabs { padding-top: 20px; }
+.ibl-tab {
+  position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 0 0 16px;
+  text-align: center; background: none; border: 0; cursor: pointer; font-family: inherit;
 }
-.glt-phase-before { grid-column: 1 / span 2; color: var(--red-dark); }
-.glt-phase-golive { color: var(--red); font-weight: 700; }
-.glt-phase-after { grid-column: 4 / span 2; color: var(--red-dark); }
-
-/* justify-items:center puts each node at its column's horizontal center,
-   directly above that column's heading/items below -- the row's line divs
-   are unaffected since their own left/width/right position them explicitly. */
-.glt-linerow { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); column-gap: 28px; justify-items: center; align-items: center; height: 48px; }
-.glt-line { position: absolute; top: 50%; height: 2px; }
-/* Starts at the center of column 1 (the first node) instead of the row's
-   left edge -- a stub running further left than the first icon read as a
-   dangling line going nowhere. Ends where it always did, at the boundary
-   just before Cutover. */
-.glt-line-dark { left: calc((100% - 112px) * 0.1); width: calc((100% - 112px) * 0.3 + 56px); background: var(--red); }
-/* Stops exactly at the center of column 5 (the last node) instead of
-   running to the row's far edge -- per direct feedback, no line should
-   extend past "Evolve with Oracle". */
-.glt-line-red { left: calc((100% - 112px) / 5 * 2 + 56px); width: calc((100% - 112px) / 2 + 56px); background: var(--red); }
-.glt-node {
-  position: relative; width: 40px; height: 40px; border-radius: 9999px;
-  display: flex; align-items: center; justify-content: center;
-  box-shadow: 0 0 0 6px var(--gray-bg);
+.ibl-tab .n { font: 500 12px 'Lexend', sans-serif; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text-2); transition: color .12s ease; }
+.ibl-tab .h { font: 600 18px/1.3 'Lexend', sans-serif; letter-spacing: -.3px; color: #8f887d; text-wrap: balance; transition: color .12s ease; }
+.ibl-tab[aria-selected="true"] .n { color: var(--red); }
+.ibl-tab[aria-selected="true"] .h, .ibl-tab:hover .h { color: var(--text); }
+.ibl-tab .track { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--band-line); }
+.ibl-tab .track i { display: block; height: 3px; width: 0; background: var(--red); }
+.ibl.ibl-static .ibl-tab[aria-selected="true"] .track i { width: 100%; }
+.ibl-panels { display: grid; }
+.ibl-panel {
+  grid-area: 1 / 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 48px; align-items: center;
+  padding: 36px 40px; background: var(--pure-white); border: 1px solid var(--band-line); border-radius: 12px;
+  box-shadow: 0 1px 2px rgba(120,90,40,.05), 0 18px 40px -24px rgba(120,90,40,.28);
 }
-.glt-node svg { width: 18px; height: 18px; }
-/* Line icons only -- no solid fill on any node, "before go live"/"go live"
-   included (direct feedback). Was solid charcoal/red discs; now the same
-   outline treatment the "after go live" nodes already used, just recolored
-   per stage. */
-/* 2026-09-25: before-go-live nodes and line are red too, so the whole
-   timeline is one colour, the same red as Go live (direct feedback). */
-.glt-node-dark { background: var(--gray-bg); border: 2px solid var(--red); box-sizing: border-box; color: var(--red); }
-.glt-node-red { background: var(--gray-bg); border: 2px solid var(--red); box-sizing: border-box; color: var(--red); }
-.glt-node-golive {
-  width: 48px; height: 48px; background: var(--gray-bg); border: 2px solid var(--red);
-  box-sizing: border-box; color: var(--red);
-  box-shadow: 0 0 0 6px var(--gray-bg), 0 0 0 8px var(--red-soft);
+.ibl-panel[hidden] { display: grid; visibility: hidden; }
+.ibl-panel.is-on { animation: rdFadeUp .3s ease; }
+.ibl-panel h3 { margin: 0; font: 700 32px/1.15 'Lexend', sans-serif; letter-spacing: -1px; color: var(--text); text-wrap: balance; }
+.ibl-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 32px; }
+.ibl-list li {
+  display: grid; grid-template-columns: 12px minmax(0, 1fr); gap: 8px; padding: 12px 0; border-bottom: 1px solid var(--border-soft);
+  font: 400 16px/1.5 'Lexend', sans-serif; color: var(--text); text-wrap: pretty;
 }
-.glt-node-golive svg { width: 20px; height: 20px; }
-
-.glt-cols { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); column-gap: 28px; padding-top: 24px; }
-.glt-col { display: grid; grid-template-rows: subgrid; grid-row: span 3; row-gap: 0; }
-.glt-col-head { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; padding-bottom: 12px; }
-.glt-col-name { font-size: 12px; font-weight: 500; letter-spacing: 1px; text-transform: uppercase; color: var(--text-2); }
-.glt-col-headline { font-size: 19px; font-weight: 600; letter-spacing: -.3px; line-height: 1.3; color: var(--text); text-wrap: balance; }
-.glt-col-rule { height: 1px; background: var(--border); margin-bottom: 4px; }
-.glt-col-items { display: flex; flex-direction: column; }
-.glt-item { display: grid; grid-template-columns: 12px minmax(0, 1fr); gap: 6px; padding: 11px 0; border-bottom: 1px solid var(--border-soft); font-size: 14px; font-weight: 300; line-height: 1.5; color: var(--text-2); }
-/* All bullets are red regardless of stage -- per direct feedback, dropped
-   the earlier dark/red split that followed the node's own before/after tone. */
-.glt-dot { width: 6px; height: 6px; margin-top: 8px; background: var(--red); }
-
-.glt-callout { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); column-gap: 28px; padding-top: 32px; }
-/* Left-aligned to column 1, matching the rest of the section, instead of
-   starting under "Cutover" -- per direct feedback. Extended to the full
-   width (was span 3) so its own text fits on one line instead of wrapping. */
-.glt-callout-box { grid-column: 1 / -1; display: flex; align-items: center; gap: 20px; background: var(--charcoal); color: var(--pure-white); border-radius: var(--radius-md); padding: 18px 24px; }
-.glt-callout-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--red-soft); white-space: nowrap; }
-.glt-callout-text { font-size: 15px; font-weight: 300; line-height: 1.5; color: var(--pure-white); white-space: nowrap; }
+.ibl-list li::before { content: ""; width: 6px; height: 6px; margin-top: 9px; background: var(--red); }
+.ibl-x {
+  display: flex; align-items: center; justify-content: center; gap: 12px 20px; flex-wrap: wrap; text-align: center;
+  background: var(--text); border-radius: 8px; padding: 22px 28px;
+}
+.ibl-x .k { font: 700 11px 'Lexend', sans-serif; letter-spacing: 2px; text-transform: uppercase; color: #ff8fa1; white-space: nowrap; }
+.ibl-x .t { font: 400 18px/1.5 'Lexend', sans-serif; color: #fff; }
+@media (max-width: 900px) {
+  .ibl { gap: 32px; }
+  .ibl-row { column-gap: 12px; }
+  .ibl-tab .h { display: none; }
+  .ibl-panel { grid-template-columns: minmax(0, 1fr); gap: 20px; padding: 28px 24px; }
+  .ibl-list { grid-template-columns: minmax(0, 1fr); }
+  .ibl-x .t { font-size: 16px; }
+}
+@media (max-width: 520px) {
+  .ibl-phases { font-size: 9.5px; letter-spacing: 1px; }
+  .ibl-tab .n { font-size: 10px; letter-spacing: .5px; }
+  .ibl-node { width: 38px; height: 38px; }
+  .ibl-node.is-live { width: 44px; height: 44px; }
+  .ibl-node svg { width: 17px; height: 17px; }
+  .ibl-panel h3 { font-size: 24px; }
+}
+@media (prefers-reduced-motion: reduce) { .ibl-panel.is-on { animation: none; } }
 
 /* ── Release Advisory: simple module bar-list (own visual, no severity
    colour-coding -- deliberately plainer than a competitor's stacked-severity
@@ -2549,12 +2536,15 @@ section.offer-zone.hub-product { padding-bottom: 56px; }
 .tms-top { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
 .tms-label { font: 500 11px 'Lexend', sans-serif; letter-spacing: 2px; text-transform: uppercase; color: var(--red); }
 .tms-num { font: 500 14px 'Lexend', sans-serif; color: var(--text-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
-.tms-metric { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px 40px; }
+/* Two fixed columns so Before/After always sits beside the figure, never
+   wrapped under it (a long figure like "Under 3 months" used to push it
+   down on some stories). The figure wraps inside its own column instead. */
+.tms-metric { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 20px 32px; }
 .tms-big { display: flex; flex-direction: column; gap: 6px; }
-.tms-big b { font: 700 clamp(40px, 5vw, 60px)/1 'Lexend', sans-serif; letter-spacing: -1.75px; color: var(--red); white-space: nowrap; }
+.tms-big b { font: 700 clamp(34px, 3.6vw, 52px)/1.05 'Lexend', sans-serif; letter-spacing: -1.5px; color: var(--red); text-wrap: balance; }
 .tms-big span { font: 400 14px 'Lexend', sans-serif; color: var(--text-2); }
 .tms-ba { display: flex; flex-direction: column; gap: 10px; margin: 0; padding: 14px 18px; background: var(--white); border: 1px solid var(--band-line); border-radius: 8px; }
-.tms-ba div { display: flex; align-items: baseline; gap: 12px; }
+.tms-ba div { display: flex; align-items: baseline; gap: 12px; white-space: nowrap; }
 .tms-ba dt { width: 60px; flex: none; font: 500 13px 'Lexend', sans-serif; color: var(--text-2); }
 .tms-ba dd { margin: 0; font: 500 13px 'Lexend', sans-serif; color: var(--text); }
 .tms-quote { margin: 0; flex: 1; font: 300 clamp(20px, 2.2vw, 26px)/1.45 'Lexend', sans-serif; color: var(--text); text-wrap: pretty; }
@@ -2595,6 +2585,9 @@ section.offer-zone.hub-product { padding-bottom: 56px; }
   .tms { grid-template-columns: minmax(0, 1fr); }
   .tms-spot { padding: 28px 24px; gap: 24px; }
   .tms-picker { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .tms-metric { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 520px) {
   .tms-picker { grid-template-columns: minmax(0, 1fr); }
@@ -2751,3 +2744,8 @@ section.offer-zone[style*="gray-bg"] + section.offer-zone:not([style*="gray-bg"]
 .case-tile-c4 .case-tile-media { background: var(--purple); }
 .case-tile-c5 .case-tile-media { background: #1f68cc; }
 .case-tile-c6 .case-tile-media { background: var(--green); }
+
+/* Divider between the lifecycle section and "One platform, connected end to
+   end": both sit on the same cream, so without a rule they ran together. */
+.lc-section + .hub-product { border-top: 1px solid var(--band-line); }
+section.offer-zone.lc-section + .hub-product, .lc-section + section.offer-zone.hub-product { padding-top: 72px; }

@@ -170,117 +170,61 @@ def stage_stepper(stages):
 </div>"""
 
 
-# ── Go live challenge timeline (5-stage, Before/Cutover/After) ─────────────
-# Replaces the 4-column gl-* comparison table, 2026-09-24, ported from a
-# second design-canvas iteration ("Lifecycle Section.html", v2): splits the
-# old "Validate" stage into "Testing" and its own "Cutover" stage sitting
-# exactly at the go live boundary, and adds a closing "the real test" callout
-# ("month-end close, weeks later, is the first true end-to-end run") that
-# came directly out of a go live-challenges content pass. Content is the
-# design's own wording throughout, not restated.
-GOLIVE_ICONS = {
-    # Layers/stack -- reads as "build/configure" more clearly than the
-    # earlier sliders icon. Standard layers-glyph paths.
-    "implement": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>',
-    # Flask -- a plainer "testing/QA" glyph than a checklist, which read too
-    # close to Cutover's own sign-off connotation.
-    "testing": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v6.29a2 2 0 0 1-.5 1.32L4.63 15.5A2 2 0 0 0 6 19h12a2 2 0 0 0 1.37-3.5l-4.87-5.89a2 2 0 0 1-.5-1.32V2"/><path d="M6.5 12h11"/><path d="M9 2h6"/></svg>',
-    # Rocket -- a launch metaphor for the go live moment itself, stronger
-    # than the earlier flag.
-    "cutover": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg>',
-    "bau": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>',
-    # Trending-up -- forward momentum/continuous improvement reads better
-    # for "Evolve with Oracle" than a static refresh loop.
-    "evolve": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M23 6l-9.5 9.5-5-5L1 18"/><path d="M17 6h6v6"/></svg>',
-}
-
-# `tone`: "dark" (before go live) | "golive" (the cutover stage itself,
-# always the 3rd of 5) | "red" (after go live). Drives only the timeline
-# node's fill/outline -- item bullets are all red regardless of tone, per
-# direct feedback.
-GOLIVE_STAGES = [
-    dict(icon="implement", tone="dark", name="Implement", headline="Designed right, built wrong", items=[
-        "Configuration doesn't match the approved design",
-        "Data migration cycles repeat on every reconciliation gap",
-        "Requirements, FDDs and test cases fall out of sync",
-        "Reports, extensions and integrations validated too late",
-    ]),
-    dict(icon="testing", tone="dark", name="Testing &middot; SIT, E2E, UAT", headline="Testing becomes the bottleneck", items=[
-        "Weeks spent writing test cases by hand",
-        "Manual execution across SIT, E2E and UAT cycles",
-        "Business users pulled from day jobs for UAT",
-        "No traceability from requirement to test result",
-    ]),
-    dict(icon="cutover", tone="golive", name="Cutover", headline="Signed off by the date, not by readiness", items=[
-        "Opening balances don't tie out until cutover weekend",
-        "Mock cutover never rehearsed end to end under a clock",
-        "Access and SoD conflicts surface days before go live",
-        "Go/no go on gut feel; rollback never rehearsed",
-    ]),
-    dict(icon="bau", tone="red", name="Run BAU", headline="Small changes, wide impact", items=[
-        "One rule change can ripple across dozens of flows.",
-        "Configuration drifts from what was signed off",
-        "Integrations break silently after a patch",
-        "Documentation outdated a week after it's written",
-    ]),
-    dict(icon="evolve", tone="red", name="Evolve with Oracle", headline="Every release is a mini implementation", items=[
-        "300+ changes per quarterly update, reviewed by hand",
-        "Release impact unclear until something fails",
-        "Regression squeezed into a two week test window",
-        "New features deferred instead of adopted",
-    ]),
+# ── Challenges section: stage timeline + one panel ──────────────────────────
+# 2026-09-25: rebuilt from a supplied design export (lifecycle-section.html).
+# Five clickable stages on a timeline above one panel that shows the chosen
+# stage's four points; stages auto-advance with a progress line under each
+# stage name (nav.js [data-ibl]). Copy is the export's own wording. One
+# deliberate difference: the export draws the before-go-live half of the
+# line and its nodes in charcoal; this site keeps the whole timeline red,
+# per the earlier direct request. The site's "the real test" callout stays
+# under the panel. Rendered server-side: without JS every stage's panel
+# shows (noscript), so no content is hidden.
+_ICO = lambda d: f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{d}"/></svg>'
+CHALLENGE_STAGES = [
+    dict(name="Implement", headline="Designed right, built wrong",
+         items=["What gets built drifts from what was agreed", "Data loads get re-run every time the numbers don&rsquo;t match", "Requirements, designs and test cases stop telling the same story", "Reports and integrations get checked too late to fix calmly"],
+         icon="M12 2 2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"),
+    dict(name="Testing", headline="Testing turns into the bottleneck",
+         items=["Weeks go into writing test cases by hand", "SIT, E2E and UAT are all run by hand", "Business teams are pulled away from their day jobs for UAT", "No one can easily show which requirement a test proves"],
+         icon="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3M7 15h10"),
+    dict(name="Cutover", headline="Signed off on the date, not on readiness",
+         items=["Opening balances still don&rsquo;t match on cutover weekend", "The mock cutover is never run end to end", "Access conflicts show up days before go live", "Go or no go comes down to gut feel, with no tested way back"],
+         icon="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09zM12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2zM9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"),
+    dict(name="Run BAU", headline="Small changes, big knock-on effects",
+         items=["One rule change quietly touches dozens of processes", "Settings drift away from what was signed off", "Integrations break after a patch and no one notices", "Documentation is out of date a week after it&rsquo;s written"],
+         icon="M22 12h-4l-3 9L9 3l-3 9H2"),
+    dict(name="Evolve with Oracle", headline="Every quarterly update feels like a mini project",
+         items=["Hundreds of changes each quarter, read through by hand", "You only learn what an update affects when something breaks", "Regression testing gets squeezed into two weeks", "New features get put off instead of used"],
+         icon="M22 7l-8.5 8.5-5-5L2 17M16 7h6v6"),
 ]
 
-def golive_timeline(eyebrow, title, sub, stages):
-    """Renders the header (eyebrow, title, intro -- stacked and each kept to
-    one line, per direct feedback; not the sitewide zone(), whose sub is
-    normal-weight body copy rather than this header's larger intro line)
-    plus the 5-stage go live timeline below it as one unit: a dark->red
-    connector line switching exactly at the "golive" stage and stopping at
-    the last node (no line beyond "Evolve with Oracle"), a node centered
-    over each column, and 5 columns of pain-point bullets, all red
-    regardless of stage. `stages`: list of dicts (icon, tone, name,
-    headline, items[])."""
-    nodes, cols = [], []
-    for s in stages:
-        nodes.append(f'<div class="glt-node glt-node-{s["tone"]}">{GOLIVE_ICONS[s["icon"]]}</div>')
-        items_html = "".join(f'<div class="glt-item"><span class="glt-dot"></span><span>{t}</span></div>' for t in s["items"])
-        cols.append(f"""<div class="glt-col">
-      <div class="glt-col-head">
-        <div class="glt-col-name">{s["name"]}</div>
-        <div class="glt-col-headline">{s["headline"]}</div>
-      </div>
-      <div class="glt-col-rule"></div>
-      <div class="glt-col-items">{items_html}</div>
-    </div>""")
-    eyebrow_html = f'<div class="section-eyebrow">{eyebrow}</div>' if eyebrow else ""
-    return f"""<div class="glt-head">
-  {eyebrow_html}
-  <h2 class="glt-h2">{title}</h2>
-  <p class="glt-head-sub">{sub}</p>
-</div>
 
-<div class="glt-scroll">
-  <div class="glt-wrap">
-    <div class="glt-phaserow">
-      <div class="glt-phase glt-phase-before">Before go live</div>
-      <div class="glt-phase glt-phase-golive">Go live</div>
-      <div class="glt-phase glt-phase-after">After go live</div>
-    </div>
-    <div class="glt-linerow">
-      <div class="glt-line glt-line-dark"></div>
-      <div class="glt-line glt-line-red"></div>
-      {"".join(nodes)}
-    </div>
-    <div class="glt-cols">{"".join(cols)}</div>
-    <div class="glt-callout">
-      <div class="glt-callout-box">
-        <div class="glt-callout-eyebrow">The real test</div>
-        <div class="glt-callout-text">Month end close, weeks later, is the first true end to end run. By then, it's too late to call it a go live problem.</div>
+def challenges_section():
+    nodes, tabs, panels = [], [], []
+    for i, st in enumerate(CHALLENGE_STAGES):
+        on = i == 0
+        cls = "ibl-node is-live" if i == 2 else "ibl-node"
+        nodes.append(f'<button type="button" class="{cls}" data-ibl-go="{i}" aria-label="{st["name"]}" tabindex="-1">{_ICO(st["icon"])}</button>')
+        tabs.append(f'<button type="button" class="ibl-tab" role="tab" id="ibl-tab-{i}" aria-controls="ibl-panel-{i}" aria-selected="{"true" if on else "false"}" tabindex="{0 if on else -1}" data-ibl-go="{i}"><span class="n">{st["name"]}</span><span class="h">{st["headline"]}</span><span class="track"><i></i></span></button>')
+        items = "".join(f"<li>{t}</li>" for t in st["items"])
+        panels.append(f'<div class="ibl-panel" id="ibl-panel-{i}" role="tabpanel" aria-labelledby="ibl-tab-{i}"{"" if on else " hidden"}><div><h3>{st["headline"]}</h3></div><ul class="ibl-list">{items}</ul></div>')
+    return f"""<div class="ibl" data-ibl>
+      <div class="ibl-head">
+        <h2>Challenges most Oracle Fusion customers face</h2>
+        <p>Risk doesn&rsquo;t stop at go live. It grows with every change and every release.</p>
       </div>
-    </div>
-  </div>
-</div>"""
+      <div class="ibl-body">
+        <div class="ibl-scroll"><div class="ibl-track">
+          <div class="ibl-row ibl-phases"><div class="b">Before go live</div><div class="g">Go live</div><div class="a">After go live</div></div>
+          <div class="ibl-row ibl-nodes">{"".join(nodes)}</div>
+          <div class="ibl-row ibl-tabs" role="tablist" aria-label="Stages">{"".join(tabs)}</div>
+        </div></div>
+        <div class="ibl-panels">{"".join(panels)}</div>
+        <noscript><style>.ibl-panel[hidden]{{visibility:visible}}.ibl-panel{{grid-area:auto}}.ibl-panels{{gap:16px}}.ibl-tab .track{{display:none}}</style></noscript>
+        <div class="ibl-x"><span class="k">The real test</span><span class="t">Month end close, weeks later, is the first true end to end run. By then, it&rsquo;s too late to call it a go live problem.</span></div>
+      </div>
+    </div>"""
 
 
 # ── Lifecycle section: platform arc + what it reads from and reports to ──
@@ -658,7 +602,7 @@ def build_all(g):
 
 <section class="offer-zone hub-challenge" style="background:var(--gray-bg)">
   <div class="section-inner">
-    {golive_timeline("", "Challenges most Oracle Fusion customers face", "Risk doesn't end at go live. It compounds with every change and every release.", GOLIVE_STAGES)}
+    {challenges_section()}
     <p class="prose" style="margin-top:18px"><a href="release-advisory/" class="inline-link">Read our 26C Release Advisory &rarr;</a></p>
   </div>
 </section>
