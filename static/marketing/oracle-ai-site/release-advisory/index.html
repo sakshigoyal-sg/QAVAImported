@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@200;300;400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../assets/site.css?v=20260924o" />
+  <link rel="stylesheet" href="../assets/site.css?v=20260925j" />
 </head>
 <body>
 <nav class="nav">
@@ -38,16 +38,22 @@
 </nav>
 <section class="page-hero">
   <div class="section-inner">
-    <div class="section-eyebrow">26C Release Advisory</div>
-    <h1 class="page-title">What's actually in Oracle Cloud 26C, and what it means for testing</h1>
-    <p class="page-sub">Built the same way our platform reads every quarterly release for a live implementation: what changed, what's AI, what's opt-in, and what that means for your regression suite.</p>
-    <div class="icp-line">For Oracle Fusion implementation, QA and release teams running SIT, UAT and quarterly regression across ERP, SCM, HCM and Transportation Management.</div>
+    <nav class="ph-crumb" aria-label="Breadcrumb"><a href="../">Home</a><span aria-hidden="true">/</span><span>26C Release Advisory</span></nav>
+    <h1 class="page-title" data-fit-line>What's in Oracle Cloud 26C, and what it means for testing</h1>
+    <div class="ph-grid">
+      <p class="page-sub">Built the same way our platform reads every quarterly release for a live implementation: what changed, what's AI, what's opt-in, and what that means for your regression suite.</p>
+      <div class="ph-side">
+        <div class="ph-icp"><span class="ph-icp-k">Built for</span>Oracle Fusion implementation, QA and release teams running SIT, UAT and quarterly regression across ERP, SCM, HCM and Transportation Management.</div>
+        
+      </div>
+    </div>
+    
   </div>
 </section>
 
 <section class="offer-zone">
   <div class="section-inner">
-    <div class="zone-head"><div class="section-eyebrow">The scale</div><h2>This is a big release, like every Oracle quarter</h2><p>Oracle does not publish one master change count, so the two figures below are honestly different things, not one number restated twice.</p></div>
+    <div class="zone-head"><h2>This is a big release, like every Oracle quarter</h2><p>Oracle does not publish one master change count, so the two figures below are honestly different things, not one number restated twice.</p></div>
     <div class="case-kpi-row">
       <div class="case-kpi"><div class="v">51</div><div class="l">features we have structured so far, each mapped to a module and change type</div></div>
       <div class="case-kpi"><div class="v">Approx. 300+</div><div class="l">our estimate of total documented changes across Financials, SCM and HCM alone &mdash; not a count we have verified line by line</div></div>
@@ -60,49 +66,51 @@
 
 <section class="offer-zone" style="background:var(--gray-bg)">
   <div class="section-inner">
-    <div class="zone-head"><div class="section-eyebrow">Where it lands</div><h2>Which modules carry this release</h2><p>Counted from the 51 features in our own knowledge base for 26C, not the full catalog above.</p></div>
+    <div class="zone-head"><h2>Which modules carry this release</h2><p>Counted from the 51 features in our own knowledge base for 26C, not the full catalog above.</p></div>
     <div class="advisory-bars"><div class="advisory-bar-row"><span class="advisory-bar-label">Finance</span><div class="advisory-bar-track"><div class="advisory-bar-fill" style="width:100%"></div></div><span class="advisory-bar-count">11</span></div><div class="advisory-bar-row"><span class="advisory-bar-label">HCM</span><div class="advisory-bar-track"><div class="advisory-bar-fill" style="width:91%"></div></div><span class="advisory-bar-count">10</span></div><div class="advisory-bar-row"><span class="advisory-bar-label">SCM</span><div class="advisory-bar-track"><div class="advisory-bar-fill" style="width:91%"></div></div><span class="advisory-bar-count">10</span></div><div class="advisory-bar-row"><span class="advisory-bar-label">Projects</span><div class="advisory-bar-track"><div class="advisory-bar-fill" style="width:73%"></div></div><span class="advisory-bar-count">8</span></div><div class="advisory-bar-row"><span class="advisory-bar-label">Procurement</span><div class="advisory-bar-track"><div class="advisory-bar-fill" style="width:64%"></div></div><span class="advisory-bar-count">7</span></div><div class="advisory-bar-row"><span class="advisory-bar-label">Manufacturing</span><div class="advisory-bar-track"><div class="advisory-bar-fill" style="width:45%"></div></div><span class="advisory-bar-count">5</span></div></div>
   </div>
 </section>
 
 <section class="offer-zone">
   <div class="section-inner">
-    <div class="zone-head"><div class="section-eyebrow">New AI capability this quarter</div><h2>Eight AI agents and AI-assisted workspaces, not routine configuration</h2><p>Each of these needs a decision from whoever owns the process, not a standard opt-in checkbox.</p></div>
-    <div class="cap-grid cap-grid-3"><div class="cap"><div class="cap-h">Supplier Qualification Workspace</div><div class="cap-d">Procurement</div></div><div class="cap"><div class="cap-h">Inventory Reservation Assistant AI Agent</div><div class="cap-d">SCM</div></div><div class="cap"><div class="cap-h">Goods Return Assistant AI Agent</div><div class="cap-d">SCM</div></div><div class="cap"><div class="cap-h">Expenses Agent</div><div class="cap-d">Finance</div></div><div class="cap"><div class="cap-h">Payables Agent for Invoice Ingestion, Compliance and Control</div><div class="cap-d">Finance</div></div><div class="cap"><div class="cap-h">Payments Agent for Payment Options, Offers, and Execution</div><div class="cap-d">Finance</div></div><div class="cap"><div class="cap-h">Manufacturing AI Agentic App: Production Shift Operations Workspace</div><div class="cap-d">Manufacturing</div></div><div class="cap"><div class="cap-h">Flow Manufacturing AI Agentic App: Kanban Administration Workspace</div><div class="cap-d">Manufacturing</div></div></div>
+    <div class="zone-head"><h2>Eight AI agents and AI-assisted workspaces, not routine configuration</h2><p>Each of these needs a decision from whoever owns the process, not a standard opt-in checkbox.</p></div>
+    <div class="ai-grid"><div class="ai-tile"><div class="ai-tile-top"><span class="ai-tile-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 17v4M17 19h4"/></svg></span><span class="ai-tile-mod">Procurement</span></div><div class="ai-tile-name">Supplier Qualification Workspace</div></div><div class="ai-tile"><div class="ai-tile-top"><span class="ai-tile-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 17v4M17 19h4"/></svg></span><span class="ai-tile-mod">SCM</span></div><div class="ai-tile-name">Inventory Reservation Assistant AI Agent</div></div><div class="ai-tile"><div class="ai-tile-top"><span class="ai-tile-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 17v4M17 19h4"/></svg></span><span class="ai-tile-mod">SCM</span></div><div class="ai-tile-name">Goods Return Assistant AI Agent</div></div><div class="ai-tile"><div class="ai-tile-top"><span class="ai-tile-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 17v4M17 19h4"/></svg></span><span class="ai-tile-mod">Finance</span></div><div class="ai-tile-name">Expenses Agent</div></div><div class="ai-tile"><div class="ai-tile-top"><span class="ai-tile-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 17v4M17 19h4"/></svg></span><span class="ai-tile-mod">Finance</span></div><div class="ai-tile-name">Payables Agent for Invoice Ingestion, Compliance and Control</div></div><div class="ai-tile"><div class="ai-tile-top"><span class="ai-tile-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 17v4M17 19h4"/></svg></span><span class="ai-tile-mod">Finance</span></div><div class="ai-tile-name">Payments Agent for Payment Options, Offers, and Execution</div></div><div class="ai-tile"><div class="ai-tile-top"><span class="ai-tile-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 17v4M17 19h4"/></svg></span><span class="ai-tile-mod">Manufacturing</span></div><div class="ai-tile-name">Manufacturing AI Agentic App: Production Shift Operations Workspace</div></div><div class="ai-tile"><div class="ai-tile-top"><span class="ai-tile-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 17v4M17 19h4"/></svg></span><span class="ai-tile-mod">Manufacturing</span></div><div class="ai-tile-name">Flow Manufacturing AI Agentic App: Kanban Administration Workspace</div></div></div>
   </div>
 </section>
 
 <section class="offer-zone" style="background:var(--gray-bg)">
   <div class="section-inner">
-    <div class="zone-head"><div class="section-eyebrow">The opt-in window we are tracking</div><h2>One feature in our structured set closes its opt-in window with the next release</h2><p>Real-Time Information Encryption for Security Compliance, in HCM, is opt-in only until 26D production &mdash; after that it is on for everyone, whether or not it was reviewed.</p></div>
+    <div class="zone-head"><h2>One feature in our structured set closes its opt-in window with the next release</h2><p>Real-Time Information Encryption for Security Compliance, in HCM, is opt-in only until 26D production &mdash; after that it is on for everyone, whether or not it was reviewed.</p></div>
     <p class="prose">This is the one we can confirm from what we have structured so far. A full opt-in audit against everything in scope for your own tenant is part of the module-by-module version below.</p>
   </div>
 </section>
 
 <section class="offer-zone">
   <div class="section-inner">
-    <div class="zone-head"><div class="section-eyebrow">How we would triage your regression suite for this</div><h2>Three tiers, not one blanket re-test</h2><p>The same triage our platform runs before a quarterly release reaches your test plan.</p></div>
+    <div class="zone-head"><h2>Three tiers, not one blanket re-test</h2><p>The same triage our platform runs before a quarterly release reaches your test plan.</p></div>
     <div class="steps-grid three">
-      <div class="step-card"><div class="step-title">Needs full regression</div><div class="step-desc">Functional or process changes in a module you actually run in production &mdash; these get real test coverage before sign-off.</div></div>
-      <div class="step-card"><div class="step-title">Worth a spot-check</div><div class="step-desc">Auto-enabled or Redwood UI-only changes, where your existing coverage likely still holds but is worth confirming once.</div></div>
-      <div class="step-card"><div class="step-title">Monitor only</div><div class="step-desc">Informational updates or changes to a module outside your scope &mdash; tracked, not tested.</div></div>
+      <div class="step-card"><div class="step-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></div><div class="step-title">Needs full regression</div><div class="step-desc">Functional or process changes in a module you actually run in production &mdash; these get real test coverage before sign-off.</div></div>
+      <div class="step-card"><div class="step-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg></div><div class="step-title">Worth a spot-check</div><div class="step-desc">Auto-enabled or Redwood UI-only changes, where your existing coverage likely still holds but is worth confirming once.</div></div>
+      <div class="step-card"><div class="step-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></div><div class="step-title">Monitor only</div><div class="step-desc">Informational updates or changes to a module outside your scope &mdash; tracked, not tested.</div></div>
     </div>
   </div>
 </section>
 
 <section class="proof-band">
   <div class="section-inner">
-    <div class="proof-label">In practice</div>
     <div class="proof-grid">
       <div class="proof-item">
+        <div class="proof-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/></svg></div>
         <div class="proof-h">Built on delivery work, not a lab</div>
         <p>The platform was built by the same InfoBeans Oracle practice that runs Fusion implementations. Every automation in the library came out of a real project before it was offered to anyone else.</p>
       </div>
       <div class="proof-item">
+        <div class="proof-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></div>
         <div class="proof-h">Running against live Fusion environments</div>
         <p>Not a prototype against sample data. The screens and figures on this site come from our own implementation projects, executing against real Fusion instances in approved test environments.</p>
       </div>
       <div class="proof-item">
+        <div class="proof-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></div>
         <div class="proof-h">Judge it on your own release</div>
         <p>We would rather run it on your release notes than show you a canned demo. You will see what it flags, what it misses, and where it stops and asks a human.</p>
       </div>
@@ -168,4 +176,4 @@
 </footer>
 </body>
 </html>
-<script src="../assets/nav.js?v=20260924o"></script>
+<script src="../assets/nav.js?v=20260925j"></script>

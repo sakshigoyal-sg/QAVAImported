@@ -15,27 +15,10 @@ Copy rules applied throughout, from the site review:
 """
 import math
 
+LINE_ICONS = {}  # populated from build_site.py's LINE_ICONS in build_all()
+
 ICP = ("For Oracle Fusion implementation, QA and release teams running SIT, UAT "
        "and quarterly regression across ERP, SCM, HCM and Transportation Management.")
-
-# ── Feature-row system (draft, 2026-09-21) ─────────────────────────────────
-# Alternating icon+copy+stat paired with a screenshot, replacing the flatter
-# step-card/cap-grid treatment for the handful of capabilities that have a
-# real (or honestly-labeled illustrative) screen to show. Icons are hand-drawn
-# inline SVG, stroke-only, matching the existing .orbit-hub icon's style —
-# no icon font/CDN added, keeping this self-contained like the rest of the
-# site. Never invents a screenshot: a stage with no real or illustrative
-# screen (Configuration Review, Estimation) renders text-only via
-# feature_row(media=None), not a placeholder image.
-ICONS = {
-    "doc": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/></svg>',
-    "check": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 12l2 2 4-4"/></svg>',
-    "play": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M10 8l6 4-6 4z"/></svg>',
-    "chart": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M12 20V4M20 20v-7"/></svg>',
-    "cycle": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 4v6h-6M1 20v-6h6"/><path d="M3.51 9a9 9 0 0114.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0020.49 15"/></svg>',
-    "layers": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>',
-}
-
 
 def library_proof_strip():
     """The 9,000+/3,000+ automation-library figures, shared across every phase
@@ -48,108 +31,144 @@ def library_proof_strip():
 </div>"""
 
 
-def feature_row(icon, eyebrow, title, desc, stat=None, media=None, media_cap=None, reverse=False, anchor_id=None, link=None, diagram=None):
-    """One alternating icon+copy(+stat) row, optionally paired with a screenshot.
-
-    `stat` is a (number, label) tuple or None -- omit it rather than invent one.
-    `media`/`media_cap` are an image src + caption, or None for a text-only row
-    (used where no real or honestly-labeled illustrative screen exists yet).
-    `link` is an optional (label, href) pair -- an explore-further link under
-    the stat, for a row that summarizes a whole page rather than one shipped
-    screen (the umbrella Implementation card is the first user of this).
-    `diagram` is raw HTML for a drawn (not photographed) visual -- used
-    instead of `media` where no real or honestly-labeled screenshot exists at
-    all, so the row still gets *something* on the right without pretending a
-    conceptual sketch is a product screen.
-    """
-    stat_html = (
-        f'<div class="feature-row-stat"><b>{stat[0]}</b><span>{stat[1]}</span></div>'
-        if stat else ""
-    )
-    link_html = (
-        f'<a class="feature-row-link" href="{link[1]}">{link[0]} &rarr;</a>'
-        if link else ""
-    )
-    text_html = f"""<div class="feature-row-text">
-      <div class="feature-row-kicker">
-        <div class="feature-icon">{ICONS[icon]}</div>
-        <div class="section-eyebrow" style="margin:0">{eyebrow}</div>
-      </div>
-      <div class="feature-row-title">{title}</div>
-      <div class="feature-row-desc">{desc}</div>
-      {stat_html}
-      {link_html}
-    </div>"""
-    if media:
-        media_html = f"""<div class="feature-row-media">
-      <div class="shot" style="margin-top:0">
-        <img src="{media}" alt="{title}" loading="lazy" />
-        <div class="shot-cap">{media_cap or ""}</div>
-      </div>
-    </div>"""
-        cls = "feature-row" + (" reverse" if reverse else "")
-        inner = text_html + media_html  # DOM order fixed; .reverse flips it visually via CSS
-    elif diagram:
-        cap_html = f'<div class="shot-cap">{media_cap}</div>' if media_cap else ""
-        media_html = f"""<div class="feature-row-media">
-      <div class="row-diagram">{diagram}</div>
-      {cap_html}
-    </div>"""
-        cls = "feature-row" + (" reverse" if reverse else "")
-        inner = text_html + media_html
-    else:
-        cls = "feature-row feature-row-text-only"
-        inner = text_html
-    id_attr = f' id="{anchor_id}"' if anchor_id else ""
-    return f'<div class="{cls}"{id_attr}>{inner}</div>'
-
-
-# Shared between the hub and the Implementation page so the two don't drift
-# into two different lists of "real problems" — same grounding as noted
-# where this is used: 23 (data/integration_catalog.json real touchpoints,
-# core/integration_status.py / ADR-081), $500K (the CFO testimonial already
-# live in TESTIMONIALS below). The other three are qualitative on purpose —
-# no measured baseline exists for them yet. All six cards now read the same
-# way (heading + body, no giant stat tile) -- previously only 3 of 6 carried
-# a big standalone digit, which read as an inconsistent grid rather than six
-# examples of the same thing, and made "23" look like an oversized headline
-# claim rather than the supporting detail it actually is. The real numbers
-# stay, folded into the sentence instead of blown up -- never inflated to
-# something rounder like "100+", which none of the underlying data supports.
+# ── Capability bento + mini visuals (2026-09-25) ───────────────────────────
+# Replaces both the flat `.cap-grid` card wall and the short-lived
+# cap_carousel() (direct feedback on the carousel: "typical Claude design,
+# redo this creatively"). A bento grid of mixed 1- and 2-column tiles, where
+# the headline capabilities carry a small drawn UI sketch (VIZ below)
+# instead of a paragraph alone, and the rest carry a line icon. The sketches
+# are schematic on purpose -- a few shapes and at most a word or two, never a
+# fake screenshot with invented figures -- so they read as "what this does"
+# rather than as a product screen claiming specific numbers.
 #
-# 2026-09-23, direct correction: the first card used to cite "51 features in
-# 26C alone" as if that were Oracle's total change count for the release --
-# it is actually just the count of what we personally have structured in
-# data/release_features/26C.json so far (6 modules), not the release's real
-# scale. Restated as an explicitly-labeled approximate estimate instead
-# ("Approx. 300+", across Financials, SCM and HCM alone) so the card isn't
-# quietly understating how big a quarterly Oracle release actually is. See
-# the new /release-advisory/ page for the honest split between what we've
-# structured (51, real, ours) and this estimate (not verified line by line).
-LIFECYCLE_PROBLEMS = [
-    ("One quarter, one release, hundreds of changes",
-     "An estimated 300+ documented changes in Oracle's 26C alone, across Financials, SCM and HCM before Procurement, Projects or Manufacturing are even counted. Read every readiness doc by hand and you're doing this every quarter, indefinitely."),
-    ("Real integrations, one patch away from breaking",
-     "A typical Fusion implementation runs around two dozen real integration touchpoints. One release changes an API shape and you find out when the integration fails, not before."),
-    ("Configuration that drifts between exports, not environments",
-     "Nobody keeps two workbook versions side by side by hand. A gap between what was reviewed and what shipped usually surfaces in testing, if it surfaces at all."),
-    ("Every &ldquo;small&rdquo; change ripples further than expected",
-     "A new approval rule or a changed ledger segment touches more downstream tests than whoever made the change usually realizes at the time."),
-    ("Documentation that's accurate on the day it's written",
-     "Requirements, FDDs and test cases drift out of sync as scope changes, unless something keeps the link between them alive on its own."),
-    ("A real client's real number, not a projection",
-     "One client's actual annual Fusion testing budget swing, tooling included, was close to $500,000, once two of their own people started running what used to need a much bigger team."),
-]
+# Drawn in a 320x150 box. Classes (site.css `.vz`): .l = neutral line,
+# .r = red line, .k = charcoal line, .f = white card fill, .fr = red-tint
+# fill, .h1-.h3 = heat tints, .t/.tr/.tk = small text.
+VIZ = {
+    "fdd": """
+<rect class="f l" x="14" y="20" width="104" height="28" rx="5"/><text class="t" x="28" y="38">REQ-014</text>
+<rect class="f l" x="14" y="62" width="104" height="28" rx="5"/><text class="t" x="28" y="80">REQ-022</text>
+<rect class="f l" x="14" y="104" width="104" height="28" rx="5"/><text class="t" x="28" y="122">REQ-031</text>
+<path class="r dash" d="M118 34 C158 34 158 36 196 36"/><path class="r dash" d="M118 76 C158 76 158 76 196 76"/><path class="r dash" d="M118 118 C158 118 158 114 196 114"/>
+<rect class="f l" x="196" y="12" width="110" height="128" rx="5"/>
+<path class="r w3" d="M210 36h36"/><path class="l" d="M210 48h80M210 57h64"/>
+<path class="r w3" d="M210 76h30"/><path class="l" d="M210 88h80M210 97h56"/>
+<path class="r w3" d="M210 114h40"/><path class="l" d="M210 126h72"/>""",
+    "config": """
+<rect class="f l" x="14" y="14" width="292" height="122" rx="5"/>
+<path class="l" d="M14 38h292M110 14v122M210 14v122"/>
+<text class="tk" x="26" y="30">Setting</text><text class="tk" x="122" y="30">Workbook</text><text class="tk" x="222" y="30">Pattern</text>
+<path class="l" d="M26 56h60M122 56h60M222 56h56M26 78h52M122 78h66M222 78h60"/>
+<rect class="fr" x="15" y="89" width="290" height="24"/><path class="r" d="M15 89h290M15 113h290"/>
+<path class="r w3" d="M26 101h56M122 101h48"/><circle class="r" cx="234" cy="101" r="7"/><path class="r" d="M234 97v4M234 104.5v.5"/><text class="tr" x="248" y="105">Gap</text>
+<path class="l" d="M26 124h44M122 124h60M222 124h50"/>""",
+    "impact": """
+<text class="t" x="14" y="37">GL</text><text class="t" x="14" y="63">AP</text><text class="t" x="14" y="89">PO</text><text class="t" x="14" y="115">HCM</text>
+""" + "".join(
+        f'<rect class="{c}" x="{52 + j * 42}" y="{24 + i * 26}" width="36" height="20" rx="3"/>'
+        for i, row in enumerate([["h3", "h1", "h0", "h2", "h0", "h1"], ["h1", "h2", "h3", "h0", "h1", "h0"],
+                                 ["h0", "h1", "h1", "h3", "h2", "h0"], ["h2", "h0", "h1", "h1", "h0", "h3"]])
+        for j, c in enumerate(row)),
+    "estimate": "".join(
+        f'<rect class="f l" x="{30 + k * 72}" y="{130 - hb}" width="22" height="{hb}" rx="2"/>'
+        f'<rect class="fr r" x="{56 + k * 72}" y="{130 - ha}" width="22" height="{ha}" rx="2"/>'
+        for k, (hb, ha) in enumerate([(96, 40), (78, 30), (110, 48), (64, 26)])) + '<path class="l" d="M16 130h290"/>',
+    "suite": """
+<rect class="f l" x="20" y="20" width="280" height="28" rx="5"/><text class="t" x="34" y="38">Full regression suite</text>
+<rect class="f l" x="60" y="61" width="200" height="28" rx="5"/><text class="t" x="74" y="79">Predicted at risk</text>
+<rect class="fr r" x="100" y="102" width="120" height="28" rx="5"/><text class="tr" x="114" y="120">Approved to run</text>
+<path class="l dash" d="M20 48l40 13M300 48l-40 13M60 89l40 13M260 89l-40 13"/>""",
+    "library": """
+<rect class="f l" x="40" y="42" width="130" height="86" rx="6"/><rect class="f l" x="28" y="32" width="130" height="86" rx="6"/><rect class="f k" x="16" y="22" width="130" height="86" rx="6"/>
+<path class="r w3" d="M30 42h50"/><path class="l" d="M30 58h100M30 70h86M30 82h94M30 94h60"/>
+<text class="big" x="196" y="82">9,000+</text><text class="t" x="198" y="104">scripts, reused first</text>""",
+    "recorder": """
+<rect class="f l" x="12" y="14" width="196" height="122" rx="6"/><path class="l" d="M12 32h196"/><circle class="l" cx="24" cy="23" r="3"/><circle class="l" cx="34" cy="23" r="3"/><circle class="l" cx="44" cy="23" r="3"/>
+<rect class="f r" x="150" y="40" width="48" height="18" rx="9"/><circle class="r" cx="161" cy="49" r="3.5"/><text class="tr" x="169" y="53">REC</text>
+<path class="l" d="M26 70h90M26 86h120M26 102h70"/><rect class="r" x="100" y="96" width="60" height="14" rx="3"/><path class="k" d="M146 104l14 20 3-8 8-3z"/>
+<path class="r w3" d="M224 30h18"/><path class="l" d="M250 30h52"/><path class="r w3" d="M224 60h18"/><path class="l" d="M250 60h40"/><path class="l w3" d="M224 90h18"/><path class="l" d="M250 90h48"/>""",
+    "triage": "".join(
+        f'<text class="t" x="14" y="{30 + k * 25}">{lbl}</text><rect class="{"fr r" if k == 0 else "f l"}" x="112" y="{20 + k * 25}" width="{w}" height="14" rx="3"/>'
+        for k, (lbl, w) in enumerate([("Functional", 176), ("Config", 104), ("Permissions", 64), ("Integration", 64), ("Environment", 30)])),
+    "data": """
+<rect class="f l" x="14" y="14" width="292" height="122" rx="5"/><path class="l" d="M14 40h292M60 14v122M230 14v122"/>
+<text class="tk" x="28" y="31">#</text><text class="tk" x="74" y="31">Test data row</text><text class="tk" x="244" y="31">Result</text>""" + "".join(
+        f'<text class="t" x="30" y="{60 + k * 24}">{k + 1}</text><path class="l" d="M74 {56 + k * 24}h{w}"/>'
+        + (f'<path class="r" d="M246 {56 + k * 24}l5 5 9-10"/>' if ok else f'<path class="k" d="M247 {51 + k * 24}l10 10M257 {51 + k * 24}l-10 10"/>')
+        for k, (w, ok) in enumerate([(120, True), (96, True), (132, False), (104, True)])),
+}
 
 
-def problem_grid(items):
-    cards = "".join(
-        f'<div class="problem-card">'
-        f'<div class="problem-title">{title}</div>'
-        f'<div class="problem-desc">{desc}</div></div>'
-        for title, desc in items
-    )
-    return f'<div class="problem-grid">{cards}</div>'
+def viz(key):
+    return f'<svg class="vz" viewBox="0 0 320 150" aria-hidden="true">{VIZ[key]}</svg>'
+
+
+def cap_bento(items):
+    """`items`: list of (span, icon, heading, desc, viz_key_or_None). `span`
+    is 1 or 2 columns of a 4-column grid; each row's spans must total 4 (or
+    the grid auto-flows, which still works, just less deliberately). A tile
+    with a viz shows the drawn sketch; one without shows its line icon."""
+    tiles = []
+    for span, icon, h, d, vk in items:
+        head = f'<div class="bento-viz">{viz(vk)}</div>' if vk else f'<div class="bento-ic">{LINE_ICONS[icon]}</div>'
+        tiles.append(f'<div class="bento-tile bento-w{span}{" has-viz" if vk else ""}">{head}'
+                     f'<div class="bento-body"><div class="bento-h">{h}</div><div class="bento-d">{d}</div></div></div>')
+    return f'<div class="bento">{"".join(tiles)}</div>'
+
+
+def split(title, body_html, sub=""):
+    """Two-column editorial block for prose-only sections (heading left,
+    copy right) -- replaces a heading stacked over two grey paragraphs,
+    which is where most of the site's "dull format" pages lost the reader.
+    The first paragraph renders as a lead (site.css `.split-body`)."""
+    s = f"<p>{sub}</p>" if sub else ""
+    return f'<div class="split"><div class="split-h"><h2>{title}</h2>{s}</div><div class="split-body">{body_html}</div></div>'
+
+
+def stage_stepper(stages):
+    """Implementation page's five stages as one interactive stepper instead
+    of five full-height alternating rows (direct feedback, 2026-09-25: "the
+    entire page spacing is a mess" -- five rows of a screenshot beside a
+    short paragraph ran ~2,900px with most of it empty margin). A numbered
+    rail on top, one stage's copy + screen below. nav.js's [data-stg]
+    block switches stages (click, or arrow keys with roving tabindex);
+    without JS a <noscript> style drops the rail and shows all five
+    panels stacked, so every stage and its anchor id stays reachable. `stages`: list of dicts
+    (id, icon, name, title, desc, stat, media, cap)."""
+    steps, panels = [], []
+    n = len(stages)
+    for i, st in enumerate(stages):
+        on = i == 0
+        steps.append(f"""<button type="button" class="stg-step{' is-active' if on else ''}" id="stg-tab-{i}" aria-controls="{st['id']}" data-stg-step="{i}" role="tab" aria-selected="{'true' if on else 'false'}"{'' if on else ' tabindex="-1"'}>
+        <span class="stg-node">{LINE_ICONS[st['icon']]}</span>
+        <span class="stg-num">{i + 1:02d}</span>
+        <span class="stg-name">{st['name']}</span>
+      </button>""")
+        stat = st.get("stat")
+        stat_html = f'<div class="stg-stat"><b>{stat[0]}</b><span>{stat[1]}</span></div>' if stat else ""
+        nxt = (f'<button type="button" class="stg-next" data-stg-go="{i + 1}">Next: {stages[i + 1]["name"]} {LINE_ICONS["arrow"]}</button>'
+               if i + 1 < n else "")
+        panels.append(f"""<div class="stg-panel{' is-active' if on else ''}" id="{st['id']}" data-stg-panel="{i}" role="tabpanel" aria-labelledby="stg-tab-{i}"{'' if on else ' hidden'}>
+        <div class="stg-text">
+          <div class="stg-kicker">Stage {i + 1:02d} of {n:02d}</div>
+          <h3 class="stg-title">{st['title']}</h3>
+          <p class="stg-desc">{st['desc']}</p>
+          {stat_html}
+          {nxt}
+        </div>
+        <figure class="stg-media">
+          <div class="ph-frame"><div class="pt-browser-bar"><span></span><span></span><span></span></div><img src="{st['media']}" alt="{st['title']}" loading="lazy" /></div>
+          <figcaption class="ph-cap">{st['cap']}</figcaption>
+        </figure>
+      </div>""")
+    return f"""<div class="stg" data-stg>
+  <div class="stg-rail" role="tablist" style="--n:{n}">
+    <span class="stg-line"><span class="stg-line-fill"></span></span>
+    {"".join(steps)}
+  </div>
+  <div class="stg-panels">{"".join(panels)}</div>
+  <noscript><style>.stg-panel[hidden]{{display:grid}}.stg-panel+.stg-panel{{margin-top:20px}}.stg-rail{{display:none}}</style></noscript>
+</div>"""
 
 
 # ── Go-live challenge timeline (5-stage, Before/Cutover/After) ─────────────
@@ -162,7 +181,7 @@ def problem_grid(items):
 # design's own wording throughout, not restated.
 GOLIVE_ICONS = {
     # Layers/stack -- reads as "build/configure" more clearly than the
-    # earlier sliders icon. Reuses ICONS["layers"]'s own paths.
+    # earlier sliders icon. Standard layers-glyph paths.
     "implement": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>',
     # Flask -- a plainer "testing/QA" glyph than a checklist, which read too
     # close to Cutover's own sign-off connotation.
@@ -235,8 +254,9 @@ def golive_timeline(eyebrow, title, sub, stages):
       <div class="glt-col-rule"></div>
       <div class="glt-col-items">{items_html}</div>
     </div>""")
+    eyebrow_html = f'<div class="section-eyebrow">{eyebrow}</div>' if eyebrow else ""
     return f"""<div class="glt-head">
-  <div class="section-eyebrow">{eyebrow}</div>
+  {eyebrow_html}
   <h2 class="glt-h2">{title}</h2>
   <p class="glt-head-sub">{sub}</p>
 </div>
@@ -264,120 +284,6 @@ def golive_timeline(eyebrow, title, sub, stages):
 </div>"""
 
 
-# ── Conceptual dashboard (drawn, not photographed) ─────────────────────────
-# Used only where no real or honestly-labeled illustrative product screen
-# exists at all -- Implementation Assurance has no single overview screen,
-# its five stages each have their own on the Implementation page itself.
-# Plain HTML/CSS, never a fabricated dashboard presented as a real screen --
-# the caption on every caller says "illustrative" for exactly that reason.
-#
-# 2026-09-22: this used to be one of three (flow_diagram/mini_orbit/
-# doc_trace), covering Implementation, Release Validation and FDD
-# Generation. The latter two are reverted to their original static
-# illustrative screenshots per explicit feedback that the drawn diagrams
-# weren't useful -- mini_orbit()/doc_trace() had no remaining caller and
-# were removed rather than left as dead code.
-#
-# 2026-09-23: flow_diagram() (a chain of 4 icon nodes) replaced outright,
-# not iterated on -- direct feedback that a generic icon-chain doesn't read
-# as a real capability. The umbrella card is specifically about tracking one
-# implementation program end to end, so the visual is a small program-status
-# dashboard instead: a stage tracker with real-shaped dates, plus three
-# progress metrics one per stage-group (requirements / configuration /
-# testing), matching the "go-live dates, relevant details" ask directly.
-# Values are representative, same convention as every other illustrative
-# screen on this site (e.g. product-release-validation-view.png's caption) --
-# never presented as one specific client's real program.
-# 2026-09-24: the flat single-row-of-6 tracker (previous pass) read as
-# "too small"/cramped -- direct feedback asked for a curved arc track
-# instead of a straight line. Node positions below are 6 points sampled at
-# t=0,.2,.4,.6,.8,1 along a quadratic Bezier (P0=(30,90) P1=(300,20)
-# P2=(570,90) in a 600x260 viewBox) -- a shallow "rainbow" arc, still read
-# left to right in stage order.
-#
-# Labels alternate two rows (_IMPL_ARC_LABEL_Y, near/far) rather than
-# sitting directly under each node. That does NOT create more room between
-# ADJACENT stages (index i and i+1 are still ~18% of the width apart,
-# same as a flat row) -- a first pass that assumed it did still rendered
-# neighboring labels overlapping. What actually prevents the collision is
-# the two rows being far enough apart VERTICALLY (57.7% vs 84.6%, ~27% of
-# the box) that adjacent labels' text never occupies the same vertical
-# band even though their bounding boxes overlap horizontally -- the
-# viewBox is 260 tall rather than 200 specifically to fit that gap
-# comfortably below the arc. This is an ordinary staggered/zigzag timeline
-# label technique, not specific to the curve.
-_IMPL_ARC_NODES = [
-    (5.0, 34.6), (23.0, 26.0), (41.0, 21.7),
-    (59.0, 21.7), (77.0, 26.0), (95.0, 34.6),
-]
-_IMPL_ARC_SEGMENTS = [
-    (30, 90, 138, 67.6), (138, 67.6, 246, 56.4), (246, 56.4, 354, 56.4),
-    (354, 56.4, 462, 67.6), (462, 67.6, 570, 90),
-]
-_IMPL_ARC_LABEL_Y = [57.7, 84.6, 57.7, 84.6, 57.7, 84.6]
-
-
-def implementation_dashboard(project_name, status, stages, metrics):
-    """`stages`: exactly 6 (label, state, detail) tuples -- state is "done",
-    "active" or "" (upcoming) -- positioned along the fixed 6-node arc
-    above. `metrics`: list of (number, label)."""
-    nodes_html, labels_html = [], []
-    n = len(stages)
-    for i, (label, state, detail) in enumerate(stages):
-        nx, ny = _IMPL_ARC_NODES[i]
-        cls = " is-" + state if state else ""
-        nodes_html.append(f'<div class="impl-dash-arc-node{cls}" style="left:{nx}%;top:{ny}%"></div>')
-        if i == 0:
-            tx, align = "0%", "left"
-        elif i == n - 1:
-            tx, align = "-100%", "right"
-        else:
-            tx, align = "-50%", "center"
-        labels_html.append(f"""<div class="impl-dash-arc-label" style="left:{nx}%;top:{_IMPL_ARC_LABEL_Y[i]}%;transform:translateX({tx});text-align:{align}">
-      <div class="impl-dash-stage-label">{label}</div>
-      <div class="impl-dash-stage-detail">{detail}</div>
-    </div>""")
-    segs_html = "".join(
-        f'<path class="impl-dash-arc-seg{" is-done" if stages[i + 1][1] == "done" else ""}" d="M{x0},{y0} L{x1},{y1}" />'
-        for i, (x0, y0, x1, y1) in enumerate(_IMPL_ARC_SEGMENTS)
-    )
-    # Phone-only fallback: below ~480px the arc's own card content shrinks
-    # to a point where any two absolutely-positioned labels' text collides
-    # regardless of alternating rows (confirmed live, not a guess) -- a
-    # plain flowed list is genuinely more robust there than tighter percent
-    # math, so it renders both and CSS toggles which one shows.
-    list_html = "".join(
-        f'<div class="impl-dash-list-row{" is-" + state if state else ""}">'
-        f'<span class="impl-dash-list-dot"></span>'
-        f'<div><div class="impl-dash-stage-label">{label}</div>'
-        f'<div class="impl-dash-stage-detail">{detail}</div></div></div>'
-        for label, state, detail in stages
-    )
-    metrics_html = "".join(
-        f'<div class="impl-dash-metric"><div class="impl-dash-metric-num">{num}</div>'
-        f'<div class="impl-dash-metric-label">{label}</div></div>'
-        for num, label in metrics
-    )
-    return f"""<div class="impl-dash">
-      <div class="impl-dash-head">
-        <div>
-          <div class="impl-dash-eyebrow">Program status</div>
-          <div class="impl-dash-name">{project_name}</div>
-        </div>
-        <div class="impl-dash-status">{status}</div>
-      </div>
-      <div class="impl-dash-stages">
-        <div class="impl-dash-arc-wrap">
-          <svg class="impl-dash-arc-svg" viewBox="0 0 600 260" preserveAspectRatio="none">{segs_html}</svg>
-          {"".join(nodes_html)}
-          {"".join(labels_html)}
-        </div>
-        <div class="impl-dash-list">{list_html}</div>
-      </div>
-      <div class="impl-dash-metrics">{metrics_html}</div>
-    </div>"""
-
-
 # ── Lifecycle-arc diagram ────────────────────────────────────────────────────
 # Ported from an imported Claude Design canvas ("Oracle Assure Platform.dc.html",
 # option "1a - Full lifecycle arc"), requested directly to redesign the
@@ -402,8 +308,15 @@ def implementation_dashboard(project_name, status, stages, metrics):
 # between this site's own two dominant colors (--charcoal -> --red) rather
 # than unrelated hues -- a literal linear RGB interpolation between
 # var(--charcoal) (#2f2f39) and var(--red) (#ea1b3d), not new brand colors.
-_LC_CX, _LC_CY = 600, 560
+# 2026-09-25: the arc is flattened vertically by _LC_K (same 980 width,
+# ~24% less height) per direct feedback to reduce its height without
+# changing its width. Every radius is used as rx, with ry = r * _LC_K, and
+# the empty band above the arc is trimmed so the viewBox height _LC_H is
+# just the arc plus a small top margin.
+_LC_K = 0.85
 _LC_RO, _LC_RI, _LC_RT = 490, 290, 388
+_LC_H = round(_LC_RO * _LC_K + 8)
+_LC_CX, _LC_CY = 600, _LC_H
 _LC_R1, _LC_R2 = 205, 282
 
 LIFECYCLE_STAGES = [
@@ -439,14 +352,19 @@ LIFECYCLE_ECO = [
 
 def _lc_pt(r, a):
     rad = math.radians(a)
-    return _LC_CX + r * math.cos(rad), _LC_CY - r * math.sin(rad)
+    return _LC_CX + r * math.cos(rad), _LC_CY - r * _LC_K * math.sin(rad)
+
+
+def _lc_arc(r):
+    """SVG arc radii for radius r on the flattened arc."""
+    return f"{r},{_lc_f(r * _LC_K)}"
 
 
 def _lc_f(n):
     return f"{n:.1f}"
 
 
-# Label/verb overlay divs are positioned as % of the 1200x560 viewBox, not raw
+# Label/verb overlay divs are positioned as % of the 1200x_LC_H viewBox, not raw
 # px -- the SVG scales responsively with its container (width:100%,
 # aspect-ratio locked), but a px-positioned sibling div does not scale with
 # it, so at any width other than exactly 1200px the overlays drift off their
@@ -457,7 +375,7 @@ def _lc_pct_x(x):
 
 
 def _lc_pct_y(y):
-    return f"{y / 560 * 100:.2f}%"
+    return f"{y / _LC_H * 100:.2f}%"
 
 
 def lifecycle_diagram():
@@ -469,8 +387,8 @@ def lifecycle_diagram():
         o1x, o1y = _lc_pt(_LC_RO, a1)
         i1x, i1y = _lc_pt(_LC_RI, a1)
         i0x, i0y = _lc_pt(_LC_RI, a0)
-        d = (f"M{_lc_f(o0x)},{_lc_f(o0y)} A{_LC_RO},{_LC_RO} 0 0 1 {_lc_f(o1x)},{_lc_f(o1y)} "
-             f"L{_lc_f(i1x)},{_lc_f(i1y)} A{_LC_RI},{_LC_RI} 0 0 0 {_lc_f(i0x)},{_lc_f(i0y)} Z")
+        d = (f"M{_lc_f(o0x)},{_lc_f(o0y)} A{_lc_arc(_LC_RO)} 0 0 1 {_lc_f(o1x)},{_lc_f(o1y)} "
+             f"L{_lc_f(i1x)},{_lc_f(i1y)} A{_lc_arc(_LC_RI)} 0 0 0 {_lc_f(i0x)},{_lc_f(i0y)} Z")
         wedges.append(f'<path d="{d}" class="lc-wedge lc-wedge-{i}" data-i="{i}" stroke="var(--white)" stroke-width="10" stroke-linejoin="round" />')
         lx, ly = _lc_pt(_LC_RT, am)
         items_html = "".join(f'<div class="lc-wedge-item">{t}</div>' for t in items)
@@ -489,11 +407,11 @@ def lifecycle_diagram():
     # confirmed to render as an upward "smile" arc, which is what keeps
     # textPath text upright and readable here.
     rm = (_LC_R1 + _LC_R2) / 2
-    verbs_path_d = f"M{_LC_CX - rm},{_LC_CY} A{rm},{rm} 0 0 1 {_LC_CX + rm},{_LC_CY}"
+    verbs_path_d = f"M{_LC_CX - rm},{_LC_CY} A{_lc_arc(rm)} 0 0 1 {_LC_CX + rm},{_LC_CY}"
     verbs_text = " &middot; ".join(LIFECYCLE_VERBS)
 
-    ring_d = (f"M{_LC_CX - _LC_R2},{_LC_CY} A{_LC_R2},{_LC_R2} 0 0 1 {_LC_CX + _LC_R2},{_LC_CY} "
-              f"L{_LC_CX + _LC_R1},{_LC_CY} A{_LC_R1},{_LC_R1} 0 0 0 {_LC_CX - _LC_R1},{_LC_CY} Z")
+    ring_d = (f"M{_LC_CX - _LC_R2},{_LC_CY} A{_lc_arc(_LC_R2)} 0 0 1 {_LC_CX + _LC_R2},{_LC_CY} "
+              f"L{_LC_CX + _LC_R1},{_LC_CY} A{_lc_arc(_LC_R1)} 0 0 0 {_LC_CX - _LC_R1},{_LC_CY} Z")
 
     # 2026-09-24: merged from 3 separate cards into one card with 3 rows,
     # per direct feedback ("not looking good ... can be 3 row in a single
@@ -511,20 +429,19 @@ def lifecycle_diagram():
 
     return f"""<section class="lc-section" id="lifecycle">
   <div class="lc-inner">
-    <div class="lc-eyebrow">InfoBeans Oracle Assure</div>
     <h2 class="lc-title">One connected lifecycle, five stages</h2>
     <p class="lc-sub">Implement, test, release, adopt and assure: one platform, one Oracle Fusion context, AI working across every stage.</p>
 
-    <div class="lc-diagram">
-      <svg viewBox="0 0 1200 560" class="lc-svg" role="img" aria-label="The InfoBeans Oracle Assure lifecycle: implement, test, release, adopt, assure">
+    <div class="lc-diagram" style="aspect-ratio:1200/{_LC_H}">
+      <svg viewBox="0 0 1200 {_LC_H}" class="lc-svg" role="img" aria-label="The InfoBeans Oracle Assure lifecycle: implement, test, release, adopt, assure">
         <defs><path id="lcVerbsPath" d="{verbs_path_d}" /></defs>
         {"".join(wedges)}
         <path d="{ring_d}" fill="var(--red)" />
         <text class="lc-verbs-text"><textPath href="#lcVerbsPath" startOffset="50%" text-anchor="middle">{verbs_text}</textPath></text>
-        <circle cx="{_LC_CX}" cy="{_LC_CY}" r="196" fill="var(--white)" />
-        <text x="{_LC_CX}" y="432" text-anchor="middle" class="lc-center-tag">InfoBeans</text>
-        <text x="{_LC_CX}" y="480" text-anchor="middle" class="lc-center-word">Oracle</text>
-        <text x="{_LC_CX}" y="524" text-anchor="middle" class="lc-center-word">Assure</text>
+        <ellipse cx="{_LC_CX}" cy="{_LC_CY}" rx="196" ry="{_lc_f(196 * _LC_K)}" fill="var(--white)" />
+        <text x="{_LC_CX}" y="{_LC_CY - 116}" text-anchor="middle" class="lc-center-tag">InfoBeans</text>
+        <text x="{_LC_CX}" y="{_LC_CY - 70}" text-anchor="middle" class="lc-center-word">Oracle</text>
+        <text x="{_LC_CX}" y="{_LC_CY - 28}" text-anchor="middle" class="lc-center-word">Assure</text>
       </svg>
       {"".join(labels)}
     </div>
@@ -538,119 +455,94 @@ def lifecycle_diagram():
 </section>"""
 
 
-# ── "The product": tabbed solution switcher ─────────────────────────────────
-# Requested directly, pointing at two competitors' tab-selector +
-# colored-panel layouts as the visual bar to hit: a row of pill tabs above
-# one big color-coded panel (copy + CTA on the left, a browser-chrome-framed
-# screenshot on the right) instead of "The product"'s previous stacked
-# alternating rows. Visual PATTERN only -- no competitor logos, mascots, or
-# screenshots are used anywhere here; every screen inside the browser-chrome
-# frame is this site's own existing illustrative or real product image, with
-# the same honesty captions used everywhere else on this site.
+# ── "The product": solutions switcher ──────────────────────────────────────
+# 2026-09-25: rebuilt from a supplied design export (solutions-section.html +
+# four embedded animations in assets/videos/), second revision: the whole
+# switcher sits in one card, a full-width 4-column pill tab bar with a
+# progress line under the active tab, one stage that crossfades between the
+# four looping animations (all the same 1740x840 canvas now, so none is
+# narrowed), and one info row below (headline, body, stat, CTA).
+# Each tab advances to the next when its animation has run for `dur`
+# seconds. Everything pauses while the section is off screen. Behaviour
+# lives in assets/nav.js ([data-ibs]).
 #
-# Panel colors are flat brand tokens, not gradients -- this site uses solid
-# color blocks everywhere else (proof/cta/tm bands, challenge cards); a
-# gradient card read as a generic templated "AI product" panel instead of
-# this site's own sharper, flatter language.
+# Differences from the export, on purpose:
+#   - Stats: the export's 30% / 70% / 3 days / 1.5 days are replaced with the
+#     figures used everywhere else on the site (60% testing effort, 70%
+#     release impact review, 85% FDD draft), so this section doesn't
+#     contradict the stats panel directly below it or the methodology page.
+#     Implementation has no modeled outcome figure, so it carries the exact
+#     process count.
+#   - A one-line honesty caption per solution, as every product visual on
+#     this site carries one.
+#   - Markup is rendered server-side (tabs, frames and all four info blocks),
+#     so it reads correctly without JavaScript.
 PRODUCT_SOLUTIONS = [
-    dict(
-        key="c1", tab="Implementation Assurance",
-        eyebrow="Implementation Assurance",
-        title="One connected platform across your whole implementation",
-        desc="Requirements, configuration, testing and estimation read from the same Oracle taxonomy and hand off to each other automatically, instead of living in four disconnected tools and spreadsheets.",
-        stat=None, diagram=True, media=None,
-        media_cap="Illustrative program dashboard, not a shipped screen &mdash; representative of a mid-sized Fusion implementation, not a specific client.",
-        href="implementation/",
-    ),
-    dict(
-        key="c2", tab="Fusion Testing",
-        eyebrow="Fusion Testing",
-        title="Coverage planned, scripts pulled from the library first",
-        desc="We plan coverage against every Oracle pillar, then pull proven scripts from our library instead of writing from scratch. The suite runs overnight, and a broken locator gets fixed and held for review before the next run trusts it.",
-        stat=("60%", "overall testing effort reduction"), diagram=None,
-        media="assets/product-implementation-view.png",
-        media_cap="Product interface. Figures are representative of a mid-sized Fusion implementation rather than a specific client.",
-        href="implementation-testing/",
-    ),
-    dict(
-        key="c3", tab="Quarterly Release Validation",
-        eyebrow="Quarterly Release Validation",
-        title="Every release read and mapped before anyone opens a ticket",
-        desc="Every release gets read and mapped to the modules you actually run, not tested in the abstract. Your existing regression gets reused, not rewritten, and nothing reaches your users until it's signed off.",
-        stat=("70%", "faster release impact review"), diagram=None,
-        media="assets/product-release-validation-view.png",
-        media_cap="Illustrative. This screen is not built yet. It shows the direction the Release Validation product view is headed, not a shipped feature.",
-        href="release-validation/",
-    ),
-    dict(
-        key="c4", tab="FDD Generation",
-        eyebrow="FDD Generation",
-        title="Requirements in, a structured first draft out",
-        desc="Send us the requirements and get back a structured FDD on your own templates. Your SME reviews it line by line instead of drafting from a blank page, and every section traces back to the requirement it came from.",
-        stat=("85%", "faster first FDD draft"), diagram=None,
-        media="assets/variant-fdd-view.png",
-        media_cap="FDD Generation. In development &mdash; this screen shows the direction, not a shipped feature.",
-        href="fdd-generation/",
-    ),
+    dict(tab="Implementation Assurance",
+         headline="One connected platform across your whole implementation",
+         body="Requirements, configuration, testing and estimation share one Oracle taxonomy and hand off to each other automatically.",
+         stat=("1,077", "Oracle business processes already mapped"),
+         video="assets/videos/implementation-assurance.html", dur=20,
+         cap="Illustrative walkthrough, representative of a mid-sized Fusion implementation, not a specific client.",
+         href="implementation/"),
+    dict(tab="Fusion Testing",
+         headline="AI-assisted test automation, SIT to hypercare",
+         body="Reusable scripts, overnight end-to-end runs, and broken steps fixed and held for your review after every update.",
+         stat=("60%", "less testing effort"),
+         video="assets/videos/fusion-testing.html", dur=26,
+         cap="Illustrative walkthrough. Figures are modeled on a representative Fusion suite, not a specific client.",
+         href="implementation-testing/"),
+    dict(tab="Quarterly Release Validation",
+         headline="Every quarterly update, ready before Production",
+         body="AI separates mandatory from optional changes, tests what matters first and flags what is worth adopting.",
+         stat=("70%", "faster release impact review"),
+         video="assets/videos/release-validation.html", dur=20,
+         cap="Illustrative walkthrough of where the Release Validation view is headed, not a shipped screen.",
+         href="release-validation/"),
+    dict(tab="FDD Generation",
+         headline="From workshop notes to a traced FDD",
+         body="Upload transcripts, requirement sheets and notes. AI drafts every section on your template, cited to its source.",
+         stat=("85%", "faster first FDD draft"),
+         video="assets/videos/fdd-generation.html", dur=20,
+         cap="FDD Generation is in development. This shows the direction, not a shipped feature.",
+         href="fdd-generation/"),
 ]
 
 
-def product_tabs(depth, rel):
-    """`rel`: build_site.py's rel(depth), passed in rather than imported to
-    keep this module's own no-self-import-of-build_site convention."""
+def product_tabs(depth, rel, ver):
+    """`rel`: build_site.py's rel(depth). `ver`: build_site.py's CSS_VERSION,
+    cache-busting the animation iframe srcs the same way site.css/JS are."""
     r = rel(depth)
-    impl_dashboard = implementation_dashboard(
-        "Fusion SCM &amp; Procurement Program",
-        "2 weeks ahead",
-        [
-            ("Requirements", "done", "128/128 mapped"),
-            ("Build &amp; CRP", "done", "94% configured"),
-            ("Data Migration", "done", "Mock 3 of 3 complete"),
-            ("SIT", "active", "61% executed"),
-            ("UAT", "", "Starts Feb 10"),
-            ("Go-Live", "", "Targeted Mar 14"),
-        ],
-        [
-            ("128/128", "Requirements mapped"),
-            ("94%", "Configuration complete"),
-            ("61%", "SIT executed"),
-        ],
-    )
-    tabs = "".join(
-        f'<button type="button" class="pt-tab{" is-active" if i == 0 else ""}" data-target="pt-panel-{i}">{s["tab"]}</button>'
-        for i, s in enumerate(PRODUCT_SOLUTIONS)
-    )
-    panels = []
+    arrow = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
+    tabs, frames, infos = [], [], []
     for i, s in enumerate(PRODUCT_SOLUTIONS):
-        stat_html = (
-            f'<div class="pt-panel-stat"><b>{s["stat"][0]}</b><span>{s["stat"][1]}</span></div>'
-            if s["stat"] else ""
-        )
-        if s["diagram"]:
-            media_inner, body_cls = impl_dashboard, "pt-browser-body"
-        else:
-            media_inner = f'<img src="{r}{s["media"]}" alt="{s["title"]}" loading="lazy" />'
-            body_cls = "pt-browser-body pt-browser-body-img"
-        panels.append(f"""<div class="pt-panel pt-panel-{s['key']}{' is-active' if i == 0 else ''}" id="pt-panel-{i}" role="tabpanel">
-      <div class="pt-panel-text">
-        <div class="pt-panel-eyebrow">{s['eyebrow']}</div>
-        <h3 class="pt-panel-title">{s['title']}</h3>
-        <p class="pt-panel-desc">{s['desc']}</p>
-        {stat_html}
-        <a class="pt-panel-cta" href="{r}{s['href']}">Explore this solution &rarr;</a>
-      </div>
-      <div class="pt-panel-media">
-        <div class="pt-browser-chrome">
-          <div class="pt-browser-bar"><span></span><span></span><span></span></div>
-          <div class="{body_cls}">{media_inner}</div>
-        </div>
-        <div class="pt-panel-cap">{s['media_cap']}</div>
-      </div>
-    </div>""")
-    return f'<div class="pt-tabs" role="tablist">{tabs}</div>\n    <div class="pt-panels">{"".join(panels)}</div>'
+        on = i == 0
+        tabs.append(
+            f'<button type="button" class="ibs-tab" role="tab" id="ibs-tab-{i}" aria-controls="ibs-info-{i}" '
+            f'aria-selected="{"true" if on else "false"}" tabindex="{0 if on else -1}" data-dur="{s["dur"]}">'
+            f'{s["tab"]}<span class="ibs-prog" aria-hidden="true"><i></i></span></button>')
+        frames.append(
+            f'<iframe class="ibs-frame{" is-active" if on else ""}" '
+            f'src="{r}{s["video"]}?v={ver}" title="{s["tab"]} animation" tabindex="-1" aria-hidden="true" '
+            f'loading="lazy" scrolling="no"></iframe>')
+        infos.append(f"""<div class="ibs-info" id="ibs-info-{i}" role="tabpanel" aria-labelledby="ibs-tab-{i}"{"" if on else " hidden"}>
+        <h3>{s["headline"]}</h3>
+        <p>{s["body"]}</p>
+        <div class="ibs-stat"><b>{s["stat"][0]}</b><span>{s["stat"][1]}</span></div>
+        <div class="ibs-cta"><a href="{r}{s["href"]}" aria-label="Explore {s["tab"]}">Explore{arrow}</a></div>
+        <p class="ibs-cap">{s["cap"]}</p>
+      </div>""")
+    return f"""<div class="ibs" data-ibs>
+      <div class="ibs-tabs" role="tablist" aria-label="Oracle Assure solutions">{"".join(tabs)}</div>
+      <div class="ibs-stage">{"".join(frames)}</div>
+      <div class="ibs-infos" aria-live="polite">{"".join(infos)}</div>
+      <noscript><style>.ibs-info{{grid-area:auto}}.ibs-info[hidden]{{visibility:visible}}.ibs-info+.ibs-info{{margin-top:32px}}.ibs-prog{{display:none}}</style></noscript>
+    </div>"""
 
 
 def build_all(g):
+    global LINE_ICONS
+    LINE_ICONS = g["LINE_ICONS"]
     build, page_head, zone, cta = g["build"], g["page_head"], g["zone"], g["cta"]
     proof, security_teaser, icp = g["proof"], g["security_teaser"], g["icp"]
     testimonials = g["testimonials"]
@@ -791,7 +683,7 @@ def build_all(g):
     hub = f"""<section class="hero-section hero-min">
   <div class="hero-min-inner">
     <h1 class="hero-title hero-title-fit">From requirements to go&#8209;live&nbsp;to <strong>every release after it</strong></h1>
-    <p class="hub-sub">One platform for your whole Oracle Fusion program: requirements, FDDs, configuration and testing through go&#8209;live, then every quarterly release after it, without starting over each time.</p>
+    <p class="hub-sub">AI agents work across your Oracle Fusion program: requirements, FDDs, configuration and testing through go&#8209;live, then every quarterly release after it, without starting over each time.</p>
     <form class="lead-form" action="https://infobeans.ai/contact" method="get">
       <div class="lead-field">
         <svg class="lead-field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
@@ -805,7 +697,7 @@ def build_all(g):
 
 <section class="offer-zone hub-challenge" style="background:var(--gray-bg)">
   <div class="section-inner">
-    {golive_timeline("The challenge", "Challenges most Oracle Fusion customers face", "Risk doesn't end at go live. It compounds with every change and every release.", GOLIVE_STAGES)}
+    {golive_timeline("", "Challenges most Oracle Fusion customers face", "Risk doesn't end at go live. It compounds with every change and every release.", GOLIVE_STAGES)}
     <p class="prose" style="margin-top:18px"><a href="release-advisory/" class="inline-link">Read our 26C Release Advisory &rarr;</a></p>
   </div>
 </section>
@@ -814,8 +706,8 @@ def build_all(g):
 
 <section class="offer-zone hub-product" id="product">
   <div class="section-inner">
-    {zone("The product", "One platform, connected end to end", "Execution progress, release impact and FDD generation, shown against the actual product where one exists.")}
-    {product_tabs(0, g["rel"])}
+    {zone("The product", "One platform, connected end to end", "Implementation, testing, quarterly releases and FDDs, each shown as a short walkthrough.")}
+    {product_tabs(0, g["rel"], g["CSS_VERSION"])}
   </div>
 </section>
 
@@ -825,13 +717,20 @@ def build_all(g):
      carry security_teaser; Approach carries proof too), just no longer
      repeated here on top of everything else the hub already covers. -->
 
-<section class="stats-band">
-  <div class="stats-inner">
-    <div><div class="stat-num">1,077</div><div class="stat-label">Oracle L3 process areas covered</div></div>
-    <div><div class="stat-num">125</div><div class="stat-label">Oracle Fusion modules mapped</div></div>
-    <div><div class="stat-num">438</div><div class="stat-label">test cases already in our Oracle Fusion knowledge base</div></div>
+<!-- 2026-09-25: was a full-bleed red band with three coverage counts
+     (L3 process areas, modules, KB test cases). Feedback: too broad, and
+     the numbers were too abstract for a buyer to relate to. Now a
+     contained panel with four outcomes stated in the buyer's own terms.
+     The three percentages are the same modeled figures used everywhere
+     else on the site; the process count is exact. -->
+<section class="stats-strip">
+  <div class="stats-panel">
+    <div class="ss-item"><div class="ss-num">60%</div><div class="ss-label">less testing effort across an Oracle Fusion implementation</div></div>
+    <div class="ss-item"><div class="ss-num">70%</div><div class="ss-label">faster impact review of each quarterly Oracle release</div></div>
+    <div class="ss-item"><div class="ss-num">85%</div><div class="ss-label">faster first draft of a functional design document</div></div>
+    <div class="ss-item"><div class="ss-num">1,077</div><div class="ss-label">Oracle business processes mapped before your project starts</div></div>
   </div>
-  <div class="stats-note">Counted directly from the platform's own taxonomy, module registry and knowledge base. These are coverage figures, not outcome claims.</div>
+  <p class="ss-note">The three percentages are modeled against a representative Oracle Fusion suite, not measured client outcomes. The process count comes straight from the platform&rsquo;s own taxonomy. <a href="resources/#methodology">How we calculate them &rarr;</a></p>
 </section>
 
 {testimonials(0, exclude_tag="security")}
@@ -876,69 +775,70 @@ def build_all(g):
     # comparison) instead of variations on the same donut+table template, so
     # browsing stage to stage doesn't feel like the same picture recurring.
     # Test & Automate keeps the one genuinely live product screen, unchanged.
-    impl_feature_rows = "".join([
-        feature_row("doc", "01 &middot; Requirements &amp; Design", "Requirements in, a structured FDD out",
-            "Every section of the generated FDD traces back to the requirement that produced it, on your own document templates &mdash; your SME reviews it line by line instead of drafting from a blank page.",
-            stat=("85%", "faster first FDD draft"),
-            media="../assets/variant-fdd-view.png",
-            media_cap="FDD Generation. In development &mdash; this screen shows the direction, not a shipped feature."),
-        feature_row("check", "02 &middot; Configuration Review", "Configuration review, not just test review",
-            "The platform reviews your Fusion configuration workbook against known-good patterns and flags gaps before that configuration ever reaches a test script. It is not connected to a live DEV, TEST or PROD tenant &mdash; what it does today is review and diff the workbooks you give it, and one version can be compared against the next.",
-            media="../assets/variant-config-review-view.png",
-            media_cap="Configuration Review. In development &mdash; this screen shows the direction, not a shipped feature.",
-            anchor_id="config-review",
-            reverse=True),
-        feature_row("play", "03 &middot; Test &amp; Automate", "Coverage planned, scripts pulled from the library first",
-            "Coverage is planned against your configured modules from the same taxonomy the FDD used. Matching scripts come from the automation library before anything is generated, and the suite runs unattended overnight.",
-            stat=("60%", "overall testing effort reduction"),
-            media="../assets/product-implementation-view.png",
-            media_cap="Product interface. Figures are representative of a mid-sized Fusion implementation rather than a specific client."),
-        feature_row("chart", "04 &middot; Estimate &amp; Plan", "Effort sized before you commit the team",
-            "Effort for a testing or configuration push is estimated from the same Oracle process taxonomy the rest of the platform uses, combined with delivery constants tuned from real engagements. A planning input for your steering committee, not a contractual commitment.",
-            media="../assets/variant-estimate-view.png",
-            media_cap="Effort Estimation. In development &mdash; this screen shows the direction, not a shipped feature.",
-            anchor_id="estimation",
-            reverse=True),
-        feature_row("cycle", "05 &middot; Go-Live &amp; Every Release", "Hypercare, then every quarterly release after it",
-            "Automated checks keep running against the live system through hypercare, not just at go-live. Every quarterly release after that gets read and mapped to the modules you actually run before anyone opens a ticket.",
-            stat=("70%", "faster release impact review"),
-            media="../assets/product-release-validation-view.png",
-            media_cap="Illustrative. This screen is not built yet. It shows the direction the Release Validation product view is headed, not a shipped feature."),
-    ])
+    # 2026-09-25: the five alternating feature_row()s became one
+    # stage_stepper() (see its docstring) -- same five stages, same copy,
+    # same screens and captions, just one at a time instead of stacked.
+    impl_stages = [
+        dict(id="requirements", icon="doc", name="Requirements &amp; Design",
+             title="Requirements in, a structured FDD out",
+             desc="Every section of the generated FDD traces back to the requirement that produced it, on your own document templates. Your SME reviews it line by line instead of drafting from a blank page.",
+             stat=("85%", "faster first FDD draft"),
+             media="../assets/variant-fdd-view.png",
+             cap="FDD Generation. In development &mdash; this screen shows the direction, not a shipped feature."),
+        dict(id="config-review", icon="sliders", name="Configuration Review",
+             title="Configuration review, not just test review",
+             desc="The platform reviews your Fusion configuration workbook against known-good patterns and flags gaps before that configuration ever reaches a test script. It is not connected to a live DEV, TEST or PROD tenant &mdash; it reviews and diffs the workbooks you give it, one version against the next.",
+             stat=None,
+             media="../assets/variant-config-review-view.png",
+             cap="Configuration Review. In development &mdash; this screen shows the direction, not a shipped feature."),
+        dict(id="test-automate", icon="play", name="Test &amp; Automate",
+             title="Coverage planned, scripts pulled from the library first",
+             desc="Coverage is planned against your configured modules from the same taxonomy the FDD used. Matching scripts come from the automation library before anything is generated, and the suite runs unattended overnight.",
+             stat=("60%", "overall testing effort reduction"),
+             media="../assets/product-implementation-view.png",
+             cap="Product interface. Figures are representative of a mid-sized Fusion implementation rather than a specific client."),
+        dict(id="estimation", icon="chart", name="Estimate &amp; Plan",
+             title="Effort sized before you commit the team",
+             desc="Effort for a testing or configuration push is estimated from the same Oracle process taxonomy the rest of the platform uses, combined with delivery constants tuned from real engagements. A planning input for your steering committee, not a contractual commitment.",
+             stat=None,
+             media="../assets/variant-estimate-view.png",
+             cap="Effort Estimation. In development &mdash; this screen shows the direction, not a shipped feature."),
+        dict(id="go-live", icon="cycle", name="Go-Live &amp; Every Release",
+             title="Hypercare, then every quarterly release after it",
+             desc="Automated checks keep running against the live system through hypercare, not just at go-live. Every quarterly release after that gets read and mapped to the modules you actually run before anyone opens a ticket.",
+             stat=("70%", "faster release impact review"),
+             media="../assets/product-release-validation-view.png",
+             cap="Illustrative. This screen is not built yet. It shows the direction the Release Validation product view is headed, not a shipped feature."),
+    ]
 
     body = page_head(
-        "Implementation",
-        "One platform across the whole implementation, not just the tests",
+        "Implementation Assurance",
+        "One platform across the whole implementation, <em>not just the tests</em>",
         "Requirements, configuration, testing and estimation usually live in separate tools and separate spreadsheets that never talk to each other. Here they read from the same Oracle taxonomy and hand off to each other automatically.",
-        ICP) + f"""
-<section class="offer-zone" style="background:var(--gray-bg)">
+        ICP,
+        actions=[("Book a working session", "contact/"), ("Walk the five stages", "#stages")],
+        media=("assets/product-program-dashboard.png", "Illustrative program view. Figures are representative of a mid-sized Fusion implementation, not a specific client.")) + f"""
+<section class="offer-zone" id="stages">
   <div class="section-inner">
-    {zone("The reality", "The Oracle lifecycle problems teams actually have", "Not edge cases. The ordinary weekly shape of running Fusion.")}
-    {problem_grid(LIFECYCLE_PROBLEMS)}
-  </div>
-</section>
-
-<section class="offer-zone">
-  <div class="section-inner">
-    {zone("The stages", "Five stages, one platform", "Each stage is a real, shipped capability, shown against the actual product where one exists.")}
-    {impl_feature_rows}
+    {zone("", "Five stages, one platform", "Each stage hands its output to the next. Pick a stage to see what the platform does there.")}
+    {stage_stepper(impl_stages)}
   </div>
 </section>
 
 <section class="offer-zone" style="background:var(--gray-bg)">
   <div class="section-inner">
-    {zone("Capabilities", "Everything, named", "The full list, for checking off against whatever else you are evaluating.")}
-    <div class="cap-grid cap-grid-3">
-      <div class="cap"><div class="cap-h">FDD generation</div><div class="cap-d">Requirements in, a structured first draft out, traceable to the requirement it came from.</div></div>
-      <div class="cap"><div class="cap-h">Config workbook review</div><div class="cap-d">Gaps and risks flagged against known-good patterns before they reach testing.</div></div>
-      <div class="cap"><div class="cap-h">Config diffing</div><div class="cap-d">One workbook version compared against the next, so a configuration change is visible before it causes a test failure.</div></div>
-      <div class="cap"><div class="cap-h">Test case generation</div><div class="cap-d">Coverage planned against your configured modules, matching scripts pulled from the library first.</div></div>
-      <div class="cap"><div class="cap-h">Self-healing execution</div><div class="cap-d">A broken locator is rediscovered and the repair proposed, then held for review before a later run trusts it.</div></div>
-      <div class="cap"><div class="cap-h">Effort estimation</div><div class="cap-d">A testing or configuration push sized from real delivery constants before a team is committed to it.</div></div>
-      <div class="cap"><div class="cap-h">Release impact analysis</div><div class="cap-d">Every quarterly release read and mapped to the modules you actually run.</div></div>
-      <div class="cap"><div class="cap-h">Regression suite building</div><div class="cap-d">Predicted at-risk tests resolved into a real, reviewable suite that a human approves before it runs.</div></div>
-      <div class="cap"><div class="cap-h">Full traceability</div><div class="cap-d">Every executed step, test case and FDD section links back to the requirement it came from.</div></div>
-    </div>
+    {zone("", "Everything the platform does across an implementation", "Nine named capabilities, for checking off against whatever else you are evaluating.")}
+    {cap_bento([
+        (2, "doc", "FDD generation", "Requirements in, a structured first draft out, every section traceable to the requirement it came from.", "fdd"),
+        (1, "sliders", "Config workbook review", "Gaps and risks flagged against known-good patterns before they reach testing.", None),
+        (1, "diff", "Config diffing", "One workbook version compared against the next, so a change is visible before it fails a test.", None),
+        (1, "wand", "Test case generation", "Coverage planned against your configured modules, library scripts pulled first.", None),
+        (1, "heal", "Self-healing execution", "A broken locator is rediscovered and the repair held for review before a later run trusts it.", None),
+        (2, "chart", "Effort estimation", "A testing or configuration push sized from real delivery constants before a team is committed to it.", "estimate"),
+        (2, "radar", "Release impact analysis", "Every quarterly release read and mapped to the modules you actually run.", "impact"),
+        (1, "funnel", "Regression suite building", "Predicted at-risk tests resolved into a reviewable suite a human approves before it runs.", None),
+        (1, "link", "Full traceability", "Every executed step, test case and FDD section links back to its requirement.", None),
+    ])}
   </div>
 </section>
 
@@ -1157,12 +1057,13 @@ def build_all(g):
         "Fusion Testing",
         "Testing that keeps up with your go-live date",
         "SIT, E2E and UAT across ERP, SCM, HCM and Transportation Management is still scripted and run by hand, one pillar at a time. This takes that over and runs it as one pipeline.",
-        ICP) + f"""
-<section class="offer-zone">
+        ICP,
+        actions=[("Set up a pilot run", "contact/"), ("See the pipeline", "#pipeline")],
+        media=("assets/product-test-execution-view.png", "Illustrative run view. Figures are representative of a mid-sized Fusion implementation, not a specific client.")) + f"""
+<section class="offer-zone" id="pipeline">
   <div class="section-inner">
     <div class="rail-layout">
       <div class="rail-left">
-        <div class="section-eyebrow">The chain, end to end</div>
         <h2>From the testing phase through to <strong>hypercare</strong></h2>
         <div class="rail-stat" style="margin-bottom:24px;">
           <div class="num">60%</div>
@@ -1191,17 +1092,17 @@ def build_all(g):
 
 <section class="offer-zone">
   <div class="section-inner">
-    {zone("Capabilities", "What is in the platform", "Named capabilities rather than adjectives, so you can check them off against whatever else you are evaluating.")}
-    <div class="cap-grid">
-      <div class="cap"><div class="cap-h">Prebuilt Oracle test library</div><div class="cap-d">Proven scripts across ERP, SCM, HCM and Transportation Management, reused before anything is generated.</div></div>
-      <div class="cap"><div class="cap-h">Test discovery</div><div class="cap-d">Coverage planned against your configured modules and process taxonomy, not a generic checklist.</div></div>
-      <div class="cap"><div class="cap-h">Self-healing execution</div><div class="cap-d">A broken locator is rediscovered and the repair proposed, then held for human review before a later run trusts it.</div></div>
-      <div class="cap"><div class="cap-h">Record and playback studio</div><div class="cap-d">Capture a flow in the browser, normalise it into reviewable steps, and approve it before it can execute, across Chromium, Firefox or WebKit.</div></div>
-      <div class="cap"><div class="cap-h">Failure triage</div><div class="cap-d">Failures are classified as a functional issue, a config issue, a permissions problem, an integration failure or an environment issue, so the report is already sorted.</div></div>
-      <div class="cap"><div class="cap-h">Evidence and traceability</div><div class="cap-d">Screenshots, timings and per-step results captured on every run, linked back to the originating requirement.</div></div>
-      <div class="cap"><div class="cap-h">Data-driven runs</div><div class="cap-d">One approved flow executed across a table of test data, each row passing or failing on its own.</div></div>
-      <div class="cap"><div class="cap-h">Full-scope coverage</div><div class="cap-d">Integrations, extensions, custom reports and multi-step processes like procure-to-pay tested alongside core Fusion flows, not left out.</div></div>
-    </div>
+    {zone("", "What is in the platform", "Named capabilities rather than adjectives, so you can check them off against whatever else you are evaluating.")}
+    {cap_bento([
+        (2, "library", "Prebuilt Oracle test library", "Proven scripts across ERP, SCM, HCM and Transportation Management, reused before anything is generated.", "library"),
+        (1, "search", "Test discovery", "Coverage planned against your configured modules and process taxonomy, not a generic checklist.", None),
+        (1, "heal", "Self-healing execution", "A broken locator is rediscovered and the repair proposed, then held for human review before a later run trusts it.", None),
+        (2, "record", "Record and playback studio", "Capture a flow in the browser, normalise it into reviewable steps, and approve it before it can execute, across Chromium, Firefox or WebKit.", "recorder"),
+        (2, "triage", "Failure triage", "Every failure classified as functional, configuration, permissions, integration or environment, so the report arrives already sorted.", "triage"),
+        (1, "camera", "Evidence and traceability", "Screenshots, timings and per-step results on every run, linked back to the originating requirement.", None),
+        (1, "flow", "Full-scope coverage", "Integrations, extensions, custom reports and multi-step processes like procure-to-pay tested alongside core flows.", None),
+        (2, "table", "Data-driven runs", "One approved flow executed across a table of test data, each row passing or failing on its own.", "data"),
+    ])}
   </div>
 </section>
 
@@ -1223,12 +1124,13 @@ def build_all(g):
         "Quarterly Release Validation",
         "A standing process, running every quarter, on its own",
         "Oracle's release cadence is a cycle, not a one-off event. What handles it should be a standing process, not a checklist somebody dusts off four times a year.",
-        ICP) + f"""
-<section class="offer-zone">
+        ICP,
+        actions=[("Send us a release document", "contact/"), ("See the quarterly cycle", "#cycle")],
+        media=("assets/product-release-impact-heatmap.png", "Illustrative. This screen is not built yet. It shows the direction the Release Validation product view is headed, not a shipped feature.")) + f"""
+<section class="offer-zone" id="cycle">
   <div class="section-inner">
     <div class="cycle-wrap">
       <div class="cycle-side">
-        <div class="section-eyebrow">The cycle</div>
         <h2 style="font-size:clamp(24px, 3vw, 34px); font-weight:600; letter-spacing:-.02em; line-height:1.18; margin:10px 0 14px;">Four stages around <strong style="color:var(--red)">every update</strong></h2>
         <p style="font-size:14.5px; font-weight:300; color:var(--text-2); line-height:1.7; margin-bottom:24px;">They plan, execute and adapt around each release without a human kicking off the run. Release verified is what the four produce together, not a fifth stage.</p>
         <div class="rail-stat">
@@ -1239,7 +1141,7 @@ def build_all(g):
       <div class="orbit">
         <div class="orbit-ring"></div>
         <div class="orbit-hub">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M23 4v6h-6M1 20v-6h6"/><path d="M3.51 9a9 9 0 0114.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0020.49 15"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M23 4v6h-6M1 20v-6h6"/><path d="M3.51 9a9 9 0 0114.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0020.49 15"/></svg>
           <span class="t">Oracle Quarterly Release</span>
         </div>
         <div class="orbit-node n1"><span class="k">Release Analysis</span><span class="d">Reads the readiness document and maps each change to your configured modules</span></div>
@@ -1254,25 +1156,22 @@ def build_all(g):
 
 <section class="offer-zone" style="background:var(--gray-bg)">
   <div class="section-inner">
-    {zone("Grounding", "Why it does not hallucinate a feature that is not in the release")}
-    <p class="prose">Release analysis is only useful if it is anchored to the actual document. The platform extracts a structured feature catalogue from the Oracle readiness document at ingestion time, and effort, enablement steps and benefits stay empty unless that document stated them. Nothing is filled in from a model's general knowledge of Oracle.</p>
-    <p class="prose">Findings are then checked against your configured module list, so a change to something you do not run does not arrive as an action item. Severity is calibrated by a rules pass, because models inflate severity and a report where everything is critical gets ignored.</p>
+    {split("Why it does not invent a feature that is not in the release", '''<p class="prose">Release analysis is only useful if it is anchored to the actual document. The platform extracts a structured feature catalogue from the Oracle readiness document at ingestion time, and effort, enablement steps and benefits stay empty unless that document stated them. Nothing is filled in from a model's general knowledge of Oracle.</p>
+    <p class="prose">Findings are then checked against your configured module list, so a change to something you do not run does not arrive as an action item. Severity is calibrated by a rules pass, because models inflate severity and a report where everything is critical gets ignored.</p>''')}
   </div>
 </section>
 
 <section class="offer-zone">
   <div class="section-inner">
-    {zone("Capabilities", "What runs each quarter", "The same named capabilities you would compare against any other Oracle release tool.")}
-    <!-- Six items: 3-up divides evenly, where the default 4-up leaves a ragged
-         second row of two. -->
-    <div class="cap-grid cap-grid-3">
-      <div class="cap"><div class="cap-h">Release impact analysis</div><div class="cap-d">Each Oracle change mapped against your configured module list, so changes to things you do not run never reach your backlog.</div></div>
-      <div class="cap"><div class="cap-h">Change intelligence</div><div class="cap-d">Opt-in versus mandatory changes separated, with the enablement steps Oracle actually documented.</div></div>
-      <div class="cap"><div class="cap-h">Severity calibration</div><div class="cap-d">A rules pass corrects inflated severity, because a report where everything is critical gets ignored.</div></div>
-      <div class="cap"><div class="cap-h">Regression suite building</div><div class="cap-d">Predicted at-risk tests resolved into a real, reviewable suite that a human approves before it runs.</div></div>
-      <div class="cap"><div class="cap-h">Redwood readiness</div><div class="cap-d">Redwood UI changes surfaced separately, since they break navigation rather than logic.</div></div>
-      <div class="cap"><div class="cap-h">What's New catalogue</div><div class="cap-d">A structured per-release feature catalogue, extracted from the Oracle document and never filled in from general knowledge.</div></div>
-    </div>
+    {zone("", "What runs each quarter", "The same named capabilities you would compare against any other Oracle release tool.")}
+    {cap_bento([
+        (2, "radar", "Release impact analysis", "Each Oracle change mapped against your configured module list, so changes to things you do not run never reach your backlog.", "impact"),
+        (1, "sparkle", "Change intelligence", "Opt-in versus mandatory changes separated, with the enablement steps Oracle actually documented.", None),
+        (1, "scale", "Severity calibration", "A rules pass corrects inflated severity, because a report where everything is critical gets ignored.", None),
+        (2, "funnel", "Regression suite building", "Predicted at-risk tests resolved into a real, reviewable suite that a human approves before it runs.", "suite"),
+        (1, "layout", "Redwood readiness", "Redwood UI changes surfaced separately, since they break navigation rather than logic.", None),
+        (1, "catalog", "What's New catalogue", "A per-release feature catalogue extracted from the Oracle document, never filled in from general knowledge.", None),
+    ])}
   </div>
 </section>
 
@@ -1304,10 +1203,12 @@ def build_all(g):
         "FDD Generation",
         "The same FDD, a review cycle instead of a drafting cycle",
         "A design document either starts as a blank page and gets filled in by hand, or it starts as a structured first draft that already cites the requirements it came from.",
-        ICP) + f"""
-<section class="offer-zone">
+        ICP,
+        actions=[("Compare against your own FDD", "contact/"), ("See both ways", "#both-ways")],
+        media=("assets/variant-fdd-view.png", "FDD Generation. In development &mdash; this screen shows the direction, not a shipped feature.")) + f"""
+<section class="offer-zone" id="both-ways">
   <div class="section-inner">
-    {zone("Both ways", "The same document, produced two ways")}
+    {zone("", "The same document, produced two ways")}
     <!-- The hub card promises 85% here, so the page has to carry that figure
          and show the arithmetic behind it. -->
     <div class="rail-stat" style="margin-bottom:22px;max-width:420px">
@@ -1340,21 +1241,20 @@ def build_all(g):
 
 <section class="offer-zone" style="background:var(--gray-bg)">
   <div class="section-inner">
-    {zone("Capabilities", "What is in the generator", "The same named-capability view as the other two offerings, so the three pages compare like for like.")}
-    <div class="cap-grid">
-      <div class="cap"><div class="cap-h">Requirement traceability</div><div class="cap-d">Every section of the document links back to the requirement that produced it, so coverage gaps are visible rather than discovered at review.</div></div>
-      <div class="cap"><div class="cap-h">Your own templates</div><div class="cap-d">Output follows your existing FDD structure rather than imposing ours. Word, Excel and PDF.</div></div>
-      <div class="cap"><div class="cap-h">Verified role and report catalogue</div><div class="cap-d">Role and report references resolve against a verified catalogue, so the document never cites an Oracle report that does not exist.</div></div>
-      <div class="cap"><div class="cap-h">Gap flagging</div><div class="cap-d">Anything the requirements did not answer is marked for an SME instead of being filled in plausibly.</div></div>
-    </div>
+    {zone("", "What is in the generator", "The same named-capability view as the other offerings, so the pages compare like for like.")}
+    {cap_bento([
+        (2, "link", "Requirement traceability", "Every section of the document links back to the requirement that produced it, so coverage gaps are visible rather than discovered at review.", "fdd"),
+        (2, "doc", "Your own templates", "Output follows your existing FDD structure rather than imposing ours. Word, Excel and PDF.", None),
+        (2, "catalog", "Verified role and report catalogue", "Role and report references resolve against a verified catalogue, so the document never cites an Oracle report that does not exist.", None),
+        (2, "flag", "Gap flagging", "Anything the requirements did not answer is marked for an SME instead of being filled in plausibly.", "config"),
+    ])}
   </div>
 </section>
 
 <section class="offer-zone" style="background:var(--gray-bg)">
   <div class="section-inner">
-    {zone("The part that matters", "The SME reviews, rather than redrafts")}
-    <p class="prose">The difference is not that a document appears faster. It is where your SME enters the process. Reviewing a structured draft that already cites its requirements is a different job from writing one from a blank page, and it is the job SMEs are actually scarce for.</p>
-    <p class="prose">Output formats are Word, Excel and PDF, on your own templates. Role and report references are resolved against a verified catalogue rather than generated, so the document does not cite an Oracle report that does not exist.</p>
+    {split("The SME reviews, rather than redrafts", '''<p class="prose">The difference is not that a document appears faster. It is where your SME enters the process. Reviewing a structured draft that already cites its requirements is a different job from writing one from a blank page, and it is the job SMEs are actually scarce for.</p>
+    <p class="prose">Output formats are Word, Excel and PDF, on your own templates. Role and report references are resolved against a verified catalogue rather than generated, so the document does not cite an Oracle report that does not exist.</p>''')}
   </div>
 </section>
 
@@ -1388,9 +1288,8 @@ def build_all(g):
 
 <section class="offer-zone" style="background:var(--gray-bg)">
   <div class="section-inner">
-    {zone("Plain answer", "Yes, there are language models in here")}
-    <p class="prose">We have deliberately stopped leading with that word, because "AI-powered" tells an Oracle architect nothing about whether the output can be trusted. So, plainly: language models do the reading and the drafting. They read release documents and requirements, and they draft test cases and FDD sections. Which model is your choice, including Oracle's own OCI Generative AI running inside your tenancy.</p>
-    <p class="prose">What they do <em>not</em> do is decide what counts as verified. Scope resolution, severity calibration, failure classification and execution are deterministic code working against governed reference data. A model proposes; the rules and the reference data constrain; a person signs off. That split is the whole design, and it is the reason the rest of this page can make specific promises instead of adjectives.</p>
+    {split("Yes, there are language models in here", '''<p class="prose">We have deliberately stopped leading with that word, because "AI-powered" tells an Oracle architect nothing about whether the output can be trusted. So, plainly: language models do the reading and the drafting. They read release documents and requirements, and they draft test cases and FDD sections. Which model is your choice, including Oracle's own OCI Generative AI running inside your tenancy.</p>
+    <p class="prose">What they do <em>not</em> do is decide what counts as verified. Scope resolution, severity calibration, failure classification and execution are deterministic code working against governed reference data. A model proposes; the rules and the reference data constrain; a person signs off. That split is the whole design, and it is the reason the rest of this page can make specific promises instead of adjectives.</p>''')}
   </div>
 </section>
 
@@ -1398,10 +1297,10 @@ def build_all(g):
   <div class="section-inner">
     {zone("Control", "The four places a human signs off")}
     <div class="steps-grid">
-      <div class="step-card"><div class="step-title">Before generation</div><div class="step-desc">An SME approves the scope the platform is about to work from.</div></div>
-      <div class="step-card"><div class="step-title">Before a sensitive action</div><div class="step-desc">Anything classified as submit, approve or delete requires explicit confirmation before it executes.</div></div>
-      <div class="step-card"><div class="step-title">Before sign-off</div><div class="step-desc">A person reviews results before they count toward release sign-off.</div></div>
-      <div class="step-card"><div class="step-title">Before a repair is trusted</div><div class="step-desc">A locator the self-healing engine repaired is held for review. A test cannot quietly return to a passing state.</div></div>
+      <div class="step-card"><div class="step-ic">{LINE_ICONS["user-check"]}</div><div class="step-title">Before generation</div><div class="step-desc">An SME approves the scope the platform is about to work from.</div></div>
+      <div class="step-card"><div class="step-ic">{LINE_ICONS["gate"]}</div><div class="step-title">Before a sensitive action</div><div class="step-desc">Anything classified as submit, approve or delete requires explicit confirmation before it executes.</div></div>
+      <div class="step-card"><div class="step-ic">{LINE_ICONS["shield"]}</div><div class="step-title">Before sign-off</div><div class="step-desc">A person reviews results before they count toward release sign-off.</div></div>
+      <div class="step-card"><div class="step-ic">{LINE_ICONS["heal"]}</div><div class="step-title">Before a repair is trusted</div><div class="step-desc">A locator the self-healing engine repaired is held for review. A test cannot quietly return to a passing state.</div></div>
     </div>
   </div>
 </section>
@@ -1464,8 +1363,8 @@ def build_all(g):
   <div class="section-inner">
     {zone("Deployment", "Two ways to run it")}
     <div class="steps-grid two">
-      <div class="step-card"><div class="step-title">Inside your OCI tenancy</div><div class="step-desc">Model inference runs on Oracle's own OCI Generative AI service. Extracted document text and test artifacts stay inside your compartment. This is the configuration to choose when the data boundary is the deciding factor.</div></div>
-      <div class="step-card"><div class="step-title">InfoBeans-hosted</div><div class="step-desc">We run the platform and you choose the model provider. What leaves your environment is extracted text only: release notes, requirements and test metadata. Faster to start, and the usual choice for a pilot.</div></div>
+      <div class="step-card"><div class="step-ic">{LINE_ICONS["cloud"]}</div><div class="step-title">Inside your OCI tenancy</div><div class="step-desc">Model inference runs on Oracle's own OCI Generative AI service. Extracted document text and test artifacts stay inside your compartment. This is the configuration to choose when the data boundary is the deciding factor.</div></div>
+      <div class="step-card"><div class="step-ic">{LINE_ICONS["server"]}</div><div class="step-title">InfoBeans-hosted</div><div class="step-desc">We run the platform and you choose the model provider. What leaves your environment is extracted text only: release notes, requirements and test metadata. Faster to start, and the usual choice for a pilot.</div></div>
     </div>
   </div>
 </section>
@@ -1490,23 +1389,22 @@ def build_all(g):
         ICP) + f"""
 <section class="offer-zone">
   <div class="section-inner">
-    {zone("Methodology", "How our figures are calculated", "The 90%, 70% and 85% on this site are modeled. Here is exactly what that means.")}
     <div id="methodology"></div>
-    <p class="prose">The 90%, 70% and 85% figures on this site are modeled, not measured client outcomes, and we would rather say that plainly than have you discover it in a reference call.</p>
+    {split("How our figures are calculated", '''<p class="prose">The 60%, 70% and 85% figures on this site are modeled, not measured client outcomes, and we would rather say that plainly than have you discover it in a reference call.</p>
     <p class="prose">They are produced by comparing the hand-scripting effort for a representative Oracle Fusion regression suite against the same suite produced through the platform, using the delivery effort our own Oracle practice recorded. The coverage figures elsewhere on the site, 1,077 L3 process areas and 125 modules, are different in kind: those are counted directly from the platform's taxonomy and module registry, so they are exact rather than modeled.</p>
-    <p class="prose">Ask us and we will send the working: the suite composition, the recorded per-script effort and the arithmetic. If your own baseline differs, the honest answer is that your numbers will differ too.</p>
+    <p class="prose">Ask us and we will send the working: the suite composition, the recorded per-script effort and the arithmetic. If your own baseline differs, the honest answer is that your numbers will differ too.</p>''', "The 60%, 70% and 85% on this site are modeled. Here is exactly what that means.")}
   </div>
 </section>
 
 <section class="offer-zone" style="background:var(--gray-bg)">
   <div class="section-inner">
     {zone("Available", "Documentation and samples")}
-    <div class="steps-grid">
-      <div class="step-card"><div class="step-title">Security documentation<span class="avail">On request</span></div><div class="step-desc">SOC 2 and ISO certificates with their scope, the platform architecture note, and a completed security questionnaire if your reviewer works from one.</div></div>
-      <div class="step-card"><div class="step-title">Sample outputs<span class="avail">On request</span></div><div class="step-desc">A generated FDD, a release impact analysis and a test case export, all from real project work with client detail removed.</div></div>
-      <div class="step-card"><div class="step-title">Effort and pricing basis<span class="avail">On request</span></div><div class="step-desc">The per-script effort figures behind our automation estimates and how a package price is built from them.</div></div>
-      <div class="step-card"><div class="step-title">Live walkthrough<span class="avail">Book a session</span></div><div class="step-desc">The product against a real implementation project, including the parts that are still rough. Not a recorded demo.</div></div>
-      <div class="step-card"><div class="step-title">26C Release Advisory<span class="avail">View online</span></div><div class="step-desc">Scale, module breakdown, AI capability and the one opt-in window we're tracking for this quarter's Oracle Cloud release. <a href="../release-advisory/" class="inline-link">Read it &rarr;</a></div></div>
+    <div class="steps-grid three">
+      <div class="step-card"><div class="step-ic">{LINE_ICONS["shield"]}</div><div class="step-title">Security documentation<span class="avail">On request</span></div><div class="step-desc">SOC 2 and ISO certificates with their scope, the platform architecture note, and a completed security questionnaire if your reviewer works from one.</div></div>
+      <div class="step-card"><div class="step-ic">{LINE_ICONS["doc"]}</div><div class="step-title">Sample outputs<span class="avail">On request</span></div><div class="step-desc">A generated FDD, a release impact analysis and a test case export, all from real project work with client detail removed.</div></div>
+      <div class="step-card"><div class="step-ic">{LINE_ICONS["chart"]}</div><div class="step-title">Effort and pricing basis<span class="avail">On request</span></div><div class="step-desc">The per-script effort figures behind our automation estimates and how a package price is built from them.</div></div>
+      <div class="step-card"><div class="step-ic">{LINE_ICONS["play"]}</div><div class="step-title">Live walkthrough<span class="avail">Book a session</span></div><div class="step-desc">The product against a real implementation project, including the parts that are still rough. Not a recorded demo.</div></div>
+      <div class="step-card"><div class="step-ic">{LINE_ICONS["radar"]}</div><div class="step-title">26C Release Advisory<span class="avail">View online</span></div><div class="step-desc">Scale, module breakdown, AI capability and the one opt-in window we're tracking for this quarter's Oracle Cloud release. <a href="../release-advisory/" class="inline-link">Read it &rarr;</a></div></div>
     </div>
   </div>
 </section>
@@ -1557,12 +1455,13 @@ def build_all(g):
         for m, n in ADVISORY_MODULE_COUNTS
     )
     advisory_ai_html = "".join(
-        f'<div class="cap"><div class="cap-h">{name}</div><div class="cap-d">{module}</div></div>'
+        f'<div class="ai-tile"><div class="ai-tile-top"><span class="ai-tile-ic">{LINE_ICONS["sparkle"]}</span>'
+        f'<span class="ai-tile-mod">{module}</span></div><div class="ai-tile-name">{name}</div></div>'
         for module, name in ADVISORY_AI_FEATURES
     )
     body = page_head(
         "26C Release Advisory",
-        "What's actually in Oracle Cloud 26C, and what it means for testing",
+        "What's in Oracle Cloud 26C, and what it means for testing",
         "Built the same way our platform reads every quarterly release for a live implementation: what changed, what's AI, what's opt-in, and what that means for your regression suite.",
         ICP) + f"""
 <section class="offer-zone">
@@ -1588,7 +1487,7 @@ def build_all(g):
 <section class="offer-zone">
   <div class="section-inner">
     {zone("New AI capability this quarter", "Eight AI agents and AI-assisted workspaces, not routine configuration", "Each of these needs a decision from whoever owns the process, not a standard opt-in checkbox.")}
-    <div class="cap-grid cap-grid-3">{advisory_ai_html}</div>
+    <div class="ai-grid">{advisory_ai_html}</div>
   </div>
 </section>
 
@@ -1603,9 +1502,9 @@ def build_all(g):
   <div class="section-inner">
     {zone("How we would triage your regression suite for this", "Three tiers, not one blanket re-test", "The same triage our platform runs before a quarterly release reaches your test plan.")}
     <div class="steps-grid three">
-      <div class="step-card"><div class="step-title">Needs full regression</div><div class="step-desc">Functional or process changes in a module you actually run in production &mdash; these get real test coverage before sign-off.</div></div>
-      <div class="step-card"><div class="step-title">Worth a spot-check</div><div class="step-desc">Auto-enabled or Redwood UI-only changes, where your existing coverage likely still holds but is worth confirming once.</div></div>
-      <div class="step-card"><div class="step-title">Monitor only</div><div class="step-desc">Informational updates or changes to a module outside your scope &mdash; tracked, not tested.</div></div>
+      <div class="step-card"><div class="step-ic">{LINE_ICONS["target"]}</div><div class="step-title">Needs full regression</div><div class="step-desc">Functional or process changes in a module you actually run in production &mdash; these get real test coverage before sign-off.</div></div>
+      <div class="step-card"><div class="step-ic">{LINE_ICONS["search"]}</div><div class="step-title">Worth a spot-check</div><div class="step-desc">Auto-enabled or Redwood UI-only changes, where your existing coverage likely still holds but is worth confirming once.</div></div>
+      <div class="step-card"><div class="step-ic">{LINE_ICONS["pulse"]}</div><div class="step-title">Monitor only</div><div class="step-desc">Informational updates or changes to a module outside your scope &mdash; tracked, not tested.</div></div>
     </div>
   </div>
 </section>
@@ -1631,9 +1530,9 @@ def build_all(g):
   <div class="section-inner">
     {zone("What happens next", "Three steps, about a week")}
     <div class="steps-grid three">
-      <div class="step-card"><div class="step-title">1. A short call</div><div class="step-desc">Your release cadence, which pillars are in scope, and where testing is actually hurting. Thirty minutes, your architect and QA lead welcome.</div></div>
-      <div class="step-card"><div class="step-title">2. We run something real</div><div class="step-desc">Your release notes through the impact analysis, or one pillar through test generation. Your material, not a sample.</div></div>
-      <div class="step-card"><div class="step-title">3. You judge the output</div><div class="step-desc">We walk through what it found, what it missed, and what it flagged for a human. You decide from that whether a pilot is worth it.</div></div>
+      <div class="step-card"><div class="step-ic">{LINE_ICONS["user-check"]}</div><div class="step-title">A short call</div><div class="step-desc">Your release cadence, which pillars are in scope, and where testing is actually hurting. Thirty minutes, your architect and QA lead welcome.</div></div>
+      <div class="step-card"><div class="step-ic">{LINE_ICONS["play"]}</div><div class="step-title">We run something real</div><div class="step-desc">Your release notes through the impact analysis, or one pillar through test generation. Your material, not a sample.</div></div>
+      <div class="step-card"><div class="step-ic">{LINE_ICONS["scale"]}</div><div class="step-title">You judge the output</div><div class="step-desc">We walk through what it found, what it missed, and what it flagged for a human. You decide from that whether a pilot is worth it.</div></div>
     </div>
     <div class="contact-row">
       <a href="https://infobeans.ai/contact" target="_blank" rel="noopener" class="btn btn-red" style="padding:13px 30px;">Contact InfoBeans</a>
@@ -1675,7 +1574,7 @@ def build_all(g):
             if example else ""
         )
         quote_text, quote_role, quote_org = quote
-        return f"""<div class="case-full">
+        return dict(theme=theme, headline=headline, platform=platform, region=region, kpi=kpis[0], body=f"""<div class="case-full">
       <div class="case-eyebrow-row">
         <span class="case-eyebrow-tag">Case study</span>
         <span class="case-eyebrow-tag">{theme}</span>
@@ -1701,9 +1600,22 @@ def build_all(g):
         <blockquote>{quote_text}</blockquote>
         <figcaption><span class="tm-role">{quote_role}</span><span class="tm-org">{quote_org}</span></figcaption>
       </figure>
-    </div>"""
+    </div>""")
 
-    case_studies_html = "".join([
+    # 2026-09-25, direct request: "case studies should be like tiles which
+    # can be clicked and then details open". Each study is now a tile
+    # (brand-colored screen header, theme, headline, its first KPI, scope)
+    # and a native <dialog> holding the full, unchanged write-up. nav.js's
+    # [data-case-open] block opens it (and honors a #case-N deep link);
+    # without JS the tile is a plain anchor to the dialog's id, and the
+    # dialogs are rendered as normal page sections by a <noscript> style, so
+    # nothing becomes unreachable.
+    CASE_TILE_MEDIA = [
+        ("c1", "../assets/product-program-dashboard.png"),
+        ("c2", "../assets/product-test-execution-view.png"),
+        ("c3", "../assets/product-release-impact-heatmap.png"),
+    ]
+    case_studies = [
         # 2026-09-23, direct correction: combined SIT/E2E/UAT for a 3-pillar,
         # 120-integration rollout doesn't run in weeks -- restated in months,
         # with the program-level "requirements to go-live" figure and the
@@ -1766,7 +1678,27 @@ def build_all(g):
             ("We used to be three to four months behind when adopting new Procurement and Supply Chain capabilities. Now we can assess and test them in the same quarter they are released. That has made a real difference to the business.",
              "VP, Procurement", "Leading contract manufacturing group, Fusion SCM across two continents"),
         ),
-    ])
+    ]
+    case_tiles, case_dialogs = [], []
+    for i, cs in enumerate(case_studies, 1):
+        tone, img = CASE_TILE_MEDIA[i - 1]
+        case_tiles.append(f"""<a class="case-tile case-tile-{tone}" href="#case-{i}" data-case-open="case-{i}">
+      <div class="case-tile-media"><img src="{img}" alt="" loading="lazy" /></div>
+      <div class="case-tile-body">
+        <div class="case-tile-theme">{cs['theme']}</div>
+        <h3 class="case-tile-h">{cs['headline']}</h3>
+        <div class="case-tile-meta">{cs['platform']} &middot; {cs['region']}</div>
+        <div class="case-tile-kpi"><b>{cs['kpi'][0]}</b><span>{cs['kpi'][1]}</span></div>
+        <span class="case-tile-cta">Read the case study {LINE_ICONS["arrow"]}</span>
+      </div>
+    </a>""")
+        case_dialogs.append(f"""<dialog class="case-dialog" id="case-{i}" aria-label="{cs['theme']} case study">
+      <button type="button" class="case-dialog-close" data-case-close aria-label="Close">{LINE_ICONS["close"]}</button>
+      {cs['body']}
+    </dialog>""")
+    case_studies_html = f"""<div class="case-tiles">{"".join(case_tiles)}</div>
+    <noscript><style>.case-dialog{{display:block;position:static;margin:48px 0 0;max-width:none;border:0;padding:0;background:none}}.case-dialog-close{{display:none}}</style></noscript>
+    {"".join(case_dialogs)}"""
     body = page_head(
         "Case Studies",
         "Three Oracle Fusion engagements, start to finish",
@@ -1774,7 +1706,7 @@ def build_all(g):
         ICP) + f"""
 <section class="offer-zone case-studies-list">
   <div class="section-inner">
-    {zone("Proof, by scope", "Three engagements close to your own scope", "Different Oracle pillars, different regions, different scale &mdash; three profiles below, not one story repeated.")}
+    {zone("", "Three engagements close to your own scope", "Different Oracle pillars, different regions, different scale. Open any one for the challenge, the work and the result.")}
     {case_studies_html}
   </div>
 </section>

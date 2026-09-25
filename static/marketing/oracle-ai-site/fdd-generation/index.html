@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@200;300;400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../assets/site.css?v=20260924o" />
+  <link rel="stylesheet" href="../assets/site.css?v=20260925j" />
 </head>
 <body>
 <nav class="nav">
@@ -36,18 +36,30 @@
     <a href="../contact/" class="btn btn-red" style="padding:8px 18px;font-size:13.5px;">Talk to us</a>
   </div>
 </nav>
-<section class="page-hero">
+<section class="page-hero has-media">
   <div class="section-inner">
-    <div class="section-eyebrow">FDD Generation</div>
-    <h1 class="page-title">The same FDD, a review cycle instead of a drafting cycle</h1>
-    <p class="page-sub">A design document either starts as a blank page and gets filled in by hand, or it starts as a structured first draft that already cites the requirements it came from.</p>
-    <div class="icp-line">For Oracle Fusion implementation, QA and release teams running SIT, UAT and quarterly regression across ERP, SCM, HCM and Transportation Management.</div>
+    <nav class="ph-crumb" aria-label="Breadcrumb"><a href="../">Home</a><span aria-hidden="true">/</span><span>FDD Generation</span></nav>
+    <h1 class="page-title" data-fit-line>The same FDD, a review cycle instead of a drafting cycle</h1>
+    <div class="ph-grid">
+      <p class="page-sub">A design document either starts as a blank page and gets filled in by hand, or it starts as a structured first draft that already cites the requirements it came from.</p>
+      <div class="ph-side">
+        <div class="ph-icp"><span class="ph-icp-k">Built for</span>Oracle Fusion implementation, QA and release teams running SIT, UAT and quarterly regression across ERP, SCM, HCM and Transportation Management.</div>
+        <div class="ph-actions"><a href="../contact/" class="btn btn-red">Compare against your own FDD</a><a href="#both-ways" class="btn btn-outline">See both ways</a></div>
+      </div>
+    </div>
+    <figure class="ph-media">
+      <div class="ph-frame">
+        <div class="pt-browser-bar"><span></span><span></span><span></span></div>
+        <img src="../assets/variant-fdd-view.png" alt="" loading="eager" />
+      </div>
+      <figcaption class="ph-cap">FDD Generation. In development &mdash; this screen shows the direction, not a shipped feature.</figcaption>
+    </figure>
   </div>
 </section>
 
-<section class="offer-zone">
+<section class="offer-zone" id="both-ways">
   <div class="section-inner">
-    <div class="zone-head"><div class="section-eyebrow">Both ways</div><h2>The same document, produced two ways</h2></div>
+    <div class="zone-head"><h2>The same document, produced two ways</h2></div>
     <!-- The hub card promises 85% here, so the page has to carry that figure
          and show the arithmetic behind it. -->
     <div class="rail-stat" style="margin-bottom:22px;max-width:420px">
@@ -80,37 +92,48 @@
 
 <section class="offer-zone" style="background:var(--gray-bg)">
   <div class="section-inner">
-    <div class="zone-head"><div class="section-eyebrow">Capabilities</div><h2>What is in the generator</h2><p>The same named-capability view as the other two offerings, so the three pages compare like for like.</p></div>
-    <div class="cap-grid">
-      <div class="cap"><div class="cap-h">Requirement traceability</div><div class="cap-d">Every section of the document links back to the requirement that produced it, so coverage gaps are visible rather than discovered at review.</div></div>
-      <div class="cap"><div class="cap-h">Your own templates</div><div class="cap-d">Output follows your existing FDD structure rather than imposing ours. Word, Excel and PDF.</div></div>
-      <div class="cap"><div class="cap-h">Verified role and report catalogue</div><div class="cap-d">Role and report references resolve against a verified catalogue, so the document never cites an Oracle report that does not exist.</div></div>
-      <div class="cap"><div class="cap-h">Gap flagging</div><div class="cap-d">Anything the requirements did not answer is marked for an SME instead of being filled in plausibly.</div></div>
-    </div>
+    <div class="zone-head"><h2>What is in the generator</h2><p>The same named-capability view as the other offerings, so the pages compare like for like.</p></div>
+    <div class="bento"><div class="bento-tile bento-w2 has-viz"><div class="bento-viz"><svg class="vz" viewBox="0 0 320 150" aria-hidden="true">
+<rect class="f l" x="14" y="20" width="104" height="28" rx="5"/><text class="t" x="28" y="38">REQ-014</text>
+<rect class="f l" x="14" y="62" width="104" height="28" rx="5"/><text class="t" x="28" y="80">REQ-022</text>
+<rect class="f l" x="14" y="104" width="104" height="28" rx="5"/><text class="t" x="28" y="122">REQ-031</text>
+<path class="r dash" d="M118 34 C158 34 158 36 196 36"/><path class="r dash" d="M118 76 C158 76 158 76 196 76"/><path class="r dash" d="M118 118 C158 118 158 114 196 114"/>
+<rect class="f l" x="196" y="12" width="110" height="128" rx="5"/>
+<path class="r w3" d="M210 36h36"/><path class="l" d="M210 48h80M210 57h64"/>
+<path class="r w3" d="M210 76h30"/><path class="l" d="M210 88h80M210 97h56"/>
+<path class="r w3" d="M210 114h40"/><path class="l" d="M210 126h72"/></svg></div><div class="bento-body"><div class="bento-h">Requirement traceability</div><div class="bento-d">Every section of the document links back to the requirement that produced it, so coverage gaps are visible rather than discovered at review.</div></div></div><div class="bento-tile bento-w2"><div class="bento-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></div><div class="bento-body"><div class="bento-h">Your own templates</div><div class="bento-d">Output follows your existing FDD structure rather than imposing ours. Word, Excel and PDF.</div></div></div><div class="bento-tile bento-w2"><div class="bento-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2z"/><path d="M4 17a2 2 0 0 1 2-2h12"/><path d="M9 7h5"/></svg></div><div class="bento-body"><div class="bento-h">Verified role and report catalogue</div><div class="bento-d">Role and report references resolve against a verified catalogue, so the document never cites an Oracle report that does not exist.</div></div></div><div class="bento-tile bento-w2 has-viz"><div class="bento-viz"><svg class="vz" viewBox="0 0 320 150" aria-hidden="true">
+<rect class="f l" x="14" y="14" width="292" height="122" rx="5"/>
+<path class="l" d="M14 38h292M110 14v122M210 14v122"/>
+<text class="tk" x="26" y="30">Setting</text><text class="tk" x="122" y="30">Workbook</text><text class="tk" x="222" y="30">Pattern</text>
+<path class="l" d="M26 56h60M122 56h60M222 56h56M26 78h52M122 78h66M222 78h60"/>
+<rect class="fr" x="15" y="89" width="290" height="24"/><path class="r" d="M15 89h290M15 113h290"/>
+<path class="r w3" d="M26 101h56M122 101h48"/><circle class="r" cx="234" cy="101" r="7"/><path class="r" d="M234 97v4M234 104.5v.5"/><text class="tr" x="248" y="105">Gap</text>
+<path class="l" d="M26 124h44M122 124h60M222 124h50"/></svg></div><div class="bento-body"><div class="bento-h">Gap flagging</div><div class="bento-d">Anything the requirements did not answer is marked for an SME instead of being filled in plausibly.</div></div></div></div>
   </div>
 </section>
 
 <section class="offer-zone" style="background:var(--gray-bg)">
   <div class="section-inner">
-    <div class="zone-head"><div class="section-eyebrow">The part that matters</div><h2>The SME reviews, rather than redrafts</h2></div>
-    <p class="prose">The difference is not that a document appears faster. It is where your SME enters the process. Reviewing a structured draft that already cites its requirements is a different job from writing one from a blank page, and it is the job SMEs are actually scarce for.</p>
-    <p class="prose">Output formats are Word, Excel and PDF, on your own templates. Role and report references are resolved against a verified catalogue rather than generated, so the document does not cite an Oracle report that does not exist.</p>
+    <div class="split"><div class="split-h"><h2>The SME reviews, rather than redrafts</h2></div><div class="split-body"><p class="prose">The difference is not that a document appears faster. It is where your SME enters the process. Reviewing a structured draft that already cites its requirements is a different job from writing one from a blank page, and it is the job SMEs are actually scarce for.</p>
+    <p class="prose">Output formats are Word, Excel and PDF, on your own templates. Role and report references are resolved against a verified catalogue rather than generated, so the document does not cite an Oracle report that does not exist.</p></div></div>
   </div>
 </section>
 
 <section class="proof-band">
   <div class="section-inner">
-    <div class="proof-label">In practice</div>
     <div class="proof-grid">
       <div class="proof-item">
+        <div class="proof-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/></svg></div>
         <div class="proof-h">Built on delivery work, not a lab</div>
         <p>The platform was built by the same InfoBeans Oracle practice that runs Fusion implementations. Every automation in the library came out of a real project before it was offered to anyone else.</p>
       </div>
       <div class="proof-item">
+        <div class="proof-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></div>
         <div class="proof-h">Running against live Fusion environments</div>
         <p>Not a prototype against sample data. The screens and figures on this site come from our own implementation projects, executing against real Fusion instances in approved test environments.</p>
       </div>
       <div class="proof-item">
+        <div class="proof-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></div>
         <div class="proof-h">Judge it on your own release</div>
         <p>We would rather run it on your release notes than show you a canned demo. You will see what it flags, what it misses, and where it stops and asks a human.</p>
       </div>
@@ -121,8 +144,8 @@
 
 <section class="sec-teaser">
   <div class="section-inner sec-teaser-inner">
+    <div class="sec-teaser-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
     <div>
-      <div class="spec-label">Before your security team asks</div>
       <h3 class="sec-teaser-h">Nothing runs against production, and a human signs off in four places.</h3>
       <p class="sec-teaser-p">Choice of model provider including Oracle's own OCI Generative AI, so document text can stay inside your tenancy. Execution is scoped to a test environment you approve explicitly.</p>
     </div>
@@ -189,4 +212,4 @@
 </footer>
 </body>
 </html>
-<script src="../assets/nav.js?v=20260924o"></script>
+<script src="../assets/nav.js?v=20260925j"></script>

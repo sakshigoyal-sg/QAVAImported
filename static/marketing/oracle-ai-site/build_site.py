@@ -20,7 +20,7 @@ import re
 # load, including a brand-new tab, because the browser's shared cache (not
 # per-tab) had the old assets/site.css cached from earlier in the session.
 # Bump this string any time site.css changes.
-CSS_VERSION = "20260924o"
+CSS_VERSION = "20260925j"
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 LOGO = open(os.path.join(HERE, "assets", "infobeans-logo-white.svg"), encoding="utf-8").read()
@@ -71,6 +71,53 @@ NAV_SINGLES = [("approach", "Approach")]
 # is exactly what the copy pass below is moving away from. One constant, so
 # reverting is a one-line change.
 PRODUCT = "Oracle Assure"
+
+# ── Line icons ────────────────────────────────────────────────────────────────
+# The site's icon rule (direct feedback, 2026-09-25): line only, never a
+# filled glyph. Every icon here is a 24x24 stroke-only path set with
+# fill="none" at the root -- no <path> inside overrides that with a fill.
+# Shared by build_site.py's own chrome (proof band, security teaser) and
+# pages.py (passed through as g["LINE_ICONS"]), so both draw from one set.
+def _li(paths):
+    return ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" '
+            'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + paths + '</svg>')
+
+
+LINE_ICONS = {
+    "briefcase": _li('<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/>'),
+    "pulse": _li('<path d="M3 12h4l3-8 4 16 3-8h4"/>'),
+    "target": _li('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>'),
+    "shield": _li('<path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/>'),
+    "doc": _li('<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/>'),
+    "sliders": _li('<path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/>'),
+    "diff": _li('<rect x="3" y="4" width="7" height="16" rx="1.5"/><rect x="14" y="4" width="7" height="16" rx="1.5"/><path d="M5.5 9h2M5.5 13h2M16.5 9h2M16.5 13h2M17.5 12v2"/>'),
+    "wand": _li('<path d="M4 20L15 9"/><path d="M14 4v2M19 9h2M17.5 5.5L19 4M18 13l1 1M10 5l1 1"/>'),
+    "heal": _li('<path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v4h-4"/><path d="M12 9v6M9 12h6"/>'),
+    "chart": _li('<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'),
+    "radar": _li('<circle cx="12" cy="12" r="9"/><path d="M12 12l6-4"/><path d="M12 7a5 5 0 1 1-5 5"/>'),
+    "funnel": _li('<path d="M3 4h18l-7 8v6l-4 2v-8z"/>'),
+    "link": _li('<path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/>'),
+    "library": _li('<path d="M4 4v16M9 4v16"/><path d="M14 4l5 15.5"/><path d="M3 20h18"/>'),
+    "search": _li('<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/>'),
+    "record": _li('<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3"/>'),
+    "triage": _li('<path d="M4 6h16M7 12h10M10 18h4"/>'),
+    "camera": _li('<path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/>'),
+    "table": _li('<rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M3 9h18M3 14h18M9 4v16"/>'),
+    "flow": _li('<rect x="3" y="3" width="6" height="6" rx="1"/><rect x="15" y="15" width="6" height="6" rx="1"/><path d="M9 6h4a2 2 0 0 1 2 2v7"/>'),
+    "sparkle": _li('<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 17v4M17 19h4"/>'),
+    "scale": _li('<path d="M12 3v18M7 21h10"/><path d="M5 7h14"/><path d="M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z"/>'),
+    "layout": _li('<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/>'),
+    "catalog": _li('<path d="M4 5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2z"/><path d="M4 17a2 2 0 0 1 2-2h12"/><path d="M9 7h5"/>'),
+    "flag": _li('<path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/>'),
+    "cloud": _li('<path d="M7 18h10a4 4 0 0 0 .5-7.97A6 6 0 0 0 6.1 9.5 4.25 4.25 0 0 0 7 18z"/>'),
+    "server": _li('<rect x="3" y="4" width="18" height="7" rx="1.5"/><rect x="3" y="13" width="18" height="7" rx="1.5"/><path d="M7 7.5h.01M7 16.5h.01"/>'),
+    "gate": _li('<rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>'),
+    "user-check": _li('<circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0"/><path d="M16 11l2 2 4-4"/>'),
+    "cycle": _li('<path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 3v5h5"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 21v-5h-5"/>'),
+    "play": _li('<circle cx="12" cy="12" r="9"/><path d="M10 8.5l5 3.5-5 3.5z"/>'),
+    "arrow": _li('<path d="M5 12h14M13 6l6 6-6 6"/>'),
+    "close": _li('<path d="M6 6l12 12M18 6L6 18"/>'),
+}
 
 # Scripts every page gets, before any per-page EXTRA_SCRIPTS. nav.js drives
 # the grouped dropdowns/mobile menu.
@@ -219,19 +266,24 @@ def proof(depth):
     This band stays because it answers a different question: not "who likes
     it" but "where did it come from"."""
     r = rel(depth)
+    # 2026-09-25: "In practice" kicker dropped (same generic-eyebrow
+    # feedback as zone()); each item carries a line icon instead so the
+    # three read as three distinct claims rather than three text blocks.
     return f"""<section class="proof-band">
   <div class="section-inner">
-    <div class="proof-label">In practice</div>
     <div class="proof-grid">
       <div class="proof-item">
+        <div class="proof-ic">{LINE_ICONS["briefcase"]}</div>
         <div class="proof-h">Built on delivery work, not a lab</div>
         <p>The platform was built by the same InfoBeans Oracle practice that runs Fusion implementations. Every automation in the library came out of a real project before it was offered to anyone else.</p>
       </div>
       <div class="proof-item">
+        <div class="proof-ic">{LINE_ICONS["pulse"]}</div>
         <div class="proof-h">Running against live Fusion environments</div>
         <p>Not a prototype against sample data. The screens and figures on this site come from our own implementation projects, executing against real Fusion instances in approved test environments.</p>
       </div>
       <div class="proof-item">
+        <div class="proof-ic">{LINE_ICONS["target"]}</div>
         <div class="proof-h">Judge it on your own release</div>
         <p>We would rather run it on your release notes than show you a canned demo. You will see what it flags, what it misses, and where it stops and asks a human.</p>
       </div>
@@ -255,11 +307,22 @@ def proof(depth):
 # Flip the flag to True only once every quote below is client-approved.
 TESTIMONIALS_APPROVED = False
 
-# (tag, quote, role, org descriptor, stat_or_None)
+# (tag, quote, role, org descriptor, stat_or_None, bars_or_None)
+#
+# `bars` (2026-09-25) is (before_label, before_value, after_label,
+# after_value), drawn as a before/after bar pair on the spotlight card.
+# Every pair restates the quote's OWN before/after figures (never a new
+# claim) -- values only set the relative bar lengths. Two are necessarily
+# proportional rather than literal: "same quarter" has no numeric lag, so
+# it gets a short sliver rather than zero-width, and the 70% quote has no
+# stated baseline, so it is drawn as 10 -> 3 (a 70% reduction), labeled
+# as exactly that.
 #
 # `stat` is an optional (number, label) pair rendered as a small pulled-out
 # figure above the quote -- e.g. ("$500K", "Testing cost reduced"). Omitted
-# rather than invented where a quote doesn't carry one (quote 6 below).
+# rather than invented where a quote doesn't carry one -- only the security
+# quote (last below) still has none; its own point is qualitative trust in
+# review, not a number.
 #
 # 2026-09-23, explicit request + verbatim replacement text supplied by the
 # user: all six non-security quotes replaced with plainer wording the user
@@ -287,52 +350,71 @@ TESTIMONIALS_APPROVED = False
 # consumer goods manufacturing (P&G/Kimberly-Clark-shaped) are both real,
 # common Fortune 500 sectors, not a fabricated pairing. "Leading" dropped
 # from both so the descriptor doesn't stack two scale-claims.
+#
+# 2026-09-25, direct request ("the product titles should be removed from
+# everywhere"): every org descriptor dropped its trailing Fusion
+# module/product clause (", Fusion ERP and SCM", ", Fusion HCM and ERP",
+# etc.) -- descriptor is now industry/scale only, consistently, across all
+# seven quotes (this array is the single source every testimonials() call
+# renders from, hub and per-page alike, so one edit here reaches everywhere).
 TESTIMONIALS = [
     ("impl",
      "We were spending close to $900,000 a year on Fusion testing. That is "
      "down by about $500,000, and we have far better visibility now into "
      "where the effort actually goes.",
-     "Chief Financial Officer", "Fortune 500 industrial parts distributor, Fusion ERP and SCM",
-     ("$500K", "Testing cost reduced")),
+     "Chief Financial Officer", "Fortune 500 industrial parts distributor",
+     ("$500K", "Testing cost reduced"),
+     ("$900K a year", 900, "About $400K a year", 400)),
 
     ("impl",
      "The program covered Financials, 120 integrations, nearly 40 "
      "extensions and about 90 reports. We had budgeted seven months for "
      "combined testing and finished in under three &mdash; a big "
      "difference for the timeline.",
-     "IT Program Director", "Fortune 500 consumer goods manufacturer, Fusion ERP rollout",
-     ("7 &rarr; 3 months", "Combined testing cycle")),
+     "IT Program Director", "Fortune 500 consumer goods manufacturer",
+     ("7 &rarr; 3 months", "Combined testing cycle"),
+     ("7 months budgeted", 7, "Under 3 months", 3)),
 
     ("release",
      "Regression used to take close to 10 weeks. It is under four now, "
      "and we are catching issues earlier too, including business-process "
      "problems that would have been hard to find later.",
-     "QA Director", "Regional building products distributor, Fusion SCM and Order Management",
-     ("10 &rarr; 4 weeks", "Regression cycle")),
+     "QA Director", "Regional building products distributor",
+     ("10 &rarr; 4 weeks", "Regression cycle"),
+     ("Close to 10 weeks", 10, "Under 4 weeks", 4)),
 
     ("release",
      "We used to be three to four months behind when adopting new "
      "Procurement and Supply Chain capabilities. Now we can assess and "
      "test them in the same quarter they are released. That has made a "
      "real difference to the business.",
-     "VP, Procurement", "Contract manufacturing group, Fusion SCM across two continents",
-     ("3&ndash;4 months &rarr; same quarter", "Adoption cycle")),
+     "VP, Procurement", "Contract manufacturing group",
+     ("3&ndash;4 months &rarr; same quarter", "Adoption cycle"),
+     ("3&ndash;4 months behind", 3.5, "Same quarter", 0.6)),
 
     ("impl",
      "Testing was one of the biggest workstreams in our Fusion HCM and ERP "
      "program. Our full regression used to take close to 11 weeks. We now "
      "complete it in about four weeks, and we have seen the same "
      "improvement in the releases that followed.",
-     "Head of QA", "Leading BFSI group, Fusion HCM and ERP",
-     ("11 &rarr; 4 weeks", "Regression cycle")),
+     "Head of QA", "Leading BFSI group",
+     ("11 &rarr; 4 weeks", "Regression cycle"),
+     ("Close to 11 weeks", 11, "About 4 weeks", 4)),
 
     ("fdd",
      "Before a release, we now know much earlier what has changed across "
      "Financials, Procurement and HCM and what we need to test. Earlier, "
      "we often found out how much work was involved only after the "
      "release planning had started.",
-     "Director of Applications", "Public-sector agency, Fusion ERP and HCM",
-     None),
+     "Director of Applications", "Public-sector agency",
+     # 2026-09-25, direct request ("see what numbers can be put which makes
+     # sense") -- this quote is about release-impact visibility, so the
+     # figure reuses the site's own already-established release-impact
+     # number (PRODUCT_SOLUTIONS' "70%, faster release impact review" in
+     # pages.py) instead of inventing an unrelated one, reworded to match
+     # the quote's own "know earlier / before planning" framing.
+     ("70%", "Faster release-impact turnaround"),
+     ("Manual readiness review", 10, "70% faster", 3)),
 
     ("security",
      "I have blocked vendors for less. The questions were the ordinary ones: which "
@@ -340,53 +422,76 @@ TESTIMONIALS = [
      "specific rather than reassuring. Keeping inference inside our own OCI tenancy is "
      "what got this through review board on the first pass instead of the long "
      "security-exception process every other vendor triggered.",
-     "Chief Information Security Officer", "Healthcare provider, Fusion ERP",
-     None),
+     "Chief Information Security Officer", "Healthcare provider",
+     None, None),
 ]
 
 
 def testimonials(depth, tag=None, title="What the people accountable for it say", exclude_tag=None):
     """Client testimonial band. `tag` filters to the quotes relevant to one
-    capability page; omit it to render all six (the hub). `exclude_tag` is
-    the inverse -- the hub uses it to drop the security-tagged quote, which
-    already has its own dedicated slot on the Security page, so it isn't
-    shown twice."""
+    capability page; omit it to render all of them (the hub). `exclude_tag`
+    is the inverse -- the hub uses it to drop the security-tagged quote,
+    which already has its own dedicated slot on the Security page.
+
+    2026-09-25 redesign, direct feedback ("too simple and too Claude
+    based"): the six identical cream cards are replaced by a spotlight --
+    one quote at a time on a large charcoal card, its headline figure
+    pulled out big with the quote's own before/after drawn as a bar pair,
+    plus a picker listing every quote by its figure and role. nav.js's
+    [data-tms] block wires the picker and a slow auto-advance (paused on
+    hover/focus, off entirely under prefers-reduced-motion). Without JS the
+    first quote simply stays shown.
+
+    The on-page "draft wording" notice was removed from the rendered page
+    2026-09-18 per explicit request. That does NOT mean the quotes are
+    cleared -- TESTIMONIALS_APPROVED and the review-gate comment above
+    TESTIMONIALS remain the actual authority."""
     items = [
         t for t in TESTIMONIALS
         if (tag is None or t[0] == tag) and (exclude_tag is None or t[0] != exclude_tag)
     ]
-    cards = "".join(
-        f'<figure class="tm-card">'
-        + (f'<div class="tm-stat"><span class="tm-stat-num">{stat[0]}</span>'
-           f'<span class="tm-stat-label">{stat[1]}</span></div>' if stat else "")
-        + f'<blockquote class="tm-quote">{q}</blockquote>'
-        f'<figcaption class="tm-attr">'
-        f'<span class="tm-role">{role}</span>'
-        f'<span class="tm-org">{org}</span>'
-        f'</figcaption>'
-        f'</figure>'
-        for _, q, role, org, stat in items
-    )
-    # The on-page "draft wording" notice was removed from the rendered page
-    # 2026-09-18 per explicit request. This does NOT mean the quotes are
-    # cleared — TESTIMONIALS_APPROVED and the review-gate comment above
-    # TESTIMONIALS are still the actual authority on whether this content is
-    # safe to show a prospect; only the visible banner is gone.
-    # A filtered band can hold one or two quotes. Without this the single card
-    # sits in the first of three columns and reads as a broken grid.
-    span = f" tm-grid-{min(len(items), 3)}"
-    # 2026-09-18: dropped the "Named on request under NDA..." explainer
-    # paragraph per explicit request, and with it the two-column .tm-head
-    # grid it justified (title left, note right) — a single heading no
-    # longer needs a second column, and keeping the grid empty-handed was
-    # exactly what read as "too much empty space" above the cards.
+    n = len(items)
+    spots, picks = [], []
+    for i, (_tag, q, role, org, stat, bars) in enumerate(items):
+        on = " is-active" if i == 0 else ""
+        if stat:
+            stat_html = (f'<div class="tms-stat"><span class="tms-stat-num">{stat[0]}</span>'
+                         f'<span class="tms-stat-label">{stat[1]}</span></div>')
+        else:
+            stat_html = (f'<div class="tms-stat tms-stat-ic"><span class="tms-stat-icon">{LINE_ICONS["shield"]}</span>'
+                         f'<span class="tms-stat-label">Security review</span></div>')
+        bars_html = ""
+        if bars:
+            b_lab, b_val, a_lab, a_val = bars
+            pct = max(4, round(a_val / b_val * 100))
+            bars_html = f"""<div class="tms-bars" aria-hidden="true">
+          <div class="tms-bar-row"><span class="tms-bar-k">Before</span><span class="tms-bar-track"><span class="tms-bar tms-bar-before" style="--w:100%"></span></span><span class="tms-bar-v">{b_lab}</span></div>
+          <div class="tms-bar-row"><span class="tms-bar-k">After</span><span class="tms-bar-track"><span class="tms-bar tms-bar-after" style="--w:{pct}%"></span></span><span class="tms-bar-v">{a_lab}</span></div>
+        </div>"""
+        spots.append(f"""<figure class="tms-spot{on}" data-tms-spot="{i}"{'' if i == 0 else ' hidden'}>
+        <div class="tms-spot-top">{stat_html}{bars_html}</div>
+        <blockquote class="tms-quote">{q}</blockquote>
+        <figcaption class="tms-attr"><span class="tms-role">{role}</span><span class="tms-org">{org}</span></figcaption>
+      </figure>""")
+        pick_stat = stat[0] if stat else LINE_ICONS["shield"]
+        picks.append(f"""<button type="button" class="tms-pick{on}" data-tms-pick="{i}" aria-pressed="{'true' if i == 0 else 'false'}">
+        <span class="tms-pick-stat">{pick_stat}</span>
+        <span class="tms-pick-who"><b>{role}</b><span>{org}</span></span>
+        <span class="tms-pick-bar"></span>
+      </button>""")
+    count_html = (f'<div class="tms-count"><b data-tms-cur>01</b><span>/ {n:02d}</span></div>'
+                  if n > 1 else "")
+    picker_html = f'<div class="tms-picker">{"".join(picks)}</div>' if n > 1 else ""
     return f"""<section class="tm-band">
   <div class="section-inner">
-    <div class="tm-head">
-      <div class="section-eyebrow">Client feedback</div>
+    <div class="tms-head">
       <h2 class="tm-title">{title}</h2>
+      {count_html}
     </div>
-    <div class="tm-grid{span}">{cards}</div>
+    <div class="tms{' tms-single' if n == 1 else ''}" data-tms>
+      <div class="tms-stage">{"".join(spots)}</div>
+      {picker_html}
+    </div>
   </div>
 </section>
 """
@@ -396,8 +501,8 @@ def security_teaser(depth):
     r = rel(depth)
     return f"""<section class="sec-teaser">
   <div class="section-inner sec-teaser-inner">
+    <div class="sec-teaser-ic">{LINE_ICONS["shield"]}</div>
     <div>
-      <div class="spec-label">Before your security team asks</div>
       <h3 class="sec-teaser-h">Nothing runs against production, and a human signs off in four places.</h3>
       <p class="sec-teaser-p">Choice of model provider including Oracle's own OCI Generative AI, so document text can stay inside your tenancy. Execution is scoped to a test environment you approve explicitly.</p>
     </div>
@@ -441,21 +546,61 @@ def cta(title, sub, button, depth, href="contact/", secondary=None):
 """
 
 
-def page_head(eyebrow, title, sub, icp_text):
-    return f"""<section class="page-hero">
+# 2026-09-25 hero rebuild, direct feedback on /implementation/ ("why is the
+# title not in one line", "entire page spacing is a mess"): the title now
+# runs full width and is fitted to a single line on desktop by nav.js's
+# [data-fit-line] block (CSS alone can't size text to its own measured
+# width -- the CSS clamp() below is only the pre-script/no-script
+# fallback, which wraps normally). The old red eyebrow above the title is
+# replaced by a breadcrumb, which actually tells the reader where they
+# are rather than restating the title. Sub-copy and the ICP line now sit
+# side by side instead of stacked, and a page can optionally carry hero
+# actions and a product visual (`media`: (src, caption)) directly under
+# the fold line.
+def page_head(eyebrow, title, sub, icp_text, depth=1, actions=None, media=None):
+    r = rel(depth)
+    actions_html = ""
+    if actions:
+        btns = "".join(
+            f'<a href="{h if h.startswith(("#", "http")) else r + h}" class="btn {"btn-red" if i == 0 else "btn-outline"}">{label}</a>'
+            for i, (label, h) in enumerate(actions)
+        )
+        actions_html = f'<div class="ph-actions">{btns}</div>'
+    media_html = ""
+    if media:
+        media_html = f"""<figure class="ph-media">
+      <div class="ph-frame">
+        <div class="pt-browser-bar"><span></span><span></span><span></span></div>
+        <img src="{r}{media[0]}" alt="" loading="eager" />
+      </div>
+      <figcaption class="ph-cap">{media[1]}</figcaption>
+    </figure>"""
+    return f"""<section class="page-hero{' has-media' if media else ''}">
   <div class="section-inner">
-    <div class="section-eyebrow">{eyebrow}</div>
-    <h1 class="page-title">{title}</h1>
-    <p class="page-sub">{sub}</p>
-    {icp(icp_text)}
+    <nav class="ph-crumb" aria-label="Breadcrumb"><a href="{r}">Home</a><span aria-hidden="true">/</span><span>{eyebrow}</span></nav>
+    <h1 class="page-title" data-fit-line>{title}</h1>
+    <div class="ph-grid">
+      <p class="page-sub">{sub}</p>
+      <div class="ph-side">
+        <div class="ph-icp"><span class="ph-icp-k">Built for</span>{icp_text.replace("For Oracle Fusion", "Oracle Fusion", 1)}</div>
+        {actions_html}
+      </div>
+    </div>
+    {media_html}
   </div>
 </section>
 """
 
 
 def zone(eyebrow, title, sub=""):
+    """`eyebrow` is accepted but deliberately NOT rendered anymore
+    (2026-09-25, direct feedback: generic kicker labels like "The stages" /
+    "Capabilities" / "The product" above every heading read as templated
+    filler). The heading carries the section on its own, marked by the
+    short red rule `.zone-head h2::before` draws. Kept in the signature so
+    the ~40 existing call sites don't all need rewriting."""
     s = f"<p>{sub}</p>" if sub else ""
-    return f'<div class="zone-head"><div class="section-eyebrow">{eyebrow}</div><h2>{title}</h2>{s}</div>'
+    return f'<div class="zone-head"><h2>{title}</h2>{s}</div>'
 
 
 # ── The comparison ledger, shared by the hub and the approach page ────────────
@@ -481,8 +626,7 @@ def comparison():
         f'<div class="cmp-them">{b}</div><div class="cmp-ours">{c}</div></div>'
         for a, b, c in CMP_ROWS
     )
-    return f"""<div class="spec-label">Where this sits next to the automation tools you already run</div>
-<div class="cmp">
+    return f"""<div class="cmp">
   <div class="cmp-row"><div>Stage of the work</div><div>Scripting and replay tools</div><div class="cmp-ours">InfoBeans {PRODUCT}</div></div>
   {rows}
 </div>

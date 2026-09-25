@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@200;300;400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../assets/site.css?v=20260924o" />
+  <link rel="stylesheet" href="../assets/site.css?v=20260925j" />
 </head>
 <body>
 <nav class="nav">
@@ -38,16 +38,22 @@
 </nav>
 <section class="page-hero">
   <div class="section-inner">
-    <div class="section-eyebrow">Security &amp; Architecture</div>
-    <h1 class="page-title">What the platform is allowed to touch</h1>
-    <p class="page-sub">The questions a technical evaluator asks before a demo, answered here rather than in the call.</p>
-    <div class="icp-line">For Oracle Fusion implementation, QA and release teams running SIT, UAT and quarterly regression across ERP, SCM, HCM and Transportation Management.</div>
+    <nav class="ph-crumb" aria-label="Breadcrumb"><a href="../">Home</a><span aria-hidden="true">/</span><span>Security &amp; Architecture</span></nav>
+    <h1 class="page-title" data-fit-line>What the platform is allowed to touch</h1>
+    <div class="ph-grid">
+      <p class="page-sub">The questions a technical evaluator asks before a demo, answered here rather than in the call.</p>
+      <div class="ph-side">
+        <div class="ph-icp"><span class="ph-icp-k">Built for</span>Oracle Fusion implementation, QA and release teams running SIT, UAT and quarterly regression across ERP, SCM, HCM and Transportation Management.</div>
+        
+      </div>
+    </div>
+    
   </div>
 </section>
 
 <section class="offer-zone">
   <div class="section-inner">
-    <div class="zone-head"><div class="section-eyebrow">Straight answers</div><h2>The six questions we get asked most</h2><p>Asked in roughly this order by every security reviewer so far.</p></div>
+    <div class="zone-head"><h2>The six questions we get asked most</h2><p>Asked in roughly this order by every security reviewer so far.</p></div>
     <div class="sec-ledger"><div class="sec-row"><div class="sec-num">01</div><div class="sec-q">Which model does the platform run on?</div><div class="sec-a">Configurable. The default is Anthropic Claude. The platform also supports OpenAI, Google Gemini, Groq, and Oracle's own OCI Generative AI service. If your compliance team needs the model to run inside your existing Oracle Cloud tenancy, that is a supported configuration rather than a custom build.</div></div><div class="sec-row"><div class="sec-num">02</div><div class="sec-q">Where does our data go?</div><div class="sec-a">It depends on the provider you pick. On OCI Generative AI, extracted document text and test artifacts stay inside your OCI compartment. On any other provider, what leaves is extracted text only: release notes, requirements, test metadata. There is no live connection to production data in either case.</div></div><div class="sec-row"><div class="sec-num">03</div><div class="sec-q">Does any of this ever touch production?</div><div class="sec-a">No. Execution is scoped to a test or sandbox environment you approve explicitly. There is no path from the platform to a production Fusion instance.</div></div><div class="sec-row"><div class="sec-num">04</div><div class="sec-q">Where does a human have to sign off?</div><div class="sec-a">Four places. An SME approves scope before generation. Anything classified as a submit, approve, or delete action needs explicit confirmation before it runs. A person reviews results before they count as release sign-off. And any locator or script the self-healing engine repairs is held for review before a later run is allowed to trust it.</div></div><div class="sec-row"><div class="sec-num">05</div><div class="sec-q">Are you SOC 2 or ISO certified?</div><div class="sec-a">Yes. InfoBeans holds current SOC 2 and ISO certification. For this platform specifically, the additional control worth knowing about is that it can run entirely inside your own OCI tenancy.</div></div><div class="sec-row"><div class="sec-num">06</div><div class="sec-q">What happens to a test case the platform is not sure about?</div><div class="sec-a">It is marked for review rather than guessed. The platform will not invent an Oracle navigation path or a module name it cannot resolve against its own grounded reference data. Unresolved items surface as gaps for an SME, which is the behaviour you want when the alternative is a confident wrong answer.</div></div></div>
     <p class="sec-foot">This describes how the platform is built today. For a due-diligence packet, ask and we will send the real document rather than leaving you to take a web page's word for it.</p>
   </div>
@@ -55,10 +61,10 @@
 
 <section class="offer-zone" style="background:var(--gray-bg)">
   <div class="section-inner">
-    <div class="zone-head"><div class="section-eyebrow">Deployment</div><h2>Two ways to run it</h2></div>
+    <div class="zone-head"><h2>Two ways to run it</h2></div>
     <div class="steps-grid two">
-      <div class="step-card"><div class="step-title">Inside your OCI tenancy</div><div class="step-desc">Model inference runs on Oracle's own OCI Generative AI service. Extracted document text and test artifacts stay inside your compartment. This is the configuration to choose when the data boundary is the deciding factor.</div></div>
-      <div class="step-card"><div class="step-title">InfoBeans-hosted</div><div class="step-desc">We run the platform and you choose the model provider. What leaves your environment is extracted text only: release notes, requirements and test metadata. Faster to start, and the usual choice for a pilot.</div></div>
+      <div class="step-card"><div class="step-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18h10a4 4 0 0 0 .5-7.97A6 6 0 0 0 6.1 9.5 4.25 4.25 0 0 0 7 18z"/></svg></div><div class="step-title">Inside your OCI tenancy</div><div class="step-desc">Model inference runs on Oracle's own OCI Generative AI service. Extracted document text and test artifacts stay inside your compartment. This is the configuration to choose when the data boundary is the deciding factor.</div></div>
+      <div class="step-card"><div class="step-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="1.5"/><rect x="3" y="13" width="18" height="7" rx="1.5"/><path d="M7 7.5h.01M7 16.5h.01"/></svg></div><div class="step-title">InfoBeans-hosted</div><div class="step-desc">We run the platform and you choose the model provider. What leaves your environment is extracted text only: release notes, requirements and test metadata. Faster to start, and the usual choice for a pilot.</div></div>
     </div>
   </div>
 </section>
@@ -66,27 +72,36 @@
 
 <section class="tm-band">
   <div class="section-inner">
-    <div class="tm-head">
-      <div class="section-eyebrow">Client feedback</div>
+    <div class="tms-head">
       <h2 class="tm-title">What security leadership says</h2>
+      
     </div>
-    <div class="tm-grid tm-grid-1"><figure class="tm-card"><blockquote class="tm-quote">I have blocked vendors for less. The questions were the ordinary ones: which model, where does our data sit, what can it reach. And the answers were specific rather than reassuring. Keeping inference inside our own OCI tenancy is what got this through review board on the first pass instead of the long security-exception process every other vendor triggered.</blockquote><figcaption class="tm-attr"><span class="tm-role">Chief Information Security Officer</span><span class="tm-org">Healthcare provider, Fusion ERP</span></figcaption></figure></div>
+    <div class="tms tms-single" data-tms>
+      <div class="tms-stage"><figure class="tms-spot is-active" data-tms-spot="0">
+        <div class="tms-spot-top"><div class="tms-stat tms-stat-ic"><span class="tms-stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><span class="tms-stat-label">Security review</span></div></div>
+        <blockquote class="tms-quote">I have blocked vendors for less. The questions were the ordinary ones: which model, where does our data sit, what can it reach. And the answers were specific rather than reassuring. Keeping inference inside our own OCI tenancy is what got this through review board on the first pass instead of the long security-exception process every other vendor triggered.</blockquote>
+        <figcaption class="tms-attr"><span class="tms-role">Chief Information Security Officer</span><span class="tms-org">Healthcare provider</span></figcaption>
+      </figure></div>
+      
+    </div>
   </div>
 </section>
 
 <section class="proof-band">
   <div class="section-inner">
-    <div class="proof-label">In practice</div>
     <div class="proof-grid">
       <div class="proof-item">
+        <div class="proof-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/></svg></div>
         <div class="proof-h">Built on delivery work, not a lab</div>
         <p>The platform was built by the same InfoBeans Oracle practice that runs Fusion implementations. Every automation in the library came out of a real project before it was offered to anyone else.</p>
       </div>
       <div class="proof-item">
+        <div class="proof-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></div>
         <div class="proof-h">Running against live Fusion environments</div>
         <p>Not a prototype against sample data. The screens and figures on this site come from our own implementation projects, executing against real Fusion instances in approved test environments.</p>
       </div>
       <div class="proof-item">
+        <div class="proof-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></div>
         <div class="proof-h">Judge it on your own release</div>
         <p>We would rather run it on your release notes than show you a canned demo. You will see what it flags, what it misses, and where it stops and asks a human.</p>
       </div>
@@ -152,4 +167,4 @@
 </footer>
 </body>
 </html>
-<script src="../assets/nav.js?v=20260924o"></script>
+<script src="../assets/nav.js?v=20260925j"></script>

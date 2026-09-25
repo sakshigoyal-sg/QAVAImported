@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --red:#ea1b3d; --red-dark:#c4162f; --red-bg:#fff0f3; --red-soft:#ffd0d8;
+  --ink:#2f2f39; --text:#373742; --text-2:#676775; --text-3:#9a9aa8;
+  --border:#e5e7eb; --border-soft:#f0f0f5;
+  --page:#f7f7fa; --white:#fff;
+  --green:#15803d; --green-bg:#e9f7ee;
+  --amber:#b45309; --amber-bg:#fef3c7;
+}
+body{font-family:'Lexend',-apple-system,sans-serif;background:var(--white);width:1760px;height:742px;display:flex;overflow:hidden;color:var(--text)}
+
+/* ── Sidebar (identical to the other product screens) ── */
+.side{width:252px;background:var(--ink);flex:0 0 252px;display:flex;flex-direction:column;padding:22px 0}
+.brand{padding:0 22px 26px;display:flex;align-items:center;gap:11px}
+.brand-mark{font-size:21px;font-weight:700;color:#fff;letter-spacing:-.02em}
+.brand-mark span{background:linear-gradient(90deg,#fff 0%,#fff 50%,var(--red) 50%,var(--red) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand-sub{font-size:8.5px;letter-spacing:.16em;color:rgba(255,255,255,.42);line-height:1.5;text-transform:uppercase;border-left:1px solid rgba(255,255,255,.16);padding-left:11px}
+.nav-grp{font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.3);padding:0 22px;margin:16px 0 7px;font-weight:600}
+.n{display:flex;align-items:center;gap:12px;padding:9px 22px;font-size:13.5px;color:rgba(255,255,255,.66);font-weight:300}
+.n.on{background:rgba(255,255,255,.07);color:#fff;font-weight:500;border-left:3px solid var(--red);padding-left:19px}
+.n i{width:15px;height:15px;border:1.4px solid currentColor;border-radius:3px;opacity:.75;flex:0 0 15px}
+.n.on i{border-color:var(--red);opacity:1}
+.side-foot{margin-top:auto;padding:16px 22px 0;border-top:1px solid rgba(255,255,255,.09);display:flex;align-items:center;gap:10px}
+.av{width:31px;height:31px;border-radius:50%;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600}
+.who{font-size:12.5px;color:#fff;font-weight:500;line-height:1.3}
+.who small{display:block;font-size:10.5px;color:rgba(255,255,255,.4);font-weight:300}
+
+/* ── Main ── */
+.main{flex:1;display:flex;flex-direction:column;background:var(--page);min-width:0}
+.top{height:58px;background:var(--white);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px;padding:0 26px;flex:0 0 58px}
+.sel{display:flex;align-items:center;gap:9px;border:1px solid var(--border);border-radius:4px;padding:7px 13px;font-size:12.5px;background:var(--white)}
+.sel b{font-weight:500;color:var(--text)}
+.sel em{font-style:normal;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--text-3);font-weight:600}
+.pill-ok{display:flex;align-items:center;gap:7px;border:1px solid #cfe9d8;background:var(--green-bg);color:var(--green);border-radius:4px;padding:7px 13px;font-size:12.5px;font-weight:500}
+.pill-live{display:flex;align-items:center;gap:7px;border:1px solid var(--red-soft);background:var(--red-bg);color:var(--red);border-radius:4px;padding:7px 13px;font-size:12.5px;font-weight:500}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--green)}
+.pill-live .dot{background:var(--red);box-shadow:0 0 0 3px rgba(234,27,61,.18)}
+.search{margin-left:auto;display:flex;align-items:center;justify-content:space-between;width:250px;border:1px solid var(--border);border-radius:4px;padding:7px 12px;font-size:12.5px;color:var(--text-3)}
+.kbd{font-size:10.5px;border:1px solid var(--border);border-radius:3px;padding:1px 5px;color:var(--text-3)}
+
+.body{padding:20px 30px;overflow:hidden;flex:1;display:flex;flex-direction:column;min-height:0}
+.eyebrow{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--red);font-weight:600}
+.h1row{display:flex;align-items:flex-end;justify-content:space-between;margin:6px 0 0}
+h1{font-size:27px;font-weight:600;letter-spacing:-.02em;color:var(--ink)}
+h1 small{font-size:14px;font-weight:300;color:var(--text-2);letter-spacing:0;margin-left:12px}
+.btns{display:flex;gap:9px}
+.btn{border-radius:3px;padding:9px 17px;font-size:13px;font-weight:500}
+.btn-r{background:var(--red);color:#fff}
+.btn-o{border:1px solid var(--border);color:var(--text-2);background:var(--white)}
+
+.panel{background:var(--white);border:1px solid var(--border);border-radius:5px;padding:16px 18px}
+.ph{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.ph b{font-size:14px;font-weight:600;color:var(--ink)}
+.ph a,.ph span{font-size:12px;color:var(--text-3);font-weight:400}
+.ph a{color:var(--red);font-weight:500}
+
+.split{display:grid;grid-template-columns:318px 1fr 372px;gap:14px;margin-top:14px;flex:1;min-height:0}
+
+/* ── Step list ── */
+.steps{padding:16px 0 8px}
+.steps .ph{padding:0 18px}
+.st{display:grid;grid-template-columns:24px 1fr auto;align-items:center;gap:11px;padding:0 18px;height:51px;border-top:1px solid var(--border-soft)}
+.st .nm{font-size:13.5px;color:var(--text);font-weight:400;line-height:1.25}
+.st .nm small{display:block;font-size:11px;color:var(--text-3);font-weight:300}
+.st .du{font-size:12px;color:var(--text-2);font-weight:400;font-variant-numeric:tabular-nums}
+.st.sel{background:var(--amber-bg);box-shadow:inset 3px 0 0 var(--amber)}
+.st.sel .nm small{color:var(--amber);font-weight:500}
+.st.fail .nm small{color:var(--red);font-weight:500}
+.st.run{background:var(--red-bg)}
+.st.run .nm{font-weight:500;color:var(--ink)}
+.st.run .du{color:var(--red);font-weight:600}
+.st.q .nm{color:var(--text-3)}
+
+/* ── Browser pane ── */
+.shot{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.chrome{height:40px;flex:0 0 40px;background:#f3f3f6;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px;padding:0 14px}
+.lights{display:flex;gap:6px}
+.lights i{width:10px;height:10px;border-radius:50%;border:1.3px solid #c4c4cf}
+.url{flex:1;background:var(--white);border:1px solid var(--border);border-radius:14px;height:25px;display:flex;align-items:center;gap:8px;padding:0 12px;font-size:11.5px;color:var(--text-2)}
+.cap-tag{font-size:10.5px;font-weight:600;color:var(--text-2);background:var(--white);border:1px solid var(--border);border-radius:3px;padding:3px 8px}
+.page{flex:1;background:#fbfaf8;position:relative;display:flex;flex-direction:column;min-height:0}
+/* simplified Redwood-style page chrome: warm neutral header band, pill buttons */
+.rw-bar{height:34px;background:#312d2a;display:flex;align-items:center;padding:0 18px;gap:10px}
+.rw-bar .logo{width:20px;height:12px;border:2px solid #fff;border-radius:6px;opacity:.9}
+.rw-bar span{font-size:12px;color:rgba(255,255,255,.85);font-weight:400}
+.rw-head{background:linear-gradient(180deg,#f1ece6 0%,#f7f4f0 100%);padding:16px 26px 14px;border-bottom:1px solid #e7e1d9;display:flex;align-items:flex-end;justify-content:space-between}
+.rw-head .crumb{font-size:11.5px;color:#6f6a64}
+.rw-head h2{font-size:21px;font-weight:600;color:#312d2a;letter-spacing:-.01em;margin-top:3px}
+.rw-btns{display:flex;gap:9px;position:relative}
+.rw-btn{border-radius:16px;padding:7px 16px;font-size:12.5px;font-weight:500;border:1px solid #cfc8bf;color:#312d2a;background:#fff}
+.rw-btn.pri{background:#312d2a;color:#fff;border-color:#312d2a}
+.target{position:absolute;right:-7px;top:-7px;width:94px;height:44px;border:2px dashed var(--red);border-radius:22px;box-shadow:0 0 0 4px rgba(234,27,61,.12)}
+.target-lab{position:absolute;right:-7px;top:44px;white-space:nowrap;background:var(--red);color:#fff;font-size:11px;font-weight:600;border-radius:3px;padding:3px 8px}
+.rw-body{padding:18px 26px;display:flex;flex-direction:column;gap:16px}
+.fields{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 22px}
+.f label{display:block;font-size:11px;color:#6f6a64;margin-bottom:5px}
+.f div{font-size:13px;color:#312d2a;border-bottom:1px solid #cfc8bf;padding:0 0 6px;font-weight:400}
+.lines{background:#fff;border:1px solid #e7e1d9;border-radius:6px;overflow:hidden}
+.lines .lh,.lines .lr{display:grid;grid-template-columns:36px 1fr 60px 94px 106px;padding:9px 14px;font-size:12.5px;color:#312d2a}
+.lines .lh{background:#f4f1ec;font-size:11px;color:#6f6a64;font-weight:500}
+.lines .lr{border-top:1px solid #efeae4}
+.lines .num{text-align:right;font-variant-numeric:tabular-nums}
+.lines .tot{display:flex;justify-content:flex-end;gap:18px;padding:10px 14px;border-top:1px solid #e7e1d9;font-size:13px;color:#312d2a}
+.lines .tot b{font-weight:600}
+.shot-foot{height:34px;flex:0 0 34px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 14px;font-size:11.5px;color:var(--text-2);background:var(--white)}
+
+/* ── Right column ── */
+.rcol{display:flex;flex-direction:column;gap:12px;min-height:0}
+.sum{display:flex;align-items:center;gap:16px;padding:14px 18px}
+.sum .k{font-size:10.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--text-3);font-weight:600}
+.sum .big{font-size:26px;font-weight:700;color:var(--ink);letter-spacing:-.02em;margin-top:2px}
+.sum .big span{font-size:15px;color:var(--text-3);font-weight:400}
+.sum .row{display:flex;gap:16px;margin-top:6px;font-size:12px;color:var(--text-2)}
+.sum .row b{color:var(--ink);font-weight:600}
+.heal{border-color:#f5d78e;padding:14px 18px}
+.hchip{display:inline-flex;align-items:center;gap:6px;background:var(--amber-bg);color:var(--amber);font-size:11px;font-weight:600;border-radius:20px;padding:3px 10px}
+.heal .ttl{font-size:14px;font-weight:600;color:var(--ink);margin-top:9px}
+.heal .ctx{font-size:11.5px;color:var(--text-2);font-weight:300;margin-top:1px}
+.loc{margin-top:9px;font-family:ui-monospace,Menlo,monospace;font-size:12px;border-radius:4px;padding:7px 10px;display:flex;gap:8px;align-items:center}
+.loc em{font-style:normal;font-family:'Lexend',sans-serif;font-size:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;width:30px;flex:0 0 30px}
+.loc.old{background:var(--border-soft);color:var(--text-2)}
+.loc.old s{text-decoration-color:var(--red);text-decoration-thickness:1.5px}
+.loc.new{background:var(--green-bg);color:var(--green);margin-top:6px}
+.conf{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:12px;color:var(--text-2)}
+.conf .t{flex:1;height:6px;border-radius:3px;background:var(--border-soft);overflow:hidden}
+.conf .t i{display:block;height:100%;width:96%;background:var(--green)}
+.conf b{color:var(--ink);font-weight:600}
+.hbtns{display:flex;gap:8px;margin-top:11px}
+.hbtns div{flex:1;text-align:center;border-radius:3px;padding:7px 0;font-size:12.5px;font-weight:500}
+.hbtns .ap{background:var(--ink);color:#fff}
+.hbtns .rj{border:1px solid var(--border);color:var(--text-2)}
+.tri{padding:14px 18px;flex:1}
+.tr{display:grid;grid-template-columns:96px 1fr 18px;align-items:center;gap:10px;margin-bottom:9px}
+.tr .k{font-size:12.5px;color:var(--text-2);font-weight:300}
+.tr .track{height:7px;border-radius:4px;background:var(--border-soft);overflow:hidden}
+.tr .track i{display:block;height:100%}
+.tr .v{font-size:12.5px;font-weight:600;color:var(--ink);text-align:right}
+</style>
+</head>
+<body>
+
+<div class="side">
+  <div class="brand">
+    <div class="brand-mark">Inf<span>o</span>Beans</div>
+    <div class="brand-sub">Oracle AI<br/>Assistant</div>
+  </div>
+  <div class="nav-grp">Implementation</div>
+  <div class="n"><i></i>Project Overview</div>
+  <div class="n"><i></i>Test Generation</div>
+  <div class="n"><i></i>Test Management</div>
+  <div class="n on"><i></i>Automation</div>
+  <div class="nav-grp">Release</div>
+  <div class="n"><i></i>Release Assurance</div>
+  <div class="n"><i></i>Impact Analysis</div>
+  <div class="nav-grp">Design</div>
+  <div class="n"><i></i>FDD Generation</div>
+  <div class="n"><i></i>Configuration Review</div>
+  <div class="n"><i></i>Process Map</div>
+  <div class="side-foot">
+    <div class="av">IA</div>
+    <div class="who">InfoBeans Admin<small>Test Lead</small></div>
+  </div>
+</div>
+
+<div class="main">
+  <div class="top">
+    <div class="sel"><em>Project</em><b>Oracle Finance Transformation</b></div>
+    <div class="sel"><em>Suite</em><b>P2P Regression &middot; SIT Cycle 2</b></div>
+    <div class="pill-live"><span class="dot"></span>Run #48 &middot; live</div>
+    <div class="pill-ok"><span class="dot"></span>Environment: SIT &middot; connected</div>
+    <div class="search"><span>Search pages and actions</span><span class="kbd">&#8984;K</span></div>
+  </div>
+
+  <div class="body">
+    <div class="eyebrow">Test Automation Run</div>
+    <div class="h1row">
+      <h1>P2P Regression &middot; SIT Cycle 2<small>Started 09:14 &middot; Chromium &middot; Buyer role</small></h1>
+      <div class="btns">
+        <div class="btn btn-o">Pause run</div>
+        <div class="btn btn-r">Stop run</div>
+      </div>
+    </div>
+
+    <div class="split">
+      <!-- Step list -->
+      <div class="panel steps">
+        <div class="ph"><b>Run steps</b><span>Procure-to-Pay</span></div>
+        <div class="st">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="#15803d" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="9"/><path d="M7 11.3l2.7 2.7L15 8.4"/></svg>
+          <div class="nm">Sign in as Buyer</div><div class="du">3.8s</div>
+        </div>
+        <div class="st">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="#15803d" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="9"/><path d="M7 11.3l2.7 2.7L15 8.4"/></svg>
+          <div class="nm">Create Requisition</div><div class="du">12.4s</div>
+        </div>
+        <div class="st">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="#15803d" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="9"/><path d="M7 11.3l2.7 2.7L15 8.4"/></svg>
+          <div class="nm">Approve Requisition</div><div class="du">6.1s</div>
+        </div>
+        <div class="st sel">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="#b45309" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="9"/><path d="M7.2 14.8l4.4-4.4"/><path d="M11.8 7.4a2.6 2.6 0 0 0 2.8 3.6l-1.1-1.1-.3-1.4 1.4.3 1.1 1.1"/></svg>
+          <div class="nm">Create Purchase Order<small>Healed &middot; held for review</small></div><div class="du">9.7s</div>
+        </div>
+        <div class="st">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="#15803d" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="9"/><path d="M7 11.3l2.7 2.7L15 8.4"/></svg>
+          <div class="nm">Approve Purchase Order</div><div class="du">5.2s</div>
+        </div>
+        <div class="st">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="#15803d" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="9"/><path d="M7 11.3l2.7 2.7L15 8.4"/></svg>
+          <div class="nm">Receive Goods</div><div class="du">8.9s</div>
+        </div>
+        <div class="st">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="#15803d" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="9"/><path d="M7 11.3l2.7 2.7L15 8.4"/></svg>
+          <div class="nm">Create Invoice</div><div class="du">10.3s</div>
+        </div>
+        <div class="st fail">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="#ea1b3d" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="9"/><path d="M8 8l6 6M14 8l-6 6"/></svg>
+          <div class="nm">Validate Invoice<small>Hold: price tolerance</small></div><div class="du">7.6s</div>
+        </div>
+        <div class="st run">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="#ea1b3d" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="9" stroke="#ffd0d8"/><path d="M11 2a9 9 0 0 1 9 9"/></svg>
+          <div class="nm">Create Payment</div><div class="du">0:04</div>
+        </div>
+        <div class="st q">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="#c4c4cf" stroke-width="1.7" stroke-dasharray="2.6 2.6"><circle cx="11" cy="11" r="9"/></svg>
+          <div class="nm">Confirm Payment Status</div><div class="du">&ndash;</div>
+        </div>
+      </div>
+
+      <!-- Browser screenshot pane -->
+      <div class="panel shot">
+        <div class="chrome">
+          <div class="lights"><i></i><i></i><i></i></div>
+          <div class="url">
+            <svg width="11" height="12" viewBox="0 0 11 12" fill="none" stroke="#9a9aa8" stroke-width="1.3"><rect x="1" y="5" width="9" height="6" rx="1"/><path d="M3 5V3.5a2.5 2.5 0 0 1 5 0V5"/></svg>
+            fusion-sit.example.com/fscmUI/redwood/purchase-orders/create
+          </div>
+          <div class="cap-tag">Step 4 evidence</div>
+        </div>
+        <div class="page">
+          <div class="rw-bar"><div class="logo"></div><span>Procurement</span></div>
+          <div class="rw-head">
+            <div>
+              <div class="crumb">Purchase Orders &rsaquo; Create</div>
+              <h2>Purchase Order PO-100482</h2>
+            </div>
+            <div class="rw-btns">
+              <div class="rw-btn">Cancel</div>
+              <div class="rw-btn">Save</div>
+              <div class="rw-btn pri">Submit</div>
+              <div class="target"></div>
+              <div class="target-lab">Target &middot; healed locator</div>
+            </div>
+          </div>
+          <div class="rw-body">
+            <div class="fields">
+              <div class="f"><label>Procurement BU</label><div>US1 Business Unit</div></div>
+              <div class="f"><label>Supplier</label><div>Acme Office Supplies</div></div>
+              <div class="f"><label>Supplier site</label><div>Main Office</div></div>
+              <div class="f"><label>Buyer</label><div>Procurement Buyer</div></div>
+              <div class="f"><label>Currency</label><div>USD</div></div>
+              <div class="f"><label>Requisition</label><div>REQ-20931</div></div>
+              <div class="f"><label>Ship-to location</label><div>HQ Receiving Dock</div></div>
+              <div class="f"><label>Need-by date</label><div>Oct 2, 2026</div></div>
+              <div class="f"><label>Payment terms</label><div>Net 30</div></div>
+            </div>
+            <div class="lines">
+              <div class="lh"><span>Line</span><span>Item</span><span class="num">Qty</span><span class="num">Price</span><span class="num">Amount</span></div>
+              <div class="lr"><span>1</span><span>Laptop, 14-inch</span><span class="num">25</span><span class="num">1,180.00</span><span class="num">29,500.00</span></div>
+              <div class="lr"><span>2</span><span>Docking station</span><span class="num">25</span><span class="num">210.00</span><span class="num">5,250.00</span></div>
+              <div class="lr"><span>3</span><span>Monitor, 27-inch</span><span class="num">25</span><span class="num">320.00</span><span class="num">8,000.00</span></div>
+              <div class="tot"><span>Total</span><b>42,750.00 USD</b></div>
+            </div>
+          </div>
+        </div>
+        <div class="shot-foot"><span>Captured 09:21:06 &middot; 1280 &times; 800</span><span>Step 4 of 10</span></div>
+      </div>
+
+      <!-- Right column -->
+      <div class="rcol">
+        <div class="panel sum">
+          <svg width="92" height="92" viewBox="0 0 140 140" style="flex:0 0 92px">
+            <circle cx="70" cy="70" r="56" fill="none" stroke="#f0f0f5" stroke-width="16"/>
+            <!-- circumference 351.86 ; passed 214/236 = 319.06 ; failed 9/236 = 13.42 -->
+            <circle cx="70" cy="70" r="56" fill="none" stroke="#15803d" stroke-width="16" stroke-dasharray="319.06 400" transform="rotate(-90 70 70)"/>
+            <circle cx="70" cy="70" r="56" fill="none" stroke="#ea1b3d" stroke-width="16" stroke-dasharray="13.42 400" stroke-dashoffset="-319.06" transform="rotate(-90 70 70)"/>
+            <text x="70" y="78" text-anchor="middle" font-family="Lexend" font-size="25" font-weight="700" fill="#2f2f39">91%</text>
+          </svg>
+          <div>
+            <div class="k">Passed</div>
+            <div class="big">214<span> / 236</span></div>
+            <div class="row"><span><b>9</b> failed</span><span><b>13</b> to go</span></div>
+            <div class="row"><span>Elapsed <b>38m 12s</b></span></div>
+          </div>
+        </div>
+
+        <div class="panel heal">
+          <span class="hchip">
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="6" cy="6" r="4.8"/><path d="M6 3.4V6l1.8 1.2"/></svg>
+            Self-healing proposal &middot; held for review
+          </span>
+          <div class="ttl">Submit button moved</div>
+          <div class="ctx">Step 4 &middot; Create Purchase Order</div>
+          <div class="loc old"><em>Old</em><s>#pt1:ap1:submitBtn</s></div>
+          <div class="loc new"><em>New</em>role=button[name="Submit"]</div>
+          <div class="conf"><span>Confidence</span><span class="t"><i></i></span><b>0.96</b></div>
+          <div class="hbtns"><div class="ap">Approve</div><div class="rj">Reject</div></div>
+        </div>
+
+        <div class="panel tri">
+          <div class="ph"><b>Failure triage</b><a>9 failures &rarr;</a></div>
+          <div class="tr"><span class="k">Functional</span><span class="track"><i style="width:100%;background:var(--red)"></i></span><span class="v">3</span></div>
+          <div class="tr"><span class="k">Config</span><span class="track"><i style="width:67%;background:#7c1fa8"></i></span><span class="v">2</span></div>
+          <div class="tr"><span class="k">Permissions</span><span class="track"><i style="width:33%;background:#4646a0"></i></span><span class="v">1</span></div>
+          <div class="tr"><span class="k">Integration</span><span class="track"><i style="width:67%;background:#0f766e"></i></span><span class="v">2</span></div>
+          <div class="tr" style="margin-bottom:0"><span class="k">Environment</span><span class="track"><i style="width:33%;background:var(--amber)"></i></span><span class="v">1</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

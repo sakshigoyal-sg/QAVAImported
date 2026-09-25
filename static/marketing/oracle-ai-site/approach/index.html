@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@200;300;400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../assets/site.css?v=20260924o" />
+  <link rel="stylesheet" href="../assets/site.css?v=20260925j" />
 </head>
 <body>
 <nav class="nav">
@@ -38,18 +38,23 @@
 </nav>
 <section class="page-hero">
   <div class="section-inner">
-    <div class="section-eyebrow">Approach</div>
-    <h1 class="page-title">How it works, and where it stops</h1>
-    <p class="page-sub">The useful question about an automated system is not what it can do unsupervised. It is what it refuses to do unsupervised, and whether it tells you when it is unsure.</p>
-    <div class="icp-line">For Oracle Fusion implementation, QA and release teams running SIT, UAT and quarterly regression across ERP, SCM, HCM and Transportation Management.</div>
+    <nav class="ph-crumb" aria-label="Breadcrumb"><a href="../">Home</a><span aria-hidden="true">/</span><span>Approach</span></nav>
+    <h1 class="page-title" data-fit-line>How it works, and where it stops</h1>
+    <div class="ph-grid">
+      <p class="page-sub">The useful question about an automated system is not what it can do unsupervised. It is what it refuses to do unsupervised, and whether it tells you when it is unsure.</p>
+      <div class="ph-side">
+        <div class="ph-icp"><span class="ph-icp-k">Built for</span>Oracle Fusion implementation, QA and release teams running SIT, UAT and quarterly regression across ERP, SCM, HCM and Transportation Management.</div>
+        
+      </div>
+    </div>
+    
   </div>
 </section>
 
 <section class="offer-zone">
   <div class="section-inner">
-    <div class="zone-head"><div class="section-eyebrow">Positioning</div><h2>One layer above the tools you already run</h2><p>The hub states this briefly. Here is the longer version, stage by stage.</p></div>
-    <div class="spec-label">Where this sits next to the automation tools you already run</div>
-<div class="cmp">
+    <div class="zone-head"><h2>One layer above the tools you already run</h2><p>The hub states this briefly. Here is the longer version, stage by stage.</p></div>
+    <div class="cmp">
   <div class="cmp-row"><div>Stage of the work</div><div>Scripting and replay tools</div><div class="cmp-ours">InfoBeans Oracle Assure</div></div>
   <div class="cmp-row"><div class="cmp-stage">Deciding what to test</div><div class="cmp-them">A test lead reads the release notes and picks the scope by hand.</div><div class="cmp-ours">The platform reads the same notes and ranks scope by risk to your configured modules.</div></div><div class="cmp-row"><div class="cmp-stage">Getting the scripts</div><div class="cmp-them">Someone records or writes each one, then maintains it.</div><div class="cmp-ours">Matching scripts come out of our Oracle automation library. Only the gaps get generated.</div></div><div class="cmp-row"><div class="cmp-stage">Running them</div><div class="cmp-them">Scheduled and watched. A broken locator stops the run until someone fixes it.</div><div class="cmp-ours">Runs unattended. The self-healing engine proposes a fix and holds it for review.</div></div><div class="cmp-row"><div class="cmp-stage">Reading the results</div><div class="cmp-them">A person opens the report and separates real failures from environment noise.</div><div class="cmp-ours">Failures are classified first. A person reviews the classification, not the raw log.</div></div>
 </div>
@@ -62,37 +67,38 @@
 
 <section class="offer-zone" style="background:var(--gray-bg)">
   <div class="section-inner">
-    <div class="zone-head"><div class="section-eyebrow">Plain answer</div><h2>Yes, there are language models in here</h2></div>
-    <p class="prose">We have deliberately stopped leading with that word, because "AI-powered" tells an Oracle architect nothing about whether the output can be trusted. So, plainly: language models do the reading and the drafting. They read release documents and requirements, and they draft test cases and FDD sections. Which model is your choice, including Oracle's own OCI Generative AI running inside your tenancy.</p>
-    <p class="prose">What they do <em>not</em> do is decide what counts as verified. Scope resolution, severity calibration, failure classification and execution are deterministic code working against governed reference data. A model proposes; the rules and the reference data constrain; a person signs off. That split is the whole design, and it is the reason the rest of this page can make specific promises instead of adjectives.</p>
+    <div class="split"><div class="split-h"><h2>Yes, there are language models in here</h2></div><div class="split-body"><p class="prose">We have deliberately stopped leading with that word, because "AI-powered" tells an Oracle architect nothing about whether the output can be trusted. So, plainly: language models do the reading and the drafting. They read release documents and requirements, and they draft test cases and FDD sections. Which model is your choice, including Oracle's own OCI Generative AI running inside your tenancy.</p>
+    <p class="prose">What they do <em>not</em> do is decide what counts as verified. Scope resolution, severity calibration, failure classification and execution are deterministic code working against governed reference data. A model proposes; the rules and the reference data constrain; a person signs off. That split is the whole design, and it is the reason the rest of this page can make specific promises instead of adjectives.</p></div></div>
   </div>
 </section>
 
 <section class="offer-zone">
   <div class="section-inner">
-    <div class="zone-head"><div class="section-eyebrow">Control</div><h2>The four places a human signs off</h2></div>
+    <div class="zone-head"><h2>The four places a human signs off</h2></div>
     <div class="steps-grid">
-      <div class="step-card"><div class="step-title">Before generation</div><div class="step-desc">An SME approves the scope the platform is about to work from.</div></div>
-      <div class="step-card"><div class="step-title">Before a sensitive action</div><div class="step-desc">Anything classified as submit, approve or delete requires explicit confirmation before it executes.</div></div>
-      <div class="step-card"><div class="step-title">Before sign-off</div><div class="step-desc">A person reviews results before they count toward release sign-off.</div></div>
-      <div class="step-card"><div class="step-title">Before a repair is trusted</div><div class="step-desc">A locator the self-healing engine repaired is held for review. A test cannot quietly return to a passing state.</div></div>
+      <div class="step-card"><div class="step-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0"/><path d="M16 11l2 2 4-4"/></svg></div><div class="step-title">Before generation</div><div class="step-desc">An SME approves the scope the platform is about to work from.</div></div>
+      <div class="step-card"><div class="step-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div><div class="step-title">Before a sensitive action</div><div class="step-desc">Anything classified as submit, approve or delete requires explicit confirmation before it executes.</div></div>
+      <div class="step-card"><div class="step-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div><div class="step-title">Before sign-off</div><div class="step-desc">A person reviews results before they count toward release sign-off.</div></div>
+      <div class="step-card"><div class="step-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v4h-4"/><path d="M12 9v6M9 12h6"/></svg></div><div class="step-title">Before a repair is trusted</div><div class="step-desc">A locator the self-healing engine repaired is held for review. A test cannot quietly return to a passing state.</div></div>
     </div>
   </div>
 </section>
 
 <section class="proof-band">
   <div class="section-inner">
-    <div class="proof-label">In practice</div>
     <div class="proof-grid">
       <div class="proof-item">
+        <div class="proof-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/></svg></div>
         <div class="proof-h">Built on delivery work, not a lab</div>
         <p>The platform was built by the same InfoBeans Oracle practice that runs Fusion implementations. Every automation in the library came out of a real project before it was offered to anyone else.</p>
       </div>
       <div class="proof-item">
+        <div class="proof-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></div>
         <div class="proof-h">Running against live Fusion environments</div>
         <p>Not a prototype against sample data. The screens and figures on this site come from our own implementation projects, executing against real Fusion instances in approved test environments.</p>
       </div>
       <div class="proof-item">
+        <div class="proof-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></div>
         <div class="proof-h">Judge it on your own release</div>
         <p>We would rather run it on your release notes than show you a canned demo. You will see what it flags, what it misses, and where it stops and asks a human.</p>
       </div>
@@ -103,8 +109,8 @@
 
 <section class="sec-teaser">
   <div class="section-inner sec-teaser-inner">
+    <div class="sec-teaser-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
     <div>
-      <div class="spec-label">Before your security team asks</div>
       <h3 class="sec-teaser-h">Nothing runs against production, and a human signs off in four places.</h3>
       <p class="sec-teaser-p">Choice of model provider including Oracle's own OCI Generative AI, so document text can stay inside your tenancy. Execution is scoped to a test environment you approve explicitly.</p>
     </div>
@@ -171,4 +177,4 @@
 </footer>
 </body>
 </html>
-<script src="../assets/nav.js?v=20260924o"></script>
+<script src="../assets/nav.js?v=20260925j"></script>
