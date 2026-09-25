@@ -2014,7 +2014,17 @@ app.add_middleware(
 async def add_security_headers(request: Request, call_next):
     response = await call_next(request)
     response.headers["X-Content-Type-Options"] = "nosniff"
-    response.headers["X-Frame-Options"] = "DENY"
+    # assets/videos/*.html (both at /assets/videos/... and the older
+    # /marketing/oracle-ai-site/assets/videos/... path) are self-contained
+    # animation bundles embedded via <iframe> inside the marketing site's
+    # own pages (product_tabs() in static/marketing/oracle-ai-site/pages.py).
+    # A blanket DENY blocks the browser from framing them at all, even
+    # same-origin -- SAMEORIGIN keeps every other route (and any
+    # cross-origin framing of these files) exactly as locked down as before.
+    if request.url.path.endswith(".html") and "/assets/videos/" in request.url.path:
+        response.headers["X-Frame-Options"] = "SAMEORIGIN"
+    else:
+        response.headers["X-Frame-Options"] = "DENY"
     response.headers["X-XSS-Protection"] = "1; mode=block"
     response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
     response.headers["Permissions-Policy"] = "geolocation=(), microphone=(), camera=()"
