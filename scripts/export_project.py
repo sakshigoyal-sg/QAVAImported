@@ -1,0 +1,236 @@
+#!/usr/bin/env python3
+"""Export one project's full footprint to a portable JSON file.
+
+Carries everything a deployed environment needs to render this project's
+dashboard, test cases, and automation history: the project/org identity,
+active executable test definitions, automation suites + membership,
+execution runs + steps, job history, and this project's Knowledge Graph
+entities/edges.
+
+Deliberately carries NO integer ids or numeric project_id/user_id values —
+only names, emails, and natural (UUID/TEXT) keys — so the file is portable
+across environments whose autoincrement ids differ. See
+scripts/import_project.py for the counterpart, and
+.claude/plans/crystalline-drifting-sloth.md for the full design rationale.
+
+Usage:
+    python3 scripts/export_project.py --project-id 230 --out project_230.json
+"""
+import argparse
+import asyncio
+import json
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).parent.parent))
+
+from dotenv import load_dotenv
+load_dotenv(Path(__file__).parent.parent / ".env")  # must precede core.settings' first import
+
+from core.database import init_db, get_project_by_id, get_user_by_id, DB_PATH
+from core.repository import DatabaseDomain, router as _repo
+import aiosqlite
+
+
+async def _user_email(cache: dict, user_id):
+    if user_id is None:
+        return None
+    if user_id not in cache:
+        u = await get_user_by_id(user_id)
+        cache[user_id] = u["email"] if u else None
+    return cache[user_id]
+
+
+async def export_project(project_id: int) -> dict:
+    await init_db()
+
+    project = await get_project_by_id(project_id)
+    if not project:
+        raise SystemExit(f"No project with id={project_id}")
+
+    user_cache: dict = {}
+    owner_email = await _user_email(user_cache, project["user_id"])
+    if not owner_email:
+        raise SystemExit(f"Project {project_id}'s owner user_id={project['user_id']} no longer exists")
+
+    org_name = None
+    if project.get("org_id") is not None:
+        async with _repo.connection(DatabaseDomain.IDENTITY) as conn:
+            conn.row_factory = aiosqlite.Row
+            async with conn.execute("SELECT name FROM organizations WHERE id=?", (project["org_id"],)) as cur:
+                row = await cur.fetchone()
+                org_name = row["name"] if row else None
+
+    print(f"[1/6] Project {project_id} ({project['name']!r}), owner {owner_email}, org {org_name!r}")
+
+    # ── executable_test_definitions (ACTIVE only — SUPERSEDED history isn't
+    # needed for the dashboard/current test list, and the reused import-side
+    # function (create_executable_test_definition) always assigns the next
+    # sequential version itself, so replaying old SUPERSEDED rows in order
+    # would just be re-deriving the same ACTIVE end state the long way). ──
+    test_defs = []
+    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
+        conn.row_factory = aiosqlite.Row
+        async with conn.execute(
+            "SELECT * FROM executable_test_definitions WHERE project_id=? AND status='ACTIVE'",
+            (project_id,),
+        ) as cur:
+            rows = await cur.fetchall()
+        old_id_to_key = {}
+        for r in rows:
+            d = dict(r)
+            approved_by_email = await _user_email(user_cache, d["approved_by"])
+            key = {"tc_entity_id": d["tc_entity_id"], "job_id": d["job_id"], "tc_id": d["tc_id"]}
+            old_id_to_key[d["id"]] = key
+            test_defs.append({
+                **key,
+                "steps": json.loads(d["steps_json"]),
+                "environment_binding": d["environment_binding"],
+                "approved_by_email": approved_by_email,
+                "force_fail_step": d["force_fail_step"],
+                "force_fail_message": d["force_fail_message"],
+            })
+    print(f"[2/6] {len(test_defs)} active executable test definitions")
+
+    # ── automation_suites + membership (by test-definition natural key) ──
+    suites = []
+    old_suite_id_to_name = {}
+    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
+        conn.row_factory = aiosqlite.Row
+        async with conn.execute(
+            "SELECT * FROM automation_suites WHERE project_id=?", (project_id,)
+        ) as cur:
+            suite_rows = await cur.fetchall()
+        for s in suite_rows:
+            old_suite_id_to_name[s["id"]] = s["name"]
+            async with conn.execute(
+                "SELECT test_definition_id FROM automation_suite_members WHERE suite_id=?",
+                (s["id"],),
+            ) as mcur:
+                member_ids = [m["test_definition_id"] for m in await mcur.fetchall()]
+            member_keys = [old_id_to_key[mid] for mid in member_ids if mid in old_id_to_key]
+            suites.append({
+                "name": s["name"],
+                "description": s["description"],
+                "scope_label": s["scope_label"],
+                "member_keys": member_keys,
+            })
+    print(f"[3/6] {len(suites)} automation suites")
+
+    # ── execution_runs + execution_steps ──
+    execution_runs = []
+    execution_steps = []
+    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
+        conn.row_factory = aiosqlite.Row
+        async with conn.execute(
+            "SELECT * FROM execution_runs WHERE project_id=?", (project_id,)
+        ) as cur:
+            run_rows = await cur.fetchall()
+        for r in run_rows:
+            d = dict(r)
+            triggered_by_email = await _user_email(user_cache, d["triggered_by"])
+            execution_runs.append({
+                "run_id": d["run_id"], "tc_entity_id": d["tc_entity_id"], "job_id": d["job_id"],
+                "tc_id": d["tc_id"], "environment": d["environment"], "oracle_release": d["oracle_release"],
+                "adapter": d["adapter"], "started_at": d["started_at"], "completed_at": d["completed_at"],
+                "overall_status": d["overall_status"], "triggered_by_email": triggered_by_email,
+                "data_context": json.loads(d["data_context_json"] or "{}"),
+                "page_url": d["page_url"], "observed_message": d["observed_message"],
+                "failure_classification": d["failure_classification"],
+                "failure_classification_source": d["failure_classification_source"],
+                "trace_path": d["trace_path"], "log_path": d["log_path"],
+                "suite_run_id": d["suite_run_id"],
+                "suite_name": old_suite_id_to_name.get(d["suite_id"]),
+                "release_phase": d["release_phase"],
+            })
+            async with conn.execute(
+                "SELECT * FROM execution_steps WHERE run_id=? ORDER BY step_no", (d["run_id"],)
+            ) as scur:
+                for st in await scur.fetchall():
+                    sd = dict(st)
+                    execution_steps.append({k: sd[k] for k in (
+                        "run_id", "step_no", "action", "target_description", "status",
+                        "started_at", "completed_at", "error_message", "screenshot_path", "page_url",
+                    )})
+    print(f"[4/6] {len(execution_runs)} execution runs, {len(execution_steps)} execution steps")
+
+    # ── job_history ──
+    job_history = []
+    async with _repo.connection(DatabaseDomain.JOBS) as conn:
+        conn.row_factory = aiosqlite.Row
+        async with conn.execute(
+            "SELECT * FROM job_history WHERE project_id=?", (project_id,)
+        ) as cur:
+            for r in await cur.fetchall():
+                d = dict(r)
+                user_email = await _user_email(user_cache, d["user_id"])
+                job_history.append({
+                    "job_id": d["job_id"], "user_email": user_email, "job_type": d["job_type"],
+                    "status": d["status"], "progress": d["progress"], "message": d["message"],
+                    "error": d["error"], "created_at": d["created_at"], "completed_at": d["completed_at"],
+                    "params": json.loads(d["params_json"] or "{}"), "stats": json.loads(d["stats_json"] or "{}"),
+                    "output_excel_path": d["output_excel_path"], "output_json_path": d["output_json_path"],
+                    "output_word_path": d["output_word_path"], "output_pdf_path": d["output_pdf_path"],
+                })
+    print(f"[5/6] {len(job_history)} job history rows")
+
+    # ── Knowledge Graph (kg_entities/kg_edges bypass the repository router
+    # entirely, same as core/knowledge_graph/graph.py itself — always SQLite). ──
+    kg_entities = []
+    kg_edges = []
+    async with aiosqlite.connect(str(DB_PATH)) as conn:
+        conn.row_factory = aiosqlite.Row
+        async with conn.execute(
+            "SELECT * FROM kg_entities WHERE project_id=?", (str(project_id),)
+        ) as cur:
+            for r in await cur.fetchall():
+                d = dict(r)
+                kg_entities.append({
+                    "id": d["id"], "type": d["type"], "name": d["name"],
+                    "props": json.loads(d["props_json"] or "{}"),
+                    "entity_scope": d["entity_scope"],
+                })
+        async with conn.execute(
+            "SELECT * FROM kg_edges WHERE edge_project_id=?", (str(project_id),)
+        ) as cur:
+            for r in await cur.fetchall():
+                d = dict(r)
+                kg_edges.append({
+                    "from_id": d["from_id"], "to_id": d["to_id"], "relation": d["relation"],
+                    "weight": d["weight"],
+                })
+    print(f"[6/6] {len(kg_entities)} knowledge-graph entities, {len(kg_edges)} edges")
+
+    import datetime
+    return {
+        "schema_version": "1.0",
+        "exported_at": datetime.datetime.utcnow().isoformat() + "Z",
+        "organization": {"name": org_name} if org_name else None,
+        "project": {
+            "name": project["name"], "client_name": project["client_name"],
+            "modules_scope": project["modules_scope"], "go_live_date": project["go_live_date"],
+            "status": project["status"], "owner_email": owner_email,
+        },
+        "executable_test_definitions": test_defs,
+        "automation_suites": suites,
+        "execution_runs": execution_runs,
+        "execution_steps": execution_steps,
+        "job_history": job_history,
+        "kg_entities": kg_entities,
+        "kg_edges": kg_edges,
+    }
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--project-id", type=int, required=True)
+    ap.add_argument("--out", required=True, help="Output JSON file path")
+    args = ap.parse_args()
+
+    bundle = asyncio.run(export_project(args.project_id))
+    Path(args.out).write_text(json.dumps(bundle, indent=2, default=str))
+    print(f"\nWrote {args.out}")
+
+
+if __name__ == "__main__":
+    main()

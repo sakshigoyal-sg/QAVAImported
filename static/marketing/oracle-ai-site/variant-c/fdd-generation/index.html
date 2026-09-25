@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow">
+  <title>FDD Generation | InfoBeans Fusion Assurance (draft variant)</title>
+  <meta name="description" content="Functional Design Document generation for Oracle Fusion, traceable to requirements and built on your own templates." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@200;300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../assets/site.css?v=20260918-c1" />
+</head>
+<body>
+<style>
+  section.offer-zone.hub-positioning { padding-top: 48px; }
+  section.offer-zone.hub-product { padding-top: 64px; }
+  .hub-product + .tm-band { padding-top: 48px; }
+
+  /* Remove the decorative red side/top rules the real site still carries
+     (sub-page hero left rule, capability-card top rule, comparison-table
+     "ours" column left rule) -- explicit request: they read as a generic
+     template accent, not something that means anything, the same reason
+     the testimonial card's red left border was dropped earlier. Removing
+     the rule alone would leave the padding it was making room for as dead
+     space, so each one drops its matching padding too instead of just
+     hiding the bar. */
+  .page-hero .section-inner::before { display: none; }
+  .page-hero .section-inner { padding-left: 0; }
+  .cap { border-top: none; }
+  .cmp-row > .cmp-ours::after { display: none; }
+  .cmp-row > .cmp-ours { padding-left: 0; }
+
+  /* Multi-screenshot gallery for "The product" -- 3 across on desktop,
+     stacked on narrow screens, each .shot-cap noting live vs. in-development
+     so a reader never mistakes an illustrative future screen for a shipped
+     feature. */
+  .shot-gallery {
+    margin-top: 26px; display: grid;
+    grid-template-columns: repeat(3, 1fr); gap: 20px;
+  }
+  .shot-gallery .shot { margin-top: 0; height: 100%; display: flex; flex-direction: column; }
+  .shot-gallery .shot img { flex: 1; object-fit: cover; }
+  @media (max-width: 900px) { .shot-gallery { grid-template-columns: 1fr; } }
+
+  /* The ICP line ("For Oracle Fusion implementation, QA and release teams
+     running...") on every sub-page hero was capped at max-width:86ch --
+     roughly 600px -- well short of the page's real ~1200px width, forcing
+     an awkward mid-sentence wrap ("...across ERP, / SCM, HCM...") for no
+     layout reason. The section it sits in is already width-constrained by
+     .section-inner; this cap was redundant on top of that. */
+  .icp-line { max-width: none; }
+</style>
+<nav class="nav">
+  <div class="nav-logo">
+    <a href="../../" style="display:flex;align-items:center;gap:16px;text-decoration:none;">
+      <img src="../../assets/infobeans-logo-white.svg" alt="InfoBeans" width="120" height="38" style="display:block;" />
+      <span class="nav-logo-tag"><span class="nav-logo-tag-accent">O</span>racle Assure</span>
+    </a>
+  </div>
+  <button type="button" class="nav-burger" data-nav-burger aria-expanded="false" aria-label="Open menu">
+    <span></span><span></span><span></span>
+  </button>
+  <div class="nav-links"><div class="nav-group" data-nav-group>
+      <button type="button" class="nav-link nav-group-btn is-active"
+              aria-expanded="false" aria-controls="navmenu-0">Solutions<svg class="nav-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+      <div class="nav-menu" id="navmenu-0"><a class="nav-menu-item" href="../../implementation/"><span class="nmi-t">Implementation Assurance</span><span class="nmi-d">Requirements, FDD, configuration and test coverage through to go-live.</span></a><a class="nav-menu-item" href="../implementation-testing/"><span class="nmi-t">Fusion Testing</span><span class="nmi-d">Unattended SIT, E2E and UAT with self-healing execution.</span></a><a class="nav-menu-item" href="../release-validation/"><span class="nmi-t">Quarterly Release Validation</span><span class="nmi-d">Every Oracle release read and mapped to the modules you run.</span></a><a class="nav-menu-item" href="../fdd-generation/"><span class="nmi-t">FDD Generation</span><span class="nmi-d">Requirements in, a structured first draft out, fully traceable.</span></a></div>
+    </div><div class="nav-group" data-nav-group>
+      <button type="button" class="nav-link nav-group-btn"
+              aria-expanded="false" aria-controls="navmenu-1">Resources<svg class="nav-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+      <div class="nav-menu" id="navmenu-1"><a class="nav-menu-item" href="../../case-studies/"><span class="nmi-t">Case Studies</span><span class="nmi-d">Three engagements with the baseline, the work and the result.</span></a><a class="nav-menu-item" href="../../resources/"><span class="nmi-t">Resources &amp; Documentation</span><span class="nmi-d">Sample FDD, release analysis and security pack, on request.</span></a><a class="nav-menu-item" href="../../roi-analysis/"><span class="nmi-t">ROI Analysis</span><span class="nmi-d">Testing effort and lifecycle cost, computed from your real scope.</span></a><a class="nav-menu-item" href="../../comparison/"><span class="nmi-t">Competitive Positioning</span><span class="nmi-d">Where this sits next to record-and-playback tools and test management platforms.</span></a></div>
+    </div><a href="../../approach/" class="nav-link">Approach</a></div>
+  <div class="nav-actions" style="display:flex;align-items:center;gap:10px;">
+    <a href="/app" class="btn btn-outline" style="padding:8px 18px;font-size:13.5px;">Sign In</a>
+    <a href="../../contact/" class="btn btn-red" style="padding:8px 18px;font-size:13.5px;">Talk to us</a>
+  </div>
+</nav>
+<section class="page-hero">
+  <div class="section-inner">
+    <div class="section-eyebrow">FDD Generation</div>
+    <h1 class="page-title">The same FDD, a review cycle instead of a drafting cycle</h1>
+    <p class="page-sub">A design document either starts as a blank page and gets filled in by hand, or it starts as a structured first draft that already cites the requirements it came from.</p>
+    <div class="icp-line">For Oracle Fusion implementation, QA and release teams running SIT, UAT and quarterly regression across ERP, SCM, HCM and Transportation Management.</div>
+  </div>
+</section>
+
+<section class="offer-zone">
+  <div class="section-inner">
+    <div class="zone-head"><div class="section-eyebrow">Both ways</div><h2>The same document, produced two ways</h2></div>
+    <div class="rail-stat" style="margin-bottom:22px;max-width:420px">
+      <div class="num">85%</div>
+      <div class="label">faster first FDD draft</div>
+    </div>
+    <div class="lane lane-old">
+      <div class="lane-tag">Manual, today</div>
+      <div class="lane-steps">
+        <span class="lane-step">Architect drafts the outline</span><span class="lane-sep">&rarr;</span>
+        <span class="lane-step">Business analyst fills in detail</span><span class="lane-sep">&rarr;</span>
+        <span class="lane-step">Business lead reviews and edits</span><span class="lane-sep">&rarr;</span>
+        <span class="lane-step">Drafts go back and forth</span>
+      </div>
+      <div class="lane-time">~2 weeks</div>
+    </div>
+    <div class="lane lane-new">
+      <div class="lane-tag">With the platform</div>
+      <div class="lane-steps">
+        <span class="lane-step">Generated structured first draft</span><span class="lane-sep">&rarr;</span>
+        <span class="lane-step">Traceability engine confirms full requirement coverage</span><span class="lane-sep">&rarr;</span>
+        <span class="lane-step">SME reviews the draft</span><span class="lane-sep">&rarr;</span>
+        <span class="lane-step">SME approves final version</span>
+      </div>
+      <div class="lane-time">~2 days</div>
+    </div>
+    <div class="modeled-note" style="text-align:left;margin-left:0">Around fourteen days of elapsed drafting time down to around two is the 85% above. Both figures are modeled against a representative document set, not a measured client outcome. <a href="../../resources/#methodology">See the methodology.</a></div>
+  </div>
+</section>
+
+<section class="offer-zone" style="background:var(--gray-bg)">
+  <div class="section-inner">
+    <div class="zone-head"><div class="section-eyebrow">Capabilities</div><h2>What is in the generator</h2><p>The same named-capability view as the other two offerings, so the three pages compare like for like.</p></div>
+    <div class="cap-grid">
+      <div class="cap"><div class="cap-h">Requirement traceability</div><div class="cap-d">Every section of the document links back to the requirement that produced it, so coverage gaps are visible rather than discovered at review.</div></div>
+      <div class="cap"><div class="cap-h">Your own templates</div><div class="cap-d">Output follows your existing FDD structure rather than imposing ours. Word, Excel and PDF.</div></div>
+      <div class="cap"><div class="cap-h">Verified role and report catalogue</div><div class="cap-d">Role and report references resolve against a verified catalogue, so the document never cites an Oracle report that does not exist.</div></div>
+      <div class="cap"><div class="cap-h">Gap flagging</div><div class="cap-d">Anything the requirements did not answer is marked for an SME instead of being filled in plausibly.</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="offer-zone" style="background:var(--gray-bg)">
+  <div class="section-inner">
+    <div class="zone-head"><div class="section-eyebrow">The part that matters</div><h2>The SME reviews, rather than redrafts</h2></div>
+    <p class="prose">The difference is not that a document appears faster. It is where your SME enters the process. Reviewing a structured draft that already cites its requirements is a different job from writing one from a blank page, and it is the job SMEs are actually scarce for.</p>
+    <p class="prose">Output formats are Word, Excel and PDF, on your own templates. Role and report references are resolved against a verified catalogue rather than generated, so the document does not cite an Oracle report that does not exist.</p>
+  </div>
+</section>
+
+<section class="proof-band">
+  <div class="section-inner">
+    <div class="proof-label">In practice</div>
+    <div class="proof-grid">
+      <div class="proof-item">
+        <div class="proof-h">Built on delivery work, not a lab</div>
+        <p>The platform was built by the same InfoBeans Oracle practice that runs Fusion implementations. Every automation in the library came out of a real project before it was offered to anyone else.</p>
+      </div>
+      <div class="proof-item">
+        <div class="proof-h">Running against live Fusion environments</div>
+        <p>Not a prototype against sample data. The screens and figures on this site come from our own implementation projects, executing against real Fusion instances in approved test environments.</p>
+      </div>
+      <div class="proof-item">
+        <div class="proof-h">Judge it on your own release</div>
+        <p>We would rather run it on your release notes than show you a canned demo. You will see what it flags, what it misses, and where it stops and asks a human.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec-teaser">
+  <div class="section-inner sec-teaser-inner">
+    <div>
+      <div class="spec-label">Before your security team asks</div>
+      <h3 class="sec-teaser-h">Nothing runs against production, and a human signs off in four places.</h3>
+      <p class="sec-teaser-p">Choice of model provider including Oracle's own OCI Generative AI, so document text can stay inside your tenancy. Execution is scoped to a test environment you approve explicitly.</p>
+    </div>
+    <div class="sec-teaser-cta">
+      <a href="../../security/" class="btn btn-outline-dark">Read the security detail</a>
+    </div>
+  </div>
+</section>
+
+
+<section class="cta-band">
+  <div class="cta-title">Give it a requirement set you have already written</div>
+  <div class="cta-sub">The fastest way to judge this is against an FDD your team produced by hand. Send one requirement set and compare the draft to what you wrote.</div>
+  <div class="cta-actions">
+    <a href="../../contact/" class="btn btn-red" style="padding:13px 30px;">Compare against your own FDD</a>
+    
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top footer-top-4">
+      <div>
+        <img src="../../assets/infobeans-logo-white.svg" alt="InfoBeans" height="22"
+             style="display:block;height:22px;width:auto;opacity:.85;margin-bottom:12px;" />
+        <div class="footer-brand-desc">A test assurance platform for Oracle Fusion, built by
+          <a href="https://infobeans.ai/" target="_blank" rel="noopener" style="color:rgba(255,255,255,.6);text-decoration:underline">InfoBeans</a>.
+          Implementation testing, quarterly release validation and FDD generation, run unattended and reviewed by your team.</div>
+      </div>
+      <div>
+        <div class="footer-col-title">Solutions</div>
+        <div class="footer-links">
+          <a href="../../implementation/">Implementation Assurance</a>
+          <a href="../implementation-testing/">Fusion Testing</a>
+          <a href="../release-validation/">Quarterly Release Validation</a>
+          <a href="../fdd-generation/">FDD Generation</a>
+          <a href="../../roi-analysis/">ROI Analysis</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Resources</div>
+        <div class="footer-links">
+          <a href="../../case-studies/">Case Studies</a>
+          <a href="../../resources/">Resources &amp; Documentation</a>
+          <a href="../../release-advisory/">26C Release Advisory</a>
+          <a href="../../resources/#methodology">How our figures are calculated</a>
+          <a href="../../security/">Security &amp; Architecture</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Company</div>
+        <div class="footer-links">
+          <a href="../../approach/">Our Approach</a>
+          <a href="../../contact/">Contact</a>
+          <a href="https://infobeans.ai/" target="_blank" rel="noopener">infobeans.ai</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 InfoBeans Technologies Ltd. All rights reserved.</span>
+      <span style="opacity:.6">SOC 2 and ISO certified. Certificates and scope available on request.</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

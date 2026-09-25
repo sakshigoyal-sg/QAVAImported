@@ -320,6 +320,10 @@ async def _run(preset: str, dry_run: bool) -> None:
     go_live_ts = now - 10 * DAY
     go_live_date = datetime.utcfromtimestamp(go_live_ts).strftime("%Y-%m-%d")
 
+    # Shared prefix for every preset: 26A baseline -> 26B full pre/post/fixed
+    # arc. This block is IDENTICAL for demo1 and demo2 — do not make it
+    # preset-conditional, so demo1's history never drifts from what it is
+    # today regardless of what demo2-only extension follows it.
     plan = [
         # 26A — prior cycle, long superseded. Only ever pre_release evidence
         # (it was fully retired before this project's current go-live).
@@ -340,14 +344,52 @@ async def _run(preset: str, dry_run: bool) -> None:
          "Validation message differs from the expected text following the release update."),
         ("26B post-release (after fixes)", full_suite, postfixed_members, RELEASE_B, "post_release", "UAT",
          now - 5 * DAY, [], ""),
-        # 26C — next quarter's upcoming release. Not live yet, so pre_release
-        # only — this is exactly what "upcoming" means: testing in progress
-        # ahead of a go-live that hasn't happened. Most recent + full pack,
-        # so this is also what sets the suite's "Last result".
-        ("26C pre-release testing (upcoming, in progress)", full_suite, upcoming_members, RELEASE_C,
-         "pre_release", "Test", now - 2 * DAY, upcoming_members[:n_fail_upcoming],
-         "Behavior differs from the prior release under this new build — under investigation."),
     ]
+
+    if preset == "demo2":
+        # demo2-only: 26C's own full GA arc (pre-release -> post-release
+        # issues -> post-release fixed), continuing chronologically after
+        # 26B's arc above. "26C post-release (after fixes)" is the final,
+        # most-recent wave — the latest completed state (no 26D run seeded;
+        # 26D is a forward-looking label only, never seeded execution
+        # history, per this journey's decisions). Failure rate on the 26C
+        # issues-wave is deliberately lower than 26B's equivalent wave (3%
+        # vs 5%) so the two-release trend reads as "getting more stable each
+        # cycle," not a flat repeat of the same story.
+        c_prerelease_members = full_members[: round(n * 0.99)]
+        c_postissues_members = full_members[: round(n * 0.995)]
+        c_postfixed_members = full_members  # matches suite total, latest state
+
+        n_fail_c_prerelease = max(1, round(len(c_prerelease_members) * 0.003))
+        n_fail_c_postrelease = max(3, round(len(c_postissues_members) * 0.03))
+        # Latest state is "much more stable," not statistically perfect — a
+        # 0-failure final wave read as internally inconsistent next to a
+        # non-zero "items need attention" count elsewhere on the dashboard.
+        # ~5% residual (explicit product direction, 2026-09-03) lands the
+        # final wave's pass rate at ~94-95%, not a suspiciously-clean 98%+.
+        n_fail_c_postfixed = max(10, round(len(c_postfixed_members) * 0.05))
+
+        plan += [
+            ("26C pre-release regression", full_suite, c_prerelease_members, RELEASE_C, "pre_release", "UAT",
+             now - 4 * DAY, c_prerelease_members[:n_fail_c_prerelease],
+             "Minor configuration mismatch — identified and resolved before go-live."),
+            ("26C post-release — issues identified", full_suite, c_postissues_members, RELEASE_C, "post_release", "UAT",
+             now - 3 * DAY, c_postissues_members[len(c_postissues_members) // 4:len(c_postissues_members) // 4 + n_fail_c_postrelease],
+             "Behavior differs from the prior release under this new build — identified post-release."),
+            ("26C post-release — validation after fixes", full_suite, c_postfixed_members, RELEASE_C, "post_release", "UAT",
+             now - 1 * DAY, c_postfixed_members[-n_fail_c_postfixed:],
+             "A small number of low-priority edge cases remain under investigation; core flows are verified stable."),
+        ]
+    else:
+        # Every other preset (demo1 today): unchanged from before this
+        # journey's work — 26C stays "upcoming, in progress," pre_release
+        # only, since it hasn't gone live for that project's story.
+        plan += [
+            ("26C pre-release testing (upcoming, in progress)", full_suite, upcoming_members, RELEASE_C,
+             "pre_release", "Test", now - 2 * DAY, upcoming_members[:n_fail_upcoming],
+             "Behavior differs from the prior release under this new build — under investigation."),
+        ]
+
     # scoped_suite is None only if the project has just one automation suite
     # (shouldn't happen post-reset_demo_presentation.py, but stay honest).
     plan = [wave for wave in plan if wave[1] is not None and wave[2]]
