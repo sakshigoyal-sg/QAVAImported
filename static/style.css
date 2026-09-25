@@ -2067,104 +2067,290 @@ details[open] .notify-summary::before { transform: rotate(90deg); }
 }
 
 /* ════════════════════════════════════════════════════════
-   AUTH OVERLAY
+   AUTH OVERLAY — sign-in screen
+   Matches the InfoBeans Oracle Assure marketing site
+   (static/marketing/oracle-ai-site/assets/site.css): Lexend, cream
+   surfaces, flat red CTA, 2px controls / 6px panels, line icons.
+   Every rule is prefixed with .auth-overlay so nothing here can leak
+   into the signed-in app (.field-input / .btn-primary are shared).
    ════════════════════════════════════════════════════════ */
 
 .auth-overlay {
+  --auth-cream:     #fff9ed;
+  --auth-cream-2:   #fbf1e0;
+  --auth-line:      #efe4d0;
+  --auth-border:    #e5e7eb;
+  --auth-red:       #ea1b3d;
+  --auth-red-dark:  #c4162f;
+  --auth-red-bg:    #fff0f3;
+  --auth-red-soft:  #ffd0d8;
+  --auth-text:      #373742;
+  --auth-text-2:    #676775;
+  --auth-charcoal:  #2f2f39;
+
   position: fixed;
   inset: 0;
   z-index: 9999;
-  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  background: var(--auth-cream);
+  color: var(--auth-text);
+  font-family: 'Lexend', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 300;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
 }
 
 .auth-overlay.hidden { display: none; }
 
-.auth-card {
-  background: #fff;
-  border-radius: 16px;
-  box-shadow: 0 24px 80px rgba(0,0,0,0.35);
-  padding: 36px 40px 40px;
-  width: 100%;
-  max-width: 420px;
+.auth-overlay .auth-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  min-height: 100%;
 }
 
-.auth-logo {
-  text-align: center;
-  margin-bottom: 28px;
-}
-
-.auth-logo-title {
-  font-size: 17px;
-  font-weight: 700;
-  color: #111827;
-  margin-top: 8px;
-}
-
-.auth-logo-sub {
-  font-size: 12px;
-  color: #9ca3af;
-  margin-top: 2px;
-}
-
-.auth-tabs {
+/* ── Left: product panel ── */
+.auth-overlay .auth-brand {
   display: flex;
-  gap: 6px;
-  margin-bottom: 24px;
-  background: #f3f4f6;
-  border-radius: 8px;
-  padding: 4px;
+  flex-direction: column;
+  justify-content: center;
+  gap: 32px;
+  padding: 56px clamp(40px, 6vw, 96px);
+  background: var(--auth-cream-2);
+  border-right: 1px solid var(--auth-line);
 }
 
-.auth-tab {
-  flex: 1;
-  padding: 8px;
-  border: none;
+.auth-overlay .auth-logo { display: flex; align-items: center; }
+.auth-overlay .auth-logo-mark { display: block; width: 132px; height: auto; }
+
+.auth-overlay .auth-brand-copy { max-width: 480px; }
+
+.auth-overlay .auth-brand-title {
+  font-size: clamp(30px, 3vw, 40px);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -.02em;
+  color: var(--auth-text);
+  margin: 0 0 14px;
+}
+
+.auth-overlay .auth-brand-lede {
+  font-size: 16px;
+  color: var(--auth-text-2);
+  line-height: 1.7;
+  margin: 0;
+}
+
+.auth-overlay .auth-points {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 16px;
+  max-width: 480px;
+}
+
+.auth-overlay .auth-points li {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--auth-text);
+  line-height: 1.55;
+}
+
+.auth-overlay .auth-point-icon {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  background: #fff;
+  border: 1px solid var(--auth-line);
   border-radius: 6px;
+  color: var(--auth-red);
+}
+.auth-overlay .auth-point-icon svg { width: 18px; height: 18px; }
+.auth-overlay .auth-points li > span:last-child { padding-top: 6px; }
+
+.auth-overlay .auth-brand-foot {
+  font-size: 12px;
+  color: var(--auth-text-2);
+  margin: 0;
+}
+
+/* ── Right: sign-in card ── */
+.auth-overlay .auth-main {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 56px 40px;
+}
+
+.auth-overlay .auth-card {
+  width: 100%;
+  max-width: 400px;
+  background: #fff;
+  border: 1px solid var(--auth-border);
+  border-radius: 6px;
+  box-shadow: 0 1px 2px rgba(47, 47, 57, .04);
+  padding: 36px 36px 28px;
+}
+
+.auth-overlay .auth-card-title {
+  font-size: 24px;
+  font-weight: 500;
+  letter-spacing: -.01em;
+  line-height: 1.25;
+  color: var(--auth-text);
+  margin: 0 0 6px;
+}
+
+.auth-overlay .auth-card-sub {
+  font-size: 14px;
+  color: var(--auth-text-2);
+  line-height: 1.55;
+  margin: 0 0 26px;
+}
+
+/* One tab left (register removed 2026-07-27) — a one-option switch is
+   noise, so the strip hides itself. It reappears if a second tab is added. */
+.auth-overlay .auth-tabs:has(> .auth-tab:only-child) { display: none; }
+
+.auth-overlay .auth-tabs {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 22px;
+  border-bottom: 1px solid var(--auth-border);
+}
+
+.auth-overlay .auth-tab {
+  flex: 1;
+  padding: 10px 8px;
+  margin-bottom: -1px;
+  border: none;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--auth-text-2);
+  cursor: pointer;
+}
+
+.auth-overlay .auth-tab.active {
+  color: var(--auth-text);
+  border-bottom-color: var(--auth-red);
+}
+
+.auth-overlay .auth-field { margin-bottom: 16px; }
+
+.auth-overlay .auth-label {
+  display: block;
   font-size: 13px;
   font-weight: 500;
-  cursor: pointer;
-  background: transparent;
-  color: #6b7280;
-  transition: all 0.15s;
+  color: var(--auth-text);
+  margin-bottom: 6px;
 }
 
-.auth-tab.active {
+.auth-overlay .field-input {
+  padding: 11px 14px;
+  border: 1px solid var(--auth-border);
+  border-radius: 2px;
   background: #fff;
-  color: #111827;
-  box-shadow: 0 1px 4px rgba(0,0,0,0.1);
-}
-
-.auth-field {
-  margin-bottom: 14px;
-}
-
-.auth-label {
-  display: block;
-  font-size: 12px;
-  font-weight: 600;
-  color: #374151;
-  margin-bottom: 5px;
-}
-
-.auth-error {
-  background: #fee2e2;
-  color: #991b1b;
-  border: 1px solid #fca5a5;
-  border-radius: 6px;
-  padding: 8px 12px;
-  font-size: 13px;
-  margin-bottom: 14px;
-}
-
-.auth-submit-btn {
-  width: 100%;
-  margin-top: 6px;
-  padding: 11px;
+  font-family: inherit;
   font-size: 14px;
+  font-weight: 300;
+  color: var(--auth-text);
+  transition: border-color .15s, box-shadow .15s;
+}
+.auth-overlay .field-input::placeholder { color: #9a9aa6; }
+.auth-overlay .field-input:hover { border-color: #d3d5da; }
+.auth-overlay .field-input:focus {
+  outline: none;
+  border-color: var(--auth-red);
+  box-shadow: 0 0 0 3px var(--auth-red-bg);
+}
+
+.auth-overlay .auth-error {
+  background: var(--auth-red-bg);
+  color: var(--auth-red-dark);
+  border: 1px solid var(--auth-red-soft);
+  border-radius: 2px;
+  padding: 10px 12px;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.5;
+  margin-bottom: 16px;
+}
+
+.auth-overlay .auth-submit-btn {
+  width: 100%;
+  justify-content: center;
+  margin-top: 4px;
+  padding: 12px 20px;
+  background: var(--auth-red);
+  border: 1px solid var(--auth-red);
+  border-radius: 2px;
+  font-family: inherit;
+  font-size: 14.5px;
+  font-weight: 500;
+  color: #fff;
+  transition: background-color .15s, border-color .15s;
+}
+.auth-overlay .auth-submit-btn:hover:not(:disabled) {
+  opacity: 1;
+  background: var(--auth-red-dark);
+  border-color: var(--auth-red-dark);
+}
+.auth-overlay .auth-submit-btn:focus-visible {
+  outline: 2px solid var(--auth-charcoal);
+  outline-offset: 2px;
+}
+.auth-overlay .auth-submit-btn:disabled { opacity: .55; }
+
+.auth-overlay .auth-note {
+  margin: 22px 0 0;
+  padding-top: 18px;
+  border-top: 1px solid var(--auth-border);
+  font-size: 12.5px;
+  color: var(--auth-text-2);
+  line-height: 1.55;
+}
+
+/* ── Tablet: tighten the split ── */
+@media (max-width: 1024px) {
+  .auth-overlay .auth-brand { padding: 48px 40px; gap: 28px; }
+  .auth-overlay .auth-main  { padding: 48px 28px; }
+}
+
+/* ── Phone: one column. Brand header → sign-in card → points, so the
+   form sits near the top instead of below three bullet points. ── */
+@media (max-width: 760px) {
+  .auth-overlay .auth-shell {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding: 28px 20px 32px;
+  }
+  .auth-overlay .auth-brand { display: contents; }
+  .auth-overlay .auth-logo       { order: 1; }
+  .auth-overlay .auth-brand-copy { order: 2; }
+  .auth-overlay .auth-main       { order: 3; padding: 0; }
+  .auth-overlay .auth-points     { order: 4; padding-top: 4px; }
+  .auth-overlay .auth-brand-foot { order: 5; }
+
+  .auth-overlay .auth-logo-mark   { width: 112px; }
+  .auth-overlay .auth-brand-title { font-size: 26px; margin-bottom: 8px; }
+  .auth-overlay .auth-brand-lede  { font-size: 14.5px; line-height: 1.6; }
+  .auth-overlay .auth-card { max-width: none; padding: 26px 20px 22px; }
+  .auth-overlay .auth-card-title { font-size: 22px; }
+  .auth-overlay .auth-card-sub   { margin-bottom: 20px; }
+  /* 16px stops iOS Safari zooming the page when an input takes focus. */
+  .auth-overlay .field-input { font-size: 16px; }
 }
 
 /* ── Sidebar user widget ─────────────────────────────── */
