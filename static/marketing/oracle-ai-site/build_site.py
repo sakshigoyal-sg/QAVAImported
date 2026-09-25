@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Builds the multi-page Oracle Assure marketing site into this folder.
+Builds the multi-page BeanOpsAI marketing site into this folder.
 
 Why a builder rather than eight hand-written files: the nav, the footer, the
 social-proof block and the security cross-link have to be identical on every
@@ -20,7 +20,7 @@ import re
 # load, including a brand-new tab, because the browser's shared cache (not
 # per-tab) had the old assets/site.css cached from earlier in the session.
 # Bump this string any time site.css changes.
-CSS_VERSION = "20260925ze"
+CSS_VERSION = "20260925zh"
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 LOGO = open(os.path.join(HERE, "assets", "infobeans-logo-white.svg"), encoding="utf-8").read()
@@ -47,7 +47,7 @@ NAV_GROUPS = [
         ("implementation", "Implementation Assurance",
          "Requirements, FDD, configuration and test coverage through to go live."),
         ("implementation-testing", "Fusion Testing",
-         "Unattended SIT, E2E and UAT with self-healing execution."),
+         "Unattended SIT, E2E and UAT with self healing execution."),
         ("release-validation", "Quarterly Release Validation",
          "Every Oracle release read and mapped to the modules you run."),
         ("fdd-generation", "FDD Generation",
@@ -59,7 +59,7 @@ NAV_GROUPS = [
         ("roi-analysis", "ROI Analysis",
          "Testing effort and lifecycle cost, computed from your real scope."),
         ("comparison", "Competitive Positioning",
-         "Where this sits next to record-and-playback tools and test management platforms."),
+         "Where this sits next to record and playback tools and test management platforms."),
     ]),
 ]
 NAV_SINGLES = [("approach", "Approach")]
@@ -68,7 +68,7 @@ NAV_SINGLES = [("approach", "Approach")]
 # changed because it put the site's most AI-forward words on every page, which
 # is exactly what the copy pass below is moving away from. One constant, so
 # reverting is a one-line change.
-PRODUCT = "Oracle Assure"
+PRODUCT = "BeanOpsAI"
 
 # ── Line icons ────────────────────────────────────────────────────────────────
 # The site's icon rule (direct feedback, 2026-09-25): line only, never a
@@ -191,7 +191,7 @@ def nav(active, depth):
   </button>
   <div class="nav-links">{groups}{singles}</div>
   <div class="nav-actions" style="display:flex;align-items:center;gap:10px;">
-    <a href="/app" class="btn btn-outline" style="padding:8px 18px;font-size:13.5px;">Sign In</a>
+    <a href="/app" class="btn btn-outline" style="padding:8px 18px;font-size:13.5px;">Sign in</a>
     <a href="{r}contact/" class="btn btn-red" style="padding:8px 18px;font-size:13.5px;">Talk to us</a>
   </div>
 </nav>
@@ -333,9 +333,9 @@ TESTIMONIALS = [
          quote="Our regression cycle used to take close to 10 weeks. It is now under four. We are also finding issues earlier, including problems in business processes that would have been difficult to catch later.",
          role="QA Director", org="Leading building products distributor"),
     dict(tag="release", case=3,
-         metric="Adopting new Oracle features", short="3&ndash;4 months behind &rarr; same quarter",
+         metric="Adopting new Oracle features", short="3 to 4 months behind &rarr; same quarter",
          headline="Same quarter", caption="new Procurement and Supply Chain features assessed and adopted",
-         before="3&ndash;4 months behind", after="The quarter they ship",
+         before="3 to 4 months behind", after="The quarter they ship",
          quote="We used to be three to four months behind when adopting new Procurement and Supply Chain capabilities. Now we can assess and test them in the same quarter they are released. That has made a real difference to the business.",
          role="VP, Procurement", org="Leading contract manufacturing group"),
     dict(tag="impl", case=5,
@@ -349,7 +349,7 @@ TESTIMONIALS = [
          headline="70%", caption="faster review of each quarterly release",
          before="Known after planning had started", after="Known before planning begins",
          quote="Before a release, we now know much earlier what has changed across Financials, Procurement and HCM and what we need to test. Earlier, we often found out how much work was involved only after the release planning had started.",
-         role="Director of Applications", org="Public-sector agency"),
+         role="Director of Applications", org="Public sector agency"),
 ]
 
 
@@ -522,7 +522,7 @@ CMP_ROWS = [
      "Matching scripts come out of our Oracle automation library. Only the gaps get generated."),
     ("Running them",
      "Scheduled and watched. A broken locator stops the run until someone fixes it.",
-     "Runs unattended. The self-healing engine proposes a fix and holds it for review."),
+     "Runs unattended. The self healing engine proposes a fix and holds it for review."),
     ("Reading the results",
      "A person opens the report and separates real failures from environment noise.",
      "Failures are classified first. A person reviews the classification, not the raw log."),
@@ -536,7 +536,7 @@ def comparison():
         for a, b, c in CMP_ROWS
     )
     return f"""<div class="cmp">
-  <div class="cmp-row"><div>Stage of the work</div><div>Scripting and replay tools</div><div class="cmp-ours">InfoBeans {PRODUCT}</div></div>
+  <div class="cmp-row"><div>Stage of the work</div><div>Scripting and replay tools</div><div class="cmp-ours">{PRODUCT}</div></div>
   {rows}
 </div>
 <p class="cmp-close">Teams keep the tools they already have. This sits a layer above them and decides what those tools should be running this quarter.</p>
@@ -550,7 +550,7 @@ SEC_QA = [
     ("Where does our data go?",
      "Nowhere else. We don't use your data: it is never used to train a model and never shared with another client. Once a project is created, everything in it, from documents and requirements to test cases and results, stays inside that project and is kept separate from every other project."),
     ("Where does a human have to sign off?",
-     "Four places. An SME approves scope before generation. Anything classified as a submit, approve, or delete action needs explicit confirmation before it runs. A person reviews results before they count as release sign-off. And any locator or script the self-healing engine repairs is held for review before a later run is allowed to trust it."),
+     "Four places. An SME approves scope before generation. Anything classified as a submit, approve, or delete action needs explicit confirmation before it runs. A person reviews results before they count as release sign off. And any locator or script the self healing engine repairs is held for review before a later run is allowed to trust it."),
     ("Are you SOC 2 or ISO certified?",
      "Yes. InfoBeans holds current SOC 2 and ISO certification."),
     ("What happens to a test case the platform is not sure about?",

@@ -2771,3 +2771,25 @@ section.offer-zone.lc-section + .hub-product, .lc-section + section.offer-zone.h
   .compet-table tbody td::before{content:attr(data-label);font-size:10.5px;font-weight:600;letter-spacing:.03em;text-transform:uppercase;color:var(--text-2);line-height:1.3;text-align:center}
   .compet-table tbody td.compet-us::before{color:var(--red)}
 }
+
+/* 2026-09-25, direct request: small labels and kickers read in sentence
+   case everywhere -- no forced capitals, and the wide tracking that only
+   suited capitals is pulled back. */
+body, body *, body *::before, body *::after { text-transform: none !important; }
+.scroll-cue, .hero-trust-label, .screen-eyebrow, .screen-card-label, .logos-strip-label,
+.rail-card .k, .orbit-node .k, .copilot-eyebrow, .providers-label, .footer-col-title,
+.cmp-row:first-child > *, .proof-label, .avail, .tier-badge, .calc-band-row-3-head,
+.case-eyebrow-tag, .case-ov-label, .case-cs-h, .case-example-label, .compet-table th,
+.compet-table tbody td::before, .iba-more-h, .ibl-phases, .ibl-tab .n, .tms-label, .tms-pick-k
+{ letter-spacing: .005em !important; }
+.case-cs-h, .case-example-label { font-size: 14px; }
+.case-eyebrow-tag, .case-ov-label, .footer-col-title, .compet-table thead th, .tms-label, .ibl-phases, .ibl-tab .n, .rail-card .k, .orbit-node .k { font-size: 13px; }
+.tms-pick-k, .iba-more-h { font-size: 12.5px; }
+
+/* 2026-09-25: the arc's outer edge meets the ends of the ground line. The
+   viewBox is trimmed to the visible arc (outer radius less its 5-unit
+   stroke), and the SVG is capped at the ground line's own width. */
+.iba-arc { max-width: 1080px; }
+.iba-t { letter-spacing: .2px; font-size: 16px; }
+
+.iba-name-one { font-size: 44px; letter-spacing: -1.2px; }

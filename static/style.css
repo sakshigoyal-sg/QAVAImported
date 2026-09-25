@@ -2068,7 +2068,7 @@ details[open] .notify-summary::before { transform: rotate(90deg); }
 
 /* ════════════════════════════════════════════════════════
    AUTH OVERLAY — sign-in screen
-   Matches the InfoBeans Oracle Assure marketing site
+   Matches the BeanOpsAI marketing site
    (static/marketing/oracle-ai-site/assets/site.css): Lexend, cream
    surfaces, flat red CTA, 2px controls / 6px panels, line icons.
    Every rule is prefixed with .auth-overlay so nothing here can leak
