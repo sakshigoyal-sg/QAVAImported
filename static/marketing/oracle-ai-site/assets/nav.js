@@ -337,6 +337,66 @@
       }
     });
 
+    // ── Challenges stages (pages.py challenges_section()) ──
+    // Five stages above one panel. A stage advances every DUR ms with a
+    // progress line under its name; earlier stages keep a full line. Hover,
+    // keyboard focus or scrolling away pauses it; a click jumps to that
+    // stage and the rotation carries on from there. Off entirely under
+    // prefers-reduced-motion (the chosen stage's line just shows full).
+    document.querySelectorAll("[data-ibl]").forEach(function (root) {
+      var tabs = [].slice.call(root.querySelectorAll(".ibl-tab"));
+      var nodes = [].slice.call(root.querySelectorAll(".ibl-node"));
+      var panels = [].slice.call(root.querySelectorAll(".ibl-panel"));
+      var bars = tabs.map(function (t) { return t.querySelector(".track i"); });
+      if (tabs.length < 2) return;
+      var DUR = 5000, active = 0, start = performance.now(), last = start, hold = false, visible = true;
+      if (reduceMotion) root.classList.add("ibl-static");
+      function show(i, focus) {
+        active = i; start = performance.now();
+        tabs.forEach(function (t, j) {
+          t.setAttribute("aria-selected", j === i ? "true" : "false");
+          t.tabIndex = j === i ? 0 : -1;
+          bars[j].style.width = reduceMotion ? "" : (j < i ? "100%" : "0%");
+        });
+        nodes.forEach(function (n, j) { n.classList.toggle("is-on", j === i); });
+        panels.forEach(function (p, j) { p.hidden = j !== i; p.classList.toggle("is-on", j === i); });
+        if (focus) tabs[i].focus();
+      }
+      root.querySelectorAll("[data-ibl-go]").forEach(function (el) {
+        el.addEventListener("click", function () { show(+el.getAttribute("data-ibl-go")); });
+      });
+      tabs.forEach(function (t, i) {
+        t.addEventListener("keydown", function (e) {
+          var n = tabs.length, k = null;
+          if (e.key === "ArrowRight") k = (i + 1) % n;
+          else if (e.key === "ArrowLeft") k = (i - 1 + n) % n;
+          else if (e.key === "Home") k = 0;
+          else if (e.key === "End") k = n - 1;
+          if (k === null) return;
+          e.preventDefault(); show(k, true);
+        });
+      });
+      var body = root.querySelector(".ibl-body");
+      body.addEventListener("mouseenter", function () { hold = true; });
+      body.addEventListener("mouseleave", function () { hold = false; });
+      root.addEventListener("focusin", function () { hold = true; });
+      root.addEventListener("focusout", function (e) { if (!root.contains(e.relatedTarget)) hold = false; });
+      if ("IntersectionObserver" in window) {
+        new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }, { threshold: 0.25 }).observe(root);
+      }
+      show(0);
+      if (reduceMotion) return;
+      function tick(now) {
+        var dt = now - last; last = now;
+        if (hold || !visible) start += dt;
+        var p = Math.min(1, (now - start) / DUR);
+        bars[active].style.width = (p * 100) + "%";
+        if (p >= 1) show((active + 1) % tabs.length);
+        requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    });
+
     // ── Case-study dialogs ──
     function openCase(id) {
       var d = document.getElementById(id);
