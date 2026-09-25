@@ -177,8 +177,8 @@ def stage_stepper(stages):
 # stage name (nav.js [data-ibl]). Copy is the export's own wording. One
 # deliberate difference: the export draws the before-go-live half of the
 # line and its nodes in charcoal; this site keeps the whole timeline red,
-# per the earlier direct request. The site's "the real test" callout stays
-# under the panel. Rendered server-side: without JS every stage's panel
+# per the earlier direct request. The "the real test" callout under the
+# panel was removed on request (2026-09-25). Rendered server-side: without JS every stage's panel
 # shows (noscript), so no content is hidden.
 _ICO = lambda d: f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{d}"/></svg>'
 CHALLENGE_STAGES = [
@@ -222,7 +222,6 @@ def challenges_section():
         </div></div>
         <div class="ibl-panels">{"".join(panels)}</div>
         <noscript><style>.ibl-panel[hidden]{{visibility:visible}}.ibl-panel{{grid-area:auto}}.ibl-panels{{gap:16px}}.ibl-tab .track{{display:none}}</style></noscript>
-        <div class="ibl-x"><span class="k">The real test</span><span class="t">Month end close, weeks later, is the first true end to end run. By then, it&rsquo;s too late to call it a go live problem.</span></div>
       </div>
     </div>"""
 
@@ -251,12 +250,13 @@ _LC_SVG = """<svg class="iba-arc" viewBox="0 0 1200 560" role="img" aria-label="
       <path class="iba-seg" d="M751.4,94.0 A490,490 0 0 1 996.4,272.0 L834.6,389.5 A290,290 0 0 0 689.6,284.2 Z" fill="#BA1F3E"><title>Adopt</title></path>
       <path class="iba-seg" d="M996.4,272.0 A490,490 0 0 1 1090.0,560.0 L890.0,560.0 A290,290 0 0 0 834.6,389.5 Z" fill="#EA1B3C"><title>Assure</title></path>
       <path d="M318,560 A282,282 0 0 1 882,560 L805,560 A205,205 0 0 0 395,560 Z" fill="#EA1B3C"></path>
-      <text class="iba-v" x="364.8" y="497.0" transform="rotate(-75.0 364.8 497.0)">Analyze</text>
-      <text class="iba-v" x="427.8" y="387.8" transform="rotate(-45.0 427.8 387.8)">Generate</text>
-      <text class="iba-v" x="537.0" y="324.8" transform="rotate(-15.0 537.0 324.8)">Recommend</text>
-      <text class="iba-v" x="663.0" y="324.8" transform="rotate(15.0 663.0 324.8)">Execute</text>
-      <text class="iba-v" x="772.2" y="387.8" transform="rotate(45.0 772.2 387.8)">Diagnose</text>
-      <text class="iba-v" x="835.2" y="497.0" transform="rotate(75.0 835.2 497.0)">Validate</text>
+      <defs><path id="ibaVerbArc" d="M356.5,560 A243.5,243.5 0 0 1 843.5,560" fill="none"/></defs>
+      <text class="iba-v"><textPath href="#ibaVerbArc" startOffset="8.33%" text-anchor="middle">Analyze</textPath></text>
+      <text class="iba-v"><textPath href="#ibaVerbArc" startOffset="25.00%" text-anchor="middle">Generate</textPath></text>
+      <text class="iba-v"><textPath href="#ibaVerbArc" startOffset="41.67%" text-anchor="middle">Recommend</textPath></text>
+      <text class="iba-v"><textPath href="#ibaVerbArc" startOffset="58.33%" text-anchor="middle">Execute</textPath></text>
+      <text class="iba-v"><textPath href="#ibaVerbArc" startOffset="75.00%" text-anchor="middle">Diagnose</textPath></text>
+      <text class="iba-v"><textPath href="#ibaVerbArc" startOffset="91.67%" text-anchor="middle">Validate</textPath></text>
       <text x="231.0" y="406.6" class="iba-t">IMPLEMENT</text>
       <text x="231.0" y="428.6" class="iba-i">FDD</text>
       <text x="231.0" y="446.6" class="iba-i">Configuration</text>
@@ -350,7 +350,7 @@ def lifecycle_diagram():
     return f"""<section class="lc-section" id="lifecycle">
   <div class="lc-inner">
     <h2 class="lc-title">One connected lifecycle, five stages</h2>
-    <p class="lc-sub">Implement, test, release, adopt and assure: one platform, one Oracle Fusion context, AI working across every stage.</p>
+    <p class="lc-sub">Implement, test, release, adopt and assure: one platform, one Oracle Fusion context, agents working across every stage.</p>
     <div class="iba">
       {_LC_SVG}
       {_LC_BASE}
@@ -391,7 +391,7 @@ PRODUCT_SOLUTIONS = [
          cap="",
          href="implementation/"),
     dict(tab="Fusion Testing",
-         headline="AI-assisted test automation, SIT to hypercare",
+         headline="Agent-assisted test automation, SIT to hypercare",
          body="Reusable scripts, overnight end-to-end runs, and broken steps fixed and held for your review after every update.",
          stat=("60%", "less testing effort"),
          video="assets/videos/fusion-testing.html", dur=26,
@@ -399,14 +399,14 @@ PRODUCT_SOLUTIONS = [
          href="implementation-testing/"),
     dict(tab="Quarterly Release Validation",
          headline="Every quarterly update, ready before Production",
-         body="AI separates mandatory from optional changes, tests what matters first and flags what is worth adopting.",
+         body="Agents sort mandatory from optional changes, test what matters first and flag what is worth adopting, for your team to sign off.",
          stat=("70%", "faster release impact review"),
          video="assets/videos/release-validation.html", dur=20,
          cap="",
          href="release-validation/"),
     dict(tab="FDD Generation",
          headline="From workshop notes to a traced FDD",
-         body="Upload transcripts, requirement sheets and notes. AI drafts every section on your template, cited to its source.",
+         body="Upload transcripts, requirement sheets and notes. An agent drafts every section on your template, cited to its source, for your SME to review.",
          stat=("85%", "faster first FDD draft"),
          video="assets/videos/fdd-generation.html", dur=20,
          cap="",
@@ -537,40 +537,40 @@ def build_all(g):
     # outright rather than reworded -- it's a capability record-and-playback
     # tools also commonly claim, so the row wasn't a clean differentiator to
     # begin with. Not relocated elsewhere on this table.
+    # 2026-09-25, direct request ("too many line items"): the nine
+    # single-claim rows are grouped into five, each a short title plus one
+    # plain line. Marks keep the same honesty rule as before: a merged row
+    # takes the kindest mark either of its old rows earned for a category.
     COMPET_ROWS = [
-        ("Coverage decided from your Oracle process taxonomy, not a checklist someone maintains", False, "partial", True),
-        ("Matching scripts pulled from a 9,000+ script library before anything is generated", "partial", False, True),
-        ("Runs unattended overnight, not scheduled-and-watched", "partial", "partial", True),
-        ("Failures classified by root cause before a human ever reads the log", False, "partial", True),
-        ("Every quarterly Oracle release read and mapped to your modules automatically", "partial", False, True),
-        # FDD generation specifically -- not partial credit for generic
-        # requirement-to-test traceability, which is a different capability.
-        # Nobody in either category generates the design document itself.
-        ("A structured FDD generated from your requirements, not just linked to them", False, False, True),
-        # Commercial terms, not technical ones -- added per direct request.
-        # Both categories are typically sold as a per-seat or per-license
-        # tool you keep paying to keep using; the assets you build usually
-        # live inside that vendor's platform.
-        ("You own the test assets you build — no lock-in to keep using them", False, False, True),
-        ("No per-seat or per-license tool cost to buy and renew", False, False, True),
-        ("Execution scales with your scope, not a licensed seat or session cap", False, False, True),
+        ("Knows what to test",
+         "Coverage comes from your Oracle process taxonomy, and every quarterly release is mapped to your modules.",
+         "partial", "partial", True),
+        ("Builds the tests for you",
+         "Matching scripts come from a 9,000+ script library first. Only the gaps are generated.",
+         "partial", False, True),
+        ("Runs and triages on its own",
+         "Runs overnight unattended, and every failure is classified by root cause before anyone opens a log.",
+         "partial", "partial", True),
+        ("Writes the design document",
+         "A structured FDD is drafted from your requirements, not just linked to them.",
+         False, False, True),
+        ("No licence to keep paying",
+         "You own the test assets. No per-seat fee, and execution scales with your scope.",
+         False, False, True),
     ]
     def _mark(v):
         if v is True:
-            return '<span class="compet-check">&#10003;</span>'
+            return '<span class="compet-check" aria-label="Yes">&#10003;</span>'
         if v == "partial":
-            # 2026-09-23, direct request: "Some" is out -- reads as filler on
-            # a table meant to be read at a glance. "Partial" states the same
-            # fact (not a full X, not a full check) without the banned word.
             return '<span class="compet-partial">Partial</span>'
-        return '<span class="compet-x">&#10005;</span>'
+        return '<span class="compet-x" aria-label="No">&#10005;</span>'
     compet_rows_html = "".join(
-        f'<tr><td>{label}</td><td>{_mark(a)}</td><td>{_mark(b)}</td><td class="compet-us">{_mark(c)}</td></tr>'
-        for label, a, b, c in COMPET_ROWS
+        f'<tr><th scope="row"><b>{title}</b><span>{sub}</span></th><td data-label="Record and playback">{_mark(a)}</td><td data-label="Test management">{_mark(b)}</td><td class="compet-us" data-label="Oracle Assure">{_mark(c)}</td></tr>'
+        for title, sub, a, b, c in COMPET_ROWS
     )
     competitive_positioning = f"""<div class="compet-grid">
   <table class="compet-table">
-    <thead><tr><th></th><th>Record-and-playback tools</th><th>Test management platforms</th><th class="compet-us">InfoBeans {g["PRODUCT"]}</th></tr></thead>
+    <thead><tr><th></th><th>Record-and-playback tools<small>Replay the clicks you record</small></th><th>Test management platforms<small>Plan and track the tests you write</small></th><th class="compet-us">InfoBeans {g["PRODUCT"]}<small>Decides, builds, runs and triages</small></th></tr></thead>
     <tbody>{compet_rows_html}</tbody>
   </table>
 </div>
@@ -686,7 +686,7 @@ def build_all(g):
              cap=""),
         dict(id="config-review", icon="sliders", name="Configuration Review",
              title="Configuration review, not just test review",
-             desc="The platform reviews your Fusion configuration workbook against known-good patterns and flags gaps before that configuration ever reaches a test script. It is not connected to a live DEV, TEST or PROD tenant &mdash; it reviews and diffs the workbooks you give it, one version against the next.",
+             desc="An agent reviews your Fusion configuration workbook against known-good patterns and flags gaps before that configuration ever reaches a test script. It is not connected to a live DEV, TEST or PROD tenant &mdash; it reviews and diffs the workbooks you give it, one version against the next.",
              stat=None,
              media="../assets/variant-config-review-view.png",
              cap=""),
@@ -1159,8 +1159,7 @@ def build_all(g):
 
 {cta("Give it a requirement set you have already written",
      "The fastest way to judge this is against an FDD your team produced by hand. Send one requirement set and compare the draft to what you wrote.",
-     "Compare against your own FDD", 1,
-     secondary=("See a sample FDD first", "resources/"))}
+     "Compare against your own FDD", 1)}
 """
     written.append(build("fdd-generation",
                          "FDD Generation | InfoBeans Oracle Assure",
@@ -1184,8 +1183,8 @@ def build_all(g):
 
 <section class="offer-zone" style="background:var(--gray-bg)">
   <div class="section-inner">
-    {split("Yes, there are language models in here", '''<p class="prose">We have deliberately stopped leading with that word, because "AI-powered" tells an Oracle architect nothing about whether the output can be trusted. So, plainly: language models do the reading and the drafting. They read release documents and requirements, and they draft test cases and FDD sections. They run on InfoBeans' own small language model, built for Oracle Fusion work.</p>
-    <p class="prose">What they do <em>not</em> do is decide what counts as verified. Scope resolution, severity calibration, failure classification and execution are deterministic code working against governed reference data. A model proposes; the rules and the reference data constrain; a person signs off. That split is the whole design, and it is the reason the rest of this page can make specific promises instead of adjectives.</p>''')}
+    {split("Yes, there are agents in here", '''<p class="prose">We have deliberately stopped leading with that word, because "AI-powered" tells an Oracle architect nothing about whether the output can be trusted. So, plainly: agents do the reading and the drafting. They read release documents and requirements, and they draft test cases and FDD sections, working on InfoBeans' own small language model built for Oracle Fusion work.</p>
+    <p class="prose">What they do <em>not</em> do is decide what counts as verified. Scope resolution, severity calibration, failure classification and execution are deterministic code working against governed reference data. An agent proposes; the rules and the reference data constrain; a person signs off. That split is the whole design, and it is the reason the rest of this page can make specific promises instead of adjectives.</p>''')}
   </div>
 </section>
 
@@ -1221,9 +1220,9 @@ def build_all(g):
     body = page_head(
         "Competitive Positioning",
         "Where this sits next to what you already evaluate",
-        "Record-and-playback tools and test management platforms solve a different problem. We do not name any by name here, but if you are choosing between categories, this is the comparison to run.",
+        "Record-and-playback tools and test management platforms solve a different problem. We don't name vendors; this compares the categories, on five things that matter.",
         ICP) + f"""
-<section class="offer-zone">
+<section class="offer-zone compet-zone">
   <div class="section-inner">
     {competitive_positioning}
     <p class="prose" style="margin-top:22px">None of this replaces a scripting tool. If you have one, it keeps running, and the platform decides what it should be executing. <a href="../approach/" class="inline-link">Read the longer version of how it works, stage by stage &rarr;</a></p>
@@ -1265,44 +1264,8 @@ def build_all(g):
                          "Where the InfoBeans Oracle Fusion platform runs, what data leaves your environment, and where a human has to sign off.",
                          body))
 
-    # ═════════════════════════════════════════════════════════ RESOURCES ═════
-    body = page_head(
-        "Resources",
-        "What we can send you",
-        "Everything on this list exists. Where something is available on request rather than as a download, it says so.",
-        ICP) + f"""
-<section class="offer-zone">
-  <div class="section-inner">
-    <div id="methodology"></div>
-    {split("How our figures are calculated", '''<p class="prose">The 60%, 70% and 85% figures on this site are modeled, not measured client outcomes, and we would rather say that plainly than have you discover it in a reference call.</p>
-    <p class="prose">They are produced by comparing the hand-scripting effort for a representative Oracle Fusion regression suite against the same suite produced through the platform, using the delivery effort our own Oracle practice recorded. The coverage figures elsewhere on the site, 1,077 L3 process areas and 125 modules, are different in kind: those are counted directly from the platform's taxonomy and module registry, so they are exact rather than modeled.</p>
-    <p class="prose">Ask us and we will send the working: the suite composition, the recorded per-script effort and the arithmetic. If your own baseline differs, the honest answer is that your numbers will differ too.</p>''', "The 60%, 70% and 85% on this site are modeled. Here is exactly what that means.")}
-  </div>
-</section>
-
-<section class="offer-zone" style="background:var(--gray-bg)">
-  <div class="section-inner">
-    {zone("Available", "Documentation and samples")}
-    <div class="steps-grid three">
-      <div class="step-card"><div class="step-ic">{LINE_ICONS["shield"]}</div><div class="step-title">Security documentation<span class="avail">On request</span></div><div class="step-desc">SOC 2 and ISO certificates with their scope, the platform architecture note, and a completed security questionnaire if your reviewer works from one.</div></div>
-      <div class="step-card"><div class="step-ic">{LINE_ICONS["doc"]}</div><div class="step-title">Sample outputs<span class="avail">On request</span></div><div class="step-desc">A generated FDD, a release impact analysis and a test case export, all from real project work with client detail removed.</div></div>
-      <div class="step-card"><div class="step-ic">{LINE_ICONS["chart"]}</div><div class="step-title">Effort and pricing basis<span class="avail">On request</span></div><div class="step-desc">The per-script effort figures behind our automation estimates and how a package price is built from them.</div></div>
-      <div class="step-card"><div class="step-ic">{LINE_ICONS["play"]}</div><div class="step-title">Live walkthrough<span class="avail">Book a session</span></div><div class="step-desc">The product against a real implementation project, including the parts that are still rough. Not a recorded demo.</div></div>
-      <div class="step-card"><div class="step-ic">{LINE_ICONS["radar"]}</div><div class="step-title">26C Release Advisory<span class="avail">View online</span></div><div class="step-desc">Scale, module breakdown, AI capability and the one opt-in window we're tracking for this quarter's Oracle Cloud release. <a href="../release-advisory/" class="inline-link">Read it &rarr;</a></div></div>
-    </div>
-  </div>
-</section>
-
-{proof(1)}
-{security_teaser(1)}
-
-{cta("Tell us which one you need",
-     "Say what you are evaluating and who needs to be convinced, and we will send the relevant material rather than a generic pack.",
-     "Request materials", 1)}
-"""
-    written.append(build("resources", "Resources | InfoBeans Oracle Assure",
-                         "Documentation, sample outputs and the methodology behind the figures on this site.",
-                         body))
+    # Resources & Documentation page removed on request (2026-09-25), along
+    # with its methodology section and every link to it.
 
     # ═══════════════════════════════════════════════════ RELEASE ADVISORY ═════
     # 2026-09-23, explicit request: a release advisory of our own, reachable
@@ -1654,8 +1617,7 @@ def build_all(g):
 
 {cta("Tell us your scope, we'll tell you which profile fits",
      "Send your module list, integration count and region. We will tell you honestly which of these is closest to your situation and where it differs.",
-     "Compare against your scope", 1,
-     secondary=("See the methodology behind our figures", "resources/"))}
+     "Compare against your scope", 1)}
 """
     written.append(build("case-studies", "Case Studies | InfoBeans Oracle Assure",
                          "Six anonymized Oracle Fusion engagement profiles, baseline versus result, across different scopes and regions.",

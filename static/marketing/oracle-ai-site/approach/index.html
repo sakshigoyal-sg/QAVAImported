@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@200;300;400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../assets/site.css?v=20260925v" />
+  <link rel="stylesheet" href="../assets/site.css?v=20260925ze" />
 </head>
 <body>
 <nav class="nav">
@@ -29,7 +29,7 @@
     </div><div class="nav-group" data-nav-group>
       <button type="button" class="nav-link nav-group-btn"
               aria-expanded="false" aria-controls="navmenu-1">Resources<svg class="nav-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
-      <div class="nav-menu" id="navmenu-1"><a class="nav-menu-item" href="../case-studies/"><span class="nmi-t">Case Studies</span><span class="nmi-d">Six engagements with the baseline, the work and the result.</span></a><a class="nav-menu-item" href="../resources/"><span class="nmi-t">Resources &amp; Documentation</span><span class="nmi-d">Sample FDD, release analysis and security pack, on request.</span></a><a class="nav-menu-item" href="../roi-analysis/"><span class="nmi-t">ROI Analysis</span><span class="nmi-d">Testing effort and lifecycle cost, computed from your real scope.</span></a><a class="nav-menu-item" href="../comparison/"><span class="nmi-t">Competitive Positioning</span><span class="nmi-d">Where this sits next to record-and-playback tools and test management platforms.</span></a></div>
+      <div class="nav-menu" id="navmenu-1"><a class="nav-menu-item" href="../case-studies/"><span class="nmi-t">Case Studies</span><span class="nmi-d">Six engagements with the baseline, the work and the result.</span></a><a class="nav-menu-item" href="../roi-analysis/"><span class="nmi-t">ROI Analysis</span><span class="nmi-d">Testing effort and lifecycle cost, computed from your real scope.</span></a><a class="nav-menu-item" href="../comparison/"><span class="nmi-t">Competitive Positioning</span><span class="nmi-d">Where this sits next to record-and-playback tools and test management platforms.</span></a></div>
     </div><a href="../approach/" class="nav-link is-active">Approach</a></div>
   <div class="nav-actions" style="display:flex;align-items:center;gap:10px;">
     <a href="/app" class="btn btn-outline" style="padding:8px 18px;font-size:13.5px;">Sign In</a>
@@ -53,7 +53,7 @@
     <div class="zone-head"><h2>One layer above the tools you already run</h2><p>The hub states this briefly. Here is the longer version, stage by stage.</p></div>
     <div class="cmp">
   <div class="cmp-row"><div>Stage of the work</div><div>Scripting and replay tools</div><div class="cmp-ours">InfoBeans Oracle Assure</div></div>
-  <div class="cmp-row"><div class="cmp-stage">Deciding what to test</div><div class="cmp-them">A test lead reads the release notes and picks the scope by hand.</div><div class="cmp-ours">The platform reads the same notes and ranks scope by risk to your configured modules.</div></div><div class="cmp-row"><div class="cmp-stage">Getting the scripts</div><div class="cmp-them">Someone records or writes each one, then maintains it.</div><div class="cmp-ours">Matching scripts come out of our Oracle automation library. Only the gaps get generated.</div></div><div class="cmp-row"><div class="cmp-stage">Running them</div><div class="cmp-them">Scheduled and watched. A broken locator stops the run until someone fixes it.</div><div class="cmp-ours">Runs unattended. The self-healing engine proposes a fix and holds it for review.</div></div><div class="cmp-row"><div class="cmp-stage">Reading the results</div><div class="cmp-them">A person opens the report and separates real failures from environment noise.</div><div class="cmp-ours">Failures are classified first. A person reviews the classification, not the raw log.</div></div>
+  <div class="cmp-row"><div class="cmp-stage">Deciding what to test</div><div class="cmp-them">A test lead reads the release notes and picks the scope by hand.</div><div class="cmp-ours">An agent reads the same notes and ranks scope by risk to your configured modules.</div></div><div class="cmp-row"><div class="cmp-stage">Getting the scripts</div><div class="cmp-them">Someone records or writes each one, then maintains it.</div><div class="cmp-ours">Matching scripts come out of our Oracle automation library. Only the gaps get generated.</div></div><div class="cmp-row"><div class="cmp-stage">Running them</div><div class="cmp-them">Scheduled and watched. A broken locator stops the run until someone fixes it.</div><div class="cmp-ours">Runs unattended. The self-healing engine proposes a fix and holds it for review.</div></div><div class="cmp-row"><div class="cmp-stage">Reading the results</div><div class="cmp-them">A person opens the report and separates real failures from environment noise.</div><div class="cmp-ours">Failures are classified first. A person reviews the classification, not the raw log.</div></div>
 </div>
 <p class="cmp-close">Teams keep the tools they already have. This sits a layer above them and decides what those tools should be running this quarter.</p>
 
@@ -64,8 +64,8 @@
 
 <section class="offer-zone" style="background:var(--gray-bg)">
   <div class="section-inner">
-    <div class="split"><div class="split-h"><h2>Yes, there are language models in here</h2></div><div class="split-body"><p class="prose">We have deliberately stopped leading with that word, because "AI-powered" tells an Oracle architect nothing about whether the output can be trusted. So, plainly: language models do the reading and the drafting. They read release documents and requirements, and they draft test cases and FDD sections. They run on InfoBeans' own small language model, built for Oracle Fusion work.</p>
-    <p class="prose">What they do <em>not</em> do is decide what counts as verified. Scope resolution, severity calibration, failure classification and execution are deterministic code working against governed reference data. A model proposes; the rules and the reference data constrain; a person signs off. That split is the whole design, and it is the reason the rest of this page can make specific promises instead of adjectives.</p></div></div>
+    <div class="split"><div class="split-h"><h2>Yes, there are agents in here</h2></div><div class="split-body"><p class="prose">We have deliberately stopped leading with that word, because "AI-powered" tells an Oracle architect nothing about whether the output can be trusted. So, plainly: agents do the reading and the drafting. They read release documents and requirements, and they draft test cases and FDD sections, working on InfoBeans' own small language model built for Oracle Fusion work.</p>
+    <p class="prose">What they do <em>not</em> do is decide what counts as verified. Scope resolution, severity calibration, failure classification and execution are deterministic code working against governed reference data. An agent proposes; the rules and the reference data constrain; a person signs off. That split is the whole design, and it is the reason the rest of this page can make specific promises instead of adjectives.</p></div></div>
   </div>
 </section>
 
@@ -151,9 +151,7 @@
         <div class="footer-col-title">Resources</div>
         <div class="footer-links">
           <a href="../case-studies/">Case Studies</a>
-          <a href="../resources/">Resources &amp; Documentation</a>
           <a href="../release-advisory/">26C Release Advisory</a>
-          <a href="../resources/#methodology">How our figures are calculated</a>
           <a href="../security/">Security &amp; Architecture</a>
         </div>
       </div>
@@ -174,4 +172,4 @@
 </footer>
 </body>
 </html>
-<script src="../assets/nav.js?v=20260925v"></script>
+<script src="../assets/nav.js?v=20260925ze"></script>

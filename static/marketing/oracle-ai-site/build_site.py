@@ -20,7 +20,7 @@ import re
 # load, including a brand-new tab, because the browser's shared cache (not
 # per-tab) had the old assets/site.css cached from earlier in the session.
 # Bump this string any time site.css changes.
-CSS_VERSION = "20260925v"
+CSS_VERSION = "20260925ze"
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 LOGO = open(os.path.join(HERE, "assets", "infobeans-logo-white.svg"), encoding="utf-8").read()
@@ -56,8 +56,6 @@ NAV_GROUPS = [
     ("Resources", [
         ("case-studies", "Case Studies",
          "Six engagements with the baseline, the work and the result."),
-        ("resources", "Resources &amp; Documentation",
-         "Sample FDD, release analysis and security pack, on request."),
         ("roi-analysis", "ROI Analysis",
          "Testing effort and lifecycle cost, computed from your real scope."),
         ("comparison", "Competitive Positioning",
@@ -226,9 +224,7 @@ def footer(depth):
         <div class="footer-col-title">Resources</div>
         <div class="footer-links">
           <a href="{r}case-studies/">Case Studies</a>
-          <a href="{r}resources/">Resources &amp; Documentation</a>
           <a href="{r}release-advisory/">26C Release Advisory</a>
-          <a href="{r}resources/#methodology">How our figures are calculated</a>
           <a href="{r}security/">Security &amp; Architecture</a>
         </div>
       </div>
@@ -520,7 +516,7 @@ def zone(eyebrow, title, sub=""):
 CMP_ROWS = [
     ("Deciding what to test",
      "A test lead reads the release notes and picks the scope by hand.",
-     "The platform reads the same notes and ranks scope by risk to your configured modules."),
+     "An agent reads the same notes and ranks scope by risk to your configured modules."),
     ("Getting the scripts",
      "Someone records or writes each one, then maintains it.",
      "Matching scripts come out of our Oracle automation library. Only the gaps get generated."),
