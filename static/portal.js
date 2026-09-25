@@ -2696,7 +2696,7 @@ function iaRenderDetailedView(analysis, containerId = 'ia-detail-view') {
           ${a.linked_finding ? `<span style="font-size:10px;color:var(--ib-text-2)">&#8594; ${escapeHtml(a.linked_finding)}</span>` : ''}
         </div>
         <p class="ia-detail-desc">${escapeHtml(a.description || '')}</p>
-        <div class="ia-detail-meta">&#128100; ${escapeHtml(a.owner_role || '')} &middot; Effort: ${escapeHtml(a.effort || '')} &middot; ${a.due_before_go_live ? '<strong style="color:#b91c1c">&#9888; Due before go-live</strong>' : 'Can defer'}</div>
+        <div class="ia-detail-meta">&#128100; ${escapeHtml(a.owner_role || '')} &middot; Effort: ${escapeHtml(a.effort || '')} &middot; ${a.due_before_go_live ? '<strong style="color:#b91c1c">&#9888; Due before go live</strong>' : 'Can defer'}</div>
         ${citation(a.source_citation, a.citation_tier)}
       </div>`).join('');
     html += section(`Recommended Actions (${actions.length})`, rows, '✅');
@@ -9032,7 +9032,7 @@ function _iaRenderCycleStages(d) {
       <div class="ras-cell">
         <span class="ras-k">Last run</span>
         <span class="ras-v muted">None recorded</span>
-        <span class="ras-sub">${pre.available || post.available ? 'No runs recorded for this release yet.' : 'Set a go-live date to enable pre/post-release tracking.'}</span>
+        <span class="ras-sub">${pre.available || post.available ? 'No runs recorded for this release yet.' : 'Set a go live date to enable pre/post-release tracking.'}</span>
       </div>`);
   }
   const crOpen = cr.high_risk_tbd_count || 0;
@@ -9057,7 +9057,7 @@ function _iaRenderCycleStages(d) {
     <section class="ras-block">
       <div class="ras-head">
         <h4>Where ${escapeHtml(release)} stands</h4>
-        <span class="ras-head-meta">${d.go_live_date ? `Go-live ${escapeHtml(d.go_live_date)}` : 'No go-live date set'}</span>
+        <span class="ras-head-meta">${d.go_live_date ? `Go live ${escapeHtml(d.go_live_date)}` : 'No go live date set'}</span>
       </div>
       <div class="ras-grid">${statusCells.join('')}</div>
       <div class="ra-actions" style="margin-top:12px">${whatsNew}</div>
@@ -10123,7 +10123,7 @@ function _pdRenderList(projects) {
       <div style="display:flex;justify-content:space-between;align-items:center">
         <div>
           <div style="font-weight:600;font-size:14px">${escapeHtml(p.name)}</div>
-          <div style="font-size:12px;color:var(--ib-text-2)">${escapeHtml(p.client_name || 'No client')} ${p.go_live_date ? '&middot; Go-live ' + escapeHtml(p.go_live_date) : ''}</div>
+          <div style="font-size:12px;color:var(--ib-text-2)">${escapeHtml(p.client_name || 'No client')} ${p.go_live_date ? '&middot; Go live ' + escapeHtml(p.go_live_date) : ''}</div>
         </div>
         <span class="status-badge" style="text-transform:capitalize">${escapeHtml(p.status || 'active')}</span>
       </div>
@@ -10155,7 +10155,7 @@ async function pdOpenDetail(projectId) {
       <div style="font-size:13px;color:var(--ib-text-2);line-height:1.7">
         <div><strong>Client:</strong> ${escapeHtml(project.client_name || '—')}</div>
         <div><strong>Modules in scope:</strong> ${escapeHtml(modules)}</div>
-        <div><strong>Go-live date:</strong> ${escapeHtml(project.go_live_date || '—')}</div>
+        <div><strong>Go live date:</strong> ${escapeHtml(project.go_live_date || '—')}</div>
         <div><strong>Status:</strong> ${escapeHtml(project.status || 'active')}</div>
       </div>`;
   } catch (e) {

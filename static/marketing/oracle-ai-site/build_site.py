@@ -20,7 +20,7 @@ import re
 # load, including a brand-new tab, because the browser's shared cache (not
 # per-tab) had the old assets/site.css cached from earlier in the session.
 # Bump this string any time site.css changes.
-CSS_VERSION = "20260925j"
+CSS_VERSION = "20260925r"
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 LOGO = open(os.path.join(HERE, "assets", "infobeans-logo-white.svg"), encoding="utf-8").read()
@@ -45,7 +45,7 @@ LOGO = open(os.path.join(HERE, "assets", "infobeans-logo-white.svg"), encoding="
 NAV_GROUPS = [
     ("Solutions", [
         ("implementation", "Implementation Assurance",
-         "Requirements, FDD, configuration and test coverage through to go-live."),
+         "Requirements, FDD, configuration and test coverage through to go live."),
         ("implementation-testing", "Fusion Testing",
          "Unattended SIT, E2E and UAT with self-healing execution."),
         ("release-validation", "Quarterly Release Validation",
@@ -55,7 +55,7 @@ NAV_GROUPS = [
     ]),
     ("Resources", [
         ("case-studies", "Case Studies",
-         "Three engagements with the baseline, the work and the result."),
+         "Six engagements with the baseline, the work and the result."),
         ("resources", "Resources &amp; Documentation",
          "Sample FDD, release analysis and security pack, on request."),
         ("roi-analysis", "ROI Analysis",
@@ -150,7 +150,7 @@ def head(title, desc, depth):
   <meta name="description" content="{desc}" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@200;300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@200;300;400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="{r}assets/site.css?v={CSS_VERSION}" />
 </head>
 <body>
@@ -307,190 +307,98 @@ def proof(depth):
 # Flip the flag to True only once every quote below is client-approved.
 TESTIMONIALS_APPROVED = False
 
-# (tag, quote, role, org descriptor, stat_or_None, bars_or_None)
-#
-# `bars` (2026-09-25) is (before_label, before_value, after_label,
-# after_value), drawn as a before/after bar pair on the spotlight card.
-# Every pair restates the quote's OWN before/after figures (never a new
-# claim) -- values only set the relative bar lengths. Two are necessarily
-# proportional rather than literal: "same quarter" has no numeric lag, so
-# it gets a short sliver rather than zero-width, and the 70% quote has no
-# stated baseline, so it is drawn as 10 -> 3 (a 70% reduction), labeled
-# as exactly that.
-#
-# `stat` is an optional (number, label) pair rendered as a small pulled-out
-# figure above the quote -- e.g. ("$500K", "Testing cost reduced"). Omitted
-# rather than invented where a quote doesn't carry one -- only the security
-# quote (last below) still has none; its own point is qualitative trust in
-# review, not a number.
-#
-# 2026-09-23, explicit request + verbatim replacement text supplied by the
-# user: all six non-security quotes replaced with plainer wording the user
-# dictated directly, and the headline metric pulled back OUT of the prose
-# and into its own stat line above each card -- the opposite of the
-# 2026-09-18 decision noted in git history to fold the number into the
-# sentence. Direct rationale given: pulling the number out front reads as
-# more believable, not less, and the quote is left to explain it in
-# ordinary language instead of carrying it. Same unapproved-draft status as
-# before -- never client-verified, never to ship without real sign-off (see
-# the review-gate comment above and TESTIMONIALS_APPROVED below).
-#
-# 2026-09-24, direct correction: every org descriptor started with
-# "Leading" and 3 of 7 quotes opened with "Our" -- read as copy-pasted
-# rather than seven considered quotes. Descriptors now vary (some keep
-# "Leading", most don't; industries spread across distribution, consumer
-# goods, manufacturing, BFSI, public sector and healthcare instead of
-# repeating); the 3 "Our"-opening quotes are reworded to open differently.
-# No figures, facts or quote 4/5/6/7 changed -- wording only, and only
-# where the repetition was the actual problem.
-#
-# Same pass, follow-up request: 2 of the 7 marked "Fortune 500", industry
-# chosen to match a real Fortune 500 category rather than an arbitrary one
-# -- industrial parts distribution (Genuine Parts Company-shaped) and
-# consumer goods manufacturing (P&G/Kimberly-Clark-shaped) are both real,
-# common Fortune 500 sectors, not a fabricated pairing. "Leading" dropped
-# from both so the descriptor doesn't stack two scale-claims.
-#
-# 2026-09-25, direct request ("the product titles should be removed from
-# everywhere"): every org descriptor dropped its trailing Fusion
-# module/product clause (", Fusion ERP and SCM", ", Fusion HCM and ERP",
-# etc.) -- descriptor is now industry/scale only, consistently, across all
-# seven quotes (this array is the single source every testimonials() call
-# renders from, hub and per-page alike, so one edit here reaches everywhere).
+# One dict per client story. 2026-09-25 redesign (supplied "customer
+# outcomes" export): a white story card plus a numbered list on the right.
+# Every figure here is the one its case study (pages.py, case-studies/#case-N)
+# states, in the same words, so the quote band and the case studies never
+# disagree. The quote text is identical to the case study's quote.
+#   metric   what the number measures (list row label, card top label)
+#   short    the list row's figure, with its unit
+#   headline / caption   the card's big figure and what it is
+#   before / after       the card's before and after, in plain words
+#   case     case study number it links to
 TESTIMONIALS = [
-    ("impl",
-     "We were spending close to $900,000 a year on Fusion testing. That is "
-     "down by about $500,000, and we have far better visibility now into "
-     "where the effort actually goes.",
-     "Chief Financial Officer", "Fortune 500 industrial parts distributor",
-     ("$500K", "Testing cost reduced"),
-     ("$900K a year", 900, "About $400K a year", 400)),
-
-    ("impl",
-     "The program covered Financials, 120 integrations, nearly 40 "
-     "extensions and about 90 reports. We had budgeted seven months for "
-     "combined testing and finished in under three &mdash; a big "
-     "difference for the timeline.",
-     "IT Program Director", "Fortune 500 consumer goods manufacturer",
-     ("7 &rarr; 3 months", "Combined testing cycle"),
-     ("7 months budgeted", 7, "Under 3 months", 3)),
-
-    ("release",
-     "Regression used to take close to 10 weeks. It is under four now, "
-     "and we are catching issues earlier too, including business-process "
-     "problems that would have been hard to find later.",
-     "QA Director", "Regional building products distributor",
-     ("10 &rarr; 4 weeks", "Regression cycle"),
-     ("Close to 10 weeks", 10, "Under 4 weeks", 4)),
-
-    ("release",
-     "We used to be three to four months behind when adopting new "
-     "Procurement and Supply Chain capabilities. Now we can assess and "
-     "test them in the same quarter they are released. That has made a "
-     "real difference to the business.",
-     "VP, Procurement", "Contract manufacturing group",
-     ("3&ndash;4 months &rarr; same quarter", "Adoption cycle"),
-     ("3&ndash;4 months behind", 3.5, "Same quarter", 0.6)),
-
-    ("impl",
-     "Testing was one of the biggest workstreams in our Fusion HCM and ERP "
-     "program. Our full regression used to take close to 11 weeks. We now "
-     "complete it in about four weeks, and we have seen the same "
-     "improvement in the releases that followed.",
-     "Head of QA", "Leading BFSI group",
-     ("11 &rarr; 4 weeks", "Regression cycle"),
-     ("Close to 11 weeks", 11, "About 4 weeks", 4)),
-
-    ("fdd",
-     "Before a release, we now know much earlier what has changed across "
-     "Financials, Procurement and HCM and what we need to test. Earlier, "
-     "we often found out how much work was involved only after the "
-     "release planning had started.",
-     "Director of Applications", "Public-sector agency",
-     # 2026-09-25, direct request ("see what numbers can be put which makes
-     # sense") -- this quote is about release-impact visibility, so the
-     # figure reuses the site's own already-established release-impact
-     # number (PRODUCT_SOLUTIONS' "70%, faster release impact review" in
-     # pages.py) instead of inventing an unrelated one, reworded to match
-     # the quote's own "know earlier / before planning" framing.
-     ("70%", "Faster release-impact turnaround"),
-     ("Manual readiness review", 10, "70% faster", 3)),
-
-    ("security",
-     "I have blocked vendors for less. The questions were the ordinary ones: which "
-     "model, where does our data sit, what can it reach. And the answers were "
-     "specific rather than reassuring. Keeping inference inside our own OCI tenancy is "
-     "what got this through review board on the first pass instead of the long "
-     "security-exception process every other vendor triggered.",
-     "Chief Information Security Officer", "Healthcare provider",
-     None, None),
+    dict(tag="impl", case=4,
+         metric="Annual Fusion testing spend", short="$900K &rarr; about $400K",
+         headline="$500K", caption="less spent on Fusion testing every year",
+         before="Close to $900K a year", after="About $400K a year",
+         quote="We were spending close to $900,000 a year on Fusion testing. That is down by about $500,000, and we have far better visibility now into where the effort actually goes.",
+         role="Chief Financial Officer", org="Fortune 500 industrial parts distributor"),
+    dict(tag="impl", case=1,
+         metric="SIT, E2E and UAT combined", short="7 &rarr; under 3 months",
+         headline="Under 3 months", caption="for SIT, E2E and UAT combined, against 7 budgeted",
+         before="7 months budgeted", after="Finished in under 3",
+         quote="Our scope included Financials, 120 integrations, nearly 40 extensions and about 90 reports. We had budgeted seven months for combined testing. We finished in under three. That was a big difference for the program.",
+         role="IT Program Director", org="Leading consumer goods manufacturer"),
+    dict(tag="release", case=2,
+         metric="Regression cycle per release", short="10 &rarr; under 4 weeks",
+         headline="Under 4 weeks", caption="per regression cycle, down from close to 10",
+         before="Close to 10 weeks", after="Under 4 weeks",
+         quote="Our regression cycle used to take close to 10 weeks. It is now under four. We are also finding issues earlier, including problems in business processes that would have been difficult to catch later.",
+         role="QA Director", org="Leading building products distributor"),
+    dict(tag="release", case=3,
+         metric="Adopting new Oracle features", short="3&ndash;4 months behind &rarr; same quarter",
+         headline="Same quarter", caption="new Procurement and Supply Chain features assessed and adopted",
+         before="3&ndash;4 months behind", after="The quarter they ship",
+         quote="We used to be three to four months behind when adopting new Procurement and Supply Chain capabilities. Now we can assess and test them in the same quarter they are released. That has made a real difference to the business.",
+         role="VP, Procurement", org="Leading contract manufacturing group"),
+    dict(tag="impl", case=5,
+         metric="Full regression, HCM and ERP", short="11 &rarr; about 4 weeks",
+         headline="About 4 weeks", caption="for full HCM and ERP regression, down from close to 11",
+         before="Close to 11 weeks", after="About 4 weeks",
+         quote="Testing was one of the biggest workstreams in our Fusion HCM and ERP program. Our full regression used to take close to 11 weeks. We now complete it in about four weeks, and we have seen the same improvement in the releases that followed.",
+         role="Head of QA", org="Leading BFSI group"),
+    dict(tag="fdd", case=6,
+         metric="Release impact review", short="70% faster",
+         headline="70%", caption="faster review of each quarterly release",
+         before="Known after planning had started", after="Known before planning begins",
+         quote="Before a release, we now know much earlier what has changed across Financials, Procurement and HCM and what we need to test. Earlier, we often found out how much work was involved only after the release planning had started.",
+         role="Director of Applications", org="Public-sector agency"),
 ]
 
 
 def testimonials(depth, tag=None, title="What the people accountable for it say", exclude_tag=None):
-    """Client testimonial band. `tag` filters to the quotes relevant to one
-    capability page; omit it to render all of them (the hub). `exclude_tag`
-    is the inverse -- the hub uses it to drop the security-tagged quote,
-    which already has its own dedicated slot on the Security page.
+    """Client stories band: one story card at a time (metric, before/after,
+    quote, who, link to its case study) and a numbered list of every story
+    on the right, each row naming what its figure measures. nav.js's
+    [data-tms] block wires the list and a slow auto-advance (paused on
+    hover/focus/off-screen, off under prefers-reduced-motion). Without JS
+    the first story stays shown and the list rows link to each case study.
 
-    2026-09-25 redesign, direct feedback ("too simple and too Claude
-    based"): the six identical cream cards are replaced by a spotlight --
-    one quote at a time on a large charcoal card, its headline figure
-    pulled out big with the quote's own before/after drawn as a bar pair,
-    plus a picker listing every quote by its figure and role. nav.js's
-    [data-tms] block wires the picker and a slow auto-advance (paused on
-    hover/focus, off entirely under prefers-reduced-motion). Without JS the
-    first quote simply stays shown.
-
-    The on-page "draft wording" notice was removed from the rendered page
-    2026-09-18 per explicit request. That does NOT mean the quotes are
-    cleared -- TESTIMONIALS_APPROVED and the review-gate comment above
-    TESTIMONIALS remain the actual authority."""
-    items = [
-        t for t in TESTIMONIALS
-        if (tag is None or t[0] == tag) and (exclude_tag is None or t[0] != exclude_tag)
-    ]
+    Not cleared client copy: TESTIMONIALS_APPROVED and the review-gate
+    comment above remain the authority."""
+    items = [t for t in TESTIMONIALS
+             if (tag is None or t["tag"] == tag) and (exclude_tag is None or t["tag"] != exclude_tag)]
     n = len(items)
-    spots, picks = [], []
-    for i, (_tag, q, role, org, stat, bars) in enumerate(items):
-        on = " is-active" if i == 0 else ""
-        if stat:
-            stat_html = (f'<div class="tms-stat"><span class="tms-stat-num">{stat[0]}</span>'
-                         f'<span class="tms-stat-label">{stat[1]}</span></div>')
-        else:
-            stat_html = (f'<div class="tms-stat tms-stat-ic"><span class="tms-stat-icon">{LINE_ICONS["shield"]}</span>'
-                         f'<span class="tms-stat-label">Security review</span></div>')
-        bars_html = ""
-        if bars:
-            b_lab, b_val, a_lab, a_val = bars
-            pct = max(4, round(a_val / b_val * 100))
-            bars_html = f"""<div class="tms-bars" aria-hidden="true">
-          <div class="tms-bar-row"><span class="tms-bar-k">Before</span><span class="tms-bar-track"><span class="tms-bar tms-bar-before" style="--w:100%"></span></span><span class="tms-bar-v">{b_lab}</span></div>
-          <div class="tms-bar-row"><span class="tms-bar-k">After</span><span class="tms-bar-track"><span class="tms-bar tms-bar-after" style="--w:{pct}%"></span></span><span class="tms-bar-v">{a_lab}</span></div>
-        </div>"""
-        spots.append(f"""<figure class="tms-spot{on}" data-tms-spot="{i}"{'' if i == 0 else ' hidden'}>
-        <div class="tms-spot-top">{stat_html}{bars_html}</div>
-        <blockquote class="tms-quote">{q}</blockquote>
-        <figcaption class="tms-attr"><span class="tms-role">{role}</span><span class="tms-org">{org}</span></figcaption>
-      </figure>""")
-        pick_stat = stat[0] if stat else LINE_ICONS["shield"]
-        picks.append(f"""<button type="button" class="tms-pick{on}" data-tms-pick="{i}" aria-pressed="{'true' if i == 0 else 'false'}">
-        <span class="tms-pick-stat">{pick_stat}</span>
-        <span class="tms-pick-who"><b>{role}</b><span>{org}</span></span>
+    r = rel(depth)
+    cards, rows = [], []
+    for i, t in enumerate(items):
+        on = i == 0
+        href = f'{r}case-studies/#case-{t["case"]}'
+        cards.append(f"""<article class="tms-spot{' is-active' if on else ''}" id="tms-spot-{i}" role="tabpanel" aria-labelledby="tms-pick-{i}" data-tms-spot="{i}"{'' if on else ' hidden'}>
+        <div class="tms-top"><span class="tms-label">{t["metric"]}</span><span class="tms-num">{i + 1:02d} / {n:02d}</span></div>
+        <div class="tms-metric">
+          <div class="tms-big"><b>{t["headline"]}</b><span>{t["caption"]}</span></div>
+          <dl class="tms-ba"><div><dt>Before</dt><dd>{t["before"]}</dd></div><div><dt>After</dt><dd>{t["after"]}</dd></div></dl>
+        </div>
+        <blockquote class="tms-quote">{t["quote"]}</blockquote>
+        <div class="tms-foot">
+          <div class="tms-attr"><b>{t["role"]}</b><span>{t["org"]}</span></div>
+          <a class="tms-case" href="{href}">Read the case study {LINE_ICONS["arrow"]}</a>
+        </div>
+      </article>""")
+        rows.append(f"""<button type="button" class="tms-pick{' is-active' if on else ''}" id="tms-pick-{i}" role="tab" aria-controls="tms-spot-{i}" aria-selected="{'true' if on else 'false'}" aria-pressed="{'true' if on else 'false'}" data-tms-pick="{i}">
+        <span class="tms-pick-n">{i + 1:02d}</span>
+        <span class="tms-pick-body"><span class="tms-pick-k">{t["metric"]}</span><span class="tms-pick-v">{t["short"]}</span><span class="tms-pick-o">{t["org"]}</span></span>
         <span class="tms-pick-bar"></span>
       </button>""")
-    count_html = (f'<div class="tms-count"><b data-tms-cur>01</b><span>/ {n:02d}</span></div>'
-                  if n > 1 else "")
-    picker_html = f'<div class="tms-picker">{"".join(picks)}</div>' if n > 1 else ""
+    rail = f'<div class="tms-picker" role="tablist" aria-label="Client stories">{"".join(rows)}</div>' if n > 1 else ""
     return f"""<section class="tm-band">
   <div class="section-inner">
-    <div class="tms-head">
-      <h2 class="tm-title">{title}</h2>
-      {count_html}
-    </div>
+    <div class="tms-head"><h2 class="tm-title">{title}</h2></div>
     <div class="tms{' tms-single' if n == 1 else ''}" data-tms>
-      <div class="tms-stage">{"".join(spots)}</div>
-      {picker_html}
+      <div class="tms-stage">{"".join(cards)}</div>
+      {rail}
     </div>
   </div>
 </section>
@@ -504,7 +412,7 @@ def security_teaser(depth):
     <div class="sec-teaser-ic">{LINE_ICONS["shield"]}</div>
     <div>
       <h3 class="sec-teaser-h">Nothing runs against production, and a human signs off in four places.</h3>
-      <p class="sec-teaser-p">Choice of model provider including Oracle's own OCI Generative AI, so document text can stay inside your tenancy. Execution is scoped to a test environment you approve explicitly.</p>
+      <p class="sec-teaser-p">We never use your data to train a model, and once a project is created its data stays inside it. Execution is scoped to a test environment you approve explicitly.</p>
     </div>
     <div class="sec-teaser-cta">
       <a href="{r}security/" class="btn btn-outline-dark">Read the security detail</a>
@@ -566,6 +474,14 @@ def page_head(eyebrow, title, sub, icp_text, depth=1, actions=None, media=None):
             for i, (label, h) in enumerate(actions)
         )
         actions_html = f'<div class="ph-actions">{btns}</div>'
+    # `icp_text` may be empty (Case Studies drops the "Built for" panel,
+    # 2026-09-25); with no actions either, the side column goes and the
+    # subtitle runs the full width.
+    # 2026-09-25, direct request: the "Built for" panel is removed from every
+    # page. `icp_text` is still accepted so no call site has to change.
+    icp_html = ""
+    side_html = f'<div class="ph-side">{icp_html}{actions_html}</div>' if (icp_html or actions_html) else ""
+    grid_cls = "ph-grid" if side_html else "ph-grid ph-grid-solo"
     media_html = ""
     if media:
         media_html = f"""<figure class="ph-media">
@@ -573,18 +489,15 @@ def page_head(eyebrow, title, sub, icp_text, depth=1, actions=None, media=None):
         <div class="pt-browser-bar"><span></span><span></span><span></span></div>
         <img src="{r}{media[0]}" alt="" loading="eager" />
       </div>
-      <figcaption class="ph-cap">{media[1]}</figcaption>
+      {f'<figcaption class="ph-cap">{media[1]}</figcaption>' if media[1] else ""}
     </figure>"""
     return f"""<section class="page-hero{' has-media' if media else ''}">
   <div class="section-inner">
     <nav class="ph-crumb" aria-label="Breadcrumb"><a href="{r}">Home</a><span aria-hidden="true">/</span><span>{eyebrow}</span></nav>
     <h1 class="page-title" data-fit-line>{title}</h1>
-    <div class="ph-grid">
+    <div class="{grid_cls}">
       <p class="page-sub">{sub}</p>
-      <div class="ph-side">
-        <div class="ph-icp"><span class="ph-icp-k">Built for</span>{icp_text.replace("For Oracle Fusion", "Oracle Fusion", 1)}</div>
-        {actions_html}
-      </div>
+      {side_html}
     </div>
     {media_html}
   </div>
@@ -637,15 +550,13 @@ def comparison():
 # ── Security ledger, shared by the security page ──────────────────────────────
 SEC_QA = [
     ("Which model does the platform run on?",
-     "Configurable. The default is Anthropic Claude. The platform also supports OpenAI, Google Gemini, Groq, and Oracle's own OCI Generative AI service. If your compliance team needs the model to run inside your existing Oracle Cloud tenancy, that is a supported configuration rather than a custom build."),
+     "InfoBeans' own custom small language model (SLM), built specifically for Oracle Fusion work: reading release documents and requirements, and drafting test cases and FDD sections. We are building it now and it will be ready soon."),
     ("Where does our data go?",
-     "It depends on the provider you pick. On OCI Generative AI, extracted document text and test artifacts stay inside your OCI compartment. On any other provider, what leaves is extracted text only: release notes, requirements, test metadata. There is no live connection to production data in either case."),
-    ("Does any of this ever touch production?",
-     "No. Execution is scoped to a test or sandbox environment you approve explicitly. There is no path from the platform to a production Fusion instance."),
+     "Nowhere else. We don't use your data: it is never used to train a model and never shared with another client. Once a project is created, everything in it, from documents and requirements to test cases and results, stays inside that project and is kept separate from every other project."),
     ("Where does a human have to sign off?",
      "Four places. An SME approves scope before generation. Anything classified as a submit, approve, or delete action needs explicit confirmation before it runs. A person reviews results before they count as release sign-off. And any locator or script the self-healing engine repairs is held for review before a later run is allowed to trust it."),
     ("Are you SOC 2 or ISO certified?",
-     "Yes. InfoBeans holds current SOC 2 and ISO certification. For this platform specifically, the additional control worth knowing about is that it can run entirely inside your own OCI tenancy."),
+     "Yes. InfoBeans holds current SOC 2 and ISO certification."),
     ("What happens to a test case the platform is not sure about?",
      "It is marked for review rather than guessed. The platform will not invent an Oracle navigation path or a module name it cannot resolve against its own grounded reference data. Unresolved items surface as gaps for an SME, which is the behaviour you want when the alternative is a confident wrong answer."),
 ]

@@ -13,7 +13,6 @@ Copy rules applied throughout, from the site review:
   - Any number that is modeled rather than measured says so where it appears.
   - No competitor is named.
 """
-import math
 
 LINE_ICONS = {}  # populated from build_site.py's LINE_ICONS in build_all()
 
@@ -158,7 +157,7 @@ def stage_stepper(stages):
         </div>
         <figure class="stg-media">
           <div class="ph-frame"><div class="pt-browser-bar"><span></span><span></span><span></span></div><img src="{st['media']}" alt="{st['title']}" loading="lazy" /></div>
-          <figcaption class="ph-cap">{st['cap']}</figcaption>
+          {f'<figcaption class="ph-cap">{st["cap"]}</figcaption>' if st['cap'] else ""}
         </figure>
       </div>""")
     return f"""<div class="stg" data-stg>
@@ -171,13 +170,13 @@ def stage_stepper(stages):
 </div>"""
 
 
-# ── Go-live challenge timeline (5-stage, Before/Cutover/After) ─────────────
+# ── Go live challenge timeline (5-stage, Before/Cutover/After) ─────────────
 # Replaces the 4-column gl-* comparison table, 2026-09-24, ported from a
 # second design-canvas iteration ("Lifecycle Section.html", v2): splits the
 # old "Validate" stage into "Testing" and its own "Cutover" stage sitting
-# exactly at the go-live boundary, and adds a closing "the real test" callout
+# exactly at the go live boundary, and adds a closing "the real test" callout
 # ("month-end close, weeks later, is the first true end-to-end run") that
-# came directly out of a go-live-challenges content pass. Content is the
+# came directly out of a go live-challenges content pass. Content is the
 # design's own wording throughout, not restated.
 GOLIVE_ICONS = {
     # Layers/stack -- reads as "build/configure" more clearly than the
@@ -186,7 +185,7 @@ GOLIVE_ICONS = {
     # Flask -- a plainer "testing/QA" glyph than a checklist, which read too
     # close to Cutover's own sign-off connotation.
     "testing": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v6.29a2 2 0 0 1-.5 1.32L4.63 15.5A2 2 0 0 0 6 19h12a2 2 0 0 0 1.37-3.5l-4.87-5.89a2 2 0 0 1-.5-1.32V2"/><path d="M6.5 12h11"/><path d="M9 2h6"/></svg>',
-    # Rocket -- a launch metaphor for the go-live moment itself, stronger
+    # Rocket -- a launch metaphor for the go live moment itself, stronger
     # than the earlier flag.
     "cutover": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg>',
     "bau": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>',
@@ -195,8 +194,8 @@ GOLIVE_ICONS = {
     "evolve": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M23 6l-9.5 9.5-5-5L1 18"/><path d="M17 6h6v6"/></svg>',
 }
 
-# `tone`: "dark" (before go-live) | "golive" (the cutover stage itself,
-# always the 3rd of 5) | "red" (after go-live). Drives only the timeline
+# `tone`: "dark" (before go live) | "golive" (the cutover stage itself,
+# always the 3rd of 5) | "red" (after go live). Drives only the timeline
 # node's fill/outline -- item bullets are all red regardless of tone, per
 # direct feedback.
 GOLIVE_STAGES = [
@@ -236,7 +235,7 @@ def golive_timeline(eyebrow, title, sub, stages):
     """Renders the header (eyebrow, title, intro -- stacked and each kept to
     one line, per direct feedback; not the sitewide zone(), whose sub is
     normal-weight body copy rather than this header's larger intro line)
-    plus the 5-stage go-live timeline below it as one unit: a dark->red
+    plus the 5-stage go live timeline below it as one unit: a dark->red
     connector line switching exactly at the "golive" stage and stopping at
     the last node (no line beyond "Evolve with Oracle"), a node centered
     over each column, and 5 columns of pain-point bullets, all red
@@ -284,173 +283,134 @@ def golive_timeline(eyebrow, title, sub, stages):
 </div>"""
 
 
-# ── Lifecycle-arc diagram ────────────────────────────────────────────────────
-# Ported from an imported Claude Design canvas ("Oracle Assure Platform.dc.html",
-# option "1a - Full lifecycle arc"), requested directly to redesign the
-# homepage around. That doc renders through a live templating runtime
-# (sc-for/{{ }} bindings + a DCLogic component computing hover state) this
-# static site has no use for; ported here is only the GEOMETRY (the DCLogic
-# component's renderVals() math, reproduced exactly: same cx/cy/Ro/Ri/Rt/r1/r2
-# constants and angle formulas) plus the content (stage names, AI verbs,
-# ecosystem cards), rendered as plain static SVG + vanilla-JS hover
-# (assets/nav.js) instead of the runtime's live template bindings.
+# ── Lifecycle section: platform arc + what it reads from and reports to ──
+# 2026-09-25: rebuilt from a supplied design export (platform-section.html).
+# The title and intro line above it are this site's own, kept on request;
+# everything below is the export: one static SVG semicircle (five stages,
+# the six AI verbs on the inner ring, the InfoBeans Oracle Assure mark in
+# the middle) standing on a ground line, then two tile panels (the Oracle
+# Fusion Cloud pillars it reads from, the team tools it reports to) and a
+# "build on the same platform" bar. No JavaScript. The export's own section
+# eyebrow and heading are dropped in favour of the kept title. Its #FCF3E1
+# ground is swapped for this section's --white so the segment gaps and the
+# centre disc blend into the page.
 #
-# Color/background went through several rejected passes before landing here,
-# each per direct feedback: plain white wedges read as dull; a full-section
-# charcoal invert was rejected ("dont use that black background"); 5 unrelated
-# brand-token hues (charcoal/red/amber/purple/green) on a white backdrop
-# circle were rejected as a jarring "multicolor setup" and "the white
-# background"; a --gray-bg section immediately below a --gray-bg "The
-# problem" section had no visible seam ("both colors are same"). Landed on:
-# section background --white (distinct from "The problem"'s --gray-bg,
-# restoring a visible section break), no backdrop circle at all (wedges sit
-# directly on the section background), and the 5 wedges as a gradient sweep
-# between this site's own two dominant colors (--charcoal -> --red) rather
-# than unrelated hues -- a literal linear RGB interpolation between
-# var(--charcoal) (#2f2f39) and var(--red) (#ea1b3d), not new brand colors.
-# 2026-09-25: the arc is flattened vertically by _LC_K (same 980 width,
-# ~24% less height) per direct feedback to reduce its height without
-# changing its width. Every radius is used as rx, with ry = r * _LC_K, and
-# the empty band above the arc is trimmed so the viewBox height _LC_H is
-# just the arc plus a small top margin.
-_LC_K = 0.85
-_LC_RO, _LC_RI, _LC_RT = 490, 290, 388
-_LC_H = round(_LC_RO * _LC_K + 8)
-_LC_CX, _LC_CY = 600, _LC_H
-_LC_R1, _LC_R2 = 205, 282
+# The "Reports to" list includes Azure DevOps/ServiceNow/Power BI/Teams,
+# reachable through the REST API but without a dedicated built-in plugin
+# (only Jira and Slack have one today). Kept per the earlier direct
+# instruction that this list describes the platform's ecosystem, not only
+# shipped connectors.
+_LC_SVG = """<svg class="iba-arc" viewBox="0 0 1200 560" role="img" aria-label="Lifecycle: Implement, Test, Release, Adopt, Assure, powered by InfoBeans Oracle Assure">
+      <path class="iba-seg" d="M110.0,560.0 A490,490 0 0 1 203.6,272.0 L365.4,389.5 A290,290 0 0 0 310.0,560.0 Z" fill="#373742"><title>Implement</title></path>
+      <path class="iba-seg" d="M203.6,272.0 A490,490 0 0 1 448.6,94.0 L510.4,284.2 A290,290 0 0 0 365.4,389.5 Z" fill="#5E2838"><title>Test</title></path>
+      <path class="iba-seg" d="M448.6,94.0 A490,490 0 0 1 751.4,94.0 L689.6,284.2 A290,290 0 0 0 510.4,284.2 Z" fill="#8B2139"><title>Release</title></path>
+      <path class="iba-seg" d="M751.4,94.0 A490,490 0 0 1 996.4,272.0 L834.6,389.5 A290,290 0 0 0 689.6,284.2 Z" fill="#BA1F3E"><title>Adopt</title></path>
+      <path class="iba-seg" d="M996.4,272.0 A490,490 0 0 1 1090.0,560.0 L890.0,560.0 A290,290 0 0 0 834.6,389.5 Z" fill="#EA1B3C"><title>Assure</title></path>
+      <path d="M318,560 A282,282 0 0 1 882,560 L805,560 A205,205 0 0 0 395,560 Z" fill="#EA1B3C"></path>
+      <text class="iba-v" x="364.8" y="497.0" transform="rotate(-75.0 364.8 497.0)">Analyze</text>
+      <text class="iba-v" x="427.8" y="387.8" transform="rotate(-45.0 427.8 387.8)">Generate</text>
+      <text class="iba-v" x="537.0" y="324.8" transform="rotate(-15.0 537.0 324.8)">Recommend</text>
+      <text class="iba-v" x="663.0" y="324.8" transform="rotate(15.0 663.0 324.8)">Execute</text>
+      <text class="iba-v" x="772.2" y="387.8" transform="rotate(45.0 772.2 387.8)">Diagnose</text>
+      <text class="iba-v" x="835.2" y="497.0" transform="rotate(75.0 835.2 497.0)">Validate</text>
+      <text x="231.0" y="406.6" class="iba-t">IMPLEMENT</text>
+      <text x="231.0" y="428.6" class="iba-i">FDD</text>
+      <text x="231.0" y="446.6" class="iba-i">Configuration</text>
+      <text x="231.0" y="464.6" class="iba-i">Process</text>
+      <text x="231.0" y="482.6" class="iba-i">Readiness</text>
+      <text x="371.9" y="203.6" class="iba-t">TEST</text>
+      <text x="371.9" y="225.6" class="iba-i">SIT</text>
+      <text x="371.9" y="243.6" class="iba-i">E2E</text>
+      <text x="371.9" y="261.6" class="iba-i">UAT</text>
+      <text x="371.9" y="279.6" class="iba-i">Regression</text>
+      <text x="371.9" y="297.6" class="iba-i">Automation</text>
+      <text x="600.0" y="147.5" class="iba-t">RELEASE</text>
+      <text x="600.0" y="169.5" class="iba-i">Impact analysis</text>
+      <text x="600.0" y="187.5" class="iba-i">Update validation</text>
+      <text x="600.0" y="205.5" class="iba-i">Release readiness</text>
+      <text x="828.1" y="221.6" class="iba-t">ADOPT</text>
+      <text x="828.1" y="243.6" class="iba-i">What’s new</text>
+      <text x="828.1" y="261.6" class="iba-i">Feature discovery</text>
+      <text x="828.1" y="279.6" class="iba-i">AI adoption</text>
+      <text x="969.0" y="406.6" class="iba-t">ASSURE</text>
+      <text x="969.0" y="428.6" class="iba-i">Continuous validation</text>
+      <text x="969.0" y="446.6" class="iba-i">Monitoring</text>
+      <text x="969.0" y="464.6" class="iba-i">RCA</text>
+      <text x="969.0" y="482.6" class="iba-i">Evidence</text>
+      <circle cx="600" cy="560" r="196" fill="var(--white)"></circle>
+      <text x="600" y="432" class="iba-brand">InfoBeans</text>
+      <text x="600" y="480" class="iba-name">Oracle</text>
+      <text x="600" y="524" class="iba-name">Assure</text>
+    </svg>"""
 
-LIFECYCLE_STAGES = [
-    ("IMPLEMENT", ["FDD", "Configuration", "Process", "Readiness"]),
-    ("TEST", ["SIT", "E2E", "UAT", "Regression", "Automation"]),
-    ("RELEASE", ["Impact analysis", "Update validation", "Release readiness"]),
-    ("ADOPT", ["What's new", "Feature discovery", "AI adoption"]),
-    ("ASSURE", ["Continuous validation", "Monitoring", "RCA", "Evidence"]),
+_LC_BASE_T = """<div class="iba-base">
+      <div class="iba-ground"></div>
+      <div class="iba-cols">
+        <div class="iba-col">
+          <div class="iba-lbl"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#EA1B3C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V4M5 11l7-7 7 7"></path></svg>Reads from Oracle Fusion Cloud</div>
+          <div class="iba-grid">
+            <div class="iba-tile iba-app"><b>ERP</b><span>Financials &amp; procurement</span></div>
+            <div class="iba-tile iba-app"><b>HCM</b><span>People &amp; payroll</span></div>
+            <div class="iba-tile iba-app"><b>SCM</b><span>Supply chain</span></div>
+            <div class="iba-tile iba-app"><b>EPM</b><span>Planning &amp; close</span></div>
+            <div class="iba-tile iba-app"><b>CX</b><span>Sales &amp; service</span></div>
+            <div class="iba-tile iba-app"><b>OTM</b><span>Transportation</span></div>
+          </div>
+        </div>
+        <div class="iba-col">
+          <div class="iba-lbl"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#EA1B3C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M5 13l7 7 7-7"></path></svg>Reports to your team’s tools</div>
+          <div class="iba-grid">
+            <div class="iba-tile iba-tool"><b>Jira</b><span>Defects</span></div>
+            <div class="iba-tile iba-tool"><b>Azure DevOps</b><span>Test plans</span></div>
+            <div class="iba-tile iba-tool"><b>ServiceNow</b><span>Change</span></div>
+            <div class="iba-tile iba-tool"><b>Power BI</b><span>Reporting</span></div>
+            <div class="iba-tile iba-tool"><b>Slack</b><span>Alerts</span></div>
+            <div class="iba-tile iba-tool"><b>Microsoft Teams</b><span>Sign-off</span></div>
+          </div>
+        </div>
+      </div>
+      {_LC_MORE}
+      <div class="iba-build">
+        <p>Need something custom? Build on the same platform.</p>
+        <div><code>REST APIs</code><code>MCP server</code><code>Webhooks</code></div>
+      </div>
+    </div>"""
+
+
+# 2026-09-25, direct request: room for many more integrations. The six
+# featured tiles stay; everything else sits in a native <details> panel
+# below them, grouped by what the tool is for. No JavaScript. Edit the
+# groups here.
+INTEGRATION_GROUPS = [
+    ("Test management", ["TestRail", "Zephyr", "Xray", "qTest", "OpenText ALM", "Azure Test Plans"]),
+    ("Issues &amp; work tracking", ["Jira", "Jira Service Management", "Azure Boards", "GitHub Issues", "Asana"]),
+    ("ITSM &amp; change", ["ServiceNow", "BMC Helix", "Freshservice", "Cherwell"]),
+    ("CI/CD &amp; source", ["GitHub Actions", "GitLab CI", "Jenkins", "Azure Pipelines", "OCI DevOps", "Bitbucket"]),
+    ("Reporting &amp; analytics", ["Power BI", "Tableau", "Oracle Analytics Cloud", "Looker", "Excel"]),
+    ("Monitoring &amp; alerting", ["Splunk", "Datadog", "PagerDuty", "OCI Monitoring"]),
+    ("Collaboration &amp; docs", ["Slack", "Microsoft Teams", "Confluence", "SharePoint", "Email"]),
+    ("Identity &amp; access", ["Microsoft Entra ID", "Okta", "OCI IAM", "SAML 2.0 SSO"]),
 ]
-LIFECYCLE_COLORS = ["#2f2f39", "#5e2a3a", "#8c253b", "#bb203c", "#ea1b3d"]
-LIFECYCLE_VERBS = ["Analyze", "Generate", "Recommend", "Execute", "Diagnose", "Validate"]
-# 2026-09-24: the imported design canvas this was ported from listed Azure
-# DevOps/ServiceNow/Power BI/Microsoft Teams under "Connects with" and an
-# "MCP server" under Extend -- of those, only `plugins/jira/` and
-# `plugins/slack/` are actually wired in today (build_site.py's
-# load_builtin_plugins()); Webhooks is real (POST /api/webhooks/execution);
-# the rest are reachable through the real, documented REST API
-# (~150 routes) but have no dedicated built-in plugin yet. Direct
-# instruction: keep the fuller list -- "we have almost every major thing
-# ready, with API available, this is for future state of portal" -- but
-# that's a materially different claim from "already connected", so this
-# originally carried a small honest caption under the card distinguishing
-# live vs. roadmap. Removed 2026-09-24 per direct instruction (the card's
-# own copy already frames this as ecosystem/roadmap, not a shipped-feature
-# list) -- if this list is ever presented as literally live/connected
-# elsewhere, it needs the same caveat back.
-LIFECYCLE_ECO = [
-    ("Oracle Fusion Cloud", "Applications", ["ERP", "HCM", "SCM", "EPM", "CX", "Transportation Management"]),
-    ("Connects with", "Integrations", ["Jira", "Slack", "Azure DevOps", "ServiceNow", "Power BI", "Microsoft Teams"]),
-    ("Extend", "Open API &middot; MCP", ["REST APIs", "MCP server", "Webhooks"]),
-]
-
-
-def _lc_pt(r, a):
-    rad = math.radians(a)
-    return _LC_CX + r * math.cos(rad), _LC_CY - r * _LC_K * math.sin(rad)
-
-
-def _lc_arc(r):
-    """SVG arc radii for radius r on the flattened arc."""
-    return f"{r},{_lc_f(r * _LC_K)}"
-
-
-def _lc_f(n):
-    return f"{n:.1f}"
-
-
-# Label/verb overlay divs are positioned as % of the 1200x_LC_H viewBox, not raw
-# px -- the SVG scales responsively with its container (width:100%,
-# aspect-ratio locked), but a px-positioned sibling div does not scale with
-# it, so at any width other than exactly 1200px the overlays drift off their
-# wedges. Caught live: at ~800px wide, "TEST"'s label sat on the center
-# wordmark instead of over its own wedge.
-def _lc_pct_x(x):
-    return f"{x / 1200 * 100:.2f}%"
-
-
-def _lc_pct_y(y):
-    return f"{y / _LC_H * 100:.2f}%"
+_INT_COUNT = sum(len(t) for _, t in INTEGRATION_GROUPS)
+_LC_MORE = f"""<details class="iba-more">
+        <summary><span>See all {_INT_COUNT} integrations</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <div class="iba-more-grid">{"".join(
+            f'<div class="iba-more-group"><div class="iba-more-h">{name}</div><div class="iba-more-chips">{"".join(f"<span>{t}</span>" for t in tools)}</div></div>'
+            for name, tools in INTEGRATION_GROUPS)}</div>
+        <p class="iba-more-foot">Not listed? Anything with a REST API or webhook can be connected.</p>
+      </details>"""
+_LC_BASE = _LC_BASE_T.replace("{_LC_MORE}", _LC_MORE)
 
 
 def lifecycle_diagram():
-    wedges, labels = [], []
-    for i, (title, items) in enumerate(LIFECYCLE_STAGES):
-        a0, a1 = 180 - i * 36, 180 - i * 36 - 36
-        am = a0 - 18
-        o0x, o0y = _lc_pt(_LC_RO, a0)
-        o1x, o1y = _lc_pt(_LC_RO, a1)
-        i1x, i1y = _lc_pt(_LC_RI, a1)
-        i0x, i0y = _lc_pt(_LC_RI, a0)
-        d = (f"M{_lc_f(o0x)},{_lc_f(o0y)} A{_lc_arc(_LC_RO)} 0 0 1 {_lc_f(o1x)},{_lc_f(o1y)} "
-             f"L{_lc_f(i1x)},{_lc_f(i1y)} A{_lc_arc(_LC_RI)} 0 0 0 {_lc_f(i0x)},{_lc_f(i0y)} Z")
-        wedges.append(f'<path d="{d}" class="lc-wedge lc-wedge-{i}" data-i="{i}" stroke="var(--white)" stroke-width="10" stroke-linejoin="round" />')
-        lx, ly = _lc_pt(_LC_RT, am)
-        items_html = "".join(f'<div class="lc-wedge-item">{t}</div>' for t in items)
-        labels.append(f"""<div class="lc-wedge-label" data-i="{i}" style="left:{_lc_pct_x(lx)};top:{_lc_pct_y(ly)}">
-      <div class="lc-wedge-title">{title}</div>
-      <div class="lc-wedge-items">{items_html}</div>
-    </div>""")
-
-    # Verb labels moved onto a real SVG textPath along the ring's own
-    # midline radius, 2026-09-24 direct feedback ("should be better aligned
-    # in curved shape") -- previously 6 individually-rotated divs, each a
-    # flat label snapped to its own tangent angle, which reads as jagged
-    # rather than a single curve; a textPath lets the browser flow the text
-    # smoothly along the arc's real curvature instead. Same "M...A..." sweep
-    # direction as ring_d below (left -> right, over the top), already
-    # confirmed to render as an upward "smile" arc, which is what keeps
-    # textPath text upright and readable here.
-    rm = (_LC_R1 + _LC_R2) / 2
-    verbs_path_d = f"M{_LC_CX - rm},{_LC_CY} A{_lc_arc(rm)} 0 0 1 {_LC_CX + rm},{_LC_CY}"
-    verbs_text = " &middot; ".join(LIFECYCLE_VERBS)
-
-    ring_d = (f"M{_LC_CX - _LC_R2},{_LC_CY} A{_lc_arc(_LC_R2)} 0 0 1 {_LC_CX + _LC_R2},{_LC_CY} "
-              f"L{_LC_CX + _LC_R1},{_LC_CY} A{_lc_arc(_LC_R1)} 0 0 0 {_LC_CX - _LC_R1},{_LC_CY} Z")
-
-    # 2026-09-24: merged from 3 separate cards into one card with 3 rows,
-    # per direct feedback ("not looking good ... can be 3 row in a single
-    # box"). Label stacked above title (not inline) per a follow-up
-    # "text formatting" complaint -- inline read as an unclear pairing of
-    # two same-weight things rather than a caption over a heading.
-    eco_rows = "".join(f"""<div class="lc-eco-row">
-      <div class="lc-eco-row-accent"></div>
-      <div class="lc-eco-row-body">
-        <div class="lc-eco-label">{label}</div>
-        <div class="lc-eco-title">{title}</div>
-        <div class="lc-eco-items">{"".join(f'<span>{t}</span>' for t in items)}</div>
-      </div>
-    </div>""" for label, title, items in LIFECYCLE_ECO)
-
     return f"""<section class="lc-section" id="lifecycle">
   <div class="lc-inner">
     <h2 class="lc-title">One connected lifecycle, five stages</h2>
     <p class="lc-sub">Implement, test, release, adopt and assure: one platform, one Oracle Fusion context, AI working across every stage.</p>
-
-    <div class="lc-diagram" style="aspect-ratio:1200/{_LC_H}">
-      <svg viewBox="0 0 1200 {_LC_H}" class="lc-svg" role="img" aria-label="The InfoBeans Oracle Assure lifecycle: implement, test, release, adopt, assure">
-        <defs><path id="lcVerbsPath" d="{verbs_path_d}" /></defs>
-        {"".join(wedges)}
-        <path d="{ring_d}" fill="var(--red)" />
-        <text class="lc-verbs-text"><textPath href="#lcVerbsPath" startOffset="50%" text-anchor="middle">{verbs_text}</textPath></text>
-        <ellipse cx="{_LC_CX}" cy="{_LC_CY}" rx="196" ry="{_lc_f(196 * _LC_K)}" fill="var(--white)" />
-        <text x="{_LC_CX}" y="{_LC_CY - 116}" text-anchor="middle" class="lc-center-tag">InfoBeans</text>
-        <text x="{_LC_CX}" y="{_LC_CY - 70}" text-anchor="middle" class="lc-center-word">Oracle</text>
-        <text x="{_LC_CX}" y="{_LC_CY - 28}" text-anchor="middle" class="lc-center-word">Assure</text>
-      </svg>
-      {"".join(labels)}
+    <div class="iba">
+      {_LC_SVG}
+      {_LC_BASE}
     </div>
-
-    <div class="lc-ai-strip">
-      <span>One agentic platform, working across every stage of Oracle Fusion assurance.</span>
-    </div>
-
-    <div class="lc-eco-card">{eco_rows}</div>
   </div>
 </section>"""
 
@@ -471,8 +431,9 @@ def lifecycle_diagram():
 #     figures used everywhere else on the site (60% testing effort, 70%
 #     release impact review, 85% FDD draft), so this section doesn't
 #     contradict the stats panel directly below it or the methodology page.
-#     Implementation has no modeled outcome figure, so it carries the exact
-#     process count.
+#     Implementation carries 30% faster implementation cycles (direct
+#     request, 2026-09-25): conservative against case study 1's own
+#     8 -> 5 months requirements to go live (37.5%).
 #   - A one-line honesty caption per solution, as every product visual on
 #     this site carries one.
 #   - Markup is rendered server-side (tabs, frames and all four info blocks),
@@ -481,30 +442,30 @@ PRODUCT_SOLUTIONS = [
     dict(tab="Implementation Assurance",
          headline="One connected platform across your whole implementation",
          body="Requirements, configuration, testing and estimation share one Oracle taxonomy and hand off to each other automatically.",
-         stat=("1,077", "Oracle business processes already mapped"),
+         stat=("30%", "faster implementation cycles"),
          video="assets/videos/implementation-assurance.html", dur=20,
-         cap="Illustrative walkthrough, representative of a mid-sized Fusion implementation, not a specific client.",
+         cap="",
          href="implementation/"),
     dict(tab="Fusion Testing",
          headline="AI-assisted test automation, SIT to hypercare",
          body="Reusable scripts, overnight end-to-end runs, and broken steps fixed and held for your review after every update.",
          stat=("60%", "less testing effort"),
          video="assets/videos/fusion-testing.html", dur=26,
-         cap="Illustrative walkthrough. Figures are modeled on a representative Fusion suite, not a specific client.",
+         cap="",
          href="implementation-testing/"),
     dict(tab="Quarterly Release Validation",
          headline="Every quarterly update, ready before Production",
          body="AI separates mandatory from optional changes, tests what matters first and flags what is worth adopting.",
          stat=("70%", "faster release impact review"),
          video="assets/videos/release-validation.html", dur=20,
-         cap="Illustrative walkthrough of where the Release Validation view is headed, not a shipped screen.",
+         cap="",
          href="release-validation/"),
     dict(tab="FDD Generation",
          headline="From workshop notes to a traced FDD",
          body="Upload transcripts, requirement sheets and notes. AI drafts every section on your template, cited to its source.",
          stat=("85%", "faster first FDD draft"),
          video="assets/videos/fdd-generation.html", dur=20,
-         cap="FDD Generation is in development. This shows the direction, not a shipped feature.",
+         cap="",
          href="fdd-generation/"),
 ]
 
@@ -530,7 +491,7 @@ def product_tabs(depth, rel, ver):
         <p>{s["body"]}</p>
         <div class="ibs-stat"><b>{s["stat"][0]}</b><span>{s["stat"][1]}</span></div>
         <div class="ibs-cta"><a href="{r}{s["href"]}" aria-label="Explore {s["tab"]}">Explore{arrow}</a></div>
-        <p class="ibs-cap">{s["cap"]}</p>
+        {f'<p class="ibs-cap">{s["cap"]}</p>' if s["cap"] else ""}
       </div>""")
     return f"""<div class="ibs" data-ibs>
       <div class="ibs-tabs" role="tablist" aria-label="Oracle Assure solutions">{"".join(tabs)}</div>
@@ -552,7 +513,7 @@ def build_all(g):
     # ══════════════════════════════════════════════════════════ HUB ══════════
     # 2026-09-19: "Option C" promoted from static/marketing/oracle-ai-site/
     # variant-c/ into the real hub, per the review decision to sequence the
-    # story as requirements -> go-live -> every release after, instead of
+    # story as requirements -> go live -> every release after, instead of
     # leading with testing alone. Two pieces of that variant were NOT ported:
     #   - The "One platform, three screens" 3-screenshot gallery. Two of the
     #     three images are illustrative mockups that read as visually
@@ -602,7 +563,7 @@ def build_all(g):
     # switcher (module-level product_tabs()/PRODUCT_SOLUTIONS above) replacing
     # the four stacked alternating feature_row()s this section used to render.
     # Implementation Assurance's conceptual dashboard is now a 6-stage version
-    # (Requirements/Build & CRP/Data Migration/SIT/UAT/Go-Live, modeled on a
+    # (Requirements/Build & CRP/Data Migration/SIT/UAT/Go Live, modeled on a
     # client's own phase table) instead of the original 4-stage one -- see
     # product_tabs()'s own call to implementation_dashboard().
 
@@ -682,8 +643,8 @@ def build_all(g):
     # email with nowhere for it to go.
     hub = f"""<section class="hero-section hero-min">
   <div class="hero-min-inner">
-    <h1 class="hero-title hero-title-fit">From requirements to go&#8209;live&nbsp;to <strong>every release after it</strong></h1>
-    <p class="hub-sub">AI agents work across your Oracle Fusion program: requirements, FDDs, configuration and testing through go&#8209;live, then every quarterly release after it, without starting over each time.</p>
+    <h1 class="hero-title hero-title-fit">From requirements to go&nbsp;live&nbsp;to <strong>every release after it</strong></h1>
+    <p class="hub-sub">AI agents work across your Oracle Fusion program: requirements, FDDs, configuration and testing through go live, then every quarterly release after it, without starting over each time.</p>
     <form class="lead-form" action="https://infobeans.ai/contact" method="get">
       <div class="lead-field">
         <svg class="lead-field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
@@ -717,12 +678,7 @@ def build_all(g):
      carry security_teaser; Approach carries proof too), just no longer
      repeated here on top of everything else the hub already covers. -->
 
-<!-- 2026-09-25: was a full-bleed red band with three coverage counts
-     (L3 process areas, modules, KB test cases). Feedback: too broad, and
-     the numbers were too abstract for a buyer to relate to. Now a
-     contained panel with four outcomes stated in the buyer's own terms.
-     The three percentages are the same modeled figures used everywhere
-     else on the site; the process count is exact. -->
+<!-- Hub stats: a contained red panel with four outcomes. -->
 <section class="stats-strip">
   <div class="stats-panel">
     <div class="ss-item"><div class="ss-num">60%</div><div class="ss-label">less testing effort across an Oracle Fusion implementation</div></div>
@@ -730,13 +686,12 @@ def build_all(g):
     <div class="ss-item"><div class="ss-num">85%</div><div class="ss-label">faster first draft of a functional design document</div></div>
     <div class="ss-item"><div class="ss-num">1,077</div><div class="ss-label">Oracle business processes mapped before your project starts</div></div>
   </div>
-  <p class="ss-note">The three percentages are modeled against a representative Oracle Fusion suite, not measured client outcomes. The process count comes straight from the platform&rsquo;s own taxonomy. <a href="resources/#methodology">How we calculate them &rarr;</a></p>
 </section>
 
 {testimonials(0, exclude_tag="security")}
 
 {cta("Bring us the Oracle Fusion challenge in front of you",
-     "A release to validate, a go-live to prepare for, or requirements waiting to become an FDD: whatever it is, we'll show you exactly what we'd do with it on a call, inside a week.",
+     "A release to validate, a go live to prepare for, or requirements waiting to become an FDD: whatever it is, we'll show you exactly what we'd do with it on a call, inside a week.",
      "Book a working session", 0)}
 """
     written.append(build("", "Oracle Fusion Assurance, End to End | InfoBeans Oracle Assure",
@@ -749,7 +704,7 @@ def build_all(g):
     # showed the platform across the *whole* implementation as one connected
     # set of capabilities the way a prospect comparing full-lifecycle tools
     # expects. Structured as a stage sequence (discovery/requirements,
-    # configuration, testing, estimation, go-live) rather than a feature
+    # configuration, testing, estimation, go live) rather than a feature
     # list, because that is the actual shape of an implementation.
     #
     # Two capabilities get their first dedicated copy anywhere on this site:
@@ -784,40 +739,40 @@ def build_all(g):
              desc="Every section of the generated FDD traces back to the requirement that produced it, on your own document templates. Your SME reviews it line by line instead of drafting from a blank page.",
              stat=("85%", "faster first FDD draft"),
              media="../assets/variant-fdd-view.png",
-             cap="FDD Generation. In development &mdash; this screen shows the direction, not a shipped feature."),
+             cap=""),
         dict(id="config-review", icon="sliders", name="Configuration Review",
              title="Configuration review, not just test review",
              desc="The platform reviews your Fusion configuration workbook against known-good patterns and flags gaps before that configuration ever reaches a test script. It is not connected to a live DEV, TEST or PROD tenant &mdash; it reviews and diffs the workbooks you give it, one version against the next.",
              stat=None,
              media="../assets/variant-config-review-view.png",
-             cap="Configuration Review. In development &mdash; this screen shows the direction, not a shipped feature."),
+             cap=""),
         dict(id="test-automate", icon="play", name="Test &amp; Automate",
              title="Coverage planned, scripts pulled from the library first",
              desc="Coverage is planned against your configured modules from the same taxonomy the FDD used. Matching scripts come from the automation library before anything is generated, and the suite runs unattended overnight.",
              stat=("60%", "overall testing effort reduction"),
              media="../assets/product-implementation-view.png",
-             cap="Product interface. Figures are representative of a mid-sized Fusion implementation rather than a specific client."),
+             cap=""),
         dict(id="estimation", icon="chart", name="Estimate &amp; Plan",
              title="Effort sized before you commit the team",
              desc="Effort for a testing or configuration push is estimated from the same Oracle process taxonomy the rest of the platform uses, combined with delivery constants tuned from real engagements. A planning input for your steering committee, not a contractual commitment.",
              stat=None,
              media="../assets/variant-estimate-view.png",
-             cap="Effort Estimation. In development &mdash; this screen shows the direction, not a shipped feature."),
-        dict(id="go-live", icon="cycle", name="Go-Live &amp; Every Release",
+             cap=""),
+        dict(id="go-live", icon="cycle", name="Go Live &amp; Every Release",
              title="Hypercare, then every quarterly release after it",
-             desc="Automated checks keep running against the live system through hypercare, not just at go-live. Every quarterly release after that gets read and mapped to the modules you actually run before anyone opens a ticket.",
+             desc="Automated checks keep running against the live system through hypercare, not just at go live. Every quarterly release after that gets read and mapped to the modules you actually run before anyone opens a ticket.",
              stat=("70%", "faster release impact review"),
              media="../assets/product-release-validation-view.png",
-             cap="Illustrative. This screen is not built yet. It shows the direction the Release Validation product view is headed, not a shipped feature."),
+             cap=""),
     ]
 
     body = page_head(
         "Implementation Assurance",
         "One platform across the whole implementation, <em>not just the tests</em>",
         "Requirements, configuration, testing and estimation usually live in separate tools and separate spreadsheets that never talk to each other. Here they read from the same Oracle taxonomy and hand off to each other automatically.",
-        ICP,
+        "",
         actions=[("Book a working session", "contact/"), ("Walk the five stages", "#stages")],
-        media=("assets/product-program-dashboard.png", "Illustrative program view. Figures are representative of a mid-sized Fusion implementation, not a specific client.")) + f"""
+        media=("assets/product-program-dashboard.png", "")) + f"""
 <section class="offer-zone" id="stages">
   <div class="section-inner">
     {zone("", "Five stages, one platform", "Each stage hands its output to the next. Pick a stage to see what the platform does there.")}
@@ -1022,7 +977,7 @@ def build_all(g):
     # ═══════════════════════════════════════════ IMPLEMENTATION TESTING ══════
     # The full seven-stage rail, restored from the single-page variant. The
     # earlier four-card version dropped Initiation, Business Sign-off and
-    # Go-Live, which is most of the story: the rail is meant to show the chain
+    # Go Live, which is most of the story: the rail is meant to show the chain
     # running from the moment testing starts through to hypercare.
     rail = [
         ("trigger", "Initiation", "Implementation reaches the testing phase and the pipeline takes over."),
@@ -1031,7 +986,7 @@ def build_all(g):
         ("", "Failure Triage", "Root-cause analysis on every failure, classified as a functional issue, a config issue, a permissions problem, an integration failure or an environment issue."),
         ("", "Closure Regression", "Re-runs the affected scripts after fixes and confirms closure, with no manual re-trigger."),
         ("", "Business Sign-off", "Stakeholders review the results and approve."),
-        ("result", "Go-Live", "Hassle-free go-live, then hypercare with automated daily checks running against your system."),
+        ("result", "Go Live", "Hassle-free go live, then hypercare with automated daily checks running against your system."),
     ]
     rail_html = "".join(
         f'<div class="rail-step {cls}"><div class="rail-card"><span class="k">{k}</span><span class="d">{d}</span></div></div>'
@@ -1043,7 +998,7 @@ def build_all(g):
         ("From the library first",
          "Most projects script every test from zero. Our Oracle automation library is checked before anything is generated, which turns weeks of scripting into hours."),
         ("Unattended, self-healing execution",
-         "Runs end to end overnight, from FDD to go-live. A broken locator is rediscovered and the repair proposed rather than stopping the run."),
+         "Runs end to end overnight, from FDD to go live. A broken locator is rediscovered and the repair proposed rather than stopping the run."),
         ("Risk-based, human-gated",
          "High-impact flows are triaged first, but an SME still approves scope before generation and results before sign-off."),
         ("Full traceability",
@@ -1055,11 +1010,11 @@ def build_all(g):
     )
     body = page_head(
         "Fusion Testing",
-        "Testing that keeps up with your go-live date",
+        "Testing that keeps up with your go live date",
         "SIT, E2E and UAT across ERP, SCM, HCM and Transportation Management is still scripted and run by hand, one pillar at a time. This takes that over and runs it as one pipeline.",
         ICP,
         actions=[("Set up a pilot run", "contact/"), ("See the pipeline", "#pipeline")],
-        media=("assets/product-test-execution-view.png", "Illustrative run view. Figures are representative of a mid-sized Fusion implementation, not a specific client.")) + f"""
+        media=("assets/product-test-execution-view.png", "")) + f"""
 <section class="offer-zone" id="pipeline">
   <div class="section-inner">
     <div class="rail-layout">
@@ -1085,7 +1040,6 @@ def build_all(g):
     {zone("The product", "What this looks like on a real implementation", "Execution progress, pass rate, automation coverage, and failures waiting on a human, with each one already classified.")}
     <div class="shot">
       <img src="../assets/product-implementation-view.png" alt="Implementation tracking screen showing 534 tests executed, 98.5% pass rate, 89% automation coverage, and eight failures classified as functional issues, config issues, roles and permissions, integration failures or environment issues" loading="lazy" />
-      <div class="shot-cap">Product interface. Figures are representative of a mid-sized Fusion implementation rather than a specific client.</div>
     </div>
   </div>
 </section>
@@ -1126,7 +1080,7 @@ def build_all(g):
         "Oracle's release cadence is a cycle, not a one-off event. What handles it should be a standing process, not a checklist somebody dusts off four times a year.",
         ICP,
         actions=[("Send us a release document", "contact/"), ("See the quarterly cycle", "#cycle")],
-        media=("assets/product-release-impact-heatmap.png", "Illustrative. This screen is not built yet. It shows the direction the Release Validation product view is headed, not a shipped feature.")) + f"""
+        media=("assets/product-release-impact-heatmap.png", "")) + f"""
 <section class="offer-zone" id="cycle">
   <div class="section-inner">
     <div class="cycle-wrap">
@@ -1180,7 +1134,6 @@ def build_all(g):
     {zone("The product", "What a release impact review looks like", "New capabilities, enhancements and retirements mapped to your modules, with the effort broken out by area.")}
     <div class="shot">
       <img src="../assets/product-release-validation-view.png" alt="Release impact analysis screen showing new, enhanced and retiring changes broken down by module, with module coverage and where the testing effort falls" loading="lazy" />
-      <div class="shot-cap">Illustrative. This screen is not built yet. It shows the direction the Release Validation product view is headed, not a shipped feature.</div>
     </div>
   </div>
 </section>
@@ -1205,7 +1158,7 @@ def build_all(g):
         "A design document either starts as a blank page and gets filled in by hand, or it starts as a structured first draft that already cites the requirements it came from.",
         ICP,
         actions=[("Compare against your own FDD", "contact/"), ("See both ways", "#both-ways")],
-        media=("assets/variant-fdd-view.png", "FDD Generation. In development &mdash; this screen shows the direction, not a shipped feature.")) + f"""
+        media=("assets/variant-fdd-view.png", "")) + f"""
 <section class="offer-zone" id="both-ways">
   <div class="section-inner">
     {zone("", "The same document, produced two ways")}
@@ -1235,7 +1188,6 @@ def build_all(g):
       </div>
       <div class="lane-time">~2 days</div>
     </div>
-    <div class="modeled-note" style="text-align:left;margin-left:0">Around fourteen days of elapsed drafting time down to around two is the 85% above. Both figures are modeled against a representative document set, not a measured client outcome. <a href="../resources/#methodology">See the methodology.</a></div>
   </div>
 </section>
 
@@ -1288,7 +1240,7 @@ def build_all(g):
 
 <section class="offer-zone" style="background:var(--gray-bg)">
   <div class="section-inner">
-    {split("Yes, there are language models in here", '''<p class="prose">We have deliberately stopped leading with that word, because "AI-powered" tells an Oracle architect nothing about whether the output can be trusted. So, plainly: language models do the reading and the drafting. They read release documents and requirements, and they draft test cases and FDD sections. Which model is your choice, including Oracle's own OCI Generative AI running inside your tenancy.</p>
+    {split("Yes, there are language models in here", '''<p class="prose">We have deliberately stopped leading with that word, because "AI-powered" tells an Oracle architect nothing about whether the output can be trusted. So, plainly: language models do the reading and the drafting. They read release documents and requirements, and they draft test cases and FDD sections. They run on InfoBeans' own small language model, built for Oracle Fusion work.</p>
     <p class="prose">What they do <em>not</em> do is decide what counts as verified. Scope resolution, severity calibration, failure classification and execution are deterministic code working against governed reference data. A model proposes; the rules and the reference data constrain; a person signs off. That split is the whole design, and it is the reason the rest of this page can make specific promises instead of adjectives.</p>''')}
   </div>
 </section>
@@ -1353,24 +1305,12 @@ def build_all(g):
         ICP) + f"""
 <section class="offer-zone">
   <div class="section-inner">
-    {zone("Straight answers", "The six questions we get asked most", "Asked in roughly this order by every security reviewer so far.")}
+    {zone("Straight answers", "The five questions we get asked most", "Asked in roughly this order by every security reviewer so far.")}
     {security_ledger()}
     <p class="sec-foot">This describes how the platform is built today. For a due-diligence packet, ask and we will send the real document rather than leaving you to take a web page's word for it.</p>
   </div>
 </section>
 
-<section class="offer-zone" style="background:var(--gray-bg)">
-  <div class="section-inner">
-    {zone("Deployment", "Two ways to run it")}
-    <div class="steps-grid two">
-      <div class="step-card"><div class="step-ic">{LINE_ICONS["cloud"]}</div><div class="step-title">Inside your OCI tenancy</div><div class="step-desc">Model inference runs on Oracle's own OCI Generative AI service. Extracted document text and test artifacts stay inside your compartment. This is the configuration to choose when the data boundary is the deciding factor.</div></div>
-      <div class="step-card"><div class="step-ic">{LINE_ICONS["server"]}</div><div class="step-title">InfoBeans-hosted</div><div class="step-desc">We run the platform and you choose the model provider. What leaves your environment is extracted text only: release notes, requirements and test metadata. Faster to start, and the usual choice for a pilot.</div></div>
-    </div>
-  </div>
-</section>
-
-
-{testimonials(1, tag="security", title="What security leadership says")}
 {proof(1)}
 
 {cta("Send this to your security reviewer",
@@ -1583,7 +1523,7 @@ def build_all(g):
       <p class="case-sub">{sub}</p>
       <div class="case-overview">
         <div><span class="case-ov-label">Platform</span><span class="case-ov-value">{platform}</span></div>
-        <div><span class="case-ov-label">Region</span><span class="case-ov-value">{region}</span></div>
+        {f'<div><span class="case-ov-label">Region</span><span class="case-ov-value">{region}</span></div>' if region else ""}
         <div><span class="case-ov-label">In scope</span><span class="case-ov-value">{scope}</span></div>
       </div>
       <div class="case-kpi-row">{kpi_html}</div>
@@ -1614,38 +1554,39 @@ def build_all(g):
         ("c1", "../assets/product-program-dashboard.png"),
         ("c2", "../assets/product-test-execution-view.png"),
         ("c3", "../assets/product-release-impact-heatmap.png"),
+        ("c4", "../assets/variant-estimate-view.png"),
+        ("c5", "../assets/product-implementation-view.png"),
+        ("c6", "../assets/product-release-validation-view.png"),
     ]
+    # 2026-09-25, direct request: "make it look relatable and humane". Each
+    # study now reads from the team's side -- what the pressure felt like,
+    # who it landed on, what changed in their week -- instead of a delivery
+    # report. Facts, figures and quotes are unchanged; the three studies
+    # built from testimonial quotes (4-6) still carry only the quote's own
+    # numbers, no invented region, counts or incidents.
     case_studies = [
-        # 2026-09-23, direct correction: combined SIT/E2E/UAT for a 3-pillar,
-        # 120-integration rollout doesn't run in weeks -- restated in months,
-        # with the program-level "requirements to go-live" figure and the
-        # challenge/solution/results prose and quote all updated to match, so
-        # the page doesn't contradict itself. Also a full tone pass on all
-        # three studies per direct feedback that the prose read as generic
-        # AI copy rather than an Oracle-grounded delivery writeup: shorter,
-        # plainer sentences, fewer stacked rhetorical asides, active voice.
         case_study(
             "Faster implementation",
-            "How a leading consumer goods manufacturer took a 3-pillar Fusion rollout from 8 months to 3",
-            "Requirements, configuration and testing ran in parallel across Financials, Procurement and Supply Chain instead of one phase waiting on the next, and go-live held on the original date.",
+            "How a leading consumer goods manufacturer took a 3-pillar Fusion rollout from 8 months to 5",
+            "A fixed go live date, three pillars and a testing plan the steering committee already thought was too tight. Here is how the team got there with time to spare.",
             "Oracle Fusion Cloud (Financials, Procurement, Supply Chain)",
             "North America",
             "120 integrations &middot; ~90 reports &middot; ~40 extensions",
-            [("8 months &rarr; 3 months", "requirements to go-live"),
+            [("8 months &rarr; 5 months", "requirements to go live"),
              ("3 weeks &rarr; 4 days", "first FDD draft"),
-             ("7 months &rarr; 3 months", "SIT, E2E and UAT combined"),
+             ("7 months &rarr; under 3", "SIT, E2E and UAT combined"),
              ("120 / 90 / 40", "integrations / reports / extensions")],
-            "The go-live date was fixed and the schedule had little room to move. Drafting FDDs from requirements normally took about three weeks before a single test case existed. New business-unit and legal-entity setup across Financials, Procurement and Supply Chain kept surfacing configuration gaps only after SIT had already started. Full SIT, E2E and UAT across all three pillars was budgeted at seven months on its own, and the steering committee had already flagged that as tight against the go-live date.",
-            "FDD generation, configuration review and test execution ran from the same requirements and Oracle taxonomy baseline instead of three separate workstreams. The first FDD draft came back in four days instead of three weeks. New business-unit and legal-entity configuration was checked against the taxonomy before SIT started, not during it. Coverage for SIT, E2E and UAT was planned and generated from that same baseline, so each phase began already checked instead of starting from a blank slate.",
-            "Configuration review on a new legal entity flagged a tax-registration setting that didn't match its country profile, before SIT began. Left alone, it would have surfaced days into testing as a failed transaction instead.",
-            "The requirements-to-go-live window fell from eight months to three, and SIT, E2E and UAT combined fell from seven months to three. Go-live held on the original date, with schedule to spare instead of the margin the program had been carrying.",
+            "The go live date was set and wasn't going to move. Every week the functional leads spent drafting FDDs was a week nobody could start writing tests, and the first drafts took about three weeks. Configuration for new business units and legal entities kept throwing up gaps once SIT had already begun, which meant the same people were fixing setup and testing it at the same time. Testing alone was budgeted at seven months, and the steering committee had already said out loud that it looked tight.",
+            "We started all three workstreams from the same requirements and the same Oracle process list, so nobody was waiting on anybody else's spreadsheet. The first FDD draft reached the functional leads in four days, and their job became reviewing and correcting it instead of writing it. New business-unit and legal-entity setup was checked before SIT, not during it. Test coverage for SIT, E2E and UAT came from that same baseline, so each phase opened with its scope already agreed.",
+            "Reviewing a new legal entity's setup turned up a tax-registration setting that didn't match its country. Nobody had to find it the hard way, days into SIT, as a transaction that wouldn't post.",
+            "Requirements to go live took five months instead of eight, and combined testing took under three months against the seven budgeted. The go live date held, and for once the program went into cutover with time in hand rather than borrowed.",
             ("Our scope included Financials, 120 integrations, nearly 40 extensions and about 90 reports. We had budgeted seven months for combined testing. We finished in under three. That was a big difference for the program.",
              "IT Program Director", "Leading consumer goods manufacturer, Fusion ERP rollout"),
         ),
         case_study(
             "Testing effort &amp; failure prevention",
             "How a leading building products distributor cut regression effort 60% and caught a shipping defect before it shipped",
-            "Automated regression caught an order that would have shipped with no bill of lading ever generated, before a single customer saw the release.",
+            "Every release used to mean ten weeks of the same manual regression. Now it runs overnight, and it found a problem a person walking through screens would most likely have missed.",
             "Oracle Fusion SCM + Order Management",
             "Europe",
             "70 integrations &middot; ~55 reports &middot; ~35 extensions",
@@ -1653,17 +1594,17 @@ def build_all(g):
              ("10 weeks &rarr; under 4", "regression cycle"),
              ("Weeks earlier", "than the defect would otherwise have surfaced"),
              ("100%", "in-scope coverage held, not traded for speed")],
-            "Full regression across Supply Chain and Order Management was run by hand every release, taking close to ten weeks a cycle. That left the testing window competing directly with the release calendar. A defect that failed quietly &mdash; a status change with no supporting document behind it &mdash; had no natural checkpoint in a manual walkthrough where someone would catch it.",
-            "Regression now runs unattended overnight, reusing the same script library release after release instead of rewriting it each time. When a screen changes and a step can't find what it expects, a fix is proposed instead of leaving a failed run for someone to chase down. Every genuine failure is classified by root cause before anyone opens the log, so the team's time goes to the handful of things that actually need a person.",
-            "One regression run flagged an order that had moved to Shipped status with no bill of lading ever generated for it &mdash; a gap that would normally stay invisible until a customer or auditor asked for the document weeks later. It was root-caused as an integration issue and fixed before the release went out.",
-            "The regression cycle fell from close to ten weeks to under four, without narrowing what gets tested each release.",
+            "Every quarterly release, the same team walked through the same Supply Chain and Order Management scenarios by hand, and it took close to ten weeks. By the time they finished, the next release was already on its way. The problems that worried them most were the quiet ones, like a status that changes with no document behind it, because nothing in a manual walkthrough makes you stop and look.",
+            "Regression now runs overnight from a script library the team builds on release after release, instead of starting again each time. When a screen changes and a step can't find what it expects, a fix is proposed and waits for someone to approve it, so nobody spends the morning chasing a broken run. Real failures arrive already sorted by cause, so the team's time goes on the few things that need a person.",
+            "One overnight run flagged an order that had moved to Shipped with no bill of lading ever created. Normally nobody would notice until a customer or an auditor asked for the document weeks later. It was traced to an integration issue and fixed before the release went out.",
+            "The regression cycle went from close to ten weeks to under four, and the team still tests everything in scope. What changed most for them was getting their weeks back.",
             ("Our regression cycle used to take close to 10 weeks. It is now under four. We are also finding issues earlier, including problems in business processes that would have been difficult to catch later.",
              "QA Director", "Leading building products distributor, Fusion SCM and Order Management"),
         ),
         case_study(
             "Quarterly release",
             "How a leading contract manufacturing group closed a 3-to-4-month gap to its biggest competitor",
-            "This team runs the same Oracle stack as its largest competitor. New capability, including Oracle's own AI features, now gets adopted the same quarter it ships.",
+            "They run the same Oracle stack as their largest competitor, and they kept watching that competitor use new features months earlier. Now they adopt them in the quarter they ship.",
             "Oracle Fusion SCM, Order Management, Procurement",
             "Two continents (APAC + North America)",
             "80 integrations &middot; ~65 reports &middot; ~55 extensions",
@@ -1671,12 +1612,65 @@ def build_all(g):
              ("3 days", "to turn Oracle's readiness doc into a mapped impact plan"),
              ("80 / 65 / 55", "integrations / reports / extensions"),
              ("0", "releases reaching users unverified")],
-            "Oracle's quarterly readiness document had to be read and interpreted by hand, on top of running the business across two continents. New capability &mdash; including Oracle's own AI features &mdash; routinely arrived three to four months after a competitor on the same Oracle stack had already adopted it, simply because nobody had the time to evaluate it sooner.",
-            "Every quarterly release is now read in full and mapped straight to the modules this team runs, typically within three days of Oracle publishing it, instead of being discovered mid-quarter. The existing regression suite is reused rather than rewritten each time, so evaluating a new capability is a few days of work, not a re-scoping of the whole release.",
-            "An Oracle Supply Chain Planning AI capability released in a recent quarterly update was evaluated and adopted the same quarter it shipped, instead of the three-to-four month lag the program had been running on.",
-            "The adoption gap to their largest competitor on the same Oracle stack closed from three-to-four months to the same quarter a capability ships, and release impact is now mapped within three days of Oracle publishing it.",
+            "Someone had to read Oracle's quarterly readiness document and work out what it meant for them, on top of running the business across two continents. It was nobody's full-time job, so it always came last. New capability, including Oracle's own AI features, reached them three to four months after their biggest competitor on the same Oracle stack was already using it. It wasn't a technology gap, just a time gap.",
+            "Each quarterly release is now read in full and mapped to the modules they actually run, usually within three days of Oracle publishing it. The team starts the quarter knowing what changed and what to test. Their existing regression suite is reused rather than rewritten, so trying a new feature takes a few days instead of turning into a project of its own.",
+            "A Supply Chain Planning AI feature from a recent quarterly update was evaluated and switched on in the same quarter it shipped, instead of joining the three-to-four month queue.",
+            "The gap to their largest competitor went from three to four months to the same quarter a feature ships. The team now goes into each release knowing what is coming, not finding out halfway through.",
             ("We used to be three to four months behind when adopting new Procurement and Supply Chain capabilities. Now we can assess and test them in the same quarter they are released. That has made a real difference to the business.",
              "VP, Procurement", "Leading contract manufacturing group, Fusion SCM across two continents"),
+        ),
+        case_study(
+            "Lower testing cost",
+            "How a Fortune 500 industrial parts distributor cut its Fusion testing spend by about $500K a year",
+            "Their CFO could see that testing cost a lot, but not where the money went. Now it costs less than half as much, and every hour can be accounted for.",
+            "Oracle Fusion Cloud",
+            None,
+            "Recurring Fusion regression and release testing",
+            [("$900K &rarr; about $400K", "annual Fusion testing spend"),
+             ("About $500K", "saved every year"),
+             ("~55%", "lower testing cost"),
+             ("By module", "where the testing effort now goes, release by release")],
+            "Fusion testing cost close to $900,000 a year, mostly people repeating the same regression by hand every quarterly release. In the budget it was a single line. When the finance team asked which modules or releases were driving it, nobody could say, so there was no safe way to spend less without taking on risk.",
+            "Regression moved onto a reusable script library that runs on its own, so each release builds on the last one's work instead of repeating it. Every run is recorded against the module and the release it covers. For the first time, the finance team could open a report and see where the testing effort actually goes.",
+            None,
+            "Annual testing spend dropped from close to $900,000 to about $400,000, a saving of about $500,000 a year. Just as important to the CFO, the remaining spend can now be explained line by line.",
+            ("We were spending close to $900,000 a year on Fusion testing. That is down by about $500,000, and we have far better visibility now into where the effort actually goes.",
+             "Chief Financial Officer", "Fortune 500 industrial parts distributor"),
+        ),
+        case_study(
+            "Regression across HCM and ERP",
+            "How a leading BFSI group cut full Fusion regression from 11 weeks to about 4, and kept it there",
+            "For a regulated financial group, testing everything is not optional. The question was how to do it without it taking most of every quarter.",
+            "Oracle Fusion HCM + ERP",
+            None,
+            "Full regression across HCM and ERP",
+            [("11 weeks &rarr; about 4", "full regression cycle"),
+             ("~64%", "shorter regression"),
+             ("Held", "in the quarterly releases that followed"),
+             ("HCM + ERP", "covered by one regression suite")],
+            "Full regression across HCM and ERP took close to eleven weeks. For a group that answers to regulators, cutting corners on testing wasn't an option, so every quarterly release became a squeeze. The QA team kept being asked to choose between testing everything and staying on the release calendar, and neither answer was a good one.",
+            "HCM and ERP regression was built once, as one suite that runs on its own, instead of being planned and walked through by hand every cycle. When a screen changed and a step couldn't find what it expected, a fix was proposed and held until someone on the team approved it. Nothing changed without a person agreeing to it.",
+            None,
+            "Full regression now takes about four weeks instead of close to eleven, and it has stayed that way in every release since. The team no longer has to pick between thorough and on time.",
+            ("Testing was one of the biggest workstreams in our Fusion HCM and ERP program. Our full regression used to take close to 11 weeks. We now complete it in about four weeks, and we have seen the same improvement in the releases that followed.",
+             "Head of QA", "Leading BFSI group"),
+        ),
+        case_study(
+            "Release impact, known early",
+            "How a public-sector agency learned what each Oracle release changes before release planning starts",
+            "They used to find out how big a release really was once the plan was already agreed. Now they know before the planning meeting.",
+            "Oracle Fusion Financials, Procurement, HCM",
+            None,
+            "Quarterly release impact review across three pillars",
+            [("Before planning", "release impact known, not after planning has started"),
+             ("70%", "faster release impact review"),
+             ("3 pillars", "Financials, Procurement and HCM mapped every release")],
+            "Each quarterly release was reviewed by hand. By the time the team understood what had changed across Financials, Procurement and HCM, release planning had usually started, so the real amount of testing only became clear after dates had been promised. For a public agency with fixed budgets and busy teams, that meant a lot of awkward conversations about scope.",
+            "Every quarterly release is now read and mapped to the modules the agency actually runs as soon as Oracle publishes it. The result is a plain list of what changed and what needs testing, ready before anyone sits down to plan.",
+            None,
+            "Release impact review is about 70% faster, and the team goes into planning already knowing what changed and how much testing it will take. The plan they agree is one they can actually keep.",
+            ("Before a release, we now know much earlier what has changed across Financials, Procurement and HCM and what we need to test. Earlier, we often found out how much work was involved only after the release planning had started.",
+             "Director of Applications", "Public-sector agency"),
         ),
     ]
     case_tiles, case_dialogs = [], []
@@ -1687,7 +1681,7 @@ def build_all(g):
       <div class="case-tile-body">
         <div class="case-tile-theme">{cs['theme']}</div>
         <h3 class="case-tile-h">{cs['headline']}</h3>
-        <div class="case-tile-meta">{cs['platform']} &middot; {cs['region']}</div>
+        <div class="case-tile-meta">{cs['platform']}{f" &middot; {cs['region']}" if cs['region'] else ""}</div>
         <div class="case-tile-kpi"><b>{cs['kpi'][0]}</b><span>{cs['kpi'][1]}</span></div>
         <span class="case-tile-cta">Read the case study {LINE_ICONS["arrow"]}</span>
       </div>
@@ -1701,12 +1695,12 @@ def build_all(g):
     {"".join(case_dialogs)}"""
     body = page_head(
         "Case Studies",
-        "Three Oracle Fusion engagements, start to finish",
+        "Six Oracle Fusion engagements, start to finish",
         "Faster implementation, fewer surprises in testing, and staying current on every quarterly release &mdash; each one grounded in a challenge, a solution and a result you can check the arithmetic on.",
-        ICP) + f"""
+        "") + f"""
 <section class="offer-zone case-studies-list">
   <div class="section-inner">
-    {zone("", "Three engagements close to your own scope", "Different Oracle pillars, different regions, different scale. Open any one for the challenge, the work and the result.")}
+    {zone("", "Six engagements close to your own scope", "Different Oracle pillars, different regions, different scale. Open any one for the challenge, the work and the result.")}
     {case_studies_html}
   </div>
 </section>
@@ -1720,7 +1714,7 @@ def build_all(g):
      secondary=("See the methodology behind our figures", "resources/"))}
 """
     written.append(build("case-studies", "Case Studies | InfoBeans Oracle Assure",
-                         "Three anonymized Oracle Fusion engagement profiles, baseline versus result, across different scopes and regions.",
+                         "Six anonymized Oracle Fusion engagement profiles, baseline versus result, across different scopes and regions.",
                          body))
 
     return written

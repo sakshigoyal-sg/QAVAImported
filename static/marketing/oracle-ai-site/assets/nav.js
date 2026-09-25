@@ -197,18 +197,6 @@
       requestAnimationFrame(tick);
     });
 
-    document.querySelectorAll(".lc-diagram").forEach(function (diagram) {
-      function setActive(i) {
-        diagram.querySelectorAll(".lc-wedge, .lc-wedge-label").forEach(function (el) {
-          el.classList.toggle("is-active", el.getAttribute("data-i") === String(i));
-        });
-      }
-      diagram.querySelectorAll("[data-i]").forEach(function (el) {
-        var i = el.getAttribute("data-i");
-        el.addEventListener("mouseenter", function () { setActive(i); });
-        el.addEventListener("mouseleave", function () { setActive(-1); });
-      });
-    });
   });
 })();
 
@@ -311,6 +299,7 @@
         picks.forEach(function (p, k) {
           p.classList.toggle("is-active", k === i);
           p.setAttribute("aria-pressed", k === i ? "true" : "false");
+          p.setAttribute("aria-selected", k === i ? "true" : "false");
           // Restart the progress-bar animation on the newly active pick.
           var bar = p.querySelector(".tms-pick-bar");
           if (bar) { bar.style.animation = "none"; void bar.offsetWidth; bar.style.animation = ""; }
