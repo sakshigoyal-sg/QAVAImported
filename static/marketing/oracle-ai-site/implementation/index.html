@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow">
+  <title>Implementation | InfoBeans Oracle Assure</title>
+  <meta name="description" content="Agentic capabilities across the whole Oracle Fusion implementation: requirements, configuration review, testing and effort estimation, built by InfoBeans." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@200;300;400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/site.css?v=20260925v" />
+</head>
+<body>
+<nav class="nav">
+  <div class="nav-logo">
+    <a href="../" style="display:flex;align-items:center;gap:16px;text-decoration:none;">
+      <img src="../assets/infobeans-logo-white.svg" alt="InfoBeans" width="120" height="38" style="display:block;" />
+      <span class="nav-logo-tag"><span class="nav-logo-tag-accent">O</span>racle Assure</span>
+    </a>
+  </div>
+  <button type="button" class="nav-burger" data-nav-burger aria-expanded="false" aria-label="Open menu">
+    <span></span><span></span><span></span>
+  </button>
+  <div class="nav-links"><div class="nav-group" data-nav-group>
+      <button type="button" class="nav-link nav-group-btn is-active"
+              aria-expanded="false" aria-controls="navmenu-0">Solutions<svg class="nav-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+      <div class="nav-menu" id="navmenu-0"><a class="nav-menu-item" href="../implementation/"><span class="nmi-t">Implementation Assurance</span><span class="nmi-d">Requirements, FDD, configuration and test coverage through to go live.</span></a><a class="nav-menu-item" href="../implementation-testing/"><span class="nmi-t">Fusion Testing</span><span class="nmi-d">Unattended SIT, E2E and UAT with self-healing execution.</span></a><a class="nav-menu-item" href="../release-validation/"><span class="nmi-t">Quarterly Release Validation</span><span class="nmi-d">Every Oracle release read and mapped to the modules you run.</span></a><a class="nav-menu-item" href="../fdd-generation/"><span class="nmi-t">FDD Generation</span><span class="nmi-d">Requirements in, a structured first draft out, fully traceable.</span></a></div>
+    </div><div class="nav-group" data-nav-group>
+      <button type="button" class="nav-link nav-group-btn"
+              aria-expanded="false" aria-controls="navmenu-1">Resources<svg class="nav-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+      <div class="nav-menu" id="navmenu-1"><a class="nav-menu-item" href="../case-studies/"><span class="nmi-t">Case Studies</span><span class="nmi-d">Six engagements with the baseline, the work and the result.</span></a><a class="nav-menu-item" href="../resources/"><span class="nmi-t">Resources &amp; Documentation</span><span class="nmi-d">Sample FDD, release analysis and security pack, on request.</span></a><a class="nav-menu-item" href="../roi-analysis/"><span class="nmi-t">ROI Analysis</span><span class="nmi-d">Testing effort and lifecycle cost, computed from your real scope.</span></a><a class="nav-menu-item" href="../comparison/"><span class="nmi-t">Competitive Positioning</span><span class="nmi-d">Where this sits next to record-and-playback tools and test management platforms.</span></a></div>
+    </div><a href="../approach/" class="nav-link">Approach</a></div>
+  <div class="nav-actions" style="display:flex;align-items:center;gap:10px;">
+    <a href="/app" class="btn btn-outline" style="padding:8px 18px;font-size:13.5px;">Sign In</a>
+    <a href="../contact/" class="btn btn-red" style="padding:8px 18px;font-size:13.5px;">Talk to us</a>
+  </div>
+</nav>
+<section class="page-hero has-media">
+  <div class="section-inner">
+    <nav class="ph-crumb" aria-label="Breadcrumb"><a href="../">Home</a><span aria-hidden="true">/</span><span>Implementation Assurance</span></nav>
+    <h1 class="page-title" data-fit-line>One platform across the whole implementation, <em>not just the tests</em></h1>
+    <div class="ph-grid">
+      <p class="page-sub">Requirements, configuration, testing and estimation usually live in separate tools and separate spreadsheets that never talk to each other. Here they read from the same Oracle taxonomy and hand off to each other automatically.</p>
+      <div class="ph-side"><div class="ph-actions"><a href="../contact/" class="btn btn-red">Book a working session</a><a href="#stages" class="btn btn-outline">Walk the five stages</a></div></div>
+    </div>
+    <figure class="ph-media">
+      <div class="ph-frame">
+        <div class="pt-browser-bar"><span></span><span></span><span></span></div>
+        <img src="../assets/product-program-dashboard.png" alt="" loading="eager" />
+      </div>
+      
+    </figure>
+  </div>
+</section>
+
+<section class="offer-zone" id="stages">
+  <div class="section-inner">
+    <div class="zone-head"><h2>Five stages, one platform</h2><p>Each stage hands its output to the next. Pick a stage to see what the platform does there.</p></div>
+    <div class="stg" data-stg>
+  <div class="stg-rail" role="tablist" style="--n:5">
+    <span class="stg-line"><span class="stg-line-fill"></span></span>
+    <button type="button" class="stg-step is-active" id="stg-tab-0" aria-controls="requirements" data-stg-step="0" role="tab" aria-selected="true">
+        <span class="stg-node"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></span>
+        <span class="stg-num">01</span>
+        <span class="stg-name">Requirements &amp; Design</span>
+      </button><button type="button" class="stg-step" id="stg-tab-1" aria-controls="config-review" data-stg-step="1" role="tab" aria-selected="false" tabindex="-1">
+        <span class="stg-node"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg></span>
+        <span class="stg-num">02</span>
+        <span class="stg-name">Configuration Review</span>
+      </button><button type="button" class="stg-step" id="stg-tab-2" aria-controls="test-automate" data-stg-step="2" role="tab" aria-selected="false" tabindex="-1">
+        <span class="stg-node"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l5 3.5-5 3.5z"/></svg></span>
+        <span class="stg-num">03</span>
+        <span class="stg-name">Test &amp; Automate</span>
+      </button><button type="button" class="stg-step" id="stg-tab-3" aria-controls="estimation" data-stg-step="3" role="tab" aria-selected="false" tabindex="-1">
+        <span class="stg-node"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>
+        <span class="stg-num">04</span>
+        <span class="stg-name">Estimate &amp; Plan</span>
+      </button><button type="button" class="stg-step" id="stg-tab-4" aria-controls="go-live" data-stg-step="4" role="tab" aria-selected="false" tabindex="-1">
+        <span class="stg-node"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 3v5h5"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 21v-5h-5"/></svg></span>
+        <span class="stg-num">05</span>
+        <span class="stg-name">Go Live &amp; Every Release</span>
+      </button>
+  </div>
+  <div class="stg-panels"><div class="stg-panel is-active" id="requirements" data-stg-panel="0" role="tabpanel" aria-labelledby="stg-tab-0">
+        <div class="stg-text">
+          <div class="stg-kicker">Stage 01 of 05</div>
+          <h3 class="stg-title">Requirements in, a structured FDD out</h3>
+          <p class="stg-desc">Every section of the generated FDD traces back to the requirement that produced it, on your own document templates. Your SME reviews it line by line instead of drafting from a blank page.</p>
+          <div class="stg-stat"><b>85%</b><span>faster first FDD draft</span></div>
+          <button type="button" class="stg-next" data-stg-go="1">Next: Configuration Review <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </div>
+        <figure class="stg-media">
+          <div class="ph-frame"><div class="pt-browser-bar"><span></span><span></span><span></span></div><img src="../assets/variant-fdd-view.png" alt="Requirements in, a structured FDD out" loading="lazy" /></div>
+          
+        </figure>
+      </div><div class="stg-panel" id="config-review" data-stg-panel="1" role="tabpanel" aria-labelledby="stg-tab-1" hidden>
+        <div class="stg-text">
+          <div class="stg-kicker">Stage 02 of 05</div>
+          <h3 class="stg-title">Configuration review, not just test review</h3>
+          <p class="stg-desc">The platform reviews your Fusion configuration workbook against known-good patterns and flags gaps before that configuration ever reaches a test script. It is not connected to a live DEV, TEST or PROD tenant &mdash; it reviews and diffs the workbooks you give it, one version against the next.</p>
+          
+          <button type="button" class="stg-next" data-stg-go="2">Next: Test &amp; Automate <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </div>
+        <figure class="stg-media">
+          <div class="ph-frame"><div class="pt-browser-bar"><span></span><span></span><span></span></div><img src="../assets/variant-config-review-view.png" alt="Configuration review, not just test review" loading="lazy" /></div>
+          
+        </figure>
+      </div><div class="stg-panel" id="test-automate" data-stg-panel="2" role="tabpanel" aria-labelledby="stg-tab-2" hidden>
+        <div class="stg-text">
+          <div class="stg-kicker">Stage 03 of 05</div>
+          <h3 class="stg-title">Coverage planned, scripts pulled from the library first</h3>
+          <p class="stg-desc">Coverage is planned against your configured modules from the same taxonomy the FDD used. Matching scripts come from the automation library before anything is generated, and the suite runs unattended overnight.</p>
+          <div class="stg-stat"><b>60%</b><span>overall testing effort reduction</span></div>
+          <button type="button" class="stg-next" data-stg-go="3">Next: Estimate &amp; Plan <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </div>
+        <figure class="stg-media">
+          <div class="ph-frame"><div class="pt-browser-bar"><span></span><span></span><span></span></div><img src="../assets/product-implementation-view.png" alt="Coverage planned, scripts pulled from the library first" loading="lazy" /></div>
+          
+        </figure>
+      </div><div class="stg-panel" id="estimation" data-stg-panel="3" role="tabpanel" aria-labelledby="stg-tab-3" hidden>
+        <div class="stg-text">
+          <div class="stg-kicker">Stage 04 of 05</div>
+          <h3 class="stg-title">Effort sized before you commit the team</h3>
+          <p class="stg-desc">Effort for a testing or configuration push is estimated from the same Oracle process taxonomy the rest of the platform uses, combined with delivery constants tuned from real engagements. A planning input for your steering committee, not a contractual commitment.</p>
+          
+          <button type="button" class="stg-next" data-stg-go="4">Next: Go Live &amp; Every Release <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </div>
+        <figure class="stg-media">
+          <div class="ph-frame"><div class="pt-browser-bar"><span></span><span></span><span></span></div><img src="../assets/variant-estimate-view.png" alt="Effort sized before you commit the team" loading="lazy" /></div>
+          
+        </figure>
+      </div><div class="stg-panel" id="go-live" data-stg-panel="4" role="tabpanel" aria-labelledby="stg-tab-4" hidden>
+        <div class="stg-text">
+          <div class="stg-kicker">Stage 05 of 05</div>
+          <h3 class="stg-title">Hypercare, then every quarterly release after it</h3>
+          <p class="stg-desc">Automated checks keep running against the live system through hypercare, not just at go live. Every quarterly release after that gets read and mapped to the modules you actually run before anyone opens a ticket.</p>
+          <div class="stg-stat"><b>70%</b><span>faster release impact review</span></div>
+          
+        </div>
+        <figure class="stg-media">
+          <div class="ph-frame"><div class="pt-browser-bar"><span></span><span></span><span></span></div><img src="../assets/product-release-validation-view.png" alt="Hypercare, then every quarterly release after it" loading="lazy" /></div>
+          
+        </figure>
+      </div></div>
+  <noscript><style>.stg-panel[hidden]{display:grid}.stg-panel+.stg-panel{margin-top:20px}.stg-rail{display:none}</style></noscript>
+</div>
+  </div>
+</section>
+
+<section class="offer-zone" style="background:var(--gray-bg)">
+  <div class="section-inner">
+    <div class="zone-head"><h2>Everything the platform does across an implementation</h2><p>Nine named capabilities, for checking off against whatever else you are evaluating.</p></div>
+    <div class="bento"><div class="bento-tile bento-w2 has-viz"><div class="bento-viz"><svg class="vz" viewBox="0 0 320 150" aria-hidden="true">
+<rect class="f l" x="14" y="20" width="104" height="28" rx="5"/><text class="t" x="28" y="38">REQ-014</text>
+<rect class="f l" x="14" y="62" width="104" height="28" rx="5"/><text class="t" x="28" y="80">REQ-022</text>
+<rect class="f l" x="14" y="104" width="104" height="28" rx="5"/><text class="t" x="28" y="122">REQ-031</text>
+<path class="r dash" d="M118 34 C158 34 158 36 196 36"/><path class="r dash" d="M118 76 C158 76 158 76 196 76"/><path class="r dash" d="M118 118 C158 118 158 114 196 114"/>
+<rect class="f l" x="196" y="12" width="110" height="128" rx="5"/>
+<path class="r w3" d="M210 36h36"/><path class="l" d="M210 48h80M210 57h64"/>
+<path class="r w3" d="M210 76h30"/><path class="l" d="M210 88h80M210 97h56"/>
+<path class="r w3" d="M210 114h40"/><path class="l" d="M210 126h72"/></svg></div><div class="bento-body"><div class="bento-h">FDD generation</div><div class="bento-d">Requirements in, a structured first draft out, every section traceable to the requirement it came from.</div></div></div><div class="bento-tile bento-w1"><div class="bento-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg></div><div class="bento-body"><div class="bento-h">Config workbook review</div><div class="bento-d">Gaps and risks flagged against known-good patterns before they reach testing.</div></div></div><div class="bento-tile bento-w1"><div class="bento-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="7" height="16" rx="1.5"/><rect x="14" y="4" width="7" height="16" rx="1.5"/><path d="M5.5 9h2M5.5 13h2M16.5 9h2M16.5 13h2M17.5 12v2"/></svg></div><div class="bento-body"><div class="bento-h">Config diffing</div><div class="bento-d">One workbook version compared against the next, so a change is visible before it fails a test.</div></div></div><div class="bento-tile bento-w1"><div class="bento-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20L15 9"/><path d="M14 4v2M19 9h2M17.5 5.5L19 4M18 13l1 1M10 5l1 1"/></svg></div><div class="bento-body"><div class="bento-h">Test case generation</div><div class="bento-d">Coverage planned against your configured modules, library scripts pulled first.</div></div></div><div class="bento-tile bento-w1"><div class="bento-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v4h-4"/><path d="M12 9v6M9 12h6"/></svg></div><div class="bento-body"><div class="bento-h">Self-healing execution</div><div class="bento-d">A broken locator is rediscovered and the repair held for review before a later run trusts it.</div></div></div><div class="bento-tile bento-w2 has-viz"><div class="bento-viz"><svg class="vz" viewBox="0 0 320 150" aria-hidden="true"><rect class="f l" x="30" y="34" width="22" height="96" rx="2"/><rect class="fr r" x="56" y="90" width="22" height="40" rx="2"/><rect class="f l" x="102" y="52" width="22" height="78" rx="2"/><rect class="fr r" x="128" y="100" width="22" height="30" rx="2"/><rect class="f l" x="174" y="20" width="22" height="110" rx="2"/><rect class="fr r" x="200" y="82" width="22" height="48" rx="2"/><rect class="f l" x="246" y="66" width="22" height="64" rx="2"/><rect class="fr r" x="272" y="104" width="22" height="26" rx="2"/><path class="l" d="M16 130h290"/></svg></div><div class="bento-body"><div class="bento-h">Effort estimation</div><div class="bento-d">A testing or configuration push sized from real delivery constants before a team is committed to it.</div></div></div><div class="bento-tile bento-w2 has-viz"><div class="bento-viz"><svg class="vz" viewBox="0 0 320 150" aria-hidden="true">
+<text class="t" x="14" y="37">GL</text><text class="t" x="14" y="63">AP</text><text class="t" x="14" y="89">PO</text><text class="t" x="14" y="115">HCM</text>
+<rect class="h3" x="52" y="24" width="36" height="20" rx="3"/><rect class="h1" x="94" y="24" width="36" height="20" rx="3"/><rect class="h0" x="136" y="24" width="36" height="20" rx="3"/><rect class="h2" x="178" y="24" width="36" height="20" rx="3"/><rect class="h0" x="220" y="24" width="36" height="20" rx="3"/><rect class="h1" x="262" y="24" width="36" height="20" rx="3"/><rect class="h1" x="52" y="50" width="36" height="20" rx="3"/><rect class="h2" x="94" y="50" width="36" height="20" rx="3"/><rect class="h3" x="136" y="50" width="36" height="20" rx="3"/><rect class="h0" x="178" y="50" width="36" height="20" rx="3"/><rect class="h1" x="220" y="50" width="36" height="20" rx="3"/><rect class="h0" x="262" y="50" width="36" height="20" rx="3"/><rect class="h0" x="52" y="76" width="36" height="20" rx="3"/><rect class="h1" x="94" y="76" width="36" height="20" rx="3"/><rect class="h1" x="136" y="76" width="36" height="20" rx="3"/><rect class="h3" x="178" y="76" width="36" height="20" rx="3"/><rect class="h2" x="220" y="76" width="36" height="20" rx="3"/><rect class="h0" x="262" y="76" width="36" height="20" rx="3"/><rect class="h2" x="52" y="102" width="36" height="20" rx="3"/><rect class="h0" x="94" y="102" width="36" height="20" rx="3"/><rect class="h1" x="136" y="102" width="36" height="20" rx="3"/><rect class="h1" x="178" y="102" width="36" height="20" rx="3"/><rect class="h0" x="220" y="102" width="36" height="20" rx="3"/><rect class="h3" x="262" y="102" width="36" height="20" rx="3"/></svg></div><div class="bento-body"><div class="bento-h">Release impact analysis</div><div class="bento-d">Every quarterly release read and mapped to the modules you actually run.</div></div></div><div class="bento-tile bento-w1"><div class="bento-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18l-7 8v6l-4 2v-8z"/></svg></div><div class="bento-body"><div class="bento-h">Regression suite building</div><div class="bento-d">Predicted at-risk tests resolved into a reviewable suite a human approves before it runs.</div></div></div><div class="bento-tile bento-w1"><div class="bento-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></svg></div><div class="bento-body"><div class="bento-h">Full traceability</div><div class="bento-d">Every executed step, test case and FDD section links back to its requirement.</div></div></div></div>
+  </div>
+</section>
+
+<section class="proof-band">
+  <div class="section-inner">
+    <div class="proof-grid">
+      <div class="proof-item">
+        <div class="proof-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/></svg></div>
+        <div class="proof-h">Built on delivery work, not a lab</div>
+        <p>The platform was built by the same InfoBeans Oracle practice that runs Fusion implementations. Every automation in the library came out of a real project before it was offered to anyone else.</p>
+      </div>
+      <div class="proof-item">
+        <div class="proof-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></div>
+        <div class="proof-h">Running against live Fusion environments</div>
+        <p>Not a prototype against sample data. The screens and figures on this site come from our own implementation projects, executing against real Fusion instances in approved test environments.</p>
+      </div>
+      <div class="proof-item">
+        <div class="proof-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></div>
+        <div class="proof-h">Judge it on your own release</div>
+        <p>We would rather run it on your release notes than show you a canned demo. You will see what it flags, what it misses, and where it stops and asks a human.</p>
+      </div>
+    </div>
+    <div class="proof-slot">Client references are available under NDA. <a href="../contact/">Ask us who is running this today.</a></div>
+  </div>
+</section>
+
+<section class="sec-teaser">
+  <div class="section-inner sec-teaser-inner">
+    <div class="sec-teaser-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+    <div>
+      <h3 class="sec-teaser-h">Nothing runs against production, and a human signs off in four places.</h3>
+      <p class="sec-teaser-p">We never use your data to train a model, and once a project is created its data stays inside it. Execution is scoped to a test environment you approve explicitly.</p>
+    </div>
+    <div class="sec-teaser-cta">
+      <a href="../security/" class="btn btn-outline-dark">Read the security detail</a>
+    </div>
+  </div>
+</section>
+
+
+<section class="cta-band">
+  <div class="cta-title">Bring us one stage, or all of them</div>
+  <div class="cta-sub">Send a requirement, a config workbook, or a release document. We will show you what the platform does with it, on a call, inside a week.</div>
+  <div class="cta-actions">
+    <a href="../contact/" class="btn btn-red" style="padding:13px 30px;">Book a working session</a>
+    
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top footer-top-4">
+      <div>
+        <img src="../assets/infobeans-logo-white.svg" alt="InfoBeans" height="22"
+             style="display:block;height:22px;width:auto;opacity:.85;margin-bottom:12px;" />
+        <div class="footer-brand-desc">A test assurance platform for Oracle Fusion, built by
+          <a href="https://infobeans.ai/" target="_blank" rel="noopener" style="color:rgba(255,255,255,.6);text-decoration:underline">InfoBeans</a>.
+          Implementation testing, quarterly release validation and FDD generation, run unattended and reviewed by your team.</div>
+      </div>
+      <div>
+        <div class="footer-col-title">Solutions</div>
+        <div class="footer-links">
+          <a href="../implementation/">Implementation Assurance</a>
+          <a href="../implementation-testing/">Fusion Testing</a>
+          <a href="../release-validation/">Quarterly Release Validation</a>
+          <a href="../fdd-generation/">FDD Generation</a>
+          <a href="../roi-analysis/">ROI Analysis</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Resources</div>
+        <div class="footer-links">
+          <a href="../case-studies/">Case Studies</a>
+          <a href="../resources/">Resources &amp; Documentation</a>
+          <a href="../release-advisory/">26C Release Advisory</a>
+          <a href="../resources/#methodology">How our figures are calculated</a>
+          <a href="../security/">Security &amp; Architecture</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Company</div>
+        <div class="footer-links">
+          <a href="../approach/">Our Approach</a>
+          <a href="../contact/">Contact</a>
+          <a href="https://infobeans.ai/" target="_blank" rel="noopener">infobeans.ai</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 InfoBeans Technologies Ltd. All rights reserved.</span>
+      <span style="opacity:.6">SOC 2 and ISO certified. Certificates and scope available on request.</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
+<script src="../assets/nav.js?v=20260925v"></script>

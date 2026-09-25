@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --red:#ea1b3d; --red-dark:#c4162f; --red-bg:#fff0f3; --red-soft:#ffd0d8;
+  --ink:#2f2f39; --text:#373742; --text-2:#676775; --text-3:#9a9aa8;
+  --border:#e5e7eb; --border-soft:#f0f0f5;
+  --page:#f7f7fa; --white:#fff;
+  --green:#15803d; --green-bg:#e9f7ee;
+  --amber:#b45309; --amber-bg:#fef3c7;
+}
+body{font-family:'Lexend',-apple-system,sans-serif;background:var(--white);width:1760px;height:742px;display:flex;overflow:hidden;color:var(--text)}
+
+/* ── Sidebar (identical to the other product screens) ── */
+.side{width:252px;background:var(--ink);flex:0 0 252px;display:flex;flex-direction:column;padding:22px 0}
+.brand{padding:0 22px 26px;display:flex;align-items:center;gap:11px}
+.brand-mark{font-size:21px;font-weight:700;color:#fff;letter-spacing:-.02em}
+.brand-mark span{background:linear-gradient(90deg,#fff 0%,#fff 50%,var(--red) 50%,var(--red) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand-sub{font-size:8.5px;letter-spacing:.16em;color:rgba(255,255,255,.42);line-height:1.5;text-transform:uppercase;border-left:1px solid rgba(255,255,255,.16);padding-left:11px}
+.nav-grp{font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.3);padding:0 22px;margin:16px 0 7px;font-weight:600}
+.n{display:flex;align-items:center;gap:12px;padding:9px 22px;font-size:13.5px;color:rgba(255,255,255,.66);font-weight:300}
+.n.on{background:rgba(255,255,255,.07);color:#fff;font-weight:500;border-left:3px solid var(--red);padding-left:19px}
+.n i{width:15px;height:15px;border:1.4px solid currentColor;border-radius:3px;opacity:.75;flex:0 0 15px}
+.n.on i{border-color:var(--red);opacity:1}
+.side-foot{margin-top:auto;padding:16px 22px 0;border-top:1px solid rgba(255,255,255,.09);display:flex;align-items:center;gap:10px}
+.av{width:31px;height:31px;border-radius:50%;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600}
+.who{font-size:12.5px;color:#fff;font-weight:500;line-height:1.3}
+.who small{display:block;font-size:10.5px;color:rgba(255,255,255,.4);font-weight:300}
+
+/* ── Main ── */
+.main{flex:1;display:flex;flex-direction:column;background:var(--page);min-width:0}
+.top{height:58px;background:var(--white);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px;padding:0 26px;flex:0 0 58px}
+.sel{display:flex;align-items:center;gap:9px;border:1px solid var(--border);border-radius:4px;padding:7px 13px;font-size:12.5px;background:var(--white)}
+.sel b{font-weight:500;color:var(--text)}
+.sel em{font-style:normal;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--text-3);font-weight:600}
+.pill-ok{display:flex;align-items:center;gap:7px;border:1px solid #cfe9d8;background:var(--green-bg);color:var(--green);border-radius:4px;padding:7px 13px;font-size:12.5px;font-weight:500}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--green)}
+.search{margin-left:auto;display:flex;align-items:center;justify-content:space-between;width:250px;border:1px solid var(--border);border-radius:4px;padding:7px 12px;font-size:12.5px;color:var(--text-3)}
+.kbd{font-size:10.5px;border:1px solid var(--border);border-radius:3px;padding:1px 5px;color:var(--text-3)}
+
+.body{padding:20px 30px;overflow:hidden;flex:1;display:flex;flex-direction:column;min-height:0}
+.eyebrow{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--red);font-weight:600}
+.h1row{display:flex;align-items:flex-end;justify-content:space-between;margin:6px 0 0}
+h1{font-size:27px;font-weight:600;letter-spacing:-.02em;color:var(--ink)}
+.btns{display:flex;gap:9px}
+.btn{border-radius:3px;padding:9px 17px;font-size:13px;font-weight:500}
+.btn-r{background:var(--red);color:#fff}
+.btn-o{border:1px solid var(--border);color:var(--text-2);background:var(--white)}
+
+.panel{background:var(--white);border:1px solid var(--border);border-radius:5px;padding:16px 20px}
+.ph{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.ph b{font-size:14px;font-weight:600;color:var(--ink)}
+.ph a{font-size:12px;color:var(--red);font-weight:500}
+
+/* ── Summary strip: dark band, one sentence of numbers ── */
+.strip{margin-top:14px;background:var(--ink);border-radius:5px;display:grid;grid-template-columns:1fr 1fr 1fr 1.25fr;color:#fff}
+.strip > div{padding:14px 22px;display:flex;align-items:center;gap:14px;border-left:1px solid rgba(255,255,255,.1)}
+.strip > div:first-child{border-left:0}
+.strip b{font-size:32px;font-weight:700;letter-spacing:-.025em;line-height:1}
+.strip span{font-size:13px;color:rgba(255,255,255,.72);font-weight:300;line-height:1.3}
+.strip .hot b{color:#ff5c77}
+.strip .dl span b{font-size:13px;color:#fff;font-weight:600;letter-spacing:0}
+
+.grid{display:grid;grid-template-columns:1fr 420px;gap:14px;margin-top:14px;flex:1;min-height:0}
+
+/* ── Heatmap ── */
+.legend{display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--text-2)}
+.legend .sw{width:22px;height:14px;border-radius:3px}
+.legend .decl{display:inline-flex;align-items:center;gap:6px;margin-left:12px}
+.legend .decl i{width:9px;height:9px;border-radius:50%;background:var(--amber)}
+.heat{display:grid;grid-template-columns:104px 170px repeat(5,1fr) 58px;column-gap:6px;row-gap:5px;align-items:center}
+.heat .hd{font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--text-3);font-weight:600;text-align:center;padding-bottom:4px;line-height:1.35}
+.heat .hd small{display:block;font-size:12px;letter-spacing:0;text-transform:none;color:var(--ink);font-weight:600}
+.heat .hd.l{text-align:left}
+.pil{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-3);font-weight:600}
+.mod{font-size:13.5px;color:var(--text);font-weight:400}
+.cell{height:36px;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:14.5px;font-weight:600;position:relative}
+.h0{background:var(--page);color:#c4c4cf;font-weight:400}
+.h1{background:#fff0f3;color:var(--red-dark)}
+.h2{background:#ffd0d8;color:var(--red-dark)}
+.h3{background:#f7a1b1;color:#7a0c1f}
+.h4{background:#ef5f7a;color:#fff}
+.h5{background:#ea1b3d;color:#fff}
+.cell.dec::after{content:"";position:absolute;top:6px;right:7px;width:9px;height:9px;border-radius:50%;background:var(--amber);box-shadow:0 0 0 2px #fff}
+.tot{font-size:14px;font-weight:700;color:var(--ink);text-align:right;padding-right:4px}
+.grp{margin-top:9px}
+
+/* ── Right column ── */
+.rcol{display:flex;flex-direction:column;gap:14px;min-height:0}
+.stack{display:flex;height:10px;border-radius:5px;overflow:hidden;margin:2px 0 10px}
+.stack i{display:block;height:100%}
+.tier{display:grid;grid-template-columns:4px 1fr auto;gap:12px;align-items:center;padding:7px 0;border-top:1px solid var(--border-soft)}
+.tier .bar{height:34px;border-radius:2px}
+.tier .nm{font-size:13.5px;font-weight:600;color:var(--ink)}
+.tier .ds{font-size:11.5px;color:var(--text-2);font-weight:300;margin-top:1px}
+.tier .ct{text-align:right}
+.tier .ct b{display:block;font-size:20px;font-weight:700;color:var(--ink);letter-spacing:-.02em;line-height:1.1}
+.tier .ct span{font-size:11px;color:var(--text-3)}
+.opt{display:grid;grid-template-columns:48px 1fr auto;gap:12px;align-items:center;padding:8px 0;border-top:1px solid var(--border-soft)}
+.date{border:1.4px solid var(--border);border-radius:4px;text-align:center;padding:3px 0 4px}
+.date em{display:block;font-style:normal;font-size:9.5px;letter-spacing:.1em;font-weight:600;color:var(--red)}
+.date b{display:block;font-size:17px;font-weight:700;color:var(--ink);line-height:1.1}
+.opt .nm{font-size:13px;font-weight:500;color:var(--text);line-height:1.3}
+.opt .ds{font-size:11.5px;color:var(--text-2);font-weight:300}
+.chip{font-size:10.5px;font-weight:600;border-radius:20px;padding:3px 9px;white-space:nowrap}
+.c-amb{background:var(--amber-bg);color:var(--amber)}
+.c-neu{background:var(--border-soft);color:var(--text-2)}
+.c-red{background:var(--red-bg);color:var(--red)}
+</style>
+</head>
+<body>
+
+<div class="side">
+  <div class="brand">
+    <div class="brand-mark">Inf<span>o</span>Beans</div>
+    <div class="brand-sub">Oracle AI<br/>Assistant</div>
+  </div>
+  <div class="nav-grp">Implementation</div>
+  <div class="n"><i></i>Project Overview</div>
+  <div class="n"><i></i>Test Generation</div>
+  <div class="n"><i></i>Test Management</div>
+  <div class="n"><i></i>Automation</div>
+  <div class="nav-grp">Release</div>
+  <div class="n"><i></i>Release Assurance</div>
+  <div class="n on"><i></i>Impact Analysis</div>
+  <div class="nav-grp">Design</div>
+  <div class="n"><i></i>FDD Generation</div>
+  <div class="n"><i></i>Configuration Review</div>
+  <div class="n"><i></i>Process Map</div>
+  <div class="side-foot">
+    <div class="av">IA</div>
+    <div class="who">InfoBeans Admin<small>Release Manager</small></div>
+  </div>
+</div>
+
+<div class="main">
+  <div class="top">
+    <div class="sel"><em>Project</em><b>Oracle HCM &amp; Finance Transformation</b></div>
+    <div class="sel"><em>Release</em><b>26C</b></div>
+    <div class="pill-ok"><span class="dot"></span>Readiness doc: ingested &middot; 26C</div>
+    <div class="search"><span>Search pages and actions</span><span class="kbd">&#8984;K</span></div>
+  </div>
+
+  <div class="body">
+    <div class="eyebrow">Release Assurance</div>
+    <div class="h1row">
+      <h1>26C Release Impact</h1>
+      <div class="btns">
+        <div class="btn btn-o">Export impact report</div>
+        <div class="btn btn-r">Build regression suite</div>
+      </div>
+    </div>
+
+    <div class="strip">
+      <div><b>51</b><span>changes mapped<br/>to your modules</span></div>
+      <div><b>14</b><span>touch flows you<br/>have configured</span></div>
+      <div class="hot"><b>3</b><span>opt-in changes<br/>need a decision</span></div>
+      <div class="dl">
+        <svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="rgba(255,255,255,.8)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="20" height="18" rx="2"/><path d="M3 10h20M8.5 2.5v5M17.5 2.5v5"/></svg>
+        <span>Next opt-in window closes<br/><b>Oct 16 &middot; in 21 days</b></span>
+      </div>
+    </div>
+
+    <div class="grid">
+      <!-- Heatmap -->
+      <div class="panel">
+        <div class="ph">
+          <b>Changes by module and impact type</b>
+          <div class="legend">
+            <span>Fewer</span>
+            <span class="sw" style="background:#fff0f3"></span><span class="sw" style="background:#ffd0d8"></span><span class="sw" style="background:#f7a1b1"></span><span class="sw" style="background:#ef5f7a"></span><span class="sw" style="background:#ea1b3d"></span>
+            <span>More</span>
+            <span class="decl"><i></i>Needs a decision</span>
+          </div>
+        </div>
+        <div class="heat">
+          <div class="hd l">Pillar</div><div class="hd l">Module</div>
+          <div class="hd">New feature<small>20</small></div>
+          <div class="hd">Enhanced<small>15</small></div>
+          <div class="hd">UI / Redwood<small>9</small></div>
+          <div class="hd">Opt-in<small>5</small></div>
+          <div class="hd">Retired<small>2</small></div>
+          <div class="hd" style="text-align:right">Total<small>51</small></div>
+
+          <div class="pil">Financials</div><div class="mod">General Ledger</div>
+          <div class="cell h3">3</div>
+          <div class="cell h2">2</div>
+          <div class="cell h1">1</div>
+          <div class="cell h1 dec">1</div>
+          <div class="cell h0">&ndash;</div>
+          <div class="tot">7</div>
+          <div class="pil"></div><div class="mod">Payables</div>
+          <div class="cell h4">4</div>
+          <div class="cell h3">3</div>
+          <div class="cell h2">2</div>
+          <div class="cell h1">1</div>
+          <div class="cell h0">&ndash;</div>
+          <div class="tot">10</div>
+          <div class="pil"></div><div class="mod">Receivables</div>
+          <div class="cell h2">2</div>
+          <div class="cell h1">1</div>
+          <div class="cell h1">1</div>
+          <div class="cell h0">&ndash;</div>
+          <div class="cell h0">&ndash;</div>
+          <div class="tot">4</div>
+          <div class="pil grp">Supply Chain</div><div class="mod grp">Procurement</div>
+          <div class="cell h5 grp">5</div>
+          <div class="cell h3 grp">3</div>
+          <div class="cell h2 grp">2</div>
+          <div class="cell h2 dec grp">2</div>
+          <div class="cell h1 grp">1</div>
+          <div class="tot grp">13</div>
+          <div class="pil"></div><div class="mod">Inventory</div>
+          <div class="cell h1">1</div>
+          <div class="cell h1">1</div>
+          <div class="cell h0">&ndash;</div>
+          <div class="cell h0">&ndash;</div>
+          <div class="cell h0">&ndash;</div>
+          <div class="tot">2</div>
+          <div class="pil"></div><div class="mod">Order Management</div>
+          <div class="cell h2">2</div>
+          <div class="cell h1">1</div>
+          <div class="cell h1">1</div>
+          <div class="cell h0">&ndash;</div>
+          <div class="cell h0">&ndash;</div>
+          <div class="tot">4</div>
+          <div class="pil grp">HCM</div><div class="mod grp">Core HR</div>
+          <div class="cell h2 grp">2</div>
+          <div class="cell h2 grp">2</div>
+          <div class="cell h1 grp">1</div>
+          <div class="cell h1 grp">1</div>
+          <div class="cell h0 grp">&ndash;</div>
+          <div class="tot grp">6</div>
+          <div class="pil"></div><div class="mod">Payroll</div>
+          <div class="cell h1">1</div>
+          <div class="cell h1">1</div>
+          <div class="cell h0">&ndash;</div>
+          <div class="cell h0">&ndash;</div>
+          <div class="cell h1">1</div>
+          <div class="tot">3</div>
+          <div class="pil"></div><div class="mod">Absence</div>
+          <div class="cell h0">&ndash;</div>
+          <div class="cell h1">1</div>
+          <div class="cell h1">1</div>
+          <div class="cell h0">&ndash;</div>
+          <div class="cell h0">&ndash;</div>
+          <div class="tot">2</div>
+        </div>
+      </div>
+
+      <div class="rcol">
+        <!-- Regression plan -->
+        <div class="panel">
+          <div class="ph" style="margin-bottom:8px"><b>Regression plan</b><a>310 tests &rarr;</a></div>
+          <div class="stack"><i style="width:69%;background:var(--red)"></i><i style="width:31%;background:var(--amber)"></i></div>
+          <div class="tier">
+            <div class="bar" style="background:var(--red)"></div>
+            <div><div class="nm">Full regression</div><div class="ds">6 changes &middot; Payables, Procurement, GL</div></div>
+            <div class="ct"><b>214</b><span>tests</span></div>
+          </div>
+          <div class="tier">
+            <div class="bar" style="background:var(--amber)"></div>
+            <div><div class="nm">Spot-check</div><div class="ds">8 changes &middot; Redwood pages, Core HR</div></div>
+            <div class="ct"><b>96</b><span>tests</span></div>
+          </div>
+          <div class="tier">
+            <div class="bar" style="background:#cfd1db"></div>
+            <div><div class="nm">Monitor only</div><div class="ds">37 changes &middot; no configured flow affected</div></div>
+            <div class="ct"><b style="color:var(--text-3)">0</b><span>tests</span></div>
+          </div>
+        </div>
+
+        <!-- Opt-in windows -->
+        <div class="panel" style="flex:1">
+          <div class="ph" style="margin-bottom:6px"><b>Opt-in windows</b><a>All 5 &rarr;</a></div>
+          <div class="opt">
+            <div class="date"><em>OCT</em><b>16</b></div>
+            <div><div class="nm">Supplier qualification assistant</div><div class="ds">Procurement</div></div>
+            <span class="chip c-amb">Decide</span>
+          </div>
+          <div class="opt">
+            <div class="date"><em>OCT</em><b>23</b></div>
+            <div><div class="nm">Journal anomaly insights</div><div class="ds">General Ledger</div></div>
+            <span class="chip c-amb">Decide</span>
+          </div>
+          <div class="opt">
+            <div class="date"><em>NOV</em><b>06</b></div>
+            <div><div class="nm">Redwood requisition page</div><div class="ds">Procurement &middot; mandatory in 26D</div></div>
+            <span class="chip c-red">Plan UAT</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

@@ -8,6 +8,7 @@ import logging
 import re
 import uuid
 from datetime import datetime, timezone, timedelta
+from typing import Optional
 
 _KB_TTL_DAYS = 90  # P1: default KB entry lifespan
 from pathlib import Path
@@ -1322,3 +1323,36 @@ class KnowledgeBase:
         fname = subdir / f"kb_{data['kb_id'][:8]}_{module}_{release}.json"
         fname.write_text(json.dumps(data, indent=2, default=str))
         return data["kb_id"]
+
+
+def find_test_case_detail(kb_entry_id: str, tc_name: str) -> Optional[dict]:
+    """Resolve one Knowledge-Graph test case back to the full generated test
+    case (preconditions + numbered steps) stored in its originating KB entry.
+
+    The KG entity keeps only identity/classification props — the step detail
+    lives exclusively in the KB JSON the entity was seeded from. The two are
+    joined on `tc_name`, NOT on `tc_id`: seeding renumbered test cases into a
+    per-project `GAP-NNN` sequence, so the KG's tc_id no longer matches the
+    KB's. Matching is exact and case-insensitive on the trimmed name — a
+    near-match is never accepted, because showing the wrong test case's steps
+    is worse than showing none.
+
+    Returns the KB test-case dict, or None when the entry or the named case
+    can't be found (caller renders an honest "no step detail" state).
+    """
+    if not kb_entry_id or not tc_name:
+        return None
+    target = tc_name.strip().lower()
+    prefix = kb_entry_id[:8]
+    for subdir in (SUBDIR_TG, SUBDIR_TR, SUBDIR_VA):
+        if not subdir.exists():
+            continue
+        for f in subdir.glob(f"kb_{prefix}_*.json"):
+            try:
+                data = json.loads(f.read_text())
+            except Exception:
+                continue
+            for tc in (data.get("test_cases") or []):
+                if str(tc.get("tc_name", "")).strip().lower() == target:
+                    return tc
+    return None

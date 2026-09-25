@@ -17,7 +17,12 @@ CREATE TABLE IF NOT EXISTS locator_healing_events(
  failed_locator TEXT NOT NULL,proposed_strategy TEXT NOT NULL,proposed_value TEXT NOT NULL,proposed_reason TEXT NOT NULL,
  confidence REAL NOT NULL,disposition TEXT NOT NULL,page_url TEXT,ancestor_context TEXT,
  status TEXT NOT NULL DEFAULT 'PENDING',created_at INTEGER NOT NULL,
- reviewed_by TEXT,reviewed_at INTEGER,review_decision TEXT,side TEXT NOT NULL DEFAULT 'source');"""
+ reviewed_by TEXT,reviewed_at INTEGER,review_decision TEXT,side TEXT NOT NULL DEFAULT 'source');
+CREATE TABLE IF NOT EXISTS audit_log(
+ id TEXT PRIMARY KEY,project TEXT NOT NULL,actor TEXT NOT NULL,action TEXT NOT NULL,
+ target_type TEXT NOT NULL,target_id TEXT NOT NULL,detail TEXT,created_at INTEGER NOT NULL);
+CREATE TRIGGER IF NOT EXISTS audit_log_no_update BEFORE UPDATE ON audit_log BEGIN SELECT RAISE(ABORT,'audit_log is append-only'); END;
+CREATE TRIGGER IF NOT EXISTS audit_log_no_delete BEFORE DELETE ON audit_log BEGIN SELECT RAISE(ABORT,'audit_log is append-only'); END;"""
 
 def _id(prefix): return prefix+'-'+uuid.uuid4().hex[:12]
 def _json(v): return json.dumps(v,sort_keys=True,separators=(',',':'))
@@ -26,6 +31,13 @@ class TestManager:
  def __init__(self,path):
   self.path=str(Path(path).resolve())
   if self.path.endswith('portal.db'): raise ValueError('portal database is forbidden')
+  # WAL lets concurrent readers proceed alongside a writer -- set once here,
+  # not per-connection, since it's a durable property of the database file
+  # itself. Reduces (does not eliminate) "database is locked" under the
+  # BEGIN IMMEDIATE sections in review_healing_event/combine_into_multi_select
+  # when multiple reviewers/executors touch the same project concurrently.
+  with sqlite3.connect(self.path) as c:
+   c.execute('PRAGMA journal_mode=WAL')
   with self.db() as c:
    c.executescript(SCHEMA)
    if 'revision' not in {r[1] for r in c.execute('PRAGMA table_info(cases)')}:
@@ -33,7 +45,9 @@ class TestManager:
    if 'side' not in {r[1] for r in c.execute('PRAGMA table_info(locator_healing_events)')}:
     c.execute("ALTER TABLE locator_healing_events ADD COLUMN side TEXT NOT NULL DEFAULT 'source'")
  def db(self):
-  c=sqlite3.connect(self.path);c.row_factory=sqlite3.Row;c.execute('PRAGMA foreign_keys=ON');return c
+  c=sqlite3.connect(self.path);c.row_factory=sqlite3.Row
+  c.execute('PRAGMA foreign_keys=ON');c.execute('PRAGMA busy_timeout=15000')
+  return c
  def create_case(self,project,title,tags=None,flow=None):
   cid=_id('TC')
   with self.db() as c:c.execute('INSERT INTO cases VALUES(?,?,?,?,?,?,?)',(cid,project,title,_json(sorted(set(tags or []))),_json(flow) if flow else None,'DRAFT',1))
@@ -250,6 +264,24 @@ class TestManager:
    c.execute('UPDATE cases SET status=?,tags=?,flow=?,revision=revision+1 WHERE project=? AND id=?',
     ('DRAFT',_json(sorted(set(tags))),_json(flow),project,case_id))
   return self.case(project,case_id)
+ def record_audit_event(self,project,actor,action,target_type,target_id,detail=None):
+  """Append-only trail of who did what -- actor must be the authenticated
+  identity (auth.py's Actor.name), never a client-supplied string, so this
+  is a real accountability record rather than spoofable free text."""
+  import time as _time
+  eid=_id('AUDIT')
+  with self.db() as c:
+   c.execute('INSERT INTO audit_log VALUES(?,?,?,?,?,?,?,?)',
+    (eid,project,actor,action,target_type,target_id,_json(detail) if detail is not None else None,int(_time.time())))
+  return eid
+ def audit_events(self,project,limit=200):
+  with self.db() as c:
+   rows=c.execute('SELECT * FROM audit_log WHERE project=? ORDER BY created_at DESC LIMIT ?',(project,limit)).fetchall()
+  result=[]
+  for r in rows:
+   d=dict(r);d['detail']=json.loads(d['detail']) if d['detail'] else None
+   result.append(d)
+  return result
  def publish(self,project,pid,run_ids,approved_by):
   if not run_ids:raise ValueError('at least one completed run is required')
   with self.db() as c:

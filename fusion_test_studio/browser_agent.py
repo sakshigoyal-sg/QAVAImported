@@ -2,6 +2,7 @@
 import json
 import os
 import re
+import shutil
 import tempfile
 import threading
 import time
@@ -11,6 +12,7 @@ from urllib.parse import urlparse
 
 from .contracts import RecordingEvent, ROW_CONTEXT_ATTRIBUTE_KEYS, SENSITIVE_ACTIONS, ValueBinding, flow_from_dict
 from .locators import normalize_accessible_role
+from .logging_config import log
 from .playback import StepResult, run_flow
 from .recorder import RecorderService
 from .security import (
@@ -28,6 +30,43 @@ from .security import (
 EVIDENCE_ROOT = os.environ.get(
     "FUSION_STUDIO_EVIDENCE_DIR", os.path.join(tempfile.gettempdir(), "fusion-test-studio-evidence")
 )
+
+
+def prune_evidence(retention_days: Optional[int] = None) -> Dict[str, Any]:
+    """Deletes per-run evidence directories under EVIDENCE_ROOT whose newest
+    screenshot is older than the retention window. Evidence otherwise grows
+    forever -- there is no cron for this standalone module (none is invented
+    here either), so this is the operator-triggered lever until one exists;
+    see the admin-only POST /api/admin/evidence/prune route. Best-effort per
+    directory: a permission error or a directory deleted concurrently is
+    reported in "errors", never raised, so one bad directory can't abort the
+    whole prune."""
+    if retention_days is None:
+        retention_days = int(os.environ.get("FUSION_STUDIO_EVIDENCE_RETENTION_DAYS", "30"))
+    cutoff = time.time() - retention_days * 86400
+    deleted: List[str] = []
+    kept: List[str] = []
+    errors: List[Dict[str, str]] = []
+    if os.path.isdir(EVIDENCE_ROOT):
+        for name in os.listdir(EVIDENCE_ROOT):
+            path = os.path.join(EVIDENCE_ROOT, name)
+            if not os.path.isdir(path):
+                continue
+            try:
+                newest = max((entry.stat().st_mtime for entry in os.scandir(path)), default=os.path.getmtime(path))
+            except OSError as exc:
+                errors.append({"dir": name, "error": str(exc)})
+                continue
+            if newest < cutoff:
+                try:
+                    shutil.rmtree(path)
+                    deleted.append(name)
+                except OSError as exc:
+                    errors.append({"dir": name, "error": str(exc)})
+            else:
+                kept.append(name)
+    log.info("evidence_pruned", deleted=len(deleted), kept=len(kept), errors=len(errors), retention_days=retention_days)
+    return {"deleted": deleted, "kept": kept, "errors": errors, "retention_days": retention_days}
 
 # Playback-side bound on nested-iframe depth. Capture (content.js/CAPTURE_SCRIPT) and
 # contracts.py's FRAME_PATH_RE are already unbounded -- this is the only place depth is
@@ -167,7 +206,8 @@ CAPTURE_SCRIPT = r"""
       el.matches('select,[role="combobox"]') ? 'SELECT_VALUE' : 'ENTER_TEXT';
     const value = el.matches('input[type="file"]') ?
       Array.from(el.files || []).map(file => file.name).join(', ') :
-      el.matches('input[type="checkbox"],input[type="radio"]') ? String(el.checked) : el.value;
+      el.matches('input[type="checkbox"],input[type="radio"]') ? String(el.checked) :
+      el.type === 'password' ? null : el.value;
     emit(kind, el, value);
   }, true);
 })();
@@ -198,20 +238,30 @@ class ManagedRecorderAgent:
         start_url = normalize_recording_url(start_url)
         validate_recording_url(start_url, allowed_hosts)
         from playwright.sync_api import sync_playwright
-        self.recorder.create(session_id, project_ref, start_url, allowed_hosts)
-        self._runtime = sync_playwright().start()
-        self._browser = self._runtime.chromium.launch(headless=headless)
-        self._context = self._browser.new_context()
-        self._session_id, self._allowed_hosts, self._sequence = session_id, allowed_hosts, 0
-        self._policy_violations, self._visited_hosts, self._closing = [], [], False
-        self._context.expose_binding("__ibCapture", lambda source, payload: self._capture(payload, source.get("page")))
-        self._context.add_init_script(CAPTURE_SCRIPT)
-        self._context.route("**/*", self._route_request)
-        self._context.on("page", self._attach_page)
-        self._page = self._context.new_page()
-        self._attach_page(self._page)
-        self._page.goto(start_url)
-        self._page.evaluate(CAPTURE_SCRIPT)
+        try:
+            self.recorder.create(session_id, project_ref, start_url, allowed_hosts)
+            self._runtime = sync_playwright().start()
+            self._browser = self._runtime.chromium.launch(headless=headless)
+            self._context = self._browser.new_context()
+            self._session_id, self._allowed_hosts, self._sequence = session_id, allowed_hosts, 0
+            self._policy_violations, self._visited_hosts, self._closing = [], [], False
+            self._context.expose_binding("__ibCapture", lambda source, payload: self._capture(payload, source.get("page")))
+            self._context.add_init_script(CAPTURE_SCRIPT)
+            self._context.route("**/*", self._route_request)
+            self._context.on("page", self._attach_page)
+            self._page = self._context.new_page()
+            self._attach_page(self._page)
+            self._page.goto(start_url)
+            self._page.evaluate(CAPTURE_SCRIPT)
+        except BaseException:
+            # A partial setup failure must never leave self._session_id set --
+            # the guard above would then permanently refuse all future
+            # recordings for the life of the process. close() already does
+            # the exact best-effort teardown + full state reset this needs.
+            log.exception("recording_start_failed", session_id=session_id, project=project_ref)
+            self.close()
+            raise
+        log.info("recording_started", session_id=session_id, project=project_ref, url=self._safe_url(start_url))
         return self.status()
 
     def _attach_page(self, page) -> None:
@@ -267,8 +317,16 @@ class ManagedRecorderAgent:
         with self._lock:
             self._sequence += 1
             field_name = payload.get("label") or payload.get("name") or payload.get("field_type") or "field"
-            classified = classify_value(field_name, payload.get("value"))
-            binding = ValueBinding(**classified) if payload.get("value") is not None else ValueBinding()
+            value = payload.get("value")
+            is_password_field = payload.get("field_type") == "password"
+            classified = classify_value(field_name, value)
+            # A password-type field's value is already nulled at the source
+            # (CAPTURE_SCRIPT's change listener) -- classify it anyway so the
+            # SENSITIVE_REDACTED signal survives for audit/review even though
+            # no value was ever sent. Every other value-less event (a CLICK,
+            # a NAVIGATE) is intentionally left ValueBinding() -- classifying
+            # those would falsely tag e.g. a "Delete Password" button click.
+            binding = ValueBinding(**classified) if (value is not None or is_password_field) else ValueBinding()
             frame_path = str(payload.get("frame_path", ""))[:200]
             if frame_path and not re.fullmatch(r"[0-9]+(?:/[0-9]+)*", frame_path):
                 frame_path = ""
@@ -345,6 +403,7 @@ class ManagedRecorderAgent:
             ],
         }
         self.close()
+        log.info("recording_finished", session_id=session_id, step_count=len(flow.steps))
         return flow
 
     def last_completion(self) -> Dict[str, Any]:
@@ -363,6 +422,7 @@ class ManagedRecorderAgent:
         driver = _ManagedBrowserPlaybackDriver(allowed_hosts, headless, storage_state,
                                                 enable_healing=enable_healing, production_environment=production_environment,
                                                 browser_type=browser_type)
+        log.info("playback_started", flow_id=flow.flow_id, browser=browser_type, step_count=len(flow.steps))
         try:
             result = run_flow(flow, driver, approved_for_sensitive_actions=approved_for_sensitive_actions,
                                data_table=data_table)
@@ -370,7 +430,11 @@ class ManagedRecorderAgent:
             result["browser"] = browser_type
             result["visited_hosts"] = driver.visited_hosts
             result["healing_events"] = [self._serialize_healing_proposal(p) for p in result.get("healing_events", [])]
+            log.info("playback_finished", flow_id=flow.flow_id, browser=browser_type, status=result.get("status"))
             return result
+        except BaseException:
+            log.exception("playback_failed", flow_id=flow.flow_id, browser=browser_type)
+            raise
         finally:
             driver.close()
 
