@@ -106,7 +106,7 @@
       // Per-phase table, Opkey-style: same shared row classes the ROI
       // Analysis tab's by-activity table uses, so both calculators line up
       // the same way -- replaces the former flat "Phase breakdown
-      // (AI-assisted)" list, which only ever showed one side of the
+      // (AI assisted)" list, which only ever showed one side of the
       // comparison.
       const phaseRowsHtml = ["sit", "e2e", "uat"].map((p) => {
         const withRow = withAI[p], manualRow = manual[p];
@@ -136,10 +136,10 @@
 
         <div class="calc-result-card">
           <div class="calc-result-head">
-            <span class="calc-result-label">Estimated Testing Effort (AI-assisted)</span>
+            <span class="calc-result-label">Estimated Testing Effort (AI assisted)</span>
             ${tier("computed", "Computed")}
           </div>
-          <div class="calc-result-value accent">${days(aiDays)} <span style="font-size:15px;font-weight:400;color:var(--text-2)">person-days</span></div>
+          <div class="calc-result-value accent">${days(aiDays)} <span style="font-size:15px;font-weight:400;color:var(--text-2)">person days</span></div>
           <div class="calc-result-sub">Based on ${scaledScripts} scripts (scaled from your ${moduleCount} of ${pillarSum} real modules across selected pillars)</div>
         </div>
 
@@ -148,7 +148,7 @@
             <span class="calc-result-label">Without InfoBeans (same scope, same formula)</span>
             ${tier("computed", "Computed")}
           </div>
-          <div class="calc-result-value">${days(manualDays)} <span style="font-size:15px;font-weight:400;color:var(--text-2)">person-days</span></div>
+          <div class="calc-result-value">${days(manualDays)} <span style="font-size:15px;font-weight:400;color:var(--text-2)">person days</span></div>
         </div>
 
         <div class="calc-result-card">
@@ -162,8 +162,8 @@
 
         <p class="calc-disclaimer">
           This is a planning estimate, not a quote. "Potential effort saved" is the
-          real difference between two runs of the same formula (AI-assisted vs. manual
-          scripting) &mdash; it is not a fixed percentage, and it is not diluted or
+          real difference between two runs of the same formula (AI assisted vs. manual
+          scripting). It is not a fixed percentage, and it is not diluted or
           inflated to hit any particular number. Pillars map to real Oracle process
           areas; script count scales from your module count against each pillar's real
           module total.

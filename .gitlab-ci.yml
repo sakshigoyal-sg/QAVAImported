@@ -31,6 +31,25 @@ deploy_production:
     name: production
     url: https://oracleai.creatingwow.in
 
+# Import committed project data exports (data/project_exports/*.json, e.g.
+# demo2's project) into Production after the deploy has pulled the code.
+# A separate job with allow_failure so a data problem can never fail or
+# block the app deploy. The import is idempotent: it only adds rows that
+# are missing, so running it on every deploy is safe.
+import_project_data_production:
+  stage: deploy
+  only:
+    - main
+  tags:
+    - windows
+    - production
+  needs:
+    - deploy_production
+  allow_failure: true
+  script:
+    - cd C:\erp-ai-portal
+    - .\.venv\Scripts\python.exe scripts\import_all_project_exports.py
+
 # Deploy to Demo on demo branch
 deploy_demo:
   stage: deploy

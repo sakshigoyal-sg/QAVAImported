@@ -174,6 +174,29 @@ async def export_project(project_id: int) -> dict:
                 })
     print(f"[5/6] {len(job_history)} job history rows")
 
+    # ── test_execution_records (manual + automated results) — Run History,
+    # the automation dashboard, Release Assurance and the View Failures modal
+    # all read results from here, not from execution_runs, so a bundle
+    # without them imports runs that show no results. No natural UUID key
+    # exists, so the importer matches on (job_id, tc_id, executed_at, source). ──
+    execution_records = []
+    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
+        conn.row_factory = aiosqlite.Row
+        async with conn.execute(
+            "SELECT * FROM test_execution_records WHERE project_id=? ORDER BY executed_at, id",
+            (project_id,),
+        ) as cur:
+            for r in await cur.fetchall():
+                d = dict(r)
+                execution_records.append({
+                    "job_id": d["job_id"], "tc_id": d["tc_id"], "tc_name": d["tc_name"],
+                    "bp_key": d["bp_key"], "result": d["result"], "notes": d["notes"],
+                    "failure_type": d["failure_type"], "root_cause": d["root_cause"],
+                    "executed_by_email": await _user_email(user_cache, d["executed_by"]),
+                    "executed_at": d["executed_at"], "source": d["source"], "run_id": d["run_id"],
+                })
+    print(f"[5b] {len(execution_records)} test execution records")
+
     # ── Knowledge Graph (kg_entities/kg_edges bypass the repository router
     # entirely, same as core/knowledge_graph/graph.py itself — always SQLite). ──
     kg_entities = []
@@ -216,6 +239,7 @@ async def export_project(project_id: int) -> dict:
         "execution_runs": execution_runs,
         "execution_steps": execution_steps,
         "job_history": job_history,
+        "test_execution_records": execution_records,
         "kg_entities": kg_entities,
         "kg_edges": kg_edges,
     }
