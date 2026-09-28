@@ -20,7 +20,7 @@ from core.database import DB_PATH
 
 OUT_DIR   = BASE / "knowledge_base" / "test_steps"
 BATCH_SZ  = 20          # TCs per API call
-MODEL     = "llama-3.3-70b-versatile"
+MODEL     = "openai/gpt-oss-120b"  # llama-3.3-70b-versatile retired from Groq's catalog (2026-09-27)
 MAX_RETRIES = 3
 
 GROQ_KEY = os.environ.get("GROQ_API_KEY") or ""

@@ -1,0 +1,34 @@
+{
+  "kb_id": "6a2bc7f6-05d4-457c-a8b9-2148a16be169",
+  "entry_type": "impact_analysis",
+  "created_at": "2026-09-16T18:08:26.216773+00:00",
+  "source": "auto_save",
+  "oracle_version": "26C",
+  "confidence": 0.85,
+  "verified_by_human": false,
+  "expires_at": "2026-12-15T18:08:26.216777+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "All",
+    "oracle_release": "26C",
+    "provider": "anthropic",
+    "model": "claude-sonnet-4-6",
+    "overall_risk": "Low"
+  },
+  "keywords": [
+    "26c",
+    "all"
+  ],
+  "summary": {
+    "total_impacted_modules": 0,
+    "high_severity_count": 0,
+    "breaking_changes": 0,
+    "elapsed_seconds": 0.0
+  },
+  "impacted_modules": [],
+  "impacted_configurations": [],
+  "impacted_integrations": [],
+  "regression_test_areas": [],
+  "recommended_actions": [],
+  "executive_summary": "Stubbed analysis for scope-provenance testing."
+}

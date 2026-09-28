@@ -69,8 +69,15 @@ KNOWN_MODELS: Dict[str, Dict[str, dict]] = {
             "quality": {"embedding": 0.92},
         },
     },
+    # 2026-09-27: both Groq model ids below (llama-3.3-70b-versatile,
+    # llama-3.1-8b-instant) were confirmed retired from Groq's live catalog
+    # (a real impact-analysis job 404'd — GET /openai/v1/models no longer
+    # lists either). Renamed to the confirmed-available replacements; the
+    # cost/quality figures are carried over UNVERIFIED from the old models,
+    # not re-benchmarked against the new ones — re-benchmark before trusting
+    # ModelRouter's routing decisions here.
     "groq": {
-        "llama-3.3-70b-versatile": {
+        "openai/gpt-oss-120b": {
             "context_window": 128000,
             "cost_per_1k_input":  0.00059,
             "cost_per_1k_output": 0.00079,
@@ -80,7 +87,7 @@ KNOWN_MODELS: Dict[str, Dict[str, dict]] = {
                 "chat": 0.78, "debate_critique": 0.75, "evaluation": 0.70,
             },
         },
-        "llama-3.1-8b-instant": {
+        "openai/gpt-oss-20b": {
             "context_window": 128000,
             "cost_per_1k_input":  0.00005,
             "cost_per_1k_output": 0.00008,

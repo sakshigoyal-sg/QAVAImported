@@ -75,7 +75,7 @@ _KEY_MAP: Dict[str, str] = {
 _MODEL_DEFAULTS: Dict[str, str] = {
     "anthropic":   "claude-sonnet-4-6",
     "openai":      "gpt-4o",
-    "groq":        "llama-3.3-70b-versatile",
+    "groq":        "openai/gpt-oss-120b",  # llama-3.3-70b-versatile retired from Groq's catalog (2026-09-27)
     "gemini":      "gemini-2.5-flash",
     "openrouter":  "google/gemma-4-31b-it:free",
     "together":    "meta-llama/Llama-3.3-70B-Instruct-Turbo",
@@ -493,7 +493,7 @@ class DebateEngine:
 
         engine = DebateEngine(
             participants=[Participant("anthropic", "claude-opus-4-5"),
-                          Participant("groq", "llama-3.3-70b-versatile")]
+                          Participant("groq", "openai/gpt-oss-120b")]
         )
         result = engine.debate(system_prompt, user_prompt, response_type="test_generation")
         final_text = result.final_output

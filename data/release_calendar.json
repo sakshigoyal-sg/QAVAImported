@@ -1,0 +1,11 @@
+{
+  "_meta": {
+    "description": "Oracle Fusion Cloud quarterly release cadence policy for Cohort A, used by core/release_calendar.py::standard_window()/active_release(). This file stores the RULE, not typed-in dates for a specific year — dates are computed from the rule at call time.",
+    "rule": "Quarter month mapping A=February, B=May, C=August, D=November. Within that month, the test pod (non-production) environment updates on the first Friday and the production environment updates on the third Friday, for customers in Cohort A.",
+    "quarter_months": { "A": 2, "B": 5, "C": 8, "D": 11 },
+    "cohort": "A",
+    "provenance": "third-party, unverified — this Cohort A first-Friday/third-Friday pattern is corroborated by observed Oracle release dates (26B: Fri 2026-05-01 test pod / Fri 2026-05-15 production; 26C: Fri 2026-08-07 / Fri 2026-08-21; 26D: Fri 2026-11-06 / Fri 2026-11-20) but has not yet been confirmed against a docs.oracle.com policy page that states the rule itself. Do not present this as an Oracle-guaranteed policy in user-facing text without that confirmation — surface it as \"standard cadence (unconfirmed)\" until then.",
+    "extension_policy": "Only the quarter-month mapping and the first/third-Friday rule live here — never a hardcoded per-release date. A customer's real pod dates can differ from Cohort A and are recorded per-project via the release-cycle date override (project_release_cycles.date_source='project_confirmed'), not by editing this file.",
+    "last_reviewed": "2026-09-27"
+  }
+}

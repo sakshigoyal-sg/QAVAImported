@@ -295,7 +295,7 @@ class DocumentMemoryAgent:
 
         default_models = {
             "anthropic": "claude-haiku-4-5-20251001",
-            "groq": "llama-3.3-70b-versatile",
+            "groq": "openai/gpt-oss-120b",  # llama-3.3-70b-versatile retired from Groq's catalog (2026-09-27)
             "openai": "gpt-4o-mini",
         }
         _model = model or default_models.get(provider.lower(), "claude-haiku-4-5-20251001")

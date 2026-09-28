@@ -142,7 +142,7 @@ _DEFAULT_MODELS = {
     # a different workload, not part of this speed complaint.
     "anthropic":   "claude-sonnet-4-6",
     "gemini":      "gemini-2.5-flash",
-    "groq":        "llama-3.3-70b-versatile",
+    "groq":        "openai/gpt-oss-120b",  # llama-3.3-70b-versatile retired from Groq's catalog (2026-09-27)
     "openrouter":  "google/gemma-4-31b-it:free",
     "togetherai":  "meta-llama/Llama-3.3-70B-Instruct-Turbo",
     "cerebras":    "gpt-oss-120b",

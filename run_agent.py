@@ -52,7 +52,7 @@ logger = logging.getLogger("run_agent")
 _DEFAULT_MODELS = {
     "anthropic":  "claude-opus-4-6",
     "gemini":     "gemini-2.0-flash",
-    "groq":       "llama-3.3-70b-versatile",
+    "groq":       "openai/gpt-oss-120b",  # llama-3.3-70b-versatile retired from Groq's catalog (2026-09-27)
     "openrouter": "google/gemma-4-31b-it:free",
     "openai":     "gpt-4o",
     "cerebras":   "gpt-oss-120b",

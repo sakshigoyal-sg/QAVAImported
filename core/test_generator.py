@@ -3803,7 +3803,7 @@ DEFAULT_MODELS = {
     # Sonnet over Opus for this schema-constrained JSON generation workload.
     "anthropic":  "claude-sonnet-4-6",
     "openai":     "gpt-4o",
-    "groq":       "llama-3.3-70b-versatile",
+    "groq":       "openai/gpt-oss-120b",  # llama-3.3-70b-versatile retired from Groq's catalog (2026-09-27)
     "openrouter": "google/gemma-4-31b-it:free",
     "gemini":     "gemini-2.5-flash",
     "oci":        "cohere.command-r-plus",

@@ -1,0 +1,181 @@
+{
+  "kb_id": "2c2112d0-a4f0-459a-a9a6-b1e6de5ac048",
+  "entry_type": "impact_analysis",
+  "created_at": "2026-09-27T06:56:15.498982+00:00",
+  "source": "auto_save",
+  "oracle_version": "26C",
+  "confidence": 0.85,
+  "verified_by_human": false,
+  "expires_at": "2026-12-26T06:56:15.498986+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "All",
+    "oracle_release": "26C",
+    "provider": "groq",
+    "model": "llama-3.3-70b-versatile",
+    "overall_risk": "Low"
+  },
+  "keywords": [
+    "26c",
+    "all"
+  ],
+  "summary": {
+    "total_impacted_modules": 0,
+    "high_severity_count": 0,
+    "breaking_changes": 0,
+    "elapsed_seconds": 4.8
+  },
+  "impacted_modules": [],
+  "impacted_configurations": [],
+  "impacted_integrations": [],
+  "regression_test_areas": [
+    {
+      "area": "SCM > Inventory Reservation Assistant AI Agent \u2014 AI Output Validation",
+      "priority": "P1",
+      "rationale": "Existing test coverage found for Inventory Reservation Assistant AI Agent \u2014 re-run to validate this release.",
+      "test_scope": "Execute existing regression coverage for Inventory Reservation Assistant AI Agent.",
+      "existing_test_cases": [
+        {
+          "tc_name": "Security Access For Inventory Manager",
+          "test_type": ""
+        },
+        {
+          "tc_name": "Create New Inventory Item with Valid Parameters",
+          "test_type": ""
+        },
+        {
+          "tc_name": "Error Message When Receipt Quantity Is Blank",
+          "test_type": ""
+        }
+      ],
+      "test_scenarios": [
+        "Security Access For Inventory Manager",
+        "Create New Inventory Item with Valid Parameters",
+        "Error Message When Receipt Quantity Is Blank"
+      ],
+      "estimated_cycles": 1,
+      "module": "SCM",
+      "linked_finding": "Inventory Reservation Assistant AI Agent",
+      "source": "existing_test_case",
+      "source_citation": "Detected in release notes \u2014 verify against Oracle Readiness",
+      "citation_tier": "INFERRED"
+    },
+    {
+      "area": "Platform > Goods Return Assistant AI Agent \u2014 AI Output Validation",
+      "priority": "P1",
+      "rationale": "Existing test coverage found for Goods Return Assistant AI Agent \u2014 re-run to validate this release.",
+      "test_scope": "Execute existing regression coverage for Goods Return Assistant AI Agent.",
+      "existing_test_cases": [
+        {
+          "tc_name": "AI Agent Planning Measure Expression Assistant",
+          "test_type": ""
+        },
+        {
+          "tc_name": "AI Agent Planning Order Release Assistant provides root\u2011cause for a rejected order",
+          "test_type": ""
+        },
+        {
+          "tc_name": "[26A] Warehouse Management \u2014 AI Agent: Inventory Expiry Assistant",
+          "test_type": ""
+        }
+      ],
+      "test_scenarios": [
+        "AI Agent Planning Measure Expression Assistant",
+        "AI Agent Planning Order Release Assistant provides root\u2011cause for a rejected order",
+        "[26A] Warehouse Management \u2014 AI Agent: Inventory Expiry Assistant"
+      ],
+      "estimated_cycles": 1,
+      "module": "Platform",
+      "linked_finding": "Goods Return Assistant AI Agent",
+      "source": "existing_test_case",
+      "source_citation": "Detected in release notes \u2014 verify against Oracle Readiness",
+      "citation_tier": "INFERRED"
+    },
+    {
+      "area": "Platform > Introduces an AI \u2014 AI Output Validation",
+      "priority": "P1",
+      "rationale": "Existing test coverage found for Introduces an AI \u2014 re-run to validate this release.",
+      "test_scope": "Execute existing regression coverage for Introduces an AI.",
+      "existing_test_cases": [
+        {
+          "tc_name": "Consolidate Large Entity Set",
+          "test_type": ""
+        }
+      ],
+      "test_scenarios": [
+        "Consolidate Large Entity Set"
+      ],
+      "estimated_cycles": 1,
+      "module": "Platform",
+      "linked_finding": "Introduces an AI",
+      "source": "existing_test_case",
+      "source_citation": "Detected in release notes \u2014 verify against Oracle Readiness",
+      "citation_tier": "INFERRED"
+    },
+    {
+      "area": "Financials > Expenses Agent \u2014 AI Output Validation",
+      "priority": "P1",
+      "rationale": "Existing test coverage found for Expenses Agent \u2014 re-run to validate this release.",
+      "test_scope": "Execute existing regression coverage for Expenses Agent.",
+      "existing_test_cases": [
+        {
+          "tc_name": "Enable Opt\u2011In for Expenses Agent Enhancements",
+          "test_type": ""
+        }
+      ],
+      "test_scenarios": [
+        "Enable Opt\u2011In for Expenses Agent Enhancements"
+      ],
+      "estimated_cycles": 1,
+      "module": "Financials",
+      "linked_finding": "Expenses Agent",
+      "source": "existing_test_case",
+      "source_citation": "Detected in release notes \u2014 verify against Oracle Readiness",
+      "citation_tier": "INFERRED"
+    },
+    {
+      "area": "Financials > The module description for the Expenses Agent \u2014 AI Output Validation",
+      "priority": "P1",
+      "rationale": "Existing test coverage found for The module description for the Expenses Agent \u2014 re-run to validate this release.",
+      "test_scope": "Execute existing regression coverage for The module description for the Expenses Agent.",
+      "existing_test_cases": [
+        {
+          "tc_name": "Enable Opt\u2011In for Expenses Agent Enhancements",
+          "test_type": ""
+        }
+      ],
+      "test_scenarios": [
+        "Enable Opt\u2011In for Expenses Agent Enhancements"
+      ],
+      "estimated_cycles": 1,
+      "module": "Financials",
+      "linked_finding": "The module description for the Expenses Agent",
+      "source": "existing_test_case",
+      "source_citation": "Detected in release notes \u2014 verify against Oracle Readiness",
+      "citation_tier": "INFERRED"
+    },
+    {
+      "area": "Financials > Payables Agent \u2014 AI Output Validation",
+      "priority": "P1",
+      "rationale": "Existing test coverage found for Payables Agent \u2014 re-run to validate this release.",
+      "test_scope": "Execute existing regression coverage for Payables Agent.",
+      "existing_test_cases": [
+        {
+          "tc_name": "Enable Opt\u2011In for Expenses Agent Enhancements",
+          "test_type": ""
+        }
+      ],
+      "test_scenarios": [
+        "Enable Opt\u2011In for Expenses Agent Enhancements"
+      ],
+      "estimated_cycles": 1,
+      "module": "Financials",
+      "linked_finding": "Payables Agent",
+      "source": "existing_test_case",
+      "source_citation": "Detected in release notes \u2014 verify against Oracle Readiness",
+      "citation_tier": "INFERRED"
+    }
+  ],
+  "recommended_actions": [],
+  "executive_summary": ""
+}

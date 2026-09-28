@@ -169,13 +169,23 @@ class TestComputeScopeProvenance:
         Correction pass (2026-09-01): /enterprise/impact now ALSO supports
         project-derived scope on the same terms as /impact/analyze — both
         call sites must use the identical already-authorized-project
-        pattern, not a bare 2-arg form for one of them."""
+        pattern, not a bare 2-arg form for one of them.
+
+        Quarterly Release Cycle pilot (2026-09-27) added a third call site,
+        in _release_cycle_trigger_auto_analysis — a server-side auto-trigger
+        with no active_modules/config_derived_modules input at all (both
+        always empty), scoped only from the already-authorized project's own
+        modules_scope (fetched earlier by the route via get_project_for_user,
+        same authorization discipline as the other two, just a different
+        local variable name: `project`, not `_authorized_project`). Checked
+        with its own assertion below rather than folded into the shared
+        pattern the other two share, since its exact source text differs."""
         import inspect
         src = inspect.getsource(_app)
         lines = src.splitlines()
         call_starts = [i for i, line in enumerate(lines)
                        if "_compute_scope_provenance(" in line and "def " not in line]
-        assert len(call_starts) == 2, f"expected exactly 2 call sites, found at lines {call_starts}"
+        assert len(call_starts) == 3, f"expected exactly 3 call sites, found at lines {call_starts}"
 
         call_blocks = []
         for start in call_starts:
@@ -190,11 +200,20 @@ class TestComputeScopeProvenance:
         for block in call_blocks:
             assert "api_key" not in block
             assert "file_path" not in block
-            # Both /impact/analyze and /enterprise/impact must source
-            # project scope from the SAME already-authorized project record
-            # fetched earlier in that route — never a second/independent
-            # lookup by project_id alone.
-            assert 'project_modules_scope=(_authorized_project or {}).get("modules_scope")' in block, block
+
+        # The two form-based routes must source project scope from the SAME
+        # already-authorized project record fetched earlier in that route —
+        # never a second/independent lookup by project_id alone.
+        form_route_blocks = [b for b in call_blocks
+                              if 'project_modules_scope=(_authorized_project or {}).get("modules_scope")' in b]
+        assert len(form_route_blocks) == 2, call_blocks
+
+        # The release-cycle auto-trigger's call site: no free-text scope
+        # input at all, project scope only, from the route's own already-
+        # authorized `project` dict.
+        auto_trigger_blocks = [b for b in call_blocks
+                               if 'project_modules_scope=project.get("modules_scope")' in b]
+        assert len(auto_trigger_blocks) == 1, call_blocks
 
 
 # ── F, G: full route -> job -> persisted JSON -> durable summary route ─────

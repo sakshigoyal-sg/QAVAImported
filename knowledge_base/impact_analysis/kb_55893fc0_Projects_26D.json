@@ -1,0 +1,188 @@
+{
+  "kb_id": "55893fc0-1897-48a5-9264-9dbe186e90b0",
+  "entry_type": "impact_analysis",
+  "created_at": "2026-09-27T04:00:09.482984+00:00",
+  "oracle_version": "26D",
+  "confidence": 0.75,
+  "verified_by_human": false,
+  "expires_at": "2027-03-26T04:00:09.482984+00:00",
+  "usage_count": 0,
+  "source": "release_ingester",
+  "meta": {
+    "module": "Projects",
+    "oracle_release": "26D",
+    "source": "oracle_cloud_readiness",
+    "auto_ingested": true,
+    "ai_agents_found": 13
+  },
+  "keywords": [
+    "26d",
+    "projects",
+    "what's new",
+    "release notes",
+    "oracle cloud readiness",
+    "new feature"
+  ],
+  "summary": {
+    "module": "Projects",
+    "oracle_release": "26D",
+    "ai_agents_found": 13,
+    "content_chars": 11305,
+    "source": "oracle_cloud_readiness"
+  },
+  "release_notes_text": "Oracle Fusion Cloud Project Management 26D What's New. . What's New Update 26D G61020-03 Title and Copyright Information Oracle Fusion Cloud Project Management 26D What's New G61020-03 Copyright \u00a9 2026, Oracle and/or its affiliates.\n\nRevision History. . Revision History This document will continue to evolve as existing sections change and new information is added. All updates appear in the following table: Date Module Feature Notes 24 SEP 2026 Project Financial Control Agents Billing Operations Workspace for billing readiness and dispute resolution Revised Description, Steps to enable and configure, and Access requirements. 09 SEP 2026 Project Financial Control Agents Billing Operations Workspace for billing readiness and dispute resolution Revised Table of contents. 04 SEP 2026 Created initial document. The table includes a chronological listing of document changes.\n\nOverview. . Overview Have an idea? We're here and we're listening. If you have a suggestion on how to make our cloud services even better then go ahead and tell us. There are several ways to submit your ideas, for example, through the Ideas Lab on Oracle Customer Connect. Wherever you see this icon before the feature name it means we delivered one of your ideas. Give us feedback We welcome your comments and suggestions to improve the content. Please send us your feedback at oracle_fusion_applications_help_ww_grp@oracle.com . Disclaimer The information contained in this document may include statements about Oracle's product development plans. Many factors can materially affect Oracle's product development plans and the nature and timing of future product releases. Accordingly, this Informat\n\nOptional Uptake of New Features (Opt In). . Optional Uptake of New Features (Opt In) Oracle Cloud Applications delivers new updates every quarter. This means every three months you'll receive new functionality to help you efficiently and effectively manage your business. Some features are delivered Enabled meaning they are immediately available to end users. Other features are delivered Disabled meaning you have to take action to make available. Features delivered Disabled can be activated for end users by stepping through the following instructions using the following privileges: Review Applications Offering (ASM_REVIEW_APPLICATIONS_OFFERINGS_PRIV) Configure Oracle Fusion Applications Offering (ASM_CONFIGURE_OFFERING_PRIV) Here\u2019s how you opt in to new features: Click Navigator > My Enterp\n\nFeature Summary. . Feature Summary Impact to Existing Processes Definitions Large scale: These features have a higher potential impact on users due to their complex designs. Focus your acceptance testing on these features. Small scale: These features have minimal impact on users and typically involve minor changes to fields, validations, or programs. Report: These features have minimal impact on users and include new or modified, Oracle-delivered, ready-to-run reports. None: These features are not delivered enabled. These features will need steps to use. You can choose if and when to enable them. Potential Setup: Features showing Potential Setup in Actions to Enable indicate that there is prerequisite or optional configuration to consider. This may change the feature's impact to your busin\n\nProject Planning Workspace for project initiation and budget planning. . Accelerate the path from project proposal through staffing with Project Planning Workspace. AI-powered capabilities help you assess qualified sales opportunities, generate proposals, create structured project plans, produce governed budgets, and staff approved demand with qualified, available people. Improve efficiency and accuracy by using natural language to refine estimates, plans, budgets, and staffing decisions, while applying your organization's policies for consistent governance. Automatically create named-person assignments when applicable policy conditions are met to help move projects into execution faster. The Project Planning Workspace experience continues to expand from release 26C with new capabilities. \n\nBilling Operations Workspace for billing readiness and dispute resolution. . The Billing Operations Workspace represents a paradigm shift from administrative users carrying out routine, repetitive tasks across separate applications, to a unified experience underpinned by policy-driven automated actions. Agents continuously identify and resolve billing exceptions, spanning feeder systems such as Project Management, through to invoice consolidation, sending invoices to customers, and dispute resolution. Exceptions falling outside of policies are surfaced for human judgment. Key capabilities The overall objective of the Billing Operations Workspace is to help invoices get paid in full and on time. The workspace covers each step of the billing process that contribute toward that objective, suc\n\nProject Financial Control Agents. . Gain clear insight into project costs, capitalization, and reconciliation to the general ledger to improve financial oversight and keep projects aligned with business objectives. With the Project Financial Control Agents, project teams can quickly understand cost distribution flows, investigate project-to-ledger reconciliation, and monitor financial progress through guided, conversational interactions. By providing fast, accurate answers to complex financial questions, the agents reduce manual investigation, improve operational efficiency, and give project personnel the confidence to make informed decisions that keep projects on track and support the delivery of high-quality products and services. The Project Financial Control Agents provide a preview of\n\nPrevent data discrepancies between Project Contracts and Revenue Management. . Prevent data discrepancies across Project Contracts and Revenue Management by extracting all simultaneously generated project contract revenue distributions skipped during the previous extract, and by recording satisfaction percentage reversals and rebookings in the appropriate accounting period. Previously, when the Generate Revenue and Extract Revenue Basis Data from Oracle Fusion Applications processes were run simultaneously, it was possible for recently generated revenue distributions to miss the current extraction process and be considered outside the date range for all subsequent extractions. These revenue distributions would never get extracted to Revenue Management as satisfaction events. Also previousl\n\nPrevent deletion of project intercompany and interproject invoices pending completion in Payables. . Prevent data discrepancies across Project Contracts, Receivables, and Payables by restricting the deletion of Payables invoices from the following sources when the corresponding project intercompany or interproject invoices are in Accepted status in Project Contracts: Projects Intercompany Invoices Projects Interproject Invoices Previously, users could delete invoices in Not Validated status from the Manage Invoices page in Payables, or delete invoices rejected during Payables import using the Correct Import Errors spreadsheet. Because corresponding sales invoices remained in Project Contracts and Receivables, such deletions cause data inconsistencies across applications. This restriction a\n\nIngest Contract Documents Using AI. . Use Ingest Contract Documents Using AI feature to efficiently bring existing contract documents into Enterprise Contracts and convert them into contract records with less manual effort. Organizations may have large volumes of contract documents stored outside the application as PDFs, Word documents, or in shared repositories. Manually creating contracts from these documents can be time-consuming and inconsistent. Contract Ingestion streamlines this process by enabling you to process multiple documents in a batch. You can scan and review the documents, identify contract types, extract contract information and key terms, review and correct the results, and create contract records in Enterprise Contracts. The process is available from the Contract Ingesti\n\nSelected Contracts Bug Fixes in This Update. . This update includes some bug fixes that can change the way the application works. This isn't a full list of all the bug fixes in this update. This list includes the bug fixes that can cause a noticeable change in application behavior. 1. Removal of Basic Authentication for Docusign Docusign Basic Authentication is no longer supported. If you've configured Basic Authentication for Docusign, configure OAuth 2.0 authentication to continue using Docusign for electronic signatures in Contracts. For setup instructions, see Use DocuSign OAuth 2.0 Authentication When Signing Contracts . 2. Pending Worker Support for HCM Contracts When creating an employment contract, you can now select a pending worker as the contract person. 3. Removal of Amendment \n\nTrack progress with task output quantities. . Measure and track work using output quantities, also known as work quantities. Output quantities represent measurable units of work, such as kilometers of pipeline installed or cubic feet of concrete poured. As quantities are completed, they can drive task percent complete, support billing, and enable productivity analysis. Project managers can plan and capture physical work quantities for financial tasks, and then compare completed output with the corresponding resource input. This provides an objective way to measure physical progress and assess productivity against the planned benchmark. Use task output quantities and productivity to: Define expected physical work against lowest-level tasks with planned output quantity and unit of measure. C\n\nPayroll encumbrance distribution to Projects. . Distribute and track Oracle Fusion Payroll generated encumbrances as project labor commitments. Connecting payroll encumbering cycles to project financials allows for the continuous consumption of budget, applying controls to reserve funds for anticipated labor costs, and automatically liquidates commitments when actual payroll costs post. This provides project staff with real time visibility of future labor obligations, significantly reducing the risk of financial liability on the business or institution. This integration extends the existing support for third-party payroll encumbrances, allowing organizations to use the Import Payroll Costs process to bring anticipated payroll costs into Project Management after they are generated in Oracle\n\nAdditional accounting sources for non-project labor costs. . Derive accounting segments for non-project labor costs using additional worker assignment attributes. Labor Distribution provides additional worker assignment attributes for use in Subledger Accounting rules for non-project labor costs. These attributes support derivation of the natural account and other accounting segments. Available attributes include assignment category, assignment location, worker type, position, job, worker category, people group, and worker assignment descriptive flexfield attributes. The attributes are available for the Labor Cost, Labor Cost Adjustment, and Non-Project Labor Cost event classes. The business benefits are: Increase consistency in accounting derivation policies across project and non-project",
+  "ai_agents_discovered": [
+    {
+      "agent_name": "Ai Agent",
+      "module": "Projects",
+      "description": "wn in demonstrations are examples only. Key resources To understand the Agentic Apps framework, see What's an agentic app? . To manage AI agents, workflows, and agentic applications, see How do I use AI Agent Studio? . To configure workflows for use in an agentic app, see Create and Enable Workflows",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26d/ppm26d/26D-ppm-wn-f50631.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "For Ai Agent",
+      "module": "Projects",
+      "description": "user access to AI agents, see How can I give users access to AI agents? . To create and associate policy models with policy nodes in workflows, see Add a Policy Model to a Policy Node of Workflows . For AI Agent Studio subscription and pricing information, see How do I use AI Agent Studio? . Access ",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26d/ppm26d/26D-ppm-wn-f50631.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Project Initiation Assistant",
+      "module": "Projects",
+      "description": "lection criteria, calculation guardrails, and fallback behavior for generating project budgets. Project Initiation Governance and Approval Policy (ORA_PRJ_PJF_PROJECT_INITIATION_GOVERNANCE) to govern Project Initiation Assistant readiness, template eligibility, approval routing, and create-action de",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26d/ppm26d/26D-ppm-wn-f50631.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Billing Agent",
+      "module": "Projects",
+      "description": "and confidently. The Collections Email Response Assistant captures billing issues raised by customers through email and creates traceable disputes for incorrect price and duplicate invoice scenarios. The Billing Agent evaluates each dispute using the available evidence and policy guidance. For eligi",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26d/ppm26d/26D-ppm-wn-f51329.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Ai Agent",
+      "module": "Projects",
+      "description": "on, and what still requires human action. Steps to enable and configure To use the incoming email intelligence capability, associate the email account with the Collections Email Response Assistant in AI Agent Studio so that incoming emails can be read and processed. For details on adding email accou",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26d/ppm26d/26D-ppm-wn-f51329.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Collector Workspace Agent",
+      "module": "Projects",
+      "description": "ons Email Response Assistant in AI Agent Studio so that incoming emails can be read and processed. For details on adding email accounts, refer to Add Email Accounts . This step is not required if the Collector Workspace Agent is already used. Setup for Project Billing Readiness : The agents that und",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26d/ppm26d/26D-ppm-wn-f51329.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Collections Email Response Assistant",
+      "module": "Projects",
+      "description": "solution and protect cash flow by resolving routine disputes automatically, recommending action when judgment is required, and providing the evidence needed to make decisions quickly and confidently. The Collections Email Response Assistant captures billing issues raised by customers through email a",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26d/ppm26d/26D-ppm-wn-f51329.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Project Billing Operations Scheduler Assistant",
+      "module": "Projects",
+      "description": "les configured. Then, click Generate . Review the rule conditions in the Functions section, and publish the policy. If you modify the Project Billing Readiness Policy, create a copy of the predefined Project Billing Operations Scheduler Assistant workflow template in AI Agent Studio. Then, schedule ",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26d/ppm26d/26D-ppm-wn-f51329.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Oracle Ai Agent",
+      "module": "Projects",
+      "description": "ormation before the data becomes a contract record. Steps to enable and configure Prepare the Contract Type Classification Policy and Contract Key Terms Extraction Policy documents and upload them to Oracle AI Agent Studio. 1. Contract Type Classification Policy In this document, define the rules us",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26d/ppm26d/26D-ppm-wn-f51040.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Ai Agent Studio Ai Agent",
+      "module": "Projects",
+      "description": "Upload Policy documents Contract Classification Policy Document by following the below steps . Repeat these steps for the Contract Key Terms Extraction Policy. From the home page, navigate to Tools->AI Agent Studio AI Agent Studio Click on Policy Models Policy Models Click on Policy tab Policy Tab S",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26d/ppm26d/26D-ppm-wn-f51040.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Ai Agent",
+      "module": "Projects",
+      "description": "s Retrieve Latest LDAP Changes Import User and Role Application Security Data Administrator Access Administrators who configure or customize the Contract Document Ingestion Analyst policy workflow in AI Agent Studio must have a configured job role with the required AI Agent Studio duty roles. The jo",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26d/ppm26d/26D-ppm-wn-f51040.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Role Code Fai Genai Agent",
+      "module": "Projects",
+      "description": "t Document Ingestion Analyst policy workflow in AI Agent Studio must have a configured job role with the required AI Agent Studio duty roles. The job role must include these duty roles: Duty Role and Role Code Fai Genai Agent CX Administrator - ORA_DR_FAI_GENERATIVE_AI_AGENT_CX_ADMINISTRATOR_DUTY Ma",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26d/ppm26d/26D-ppm-wn-f51040.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Fai Genai Agent",
+      "module": "Projects",
+      "description": "mplate Security Views Runtime User Access Users who create and manage ingestion batches must have access to invoke the Contract Document Ingestion Analyst workflow. The required runtime duty role is: Fai Genai Agent Runtime Duty - ORA_DR_FAI_GENERATIVE_AI_AGENT_RUNTIME_DUTY This duty role is added o",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26d/ppm26d/26D-ppm-wn-f51040.htm",
+      "discovered_from": "release_ingester"
+    }
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "Projects",
+      "overall_impact": "Review Required",
+      "severity": "Medium",
+      "summary": "Oracle 26D What's New for Projects \u2014 see release_notes_text for details",
+      "oracle_release": "26D"
+    }
+  ]
+}

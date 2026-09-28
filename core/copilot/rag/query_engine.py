@@ -43,7 +43,7 @@ _DEFAULT_MAX_TOKENS = 1000  # fallback
 _MODEL_DEFAULTS = {
     "anthropic":   "claude-sonnet-4-5",
     "openai":      "gpt-4o",
-    "groq":        "llama-3.3-70b-versatile",
+    "groq":        "openai/gpt-oss-120b",  # llama-3.3-70b-versatile retired from Groq's catalog (2026-09-27)
     "gemini":      "gemini-1.5-flash",
     "together":    "meta-llama/Llama-3-70b-chat-hf",
     "openrouter":  "openai/gpt-4o-mini",
@@ -182,7 +182,7 @@ def _call_groq(system: str, user: str, model: str, role: str = "") -> str:
     from groq import Groq
     client = Groq(api_key=os.environ.get("GROQ_API_KEY", ""))
     resp = client.chat.completions.create(
-        model=model or "llama-3.3-70b-versatile",
+        model=model or "openai/gpt-oss-120b",
         messages=[
             {"role": "system", "content": system},
             {"role": "user",   "content": user},

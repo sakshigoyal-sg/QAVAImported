@@ -85,10 +85,17 @@
     z-index:50;
   }
   .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px;}
-  .brand-mark{
-    width:26px;height:26px;background:var(--ib-charcoal);border-radius:6px;
-    display:flex;align-items:center;justify-content:center;
-    color:#fff;font-size:13px;font-weight:800;flex-shrink:0;
+  /* Real InfoBeans logo (was a plain "IB" text placeholder) — same asset
+     pair the main portal and marketing site use, swapped for this page's
+     light nav background. Two <img>s toggled by theme, same pattern as
+     .stat .num below, since a plain <img src> can't be swapped by CSS alone. */
+  .brand-logo{display:block;height:26px;width:auto;}
+  .brand-logo-dark{display:none;}
+  :root[data-theme="dark"] .brand-logo-light{display:none;}
+  :root[data-theme="dark"] .brand-logo-dark{display:block;}
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]) .brand-logo-light{display:none;}
+    :root:not([data-theme="light"]) .brand-logo-dark{display:block;}
   }
   .navlinks{display:flex;gap:30px;font-size:13.5px;color:var(--ink-soft);}
   .navlinks a{text-decoration:none;transition:color .15s;}
@@ -367,7 +374,11 @@
 </style>
 
 <nav>
-  <a href="/" class="brand" style="text-decoration:none;"><span class="brand-mark">IB</span> InfoBeans <span style="color:var(--ink-soft);font-weight:400;">| Fusion Automation</span></a>
+  <a href="/" class="brand" style="text-decoration:none;">
+    <img src="marketing/oracle-ai-site/assets/infobeans-logo-black.svg" alt="InfoBeans" class="brand-logo brand-logo-light" />
+    <img src="marketing/oracle-ai-site/assets/infobeans-logo-white.svg" alt="InfoBeans" class="brand-logo brand-logo-dark" />
+    <span style="color:var(--ink-soft);font-weight:400;">| Fusion Automation</span>
+  </a>
   <div class="navlinks">
     <a href="#phases">Testing Phases</a>
     <a href="#library">Regression Suite</a>
