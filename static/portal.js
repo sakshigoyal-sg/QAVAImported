@@ -8072,11 +8072,66 @@ function _donutSvg(segments, centreValue, centreLabel) {
   </svg>`;
 }
 
+// Pass-rate-over-time as an actual line chart (points + connecting
+// polyline), not a bar per run — a run-to-run dip or recovery reads far
+// more naturally as a line's slope than as a set of independent columns.
+// Y domain auto-scales to the real data (min(pct)-3 .. 100, never below 0)
+// so genuine small variation between runs (e.g. 97% vs 98% vs 100%) is
+// visually legible instead of three bars that all look full-height.
+function _passRateLineChart(trend) {
+  const W = 560, H = 190, padL = 34, padR = 16, padT = 18, padB = 34;
+  const plotW = W - padL - padR, plotH = H - padT - padB;
+  const pcts = trend.map(r => Math.max(0, Math.min(100, r.pass_rate_pct || 0)));
+  const yMax = 100;
+  const yMin = Math.max(0, Math.min(...pcts) - 3);
+  const yOf = (pct) => padT + plotH - ((pct - yMin) / Math.max(1, (yMax - yMin))) * plotH;
+  const xOf = (i) => trend.length > 1 ? padL + (i / (trend.length - 1)) * plotW : padL + plotW / 2;
+  const colorFor = (pct) => pct >= 95 ? _AUTO_CHART_COLORS.pass : (pct >= 80 ? _AUTO_CHART_COLORS.blocked : _AUTO_CHART_COLORS.fail);
+
+  const points = trend.map((r, i) => ({ x: xOf(i), y: yOf(pcts[i]), pct: pcts[i], r }));
+  const linePath = points.map((p, i) => (i === 0 ? 'M' : 'L') + p.x.toFixed(1) + ',' + p.y.toFixed(1)).join(' ');
+  const areaPath = linePath + ` L${points[points.length - 1].x.toFixed(1)},${(padT + plotH).toFixed(1)}` +
+    ` L${points[0].x.toFixed(1)},${(padT + plotH).toFixed(1)} Z`;
+
+  // Light horizontal gridlines at 4 even steps across the real y domain.
+  const gridLines = [0, 1, 2, 3].map(k => {
+    const val = yMin + (k / 3) * (yMax - yMin);
+    const y = yOf(val);
+    return `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="#ede4d4" stroke-width="1"></line>
+            <text x="${padL - 6}" y="${(y + 3).toFixed(1)}" text-anchor="end" class="ac-line-axis">${Math.round(val)}%</text>`;
+  }).join('');
+
+  const dots = points.map(p =>
+    `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4.5" fill="${colorFor(p.pct)}" stroke="#fff" stroke-width="1.5">
+       <title>${_esc(p.r.run_id + ' · ' + p.r.date + ' · ' + p.pct + '%')}</title>
+     </circle>
+     <text x="${p.x.toFixed(1)}" y="${(p.y - 10).toFixed(1)}" text-anchor="middle" class="ac-line-value">${p.pct}%</text>`
+  ).join('');
+
+  const xLabels = points.map(p =>
+    `<text x="${p.x.toFixed(1)}" y="${H - 10}" text-anchor="middle" class="ac-line-axis">${_esc(p.r.date)}</text>`
+  ).join('');
+
+  return `<svg class="ac-line-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Pass rate trend across recent runs">
+    ${gridLines}
+    <path d="${areaPath}" fill="var(--ib-red-soft)" opacity="0.18" stroke="none"></path>
+    <path d="${linePath}" fill="none" stroke="var(--ib-red)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"></path>
+    ${dots}
+    ${xLabels}
+  </svg>`;
+}
+
 function _chartLegend(items) {
   return '<ul class="ac-legend">' + items.map(i =>
     `<li><span class="ac-swatch" style="background:${i.color}"></span>
        <span class="ac-legend-k">${_esc(i.label)}</span>
        <span class="ac-legend-v">${_esc(String(i.value))}</span></li>`).join('') + '</ul>';
+}
+
+// Shared chart-card shell (title + subtitle + body) for Automation Operations.
+function _acPanel(title, sub, body) {
+  return `<div class="ac-panel"><div class="ac-panel-title">${_esc(title)}</div>
+       <div class="ac-panel-sub">${_esc(sub)}</div>${body}</div>`;
 }
 
 function _automationRenderCharts() {
@@ -8104,20 +8159,9 @@ function _automationRenderCharts() {
   // 3 — Pass-rate trend over the runs actually on record. Fewer than two
   // completed runs is not a trend, so it says so instead of drawing one bar.
   const trend = runs.slice(0, 8).reverse();
-  const bars = trend.length >= 2
-    ? `<div class="ac-bars">${trend.map(r => {
-        const pct = Math.max(0, Math.min(100, r.pass_rate_pct || 0));
-        const color = pct >= 95 ? _AUTO_CHART_COLORS.pass : (pct >= 80 ? _AUTO_CHART_COLORS.blocked : _AUTO_CHART_COLORS.fail);
-        return `<div class="ac-bar-col" title="${_esc(r.run_id + ' \u00b7 ' + r.date + ' \u00b7 ' + pct + '%')}">
-            <div class="ac-bar-track"><div class="ac-bar-fill" style="height:${pct}%;background:${color}"></div></div>
-            <div class="ac-bar-x">${_esc(String(pct))}%</div>
-          </div>`;
-      }).join('')}</div>`
-    : `<div class="ac-empty">Not enough completed runs on record to show a trend yet.</div>`;
+  const bars = trend.length >= 2 ? _passRateLineChart(trend) : `<div class="ac-empty">Not enough completed runs on record to show a trend yet.</div>`;
 
-  const panel = (title, sub, body) =>
-    `<div class="ac-panel"><div class="ac-panel-title">${_esc(title)}</div>
-       <div class="ac-panel-sub">${_esc(sub)}</div>${body}</div>`;
+  const panel = _acPanel;
 
   row.innerHTML =
     panel('Automation coverage',
@@ -9003,64 +9047,230 @@ function _iaRenderCycleStages(d) {
   const post = d.post_release    || {};
   const release = ia.release || d.release || '26C';
 
-  // ── Section 1: where this release currently stands ────────────────────────
-  // Read-only status of the last pass. Every figure is real; nothing here says
-  // "complete", because app.py's stage_status only means "a go-live date is set
-  // and at least one run exists" — a phase with 40 failures satisfied that.
+  // ── Section 1: release dashboard ──────────────────────────────────────────
+  // Every figure is real: the linked impact job, the linked config review,
+  // and the latest execution_runs pass. Nothing here says "complete" —
+  // app.py's stage_status only means "a go-live date is set and a run
+  // exists", so the verdict is derived from the actual figures instead.
+  // Pre/post-release phases need a go-live date to bucket runs; without one,
+  // the project's most recent automated run (d.latest_run) is still real.
+  const anyRun = d.latest_run || {};
   const latest = (post.available && post.executed) ? post
-               : ((pre.available && pre.executed) ? pre : null);
-  const latestLabel = (post.available && post.executed) ? 'Post-release run'
-                    : ((pre.available && pre.executed) ? 'Pre-release run' : null);
-
-  const statusCells = [];
-  if (latest) {
-    const bad = latest.failed > 0;
-    statusCells.push(`
-      <div class="ras-cell">
-        <span class="ras-k">${latestLabel}</span>
-        <span class="ras-v">${latest.executed} executed</span>
-        <span class="ras-sub"><b class="ok">${latest.passed} passed</b>${latest.failed ? ` · <b class="bad">${latest.failed} failed</b>` : ''} · ${latest.pass_rate_pct}% pass rate</span>
-      </div>`);
-    statusCells.push(`
-      <div class="ras-cell">
-        <span class="ras-k">Verdict</span>
-        <span class="ras-v ${bad ? 'bad' : 'ok'}">${bad ? 'Failures outstanding' : 'All passing'}</span>
-        <span class="ras-sub">${bad ? 'Review before sign-off.' : 'No failures in the last run.'}</span>
-      </div>`);
-  } else {
-    statusCells.push(`
-      <div class="ras-cell">
-        <span class="ras-k">Last run</span>
-        <span class="ras-v muted">None recorded</span>
-        <span class="ras-sub">${pre.available || post.available ? 'No runs recorded for this release yet.' : 'Set a go live date to enable pre/post-release tracking.'}</span>
-      </div>`);
-  }
+               : ((pre.available && pre.executed) ? pre
+               : ((anyRun.available && anyRun.executed) ? anyRun : null));
+  const latestLabel = latest === post ? 'Post-release run'
+                    : (latest === pre ? 'Pre-release run' : (latest ? 'Latest automated run' : null));
   const crOpen = cr.high_risk_tbd_count || 0;
-  statusCells.push(`
-    <div class="ras-cell">
-      <span class="ras-k">Config book</span>
-      <span class="ras-v ${cr.available ? (crOpen ? 'warn' : 'ok') : 'muted'}">${cr.available ? `${cr.completeness_score}% complete` : 'Not cross-checked'}</span>
-      <span class="ras-sub">${cr.available ? (crOpen ? `${crOpen} high-risk decision${crOpen === 1 ? '' : 's'} still open` : 'No open high-risk decisions') : 'Pick a workbook below to run the cross-check.'}</span>
-    </div>`);
-  statusCells.push(`
-    <div class="ras-cell">
-      <span class="ras-k">Impact analysis</span>
-      <span class="ras-v ${ia.available ? 'ok' : 'muted'}">${ia.available ? `${ia.impacted_module_count} module${ia.impacted_module_count === 1 ? '' : 's'} impacted` : 'Not run'}</span>
-      <span class="ras-sub">${ia.available ? `Risk: ${escapeHtml(ia.overall_risk || '—')}` : 'Run one from the form below.'}</span>
-    </div>`);
+  const risk = ia.available ? (ia.overall_risk || '') : '';
+  const n = ia.impacted_module_count || 0;
+  const plural = (k, word) => `${k} ${word}${k === 1 ? '' : 's'}`;
+  const jobId = ia.job_id && /^[\w-]+$/.test(ia.job_id) ? ia.job_id : null;
+  const relArg = escapeHtml(release).replace(/'/g, '');
 
-  const whatsNew = ia.release
-    ? `<a href="javascript:void(0)" onclick="whatsNewOpen('${escapeHtml(ia.release)}')" class="ra-link">What's New in ${escapeHtml(ia.release)} &rarr;</a>`
-    : `<a href="javascript:void(0)" onclick="whatsNewOpenLatest()" class="ra-link">What's New in the latest release &rarr;</a>`;
+  const runBad = !!latest && latest.failed > 0;
+  const runClean = !!latest && !runBad;
+  const crBad = cr.available && crOpen > 0;
+  const crClean = cr.available && !crBad;
+  const iaBad = ia.available && (risk === 'Critical' || risk === 'High');
+  const iaClean = ia.available && !iaBad;
+
+  const anyAvailable = !!latest || cr.available || ia.available;
+  const allAvailable = !!latest && cr.available && ia.available;
+  let verdict;
+  if (runBad || crBad || iaBad) verdict = { tone: 'fail', title: `${release} needs attention` };
+  else if (!anyAvailable) verdict = { tone: 'neutral', title: `Nothing recorded for ${release} yet` };
+  else if (!allAvailable) verdict = { tone: 'blocked', title: `${release} is partly assessed` };
+  else verdict = { tone: 'pass', title: runClean && crClean && iaClean ? `${release} is on track` : `${release} has been reviewed` };
+
+  const RA_I = {
+    alert: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>',
+    check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>',
+    clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>',
+    shield: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>',
+    play: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>',
+    book: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 016.5 17H20V2H6.5A2.5 2.5 0 004 4.5v15z"/><path d="M6.5 17A2.5 2.5 0 004 19.5 2.5 2.5 0 006.5 22H20v-5"/></svg>',
+    toggle: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="6" width="22" height="12" rx="6"/><circle cx="16" cy="12" r="3"/></svg>',
+  };
+  const heroIcon = { fail: RA_I.alert, pass: RA_I.check, blocked: RA_I.clock, neutral: RA_I.clock }[verdict.tone];
+
+  // The three real signals behind the verdict, one line each.
+  const reasons = [];
+  reasons.push(ia.available
+    ? { bad: iaBad, text: `${plural(n, 'module')} impacted, ${(risk || 'unrated').toLowerCase()} overall risk` }
+    : { bad: null, text: 'Impact analysis not run yet' });
+  reasons.push(cr.available
+    ? { bad: crBad, text: crOpen ? `${plural(crOpen, 'high-risk configuration decision')} still open` : 'No open high-risk configuration decisions' }
+    : { bad: null, text: 'Configuration workbook not cross-checked yet' });
+  reasons.push(latest
+    ? { bad: runBad, text: runBad ? `${plural(latest.failed, 'test')} failed in the ${latestLabel.toLowerCase()}` : `${latestLabel} passed ${latest.pass_rate_pct}% of ${latest.executed} tests` }
+    : { bad: null, text: 'No regression run recorded for this release yet' });
+  const reasonHtml = reasons.map(r => `
+    <li class="ra-reason ${r.bad === null ? 'is-idle' : (r.bad ? 'is-bad' : 'is-ok')}">
+      <span class="ra-reason-dot"></span>${escapeHtml(r.text)}</li>`).join('');
+
+  const hero = `
+    <div class="ra-hero ra-hero-${verdict.tone}">
+      <div class="ra-hero-icon">${heroIcon}</div>
+      <div class="ra-hero-body">
+        <div class="ra-hero-eyebrow">Release Assurance &middot; Oracle ${escapeHtml(release)}</div>
+        <div class="ra-hero-title">${escapeHtml(verdict.title)}</div>
+        <ul class="ra-hero-reasons">${reasonHtml}</ul>
+      </div>
+      <div class="ra-hero-side">
+        <div class="ra-hero-chips">
+          <span class="pd-chip"><span class="pd-chip-k">Go live</span>${d.go_live_date ? escapeHtml(d.go_live_date) : 'Not set'}</span>
+          ${ia.analysis_date ? `<span class="pd-chip"><span class="pd-chip-k">Analysed</span>${escapeHtml(String(ia.analysis_date).slice(0, 10))}</span>` : ''}
+        </div>
+        <div class="ra-hero-actions">
+          <button class="btn-outline" onclick="whatsNewOpen('${relArg}')">What's New in ${escapeHtml(release)}</button>
+          ${jobId ? `<button class="btn-primary" onclick="iaDetailInit('${jobId}')">Open full analysis &rarr;</button>` : ''}
+        </div>
+      </div>
+    </div>`;
+
+  // ── KPI tiles ──
+  const riskTone = { Critical: 'red', High: 'red', Medium: 'amber', Low: 'green' }[risk] || 'neutral';
+  const SCROLL_QUICKSTART = `document.getElementById('ras-quickstart')?.scrollIntoView({behavior:'smooth'})`;
+  const kpis = [
+    _pdKpiCard({
+      tone: ia.available ? riskTone : 'neutral', icon: RA_I.shield, label: 'Release risk',
+      value: ia.available ? (risk || 'Unrated') : 'Not run',
+      sub: ia.available
+        ? `${plural(n, 'module')} impacted${ia.regression_areas_count ? ` · ${ia.regression_areas_count} regression areas` : ''}`
+        : 'Run an impact analysis to see how this release lands',
+      onClick: jobId ? `iaDetailInit('${jobId}')` : SCROLL_QUICKSTART,
+    }),
+    _pdKpiCard({
+      tone: latest ? (runBad ? (latest.pass_rate_pct >= 90 ? 'amber' : 'red') : (latest.blocked ? 'amber' : 'green')) : 'neutral', icon: RA_I.play, label: 'Last run pass rate',
+      value: latest ? `${latest.pass_rate_pct}%` : '—',
+      sub: latest ? `${latestLabel}: ${latest.passed} of ${latest.executed} passed` : 'No regression run recorded yet',
+      pct: latest ? latest.pass_rate_pct : null,
+      onClick: `navigateTo('automation');automationInit()`,
+    }),
+    _pdKpiCard({
+      tone: cr.available ? (crBad ? 'amber' : 'green') : 'neutral', icon: RA_I.book, label: 'Config book',
+      value: cr.available ? `${cr.completeness_score || 0}%` : '—',
+      sub: cr.available
+        ? (crOpen ? `complete · ${plural(crOpen, 'high-risk decision')} open` : 'complete · no open high-risk decisions')
+        : 'Not cross-checked against this release yet',
+      pct: cr.available ? (cr.completeness_score || 0) : null,
+      onClick: cr.available ? `navigateTo('config')` : SCROLL_QUICKSTART,
+    }),
+    _pdKpiCard({
+      tone: ia.opt_in_count != null ? 'violet' : 'neutral', icon: RA_I.toggle, label: 'Opt-in changes',
+      value: ia.opt_in_count != null ? ia.opt_in_count : '—',
+      sub: ia.opt_in_count != null
+        ? `your team chooses whether to switch on${ia.ai_capabilities_count ? ` · ${ia.ai_capabilities_count} AI capabilities` : ''}`
+        : 'Shown once an impact analysis has run',
+      onClick: `whatsNewOpen('${relArg}')`,
+    }),
+  ].join('');
+
+  // ── Chart cards ──
+  const SEV = [
+    { key: 'Critical', color: '#991b1b', pill: 'pd-pill-fail' },
+    { key: 'High',     color: 'var(--hd-red)', pill: 'pd-pill-fail' },
+    { key: 'Medium',   color: 'var(--hd-amber)', pill: 'pd-pill-blocked' },
+    { key: 'Low',      color: 'var(--hd-green)', pill: 'pd-pill-pass' },
+    { key: 'Unrated',  color: 'var(--hd-neutral)', pill: 'pd-pill-neutral' },
+  ];
+  const emptyCard = (title, subtitle, caption, message, cta) => `
+    <div class="pd-dc ra-card">
+      <div class="pd-dc-head"><div class="pd-dc-title">${escapeHtml(title)}</div><div class="pd-dc-subtitle">${escapeHtml(subtitle)}</div></div>
+      <div class="ra-card-empty">
+        ${_buildDonutSvg([], { size: 124, stroke: 14, center: { value: '—', caption } })}
+        <div class="ra-card-empty-msg">${escapeHtml(message)}</div>
+        ${cta}
+      </div>
+    </div>`;
+  const ctaBtn = (label, onClick) => `<button class="btn-outline ra-card-cta" onclick="${onClick}">${label} &rarr;</button>`;
+
+  let impactCard;
+  if (ia.available) {
+    const counts = ia.severity_counts || {};
+    const total = SEV.reduce((s, x) => s + (counts[x.key] || 0), 0);
+    const bar = total ? `<div class="ra-sev-bar">${SEV.filter(x => counts[x.key]).map(x =>
+      `<span style="width:${(counts[x.key] / total) * 100}%;background:${x.color}" title="${x.key}: ${counts[x.key]}"></span>`).join('')}</div>
+      <div class="ra-sev-legend">${SEV.filter(x => counts[x.key]).map(x =>
+      `<span><i style="background:${x.color}"></i>${x.key} <b>${counts[x.key]}</b></span>`).join('')}</div>` : '';
+    const rows = (ia.top_modules && ia.top_modules.length)
+      ? ia.top_modules.map(m => {
+          const sev = SEV.find(x => x.key === m.severity) || SEV[SEV.length - 1];
+          const prefix = m.pillar ? `${m.pillar} - ` : '';
+          const name = prefix && m.module_name.startsWith(prefix) ? m.module_name.slice(prefix.length) : m.module_name;
+          return `<li><span class="ra-mod-name" title="${escapeHtml(m.module_name)}">${escapeHtml(name)}</span>
+            <span class="ra-mod-pillar">${escapeHtml(m.pillar || '')}</span>
+            <span class="pd-pill ${sev.pill}">${escapeHtml(m.severity || 'Unrated')}</span></li>`;
+        }).join('')
+      : (ia.impacted_modules || []).slice(0, 6).map(name =>
+          `<li><span class="ra-mod-name">${escapeHtml(name)}</span></li>`).join('');
+    const more = n > 6 && jobId
+      ? `<button class="ra-card-link" onclick="iaDetailInit('${jobId}')">View all ${n} modules in the full analysis &rarr;</button>` : '';
+    impactCard = `
+      <div class="pd-dc ra-card ra-card-wide">
+        <div class="pd-dc-head"><div class="pd-dc-title">Where the impact lands</div>
+          <div class="pd-dc-subtitle">${plural(n, 'module')} affected by ${escapeHtml(release)}, highest severity first</div></div>
+        ${bar}
+        <ul class="ra-mod-list">${rows}</ul>
+        ${more}
+      </div>`;
+  } else {
+    impactCard = emptyCard('Where the impact lands', 'Modules this release touches, by severity', 'modules',
+      'No impact analysis linked to this project yet', ctaBtn('Start an analysis', SCROLL_QUICKSTART));
+  }
+
+  let configCard;
+  if (cr.available) {
+    const complete = cr.completeness_score || 0;
+    const segs = [
+      { label: 'Complete', value: complete, color: 'var(--hd-blue)' },
+      { label: 'Remaining', value: Math.max(0, 100 - complete), color: 'var(--hd-track)' },
+    ];
+    configCard = `
+      <div class="pd-dc ra-card">
+        <div class="pd-dc-head"><div class="pd-dc-title">Config book</div>
+          <div class="pd-dc-subtitle" title="${escapeHtml(cr.filename || '')}">${escapeHtml(cr.filename || 'Latest workbook review')}</div></div>
+        <div class="pd-dc-body">
+          ${_buildDonutSvg(segs, { size: 124, stroke: 14, center: { value: complete + '%', caption: 'complete' } })}
+          <div class="pd-legend">
+            <div class="pd-legend-row"><span class="pd-legend-dot" style="background:${crOpen ? 'var(--hd-amber)' : 'var(--hd-green)'}"></span>
+              <span class="pd-legend-label">High-risk open</span><span class="pd-legend-value">${crOpen}</span><span class="pd-legend-pct"></span></div>
+            <div class="pd-legend-row"><span class="pd-legend-dot" style="background:var(--hd-neutral)"></span>
+              <span class="pd-legend-label">Missing fields</span><span class="pd-legend-value">${cr.missing_fields_count || 0}</span><span class="pd-legend-pct"></span></div>
+          </div>
+        </div>
+      </div>`;
+  } else {
+    configCard = emptyCard('Config book', 'Workbook cross-check against this release', 'complete',
+      'Not cross-checked yet', ctaBtn('Pick a workbook', SCROLL_QUICKSTART));
+  }
+
+  let runCard;
+  if (latest) {
+    const segs = [
+      { label: 'Passed',  value: latest.passed,  color: 'var(--hd-green)' },
+      { label: 'Failed',  value: latest.failed,  color: 'var(--hd-red)' },
+      { label: 'Blocked', value: latest.blocked, color: 'var(--hd-amber)' },
+    ];
+    const ranOn = latest.executed_at ? new Date(latest.executed_at * 1000).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' }) : '';
+    runCard = _pdDonutCard({
+      title: latestLabel, subtitle: `${latest.executed} tests executed${ranOn ? ` · ${ranOn}` : ''}${d.go_live_date ? '' : ' · no go live date set'}`,
+      segments: segs, center: { value: latest.pass_rate_pct + '%', caption: 'pass rate' },
+      onClick: `navigateTo('automation');automationInit()`,
+    }).replace('class="pd-dc', 'class="pd-dc ra-card');
+  } else {
+    const hasWindow = pre.available || post.available;
+    runCard = emptyCard('Last run', hasWindow ? 'Latest pre or post-release run' : 'Tracked once a go live date is set',
+      'no run', 'No execution recorded yet',
+      hasWindow ? ctaBtn('Open Automation', `navigateTo('automation');automationInit()`) : ctaBtn('Set a go live date', `navigateTo('projects')`));
+  }
 
   const section1 = `
-    <section class="ras-block">
-      <div class="ras-head">
-        <h4>Where ${escapeHtml(release)} stands</h4>
-        <span class="ras-head-meta">${d.go_live_date ? `Go live ${escapeHtml(d.go_live_date)}` : 'No go live date set'}</span>
-      </div>
-      <div class="ras-grid">${statusCells.join('')}</div>
-      <div class="ra-actions" style="margin-top:12px">${whatsNew}</div>
+    <section class="ras-block ra-dash">
+      ${hero}
+      <div class="pd-kpi-row ra-kpis">${kpis}</div>
+      <div class="ra-charts">${impactCard}${configCard}${runCard}</div>
+      <div class="ra-footnote">Every figure here comes from a real recorded impact job, workbook review or execution run.</div>
     </section>`;
 
   // ── Section 2: start a new run ────────────────────────────────────────────
@@ -9093,7 +9303,7 @@ function _iaRenderCycleStages(d) {
     : `<button class="btn-primary" disabled>Select a workbook to continue</button>`;
 
   const section2 = `
-    <section class="ras-block">
+    <section class="ras-block" id="ras-quickstart">
       <div class="ras-head">
         <h4>Start a new run against ${escapeHtml(release)}</h4>
         <span class="ras-head-meta">Cross-checks the workbook's configuration against this release</span>

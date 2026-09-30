@@ -6144,6 +6144,42 @@ async def copilot_test_case_detail(
 
 # ── Release Assurance (Phase 5) ─────────────────────────────────────────────────
 
+def _summarize_impact_for_assurance(impact_data: dict, job_id: str) -> dict:
+    """Release Assurance dashboard's view of one impact job — every field is
+    read from the job's own saved analysis JSON, nothing derived beyond counts."""
+    module_rows = [m for m in impact_data.get("impacted_modules", []) if m.get("module_name")]
+    impacted_modules = [m["module_name"] for m in module_rows]
+    severity_rank = {"Critical": 0, "High": 1, "Medium": 2, "Low": 3}
+    severity_counts: dict = {}
+    for m in module_rows:
+        sev = m.get("severity") or "Unrated"
+        severity_counts[sev] = severity_counts.get(sev, 0) + 1
+    top_modules = sorted(
+        module_rows,
+        key=lambda m: (severity_rank.get(m.get("severity"), 9), -(m.get("risk_score") or 0)),
+    )[:6]
+    stats = impact_data.get("stats") or {}
+    return {
+        "available": True,
+        "job_id": job_id,
+        "release": impact_data.get("release_version", ""),
+        "analysis_date": impact_data.get("analysis_date", ""),
+        "overall_risk": impact_data.get("overall_risk", ""),
+        "impacted_modules": impacted_modules,
+        "impacted_module_count": len(impacted_modules),
+        "severity_counts": severity_counts,
+        "top_modules": [
+            {"module_name": m["module_name"], "pillar": m.get("pillar", ""),
+             "severity": m.get("severity", "")}
+            for m in top_modules
+        ],
+        "regression_areas_count": len(impact_data.get("regression_test_areas") or []),
+        "opt_in_count": stats.get("opt_in_required_count", len(impact_data.get("opt_in_tracker") or [])),
+        "ai_capabilities_count": stats.get("ai_capabilities_count", len(impact_data.get("ai_capabilities") or [])),
+        "breaking_changes": stats.get("breaking_changes"),
+    }
+
+
 @app.get("/api/copilot/projects/{project_id}/release-assurance")
 async def copilot_release_assurance(
     project_id: int,
@@ -6177,15 +6213,7 @@ async def copilot_release_assurance(
                 # real analysis under "analysis" alongside a "meta" block —
                 # unwrap it here rather than reading top-level keys that don't exist.
                 impact_data = json.load(f).get("analysis", {})
-            impacted_modules = [m.get("module_name", "") for m in impact_data.get("impacted_modules", [])
-                                 if m.get("module_name")]
-            impact_analysis = {
-                "available": True,
-                "release": impact_data.get("release_version", ""),
-                "overall_risk": impact_data.get("overall_risk", ""),
-                "impacted_modules": impacted_modules,
-                "impacted_module_count": len(impacted_modules),
-            }
+            impact_analysis = _summarize_impact_for_assurance(impact_data, job_id)
 
     # ── Stage 2: Config Book Cross-Check ──
     config_review = pres.get("latest_config_review")
@@ -6200,7 +6228,7 @@ async def copilot_release_assurance(
     go_live_date = project.get("go_live_date")
 
     async def _phase_rollup(phase: str) -> dict:
-        if not go_live_date:
+        if not go_live_date and phase:
             return {"available": False}
         recs = await _db.get_execution_records(project_id, source="automated", release_phase=phase, limit=5000)
         if not recs:
@@ -6209,7 +6237,8 @@ async def copilot_release_assurance(
         # average across every historical run in it — a post-release phase
         # that went "issues found" -> "after fixes" should read as the
         # current (fixed) state, not an average that mutes the fix.
-        latest_suite_run_id = max(recs, key=lambda r: r["executed_at"]).get("run_suite_run_id")
+        latest_rec = max(recs, key=lambda r: r["executed_at"])
+        latest_suite_run_id = latest_rec.get("run_suite_run_id")
         if latest_suite_run_id:
             recs = [r for r in recs if r.get("run_suite_run_id") == latest_suite_run_id]
         executed = len(recs)
@@ -6226,10 +6255,15 @@ async def copilot_release_assurance(
             "available": True, "executed": executed, "passed": passed,
             "failed": failed, "blocked": blocked,
             "pass_rate_pct": pass_rate,
+            "executed_at": latest_rec.get("executed_at"),
         }
 
     pre_release = await _phase_rollup("pre_release")
     post_release = await _phase_rollup("post_release")
+    # The project's most recent automated suite run, whatever its release
+    # phase — lets the dashboard show a real last run even before a go-live
+    # date exists to bucket runs into pre/post-release.
+    latest_run = await _phase_rollup("")
 
     def _stage_status(stage: dict, extra_ok: bool = True) -> str:
         if not stage.get("available"):
@@ -6258,6 +6292,7 @@ async def copilot_release_assurance(
         "config_review": config_review,
         "pre_release": pre_release,
         "post_release": post_release,
+        "latest_run": latest_run,
         "stage_status": stage_status,
     }
 

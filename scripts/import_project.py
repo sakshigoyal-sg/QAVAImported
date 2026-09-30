@@ -6,7 +6,10 @@ Idempotent and safe to re-run: every row is matched by a natural key
 (project/org by name, users by email, test definitions by tc_entity_id,
 suites by name, runs by run_id, jobs by job_id, KG entities/edges by their
 existing id/from-to-relation) before anything is created — an already-present
-row is skipped, never duplicated or overwritten.
+row is skipped, never duplicated. The one exception is a run/result
+correction: an existing execution run or result row whose outcome fields
+differ from the bundle is updated to match, so a re-exported project's
+corrected results reach an environment that imported an earlier bundle.
 
 Fails closed on identity: the project owner's email MUST already exist as a
 user in this environment, or the import aborts before writing anything (no
@@ -42,6 +45,10 @@ from core.knowledge_graph.graph import KnowledgeGraph, KGWriteError
 from core.knowledge_graph.entity_types import EntityType
 from core.knowledge_graph.relations import Relation
 import aiosqlite
+
+ROOT = Path(__file__).parent.parent
+_RUN_OUTCOME_FIELDS = ("overall_status", "observed_message", "failure_classification")
+_RECORD_OUTCOME_FIELDS = ("result", "notes", "failure_type", "root_cause")
 
 
 async def _find_org_id(name: str):
@@ -91,6 +98,25 @@ async def _run_exists(run_id: str) -> bool:
             return (await cur.fetchone()) is not None
 
 
+async def _sync_run_outcome(r: dict, dry_run: bool) -> bool:
+    """Bring an existing run's outcome fields in line with the bundle; True if changed."""
+    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
+        async with conn.execute(
+            "SELECT " + ", ".join(_RUN_OUTCOME_FIELDS) + " FROM execution_runs WHERE run_id=?", (r["run_id"],)
+        ) as cur:
+            current = tuple(await cur.fetchone())
+        wanted = tuple(r[f] for f in _RUN_OUTCOME_FIELDS)
+        if current == wanted:
+            return False
+        if not dry_run:
+            await conn.execute(
+                "UPDATE execution_runs SET " + ", ".join(f"{f}=?" for f in _RUN_OUTCOME_FIELDS) + " WHERE run_id=?",
+                (*wanted, r["run_id"]),
+            )
+            await conn.commit()
+        return True
+
+
 async def _step_exists(run_id: str, step_no: int) -> bool:
     async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
         async with conn.execute(
@@ -125,7 +151,7 @@ async def _insert_job_history(project_id: int, user_id: int, j: dict) -> None:
 
 async def import_project(bundle: dict, dry_run: bool) -> dict:
     await init_db()
-    counts = {"created": 0, "skipped": 0, "warnings": 0}
+    counts = {"created": 0, "updated": 0, "skipped": 0, "warnings": 0}
 
     def note(msg):
         print(("[dry-run] " if dry_run else "") + msg)
@@ -240,9 +266,14 @@ async def import_project(bundle: dict, dry_run: bool) -> dict:
 
     # ── execution_runs + steps ──
     run_created = 0
+    run_updated = 0
     for r in bundle["execution_runs"]:
         if await _run_exists(r["run_id"]):
-            counts["skipped"] += 1
+            if await _sync_run_outcome(r, dry_run):
+                run_updated += 1
+                counts["updated"] += 1
+            else:
+                counts["skipped"] += 1
             continue
         triggered_by = await resolve_email(r["triggered_by_email"])
         if triggered_by is None:
@@ -267,7 +298,7 @@ async def import_project(bundle: dict, dry_run: bool) -> dict:
             await set_run_suite_id(r["run_id"], suite_name_to_id[r["suite_name"]])
         run_created += 1
         counts["created"] += 1
-    note(f"Execution runs: {len(bundle['execution_runs'])} in bundle, {run_created} created/would-create")
+    note(f"Execution runs: {len(bundle['execution_runs'])} in bundle, {run_created} created, {run_updated} outcome-corrected")
 
     step_created = 0
     for st in bundle["execution_steps"]:
@@ -305,24 +336,56 @@ async def import_project(bundle: dict, dry_run: bool) -> dict:
         counts["created"] += 1
     note(f"Job history: {len(bundle['job_history'])} in bundle, {job_created} created/would-create")
 
+    # ── linked impact analysis output (outputs/ is gitignored, so the bundle
+    # carries the JSON and this job's output_json_path is pointed at it) ──
+    for job_id, out in (bundle.get("impact_outputs") or {}).items():
+        target = ROOT / "outputs" / Path(out["filename"]).name
+        if dry_run:
+            note(f"Would write impact output {target.name} for job {job_id[:8]}")
+            continue
+        target.parent.mkdir(exist_ok=True)
+        if not target.exists():
+            target.write_text(json.dumps(out["content"], indent=2, default=str))
+            counts["created"] += 1
+        async with _repo.connection(DatabaseDomain.JOBS) as conn:
+            await conn.execute("UPDATE job_history SET output_json_path=? WHERE job_id=?", (str(target), job_id))
+            await conn.commit()
+        note(f"Impact output {target.name} linked to job {job_id[:8]}")
+
     # ── test_execution_records ── (absent from bundles exported before this
     # section existed; .get keeps those importable). No UUID key, so an
     # existing row is recognised by (job_id, tc_id, executed_at, source),
     # loaded once up front rather than one lookup per record.
     records = bundle.get("test_execution_records", [])
-    existing_keys = set()
+    existing = {}
     async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
         async with conn.execute(
-            "SELECT job_id, tc_id, executed_at, source FROM test_execution_records WHERE project_id=?",
+            "SELECT job_id, tc_id, executed_at, source, id, " + ", ".join(_RECORD_OUTCOME_FIELDS)
+            + " FROM test_execution_records WHERE project_id=?",
             (project_id,),
         ) as cur:
             for row in await cur.fetchall():
-                existing_keys.add((row[0], row[1], float(row[2]), row[3]))
-    rec_created = 0
+                existing[(row[0], row[1], float(row[2]), row[3])] = (row[4], tuple(row[5:]))
+    rec_created = rec_updated = 0
     for rec in records:
         key = (rec["job_id"], rec["tc_id"], float(rec["executed_at"]), rec["source"])
-        if key in existing_keys:
-            counts["skipped"] += 1
+        if key in existing:
+            row_id, current = existing[key]
+            wanted = tuple(rec[f] for f in _RECORD_OUTCOME_FIELDS)
+            if current == wanted:
+                counts["skipped"] += 1
+                continue
+            if not dry_run:
+                async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
+                    await conn.execute(
+                        "UPDATE test_execution_records SET "
+                        + ", ".join(f"{f}=?" for f in _RECORD_OUTCOME_FIELDS) + " WHERE id=?",
+                        (*wanted, row_id),
+                    )
+                    await conn.commit()
+            existing[key] = (row_id, wanted)
+            rec_updated += 1
+            counts["updated"] += 1
             continue
         user_id = await resolve_email(rec["executed_by_email"])
         if user_id is None:
@@ -336,10 +399,10 @@ async def import_project(bundle: dict, dry_run: bool) -> dict:
                 failure_type=rec["failure_type"], root_cause=rec["root_cause"],
                 source=rec["source"], run_id=rec["run_id"],
             )
-        existing_keys.add(key)
+        existing[key] = (None, tuple(rec[f] for f in _RECORD_OUTCOME_FIELDS))
         rec_created += 1
         counts["created"] += 1
-    note(f"Execution records: {len(records)} in bundle, {rec_created} created/would-create")
+    note(f"Execution records: {len(records)} in bundle, {rec_created} created, {rec_updated} outcome-corrected")
 
     # ── Knowledge Graph ──
     kg = KnowledgeGraph()
@@ -386,6 +449,13 @@ async def import_project(bundle: dict, dry_run: bool) -> dict:
             counts["warnings"] += 1
     note(f"KG edges: {len(bundle['kg_edges'])} in bundle, {edge_created} created/would-create")
 
+    # ── presentation config, re-keyed to this environment's project id ──
+    if bundle.get("presentation") and project_id is not None:
+        if not dry_run:
+            from core.project_config import save_presentation_config
+            save_presentation_config(project_id, bundle["presentation"])
+        note(f"Presentation config: {len(bundle['presentation'])} keys saved for project id={project_id}")
+
     return counts
 
 
@@ -398,7 +468,8 @@ def main():
     bundle = json.loads(Path(args.file).read_text())
     counts = asyncio.run(import_project(bundle, args.dry_run))
     print(f"\n{'[DRY RUN] ' if args.dry_run else ''}Done: "
-          f"{counts['created']} created, {counts['skipped']} already present, {counts['warnings']} warnings")
+          f"{counts['created']} created, {counts['updated']} corrected, {counts['skipped']} already present, "
+          f"{counts['warnings']} warnings")
 
 
 if __name__ == "__main__":

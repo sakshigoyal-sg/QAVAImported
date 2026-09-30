@@ -159,7 +159,14 @@ def _parse_html(html: str, url: str) -> Optional[dict]:
 # constants bound the crawl: same docs.oracle.com host, same release path, and a
 # hard per-landing-page cap so one TOC can't fan out into hundreds of requests.
 _MAX_CHILD_LINKS_PER_PAGE = 12
-_MAX_PAGES_PER_SOURCE = 15  # BFS page budget per catalogued source URL
+_MAX_PAGES_PER_SOURCE = 25  # BFS page budget per catalogued source URL — raised
+# from 15 (2026-09-29): live-verified Financials 26C alone has 46 real features
+# per Oracle's own TOC page, and a full 26C run landed near the old 15-page cap
+# for several sources — 15 was plausibly cutting off large pillars before the
+# chain finished, on top of the (now-fixed) merge/truncation bug. Not proven to
+# fully close the discovery gap for the very largest pillars — that needs a
+# real re-ingestion run to confirm — so this is a supporting mitigation, not a
+# guarantee every page is reached.
 _CHILD_LINK_SKIP = re.compile(
     r"(\.pdf|\.zip|\.png|\.jpg|\.xlsx?|\.docx?|\.pptx?|\.csv|/index\.html?$|#|mailto:|javascript:)", re.I)
 
@@ -362,7 +369,12 @@ def _extract_structured_features(text: str, module: str, release: str) -> list[d
     if not text.strip():
         return []
 
-    user_prompt = f"Module: {module}\nRelease: {release}\n\n{text[:6000]}"
+    # 20000 chars is a generous cap for ONE Oracle content page (the caller now
+    # passes single-page text, not a whole module's pages concatenated) — a
+    # safety bound against a pathological page, not the truncation cliff the
+    # old 6000-char per-MODULE cap was (see the 2026-09-29 fix note where this
+    # was called from).
+    user_prompt = f"Module: {module}\nRelease: {release}\n\n{text[:20000]}"
     raw = _struct_feature_call_anthropic(user_prompt)
     if raw is None:
         raw = _struct_feature_call_cascade(user_prompt)
@@ -432,10 +444,18 @@ def _save_structural_features(release: str, module_features: dict[str, list[dict
     tagged: dict[str, list[dict]] = {}
     for module, features in module_features.items():
         rows = []
+        seen_feature_ids: set = set()
         for feat in features:
             feature_id = taxonomy.register(module, feat["feature_name"], release)
             if not feature_id:
                 continue
+            # Per-page extraction (2026-09-29) can see the same feature summarized
+            # across two chained pages; taxonomy.register()'s fuzzy name-match
+            # then resolves both to the same feature_id — keep the first, not a
+            # duplicate row.
+            if feature_id in seen_feature_ids:
+                continue
+            seen_feature_ids.add(feature_id)
             rows.append({**feat, "feature_id": feature_id})
         if rows:
             tagged[module] = rows
@@ -484,11 +504,17 @@ def ingest_release(oracle_release: str, force: bool = False) -> dict:
         "chunks_created": 0,
         "kb_entries_saved": 0,
         "ai_agents_discovered": 0,
+        "structured_features_extracted": 0,
         "errors": 0,
     }
 
     discovered_agents: list[dict] = []
     all_module_texts: dict[str, list[str]] = {}
+    # Structured features, accumulated PER PAGE as each page is fetched — not
+    # one call over all of a module's pages concatenated-then-truncated. See
+    # the 2026-09-29 fix note on _extract_structured_features()/this loop below
+    # for why the old per-module approach silently dropped almost everything.
+    structural: dict[str, list[dict]] = {}
 
     # ── Import here to avoid circular deps at module level ──────────────────
     try:
@@ -550,6 +576,27 @@ def ingest_release(oracle_release: str, force: bool = False) -> dict:
             agents = _extract_ai_agents(page["text"], module_code, release_upper, page_url)
             discovered_agents.extend(agents)
             stats["ai_agents_discovered"] += len(agents)
+
+            # Structured feature extraction — ONE call for THIS page's own text,
+            # right now, while it's a single real Oracle content page (a few KB
+            # at most). Previously this ran once per module AFTER every source's
+            # pages were concatenated together and hard-truncated to 6000 chars —
+            # confirmed live (2026-09-29) that this silently dropped nearly
+            # everything: Financials 26C alone has 46 real features per Oracle's
+            # own TOC, but the old code captured 11 for the entire Finance module
+            # (3 combined sources); Payroll 26C has exactly 10, and that was the
+            # ENTIRE old HCM total across 5 combined sources — the other 4 HCM
+            # source pages (Absence, Time & Labor, Recruiting, Global HR)
+            # contributed zero features despite being fetched. Per-page
+            # extraction removes the merge-then-truncate step entirely.
+            try:
+                feats = _extract_structured_features(page["text"], module_code, release_upper)
+                if feats:
+                    structural.setdefault(module_code, []).extend(feats)
+                    stats["structured_features_extracted"] = stats.get("structured_features_extracted", 0) + len(feats)
+            except Exception as e:
+                logger.warning("[ReleaseIngester] Per-page structured extraction failed for %s: %s", page_url, e)
+                stats["errors"] += 1
 
             # Store in ChromaDB
             if _vector_available:
@@ -619,19 +666,15 @@ def ingest_release(oracle_release: str, force: bool = False) -> dict:
             logger.error("[ReleaseIngester] KB save failed: %s", e)
             stats["errors"] += 1
 
-        # ── Structured feature extraction (enables structural release diffing
+        # ── Persist structured features (enables structural release diffing
         # and impact→existing-test mapping downstream) ──────────────────────
-        try:
-            structural: dict[str, list[dict]] = {}
-            for module, texts in all_module_texts.items():
-                feats = _extract_structured_features("\n\n".join(texts), module, release_upper)
-                if feats:
-                    structural[module] = feats
-            if structural:
+        # Extraction itself already ran per-page inside _ingest_one_page above;
+        # `structural` is already fully populated by the time we get here.
+        if structural:
+            try:
                 _save_structural_features(release_upper, structural)
-                stats["structured_features_extracted"] = sum(len(v) for v in structural.values())
-        except Exception as e:
-            logger.warning("[ReleaseIngester] Structured feature extraction pass failed: %s", e)
+            except Exception as e:
+                logger.warning("[ReleaseIngester] Saving structured features failed: %s", e)
 
     # ── Save discovered agents to JSON ────────────────────────────────────────
     if discovered_agents:

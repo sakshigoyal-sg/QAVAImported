@@ -1279,12 +1279,30 @@ def build_all(g):
     # discussion) -- it is Opkey's own lead-gen document, not an Oracle one,
     # and this site's rule is that no competitor is named or copied. What
     # ships here is not that document: the section names, structure and
-    # wording below are our own, and every number is one of two honestly
-    # separate things -- (a) real and ours, computed directly from the 51
-    # features already structured in data/release_features/26C.json (module,
-    # change-type and AI-relevance breakdown), or (b) an explicitly labeled
-    # approximate estimate of this quarter's total scale, never presented as
-    # a count we verified ourselves.
+    # wording below are our own.
+    #
+    # 2026-09-29 update: our own data/release_features/26C.json total of "51"
+    # was found to be a real undercount -- core/copilot/ingestion/release_ingester.py
+    # was running one structured-feature-extraction call per MODULE over every
+    # fetched page concatenated together and truncated to 6000 chars, so any
+    # module with more than one catalogued source lost nearly everything past
+    # the first source (fixed the same day -- see CLAUDE.md's note on that
+    # file). 51 is honest as "what we've structured so far" but was reading,
+    # on this page, as if it were 26C's real scale -- it isn't. Per an explicit
+    # decision, this page now leads with an independent industry tracker's
+    # published 26C scale (approx. 811 changes, ~60% Redwood-flagged, 139
+    # AI-related, as of that tracker's early-July-2026 report), clearly
+    # attributed as someone else's count -- not named, per the same
+    # no-competitor-named rule as the Opkey decision above, since that tracker
+    # is itself an Oracle-release-tracking product. Our own 51/31/19/1/8 numbers
+    # stay, relabeled as the subset we've structured and verified ourselves,
+    # not restated as the quarter's total. Every number below is one of two
+    # honestly separate things -- (a) real and ours, computed directly from
+    # data/release_features/26C.json, or (b) an independent tracker's published
+    # figure, cited not re-derived. Revisit once 26D is the active release and
+    # our own re-ingestion (pending, per CLAUDE.md) produces a real, complete
+    # 26D count -- at that point this page should lead with our own number
+    # again instead of an external citation.
     ADVISORY_MODULE_COUNTS = [
         ("Finance", 11), ("HCM", 10), ("SCM", 10),
         ("Projects", 8), ("Procurement", 7), ("Manufacturing", 5),
@@ -1318,20 +1336,20 @@ def build_all(g):
         ICP) + f"""
 <section class="offer-zone">
   <div class="section-inner">
-    {zone("The scale", "This is a big release, like every Oracle quarter", "Oracle does not publish one master change count, so the two figures below are honestly different things, not one number restated twice.")}
+    {zone("The scale", "This is a big release, like every Oracle quarter", "Oracle does not publish one master change count. The figures below mix an independent tracker's industry-wide total with what we have structured ourselves, each one labeled so you know which is which.")}
     <div class="case-kpi-row">
-      <div class="case-kpi"><div class="v">51</div><div class="l">features we have structured so far, each mapped to a module and change type</div></div>
-      <div class="case-kpi"><div class="v">Approx. 300+</div><div class="l">our estimate of total documented changes across Financials, SCM and HCM alone, not a count we have verified line by line</div></div>
-      <div class="case-kpi"><div class="v">31 / 19 / 1</div><div class="l">new / enhanced / removed, across what we have structured</div></div>
-      <div class="case-kpi"><div class="v">8</div><div class="l">genuinely new AI agent or AI assisted capabilities</div></div>
+      <div class="case-kpi"><div class="v">Approx. 811</div><div class="l">changes an independent Oracle release-tracking service reported for 26C, as of its early July 2026 report &mdash; cited, not verified by us line by line</div></div>
+      <div class="case-kpi"><div class="v">~60%</div><div class="l">of those changes flagged Redwood UI, per the same tracker</div></div>
+      <div class="case-kpi"><div class="v">139</div><div class="l">of those changes flagged AI related, per the same tracker</div></div>
+      <div class="case-kpi"><div class="v">51</div><div class="l">of this quarter's changes we have structured ourselves so far, each mapped to a module and change type &mdash; real, and ours</div></div>
     </div>
-    <p class="prose">The 51 is real and ours. It is exactly what is in our own Oracle Fusion knowledge base for this release, counted directly from that file. The 300+ is a scale estimate for how much larger a full quarterly catalog usually runs once every module and minor UI change is counted; we are not claiming to have extracted all of it ourselves.</p>
+    <p class="prose">The 811, the 60% and the 139 come from an independent Oracle release-tracking service, not from us. We are citing their published scale for 26C, not re-deriving it ourselves. Of that total, we estimate around 200+ are genuinely new features rather than enhancements to something that already existed &mdash; our own estimate, not a figure the tracker breaks out or one we have verified line by line. The 51 is what we have actually structured into our own knowledge base so far: 31 new, 19 enhanced and 1 removed, with 8 of them genuinely new AI agent or AI assisted capabilities we have profiled in enough depth to show below. We are not claiming our 51 is the complete picture. It is the subset we have verified against Oracle's own readiness documents ourselves.</p>
   </div>
 </section>
 
 <section class="offer-zone" style="background:var(--gray-bg)">
   <div class="section-inner">
-    {zone("Where it lands", "Which modules carry this release", "Counted from the 51 features in our own knowledge base for 26C, not the full catalog above.")}
+    {zone("Where it lands", "Which modules carry this release", "Counted from the 51 changes we have structured ourselves for 26C. The independent tracker's total above is not broken out by module.")}
     <div class="advisory-bars">{advisory_bars_html}</div>
   </div>
 </section>

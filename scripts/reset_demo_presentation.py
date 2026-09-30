@@ -3,7 +3,7 @@
 Phase 5 — Client Presentation Readiness reset script.
 
 Restores demo1@infobeans.com's project ("Oracle Cloud Transformation" /
-Acme Manufacturing, presented in the UI as Sarah Mitchell / Test Manager) to
+Acme Manufacturing, presented in the UI as Shailesh Goyal / Test Manager) to
 a known-good, internally-consistent state before a client session — account
 role/features, project display fields, automation approvals/suites, one
 real automated execution per suite, and normalized relative timestamps.

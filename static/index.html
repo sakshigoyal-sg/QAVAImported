@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="style.css?v=20260928b" />
+<link rel="stylesheet" href="style.css?v=20260930h" />
 </head>
 <body>
 
@@ -30,14 +30,14 @@
 
   <div class="sidebar-divider"></div>
 
-  <div class="sidebar-section-label">Overview</div>
+  <div class="sidebar-section-label">OVERVIEW</div>
   <a class="nav-item" onclick="navigateTo('projects'); pdInit();" data-page="projects">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 7v13h18V7"/><path d="M3 7l2-4h14l2 4"/><path d="M9 11h6"/></svg>
     Projects
   </a>
 
   <div class="sidebar-divider"></div>
-  <div class="sidebar-section-label">Design &amp; build</div>
+  <div class="sidebar-section-label">DESIGN &amp; BUILD</div>
   <a class="nav-item active" onclick="navigateTo('testgen')" data-page="testgen">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/></svg>
     Generate Test Cases
@@ -78,7 +78,7 @@
   </a>
 
   <div class="sidebar-divider"></div>
-  <div class="sidebar-section-label">Release assurance</div>
+  <div class="sidebar-section-label">RELEASE ASSURANCE</div>
   <a class="nav-item" onclick="navigateTo('impact')" data-page="impact">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
     Oracle Release Analysis
@@ -97,7 +97,7 @@
   </a>
 
   <div class="sidebar-divider"></div>
-  <div class="sidebar-section-label">Knowledge &amp; insight</div>
+  <div class="sidebar-section-label">KNOWLEDGE &amp; INSIGHT</div>
   <a class="nav-item" onclick="navigateTo('copilot'); copilotInit();" data-page="copilot">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><line x1="9" y1="10" x2="15" y2="10"/><line x1="12" y1="7" x2="12" y2="13"/></svg>
     Implementation Copilot
@@ -116,7 +116,7 @@
   </a>
 
   <div class="sidebar-divider"></div>
-  <div class="sidebar-section-label">Platform</div>
+  <div class="sidebar-section-label">PLATFORM</div>
   <a class="nav-item" onclick="navigateTo('platform-dash'); platformDashInit();" data-page="platform-dash">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
     Platform Dashboard
@@ -696,10 +696,7 @@
     </div>
 
     <!-- Release Assurance continuous cycle (Phase 9) — scoped accounts only -->
-    <div id="ia-release-assurance-card" class="card hidden" style="border-top:3px solid var(--ib-charcoal)">
-      <div class="card-title" style="margin-bottom:2px">Release Assurance</div>
-      <div style="font-size:11.5px;color:var(--ib-text-2);margin-bottom:10px">Where this release stands right now, and the run you can start from here. Every figure below comes from a real recorded job or execution.</div>
-
+    <div id="ia-release-assurance-card" class="card hidden">
       <div id="ia-release-assurance-body"><div style="color:var(--ib-text-2);font-size:13px">Loading…</div></div>
     </div>
 
@@ -3859,7 +3856,7 @@
 </main>
 
 <script src="automation_data.js?v=20260731a"></script>
-<script src="portal.js?v=20260928b"></script>
+<script src="portal.js?v=20260930h"></script>
 <script src="pages/flow-builder.js?v=20260826b"></script>
 <script src="pages/automation-pricing.js?v=20260914a"></script>
 <script src="pages/impact-detail.js?v=20260927b"></script>

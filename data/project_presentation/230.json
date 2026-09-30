@@ -3,15 +3,15 @@
   "release": "Oracle 26C Quarterly Update",
   "test_cycle": "Year-End Close Readiness",
   "environment": "Test",
-  "latest_release_assessment_job_id": "8d24f2cf-11bb-4ef7-9d3d-8b53237d85b2",
+  "latest_release_assessment_job_id": "1f07c123-b80d-49f6-8370-20c41e0851b6",
   "latest_config_review": {
     "completeness_score": 58,
     "missing_fields_count": 0,
     "high_risk_tbd_count": 8,
     "overall_risk": "",
     "module": "Mixed: Finance, Order Management, Receivables",
-    "oracle_release": "26C",
+    "oracle_release": "26B",
     "filename": "Order_to_Cash_Financials_Config_Workbook.xlsx",
-    "reviewed_at": 1790411698.826779
+    "reviewed_at": 1790760332.404923
   }
 }

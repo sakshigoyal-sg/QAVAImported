@@ -224,6 +224,22 @@ async def export_project(project_id: int) -> dict:
                 })
     print(f"[6/6] {len(kg_entities)} knowledge-graph entities, {len(kg_edges)} edges")
 
+    # ── presentation config + the impact analysis it links to. The config
+    # file is keyed by this environment's numeric project id and the analysis
+    # JSON lives in gitignored outputs/, so neither travels without this;
+    # Release Assurance reads both. ──
+    from core.project_config import load_presentation_config
+    presentation = load_presentation_config(project_id)
+    impact_outputs = {}
+    linked_job = presentation.get("latest_release_assessment_job_id")
+    for j in job_history:
+        if j["job_id"] == linked_job and j["output_json_path"] and Path(j["output_json_path"]).exists():
+            impact_outputs[linked_job] = {
+                "filename": Path(j["output_json_path"]).name,
+                "content": json.loads(Path(j["output_json_path"]).read_text()),
+            }
+    print(f"[7] presentation config ({len(presentation)} keys), {len(impact_outputs)} linked impact output(s)")
+
     import datetime
     return {
         "schema_version": "1.0",
@@ -242,6 +258,8 @@ async def export_project(project_id: int) -> dict:
         "test_execution_records": execution_records,
         "kg_entities": kg_entities,
         "kg_edges": kg_edges,
+        "presentation": presentation,
+        "impact_outputs": impact_outputs,
     }
 
 

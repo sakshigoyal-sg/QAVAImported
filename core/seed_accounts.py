@@ -87,12 +87,14 @@ CORE_ACCOUNTS = [
         "org_name": "InfoBeans Internal",
     },
     {
-        # Presented client-facing as "Sarah Mitchell, Test Manager" (Phase 5)
-        # — the login email stays demo1@infobeans.com, but the username field
-        # (rendered wherever the UI shows the logged-in user's name) is the
-        # persona, so no separate display-name mapping is needed anywhere.
+        # Was presented client-facing as "Sarah Mitchell, Test Manager"
+        # (Phase 5); changed 2026-09-30 per explicit request to show the
+        # real account owner's name instead — the login email stays
+        # demo1@infobeans.com, but the username field (rendered wherever the
+        # UI shows the logged-in user's name) is this, so no separate
+        # display-name mapping is needed anywhere.
         "email": "demo1@infobeans.com",
-        "username": "Sarah Mitchell",
+        "username": "Shailesh Goyal",
         "role": "project_admin",
         "password_env": "DEMO1_PASSWORD",
         "default_password": "Oracle@2026",
