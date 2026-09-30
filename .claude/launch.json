@@ -14,6 +14,13 @@
       "runtimeArgs": ["fusion_test_studio/dev_server.sh"],
       "port": 8090,
       "autoPort": false
+    },
+    {
+      "name": "marketing-site",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": ["-m", "http.server", "8010", "--directory", "static/marketing/oracle-ai-site"],
+      "port": 8010,
+      "autoPort": false
     }
   ]
 }

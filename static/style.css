@@ -16,7 +16,7 @@
   --ib-cream-2:     #fff7ed;
 
   /* Neutrals */
-  --border:         #e5e7eb;
+  --border:         #ebe1d1;
   --border-soft:    #f0f0f5;
   --white:          #ffffff;
   --gray-bg:        #f8f8fc;
@@ -371,8 +371,8 @@
 .assurance-inspector-close:hover { color: var(--assurance-ink); }
 .assurance-inspector-body { overflow-y: auto; padding: 18px 20px 28px; }
 .assurance-inspector-panel .input-toggle {
-  background: var(--assurance-soft, #f7f5f0);
-  border: 1px solid var(--assurance-line, #e4e1da);
+  background: var(--assurance-soft, #fdf8f0);
+  border: 1px solid var(--assurance-line, #ebe1d1);
   border-radius: 4px;
   padding: 3px;
 }
@@ -819,14 +819,22 @@ textarea.field-input { border-radius: var(--radius); }
    DROP ZONE
 ══════════════════════════════════════ */
 
+/* Condensed to a single row (icon + text side by side) rather than a tall
+   stacked block — the stacked layout with 40px vertical padding pushed the
+   actual "Generate" action below the fold on every upload page for no real
+   benefit. Drag-and-drop/click/browse behavior is unchanged, only the size. */
 .drop-zone {
   border: 2px dashed var(--border);
   border-radius: var(--radius-lg);
-  padding: 40px 24px;
-  text-align: center;
+  padding: 14px 20px;
+  text-align: left;
   cursor: pointer;
   background: var(--gray-bg);
   transition: all 0.18s;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
 }
 .drop-zone:hover, .drop-zone.drag-over {
   border-color: var(--ib-red);
@@ -836,9 +844,10 @@ textarea.field-input { border-radius: var(--radius); }
   border: 2px solid var(--green);
   background: var(--green-soft);
 }
-.drop-icon     { margin-bottom: 14px; display: flex; justify-content: center; }
-.drop-text     { font-weight: 500; font-size: 14px; color: var(--ib-text); margin-bottom: 5px; }
-.drop-sub      { font-size: 12.5px; color: var(--ib-text-2); font-weight: 300; }
+.drop-icon     { display: flex; justify-content: center; flex-shrink: 0; }
+.drop-icon svg { width: 22px; height: 22px; }
+.drop-text     { font-weight: 500; font-size: 13.5px; color: var(--ib-text); }
+.drop-sub      { font-size: 12px; color: var(--ib-text-2); font-weight: 300; }
 .drop-link     { color: var(--ib-red); font-weight: 500; }
 
 .file-info-bar {
@@ -1170,7 +1179,7 @@ textarea.field-input { border-radius: var(--radius); }
 }
 .stat-value { font-size: 26px; font-weight: 700; color: var(--color, var(--ib-red)); line-height: 1; letter-spacing: -0.04em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; width: 100%; display: block; }
 .stat-label { font-size: 11px; color: var(--ib-text-2); margin-top: 5px; font-weight: 300; }
-.stat-sub   { font-size: 10px; color: #9ca3af; margin-top: 4px; font-weight: 300; line-height: 1.3; }
+.stat-sub   { font-size: 10px; color: #7a7572; margin-top: 4px; font-weight: 300; line-height: 1.3; }
 
 /* Breakdown */
 .breakdown-section {
@@ -1554,7 +1563,7 @@ textarea.field-input { border-radius: var(--radius); }
 }
 .priority-badge.p1 { background: #fee2e2; color: #991b1b; }
 .priority-badge.p2 { background: #fef3c7; color: #92400e; }
-.priority-badge.p3 { background: #f3f4f6; color: #374151; }
+.priority-badge.p3 { background: #f6f0e6; color: #3a3842; }
 
 .status-badge {
   font-size: 10px;
@@ -1563,11 +1572,11 @@ textarea.field-input { border-radius: var(--radius); }
   border-radius: 10px;
   white-space: nowrap;
 }
-.status-badge.not-exec { background: #f3f4f6; color: #6b7280; }
+.status-badge.not-exec { background: #f6f0e6; color: #625e5c; }
 .status-badge.pass     { background: #d1fae5; color: #065f46; }
 .status-badge.fail     { background: #fee2e2; color: #991b1b; }
 /* Wave 3 Packet 3.5 — flow-version lifecycle badges */
-.status-badge.fb-draft      { background: #f3f4f6; color: #4b5563; }
+.status-badge.fb-draft      { background: #f6f0e6; color: #4b5563; }
 .status-badge.fb-in-review  { background: #fef3c7; color: #92400e; }
 .status-badge.fb-approved   { background: #dbeafe; color: #1e40af; }
 .status-badge.fb-active     { background: #d1fae5; color: #065f46; }
@@ -1600,7 +1609,7 @@ textarea.field-input { border-radius: var(--radius); }
 .ap-tier-high   { border-top: 3px solid var(--ib-red); }
 
 .step-list { display: flex; flex-direction: column; gap: 2px; min-width: 200px; max-width: 260px; }
-.step-list div { font-size: 11px; color: #374151; line-height: 1.4; }
+.step-list div { font-size: 11px; color: #3a3842; line-height: 1.4; }
 
 /* ── General UI Polish ───────────────────────────────────────────────── */
 .card { transition: box-shadow 0.15s ease; }
@@ -1742,7 +1751,7 @@ body[data-portal-mode="enterprise"] #fdd-provider-card {
 
 .tc-cell-steps {
   font-size: 11px;
-  color: #374151;
+  color: #3a3842;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -1759,9 +1768,9 @@ body[data-portal-mode="enterprise"] #fdd-provider-card {
 
 /* Import panel */
 .kb-import-panel {
-  border: 1px solid #e5e7eb;
+  border: 1px solid #ebe1d1;
   border-radius: 12px;
-  background: #f9fafb;
+  background: #fcf8f1;
   margin-bottom: 20px;
   overflow: hidden;
 }
@@ -1805,7 +1814,7 @@ body[data-portal-mode="enterprise"] #fdd-provider-card {
 }
 
 .kb-filter-count {
-  color: #6b7280;
+  color: #625e5c;
   font-size: 13px;
   padding-bottom: 8px;
 }
@@ -1823,7 +1832,7 @@ body[data-portal-mode="enterprise"] #fdd-provider-card {
   align-items: center;
   gap: 10px;
   padding: 10px 16px;
-  border: 2px dashed #d1d5db;
+  border: 2px dashed #ddd0bb;
   border-radius: 8px;
   cursor: pointer;
   transition: border-color 0.2s, background 0.2s;
@@ -1840,13 +1849,13 @@ body[data-portal-mode="enterprise"] #fdd-provider-card {
 
 .kb-upload-zone .drop-text {
   font-size: 13px;
-  color: #6b7280;
+  color: #625e5c;
 }
 
 /* ── Notify / Slack Webhook ─────────────────────────────────────── */
 .notify-details {
   margin-top: 16px;
-  border: 1px solid #e5e7eb;
+  border: 1px solid #ebe1d1;
   border-radius: 8px;
   overflow: hidden;
 }
@@ -1858,10 +1867,10 @@ body[data-portal-mode="enterprise"] #fdd-provider-card {
   padding: 10px 16px;
   font-size: 13px;
   font-weight: 500;
-  color: #374151;
+  color: #3a3842;
   cursor: pointer;
   user-select: none;
-  background: #f9fafb;
+  background: #fcf8f1;
   list-style: none;
 }
 
@@ -1879,7 +1888,7 @@ details[open] .notify-summary::before { transform: rotate(90deg); }
 .notify-body {
   padding: 12px 16px;
   background: #fff;
-  border-top: 1px solid #e5e7eb;
+  border-top: 1px solid #ebe1d1;
 }
 
 /* ── OCI Config Wizard ──────────────────────────────────────────── */
@@ -1896,9 +1905,9 @@ details[open] .notify-summary::before { transform: rotate(90deg); }
 .oci-step-tab {
   padding: 5px 14px;
   border-radius: 20px;
-  border: 1px solid #d1d5db;
-  background: #f9fafb;
-  color: #6b7280;
+  border: 1px solid #ddd0bb;
+  background: #fcf8f1;
+  color: #625e5c;
   cursor: pointer;
   font-size: 12px;
   font-weight: 500;
@@ -1911,7 +1920,7 @@ details[open] .notify-summary::before { transform: rotate(90deg); }
   border-color: #c50034;
 }
 
-.oci-step-arrow { color: #9ca3af; font-size: 14px; }
+.oci-step-arrow { color: #7a7572; font-size: 14px; }
 
 .oci-step-panel { display: none; }
 .oci-step-panel.active { display: block; }
@@ -1935,8 +1944,8 @@ details[open] .notify-summary::before { transform: rotate(90deg); }
 .oci-key-mode-btn {
   padding: 5px 12px;
   border-radius: 6px;
-  border: 1px solid #d1d5db;
-  background: #f9fafb;
+  border: 1px solid #ddd0bb;
+  background: #fcf8f1;
   font-size: 12px;
   cursor: pointer;
 }
@@ -1954,7 +1963,7 @@ details[open] .notify-summary::before { transform: rotate(90deg); }
   border-radius: 6px;
   font-family: 'Menlo', 'Courier New', monospace;
   font-size: 11px;
-  color: #374151;
+  color: #3a3842;
   white-space: pre-wrap;
   word-break: break-all;
   max-height: 120px;
@@ -1991,7 +2000,7 @@ details[open] .notify-summary::before { transform: rotate(90deg); }
   align-items: center;
   justify-content: space-between;
   padding: 18px 20px 14px;
-  border-bottom: 1px solid #e5e7eb;
+  border-bottom: 1px solid #ebe1d1;
 }
 
 .modal-title {
@@ -2005,12 +2014,12 @@ details[open] .notify-summary::before { transform: rotate(90deg); }
   border: none;
   font-size: 16px;
   cursor: pointer;
-  color: #9ca3af;
+  color: #7a7572;
   padding: 4px 6px;
   border-radius: 4px;
 }
 
-.modal-close:hover { background: #f3f4f6; color: #374151; }
+.modal-close:hover { background: #f6f0e6; color: #3a3842; }
 
 .modal-body {
   padding: 20px;
@@ -2027,7 +2036,7 @@ details[open] .notify-summary::before { transform: rotate(90deg); }
 
 .modal-footer {
   padding: 14px 20px;
-  border-top: 1px solid #e5e7eb;
+  border-top: 1px solid #ebe1d1;
   display: flex;
   justify-content: flex-end;
   gap: 10px;
@@ -2103,10 +2112,33 @@ details[open] .notify-summary::before { transform: rotate(90deg); }
 
 .auth-overlay.hidden { display: none; }
 
+/* ── Top bar: matches the marketing site's .nav (charcoal, white mark) ── */
+.auth-overlay .auth-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  height: 64px;
+  padding: 0 clamp(20px, 4vw, 40px);
+  background: var(--auth-charcoal);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.auth-overlay .auth-topbar-logo { display: block; width: 120px; height: auto; }
+.auth-overlay .auth-topbar-tag {
+  font-size: 15px;
+  font-weight: 500;
+  color: #fff;
+  letter-spacing: .01em;
+  border-left: 1px solid rgba(255,255,255,.18);
+  padding-left: 16px;
+}
+.auth-overlay .auth-topbar-tag-accent { color: var(--auth-red); }
+
 .auth-overlay .auth-shell {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  min-height: 100%;
+  min-height: calc(100% - 64px);
 }
 
 /* ── Left: product panel ── */
@@ -2337,13 +2369,15 @@ details[open] .notify-summary::before { transform: rotate(90deg); }
     padding: 28px 20px 32px;
   }
   .auth-overlay .auth-brand { display: contents; }
-  .auth-overlay .auth-logo       { order: 1; }
   .auth-overlay .auth-brand-copy { order: 2; }
   .auth-overlay .auth-main       { order: 3; padding: 0; }
   .auth-overlay .auth-points     { order: 4; padding-top: 4px; }
   .auth-overlay .auth-brand-foot { order: 5; }
 
-  .auth-overlay .auth-logo-mark   { width: 112px; }
+  .auth-overlay .auth-topbar { height: 56px; padding: 0 20px; }
+  .auth-overlay .auth-topbar-logo { width: 100px; }
+  .auth-overlay .auth-topbar-tag  { font-size: 13px; padding-left: 12px; }
+  .auth-overlay .auth-shell { min-height: calc(100% - 56px); }
   .auth-overlay .auth-brand-title { font-size: 26px; margin-bottom: 8px; }
   .auth-overlay .auth-brand-lede  { font-size: 14.5px; line-height: 1.6; }
   .auth-overlay .auth-card { max-width: none; padding: 26px 20px 22px; }
@@ -2440,12 +2474,12 @@ details[open] .notify-summary::before { transform: rotate(90deg); }
 .training-toast-icon { font-size: 24px; flex-shrink: 0; }
 .training-toast-body { flex: 1; }
 .training-toast-title { font-weight: 700; font-size: 13px; color: #065f46; margin-bottom: 3px; }
-.training-toast-sub { font-size: 12px; color: #374151; }
+.training-toast-sub { font-size: 12px; color: #3a3842; }
 .training-toast-close {
-  background: none; border: none; cursor: pointer; color: #9ca3af;
+  background: none; border: none; cursor: pointer; color: #7a7572;
   font-size: 16px; padding: 2px 6px; flex-shrink: 0;
 }
-.training-toast-close:hover { color: #374151; }
+.training-toast-close:hover { color: #3a3842; }
 @keyframes toastSlideIn {
   from { transform: translateX(60px); opacity: 0; }
   to   { transform: translateX(0);    opacity: 1; }
@@ -2482,11 +2516,11 @@ details[open] .notify-summary::before { transform: rotate(90deg); }
 /* ── KB Keywords Row ─────────────────────────────────────────────── */
 .kb-keywords-row { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 6px; }
 .kb-keyword {
-  background: #f3f4f6;
+  background: #f6f0e6;
   padding: 2px 9px;
   border-radius: 10px;
   font-size: 11px;
-  color: #374151;
+  color: #3a3842;
 }
 
 /* ── KB Delete Button ────────────────────────────────────────────── */
@@ -2507,9 +2541,9 @@ details[open] .notify-summary::before { transform: rotate(90deg); }
 }
 .kb-storage-badge {
   font-size: 11px;
-  color: #6b7280;
-  background: #f3f4f6;
-  border: 1px solid #e5e7eb;
+  color: #625e5c;
+  background: #f6f0e6;
+  border: 1px solid #ebe1d1;
   border-radius: 10px;
   padding: 3px 12px;
   white-space: nowrap;
@@ -2524,7 +2558,7 @@ details[open] .notify-summary::before { transform: rotate(90deg); }
 .kb-risk-High, .kb-risk-Critical { background: #fee2e2; color: #991b1b; }
 .kb-risk-Medium { background: #fef3c7; color: #92400e; }
 .kb-risk-Low    { background: #dcfce7; color: #065f46; }
-.kb-risk-Unknown, .kb-risk- { background: #f3f4f6; color: #6b7280; }
+.kb-risk-Unknown, .kb-risk- { background: #f6f0e6; color: #625e5c; }
 .kb-model-badge {
   display: inline-block;
   padding: 2px 8px;
@@ -2532,7 +2566,7 @@ details[open] .notify-summary::before { transform: rotate(90deg); }
   font-size: 10px;
   font-weight: 500;
   background: #f0f0f8;
-  color: #374151;
+  color: #3a3842;
   max-width: 180px;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -2541,14 +2575,14 @@ details[open] .notify-summary::before { transform: rotate(90deg); }
 }
 .kb-actions-section {
   margin-top: 10px;
-  border-top: 1px solid #f3f4f6;
+  border-top: 1px solid #f6f0e6;
   padding-top: 8px;
 }
 .kb-actions-title {
   font-size: 10px;
   font-weight: 600;
   text-transform: uppercase;
-  color: #6b7280;
+  color: #625e5c;
   letter-spacing: 0.05em;
   margin-bottom: 6px;
 }
@@ -2557,7 +2591,7 @@ details[open] .notify-summary::before { transform: rotate(90deg); }
   align-items: center;
   gap: 6px;
   font-size: 11px;
-  color: #374151;
+  color: #3a3842;
   padding: 3px 0;
   line-height: 1.3;
 }
@@ -2576,7 +2610,7 @@ details[open] .notify-summary::before { transform: rotate(90deg); }
 .kb-priority-Low { background: #dcfce7; color: #065f46; }
 .kb-action-cat {
   font-size: 10px;
-  color: #9ca3af;
+  color: #7a7572;
   margin-left: auto;
   flex-shrink: 0;
 }
@@ -2754,7 +2788,7 @@ details[open] .notify-summary::before { transform: rotate(90deg); }
 .ent-file-chip span { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ent-file-chip button {
   background: none; border: none; cursor: pointer;
-  font-size: 16px; color: #9ca3af; line-height: 1;
+  font-size: 16px; color: #7a7572; line-height: 1;
   padding: 0; margin-left: 4px;
 }
 .ent-file-chip button:hover { color: var(--ib-red); }
@@ -3364,7 +3398,7 @@ body[data-portal-mode="enterprise"] #ng-key-panel {
   color: var(--ib-text-2);
 }
 .ng-compare-pill-new { background: rgba(234,27,61,0.12); color: var(--ib-red); }
-.ng-compare-pill-old { background: rgba(0,0,0,0.05); color: #6b7280; }
+.ng-compare-pill-old { background: rgba(0,0,0,0.05); color: #625e5c; }
 .ng-compare-cta {
   display: flex;
   justify-content: center;
@@ -3637,8 +3671,8 @@ body[data-portal-mode="enterprise"] #ng-key-panel {
 .cr-workbook-card:active { transform: translateY(0); }
 .cr-workbook-card-icon {
   align-items: center;
-  background: var(--ib-cream, #f7f5f0);
-  border: 1px solid #e4e1da;
+  background: var(--ib-cream, #fdf8f0);
+  border: 1px solid #ebe1d1;
   border-radius: 4px;
   display: flex;
   font-size: 16px;
@@ -4956,7 +4990,7 @@ body[data-portal-mode="enterprise"] #ng-key-panel {
   align-items: center;
   gap: 10px;
   padding: 9px 0;
-  border-bottom: 1px solid #f3f4f6;
+  border-bottom: 1px solid #f6f0e6;
 }
 .kg-breakdown-row:last-child { border-bottom: none; }
 .kg-breakdown-dot {
@@ -4971,7 +5005,7 @@ body[data-portal-mode="enterprise"] #ng-key-panel {
 .kg-breakdown-bar-track {
   flex: 1;
   height: 6px;
-  background: #f3f4f6;
+  background: #f6f0e6;
   border-radius: 3px;
   overflow: hidden;
 }
@@ -5006,7 +5040,7 @@ body[data-portal-mode="enterprise"] #ng-key-panel {
 
 /* ── KG entity table ── */
 .kg-prop-key {
-  color: #9ca3af;
+  color: #7a7572;
   font-weight: 500;
   text-transform: capitalize;
 }
@@ -5028,7 +5062,7 @@ body[data-portal-mode="enterprise"] #ng-key-panel {
 }
 .platform-entity-table td {
   padding: 8px 10px;
-  border-bottom: 1px solid #f3f4f6;
+  border-bottom: 1px solid #f6f0e6;
   color: var(--ib-text-1);
   vertical-align: top;
   max-width: 260px;
@@ -5055,7 +5089,7 @@ body[data-portal-mode="enterprise"] #ng-key-panel {
   align-items: flex-start;
   gap: 10px;
   padding: 10px 0;
-  border-bottom: 1px solid #f3f4f6;
+  border-bottom: 1px solid #f6f0e6;
 }
 .intel-module-row:last-child { border-bottom: none; }
 .intel-module-name {
@@ -5097,7 +5131,7 @@ body[data-portal-mode="enterprise"] #ng-key-panel {
   align-items: flex-start;
   gap: 14px;
   padding: 14px 0;
-  border-bottom: 1px solid #f3f4f6;
+  border-bottom: 1px solid #f6f0e6;
 }
 .review-entry:last-child { border-bottom: none; }
 .review-entry-info { flex: 1; min-width: 0; }
@@ -5127,7 +5161,7 @@ body[data-portal-mode="enterprise"] #ng-key-panel {
   display: inline-block;
   width: 60px;
   height: 5px;
-  background: #e5e7eb;
+  background: #ebe1d1;
   border-radius: 3px;
   overflow: hidden;
 }
@@ -5258,7 +5292,10 @@ body[data-portal-mode="enterprise"] #ng-key-panel {
 .pd-feature-tile-icon svg { width: 18px; height: 18px; }
 .pd-feature-tile-title { font-size: 13.5px; font-weight: 600; color: var(--ib-text); }
 .pd-feature-tile-desc  { font-size: 11.5px; color: var(--ib-text-2); line-height: 1.5; font-weight: 300; }
-.pd-feature-tile-metric { font-size: 12px; color: var(--ib-red); font-weight: 600; line-height: 1.4; }
+/* Status now lives in the tile's colored .pd-pill (see _pdRenderFeatureStrip)
+   — this line is just supporting detail, not itself a status signal, so it
+   reads as plain body text rather than always-red. */
+.pd-feature-tile-metric { font-size: 12px; color: var(--ib-text-2); font-weight: 400; line-height: 1.4; }
 
 /* Project Health Dashboard — its own top-level tab (Health Dashboard),
    opened by default when a project loads, directly under the hero stat
@@ -5306,7 +5343,7 @@ body[data-portal-mode="enterprise"] #ng-key-panel {
 .pd-chip-blocked { background: var(--hd-amber-bg, var(--amber-soft));  border-color: transparent; color: var(--hd-amber, var(--amber)); }
 .pd-chip-fail    { background: var(--hd-red-bg, var(--danger-bg));     border-color: transparent; color: var(--hd-red, var(--danger)); }
 /* Zero-data state — must not borrow the pass tone; an empty project is not a healthy one. */
-.pd-chip-neutral { background: var(--gray-bg, #f3f4f6); border-color: transparent; color: var(--ib-text-2); }
+.pd-chip-neutral { background: var(--gray-bg, #f6f0e6); border-color: transparent; color: var(--ib-text-2); }
 
 /* KPI cards */
 .pd-kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; }
@@ -5425,7 +5462,7 @@ body[data-portal-mode="enterprise"] #ng-key-panel {
 }
 .data-table tbody td {
   padding: 10px 12px;
-  border-bottom: 1px solid #f3f4f6;
+  border-bottom: 1px solid #f6f0e6;
   color: var(--ib-text);
   vertical-align: middle;
   font-variant-numeric: tabular-nums;
@@ -5443,8 +5480,8 @@ body[data-portal-mode="enterprise"] #ng-key-panel {
 /* ── 2026 product-surface polish ────────────────────────────────────────
    A restrained finishing layer shared by the whole portal. It deliberately
    changes presentation only: existing page layout and behavior stay intact. */
-body { background: #f7f5f0; color: var(--ib-text); }
-.main { background: #f7f5f0; }
+body { background: #fdf8f0; color: var(--ib-text); }
+.main { background: #fdf8f0; }
 .main-content {
   box-sizing: border-box;
   max-width: none;
@@ -5457,12 +5494,12 @@ body { background: #f7f5f0; color: var(--ib-text); }
 .page-title { letter-spacing: -.025em; line-height: 1.15; }
 .page-subtitle { line-height: 1.55; max-width: 850px; }
 .card {
-  border-color: #e4e1da;
+  border-color: #ebe1d1;
   box-shadow: 0 1px 2px rgba(47,47,57,.035);
 }
 .card-title { letter-spacing: -.01em; }
 .field-input {
-  border-color: #dcd8cf;
+  border-color: #e3d8c6;
   min-height: 38px;
   transition: border-color .15s ease, box-shadow .15s ease, background .15s ease;
 }
@@ -5490,7 +5527,7 @@ body { background: #f7f5f0; color: var(--ib-text); }
 .product-topbar {
   align-items: center;
   background: rgba(255,255,255,.96);
-  border-bottom: 1px solid #e4e1da;
+  border-bottom: 1px solid #ebe1d1;
   display: flex;
   gap: 20px;
   height: 68px;
@@ -5505,8 +5542,8 @@ body { background: #f7f5f0; color: var(--ib-text); }
 .product-contexts { align-items: center; display: flex; gap: 8px; min-width: 0; }
 .product-context-control {
   align-items: center;
-  background: #f7f5f0;
-  border: 1px solid #e4e1da;
+  background: #fdf8f0;
+  border: 1px solid #ebe1d1;
   border-radius: 3px;
   display: flex;
   gap: 7px;
@@ -5546,10 +5583,10 @@ body { background: #f7f5f0; color: var(--ib-text); }
   padding: 0 9px 0 12px;
 }
 .product-command-trigger:hover { border-color: #c8c3b9; color: var(--ib-text); }
-.product-command-trigger kbd { background: #fff; border: 1px solid #ddd8cf; border-radius: 2px; font: inherit; padding: 2px 5px; }
+.product-command-trigger kbd { background: #fff; border: 1px solid #e3d8c6; border-radius: 2px; font: inherit; padding: 2px 5px; }
 .product-command-overlay { background: rgba(30,29,36,.45); inset: 0; padding-top: 12vh; position: fixed; z-index: 400; }
-.product-command-panel { background: #fff; border: 1px solid #dcd8cf; border-radius: 5px; box-shadow: 0 24px 70px rgba(30,29,36,.22); margin: auto; max-width: 610px; overflow: hidden; width: calc(100% - 32px); }
-.product-command-input-wrap { align-items: center; border-bottom: 1px solid #e4e1da; display: flex; gap: 10px; padding: 13px 16px; }
+.product-command-panel { background: #fff; border: 1px solid #e3d8c6; border-radius: 5px; box-shadow: 0 24px 70px rgba(30,29,36,.22); margin: auto; max-width: 610px; overflow: hidden; width: calc(100% - 32px); }
+.product-command-input-wrap { align-items: center; border-bottom: 1px solid #ebe1d1; display: flex; gap: 10px; padding: 13px 16px; }
 .product-command-input-wrap > span { color: var(--ib-red); font-size: 21px; }
 .product-command-input-wrap input { border: 0; color: var(--ib-text); flex: 1; font: inherit; font-size: 15px; outline: none; }
 .product-command-results { max-height: 390px; overflow: auto; padding: 7px; }
@@ -5560,7 +5597,7 @@ body { background: #f7f5f0; color: var(--ib-text); }
 .product-command-result.active, .product-command-result:hover { background: #fff0f3; }
 .product-command-result b { color: var(--ib-red); }
 .product-command-empty { color: var(--ib-text-2); font-size: 12px; padding: 28px; text-align: center; }
-.product-command-footer { background: #f7f5f0; border-top: 1px solid #e4e1da; color: #8b8793; font-size: 9px; padding: 8px 16px; }
+.product-command-footer { background: #fdf8f0; border-top: 1px solid #ebe1d1; color: #8b8793; font-size: 9px; padding: 8px 16px; }
 
 @media (max-width: 1060px) {
   .main-content { padding-top: 96px; }
@@ -5607,7 +5644,7 @@ body { background: #f7f5f0; color: var(--ib-text); }
    picker — choosing a preloaded book deselects "upload a new one", which the
    earlier layout got wrong by leaving both live at once.
    ══════════════════════════════════════════════════════════════════════════ */
-.ras-block { padding: 16px 0; border-top: 1px solid var(--ib-border, #e5e5ea); }
+.ras-block { padding: 16px 0; border-top: 1px solid var(--ib-border, #ebe1d1); }
 .ras-block:first-child { border-top: 0; padding-top: 4px; }
 .ras-head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
 .ras-head h4 { margin: 0; font-size: 15px; font-weight: 700; color: var(--ib-text); }
@@ -5616,7 +5653,7 @@ body { background: #f7f5f0; color: var(--ib-text); }
 .ras-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 0; }
 .ras-cell {
   display: flex; flex-direction: column; gap: 3px;
-  padding: 0 20px; border-left: 1px solid var(--ib-border, #e5e5ea);
+  padding: 0 20px; border-left: 1px solid var(--ib-border, #ebe1d1);
 }
 .ras-cell:first-child { padding-left: 0; border-left: 0; }
 .ras-k { font-size: 10.5px; text-transform: uppercase; letter-spacing: .07em; color: var(--ib-text-2); }
@@ -5635,7 +5672,7 @@ body { background: #f7f5f0; color: var(--ib-text); }
   display: flex; align-items: flex-start; gap: 10px; text-align: left;
   padding: 13px 14px; font: inherit; cursor: pointer;
   background: var(--ib-surface, #fff);
-  border: 1px solid var(--ib-border, #e5e5ea);
+  border: 1px solid var(--ib-border, #ebe1d1);
   border-radius: var(--radius, 2px);
   transition: border-color .12s, background .12s;
 }
@@ -5666,7 +5703,7 @@ body { background: #f7f5f0; color: var(--ib-text); }
 .ra-link:hover { text-decoration: underline; }
 
 @media (max-width: 760px) {
-  .ras-cell { padding: 10px 0; border-left: 0; border-top: 1px solid var(--ib-border, #e5e5ea); }
+  .ras-cell { padding: 10px 0; border-left: 0; border-top: 1px solid var(--ib-border, #ebe1d1); }
   .ras-cell:first-child { border-top: 0; }
 }
 
@@ -5832,3 +5869,478 @@ body { background: #f7f5f0; color: var(--ib-text); }
   line-height: 1.55;
   padding: 24px 0;
 }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   BEANOPSAI PRODUCT RESTYLE — 2026-09-25
+   ──────────────────────────────────────────────────────────────────────────
+   Brings the signed-in app onto the BeanOpsAI marketing site's look
+   (static/marketing/oracle-ai-site/assets/site.css + the already-matched
+   .auth-overlay sign-in above): warm cream ground, white cards on warm
+   hairlines, charcoal text, InfoBeans red as the single accent, Lexend,
+   10–12px panels / 8px controls, soft warm shadows instead of the old hard
+   8px-offset red shadow, and sentence case everywhere (no forced capitals,
+   no wide tracking).
+
+   Appended as one delimited layer, deliberately last in the file, instead
+   of edited into the ~5,800 lines above: those rules stay the structural
+   source of truth, this block only re-points tokens and softens surfaces.
+   Visual only: no selector here is read by JS, no layout contract changes.
+
+   One design for every account. The token block below is declared on
+   `:root, :root[data-brand]` so it also wins over the Phase 8
+   `:root[data-brand="opkey"]` variant block (same specificity, later in the
+   cascade). demo2@infobeans.com still gets data-brand="opkey" set by
+   portal.js::_applyThemeVariant() — the data flow is untouched — it just no
+   longer changes how the app looks.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+:root,
+:root[data-brand] {
+  --ib-red:         #ea1b3d;
+  --ib-red-dark:    #c4162f;
+  --ib-red-soft:    #ffd0d8;
+  --ib-red-bg:      #fff1f3;
+  --ib-charcoal:    #2f2f39;
+  --ib-text:        #373742;
+  --ib-text-2:      #5e5a5a;   /* 6.6:1 on white, 6.2:1 on cream */
+  --ib-text-3:      #736f6f;   /* 4.9:1 on white — secondary meta only */
+  --ib-cream:       #fdf8f0;
+  --ib-cream-2:     #fff9ed;
+
+  --border:         #ebe1d1;
+  --border-soft:    #f3ece1;
+  --border-strong:  #ddd0bb;
+  --white:          #ffffff;
+  --gray-bg:        #faf4ea;
+
+  /* Tokens referenced above with fallbacks but never declared on :root. */
+  --ib-border:      var(--border);
+  --ib-bg:          var(--white);
+  --ib-surface:     var(--white);
+  --card-bg:        var(--white);
+
+  --impact:         #7c1fa8;
+  --impact-soft:    #f0e8fa;
+
+  --radius:         8px;
+  --radius-md:      8px;
+  --radius-lg:      12px;
+  --radius-card:    12px;
+  --shadow-card:    0 1px 2px rgba(55,55,66,.06), 0 4px 14px rgba(55,55,66,.05);
+  --shadow-sm:      0 1px 2px rgba(55,55,66,.06);
+  --shadow-stat:    var(--shadow-card);
+  --shadow-lift:    0 2px 4px rgba(55,55,66,.06), 0 10px 24px rgba(55,55,66,.08);
+  --shadow-modal:   0 24px 64px rgba(47,47,57,.18), 0 2px 6px rgba(47,47,57,.06);
+  --font-family:    'Lexend', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+/* ── 1. Sentence case, everywhere ──────────────────────────────────────────
+   Same rule the marketing site ends with. !important so it also beats the
+   inline `text-transform:uppercase` / `letter-spacing:.08em` that portal.js
+   writes into generated markup. Display type gets its tight tracking back
+   explicitly below. */
+body, body *, body *::before, body *::after { text-transform: none !important; }
+/* capitalize is not forced capitals — it only tidies raw lower-case data
+   values ("active", "pass"), so the places that used it keep it. */
+[style*="capitalize"], .cp-intent-badge, .kg-prop-key { text-transform: capitalize !important; }
+body *, body *::before, body *::after { letter-spacing: normal !important; }
+.page-title, .auth-overlay .auth-brand-title, .pd-kpi-value, .stat-value,
+.ac-donut-value, .pd-donut-center-value, .ras-v { letter-spacing: -.02em !important; }
+.auth-overlay .auth-card-title { letter-spacing: -.01em !important; }
+
+/* ── 2. Ground + type ──────────────────────────────────────────────────── */
+body {
+  background: var(--ib-cream);
+  color: var(--ib-text);
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+.main { background: var(--ib-cream); }
+::selection { background: var(--ib-red-soft); color: var(--ib-charcoal); }
+
+.page-eyebrow,
+.assurance-page .page-eyebrow {
+  color: var(--ib-red);
+  font-size: 13px;
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+.page-title {
+  color: var(--ib-charcoal);
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 1.15;
+}
+.assurance-page .page-title { color: var(--ib-charcoal); font-weight: 600; }
+.page-subtitle,
+.assurance-page .page-subtitle {
+  color: var(--ib-text-2);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.6;
+}
+.results-eyebrow, .tc-modal-eyebrow, .assurance-inspector-eyebrow,
+.assurance-section-index, .assurance-suite-group-label {
+  font-size: 12.5px;
+  font-weight: 500;
+}
+.field-hint, .generate-note, .stat-label, .stat-sub, .results-subtitle,
+.drop-sub, .pd-feature-tile-desc { font-weight: 400; }
+.field-hint, .generate-note, .stat-sub { color: var(--ib-text-3); }
+
+/* ── 3. Sidebar — the site's charcoal nav, as a rail ───────────────────── */
+.sidebar {
+  background: var(--ib-charcoal);
+  border-right: 1px solid rgba(255,255,255,.04);
+  box-shadow: none;
+}
+.sidebar-section-label {
+  color: rgba(255,255,255,.55);
+  font-size: 12px;
+  font-weight: 500;
+  padding: 18px 22px 6px;
+}
+.nav-item,
+.nav-item.active {
+  border-left: 0;
+  border-radius: 8px;
+  color: rgba(255,255,255,.74);
+  font-size: 13.5px;
+  margin: 1px 10px;
+  padding: 9px 12px;
+  position: relative;
+  width: calc(100% - 20px);
+}
+.nav-item:hover { background: rgba(255,255,255,.06); color: #fff; }
+.nav-item.active { background: rgba(255,255,255,.1); color: #fff; font-weight: 500; }
+.nav-item.active::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 9px; bottom: 9px;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: var(--ib-red);
+}
+.nav-item svg { opacity: .78; }
+.mode-switcher { background: rgba(255,255,255,.07); border-radius: 10px; padding: 4px; }
+.mode-btn { border-radius: 7px; font-size: 12px; color: rgba(255,255,255,.62); }
+.sidebar-footer { border-top-color: rgba(255,255,255,.08); }
+.sidebar-version { color: rgba(255,255,255,.55); }
+.sidebar-copy    { color: rgba(255,255,255,.45); }
+.brand-sub       { color: rgba(255,255,255,.6) !important; font-size: 12px !important; }
+.sidebar-signout-btn { border-radius: 8px; }
+
+/* ── 4. Top bar — cream glass over the page, white controls ────────────── */
+.product-topbar {
+  background: rgba(253,248,240,.9);
+  -webkit-backdrop-filter: saturate(1.2) blur(10px);
+  backdrop-filter: saturate(1.2) blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+.product-context-control {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  gap: 8px;
+  padding: 0 10px 0 12px;
+}
+.product-context-control > span { color: var(--ib-text-3); font-size: 12px; font-weight: 400; }
+.product-context-control select { font-size: 12.5px; font-weight: 500; color: var(--ib-text); }
+.product-environment-context {
+  background: var(--white);
+  border-color: #c3e3cd;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 500;
+}
+.product-command-trigger {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--ib-text-3);
+  font-size: 12.5px;
+}
+.product-command-trigger:hover { border-color: var(--border-strong); color: var(--ib-text); }
+.product-command-trigger kbd {
+  background: var(--gray-bg);
+  border-color: var(--border);
+  border-radius: 4px;
+  font-size: 11px;
+}
+.product-command-overlay { background: rgba(47,47,57,.42); }
+.product-command-panel { border-color: var(--border); border-radius: 14px; box-shadow: var(--shadow-modal); }
+.product-command-input-wrap { border-bottom-color: var(--border); }
+.product-command-result { border-radius: 8px; }
+.product-command-result strong { font-size: 13.5px; font-weight: 500; }
+.product-command-result small { font-size: 12px; }
+.product-command-result.active, .product-command-result:hover { background: var(--gray-bg); }
+.product-command-footer {
+  background: var(--ib-cream);
+  border-top-color: var(--border);
+  color: var(--ib-text-3);
+  font-size: 11.5px;
+}
+
+/* ── 5. Surfaces: cards, panels, tiles ─────────────────────────────────── */
+.card,
+.assurance-page .card,
+.pd-health-dashboard,
+.ac-panel,
+.pd-dc,
+.pd-kpi,
+.stat-card,
+.assurance-metrics .stat-card,
+.ent-stat,
+.mesh-agent-card,
+.pd-feature-tile,
+.breakdown-section,
+.tc-run-strip,
+.tc-recorder-steps,
+.tc-recorder-summary article,
+.assurance-failure-group {
+  border-color: var(--border);
+  border-radius: var(--radius-card);
+}
+.card, .assurance-page .card, .pd-health-dashboard, .ac-panel,
+.stat-card, .assurance-metrics .stat-card, .ent-stat, .mesh-agent-card {
+  background: var(--white);
+  box-shadow: var(--shadow-card);
+}
+.pd-kpi, .pd-dc { box-shadow: var(--shadow-sm); }
+.pd-kpi:hover, .pd-dc.pd-clickable:hover, .pd-feature-tile:hover,
+.pd-action-tile:hover { box-shadow: var(--shadow-lift); }
+.card-title {
+  color: var(--ib-text);
+  font-size: 14px;
+  font-weight: 600;
+}
+.optional-tag { color: var(--ib-text-3); font-size: 11.5px; }
+.header-badge { border: 1px solid var(--border); border-radius: 999px; box-shadow: none; }
+.provider-tab { border-width: 1px; border-radius: var(--radius); }
+.provider-tab.active { box-shadow: none; }
+.pd-action-tile { background: var(--white); border-color: var(--border); }
+.pd-chip { background: var(--white); border-color: var(--border); }
+.pd-suite-table-wrap { border-color: var(--border); border-radius: 10px; }
+
+/* ── 6. Controls ───────────────────────────────────────────────────────── */
+.btn-primary,
+.btn-outline,
+.btn-ghost,
+.btn-danger,
+.btn-outline-danger {
+  border-radius: var(--radius);
+  border-width: 1px;
+  font-weight: 500;
+}
+.btn-primary { box-shadow: 0 2px 10px rgba(234,27,61,.2); }
+.btn-primary:hover:not(:disabled) {
+  box-shadow: 0 4px 16px rgba(234,27,61,.28);
+  filter: brightness(.94);
+  opacity: 1;
+}
+.btn-primary:disabled { box-shadow: none; }
+.btn-primary.btn-impact { box-shadow: 0 2px 10px rgba(124,31,168,.2); }
+/* Secondary buttons go neutral so red stays the one accent on a page —
+   the marketing site's secondary is a hairline control, not a red outline. */
+.btn-outline {
+  background: var(--white);
+  border-color: var(--border-strong);
+  color: var(--ib-text);
+}
+.btn-outline:hover:not(:disabled) {
+  background: var(--white);
+  border-color: var(--ib-red);
+  color: var(--ib-red);
+  opacity: 1;
+}
+.btn-ghost { border-color: var(--border); color: var(--ib-text-2); }
+.btn-ghost:hover:not(:disabled) { background: var(--white); border-color: var(--border-strong); color: var(--ib-text); }
+
+.field-label { color: var(--ib-text); font-size: 13px; font-weight: 500; }
+.field-input,
+.release-textarea,
+.oci-textarea,
+.key-toggle,
+.tc-actual-input,
+.fb-step-row input,
+.fb-step-row select {
+  background-color: var(--white);
+  border: 1px solid #e3d8c6;
+  border-radius: var(--radius-md);
+}
+.field-input, .release-textarea { font-weight: 400; }
+.field-input::placeholder, .release-textarea::placeholder { color: #9b958f; }
+.field-input:hover, .release-textarea:hover { border-color: var(--border-strong); }
+.field-input:focus,
+.release-textarea:focus,
+.oci-textarea:focus {
+  background-color: var(--white);
+  border-color: var(--ib-red);
+  box-shadow: 0 0 0 3px var(--ib-red-bg);
+  outline: none;
+}
+textarea.field-input { border-radius: var(--radius-md); }
+
+.module-btn { border-width: 1px; }
+.input-toggle,
+.assurance-page .input-toggle,
+.assurance-page .platform-type-tabs,
+.assurance-inspector-panel .input-toggle {
+  background: var(--gray-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 3px;
+}
+.toggle-btn,
+.assurance-page .toggle-btn,
+.assurance-page .platform-type-tab,
+.assurance-inspector-panel .toggle-btn { background: transparent; border-radius: 7px; }
+.toggle-btn.active,
+.assurance-page .toggle-btn.active,
+.assurance-page .platform-type-tab.active,
+.assurance-inspector-panel .toggle-btn.active { background: var(--ib-charcoal); color: #fff; }
+
+.drop-zone {
+  background: var(--ib-cream);
+  border: 1.5px dashed var(--border-strong);
+  border-radius: var(--radius-card);
+}
+.drop-zone:hover, .drop-zone.drag-over { background: var(--ib-red-bg); border-color: var(--ib-red); }
+
+/* ── 7. Tables ─────────────────────────────────────────────────────────── */
+.data-table thead th,
+.assurance-page table thead th,
+.pd-suite-table thead th {
+  background: var(--gray-bg);
+  border-bottom: 1px solid var(--border);
+  color: var(--ib-text-2);
+  font-size: 12px;
+  font-weight: 600;
+}
+.data-table tbody td { border-bottom-color: var(--border-soft); }
+.data-table tbody tr:hover,
+.assurance-page table tbody tr:hover { background: var(--ib-cream); }
+
+/* ── 8. Modals, drawers, inspector ─────────────────────────────────────── */
+.modal-overlay, .tc-modal-overlay { background: rgba(47,47,57,.45); }
+.modal-box,
+.tc-modal-box {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: var(--shadow-modal);
+}
+.modal-header, .modal-footer, .tc-modal-header, .tc-modal-footer { border-color: var(--border); }
+.tc-modal-header { background: var(--ib-cream); }
+.modal-title, .tc-modal-title { color: var(--ib-charcoal); font-weight: 600; }
+.modal-close:hover { background: var(--gray-bg); }
+.assurance-inspector-panel {
+  border-left: 1px solid var(--border);
+  border-radius: 14px 0 0 14px;
+  box-shadow: -16px 0 48px rgba(47,47,57,.14);
+}
+
+/* ── 9. Release Assurance workspace ────────────────────────────────────── */
+.assurance-page {
+  --assurance-ink:    var(--ib-charcoal);
+  --assurance-muted:  var(--ib-text-2);
+  --assurance-line:   var(--border);
+  --assurance-canvas: var(--ib-cream);
+  --assurance-soft:   var(--gray-bg);
+}
+.assurance-journey {
+  border-color: var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-sm);
+}
+.assurance-journey button { font-size: 13px; font-weight: 500; }
+.assurance-journey button:hover { background: var(--gray-bg); }
+.assurance-journey button.active { background: var(--ib-red-bg); }
+.assurance-journey button[disabled] { color: #b3aca2; }
+.assurance-journey button[disabled] span { color: #b3aca2; }
+.assurance-next-action { border-radius: var(--radius-card); }
+.assurance-honesty-note, .assurance-blocker-item, .assurance-ok-item { border-radius: 8px; }
+.assurance-honesty-note { background: var(--ib-cream-2); border-color: var(--border); }
+.assurance-blocker-item { background: var(--ib-cream-2); }
+.assurance-evidence-chip { border-radius: 999px; }
+.assurance-failure-group-head { background: var(--gray-bg); }
+.tc-recorder-head { background: var(--gray-bg); color: var(--ib-text-2); font-size: 12px; font-weight: 600; }
+
+/* ── 10. Small parts ──────────────────────────────────────────────────── */
+.history-badge, .ia-detail-tag-id, .detected-provider-badge,
+.tc-recorder-demo-badge, .ras-wb-badge { border-radius: 6px; }
+.tc-id-badge, .priority-badge, .kb-action-priority,
+.kb-delete-btn, .tc-toggle-btn, .tc-modal-close-btn,
+.cr-workbook-card-icon, .platform-heatmap-cell { border-radius: 6px; }
+.ras-wb { border-radius: 10px; }
+.ras-k, .tc-run-k, .tc-step-sub span { font-size: 12px; font-weight: 500; }
+.ac-donut-label, .pd-donut-center-caption { font-size: 11px; }
+.status-badge { font-weight: 500; }
+/* Jira project keys are genuinely upper-case identifiers — keep the input
+   showing them that way (the one deliberate exception to section 1). */
+#jira-project { text-transform: uppercase !important; }
+
+/* ── 11. Labels that were tiny caps ─────────────────────────────────────
+   Caps at 9–11px with wide tracking read as a label; the same size in
+   sentence case just reads as small print. Lift every former caps label to
+   a legible 12px/500 — both the stylesheet ones and the ones portal.js
+   writes inline (matched on their inline style, so no JS changes). */
+.tc-recorder-head, .impact-summary-label, .ia-detail-section-title,
+.tg-config-group label, .kb-actions-title, .copilot-label, .tc-case-type,
+.cp-stat-lbl, .cp-logs-table th, .tc-steps-table thead th,
+.platform-entity-table th, .history-badge, .cr-workbook-card-badge,
+.fdd-tc-section strong {
+  font-size: 12px;
+  font-weight: 500;
+}
+.ia-detail-section-title, .tc-section-title, .fdd-subhead, .cr-section-label,
+.ent-panel-title { font-weight: 600; }
+.tc-steps-table thead th, .platform-entity-table th, .cp-logs-table th { font-weight: 600; }
+[style*="uppercase"][style*="font-size:8"],
+[style*="uppercase"][style*="font-size:9"],
+[style*="uppercase"][style*="font-size:10"],
+[style*="uppercase"][style*="font-size:11"],
+[style*="uppercase"][style*="font-size: 8"],
+[style*="uppercase"][style*="font-size: 9"],
+[style*="uppercase"][style*="font-size: 10"],
+[style*="uppercase"][style*="font-size: 11"] {
+  font-size: 12px !important;
+  font-weight: 500 !important;
+}
+
+/* ── 12. Odds and ends found in the page-by-page pass ─────────────────── */
+/* .btn-secondary is used by six buttons (Test Case Detail's Close, …) but was
+   never defined, so they rendered as raw browser buttons. Same hairline
+   treatment as .btn-outline. */
+.btn-secondary {
+  align-items: center;
+  background: var(--white);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  color: var(--ib-text);
+  cursor: pointer;
+  display: inline-flex;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 500;
+  gap: 7px;
+  min-height: 36px;
+  padding: 8px 20px;
+  transition: border-color .15s ease, color .15s ease;
+  white-space: nowrap;
+}
+.btn-secondary:hover:not(:disabled) { border-color: var(--ib-red); color: var(--ib-red); }
+.btn-secondary:disabled { opacity: .4; cursor: not-allowed; }
+/* Step tables read like every other table: warm header, not a charcoal bar. */
+.tc-steps-table thead tr,
+.tc-steps-table thead th {
+  background: var(--gray-bg);
+  color: var(--ib-text-2);
+  font-size: 12px;
+}
+.tc-steps-table thead th { border-bottom: 1px solid var(--border); }
+/* Page-header action rows (Knowledge Base has four controls) wrap instead of
+   pushing the page wider than the viewport at ~1024px. */
+.page-header > div[style*="display:flex"] { flex-wrap: wrap; justify-content: flex-end; }
+/* Native checkboxes/radios pick up the one accent instead of browser blue. */
+input[type="checkbox"], input[type="radio"], input[type="range"], progress { accent-color: var(--ib-red); }

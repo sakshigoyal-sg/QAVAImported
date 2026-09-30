@@ -310,7 +310,7 @@ function _rsrRenderManualOnly(candidates) {
             <td>${escapeHtml(c.module)}</td>
             <td>${(c.risk_score * 100).toFixed(0)}%</td>
             <td>${escapeHtml(c.reason)}</td>
-            <td><span class="status-badge" style="background:#f3f4f6;color:var(--ib-text-2);">${escapeHtml(c.reason_not_includable || 'NO_ACTIVE_EXECUTABLE_DEFINITION')}</span></td>
+            <td><span class="status-badge" style="background:#f6f0e6;color:var(--ib-text-2);">${escapeHtml(c.reason_not_includable || 'NO_ACTIVE_EXECUTABLE_DEFINITION')}</span></td>
           </tr>`).join('')}
         </tbody>
       </table>

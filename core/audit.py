@@ -103,6 +103,15 @@ class AuditEvent(str, Enum):
     OTM_SCENARIO_LIBRARY_ROLLED_BACK   = "otm_scenario_library_rolled_back"
     OTM_SCENARIO_LIBRARY_JOURNEY_DRAFT_SAVED = "otm_scenario_library_journey_draft_saved"
 
+    # Quarterly Release Cycle pilot (2026-09-27, core/release_cycle.py) —
+    # opt-in decisions are also append-only in their own table
+    # (release_opt_in_decisions); this audit row is the cross-feature
+    # record every other audited action already gets, not a substitute
+    # for that table's own history.
+    RELEASE_CYCLE_DATES_CONFIRMED = "release_cycle_dates_confirmed"
+    RELEASE_CYCLE_OPT_IN_DECISION = "release_cycle_opt_in_decision"
+    RELEASE_CYCLE_SIGN_OFF        = "release_cycle_sign_off"
+
 
 def audit_log(
     event: AuditEvent,

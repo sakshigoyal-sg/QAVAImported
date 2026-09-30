@@ -348,8 +348,8 @@ _LC_BASE = _LC_BASE_T.replace("{_LC_MORE}", _LC_MORE)
 def lifecycle_diagram():
     return f"""<section class="lc-section" id="lifecycle">
   <div class="lc-inner">
-    <h2 class="lc-title">One connected lifecycle, five stages</h2>
-    <p class="lc-sub">Implement, test, release, adopt and assure: one platform, one Oracle Fusion context, agents working across every stage.</p>
+    <h2 class="lc-title">A team of AI agents, one for every stage</h2>
+    <p class="lc-sub">Implement, test, release, adopt and assure. Each stage has its own agents, they share one Oracle Fusion context and pass work to each other, and your team signs off at every step.</p>
     <div class="iba">
       {_LC_SVG}
       {_LC_BASE}
@@ -371,7 +371,7 @@ def lifecycle_diagram():
 #
 # Differences from the export, on purpose:
 #   - Stats: the export's 30% / 70% / 3 days / 1.5 days are replaced with the
-#     figures used everywhere else on the site (60% testing effort, 70%
+#     figures used everywhere else on the site (70% testing effort, 70%
 #     release impact review, 85% FDD draft), so this section doesn't
 #     contradict the stats panel directly below it or the methodology page.
 #     Implementation carries 30% faster implementation cycles (direct
@@ -383,29 +383,33 @@ def lifecycle_diagram():
 #     so it reads correctly without JavaScript.
 PRODUCT_SOLUTIONS = [
     dict(tab="Implementation Assurance",
-         headline="One connected platform across your whole implementation",
-         body="Requirements, configuration, testing and estimation share one Oracle taxonomy and hand off to each other automatically.",
+         headline="Agents that know what changed, where, and what it could break",
+         body="When a requirement or a configuration workbook changes, agents trace it through the FDD, the setup and the tests that depend on it, and flag what is likely to fail before SIT finds it. Your leads decide what happens next.",
+         agents=("Requirements agent", "Configuration review agent", "Estimation agent"),
          stat=("30%", "faster implementation cycles"),
          video="assets/videos/implementation-assurance.html", dur=20,
          cap="",
          href="implementation/"),
     dict(tab="Fusion Testing",
-         headline="Agent assisted test automation, SIT to hypercare",
-         body="Reusable scripts, overnight end to end runs, and broken steps fixed and held for your review after every update.",
-         stat=("60%", "less testing effort"),
+         headline="Agentic test automation, SIT to hypercare",
+         body="Reusable scripts from the library, overnight end to end runs, and a proposed fix whenever a screen changes. Nothing is changed until someone on your team approves it.",
+         agents=("Test design agent", "Execution agent", "Triage agent"),
+         stat=("70%", "less testing effort"),
          video="assets/videos/fusion-testing.html", dur=26,
          cap="",
          href="implementation-testing/"),
     dict(tab="Quarterly Release Validation",
          headline="Every quarterly update, ready before Production",
-         body="Agents sort mandatory from optional changes, test what matters first and flag what is worth adopting, for your team to sign off.",
+         body="Generative AI reads Oracle's readiness document and separates mandatory from opt in changes. Risk is ranked against the modules you run, and a regression suite is built for your team to approve.",
+         agents=("Release reading agent", "Impact agent", "Regression planning agent"),
          stat=("70%", "faster release impact review"),
          video="assets/videos/release-validation.html", dur=20,
          cap="",
          href="release-validation/"),
     dict(tab="FDD Generation",
          headline="From workshop notes to a traced FDD",
-         body="Upload transcripts, requirement sheets and notes. An agent drafts every section on your template, cited to its source, for your SME to review.",
+         body="Upload transcripts, requirement sheets and notes. A first draft of every section lands on your template, each line linked to where it came from, ready for your SME to review.",
+         agents=("Drafting agent", "Source check agent"),
          stat=("85%", "faster first FDD draft"),
          video="assets/videos/fdd-generation.html", dur=20,
          cap="",
@@ -429,11 +433,13 @@ def product_tabs(depth, rel, ver):
             f'<iframe class="ibs-frame{" is-active" if on else ""}" '
             f'src="{r}{s["video"]}?v={ver}" title="{s["tab"]} animation" tabindex="-1" aria-hidden="true" '
             f'loading="lazy" scrolling="no"></iframe>')
+        agents_html = "".join(f'<span class="ibs-agent">{a}</span>' for a in s["agents"])
         infos.append(f"""<div class="ibs-info" id="ibs-info-{i}" role="tabpanel" aria-labelledby="ibs-tab-{i}"{"" if on else " hidden"}>
         <h3>{s["headline"]}</h3>
         <p>{s["body"]}</p>
         <div class="ibs-stat"><b>{s["stat"][0]}</b><span>{s["stat"][1]}</span></div>
         <div class="ibs-cta"><a href="{r}{s["href"]}" aria-label="Explore {s["tab"]}">Explore{arrow}</a></div>
+        <div class="ibs-agents"><span class="ibs-agents-h">{LINE_ICONS["sparkle"]}Agents on this</span>{agents_html}</div>
         {f'<p class="ibs-cap">{s["cap"]}</p>' if s["cap"] else ""}
       </div>""")
     return f"""<div class="ibs" data-ibs>
@@ -610,7 +616,7 @@ def build_all(g):
 
 <section class="offer-zone hub-product" id="product">
   <div class="section-inner">
-    {zone("The product", "One platform, connected end to end", "Implementation, testing, quarterly releases and FDDs, each shown as a short walkthrough.")}
+    <div class="zone-head"><span class="ai-chip">{LINE_ICONS["sparkle"]}Agentic AI</span><h2>One platform, connected end to end</h2><p>Generative AI and agents across implementation, testing, quarterly releases and FDDs, each shown in a short walkthrough.</p></div>
     {product_tabs(0, g["rel"], g["CSS_VERSION"])}
   </div>
 </section>
@@ -624,7 +630,7 @@ def build_all(g):
 <!-- Hub stats: a contained red panel with four outcomes. -->
 <section class="stats-strip">
   <div class="stats-panel">
-    <div class="ss-item"><div class="ss-num">60%</div><div class="ss-label">less testing effort across an Oracle Fusion implementation</div></div>
+    <div class="ss-item"><div class="ss-num">70%</div><div class="ss-label">less testing effort across an Oracle Fusion implementation</div></div>
     <div class="ss-item"><div class="ss-num">70%</div><div class="ss-label">faster impact review of each quarterly Oracle release</div></div>
     <div class="ss-item"><div class="ss-num">85%</div><div class="ss-label">faster first draft of a functional design document</div></div>
     <div class="ss-item"><div class="ss-num">1,077</div><div class="ss-label">Oracle business processes mapped before your project starts</div></div>
@@ -692,7 +698,7 @@ def build_all(g):
         dict(id="test-automate", icon="play", name="Test &amp; Automate",
              title="Coverage planned, scripts pulled from the library first",
              desc="Coverage is planned against your configured modules from the same taxonomy the FDD used. Matching scripts come from the automation library before anything is generated, and the suite runs unattended overnight.",
-             stat=("60%", "overall testing effort reduction"),
+             stat=("70%", "overall testing effort reduction"),
              media="../assets/product-implementation-view.png",
              cap=""),
         dict(id="estimation", icon="chart", name="Estimate &amp; Plan",
@@ -964,7 +970,7 @@ def build_all(g):
       <div class="rail-left">
         <h2>From the testing phase through to <strong>hypercare</strong></h2>
         <div class="rail-stat" style="margin-bottom:24px;">
-          <div class="num">60%</div>
+          <div class="num">70%</div>
           <div class="label">overall testing effort reduction</div>
         </div>
         {library_proof_strip()}
@@ -1472,8 +1478,8 @@ def build_all(g):
     # numbers, no invented region, counts or incidents.
     case_studies = [
         case_study(
-            "Faster implementation",
-            "How a leading consumer goods manufacturer took a Fusion rollout across three pillars from 8 months to 5",
+            "AI assisted implementation",
+            "How a consumer goods manufacturer took a three pillar Fusion rollout from 8 months to 5",
             "A fixed go live date, three pillars and a testing plan the steering committee already thought was too tight. Here is how the team got there with time to spare.",
             "Oracle Fusion Cloud (Financials, Procurement, Supply Chain)",
             "North America",
@@ -1490,8 +1496,8 @@ def build_all(g):
              "IT Program Director", "Leading consumer goods manufacturer, Fusion ERP rollout"),
         ),
         case_study(
-            "Testing effort &amp; failure prevention",
-            "How a leading building products distributor cut regression effort 60% and caught a shipping defect before it shipped",
+            "Agentic regression",
+            "How agents took over regression for a building products distributor, cut the effort 60% and caught a shipping defect first",
             "Every release used to mean ten weeks of the same manual regression. Now it runs overnight, and it found a problem a person walking through screens would most likely have missed.",
             "Oracle Fusion SCM + Order Management",
             "Europe",
@@ -1508,8 +1514,8 @@ def build_all(g):
              "QA Director", "Leading building products distributor, Fusion SCM and Order Management"),
         ),
         case_study(
-            "Quarterly release",
-            "How a leading contract manufacturing group closed a gap of 3 to 4 months to its biggest competitor",
+            "Oracle AI adoption",
+            "How a contract manufacturing group now adopts Oracle's new AI features in the quarter they ship",
             "They run the same Oracle stack as their largest competitor, and they kept watching that competitor use new features months earlier. Now they adopt them in the quarter they ship.",
             "Oracle Fusion SCM, Order Management, Procurement",
             "Two continents (APAC + North America)",
@@ -1545,7 +1551,7 @@ def build_all(g):
         ),
         case_study(
             "Regression across HCM and ERP",
-            "How a leading BFSI group cut full Fusion regression from 11 weeks to about 4, and kept it there",
+            "How a BFSI group cut full HCM and ERP regression from 11 weeks to about 4, and kept it there",
             "For a regulated financial group, testing everything is not optional. The question was how to do it without it taking most of every quarter.",
             "Oracle Fusion HCM + ERP",
             None,
@@ -1563,7 +1569,7 @@ def build_all(g):
         ),
         case_study(
             "Release impact, known early",
-            "How a public sector agency learned what each Oracle release changes before release planning starts",
+            "How a public sector agency uses generative AI to read each Oracle release before planning starts",
             "They used to find out how big a release really was once the plan was already agreed. Now they know before the planning meeting.",
             "Oracle Fusion Financials, Procurement, HCM",
             None,
@@ -1602,7 +1608,7 @@ def build_all(g):
     body = page_head(
         "Case Studies",
         "Six Oracle Fusion engagements, start to finish",
-        "Faster implementation, fewer surprises in testing, and staying current on every quarterly release. Each one is grounded in a challenge, a solution and a result you can check the arithmetic on.",
+        "Faster implementations, fewer surprises in testing and Oracle's new AI features adopted sooner. Each one covers the challenge, the work and the result, with arithmetic you can check.",
         "") + f"""
 <section class="offer-zone case-studies-list">
   <div class="section-inner">

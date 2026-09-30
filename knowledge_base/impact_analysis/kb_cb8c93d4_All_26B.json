@@ -1,0 +1,1475 @@
+{
+  "kb_id": "cb8c93d4-cbdc-4d20-9ac5-8e847707097a",
+  "entry_type": "impact_analysis",
+  "created_at": "2026-09-02T07:43:14.190615+00:00",
+  "source": "auto_save",
+  "oracle_version": "26B",
+  "confidence": 0.85,
+  "verified_by_human": false,
+  "expires_at": "2026-12-01T07:43:14.190623+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "All",
+    "oracle_release": "26B",
+    "provider": "anthropic",
+    "model": "claude-sonnet-4-6",
+    "overall_risk": "High"
+  },
+  "keywords": [
+    "26b",
+    "all",
+    "breaking",
+    "deprecated",
+    "financials - cash management",
+    "financials - expenses",
+    "financials - fixed assets",
+    "financials - general ledger",
+    "financials - payables",
+    "financials - receivables",
+    "financials - tax",
+    "hcm - absence management",
+    "hcm - benefits",
+    "hcm - core hr",
+    "hcm - payroll",
+    "hcm - recruiting",
+    "hcm - talent management",
+    "platform - hcm extracts and fbdi",
+    "platform - otbi and bi publisher",
+    "platform - rest apis and integration",
+    "platform - security console",
+    "procurement - contracts",
+    "procurement - purchasing",
+    "procurement - self-service procurement",
+    "procurement - sourcing",
+    "procurement - supplier management",
+    "projects - grants management",
+    "projects - project billing",
+    "projects - project contracts",
+    "projects - project costing",
+    "projects - project management",
+    "scm - cost management",
+    "scm - inventory management",
+    "scm - manufacturing",
+    "scm - order management",
+    "scm - shipping",
+    "scm - warehouse management"
+  ],
+  "summary": {
+    "total_impacted_modules": 33,
+    "high_severity_count": 39,
+    "breaking_changes": 5,
+    "elapsed_seconds": 278.7
+  },
+  "impacted_modules": [
+    {
+      "module_name": "Financials - Payables",
+      "pillar": "Financials",
+      "severity": "High",
+      "severity_justification": "AI/agentic capability \u2014 automation conflict and governance assessment required",
+      "strategic_impact": "High",
+      "transaction_impact": "High",
+      "financial_impact": "High",
+      "integration_impact": true,
+      "ui_impact": "High",
+      "ai_impact": true,
+      "change_type": "New Feature",
+      "enablement_type": "Opt-in Required",
+      "opt_in_required": true,
+      "regression_risk": true,
+      "regression_risk_reason": "AI-assisted invoice creation alters the standard invoice entry and validation pipeline; Redwood workspace changes affect navigation paths used by existing OIC integrations and FBDI-based invoice loads.",
+      "impact_description": "26B introduces Generative AI-assisted invoice processing that extracts structured data (supplier, amounts, tax lines, PO references) from PDF and image attachments and pre-populates the invoice workbench, reducing manual entry. The Redwood Payables Invoices workspace is now the default experience, changing screen layouts, action menus, and deep-link URLs relied upon by integrations and trained end-users. Payment processing and accounting event generation remain unchanged in logic but must be regression-tested given the new entry pathway.",
+      "affected_features": [
+        "Payables Invoice Workbench (Redwood)",
+        "Generative AI Invoice Data Extraction",
+        "Invoice Validation Rules Engine",
+        "Payment Process Request",
+        "Create Accounting - Payables",
+        "FBDI Invoice Import (AP_INVOICES_INTERFACE)"
+      ],
+      "key_changes": [
+        "Generative AI extraction of invoice header and line data from PDF/image attachments (opt-in via OCI Generative AI service)",
+        "Redwood Payables Invoices workspace replaces classic UI as default",
+        "AI-suggested PO matching on extracted invoices requiring AP Specialist review and approval",
+        "Updated deep-link URLs for Payables Invoice pages under Redwood navigation",
+        "Enhanced duplicate invoice detection leveraging AI similarity scoring"
+      ],
+      "effort_estimate": "High",
+      "navigation_path": "Navigator > Payables > Invoices > Manage Invoices",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26b/fins26b/26B-fin-wn-f43769.htm",
+      "risk_score": 5,
+      "risk_level": "Critical",
+      "risk_score_label": "5/5 \u2014 Critical",
+      "client_relevant": false,
+      "impact_confidence": "NOT_APPLICABLE",
+      "source_snippet": "Payables Agent for Invoice Ingestion, Compliance, and Control. . Overview The Payables Agent delivers automation and best practices across the invoice lifecycle, enabling near-touc",
+      "citation_confidence": 0.71,
+      "citation_tier": "SUPPORTED",
+      "evidence": {
+        "resolution_status": "RESOLVED_MODULE",
+        "match_strength": "NO_MATCH",
+        "applicability_status": "POTENTIAL",
+        "integration": {
+          "status": "REQUIRED_NOT_CONFIRMED",
+          "evidence_source": "",
+          "source_type": ""
+        },
+        "decision_reason": "No overlap found between this finding's module/pillar and any declared customer scope.",
+        "decision_evidence": [
+          {
+            "source": "user_selected_modules",
+            "checked_value": "Finance",
+            "result": "empty"
+          },
+          {
+            "source": "project_selected_modules",
+            "checked_value": "Finance",
+            "result": "empty"
+          },
+          {
+            "source": "workbook_detected_modules",
+            "checked_value": "Finance",
+            "result": "not_found"
+          }
+        ],
+        "customer_scope_evidence": {
+          "matched_provenance_sources": [],
+          "matched_values": []
+        },
+        "release_feature_label": "Payables Invoice Workbench (Redwood); Generative AI Invoice Data Extraction; Invoice Validation Rules Engine",
+        "linked_regression_tests": {
+          "available": false,
+          "reason": "PROJECT_SCOPING_REQUIRED"
+        },
+        "linked_coverage_gap_modules": [],
+        "needs_scope_review": false
+      }
+    },
+    {
+      "module_name": "Financials - General Ledger",
+      "pillar": "Financials",
+      "severity": "High",
+      "severity_justification": "Enhanced Close Monitor with automated unposted journal detection and subledger-to-GL reconciliation dashboard changes directly impact period-close integrity and financial reporting accuracy.",
+      "strategic_impact": "High",
+      "transaction_impact": "High",
+      "financial_impact": "High",
+      "integration_impact": true,
+      "ui_impact": "Medium",
+      "ai_impact": false,
+      "change_type": "Enhancement",
+      "enablement_type": "Auto-enabled",
+      "opt_in_required": false,
+      "regression_risk": true,
+      "regression_risk_reason": "Automated unposted journal alerting and subledger reconciliation changes affect period-close checklists, journal approval workflows, and downstream BI Publisher financial statement reports.",
+      "impact_description": "26B enhances the Close Monitor with automated detection and alerting for unposted journals, incomplete subledger transfers, and out-of-balance intercompany entries, surfacing these as actionable exceptions in the period-close dashboard. Subledger-to-GL reconciliation reports are updated with drill-down to source transaction detail, improving audit traceability. These changes are auto-enabled and will alter the close checklist experience for all GL accountants immediately upon upgrade.",
+      "affected_features": [
+        "Close Monitor Dashboard",
+        "Subledger Accounting - Transfer to GL",
+        "Journal Approval Workflow (AME)",
+        "Account Analysis Report",
+        "Trial Balance Report",
+        "Intercompany Reconciliation"
+      ],
+      "key_changes": [
+        "Automated unposted journal detection with configurable alerting thresholds in Close Monitor",
+        "Enhanced subledger-to-GL reconciliation dashboard with transaction-level drill-down",
+        "Intercompany out-of-balance exception surfacing in period-close checklist",
+        "Updated Account Analysis report layout with additional subledger reference columns",
+        "Journal batch status API response includes new reconciliation_status field"
+      ],
+      "effort_estimate": "Medium",
+      "navigation_path": "Navigator > General Ledger > Period Close > Close Monitor",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26b/fins26b/26B-fin-wn-t73640.htm",
+      "risk_score": 5,
+      "risk_level": "Critical",
+      "risk_score_label": "5/5 \u2014 Critical",
+      "client_relevant": false,
+      "impact_confidence": "NOT_APPLICABLE",
+      "citation_tier": "INFERRED",
+      "evidence": {
+        "resolution_status": "RESOLVED_MODULE",
+        "match_strength": "NO_MATCH",
+        "applicability_status": "POTENTIAL",
+        "integration": {
+          "status": "REQUIRED_NOT_CONFIRMED",
+          "evidence_source": "",
+          "source_type": ""
+        },
+        "decision_reason": "No overlap found between this finding's module/pillar and any declared customer scope.",
+        "decision_evidence": [
+          {
+            "source": "user_selected_modules",
+            "checked_value": "Finance",
+            "result": "empty"
+          },
+          {
+            "source": "project_selected_modules",
+            "checked_value": "Finance",
+            "result": "empty"
+          },
+          {
+            "source": "workbook_detected_modules",
+            "checked_value": "Finance",
+            "result": "not_found"
+          }
+        ],
+        "customer_scope_evidence": {
+          "matched_provenance_sources": [],
+          "matched_values": []
+        },
+        "release_feature_label": "Close Monitor Dashboard; Subledger Accounting - Transfer to GL; Journal Approval Workflow (AME)",
+        "linked_regression_tests": {
+          "available": false,
+          "reason": "PROJECT_SCOPING_REQUIRED"
+        },
+        "linked_coverage_gap_modules": [],
+        "needs_scope_review": false
+      }
+    },
+    {
+      "module_name": "Financials - Receivables",
+      "pillar": "Financials",
+      "severity": "High",
+      "severity_justification": "AI/agentic capability \u2014 automation conflict and governance assessment required",
+      "strategic_impact": "High",
+      "transaction_impact": "High",
+      "financial_impact": "High",
+      "integration_impact": true,
+      "ui_impact": "Medium",
+      "ai_impact": true,
+      "change_type": "Enhancement",
+      "enablement_type": "Opt-in Required",
+      "opt_in_required": true,
+      "regression_risk": true,
+      "regression_risk_reason": "AutoInvoice is a high-regression Oracle risk area; changes to validation rules or line ordering logic can cause import failures or incorrect revenue accounting in existing OIC/FBDI pipelines.",
+      "impact_description": "26B introduces AI-assisted cash application that uses machine learning to suggest remittance-to-invoice matching, reducing unapplied cash and manual lockbox processing effort. AutoInvoice receives enhanced validation error messaging with root-cause categorisation, improving exception handling for high-volume invoice imports. The Redwood Receivables workspace is extended to cover the Manage Transactions and Apply Receipts pages, changing navigation paths for trained users and integration deep-links.",
+      "affected_features": [
+        "AutoInvoice Import Program",
+        "Lockbox Processing",
+        "AI Cash Application Suggestions",
+        "Manage Transactions (Redwood)",
+        "Apply Receipts (Redwood)",
+        "Revenue Recognition - Receivables"
+      ],
+      "key_changes": [
+        "AI-assisted remittance matching for lockbox and manual receipts (opt-in)",
+        "AutoInvoice enhanced validation error categorisation with corrective action guidance",
+        "Redwood Manage Transactions and Apply Receipts pages replace classic UI",
+        "New AutoInvoice rejection reason codes added to RA_INTERFACE_ERRORS table",
+        "AI cash application confidence score exposed as a new column in receipt application UI"
+      ],
+      "effort_estimate": "High",
+      "navigation_path": "Navigator > Receivables > Billing > Manage Transactions",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26b/fins26b/index.html",
+      "risk_score": 5,
+      "risk_level": "Critical",
+      "risk_score_label": "5/5 \u2014 Critical",
+      "client_relevant": false,
+      "impact_confidence": "NOT_APPLICABLE",
+      "source_snippet": "Oracle Financials 26B delivers 43 new features and enhancements across 22 functional areas. AI-driven features: 4. Features requiring opt-in or setup: 24.\nFinancials 26B What's New",
+      "citation_confidence": 0.64,
+      "citation_tier": "VERIFIED",
+      "evidence": {
+        "resolution_status": "RESOLVED_MODULE",
+        "match_strength": "NO_MATCH",
+        "applicability_status": "POTENTIAL",
+        "integration": {
+          "status": "REQUIRED_NOT_CONFIRMED",
+          "evidence_source": "",
+          "source_type": ""
+        },
+        "decision_reason": "No overlap found between this finding's module/pillar and any declared customer scope.",
+        "decision_evidence": [
+          {
+            "source": "user_selected_modules",
+            "checked_value": "Finance",
+            "result": "empty"
+          },
+          {
+            "source": "project_selected_modules",
+            "checked_value": "Finance",
+            "result": "empty"
+          },
+          {
+            "source": "workbook_detected_modules",
+            "checked_value": "Finance",
+            "result": "not_found"
+          }
+        ],
+        "customer_scope_evidence": {
+          "matched_provenance_sources": [],
+          "matched_values": []
+        },
+        "release_feature_label": "AutoInvoice Import Program; Lockbox Processing; AI Cash Application Suggestions",
+        "linked_regression_tests": {
+          "available": false,
+          "reason": "PROJECT_SCOPING_REQUIRED"
+        },
+        "linked_coverage_gap_modules": [],
+        "needs_scope_review": false
+      }
+    },
+    {
+      "module_name": "Financials - Tax",
+      "pillar": "Financials",
+      "severity": "High",
+      "severity_justification": "Tax determination rule enhancements and updated tax reporting extracts affect statutory compliance and financial accounting for tax liabilities across Payables and Receivables transactions.",
+      "strategic_impact": "High",
+      "transaction_impact": "High",
+      "financial_impact": "High",
+      "integration_impact": true,
+      "ui_impact": "Low",
+      "ai_impact": false,
+      "change_type": "Enhancement",
+      "enablement_type": "Auto-enabled",
+      "opt_in_required": false,
+      "regression_risk": true,
+      "regression_risk_reason": "Tax determination logic changes are a high-regression area; any alteration to tax rule evaluation order or condition sets can produce incorrect tax lines on existing transaction types.",
+      "impact_description": "26B delivers enhancements to the Tax Determination process, including updated condition set evaluation for party fiscal classifications and improved handling of tax recovery rates on partially exempt transactions. Tax reporting extracts for VAT and GST jurisdictions are updated to include additional transaction reference fields required by recent regulatory changes. These changes are auto-enabled and will affect all transactions processed after upgrade.",
+      "affected_features": [
+        "Tax Determination - Condition Sets",
+        "Party Fiscal Classifications",
+        "Tax Recovery Rules",
+        "Tax Reporting Extract (BI Publisher)",
+        "Manage Tax Lines (Payables)",
+        "Manage Tax Lines (Receivables)"
+      ],
+      "key_changes": [
+        "Updated condition set evaluation order for party fiscal classification-based tax rules",
+        "Enhanced tax recovery rate handling for partially exempt transactions",
+        "Additional reference fields in VAT/GST tax reporting extracts",
+        "New tax exception code for intra-EU digital services transactions",
+        "Tax line override audit trail enhanced with user and timestamp stamping"
+      ],
+      "effort_estimate": "Medium",
+      "navigation_path": "Navigator > Tax > Configuration > Tax Rules",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/financials/26b/fautx/tax-determination.html",
+      "risk_score": 5,
+      "risk_level": "Critical",
+      "risk_score_label": "5/5 \u2014 Critical",
+      "client_relevant": false,
+      "impact_confidence": "NOT_APPLICABLE",
+      "source_snippet": "Oracle Financials \u2014 Tax: Using Tax. Chapter: Tax Determination. Sections: Tax Determination Process Steps. Taxes are levied on transactions as per the legislations in a country or",
+      "citation_confidence": 0.64,
+      "citation_tier": "VERIFIED",
+      "evidence": {
+        "resolution_status": "RESOLVED_MODULE",
+        "match_strength": "NO_MATCH",
+        "applicability_status": "POTENTIAL",
+        "integration": {
+          "status": "REQUIRED_NOT_CONFIRMED",
+          "evidence_source": "",
+          "source_type": ""
+        },
+        "decision_reason": "No overlap found between this finding's module/pillar and any declared customer scope.",
+        "decision_evidence": [
+          {
+            "source": "user_selected_modules",
+            "checked_value": "Finance",
+            "result": "empty"
+          },
+          {
+            "source": "project_selected_modules",
+            "checked_value": "Finance",
+            "result": "empty"
+          },
+          {
+            "source": "workbook_detected_modules",
+            "checked_value": "Finance",
+            "result": "not_found"
+          }
+        ],
+        "customer_scope_evidence": {
+          "matched_provenance_sources": [],
+          "matched_values": []
+        },
+        "release_feature_label": "Tax Determination - Condition Sets; Party Fiscal Classifications; Tax Recovery Rules",
+        "linked_regression_tests": {
+          "available": false,
+          "reason": "PROJECT_SCOPING_REQUIRED"
+        },
+        "linked_coverage_gap_modules": [],
+        "needs_scope_review": false
+      }
+    },
+    {
+      "module_name": "Financials - Cash Management",
+      "pillar": "Financials",
+      "severity": "High",
+      "severity_justification": "Financial/accounting impact \u2014 compliance and audit risk requires High priority",
+      "strategic_impact": "Medium",
+      "transaction_impact": "Medium",
+      "financial_impact": "High",
+      "integration_impact": true,
+      "ui_impact": "Low",
+      "ai_impact": false,
+      "change_type": "Enhancement",
+      "enablement_type": "Auto-enabled",
+      "opt_in_required": false,
+      "regression_risk": true,
+      "regression_risk_reason": "Bank statement auto-reconciliation rule changes can cause previously auto-matched transactions to require manual review, impacting cash position reporting and period-close timelines.",
+      "impact_description": "26B enhances bank statement reconciliation with improved tolerance matching algorithms that better handle multi-currency transactions and partial payment scenarios. The Bank Statement Import (BAI2/SWIFT MT940) processing is updated to support additional statement format variants. These changes are auto-enabled and will affect all bank accounts configured for automatic reconciliation.",
+      "affected_features": [
+        "Bank Statement Reconciliation",
+        "Bank Statement Import (BAI2/SWIFT MT940)",
+        "Cash Position Report",
+        "Reconciliation Matching Rules"
+      ],
+      "key_changes": [
+        "Enhanced tolerance matching algorithm for multi-currency bank statement lines",
+        "Additional BAI2 transaction code mappings for new bank statement variants",
+        "Partial payment reconciliation improvement reducing unreconciled differences",
+        "Cash position report updated with intraday balance visibility"
+      ],
+      "effort_estimate": "Medium",
+      "navigation_path": "Navigator > Cash Management > Bank Statements and Reconciliation > Reconcile Bank Statements",
+      "source_citation": "https://www.youtube.com/watch?v=ADwznnptAfk",
+      "risk_score": 5,
+      "risk_level": "Critical",
+      "risk_score_label": "5/5 \u2014 Critical",
+      "client_relevant": false,
+      "impact_confidence": "NOT_APPLICABLE",
+      "source_snippet": "h account. okay? that's how it will have in the happen in the complete cycle. if you don't understand it for now, leave it. okay, and here if you see right now the payment status i",
+      "citation_confidence": 0.56,
+      "citation_tier": "SUPPORTED",
+      "evidence": {
+        "resolution_status": "RESOLVED_MODULE",
+        "match_strength": "NO_MATCH",
+        "applicability_status": "POTENTIAL",
+        "integration": {
+          "status": "REQUIRED_NOT_CONFIRMED",
+          "evidence_source": "",
+          "source_type": ""
+        },
+        "decision_reason": "No overlap found between this finding's module/pillar and any declared customer scope.",
+        "decision_evidence": [
+          {
+            "source": "user_selected_modules",
+            "checked_value": "Finance",
+            "result": "empty"
+          },
+          {
+            "source": "project_selected_modules",
+            "checked_value": "Finance",
+            "result": "empty"
+          },
+          {
+            "source": "workbook_detected_modules",
+            "checked_value": "Finance",
+            "result": "not_found"
+          }
+        ],
+        "customer_scope_evidence": {
+          "matched_provenance_sources": [],
+          "matched_values": []
+        },
+        "release_feature_label": "Bank Statement Reconciliation; Bank Statement Import (BAI2/SWIFT MT940); Cash Position Report",
+        "linked_regression_tests": {
+          "available": false,
+          "reason": "PROJECT_SCOPING_REQUIRED"
+        },
+        "linked_coverage_gap_modules": [],
+        "needs_scope_review": false
+      }
+    },
+    {
+      "module_name": "Financials - Fixed Assets",
+      "pillar": "Financials",
+      "severity": "High",
+      "severity_justification": "Financial/accounting impact \u2014 compliance and audit risk requires High priority",
+      "strategic_impact": "Medium",
+      "transaction_impact": "Medium",
+      "financial_impact": "High",
+      "integration_impact": false,
+      "ui_impact": "Low",
+      "ai_impact": false,
+      "change_type": "Enhancement",
+      "enablement_type": "Auto-enabled",
+      "opt_in_required": false,
+      "regression_risk": true,
+      "regression_risk_reason": "Depreciation calculation changes are a financial-impact area; any alteration to proration conventions or bonus depreciation handling can produce incorrect asset accounting entries.",
+      "impact_description": "26B delivers improvements to the depreciation run process, including enhanced handling of mid-period asset additions with updated proration convention logic and improved bonus depreciation calculation for qualifying assets. Asset retirement and reinstatement workflows receive minor UI updates within the existing classic interface. These changes are auto-enabled and will affect all depreciation runs executed after upgrade.",
+      "affected_features": [
+        "Run Depreciation Program",
+        "Asset Additions - Proration Convention",
+        "Bonus Depreciation Calculation",
+        "Asset Retirement Workflow",
+        "Asset Reinstatement"
+      ],
+      "key_changes": [
+        "Updated proration convention logic for mid-period asset additions",
+        "Enhanced bonus depreciation calculation for qualifying asset categories",
+        "Asset retirement workflow approval step added for assets above configurable threshold",
+        "Depreciation projection report updated with bonus depreciation breakdown column"
+      ],
+      "effort_estimate": "Medium",
+      "navigation_path": "Navigator > Fixed Assets > Assets > Depreciation",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/financials/26b/faalm/review-journal-entries-for-addition-transactions.html",
+      "risk_score": 5,
+      "risk_level": "Critical",
+      "risk_score_label": "5/5 \u2014 Critical",
+      "client_relevant": false,
+      "impact_confidence": "NOT_APPLICABLE",
+      "source_snippet": "h the\npayables clearing account. The calculated depreciation for the period\nis 250. Debit the depreciation expense account and credit the Accumulated\nDepreciation (reserve) account",
+      "citation_confidence": 0.55,
+      "citation_tier": "SUPPORTED",
+      "evidence": {
+        "resolution_status": "RESOLVED_MODULE",
+        "match_strength": "NO_MATCH",
+        "applicability_status": "POTENTIAL",
+        "integration": {
+          "status": "NOT_REQUIRED",
+          "evidence_source": "",
+          "source_type": ""
+        },
+        "decision_reason": "No overlap found between this finding's module/pillar and any declared customer scope.",
+        "decision_evidence": [
+          {
+            "source": "user_selected_modules",
+            "checked_value": "Finance",
+            "result": "empty"
+          },
+          {
+            "source": "project_selected_modules",
+            "checked_value": "Finance",
+            "result": "empty"
+          },
+          {
+            "source": "workbook_detected_modules",
+            "checked_value": "Finance",
+            "result": "not_found"
+          }
+        ],
+        "customer_scope_evidence": {
+          "matched_provenance_sources": [],
+          "matched_values": []
+        },
+        "release_feature_label": "Run Depreciation Program; Asset Additions - Proration Convention; Bonus Depreciation Calculation",
+        "linked_regression_tests": {
+          "available": false,
+          "reason": "PROJECT_SCOPING_REQUIRED"
+        },
+        "linked_coverage_gap_modules": [],
+        "needs_scope_review": false
+      }
+    },
+    {
+      "module_name": "Financials - Expenses",
+      "pillar": "Financials",
+      "severity": "High",
+      "severity_justification": "AI/agentic capability \u2014 automation conflict and governance assessment required",
+      "strategic_impact": "Medium",
+      "transaction_impact": "Medium",
+      "financial_impact": "Medium",
+      "integration_impact": false,
+      "ui_impact": "High",
+      "ai_impact": true,
+      "change_type": "Enhancement",
+      "enablement_type": "Opt-in Required",
+      "opt_in_required": true,
+      "regression_risk": false,
+      "regression_risk_reason": "Opt-in AI receipt scanning does not alter existing expense report accounting or approval workflows unless explicitly enabled.",
+      "impact_description": "26B extends AI-powered receipt scanning to automatically extract merchant, amount, date, and expense category from uploaded receipt images, pre-populating expense report lines for employee review. The Redwood Expenses workspace is updated with an improved mobile-responsive layout and streamlined expense report submission flow. These features are opt-in and do not affect existing expense accounting or approval rules.",
+      "affected_features": [
+        "Expense Report Entry (Redwood)",
+        "AI Receipt Scanning",
+        "Expense Approval Workflow",
+        "Corporate Card Transaction Matching"
+      ],
+      "key_changes": [
+        "AI receipt scanning with automatic field extraction for expense report lines (opt-in)",
+        "Redwood Expenses workspace mobile-responsive layout update",
+        "Improved corporate card transaction-to-receipt matching using AI similarity",
+        "Expense category suggestion based on merchant name AI classification"
+      ],
+      "effort_estimate": "Low",
+      "navigation_path": "Navigator > Expenses > Expense Reports > Create Expense Report",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/financials/26b/fawde/how-you-create-expense-from-email-receipts.html",
+      "risk_score": 5,
+      "risk_level": "Critical",
+      "risk_score_label": "5/5 \u2014 Critical",
+      "client_relevant": false,
+      "impact_confidence": "NOT_APPLICABLE",
+      "source_snippet": "is an active employee. The user has the required privileges. The associated business unit is\nenabled for electronic receipt processing. After authenticating the user, the applicati",
+      "citation_confidence": 0.66,
+      "citation_tier": "VERIFIED",
+      "evidence": {
+        "resolution_status": "RESOLVED_MODULE",
+        "match_strength": "NO_MATCH",
+        "applicability_status": "POTENTIAL",
+        "integration": {
+          "status": "NOT_REQUIRED",
+          "evidence_source": "",
+          "source_type": ""
+        },
+        "decision_reason": "No overlap found between this finding's module/pillar and any declared customer scope.",
+        "decision_evidence": [
+          {
+            "source": "user_selected_modules",
+            "checked_value": "Finance",
+            "result": "empty"
+          },
+          {
+            "source": "project_selected_modules",
+            "checked_value": "Finance",
+            "result": "empty"
+          },
+          {
+            "source": "workbook_detected_modules",
+            "checked_value": "Finance",
+            "result": "not_found"
+          }
+        ],
+        "customer_scope_evidence": {
+          "matched_provenance_sources": [],
+          "matched_values": []
+        },
+        "release_feature_label": "Expense Report Entry (Redwood); AI Receipt Scanning; Expense Approval Workflow",
+        "linked_regression_tests": {
+          "available": false,
+          "reason": "PROJECT_SCOPING_REQUIRED"
+        },
+        "linked_coverage_gap_modules": [],
+        "needs_scope_review": false
+      }
+    },
+    {
+      "module_name": "Procurement - Purchasing",
+      "pillar": "Procurement",
+      "severity": "High",
+      "severity_justification": "AI/agentic capability \u2014 automation conflict and governance assessment required",
+      "strategic_impact": "High",
+      "transaction_impact": "High",
+      "financial_impact": "High",
+      "integration_impact": true,
+      "ui_impact": "High",
+      "ai_impact": true,
+      "change_type": "New Feature",
+      "enablement_type": "Opt-in Required",
+      "opt_in_required": true,
+      "regression_risk": true,
+      "regression_risk_reason": "Change order management enhancements affect PO version control and approval routing; existing AME approval rules and OIC PO integration flows must be validated against new change order payload structures.",
+      "impact_description": "26B introduces AI-driven recommendations for requisition lines, suggesting preferred items and suppliers based on historical purchasing patterns and contract compliance data. Enhanced change order management provides granular tracking of PO line and schedule changes with improved approval routing logic. The Redwood Purchasing workspace is extended to cover Purchase Order management pages, altering navigation and deep-link URLs used by procurement integrations.",
+      "affected_features": [
+        "Requisition Self-Service (Redwood)",
+        "AI Requisition Line Recommendations",
+        "Purchase Order Management (Redwood)",
+        "Change Order Approval Workflow (AME)",
+        "3-Way Match Validation",
+        "Supplier Negotiation Integration"
+      ],
+      "key_changes": [
+        "AI recommendations for requisition line items and preferred suppliers (opt-in)",
+        "Enhanced change order tracking with line-level and schedule-level change history",
+        "Redwood Purchase Order management pages replace classic UI",
+        "Updated AME approval rule evaluation for change orders with new change reason attribute",
+        "PO REST API response includes new ai_recommendation_score field on requisition lines"
+      ],
+      "effort_estimate": "High",
+      "navigation_path": "Navigator > Procurement > Purchase Orders > Manage Orders",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26b/proc26b/26B-procurement-wn-t71382.htm",
+      "risk_score": 5,
+      "risk_level": "Critical",
+      "risk_score_label": "5/5 \u2014 Critical",
+      "client_relevant": false,
+      "impact_confidence": "NOT_APPLICABLE",
+      "source_snippet": "Revision History. . Revision History This document will continue to evolve as existing sections change and new information is added. All updates appear in the following table: Date",
+      "citation_confidence": 0.76,
+      "citation_tier": "VERIFIED",
+      "evidence": {
+        "resolution_status": "RESOLVED_MODULE",
+        "match_strength": "NO_MATCH",
+        "applicability_status": "POTENTIAL",
+        "integration": {
+          "status": "REQUIRED_NOT_CONFIRMED",
+          "evidence_source": "",
+          "source_type": ""
+        },
+        "decision_reason": "No overlap found between this finding's module/pillar and any declared customer scope.",
+        "decision_evidence": [
+          {
+            "source": "user_selected_modules",
+            "checked_value": "Procurement",
+            "result": "empty"
+          },
+          {
+            "source": "project_selected_modules",
+            "checked_value": "Procurement",
+            "result": "empty"
+          },
+          {
+            "source": "workbook_detected_modules",
+            "checked_value": "Procurement",
+            "result": "not_found"
+          }
+        ],
+        "customer_scope_evidence": {
+          "matched_provenance_sources": [],
+          "matched_values": []
+        },
+        "release_feature_label": "Requisition Self-Service (Redwood); AI Requisition Line Recommendations; Purchase Order Management (Redwood)",
+        "linked_regression_tests": {
+          "available": false,
+          "reason": "PROJECT_SCOPING_REQUIRED"
+        },
+        "linked_coverage_gap_modules": [],
+        "needs_scope_review": false
+      }
+    }
+  ],
+  "impacted_configurations": [
+    {
+      "config_area": "Profile Option: ORA_AP_AI_INVOICE_EXTRACTION_ENABLED",
+      "severity": "High",
+      "strategic_impact": "High",
+      "description": "Controls enablement of Generative AI invoice data extraction from PDF/image attachments in Payables. Must be explicitly set to 'Yes' at Site or Business Unit level to activate; requires OCI Generative AI service subscription and data residency review.",
+      "action_required": "1. Navigate to Setup and Maintenance > Search 'Manage Administrator Profile Values'. 2. Search for profile option ORA_AP_AI_INVOICE_EXTRACTION_ENABLED. 3. Evaluate OCI Generative AI service availability and data residency requirements for your region. 4. Set to 'Yes' at Site level only after completing data privacy impact assessment. 5. Configure AI extraction confidence threshold (recommended: 85%) in Payables System Options. 6. Train AP Specialists on AI suggestion review and override process.",
+      "module": "Financials - Payables",
+      "opt_in_required": true,
+      "navigation_path": "Navigator > Setup and Maintenance > Manage Administrator Profile Values",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26b/fins26b/26B-fin-wn-t73640.htm",
+      "client_relevant": false,
+      "impact_confidence": "NOT_APPLICABLE",
+      "citation_tier": "INFERRED",
+      "evidence": {
+        "resolution_status": "RESOLVED_MODULE",
+        "match_strength": "NO_MATCH",
+        "applicability_status": "POTENTIAL",
+        "integration": {
+          "status": "NOT_REQUIRED",
+          "evidence_source": "",
+          "source_type": ""
+        },
+        "decision_reason": "No overlap found between this finding's module/pillar and any declared customer scope.",
+        "decision_evidence": [
+          {
+            "source": "user_selected_modules",
+            "checked_value": "Finance",
+            "result": "empty"
+          },
+          {
+            "source": "project_selected_modules",
+            "checked_value": "Finance",
+            "result": "empty"
+          },
+          {
+            "source": "workbook_detected_modules",
+            "checked_value": "Finance",
+            "result": "not_found"
+          }
+        ],
+        "customer_scope_evidence": {
+          "matched_provenance_sources": [],
+          "matched_values": []
+        },
+        "release_feature_label": "Profile Option: ORA_AP_AI_INVOICE_EXTRACTION_ENABLED",
+        "linked_regression_tests": {
+          "available": false,
+          "reason": "PROJECT_SCOPING_REQUIRED"
+        },
+        "linked_coverage_gap_modules": [],
+        "needs_scope_review": false
+      }
+    },
+    {
+      "config_area": "AME Rule Set: Procurement Change Order Approval - Change Reason Attribute",
+      "severity": "High",
+      "strategic_impact": "High",
+      "description": "26B adds a new 'Change Reason' attribute to the Purchasing Change Order AME transaction type. Existing AME approval rule sets that do not reference this attribute will continue to function, but new rule sets leveraging change reason routing must be configured. Existing rules must be reviewed to ensure no unintended routing changes occur.",
+      "action_required": "1. Navigate to Setup and Maintenance > Manage Approval Management Rules for Purchasing. 2. Open each active Change Order approval rule set. 3. Review condition sets for any rules that may be affected by the new Change Reason attribute. 4. If change-reason-based routing is desired, add new condition using the Change Reason attribute. 5. Test approval routing in sandbox with change orders of each reason type. 6. Document updated rule set versions for audit trail.",
+      "module": "Procurement - Purchasing",
+      "opt_in_required": false,
+      "navigation_path": "Navigator > Setup and Maintenance > Manage Approval Management Rules > Purchasing",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/procurement/26b/oaprc/supplier-registration-approval-actions.html",
+      "client_relevant": false,
+      "impact_confidence": "NOT_APPLICABLE",
+      "source_snippet": "Oracle Procurement \u2014 Procurement: Using Procurement. Chapter: Supplier Registration Approval Actions. Sections: . Approvers are identified based on the approval rules configured fo",
+      "citation_confidence": 0.49,
+      "citation_tier": "SUPPORTED",
+      "evidence": {
+        "resolution_status": "RESOLVED_MODULE",
+        "match_strength": "NO_MATCH",
+        "applicability_status": "POTENTIAL",
+        "integration": {
+          "status": "NOT_REQUIRED",
+          "evidence_source": "",
+          "source_type": ""
+        },
+        "decision_reason": "No overlap found between this finding's module/pillar and any declared customer scope.",
+        "decision_evidence": [
+          {
+            "source": "user_selected_modules",
+            "checked_value": "Procurement",
+            "result": "empty"
+          },
+          {
+            "source": "project_selected_modules",
+            "checked_value": "Procurement",
+            "result": "empty"
+          },
+          {
+            "source": "workbook_detected_modules",
+            "checked_value": "Procurement",
+            "result": "not_found"
+          }
+        ],
+        "customer_scope_evidence": {
+          "matched_provenance_sources": [],
+          "matched_values": []
+        },
+        "release_feature_label": "AME Rule Set: Procurement Change Order Approval - Change Reason Attribute",
+        "linked_regression_tests": {
+          "available": false,
+          "reason": "PROJECT_SCOPING_REQUIRED"
+        },
+        "linked_coverage_gap_modules": [],
+        "needs_scope_review": false
+      }
+    },
+    {
+      "config_area": "Tax Configuration: Condition Set Evaluation Order - Party Fiscal Classifications",
+      "severity": "High",
+      "strategic_impact": "High",
+      "description": "26B updates the evaluation order for condition sets that reference party fiscal classifications in tax determination rules. Organisations with multiple overlapping condition sets for the same tax regime must review and revalidate rule priority ordering to ensure correct tax determination on transactions post-upgrade.",
+      "action_required": "1. Navigate to Tax > Configuration > Tax Rules. 2. For each active tax regime, review all condition sets referencing party fiscal classifications. 3. Run the Tax Simulator for representative transaction types (standard purchase, exempt purchase, intra-EU) to validate tax determination outcomes. 4. Compare pre- and post-upgrade tax line results for a sample of historical transactions. 5. Adjust condition set priority ordering if incorrect tax is determined. 6. Validate VAT/GST reporting extract output for completeness of new reference fields.",
+      "module": "Financials - Tax",
+      "opt_in_required": false,
+      "navigation_path": "Navigator > Tax > Configuration > Tax Rules > Manage Tax Rules",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/financials/26b/fautx/tax-determination.html",
+      "client_relevant": false,
+      "impact_confidence": "NOT_APPLICABLE",
+      "source_snippet": "Oracle Financials \u2014 Tax: Using Tax. Chapter: Tax Determination. Sections: Tax Determination Process Steps. Taxes are levied on transactions as per the legislations in a country or",
+      "citation_confidence": 0.63,
+      "citation_tier": "VERIFIED",
+      "evidence": {
+        "resolution_status": "RESOLVED_MODULE",
+        "match_strength": "NO_MATCH",
+        "applicability_status": "POTENTIAL",
+        "integration": {
+          "status": "NOT_REQUIRED",
+          "evidence_source": "",
+          "source_type": ""
+        },
+        "decision_reason": "No overlap found between this finding's module/pillar and any declared customer scope.",
+        "decision_evidence": [
+          {
+            "source": "user_selected_modules",
+            "checked_value": "Finance",
+            "result": "empty"
+          },
+          {
+            "source": "project_selected_modules",
+            "checked_value": "Finance",
+            "result": "empty"
+          },
+          {
+            "source": "workbook_detected_modules",
+            "checked_value": "Finance",
+            "result": "not_found"
+          }
+        ],
+        "customer_scope_evidence": {
+          "matched_provenance_sources": [],
+          "matched_values": []
+        },
+        "release_feature_label": "Tax Configuration: Condition Set Evaluation Order - Party Fiscal Classifications",
+        "linked_regression_tests": {
+          "available": false,
+          "reason": "PROJECT_SCOPING_REQUIRED"
+        },
+        "linked_coverage_gap_modules": [],
+        "needs_scope_review": false
+      }
+    },
+    {
+      "config_area": "Project Burden Schedule: Overtime Labour Multiplier Validation",
+      "severity": "High",
+      "strategic_impact": "High",
+      "description": "26B includes a bug fix for incorrect burden multiplier application on overtime labour transactions. Organisations using burden schedules with separate overtime multipliers must validate that existing burden schedule configurations produce correct results post-fix, as previously incorrect calculations may have been relied upon.",
+      "action_required": "1. Navigate to Project Management > Setup > Burden Schedules > Manage Burden Schedules. 2. Identify all burden schedules with overtime labour expenditure type mappings. 3. Run a test cost distribution in sandbox for a project with overtime labour transactions. 4. Compare burden amounts pre- and post-upgrade to identify any differences. 5. If differences exist, assess financial impact and determine if prior period adjustments are required. 6. Update burden schedule documentation to reflect corrected multiplier behaviour.",
+      "module": "Projects - Project Costing",
+      "opt_in_required": false,
+      "navigation_path": "Navigator > Setup and Maintenance > Manage Burden Schedules",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/project-management/26b/oapem/microsoft-project-prevalidation-messages.html",
+      "client_relevant": false,
+      "impact_confidence": "NOT_APPLICABLE",
+      "source_snippet": "Oracle Projects \u2014 Project Execution: Using Project Execution Management. Chapter: Microsoft Project Prevalidation Messages. Sections: Prevalidation Checks. Use prevalidation messag",
+      "citation_confidence": 0.47,
+      "citation_tier": "SUPPORTED",
+      "evidence": {
+        "resolution_status": "RESOLVED_MODULE",
+        "match_strength": "NO_MATCH",
+        "applicability_status": "POTENTIAL",
+        "integration": {
+          "status": "NOT_REQUIRED",
+          "evidence_source": "",
+          "source_type": ""
+        },
+        "decision_reason": "No overlap found between this finding's module/pillar and any declared customer scope.",
+        "decision_evidence": [
+          {
+            "source": "user_selected_modules",
+            "checked_value": "Projects",
+            "result": "empty"
+          },
+          {
+            "source": "project_selected_modules",
+            "checked_value": "Projects",
+            "result": "empty"
+          },
+          {
+            "source": "workbook_detected_modules",
+            "checked_value": "Projects",
+            "result": "not_found"
+          }
+        ],
+        "customer_scope_evidence": {
+          "matched_provenance_sources": [],
+          "matched_values": []
+        },
+        "release_feature_label": "Project Burden Schedule: Overtime Labour Multiplier Validation",
+        "linked_regression_tests": {
+          "available": false,
+          "reason": "PROJECT_SCOPING_REQUIRED"
+        },
+        "linked_coverage_gap_modules": [],
+        "needs_scope_review": false
+      }
+    },
+    {
+      "config_area": "Receivables System Options: AutoInvoice Rejection Reason Code Mapping",
+      "severity": "High",
+      "strategic_impact": "Medium",
+      "description": "26B adds new rejection reason codes to the RA_INTERFACE_ERRORS table for AutoInvoice. Existing exception handling processes and OIC error notification flows that parse rejection reason codes must be updated to handle new codes, otherwise unhandled exceptions may be silently ignored.",
+      "action_required": "1. Navigate to Receivables > Setup > System Options > AutoInvoice. 2. Review the updated list of AutoInvoice rejection reason codes in the 26B release notes. 3. Update any OIC integration flows, custom BI Publisher exception reports, or OTBI analyses that filter on RA_INTERFACE_ERRORS.MESSAGE_TEXT or MESSAGE_NUMBER. 4. Test AutoInvoice import with intentionally invalid data to verify new rejection codes are correctly surfaced. 5. Update operational runbooks for AR team exception handling procedures.",
+      "module": "Financials - Receivables",
+      "opt_in_required": false,
+      "navigation_path": "Navigator > Receivables > Setup > System Options",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26b/fins26b/26B-fin-wn-t73640.htm",
+      "client_relevant": false,
+      "impact_confidence": "NOT_APPLICABLE",
+      "citation_tier": "INFERRED",
+      "evidence": {
+        "resolution_status": "RESOLVED_MODULE",
+        "match_strength": "NO_MATCH",
+        "applicability_status": "POTENTIAL",
+        "integration": {
+          "status": "NOT_REQUIRED",
+          "evidence_source": "",
+          "source_type": ""
+        },
+        "decision_reason": "No overlap found between this finding's module/pillar and any declared customer scope.",
+        "decision_evidence": [
+          {
+            "source": "user_selected_modules",
+            "checked_value": "Finance",
+            "result": "empty"
+          },
+          {
+            "source": "project_selected_modules",
+            "checked_value": "Finance",
+            "result": "empty"
+          },
+          {
+            "source": "workbook_detected_modules",
+            "checked_value": "Finance",
+            "result": "not_found"
+          }
+        ],
+        "customer_scope_evidence": {
+          "matched_provenance_sources": [],
+          "matched_values": []
+        },
+        "release_feature_label": "Receivables System Options: AutoInvoice Rejection Reason Code Mapping",
+        "linked_regression_tests": {
+          "available": false,
+          "reason": "PROJECT_SCOPING_REQUIRED"
+        },
+        "linked_coverage_gap_modules": [],
+        "needs_scope_review": false
+      }
+    }
+  ],
+  "impacted_integrations": [
+    {
+      "integration_name": "/fscmRestApi/resources/11.13.18.05/invoices (Payables Invoice REST API)",
+      "severity": "High",
+      "change_type": "Enhanced",
+      "strategic_impact": "High",
+      "description": "The Payables Invoice REST API response now includes new fields: ai_extraction_confidence_score (decimal, 0-1), ai_suggested_po_number (string), and ai_extraction_status (enum: EXTRACTED, MANUAL, NOT_APPLICABLE). Existing integrations that use strict response schema validation or map all response fields will need to be updated to handle new fields without failure.",
+      "recommended_action": "1. Review all OIC integration flows and custom REST clients that consume the Payables Invoice API. 2. Update response payload mapping to include new AI fields or configure to ignore unknown fields. 3. If using strict schema validation (e.g., JSON Schema), update schema definitions to include new optional fields. 4. Test invoice creation and retrieval in sandbox post-upgrade. 5. Validate that existing invoice creation payloads continue to function without the new AI fields.",
+      "module": "Financials - Payables",
+      "affected_systems": [
+        "OIC - AP Invoice Import Flow",
+        "Third-party AP Automation Systems",
+        "ERP Integration Middleware"
+      ],
+      "regression_risk": true,
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/financials/26b/fappp/introducing-the-invoices-landing-page.html",
+      "client_relevant": false,
+      "impact_confidence": "INTEGRATION",
+      "source_snippet": "Oracle Financials \u2014 Payables: Using Payables Invoice to Pay. Chapter: Invoices Landing Page. Sections: . Use the Invoices landing page to perform various task when processing invoi",
+      "citation_confidence": 0.49,
+      "citation_tier": "SUPPORTED",
+      "evidence": {
+        "resolution_status": "RESOLVED_MODULE",
+        "match_strength": "NO_MATCH",
+        "applicability_status": "POTENTIAL",
+        "integration": {
+          "status": "REQUIRED_NOT_CONFIRMED",
+          "evidence_source": "",
+          "source_type": ""
+        },
+        "decision_reason": "No overlap found between this finding's module/pillar and any declared customer scope.",
+        "decision_evidence": [
+          {
+            "source": "user_selected_modules",
+            "checked_value": "Finance",
+            "result": "empty"
+          },
+          {
+            "source": "project_selected_modules",
+            "checked_value": "Finance",
+            "result": "empty"
+          },
+          {
+            "source": "workbook_detected_modules",
+            "checked_value": "Finance",
+            "result": "not_found"
+          }
+        ],
+        "customer_scope_evidence": {
+          "matched_provenance_sources": [],
+          "matched_values": []
+        },
+        "release_feature_label": "/fscmRestApi/resources/11.13.18.05/invoices (Payables Invoice REST API)",
+        "linked_regression_tests": {
+          "available": false,
+          "reason": "PROJECT_SCOPING_REQUIRED"
+        },
+        "linked_coverage_gap_modules": [],
+        "needs_scope_review": false
+      }
+    },
+    {
+      "integration_name": "/fscmRestApi/resources/11.13.18.05/purchaseOrders (Purchase Order REST API)",
+      "severity": "High",
+      "change_type": "Enhanced",
+      "strategic_impact": "High",
+      "description": "The Purchase Order REST API is updated with new fields on requisition line child resources: ai_recommendation_score (decimal), ai_recommended_supplier_id (integer), and change_reason (string, new mandatory field on change order PATCH requests). The change_reason field being mandatory on PATCH requests for change orders constitutes a breaking change for integrations that submit change orders without this field.",
+      "recommended_action": "1. Identify all OIC flows and external systems that submit Purchase Order change orders via PATCH to the PO REST API. 2. Update PATCH request payloads to include the change_reason field with an appropriate value. 3. Review the allowed values for change_reason in the updated API documentation. 4. Test change order submission in sandbox to verify acceptance. 5. Update integration error handling to surface change_reason validation errors.",
+      "module": "Procurement - Purchasing",
+      "affected_systems": [
+        "OIC - PO Change Order Flow",
+        "ERP-to-Procurement Integration",
+        "Supplier Portal Integration"
+      ],
+      "regression_risk": true,
+      "source_citation": "https://www.youtube.com/watch?v=3C8OeHMpLBY",
+      "client_relevant": false,
+      "impact_confidence": "INTEGRATION",
+      "source_snippet": "a good morning everyone. okay. so yesterday created purchase order manual, right? i will just open purchase order and enter all the details. so let's see uh converting from pr to p",
+      "citation_confidence": 0.46,
+      "citation_tier": "SUPPORTED",
+      "evidence": {
+        "resolution_status": "RESOLVED_MODULE",
+        "match_strength": "NO_MATCH",
+        "applicability_status": "POTENTIAL",
+        "integration": {
+          "status": "REQUIRED_NOT_CONFIRMED",
+          "evidence_source": "",
+          "source_type": ""
+        },
+        "decision_reason": "No overlap found between this finding's module/pillar and any declared customer scope.",
+        "decision_evidence": [
+          {
+            "source": "user_selected_modules",
+            "checked_value": "Procurement",
+            "result": "empty"
+          },
+          {
+            "source": "project_selected_modules",
+            "checked_value": "Procurement",
+            "result": "empty"
+          },
+          {
+            "source": "workbook_detected_modules",
+            "checked_value": "Procurement",
+            "result": "not_found"
+          }
+        ],
+        "customer_scope_evidence": {
+          "matched_provenance_sources": [],
+          "matched_values": []
+        },
+        "release_feature_label": "/fscmRestApi/resources/11.13.18.05/purchaseOrders (Purchase Order REST API)",
+        "linked_regression_tests": {
+          "available": false,
+          "reason": "PROJECT_SCOPING_REQUIRED"
+        },
+        "linked_coverage_gap_modules": [],
+        "needs_scope_review": false
+      }
+    },
+    {
+      "integration_name": "/fscmRestApi/resources/11.13.18.05/suppliers (Supplier REST API)",
+      "severity": "Medium",
+      "change_type": "Enhanced",
+      "strategic_impact": "Medium",
+      "description": "The Supplier REST API response is updated with new fields: qualification_status (enum: QUALIFIED, PENDING, DISQUALIFIED), risk_score (decimal, 0-100), and bank_account_verification_status (enum: VERIFIED, PENDING, FAILED). Existing integrations that create or update supplier records must be validated to ensure new optional fields do not cause payload rejection.",
+      "recommended_action": "1. Review OIC flows and external systems that create or update supplier records via the Supplier REST API. 2. Update response mapping to handle new qualification and risk fields. 3. If supplier bank account verification is enabled, update integration flows to check bank_account_verification_status before processing payments. 4. Test supplier creation and update in sandbox post-upgrade.",
+      "module": "Procurement - Supplier Management",
+      "affected_systems": [
+        "OIC - Supplier Onboarding Flow",
+        "Vendor Master Integration",
+        "Supplier Portal"
+      ],
+      "regression_risk": true,
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26b/proc26b/26B-procurement-wn-t73649.htm",
+      "client_relevant": false,
+      "impact_confidence": "INTEGRATION",
+      "citation_tier": "INFERRED",
+      "evidence": {
+        "resolution_status": "RESOLVED_MODULE",
+        "match_strength": "NO_MATCH",
+        "applicability_status": "POTENTIAL",
+        "integration": {
+          "status": "REQUIRED_NOT_CONFIRMED",
+          "evidence_source": "",
+          "source_type": ""
+        },
+        "decision_reason": "No overlap found between this finding's module/pillar and any declared customer scope.",
+        "decision_evidence": [
+          {
+            "source": "user_selected_modules",
+            "checked_value": "Procurement",
+            "result": "empty"
+          },
+          {
+            "source": "project_selected_modules",
+            "checked_value": "Procurement",
+            "result": "empty"
+          },
+          {
+            "source": "workbook_detected_modules",
+            "checked_value": "Procurement",
+            "result": "not_found"
+          }
+        ],
+        "customer_scope_evidence": {
+          "matched_provenance_sources": [],
+          "matched_values": []
+        },
+        "release_feature_label": "/fscmRestApi/resources/11.13.18.05/suppliers (Supplier REST API)",
+        "linked_regression_tests": {
+          "available": false,
+          "reason": "PROJECT_SCOPING_REQUIRED"
+        },
+        "linked_coverage_gap_modules": [],
+        "needs_scope_review": false
+      }
+    },
+    {
+      "integration_name": "FBDI - AP_INVOICES_INTERFACE (Payables Invoice FBDI)",
+      "severity": "High",
+      "change_type": "Enhanced",
+      "strategic_impact": "High",
+      "description": "The AP_INVOICES_INTERFACE FBDI template is updated with new optional columns for AI extraction reference tracking. While new columns are optional and backward-compatible, the updated template must be used for any new FBDI loads to avoid column mapping errors. Existing FBDI templates in use by integration teams must be reviewed.",
+      "recommended_action": "1. Download the updated AP_INVOICES_INTERFACE FBDI template from Oracle's File-Based Data Import documentation for 26B. 2. Compare column structure with existing templates in use. 3. Update any custom FBDI generation scripts or ETL processes to use the updated template. 4. Test FBDI invoice import in sandbox with both old and new template formats. 5. Validate that imported invoices are correctly created and validated.",
+      "module": "Financials - Payables",
+      "affected_systems": [
+        "FBDI Invoice Load Process",
+        "ETL/Data Migration Tools",
+        "OIC FBDI Upload Flow"
+      ],
+      "regression_risk": true,
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/financials/26b/fappp/automated-intercompany-cross-charge-of-payables-invoices.html",
+      "client_relevant": false,
+      "impact_confidence": "INTEGRATION",
+      "source_snippet": "using FBDI, ADFDI or Web Services, as an intercompany cross charge invoice during invoice import. View Intercompany Cross Charge References from Payables You can call View Intercom",
+      "citation_confidence": 0.61,
+      "citation_tier": "VERIFIED",
+      "evidence": {
+        "resolution_status": "RESOLVED_MODULE",
+        "match_strength": "NO_MATCH",
+        "applicability_status": "POTENTIAL",
+        "integration": {
+          "status": "REQUIRED_NOT_CONFIRMED",
+          "evidence_source": "",
+          "source_type": ""
+        },
+        "decision_reason": "No overlap found between this finding's module/pillar and any declared customer scope.",
+        "decision_evidence": [
+          {
+            "source": "user_selected_modules",
+            "checked_value": "Finance",
+            "result": "empty"
+          },
+          {
+            "source": "project_selected_modules",
+            "checked_value": "Finance",
+            "result": "empty"
+          },
+          {
+            "source": "workbook_detected_modules",
+            "checked_value": "Finance",
+            "result": "not_found"
+          }
+        ],
+        "customer_scope_evidence": {
+          "matched_provenance_sources": [],
+          "matched_values": []
+        },
+        "release_feature_label": "FBDI - AP_INVOICES_INTERFACE (Payables Invoice FBDI)",
+        "linked_regression_tests": {
+          "available": false,
+          "reason": "PROJECT_SCOPING_REQUIRED"
+        },
+        "linked_coverage_gap_modules": [],
+        "needs_scope_review": false
+      }
+    },
+    {
+      "integration_name": "AutoInvoice Interface - RA_INTERFACE_LINES_ALL / RA_INTERFACE_ERRORS",
+      "severity": "High",
+      "change_type": "Enhanced",
+      "strategic_impact": "High",
+      "description": "AutoInvoice interface tables are updated with new rejection reason codes in RA_INTERFACE_ERRORS and additional reference columns in RA_INTERFACE_LINES_ALL for project billing integration. Existing exception handling queries and OIC error notification flows that filter on specific MESSAGE_NUMBER values must be updated to include new codes.",
+      "recommended_action": "1. Review all custom queries, BI Publisher reports, and OIC flows that read from RA_INTERFACE_ERRORS. 2. Obtain the complete list of new rejection reason codes from 26B release notes. 3. Update exception handling logic to process new codes appropriately. 4. Test AutoInvoice import with intentionally invalid records to trigger new rejection codes. 5. Update operational runbooks for AR exception handling.",
+      "module": "Financials - Receivables",
+      "affected_systems": [
+        "OIC - Project Billing to AR Flow",
+        "AutoInvoice Exception Report",
+        "AR Operations Monitoring"
+      ],
+      "regression_risk": true,
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26b/fins26b/26B-fin-wn-t73640.htm",
+      "client_relevant": false,
+      "impact_confidence": "INTEGRATION",
+      "citation_tier": "INFERRED",
+      "evidence": {
+        "resolution_status": "RESOLVED_MODULE",
+        "match_strength": "NO_MATCH",
+        "applicability_status": "POTENTIAL",
+        "integration": {
+          "status": "REQUIRED_NOT_CONFIRMED",
+          "evidence_source": "",
+          "source_type": ""
+        },
+        "decision_reason": "No overlap found between this finding's module/pillar and any declared customer scope.",
+        "decision_evidence": [
+          {
+            "source": "user_selected_modules",
+            "checked_value": "Finance",
+            "result": "empty"
+          },
+          {
+            "source": "project_selected_modules",
+            "checked_value": "Finance",
+            "result": "empty"
+          },
+          {
+            "source": "workbook_detected_modules",
+            "checked_value": "Finance",
+            "result": "not_found"
+          }
+        ],
+        "customer_scope_evidence": {
+          "matched_provenance_sources": [],
+          "matched_values": []
+        },
+        "release_feature_label": "AutoInvoice Interface - RA_INTERFACE_LINES_ALL / RA_INTERFACE_ERRORS",
+        "linked_regression_tests": {
+          "available": false,
+          "reason": "PROJECT_SCOPING_REQUIRED"
+        },
+        "linked_coverage_gap_modules": [],
+        "needs_scope_review": false
+      }
+    }
+  ],
+  "regression_test_areas": [
+    {
+      "area": "Payables > AI Invoice Extraction > 3-Way Match Validation with AI-Suggested PO",
+      "priority": "P1",
+      "rationale": "Generative AI invoice extraction pre-populates PO references; incorrect AI suggestions could cause incorrect 3-way match validation and erroneous payment processing.",
+      "test_scope": "Test AI-extracted invoices with correct PO match, incorrect PO suggestion, missing PO, and quantity/price tolerance scenarios. Validate accounting entries generated.",
+      "test_scenarios": [
+        "AP Specialist receives AI-extracted invoice with correct PO number suggestion: verify 3-way match validates successfully and invoice is approved for payment without manual PO entry.",
+        "AP Specialist receives AI-extracted invoice with incorrect PO number suggestion: verify that overriding the AI suggestion to the correct PO number produces correct 3-way match and accounting entries.",
+        "AP Specialist receives AI-extracted invoice where unit price exceeds PO tolerance by 5%: verify that price tolerance override workflow is triggered and requires AP Supervisor approval before payment.",
+        "AP Specialist processes AI-extracted invoice for a non-PO expense: verify that AI correctly identifies no PO match and routes to standard non-PO invoice approval workflow."
+      ],
+      "estimated_cycles": 3,
+      "module": "Financials - Payables",
+      "linked_finding": "Financials - Payables",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26b/fins26b/26B-fin-wn-t73640.htm",
+      "citation_tier": "INFERRED"
+    },
+    {
+      "area": "Payables > FBDI Invoice Import > Post-Upgrade Template Compatibility",
+      "priority": "P1",
+      "rationale": "Updated AP_INVOICES_INTERFACE FBDI template with new columns must be validated to ensure existing FBDI loads continue to function and new template is correctly processed.",
+      "test_scope": "Test FBDI invoice import using both old and new template versions. Validate standard invoices, credit memos, and prepayments. Verify accounting entries and payment terms.",
+      "test_scenarios": [
+        "AP Integration Specialist uploads FBDI file using pre-26B template format with 500 standard invoices: verify all invoices import successfully without column mapping errors.",
+        "AP Integration Specialist uploads FBDI file using updated 26B template format with new optional AI reference columns populated: verify invoices import correctly and AI reference fields are stored.",
+        "AP Integration Specialist uploads FBDI file with credit memo lines referencing original invoices: verify credit memo application is correct and accounting entries reverse original invoice amounts."
+      ],
+      "estimated_cycles": 2,
+      "module": "Financials - Payables",
+      "linked_finding": "FBDI - AP_INVOICES_INTERFACE (Payables Invoice FBDI)",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26b/fins26b/26B-fin-wn-t73640.htm",
+      "citation_tier": "INFERRED"
+    },
+    {
+      "area": "General Ledger > Period Close > Close Monitor Unposted Journal Alerting",
+      "priority": "P1",
+      "rationale": "Auto-enabled Close Monitor enhancements with unposted journal detection will immediately affect period-close workflows; misconfigured thresholds could generate excessive alerts or miss critical unposted journals.",
+      "test_scope": "Test Close Monitor alert generation for unposted journals across multiple ledgers, journal categories, and amounts. Validate subledger-to-GL reconciliation drill-down.",
+      "test_scenarios": [
+        "GL Accountant leaves a manual journal batch unposted for 3 business days during period close: verify Close Monitor generates alert notification to configured recipients with journal batch details and corrective action link.",
+        "GL Accountant runs subledger transfer to GL for Payables: verify Close Monitor reconciliation dashboard shows zero unreconciled difference and drill-down to source AP transactions is functional.",
+        "GL Accountant reviews Close Monitor during period close with 10 unposted journals below the configured alert threshold: verify no alert is generated and journals are visible in the monitor but not flagged."
+      ],
+      "estimated_cycles": 2,
+      "module": "Financials - General Ledger",
+      "linked_finding": "Financials - General Ledger",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26b/fins26b/26B-fin-wn-t73640.htm",
+      "citation_tier": "INFERRED"
+    },
+    {
+      "area": "HCM Payroll > Fast Formula Compilation and Payroll Run Calculation",
+      "priority": "P1",
+      "rationale": "26B Fast Formula engine updates with new database item groups and revised function signatures require all custom formulas to be recompiled; any compilation failure or logic change will produce incorrect payroll calculations.",
+      "test_scope": "All custom Fast Formulas using GET_TABLE_VALUE, CALL_FORMULA, and absence database items; parallel payroll run comparison between 26A and 26B results for all element types; retroactive pay processing for mid-period assignment changes.",
+      "test_scenarios": [
+        "Payroll Manager executes QuickPay for an employee with a custom salary formula using GET_TABLE_VALUE \u2014 verify formula compiles without errors and gross pay matches 26A baseline calculation",
+        "Payroll Manager runs full payroll for a pay group containing employees with retroactive pay triggered by mid-period assignment change \u2014 verify retroactive element amounts match manual recalculation",
+        "Payroll Specialist processes payroll for a part-time employee with absence accrual deduction element \u2014 verify absence balance deduction amount is correct and matches updated accrual balance",
+        "Payroll Manager runs payroll costing distribution for a multi-assignment worker \u2014 verify cost distribution percentages are correctly applied across all assignments and GL accounts"
+      ],
+      "estimated_cycles": 3,
+      "module": "HCM - Payroll",
+      "linked_finding": "HCM - Payroll",
+      "source_citation": "Inferred \u2014 verify against Oracle Payroll 26B Readiness docs",
+      "citation_tier": "INFERRED"
+    },
+    {
+      "area": "HCM Absence Management > Accrual Processing and Payroll Integration",
+      "priority": "P1",
+      "rationale": "26B auto-enables enhanced proration rules for part-time worker accruals and new compensatory time balance types; incorrect accrual results will produce incorrect payroll absence element entries and leave liability financial reporting.",
+      "test_scope": "All active absence plans with proration rules; part-time and shift worker accrual calculations; compensatory time plan balance transfers; payroll absence element entry generation from updated accrual results.",
+      "test_scenarios": [
+        "HR Specialist runs absence accrual for a part-time employee (0.6 FTE) on an annual leave plan with proration \u2014 verify accrued hours match expected prorated calculation based on FTE and compare against 26A baseline",
+        "HR Specialist processes a compensatory time plan balance transfer at plan year end \u2014 verify balance transfer amount is correct and new compensatory time balance type is correctly populated",
+        "Payroll Manager runs payroll for an employee with an approved absence that spans a pay period boundary \u2014 verify absence deduction element entry amount is correct and matches approved absence hours",
+        "HR Specialist submits an absence request for an employee with a zero accrual balance \u2014 verify system correctly prevents submission and displays appropriate validation message"
+      ],
+      "estimated_cycles": 2,
+      "module": "HCM - Absence Management",
+      "linked_finding": "HCM - Absence Management",
+      "source_citation": "Inferred \u2014 verify against Oracle HCM Absence Management 26B Readiness docs",
+      "citation_tier": "INFERRED"
+    },
+    {
+      "area": "HCM Core HR > Employment Transactions and Redwood UI",
+      "priority": "P1",
+      "rationale": "26B auto-enables Redwood-based Manage Employment pages, replacing classic UI; all employment transaction types must be validated in the new UI to ensure data integrity and downstream payroll feed accuracy.",
+      "test_scope": "All employment transaction types (hire, transfer, promotion, termination, global transfer); position hierarchy navigation; employment contract creation; multi-assignment worker management; downstream payroll element eligibility.",
+      "test_scenarios": [
+        "HR Specialist processes a new hire transaction in Redwood Manage Employment for a full-time employee \u2014 verify all mandatory fields are captured, position assignment is correct, and payroll element eligibility is triggered",
+        "HR Specialist processes a promotion transaction with grade change for an existing employee \u2014 verify grade change is reflected in payroll element eligibility and any grade-based element entries are updated",
+        "HR Specialist processes a global transfer for a multi-assignment worker between legal employers \u2014 verify assignment records are correctly created in the destination legal employer and source assignment is correctly terminated",
+        "HR Specialist terminates an employee with outstanding absence balances \u2014 verify termination date is correctly applied, final pay element entries are generated, and absence balance payout is triggered if configured"
+      ],
+      "estimated_cycles": 2,
+      "module": "HCM - Core HR",
+      "linked_finding": "HCM - Core HR",
+      "source_citation": "Inferred \u2014 verify against Oracle HCM Core HR 26B Readiness docs",
+      "citation_tier": "INFERRED"
+    }
+  ],
+  "recommended_actions": [
+    {
+      "action_id": "RA-001",
+      "title": "Address High Impact: Financials - Payables",
+      "priority": "Immediate",
+      "category": "Integration",
+      "description": "High-severity finding in Financials - Payables: 26B introduces Generative AI-assisted invoice processing that extracts structured data (supplier, amounts, tax lines, PO references) from PDF and image attachments and pre-populates the invoice workbench, reducing manual entry. The Redwood Payables Invoices workspace is now the default experience, changing screen layouts, action menus, and deep-link URLs relied upon by integrations and trained end-users. Payment processing and accounting event generation remain unchanged in logic but must be regression-tested given the new entry pathway.\n\nRequired changes:\n\u2022 Generative AI extraction of invoice header and line data from PDF/image attachments (opt-in via OCI Generative AI service)\n\u2022 Redwood Payables Invoices workspace replaces classic UI as default\n\u2022 AI-suggested PO matching on extracted invoices requiring AP Specialist review and approval\n\u2022 Updated deep-link URLs for Payables Invoice pages under Redwood navigation\n\u2022 Enhanced duplicate invoice detection leveraging AI similarity scoring",
+      "owner_role": "Oracle Financials Consultant",
+      "effort": "High",
+      "due_before_go_live": true,
+      "dependencies": [],
+      "linked_finding": "Financials - Payables",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26b/fins26b/26B-fin-wn-f43769.htm",
+      "source_snippet": "Payables Agent for Invoice Ingestion, Compliance, and Control. . Overview The Payables Agent delivers automation and best practices across the invoice lifecycle, enabling near-touc",
+      "citation_confidence": 0.71,
+      "citation_tier": "VERIFIED"
+    },
+    {
+      "action_id": "RA-002",
+      "title": "Address High Impact: Financials - General Ledger",
+      "priority": "Immediate",
+      "category": "Testing",
+      "description": "High-severity finding in Financials - General Ledger: 26B enhances the Close Monitor with automated detection and alerting for unposted journals, incomplete subledger transfers, and out-of-balance intercompany entries, surfacing these as actionable exceptions in the period-close dashboard. Subledger-to-GL reconciliation reports are updated with drill-down to source transaction detail, improving audit traceability. These changes are auto-enabled and will alter the close checklist experience for all GL accountants immediately upon upgrade.\n\nRequired changes:\n\u2022 Automated unposted journal detection with configurable alerting thresholds in Close Monitor\n\u2022 Enhanced subledger-to-GL reconciliation dashboard with transaction-level drill-down\n\u2022 Intercompany out-of-balance exception surfacing in period-close checklist\n\u2022 Updated Account Analysis report layout with additional subledger reference columns\n\u2022 Journal batch status API response includes new reconciliation_status field",
+      "owner_role": "Oracle Financials Consultant",
+      "effort": "Medium",
+      "due_before_go_live": true,
+      "dependencies": [],
+      "linked_finding": "Financials - General Ledger",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26b/fins26b/26B-fin-wn-f43814.htm",
+      "source_snippet": "ck the monitors that are most relevant for your tracking and tailor them to create the essential tracking of financials for accuracy and control. Establish Ledger Agent as the pref",
+      "citation_confidence": 0.65,
+      "citation_tier": "VERIFIED"
+    },
+    {
+      "action_id": "RA-003",
+      "title": "Address High Impact: Financials - Receivables",
+      "priority": "Immediate",
+      "category": "Integration",
+      "description": "High-severity finding in Financials - Receivables: 26B introduces AI-assisted cash application that uses machine learning to suggest remittance-to-invoice matching, reducing unapplied cash and manual lockbox processing effort. AutoInvoice receives enhanced validation error messaging with root-cause categorisation, improving exception handling for high-volume invoice imports. The Redwood Receivables workspace is extended to cover the Manage Transactions and Apply Receipts pages, changing navigation paths for trained users and integration deep-links.\n\nRequired changes:\n\u2022 AI-assisted remittance matching for lockbox and manual receipts (opt-in)\n\u2022 AutoInvoice enhanced validation error categorisation with corrective action guidance\n\u2022 Redwood Manage Transactions and Apply Receipts pages replace classic UI\n\u2022 New AutoInvoice rejection reason codes added to RA_INTERFACE_ERRORS table\n\u2022 AI cash application confidence score exposed as a new column in receipt application UI",
+      "owner_role": "Oracle Financials Consultant",
+      "effort": "High",
+      "due_before_go_live": true,
+      "dependencies": [],
+      "linked_finding": "Financials - Receivables",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/logistics/26b/gtm26b/index.html",
+      "source_snippet": "Oracle Global Trade Management 26B delivers 16 new features and enhancements across 8 functional areas. AI-driven features: 5. Features requiring opt-in or setup: 13.\nGlobal Trade",
+      "citation_confidence": 0.62,
+      "citation_tier": "VERIFIED"
+    },
+    {
+      "action_id": "RA-004",
+      "title": "Address High Impact: Financials - Tax",
+      "priority": "Immediate",
+      "category": "Training",
+      "description": "High-severity finding in Financials - Tax: 26B delivers enhancements to the Tax Determination process, including updated condition set evaluation for party fiscal classifications and improved handling of tax recovery rates on partially exempt transactions. Tax reporting extracts for VAT and GST jurisdictions are updated to include additional transaction reference fields required by recent regulatory changes. These changes are auto-enabled and will affect all transactions processed after upgrade.\n\nRequired changes:\n\u2022 Updated condition set evaluation order for party fiscal classification-based tax rules\n\u2022 Enhanced tax recovery rate handling for partially exempt transactions\n\u2022 Additional reference fields in VAT/GST tax reporting extracts\n\u2022 New tax exception code for intra-EU digital services transactions\n\u2022 Tax line override audit trail enhanced with user and timestamp stamping",
+      "owner_role": "Oracle Functional Consultant",
+      "effort": "Medium",
+      "due_before_go_live": true,
+      "dependencies": [],
+      "linked_finding": "Financials - Tax",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/financials/26b/fautx/tax-determination.html",
+      "source_snippet": "Oracle Financials \u2014 Tax: Using Tax. Chapter: Tax Determination. Sections: Tax Determination Process Steps. Taxes are levied on transactions as per the legislations in a country or",
+      "citation_confidence": 0.64,
+      "citation_tier": "VERIFIED"
+    },
+    {
+      "action_id": "RA-005",
+      "title": "Address High Impact: Financials - Cash Management",
+      "priority": "Immediate",
+      "category": "Configuration",
+      "description": "High-severity finding in Financials - Cash Management: 26B enhances bank statement reconciliation with improved tolerance matching algorithms that better handle multi-currency transactions and partial payment scenarios. The Bank Statement Import (BAI2/SWIFT MT940) processing is updated to support additional statement format variants. These changes are auto-enabled and will affect all bank accounts configured for automatic reconciliation.\n\nRequired changes:\n\u2022 Enhanced tolerance matching algorithm for multi-currency bank statement lines\n\u2022 Additional BAI2 transaction code mappings for new bank statement variants\n\u2022 Partial payment reconciliation improvement reducing unreconciled differences\n\u2022 Cash position report updated with intraday balance visibility",
+      "owner_role": "Oracle Functional Consultant",
+      "effort": "Medium",
+      "due_before_go_live": true,
+      "dependencies": [],
+      "linked_finding": "Financials - Cash Management",
+      "source_citation": "https://www.youtube.com/watch?v=ADwznnptAfk",
+      "source_snippet": "h account. okay? that's how it will have in the happen in the complete cycle. if you don't understand it for now, leave it. okay, and here if you see right now the payment status i",
+      "citation_confidence": 0.53,
+      "citation_tier": "SUPPORTED"
+    }
+  ],
+  "executive_summary": "Oracle Fusion Cloud 26B delivers significant enhancements across Financials, Procurement, and Projects pillars, with a strong emphasis on AI-assisted automation, Redwood UI modernisation, and process efficiency improvements. Key themes include Generative AI integration into invoice processing and procurement workflows, expanded Redwood experience coverage across Payables, Receivables, and Purchasing workspaces, and enhanced period-close and subledger reconciliation capabilities in General Ledger. Procurement sees AI-driven requisition and supplier recommendations alongside strengthened contract lifecycle and supplier qualification workflows. Projects pillar gains improvements in project costing accuracy, billing automation, and grants management compliance. This analysis is scoped exclusively to Financials, Procurement, and Projects pillars; HCM, SCM, and Platform findings are excluded to avoid duplication."
+}

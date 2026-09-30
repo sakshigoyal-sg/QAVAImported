@@ -156,6 +156,16 @@ class _Settings:
     enable_fusion_execution: bool = os.environ.get("ENABLE_FUSION_EXECUTION", "false").lower() in ("1", "true", "yes")
     enable_evidence_ai_summary: bool = os.environ.get("ENABLE_EVIDENCE_AI_SUMMARY", "false").lower() in ("1", "true", "yes")
 
+    # ── Quarterly Release Cycle pilot (2026-09-27, core/release_cycle.py) ───
+    # ENABLE_RELEASE_CYCLE gates the whole feature off by default. Even when
+    # on, RELEASE_CYCLE_PILOT_PROJECT_IDS (comma-separated project ids) must
+    # also list a project before it sees anything — every project not on the
+    # list gets exactly today's behavior, unchanged.
+    enable_release_cycle: bool = os.environ.get("ENABLE_RELEASE_CYCLE", "false").lower() in ("1", "true", "yes")
+    release_cycle_pilot_project_ids: set = {
+        int(p) for p in os.environ.get("RELEASE_CYCLE_PILOT_PROJECT_IDS", "").split(",") if p.strip().isdigit()
+    }
+
     # ── Execution webhook security (Wave 0 / Packet 0.1 v2, ADR-047) ────────
     # Per-source secrets live in the webhook_sources DB table (provisioned via
     # scripts/create_webhook_source.py), not a single global env-var secret —

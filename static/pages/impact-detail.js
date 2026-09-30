@@ -238,7 +238,7 @@ const _IA_EVIDENCE_BADGE_LABELS = {
   DIRECT_CONFIG_MATCH: 'Direct Config Match', MODULE_SCOPE_MATCH: 'Module In Scope', PILLAR_SCOPE_MATCH: 'Pillar In Scope', NO_MATCH: 'No Scope Match',
   NOT_REQUIRED: 'No Integration', CUSTOMER_CONFIRMED: 'Customer Confirmed', PLATFORM_CATALOG_MATCH: 'Platform Catalog Match', REQUIRED_NOT_CONFIRMED: 'Integration Unconfirmed',
 };
-const _IA_EVIDENCE_BADGE_COLOR = '#6b7280';
+const _IA_EVIDENCE_BADGE_COLOR = '#625e5c';
 
 function _iaEvidenceBadge(value) {
   if (!value) return '';
@@ -348,6 +348,178 @@ function _iaDetailRenderStats(stats, container) {
   ).join('');
 }
 
+// ─── Packet UX-2 (2026-09-27) — "at a glance" overview ──────────────────────
+//
+// The raw findings list below (iaRenderDetailedView) is real but unstructured
+// at scale — a job with 50+ regression areas and coverage gaps renders as an
+// unbroken wall of near-identical cards. Everything in this section restates
+// data that section already contains (change_type/severity/risk_score on
+// analysis.impacted_modules, plus the backend's own pre-computed `stats`
+// object) as a compact dashboard — no new fields, no new computation, never
+// fabricated. Reuses the existing _pdKpiCard/_pdDonutCard helpers and
+// .pd-kpi-row/.pd-hd-charts/.data-table classes from static/portal.js and
+// style.css — same visual language as Project Overview / Automation
+// Operations, not a one-off design.
+
+// Closed vocabulary from core/impact_analyzer.py's own LLM prompt schema
+// (search "change_type: New Feature|Enhancement|Bug Fix|UI (Redwood)|
+// Deprecation|Breaking") — an "Other" bucket catches anything outside it
+// rather than silently dropping a module from the composition breakdown.
+const _IA_CHANGE_TYPE_TONE = {
+  'New Feature': 'green', 'Enhancement': 'blue', 'Bug Fix': 'blue',
+  'UI (Redwood)': 'violet', 'Deprecation': 'amber', 'Breaking': 'red',
+};
+const _IA_CHANGE_TYPE_ICON = {
+  'New Feature': '&#10024;', 'Enhancement': '&#128295;', 'Bug Fix': '&#128295;',
+  'UI (Redwood)': '&#127912;', 'Deprecation': '&#9888;', 'Breaking': '&#128165;',
+};
+const _IA_SEVERITY_COLOR = { Critical: '#7f1d1d', High: '#b91c1c', Medium: '#b45309', Low: '#15803d' };
+
+function _iaDetailModuleScopeCount(analysis) {
+  const { userMods, wbMods, projMods } = _iaDetailScopeState(analysis);
+  const all = new Set([...userMods, ...wbMods, ...projMods].map(m => m.toLowerCase()));
+  return all.size;
+}
+
+function _iaDetailMetaField(label, value) {
+  return `
+    <div>
+      <div style="font-size:10px;font-weight:700;color:#7a7572;text-transform:uppercase;letter-spacing:.05em">${escapeHtml(label)}</div>
+      <div style="font-size:14px;font-weight:600;color:var(--ib-text);margin-top:2px">${escapeHtml(String(value))}</div>
+    </div>`;
+}
+
+async function _iaDetailRenderMeta(analysis, stats, projectId, metaEl, jobId) {
+  if (!metaEl) return;
+  const s = (stats && typeof stats === 'object') ? stats : {};
+  const scopeCount = _iaDetailModuleScopeCount(analysis);
+  const baseFields = [
+    ['Release', 'Oracle ' + (analysis.release_version || s.release_version || '?')],
+    ['Overall Risk', s.overall_risk || analysis.overall_risk || 'Unknown'],
+    ['Modules in Scope', scopeCount || '—'],
+    ['Redwood Changes', s.redwood_changes_count != null ? s.redwood_changes_count : 0],
+    ['Regression Areas', s.total_regression_areas != null ? s.total_regression_areas : 0],
+  ];
+  metaEl.innerHTML = baseFields.map(([l, v]) => _iaDetailMetaField(l, v)).join('');
+  metaEl.classList.remove('hidden');
+
+  // Project name/client — best-effort from an already-loaded cache first
+  // (zero extra requests, the common case after visiting Project Overview),
+  // falling back to the same single-project route that page itself uses.
+  // Purely cosmetic: prepended once it resolves, page already works without it.
+  if (!projectId) return;
+  const cache = (typeof _pdProjectsCache !== 'undefined' && Array.isArray(_pdProjectsCache)) ? _pdProjectsCache : [];
+  let project = cache.find(p => p && (p.id === projectId || p.project_id === projectId)) || null;
+  if (!project) {
+    try {
+      const res = await _apiFetch(`/api/copilot/projects/${encodeURIComponent(projectId)}`);
+      if (res.ok) project = await res.json();
+    } catch (e) { /* best-effort — meta strip already works without it */ }
+  }
+  if (_iaDetailCurrentJobId !== jobId || !project) return;
+  metaEl.innerHTML = _iaDetailMetaField('Client', project.client_name || project.name || '—') +
+    baseFields.map(([l, v]) => _iaDetailMetaField(l, v)).join('');
+}
+
+function _iaOverviewShowAllModules() {
+  document.querySelectorAll('.ia-overview-extra-row').forEach(r => r.classList.remove('hidden'));
+  const btn = document.getElementById('ia-overview-showall-btn');
+  if (btn) btn.remove();
+}
+
+function _iaDetailRenderOverview(analysis, stats, container) {
+  if (!container) return;
+  const modules = Array.isArray(analysis.impacted_modules) ? analysis.impacted_modules : [];
+  if (!modules.length) {
+    container.innerHTML = '';
+    container.classList.add('hidden');
+    return;
+  }
+  const s = (stats && typeof stats === 'object') ? stats : {};
+
+  // Composition by change_type.
+  const typeCounts = {};
+  for (const m of modules) {
+    const t = _IA_CHANGE_TYPE_TONE[m && m.change_type] ? m.change_type : 'Other';
+    typeCounts[t] = (typeCounts[t] || 0) + 1;
+  }
+  const kpiCards = Object.keys(typeCounts).map(t => _pdKpiCard({
+    label: t,
+    value: typeCounts[t],
+    icon: _IA_CHANGE_TYPE_ICON[t] || '&#128203;',
+    tone: _IA_CHANGE_TYPE_TONE[t] || 'brand',
+    sub: typeCounts[t] === 1 ? '1 module affected' : `${typeCounts[t]} modules affected`,
+  })).join('');
+
+  // Severity mix — already-computed backend stats, not re-derived here.
+  const sevSegs = [
+    { label: 'Critical', value: s.critical_count || 0, color: _IA_SEVERITY_COLOR.Critical },
+    { label: 'High', value: s.high_severity_count || 0, color: _IA_SEVERITY_COLOR.High },
+    { label: 'Medium', value: s.medium_severity_count || 0, color: _IA_SEVERITY_COLOR.Medium },
+    { label: 'Low', value: s.low_severity_count || 0, color: _IA_SEVERITY_COLOR.Low },
+  ];
+  const totalSev = sevSegs.reduce((sum, seg) => sum + seg.value, 0);
+  const donutCard = _pdDonutCard({
+    title: 'Severity Mix',
+    subtitle: `${totalSev} finding${totalSev === 1 ? '' : 's'} assessed`,
+    segments: sevSegs,
+    center: { value: totalSev, caption: 'Findings' },
+    empty: 'No severity data recorded for this analysis.',
+  });
+
+  // Changes by module — one compact table row per module (sorted by the
+  // backend's own risk_score, highest first) instead of a full card each;
+  // capped to 8 rows with a client-side "show all" expand so nothing the
+  // raw findings list has is actually removed, just not dumped by default.
+  const sorted = modules.slice().sort((a, b) => (b.risk_score || 0) - (a.risk_score || 0));
+  const CAP = 8;
+  const sevBadge = (sev) => {
+    const color = _IA_SEVERITY_COLOR[sev] || '#3a3842';
+    return `<span style="display:inline-block;padding:2px 8px;border-radius:2px;font-size:10px;font-weight:700;background:${color}20;color:${color};border:1px solid ${color}40;">${escapeHtml(sev || '—')}</span>`;
+  };
+  const tableRows = sorted.map((m, i) => `
+    <tr class="${i >= CAP ? 'ia-overview-extra-row hidden' : ''}">
+      <td>${escapeHtml(m.module_name || '—')}</td>
+      <td>${escapeHtml(m.pillar || '—')}</td>
+      <td>${escapeHtml(m.change_type || '—')}</td>
+      <td>${sevBadge(m.severity)}</td>
+      <td>${escapeHtml(m.effort_estimate || '—')}</td>
+    </tr>`).join('');
+  const moreCount = Math.max(0, sorted.length - CAP);
+
+  container.innerHTML = `
+    <div class="pd-kpi-row">${kpiCards}</div>
+    <div class="pd-hd-charts">${donutCard}</div>
+    <div class="card" style="margin-top:14px;">
+      <div class="card-title" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+        <span>Changes by Module (${sorted.length})</span>
+        ${moreCount ? `<button class="btn-ghost" id="ia-overview-showall-btn" onclick="_iaOverviewShowAllModules()" style="font-size:12px;">Show all ${sorted.length} &rarr;</button>` : ''}
+      </div>
+      <div style="overflow-x:auto;margin-top:8px;">
+        <table class="data-table">
+          <thead><tr><th>Module</th><th>Pillar</th><th>Type</th><th>Severity</th><th>Effort</th></tr></thead>
+          <tbody>${tableRows}</tbody>
+        </table>
+      </div>
+    </div>`;
+  container.classList.remove('hidden');
+}
+
+// Full findings list (iaRenderDetailedView's output) stays real and
+// complete — just collapsed by default behind this toggle, since the
+// Overview above already restates its module-level content compactly.
+let _iaDetailFullFindingsOpen = false;
+
+function iaDetailToggleFullFindings() {
+  _iaDetailFullFindingsOpen = !_iaDetailFullFindingsOpen;
+  const viewEl = document.getElementById('ia-detail-page-view');
+  const btn = document.getElementById('ia-detail-page-view-toggle-btn');
+  if (viewEl) viewEl.classList.toggle('hidden', !_iaDetailFullFindingsOpen);
+  if (btn) btn.textContent = _iaDetailFullFindingsOpen
+    ? 'Hide full detailed findings ▴'
+    : btn.dataset.showLabel || 'Show full detailed findings ▾';
+}
+
 async function iaDetailInit(jobId) {
   _iaDetailCurrentJobId = jobId;
   navigateTo('impact-detail');
@@ -358,8 +530,12 @@ async function iaDetailInit(jobId) {
   const statusTextEl = document.getElementById('ia-detail-page-status-text');
   const bodyEl       = document.getElementById('ia-detail-page-body');
   const statsEl      = document.getElementById('ia-detail-page-stats');
+  const metaEl       = document.getElementById('ia-detail-page-meta');
+  const overviewEl   = document.getElementById('ia-detail-page-overview');
   const scopeCardEl  = document.getElementById('ia-detail-page-scope-card');
   const viewEl       = document.getElementById('ia-detail-page-view');
+  const viewToggleEl = document.getElementById('ia-detail-page-view-toggle');
+  const viewToggleBtn = document.getElementById('ia-detail-page-view-toggle-btn');
   const evidenceBucketsEl = document.getElementById('ia-detail-page-evidence-buckets');
   const evidenceBannerEl  = document.getElementById('ia-detail-page-evidence-legacy-banner');
   if (!subtitleEl || !bodyEl) return;
@@ -369,9 +545,14 @@ async function iaDetailInit(jobId) {
   statusEl.classList.add('hidden');
   bodyEl.classList.add('hidden');
   statsEl.innerHTML = '';
+  if (metaEl) { metaEl.innerHTML = ''; metaEl.classList.add('hidden'); }
+  if (overviewEl) { overviewEl.innerHTML = ''; overviewEl.classList.add('hidden'); }
   scopeCardEl.innerHTML = '';
   scopeCardEl.classList.add('hidden');
   viewEl.innerHTML = '';
+  viewEl.classList.add('hidden');
+  if (viewToggleEl) viewToggleEl.classList.add('hidden');
+  _iaDetailFullFindingsOpen = false;
   if (evidenceBucketsEl) evidenceBucketsEl.innerHTML = '';
   if (evidenceBannerEl) evidenceBannerEl.classList.add('hidden');
   subtitleEl.textContent = 'Loading…';
@@ -437,6 +618,8 @@ async function iaDetailInit(jobId) {
   if (_iaDetailCurrentJobId !== jobId) return;
 
   if (analysis && typeof analysis === 'object') {
+    if (metaEl) _iaDetailRenderMeta(analysis, s, _iaDetailCurrentProjectId, metaEl, jobId);
+    if (overviewEl) _iaDetailRenderOverview(analysis, s, overviewEl);
     _iaDetailRenderScopeCard(analysis, scopeCardEl);
     scopeCardEl.classList.remove('hidden');
     // Evidence buckets only render in this full-detail state — `evidence`
@@ -446,12 +629,30 @@ async function iaDetailInit(jobId) {
       _iaDetailRenderEvidenceBuckets(analysis, evidenceBucketsEl, evidenceBannerEl);
     }
     iaRenderDetailedView(analysis, 'ia-detail-page-view');
+    // The full findings list stays real and complete — just collapsed by
+    // default (see iaDetailToggleFullFindings) since the Overview above
+    // already restates its module-level content compactly.
+    const findingsCount = _iaDetailCollectFindings(analysis).length
+      + (analysis.regression_test_areas || []).length
+      + (analysis.recommended_actions || []).length
+      + (analysis.ai_capabilities || []).length
+      + (analysis.coverage_gaps || []).filter(g => g.status === 'Not Analyzed').length
+      + (analysis.deprecated_features || []).length
+      + (analysis.redwood_impacts || []).length;
+    if (viewToggleEl && viewToggleBtn) {
+      viewToggleBtn.dataset.showLabel = `Show full detailed findings (${findingsCount} items) ▾`;
+      viewToggleBtn.textContent = viewToggleBtn.dataset.showLabel;
+      viewToggleEl.classList.remove('hidden');
+    }
   } else {
     scopeCardEl.innerHTML = '';
     scopeCardEl.classList.add('hidden');
+    if (metaEl) { metaEl.innerHTML = ''; metaEl.classList.add('hidden'); }
+    if (overviewEl) { overviewEl.innerHTML = ''; overviewEl.classList.add('hidden'); }
     if (evidenceBucketsEl) evidenceBucketsEl.innerHTML = '';
     if (evidenceBannerEl) evidenceBannerEl.classList.add('hidden');
     viewEl.innerHTML = '';
+    if (viewToggleEl) viewToggleEl.classList.add('hidden');
     statusEl.classList.remove('hidden');
     statusTextEl.textContent =
       'The full stored analysis is no longer available and may have been cleaned up. ' +
@@ -469,7 +670,7 @@ function _iaDetailRenderRegressionSuiteEntry(jobId, projectId) {
   if (!el) return;
   if (!projectId) {
     el.innerHTML = `
-      <div class="card" style="background:#f9fafb;border:1px solid var(--ib-border);">
+      <div class="card" style="background:#fcf8f1;border:1px solid var(--ib-border);">
         <div style="font-size:13px;color:var(--ib-text-2);">
           Regression-suite promotion is unavailable for this analysis — it has no associated project.
           Re-run the analysis from a project to build a regression suite from its predictions.

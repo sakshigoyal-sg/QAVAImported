@@ -1,0 +1,66 @@
+{
+  "kb_id": "0b551780-5854-4a2b-aa4d-03833fa5f7bb",
+  "entry_type": "impact_analysis",
+  "created_at": "2026-08-25T08:53:09.839829+00:00",
+  "source": "auto_save",
+  "oracle_version": "26C",
+  "confidence": 0.85,
+  "verified_by_human": false,
+  "expires_at": "2026-11-23T08:53:09.839834+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "All",
+    "oracle_release": "26C",
+    "provider": "anthropic",
+    "model": "claude-sonnet-4-6",
+    "overall_risk": "Low"
+  },
+  "keywords": [
+    "26c",
+    "all"
+  ],
+  "summary": {
+    "total_impacted_modules": 0,
+    "high_severity_count": 0,
+    "breaking_changes": 0,
+    "elapsed_seconds": 14.4
+  },
+  "impacted_modules": [],
+  "impacted_configurations": [],
+  "impacted_integrations": [],
+  "regression_test_areas": [
+    {
+      "area": "HCM > Payroll Run Analyst Ai Agent \u2014 AI Output Validation",
+      "priority": "P1",
+      "rationale": "Existing test coverage found for Payroll Run Analyst Ai Agent \u2014 re-run to validate this release.",
+      "test_scope": "Execute existing regression coverage for Payroll Run Analyst Ai Agent.",
+      "existing_test_cases": [
+        {
+          "tc_name": "[26A] HCM Data Loader \u2014 AI Agent for HCM Data Loader",
+          "test_type": "Functional"
+        },
+        {
+          "tc_name": "[26C] HCM Common \u2014 AI Agent: Spreadsheet Data Loader Advisor for HSDL",
+          "test_type": "Functional"
+        },
+        {
+          "tc_name": "AI Agent: Spreadsheet Data Loader Advisor \u2013 suggestion validation",
+          "test_type": ""
+        }
+      ],
+      "test_scenarios": [
+        "[26A] HCM Data Loader \u2014 AI Agent for HCM Data Loader",
+        "[26C] HCM Common \u2014 AI Agent: Spreadsheet Data Loader Advisor for HSDL",
+        "AI Agent: Spreadsheet Data Loader Advisor \u2013 suggestion validation"
+      ],
+      "estimated_cycles": 1,
+      "module": "HCM",
+      "linked_finding": "Payroll Run Analyst Ai Agent",
+      "source": "existing_test_case",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/hcm/26c/payr-26c/26C-payroll-wn-t73839.htm",
+      "citation_tier": "INFERRED"
+    }
+  ],
+  "recommended_actions": [],
+  "executive_summary": ""
+}

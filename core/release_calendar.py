@@ -1,0 +1,111 @@
+"""Oracle Fusion quarterly release calendar — Cohort A standard cadence.
+
+Reads the RULE from data/release_calendar.json (quarter->month mapping,
+first/third-Friday pattern) and computes dates for a specific release code
+(e.g. "26D") at call time. Never stores a typed-in date for a specific year
+— see that file's own _meta.provenance for why the rule itself is still
+marked unconfirmed against an Oracle policy page.
+
+A project's real pod dates (which can differ from Cohort A) are recorded
+separately per-project — see project_release_cycles.date_source in
+core/database.py — never by editing this module or its data file.
+"""
+import json
+import re
+from datetime import date, timedelta
+from pathlib import Path
+from typing import Optional
+
+DATA_DIR = Path(__file__).resolve().parent.parent / "data"
+CALENDAR_PATH = DATA_DIR / "release_calendar.json"
+
+_RELEASE_RE = re.compile(r"^(\d{2})([A-D])$")
+_QUARTER_ORDER = ["A", "B", "C", "D"]
+
+
+def _load_calendar() -> dict:
+    return json.loads(CALENDAR_PATH.read_text())
+
+
+def parse_release(release: str) -> tuple:
+    """Returns (year, quarter_letter) for a release code like '26D'.
+    Raises ValueError for anything that doesn't match Oracle's YYQ pattern."""
+    m = _RELEASE_RE.match(release.strip().upper())
+    if not m:
+        raise ValueError(f"Not a recognized Oracle quarterly release code: {release!r}")
+    yy, letter = m.groups()
+    return 2000 + int(yy), letter
+
+
+def _nth_friday(year: int, month: int, n: int) -> date:
+    d = date(year, month, 1)
+    seen = 0
+    while True:
+        if d.weekday() == 4:  # Friday
+            seen += 1
+            if seen == n:
+                return d
+        d += timedelta(days=1)
+
+
+def standard_window(release: str) -> dict:
+    """The Cohort A standard test-pod/production dates for one release,
+    computed from data/release_calendar.json's rule. date_source is always
+    'standard_cohort_a' here — a project-specific override is a separate,
+    project-scoped record, not something this function ever returns."""
+    calendar = _load_calendar()
+    year, letter = parse_release(release)
+    month = calendar["_meta"]["quarter_months"][letter]
+    test_pod = _nth_friday(year, month, 1)
+    production = _nth_friday(year, month, 3)
+    return {
+        "release": f"{year - 2000:02d}{letter}",
+        "test_pod_date": test_pod.isoformat(),
+        "production_date": production.isoformat(),
+        "cohort": calendar["_meta"]["cohort"],
+        "date_source": "standard_cohort_a",
+    }
+
+
+def next_release(release: str) -> str:
+    """The next quarterly release code after this one, e.g. '26D' -> '27A'."""
+    year, letter = parse_release(release)
+    idx = _QUARTER_ORDER.index(letter)
+    if idx == len(_QUARTER_ORDER) - 1:
+        return f"{(year + 1) - 2000:02d}A"
+    return f"{year - 2000:02d}{_QUARTER_ORDER[idx + 1]}"
+
+
+def active_release(today: Optional[date] = None, start_from: str = "26A",
+                    max_lookahead: int = 12) -> dict:
+    """The next release whose standard production date is still ahead of
+    `today` (defaults to the real current date), walking forward one quarter
+    at a time from `start_from`. Fails closed with ValueError rather than
+    guessing if nothing turns up within max_lookahead quarters — that means
+    start_from or the calendar rule itself is wrong, not that there's no
+    active release."""
+    today = today or date.today()
+    release = start_from
+    for _ in range(max_lookahead):
+        window = standard_window(release)
+        if date.fromisoformat(window["production_date"]) >= today:
+            return window
+        release = next_release(release)
+    raise ValueError(f"No active release found within {max_lookahead} quarters of {start_from}")
+
+
+def readiness_ingestion_status(release: str) -> dict:
+    """Whether/when this release's Oracle readiness docs were ingested,
+    read directly from release_ingester's own persisted state — never
+    re-derived or guessed here."""
+    from core.copilot.ingestion.release_ingester import _load_state
+    state = _load_state()
+    info = state.get("ingested_releases", {}).get(release.strip().upper())
+    if not info:
+        return {"ingested": False, "message": "Readiness document not yet ingested"}
+    return {
+        "ingested": True,
+        "first_ingested_at": info.get("first_ingested_at"),
+        "last_ingested_at": info.get("last_ingested_at"),
+        "pages_fetched": info.get("pages_fetched"),
+    }

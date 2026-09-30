@@ -2793,3 +2793,25 @@ body, body *, body *::before, body *::after { text-transform: none !important; }
 .iba-t { letter-spacing: .2px; font-size: 16px; }
 
 .iba-name-one { font-size: 44px; letter-spacing: -1.2px; }
+
+/* 2026-09-26: agentic AI markers on the hub product section. A small chip
+   above the heading, and an "Agents on this" row under each solution tab
+   naming the agents that do that work. */
+.ai-chip {
+  display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px 5px 9px; border-radius: 999px;
+  background: rgba(234,27,61,.08); border: 1px solid rgba(234,27,61,.22); color: var(--red);
+  font: 600 12.5px/1 'Lexend', sans-serif; letter-spacing: .01em;
+}
+.ai-chip svg { width: 14px; height: 14px; flex: none; }
+.zone-head .ai-chip + h2 { margin-top: 14px; }
+.ibs-agents {
+  grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+  padding-top: 14px; margin-top: 4px; border-top: 1px solid rgba(47,47,57,.1);
+}
+.ibs-agents-h { display: inline-flex; align-items: center; gap: 6px; margin-right: 4px; font: 600 13px/1 'Lexend', sans-serif; color: var(--red); }
+.ibs-agents-h svg { width: 14px; height: 14px; flex: none; }
+.ibs-agent {
+  display: inline-flex; align-items: center; padding: 6px 12px; border-radius: 999px;
+  background: #f4f3f1; color: var(--text); font: 500 13px/1 'Lexend', sans-serif; white-space: nowrap;
+}
+@media (max-width: 480px) { .ibs-agent { font-size: 12.5px; padding: 6px 10px; } }

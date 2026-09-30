@@ -270,6 +270,18 @@ function authLogout() {
 
 function _onAuthSuccess(user, savedKeys, savedProviders) {
   _currentUserId = user.id;
+  // authLogout() doesn't reload the page, so a second account signing in in
+  // the same tab must not inherit the first account's cached project list —
+  // otherwise the topbar switcher (product-shell.js) and the Project
+  // Overview detail view (_pdProjectsCache) would both show/open the
+  // PREVIOUS account's project instead of the new one's. Reset both caches
+  // here, the one choke point every login goes through.
+  _pdProjectsCache = [];
+  const topbarProjectSelect = document.getElementById('product-project-context');
+  if (topbarProjectSelect) {
+    topbarProjectSelect.innerHTML = '<option value="">All projects</option>';
+    delete topbarProjectSelect.dataset.loaded;
+  }
   // Wave 3 Packet 1G — client-side ONLY UX hint (never the security
   // boundary; every regression-suite route re-checks APPROVE_AUTOMATION
   // server-side regardless of this value) for disabling the "Approve"
@@ -396,7 +408,14 @@ function _applyFeatureScope(user) {
   // allowed. General for any current/future scoped account, not demo1-only.
   if (allowed.length > 0) {
     _doNavigate(allowed[0]);
-    if (allowed[0] === 'projects') _landOnAssignedProject();
+    // pdInit() itself skips the project list straight to the Command Center
+    // for a single-project account (see pdInit) — true for every scoped
+    // demo account today, and for any future one. forceRefresh=true is not
+    // optional here: Sign Out doesn't reload the page, so _pdProjectsCache
+    // can still hold the PREVIOUS account's project(s) — without a forced
+    // refetch, logging in as a second account in the same tab would open
+    // the first account's cached project instead of the new one's.
+    if (allowed[0] === 'projects') pdInit(true);
   }
 
   // Phase 8: generalized from a demo1-only email check to any scoped
@@ -439,25 +458,6 @@ async function iaQuickAnalyzeWorkbook(url, filename) {
 // values change.
 function _applyThemeVariant(user) {
   document.documentElement.dataset.brand = user.theme_variant || '';
-}
-
-// Phase 5: when a scoped account's home page is Project Overview and they
-// have exactly one assigned project, skip the list entirely — the very
-// first thing they see is that project's Command Center, not a list of one.
-// Zero or multiple projects falls back to the normal list (pdInit).
-async function _landOnAssignedProject() {
-  try {
-    const res = await _apiFetch('/api/copilot/projects');
-    if (!res.ok) return;
-    const projects = await res.json();
-    if (projects.length === 1) {
-      pdOpenDetail(projects[0].id);
-    } else {
-      pdInit(true);
-    }
-  } catch (e) {
-    console.error('[landing]', e);
-  }
 }
 
 // In-page trims for any scoped client-demo account (demo1, demo2, and any
@@ -1410,7 +1410,7 @@ function tgLogToggle() {
 function _tgRenderLog(log) {
   const panel = document.getElementById('tg-log-panel');
   if (!panel || !_tgLogVisible) return;
-  const levelColor = { info: '#9ca3af', warning: '#fbbf24', error: '#f87171' };
+  const levelColor = { info: '#7a7572', warning: '#fbbf24', error: '#f87171' };
   panel.innerHTML = log.map(l => {
     const t = new Date(l.ts * 1000).toLocaleTimeString();
     const c = levelColor[l.level] || levelColor.info;
@@ -1599,7 +1599,7 @@ function tgResetToIdle() {
 let pmData = null;
 let pmSelected = new Set();
 let pmSourceIsProject = false;   // true when the modal is showing a project-level (cross-job) map, not one job's own map
-const _PM_COLORS = { green: '#16a34a', amber: '#d97706', red: '#dc2626', gray: '#9ca3af' };
+const _PM_COLORS = { green: '#16a34a', amber: '#d97706', red: '#dc2626', gray: '#7a7572' };
 // Phase 4: execution_status is a second, orthogonal signal to coverage_bucket
 // (designed coverage vs. real execution result) — NOT_EXECUTED renders no
 // badge at all so nodes without any run history don't get visually noisier
@@ -1673,7 +1673,7 @@ function pmRender() {
     const y2 = padY + toIdx * (nodeH + gapY);
     const dash = e.style === 'dependency' ? '' : 'stroke-dasharray="4,4"';
     const marker = e.style === 'dependency' ? 'marker-end="url(#pm-arrow)"' : '';
-    edgesSvg += `<line x1="${cx}" y1="${y1}" x2="${cx}" y2="${y2}" stroke="#9ca3af" stroke-width="1.5" ${dash} ${marker}/>`;
+    edgesSvg += `<line x1="${cx}" y1="${y1}" x2="${cx}" y2="${y2}" stroke="#7a7572" stroke-width="1.5" ${dash} ${marker}/>`;
   });
 
   let nodesSvg = '';
@@ -1683,7 +1683,7 @@ function pmRender() {
     const color = _PM_COLORS[n.coverage_bucket] || _PM_COLORS.gray;
     const selected = pmSelected.has(n.id);
     const isUngrouped = n.id === 'UNGROUPED';
-    const fill = isUngrouped ? '#f3f4f6' : '#ffffff';
+    const fill = isUngrouped ? '#f6f0e6' : '#ffffff';
     const name = escapeHtml((n.name || n.id).slice(0, 70));
     const sub = `${n.fr_count} req${n.fr_count === 1 ? '' : 's'} &middot; ${n.test_case_count} case${n.test_case_count === 1 ? '' : 's'} &middot; ${n.coverage_pct}% type coverage`;
     const execColor = _PM_EXEC_BADGE_COLORS[n.execution_status];
@@ -1694,13 +1694,13 @@ function pmRender() {
       <g class="pm-node" data-id="${escapeHtml(n.id)}" style="cursor:pointer" onclick="pmNodeClick('${escapeHtml(n.id)}')">
         <rect x="${x}" y="${y}" width="${nodeW}" height="${nodeH}" rx="8" fill="${fill}"
               stroke="${selected ? '#EA1B3D' : color}" stroke-width="${selected ? 3 : 2}"/>
-        <rect x="${x + 12}" y="${y + 12}" width="16" height="16" rx="3" fill="${selected ? '#EA1B3D' : '#fff'}" stroke="${selected ? '#EA1B3D' : '#9ca3af'}" stroke-width="1.5"/>
+        <rect x="${x + 12}" y="${y + 12}" width="16" height="16" rx="3" fill="${selected ? '#EA1B3D' : '#fff'}" stroke="${selected ? '#EA1B3D' : '#7a7572'}" stroke-width="1.5"/>
         ${selected ? `<text x="${x + 20}" y="${y + 24}" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">&#10003;</text>` : ''}
         <circle cx="${x + nodeW - 20}" cy="${y + nodeH / 2}" r="6" fill="${color}"/>
         ${execBadge}
         <text x="${x + 40}" y="${y + 30}" font-size="13" font-weight="700" fill="#111827">${name}</text>
         <foreignObject x="${x + 40}" y="${y + 38}" width="${nodeW - 90}" height="${nodeH - 40}">
-          <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:11px;color:#6b7280;font-family:inherit">${sub}</div>
+          <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:11px;color:#625e5c;font-family:inherit">${sub}</div>
         </foreignObject>
       </g>`;
   });
@@ -1708,7 +1708,7 @@ function pmRender() {
   wrap.innerHTML = `<svg viewBox="0 0 ${svgW} ${svgH}" width="${svgW}" height="${svgH}" style="display:block;margin:0 auto">
     <defs>
       <marker id="pm-arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
-        <path d="M0,0 L8,4 L0,8 z" fill="#9ca3af"/>
+        <path d="M0,0 L8,4 L0,8 z" fill="#7a7572"/>
       </marker>
     </defs>
     ${edgesSvg}
@@ -2549,7 +2549,7 @@ function iaRenderDetailedView(analysis, containerId = 'ia-detail-view') {
   // or cross-module KB match), INFERRED (LLM guess, never grounded — default
   // for findings from before this field existed). Set by core/impact_analyzer.py's
   // _ground_citations_from_kb / _enforce_source_citations.
-  const TIER_COLOR = { VERIFIED: '#15803d', SUPPORTED: '#b45309', INFERRED: '#6b7280' };
+  const TIER_COLOR = { VERIFIED: '#15803d', SUPPORTED: '#b45309', INFERRED: '#625e5c' };
   const TIER_LABEL = { VERIFIED: 'Verified', SUPPORTED: 'Supported', INFERRED: 'Inferred' };
   const citation = (rawUrl, tier) => {
     if (!rawUrl) return '';
@@ -2564,7 +2564,7 @@ function iaRenderDetailedView(analysis, containerId = 'ia-detail-view') {
     `<div class="ia-detail-section"><div class="ia-detail-section-title">${icon ? icon + ' ' : ''}${escapeHtml(title)}</div>${html}</div>`;
 
   const riskScore = (score, level) => score
-    ? `<span style="display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:2px;font-size:10px;font-weight:700;background:${(RLEVEL[level]||'#374151')}15;color:${RLEVEL[level]||'#374151'};border:1px solid ${(RLEVEL[level]||'#374151')}30;">&#9889; ${score}/5 ${level}</span>`
+    ? `<span style="display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:2px;font-size:10px;font-weight:700;background:${(RLEVEL[level]||'#3a3842')}15;color:${RLEVEL[level]||'#3a3842'};border:1px solid ${(RLEVEL[level]||'#3a3842')}30;">&#9889; ${score}/5 ${level}</span>`
     : '';
 
   let html = '';
@@ -2590,7 +2590,7 @@ function iaRenderDetailedView(analysis, containerId = 'ia-detail-view') {
           <span class="ia-detail-name">&#129302; ${escapeHtml(a.agent_name || '')}</span>
           ${badge(a.module || 'Platform', '#7c3aed')}
           ${badge(a.enablement || 'Opt-in', '#0369a1')}
-          ${badge(a.risk_level || 'High', SCOLOR[a.risk_level] || '#374151')}
+          ${badge(a.risk_level || 'High', SCOLOR[a.risk_level] || '#3a3842')}
         </div>
         <p class="ia-detail-desc">${escapeHtml(a.description || '')}</p>
         ${a.config_required ? `<div class="ia-detail-action">&#9881; ${escapeHtml(a.config_required)}</div>` : ''}
@@ -2607,17 +2607,17 @@ function iaRenderDetailedView(analysis, containerId = 'ia-detail-view') {
       <div class="ia-detail-row">
         <div class="ia-detail-row-header">
           <span class="ia-detail-name">${escapeHtml(m.module_name)}</span>
-          ${badge(m.severity, SCOLOR[m.severity] || '#374151')}
+          ${badge(m.severity, SCOLOR[m.severity] || '#3a3842')}
           ${m.risk_score ? riskScore(m.risk_score, m.risk_level || m.severity) : ''}
           ${m.ai_impact ? badge('AI Impact', '#7c3aed') : ''}
           ${m.opt_in_required ? badge('Opt-In', '#0369a1') : ''}
-          ${badge('Effort: ' + (m.effort_estimate || '?'), '#374151')}
+          ${badge('Effort: ' + (m.effort_estimate || '?'), '#3a3842')}
         </div>
         <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:4px;">
-          ${m.transaction_impact ? badge('Tx: ' + m.transaction_impact, '#374151') : ''}
-          ${m.financial_impact   ? badge('Fin: ' + m.financial_impact, m.financial_impact === 'High' ? '#b91c1c' : '#374151') : ''}
+          ${m.transaction_impact ? badge('Tx: ' + m.transaction_impact, '#3a3842') : ''}
+          ${m.financial_impact   ? badge('Fin: ' + m.financial_impact, m.financial_impact === 'High' ? '#b91c1c' : '#3a3842') : ''}
           ${m.ui_impact          ? badge('UI: ' + m.ui_impact, '#1d4ed8') : ''}
-          ${m.strategic_impact   ? badge('Strategic: ' + m.strategic_impact, m.strategic_impact === 'High' ? '#7c3aed' : '#374151') : ''}
+          ${m.strategic_impact   ? badge('Strategic: ' + m.strategic_impact, m.strategic_impact === 'High' ? '#7c3aed' : '#3a3842') : ''}
         </div>
         <p class="ia-detail-desc">${escapeHtml(m.impact_description || '')}</p>
         ${m.regression_risk ? `<div class="ia-detail-action" style="color:#b91c1c;">&#9888; Regression Risk: ${escapeHtml(m.regression_risk_reason || 'High-risk area')}</div>` : ''}
@@ -2635,9 +2635,9 @@ function iaRenderDetailedView(analysis, containerId = 'ia-detail-view') {
       <div class="ia-detail-row">
         <div class="ia-detail-row-header">
           <span class="ia-detail-name">${escapeHtml(c.config_area)}</span>
-          ${badge(c.severity, SCOLOR[c.severity] || '#374151')}
+          ${badge(c.severity, SCOLOR[c.severity] || '#3a3842')}
           ${c.opt_in_required ? badge('Opt-In', '#0369a1') : ''}
-          ${c.module ? badge(c.module, '#374151') : ''}
+          ${c.module ? badge(c.module, '#3a3842') : ''}
         </div>
         <p class="ia-detail-desc">${escapeHtml(c.description || '')}</p>
         ${c.action_required ? `<div class="ia-detail-action">&#10003; ${escapeHtml(c.action_required)}</div>` : ''}
@@ -2654,8 +2654,8 @@ function iaRenderDetailedView(analysis, containerId = 'ia-detail-view') {
       <div class="ia-detail-row" ${i.change_type === 'Breaking' || i.change_type === 'Removed' ? 'style="border-left:3px solid #b91c1c"' : ''}>
         <div class="ia-detail-row-header">
           <span class="ia-detail-name mono">${escapeHtml(i.integration_name)}</span>
-          ${badge(i.change_type, CTAG[i.change_type] || '#374151')}
-          ${badge(i.severity, SCOLOR[i.severity] || '#374151')}
+          ${badge(i.change_type, CTAG[i.change_type] || '#3a3842')}
+          ${badge(i.severity, SCOLOR[i.severity] || '#3a3842')}
         </div>
         <p class="ia-detail-desc">${escapeHtml(i.description || '')}</p>
         ${i.recommended_action ? `<div class="ia-detail-action">&#10003; ${escapeHtml(i.recommended_action)}</div>` : ''}
@@ -2673,7 +2673,7 @@ function iaRenderDetailedView(analysis, containerId = 'ia-detail-view') {
         <div class="ia-detail-row-header">
           <span class="ia-detail-name">${escapeHtml(d.feature_name || '')}</span>
           ${badge(d.deprecation_type || 'Deprecated', '#b45309')}
-          ${d.module ? badge(d.module, '#374151') : ''}
+          ${d.module ? badge(d.module, '#3a3842') : ''}
         </div>
         <p class="ia-detail-desc">${escapeHtml(d.description || '')}</p>
         ${d.replacement ? `<div class="ia-detail-action">&#8594; ${escapeHtml(d.replacement)}</div>` : ''}
@@ -2692,7 +2692,7 @@ function iaRenderDetailedView(analysis, containerId = 'ia-detail-view') {
           <span class="ia-detail-tag-id">${escapeHtml(a.action_id)}</span>
           <span class="ia-detail-name">${escapeHtml(a.title)}</span>
           ${badge(a.priority, a.priority === 'Immediate' ? '#b91c1c' : a.priority === 'Short-Term' ? '#b45309' : '#15803d')}
-          ${badge(a.category, '#374151')}
+          ${badge(a.category, '#3a3842')}
           ${a.linked_finding ? `<span style="font-size:10px;color:var(--ib-text-2)">&#8594; ${escapeHtml(a.linked_finding)}</span>` : ''}
         </div>
         <p class="ia-detail-desc">${escapeHtml(a.description || '')}</p>
@@ -2709,8 +2709,8 @@ function iaRenderDetailedView(analysis, containerId = 'ia-detail-view') {
       <div class="ia-detail-row">
         <div class="ia-detail-row-header">
           <span class="ia-detail-name">${escapeHtml(r.area)}</span>
-          ${badge(r.priority, PCOLOR[r.priority] || '#374151')}
-          ${r.module ? badge(r.module, '#374151') : ''}
+          ${badge(r.priority, PCOLOR[r.priority] || '#3a3842')}
+          ${r.module ? badge(r.module, '#3a3842') : ''}
           ${r.linked_finding ? `<span style="font-size:10px;color:var(--ib-text-2)">&#8594; ${escapeHtml(r.linked_finding)}</span>` : ''}
         </div>
         <p class="ia-detail-desc">${escapeHtml(r.rationale || '')}</p>
@@ -2746,7 +2746,7 @@ function iaRenderDetailedView(analysis, containerId = 'ia-detail-view') {
           <span class="ia-detail-name">${escapeHtml(r.feature || '')}</span>
           ${badge(r.ui_change_type || 'UI Change', '#1d4ed8')}
           ${badge('Training: ' + (r.training_required || 'Yes'), r.training_required === 'Yes' ? '#b91c1c' : '#15803d')}
-          ${badge('Productivity: ' + (r.productivity_impact || 'Medium'), r.productivity_impact === 'High' ? '#b91c1c' : '#374151')}
+          ${badge('Productivity: ' + (r.productivity_impact || 'Medium'), r.productivity_impact === 'High' ? '#b91c1c' : '#3a3842')}
         </div>
         ${r.navigation_change ? `<div class="ia-detail-nav">&#9657; ${escapeHtml(r.navigation_change)}</div>` : ''}
         ${r.impacted_roles?.length ? `<div class="ia-detail-tags">${r.impacted_roles.map(role => `<span class="ia-tag">&#128100; ${escapeHtml(role)}</span>`).join('')}</div>` : ''}
@@ -3547,12 +3547,12 @@ function vcRenderStepPreview(tc) {
     <table style="width:100%;border-collapse:collapse;font-size:12px;">
       <thead>
         <tr style="background:#f8f8fc;">
-          <th style="padding:8px 10px;text-align:left;border-bottom:2px solid #e5e7eb;width:40px;color:#676775;font-weight:600;">#</th>
-          <th style="padding:8px 10px;text-align:left;border-bottom:2px solid #e5e7eb;width:55px;color:#676775;font-weight:600;">Time</th>
-          <th style="padding:8px 10px;text-align:left;border-bottom:2px solid #e5e7eb;color:#676775;font-weight:600;">Action</th>
-          <th style="padding:8px 10px;text-align:left;border-bottom:2px solid #e5e7eb;color:#676775;font-weight:600;">UI Element</th>
-          <th style="padding:8px 10px;text-align:left;border-bottom:2px solid #e5e7eb;color:#676775;font-weight:600;">Test Data</th>
-          <th style="padding:8px 10px;text-align:left;border-bottom:2px solid #e5e7eb;color:#676775;font-weight:600;">Expected Result</th>
+          <th style="padding:8px 10px;text-align:left;border-bottom:2px solid #ebe1d1;width:40px;color:#676775;font-weight:600;">#</th>
+          <th style="padding:8px 10px;text-align:left;border-bottom:2px solid #ebe1d1;width:55px;color:#676775;font-weight:600;">Time</th>
+          <th style="padding:8px 10px;text-align:left;border-bottom:2px solid #ebe1d1;color:#676775;font-weight:600;">Action</th>
+          <th style="padding:8px 10px;text-align:left;border-bottom:2px solid #ebe1d1;color:#676775;font-weight:600;">UI Element</th>
+          <th style="padding:8px 10px;text-align:left;border-bottom:2px solid #ebe1d1;color:#676775;font-weight:600;">Test Data</th>
+          <th style="padding:8px 10px;text-align:left;border-bottom:2px solid #ebe1d1;color:#676775;font-weight:600;">Expected Result</th>
         </tr>
       </thead>
       <tbody>`;
@@ -3561,7 +3561,7 @@ function vcRenderStepPreview(tc) {
     const bg = i % 2 === 0 ? '#fff' : '#f8f8fc';
     html += `<tr style="background:${bg};">
       <td style="padding:8px 10px;border-bottom:1px solid #f0f0f5;color:#ea1b3d;font-weight:700;">${step.step_no || i+1}</td>
-      <td style="padding:8px 10px;border-bottom:1px solid #f0f0f5;color:#9ca3af;font-size:11px;">${escapeHtml(step.timestamp || '')}</td>
+      <td style="padding:8px 10px;border-bottom:1px solid #f0f0f5;color:#7a7572;font-size:11px;">${escapeHtml(step.timestamp || '')}</td>
       <td style="padding:8px 10px;border-bottom:1px solid #f0f0f5;">${escapeHtml(step.action || '')}</td>
       <td style="padding:8px 10px;border-bottom:1px solid #f0f0f5;color:#1E3C78;font-size:11px;">${escapeHtml(step.ui_element || '')}</td>
       <td style="padding:8px 10px;border-bottom:1px solid #f0f0f5;font-family:monospace;font-size:11px;color:#15803d;">${escapeHtml(String(step.test_data || ''))}</td>
@@ -3680,7 +3680,7 @@ async function releaseDiffRun() {
   const out = document.getElementById('release-diff-results');
   if (!out) return;
   if (from === to) { out.innerHTML = '<div style="color:#dc2626;font-size:13px">Pick two different releases.</div>'; return; }
-  out.innerHTML = '<div style="color:#6b7280;font-size:13px">Comparing…</div>';
+  out.innerHTML = '<div style="color:#625e5c;font-size:13px">Comparing…</div>';
   try {
     const res = await _apiFetch(`/api/impact/release-diff?from_release=${from}&to_release=${to}`);
     if (!res.ok) { out.innerHTML = '<div style="color:#dc2626;font-size:13px">Comparison failed.</div>'; return; }
@@ -3709,7 +3709,7 @@ function releaseDiffRender(d, out) {
   out.innerHTML = `
     ${notes}
     <div style="font-weight:600;font-size:14px;margin-bottom:6px">${escapeHtml(d.release_a)} &rarr; ${escapeHtml(d.release_b)}</div>
-    <div style="font-size:13px;color:#374151;margin-bottom:14px">${escapeHtml(d.summary || '')}</div>
+    <div style="font-size:13px;color:#3a3842;margin-bottom:14px">${escapeHtml(d.summary || '')}</div>
 
     <div class="field-label">Ingestion Volume</div>
     <table class="data-table" style="margin-bottom:14px"><thead><tr><th>Release</th><th>Pages</th><th>Chunks</th><th>KB Entries</th></tr></thead><tbody>${volRows}</tbody></table>
@@ -3724,13 +3724,13 @@ function releaseDiffRender(d, out) {
     <div style="font-size:12px;margin-bottom:6px">
       <div><strong>New in ${escapeHtml(d.release_b)}:</strong> ${newAgents.length ? escapeHtml(newAgents.map(a => a.agent_name).join(', ')) : 'None'}</div>
       ${removedAgents.length ? `<div style="margin-top:4px"><strong>Removed from ${escapeHtml(d.release_a)}:</strong> ${escapeHtml(removedAgents.join(', '))}</div>` : ''}
-      ${ai.curated_registry_note ? `<div style="margin-top:4px;color:#9ca3af">${escapeHtml(ai.curated_registry_note)}</div>` : ''}
+      ${ai.curated_registry_note ? `<div style="margin-top:4px;color:#7a7572">${escapeHtml(ai.curated_registry_note)}</div>` : ''}
     </div>
 
     <div class="field-label">Discovered Agent Mentions (rough signal)</div>
     <div style="font-size:12px;margin-bottom:6px">
       ${escapeHtml(d.release_a)}: ${disc[d.release_a] ?? 0} &nbsp;&middot;&nbsp; ${escapeHtml(d.release_b)}: ${disc[d.release_b] ?? 0}
-      <div style="color:#9ca3af;margin-top:2px">${escapeHtml(disc.caveat || '')}</div>
+      <div style="color:#7a7572;margin-top:2px">${escapeHtml(disc.caveat || '')}</div>
     </div>
 
     <div class="field-label">Deprecation Signal</div>
@@ -3790,18 +3790,18 @@ function kbReviewRender() {
         <input type="checkbox" checked data-rq="${idx}" data-ci="${ci}" style="margin-top:2px">
         <span>
           <span style="font-weight:600;color:#2f2f39">${escapeHtml(tc.tc_name || '')}</span>
-          <span style="color:#6b7280"> &middot; ${escapeHtml(tc.test_type || '')} &middot; ${(tc.steps || []).length} steps</span>
+          <span style="color:#625e5c"> &middot; ${escapeHtml(tc.test_type || '')} &middot; ${(tc.steps || []).length} steps</span>
         </span>
       </label>`).join('');
     return `
-    <div class="card" style="margin-bottom:10px;border:1px solid #e5e5ea" id="kb-review-entry-${idx}">
+    <div class="card" style="margin-bottom:10px;border:1px solid #ebe1d1" id="kb-review-entry-${idx}">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
         <div>
           <span style="font-weight:600;font-size:13px;color:#2f2f39">${escapeHtml(e.module || 'Unknown module')}</span>
-          <span style="font-size:12px;color:#6b7280"> &middot; ${escapeHtml(e.release || '')} &middot; ${e.tc_count} cases
+          <span style="font-size:12px;color:#625e5c"> &middot; ${escapeHtml(e.release || '')} &middot; ${e.tc_count} cases
           ${e.duplicates_skipped ? ` &middot; ${e.duplicates_skipped} duplicates auto-skipped` : ''}
           ${e.source_filename ? ` &middot; ${escapeHtml(e.source_filename)}` : ''}</span>
-          <div style="font-size:11px;color:#9ca3af">${escapeHtml((e.created_at || '').slice(0, 16).replace('T', ' '))}</div>
+          <div style="font-size:11px;color:#7a7572">${escapeHtml((e.created_at || '').slice(0, 16).replace('T', ' '))}</div>
         </div>
         <div style="display:flex;gap:8px">
           <button class="btn-outline" style="font-size:12px" onclick="kbReviewExpand(${idx})">&#9662; Cases</button>
@@ -4109,7 +4109,7 @@ async function kbUpload() {
 
   if (statusEl) {
     statusEl.style.display = '';
-    statusEl.style.color = '#6b7280';
+    statusEl.style.color = '#625e5c';
     statusEl.textContent = isSmartExtract
       ? 'AI is reading and extracting knowledge from your document… (may take 20–40s)'
       : 'Uploading and processing...';
@@ -4393,11 +4393,11 @@ function batchRenderProgress(data) {
   const completed = data.succeeded !== undefined ? data.succeeded : (data.completed || 0);
   const pct = data.total > 0 ? Math.round((completed / data.total) * 100) : 0;
   progressEl.innerHTML = `
-    <div style="margin-bottom:8px;font-size:13px;color:#374151">
+    <div style="margin-bottom:8px;font-size:13px;color:#3a3842">
       Processing batch: <strong>${completed}</strong> / <strong>${data.total}</strong> files
       ${data.failed ? `&nbsp;·&nbsp;<span style="color:#dc2626">${data.failed} failed</span>` : ''}
     </div>
-    <div style="background:#e5e7eb;border-radius:6px;height:8px;overflow:hidden">
+    <div style="background:#ebe1d1;border-radius:6px;height:8px;overflow:hidden">
       <div style="background:#c50034;height:100%;width:${pct}%;transition:width 0.4s"></div>
     </div>
   `;
@@ -5022,7 +5022,7 @@ function _crShowResults(data, elapsedSecs) {
   // Full Config Report below, just not the headline story. Also surfaces
   // AI capabilities + new opt-in features up top, not just further down the
   // page, so they aren't missed on a quick scan.
-  const impactRiskColor = !impact ? '#6b7280' : impact.overall_risk_level === 'HIGH' ? '#b91c1c' : impact.overall_risk_level === 'MEDIUM' ? '#b45309' : '#15803d';
+  const impactRiskColor = !impact ? '#625e5c' : impact.overall_risk_level === 'HIGH' ? '#b91c1c' : impact.overall_risk_level === 'MEDIUM' ? '#b45309' : '#15803d';
   const rwn = data.release_whats_new;
   const aiAgentCount = rwn ? (rwn.ai_summary || {}).agent_count || 0 : null;
   const optInCount = rwn ? (rwn.counts || {}).opt_in || 0 : null;
@@ -5032,8 +5032,8 @@ function _crShowResults(data, elapsedSecs) {
     <div class="stat-card"><div class="stat-value" style="color:${(v.tbd_count||0)>0?'#b45309':'#15803d'}">${v.tbd_count || 0}</div><div class="stat-label">Pending Decisions</div></div>
     <div class="stat-card"><div class="stat-value" style="color:${(v.high_risk_tbd_count||0)>0?'#b91c1c':'#15803d'}">${v.high_risk_tbd_count || 0}</div><div class="stat-label">High-Risk Pending Decisions</div></div>
     <div class="stat-card"><div class="stat-value" style="color:${impactRiskColor}">${impact ? (impact.high_risk_count || 0) : '—'}</div><div class="stat-label">High-Priority Areas Impacted</div></div>
-    <div class="stat-card"><div class="stat-value" style="color:${aiAgentCount ? '#7c3aed' : '#6b7280'}">${aiAgentCount === null ? '—' : aiAgentCount}</div><div class="stat-label">AI Capabilities</div></div>
-    <div class="stat-card"><div class="stat-value" style="color:${optInCount ? '#b45309' : '#6b7280'}">${optInCount === null ? '—' : optInCount}</div><div class="stat-label">New Opt-In Features</div></div>
+    <div class="stat-card"><div class="stat-value" style="color:${aiAgentCount ? '#7c3aed' : '#625e5c'}">${aiAgentCount === null ? '—' : aiAgentCount}</div><div class="stat-label">AI Capabilities</div></div>
+    <div class="stat-card"><div class="stat-value" style="color:${optInCount ? '#b45309' : '#625e5c'}">${optInCount === null ? '—' : optInCount}</div><div class="stat-label">New Opt-In Features</div></div>
   `;
 
   // Issues
@@ -5121,8 +5121,8 @@ function _crShowResults(data, elapsedSecs) {
         highAreas.forEach(a => {
           html += `<div style="background:#fef2f2;border:1px solid #fca5a5;border-radius:6px;padding:8px 10px;min-width:0">
             <div style="font-weight:600;font-size:11px;color:#991b1b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${escapeHtml(a.area)}</div>
-            <div style="font-size:10px;color:#6b7280;margin-top:3px;line-height:1.4">${escapeHtml(a.test_focus)}</div>
-            ${a.driven_by&&a.driven_by.length ? `<div style="font-size:10px;color:#9ca3af;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Driven by: ${a.driven_by.map(escapeHtml).join(', ')}</div>` : ''}
+            <div style="font-size:10px;color:#625e5c;margin-top:3px;line-height:1.4">${escapeHtml(a.test_focus)}</div>
+            ${a.driven_by&&a.driven_by.length ? `<div style="font-size:10px;color:#7a7572;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Driven by: ${a.driven_by.map(escapeHtml).join(', ')}</div>` : ''}
           </div>`;
         });
         html += `</div>`;
@@ -5134,7 +5134,7 @@ function _crShowResults(data, elapsedSecs) {
         medAreas.forEach(a => {
           html += `<div style="background:#fffbeb;border:1px solid #fcd34d;border-radius:6px;padding:8px 10px;min-width:0">
             <div style="font-weight:600;font-size:11px;color:#92400e;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${escapeHtml(a.area)}</div>
-            <div style="font-size:10px;color:#6b7280;margin-top:3px;line-height:1.4">${escapeHtml(a.test_focus)}</div>
+            <div style="font-size:10px;color:#625e5c;margin-top:3px;line-height:1.4">${escapeHtml(a.test_focus)}</div>
           </div>`;
         });
         html += `</div>`;
@@ -5144,9 +5144,9 @@ function _crShowResults(data, elapsedSecs) {
     // TBD risks
     const tbd = impact.tbd_risks || [];
     if (tbd.length) {
-      html += `<div style="margin-bottom:6px;font-weight:600;font-size:11px;color:#6b7280">
+      html += `<div style="margin-bottom:6px;font-weight:600;font-size:11px;color:#625e5c">
         ⏳ TBD Items — Impact Unknown Until Decided (${tbd.length})</div>`;
-      html += `<ul style="margin:0 0 10px 16px;padding:0;font-size:11px;color:#6b7280">` +
+      html += `<ul style="margin:0 0 10px 16px;padding:0;font-size:11px;color:#625e5c">` +
         tbd.slice(0,6).map(t => `<li><b>${escapeHtml(t.parameter)}</b> (${escapeHtml(t.sheet)})</li>`).join('') +
         `</ul>`;
     }
@@ -5270,7 +5270,7 @@ function _crRenderFeaturesAndAI(rwn) {
             </div>
           </div>
           ${f.description ? `<div style="font-size:11.5px;color:var(--ib-text-2);margin-top:4px;line-height:1.4">${escapeHtml(f.description)}</div>` : ''}
-          <div style="font-size:11px;color:#9ca3af;margin-top:4px">
+          <div style="font-size:11px;color:#7a7572;margin-top:4px">
             Effort to enable: ${escapeHtml(f.effort || '—')}${f.how_to_enable ? ` &middot; ${escapeHtml(f.how_to_enable)}` : ''}
           </div>
         </div>`;
@@ -5299,7 +5299,7 @@ function _crRenderFeaturesAndAI(rwn) {
           ${a.risk_level ? `<span style="font-size:10px;color:${riskColor};font-weight:600;flex-shrink:0">${escapeHtml(a.risk_level)} risk</span>` : ''}
         </div>
         ${a.description ? `<div style="font-size:11.5px;color:var(--ib-text-2);margin-top:4px;line-height:1.4">${escapeHtml(a.description)}</div>` : ''}
-        ${a.enablement ? `<div style="font-size:11px;color:#9ca3af;margin-top:4px">Enablement: ${escapeHtml(a.enablement)}</div>` : ''}
+        ${a.enablement ? `<div style="font-size:11px;color:#7a7572;margin-top:4px">Enablement: ${escapeHtml(a.enablement)}</div>` : ''}
       </div>`;
     });
     aiHtml += `</div>`;
@@ -5977,7 +5977,7 @@ function _fddRenderApprovalGate(result) {
     <div style="color:#b45309;font-size:12px;margin-bottom:8px">
       &#9888; ${lowConf.length} section(s) had sparse source material and need review before this goes to a client:
       <strong>${escapeHtml(lowConf.join(', '))}</strong>
-    </div>` : `<div style="color:#6b7280;font-size:12px;margin-bottom:8px">All sections had sufficient source material. Still review before delivering to a client.</div>`;
+    </div>` : `<div style="color:#625e5c;font-size:12px;margin-bottom:8px">All sections had sufficient source material. Still review before delivering to a client.</div>`;
 
   el.innerHTML = `<div style="background:#fffbeb;border:1px solid #fde68a;padding:12px 14px;border-radius:4px;margin:12px 0">
     ${warn}
@@ -6283,7 +6283,7 @@ function estBuildModuleSelector() {
   const specialist = Object.entries(_estTaxonomy).filter(([, v]) => !v.standard);
   standard.forEach(([name, data]) => container.appendChild(_estBuildL0Card(name, data, true)));
   const specLabel = document.createElement('div');
-  specLabel.style.cssText = 'font-size:11px;font-weight:600;color:#9CA3AF;text-transform:uppercase;letter-spacing:0.05em;padding:10px 0 4px;';
+  specLabel.style.cssText = 'font-size:11px;font-weight:600;color:#7a7572;text-transform:uppercase;letter-spacing:0.05em;padding:10px 0 4px;';
   specLabel.textContent = 'SPECIALIST — expand to include';
   container.appendChild(specLabel);
   specialist.forEach(([name, data]) => container.appendChild(_estBuildL0Card(name, data, false)));
@@ -6305,14 +6305,14 @@ function _estBuildL0Card(l0Name, l0Data, expanded) {
   lbl.style.cssText = 'font-weight:600;font-size:13px;color:#1F2937;cursor:pointer;flex:1;';
   lbl.textContent = l0Name;
   const badge = document.createElement('span');
-  badge.style.cssText = 'font-size:10px;font-weight:600;color:#6B7280;background:#F3F4F6;padding:1px 5px;border-radius:3px;';
+  badge.style.cssText = 'font-size:10px;font-weight:600;color:#625e5c;background:#f6f0e6;padding:1px 5px;border-radius:3px;';
   badge.textContent = l0Data.code;
   const l3info = document.createElement('span');
-  l3info.style.cssText = 'font-size:10px;color:#9CA3AF;';
+  l3info.style.cssText = 'font-size:10px;color:#7a7572;';
   l3info.textContent = `${l0Data.l3_count} L3s`;
   const arrow = document.createElement('span');
   arrow.className = 'est-arrow';
-  arrow.style.cssText = 'font-size:10px;color:#9CA3AF;';
+  arrow.style.cssText = 'font-size:10px;color:#7a7572;';
   arrow.textContent = expanded ? '▲' : '▼';
   hdr.append(cb, lbl, badge, l3info, arrow);
   hdr.addEventListener('click', (e) => {
@@ -6325,7 +6325,7 @@ function _estBuildL0Card(l0Name, l0Data, expanded) {
   });
   const body = document.createElement('div');
   body.setAttribute('data-l1-body', '1');
-  body.style.cssText = `display:${expanded ? 'block' : 'none'};margin-top:8px;padding-top:8px;border-top:1px solid #F3F4F6;`;
+  body.style.cssText = `display:${expanded ? 'block' : 'none'};margin-top:8px;padding-top:8px;border-top:1px solid #f6f0e6;`;
   (l0Data.l1s || []).forEach(l1 => {
     const row = document.createElement('div');
     row.style.cssText = 'display:flex;align-items:center;gap:6px;padding:3px 0;';
@@ -6339,10 +6339,10 @@ function _estBuildL0Card(l0Name, l0Data, expanded) {
     l1cb.addEventListener('change', estUpdateEstimateButton);
     const l1lbl = document.createElement('label');
     l1lbl.htmlFor = safeId;
-    l1lbl.style.cssText = 'font-size:12px;color:#374151;cursor:pointer;flex:1;';
+    l1lbl.style.cssText = 'font-size:12px;color:#3a3842;cursor:pointer;flex:1;';
     l1lbl.textContent = l1.name;
     const l3badge = document.createElement('span');
-    l3badge.style.cssText = 'font-size:10px;color:#9CA3AF;white-space:nowrap;';
+    l3badge.style.cssText = 'font-size:10px;color:#7a7572;white-space:nowrap;';
     l3badge.textContent = `${l1.l3_count} L3s`;
     row.append(l1cb, l1lbl, l3badge);
     body.appendChild(row);
@@ -6494,10 +6494,10 @@ function _estBuildPhaseTabs(data) {
 }
 
 function _estPhaseHTML(phase, d) {
-  const td  = 'padding:6px 10px;border:1px solid #E5E7EB;font-size:12px;';
-  const th  = td + 'background:#F9FAFB;font-weight:600;';
+  const td  = 'padding:6px 10px;border:1px solid #ebe1d1;font-size:12px;';
+  const th  = td + 'background:#fcf8f1;font-weight:600;';
   const tot = td + 'background:#FFF0F2;font-weight:600;';
-  const alt = td + 'background:#F9FAFB;';
+  const alt = td + 'background:#fcf8f1;';
   if (phase === 'sit') {
     const chainHTML = (d.chains||[]).map(c => `<div style="font-size:12px;padding:2px 0;">\u2022 <strong>${c.name}</strong> &mdash; ${c.minutes===0?'<span style="color:#10B981">Reuse (0 min)</span>':c.minutes+' min setup'}</div>`).join('');
     return `<table style="width:100%;border-collapse:collapse;">
@@ -6509,7 +6509,7 @@ function _estPhaseHTML(phase, d) {
       <tr><td style="${td}">Data Setup (chain model)</td><td style="${td}text-align:right;">${d.data_days}</td></tr>
       <tr><td style="${alt}">Defect Buffer (15%)</td><td style="${alt}text-align:right;">${d.buffer_days}</td></tr>
       <tr><td style="${tot}">TOTAL SIT &mdash; ${d.scripts} scripts</td><td style="${tot}text-align:right;">${d.total_days}</td></tr>
-    </table>${chainHTML?`<div style="margin-top:10px;"><div style="font-size:11px;font-weight:600;color:#6B7280;text-transform:uppercase;margin-bottom:4px;">Data Chains</div>${chainHTML}</div>`:''}`;
+    </table>${chainHTML?`<div style="margin-top:10px;"><div style="font-size:11px;font-weight:600;color:#625e5c;text-transform:uppercase;margin-bottom:4px;">Data Chains</div>${chainHTML}</div>`:''}`;
   }
   if (phase === 'e2e') {
     return `<table style="width:100%;border-collapse:collapse;">
@@ -6542,12 +6542,12 @@ function _estPhaseHTML(phase, d) {
 function _estBuildTeamTable(team) {
   const el = document.getElementById('est-team-table');
   if (!el || !team?.length) return;
-  const td = 'padding:5px 8px;border:1px solid #E5E7EB;font-size:12px;';
-  const th = td + 'background:#F9FAFB;font-weight:600;';
-  el.innerHTML = `<div style="font-size:11px;font-weight:600;color:#6B7280;text-transform:uppercase;margin-bottom:6px;">Recommended Team</div>
+  const td = 'padding:5px 8px;border:1px solid #ebe1d1;font-size:12px;';
+  const th = td + 'background:#fcf8f1;font-weight:600;';
+  el.innerHTML = `<div style="font-size:11px;font-weight:600;color:#625e5c;text-transform:uppercase;margin-bottom:6px;">Recommended Team</div>
     <table style="width:100%;border-collapse:collapse;">
       <tr><th style="${th}">Role</th><th style="${th}text-align:center;width:50px;">#</th><th style="${th}text-align:center;width:110px;">Utilization</th></tr>
-      ${team.map((t,i)=>`<tr style="${i%2?'background:#F9FAFB;':''}"><td style="${td}">${t.role}</td><td style="${td}text-align:center;">${t.count}</td><td style="${td}text-align:center;">${t.utilization}</td></tr>`).join('')}
+      ${team.map((t,i)=>`<tr style="${i%2?'background:#fcf8f1;':''}"><td style="${td}">${t.role}</td><td style="${td}text-align:center;">${t.count}</td><td style="${td}text-align:center;">${t.utilization}</td></tr>`).join('')}
     </table>`;
 }
 
@@ -7598,7 +7598,7 @@ const _ENTITY_COLORS = {
   ai_agent:     '#db2777',
   integration:  '#0d9488',
   requirement:  '#4338ca',
-  process:      '#6b7280',
+  process:      '#625e5c',
 };
 
 function _titleCase(s) {
@@ -7971,7 +7971,7 @@ function automationRefresh() {
   if (summaryBar) {
     const field = (label, value) => `
       <div>
-        <div style="font-size:10px;font-weight:700;color:#9ca3af;text-transform:uppercase;letter-spacing:.05em">${_esc(label)}</div>
+        <div style="font-size:10px;font-weight:700;color:#7a7572;text-transform:uppercase;letter-spacing:.05em">${_esc(label)}</div>
         <div style="font-size:14px;font-weight:600;color:var(--ib-text);margin-top:2px">${_esc(String(value))}</div>
       </div>`;
     const lastRunFailures = typeof _automationData.getLastRunFailures === 'function' ? _automationData.getLastRunFailures() : [];
@@ -7979,7 +7979,7 @@ function automationRefresh() {
       if (lastRunFailures.length > 0) {
         return `
         <div>
-          <div style="font-size:10px;font-weight:700;color:#9ca3af;text-transform:uppercase;letter-spacing:.05em">Status</div>
+          <div style="font-size:10px;font-weight:700;color:#7a7572;text-transform:uppercase;letter-spacing:.05em">Status</div>
           <div style="margin-top:4px;display:flex;align-items:center;gap:8px;flex-wrap:wrap">
             <span class="pd-pill pd-pill-fail">${lastRunFailures.length} Failure${lastRunFailures.length === 1 ? '' : 's'}</span>
             <button class="btn-outline-danger" onclick="automationFailuresModalOpen()">View Failures</button>
@@ -7988,7 +7988,7 @@ function automationRefresh() {
       }
       return `
       <div>
-        <div style="font-size:10px;font-weight:700;color:#9ca3af;text-transform:uppercase;letter-spacing:.05em">Status</div>
+        <div style="font-size:10px;font-weight:700;color:#7a7572;text-transform:uppercase;letter-spacing:.05em">Status</div>
         <div style="margin-top:4px"><span class="pd-pill pd-pill-pass">${_esc(summary.health)}</span></div>
       </div>`;
     };
@@ -8390,9 +8390,9 @@ function _automationRenderInspectorActions() {
 }
 
 const _EVIDENCE_STATE_LABELS = {
-  NOT_YET_RUN: ['Not yet run', '#6b7280', '#f3f4f6'],
+  NOT_YET_RUN: ['Not yet run', '#625e5c', '#f6f0e6'],
   MOCK_SIMULATION: ['Simulated', '#92400e', '#fef3c7'],
-  UNKNOWN_ADAPTER_NOT_EVIDENCE: ['Not evidence', '#6b7280', '#f3f4f6'],
+  UNKNOWN_ADAPTER_NOT_EVIDENCE: ['Not evidence', '#625e5c', '#f6f0e6'],
   REAL_EXECUTION_ATTEMPT: ['Real attempt, unverified', '#92400e', '#fef3c7'],
   REAL_EXECUTION_FAILURE: ['Real execution, failed', '#991b1b', '#fee2e2'],
   REAL_EXECUTION_EVIDENCE: ['Verified evidence', '#166534', '#dcfce7'],
@@ -8406,7 +8406,7 @@ function _automationRenderInspectorEvidence() {
     return;
   }
   const chips = Object.entries(d.distribution).map(([state, count]) => {
-    const [label, color, bg] = _EVIDENCE_STATE_LABELS[state] || [state, '#374151', '#f3f4f6'];
+    const [label, color, bg] = _EVIDENCE_STATE_LABELS[state] || [state, '#3a3842', '#f6f0e6'];
     return `<span class="assurance-evidence-chip" style="color:${color};background:${bg}">${count} &middot; ${escapeHtml(label)}</span>`;
   }).join('');
   el.innerHTML = `
@@ -8476,14 +8476,14 @@ function _automationEvidenceBadge(evidence) {
     // into a badge whose color/label implies success.
     REAL_EXECUTION_FAILURE: '<span class="status-badge fail" title="A real Playwright execution ran to completion and did not pass">Real Execution — Failed</span>',
     REAL_EXECUTION_EVIDENCE: '<span class="status-badge pass" title="Real Playwright execution, passed, with an artifact independently verified (exists on disk, hash matches) via the evidence-metadata service, run against an environment profile that is active, explicitly approved, unexpired, and permits this adapter">Real Execution Evidence — Verified &amp; Environment-Approved</span>',
-    UNKNOWN_ADAPTER_NOT_EVIDENCE: '<span class="status-badge" style="background:#f3f4f6;color:var(--ib-text-2);" title="Mixed or unrecognized execution adapter — not treated as evidence">Not Evidence</span>',
+    UNKNOWN_ADAPTER_NOT_EVIDENCE: '<span class="status-badge" style="background:#f6f0e6;color:var(--ib-text-2);" title="Mixed or unrecognized execution adapter — not treated as evidence">Not Evidence</span>',
   };
   if (evidence in badges) return badges[evidence];
   // Second follow-up review item #3 — an unrecognized/missing value must
   // never silently render as an empty badge (which reads as "nothing to
   // report" — indistinguishable from NOT_YET_RUN). Anything not in the
   // known-state map above renders a visible, honest "not evidence" badge.
-  return '<span class="status-badge" style="background:#f3f4f6;color:var(--ib-text-2);" title="Execution evidence state is unrecognized">Unknown — not evidence</span>';
+  return '<span class="status-badge" style="background:#f6f0e6;color:var(--ib-text-2);" title="Execution evidence state is unrecognized">Unknown — not evidence</span>';
 }
 
 // Keeps the button's label in sync with the selected suite ("Run HCM Only
@@ -8582,7 +8582,7 @@ function _automationRenderRepository() {
       <td>${_esc(t.last_execution)}</td>
       <td>${t.last_result === 'Passed' || t.last_result === 'Failed' ? `<span class="status-badge ${_automationStatusBadgeClass(t.last_result)}">${_esc(t.last_result)}</span>` : _esc(t.last_result)}</td>
       <td>${_esc(t.release_coverage)}</td>
-    </tr>`).join('') || '<tr><td colspan="9" style="color:#9ca3af">No tests match the selected filters.</td></tr>';
+    </tr>`).join('') || '<tr><td colspan="9" style="color:#7a7572">No tests match the selected filters.</td></tr>';
 }
 
 // Coverage status tiers: >=80% reads as "Live" (fully trusted for release
@@ -8654,7 +8654,7 @@ function _automationRenderRegressionSummary() {
       </div>
     </div>`;
   el.innerHTML = releaseBlock('26B', s.release_26b) + releaseBlock('26C', s.release_26c) + `
-    <div style="grid-column:1/-1;border-top:1px solid #e5e7eb;padding-top:12px;font-size:13px">
+    <div style="grid-column:1/-1;border-top:1px solid #ebe1d1;padding-top:12px;font-size:13px">
       <strong>Regression Impact</strong>
       <ul style="margin:6px 0 0;padding-left:18px;color:var(--ib-text-2)">
         <li>${s.impact.behavior_changed} tests changed behavior</li>
@@ -8769,7 +8769,7 @@ function automationRunDetailOpen(runId) {
   barEl.innerHTML = `
     <div style="width:${passPct}%;background:#16a34a" title="Passed ${passPct}%"></div>
     <div style="width:${failPct}%;background:#dc2626" title="Failed ${failPct}%"></div>
-    <div style="width:${blockPct}%;background:#9ca3af" title="Blocked ${blockPct}%"></div>`;
+    <div style="width:${blockPct}%;background:#7a7572" title="Blocked ${blockPct}%"></div>`;
 
   metaEl.innerHTML = `
     <div><strong>Start:</strong> ${_esc(run.start_time)}</div>
@@ -9343,7 +9343,7 @@ function _automationRenderSuiteRunResults(suiteRunId, records) {
     `${total} test${total === 1 ? '' : 's'} &middot; ${new Date(startTs * 1000).toLocaleString()} &ndash; ${new Date(endTs * 1000).toLocaleTimeString()} &middot; <span class="status-badge ${failed > 0 ? 'fail' : 'pass'}">${failed > 0 ? 'Completed with failures' : 'Completed'}</span>`;
 
   const stat = (label, value) => `
-    <div style="text-align:center;padding:10px 6px;border:1px solid #e5e7eb;border-radius:6px">
+    <div style="text-align:center;padding:10px 6px;border:1px solid #ebe1d1;border-radius:6px">
       <div style="font-size:20px;font-weight:800;color:var(--ib-text)">${value}</div>
       <div style="font-size:11px;color:var(--ib-text-2);text-transform:uppercase;letter-spacing:.04em;margin-top:2px">${label}</div>
     </div>`;
@@ -9414,7 +9414,7 @@ async function platformDashRefresh() {
           breakdown.innerHTML = `<div class="kg-breakdown-list">${
             structural.map(([type, count]) => {
               const barPct = Math.round((count / maxCount) * 100);
-              const color  = _ENTITY_COLORS[type] || '#6b7280';
+              const color  = _ENTITY_COLORS[type] || '#625e5c';
               return `<div class="kg-breakdown-row">
                 <span class="kg-breakdown-dot" style="background:${color}"></span>
                 <span class="kg-breakdown-label">${_esc(_entityLabel(type))}</span>
@@ -9544,11 +9544,11 @@ async function _taxCovLoadProjectOptions() {
 
 function _taxCovExecBadge(status) {
   const map = {
-    NOT_EXECUTED: ['Not yet executed', '#6b7280', '#f3f4f6'],
+    NOT_EXECUTED: ['Not yet executed', '#625e5c', '#f6f0e6'],
     FAILED: ['Failed', '#991b1b', '#fee2e2'],
     PASSED: ['Passed', '#166534', '#dcfce7'],
   };
-  const [label, color, bg] = map[status] || [status || 'Unknown', '#374151', '#f3f4f6'];
+  const [label, color, bg] = map[status] || [status || 'Unknown', '#3a3842', '#f6f0e6'];
   return `<span class="assurance-evidence-chip" style="color:${color};background:${bg}">${escapeHtml(label)}</span>`;
 }
 
@@ -9583,8 +9583,8 @@ async function _taxCovProjectSelected(projectId) {
     const nodesHtml = nodes.length
       ? `<div class="assurance-inspector-fields" style="margin-bottom:8px">
           ${nodes.slice(0, 8).map(n => {
-            const covColor = _TAXCOV_COVERAGE_COLORS[n.coverage_bucket] || '#374151';
-            const covBg = _TAXCOV_COVERAGE_BG[n.coverage_bucket] || '#f3f4f6';
+            const covColor = _TAXCOV_COVERAGE_COLORS[n.coverage_bucket] || '#3a3842';
+            const covBg = _TAXCOV_COVERAGE_BG[n.coverage_bucket] || '#f6f0e6';
             return `
             <div class="assurance-inspector-field">
               <span>${escapeHtml(n.name)} <span style="color:var(--ib-text-2)">&middot; ${n.fr_count} req &middot; ${n.test_case_count} tests</span></span>
@@ -9603,7 +9603,7 @@ async function _taxCovProjectSelected(projectId) {
     const otmEntries = Object.entries(otmTotals).filter(([, count]) => count > 0);
     const otmHtml = otmEntries.length
       ? `<div class="assurance-evidence-dist">
-          ${otmEntries.map(([key, count]) => `<span class="assurance-evidence-chip" style="color:#374151;background:#f3f4f6">${count} &middot; ${escapeHtml(_OTM_CLASSIFICATION_LABELS[key] || key)}</span>`).join('')}
+          ${otmEntries.map(([key, count]) => `<span class="assurance-evidence-chip" style="color:#3a3842;background:#f6f0e6">${count} &middot; ${escapeHtml(_OTM_CLASSIFICATION_LABELS[key] || key)}</span>`).join('')}
         </div>`
       : '<div class="assurance-inspector-empty">No OTM scenario classification recorded for this project.</div>';
 
@@ -9666,17 +9666,17 @@ function _renderTaxCovTree(pillars) {
     const p = pillars[pillarName];
     const pct = p.total_l3 ? Math.round(100 * p.covered_l3 / p.total_l3) : 0;
     const color = pct >= 80 ? '#16a34a' : pct >= 30 ? '#d97706' : '#dc2626';
-    return `<div style="border:1px solid #e5e7eb;border-radius:4px;margin-bottom:8px">
+    return `<div style="border:1px solid #ebe1d1;border-radius:4px;margin-bottom:8px">
       <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 14px;cursor:pointer"
            onclick="_taxCovToggle('p${pi}')">
         <div style="display:flex;align-items:center;gap:8px">
-          <span id="p${pi}-arrow" style="font-size:10px;color:#9ca3af">&#9656;</span>
+          <span id="p${pi}-arrow" style="font-size:10px;color:#7a7572">&#9656;</span>
           <span style="font-weight:600;font-size:13px">${_esc(pillarName)}</span>
-          ${p.code ? `<span style="font-size:10px;color:#9ca3af">(${_esc(p.code)})</span>` : ''}
+          ${p.code ? `<span style="font-size:10px;color:#7a7572">(${_esc(p.code)})</span>` : ''}
         </div>
         <div style="display:flex;align-items:center;gap:10px">
-          <span style="font-size:11px;color:#6b7280">${p.covered_l3}/${p.total_l3} L3 covered</span>
-          <div style="width:80px;height:5px;background:#e5e7eb;border-radius:3px">
+          <span style="font-size:11px;color:#625e5c">${p.covered_l3}/${p.total_l3} L3 covered</span>
+          <div style="width:80px;height:5px;background:#ebe1d1;border-radius:3px">
             <div style="width:${pct}%;height:5px;background:${color};border-radius:3px"></div>
           </div>
         </div>
@@ -9684,7 +9684,7 @@ function _renderTaxCovTree(pillars) {
       <div style="display:flex;align-items:center;gap:8px;padding:0 14px 10px 30px;flex-wrap:wrap">
         <button class="btn-outline" style="font-size:11px;padding:4px 10px" data-pillar="${_esc(pillarName)}" data-mode="l3_gaps" onclick="_taxCovStartJob(this)">Close Coverage Gaps</button>
         <button class="btn-outline" style="font-size:11px;padding:4px 10px" data-pillar="${_esc(pillarName)}" data-mode="e2e_flows" onclick="_taxCovStartJob(this)">Generate E2E Flows</button>
-        <span id="p${pi}-jobstatus" style="font-size:11px;color:#6b7280"></span>
+        <span id="p${pi}-jobstatus" style="font-size:11px;color:#625e5c"></span>
       </div>
       <div id="p${pi}-body" class="hidden" style="padding:0 14px 10px 30px">
         ${_renderTaxCovL1s(p.l1s || {}, pi)}
@@ -9700,10 +9700,10 @@ function _renderTaxCovL1s(l1s, pi) {
     return `<div style="border-top:1px solid #f1f1f4;padding:8px 0">
       <div style="display:flex;align-items:center;justify-content:space-between;cursor:pointer" onclick="_taxCovToggle('${id}')">
         <div style="display:flex;align-items:center;gap:6px">
-          <span id="${id}-arrow" style="font-size:9px;color:#9ca3af">&#9656;</span>
+          <span id="${id}-arrow" style="font-size:9px;color:#7a7572">&#9656;</span>
           <span style="font-size:12px;font-weight:500">${_esc(l1Name)}</span>
         </div>
-        <span style="font-size:11px;color:#6b7280">${l1.covered_l3}/${l1.total_l3}</span>
+        <span style="font-size:11px;color:#625e5c">${l1.covered_l3}/${l1.total_l3}</span>
       </div>
       <div id="${id}-body" class="hidden" style="padding:6px 0 0 18px">
         ${_renderTaxCovL2s(l1.l2s || {})}
@@ -9812,7 +9812,7 @@ function _renderKgComposition(stats) {
     { type: 'kb_entry',     icon: '◈',  color: '#7c3aed', label: 'KB Entries',         count: types.kb_entry||0,     desc: 'Knowledge base: test gen, impact analysis, docs' },
     { type: 'e2e_scenario', icon: '↻',  color: '#0891b2', label: 'E2E Scenarios',      count: types.e2e_scenario||0, desc: 'End-to-end business process chains (P2P, H2R, O2C…)' },
     { type: 'release',      icon: '◎',  color: '#0d9488', label: 'Oracle Releases',    count: types.release||0,      desc: 'Release versions with impacted module links' },
-    { type: 'pillar',       icon: '▣',  color: '#6b7280', label: 'Product Pillars',    count: types.pillar||0,       desc: 'Finance, HCM, SCM, Procurement, Projects, CX…' },
+    { type: 'pillar',       icon: '▣',  color: '#625e5c', label: 'Product Pillars',    count: types.pillar||0,       desc: 'Finance, HCM, SCM, Procurement, Projects, CX…' },
   ];
 
   // Edge relations
@@ -9827,7 +9827,7 @@ function _renderKgComposition(stats) {
   el.innerHTML = `
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
       <div>
-        <div style="font-size:11px;font-weight:700;color:#6b7280;text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px">Graph Nodes (Entities)</div>
+        <div style="font-size:11px;font-weight:700;color:#625e5c;text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px">Graph Nodes (Entities)</div>
         <div style="display:flex;flex-direction:column;gap:6px">
           ${nodes.map(n => `
             <div style="display:flex;align-items:center;gap:8px;padding:7px 10px;
@@ -9839,34 +9839,34 @@ function _renderKgComposition(stats) {
                   <span style="font-size:12px;font-weight:600;color:${n.color}">${_esc(n.label)}</span>
                   <span style="font-size:12px;font-weight:700;color:var(--ib-text);margin-left:auto">${n.count.toLocaleString()}</span>
                 </div>
-                <div style="font-size:10px;color:#9ca3af;margin-top:1px">${_esc(n.desc)}</div>
+                <div style="font-size:10px;color:#7a7572;margin-top:1px">${_esc(n.desc)}</div>
               </div>
             </div>`).join('')}
         </div>
       </div>
       <div>
         ${_isScopedDemoAccount ? '' : `
-        <div style="font-size:11px;font-weight:700;color:#6b7280;text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px">Graph Edges (Relationships)</div>
+        <div style="font-size:11px;font-weight:700;color:#625e5c;text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px">Graph Edges (Relationships)</div>
         <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:14px">
           ${edges.map(e => `
             <div style="display:flex;align-items:center;gap:8px;padding:7px 10px;
                 border:1px solid ${e.color}22;border-radius:4px;background:${e.color}06">
               <span style="font-size:10px;font-weight:700;color:${e.color};font-family:monospace;
                   background:${e.color}18;padding:2px 6px;border-radius:3px;white-space:nowrap">${_esc(e.rel)}</span>
-              <span style="font-size:11px;color:#6b7280">${_esc(e.desc)}</span>
+              <span style="font-size:11px;color:#625e5c">${_esc(e.desc)}</span>
             </div>`).join('')}
         </div>`}
         <div style="padding:10px;border:2px solid ${covPct>=80?'#16a34a':covPct>=50?'#d97706':'#dc2626'}33;
             border-radius:4px;background:${covPct>=80?'#f0fdf4':covPct>=50?'#fffbeb':'#fef2f2'}">
-          <div style="font-size:11px;font-weight:700;color:#6b7280;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px">Coverage Summary</div>
+          <div style="font-size:11px;font-weight:700;color:#625e5c;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px">Coverage Summary</div>
           <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">
             <span style="font-size:28px;font-weight:800;color:${covPct>=80?'#16a34a':covPct>=50?'#d97706':'#dc2626'}">${covPct}%</span>
             <div>
               <div style="font-size:12px;font-weight:600;color:var(--ib-text)">${cov.covered_modules||0} of ${cov.total_modules||0} modules have test cases</div>
-              <div style="font-size:11px;color:#9ca3af">${cov.gap_modules||0} modules still need coverage</div>
+              <div style="font-size:11px;color:#7a7572">${cov.gap_modules||0} modules still need coverage</div>
             </div>
           </div>
-          <div style="height:6px;background:#e5e7eb;border-radius:3px">
+          <div style="height:6px;background:#ebe1d1;border-radius:3px">
             <div style="height:6px;background:${covPct>=80?'#16a34a':covPct>=50?'#d97706':'#dc2626'};border-radius:3px;width:${covPct}%;transition:width 0.5s"></div>
           </div>
         </div>
@@ -9917,7 +9917,7 @@ async function platformKgRefresh() {
         const covByPillar  = stats.coverage_by_pillar || {};
         const pillarOrder  = ['Finance','HCM','SCM','Procurement','Projects','Manufacturing','CX','Platform'];
         pillarStrip.innerHTML = pillarOrder.filter(p => modsByPillar[p]).map(p => {
-          const color = _PILLAR_COLORS[p] || '#6b7280';
+          const color = _PILLAR_COLORS[p] || '#625e5c';
           const c     = covByPillar[p] || {};
           const pct   = c.modules ? Math.round(c.covered / c.modules * 100) : 0;
           const tcs   = c.tcs || 0;
@@ -9931,9 +9931,9 @@ async function platformKgRefresh() {
               <span style="width:8px;height:8px;border-radius:2px;background:${color};flex-shrink:0"></span>
               <span style="font-size:11px;font-weight:700;color:${color}">${_esc(p)}</span>
             </div>
-            <div style="font-size:10px;color:#6b7280">${c.covered||0}/${modsByPillar[p]} covered</div>
-            <div style="font-size:10px;color:#9ca3af">${tcs.toLocaleString()} TCs</div>
-            <div style="height:3px;background:#e5e7eb;border-radius:2px;margin-top:2px">
+            <div style="font-size:10px;color:#625e5c">${c.covered||0}/${modsByPillar[p]} covered</div>
+            <div style="font-size:10px;color:#7a7572">${tcs.toLocaleString()} TCs</div>
+            <div style="height:3px;background:#ebe1d1;border-radius:2px;margin-top:2px">
               <div style="height:3px;background:${color};border-radius:2px;width:${pct}%"></div>
             </div>
           </div>`;
@@ -10019,7 +10019,7 @@ function tgProjectSelectChange() {
   if (sel.value && opt) {
     clientInput.value = opt.dataset.clientName || '';
     clientInput.readOnly = true;
-    clientInput.style.background = 'var(--gray-bg, #f3f4f6)';
+    clientInput.style.background = 'var(--gray-bg, #f6f0e6)';
     if (hint) hint.textContent = 'Auto-filled from the selected project.';
   } else {
     clientInput.readOnly = false;
@@ -10094,10 +10094,16 @@ async function pdCreateProject() {
   }
 }
 
-async function pdInit(forceRefresh) {
+// A real customer starts with 1-2 projects, not a portfolio — for those,
+// the list page is a pointless extra click between login and the actual
+// dashboard. `showListExplicitly` is the escape hatch for the rare cases
+// that genuinely want the list even with one project (pdManageProjects()'s
+// "+ Add another project" / "+ New project…" flows below).
+async function pdInit(forceRefresh, showListExplicitly) {
   pdShowList();
   const listEl = document.getElementById('pd-list');
   if (!forceRefresh && _pdProjectsCache.length) {
+    if (!showListExplicitly && _pdProjectsCache.length === 1) { pdOpenDetail(_pdProjectsCache[0].id); return; }
     _pdRenderList(_pdProjectsCache);
     return;
   }
@@ -10106,10 +10112,19 @@ async function pdInit(forceRefresh) {
     const res = await _apiFetch('/api/copilot/projects');
     if (!res.ok) throw new Error(`Failed to load projects (${res.status})`);
     _pdProjectsCache = await res.json();
+    if (!showListExplicitly && _pdProjectsCache.length === 1) { pdOpenDetail(_pdProjectsCache[0].id); return; }
     _pdRenderList(_pdProjectsCache);
   } catch (e) {
     listEl.innerHTML = `<div style="color:#991b1b;font-size:13px;padding:8px">${escapeHtml(e.message)}</div>`;
   }
+}
+
+// Escape hatch to reach the list/create-form for a single-project account
+// (see pdInit) — the "+ Add another project" button in the detail view and
+// the topbar's "+ New project…" option (product-shell.js) both call this.
+async function pdManageProjects() {
+  await pdInit(true, true);
+  pdShowCreateForm();
 }
 
 function _pdRenderList(projects) {
@@ -10134,6 +10149,7 @@ function _pdRenderList(projects) {
 function pdShowList() {
   document.getElementById('pd-list-view').classList.remove('hidden');
   document.getElementById('pd-detail-view').classList.add('hidden');
+  document.getElementById('pd-page-header')?.classList.remove('hidden');
   window._pdCurrentProjectId = null;
 }
 
@@ -10141,6 +10157,18 @@ async function pdOpenDetail(projectId) {
   window._pdCurrentProjectId = projectId;
   document.getElementById('pd-list-view').classList.add('hidden');
   document.getElementById('pd-detail-view').classList.remove('hidden');
+
+  // A single-project account has no real "list" to go back to — the page's
+  // list-only chrome (title/subtitle/+New Project/Refresh, and the in-page
+  // Back button) is redundant once we've landed here; the topbar project
+  // switcher (product-shell.js) plus pdManageProjects() are the escape
+  // hatches that survive for the rare 2nd project. Falls back to showing
+  // everything (prior behavior) whenever the project count isn't known to
+  // be exactly 1, e.g. the cache hasn't loaded yet.
+  const singleProject = _pdProjectsCache.length === 1 && _pdProjectsCache[0].id === projectId;
+  document.getElementById('pd-page-header')?.classList.toggle('hidden', singleProject);
+  document.getElementById('pd-back-btn')?.classList.toggle('hidden', singleProject);
+  document.getElementById('pd-add-project-link')?.classList.toggle('hidden', !singleProject);
 
   const metaEl = document.getElementById('pd-detail-meta');
   metaEl.innerHTML = '<div style="color:var(--ib-text-2);font-size:13px;padding:8px">Loading…</div>';
@@ -10357,10 +10385,16 @@ async function _pdRenderCommandCenter(project) {
   const headerEl = document.getElementById('pd-cc-header');
 
   let total = 0, automated = 0, passed = 0, failed = 0, blocked = 0, notRun = 0;
+  let fddCount = 0, fddLatestAt = null;
+  const [tcRes, fddRes] = await Promise.all([
+    _apiFetch(`/api/copilot/projects/${project.id}/test-cases?limit=0`).catch(() => null),
+    // Reuses the existing per-project job history route — the "What You Can
+    // Do" FDD tile shows a real count instead of a static description.
+    _apiFetch(`/api/copilot/projects/${project.id}/jobs?job_type=fdd_generation&limit=50`).catch(() => null),
+  ]);
   try {
-    const res = await _apiFetch(`/api/copilot/projects/${project.id}/test-cases?limit=0`);
-    if (res.ok) {
-      const data = await res.json();
+    if (tcRes && tcRes.ok) {
+      const data = await tcRes.json();
       total = data.total || 0;
       const agg = data.aggregate || {};
       automated = agg.automated || 0;
@@ -10370,6 +10404,14 @@ async function _pdRenderCommandCenter(project) {
       notRun = agg.not_run || 0;
     }
   } catch (e) { /* stat tiles just show zeros — the page still renders */ }
+  try {
+    if (fddRes && fddRes.ok) {
+      const fddData = await fddRes.json();
+      const fddJobs = (fddData.jobs || []).filter(j => j.status === 'complete');
+      fddCount = fddJobs.length;
+      if (fddJobs.length) fddLatestAt = fddJobs[0].created_at; // newest first
+    }
+  } catch (e) { /* FDD tile just shows "not started" */ }
   const executed = total - notRun;
   const openAttention = window._pdAttentionCount || 0;
   const passRate = executed ? Math.round((passed / executed) * 100) : 0;
@@ -10398,11 +10440,15 @@ async function _pdRenderCommandCenter(project) {
 
   const automationCoveragePct = total ? Math.round((automated / total) * 100) : 0;
 
-  _pdRenderFeatureStrip({ total, automated, failed, openAttention, readiness });
+  _pdRenderFeatureStrip({
+    total, automated, passed, executed, passRate, failed, openAttention, readiness,
+    fddCount, fddLatestAt, configReview: pres.latest_config_review || null,
+  });
   _pdRenderHealthDashboard(project.id, {
     automationCoveragePct, openAttention, release: pres.release || '',
     total, automated, passed, failed, blocked, notRun, passRate, readiness,
   });
+  if (typeof rcRenderWindowCard === 'function') rcRenderWindowCard(project.id);
 }
 
 // ── Project Health Dashboard ─────────────────────────────────────────────
@@ -10695,35 +10741,99 @@ async function _pdRenderHealthDashboard(projectId, ctx) {
 }
 
 // "What You Can Do" strip (Phase 8, merged from the old separate Quick
-// Actions + Platform Capabilities sections — both pointed at the same six
-// destinations under different phrasing). One tile per real capability,
-// each leading with a computed metric (evidence) where project data
-// exists, description-only where it doesn't (Config Review, FDD — both
-// cross-project tools). Still pure reuse: no new backend, every tile opens
-// an existing page.
+// Actions + Platform Capabilities sections). Redesigned (2026-09-28) from
+// static icon+description tiles into the same live status → click-through
+// pattern as the Release Window card (release-cycle.js): every tile now
+// carries a colored .pd-pill computed from this project's real data, never
+// a fixed description — a tile with nothing to show honestly says "Not
+// started"/"No data yet" rather than a generic capability blurb. Still pure
+// reuse: no new backend beyond the one extra /jobs?job_type=fdd_generation
+// call already made in _pdRenderCommandCenter — every tile opens an
+// existing page.
 function _pdRenderFeatureStrip(stats) {
   const el = document.getElementById('pd-feature-strip');
   if (!el) return;
   const s = stats || {};
+  const fmtDate = (epochSeconds) => epochSeconds ? new Date(epochSeconds * 1000).toLocaleDateString() : null;
+
+  const tg = s.total
+    ? { tone: 'pass', label: 'Generated', metric: `${s.total} test case${s.total === 1 ? '' : 's'} generated for this project` }
+    : { tone: 'neutral', label: 'Not started', metric: 'Upload a requirement or design document to generate your first test cases.' };
+
+  const TM_TONE_BY_READINESS = { 'No tests yet': 'neutral', 'Failures Present': 'fail', 'In Progress': 'blocked', 'Ready': 'pass' };
+  const tm = s.total
+    ? { tone: TM_TONE_BY_READINESS[s.readiness] || 'neutral', label: s.readiness, metric: `${s.passed || 0}/${s.executed || 0} passed of ${s.total} total` }
+    : { tone: 'neutral', label: 'No tests yet', metric: 'No test cases to manage yet.' };
+
+  const auto = (!s.total || !s.automated)
+    ? { tone: 'neutral', label: 'Not automated', metric: s.total ? 'No test cases automated yet.' : 'No test cases to automate yet.' }
+    : (s.failed > 0
+      ? { tone: 'fail', label: 'Failures', metric: `${s.automated}/${s.total} automated · failures in the last run` }
+      : { tone: 'pass', label: 'Passing', metric: `${s.automated}/${s.total} automated · ${s.passRate}% pass rate` });
+
+  // Hidden by default (data-feature id below) — the pilot Release Window
+  // card already covers this project with real dates/status when
+  // ENABLE_RELEASE_CYCLE applies; rcRenderWindowCard's 404 fallback
+  // (release-cycle.js) un-hides this tile for every other project, so
+  // nothing loses its Release Assurance entry point.
   const readinessMetric = s.failed > 0
     ? `${s.failed} failing test case${s.failed === 1 ? '' : 's'} to resolve`
     : (s.openAttention > 0 ? `${s.openAttention} item${s.openAttention === 1 ? '' : 's'} awaiting review` : 'No open issues');
+  const ra = s.total
+    ? {
+        tone: s.failed > 0 ? 'fail' : (s.openAttention > 0 ? 'blocked' : 'pass'),
+        label: s.failed > 0 ? 'Failures' : (s.openAttention > 0 ? 'Needs review' : 'No open issues'),
+        metric: readinessMetric,
+      }
+    : { tone: 'neutral', label: 'No data yet', metric: 'Run a release impact analysis to see status here.' };
+
+  const cr = s.configReview;
+  const config = cr
+    ? {
+        tone: (cr.high_risk_tbd_count || 0) > 0 ? 'blocked' : 'pass',
+        label: (cr.high_risk_tbd_count || 0) > 0 ? 'Needs attention' : 'Reviewed',
+        metric: [
+          `Reviewed ${fmtDate(cr.reviewed_at) || ''}`.trim(),
+          cr.completeness_score != null ? `${cr.completeness_score}% complete` : null,
+          cr.high_risk_tbd_count ? `${cr.high_risk_tbd_count} high-risk TBD${cr.high_risk_tbd_count === 1 ? '' : 's'}` : null,
+        ].filter(Boolean).join(' · '),
+      }
+    : { tone: 'neutral', label: 'Not reviewed', metric: 'No configuration workbook reviewed yet for this project.' };
+
+  const fdd = s.fddCount
+    ? { tone: 'pass', label: 'Generated', metric: `${s.fddCount} FDD${s.fddCount === 1 ? '' : 's'} generated · last ${fmtDate(s.fddLatestAt) || '—'}` }
+    : { tone: 'neutral', label: 'Not started', metric: 'No functional design document generated yet for this project.' };
+
   const features = [
-    { icon: '<path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/>', title: 'Test Generation', metric: s.total ? `${s.total} test case${s.total === 1 ? '' : 's'} generated for this project` : null, desc: 'Implementation-ready test cases drafted from your requirements.', page: 'testgen' },
-    { icon: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>', title: 'Test Management', metric: s.total ? `Browse, filter and record results across all ${s.total}` : null, desc: 'Search, filter, and record results for every test case in this project.', page: 'test-mgmt' },
-    { icon: '<polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/>', title: 'Automation', metric: s.total ? `${s.automated}/${s.total} test cases automated` : null, desc: 'Approved test suites run automatically, with real execution evidence.', page: 'automation' },
-    { icon: '<circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>', title: 'Release Assurance', metric: s.total ? readinessMetric : null, desc: 'What changed in a release and exactly what to regression-test.', page: 'impact' },
-    { icon: '<path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/>', title: 'Configuration Review', metric: null, desc: 'Completeness and risk scoring for Oracle configuration workbooks.', page: 'config' },
-    { icon: '<path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>', title: 'FDD Generation', metric: null, desc: 'Functional design documents drafted from source material.', page: 'fdd' },
-    { icon: '<circle cx="12" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="M12 7v4M8.5 17l3.5-6M15.5 17l-3.5-6"/>', title: 'Process Map', metric: null, desc: 'Every business process, requirement and test case, visually connected.', page: 'platform-kg' },
+    { icon: '<path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/>', title: 'Test Generation', page: 'testgen', status: tg },
+    { icon: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>', title: 'Test Management', page: 'test-mgmt', status: tm },
+    { icon: '<polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/>', title: 'Automation', page: 'automation', status: auto },
+    { icon: '<circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>', title: 'Release Assurance', page: 'impact', status: ra, id: 'pd-feature-tile-impact', hidden: true },
+    { icon: '<path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/>', title: 'Configuration Review', page: 'config', status: config },
+    { icon: '<path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>', title: 'FDD Generation', page: 'fdd', status: fdd },
+    { icon: '<circle cx="12" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="M12 7v4M8.5 17l3.5-6M15.5 17l-3.5-6"/>', title: 'Process Map', page: 'platform-kg', status: { tone: 'neutral', label: 'Explore', metric: 'Every business process, requirement and test case, visually connected.' } },
   ];
   el.innerHTML = features.map(f => `
-    <button class="pd-feature-tile" onclick="navigateTo('${f.page}')">
-      <div class="pd-feature-tile-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">${f.icon}</svg></div>
+    <button class="pd-feature-tile${f.hidden ? ' hidden' : ''}"${f.id ? ` id="${f.id}"` : ''} onclick="navigateTo('${f.page}')">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+        <div class="pd-feature-tile-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">${f.icon}</svg></div>
+        <span class="pd-pill pd-pill-${f.status.tone}">${escapeHtml(f.status.label)}</span>
+      </div>
       <div class="pd-feature-tile-title">${escapeHtml(f.title)}</div>
-      ${f.metric ? `<div class="pd-feature-tile-metric">${escapeHtml(f.metric)}</div>` : `<div class="pd-feature-tile-desc">${escapeHtml(f.desc)}</div>`}
+      <div class="pd-feature-tile-metric">${escapeHtml(f.status.metric)}</div>
     </button>
   `).join('');
+}
+
+// See _pdRenderFeatureStrip's Release Assurance tile note above — wired from
+// release-cycle.js's rcRenderWindowCard (success = hide the fallback tile,
+// 404/non-pilot = show it) rather than duplicating the pilot-gate check
+// client-side.
+function _pdShowReleaseAssuranceTileFallback() {
+  document.getElementById('pd-feature-tile-impact')?.classList.remove('hidden');
+}
+function _pdHideReleaseAssuranceTileFallback() {
+  document.getElementById('pd-feature-tile-impact')?.classList.add('hidden');
 }
 
 // ── Test Repository (Phase 5) ────────────────────────────────────────────────
@@ -11365,7 +11475,7 @@ const _PILLAR_COLORS = {
   'Projects':      '#16a34a',
   'Manufacturing': '#dc2626',
   'CX':            '#db2777',
-  'Platform':      '#6b7280',
+  'Platform':      '#625e5c',
 };
 
 async function kgSearch() {
@@ -11412,7 +11522,7 @@ async function kgSearch() {
 
       el.innerHTML = pillarOrder.filter(p => byPillar[p]).map(pillar => {
         const mods  = byPillar[pillar];
-        const color = _PILLAR_COLORS[pillar] || '#6b7280';
+        const color = _PILLAR_COLORS[pillar] || '#625e5c';
         const covByPillar = (window._kgStats || {}).coverage_by_pillar || {};
         const pc = covByPillar[pillar] || {};
         const pct = pc.modules ? Math.round(pc.covered / pc.modules * 100) : 0;
@@ -11420,9 +11530,9 @@ async function kgSearch() {
           <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;padding-bottom:6px;border-bottom:2px solid ${color}33">
             <span style="width:10px;height:10px;border-radius:2px;background:${color};display:inline-block"></span>
             <span style="font-weight:700;font-size:13px;color:${color}">${_esc(pillar)}</span>
-            <span style="font-size:11px;color:#9ca3af">${mods.length} modules</span>
+            <span style="font-size:11px;color:#7a7572">${mods.length} modules</span>
             <span style="margin-left:auto;font-size:11px;font-weight:600;color:${pct>=80?'#16a34a':pct>=50?'#d97706':'#dc2626'}">${pct}% covered</span>
-            <span style="font-size:11px;color:#9ca3af">${(pc.tcs||0).toLocaleString()} TCs</span>
+            <span style="font-size:11px;color:#7a7572">${(pc.tcs||0).toLocaleString()} TCs</span>
           </div>
           <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px">
             ${mods.map(e => {
@@ -11437,8 +11547,8 @@ async function kgSearch() {
                       title="${_esc(e.name)}">${_esc(e.name)}</span>
                 <span style="font-size:11px;font-weight:600;color:${lvlColor};flex-shrink:0;margin-right:4px">${tc} TCs</span>
                 ${tc > 0 ? `<button title="Download ${tc} test cases as CSV"
-                    style="flex-shrink:0;color:#6b7280;font-size:13px;
-                           padding:1px 6px;border:1px solid #d1d5db;border-radius:3px;
+                    style="flex-shrink:0;color:#625e5c;font-size:13px;
+                           padding:1px 6px;border:1px solid #ddd0bb;border-radius:3px;
                            background:#fff;line-height:1.4;cursor:pointer"
                     onclick="event.stopPropagation();kgDownloadModuleTCs('${_esc(e.name).replace(/'/g,"\\'")}',${tc})">↓</button>` : ''}
               </div>`;
@@ -11461,11 +11571,11 @@ async function kgSearch() {
         } catch { return null; }
       }));
       el.innerHTML = flows.filter(Boolean).map(f => `
-        <div style="border:1px solid #e5e7eb;border-radius:4px;margin-bottom:16px;overflow:hidden">
+        <div style="border:1px solid #ebe1d1;border-radius:4px;margin-bottom:16px;overflow:hidden">
           <div style="background:var(--ib-charcoal);padding:12px 16px;display:flex;align-items:center;gap:12px">
             <div style="flex:1">
               <div style="font-size:14px;font-weight:700;color:#fff">${_esc(f.name)}</div>
-              <div style="font-size:11px;color:#9ca3af;margin-top:2px">${_esc(f.description)}</div>
+              <div style="font-size:11px;color:#7a7572;margin-top:2px">${_esc(f.description)}</div>
             </div>
             <div style="display:flex;gap:6px;flex-shrink:0">
               <span style="background:#ea1b3d22;color:#ea1b3d;border:1px solid #ea1b3d44;border-radius:3px;font-size:10px;font-weight:700;padding:2px 8px">${f.scenario_type}</span>
@@ -11480,27 +11590,27 @@ async function kgSearch() {
           <div style="padding:12px 16px">
             <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px">
               ${f.modules.map((m,i) => `
-                <span style="display:inline-flex;align-items:center;gap:4px;font-size:11px;background:#f3f4f6;border:1px solid #e5e7eb;border-radius:3px;padding:2px 8px;color:#374151">
-                  ${i > 0 ? '<span style="color:#9ca3af;font-size:10px">→</span>' : ''}${_esc(m)}
+                <span style="display:inline-flex;align-items:center;gap:4px;font-size:11px;background:#f6f0e6;border:1px solid #ebe1d1;border-radius:3px;padding:2px 8px;color:#3a3842">
+                  ${i > 0 ? '<span style="color:#7a7572;font-size:10px">→</span>' : ''}${_esc(m)}
                 </span>`).join('')}
             </div>
             <div style="display:grid;gap:6px">
               ${f.phases.map(p => `
-                <div style="display:flex;gap:0;border:1px solid #e5e7eb;border-radius:3px;overflow:hidden">
+                <div style="display:flex;gap:0;border:1px solid #ebe1d1;border-radius:3px;overflow:hidden">
                   <div style="background:#2f2f39;color:#fff;font-size:10px;font-weight:700;padding:6px 10px;min-width:72px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center">
                     <div>Phase ${p.phase_no}</div>
-                    <div style="font-size:9px;color:#9ca3af;margin-top:2px">${p.steps.length} steps</div>
+                    <div style="font-size:9px;color:#7a7572;margin-top:2px">${p.steps.length} steps</div>
                   </div>
                   <div style="padding:6px 12px;flex:1;background:#fafafa">
                     <div style="font-size:12px;font-weight:600;color:#111827">${_esc(p.phase_name)}</div>
-                    <div style="font-size:10px;color:#6b7280;margin-top:2px">${_esc(p.module)} · ${_esc(p.business_purpose)}</div>
+                    <div style="font-size:10px;color:#625e5c;margin-top:2px">${_esc(p.module)} · ${_esc(p.business_purpose)}</div>
                     <div style="margin-top:6px;display:grid;gap:3px">
                       ${p.steps.slice(0,3).map(s => `
-                        <div style="font-size:10px;color:#374151;display:flex;gap:6px">
+                        <div style="font-size:10px;color:#3a3842;display:flex;gap:6px">
                           <span style="background:#ea1b3d;color:#fff;border-radius:2px;padding:0 4px;font-size:9px;font-weight:700;flex-shrink:0">S${s.step_no}</span>
                           <span>${_esc(s.action.substring(0,100))}${s.action.length>100?'…':''}</span>
                         </div>`).join('')}
-                      ${p.steps.length > 3 ? `<div style="font-size:10px;color:#9ca3af">+ ${p.steps.length-3} more steps…</div>` : ''}
+                      ${p.steps.length > 3 ? `<div style="font-size:10px;color:#7a7572">+ ${p.steps.length-3} more steps…</div>` : ''}
                     </div>
                     <div style="margin-top:6px;font-size:10px;color:#065f46;background:#d1fae5;border-radius:2px;padding:2px 6px;display:inline-block">✓ ${_esc(p.expected_outcome.substring(0,90))}</div>
                   </div>
@@ -11512,7 +11622,7 @@ async function kgSearch() {
     }
 
     // All other entity types: clean table
-    const color = _ENTITY_COLORS[type] || '#6b7280';
+    const color = _ENTITY_COLORS[type] || '#625e5c';
     el.innerHTML = `<table class="platform-entity-table">
       <thead><tr>
         <th style="padding-left:12px">Name</th>
@@ -11532,8 +11642,8 @@ async function kgSearch() {
               <strong style="font-size:13px">${_esc(e.name)}</strong>
             </div>
           </td>
-          <td style="font-size:11px;color:#6b7280;max-width:400px">
-            ${propPairs.length ? propPairs.join(' &nbsp;&middot;&nbsp; ') : '<span style="color:#d1d5db">—</span>'}
+          <td style="font-size:11px;color:#625e5c;max-width:400px">
+            ${propPairs.length ? propPairs.join(' &nbsp;&middot;&nbsp; ') : '<span style="color:#ddd0bb">—</span>'}
           </td>
         </tr>`;
       }).join('')}</tbody>
@@ -11601,7 +11711,7 @@ async function runCoverageAnalysis() {
 function _renderCoverageResults(data, el) {
   const s = data.summary;
   const results = data.results || [];
-  const STATUS_COLOR = { covered: '#D1FAE5', partial: '#FEF3C7', not_covered: '#FEE2E2', skipped: '#F3F4F6' };
+  const STATUS_COLOR = { covered: '#D1FAE5', partial: '#FEF3C7', not_covered: '#FEE2E2', skipped: '#f6f0e6' };
   const STATUS_LABEL = { covered: '✅ Covered', partial: '⚠️ Partial', not_covered: '❌ Not Covered', skipped: '— Skipped' };
 
   const pct = s.coverage_pct;
@@ -11625,7 +11735,7 @@ function _renderCoverageResults(data, el) {
     </div>
     <div style="font-size:11px;color:var(--ib-text-2);margin-top:4px">
       Threshold: ${s.threshold} TCs per scenario | Filter: ${s.module_filter}
-      | Match: <span style="color:${s.match_method === 'semantic_vector' ? '#9333ea' : '#6b7280'};font-weight:600">${s.match_method === 'semantic_vector' ? '🧠 Semantic (vector)' : 'Keyword'}</span>
+      | Match: <span style="color:${s.match_method === 'semantic_vector' ? '#9333ea' : '#625e5c'};font-weight:600">${s.match_method === 'semantic_vector' ? '🧠 Semantic (vector)' : 'Keyword'}</span>
       ${s.ai_based_matches ? ` | <span style="color:#9333ea">✨ ${s.ai_based_matches} AI-based TC matches</span>` : ''}
     </div>
   </div>
@@ -11648,7 +11758,7 @@ function _renderCoverageResults(data, el) {
       `<span style="display:inline-block;background:#e0e7ff;color:#3730a3;border-radius:3px;padding:1px 5px;font-size:10px;margin:1px">${t.tc_name.length > 50 ? t.tc_name.slice(0,47)+'…' : t.tc_name}</span>`
     ).join(' ');
     html += `
-    <tr style="border-bottom:1px solid #e5e7eb">
+    <tr style="border-bottom:1px solid #ebe1d1">
       <td style="padding:8px;color:var(--ib-text-2)">${i+1}</td>
       <td style="padding:8px;font-weight:500;color:var(--ib-charcoal)">${r.scenario}</td>
       <td style="padding:8px;text-align:center">
@@ -11792,8 +11902,8 @@ function _renderIntelModuleList(sevFilter) {
     .sort((a,b) => (sevOrd[(a.severity||'').toLowerCase()]??4) - (sevOrd[(b.severity||'').toLowerCase()]??4))
     .map(m => {
       const sev       = (m.severity || 'Low').toLowerCase();
-      const sc        = sevColor[sev] || '#6b7280';
-      const sb        = sevBg[sev]   || '#f9fafb';
+      const sc        = sevColor[sev] || '#625e5c';
+      const sb        = sevBg[sev]   || '#fcf8f1';
       const allChanges  = m.changes || [];
       const newFeatures = m.new_features || [];
       const deprs       = m.deprecations || [];
@@ -11806,7 +11916,7 @@ function _renderIntelModuleList(sevFilter) {
       const testGap       = m.test_gap && hasFeatureIds;
 
       const changeItems = allChanges.map(c =>
-        `<li style="margin-bottom:3px;color:${/breaking/i.test(c)?'#dc2626':'#374151'}">${_esc(c)}${/breaking/i.test(c)?' <span style="background:#fee2e2;color:#dc2626;border-radius:2px;font-size:9px;padding:0 4px;font-weight:700">BREAKING</span>':''}</li>`
+        `<li style="margin-bottom:3px;color:${/breaking/i.test(c)?'#dc2626':'#3a3842'}">${_esc(c)}${/breaking/i.test(c)?' <span style="background:#fee2e2;color:#dc2626;border-radius:2px;font-size:9px;padding:0 4px;font-weight:700">BREAKING</span>':''}</li>`
       ).join('');
 
       const featureItems = newFeatures.map(f =>
@@ -11814,7 +11924,7 @@ function _renderIntelModuleList(sevFilter) {
       ).join('');
 
       const deprItems = deprs.map(d =>
-        `<li style="margin-bottom:3px;color:#9ca3af;text-decoration:line-through">${_esc(d)}</li>`
+        `<li style="margin-bottom:3px;color:#7a7572;text-decoration:line-through">${_esc(d)}</li>`
       ).join('');
 
       return `<div style="border:1px solid ${sc}44;border-radius:4px;margin-bottom:10px;overflow:hidden;background:#fff">
@@ -11823,14 +11933,14 @@ function _renderIntelModuleList(sevFilter) {
           <strong style="font-size:13px;color:#111827;flex:1">${_esc(m.module)}</strong>
           ${hasBreak ? '<span style="background:#fee2e2;color:#dc2626;border:1px solid #fca5a5;border-radius:3px;font-size:9px;font-weight:700;padding:1px 6px">BREAKING</span>' : ''}
           ${optIn ? '<span style="background:#fff3cd;color:#856404;border:1px solid #ffc107;border-radius:3px;font-size:9px;font-weight:600;padding:1px 6px">OPT-IN</span>' : ''}
-          ${deprs.length ? `<span style="background:#f3f4f6;color:#6b7280;border-radius:3px;font-size:9px;padding:1px 6px">${deprs.length} deprecated</span>` : ''}
+          ${deprs.length ? `<span style="background:#f6f0e6;color:#625e5c;border-radius:3px;font-size:9px;padding:1px 6px">${deprs.length} deprecated</span>` : ''}
           <span style="background:${sc}22;color:${sc};border:1px solid ${sc}44;border-radius:3px;font-size:10px;font-weight:700;padding:2px 8px;flex-shrink:0">${_esc(m.severity || 'Low')}</span>
         </div>
         <div style="padding:10px 14px">
-          ${impactText ? `<div style="font-size:12px;color:#374151;margin-bottom:8px;line-height:1.5">${_esc(impactText)}</div>` : ''}
+          ${impactText ? `<div style="font-size:12px;color:#3a3842;margin-bottom:8px;line-height:1.5">${_esc(impactText)}</div>` : ''}
           ${allChanges.length ? `
             <div style="margin-bottom:8px">
-              <div style="font-size:10px;font-weight:700;color:#6b7280;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:4px">Changes (${allChanges.length})</div>
+              <div style="font-size:10px;font-weight:700;color:#625e5c;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:4px">Changes (${allChanges.length})</div>
               <ul style="margin:0;padding-left:16px;font-size:12px;line-height:1.6">${changeItems}</ul>
             </div>` : ''}
           ${newFeatures.length ? `
@@ -11840,7 +11950,7 @@ function _renderIntelModuleList(sevFilter) {
             </div>` : ''}
           ${deprs.length ? `
             <div style="margin-bottom:8px">
-              <div style="font-size:10px;font-weight:700;color:#9ca3af;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:4px">Deprecations (${deprs.length})</div>
+              <div style="font-size:10px;font-weight:700;color:#7a7572;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:4px">Deprecations (${deprs.length})</div>
               <ul style="margin:0;padding-left:16px;font-size:12px;line-height:1.6">${deprItems}</ul>
             </div>` : ''}
           ${testingNote ? `<div style="background:#f0f9ff;border:1px solid #bae6fd;border-radius:3px;padding:6px 10px;font-size:11px;color:#0c4a6e;margin-top:4px">

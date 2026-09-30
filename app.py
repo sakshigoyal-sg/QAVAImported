@@ -5601,6 +5601,367 @@ async def copilot_attention_queue(
     return {"items": items}
 
 
+# ── Quarterly Release Cycle (pilot, 2026-09-27) ─────────────────────────────
+# Pilot-gated behind settings.enable_release_cycle +
+# settings.release_cycle_pilot_project_ids — every route below 404s for any
+# project not on that allow-list, so every other project/user sees exactly
+# today's behavior, unchanged. See core/release_cycle.py's own docstring for
+# what auto-analyze does and does not do.
+
+def _release_cycle_enabled(project_id: int) -> bool:
+    return settings.enable_release_cycle and project_id in settings.release_cycle_pilot_project_ids
+
+
+def _release_cycle_not_available() -> HTTPException:
+    # Same 404 a genuinely-missing route would give — a project not on the
+    # pilot allow-list has no way to distinguish "not built" from "not for
+    # you," which is the point: no behavior change, no visible surface.
+    return HTTPException(status_code=404, detail="Not found")
+
+
+async def _release_cycle_trigger_auto_analysis(
+    background_tasks: BackgroundTasks, project: dict, cycle: dict, release: str, user_id: int,
+) -> dict:
+    """Synchronously flips the cycle to ANALYZING first (closes the double-
+    fire race on two near-simultaneous page loads), then schedules the
+    EXISTING, unchanged run_impact_job as a background task with real
+    release text and the project's real configured scope. provider/model are
+    forced to the confirmed-working combination from this session rather
+    than whatever the unqualified default would pick — the default
+    (Anthropic) is under its own usage cap until 2026-10-01. Never builds,
+    approves, or runs a regression suite, and never signs off anything —
+    those stay explicit human actions on the existing pages."""
+    from core.release_cycle import render_release_text
+
+    cycle = await _db.update_release_cycle(cycle["id"], status="ANALYZING")
+
+    job_id = str(uuid.uuid4())
+    release_text = render_release_text(release)
+    scope_provenance = _compute_scope_provenance("", set(), project_modules_scope=project.get("modules_scope"))
+    api_key = await _resolve_api_key("", "groq", user_id)
+    if not api_key:
+        api_key = os.environ.get("GROQ_API_KEY", "").strip()
+    params = {
+        "oracle_release": release,
+        "module": "All",
+        "provider": "groq",
+        "api_key": api_key,
+        "model": "openai/gpt-oss-120b",
+        "notify_webhook": None,
+        "active_modules": "",
+        "scope_provenance": scope_provenance,
+        "user_id": user_id,
+        "project_id": project["id"],
+    }
+    persisted_params = _build_persisted_job_params(params, scope_provenance)
+    job = Job(job_id=job_id, job_type=JobType.IMPACT_ANALYSIS,
+              params=_safe_params(persisted_params), project_id=project["id"])
+    _track_job(job, user_id)
+    background_tasks.add_task(run_impact_job, job_id, release_text, params, user_id)
+
+    logger.info(f"[Release Cycle] Auto-analysis triggered: project={project['id']}, release={release}, job={job_id[:8]}")
+    return await _db.update_release_cycle(cycle["id"], impact_job_id=job_id)
+
+
+@app.get("/api/copilot/projects/{project_id}/release-cycles/current")
+async def release_cycle_current(
+    project_id: int,
+    background_tasks: BackgroundTasks,
+    current_user: dict = Depends(get_current_user),
+):
+    """Get-or-create the cycle for the currently active Oracle release,
+    auto-triggering a real impact-analysis job the first time this project
+    is ready and the release actually has published content — never on a
+    stale ingestion-state flag alone (core.release_cycle.should_auto_analyze).
+    Idempotent: a repeated GET while a job is already running or already
+    linked never fires a second one."""
+    project = await _db.get_project_for_user(project_id, current_user)
+    if not project:
+        raise HTTPException(404, "Project not found")
+    if not _release_cycle_enabled(project_id):
+        raise _release_cycle_not_available()
+
+    from core.release_cycle import get_or_create_cycle, compute_setup_checklist, should_auto_analyze
+    from core.release_calendar import active_release
+
+    release = active_release()["release"]
+    cycle = await get_or_create_cycle(project_id, release)
+    checklist = await compute_setup_checklist(project_id, release)
+
+    if checklist["analysis_ready"] and should_auto_analyze(cycle, release):
+        cycle = await _release_cycle_trigger_auto_analysis(
+            background_tasks, project, cycle, release, current_user["id"],
+        )
+
+    job_status = None
+    suite_preview_count = None
+    if cycle.get("impact_job_id"):
+        job_row = await _db.get_job_by_id(cycle["impact_job_id"])
+        job_status = job_row.get("status") if job_row else None
+        if job_status == "complete":
+            try:
+                loaded = await _load_authorized_completed_impact_job(
+                    cycle["impact_job_id"], current_user, required_project_id=project_id, visibility_only=True,
+                )
+                from core.regression_suite_lineage import build_preview
+                preview = await build_preview(loaded["analysis"], cycle["impact_job_id"], project_id)
+                suite_preview_count = len(preview.get("automation_ready", []))
+            except HTTPException:
+                suite_preview_count = None
+
+    return {
+        "cycle": cycle,
+        "release": release,
+        "setup_checklist": checklist,
+        "job_status": job_status,
+        "suite_preview_count": suite_preview_count,
+    }
+
+
+class ReleaseCycleDatesUpdate(BaseModel):
+    test_pod_date: str
+    production_date: str
+
+    model_config = {"extra": "forbid"}
+
+
+@app.put("/api/copilot/projects/{project_id}/release-cycles/{release}/dates")
+async def release_cycle_update_dates(
+    project_id: int,
+    release: str,
+    body: ReleaseCycleDatesUpdate,
+    current_user: dict = Depends(get_current_user),
+):
+    """A project's own confirmed pod dates, overriding core/release_calendar.py's
+    standard Cohort A guess. Owner-only (a write), unlike the org-visibility
+    read above."""
+    project = await _db.get_project(project_id, current_user["id"])
+    if not project:
+        raise HTTPException(404, "Project not found")
+    if not _release_cycle_enabled(project_id):
+        raise _release_cycle_not_available()
+
+    from core.release_cycle import get_or_create_cycle
+    cycle = await get_or_create_cycle(project_id, release.strip().upper())
+    return await _db.update_release_cycle(
+        cycle["id"], test_pod_date=body.test_pod_date, production_date=body.production_date,
+        date_source="project_confirmed", confirmed_by=current_user["id"], confirmed_at=time.time(),
+    )
+
+
+@app.get("/api/copilot/projects/{project_id}/release-cycles/{release}/opt-in-decisions")
+async def release_cycle_get_opt_in_decisions(
+    project_id: int,
+    release: str,
+    current_user: dict = Depends(get_current_user),
+):
+    """The catalogue's real opt-in features for this release, alongside the
+    effective (latest) decision recorded for each — a feature with no
+    decision yet is simply absent from `decisions`, never defaulted to any
+    particular choice."""
+    project = await _db.get_project_for_user(project_id, current_user)
+    if not project:
+        raise HTTPException(404, "Project not found")
+    if not _release_cycle_enabled(project_id):
+        raise _release_cycle_not_available()
+
+    from core.release_cycle import get_or_create_cycle
+    from core.release_whats_new import get_release_catalog
+    cycle = await get_or_create_cycle(project_id, release.strip().upper())
+    decisions = await _db.get_opt_in_decisions(cycle["id"])
+    catalog = get_release_catalog(release, opt_in_only=True)
+    return {"cycle_id": cycle["id"], "decisions": decisions, "opt_in_features": catalog}
+
+
+class OptInDecisionRequest(BaseModel):
+    feature_id: str
+    decision: str
+    rationale: str = ""
+
+    model_config = {"extra": "forbid"}
+
+
+@app.put("/api/copilot/projects/{project_id}/release-cycles/{release}/opt-in-decisions")
+async def release_cycle_put_opt_in_decision(
+    project_id: int,
+    release: str,
+    body: OptInDecisionRequest,
+    current_user: dict = Depends(get_current_user),
+):
+    """Append-only — a changed mind is a new row, never an edit (see
+    release_opt_in_decisions' own DB-level triggers). Owner-only, since this
+    is a write."""
+    project = await _db.get_project(project_id, current_user["id"])
+    if not project:
+        raise HTTPException(404, "Project not found")
+    if not _release_cycle_enabled(project_id):
+        raise _release_cycle_not_available()
+
+    from core.release_cycle import get_or_create_cycle
+    cycle = await get_or_create_cycle(project_id, release.strip().upper())
+    try:
+        decision = await _db.create_opt_in_decision(
+            cycle["id"], project_id, body.feature_id, body.decision, body.rationale, current_user["id"],
+        )
+    except ValueError as e:
+        raise HTTPException(status_code=422, detail=str(e))
+
+    from core.audit import audit_log, AuditEvent
+    audit_log(AuditEvent.RELEASE_CYCLE_OPT_IN_DECISION, user_id=current_user["id"],
+              resource_id=str(cycle["id"]),
+              metadata={"feature_id": body.feature_id, "decision": body.decision})
+    return decision
+
+
+@app.get("/api/copilot/projects/{project_id}/release-cycles/{release}/sign-off")
+async def release_cycle_signoff_status(
+    project_id: int,
+    release: str,
+    current_user: dict = Depends(get_current_user),
+):
+    """Real blockers (core.release_cycle.signoff_gate) plus the current
+    assurance state, if any assessment has been started for this cycle."""
+    project = await _db.get_project_for_user(project_id, current_user)
+    if not project:
+        raise HTTPException(404, "Project not found")
+    if not _release_cycle_enabled(project_id):
+        raise _release_cycle_not_available()
+
+    from core.release_cycle import get_or_create_cycle, signoff_gate
+    cycle = await get_or_create_cycle(project_id, release.strip().upper())
+    gate = await signoff_gate(project_id, cycle, release.strip().upper())
+
+    current_assessment = None
+    if cycle.get("assessment_id"):
+        from core import assurance_engine as ae
+        current_assessment = await ae.get_current(cycle["assessment_id"], str(project_id))
+
+    return {"cycle": cycle, "gate": gate, "assessment": current_assessment}
+
+
+class ReleaseCycleSignOffRequest(BaseModel):
+    override_reason: str = ""
+
+    model_config = {"extra": "forbid"}
+
+
+@app.post("/api/copilot/projects/{project_id}/release-cycles/{release}/sign-off/{action}")
+async def release_cycle_sign_off(
+    project_id: int,
+    release: str,
+    action: str,
+    body: ReleaseCycleSignOffRequest,
+    current_user: dict = Depends(require_permission(Permission.APPROVE_AUTOMATION)),
+):
+    """action is one of DRAFT/EVIDENCE_PENDING/VALIDATED/APPROVED/NEEDS_REVIEW/
+    REJECTED/SUPERSEDED (core.assurance_engine's state names) — validated by
+    that module's own ALLOWED_TRANSITIONS, never by this route. Before
+    VALIDATED, signoff_gate() must report `ready`, or every blocker must be
+    `overridable` AND body.override_reason must be non-blank; the reason is
+    recorded on the assessment row, never silently accepted as a bypass."""
+    project = await _db.get_project(project_id, current_user["id"])
+    if not project:
+        raise HTTPException(404, "Project not found")
+    if not _release_cycle_enabled(project_id):
+        raise _release_cycle_not_available()
+    if not settings.enable_assurance_state_machine:
+        raise HTTPException(status_code=503, detail="Sign-off is not enabled in this environment.")
+
+    from core.release_cycle import get_or_create_cycle, signoff_gate
+    from core import assurance_engine as ae
+
+    release = release.strip().upper()
+    cycle = await get_or_create_cycle(project_id, release)
+
+    action_upper = action.strip().upper()
+    if action_upper == ae.VALIDATED:
+        gate = await signoff_gate(project_id, cycle, release)
+        if not gate["ready"]:
+            non_overridable = [b for b in gate["blockers"] if not b["overridable"]]
+            if non_overridable:
+                raise HTTPException(status_code=409, detail={"blockers": gate["blockers"]})
+            if not body.override_reason.strip():
+                raise HTTPException(
+                    status_code=409,
+                    detail={"blockers": gate["blockers"], "message": "An override reason is required to proceed."},
+                )
+
+    if not cycle.get("assessment_id"):
+        # The real citation_tier_summary from the analysis this cycle is
+        # actually based on — never the {} default, which requires_override()
+        # always treats as inferred-only regardless of how well-grounded the
+        # real analysis was (transition() carries this value forward on every
+        # later transition, so it must be right at creation time).
+        citation_tier_summary = None
+        if cycle.get("impact_job_id"):
+            job_row = await _db.get_job_by_id(cycle["impact_job_id"])
+            if job_row and job_row.get("output_json_path") and os.path.exists(job_row["output_json_path"]):
+                with open(job_row["output_json_path"], "r", encoding="utf-8") as f:
+                    full = json.load(f)
+                citation_tier_summary = (full.get("analysis") or {}).get("citation_tier_summary") if isinstance(full, dict) else None
+        created = await ae.create_assessment(
+            project_id=str(project_id), created_by=current_user["id"], release=release,
+            source_job_id=cycle.get("impact_job_id") or "", citation_tier_summary=citation_tier_summary,
+        )
+        if not created:
+            raise HTTPException(status_code=503, detail="Sign-off service is unavailable.")
+        # assurance_engine's own string assessment_id (e.g. "asr-xxxx"), never
+        # created["id"] (the assurance_assessments row's numeric primary key) —
+        # every ae.get_current/transition call below is keyed by the string.
+        # project_release_cycles.assessment_id is declared INTEGER but SQLite's
+        # type affinity stores this string as-is (confirmed live) — no migration
+        # needed for a column no prior session ever wrote to.
+        await _db.update_release_cycle(cycle["id"], assessment_id=created["assessment_id"])
+        cycle["assessment_id"] = created["assessment_id"]
+        if action_upper == ae.DRAFT:
+            # create_assessment() already creates version 1 in DRAFT — a
+            # caller asking for DRAFT on first creation is already there;
+            # DRAFT -> DRAFT isn't itself a permitted transition (only ever
+            # a starting state), so there's nothing further to transition to.
+            from core.audit import audit_log, AuditEvent
+            audit_log(AuditEvent.RELEASE_CYCLE_SIGN_OFF, user_id=current_user["id"],
+                      resource_id=str(cycle["id"]), metadata={"from": None, "to": ae.DRAFT})
+            return {"ok": True, "assessment": created}
+
+    current = await ae.get_current(cycle["assessment_id"], str(project_id))
+    from_status = current["status"] if current else ae.DRAFT
+    result = await ae.transition(
+        assessment_id=cycle["assessment_id"], project_id=str(project_id), to_status=action_upper,
+        actor_id=current_user["id"], actor_can_approve=True,
+        reason=body.override_reason, override=bool(body.override_reason.strip()),
+    )
+    if not result.get("ok", True) and "reason" in result:
+        raise HTTPException(status_code=422, detail=result["reason"])
+
+    from core.audit import audit_log, AuditEvent
+    audit_log(AuditEvent.RELEASE_CYCLE_SIGN_OFF, user_id=current_user["id"],
+              resource_id=str(cycle["id"]), metadata={"from": from_status, "to": action_upper})
+    return result
+
+
+@app.get("/api/copilot/projects/{project_id}/release-cycles/{release}/evidence-pack")
+async def release_cycle_evidence_pack(
+    project_id: int,
+    release: str,
+    current_user: dict = Depends(get_current_user),
+):
+    project = await _db.get_project_for_user(project_id, current_user)
+    if not project:
+        raise HTTPException(404, "Project not found")
+    if not _release_cycle_enabled(project_id):
+        raise _release_cycle_not_available()
+
+    from core.release_cycle import get_or_create_cycle
+    from core.release_evidence_pack import build_release_evidence_pack
+
+    cycle = await get_or_create_cycle(project_id, release.strip().upper())
+    path = await build_release_evidence_pack(project, cycle, release.strip().upper(), str(OUTPUT_DIR))
+    return FileResponse(
+        path, filename=Path(path).name,
+        media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    )
+
+
 @app.get("/api/copilot/projects/{project_id}/executions/{run_id}")
 async def copilot_execution_run_detail(
     project_id: int,
@@ -6706,13 +7067,20 @@ async def copilot_run_automation_suite(
     project_id: int,
     suite_id: int,
     background_tasks: BackgroundTasks,
+    release_cycle_id: Optional[int] = None,
     current_user: dict = Depends(require_permission(Permission.EXECUTE_AUTOMATION)),
 ):
     """Fires one real execution per suite member, sequentially, through the
     exact same pipeline a single-test /execute uses — the only difference is
     every resulting execution_runs row is tagged with a shared suite_run_id
     so the frontend can re-group them into one parent run for progress/
-    results rendering (Phase 5 plan §11/§12)."""
+    results rendering (Phase 5 plan §11/§12).
+
+    release_cycle_id (Quarterly Release Cycle pilot, 2026-09-27, optional):
+    when the run is launched from a project_release_cycles row, tags every
+    resulting execution_runs row with it and uses the cycle's own release
+    code instead of the empty string every other caller still passes — the
+    same additive pattern suite_id already uses, never required."""
     project = await _db.get_project(project_id, current_user["id"])
     if not project:
         raise HTTPException(404, "Project not found")
@@ -6722,6 +7090,12 @@ async def copilot_run_automation_suite(
     members = await _db.get_suite_member_definitions(suite_id)
     if not members:
         raise HTTPException(422, "This suite has no approved test definitions to run.")
+
+    release_cycle = None
+    if release_cycle_id is not None:
+        release_cycle = await _db.get_release_cycle_by_id(release_cycle_id)
+        if not release_cycle or release_cycle["project_id"] != project_id:
+            raise HTTPException(404, "Release cycle not found for this project.")
 
     suite_run_id = str(uuid.uuid4())
     await _db.set_suite_last_run(suite_id, suite_run_id)
@@ -6735,8 +7109,8 @@ async def copilot_run_automation_suite(
         await _db.create_execution_run(
             run_id=run_id, project_id=project_id, tc_entity_id=definition["tc_entity_id"],
             job_id=definition["job_id"], tc_id=definition["tc_id"], environment=environment,
-            oracle_release="", adapter=adapter_name, triggered_by=current_user["id"],
-            release_phase=release_phase,
+            oracle_release=(release_cycle["release"] if release_cycle else ""), adapter=adapter_name,
+            triggered_by=current_user["id"], release_phase=release_phase,
         )
         # Tag this run with the parent suite_run_id right away — run_execution_job's
         # complete_execution_run() only rewrites the terminal-status columns, so a
@@ -6746,6 +7120,8 @@ async def copilot_run_automation_suite(
         # as automation_suites.last_run_id) so get_suite_pass_rate_trend() can find
         # this run later even after a newer suite run overwrites last_run_id.
         await _db.set_run_suite_id(run_id, suite_id)
+        if release_cycle:
+            await _db.set_run_release_cycle_id(run_id, release_cycle_id)
 
         job_id = str(uuid.uuid4())
         job = Job(job_id=job_id, job_type=JobType.AUTOMATED_EXECUTION,
@@ -6756,6 +7132,9 @@ async def copilot_run_automation_suite(
         background_tasks.add_task(run_execution_job, job_id, run_id, project_id, definition["tc_entity_id"],
                                    definition, environment, current_user["id"])
         queued.append({"job_id": job_id, "run_id": run_id, "tc_id": definition["tc_id"]})
+
+    if release_cycle:
+        await _db.update_release_cycle(release_cycle_id, suite_id=suite_id, last_suite_run_id=suite_run_id)
 
     logger.info(f"[Suite {suite_id}] Run {suite_run_id[:8]} queued {len(queued)} test(s)")
     return {"suite_run_id": suite_run_id, "test_count": len(queued), "queued": queued}

@@ -2,10 +2,102 @@
   "_meta": {
     "description": "Release-specific S08 (Oracle Release Intelligence) crawl targets, relocated out of core/copilot/ingestion/release_ingester.py's hardcoded _RELEASE_SOURCES dict so the catalog is the single source of truth. release_ingester.ingest_release() now loads this file via core/source_catalog.py's get_release_sources(). URLs are UNCHANGED from the prior hardcoded version \u2014 this is a relocation, not a re-discovery.",
     "schema_version": "1.0",
-    "last_reviewed": "2026-07-08",
-    "status_note": "26B/26C entries are status='approved' \u2014 curl-verified live 2026-07-08 using the readiness/<pillar>/<release>/<slug>/index.html pattern. 26A/25D/25C entries are status='deprecated' \u2014 they use the old /release-guide/ pattern which Oracle now 302-redirects off-release for. They are KEPT (not deleted) because release_ingester.py's own release-mismatch guard already safely no-ops any redirect that lands outside the requested release, so no behavior regresses by keeping them queryable; ingest_release() does not filter by status today."
+    "last_reviewed": "2026-09-27",
+    "status_note": "26B/26C entries are status='approved' \u2014 curl-verified live 2026-07-08 using the readiness/<pillar>/<release>/<slug>/index.html pattern. 26A/25D/25C entries are status='deprecated' \u2014 they use the old /release-guide/ pattern which Oracle now 302-redirects off-release for. They are KEPT (not deleted) because release_ingester.py's own release-mismatch guard already safely no-ops any redirect that lands outside the requested release, so no behavior regresses by keeping them queryable; ingest_release() does not filter by status today. 26D entries (9 of 10 candidate pillar pages) added 2026-09-27 and curl-verified live at that date using the same readiness/<pillar>/26d/<slug>/index.html pattern. Order Management 26D ('om26d') returned HTTP 200 but redirected to the generic scm-all.html landing page (not yet published under its own slug) \u2014 deliberately excluded rather than added with a status that implies real content; release_ingester's own release-mismatch guard would have caught it anyway, but there is no reason to carry a known-bad entry. HCM 26D pages exist on Oracle's site per the user but were not added here since HCM is outside this project's current SCM/Finance/Procurement/Projects/Manufacturing scope."
   },
   "releases": {
+    "26D": [
+      {
+        "source_id": "ORA-REL-26D-01",
+        "label": "Financials 26D What's New",
+        "module": "Finance",
+        "url": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26d/fins26d/index.html",
+        "release": "26D",
+        "status": "approved",
+        "authority_level": "primary",
+        "last_reviewed": "2026-09-27"
+      },
+      {
+        "source_id": "ORA-REL-26D-02",
+        "label": "Self-Service Fin 26D What's New",
+        "module": "Finance",
+        "url": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26d/ssfin26d/index.html",
+        "release": "26D",
+        "status": "approved",
+        "authority_level": "primary",
+        "last_reviewed": "2026-09-27"
+      },
+      {
+        "source_id": "ORA-REL-26D-03",
+        "label": "Projects 26D What's New",
+        "module": "Projects",
+        "url": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26d/ppm26d/index.html",
+        "release": "26D",
+        "status": "approved",
+        "authority_level": "primary",
+        "last_reviewed": "2026-09-27"
+      },
+      {
+        "source_id": "ORA-REL-26D-04",
+        "label": "Risk Mgmt 26D What's New",
+        "module": "Finance",
+        "url": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26d/risk26d/index.html",
+        "release": "26D",
+        "status": "approved",
+        "authority_level": "primary",
+        "last_reviewed": "2026-09-27"
+      },
+      {
+        "source_id": "ORA-REL-26D-05",
+        "label": "Inventory 26D What's New",
+        "module": "SCM",
+        "url": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26d/inv26d/index.html",
+        "release": "26D",
+        "status": "approved",
+        "authority_level": "primary",
+        "last_reviewed": "2026-09-27"
+      },
+      {
+        "source_id": "ORA-REL-26D-06",
+        "label": "Procurement 26D What's New",
+        "module": "Procurement",
+        "url": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26d/proc26d/index.html",
+        "release": "26D",
+        "status": "approved",
+        "authority_level": "primary",
+        "last_reviewed": "2026-09-27"
+      },
+      {
+        "source_id": "ORA-REL-26D-07",
+        "label": "Maintenance 26D What's New",
+        "module": "SCM",
+        "url": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26d/maint26d/index.html",
+        "release": "26D",
+        "status": "approved",
+        "authority_level": "primary",
+        "last_reviewed": "2026-09-27"
+      },
+      {
+        "source_id": "ORA-REL-26D-08",
+        "label": "Demand Mgmt 26D What's New",
+        "module": "SCM",
+        "url": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26d/demand26d/index.html",
+        "release": "26D",
+        "status": "approved",
+        "authority_level": "primary",
+        "last_reviewed": "2026-09-27"
+      },
+      {
+        "source_id": "ORA-REL-26D-09",
+        "label": "Manufacturing 26D What's New",
+        "module": "Manufacturing",
+        "url": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26d/mfg26d/index.html",
+        "release": "26D",
+        "status": "approved",
+        "authority_level": "primary",
+        "last_reviewed": "2026-09-27"
+      }
+    ],
     "26C": [
       {
         "source_id": "ORA-REL-26C-01",

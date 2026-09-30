@@ -84,9 +84,39 @@ async function productShellInit(user) {
       option.textContent = project.name || `Project ${project.id}`;
       select.appendChild(option);
     });
+    // Project Overview no longer shows a list page for a single-project
+    // account (see pdInit) — its own "+ New Project" button disappears with
+    // that page's chrome, so this topbar switcher is now the one place every
+    // account (1 project or many) can start a second project.
+    const newProjectOption = document.createElement("option");
+    newProjectOption.value = "__new__";
+    newProjectOption.textContent = "+ New project…";
+    select.appendChild(newProjectOption);
     select.dataset.loaded = "1";
+    // Shares the one project-list cache with portal.js's pdInit/pdOpenDetail
+    // so a page reached before pdInit runs (e.g. clicking a nav item first)
+    // still knows whether this is a single-project account.
+    if (typeof _pdProjectsCache !== "undefined" && Array.isArray(_pdProjectsCache) && !_pdProjectsCache.length) {
+      _pdProjectsCache = projects;
+    }
+    // A single-project account (every demo account, and most real customer
+    // accounts early on) has nothing to pick — showing "All projects" here
+    // reads as "you haven't selected your project yet" even though the rest
+    // of the shell (Project Overview, Automation, Generate Tests, etc.) is
+    // already scoped to it. Pre-select it so the topbar reflects that.
+    // Setting .value programmatically does not fire 'change', so this never
+    // triggers the navigation the listener below performs for a real user pick.
+    if (projects.length === 1) {
+      select.value = String(projects[0].id);
+    }
     select.addEventListener("change", () => {
       if (!select.value) return;
+      if (select.value === "__new__") {
+        navigateTo("projects");
+        if (typeof pdManageProjects === "function") pdManageProjects();
+        select.value = projects.length === 1 ? String(projects[0].id) : "";
+        return;
+      }
       navigateTo("projects");
       if (typeof pdOpenDetail === "function") pdOpenDetail(Number(select.value));
     });

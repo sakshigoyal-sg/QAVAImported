@@ -20,7 +20,7 @@ import re
 # load, including a brand-new tab, because the browser's shared cache (not
 # per-tab) had the old assets/site.css cached from earlier in the session.
 # Bump this string any time site.css changes.
-CSS_VERSION = "20260925zh"
+CSS_VERSION = "20260927a"
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 LOGO = open(os.path.join(HERE, "assets", "infobeans-logo-white.svg"), encoding="utf-8").read()
@@ -353,7 +353,7 @@ TESTIMONIALS = [
 ]
 
 
-def testimonials(depth, tag=None, title="What the people accountable for it say", exclude_tag=None):
+def testimonials(depth, tag=None, title="What changed for the teams using it", exclude_tag=None):
     """Client stories band: one story card at a time (metric, before/after,
     quote, who, link to its case study) and a numbered list of every story
     on the right, each row naming what its figure measures. nav.js's

@@ -396,6 +396,75 @@ async def init_db() -> None:
                 SELECT RAISE(ABORT, 'impact_regression_suite_lineage is append-only — rows are never deleted');
             END;
 
+            -- ── Quarterly release cycle (26D pilot, ADR TBD) ────────────────────────────
+            -- One row per (project_id, release) — the per-project state machine the
+            -- release-cycle UI (static/pages/release-cycle.js) reads/writes as a project
+            -- moves through its quarterly Oracle release: window confirmed -> impact
+            -- analyzed -> opt-ins decided -> suite approved -> run -> triaged -> signed off.
+            -- date_source distinguishes core/release_calendar.py's computed Cohort A
+            -- standard dates from a project's own confirmed pod dates (PUT
+            -- .../release-cycles/{r}/dates) — never overwritten silently by a later
+            -- standard_window() call once a project has confirmed its own dates.
+            -- project_id deliberately carries NO cross-domain foreign key —
+            -- copilot_projects is IDENTITY domain (PostgreSQL, ADR-055) while
+            -- this table is SYSTEM domain (SQLite); a literal SQLite
+            -- REFERENCES here would silently point at a stale legacy SQLite
+            -- copy of copilot_projects instead of the real Postgres row, and
+            -- its ON DELETE CASCADE would never fire on a real deletion.
+            -- Same precedent as impact_regression_suite_lineage.
+            CREATE TABLE IF NOT EXISTS project_release_cycles (
+                id                  INTEGER PRIMARY KEY AUTOINCREMENT,
+                project_id          INTEGER NOT NULL,
+                release             TEXT    NOT NULL,
+                test_pod_date       TEXT    NOT NULL,
+                production_date     TEXT    NOT NULL,
+                date_source         TEXT    NOT NULL DEFAULT 'standard_cohort_a',
+                confirmed_by        INTEGER,
+                confirmed_at        REAL,
+                impact_job_id       TEXT,
+                suite_id            INTEGER REFERENCES automation_suites(id),
+                last_suite_run_id   INTEGER,
+                assessment_id       INTEGER,
+                status              TEXT    NOT NULL DEFAULT 'SETUP',
+                created_at          REAL    NOT NULL,
+                updated_at          REAL    NOT NULL
+            );
+            CREATE UNIQUE INDEX IF NOT EXISTS idx_prc_project_release
+                ON project_release_cycles(project_id, release);
+
+            -- Append-only, same immutability pattern as impact_regression_suite_lineage
+            -- above and audit_log — a decision is never edited or removed in place; a
+            -- changed mind is a NEW row for the same (release_cycle_id, feature_id),
+            -- and the latest row for that pair is the effective decision. This keeps
+            -- the full decision history intact for the evidence pack (Phase 6) without
+            -- a separate history table.
+            -- project_id: same no-cross-domain-FK rule as project_release_cycles
+            -- above. release_cycle_id stays a real FK — project_release_cycles
+            -- is SQLite too, so that reference is safe and enforceable.
+            CREATE TABLE IF NOT EXISTS release_opt_in_decisions (
+                id                  INTEGER PRIMARY KEY AUTOINCREMENT,
+                release_cycle_id    INTEGER NOT NULL REFERENCES project_release_cycles(id) ON DELETE CASCADE,
+                project_id          INTEGER NOT NULL,
+                feature_id          TEXT    NOT NULL,
+                decision            TEXT    NOT NULL,
+                rationale           TEXT    NOT NULL DEFAULT '',
+                decided_by          INTEGER NOT NULL,
+                decided_at          REAL    NOT NULL
+            );
+            CREATE INDEX IF NOT EXISTS idx_roid_cycle ON release_opt_in_decisions(release_cycle_id);
+            CREATE INDEX IF NOT EXISTS idx_roid_project ON release_opt_in_decisions(project_id);
+
+            CREATE TRIGGER IF NOT EXISTS trg_roid_no_update
+            BEFORE UPDATE ON release_opt_in_decisions
+            BEGIN
+                SELECT RAISE(ABORT, 'release_opt_in_decisions is append-only — rows are never updated');
+            END;
+            CREATE TRIGGER IF NOT EXISTS trg_roid_no_delete
+            BEFORE DELETE ON release_opt_in_decisions
+            BEGIN
+                SELECT RAISE(ABORT, 'release_opt_in_decisions is append-only — rows are never deleted');
+            END;
+
             -- ── Environment profiles (Wave 2 Packet 2.2, ADR-060) ───────────────────────
             -- Project-owned Oracle environment record — the client-declared L0-L4
             -- capability ceiling (ADR-043) lives here, not as a bare field on
@@ -1049,6 +1118,27 @@ async def init_db() -> None:
         try:
             await conn.execute(
                 "CREATE INDEX IF NOT EXISTS idx_er_release_phase ON execution_runs(release_phase)"
+            )
+            await conn.commit()
+        except Exception:
+            pass
+
+        # Safe migration: release_cycle_id (Quarterly Release Cycle pilot,
+        # 2026-09-27) — same additive pattern as suite_id above: NULL for
+        # every pre-existing row and every run not queued through a release
+        # cycle; only copilot_run_automation_suite's release_cycle_id param
+        # sets it going forward. Lets a cycle's "Run" step show only the runs
+        # that actually belong to it, and lets derive_execution_mode() and
+        # get_suite_failure_triage() be filtered to one cycle later without
+        # reconstructing membership from timestamps.
+        try:
+            await conn.execute("ALTER TABLE execution_runs ADD COLUMN release_cycle_id INTEGER")
+            await conn.commit()
+        except Exception:
+            pass
+        try:
+            await conn.execute(
+                "CREATE INDEX IF NOT EXISTS idx_er_release_cycle_id ON execution_runs(release_cycle_id)"
             )
             await conn.commit()
         except Exception:
@@ -3956,6 +4046,29 @@ async def get_suite_evidence_distribution(project_id: int, suite_id: int) -> dic
     return {"suite_run_id": suite["last_run_id"], "total": len(rows), "distribution": distribution}
 
 
+_MOCK_EVIDENCE_STATES = {"MOCK_SIMULATION"}
+_REAL_EVIDENCE_STATES = {"REAL_EXECUTION_EVIDENCE", "REAL_EXECUTION_ATTEMPT", "REAL_EXECUTION_FAILURE"}
+
+
+def derive_execution_mode(evidence_distribution: dict) -> str:
+    """A truthful Simulated/Live/Mixed badge from the evidence a run actually
+    produced (get_suite_evidence_distribution's `distribution` dict), never
+    from ENABLE_FUSION_EXECUTION alone — once a real environment is
+    attached, runs show Live with no code change here, because the
+    classification is entirely evidence-driven. Returns 'NOT_YET_RUN' when
+    the distribution is empty (no run yet)."""
+    states = set(k for k, v in (evidence_distribution or {}).items() if v)
+    has_mock = bool(states & _MOCK_EVIDENCE_STATES)
+    has_real = bool(states & _REAL_EVIDENCE_STATES)
+    if has_mock and has_real:
+        return "MIXED"
+    if has_real:
+        return "LIVE"
+    if has_mock:
+        return "SIMULATED"
+    return "NOT_YET_RUN"
+
+
 async def get_suite_pass_rate_trend(project_id: int, suite_id: int, limit: int = 10) -> dict:
     """Real pass-rate-over-time, scoped to runs tagged with this suite via the
     suite_id column (set_run_suite_id — see its migration note above). Only
@@ -4026,6 +4139,171 @@ async def set_suite_last_run(suite_id: int, suite_run_id: str) -> None:
             "UPDATE automation_suites SET last_run_id=? WHERE id=?", (suite_run_id, suite_id)
         )
         await conn.commit()
+
+
+async def set_run_release_cycle_id(run_id: str, release_cycle_id: int) -> None:
+    """Same additive-tagging pattern as set_run_suite_id — tags one execution_runs
+    row with the project_release_cycles row it was run for. Called by
+    copilot_run_automation_suite when its release_cycle_id param is set; NULL
+    (never called) for any run outside a release cycle."""
+    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
+        await conn.execute(
+            "UPDATE execution_runs SET release_cycle_id=? WHERE run_id=?", (release_cycle_id, run_id)
+        )
+        await conn.commit()
+
+
+async def get_execution_runs_for_release_cycle(release_cycle_id: int) -> list:
+    """Every execution_runs row tagged with this cycle (set_run_release_cycle_id),
+    newest first — backs the evidence pack's Runs sheet. Empty for a cycle
+    whose suite has never been run with a release_cycle_id, or for any run
+    from before this migration."""
+    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
+        conn.row_factory = aiosqlite.Row
+        async with conn.execute(
+            "SELECT * FROM execution_runs WHERE release_cycle_id=? ORDER BY started_at DESC",
+            (release_cycle_id,),
+        ) as cur:
+            return [dict(r) for r in await cur.fetchall()]
+        await conn.commit()
+
+
+# ── Quarterly release cycle (project_release_cycles / release_opt_in_decisions) ──
+# Pilot-gated in app.py via ENABLE_RELEASE_CYCLE + RELEASE_CYCLE_PILOT_PROJECT_IDS
+# — these functions themselves are generic and unaware of the pilot allow-list;
+# the gate is enforced once, at the route layer, same as every other feature flag
+# in this codebase (core/settings.py's own documented convention).
+
+async def get_release_cycle(project_id: int, release: str) -> Optional[dict]:
+    async with _repo.connection(DatabaseDomain.SYSTEM) as conn:
+        conn.row_factory = aiosqlite.Row
+        async with conn.execute(
+            "SELECT * FROM project_release_cycles WHERE project_id=? AND release=?",
+            (project_id, release),
+        ) as cur:
+            row = await cur.fetchone()
+            return dict(row) if row else None
+
+
+async def get_release_cycle_by_id(cycle_id: int) -> Optional[dict]:
+    async with _repo.connection(DatabaseDomain.SYSTEM) as conn:
+        conn.row_factory = aiosqlite.Row
+        async with conn.execute(
+            "SELECT * FROM project_release_cycles WHERE id=?", (cycle_id,)
+        ) as cur:
+            row = await cur.fetchone()
+            return dict(row) if row else None
+
+
+async def create_release_cycle(project_id: int, release: str, test_pod_date: str,
+                                 production_date: str, date_source: str = "standard_cohort_a") -> dict:
+    now = time.time()
+    async with _repo.connection(DatabaseDomain.SYSTEM) as conn:
+        conn.row_factory = aiosqlite.Row
+        cur = await conn.execute(
+            "INSERT INTO project_release_cycles "
+            "(project_id, release, test_pod_date, production_date, date_source, status, created_at, updated_at) "
+            "VALUES (?,?,?,?,?,'SETUP',?,?)",
+            (project_id, release, test_pod_date, production_date, date_source, now, now),
+        )
+        await conn.commit()
+        return await get_release_cycle_by_id(cur.lastrowid)
+
+
+# Every column a caller may update through this generic setter — a fail-closed
+# allowlist (ValueError on anything else) rather than accepting an arbitrary
+# dict of column names, since this writes directly into an f-string SET clause.
+_RELEASE_CYCLE_UPDATABLE_FIELDS = {
+    "test_pod_date", "production_date", "date_source", "confirmed_by", "confirmed_at",
+    "impact_job_id", "suite_id", "last_suite_run_id", "assessment_id", "status",
+}
+
+
+async def update_release_cycle(cycle_id: int, **fields) -> Optional[dict]:
+    unknown = set(fields) - _RELEASE_CYCLE_UPDATABLE_FIELDS
+    if unknown:
+        raise ValueError(f"Not an updatable project_release_cycles column: {sorted(unknown)}")
+    if not fields:
+        return await get_release_cycle_by_id(cycle_id)
+    fields["updated_at"] = time.time()
+    set_clause = ", ".join(f"{k}=?" for k in fields)
+    async with _repo.connection(DatabaseDomain.SYSTEM) as conn:
+        await conn.execute(
+            f"UPDATE project_release_cycles SET {set_clause} WHERE id=?",
+            (*fields.values(), cycle_id),
+        )
+        await conn.commit()
+    return await get_release_cycle_by_id(cycle_id)
+
+
+_OPT_IN_DECISIONS = {"Adopt", "Defer", "Not applicable"}
+
+
+async def create_opt_in_decision(release_cycle_id: int, project_id: int, feature_id: str,
+                                   decision: str, rationale: str, decided_by: int) -> dict:
+    """Append-only insert — release_opt_in_decisions has DB-level triggers that
+    reject UPDATE/DELETE outright (see the table's own comment in init_db).
+    A changed mind is a new row for the same (release_cycle_id, feature_id);
+    get_opt_in_decisions() below resolves the effective (latest) one."""
+    if decision not in _OPT_IN_DECISIONS:
+        raise ValueError(f"decision must be one of {sorted(_OPT_IN_DECISIONS)}, got {decision!r}")
+    now = time.time()
+    async with _repo.connection(DatabaseDomain.SYSTEM) as conn:
+        conn.row_factory = aiosqlite.Row
+        cur = await conn.execute(
+            "INSERT INTO release_opt_in_decisions "
+            "(release_cycle_id, project_id, feature_id, decision, rationale, decided_by, decided_at) "
+            "VALUES (?,?,?,?,?,?,?)",
+            (release_cycle_id, project_id, feature_id, decision, rationale, decided_by, now),
+        )
+        await conn.commit()
+        async with conn.execute(
+            "SELECT * FROM release_opt_in_decisions WHERE id=?", (cur.lastrowid,)
+        ) as cur2:
+            return dict(await cur2.fetchone())
+
+
+async def get_opt_in_decisions(release_cycle_id: int) -> list:
+    """The EFFECTIVE decision per feature_id — the most recent row for each,
+    never averaged or merged across a changed mind. Use
+    get_opt_in_decision_history() for the full append-only audit trail."""
+    async with _repo.connection(DatabaseDomain.SYSTEM) as conn:
+        conn.row_factory = aiosqlite.Row
+        async with conn.execute(
+            "SELECT * FROM release_opt_in_decisions WHERE release_cycle_id=? ORDER BY decided_at",
+            (release_cycle_id,),
+        ) as cur:
+            rows = [dict(r) for r in await cur.fetchall()]
+    latest_by_feature: dict = {}
+    for row in rows:
+        latest_by_feature[row["feature_id"]] = row  # later rows overwrite — rows are ordered oldest-first
+    return list(latest_by_feature.values())
+
+
+async def get_opt_in_decision_history(release_cycle_id: int) -> list:
+    """Every decision ever recorded for this cycle, oldest first — the full
+    audit trail for the evidence pack (Phase 6), unlike get_opt_in_decisions()'s
+    latest-only view."""
+    async with _repo.connection(DatabaseDomain.SYSTEM) as conn:
+        conn.row_factory = aiosqlite.Row
+        async with conn.execute(
+            "SELECT * FROM release_opt_in_decisions WHERE release_cycle_id=? ORDER BY decided_at",
+            (release_cycle_id,),
+        ) as cur:
+            return [dict(r) for r in await cur.fetchall()]
+
+
+async def count_active_executable_definitions(project_id: int) -> int:
+    """Used by core/release_cycle.py::compute_setup_checklist() — a plain
+    existence check (>0), not the per-tc_entity_id resolution
+    find_active_executable_definitions_for_tc_entities() below does."""
+    async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
+        async with conn.execute(
+            "SELECT COUNT(*) FROM executable_test_definitions WHERE project_id=? AND status='ACTIVE'",
+            (project_id,),
+        ) as cur:
+            row = await cur.fetchone()
+            return row[0] if row else 0
 
 
 # ── Impact-job -> regression-suite lineage (Wave 3 Packet 1G, ADR-085) ──────
