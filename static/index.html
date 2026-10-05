@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="style.css?v=20260930h" />
+<link rel="stylesheet" href="style.css?v=20261004g" />
 </head>
 <body>
 
@@ -48,7 +48,15 @@
   </a>
   <a class="nav-item" onclick="navigateTo('config')" data-page="config">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
-    Config Review
+    Config Workbook Review
+  </a>
+  <a class="nav-item" onclick="navigateTo('config-review'); crvInit();" data-page="config-review" data-crv-off>
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="7" height="16" rx="1"/><rect x="14" y="4" width="7" height="16" rx="1"/><path d="M10 9h4M10 15h4"/></svg>
+    Configuration Review
+  </a>
+  <a class="nav-item" onclick="navigateTo('feature-adoption'); faInit();" data-page="feature-adoption">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/><path d="M4 7V5a1 1 0 011-1h3"/></svg>
+    Feature Adoption
   </a>
   <a class="nav-item" onclick="navigateTo('video')" data-page="video">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
@@ -255,8 +263,8 @@
         <option value="AUTO">Auto</option><option value="26B">26B</option><option value="26C">26C</option><option value="26D">26D</option>
       </select>
     </label>
-    <div class="product-environment-context" id="product-environment-context" title="Environment context is shown when available">
-      <i></i><span>Environment not selected</span>
+    <div class="product-environment-context" id="product-environment-context" title="Environment context: Test">
+      <i></i><span>Environment · Test</span>
     </div>
     <button class="product-command-trigger" id="product-command-trigger" type="button" onclick="productCommandOpen()" aria-label="Search and navigate">
       <span>Search pages and actions</span><kbd>⌘K</kbd>
@@ -708,15 +716,16 @@
             <label class="field-label">From Release</label>
             <select id="rd-from" class="field-input">
               <option value="26A">26A</option>
-              <option value="26B" selected>26B</option>
-              <option value="26C">26C</option>
+              <option value="26B">26B</option>
+              <option value="26C" selected>26C</option>
             </select>
           </div>
           <div class="field-group" style="margin:0">
             <label class="field-label">To Release</label>
             <select id="rd-to" class="field-input">
               <option value="26B">26B</option>
-              <option value="26C" selected>26C</option>
+              <option value="26C">26C</option>
+              <option value="26D" selected>26D</option>
             </select>
           </div>
           <button class="btn-primary" onclick="releaseDiffRun()" style="font-size:12px">Compare</button>
@@ -791,8 +800,9 @@
           <div class="field-group">
             <label class="field-label">Oracle Release</label>
             <select id="ia-oracle-release" class="field-input">
-              <option value="26C">26C &mdash; August 2026 (upcoming)</option>
-              <option value="26B" selected>26B &mdash; May 2026 (current)</option>
+              <option value="26D">26D &mdash; November 2026 (upcoming)</option>
+              <option value="26C" selected>26C &mdash; August 2026 (current)</option>
+              <option value="26B">26B &mdash; May 2026</option>
               <option value="26A">26A &mdash; February 2026</option>
               <option value="25D">25D &mdash; November 2025</option>
               <option value="25C">25C &mdash; August 2025</option>
@@ -1383,8 +1393,9 @@
               <label class="field-label">Oracle Release</label>
               <select id="ng-release" class="field-input">
                 <option value="AUTO" selected>Auto-detect</option>
-                <option value="26C">26C &mdash; August 2026 (upcoming)</option>
-                <option value="26B">26B &mdash; May 2026 (current)</option>
+                <option value="26D">26D &mdash; November 2026 (upcoming)</option>
+                <option value="26C">26C &mdash; August 2026 (current)</option>
+                <option value="26B">26B &mdash; May 2026</option>
                 <option value="26A">26A &mdash; February 2026</option>
                 <option value="25D">25D &mdash; November 2025</option>
                 <option value="25C">25C &mdash; August 2025</option>
@@ -1630,8 +1641,9 @@
           <div class="field-group mt-3">
             <label class="field-label">Oracle Release</label>
             <select id="cr-oracle-release" class="field-input">
-              <option value="26C">26C &mdash; August 2026 (upcoming)</option>
-              <option value="26B" selected>26B &mdash; May 2026 (current)</option>
+              <option value="26D">26D &mdash; November 2026 (upcoming)</option>
+              <option value="26C" selected>26C &mdash; August 2026 (current)</option>
+              <option value="26B">26B &mdash; May 2026</option>
               <option value="26A">26A &mdash; February 2026</option>
               <option value="25D">25D &mdash; November 2025</option>
               <option value="25C">25C &mdash; August 2025</option>
@@ -2969,6 +2981,8 @@
     <div id="ia-detail-page-meta" class="card assurance-context-strip hidden" style="display:flex;flex-wrap:wrap;gap:28px;margin-top:16px;"></div>
     <div id="ia-detail-page-overview" class="hidden" style="margin-top:16px;"></div>
 
+    <details class="iad-more" id="ia-detail-page-evidence-details">
+      <summary>Analysis scope and per-finding evidence</summary>
     <div id="ia-detail-page-scope-card" class="card hidden" style="margin-top:16px;"></div>
 
     <!-- Wave 3 Packet 1F — per-finding evidence classification. Visually
@@ -2979,6 +2993,7 @@
       <div style="color:var(--ib-text-2);font-size:13px;">This analysis predates the per-finding evidence model — re-run for classification.</div>
     </div>
     <div id="ia-detail-page-evidence-buckets" style="margin-top:16px;"></div>
+    </details>
 
     <!-- Wave 3 Packet 1G — entry point into the human-reviewed path from
          this job's regression predictions to a real automation_suite. -->
@@ -3116,6 +3131,72 @@
   </div>
 </div><!-- /page-regression-suite-review -->
 
+<!-- Configuration Review (2026-10-03): deterministic business-unit comparison
+     against a reference, rendered entirely by pages/config-review.js. The
+     sidebar entry stays hidden until /api/configuration-review/projects
+     reports a project with a review (crvInitNav). -->
+<div id="page-config-review" class="page hidden">
+  <div class="page-header">
+    <div>
+      <div class="page-eyebrow">Configuration Review</div>
+      <h1 class="page-title">Configuration Review</h1>
+      <p class="page-subtitle" id="crv-page-subtitle"></p>
+    </div>
+    <div id="crv-header-actions" class="crv-header-actions hidden">
+      <button class="btn-ghost" onclick="crvNewReview()">New review</button>
+      <button class="btn-outline" onclick="crvExport()">Export review report</button>
+    </div>
+  </div>
+  <div id="crv-view-loading" class="crv-state hidden"><div class="crv-state-text">Loading configuration review...</div></div>
+  <div id="crv-view-empty" class="crv-state hidden">
+    <div class="crv-state-title">No configuration review is set up for your projects</div>
+    <div class="crv-state-text">A configuration review needs a project with business unit configuration loaded.</div>
+  </div>
+  <div id="crv-view-error" class="hidden"></div>
+  <div id="crv-view-setup" class="hidden"></div>
+  <div id="crv-view-running" class="hidden"></div>
+  <div id="crv-view-results" class="hidden"></div>
+
+  <div id="crv-drawer" class="crv-drawer hidden" role="dialog" aria-modal="true" aria-labelledby="crv-drawer-title">
+    <div class="crv-drawer-scrim" onclick="crvCloseDrawer()"></div>
+    <div class="crv-drawer-panel">
+      <button class="crv-drawer-close" id="crv-drawer-close" onclick="crvCloseDrawer()" aria-label="Close details">&times;</button>
+      <div id="crv-drawer-body"></div>
+      <div class="crv-drawer-foot" id="crv-drawer-foot"></div>
+    </div>
+  </div>
+</div><!-- /page-config-review -->
+
+<!-- Feature Adoption (2026-10-04): what a release's new features mean for one
+     project, rendered entirely by pages/feature-adoption.js from
+     /api/copilot/projects/{id}/feature-adoption. -->
+<div id="page-feature-adoption" class="page hidden">
+  <div class="page-header">
+    <div>
+      <div class="page-eyebrow">Feature Adoption</div>
+      <h1 class="page-title">Feature Adoption</h1>
+      <p class="page-subtitle" id="fa-page-subtitle">What Oracle’s new features mean for your implementation</p>
+    </div>
+    <div id="fa-header-actions" class="fa-header-actions hidden"></div>
+  </div>
+  <div id="fa-view-loading" class="fa-state hidden"><div class="fa-state-text">Loading feature adoption...</div></div>
+  <div id="fa-view-empty" class="fa-state hidden">
+    <div class="fa-state-title">No project to assess</div>
+    <div class="fa-state-text">Feature Adoption compares a release with a project’s Oracle modules. Create a project with its modules in scope to see the assessment.</div>
+  </div>
+  <div id="fa-view-error" class="hidden"></div>
+  <div id="fa-view-main" class="hidden"></div>
+
+  <div id="fa-drawer" class="fa-drawer hidden" role="dialog" aria-modal="true" aria-labelledby="fa-drawer-title">
+    <div class="fa-drawer-scrim" onclick="faCloseDrawer()"></div>
+    <div class="fa-drawer-panel">
+      <button class="fa-drawer-close" id="fa-drawer-close" onclick="faCloseDrawer()" aria-label="Close details">&times;</button>
+      <div id="fa-drawer-body"></div>
+      <div class="fa-drawer-foot" id="fa-drawer-foot"></div>
+    </div>
+  </div>
+</div><!-- /page-feature-adoption -->
+
 <!-- Quarterly Release Cycle pilot (2026-09-27) — reached only via the
      Release Window card's "Open Release Cycle" button, never a permanent
      left-nav item (matching the Regression Suite Review page's own
@@ -3147,6 +3228,8 @@
     <div class="card" id="rc-triage-card" style="margin-bottom:16px;"></div>
 
     <div class="card" id="rc-signoff-card" style="margin-bottom:16px;"></div>
+
+    <div class="card" id="rc-upcoming-card" style="margin-bottom:16px;"></div>
   </div>
 </div><!-- /page-release-cycle -->
 
@@ -3856,13 +3939,15 @@
 </main>
 
 <script src="automation_data.js?v=20260731a"></script>
-<script src="portal.js?v=20260930h"></script>
+<script src="portal.js?v=20261003j"></script>
 <script src="pages/flow-builder.js?v=20260826b"></script>
 <script src="pages/automation-pricing.js?v=20260914a"></script>
-<script src="pages/impact-detail.js?v=20260927b"></script>
-<script src="pages/regression-suite-review.js?v=20260925a"></script>
+<script src="pages/impact-detail.js?v=20261003d"></script>
+<script src="pages/regression-suite-review.js?v=20261003a"></script>
 <script src="pages/release-cycle.js?v=20260928b"></script>
-<script src="pages/product-shell.js?v=20260928b"></script>
+<script src="pages/config-review.js?v=20261003d"></script>
+<script src="pages/feature-adoption.js?v=20261004c"></script>
+<script src="pages/product-shell.js?v=20261003a"></script>
 
 <!-- ─── Navigation Warning Modal ─────────────────────────────────── -->
 <div id="nav-warn-modal" class="modal-overlay hidden">

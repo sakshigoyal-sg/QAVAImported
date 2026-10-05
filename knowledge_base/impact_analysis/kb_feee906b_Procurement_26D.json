@@ -1,0 +1,199 @@
+{
+  "kb_id": "feee906b-60fe-462d-b15e-ebfbf795efb5",
+  "entry_type": "impact_analysis",
+  "created_at": "2026-10-04T19:08:00.241822+00:00",
+  "oracle_version": "26D",
+  "confidence": 0.75,
+  "verified_by_human": false,
+  "expires_at": "2027-04-02T19:08:00.241822+00:00",
+  "usage_count": 0,
+  "source": "release_ingester",
+  "meta": {
+    "module": "Procurement",
+    "oracle_release": "26D",
+    "source": "oracle_cloud_readiness",
+    "auto_ingested": true,
+    "ai_agents_found": 14
+  },
+  "keywords": [
+    "26d",
+    "procurement",
+    "what's new",
+    "release notes",
+    "oracle cloud readiness",
+    "new feature"
+  ],
+  "summary": {
+    "module": "Procurement",
+    "oracle_release": "26D",
+    "ai_agents_found": 14,
+    "content_chars": 12000,
+    "source": "oracle_cloud_readiness"
+  },
+  "release_notes_text": "Oracle Fusion Cloud Procurement 26D What's New. . What's New Update 26D G61018-02 Title and Copyright Information Oracle Fusion Cloud Procurement 26D What's New G61018-02 Copyright \u00a9 2026, Oracle and/or its affiliates.\n\nRevision History. . Revision History This document will continue to evolve as existing sections change and new information is added. All updates appear in the following table: Date Module Feature Notes 30 SEP 2026 Common Procurement Collaborate on procurement documents and intake requests using Microsoft Teams Added feature. 30 SEP 2026 Purchasing Procurement Spend Command Center Added feature. 30 SEP 2026 Purchasing View invoices from purchase orders in Supplier Portal using a new user experien\n\nOverview. . Overview Have an idea? We're here and we're listening. If you have a suggestion on how to make our cloud services even better then go ahead and tell us. There are several ways to submit your ideas, for example, through the Ideas Lab on Oracle Customer Connect. Wherever you see this icon before the feature name it means we delivered one of your ideas. Give us feedback We welcome your comments and suggestions to improve the content. Please send us your feedback at oracle_fusion_applica\n\nOptional Uptake of New Features (Opt In). . Optional Uptake of New Features (Opt In) Oracle Cloud Applications delivers new updates every quarter. This means every three months you'll receive new functionality to help you efficiently and effectively manage your business. Some features are delivered Enabled meaning they are immediately available to end users. Other features are delivered Disabled meaning you have to take action to make available. Features delivered Disabled can be activated for e\n\nFeature Summary. . Feature Summary Impact to Existing Processes Definitions Large scale: These features have a higher potential impact on users due to their complex designs. Focus your acceptance testing on these features. Small scale: These features have minimal impact on users and typically involve minor changes to fields, validations, or programs. Report: These features have minimal impact on users and include new or modified, Oracle-delivered, ready-to-run reports. None: These features are n\n\nEnable intra-organizational material transfers for transfer supply requests originating from Self Service Procurement. . Oracle Supply Chain Orchestration now provides supply source recommendations that enable both intra-organizational and inter-organizational material transfers for transfer supply requests originating from Oracle Fusion Cloud Self Service Procurement. This capability allows users to identify optimal supply sources across inventory organizations within the same organization, as \n\nInventory on hand striping attributes for manual transfer supply requests in Supply Chain Orchestration. . Oracle Supply Chain Orchestration now supports capturing inventory on hand striping attributes, such as grade, when creating transfer supply requests through the Supply Chain Orchestration UI, REST APIs, and FBDI templates. These striping attributes are automatically passed to Oracle Inventory during transfer order creation and are stamped on the resulting transfer orders, ensuring that inv\n\nRoute inventory min-max planning and PAR replenishment purchase requests through procurement approval workflow. . Oracle Supply Chain Orchestration can now automatically route purchase requisitions originating from min-max planning and PAR replenishment through the Oracle Fusion Cloud Self Service Procurement approval workflow. This enhancement streamlines the replenishment process by enabling automated approval routing, improving governance, reducing manual intervention, and ensuring that procu\n\nSupport minimum remaining shelf life for back-to-back transfer and on hand flows. . Oracle Supply Chain Orchestration now supports minimum remaining shelf life in back-to-back fulfillment flows. Minimum remaining shelf life requirements received as part of back-to-back supply recommendations are automatically propagated to Oracle Fusion Cloud Inventory Management during transfer order and reservation creation processes. This enhancement helps ensure that reserved and transferred inventory meets \n\nDerive supplier site from invoice account numbers. . You can now derive the pay site for GHX inbound invoices using the B2B Account Number setup in Collaboration Messaging. This feature automatically derives the appropriate pay site for GHX inbound invoices, thereby ensuring invoices are routed to the correct payable supplier site. Steps to enable and configure To use this functionality: Enable either the Simplify Configuration and Processing for B2B Messaging feature or the Use Collaboration Me\n\nReceive Brazil electronic fiscal invoices for services and utilities. . Use the new SEFAZ Brazil Electronic Service Invoice (BR_PROCESS_NFSE_1.01_IN), Brazil Electronic Communication Service Invoice (BR_PROCESS_NFCOM_1.00_IN), and Brazil Electronic Electric Energy Invoice (BR_PROCESS_NF3E_1.00_IN) messages to receive inbound electronic invoices for services, communication services, and electric energy. Organizations operating in Brazil can now receive additional electronic fiscal documents throu\n\nReceive a renewal quote from Oracle Subscription Management. . Seamlessly transform potential subscriptions in Oracle Subscription Management into renewal quotes in Oracle Configure, Price, Quote (CPQ). Use the new predefined Oracle OSS message definition Oracle-1-0-A2A-OSS-Renewal-Quote-In to receive renewal subscriptions from Oracle Subscription Management and seamlessly transform them into the appropriate payload format required by Oracle CPQ for create quotes. You can now send status update \n\nReceive a sales contract from Oracle CPQ. . Seamlessly transform sales agreement quotes in Oracle CPQ into sales contracts in Oracle Enterprise Contracts Management. Use the new predefined Oracle CPQ message definition Oracle-1-0-A2A-CPQ-Sales-Contract-In to receive a sales agreement quote from Oracle CPQ and seamlessly transform them into the appropriate payload format required by Oracle Fusion Sales Contracts to create a sales contract. You can now send status update notifications about the pr\n\nUse Collaboration Messaging in Redwood experience with classic flows. . Use this feature to access Collaboration Messaging from Redwood pages while continuing to use the classic configuration model and processing flows. When enabled, administrators will continue performing Collaboration Messaging setup, administration, and message exchange tasks using the same model and processing behavior they use today. The primary change is the user experience, delivered through Oracle's modern Redwood design\n\nIntegrate and extend procurement using REST resources. . In this update, Oracle Fusion Cloud Procurement and Oracle Fusion Cloud Self Service Procurement deliver new and modified REST resources to enable and simplify integration with external systems. The new REST resources introduced in this update are: Approval Attributes List of Values Approval Attribute Values List of Values Automation Errors Certifying Agencies Currency-Based Approval Attributes Informational Catalogs Information Templates \n\nConfigure procurement business functions. . Configure procurement business functions using a new user experience. Select a procurement business unit In the Setup and Maintenance work area, search for the Manage Procurement Business Function task to open a drawer to select a procurement business unit that you want to configure. Select a procurement business unit A new tab-based layout organizes procurement business unit settings into dedicated General, Purchasing, Sourcing, and Document Types tab\n\nCollaborate on procurement documents and intake requests using Microsoft Teams. . Create and open Microsoft Teams conversations directly from supported procurement documents and intake requests. Use the View Conversation action to collaborate with others about a purchase order, blanket purchase agreement, contract purchase agreement, purchase requisition, intake request, or a related change order. Select View Conversation from the actions menu to open Microsoft Teams in a new browser tab. If a c\n\nManage outcome document mappings for intake requests. . Define and manage data transformation flows that map information from source documents such as intake requests to target documents such as Purchase Requisitions, Sourcing Negotiations, and Procurement Contracts. You can customize the ready to use transformation flows and you can also create new transformation flows to handle custom outcomes. Transformation flows use JSON-based mapping files and JavaScript functions to transform intake reque\n\nCreate intake requests for procurement contracts. . Create intake requests for procurement contracts by configuring intake request templates with the procurement contract outcome. Configure the template controls that are relevant to your contract process, including contract type, primary party, payment terms, commercial terms, and contract dates. The intake request displays the fields configured on its associated template. In this update, the intake request template user interface provides a mor\n\nIntake Request Creation Assistant - Create and review with enhanced features. . The Intake Request Creation Assistant is enhanced with new capabilities that make it even more efficient at capturing procurement needs. These updates focus on improving data accuracy, handling complex scenarios like multicurrency environments, preserving critical information, and automatically generating comprehensive request summaries. This update introduces six enhancements to the Intake Request Creation Assistant\n\nEnhance lifecycle management for intake requests. . Improve visibility and control over intake requests with return and resubmit capabilities, template updates, and tracking document history. Requesters can change the template for draft or returned requests; the application creates a new request with the selected template and cancels the original request. When a request needs correction, reviewers can return it with a reason and requesters can view the reason before responding. Change template o\n\nSet up supplier management. . You can now view and configure these setup pages using the Redwood experience. Suppliers: Supplier Numbering Supplier Products and Services Category Hierarchy New Supplier Notification Certifying Agencies Supplier Portal: Supplier User Roles Supplier News Content Supplier Notifications On the Supplier Numbering page, you can specify the supplier number to be used when the next supplier record is created. Supplier Numbering On the Supplier Products and Services Categ\n\nProcurement Spend Command Center. . Use the Procurement Spend Command Center powered by Oracle Fusion Claw to identify maverick spend, agreement leakage, and price-variance exceptions. Discover opportunities to redirect purchases to existing agreements, quantify potential savings, and take informed action to improve contract compliance and reduce procurement costs. Key capabilities include: View off-contract spend by supplier and category. Compare total spend, maverick spend, and agreement leaka\n\nRetain column personalizations for table layouts on Purchasing pages. . Retain table column personalizations made through the table organizer when managing purchasing documents using Redwood pages. Before this update, retention of these personalizations depended on browser settings. Column personalizations, including showing, hiding, reordering, and resizing columns, are now saved on the server. This ensures your preferred table layout is available across browser sessions, browsers, and devices.\n\nSearch and filter requisition lines, purchase orders, and purchase agreements using descriptive flexfields. . Search and filter results using descriptive flexfield segments on Process Requisitions, Purchase Orders and Purchase Agreeme",
+  "ai_agents_discovered": [
+    {
+      "agent_name": "Supplier Portal Supplier Portal Advisor",
+      "module": "Procurement",
+      "description": "d feature. 30 SEP 2026 Sourcing Simulate award scenarios in the Sourcing Command Center Added feature. 30 SEP 2026 Sourcing View negotiation line details in Supplier Portal Added feature. 30 SEP 2026 Supplier Portal Supplier Portal Advisor - Improve response time and quality Added feature. 04 SEP 20",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26d/proc26d/26D-procurement-wn-t75123.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Supplier Portal Supplier Portal Advisor",
+      "module": "Procurement",
+      "description": "supplier access in Supplier Portal Redwood Platform Idea Lab None Opt In plus Setup Supplier Portal Redwood Supplier Portal Invoice Submission and Status Tracking Redwood Platform None Setup Required Supplier Portal Supplier Portal Advisor - Improve response time and quality AI agent None Setup Requ",
+      "enablement": "Opt-in Required",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26d/proc26d/26D-procurement-wn-t78744.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Procurement Intake Request Creation Assistant",
+      "module": "Procurement",
+      "description": "onfigure procurement business functions Redwood Platform None Opt In plus Setup Common Procurement Create intake requests for procurement contracts Redwood Platform Small scale Potential Setup Common Procurement Intake Request Creation Assistant - Create and review with enhanced features AI agent No",
+      "enablement": "Opt-in Required",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26d/proc26d/26D-procurement-wn-t78744.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "View Conversation Agent",
+      "module": "Procurement",
+      "description": "versation on each applicable page: In Fusion, open each applicable procurement or intake request page. Select Edit Page in Visual Builder Studio. Select Configure Page Properties . Under Header , set View Conversation Agent to Procurement Conversation Assistant . Publish the extension. Repeat these ",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26d/proc26d/26D-procurement-wn-f50533.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Ai Agent",
+      "module": "Procurement",
+      "description": "Oracle Visual Builder Studio to extend your Redwood application pages, see Extending Redwood Applications for HCM and SCM Using Visual Builder Studio . For information about access prerequisites for AI Agent Studio and external REST tools, see Access Requirements for AI Agent Studio . Access require",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26d/proc26d/26D-procurement-wn-f50533.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Oracle Ai Agent",
+      "module": "Procurement",
+      "description": "ormation about access prerequisites for AI Agent Studio and external REST tools, see Access Requirements for AI Agent Studio . Access requirements Users need all of the following duty roles to access Oracle AI Agent Studio for Fusion Applications and manage PRC AI agents: Duty role status Duty role ",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26d/proc26d/26D-procurement-wn-f50533.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Prc Intelligent Agent",
+      "module": "Procurement",
+      "description": "equirements Users need all of the following duty roles to access Oracle AI Agent Studio for Fusion Applications and manage PRC AI agents: Duty role status Duty role name and code Previously delivered PRC Intelligent Agent Management Duty ORA_PO_PRC_AI_AGENT_MANAGEMENT_DUTY Previously delivered PRC I",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26d/proc26d/26D-procurement-wn-f50533.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Fai Genai Agent",
+      "module": "Procurement",
+      "description": "vered PRC Intelligent Agent Management Duty ORA_PO_PRC_AI_AGENT_MANAGEMENT_DUTY Previously delivered PRC Intelligent Agent Management Duty ORA_PO_PRC_AI_AGENT_MANAGEMENT_DUTY_HCM Previously delivered Fai Genai Agent PRC Administrator Duty ORA_DR_FAI_GENERATIVE_AI_AGENT_PRC_ADMINISTRATOR_DUTY Users n",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26d/proc26d/26D-procurement-wn-f50533.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Procurement Conversation Assistant",
+      "module": "Procurement",
+      "description": "nable and configure Configure Microsoft Entra and Microsoft Graph: In the Microsoft Entra admin center, register an application under App registrations . Enter a descriptive application name, such as Procurement Conversation Assistant . This name is displayed in Microsoft Teams system messages when ",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26d/proc26d/26D-procurement-wn-f50533.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Intake Request Creation Assistant",
+      "module": "Procurement",
+      "description": "emplate - allowed outcomes Create a contract request using the intake request creation assistant Use the existing Create action on the Intake Requests page to open a chat drawer and interact with the Intake Request Creation Assistant and provide the procurement contract request details. Create intak",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26d/proc26d/26D-procurement-wn-f50314.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Intake Request Summarization Agent",
+      "module": "Procurement",
+      "description": "an intake request, the system automatically invokes the AI Summary feature (if enabled via profile options): Summary generation trigger \u2014 On submit, the system checks the value for the profile option Intake Request Summarization Agent . If set to Intake Request Summary Assistant , the summary is gen",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26d/proc26d/26D-procurement-wn-f50312.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Intake Request Creation Assistant",
+      "module": "Procurement",
+      "description": "The Intake Request Creation Assistant is enhanced with new capabilities that make it even more efficient at capturing procurement needs. These updates focus on improving data accuracy, handling complex scenarios like multicurrency environments, preserving critical information, and automatically gene",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Critical",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26d/proc26d/26D-procurement-wn-f50312.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Intake Request Summary Assistant",
+      "module": "Procurement",
+      "description": "okes the AI Summary feature (if enabled via profile options): Summary generation trigger \u2014 On submit, the system checks the value for the profile option Intake Request Summarization Agent . If set to Intake Request Summary Assistant , the summary is generated. Summary content \u2014 The generated summary",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26d/proc26d/26D-procurement-wn-f50312.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Ai Agent",
+      "module": "Procurement",
+      "description": "he Procurement BU currency: The conversion rate type is derived from the Procurement Business Unit configuration. The system date is used as the conversion date. Key resources Access Requirements for AI Agent Studio How can I give users access to AI agents? Create AI Agents Using Preconfigured Templ",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26d/proc26d/26D-procurement-wn-f51649.htm",
+      "discovered_from": "release_ingester"
+    }
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "Procurement",
+      "overall_impact": "Review Required",
+      "severity": "Medium",
+      "summary": "Oracle 26D What's New for Procurement \u2014 see release_notes_text for details",
+      "oracle_release": "26D"
+    }
+  ]
+}

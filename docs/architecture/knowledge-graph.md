@@ -28,7 +28,11 @@ process/requirement), `AFFECTED_BY` (test_case/module → change), `REQUIRES`,
 e2e_scenario), `INTRODUCED_IN` (change/ai_agent → release), `USES`
 (process/test_case → integration/ai_agent), `TRAINED_FROM` (kb_entry →
 test_case, few-shot source), `PRECEDES` (process → process, document order),
-`EXECUTED` (execution_run → test_case, Phase 4).
+`EXECUTED` (execution_run → test_case, Phase 4), `RELATES_TO_PROCESS` (change →
+process, added 2026-10-04 — kept distinct from `AFFECTED_BY` because this edge
+is Tier-4 shared-terminology *inference* from `producers/release_
+relationships.py`, not an Oracle-stated fact; never conflate the two when
+reading edge weight/confidence).
 
 ## The producer pattern
 
@@ -62,6 +66,18 @@ e.g. `from core.knowledge_graph.producers.execution_run import`.)
 
 Adding a new entity type or producer: see
 `.claude/skills/knowledge-graph-change.md`.
+
+A fifth producer exists (2026-10-04): `producers/release_relationships.py` —
+writes an Oracle release's relationships file (`oracle_fusion_26d_
+relationships.json`-shaped) as `GOVERNED_GLOBAL` `CHANGE`/`MODULE`/`PROCESS`/
+`INTEGRATION`/`AI_AGENT`/`RELEASE` entities, not project-scoped like the other
+four. This is the first producer to use the `governed_global` field added to
+`Observation`/`submit_observations()` for this (see "Global vs. project-scoped
+entities" below — it threads straight through to `add_entity`'s existing
+`governed_global` parameter, which the ingestion boundary couldn't reach
+before this addition). Invoked via `scripts/ingest_release_knowledge.py`, not
+from an `app.py` job-completion route — release-relationship ingestion is a
+standalone, idempotent load, not something that fires per-request.
 
 ## Identity (`identity.py`)
 

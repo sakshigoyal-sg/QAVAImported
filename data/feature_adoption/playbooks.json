@@ -1,0 +1,1385 @@
+{
+ "_meta": {
+  "purpose": "Area playbooks: the shared effort, impact and process assumptions the Feature Adoption engine applies to every feature in an area.",
+  "extension_policy": "Planning assumptions only. They are implementation guidance, not Oracle statements, and must never be presented as Oracle recommendations or quotes."
+ },
+ "module_aliases": {
+  "finance": "Finance",
+  "financials": "Finance",
+  "financial": "Finance",
+  "scm": "SCM",
+  "supply chain": "SCM",
+  "supply chain management": "SCM",
+  "procurement": "Procurement",
+  "projects": "Projects",
+  "ppm": "Projects",
+  "project management": "Projects",
+  "manufacturing": "Manufacturing",
+  "hcm": "HCM",
+  "human capital management": "HCM"
+ },
+ "impact_dimensions": [
+  {
+   "key": "configuration",
+   "label": "Configuration"
+  },
+  {
+   "key": "security",
+   "label": "Security"
+  },
+  {
+   "key": "business_rules",
+   "label": "Business rules"
+  },
+  {
+   "key": "workflow",
+   "label": "Workflow"
+  },
+  {
+   "key": "data",
+   "label": "Data"
+  },
+  {
+   "key": "integration",
+   "label": "Integration"
+  },
+  {
+   "key": "reports",
+   "label": "Reports"
+  },
+  {
+   "key": "extensions",
+   "label": "Extensions"
+  },
+  {
+   "key": "personalizations",
+   "label": "Personalizations"
+  }
+ ],
+ "effort_drivers": [
+  {
+   "key": "configuration",
+   "label": "Configuration"
+  },
+  {
+   "key": "data",
+   "label": "Data"
+  },
+  {
+   "key": "security",
+   "label": "Security"
+  },
+  {
+   "key": "integration",
+   "label": "Integration"
+  },
+  {
+   "key": "testing",
+   "label": "Testing"
+  },
+  {
+   "key": "validation",
+   "label": "Business validation"
+  }
+ ],
+ "item_modifiers": {
+  "integration": {
+   "integration": [
+    0.5,
+    1
+   ],
+   "testing": [
+    0.5,
+    0.5
+   ]
+  },
+  "extension": {
+   "configuration": [
+    0.5,
+    1
+   ],
+   "testing": [
+    0.5,
+    1
+   ]
+  },
+  "report": {
+   "validation": [
+    0,
+    0.5
+   ]
+  },
+  "personalization": {
+   "configuration": [
+    0,
+    0.5
+   ]
+  }
+ },
+ "state_modifiers": {
+  "EXISTING_EQUIVALENT": {
+   "validation": [
+    1,
+    2
+   ]
+  },
+  "PARTIALLY_CONFIGURED": {
+   "configuration": [
+    0,
+    1
+   ]
+  },
+  "UNKNOWN": {
+   "validation": [
+    0,
+    1
+   ]
+  },
+  "REQUIRES_REVIEW": {
+   "validation": [
+    1,
+    1
+   ]
+  }
+ },
+ "areas": {
+  "Finance::Payables": {
+   "processes": [
+    {
+     "name": "Invoice processing",
+     "level": "High"
+    },
+    {
+     "name": "Invoice approval",
+     "level": "High"
+    },
+    {
+     "name": "Supplier payment",
+     "level": "Medium"
+    }
+   ],
+   "impact": {
+    "configuration": "Medium",
+    "security": "Low",
+    "business_rules": "Medium",
+    "workflow": "High",
+    "data": "Low",
+    "integration": "None",
+    "reports": "Low",
+    "extensions": "None",
+    "personalizations": "None"
+   },
+   "effort": {
+    "configuration": [
+     1,
+     2
+    ],
+    "data": [
+     0,
+     0
+    ],
+    "security": [
+     0,
+     1
+    ],
+    "integration": [
+     0,
+     0
+    ],
+    "testing": [
+     1,
+     2
+    ],
+    "validation": [
+     1,
+     1
+    ]
+   },
+   "touches": {
+    "configuration": "Approval hierarchy and thresholds",
+    "security": "Approval and invoice entry roles"
+   }
+  },
+  "Finance::Payments": {
+   "processes": [
+    {
+     "name": "Payment processing",
+     "level": "High"
+    },
+    {
+     "name": "Supplier payment options",
+     "level": "Medium"
+    },
+    {
+     "name": "Bank payment file generation",
+     "level": "Medium"
+    }
+   ],
+   "impact": {
+    "configuration": "Medium",
+    "security": "Medium",
+    "business_rules": "Medium",
+    "workflow": "Medium",
+    "data": "Low",
+    "integration": "Low",
+    "reports": "Low",
+    "extensions": "None",
+    "personalizations": "None"
+   },
+   "effort": {
+    "configuration": [
+     1,
+     2
+    ],
+    "data": [
+     0,
+     1
+    ],
+    "security": [
+     0,
+     1
+    ],
+    "integration": [
+     0,
+     1
+    ],
+    "testing": [
+     1,
+     2
+    ],
+    "validation": [
+     1,
+     1
+    ]
+   },
+   "touches": {
+    "configuration": "Payment methods and payment process profiles",
+    "security": "Payment initiation and execution roles"
+   }
+  },
+  "Finance::Expenses": {
+   "processes": [
+    {
+     "name": "Expense reporting",
+     "level": "High"
+    },
+    {
+     "name": "Expense approval",
+     "level": "Medium"
+    },
+    {
+     "name": "Corporate card reconciliation",
+     "level": "Low"
+    }
+   ],
+   "impact": {
+    "configuration": "Low",
+    "security": "Low",
+    "business_rules": "Low",
+    "workflow": "Medium",
+    "data": "None",
+    "integration": "None",
+    "reports": "Low",
+    "extensions": "None",
+    "personalizations": "None"
+   },
+   "effort": {
+    "configuration": [
+     0,
+     1
+    ],
+    "data": [
+     0,
+     0
+    ],
+    "security": [
+     0,
+     1
+    ],
+    "integration": [
+     0,
+     0
+    ],
+    "testing": [
+     1,
+     2
+    ],
+    "validation": [
+     0,
+     1
+    ]
+   },
+   "touches": {
+    "configuration": "Expense types and policies",
+    "security": "Expense entry and approval roles"
+   }
+  },
+  "Finance::Revenue Management": {
+   "processes": [
+    {
+     "name": "Revenue recognition",
+     "level": "High"
+    },
+    {
+     "name": "Contract management",
+     "level": "Medium"
+    },
+    {
+     "name": "Period-end close",
+     "level": "Medium"
+    }
+   ],
+   "impact": {
+    "configuration": "High",
+    "security": "Low",
+    "business_rules": "High",
+    "workflow": "Medium",
+    "data": "Medium",
+    "integration": "Low",
+    "reports": "Medium",
+    "extensions": "None",
+    "personalizations": "None"
+   },
+   "effort": {
+    "configuration": [
+     2,
+     3
+    ],
+    "data": [
+     1,
+     2
+    ],
+    "security": [
+     0,
+     1
+    ],
+    "integration": [
+     0,
+     1
+    ],
+    "testing": [
+     2,
+     3
+    ],
+    "validation": [
+     1,
+     2
+    ]
+   },
+   "touches": {
+    "configuration": "Revenue policies and contract rules",
+    "security": "Revenue contract maintenance roles"
+   }
+  },
+  "Procurement::Purchasing": {
+   "processes": [
+    {
+     "name": "Requisition to purchase order",
+     "level": "High"
+    },
+    {
+     "name": "Procurement requests",
+     "level": "Medium"
+    },
+    {
+     "name": "Purchase order approval",
+     "level": "Medium"
+    }
+   ],
+   "impact": {
+    "configuration": "Medium",
+    "security": "Low",
+    "business_rules": "Medium",
+    "workflow": "High",
+    "data": "Low",
+    "integration": "Low",
+    "reports": "Low",
+    "extensions": "None",
+    "personalizations": "None"
+   },
+   "effort": {
+    "configuration": [
+     1,
+     2
+    ],
+    "data": [
+     0,
+     1
+    ],
+    "security": [
+     0,
+     1
+    ],
+    "integration": [
+     0,
+     1
+    ],
+    "testing": [
+     1,
+     2
+    ],
+    "validation": [
+     1,
+     1
+    ]
+   },
+   "touches": {
+    "configuration": "Procurement document styles and approval routing",
+    "security": "Requester and buyer roles"
+   }
+  },
+  "Procurement::Supplier Management": {
+   "processes": [
+    {
+     "name": "Supplier onboarding",
+     "level": "High"
+    },
+    {
+     "name": "Supplier qualification",
+     "level": "Medium"
+    },
+    {
+     "name": "Tax and compliance validation",
+     "level": "Medium"
+    }
+   ],
+   "impact": {
+    "configuration": "Medium",
+    "security": "Medium",
+    "business_rules": "Medium",
+    "workflow": "Medium",
+    "data": "Medium",
+    "integration": "Medium",
+    "reports": "Low",
+    "extensions": "None",
+    "personalizations": "None"
+   },
+   "effort": {
+    "configuration": [
+     1,
+     2
+    ],
+    "data": [
+     0,
+     1
+    ],
+    "security": [
+     0,
+     1
+    ],
+    "integration": [
+     0,
+     1
+    ],
+    "testing": [
+     1,
+     2
+    ],
+    "validation": [
+     1,
+     1
+    ]
+   },
+   "touches": {
+    "configuration": "Supplier registration and qualification setup",
+    "security": "Supplier management and approval roles"
+   }
+  },
+  "SCM::Inventory": {
+   "processes": [
+    {
+     "name": "Inventory transactions",
+     "level": "High"
+    },
+    {
+     "name": "Reservations",
+     "level": "Medium"
+    },
+    {
+     "name": "Transfer orders",
+     "level": "Medium"
+    }
+   ],
+   "impact": {
+    "configuration": "Medium",
+    "security": "Low",
+    "business_rules": "Medium",
+    "workflow": "Medium",
+    "data": "Medium",
+    "integration": "Medium",
+    "reports": "Low",
+    "extensions": "None",
+    "personalizations": "None"
+   },
+   "effort": {
+    "configuration": [
+     1,
+     2
+    ],
+    "data": [
+     0,
+     1
+    ],
+    "security": [
+     0,
+     1
+    ],
+    "integration": [
+     0,
+     1
+    ],
+    "testing": [
+     1,
+     2
+    ],
+    "validation": [
+     1,
+     1
+    ]
+   },
+   "touches": {
+    "configuration": "Inventory organization and transaction setup",
+    "security": "Inventory transaction roles"
+   }
+  },
+  "SCM::Receiving": {
+   "processes": [
+    {
+     "name": "Receipt processing",
+     "level": "High"
+    },
+    {
+     "name": "Receipt accounting",
+     "level": "Medium"
+    },
+    {
+     "name": "Returns",
+     "level": "Medium"
+    }
+   ],
+   "impact": {
+    "configuration": "Medium",
+    "security": "Low",
+    "business_rules": "Medium",
+    "workflow": "Medium",
+    "data": "Medium",
+    "integration": "Low",
+    "reports": "Medium",
+    "extensions": "None",
+    "personalizations": "None"
+   },
+   "effort": {
+    "configuration": [
+     1,
+     2
+    ],
+    "data": [
+     0,
+     1
+    ],
+    "security": [
+     0,
+     0
+    ],
+    "integration": [
+     0,
+     0
+    ],
+    "testing": [
+     1,
+     2
+    ],
+    "validation": [
+     1,
+     1
+    ]
+   },
+   "touches": {
+    "configuration": "Receiving and receipt accounting setup",
+    "security": "Receiving roles"
+   }
+  },
+  "SCM::Order Management": {
+   "processes": [
+    {
+     "name": "Order import",
+     "level": "High"
+    },
+    {
+     "name": "Order fulfilment",
+     "level": "Medium"
+    },
+    {
+     "name": "Order error handling",
+     "level": "Medium"
+    }
+   ],
+   "impact": {
+    "configuration": "Low",
+    "security": "Low",
+    "business_rules": "Medium",
+    "workflow": "Medium",
+    "data": "Low",
+    "integration": "Medium",
+    "reports": "Medium",
+    "extensions": "None",
+    "personalizations": "None"
+   },
+   "effort": {
+    "configuration": [
+     0,
+     1
+    ],
+    "data": [
+     0,
+     0
+    ],
+    "security": [
+     0,
+     0
+    ],
+    "integration": [
+     0,
+     1
+    ],
+    "testing": [
+     1,
+     2
+    ],
+    "validation": [
+     1,
+     1
+    ]
+   },
+   "touches": {
+    "configuration": "Order import and processing rules",
+    "security": "Order management roles"
+   }
+  },
+  "SCM::B2B Messaging": {
+   "processes": [
+    {
+     "name": "Order-to-cash messaging",
+     "level": "High"
+    },
+    {
+     "name": "Trading partner connectivity",
+     "level": "High"
+    },
+    {
+     "name": "Message storage and purge",
+     "level": "Medium"
+    }
+   ],
+   "impact": {
+    "configuration": "Medium",
+    "security": "High",
+    "business_rules": "Low",
+    "workflow": "Low",
+    "data": "Medium",
+    "integration": "High",
+    "reports": "Low",
+    "extensions": "None",
+    "personalizations": "None"
+   },
+   "effort": {
+    "configuration": [
+     1,
+     2
+    ],
+    "data": [
+     0,
+     1
+    ],
+    "security": [
+     1,
+     2
+    ],
+    "integration": [
+     1,
+     2
+    ],
+    "testing": [
+     1,
+     2
+    ],
+    "validation": [
+     0,
+     1
+    ]
+   },
+   "touches": {
+    "configuration": "Collaboration messaging setup and trading partner profiles",
+    "security": "Certificates and messaging privileges"
+   }
+  },
+  "Projects::Project Costing": {
+   "processes": [
+    {
+     "name": "Project cost collection",
+     "level": "High"
+    },
+    {
+     "name": "Cost adjustment",
+     "level": "Medium"
+    },
+    {
+     "name": "Cost exception review",
+     "level": "Medium"
+    }
+   ],
+   "impact": {
+    "configuration": "Low",
+    "security": "Medium",
+    "business_rules": "Medium",
+    "workflow": "Medium",
+    "data": "Low",
+    "integration": "None",
+    "reports": "Medium",
+    "extensions": "None",
+    "personalizations": "None"
+   },
+   "effort": {
+    "configuration": [
+     0,
+     1
+    ],
+    "data": [
+     0,
+     0
+    ],
+    "security": [
+     1,
+     1
+    ],
+    "integration": [
+     0,
+     0
+    ],
+    "testing": [
+     1,
+     2
+    ],
+    "validation": [
+     1,
+     1
+    ]
+   },
+   "touches": {
+    "configuration": "Project costing setup",
+    "security": "Project costing roles and privileges"
+   }
+  },
+  "Projects::Project Contracts": {
+   "processes": [
+    {
+     "name": "Contract validation",
+     "level": "High"
+    },
+    {
+     "name": "Contract to sales order reconciliation",
+     "level": "Medium"
+    },
+    {
+     "name": "Contract billing",
+     "level": "Medium"
+    }
+   ],
+   "impact": {
+    "configuration": "Low",
+    "security": "Medium",
+    "business_rules": "Medium",
+    "workflow": "Medium",
+    "data": "Low",
+    "integration": "Low",
+    "reports": "Medium",
+    "extensions": "None",
+    "personalizations": "None"
+   },
+   "effort": {
+    "configuration": [
+     0,
+     1
+    ],
+    "data": [
+     0,
+     0
+    ],
+    "security": [
+     1,
+     1
+    ],
+    "integration": [
+     0,
+     1
+    ],
+    "testing": [
+     1,
+     2
+    ],
+    "validation": [
+     1,
+     1
+    ]
+   },
+   "touches": {
+    "configuration": "Project contract setup",
+    "security": "Project contract roles and privileges"
+   }
+  },
+  "Projects::Project Management": {
+   "processes": [
+    {
+     "name": "Project change control",
+     "level": "High"
+    },
+    {
+     "name": "Budget management",
+     "level": "High"
+    },
+    {
+     "name": "Proposal and staffing",
+     "level": "Medium"
+    }
+   ],
+   "impact": {
+    "configuration": "Medium",
+    "security": "Low",
+    "business_rules": "Medium",
+    "workflow": "Medium",
+    "data": "Medium",
+    "integration": "None",
+    "reports": "Medium",
+    "extensions": "None",
+    "personalizations": "None"
+   },
+   "effort": {
+    "configuration": [
+     1,
+     2
+    ],
+    "data": [
+     0,
+     1
+    ],
+    "security": [
+     0,
+     1
+    ],
+    "integration": [
+     0,
+     0
+    ],
+    "testing": [
+     1,
+     2
+    ],
+    "validation": [
+     1,
+     2
+    ]
+   },
+   "touches": {
+    "configuration": "Project budgeting and change order setup",
+    "security": "Project manager roles"
+   }
+  },
+  "Manufacturing::Work Orders": {
+   "processes": [
+    {
+     "name": "Work order creation",
+     "level": "High"
+    },
+    {
+     "name": "Component substitution",
+     "level": "Medium"
+    },
+    {
+     "name": "Planning to manufacturing handoff",
+     "level": "High"
+    }
+   ],
+   "impact": {
+    "configuration": "Medium",
+    "security": "None",
+    "business_rules": "Medium",
+    "workflow": "Medium",
+    "data": "Medium",
+    "integration": "Medium",
+    "reports": "Low",
+    "extensions": "None",
+    "personalizations": "None"
+   },
+   "effort": {
+    "configuration": [
+     1,
+     2
+    ],
+    "data": [
+     0,
+     1
+    ],
+    "security": [
+     0,
+     0
+    ],
+    "integration": [
+     0,
+     1
+    ],
+    "testing": [
+     2,
+     3
+    ],
+    "validation": [
+     1,
+     1
+    ]
+   },
+   "touches": {
+    "configuration": "Supply Chain Orchestration and work definition setup",
+    "security": "Manufacturing roles"
+   }
+  },
+  "Manufacturing::Shop Floor": {
+   "processes": [
+    {
+     "name": "Shift planning",
+     "level": "Medium"
+    },
+    {
+     "name": "Production execution",
+     "level": "High"
+    },
+    {
+     "name": "Operator guidance",
+     "level": "Medium"
+    }
+   ],
+   "impact": {
+    "configuration": "Low",
+    "security": "Low",
+    "business_rules": "Low",
+    "workflow": "Medium",
+    "data": "None",
+    "integration": "None",
+    "reports": "Low",
+    "extensions": "None",
+    "personalizations": "None"
+   },
+   "effort": {
+    "configuration": [
+     0,
+     1
+    ],
+    "data": [
+     0,
+     0
+    ],
+    "security": [
+     0,
+     1
+    ],
+    "integration": [
+     0,
+     0
+    ],
+    "testing": [
+     1,
+     2
+    ],
+    "validation": [
+     1,
+     2
+    ]
+   },
+   "touches": {
+    "configuration": "Shop floor workspace setup",
+    "security": "Production supervisor roles"
+   }
+  },
+  "Manufacturing::Flow Manufacturing": {
+   "processes": [
+    {
+     "name": "Kanban replenishment",
+     "level": "Medium"
+    },
+    {
+     "name": "Production execution",
+     "level": "Medium"
+    }
+   ],
+   "impact": {
+    "configuration": "Low",
+    "security": "Low",
+    "business_rules": "Low",
+    "workflow": "Low",
+    "data": "None",
+    "integration": "None",
+    "reports": "Low",
+    "extensions": "None",
+    "personalizations": "None"
+   },
+   "effort": {
+    "configuration": [
+     0,
+     1
+    ],
+    "data": [
+     0,
+     0
+    ],
+    "security": [
+     0,
+     0
+    ],
+    "integration": [
+     0,
+     0
+    ],
+    "testing": [
+     1,
+     1
+    ],
+    "validation": [
+     0,
+     1
+    ]
+   },
+   "touches": {
+    "configuration": "Kanban workspace setup",
+    "security": "Kanban administration roles"
+   }
+  },
+  "Manufacturing::Quality": {
+   "processes": [
+    {
+     "name": "Inspection plans",
+     "level": "Medium"
+    },
+    {
+     "name": "Inspection results",
+     "level": "High"
+    },
+    {
+     "name": "Quality disposition",
+     "level": "Medium"
+    }
+   ],
+   "impact": {
+    "configuration": "Medium",
+    "security": "Low",
+    "business_rules": "High",
+    "workflow": "Low",
+    "data": "Medium",
+    "integration": "None",
+    "reports": "Medium",
+    "extensions": "None",
+    "personalizations": "None"
+   },
+   "effort": {
+    "configuration": [
+     1,
+     2
+    ],
+    "data": [
+     0,
+     1
+    ],
+    "security": [
+     0,
+     0
+    ],
+    "integration": [
+     0,
+     0
+    ],
+    "testing": [
+     1,
+     2
+    ],
+    "validation": [
+     1,
+     1
+    ]
+   },
+   "touches": {
+    "configuration": "Inspection characteristics and plans",
+    "security": "Quality engineer roles"
+   }
+  },
+  "HCM::Payroll": {
+   "processes": [
+    {
+     "name": "Payroll calculation",
+     "level": "High"
+    },
+    {
+     "name": "Payroll run processing",
+     "level": "High"
+    },
+    {
+     "name": "Statutory reporting",
+     "level": "Medium"
+    }
+   ],
+   "impact": {
+    "configuration": "High",
+    "security": "Medium",
+    "business_rules": "High",
+    "workflow": "Medium",
+    "data": "Medium",
+    "integration": "Medium",
+    "reports": "Medium",
+    "extensions": "None",
+    "personalizations": "None"
+   },
+   "effort": {
+    "configuration": [
+     2,
+     3
+    ],
+    "data": [
+     1,
+     2
+    ],
+    "security": [
+     0,
+     1
+    ],
+    "integration": [
+     0,
+     1
+    ],
+    "testing": [
+     3,
+     4
+    ],
+    "validation": [
+     1,
+     2
+    ]
+   },
+   "touches": {
+    "configuration": "Payroll elements, formulas and legislative setup",
+    "security": "Payroll administration and data security roles"
+   }
+  },
+  "HCM::Payroll Payments": {
+   "processes": [
+    {
+     "name": "Employee payment processing",
+     "level": "High"
+    },
+    {
+     "name": "Bank file generation",
+     "level": "High"
+    }
+   ],
+   "impact": {
+    "configuration": "Medium",
+    "security": "Medium",
+    "business_rules": "Medium",
+    "workflow": "Low",
+    "data": "Medium",
+    "integration": "High",
+    "reports": "Low",
+    "extensions": "None",
+    "personalizations": "None"
+   },
+   "effort": {
+    "configuration": [
+     1,
+     2
+    ],
+    "data": [
+     0,
+     1
+    ],
+    "security": [
+     0,
+     1
+    ],
+    "integration": [
+     1,
+     2
+    ],
+    "testing": [
+     2,
+     3
+    ],
+    "validation": [
+     1,
+     1
+    ]
+   },
+   "touches": {
+    "configuration": "Payment methods and payment file templates",
+    "security": "Payment execution roles"
+   }
+  },
+  "HCM::Document Records": {
+   "processes": [
+    {
+     "name": "Termination processing",
+     "level": "Medium"
+    },
+    {
+     "name": "Employee document management",
+     "level": "Medium"
+    }
+   ],
+   "impact": {
+    "configuration": "Low",
+    "security": "Low",
+    "business_rules": "Low",
+    "workflow": "Low",
+    "data": "Low",
+    "integration": "None",
+    "reports": "Low",
+    "extensions": "None",
+    "personalizations": "None"
+   },
+   "effort": {
+    "configuration": [
+     0,
+     1
+    ],
+    "data": [
+     0,
+     0
+    ],
+    "security": [
+     0,
+     0
+    ],
+    "integration": [
+     0,
+     0
+    ],
+    "testing": [
+     1,
+     1
+    ],
+    "validation": [
+     0,
+     1
+    ]
+   },
+   "touches": {
+    "configuration": "Document types and delivery settings",
+    "security": "Document of record access"
+   }
+  },
+  "HCM::Absence": {
+   "processes": [
+    {
+     "name": "Absence accrual",
+     "level": "High"
+    },
+    {
+     "name": "Statutory sick pay",
+     "level": "Medium"
+    },
+    {
+     "name": "Absence payment through payroll",
+     "level": "Medium"
+    }
+   ],
+   "impact": {
+    "configuration": "High",
+    "security": "Low",
+    "business_rules": "High",
+    "workflow": "Medium",
+    "data": "Medium",
+    "integration": "Low",
+    "reports": "Medium",
+    "extensions": "None",
+    "personalizations": "None"
+   },
+   "effort": {
+    "configuration": [
+     2,
+     3
+    ],
+    "data": [
+     1,
+     1
+    ],
+    "security": [
+     0,
+     1
+    ],
+    "integration": [
+     0,
+     0
+    ],
+    "testing": [
+     2,
+     3
+    ],
+    "validation": [
+     1,
+     2
+    ]
+   },
+   "touches": {
+    "configuration": "Absence plans, accrual rules and eligibility",
+    "security": "Absence administration roles"
+   }
+  },
+  "HCM::Payroll Costing": {
+   "processes": [
+    {
+     "name": "Payroll costing",
+     "level": "High"
+    },
+    {
+     "name": "Costing setup maintenance",
+     "level": "Medium"
+    }
+   ],
+   "impact": {
+    "configuration": "Medium",
+    "security": "Low",
+    "business_rules": "Medium",
+    "workflow": "None",
+    "data": "Medium",
+    "integration": "Low",
+    "reports": "Medium",
+    "extensions": "None",
+    "personalizations": "None"
+   },
+   "effort": {
+    "configuration": [
+     1,
+     2
+    ],
+    "data": [
+     0,
+     1
+    ],
+    "security": [
+     0,
+     0
+    ],
+    "integration": [
+     0,
+     0
+    ],
+    "testing": [
+     1,
+     2
+    ],
+    "validation": [
+     1,
+     1
+    ]
+   },
+   "touches": {
+    "configuration": "Costing setup and segment mapping",
+    "security": "Costing administration roles"
+   }
+  }
+ }
+}

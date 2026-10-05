@@ -11,27 +11,39 @@ Single-page application (SPA). No framework — vanilla JS + HTML + CSS.
 | File | Role |
 |---|---|
 | `static/index.html` | Full SPA — all page HTML in `<div id="page-*" class="page hidden">` |
-| `static/portal.js` | All JS — ~5500 lines, page logic, API calls, state |
-| `static/style.css` | InfoBeans design system — ~4000 lines |
+| `static/portal.js` | All JS — ~10,825 lines (verified 2026-09-12; grows fast, treat as approximate), page logic, API calls, state |
+| `static/style.css` | InfoBeans design system — ~5,205 lines (verified 2026-09-12) |
 
 ---
 
 ## Page System
 
-Each feature is a `<div class="page hidden" id="page-*">` in `index.html`. The sidebar nav links toggle visibility:
+**Corrected 2026-09-12 — `showPage()` no longer exists anywhere in the
+codebase (0 hits).** Navigation is `navigateTo(page)` (`portal.js:551`),
+which delegates to `_doNavigate(page)` after checking for a running job on
+the current page (`_pageHasRunningJob`) and warning before navigating away
+if so:
 
 ```javascript
 // Navigate to a page
-showPage('test-gen');        // hides all pages, shows #page-test-gen
+navigateTo('testgen');       // hides all pages, shows #page-testgen (warns first if a job is running)
 
 // Add a new page:
 // 1. Add <div id="page-mypage" class="page hidden"> in index.html
-// 2. Add sidebar nav item with onclick="showPage('mypage')"
+// 2. Add sidebar nav item with onclick="navigateTo('mypage')" and data-page="mypage"
 // 3. Write init/load functions in portal.js
 ```
 
-**Active pages (sidebar nav):**
-`dashboard` | `test-gen` | `impact` | `video` | `fdd` | `estimation` | `kb` | `copilot` | `agent` | `settings`
+**Active pages (verified against real `id="page-*"` elements in `index.html`,
+2026-09-12 — this list grows; grep `id="page-` for the current set rather
+than trusting this one indefinitely):**
+`projects` | `testgen` | `test-chat` | `config` | `video` | `nextgen` | `fdd` | `est` | `flow-builder` | `impact` | `impact-detail` | `platform-intel` | `taxonomy-coverage` | `platform-dash` | `platform-kg` | `platform-mesh` | `platform-review` | `copilot` | `copilot-admin` | `automation` | `automation-run-detail` | `regression-suite-review` | `kb` | `history`
+
+Note the naming drift from the old list: `test-gen` is now `testgen`, there
+is no `dashboard`/`agent`/`settings` page id, and the Flow Builder,
+Automation Operations, Regression Suite Review, and Platform Intel/KG/Mesh/
+Review pages (all covered elsewhere in CLAUDE.md) don't appear in the old
+version of this list at all.
 
 ---
 
@@ -115,9 +127,9 @@ const poll = setInterval(async () => {
 
 ## Adding a New Page — Checklist
 
-1. `index.html`: add sidebar `<li>` with `onclick="showPage('mypage')"` and icon
+1. `index.html`: add sidebar `<li>` with `onclick="navigateTo('mypage')"` and `data-page="mypage"`
 2. `index.html`: add `<div id="page-mypage" class="page hidden">` with content
-3. `portal.js`: add init function `function mypageInit() {...}` called from `showPage()`
+3. `portal.js`: add init function, wired into `_doNavigate()`'s per-page dispatch
 4. `portal.js`: add API call functions using `_apiFetch`
 5. `style.css`: add page-specific styles scoped to `#page-mypage`
 
@@ -135,5 +147,5 @@ const poll = setInterval(async () => {
 
 - `escapeHtml()` — always use for user content in innerHTML (XSS prevention)
 - `_apiFetch` — never bypass for authenticated routes, even for GET
-- `showPage()` — don't manipulate `.hidden` class directly, use `showPage()`
+- `navigateTo()` — don't manipulate `.hidden` class directly, use `navigateTo()` (it also handles the running-job navigation warning)
 - Page `init` functions fire every time the page is shown — guard expensive operations with a flag if needed

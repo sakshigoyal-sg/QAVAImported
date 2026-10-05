@@ -270,14 +270,20 @@ Oracle evidence chunks:
     nav_steps_found = bool(parsed.get("primary_navigation"))
     confidence = _bucket_confidence(has_redwood_chunk, best_confidence, nav_steps_found)
 
+    functional_resolution = parsed.get("functional_resolution", {}) or {
+        "pillar": pillar, "module": module, "submodule": submodule,
+        "business_process": business_process, "business_object": "",
+        "functional_area": "", "task": "", "work_area": "", "redwood_page": "",
+    }
+    primary_navigation = parsed.get("primary_navigation") or ["[NOT VERIFIED]"]
+
+    if confidence in ("HIGH", "MEDIUM"):
+        _persist_verified_path(module, functional_resolution, primary_navigation, evidence, confidence, release)
+
     return {
-        "functional_resolution": parsed.get("functional_resolution", {}) or {
-            "pillar": pillar, "module": module, "submodule": submodule,
-            "business_process": business_process, "business_object": "",
-            "functional_area": "", "task": "", "work_area": "", "redwood_page": "",
-        },
+        "functional_resolution": functional_resolution,
         "redwood_status": parsed.get("redwood_status", "NOT_VERIFIED"),
-        "primary_navigation": parsed.get("primary_navigation") or ["[NOT VERIFIED]"],
+        "primary_navigation": primary_navigation,
         "alternative_navigation": parsed.get("alternative_navigation", []),
         "navigation_intent": navigation_intent,
         "role_security": parsed.get("role_security", []),
@@ -290,6 +296,36 @@ Oracle evidence chunks:
         "navigation_conflict": False,
         "downstream_instructions": _downstream_instructions_for(confidence),
     }
+
+
+def _persist_verified_path(module: str, functional_resolution: dict, primary_navigation: list,
+                            evidence: list, confidence: str, release: Optional[str]) -> None:
+    """Persist a HIGH/MEDIUM-confidence resolution into oracle_navigation_paths
+    (analysis/portal_knowledge_architecture_assessment.md §6) so a repeat query
+    for the same work_area/task/page gets an exact-lookup hit instead of a
+    fresh retrieval-plus-LLM-synthesis round trip. Never persists LOW/
+    UNVERIFIED — those are exactly the resolutions this table must not treat
+    as verified fact. Best-effort: a failure here must never break navigation
+    resolution itself (see release_knowledge.upsert_navigation_path_sync's
+    own docstring)."""
+    work_area = functional_resolution.get("work_area", "")
+    task = functional_resolution.get("task", "")
+    page = functional_resolution.get("redwood_page", "")
+    if not (work_area or task or page):
+        return  # nothing structured enough to persist as an exact-lookup path
+    try:
+        from core.release_knowledge import upsert_navigation_path_sync
+        source_url = evidence[0].get("source_url", "") if evidence else ""
+        upsert_navigation_path_sync(
+            module=module or functional_resolution.get("module", ""),
+            work_area=work_area, task=task, page=page,
+            action=functional_resolution.get("functional_area", ""),
+            redwood_equivalent=" > ".join(primary_navigation),
+            source_url=source_url, confidence=confidence,
+            release_introduced=release or "",
+        )
+    except Exception as exc:
+        logger.warning("[NavResolver] path persistence failed (non-fatal): %s", exc)
 
 
 def _fallback_without_synthesis(

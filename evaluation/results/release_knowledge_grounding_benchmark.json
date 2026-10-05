@@ -1,0 +1,400 @@
+{
+  "scope": "structured-grounding only \u2014 see this script's own docstring for what is NOT measured",
+  "sample_size": 56,
+  "structured_grounding_rate": 0.9642857142857143,
+  "kg_traversal_rate": 1.0,
+  "results": [
+    {
+      "change_id": "26D-F28855",
+      "feature_name": "What's notable and different in Oracle Transactional Business Intelligence",
+      "module": "Reporting and Analytics",
+      "found_in_structured_lookup": true,
+      "found_in_kg_traversal": true
+    },
+    {
+      "change_id": "26D-F50558",
+      "feature_name": "Multifactor authentication (MFA)",
+      "module": "Applications Security",
+      "found_in_structured_lookup": true,
+      "found_in_kg_traversal": true
+    },
+    {
+      "change_id": "26D-F50520",
+      "feature_name": "Handle date changes in contract lines as inline updates in purchase agreements",
+      "module": "External Purchase Prices",
+      "found_in_structured_lookup": true,
+      "found_in_kg_traversal": true
+    },
+    {
+      "change_id": "26D-F50469",
+      "feature_name": "Access Your Employee Communities on the Employee Communities, Communications, and Events Hub",
+      "module": "HCM Communicate",
+      "found_in_structured_lookup": true,
+      "found_in_kg_traversal": true
+    },
+    {
+      "change_id": "26D-F51224",
+      "feature_name": "Enhanced Statutory Parental Bereavement Leave and Pay for Northern Ireland Employees",
+      "module": "Payroll for the United Kingdom",
+      "found_in_structured_lookup": true,
+      "found_in_kg_traversal": true
+    },
+    {
+      "change_id": "26D-F50501",
+      "feature_name": "Derive supplier site from invoice account numbers",
+      "module": "Collaboration Messaging",
+      "found_in_structured_lookup": true,
+      "found_in_kg_traversal": true
+    },
+    {
+      "change_id": "26D-F50330",
+      "feature_name": "Inventory on hand striping attributes for manual transfer supply requests in Supply Chain Orchestration",
+      "module": "Supply Chain Orchestration",
+      "found_in_structured_lookup": true,
+      "found_in_kg_traversal": true
+    },
+    {
+      "change_id": "26D-F50331",
+      "feature_name": "Route inventory min-max planning and PAR replenishment purchase requests through procurement approval workflow",
+      "module": "Supply Chain Orchestration",
+      "found_in_structured_lookup": true,
+      "found_in_kg_traversal": true
+    },
+    {
+      "change_id": "26D-F50332",
+      "feature_name": "Enable intra-organizational material transfers for transfer supply requests originating from Self Service Procurement",
+      "module": "Supply Chain Orchestration",
+      "found_in_structured_lookup": true,
+      "found_in_kg_traversal": true
+    },
+    {
+      "change_id": "26D-F50333",
+      "feature_name": "Support minimum remaining shelf life for back-to-back transfer and on hand flows",
+      "module": "Supply Chain Orchestration",
+      "found_in_structured_lookup": true,
+      "found_in_kg_traversal": true
+    },
+    {
+      "change_id": "26D-F50748",
+      "feature_name": "Electronic Filing of Forms 1099-MISC, 1099-NEC, 1099-G, and 1099-INT using Information Returns Intake System",
+      "module": "Payables Invoice Processing",
+      "found_in_structured_lookup": true,
+      "found_in_kg_traversal": true
+    },
+    {
+      "change_id": "26D-F51315",
+      "feature_name": "Access Global Conditions and Access Entitlements reports",
+      "module": "Transactional Business Intelligence for Risk Management",
+      "found_in_structured_lookup": true,
+      "found_in_kg_traversal": true
+    },
+    {
+      "change_id": "26D-F24269",
+      "feature_name": "Deprecated and new BI view objects in Oracle BI Cloud Connector",
+      "module": "Reporting and Analytics",
+      "found_in_structured_lookup": true,
+      "found_in_kg_traversal": true
+    },
+    {
+      "change_id": "26D-F50559",
+      "feature_name": "Changes in Oracle Fusion Cloud Applications Sign In page",
+      "module": "User Experience",
+      "found_in_structured_lookup": true,
+      "found_in_kg_traversal": true
+    },
+    {
+      "change_id": "26D-F51251",
+      "feature_name": "Oracle ADF Desktop Integration add-in",
+      "module": "User Experience",
+      "found_in_structured_lookup": true,
+      "found_in_kg_traversal": true
+    },
+    {
+      "change_id": "26D-F50297",
+      "feature_name": "Depreciation adjustment for tax book",
+      "module": "Asset Acquisition, Maintenance, and Lease",
+      "found_in_structured_lookup": true,
+      "found_in_kg_traversal": true
+    },
+    {
+      "change_id": "26D-F50872",
+      "feature_name": "ISO Positive Pay File for Voided Checks",
+      "module": "Payment Processing",
+      "found_in_structured_lookup": true,
+      "found_in_kg_traversal": true
+    },
+    {
+      "change_id": "26D-F50830",
+      "feature_name": "Record issues on Redwood pages",
+      "module": "User Experience",
+      "found_in_structured_lookup": true,
+      "found_in_kg_traversal": true
+    },
+    {
+      "change_id": "26D-F50831",
+      "feature_name": "Contextual announcement banner on Redwood pages",
+      "module": "Configuration and Extensibility",
+      "found_in_structured_lookup": true,
+      "found_in_kg_traversal": true
+    },
+    {
+      "change_id": "26D-F50832",
+      "feature_name": "Redwood appearance editor: Override accessibility checks and use as primary color",
+      "module": "Configuration and Extensibility",
+      "found_in_structured_lookup": true,
+      "found_in_kg_traversal": true
+    },
+    {
+      "change_id": "26D-F42877",
+      "feature_name": "Manage negotiation templates",
+      "module": "Sourcing",
+      "found_in_structured_lookup": true,
+      "found_in_kg_traversal": true
+    },
+    {
+      "change_id": "26D-F51038",
+      "feature_name": "Internal Control record management",
+      "module": "Internal Controls",
+      "found_in_structured_lookup": true,
+      "found_in_kg_traversal": true
+    },
+    {
+      "change_id": "26D-F50497",
+      "feature_name": "Receive a renewal quote from Oracle Subscription Management",
+      "module": "Collaboration Messaging",
+      "found_in_structured_lookup": true,
+      "found_in_kg_traversal": true
+    },
+    {
+      "change_id": "26D-F50498",
+      "feature_name": "Receive a sales contract from Oracle CPQ",
+      "module": "Collaboration Messaging",
+      "found_in_structured_lookup": true,
+      "found_in_kg_traversal": true
+    },
+    {
+      "change_id": "26D-F50499",
+      "feature_name": "Receive Brazil electronic fiscal invoices for services and utilities",
+      "module": "Collaboration Messaging",
+      "found_in_structured_lookup": true,
+      "found_in_kg_traversal": true
+    },
+    {
+      "change_id": "26D-F50500",
+      "feature_name": "Use Collaboration Messaging in Redwood experience with classic flows",
+      "module": "Collaboration Messaging",
+      "found_in_structured_lookup": true,
+      "found_in_kg_traversal": true
+    },
+    {
+      "change_id": "26D-F50568",
+      "feature_name": "Revenue addition to partner contributions",
+      "module": "Joint Venture Settlement",
+      "found_in_structured_lookup": true,
+      "found_in_kg_traversal": true
+    },
+    {
+      "change_id": "26D-F49537",
+      "feature_name": "Search purchase agreement lines while viewing or editing purchase agreements and change orders",
+      "module": "Purchasing",
+      "found_in_structured_lookup": true,
+      "found_in_kg_traversal": true
+    },
+    {
+      "change_id": "26D-F49560",
+      "feature_name": "Search and filter requisition lines, purchase orders, and purchase agreements using descriptive flexfields",
+      "module": "Purchasing",
+      "found_in_structured_lookup": true,
+      "found_in_kg_traversal": true
+    },
+    {
+      "change_id": "26D-F49975",
+      "feature_name": "Process multiple purchasing document actions in real time",
+      "module": "Purchasing",
+      "found_in_structured_lookup": true,
+      "found_in_kg_traversal": true
+    },
+    {
+      "change_id": "26D-F50118",
+      "feature_name": "Split budget-controlled requisition lines that aren't charged to projects",
+      "module": "Purchasing",
+      "found_in_structured_lookup": true,
+      "found_in_kg_traversal": true
+    },
+    {
+      "change_id": "26D-F50148",
+      "feature_name": "Add payment details with a new address or site",
+      "module": "Supplier Model",
+      "found_in_structured_lookup": true,
+      "found_in_kg_traversal": true
+    },
+    {
+      "change_id": "26D-F51249",
+      "feature_name": "Payables Period Close Workspace",
+      "module": "Payables Agent",
+      "found_in_structured_lookup": true,
+      "found_in_kg_traversal": true
+    },
+    {
+      "change_id": "26D-F50993",
+      "feature_name": "Enhancements to Assignment Change Assistant with AI Assistance",
+      "module": "Employment",
+      "found_in_structured_lookup": true,
+      "found_in_kg_traversal": true
+    },
+    {
+      "change_id": "26D-F50703",
+      "feature_name": "Upgraded My Learning Assistant",
+      "module": "Learners",
+      "found_in_structured_lookup": true,
+      "found_in_kg_traversal": true
+    },
+    {
+      "change_id": "26D-F50431",
+      "feature_name": "Get substitution recommendations for high-risk, unreleased batches using the Batch Conformance Guide",
+      "module": "Process Manufacturing",
+      "found_in_structured_lookup": true,
+      "found_in_kg_traversal": true
+    },
+    {
+      "change_id": "26D-F51348",
+      "feature_name": "Manage AI unit budget, consumption, and controls",
+      "module": "AI Agent Studio",
+      "found_in_structured_lookup": true,
+      "found_in_kg_traversal": true
+    },
+    {
+      "change_id": "26D-F51437",
+      "feature_name": "Add instruction guardrails to LLM nodes",
+      "module": "AI Agent Studio",
+      "found_in_structured_lookup": true,
+      "found_in_kg_traversal": true
+    },
+    {
+      "change_id": "26D-F51676",
+      "feature_name": "Configure an AI guidance node in a workflow",
+      "module": "AI Agent Studio",
+      "found_in_structured_lookup": true,
+      "found_in_kg_traversal": true
+    },
+    {
+      "change_id": "26D-F50477",
+      "feature_name": "Reversal and Rebilling Assistant",
+      "module": "Joint Venture Settlement",
+      "found_in_structured_lookup": true,
+      "found_in_kg_traversal": true
+    },
+    {
+      "change_id": "26D-F50749",
+      "feature_name": "U.S. Federal Treasury Confirmation Assistant",
+      "module": "U.S. Federal Treasury Reporting and Interfaces",
+      "found_in_structured_lookup": true,
+      "found_in_kg_traversal": true
+    },
+    {
+      "change_id": "26D-F51371",
+      "feature_name": "Configure models and manage model lifecycle",
+      "module": "AI Agent Studio",
+      "found_in_structured_lookup": true,
+      "found_in_kg_traversal": true
+    },
+    {
+      "change_id": "26D-F51372",
+      "feature_name": "Integrate AI Agent Studio applications and workflows with CI/CD",
+      "module": "AI Agent Studio",
+      "found_in_structured_lookup": true,
+      "found_in_kg_traversal": true
+    },
+    {
+      "change_id": "26D-F51373",
+      "feature_name": "Test and validate AI Agent Studio workflows with ATLAS",
+      "module": "AI Agent Studio",
+      "found_in_structured_lookup": true,
+      "found_in_kg_traversal": true
+    },
+    {
+      "change_id": "26D-F50656",
+      "feature_name": "Selected Purchasing bug fixes in this update",
+      "module": "Purchasing",
+      "found_in_structured_lookup": true,
+      "found_in_kg_traversal": true
+    },
+    {
+      "change_id": "26D-F49562",
+      "feature_name": "Expanded Personal Contributions Assistant Capabilities",
+      "module": "Compensation",
+      "found_in_structured_lookup": true,
+      "found_in_kg_traversal": true
+    },
+    {
+      "change_id": "26D-F50632",
+      "feature_name": "Expenses Agent for itemization and attendees",
+      "module": "Expenses Agent",
+      "found_in_structured_lookup": true,
+      "found_in_kg_traversal": true
+    },
+    {
+      "change_id": "26D-F51180",
+      "feature_name": "Payments Agent for Payment Options, Offers, and Execution",
+      "module": "Payments Agent",
+      "found_in_structured_lookup": true,
+      "found_in_kg_traversal": true
+    },
+    {
+      "change_id": "26D-F51245",
+      "feature_name": "Cash Processing Agent for cash positioning and improved liquidity",
+      "module": "Cash Processing Agent",
+      "found_in_structured_lookup": true,
+      "found_in_kg_traversal": true
+    },
+    {
+      "change_id": "26D-F51246",
+      "feature_name": "Cash Processing Agent for bank statement reconciliation",
+      "module": "Cash Processing Agent",
+      "found_in_structured_lookup": true,
+      "found_in_kg_traversal": true
+    },
+    {
+      "change_id": "26D-F51260",
+      "feature_name": "Expenses Agent usability enhancements for employees and delegates",
+      "module": "Expenses Agent",
+      "found_in_structured_lookup": true,
+      "found_in_kg_traversal": true
+    },
+    {
+      "change_id": "26D-F47411",
+      "feature_name": "Purchase Requisition Creation Guide - Support multilingual interactions and display on-hand quantity for internal material transfers",
+      "module": "Self Service Procurement",
+      "found_in_structured_lookup": true,
+      "found_in_kg_traversal": true
+    },
+    {
+      "change_id": "26D-F50397",
+      "feature_name": "Procurement Request Concierge",
+      "module": "Self Service Procurement",
+      "found_in_structured_lookup": false,
+      "found_in_kg_traversal": true
+    },
+    {
+      "change_id": "26D-F51184",
+      "feature_name": "Translation for Actions, Action Reasons, and Assignment Statuses with Generative AI",
+      "module": "Employment",
+      "found_in_structured_lookup": false,
+      "found_in_kg_traversal": true
+    },
+    {
+      "change_id": "26D-F50732",
+      "feature_name": "Learning Objectives and Ideal Learner Details",
+      "module": "Learners",
+      "found_in_structured_lookup": true,
+      "found_in_kg_traversal": true
+    },
+    {
+      "change_id": "26D-F50302",
+      "feature_name": "Collect Feedback Using Flexible Feedback Questionnaires for Employee Events",
+      "module": "HCM Communicate",
+      "found_in_structured_lookup": true,
+      "found_in_kg_traversal": true
+    }
+  ]
+}

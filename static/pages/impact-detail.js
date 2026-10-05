@@ -348,161 +348,858 @@ function _iaDetailRenderStats(stats, container) {
   ).join('');
 }
 
-// ─── Packet UX-2 (2026-09-27) — "at a glance" overview ──────────────────────
-//
-// The raw findings list below (iaRenderDetailedView) is real but unstructured
-// at scale — a job with 50+ regression areas and coverage gaps renders as an
-// unbroken wall of near-identical cards. Everything in this section restates
-// data that section already contains (change_type/severity/risk_score on
-// analysis.impacted_modules, plus the backend's own pre-computed `stats`
-// object) as a compact dashboard — no new fields, no new computation, never
-// fabricated. Reuses the existing _pdKpiCard/_pdDonutCard helpers and
-// .pd-kpi-row/.pd-hd-charts/.data-table classes from static/portal.js and
-// style.css — same visual language as Project Overview / Automation
-// Operations, not a one-off design.
-
-// Closed vocabulary from core/impact_analyzer.py's own LLM prompt schema
-// (search "change_type: New Feature|Enhancement|Bug Fix|UI (Redwood)|
-// Deprecation|Breaking") — an "Other" bucket catches anything outside it
-// rather than silently dropping a module from the composition breakdown.
-const _IA_CHANGE_TYPE_TONE = {
-  'New Feature': 'green', 'Enhancement': 'blue', 'Bug Fix': 'blue',
-  'UI (Redwood)': 'violet', 'Deprecation': 'amber', 'Breaking': 'red',
-};
-const _IA_CHANGE_TYPE_ICON = {
-  'New Feature': '&#10024;', 'Enhancement': '&#128295;', 'Bug Fix': '&#128295;',
-  'UI (Redwood)': '&#127912;', 'Deprecation': '&#9888;', 'Breaking': '&#128165;',
-};
-const _IA_SEVERITY_COLOR = { Critical: '#7f1d1d', High: '#b91c1c', Medium: '#b45309', Low: '#15803d' };
-
 function _iaDetailModuleScopeCount(analysis) {
   const { userMods, wbMods, projMods } = _iaDetailScopeState(analysis);
   const all = new Set([...userMods, ...wbMods, ...projMods].map(m => m.toLowerCase()));
   return all.size;
 }
 
-function _iaDetailMetaField(label, value) {
-  return `
-    <div>
-      <div style="font-size:10px;font-weight:700;color:#7a7572;text-transform:uppercase;letter-spacing:.05em">${escapeHtml(label)}</div>
-      <div style="font-size:14px;font-weight:600;color:var(--ib-text);margin-top:2px">${escapeHtml(String(value))}</div>
-    </div>`;
+// ─── Analysis dashboard (2026-10-03 redesign) ───────────────────────────────
+//
+// Replaces the Packet UX-2 overview. Everything on it is read from the
+// persisted analysis JSON (impacted_modules / _configurations / _integrations,
+// opt_in_tracker, ai_capabilities, regression_test_areas, recommended_actions,
+// redwood_impacts, deprecated_features, coverage_gaps, citation_tier_summary)
+// and counted here, so every number and chart segment clicks through to
+// exactly the rows behind it in the explorer below. Nothing is inferred
+// beyond grouping; a value the analysis did not state shows as "Not stated".
+
+const _IAD_SEV = ['Critical', 'High', 'Medium', 'Low', 'Unrated'];
+const _IAD_SEV_RANK = { Critical: 0, High: 1, Medium: 2, Low: 3, Unrated: 4 };
+const _IAD_SEV_COLOR = { Critical: '#7f1d1d', High: '#dc2626', Medium: '#d97706', Low: '#16a34a', Unrated: '#cbd5e1' };
+const _IAD_TIER = ['VERIFIED', 'SUPPORTED', 'INFERRED', 'NONE'];
+const _IAD_TIER_LABEL = { VERIFIED: 'Verified', SUPPORTED: 'Supported', INFERRED: 'Inferred', NONE: 'No citation' };
+const _IAD_TIER_COLOR = { VERIFIED: '#16a34a', SUPPORTED: '#2563eb', INFERRED: '#d97706', NONE: '#cbd5e1' };
+const _IAD_DIMS = [
+  { key: 'strategic',   label: 'High strategic impact' },
+  { key: 'transaction', label: 'High transaction impact' },
+  { key: 'financial',   label: 'High financial impact' },
+  { key: 'ui',          label: 'Screen changes' },
+  { key: 'integration', label: 'Touches integrations' },
+  { key: 'ai',          label: 'AI behaviour involved' },
+  { key: 'regression',  label: 'Regression risk flagged' },
+];
+const _IAD_PILLAR_ALIASES = {
+  financials: 'Financials', finance: 'Financials', erp: 'Financials',
+  scm: 'SCM', 'supply chain': 'SCM', 'supply chain management': 'SCM',
+  hcm: 'HCM', 'human capital management': 'HCM', projects: 'Projects',
+  procurement: 'Procurement', platform: 'Platform', cx: 'CX',
+};
+const _IAD_NOT_STATED = 'Not stated';
+
+const iad = { jobId: null, a: null, d: null, scope: [], tab: 'findings', filters: {}, query: {}, drawerReturn: null };
+
+function _iadStr(v) { return v == null ? '' : String(v).trim(); }
+// The analyzer's closed change-type vocabulary, with the past-tense
+// spellings it sometimes emits folded in, so one kind of change is one bar.
+const _IAD_CHANGE_ALIASES = { enhanced: 'Enhancement', deprecated: 'Deprecation', 'new': 'New Feature', 'bug fix': 'Bug Fix', redwood: 'UI (Redwood)' };
+function _iadChange(v) { const s = _iadStr(v); return _IAD_CHANGE_ALIASES[s.toLowerCase()] || s; }
+function _iadNorm(v) { return _iadStr(v).toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(); }
+function _iadSev(v) {
+  const s = _iadStr(v).toLowerCase();
+  return _IAD_SEV.find(x => x.toLowerCase() === s) || 'Unrated';
 }
+function _iadTier(v) { const t = _iadStr(v).toUpperCase(); return _IAD_TIER.includes(t) ? t : 'NONE'; }
+function _iadArr(v) { return Array.isArray(v) ? v.filter(x => x && typeof x === 'object') : []; }
+function _iadPlural(n, word, many) { return `${n} ${n === 1 ? word : (many || word + 's')}`; }
+function _iadHigh(v) { return /^(high|critical)$/i.test(_iadStr(v)); }
 
-async function _iaDetailRenderMeta(analysis, stats, projectId, metaEl, jobId) {
-  if (!metaEl) return;
-  const s = (stats && typeof stats === 'object') ? stats : {};
-  const scopeCount = _iaDetailModuleScopeCount(analysis);
-  const baseFields = [
-    ['Release', 'Oracle ' + (analysis.release_version || s.release_version || '?')],
-    ['Overall Risk', s.overall_risk || analysis.overall_risk || 'Unknown'],
-    ['Modules in Scope', scopeCount || '—'],
-    ['Redwood Changes', s.redwood_changes_count != null ? s.redwood_changes_count : 0],
-    ['Regression Areas', s.total_regression_areas != null ? s.total_regression_areas : 0],
-  ];
-  metaEl.innerHTML = baseFields.map(([l, v]) => _iaDetailMetaField(l, v)).join('');
-  metaEl.classList.remove('hidden');
-
-  // Project name/client — best-effort from an already-loaded cache first
-  // (zero extra requests, the common case after visiting Project Overview),
-  // falling back to the same single-project route that page itself uses.
-  // Purely cosmetic: prepended once it resolves, page already works without it.
-  if (!projectId) return;
-  const cache = (typeof _pdProjectsCache !== 'undefined' && Array.isArray(_pdProjectsCache)) ? _pdProjectsCache : [];
-  let project = cache.find(p => p && (p.id === projectId || p.project_id === projectId)) || null;
-  if (!project) {
-    try {
-      const res = await _apiFetch(`/api/copilot/projects/${encodeURIComponent(projectId)}`);
-      if (res.ok) project = await res.json();
-    } catch (e) { /* best-effort — meta strip already works without it */ }
-  }
-  if (_iaDetailCurrentJobId !== jobId || !project) return;
-  metaEl.innerHTML = _iaDetailMetaField('Client', project.client_name || project.name || '—') +
-    baseFields.map(([l, v]) => _iaDetailMetaField(l, v)).join('');
-}
-
-function _iaOverviewShowAllModules() {
-  document.querySelectorAll('.ia-overview-extra-row').forEach(r => r.classList.remove('hidden'));
-  const btn = document.getElementById('ia-overview-showall-btn');
-  if (btn) btn.remove();
-}
-
-function _iaDetailRenderOverview(analysis, stats, container) {
-  if (!container) return;
-  const modules = Array.isArray(analysis.impacted_modules) ? analysis.impacted_modules : [];
-  if (!modules.length) {
-    container.innerHTML = '';
-    container.classList.add('hidden');
-    return;
-  }
-  const s = (stats && typeof stats === 'object') ? stats : {};
-
-  // Composition by change_type.
-  const typeCounts = {};
-  for (const m of modules) {
-    const t = _IA_CHANGE_TYPE_TONE[m && m.change_type] ? m.change_type : 'Other';
-    typeCounts[t] = (typeCounts[t] || 0) + 1;
-  }
-  const kpiCards = Object.keys(typeCounts).map(t => _pdKpiCard({
-    label: t,
-    value: typeCounts[t],
-    icon: _IA_CHANGE_TYPE_ICON[t] || '&#128203;',
-    tone: _IA_CHANGE_TYPE_TONE[t] || 'brand',
-    sub: typeCounts[t] === 1 ? '1 module affected' : `${typeCounts[t]} modules affected`,
-  })).join('');
-
-  // Severity mix — already-computed backend stats, not re-derived here.
-  const sevSegs = [
-    { label: 'Critical', value: s.critical_count || 0, color: _IA_SEVERITY_COLOR.Critical },
-    { label: 'High', value: s.high_severity_count || 0, color: _IA_SEVERITY_COLOR.High },
-    { label: 'Medium', value: s.medium_severity_count || 0, color: _IA_SEVERITY_COLOR.Medium },
-    { label: 'Low', value: s.low_severity_count || 0, color: _IA_SEVERITY_COLOR.Low },
-  ];
-  const totalSev = sevSegs.reduce((sum, seg) => sum + seg.value, 0);
-  const donutCard = _pdDonutCard({
-    title: 'Severity Mix',
-    subtitle: `${totalSev} finding${totalSev === 1 ? '' : 's'} assessed`,
-    segments: sevSegs,
-    center: { value: totalSev, caption: 'Findings' },
-    empty: 'No severity data recorded for this analysis.',
+function _iadBuild(a) {
+  const modules = _iadArr(a.impacted_modules);
+  const pillarByModule = {};
+  // The analysis's own coverage-gap list maps Oracle module names to pillars,
+  // so configurations and integrations that only name a module still group.
+  _iadArr(a.coverage_gaps).forEach(g => {
+    const n = _iadStr(g.canonical_module).toLowerCase(), p = _iadStr(g.pillar);
+    if (n && p) pillarByModule[n] = _IAD_PILLAR_ALIASES[p.toLowerCase()] || p;
   });
-
-  // Changes by module — one compact table row per module (sorted by the
-  // backend's own risk_score, highest first) instead of a full card each;
-  // capped to 8 rows with a client-side "show all" expand so nothing the
-  // raw findings list has is actually removed, just not dumped by default.
-  const sorted = modules.slice().sort((a, b) => (b.risk_score || 0) - (a.risk_score || 0));
-  const CAP = 8;
-  const sevBadge = (sev) => {
-    const color = _IA_SEVERITY_COLOR[sev] || '#3a3842';
-    return `<span style="display:inline-block;padding:2px 8px;border-radius:2px;font-size:10px;font-weight:700;background:${color}20;color:${color};border:1px solid ${color}40;">${escapeHtml(sev || '—')}</span>`;
+  modules.forEach(m => { const n = _iadStr(m.module_name).toLowerCase(); if (n && m.pillar) pillarByModule[n] = _iadStr(m.pillar); });
+  const pillarOf = (mod, explicit) => {
+    if (_iadStr(explicit)) return _iadStr(explicit);
+    const k = _iadStr(mod).toLowerCase();
+    if (!k) return _IAD_NOT_STATED;
+    if (pillarByModule[k]) return pillarByModule[k];
+    if (_IAD_PILLAR_ALIASES[k]) return _IAD_PILLAR_ALIASES[k];
+    const prefix = k.split(' - ')[0];
+    return _IAD_PILLAR_ALIASES[prefix] || _IAD_NOT_STATED;
   };
-  const tableRows = sorted.map((m, i) => `
-    <tr class="${i >= CAP ? 'ia-overview-extra-row hidden' : ''}">
-      <td>${escapeHtml(m.module_name || '—')}</td>
-      <td>${escapeHtml(m.pillar || '—')}</td>
-      <td>${escapeHtml(m.change_type || '—')}</td>
-      <td>${sevBadge(m.severity)}</td>
-      <td>${escapeHtml(m.effort_estimate || '—')}</td>
-    </tr>`).join('');
-  const moreCount = Math.max(0, sorted.length - CAP);
+  const shortName = (name, pillar) => {
+    const p = pillar && pillar !== _IAD_NOT_STATED ? `${pillar} - ` : '';
+    return p && name.startsWith(p) ? name.slice(p.length) : name;
+  };
 
-  container.innerHTML = `
-    <div class="pd-kpi-row">${kpiCards}</div>
-    <div class="pd-hd-charts">${donutCard}</div>
-    <div class="card" style="margin-top:14px;">
-      <div class="card-title" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
-        <span>Changes by Module (${sorted.length})</span>
-        ${moreCount ? `<button class="btn-ghost" id="ia-overview-showall-btn" onclick="_iaOverviewShowAllModules()" style="font-size:12px;">Show all ${sorted.length} &rarr;</button>` : ''}
+  const findings = [
+    ...modules.map((m, i) => {
+      const name = _iadStr(m.module_name) || 'Untitled module';
+      const pillar = pillarOf(name, m.pillar);
+      return {
+        id: 'm' + i, kind: 'Module', name, short: shortName(name, pillar), module: name, pillar,
+        severity: _iadSev(m.severity), change: _iadChange(m.change_type) || _IAD_NOT_STATED,
+        tier: _iadTier(m.citation_tier), effort: _iadStr(m.effort_estimate), score: Number(m.risk_score) || 0,
+        enablement: _iadStr(m.enablement_type),
+        dims: {
+          strategic: _iadHigh(m.strategic_impact), transaction: _iadHigh(m.transaction_impact),
+          financial: _iadHigh(m.financial_impact), ui: /^(high|medium|critical)$/i.test(_iadStr(m.ui_impact)),
+          integration: m.integration_impact === true, ai: m.ai_impact === true, regression: m.regression_risk === true,
+        },
+        text: [name, m.impact_description, m.severity_justification, (m.key_changes || []).join(' ')].join(' '),
+        raw: m,
+      };
+    }),
+    ..._iadArr(a.impacted_configurations).map((c, i) => {
+      const name = _iadStr(c.config_area) || 'Untitled configuration';
+      return {
+        id: 'c' + i, kind: 'Configuration', name, short: name, module: _iadStr(c.module), pillar: pillarOf(c.module),
+        severity: _iadSev(c.severity), change: 'Configuration', tier: _iadTier(c.citation_tier), effort: '', score: 0,
+        text: [name, c.module, c.description, c.action_required].join(' '), raw: c,
+      };
+    }),
+    ..._iadArr(a.impacted_integrations).map((g, i) => {
+      const name = _iadStr(g.integration_name) || 'Untitled integration';
+      return {
+        id: 'g' + i, kind: 'Integration', name, short: name, module: _iadStr(g.module), pillar: pillarOf(g.module),
+        severity: _iadSev(g.severity), change: _iadChange(g.change_type) || 'Integration', tier: _iadTier(g.citation_tier),
+        effort: '', score: 0, text: [name, g.module, g.description, g.recommended_action].join(' '), raw: g,
+      };
+    }),
+  ].sort((x, y) => (_IAD_SEV_RANK[x.severity] - _IAD_SEV_RANK[y.severity]) || (y.score - x.score));
+
+  const prioRank = (p) => { const s = _iadStr(p).toLowerCase(); return { p1: 0, immediate: 0, critical: 0, high: 1, p2: 1, medium: 2, p3: 2, low: 3 }[s] ?? 5; };
+  const optin = _iadArr(a.opt_in_tracker).map((o, i) => ({
+    id: 'o' + i, name: _iadStr(o.feature) || 'Untitled change', module: _iadStr(o.module) || _IAD_NOT_STATED,
+    effort: _iadStr(o.effort) || _IAD_NOT_STATED, impact: _iadStr(o.business_impact), action: _iadStr(o.action_required),
+    text: [o.feature, o.module, o.business_impact, o.action_required].join(' '), raw: o,
+  }));
+  const ai = _iadArr(a.ai_capabilities).map((x, i) => ({
+    id: 'a' + i, name: _iadStr(x.agent_name) || 'Untitled capability', module: _iadStr(x.module) || _IAD_NOT_STATED,
+    enablement: _iadStr(x.enablement) || _IAD_NOT_STATED, risk: _iadStr(x.risk_level) || _IAD_NOT_STATED,
+    conflict: x.automation_conflict === true || /^(yes|true)$/i.test(_iadStr(x.automation_conflict)) ? 'Yes' : 'No',
+    text: [x.agent_name, x.module, x.description, x.config_required].join(' '), raw: x,
+  }));
+  // Each regression area and action names the finding that raised it, but
+  // not always verbatim ("Payables Agent" for "Financials - Payables Agent
+  // for Invoice Ingestion..."). Resolve exact name first, then the finding
+  // named in `module`, then a shared leading phrase of at least 8 letters.
+  // An area that only names a pillar ("SCM") stays pillar-wide.
+  const findFinding = (linked, module) => {
+    const l = _iadNorm(linked), m = _iadNorm(module);
+    const exact = findings.find(f => _iadNorm(f.name) === l || _iadNorm(f.short) === l)
+      || findings.find(f => _iadNorm(f.name) === m);
+    if (exact) return exact;
+    if (l.length < 8) return null;
+    return findings.find(f => { const n = _iadNorm(f.short); return n.length >= 8 && (l.startsWith(n) || n.startsWith(l)); }) || null;
+  };
+  const regression = _iadArr(a.regression_test_areas).map((r, i) => {
+    const f = findFinding(r.linked_finding, r.module);
+    return {
+    id: 'r' + i, name: _iadStr(r.area) || 'Untitled area', module: _iadStr(r.module) || _IAD_NOT_STATED,
+    finding: f ? f.id : '', raisedBy: f ? f.short : 'Pillar wide', pillar: f ? f.pillar : pillarOf(r.module),
+    priority: _iadStr(r.priority) || _IAD_NOT_STATED, scope: _iadStr(r.test_scope) || _IAD_NOT_STATED,
+    scenarios: _iadArr(r.test_scenarios).length || (Array.isArray(r.test_scenarios) ? r.test_scenarios.length : 0),
+    cycles: _iadStr(r.estimated_cycles), linked: _iadStr(r.linked_finding),
+    text: [r.area, r.module, r.rationale, r.linked_finding].join(' '), raw: r,
+  }; }).sort((x, y) => prioRank(x.priority) - prioRank(y.priority));
+  const actions = _iadArr(a.recommended_actions).map((x, i) => {
+    const f = findFinding(x.linked_finding, '');
+    return {
+    id: 'x' + i, aid: _iadStr(x.action_id), name: _iadStr(x.title) || 'Untitled action',
+    finding: f ? f.id : '', raisedBy: f ? f.short : _iadStr(x.linked_finding),
+    priority: _iadStr(x.priority) || _IAD_NOT_STATED, category: _iadStr(x.category) || _IAD_NOT_STATED,
+    owner: _iadStr(x.owner_role) || _IAD_NOT_STATED, effort: _iadStr(x.effort) || _IAD_NOT_STATED,
+    due: x.due_before_go_live === true ? 'Before go live' : 'Not stated', linked: _iadStr(x.linked_finding),
+    text: [x.action_id, x.title, x.description, x.owner_role, x.linked_finding].join(' '), raw: x,
+  }; }).sort((x, y) => prioRank(x.priority) - prioRank(y.priority));
+  const changes = [
+    ..._iadArr(a.redwood_impacts).map((r, i) => ({
+      id: 'w' + i, kind: 'Redwood screen', name: _iadStr(r.feature) || 'Untitled change', module: _iadStr(r.module) || _IAD_NOT_STATED,
+      detail: _iadStr(r.ui_change_type) || _IAD_NOT_STATED, when: r.training_required === true ? 'Training needed' : '',
+      text: [r.feature, r.module, r.navigation_change].join(' '), raw: r,
+    })),
+    ..._iadArr(a.deprecated_features).map((r, i) => ({
+      id: 'd' + i, kind: 'Deprecation', name: _iadStr(r.feature_name) || 'Untitled feature', module: _iadStr(r.module) || _IAD_NOT_STATED,
+      detail: _iadStr(r.deprecation_type) || _IAD_NOT_STATED, when: _iadStr(r.deadline),
+      text: [r.feature_name, r.module, r.description, r.replacement].join(' '), raw: r,
+    })),
+  ];
+  const gaps = _iadArr(a.coverage_gaps).map((g, i) => ({
+    id: 'p' + i, name: _iadStr(g.canonical_module) || 'Untitled module', pillar: _iadStr(g.pillar) || _IAD_NOT_STATED,
+    status: _iadStr(g.status) || _IAD_NOT_STATED, risk: _iadStr(g.risk) || _IAD_NOT_STATED, reason: _iadStr(g.reason),
+    text: [g.canonical_module, g.pillar, g.reason, g.recommendation].join(' '), raw: g,
+  }));
+  return { findings, optin, ai, regression, actions, changes, gaps };
+}
+
+// Tab definitions: rows, filterable fields (key, label) and table columns.
+function _iadTabs() {
+  const d = iad.d;
+  const sevPill = (s) => `<span class="iad-sev iad-sev-${s.toLowerCase()}">${escapeHtml(s)}</span>`;
+  const tierPill = (t) => `<span class="iad-tier" style="--t:${_IAD_TIER_COLOR[t]}">${escapeHtml(_IAD_TIER_LABEL[t])}</span>`;
+  const muted = (v) => v && v !== _IAD_NOT_STATED ? escapeHtml(v) : `<span class="iad-muted">${_IAD_NOT_STATED}</span>`;
+  const prio = (p) => `<span class="iad-prio${/^(p1|immediate|critical|high)$/i.test(p) ? ' is-hot' : ''}">${escapeHtml(p)}</span>`;
+  return [
+    { key: 'findings', label: 'Findings', rows: d.findings,
+      intro: 'Every module, configuration and integration this analysis found affected, highest severity first.',
+      filters: [['kind', 'Type'], ['scopeLabel', 'Project scope'], ['pillar', 'Pillar'], ['severity', 'Severity'], ['change', 'Change'], ['tier', 'Evidence']],
+      cols: [
+        { h: 'Finding', c: r => `<div class="iad-name">${escapeHtml(r.short)}</div><div class="iad-sub">${escapeHtml(r.kind)}${r.module && r.kind !== 'Module' ? ' · ' + escapeHtml(r.module) : ''}</div>` },
+        { h: 'Pillar', c: r => `${muted(r.pillar)}${r.scopeLabel ? `<div class="iad-sub">${r.inScope ? 'In scope' : 'Outside scope'}</div>` : ''}` },
+        { h: 'Change', c: r => muted(r.change) },
+        { h: 'Severity', c: r => sevPill(r.severity) },
+        { h: 'Evidence', c: r => tierPill(r.tier) },
+      ] },
+    { key: 'optin', label: 'Opt-in changes', rows: d.optin,
+      intro: 'Changes this analysis flagged as needing your team to switch them on. Oracle\'s What\'s New catalogue for the release is a separate list.',
+      filters: [['module', 'Module'], ['effort', 'Effort']],
+      cols: [
+        { h: 'Change', c: r => `<div class="iad-name">${escapeHtml(r.name)}</div><div class="iad-sub iad-clamp">${escapeHtml(r.impact)}</div>` },
+        { h: 'Module', c: r => muted(r.module) },
+        { h: 'What to do', c: r => `<div class="iad-clamp">${r.action ? escapeHtml(r.action) : '<span class="iad-muted">Not stated</span>'}</div>` },
+        { h: 'Effort', c: r => muted(r.effort) },
+      ] },
+    { key: 'ai', label: 'AI capabilities', rows: d.ai,
+      intro: 'AI agents and assistants in this release that touch your modules, and whether they switch on by themselves.',
+      filters: [['enablement', 'Enablement'], ['module', 'Module'], ['risk', 'Risk'], ['conflict', 'Automation conflict']],
+      cols: [
+        { h: 'Capability', c: r => `<div class="iad-name">${escapeHtml(r.name)}</div><div class="iad-sub iad-clamp">${escapeHtml(_iadStr(r.raw.description))}</div>` },
+        { h: 'Module', c: r => muted(r.module) },
+        { h: 'Enablement', c: r => `<span class="iad-tag${/opt/i.test(r.enablement) ? ' is-violet' : ''}">${escapeHtml(r.enablement)}</span>` },
+        { h: 'Risk', c: r => muted(r.risk) },
+        { h: 'Automation conflict', c: r => r.conflict === 'Yes' ? '<span class="iad-tag is-amber">Yes</span>' : '<span class="iad-muted">No</span>' },
+      ] },
+    { key: 'regression', label: 'Regression areas', rows: d.regression,
+      intro: 'Where this analysis says to retest before the update reaches production. Each area is tied to the finding that raised it, or to a whole pillar.',
+      filters: [['pillar', 'Pillar'], ['raisedBy', 'Raised by'], ['priority', 'Priority'], ['scope', 'Scope']],
+      cols: [
+        { h: 'Area', c: r => `<div class="iad-name">${escapeHtml(r.name)}</div>` },
+        { h: 'Raised by', c: r => r.finding ? escapeHtml(r.raisedBy) : '<span class="iad-muted">Pillar wide</span>' },
+        { h: 'Pillar', c: r => muted(r.pillar) },
+        { h: 'Priority', c: r => prio(r.priority) },
+        { h: 'Scope', c: r => muted(r.scope) },
+        { h: 'Scenarios', c: r => `<span class="iad-num">${r.scenarios}</span>` },
+      ] },
+    { key: 'actions', label: 'Actions', rows: d.actions,
+      intro: 'What this analysis recommends your team does, and who owns it.',
+      filters: [['priority', 'Priority'], ['category', 'Category'], ['owner', 'Owner']],
+      cols: [
+        { h: 'Action', c: r => `<div class="iad-name">${escapeHtml(r.name)}</div><div class="iad-sub">${escapeHtml(r.aid)}${r.raisedBy ? ' · raised by ' + escapeHtml(r.raisedBy) : ''}</div>` },
+        { h: 'Category', c: r => muted(r.category) },
+        { h: 'Owner', c: r => muted(r.owner) },
+        { h: 'Priority', c: r => prio(r.priority) },
+        { h: 'Due', c: r => muted(r.due) },
+      ] },
+    { key: 'changes', label: 'Redwood and deprecations', rows: d.changes,
+      intro: 'Screens moving to Redwood and features Oracle is retiring.',
+      filters: [['kind', 'Type'], ['module', 'Module']],
+      cols: [
+        { h: 'Change', c: r => `<div class="iad-name">${escapeHtml(r.name)}</div>` },
+        { h: 'Type', c: r => `<span class="iad-tag${r.kind === 'Deprecation' ? ' is-amber' : ' is-violet'}">${escapeHtml(r.kind)}</span>` },
+        { h: 'Module', c: r => muted(r.module) },
+        { h: 'Detail', c: r => muted(r.detail) },
+        { h: 'Deadline or note', c: r => muted(r.when) },
+      ] },
+    { key: 'gaps', label: 'Coverage gaps', rows: d.gaps,
+      intro: 'Modules in Oracle\'s catalogue that this analysis did not assess, or that sit outside the analysed scope.',
+      filters: [['status', 'Status'], ['pillar', 'Pillar'], ['risk', 'Risk']],
+      cols: [
+        { h: 'Module', c: r => `<div class="iad-name">${escapeHtml(r.name)}</div>` },
+        { h: 'Pillar', c: r => muted(r.pillar) },
+        { h: 'Status', c: r => `<span class="iad-tag${/not analy/i.test(r.status) ? ' is-amber' : ''}">${escapeHtml(r.status)}</span>` },
+        { h: 'Risk', c: r => muted(r.risk) },
+        { h: 'Reason', c: r => `<div class="iad-clamp">${r.reason ? escapeHtml(r.reason) : '<span class="iad-muted">Not stated</span>'}</div>` },
+      ] },
+  ];
+}
+
+function _iadMatches(r, filters, q) {
+  for (const [k, v] of Object.entries(filters || {})) {
+    if (k === 'sevgroup') { if (!['Critical', 'High'].includes(r.severity)) return false; }
+    else if (k === 'dim') { if (!(r.dims && r.dims[v])) return false; }
+    else if (k === 'inscope') { if (!r.inScope) return false; }
+    else if (String(r[k]) !== v) return false;
+  }
+  if (q) { const t = (r.text || r.name || '').toLowerCase(); if (!q.toLowerCase().split(/\s+/).every(w => t.includes(w))) return false; }
+  return true;
+}
+
+function _iadFilterLabel(k, v) {
+  if (k === 'sevgroup') return 'Critical and high';
+  if (k === 'dim') return (_IAD_DIMS.find(x => x.key === v) || {}).label || v;
+  if (k === 'inscope') return 'In project scope';
+  if (k === 'tier') return `Evidence: ${_IAD_TIER_LABEL[v] || v}`;
+  return v;
+}
+
+// ── Charts ──
+function _iadLegendBtn(tab, k, v, color, label, count, total) {
+  const pct = total ? Math.round((count / total) * 100) : 0;
+  return `<button type="button" class="iad-leg" data-iad-filter data-tab="${tab}" data-k="${escapeHtml(k)}" data-v="${escapeHtml(v)}"${count ? '' : ' disabled'}>
+    <span class="iad-leg-dot" style="background:${color}"></span><span class="iad-leg-label">${escapeHtml(label)}</span>
+    <span class="iad-leg-val">${count}</span><span class="iad-leg-pct">${pct}%</span></button>`;
+}
+
+function _iadCard(title, sub, body, extraCls) {
+  return `<div class="iad-card${extraCls ? ' ' + extraCls : ''}"><div class="iad-card-head"><div class="iad-card-title">${escapeHtml(title)}</div>
+    <div class="iad-card-sub">${escapeHtml(sub)}</div></div>${body}</div>`;
+}
+
+function _iadCharts() {
+  const d = iad.d, a = iad.a;
+  const F = d.findings, total = F.length;
+  const count = (rows, fn) => rows.reduce((m, r) => { const k = fn(r); m[k] = (m[k] || 0) + 1; return m; }, {});
+
+  const kinds = count(F, r => r.kind);
+  const kindLine = ['Module', 'Configuration', 'Integration'].filter(k => kinds[k]).map(k => _iadPlural(kinds[k], k.toLowerCase())).join(', ');
+
+  // 1. Severity donut
+  const sev = count(F, r => r.severity);
+  const sevSegs = _IAD_SEV.filter(s => sev[s]).map(s => ({ label: s, value: sev[s], color: _IAD_SEV_COLOR[s] }));
+  const sevCard = _iadCard('Severity mix', `The ${total} findings by severity`,
+    `<div class="iad-donut-wrap">${_buildDonutSvg(sevSegs, { size: 132, stroke: 16, center: { value: total, caption: 'findings' } })}
+     <div class="iad-legend">${_IAD_SEV.filter(s => sev[s]).map(s => _iadLegendBtn('findings', 'severity', s, _IAD_SEV_COLOR[s], s, sev[s], total)).join('')}</div></div>
+     <div class="iad-total">${kindLine} &middot; total ${total}</div>`);
+
+  // 2. Findings by pillar, stacked by severity
+  const byPillar = {};
+  F.forEach(r => { (byPillar[r.pillar] = byPillar[r.pillar] || { n: 0 })[r.severity] = (byPillar[r.pillar][r.severity] || 0) + 1; byPillar[r.pillar].n++; });
+  const pillars = Object.keys(byPillar).sort((x, y) => (x === _IAD_NOT_STATED) - (y === _IAD_NOT_STATED) || byPillar[y].n - byPillar[x].n);
+  const maxP = Math.max(1, ...pillars.map(p => byPillar[p].n));
+  const pillarCard = _iadCard('Where the impact lands', `The ${total} findings by pillar, split by severity`,
+    `<div class="iad-bars">${pillars.map(p => `
+      <button type="button" class="iad-bar-row" data-iad-filter data-tab="findings" data-k="pillar" data-v="${escapeHtml(p)}">
+        <span class="iad-bar-label">${escapeHtml(p)}</span>
+        <span class="iad-bar-track"><span class="iad-stack" style="width:${(byPillar[p].n / maxP) * 100}%">${_IAD_SEV.filter(s => byPillar[p][s]).map(s =>
+          `<i style="flex:${byPillar[p][s]};background:${_IAD_SEV_COLOR[s]}" title="${s}: ${byPillar[p][s]}"></i>`).join('')}</span></span>
+        <span class="iad-bar-val">${byPillar[p].n}</span></button>`).join('')}</div>
+     <div class="iad-mini-legend">${_IAD_SEV.filter(s => sev[s]).map(s => `<span><i style="background:${_IAD_SEV_COLOR[s]}"></i>${s}</span>`).join('')}</div>
+     <div class="iad-total">Total ${total} findings</div>`);
+
+  // 3. Kind of change
+  const ch = count(F, r => r.change);
+  const changes = Object.keys(ch).sort((x, y) => ch[y] - ch[x]);
+  const maxC = Math.max(1, ...changes.map(c => ch[c]));
+  const changeCard = _iadCard('What kind of change', `The ${total} findings by change type`,
+    `<div class="iad-bars">${changes.map(c => `
+      <button type="button" class="iad-bar-row" data-iad-filter data-tab="findings" data-k="change" data-v="${escapeHtml(c)}">
+        <span class="iad-bar-label">${escapeHtml(c)}</span>
+        <span class="iad-bar-track"><span class="iad-fill" style="width:${(ch[c] / maxC) * 100}%"></span></span>
+        <span class="iad-bar-val">${ch[c]}</span></button>`).join('')}</div>
+     <div class="iad-total">Total ${total} findings</div>`);
+
+  // 4. Impact profile of the modules
+  const mods = F.filter(r => r.kind === 'Module');
+  const dimCard = _iadCard('Impact profile', `How the ${mods.length} module findings are affected`,
+    mods.length ? `<div class="iad-bars">${_IAD_DIMS.map(x => {
+      const n = mods.filter(r => r.dims[x.key]).length;
+      return `<button type="button" class="iad-bar-row is-wide" data-iad-filter data-tab="findings" data-k="dim" data-v="${x.key}"${n ? '' : ' disabled'}>
+        <span class="iad-bar-label">${escapeHtml(x.label)}</span>
+        <span class="iad-bar-track"><span class="iad-fill is-violet" style="width:${(n / mods.length) * 100}%"></span></span>
+        <span class="iad-bar-val">${n}<small>/${mods.length}</small></span></button>`;
+    }).join('')}</div><div class="iad-total">Configurations and integrations carry no impact profile</div>` : '<div class="iad-empty-sm">No module-level impact recorded.</div>');
+
+  // 5. Evidence behind the findings, then every citation in the analysis
+  const tier = count(F, r => r.tier);
+  const cts = (a.citation_tier_summary && typeof a.citation_tier_summary === 'object') ? a.citation_tier_summary : null;
+  const ctsRows = cts && cts.total ? [['VERIFIED', cts.verified || 0], ['SUPPORTED', cts.supported || 0], ['INFERRED', cts.inferred || 0]].filter(([, n]) => n) : [];
+  const bar = (rows) => `<div class="iad-stackbar">${rows.map(([t, n]) =>
+    `<i style="flex:${n};background:${_IAD_TIER_COLOR[t]}" title="${_IAD_TIER_LABEL[t]}: ${n}"></i>`).join('')}</div>`;
+  const evCard = _iadCard('Evidence behind the findings', 'How strongly an Oracle source backs each item',
+    `<div class="iad-ev-k">The ${total} findings</div>
+     ${bar(_IAD_TIER.filter(t => tier[t]).map(t => [t, tier[t]]))}
+     <div class="iad-legend is-tight">${_IAD_TIER.filter(t => tier[t]).map(t => _iadLegendBtn('findings', 'tier', t, _IAD_TIER_COLOR[t], _IAD_TIER_LABEL[t], tier[t], total)).join('')}</div>
+     ${ctsRows.length ? `<div class="iad-ev-k is-second">All ${cts.total} citations in the analysis</div>
+     ${bar(ctsRows)}
+     <div class="iad-mini-legend">${ctsRows.map(([t, n]) => `<span><i style="background:${_IAD_TIER_COLOR[t]}"></i>${_IAD_TIER_LABEL[t]} <b>${n}</b></span>`).join('')}</div>
+     <div class="iad-note">Citations also cover the regression areas, actions and other items, so this total is larger than the findings.</div>`
+      : '<div class="iad-note">Citation totals were not recorded for this analysis.</div>'}`);
+
+  // 6. Regression areas by pillar: the same pillars as "Where the impact
+  // lands", taken from the finding each area was raised by.
+  const rp = count(d.regression, r => r.pillar);
+  const rPillars = Object.keys(rp).sort((x, y) => (x === _IAD_NOT_STATED) - (y === _IAD_NOT_STATED) || rp[y] - rp[x]);
+  const maxR = Math.max(1, ...rPillars.map(p => rp[p]));
+  const tied = d.regression.filter(r => r.finding).length;
+  const regCard = _iadCard('Where to retest', `${_iadPlural(d.regression.length, 'regression area')} by pillar`,
+    d.regression.length ? `<div class="iad-bars">${rPillars.map(p => `
+      <button type="button" class="iad-bar-row" data-iad-filter data-tab="regression" data-k="pillar" data-v="${escapeHtml(p)}">
+        <span class="iad-bar-label">${escapeHtml(p)}</span>
+        <span class="iad-bar-track"><span class="iad-fill is-blue" style="width:${(rp[p] / maxR) * 100}%"></span></span>
+        <span class="iad-bar-val">${rp[p]}</span></button>`).join('')}</div>
+      <div class="iad-total">${tied} tied to a specific finding, ${d.regression.length - tied} pillar wide &middot; total ${d.regression.length}</div>`
+      : '<div class="iad-empty-sm">No regression areas recorded.</div>');
+
+  return `<div class="iad-charts">${sevCard}${pillarCard}${changeCard}</div>
+          <div class="iad-charts">${dimCard}${evCard}${regCard}</div>`;
+}
+
+function _iadHero(s, project) {
+  const a = iad.a, d = iad.d;
+  const release = _iadStr(a.release_version || s.release_version) || '?';
+  const risk = _iadSev(s.overall_risk || a.overall_risk);
+  const rated = risk !== 'Unrated';
+  const mods = d.findings.filter(r => r.kind === 'Module').length;
+  const levels = ['Low', 'Medium', 'High', 'Critical'];
+  const lvl = levels.indexOf(risk);
+  const meter = `<div class="iad-meter" aria-label="Overall risk ${escapeHtml(risk)}">
+      ${levels.map((l, i) => `<span class="${i <= lvl ? 'on' : ''}" style="--c:${_IAD_SEV_COLOR[l]}"></span>`).join('')}</div>
+    <div class="iad-meter-labels">${levels.map(l => `<span class="${l === risk ? 'on' : ''}">${l}</span>`).join('')}</div>`;
+  const date = _iadStr(a.analysis_date);
+  const when = date ? new Date(date + 'T00:00:00').toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' }) : '';
+  const scope = iad.scope;
+  const scopeLabel = scope.length > 5 ? `${scope.slice(0, 4).join(', ')} +${scope.length - 4}` : scope.join(', ');
+  const modsInScope = d.findings.filter(r => r.kind === 'Module' && r.inScope).length;
+  const summary = _iadStr(a.executive_summary || a.document_summary);
+  const pid = _iaDetailCurrentProjectId;
+  return `
+    <div class="iad-hero iad-tone-${risk.toLowerCase()}">
+      <div class="iad-hero-main">
+        <div class="iad-eyebrow">Oracle ${escapeHtml(release)}${when ? ` &middot; Analysed ${escapeHtml(when)}` : ''}${project ? ` &middot; ${escapeHtml(project.client_name || project.name || '')}` : ''}</div>
+        <h2 class="iad-title">${rated ? `${escapeHtml(risk)} release risk` : 'Release impact'} across ${mods} impacted module${mods === 1 ? '' : 's'}</h2>
+        ${summary ? `<p class="iad-summary" id="iad-summary">${escapeHtml(summary)}</p>
+          <button type="button" class="iad-link" id="iad-summary-toggle" onclick="iadToggleSummary()">Read full summary</button>` : ''}
+        <div class="iad-chips">
+          <span class="pd-chip" title="${escapeHtml(scope.join(', '))}"><span class="pd-chip-k">Project scope</span>${scope.length ? escapeHtml(scopeLabel) : 'Not set, release wide analysis'}</span>
+          ${scope.length && mods ? `<button type="button" class="pd-chip iad-chip-btn" data-iad-filter data-tab="findings" data-k="kind" data-v="Module" data-k2="inscope" data-v2="1">
+            <span class="pd-chip-k">In project scope</span>${modsInScope} of the ${mods} modules</button>` : ''}
+          ${s.breaking_changes ? `<span class="pd-chip"><span class="pd-chip-k">Breaking changes</span>${escapeHtml(String(s.breaking_changes))}</span>` : ''}
+        </div>
       </div>
-      <div style="overflow-x:auto;margin-top:8px;">
-        <table class="data-table">
-          <thead><tr><th>Module</th><th>Pillar</th><th>Type</th><th>Severity</th><th>Effort</th></tr></thead>
-          <tbody>${tableRows}</tbody>
-        </table>
+      <div class="iad-hero-side">
+        <div class="iad-risk">
+          <div class="iad-risk-k">Overall risk</div>
+          <div class="iad-risk-v">${escapeHtml(risk)}</div>
+          ${meter}
+        </div>
+        <div class="iad-hero-actions">
+          ${pid ? `<button class="btn-primary ia-rsr-open-btn" data-job-id="${escapeHtml(iad.jobId)}" data-project-id="${escapeHtml(String(pid))}">Build regression suite &rarr;</button>` : ''}
+          <button class="btn-outline" onclick="whatsNewOpen('${escapeHtml(release).replace(/'/g, '')}')">What's New in ${escapeHtml(release)}</button>
+          <button class="btn-outline" onclick="iadDownload('excel')">Excel</button>
+          <button class="btn-outline" onclick="iadDownload('word')">Word</button>
+        </div>
       </div>
     </div>`;
+}
+
+// Best effort: the projects cache first, then the single-project route.
+// The page renders without it.
+async function _iaDetailProject(projectId) {
+  if (!projectId) return null;
+  const cache = (typeof _pdProjectsCache !== 'undefined' && Array.isArray(_pdProjectsCache)) ? _pdProjectsCache : [];
+  const hit = cache.find(p => p && (p.id === projectId || p.project_id === projectId));
+  if (hit) return hit;
+  try {
+    const res = await _apiFetch(`/api/copilot/projects/${encodeURIComponent(projectId)}`);
+    if (res.ok) return await res.json();
+  } catch (e) { /* best effort */ }
+  return null;
+}
+
+// The scope the analysis ran against (user, workbook and project sources),
+// by name. Usually pillars ("SCM", "Finance"), sometimes modules.
+function _iadScopeNames(a) {
+  try {
+    const { userMods, wbMods, projMods } = _iaDetailScopeState(a);
+    const seen = new Set();
+    return [...projMods, ...userMods, ...wbMods].filter(m => { const k = m.toLowerCase(); return seen.has(k) ? false : seen.add(k); });
+  } catch (e) { return []; }
+}
+
+// A finding is in scope when its pillar or its module is one the analysis
+// was scoped to ("Finance" and "Financials" are the same pillar).
+function _iadMarkScope(findings, scope) {
+  const pillars = new Set(), modules = new Set();
+  scope.forEach(n => {
+    const k = n.toLowerCase();
+    pillars.add((_IAD_PILLAR_ALIASES[k] || n).toLowerCase());
+    modules.add(k);
+  });
+  findings.forEach(f => {
+    f.inScope = pillars.has(f.pillar.toLowerCase()) || modules.has(f.module.toLowerCase()) || modules.has(f.short.toLowerCase());
+    f.scopeLabel = !scope.length ? '' : (f.inScope ? 'In project scope' : 'Outside project scope');
+  });
+}
+
+function _iadKpis(s) {
+  const d = iad.d;
+  const hot = d.findings.filter(r => r.severity === 'Critical' || r.severity === 'High').length;
+  const crit = d.findings.filter(r => r.severity === 'Critical').length;
+  const aiOpt = d.ai.filter(r => /opt/i.test(r.enablement)).length;
+  const p1 = d.regression.filter(r => /^(p1|immediate|critical|high)$/i.test(r.priority)).length;
+  const due = d.actions.filter(r => r.due === 'Before go live').length;
+  const I = {
+    grid: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>',
+    alert: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>',
+    toggle: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="6" width="22" height="12" rx="6"/><circle cx="16" cy="12" r="3"/></svg>',
+    spark: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 17l.8 2.2L22 20l-2.2.8L19 23l-.8-2.2L16 20l2.2-.8z"/></svg>',
+    repeat: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 014-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 01-4 4H3"/></svg>',
+    check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>',
+  };
+  const tile = (o) => `
+    <button type="button" class="iad-kpi iad-kpi-${o.tone}" ${o.attr}>
+      <span class="iad-kpi-icon">${o.icon}</span>
+      <span class="iad-kpi-body"><span class="iad-kpi-label">${escapeHtml(o.label)}</span>
+      <span class="iad-kpi-value">${o.value}</span><span class="iad-kpi-sub">${escapeHtml(o.sub)}</span></span></button>`;
+  const short = { Module: ['module', 'modules'], Configuration: ['config', 'configs'], Integration: ['integration', 'integrations'] };
+  const kindsOf = (rows) => ['Module', 'Configuration', 'Integration'].map(k => [k, rows.filter(r => r.kind === k).length]).filter(([, n]) => n)
+    .map(([k, n]) => `${n} ${short[k][n === 1 ? 0 : 1]}`).join(' · ');
+  const hotRows = d.findings.filter(r => r.severity === 'Critical' || r.severity === 'High');
+  const optNames = new Set(d.optin.map(r => _iadNorm(r.name)));
+  const aiInOptin = d.ai.filter(r => /opt/i.test(r.enablement) && optNames.has(_iadNorm(r.name))).length;
+  const regFindings = new Set(d.regression.map(r => r.finding).filter(Boolean)).size;
+  const actFindings = new Set(d.actions.map(r => r.finding).filter(Boolean)).size;
+  return `<div class="iad-kpis">${[
+    tile({ tone: 'brand', icon: I.grid, label: 'Findings', value: d.findings.length,
+      sub: kindsOf(d.findings) || 'nothing recorded', attr: 'data-iad-tab="findings" data-iad-reset' }),
+    tile({ tone: hot ? 'red' : 'green', icon: I.alert, label: crit ? 'Critical or high' : 'High severity', value: hot,
+      sub: hot ? `of ${d.findings.length}: ${kindsOf(hotRows)}` : `none of the ${d.findings.length} findings`,
+      attr: 'data-iad-filter data-tab="findings" data-k="sevgroup" data-v="1"' }),
+    tile({ tone: 'violet', icon: I.toggle, label: 'Opt-in changes', value: d.optin.length,
+      sub: aiInOptin ? `your team switches on · includes ${aiInOptin} AI capabilities` : 'your team decides whether to switch on',
+      attr: 'data-iad-tab="optin"' }),
+    tile({ tone: 'violet', icon: I.spark, label: 'AI capabilities', value: d.ai.length,
+      sub: `${d.ai.length - aiOpt} on by default, ${aiOpt} need opt in`, attr: 'data-iad-tab="ai"' }),
+    tile({ tone: 'blue', icon: I.repeat, label: 'Regression areas', value: d.regression.length,
+      sub: `from ${_iadPlural(regFindings, 'finding')} · ${p1} top priority`, attr: 'data-iad-tab="regression"' }),
+    tile({ tone: 'amber', icon: I.check, label: 'Actions', value: d.actions.length,
+      sub: `from ${_iadPlural(actFindings, 'finding')}${due ? ` · ${due === d.actions.length ? 'all' : due} before go live` : ''}`, attr: 'data-iad-tab="actions"' }),
+  ].join('')}</div>`;
+}
+
+// ── Explorer (tabs + filters + table) ──
+function _iadExplorer() {
+  return `<section class="iad-explorer" id="iad-explorer">
+    <div class="iad-tabs" role="tablist">${_iadTabs().map(t => `
+      <button type="button" role="tab" class="iad-tab${t.key === iad.tab ? ' is-active' : ''}" data-iad-tab="${t.key}" aria-selected="${t.key === iad.tab}">
+        ${escapeHtml(t.label)} <span class="iad-tab-n">${t.rows.length}</span></button>`).join('')}</div>
+    <div id="iad-tab-body"></div>
+  </section>`;
+}
+
+function _iadPaintTab() {
+  const body = document.getElementById('iad-tab-body');
+  if (!body) return;
+  const t = _iadTabs().find(x => x.key === iad.tab);
+  const f = iad.filters[t.key] || {};
+  const q = iad.query[t.key] || '';
+  const options = (k) => [...new Set(t.rows.map(r => String(r[k] ?? '')).filter(Boolean))].sort((x, y) =>
+    k === 'severity' ? _IAD_SEV_RANK[x] - _IAD_SEV_RANK[y] : x.localeCompare(y));
+  const selects = t.filters.map(([k, label]) => {
+    const opts = options(k);
+    if (opts.length < 2 && !f[k]) return '';
+    return `<label class="iad-select"><span>${escapeHtml(label)}</span>
+      <select data-iad-select="${k}"><option value="">All</option>${opts.map(o =>
+        `<option value="${escapeHtml(o)}"${f[k] === o ? ' selected' : ''}>${escapeHtml(k === 'tier' ? (_IAD_TIER_LABEL[o] || o) : o)}</option>`).join('')}</select></label>`;
+  }).join('');
+  const chips = Object.entries(f).filter(([k]) => k === 'sevgroup' || k === 'dim' || k === 'inscope').map(([k, v]) =>
+    `<button type="button" class="iad-chip" data-iad-unfilter="${k}">${escapeHtml(_iadFilterLabel(k, v))} <span aria-hidden="true">&times;</span></button>`).join('');
+  const active = Object.keys(f).length || q;
+  body.innerHTML = `
+    <div class="iad-intro">${escapeHtml(t.intro)}</div>
+    <div class="iad-toolbar">
+      <input type="search" class="iad-search" id="iad-search" placeholder="Search ${escapeHtml(t.label.toLowerCase())}" value="${escapeHtml(q)}" aria-label="Search ${escapeHtml(t.label)}">
+      ${selects}${chips}
+      ${active ? '<button type="button" class="iad-link" data-iad-clear>Clear filters</button>' : ''}
+    </div>
+    <div id="iad-table"></div>`;
+  _iadPaintTable();
+}
+
+function _iadPaintTable() {
+  const el = document.getElementById('iad-table');
+  if (!el) return;
+  const t = _iadTabs().find(x => x.key === iad.tab);
+  const rows = t.rows.filter(r => _iadMatches(r, iad.filters[t.key], iad.query[t.key]));
+  if (!t.rows.length) { el.innerHTML = `<div class="iad-empty">This analysis recorded no ${escapeHtml(t.label.toLowerCase())}.</div>`; return; }
+  if (!rows.length) { el.innerHTML = `<div class="iad-empty">Nothing matches these filters. <button type="button" class="iad-link" data-iad-clear>Clear filters</button></div>`; return; }
+  el.innerHTML = `
+    <div class="iad-count">Showing ${rows.length} of ${t.rows.length}</div>
+    <div class="iad-table-wrap"><table class="iad-table">
+      <thead><tr>${t.cols.map(c => `<th>${escapeHtml(c.h)}</th>`).join('')}<th aria-label="Open"></th></tr></thead>
+      <tbody>${rows.map(r => `<tr data-iad-row="${r.id}" tabindex="0">${t.cols.map(c => `<td>${c.c(r)}</td>`).join('')}
+        <td class="iad-chev" aria-hidden="true">&rsaquo;</td></tr>`).join('')}</tbody>
+    </table></div>`;
+}
+
+function iadShowTab(tab, scroll) {
+  if (!iad.d) return;
+  iad.tab = tab;
+  document.querySelectorAll('.iad-tab').forEach(b => {
+    const on = b.dataset.iadTab === tab;
+    b.classList.toggle('is-active', on);
+    b.setAttribute('aria-selected', on);
+  });
+  _iadPaintTab();
+  if (scroll) document.getElementById('iad-explorer')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function iadToggleSummary() {
+  const p = document.getElementById('iad-summary');
+  const b = document.getElementById('iad-summary-toggle');
+  if (!p || !b) return;
+  const open = p.classList.toggle('is-open');
+  b.textContent = open ? 'Show less' : 'Read full summary';
+}
+
+async function iadDownload(fmt) {
+  if (!iad.jobId) return;
+  try {
+    const res = await _apiFetch(`/download/${encodeURIComponent(iad.jobId)}?format=${fmt}`);
+    if (!res.ok) throw new Error(res.status === 404 ? 'This report file is no longer available. Re-run the analysis to regenerate it.' : `Download failed (${res.status})`);
+    const blob = await res.blob();
+    const cd = res.headers.get('content-disposition') || '';
+    const m = cd.match(/filename="?([^";]+)"?/i);
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = m ? m[1] : `release-impact-${iad.jobId}.${fmt === 'word' ? 'docx' : 'xlsx'}`;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  } catch (e) {
+    if (typeof showToast === 'function') showToast(e.message, 'error'); else alert(e.message);
+  }
+}
+
+// ── Drawer ──
+function _iadSection(title, html) {
+  return html ? `<section class="iad-dsec"><h4>${escapeHtml(title)}</h4>${html}</section>` : '';
+}
+function _iadKv(pairs) {
+  const rows = pairs.filter(([, v]) => v !== undefined && v !== null && _iadStr(v) !== '');
+  return rows.length ? `<dl class="iad-kv">${rows.map(([k, v]) => `<div><dt>${escapeHtml(k)}</dt><dd>${typeof v === 'boolean' ? (v ? 'Yes' : 'No') : escapeHtml(_iadStr(v))}</dd></div>`).join('')}</dl>` : '';
+}
+function _iadPara(v) { const s = _iadStr(v); return s ? `<p class="iad-para">${escapeHtml(s)}</p>` : ''; }
+function _iadList(v) {
+  const xs = Array.isArray(v) ? v.map(x => typeof x === 'string' ? x : (x && (x.name || x.title || x.scenario || x.description)) || '').filter(Boolean) : [];
+  return xs.length ? `<ul class="iad-ul">${xs.map(x => `<li>${escapeHtml(String(x))}</li>`).join('')}</ul>` : '';
+}
+function _iadSource(raw) {
+  const link = safeExternalUrl(raw.source_citation);
+  const snippet = _iadStr(raw.source_snippet);
+  const conf = typeof raw.citation_confidence === 'number' ? `${Math.round(raw.citation_confidence * 100)}% match to the cited page` : '';
+  const tier = raw.citation_tier ? _IAD_TIER_LABEL[_iadTier(raw.citation_tier)] : '';
+  if (!link && !snippet && !tier) return '<p class="iad-para iad-muted">No Oracle source was cited for this item.</p>';
+  return `${link ? `<a class="iad-src" href="${escapeHtml(link.href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(link.hostname)} &nearr;</a>` : (raw.source_citation ? `<p class="iad-para">${escapeHtml(_iadStr(raw.source_citation))}</p>` : '')}
+    ${tier || conf ? `<div class="iad-sub">${escapeHtml([tier && `Evidence: ${tier}`, conf].filter(Boolean).join(' · '))}</div>` : ''}
+    ${snippet ? `<blockquote class="iad-quote">${escapeHtml(snippet)}</blockquote>` : ''}`;
+}
+function _iadRelated(findingId) {
+  if (!findingId) return '';
+  const reg = iad.d.regression.filter(r => r.finding === findingId);
+  const act = iad.d.actions.filter(r => r.finding === findingId);
+  const item = (r, label) => `<li><button type="button" class="iad-rel" data-iad-row="${r.id}">${escapeHtml(r.name)}<span>${escapeHtml(label)}</span></button></li>`;
+  return [
+    reg.length ? _iadSection(`Regression areas (${reg.length})`, `<ul class="iad-rel-list">${reg.map(r => item(r, r.priority)).join('')}</ul>`) : '',
+    act.length ? _iadSection(`Actions (${act.length})`, `<ul class="iad-rel-list">${act.map(r => item(r, r.priority)).join('')}</ul>`) : '',
+  ].join('');
+}
+
+function _iadDrawerContent(r) {
+  const x = r.raw;
+  const tag = (t, cls) => t ? `<span class="iad-tag${cls ? ' ' + cls : ''}">${escapeHtml(t)}</span>` : '';
+  if (r.id[0] === 'm' || r.id[0] === 'c' || r.id[0] === 'g') {
+    const ev = _iaSafeEvidence(x);
+    const impact = r.kind === 'Module' ? _iadKv([
+      ['Strategic', x.strategic_impact], ['Transactions', x.transaction_impact], ['Financial', x.financial_impact],
+      ['Screens', x.ui_impact], ['Integrations', typeof x.integration_impact === 'boolean' ? x.integration_impact : x.integration_impact],
+      ['AI behaviour', x.ai_impact], ['Regression risk', x.regression_risk],
+    ]) : '';
+    return {
+      title: r.name,
+      tags: `<span class="iad-sev iad-sev-${r.severity.toLowerCase()}">${escapeHtml(r.severity)}</span>${tag(r.kind)}${r.pillar !== _IAD_NOT_STATED ? tag(r.pillar) : ''}${r.change !== _IAD_NOT_STATED && r.change !== r.kind ? tag(r.change) : ''}`,
+      body: [
+        _iadSection('What changes', _iadPara(x.impact_description || x.description)),
+        _iadSection('Why this severity', _iadPara(x.severity_justification)),
+        _iadSection('Key changes', _iadList(x.key_changes)),
+        _iadSection('Affected features', _iadList(x.affected_features)),
+        _iadSection('Impact profile', impact + (x.regression_risk_reason ? _iadPara(x.regression_risk_reason) : '')),
+        _iadSection('What to do', _iadPara(x.action_required || x.recommended_action)),
+        _iadSection('Enablement and effort', _iadKv([
+          ['Enablement', x.enablement_type], ['Opt in required', typeof x.opt_in_required === 'boolean' ? x.opt_in_required : ''],
+          ['Effort', x.effort_estimate], ['Module', r.kind !== 'Module' ? x.module : ''],
+          ['Affected systems', Array.isArray(x.affected_systems) ? x.affected_systems.join(', ') : x.affected_systems],
+          ['Navigation', x.navigation_path],
+        ])),
+        ev && ev.classification_status === 'VALID' ? _iadSection('Does it apply to this project', _iadKv([
+          ['Classification', { CONFIRMED_IMPACT: 'Confirmed impact', REVIEW_REQUIRED: 'In scope, needs review', POTENTIAL: 'Potential impact', NOT_APPLICABLE: 'Not applicable' }[ev.applicability_status]],
+          ['Scope match', _IA_EVIDENCE_BADGE_LABELS[ev.match_strength]],
+        ]) + _iadPara(ev.decision_reason)) : '',
+        _iadRelated(r.id),
+        _iadSection('Source', _iadSource(x)),
+      ].join(''),
+    };
+  }
+  if (r.id[0] === 'o') return {
+    title: r.name, tags: tag('Opt in', 'is-violet') + tag(r.module),
+    body: [
+      _iadSection('Business impact', _iadPara(x.business_impact)),
+      _iadSection('What to do', _iadPara(x.action_required)),
+      _iadSection('Details', _iadKv([['Module', x.module], ['Effort', x.effort], ['Depends on', x.upgrade_dependency]])),
+      _iadSection('Source', _iadSource(x)),
+    ].join(''),
+  };
+  if (r.id[0] === 'a') return {
+    title: r.name, tags: tag(r.enablement, /opt/i.test(r.enablement) ? 'is-violet' : '') + tag(r.module),
+    body: [
+      _iadSection('What it does', _iadPara(x.description)),
+      _iadSection('Setup needed', _iadPara(typeof x.config_required === 'boolean' ? (x.config_required ? 'Yes' : 'No') : x.config_required)),
+      _iadSection('Details', _iadKv([['Risk', x.risk_level], ['Conflicts with existing automation', r.conflict]])),
+      _iadSection('Source', _iadSource(x)),
+    ].join(''),
+  };
+  if (r.id[0] === 'r') return {
+    title: r.name, tags: tag(r.priority, /^(p1|immediate|critical|high)$/i.test(r.priority) ? 'is-red' : '') + tag(r.module),
+    body: [
+      _iadSection('Why retest', _iadPara(x.rationale)),
+      _iadSection(`Test scenarios${r.scenarios ? ` (${r.scenarios})` : ''}`, _iadList(x.test_scenarios)),
+      _iadSection('Details', _iadKv([['Scope', x.test_scope], ['Estimated cycles', x.estimated_cycles], ['Pillar', r.pillar]])),
+      r.finding ? _iadSection('Raised by', `<ul class="iad-rel-list"><li><button type="button" class="iad-rel" data-iad-row="${r.finding}">${escapeHtml(r.raisedBy)}<span>Finding</span></button></li></ul>`) : '',
+      _iadSection('Source', _iadSource(x)),
+    ].join(''),
+  };
+  if (r.id[0] === 'x') return {
+    title: r.name, tags: tag(r.aid) + tag(r.priority, /^(immediate|critical|high|p1)$/i.test(r.priority) ? 'is-red' : '') + tag(r.category),
+    body: [
+      _iadSection('Description', _iadPara(x.description)),
+      _iadSection('Details', _iadKv([['Owner', x.owner_role], ['Effort', x.effort], ['Due', r.due],
+        ['Depends on', Array.isArray(x.dependencies) ? x.dependencies.join(', ') : x.dependencies]])),
+      r.finding ? _iadSection('Raised by', `<ul class="iad-rel-list"><li><button type="button" class="iad-rel" data-iad-row="${r.finding}">${escapeHtml(r.raisedBy)}<span>Finding</span></button></li></ul>`) : '',
+      _iadSection('Source', _iadSource(x)),
+    ].join(''),
+  };
+  if (r.id[0] === 'w') return {
+    title: r.name, tags: tag('Redwood screen', 'is-violet') + tag(r.module),
+    body: [
+      _iadSection('What changes', _iadPara(x.navigation_change)),
+      _iadSection('Details', _iadKv([['Change type', x.ui_change_type], ['Roles affected', Array.isArray(x.impacted_roles) ? x.impacted_roles.join(', ') : x.impacted_roles],
+        ['Training needed', typeof x.training_required === 'boolean' ? x.training_required : ''], ['Productivity', x.productivity_impact]])),
+      _iadSection('Source', _iadSource(x)),
+    ].join(''),
+  };
+  if (r.id[0] === 'd') return {
+    title: r.name, tags: tag('Deprecation', 'is-amber') + tag(r.module),
+    body: [
+      _iadSection('What changes', _iadPara(x.description)),
+      _iadSection('What to do', _iadPara(x.action_required)),
+      _iadSection('Details', _iadKv([['Type', x.deprecation_type], ['Replacement', x.replacement], ['Deadline', x.deadline]])),
+      _iadSection('Source', _iadSource(x)),
+    ].join(''),
+  };
+  return {
+    title: r.name, tags: tag(r.status, /not analy/i.test(r.status) ? 'is-amber' : '') + tag(r.pillar),
+    body: [
+      _iadSection('Why it is a gap', _iadPara(x.reason)),
+      _iadSection('Recommendation', _iadPara(x.recommendation)),
+      _iadSection('Details', _iadKv([['Pillar', x.pillar], ['Risk', x.risk], ['Status', x.status]])),
+    ].join(''),
+  };
+}
+
+function _iadAllRows() {
+  const d = iad.d;
+  return [...d.findings, ...d.optin, ...d.ai, ...d.regression, ...d.actions, ...d.changes, ...d.gaps];
+}
+
+function _iadEnsureDrawer() {
+  let el = document.getElementById('iad-drawer');
+  if (el) return el;
+  el = document.createElement('div');
+  el.id = 'iad-drawer';
+  el.className = 'iad-drawer-root hidden';
+  el.innerHTML = `<div class="iad-scrim" data-iad-close></div>
+    <aside class="iad-drawer" role="dialog" aria-modal="true" aria-labelledby="iad-drawer-title">
+      <header class="iad-drawer-head"><div><div id="iad-drawer-tags" class="iad-drawer-tags"></div>
+        <h3 id="iad-drawer-title"></h3></div>
+        <button type="button" class="iad-x" data-iad-close aria-label="Close">&times;</button></header>
+      <div class="iad-drawer-body" id="iad-drawer-body"></div>
+    </aside>`;
+  document.body.appendChild(el);
+  return el;
+}
+
+function iadOpen(id) {
+  const r = _iadAllRows().find(x => x.id === id);
+  if (!r) return;
+  const el = _iadEnsureDrawer();
+  const c = _iadDrawerContent(r);
+  if (el.classList.contains('hidden')) iad.drawerReturn = document.activeElement;
+  document.getElementById('iad-drawer-title').textContent = c.title;
+  document.getElementById('iad-drawer-tags').innerHTML = c.tags;
+  const body = document.getElementById('iad-drawer-body');
+  body.innerHTML = c.body || '<p class="iad-para iad-muted">No further detail was recorded for this item.</p>';
+  body.scrollTop = 0;
+  el.classList.remove('hidden');
+  el.querySelector('.iad-x').focus();
+}
+
+function iadCloseDrawer() {
+  const el = document.getElementById('iad-drawer');
+  if (!el || el.classList.contains('hidden')) return;
+  el.classList.add('hidden');
+  if (iad.drawerReturn && document.contains(iad.drawerReturn)) iad.drawerReturn.focus();
+  iad.drawerReturn = null;
+}
+
+function _iadRender(analysis, stats, container, project) {
+  iad.a = analysis;
+  iad.d = _iadBuild(analysis);
+  iad.scope = _iadScopeNames(analysis);
+  _iadMarkScope(iad.d.findings, iad.scope);
+  iad.filters = {};
+  iad.query = {};
+  container.innerHTML = `<div class="iad">
+    ${_iadHero(stats, project)}
+    ${_iadKpis(stats)}
+    ${_iadCharts()}
+    ${_iadExplorer()}
+  </div>`;
   container.classList.remove('hidden');
+  _iadPaintTab();
+}
+
+let _iadBound = false;
+if (!_iadBound) {
+  _iadBound = true;
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('.iad, #iad-drawer')) return;
+    const close = e.target.closest('[data-iad-close]');
+    if (close) { iadCloseDrawer(); return; }
+    const f = e.target.closest('[data-iad-filter]');
+    if (f && !f.disabled) {
+      iad.filters[f.dataset.tab] = { [f.dataset.k]: f.dataset.v };
+      if (f.dataset.k2) iad.filters[f.dataset.tab][f.dataset.k2] = f.dataset.v2;
+      iad.query[f.dataset.tab] = '';
+      iadShowTab(f.dataset.tab, true);
+      return;
+    }
+    const tab = e.target.closest('[data-iad-tab]');
+    if (tab) {
+      if (tab.hasAttribute('data-iad-reset')) { iad.filters[tab.dataset.iadTab] = {}; iad.query[tab.dataset.iadTab] = ''; }
+      iadShowTab(tab.dataset.iadTab, !tab.classList.contains('iad-tab'));
+      return;
+    }
+    const un = e.target.closest('[data-iad-unfilter]');
+    if (un) { delete (iad.filters[iad.tab] || {})[un.dataset.iadUnfilter]; _iadPaintTab(); return; }
+    if (e.target.closest('[data-iad-clear]')) { iad.filters[iad.tab] = {}; iad.query[iad.tab] = ''; _iadPaintTab(); return; }
+    const row = e.target.closest('[data-iad-row]');
+    if (row) iadOpen(row.dataset.iadRow);
+  });
+  document.addEventListener('change', (e) => {
+    const sel = e.target.closest('[data-iad-select]');
+    if (!sel) return;
+    const f = iad.filters[iad.tab] = iad.filters[iad.tab] || {};
+    if (sel.value) f[sel.dataset.iadSelect] = sel.value; else delete f[sel.dataset.iadSelect];
+    _iadPaintTab();
+  });
+  document.addEventListener('input', (e) => {
+    if (e.target.id !== 'iad-search') return;
+    iad.query[iad.tab] = e.target.value;
+    _iadPaintTable();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') { iadCloseDrawer(); return; }
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('tr[data-iad-row]')) {
+      e.preventDefault();
+      iadOpen(e.target.dataset.iadRow);
+    }
+  });
 }
 
 // Full findings list (iaRenderDetailedView's output) stays real and
@@ -520,8 +1217,12 @@ function iaDetailToggleFullFindings() {
     : btn.dataset.showLabel || 'Show full detailed findings ▾';
 }
 
-async function iaDetailInit(jobId) {
+async function iaDetailInit(jobId, opts) {
   _iaDetailCurrentJobId = jobId;
+  iad.jobId = jobId;
+  iad.d = null;
+  iad.tab = (opts && opts.tab) || 'findings';
+  iadCloseDrawer();
   navigateTo('impact-detail');
 
   const subtitleEl   = document.getElementById('ia-detail-page-subtitle');
@@ -618,8 +1319,13 @@ async function iaDetailInit(jobId) {
   if (_iaDetailCurrentJobId !== jobId) return;
 
   if (analysis && typeof analysis === 'object') {
-    if (metaEl) _iaDetailRenderMeta(analysis, s, _iaDetailCurrentProjectId, metaEl, jobId);
-    if (overviewEl) _iaDetailRenderOverview(analysis, s, overviewEl);
+    // The dashboard restates these tiles with click-through, so the plain
+    // stat row stays only for the summary-only state below.
+    statsEl.innerHTML = '';
+    const project = await _iaDetailProject(_iaDetailCurrentProjectId);
+    if (_iaDetailCurrentJobId !== jobId) return;
+    if (overviewEl) _iadRender(analysis, s, overviewEl, project);
+    if (opts && opts.tab && iad.d) iadShowTab(opts.tab, true);
     _iaDetailRenderScopeCard(analysis, scopeCardEl);
     scopeCardEl.classList.remove('hidden');
     // Evidence buckets only render in this full-detail state — `evidence`

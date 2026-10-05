@@ -33,7 +33,12 @@ async function rcRenderWindowCard(projectId) {
   if (!el) return;
   try {
     const data = await _rcApiJson(`/api/copilot/projects/${projectId}/release-cycles/current`);
-    _renderCompactCard(el, projectId, data);
+    let upcoming = null;
+    try {
+      const u = await _rcApiJson(`/api/copilot/projects/${projectId}/release-cycles/upcoming`);
+      if (u.release !== data.release && u.catalog_available) upcoming = u;
+    } catch (err) { /* no upcoming preview available — compact card just omits the line */ }
+    _renderCompactCard(el, projectId, data, upcoming);
     // This card is now the live Release Assurance status for this project —
     // the "What You Can Do" strip's own Release Assurance tile would just
     // duplicate it, so keep that tile hidden while this one is showing.
@@ -71,11 +76,16 @@ function _rcStatusLine(data) {
   return { text: `Oracle ${data.release} analyzed${suiteNote}`, tone: '#15803d' };
 }
 
-function _renderCompactCard(el, projectId, data) {
+function _renderCompactCard(el, projectId, data, upcoming) {
   el.classList.remove('hidden');
   const cycle = data.cycle;
   const status = _rcStatusLine(data);
   const chip = cycle.date_source === 'project_confirmed' ? 'Project confirmed' : 'Standard (Cohort A)';
+  const upcomingLine = upcoming ? `
+    <div style="font-size:11.5px;color:#b45309;margin-top:6px;">
+      Preview available: Oracle ${escapeHtml(upcoming.release)} (${(upcoming.counts || {}).total || 0} features) —
+      <a href="javascript:void(0)" onclick="whatsNewOpen('${escapeHtml(upcoming.release)}')">open preview</a>
+    </div>` : '';
   el.innerHTML = `
     <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;">
       <div>
@@ -85,6 +95,7 @@ function _renderCompactCard(el, projectId, data) {
           Test pod ${escapeHtml(cycle.test_pod_date)} &middot; Production ${escapeHtml(cycle.production_date)}
           &middot; <span style="text-transform:none;">${escapeHtml(chip)}</span>
         </div>
+        ${upcomingLine}
       </div>
       <button class="btn-outline" onclick="rcOpen(${projectId})">Open Release Cycle &rarr;</button>
     </div>`;
@@ -121,7 +132,64 @@ async function rcLoadAndRender() {
     _rcRenderOptIn(),
     _rcRenderSuiteAndTriage(),
     _rcRenderSignoff(),
+    _rcRenderUpcoming(),
   ]);
+}
+
+// ── What's upcoming (next, not-yet-live release) ─────────────────────────────
+// Deliberately separate from everything above: this project's verified
+// Release Cycle state (_rcCurrent) is always built from the most recent
+// release Oracle has actually shipped (core.release_calendar.
+// current_verified_release()). A newer release's readiness content can be
+// real and already ingested ahead of Oracle's own General Availability —
+// this card shows that, honestly labeled as a preview, without it ever
+// being analyzed or sat on by the verified cycle above.
+
+async function _rcRenderUpcoming() {
+  const el = document.getElementById('rc-upcoming-card');
+  if (!el) return;
+  let data;
+  try {
+    data = await _rcApiJson(`/api/copilot/projects/${_rcProjectId}/release-cycles/upcoming`);
+  } catch (err) {
+    el.innerHTML = '';
+    return;
+  }
+  if (data.release === _rcRelease) {
+    // The "next" release and the project's verified release are the same
+    // code — nothing upcoming to show separately right now.
+    el.innerHTML = '';
+    return;
+  }
+  const w = data.window || {};
+  const c = data.counts || {};
+  const ai = data.ai_summary || {};
+  if (!data.catalog_available) {
+    el.innerHTML = `
+      <div class="card-title">What's Upcoming — Oracle ${escapeHtml(data.release)}</div>
+      <div style="font-size:13px;color:var(--ib-text-2);margin-top:6px;">
+        Test pod ${escapeHtml(w.test_pod_date || '—')} &middot; Production ${escapeHtml(w.production_date || '—')}
+        — not yet published by Oracle.
+      </div>`;
+    return;
+  }
+  el.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;">
+      <div>
+        <div class="card-title">What's Upcoming — Oracle ${escapeHtml(data.release)}</div>
+        <div style="font-size:11px;font-weight:700;color:#b45309;text-transform:uppercase;letter-spacing:.03em;margin-top:2px;">Preview &middot; not yet verified against your environment</div>
+        <div style="font-size:12.5px;color:var(--ib-text-2);margin-top:6px;">
+          Test pod ${escapeHtml(w.test_pod_date || '—')} &middot; Production ${escapeHtml(w.production_date || '—')}
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:16px;font-size:12px;margin-top:10px;">
+          <div><strong style="font-size:15px;">${c.total || 0}</strong><br>features</div>
+          <div><strong style="font-size:15px;">${c.opt_in || 0}</strong><br>opt-in</div>
+          <div><strong style="font-size:15px;">${data.module_count || 0}</strong><br>modules</div>
+          <div><strong style="font-size:15px;">${ai.ai_related_feature_count || 0}</strong><br>AI-related</div>
+        </div>
+      </div>
+      <button class="btn-outline" onclick="whatsNewOpen('${escapeHtml(data.release)}')">Open detailed ${escapeHtml(data.release)} preview &rarr;</button>
+    </div>`;
 }
 
 function _rcRenderWindow() {

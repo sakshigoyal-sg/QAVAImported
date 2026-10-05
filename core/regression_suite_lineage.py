@@ -177,6 +177,7 @@ async def build_preview(analysis: dict, impact_job_id: str, project_id: int) -> 
         "manual_only": manual_only,
         "lower_priority": prediction.get("lower_priority", []),
         "rejected": rejected,
+        "module_resolution": prediction.get("module_resolution", []),
         "already_has_suite": existing_lineage,
         "project_scoped": prediction.get("project_scoped", False),
     }

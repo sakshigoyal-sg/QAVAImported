@@ -66,6 +66,15 @@ class Observation:
     source_ref: str = ""                     # e.g. a job_id
     observed_at: Optional[float] = None      # None -> batch submission time
     identity_key: Optional[str] = None       # None -> resolve by normalized name
+    governed_global: bool = False            # True -> graph.py's GOVERNED_GLOBAL scope
+                                               # (shared reference data, e.g. a release's
+                                               # CHANGE/MODULE/INTEGRATION/AI_AGENT
+                                               # entities — see producers/release_
+                                               # relationships.py). Default False keeps
+                                               # every existing producer's behavior
+                                               # unchanged: project_id supplied -> PROJECT,
+                                               # otherwise UNCLASSIFIED, exactly as before
+                                               # this field existed.
 
 
 @dataclass
@@ -149,7 +158,8 @@ def submit_observations(kg: KnowledgeGraph, batch: ObservationBatch) -> Ingestio
 
             eid = kg.add_entity(
                 obs.entity_type, obs.name, props=props,
-                project_id=batch.project_id, entity_id=entity_id_to_use,
+                project_id="" if obs.governed_global else batch.project_id,
+                entity_id=entity_id_to_use, governed_global=obs.governed_global,
             )
             result.ref_to_id[obs.ref] = eid
             if existing_id:

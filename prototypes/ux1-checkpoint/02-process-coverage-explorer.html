@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>PROTOTYPE — Business Process Coverage</title>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="shared/shell.css" />
+<style>
+  .pc-layout { display: grid; grid-template-columns: 1fr 360px; gap: 16px; align-items: start; }
+  .pc-layout > div { min-width: 0; }
+  .pc-mode-tabs { display: flex; gap: 2px; padding: 10px 14px; border-bottom: 1px solid var(--border-soft); }
+  .pc-mode-tab { padding: 7px 13px; border-radius: var(--radius-chip); font-size: 12px; cursor: pointer; color: var(--ink-soft); border: 1px solid transparent; }
+  .pc-mode-tab.active { background: var(--ink); color: #fff; }
+  .pc-mode-tab:not(.active):hover { background: var(--surface-2); }
+  .pc-search-input {
+    flex: 1; max-width: 280px; border: 1px solid var(--border); border-radius: var(--radius-chip);
+    padding: 6px 10px; font: inherit; font-size: 12px; color: var(--ink); margin: 10px 14px 0;
+  }
+  .pc-tree-wrap { padding: 10px 12px; max-height: 560px; overflow-y: auto; }
+  .pc-toolbar { display: flex; align-items: center; gap: 8px; padding: 10px 14px; }
+  .pc-view-toggle { display: flex; border: 1px solid var(--border); border-radius: var(--radius-chip); overflow: hidden; margin-left: auto; }
+  .pc-view-toggle button { border: none; background: var(--surface); padding: 6px 11px; font-size: 11.5px; cursor: pointer; color: var(--ink-soft); }
+  .pc-view-toggle button.active { background: var(--ink); color: #fff; }
+  .pc-note { background: var(--surface-2); border: 1px solid var(--border-soft); border-radius: var(--radius-chip); padding: 10px 12px; font-size: 11.5px; color: var(--ink-soft); margin-bottom: 14px; }
+  .pc-legend { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 16px; }
+  .pc-legend .li { display: flex; align-items: center; gap: 5px; font-size: 11px; color: var(--ink-soft); }
+  .pc-legend .d { width: 8px; height: 8px; border-radius: 50%; }
+  .pc-legend .d.dashed { border: 1.5px dashed var(--ink-faint); background: transparent; }
+</style>
+</head>
+<body>
+<div data-ux1-shell></div>
+
+<script src="shared/mock-data.js"></script>
+<script src="shared/shell.js"></script>
+<script>
+(function () {
+  const M = window.UX1_MOCK.processCoverage;
+  const h = window.UX1_h;
+
+  const BUCKET_COLOR = { strong: 'var(--good)', partial: 'var(--warn)', gap: 'var(--danger)', covered: 'var(--good)', not_assessed: 'var(--ink-faint)' };
+  const BUCKET_CHIP = { strong: 'good', partial: 'warn', gap: 'danger', covered: 'good', not_assessed: 'neutral' };
+  const SEV_COLOR = { critical: 'var(--danger)', high: 'var(--warn)', medium: 'var(--info)', low: 'var(--good)', none: 'var(--border)' };
+  const AUTOMATION_LABEL = { ready: 'Automation ready', 'not-ready': 'Not automated', 'mapping-incomplete': 'Mapping incomplete' };
+  const AUTOMATION_TONE = { ready: 'good', 'not-ready': 'neutral', 'mapping-incomplete': 'warn' };
+  const EXEC_LABEL = {
+    NOT_YET_RUN: 'Not yet run', MOCK_SIMULATION: 'Mock simulation', REAL_EXECUTION_ATTEMPT: 'Real attempt',
+    REAL_EXECUTION_FAILURE: 'Real failure', REAL_EXECUTION_EVIDENCE: 'Verified evidence', UNKNOWN_ADAPTER_NOT_EVIDENCE: 'Unknown adapter',
+  };
+  const EXEC_TONE = {
+    NOT_YET_RUN: 'neutral', MOCK_SIMULATION: 'info', REAL_EXECUTION_ATTEMPT: 'warn',
+    REAL_EXECUTION_FAILURE: 'danger', REAL_EXECUTION_EVIDENCE: 'good', UNKNOWN_ADAPTER_NOT_EVIDENCE: 'neutral',
+  };
+
+  function coverageLabel(cov) {
+    if (cov.status === 'not_assessed') return 'Not assessed';
+    return cov.covered + ' of ' + cov.denominator;
+  }
+
+  let currentMode = 'map';
+  let selectedId = M.flow.highestRiskNodeId;
+
+  /* ---------------- inspector ---------------- */
+  function renderInspector(id) {
+    selectedId = id;
+    const panel = document.getElementById('pc-inspector-panel');
+    panel.innerHTML = '';
+    const node = M.flow.nodes.find((n) => n.id === id);
+    const detail = M.nodeDetail[id];
+    const hmRow = M.heatmap.rows.find((r) => r.id === id);
+    const title = node ? node.name : (hmRow ? hmRow.process : id);
+    const sub = node ? node.pillar + ' · ' + node.module : (hmRow ? hmRow.pillar : '');
+    panel.appendChild(h('div', { class: 'card-head' }, h('div', {}, h('div', { class: 'card-title' }, title), h('div', { class: 'card-title-sub' }, sub))));
+    const body = h('div', { class: 'card-body' });
+
+    if (detail) {
+      if (detail.releaseImpacts.length) {
+        body.appendChild(h('div', { class: 'insp-section' }, h('div', { class: 'insp-label' }, 'Release impacts'),
+          ...detail.releaseImpacts.map((ri) => h('div', { class: 'insp-evidence-item', onclick: () => window.location.href = '01-release-command-centre.html#' + ri.id, style: 'cursor:pointer' },
+            ri.title, h('span', { class: 'chip chip-danger', style: 'margin-left:6px' }, h('span', { class: 'dot' }), ri.severity)))));
+      } else {
+        body.appendChild(h('div', { class: 'insp-section' }, h('div', { class: 'insp-label' }, 'Release impacts'), h('div', { class: 'unavailable-note' }, 'No release findings linked to this process for 26D.')));
+      }
+      body.appendChild(h('div', { class: 'insp-section' }, h('div', { class: 'insp-label' }, 'Governed scenarios'),
+        detail.scenarios.covered.length ? h('div', { class: 'insp-row' }, h('span', { class: 'k' }, '✓ Covered'), h('span', { class: 'v' }, detail.scenarios.covered.join(', '))) : null,
+        detail.scenarios.gap.length ? h('div', { class: 'insp-row' }, h('span', { class: 'k' }, '✗ Gap (assessed, not covered)'), h('span', { class: 'v' }, detail.scenarios.gap.join(', '))) : null,
+        detail.scenarios.notAssessed.length ? h('div', { class: 'insp-row' }, h('span', { class: 'k' }, '? Not assessed'), h('span', { class: 'v' }, detail.scenarios.notAssessed.join(', '))) : null,
+      ));
+      body.appendChild(h('div', { class: 'insp-section' }, h('div', { class: 'insp-label' }, 'Tests'),
+        h('div', { class: 'insp-row' }, h('span', { class: 'k' }, 'Automated'), h('span', { class: 'v' }, String(detail.tests.automated))),
+        h('div', { class: 'insp-row' }, h('span', { class: 'k' }, 'Manual'), h('span', { class: 'v' }, String(detail.tests.manual)))));
+      body.appendChild(h('div', { class: 'insp-section' }, h('div', { class: 'insp-label' }, 'Latest execution evidence'),
+        h('span', { class: 'chip chip-' + EXEC_TONE[detail.latestExecution] }, h('span', { class: 'dot' }), EXEC_LABEL[detail.latestExecution])));
+      body.appendChild(h('div', { class: 'insp-section' }, h('div', { class: 'insp-label' }, 'Source & maturity'),
+        h('div', { class: 'insp-row' }, h('span', { class: 'k' }, 'Source'), h('span', { class: 'v' }, detail.source)),
+        h('div', { class: 'insp-row' }, h('span', { class: 'k' }, 'Maturity'), h('span', { class: 'v' }, detail.maturity))));
+      body.appendChild(h('div', { class: 'insp-honest' }, '→ ' + detail.recommendedAction));
+    } else if (hmRow) {
+      body.appendChild(h('div', { class: 'unavailable-note', style: 'margin-bottom:10px' }, 'This prototype doesn’t model full release-impact/scenario/test detail for this process — showing what the heatmap already knows.'));
+      hmRow.cells.forEach((c, i) => {
+        body.appendChild(h('div', { class: 'insp-row' }, h('span', { class: 'k' }, M.heatmap.columns[i]), h('span', { class: 'v' }, h('span', { class: 'chip chip-' + BUCKET_CHIP[c.status] }, h('span', { class: 'dot' }), c.label))));
+      });
+      const gapNote = M.attentionGaps.find((g) => g.nodeId === id);
+      if (gapNote) body.appendChild(h('div', { class: 'insp-honest', style: 'margin-top:10px' }, gapNote.label));
+    } else {
+      body.appendChild(h('div', { class: 'unavailable-note' }, 'No detail modeled for this node in the prototype.'));
+    }
+    panel.appendChild(body);
+
+    // sync selection rings across whichever mode is showing
+    document.querySelectorAll('.pmap-node').forEach((el) => el.classList.toggle('selected', el.dataset.id === id));
+    document.querySelectorAll('.hm-cell').forEach((el) => el.classList.toggle('selected-cell', el.dataset.rowid === id));
+  }
+
+  /* ---------------- Process Map mode ---------------- */
+  function renderProcessMap(container) {
+    container.innerHTML = '';
+    const flow = M.flow;
+    const row = h('div', { class: 'pmap-row' });
+    flow.nodes.forEach((node, i) => {
+      const highest = node.id === flow.highestRiskNodeId;
+      const nodeEl = h('div', {
+        class: 'pmap-node' + (highest ? ' highest-risk' : ''),
+        'data-id': node.id,
+        onclick: () => renderInspector(node.id),
+      },
+        h('div', { class: 'pmap-node-pillar' }, node.pillar, ' · ', node.module),
+        h('div', { class: 'pmap-node-name' }, node.name),
+        h('div', { class: 'pmap-node-row' },
+          h('span', {}, h('span', { class: 'pmap-severity-dot', style: 'background:' + SEV_COLOR[node.severity] + ';display:inline-block;margin-right:5px' }), node.severity === 'none' ? 'No impact' : node.severity + ' impact'),
+        ),
+        h('div', { class: 'pmap-node-row' },
+          h('span', {}, 'Coverage'), h('span', { class: 'chip chip-' + BUCKET_CHIP[node.coverage.status] }, h('span', { class: 'dot' }), coverageLabel(node.coverage))),
+        h('div', { class: 'pmap-node-row' },
+          h('span', {}, 'Automation'), h('span', { class: 'chip chip-' + AUTOMATION_TONE[node.automation] }, h('span', { class: 'dot' }), AUTOMATION_LABEL[node.automation])),
+        h('div', { class: 'pmap-node-row' },
+          h('span', {}, 'Execution'), h('span', { class: 'chip chip-' + EXEC_TONE[node.execution] }, h('span', { class: 'dot' }), EXEC_LABEL[node.execution])),
+      );
+      row.appendChild(nodeEl);
+      if (i < flow.nodes.length - 1) {
+        const edge = flow.edges[i];
+        const conn = h('div', { class: 'pmap-connector' + (edge.crossModule ? ' cross' : '') },
+          edge.crossModule ? h('span', { class: 'xlabel' }, flow.nodes[i].pillar + ' → ' + flow.nodes[i + 1].pillar) : null,
+          h('div', { class: 'line' }), h('span', { class: 'arrowhead' }, '▸'));
+        row.appendChild(conn);
+      }
+    });
+    container.appendChild(h('div', { class: 'pmap-scroll' }, row));
+  }
+
+  /* ---------------- Coverage Heatmap mode ---------------- */
+  function renderHeatmap(container) {
+    container.innerHTML = '';
+    const table = h('table', { class: 'heatmap' });
+    table.appendChild(h('thead', {}, h('tr', {}, h('th', {}, 'Business process'), ...M.heatmap.columns.map((c) => h('th', {}, c)))));
+    const tbody = h('tbody', {});
+    M.heatmap.rows.forEach((r) => {
+      tbody.appendChild(h('tr', {},
+        h('td', { class: 'proc-cell' }, r.process, h('div', { class: 'proc-pillar' }, r.pillar)),
+        ...r.cells.map((c) => h('td', {}, h('div', {
+          class: 'hm-cell ' + c.status, 'data-rowid': r.id,
+          onclick: () => renderInspector(r.id),
+        }, c.label)))));
+    });
+    table.appendChild(tbody);
+    container.appendChild(h('div', { class: 'heatmap-wrap' }, table));
+  }
+
+  /* ---------------- Hierarchy / Table mode ---------------- */
+  const expandedIds = new Set(M.hierarchyTree.map((n) => n.id));
+  let selectedTreeId = null;
+  function findPath(nodes, id, path) {
+    for (const n of nodes) {
+      const p = [...path, n];
+      if (n.id === id) return p;
+      if (n.children) { const r = findPath(n.children, id, p); if (r) return r; }
+    }
+    return null;
+  }
+  function treeNodeRow(node, container) {
+    const hasChildren = !!(node.children && node.children.length);
+    const wrap = h('div', { class: 'tree-node' + (expandedIds.has(node.id) ? ' expanded' : '') + (hasChildren ? '' : ' leaf') });
+    const chips = [];
+    if (node.type === 'test') {
+      chips.push(h('span', { class: 'chip chip-' + AUTOMATION_TONE[node.automation] }, h('span', { class: 'dot' })));
+      chips.push(h('span', { class: 'chip chip-' + EXEC_TONE[node.execution] }, EXEC_LABEL[node.execution]));
+    } else {
+      chips.push(h('span', { class: 'tree-dot', style: 'background:' + BUCKET_COLOR[node.bucket] }));
+      chips.push(h('span', { style: 'font-size:11px;color:var(--ink-faint);font-variant-numeric:tabular-nums' }, node.coverage_pct + '%'));
+    }
+    const row = h('div', {
+      class: 'tree-row' + (selectedTreeId === node.id ? ' selected' : ''),
+      onclick: (e) => {
+        e.stopPropagation();
+        if (hasChildren) { expandedIds.has(node.id) ? expandedIds.delete(node.id) : expandedIds.add(node.id); }
+        selectedTreeId = node.id;
+        renderTreeInto(container);
+        renderTreeInspector(node);
+      },
+    },
+      h('span', { class: 'tree-caret' }, '▸'),
+      h('span', { class: 'tree-label' }, node.name),
+      h('span', { class: 'tree-chips' }, ...chips),
+    );
+    wrap.appendChild(row);
+    if (hasChildren) wrap.appendChild(h('div', { class: 'tree-children' }, ...node.children.map((c) => treeNodeRow(c, container))));
+    return wrap;
+  }
+  function renderTreeInto(container) {
+    container.innerHTML = '';
+    container.appendChild(h('div', { class: 'tree' }, ...M.hierarchyTree.map((n) => treeNodeRow(n, container))));
+  }
+  function renderTreeInspector(node) {
+    const panel = document.getElementById('pc-inspector-panel');
+    panel.innerHTML = '';
+    const path = findPath(M.hierarchyTree, node.id, []) || [node];
+    panel.appendChild(h('div', { class: 'card-head' }, h('div', {}, h('div', { class: 'card-title' }, node.name), h('div', { class: 'card-title-sub' }, path.map((n) => n.name).join(' › ')))));
+    const body = h('div', { class: 'card-body' });
+    if (node.type === 'test') {
+      body.appendChild(h('div', { class: 'insp-row' }, h('span', { class: 'k' }, 'Automation'), h('span', { class: 'v' }, h('span', { class: 'chip chip-' + AUTOMATION_TONE[node.automation] }, h('span', { class: 'dot' }), AUTOMATION_LABEL[node.automation]))));
+      body.appendChild(h('div', { class: 'insp-row' }, h('span', { class: 'k' }, 'Latest execution'), h('span', { class: 'v' }, h('span', { class: 'chip chip-' + EXEC_TONE[node.execution] }, h('span', { class: 'dot' }), EXEC_LABEL[node.execution]))));
+      body.appendChild(h('div', { style: 'margin-top:10px' }, h('button', { class: 'btn btn-sm', style: 'width:100%', onclick: () => window.location.href = '03-automation-operations.html' }, 'Open in Automation Operations →')));
+    } else {
+      body.appendChild(h('div', { class: 'insp-row' }, h('span', { class: 'k' }, 'Coverage'), h('span', { class: 'v' }, h('span', { class: 'chip chip-' + BUCKET_CHIP[node.bucket] }, h('span', { class: 'dot' }), node.coverage_pct + '% (' + node.bucket + ')'))));
+      if (node.bucket === 'gap') body.appendChild(h('div', { class: 'insp-honest', style: 'margin-top:10px' }, 'Coverage gap — recommended action: generate additional test cases, or confirm with the business owner this is out of scope for this release.'));
+    }
+    panel.appendChild(body);
+  }
+
+  function modeContent(mode) {
+    const wrap = h('div', {});
+    if (mode === 'map') { renderProcessMap(wrap); }
+    else if (mode === 'heatmap') { renderHeatmap(wrap); }
+    else {
+      wrap.appendChild(h('div', { class: 'pc-tree-wrap', id: 'pc-tree-container' }));
+    }
+    return wrap;
+  }
+
+  function switchMode(mode, tabsRow, contentHost) {
+    currentMode = mode;
+    [...tabsRow.children].forEach((t) => t.classList.toggle('active', t.dataset.mode === mode));
+    contentHost.innerHTML = '';
+    contentHost.appendChild(modeContent(mode));
+    if (mode === 'tree') renderTreeInto(document.getElementById('pc-tree-container'));
+    if (mode === 'map' || mode === 'heatmap') renderInspector(selectedId);
+  }
+
+  function gapStrip() {
+    return h('div', { class: 'card', style: 'margin-bottom:14px' },
+      h('div', { class: 'card-head' }, h('div', { class: 'card-title' }, 'Visible gaps requiring attention')),
+      h('div', { class: 'card-body' }, h('div', { class: 'gap-strip' }, ...M.attentionGaps.map((g) =>
+        h('div', { class: 'gap-strip-item', onclick: () => { switchModeTo('map'); renderInspector(g.nodeId); } }, '⚠ ', g.label)))));
+  }
+  let switchModeTo = () => {};
+
+  function legend() {
+    return h('div', { class: 'card pc-legend' },
+      ...['covered', 'partial', 'gap'].map((b) => h('span', { class: 'li' }, h('span', { class: 'd', style: 'background:' + BUCKET_COLOR[b] }), b.charAt(0).toUpperCase() + b.slice(1))),
+      h('span', { class: 'li' }, h('span', { class: 'd dashed' }), 'Not assessed'),
+      h('span', { class: 'li' }, h('span', { class: 'chip chip-good' }, h('span', { class: 'dot' })), 'Automation ready'),
+      h('span', { class: 'li' }, h('span', { class: 'chip chip-warn' }, h('span', { class: 'dot' })), 'Mapping incomplete'),
+    );
+  }
+
+  window.UX1_PAGE = {
+    render(mount) {
+      mount.appendChild(h('div', { class: 'page-head' },
+        h('div', { class: 'page-eyebrow' }, 'Business Process Coverage'),
+        h('h1', { class: 'page-title' }, 'Where Oracle 26D changes land, and what protects them'),
+        h('div', { class: 'page-sub' }, 'A single connected view of process impact, governed-scenario coverage, automation readiness, and execution evidence.'),
+      ));
+      mount.appendChild(gapStrip());
+      mount.appendChild(h('div', { class: 'pc-note' }, M.denominatorNote));
+      mount.appendChild(legend());
+
+      const layout = h('div', { class: 'pc-layout', style: 'margin-top:14px' });
+      const tabsRow = h('div', { class: 'pc-mode-tabs' },
+        h('div', { class: 'pc-mode-tab active', 'data-mode': 'map', onclick: (e) => switchMode('map', tabsRow, contentHost) }, 'Process Map'),
+        h('div', { class: 'pc-mode-tab', 'data-mode': 'heatmap', onclick: () => switchMode('heatmap', tabsRow, contentHost) }, 'Coverage Heatmap'),
+        h('div', { class: 'pc-mode-tab', 'data-mode': 'tree', onclick: () => switchMode('tree', tabsRow, contentHost) }, 'Hierarchy / Table'),
+      );
+      const contentHost = h('div', {});
+      const mapCard = h('div', { class: 'card' }, tabsRow, contentHost);
+      const inspectorCard = h('div', { class: 'card', id: 'pc-inspector-panel' });
+
+      layout.appendChild(mapCard);
+      layout.appendChild(inspectorCard);
+      mount.appendChild(layout);
+
+      switchModeTo = (mode) => switchMode(mode, tabsRow, contentHost);
+      switchMode('map', tabsRow, contentHost);
+      // Populated inspector by default — preselect the highest-risk node.
+      renderInspector(M.flow.highestRiskNodeId);
+
+      window.UX1_buildDevStateToggle(document.body, ['Default', 'Loading', 'Empty', 'Error', 'Restricted'], (s) => {
+        if (s === 'Default') return location.reload();
+        contentHost.innerHTML = '';
+        document.getElementById('pc-inspector-panel').innerHTML = '';
+        if (s === 'Loading') contentHost.appendChild(h('div', {}, ...Array.from({length:5}).map(() => h('div', { class: 'skeleton', style: 'height:96px;margin:10px 14px;border-radius:4px' }))));
+        else if (s === 'Empty') contentHost.appendChild(h('div', { class: 'state-panel show' }, h('div', { class: 'icon' }, '◇'), h('div', { class: 't' }, 'No process map for this project yet'), h('div', { class: 'd' }, 'Run a test-generation or impact-analysis job scoped to this project to populate this view.')));
+        else if (s === 'Error') contentHost.appendChild(h('div', { class: 'state-panel show' }, h('div', { class: 't' }, 'Could not load the process graph'), h('div', { class: 'd' }, 'Knowledge Graph query failed. Retry or check server logs.')));
+        else if (s === 'Restricted') contentHost.appendChild(h('div', { class: 'state-panel show' }, h('div', { class: 'icon' }, '🔒'), h('div', { class: 't' }, 'View-only for this project'), h('div', { class: 'd' }, 'Your role can view process coverage but cannot resolve gaps or trigger test generation — that requires Create Job permission.')));
+      });
+    },
+  };
+  window.UX1_init('coverage');
+})();
+</script>
+</body>
+</html>

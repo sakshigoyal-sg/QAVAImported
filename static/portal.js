@@ -293,6 +293,7 @@ function _onAuthSuccess(user, savedKeys, savedProviders) {
   _updateSidebarUser(user);
   _updateSavedKeyBadges();
   _applyFeatureScope(user);
+  if (typeof crvInitNav === 'function') crvInitNav();
   // Feature scoping can change the user's landing page. Initialize the shared
   // product shell only after that navigation so its title/context matches the
   // page that is actually visible on first paint.
@@ -8962,6 +8963,7 @@ async function iaLoadReleaseAssurance() {
     } catch (e) { console.error('[release-assurance]', e); }
   }
   if (!projectId) { card.classList.add('hidden'); return; }
+  window._iaAssuranceProjectId = projectId;
 
   card.classList.remove('hidden');
   const body = document.getElementById('ia-release-assurance-body');
@@ -8972,6 +8974,7 @@ async function iaLoadReleaseAssurance() {
     const d = await res.json();
     // Cached so switching steps re-renders from data already in hand instead
     // of re-fetching the whole assurance payload on every click.
+    window._iaAssuranceData = d;
     window._iaRenderAssurance = () => { body.innerHTML = _iaRenderCycleStages(d); };
     window._iaRenderAssurance();
   } catch (e) {
@@ -9040,6 +9043,54 @@ function iaStartWorkbookRun() {
   if (wb) iaQuickAnalyzeWorkbook(wb.url, wb.file);
 }
 
+// Opens the project's last saved workbook review on the Config Review results
+// page, scrolled to its high-risk decisions. A review run before results were
+// saved is re-run once from the same preloaded workbook (the engine is
+// deterministic), which saves it for next time.
+async function iaOpenConfigReview() {
+  const projectId = window._iaAssuranceProjectId;
+  if (!projectId) { navigateTo('config'); return; }
+  _doNavigate('config-results');
+  document.getElementById('cr-results-state').classList.add('hidden');
+  document.getElementById('cr-error-state').classList.add('hidden');
+  document.getElementById('cr-progress-state').classList.remove('hidden');
+  _crSetProgress(40, 'Opening the latest workbook review...');
+  const show = (data) => {
+    _crResult = data;
+    _crSetProgress(100, 'Complete');
+    _crShowResults(data, 0);
+    const t = document.getElementById('cr-results-time');
+    if (t && data.reviewed_at) t.textContent = new Date(data.reviewed_at * 1000).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' });
+    const hr = document.getElementById('cr-highrisk-box');
+    if (hr && !hr.classList.contains('hidden')) setTimeout(() => hr.scrollIntoView({ behavior: 'smooth', block: 'start' }), 120);
+  };
+  try {
+    const res = await _apiFetch(`/api/copilot/projects/${projectId}/config-workbook-review/latest`);
+    if (res.ok) { show(await res.json()); return; }
+    if (res.status !== 404) throw new Error(`Could not open the workbook review (${res.status})`);
+
+    const summary = (window._iaAssuranceData || {}).config_review || {};
+    const wb = _IA_WORKBOOKS.find(w => w.file === summary.filename);
+    if (!wb) {
+      _crShowError('This workbook review was run before results were saved. Upload the workbook again to see its decisions.');
+      return;
+    }
+    _crSetProgress(65, `Reopening ${wb.name}...`);
+    const blob = await (await fetch(wb.url)).blob();
+    const form = new FormData();
+    form.append('file', new File([blob], wb.file, { type: blob.type }));
+    if (summary.oracle_release) form.append('oracle_release', summary.oracle_release);
+    form.append('generate_tests', 'true');
+    form.append('project_id', String(projectId));
+    const rerun = await _apiFetch('/api/review-config', { method: 'POST', body: form });
+    const data = await rerun.json();
+    if (!rerun.ok || !data.success) throw new Error(data.detail || 'Review failed.');
+    show({ ...data, reviewed_at: Date.now() / 1000 });
+  } catch (e) {
+    _crShowError(e.message || 'Could not open the workbook review.');
+  }
+}
+
 function _iaRenderCycleStages(d) {
   const ia   = d.impact_analysis || {};
   const cr   = d.config_review   || {};
@@ -9094,19 +9145,24 @@ function _iaRenderCycleStages(d) {
   const heroIcon = { fail: RA_I.alert, pass: RA_I.check, blocked: RA_I.clock, neutral: RA_I.clock }[verdict.tone];
 
   // The three real signals behind the verdict, one line each.
+  // Each reason opens the record behind it, same targets as the tiles below.
+  const OPEN_CONFIG = `iaOpenConfigReview()`;
+  const OPEN_RUNS = `navigateTo('automation');automationInit()`;
   const reasons = [];
   reasons.push(ia.available
-    ? { bad: iaBad, text: `${plural(n, 'module')} impacted, ${(risk || 'unrated').toLowerCase()} overall risk` }
+    ? { bad: iaBad, text: `${plural(n, 'module')} impacted, ${(risk || 'unrated').toLowerCase()} overall risk`, go: jobId ? `iaDetailInit('${jobId}')` : '' }
     : { bad: null, text: 'Impact analysis not run yet' });
   reasons.push(cr.available
-    ? { bad: crBad, text: crOpen ? `${plural(crOpen, 'high-risk configuration decision')} still open` : 'No open high-risk configuration decisions' }
+    ? { bad: crBad, text: crOpen ? `${plural(crOpen, 'high-risk configuration decision')} still open` : 'No open high-risk configuration decisions', go: OPEN_CONFIG }
     : { bad: null, text: 'Configuration workbook not cross-checked yet' });
   reasons.push(latest
-    ? { bad: runBad, text: runBad ? `${plural(latest.failed, 'test')} failed in the ${latestLabel.toLowerCase()}` : `${latestLabel} passed ${latest.pass_rate_pct}% of ${latest.executed} tests` }
+    ? { bad: runBad, text: runBad ? `${plural(latest.failed, 'test')} failed in the ${latestLabel.toLowerCase()}` : `${latestLabel} passed ${latest.pass_rate_pct}% of ${latest.executed} tests`, go: OPEN_RUNS }
     : { bad: null, text: 'No regression run recorded for this release yet' });
   const reasonHtml = reasons.map(r => `
     <li class="ra-reason ${r.bad === null ? 'is-idle' : (r.bad ? 'is-bad' : 'is-ok')}">
-      <span class="ra-reason-dot"></span>${escapeHtml(r.text)}</li>`).join('');
+      <span class="ra-reason-dot"></span>${r.go
+        ? `<button type="button" class="ra-reason-link" onclick="${r.go}">${escapeHtml(r.text)}</button>`
+        : escapeHtml(r.text)}</li>`).join('');
 
   const hero = `
     <div class="ra-hero ra-hero-${verdict.tone}">
@@ -9154,7 +9210,7 @@ function _iaRenderCycleStages(d) {
         ? (crOpen ? `complete · ${plural(crOpen, 'high-risk decision')} open` : 'complete · no open high-risk decisions')
         : 'Not cross-checked against this release yet',
       pct: cr.available ? (cr.completeness_score || 0) : null,
-      onClick: cr.available ? `navigateTo('config')` : SCROLL_QUICKSTART,
+      onClick: cr.available ? OPEN_CONFIG : SCROLL_QUICKSTART,
     }),
     _pdKpiCard({
       tone: ia.opt_in_count != null ? 'violet' : 'neutral', icon: RA_I.toggle, label: 'Opt-in changes',
@@ -9162,7 +9218,9 @@ function _iaRenderCycleStages(d) {
       sub: ia.opt_in_count != null
         ? `your team chooses whether to switch on${ia.ai_capabilities_count ? ` · ${ia.ai_capabilities_count} AI capabilities` : ''}`
         : 'Shown once an impact analysis has run',
-      onClick: `whatsNewOpen('${relArg}')`,
+      // The count comes from the linked analysis, so the click opens that
+      // analysis's opt-in list. What's New is Oracle's catalogue, a different list.
+      onClick: jobId ? `iaDetailInit('${jobId}',{tab:'optin'})` : `whatsNewOpen('${relArg}')`,
     }),
   ].join('');
 
@@ -9227,7 +9285,7 @@ function _iaRenderCycleStages(d) {
       { label: 'Remaining', value: Math.max(0, 100 - complete), color: 'var(--hd-track)' },
     ];
     configCard = `
-      <div class="pd-dc ra-card">
+      <div class="pd-dc ra-card pd-clickable" onclick="${OPEN_CONFIG}" role="button" tabindex="0">
         <div class="pd-dc-head"><div class="pd-dc-title">Config book</div>
           <div class="pd-dc-subtitle" title="${escapeHtml(cr.filename || '')}">${escapeHtml(cr.filename || 'Latest workbook review')}</div></div>
         <div class="pd-dc-body">
@@ -10636,7 +10694,7 @@ async function _pdRenderCommandCenter(project) {
   const readiness = total === 0 ? 'No tests yet'
     : (failed > 0 || blocked > 0 ? 'Failures Present'
       : (notRun > 0 ? 'In Progress' : 'Ready'));
-  if (typeof productShellSetEnvironment === 'function') productShellSetEnvironment(pres.environment);
+  if (typeof productShellSetEnvironment === 'function') productShellSetEnvironment(pres.environment, project.id);
 
   headerEl.innerHTML = `
     <div style="display:flex;flex-wrap:wrap;gap:24px;font-size:13px">

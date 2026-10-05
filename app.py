@@ -4579,7 +4579,7 @@ async def review_config_workbook(
             except Exception as _link_err:
                 logger.warning("[ConfigReview] Release-assurance linkage skipped: %s", _link_err)
 
-        return JSONResponse({
+        payload = {
             "success": True,
             "filename": file.filename,
             "module": workbook_data.get("module_detected", "General"),
@@ -4599,7 +4599,21 @@ async def review_config_workbook(
             "version_diff": version_diff,
             "test_impact": test_impact,
             "release_whats_new": release_whats_new,
-        })
+        }
+        if project_id is not None:
+            # Release Assurance's Config book tile reopens this exact review
+            # (its high-risk decisions included), so the full result is kept,
+            # not just the compact summary above.
+            try:
+                if not await _db.get_project_for_user(project_id, current_user):
+                    raise PermissionError(f"project {project_id} not visible to this user")
+                await asyncio.to_thread(
+                    _save_config_workbook_review, project_id,
+                    {**payload, "reviewed_at": time.time()},
+                )
+            except Exception as _save_err:
+                logger.warning("[ConfigReview] Full review not saved: %s", _save_err)
+        return JSONResponse(payload)
 
     except HTTPException:
         raise
@@ -4610,6 +4624,37 @@ async def review_config_workbook(
         _cleanup_file(tmp_path)
         if prev_tmp_path:
             _cleanup_file(prev_tmp_path)
+
+
+_CONFIG_WORKBOOK_REVIEW_DIR = OUTPUT_DIR / "config_workbook_reviews"
+
+
+def _config_workbook_review_path(project_id: int) -> Path:
+    return _CONFIG_WORKBOOK_REVIEW_DIR / f"project_{int(project_id)}_latest.json"
+
+
+def _save_config_workbook_review(project_id: int, payload: dict) -> None:
+    path = _config_workbook_review_path(project_id)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(".tmp")
+    tmp.write_text(json.dumps(payload, default=str))
+    tmp.replace(path)
+
+
+@app.get("/api/copilot/projects/{project_id}/config-workbook-review/latest")
+async def config_workbook_review_latest(project_id: int, current_user: dict = Depends(get_current_user)):
+    """The last config workbook review run against this project, in full — the
+    same payload /api/review-config returned. 404 when none has been saved."""
+    project = await _db.get_project_for_user(project_id, current_user)
+    if not project:
+        raise HTTPException(404, "Not found")
+    path = _config_workbook_review_path(project_id)
+    if not path.exists():
+        raise HTTPException(404, "No saved workbook review for this project")
+    try:
+        return JSONResponse(json.loads(path.read_text()))
+    except (OSError, ValueError) as exc:
+        raise HTTPException(500, f"Saved workbook review could not be read: {exc}")
 
 
 @app.get("/api/config-download")
@@ -5669,12 +5714,17 @@ async def release_cycle_current(
     background_tasks: BackgroundTasks,
     current_user: dict = Depends(get_current_user),
 ):
-    """Get-or-create the cycle for the currently active Oracle release,
-    auto-triggering a real impact-analysis job the first time this project
-    is ready and the release actually has published content — never on a
-    stale ingestion-state flag alone (core.release_cycle.should_auto_analyze).
+    """Get-or-create the cycle for the project's current *verified* Oracle
+    release (core.release_calendar.current_verified_release() — the most
+    recent one Oracle has actually shipped, never the next upcoming one just
+    because its readiness content happens to already be ingested), auto-
+    triggering a real impact-analysis job the first time this project is
+    ready and the release actually has published content — never on a stale
+    ingestion-state flag alone (core.release_cycle.should_auto_analyze).
     Idempotent: a repeated GET while a job is already running or already
-    linked never fires a second one."""
+    linked never fires a second one. The next, not-yet-live release is
+    surfaced separately and read-only via GET .../release-cycles/upcoming —
+    never through this route, so it never gets analyzed as if verified."""
     project = await _db.get_project_for_user(project_id, current_user)
     if not project:
         raise HTTPException(404, "Project not found")
@@ -5682,10 +5732,9 @@ async def release_cycle_current(
         raise _release_cycle_not_available()
 
     from core.release_cycle import get_or_create_cycle, compute_setup_checklist, should_auto_analyze
-    from core.release_calendar import active_release
 
-    release = active_release()["release"]
-    cycle = await get_or_create_cycle(project_id, release)
+    cycle = await get_or_create_cycle(project_id)
+    release = cycle["release"]
     checklist = await compute_setup_checklist(project_id, release)
 
     if checklist["analysis_ready"] and should_auto_analyze(cycle, release):
@@ -5698,6 +5747,12 @@ async def release_cycle_current(
     if cycle.get("impact_job_id"):
         job_row = await _db.get_job_by_id(cycle["impact_job_id"])
         job_status = job_row.get("status") if job_row else None
+        # The trigger flips status to ANALYZING and nothing else clears it, so
+        # without this the card says "Analyzing…" forever once the job ends.
+        if cycle.get("status") == "ANALYZING" and job_status in ("complete", "failed"):
+            cycle = await _db.update_release_cycle(
+                cycle["id"], status="ANALYZED" if job_status == "complete" else "ANALYSIS_FAILED",
+            )
         if job_status == "complete":
             try:
                 loaded = await _load_authorized_completed_impact_job(
@@ -5716,6 +5771,27 @@ async def release_cycle_current(
         "job_status": job_status,
         "suite_preview_count": suite_preview_count,
     }
+
+
+@app.get("/api/copilot/projects/{project_id}/release-cycles/upcoming")
+async def release_cycle_upcoming(
+    project_id: int,
+    current_user: dict = Depends(get_current_user),
+):
+    """Read-only preview of the next Oracle release that hasn't gone live
+    yet (core.release_cycle.get_upcoming_release_preview) — explicitly
+    distinct from .../release-cycles/current's verified-release state.
+    Never reads or writes a project_release_cycles row and never triggers
+    an impact-analysis job; project ownership is still checked since this
+    is a pilot-gated project route like every other one in this family."""
+    project = await _db.get_project_for_user(project_id, current_user)
+    if not project:
+        raise HTTPException(404, "Project not found")
+    if not _release_cycle_enabled(project_id):
+        raise _release_cycle_not_available()
+
+    from core.release_cycle import get_upcoming_release_preview
+    return get_upcoming_release_preview()
 
 
 class ReleaseCycleDatesUpdate(BaseModel):
@@ -5960,6 +6036,110 @@ async def release_cycle_evidence_pack(
         path, filename=Path(path).name,
         media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
     )
+
+
+# ── Configuration Review ─────────────────────────────────────────────────────
+# Deterministic business-unit comparison (core/configuration_review.py). The
+# dataset is a project-scoped file, so a project with no file has no feature:
+# every route 404s for it, the same shape as any missing route.
+
+class ConfigurationReviewRequest(BaseModel):
+    reference: str = Field(..., min_length=1, max_length=40)
+    compare: List[str] = Field(default_factory=list, max_length=50)
+
+
+async def _configuration_review_project(project_id: int, current_user: dict) -> dict:
+    from core import configuration_review as cr
+    project = await _db.get_project_for_user(project_id, current_user)
+    if not project or not cr.has_dataset(project_id):
+        raise HTTPException(404, "Not found")
+    return project
+
+
+def _configuration_review_run(project_id: int, body: ConfigurationReviewRequest) -> dict:
+    from core import configuration_review as cr
+    dataset = cr.load_project_dataset(project_id)
+    try:
+        return cr.analyze(dataset, body.reference.strip(), [c.strip() for c in body.compare])
+    except cr.ReviewError as exc:
+        raise HTTPException(422, str(exc))
+
+
+@app.get("/api/configuration-review/projects")
+async def configuration_review_projects(current_user: dict = Depends(get_current_user)):
+    """The caller's visible projects that have a Configuration Review."""
+    from core import configuration_review as cr
+    projects = await _db.get_visible_projects(current_user)
+    return [{"id": p["id"], "name": p["name"]} for p in projects if cr.has_dataset(p["id"])]
+
+
+@app.get("/api/copilot/projects/{project_id}/configuration-review")
+async def configuration_review_overview(project_id: int, current_user: dict = Depends(get_current_user)):
+    from core import configuration_review as cr
+    project = await _configuration_review_project(project_id, current_user)
+    try:
+        overview = cr.dataset_overview(cr.load_project_dataset(project_id))
+    except cr.ReviewError as exc:
+        raise HTTPException(500, str(exc))
+    return {"project": {"id": project["id"], "name": project["name"]}, **overview}
+
+
+@app.post("/api/copilot/projects/{project_id}/configuration-review/run")
+async def configuration_review_run(
+    project_id: int, body: ConfigurationReviewRequest, current_user: dict = Depends(get_current_user),
+):
+    await _configuration_review_project(project_id, current_user)
+    return _configuration_review_run(project_id, body)
+
+
+@app.post("/api/copilot/projects/{project_id}/configuration-review/export")
+async def configuration_review_export(
+    project_id: int, body: ConfigurationReviewRequest, current_user: dict = Depends(get_current_user),
+):
+    from core import configuration_review as cr
+    project = await _configuration_review_project(project_id, current_user)
+    review = _configuration_review_run(project_id, body)
+    filename = f"ConfigurationReview_{review['reference']['code']}_{datetime.now().strftime('%Y%m%d')}.xlsx"
+    return Response(
+        content=cr.build_report_xlsx(review, project.get("name", "")),
+        media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        headers={"Content-Disposition": f'attachment; filename="{filename}"'},
+    )
+
+
+# ── Feature Adoption ─────────────────────────────────────────────────────────
+# What a release's new features mean for one project. Deterministic, no model
+# call; see core/feature_adoption.py. Any project the caller can see works: its
+# modules_scope drives relevance and an optional implementation profile refines it.
+
+@app.get("/api/feature-adoption/releases")
+async def feature_adoption_releases(current_user: dict = Depends(get_current_user)):
+    from core import feature_adoption as fa
+    return {"releases": fa.list_releases(), "default": fa.default_release()}
+
+
+@app.get("/api/copilot/projects/{project_id}/feature-adoption")
+async def feature_adoption_assessment(
+    project_id: int, release: Optional[str] = None, current_user: dict = Depends(get_current_user),
+):
+    from core import feature_adoption as fa
+    project = await _db.get_project_for_user(project_id, current_user)
+    if not project:
+        raise HTTPException(404, "Not found")
+    code = (release or fa.default_release() or "").strip().upper()
+    try:
+        result = fa.analyze(code, project.get("modules_scope") or [], fa.load_project_profile(project_id))
+    except fa.InvalidRelease as exc:
+        raise HTTPException(422, str(exc))
+    except fa.ReleaseNotFound as exc:
+        raise HTTPException(404, str(exc))
+    except fa.FeatureAdoptionError as exc:
+        raise HTTPException(500, str(exc))
+    return {
+        "project": {"id": project["id"], "name": project["name"], "modules_scope": project.get("modules_scope") or []},
+        "releases": fa.list_releases(),
+        **result,
+    }
 
 
 @app.get("/api/copilot/projects/{project_id}/executions/{run_id}")

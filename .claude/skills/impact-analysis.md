@@ -62,6 +62,23 @@ Fields: file, module, oracle_release, provider, model
 ```
 (Enterprise-provider variant at `POST /enterprise/impact`.)
 
+## Evidence Classification (Wave 3 Packet 1F, ADR-084, added 2026-09-01)
+
+Each finding also gets an additive `evidence` block —
+`resolution_status`/`match_strength`/`applicability_status`/`integration.status`,
+computed by `_classify_finding_evidence()`/`_apply_evidence_classification()` —
+alongside the frozen, unchanged legacy `impact_confidence` field. Several of
+its states (`RESOLVED_CONFIG`, `DIRECT_CONFIG_MATCH`, `CONFIRMED_IMPACT`,
+`NOT_APPLICABLE`, `integration.CUSTOMER_CONFIRMED`) are defined but
+deliberately unreachable today — no governed-configuration-evidence or
+customer-integration-record input exists yet (Option B, deferred). Don't
+assume a finding will ever show those states without checking whether that
+input source has since been built. `RegressionPredictor` is never called
+from this pipeline; `linked_regression_tests` is a static
+`{"available": false, "reason": "PROJECT_SCOPING_REQUIRED"}` stub — see
+`core/regression_predictor.py`/`core/regression_suite_lineage.py` (Wave 3
+Packet 1G) for the real, separately-invoked regression-suite path.
+
 ## Related: Release "What's New" Catalog
 
 `core/release_whats_new.py` is a second, independent consumer of the same

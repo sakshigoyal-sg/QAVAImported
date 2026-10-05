@@ -240,6 +240,82 @@ async def export_project(project_id: int) -> dict:
             }
     print(f"[7] presentation config ({len(presentation)} keys), {len(impact_outputs)} linked impact output(s)")
 
+    # ── Quarterly Release Cycle pilot: project_release_cycles,
+    # release_opt_in_decisions, and (best-effort) the assurance_assessments
+    # sign-off history — added 2026-10-05 after a deploy showed these were
+    # the one piece of "what's showing for this project" the export never
+    # carried (Release Window status, opt-in decisions, sign-off state all
+    # came back empty on a freshly-imported environment even though
+    # everything else matched). suite_id is translated to a portable suite
+    # name via old_suite_id_to_name, same pattern as execution_runs above;
+    # last_suite_run_id is already a portable TEXT value (see
+    # scripts/import_project.py's suite_run_id handling) so it travels as-is. ──
+    release_cycles = []
+    async with _repo.connection(DatabaseDomain.SYSTEM) as conn:
+        conn.row_factory = aiosqlite.Row
+        async with conn.execute(
+            "SELECT * FROM project_release_cycles WHERE project_id=?", (project_id,)
+        ) as cur:
+            cycle_rows = await cur.fetchall()
+        for c in cycle_rows:
+            d = dict(c)
+            confirmed_by_email = await _user_email(user_cache, d["confirmed_by"])
+            async with conn.execute(
+                "SELECT * FROM release_opt_in_decisions WHERE release_cycle_id=? ORDER BY decided_at",
+                (d["id"],),
+            ) as ocur:
+                opt_in_rows = await ocur.fetchall()
+            opt_in_decisions = []
+            for o in opt_in_rows:
+                od = dict(o)
+                decided_by_email = await _user_email(user_cache, od["decided_by"])
+                opt_in_decisions.append({
+                    "feature_id": od["feature_id"], "decision": od["decision"],
+                    "rationale": od["rationale"], "decided_by_email": decided_by_email,
+                    "decided_at": od["decided_at"],
+                })
+            assessment_history = []
+            if d["assessment_id"]:
+                try:
+                    from core.assurance_engine import get_history
+                    # assessment_id in project_release_cycles is the engine's
+                    # own TEXT assessment_id (e.g. "asr-...") — see the
+                    # 2026-09-27 fix note in this session's CLAUDE.md entry
+                    # for the earlier bug where the numeric row id leaked in
+                    # here instead.
+                    rows = await get_history(str(d["assessment_id"]), str(project_id))
+                    for a in rows:
+                        approved_by_email = await _user_email(user_cache, a.get("approved_by"))
+                        created_by_email = await _user_email(user_cache, a.get("created_by"))
+                        assessment_history.append({
+                            "version": a["version"], "status": a["status"],
+                            "organization_id": a.get("organization_id", ""),
+                            "source_job_id": a.get("source_job_id"), "release": a.get("release"),
+                            "citation_tier_summary": a.get("citation_tier_summary") or {},
+                            "override_reason": a.get("override_reason"),
+                            "approved_by_email": approved_by_email, "approved_at": a.get("approved_at"),
+                            "created_by_email": created_by_email, "created_at": a.get("created_at"),
+                            "metadata": a.get("metadata") or {},
+                        })
+                except Exception as exc:
+                    print(f"  (assurance history for {d['assessment_id']} unavailable: {exc} — "
+                          f"best-effort, not fatal to the export)")
+            release_cycles.append({
+                "release": d["release"], "test_pod_date": d["test_pod_date"],
+                "production_date": d["production_date"], "date_source": d["date_source"],
+                "confirmed_by_email": confirmed_by_email, "confirmed_at": d["confirmed_at"],
+                "impact_job_id": d["impact_job_id"],
+                "suite_name": old_suite_id_to_name.get(d["suite_id"]),
+                "last_suite_run_id": d["last_suite_run_id"],
+                "assessment_id": d["assessment_id"],
+                "status": d["status"],
+                "opt_in_decisions": opt_in_decisions,
+                "assessment_history": assessment_history,
+            })
+    print(f"[8] {len(release_cycles)} release cycle(s), "
+          f"{sum(len(c['opt_in_decisions']) for c in release_cycles)} opt-in decision(s), "
+          f"{sum(len(c['assessment_history']) for c in release_cycles)} sign-off version(s)")
+
     import datetime
     return {
         "schema_version": "1.0",
@@ -260,6 +336,7 @@ async def export_project(project_id: int) -> dict:
         "kg_edges": kg_edges,
         "presentation": presentation,
         "impact_outputs": impact_outputs,
+        "release_cycles": release_cycles,
     }
 
 

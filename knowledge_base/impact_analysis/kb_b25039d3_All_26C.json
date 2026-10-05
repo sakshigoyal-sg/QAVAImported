@@ -1,0 +1,1378 @@
+{
+  "kb_id": "b25039d3-195d-4ade-8a23-416ef82e620a",
+  "entry_type": "impact_analysis",
+  "created_at": "2026-09-30T10:23:45.347515+00:00",
+  "source": "auto_save",
+  "oracle_version": "26C",
+  "confidence": 0.85,
+  "verified_by_human": false,
+  "expires_at": "2026-12-29T10:23:45.347520+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "All",
+    "oracle_release": "26C",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "overall_risk": "High"
+  },
+  "keywords": [
+    "26c",
+    "all",
+    "breaking",
+    "deprecated",
+    "expenses",
+    "fbdi \u2013 transfer order import",
+    "general ledger",
+    "inventory management",
+    "order management",
+    "payables",
+    "payroll for canada",
+    "payroll for mexico",
+    "procurement - b2b certificates management",
+    "procurement - supplier qualification workspace",
+    "procurement - supplier registration (tincheck)",
+    "projects - project change order initiation assistant",
+    "projects - project contract validation assistant",
+    "projects - project proposal generation assistant",
+    "rest api \u2013 transfer orders"
+  ],
+  "summary": {
+    "total_impacted_modules": 15,
+    "high_severity_count": 11,
+    "breaking_changes": 1,
+    "elapsed_seconds": 101.5
+  },
+  "impacted_modules": [
+    {
+      "module_name": "General Ledger",
+      "pillar": "Financials",
+      "severity": "High",
+      "severity_justification": "Core accounting impacts revenue contract realignment and period close.",
+      "strategic_impact": "High",
+      "transaction_impact": "High",
+      "financial_impact": "High",
+      "integration_impact": true,
+      "ui_impact": "Medium",
+      "ai_impact": false,
+      "change_type": "Enhancement",
+      "enablement_type": "Auto-enabled",
+      "opt_in_required": false,
+      "regression_risk": true,
+      "regression_risk_reason": "Revenue Contract Realignment affects period close and financial reporting.",
+      "impact_description": "Adds functionality to realign revenue contracts, requiring validation of contract balances and impact on GL entries.",
+      "affected_features": [
+        "Revenue Contract Realignment"
+      ],
+      "key_changes": [
+        "New realignment process",
+        "Updated GL posting rules"
+      ],
+      "effort_estimate": "Medium",
+      "navigation_path": "Navigator > General Ledger > Revenue Management",
+      "source_citation": "https://www.youtube.com/watch?v=xWgRu_HjyWw",
+      "risk_score": 5,
+      "risk_level": "Critical",
+      "risk_score_label": "5/5 \u2014 Critical",
+      "client_relevant": true,
+      "impact_confidence": "CONFIGURATION_DEPENDENT",
+      "source_snippet": "ude, which is a lifesaver that can create thousands of invoracle integration cloudes from shipping data automatically. it handles all the customer payment processing. it also manag",
+      "citation_confidence": 0.56,
+      "citation_tier": "SUPPORTED",
+      "evidence": {
+        "resolution_status": "RESOLVED_MODULE",
+        "match_strength": "PILLAR_SCOPE_MATCH",
+        "applicability_status": "POTENTIAL",
+        "integration": {
+          "status": "REQUIRED_NOT_CONFIRMED",
+          "evidence_source": "",
+          "source_type": ""
+        },
+        "decision_reason": "Pillar 'Finance' overlaps customer scope in: project_selected_modules; the specific module itself is not in the customer's declared scope.",
+        "decision_evidence": [
+          {
+            "source": "user_selected_modules",
+            "checked_value": "Finance",
+            "result": "empty"
+          },
+          {
+            "source": "project_selected_modules",
+            "checked_value": "Finance",
+            "result": "found"
+          },
+          {
+            "source": "workbook_detected_modules",
+            "checked_value": "Finance",
+            "result": "empty"
+          }
+        ],
+        "customer_scope_evidence": {
+          "matched_provenance_sources": [
+            "project_selected_modules"
+          ],
+          "matched_values": [
+            "Finance"
+          ]
+        },
+        "release_feature_label": "Revenue Contract Realignment",
+        "linked_regression_tests": {
+          "available": false,
+          "reason": "PROJECT_SCOPING_REQUIRED"
+        },
+        "linked_coverage_gap_modules": [
+          "Accounting Hub",
+          "Cash Management",
+          "Financial Reporting",
+          "Lease Accounting",
+          "Local Compliance and Reporting",
+          "Payment Processing",
+          "Revenue Management",
+          "Tax Management"
+        ],
+        "needs_scope_review": false
+      }
+    },
+    {
+      "module_name": "Payables",
+      "pillar": "Financials",
+      "severity": "High",
+      "severity_justification": "AI/agentic capability \u2014 automation conflict and governance assessment required",
+      "strategic_impact": "High",
+      "transaction_impact": "High",
+      "financial_impact": "High",
+      "integration_impact": true,
+      "ui_impact": "Medium",
+      "ai_impact": true,
+      "change_type": "New Feature",
+      "enablement_type": "Auto-enabled",
+      "opt_in_required": false,
+      "regression_risk": true,
+      "regression_risk_reason": "Invoice ingestion automation introduces new data extraction paths.",
+      "impact_description": "Introduces Payables Agent that uses generative AI to extract line items from invoices and create payable records automatically.",
+      "affected_features": [
+        "Payables Agent for Invoice Ingestion"
+      ],
+      "key_changes": [
+        "AI extraction of invoice data",
+        "One\u2011click invoice creation"
+      ],
+      "effort_estimate": "High",
+      "navigation_path": "Navigator > Payables > Invoices > Payables Agent",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26c/fins26c/26C-fin-wn-f49574.htm",
+      "risk_score": 5,
+      "risk_level": "Critical",
+      "risk_score_label": "5/5 \u2014 Critical",
+      "client_relevant": false,
+      "impact_confidence": "NOT_APPLICABLE",
+      "source_snippet": "Payables Agent for Invoice Ingestion, Compliance and Control. . The Payables Agent delivers automation and industry best practices across the entire invoice lifecycle, enabling nea",
+      "citation_confidence": 0.74,
+      "citation_tier": "SUPPORTED",
+      "evidence": {
+        "resolution_status": "RESOLVED_MODULE",
+        "match_strength": "PILLAR_SCOPE_MATCH",
+        "applicability_status": "POTENTIAL",
+        "integration": {
+          "status": "REQUIRED_NOT_CONFIRMED",
+          "evidence_source": "",
+          "source_type": ""
+        },
+        "decision_reason": "Pillar 'Finance' overlaps customer scope in: project_selected_modules; the specific module itself is not in the customer's declared scope.",
+        "decision_evidence": [
+          {
+            "source": "user_selected_modules",
+            "checked_value": "Finance",
+            "result": "empty"
+          },
+          {
+            "source": "project_selected_modules",
+            "checked_value": "Finance",
+            "result": "found"
+          },
+          {
+            "source": "workbook_detected_modules",
+            "checked_value": "Finance",
+            "result": "empty"
+          }
+        ],
+        "customer_scope_evidence": {
+          "matched_provenance_sources": [
+            "project_selected_modules"
+          ],
+          "matched_values": [
+            "Finance"
+          ]
+        },
+        "release_feature_label": "Payables Agent for Invoice Ingestion",
+        "linked_regression_tests": {
+          "available": false,
+          "reason": "PROJECT_SCOPING_REQUIRED"
+        },
+        "linked_coverage_gap_modules": [
+          "Accounting Hub",
+          "Cash Management",
+          "Financial Reporting",
+          "Lease Accounting",
+          "Local Compliance and Reporting",
+          "Payment Processing",
+          "Revenue Management",
+          "Tax Management"
+        ],
+        "needs_scope_review": false
+      }
+    },
+    {
+      "module_name": "Expenses",
+      "pillar": "Financials",
+      "severity": "High",
+      "severity_justification": "AI/agentic capability \u2014 automation conflict and governance assessment required",
+      "strategic_impact": "High",
+      "transaction_impact": "High",
+      "financial_impact": "High",
+      "integration_impact": true,
+      "ui_impact": "Medium",
+      "ai_impact": true,
+      "change_type": "Enhancement",
+      "enablement_type": "Auto-enabled",
+      "opt_in_required": false,
+      "regression_risk": true,
+      "regression_risk_reason": "AI\u2011driven validation changes expense line\u2011item acceptance rules.",
+      "impact_description": "Updates the module description for the Expenses Agent, introducing AI\u2011based policy compliance checks during expense entry.",
+      "affected_features": [
+        "Expenses Agent"
+      ],
+      "key_changes": [
+        "AI policy compliance scoring",
+        "Enhanced validation messages"
+      ],
+      "effort_estimate": "Medium",
+      "navigation_path": "Navigator > Expenses > Manage Expenses > Expenses Agent",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26c/fins26c/26C-fin-wn-t75797.htm",
+      "risk_score": 5,
+      "risk_level": "Critical",
+      "risk_score_label": "5/5 \u2014 Critical",
+      "client_relevant": true,
+      "impact_confidence": "CONFIGURATION_DEPENDENT",
+      "source_snippet": "Expenses Agent. . Expenses Agent The Expenses Agent is an AI-driven approach that simplifies expense management into one consistent flow for employees, approvers, auditors, and exp",
+      "citation_confidence": 0.72,
+      "citation_tier": "SUPPORTED",
+      "evidence": {
+        "resolution_status": "RESOLVED_MODULE",
+        "match_strength": "PILLAR_SCOPE_MATCH",
+        "applicability_status": "POTENTIAL",
+        "integration": {
+          "status": "REQUIRED_NOT_CONFIRMED",
+          "evidence_source": "",
+          "source_type": ""
+        },
+        "decision_reason": "Pillar 'Finance' overlaps customer scope in: project_selected_modules; the specific module itself is not in the customer's declared scope.",
+        "decision_evidence": [
+          {
+            "source": "user_selected_modules",
+            "checked_value": "Finance",
+            "result": "empty"
+          },
+          {
+            "source": "project_selected_modules",
+            "checked_value": "Finance",
+            "result": "found"
+          },
+          {
+            "source": "workbook_detected_modules",
+            "checked_value": "Finance",
+            "result": "empty"
+          }
+        ],
+        "customer_scope_evidence": {
+          "matched_provenance_sources": [
+            "project_selected_modules"
+          ],
+          "matched_values": [
+            "Finance"
+          ]
+        },
+        "release_feature_label": "Expenses Agent",
+        "linked_regression_tests": {
+          "available": false,
+          "reason": "PROJECT_SCOPING_REQUIRED"
+        },
+        "linked_coverage_gap_modules": [
+          "Accounting Hub",
+          "Cash Management",
+          "Financial Reporting",
+          "Lease Accounting",
+          "Local Compliance and Reporting",
+          "Payment Processing",
+          "Revenue Management",
+          "Tax Management"
+        ],
+        "needs_scope_review": false
+      }
+    },
+    {
+      "module_name": "Procurement - Supplier Qualification Workspace",
+      "pillar": "Procurement",
+      "severity": "High",
+      "severity_justification": "AI/agentic capability \u2014 automation conflict and governance assessment required",
+      "strategic_impact": "High",
+      "transaction_impact": "Medium",
+      "financial_impact": "Medium",
+      "integration_impact": true,
+      "ui_impact": "Medium",
+      "ai_impact": true,
+      "change_type": "New Feature",
+      "enablement_type": "Auto-enabled",
+      "opt_in_required": false,
+      "regression_risk": true,
+      "regression_risk_reason": "New AI scoring model impacts supplier onboarding and downstream PO creation.",
+      "impact_description": "Introduces an AI\u2011driven Supplier Qualification Management app where users assess and approve supplier qualifications.",
+      "affected_features": [
+        "Supplier Qualification Workspace"
+      ],
+      "key_changes": [
+        "AI risk scoring",
+        "Dedicated qualification work area"
+      ],
+      "effort_estimate": "Medium",
+      "navigation_path": "Navigator > Procurement > Suppliers > Supplier Qualification Workspace",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26c/ssproc26c/26C-procurement-wn-t76091.htm",
+      "risk_score": 5,
+      "risk_level": "Critical",
+      "risk_score_label": "5/5 \u2014 Critical",
+      "client_relevant": true,
+      "impact_confidence": "CONFIGURATION_DEPENDENT",
+      "citation_tier": "INFERRED",
+      "evidence": {
+        "resolution_status": "UNRESOLVED",
+        "match_strength": "NO_MATCH",
+        "applicability_status": "REVIEW_REQUIRED",
+        "integration": {
+          "status": "REQUIRED_NOT_CONFIRMED",
+          "evidence_source": "",
+          "source_type": ""
+        },
+        "decision_reason": "Module text could not be resolved against the governed Oracle module registry.",
+        "decision_evidence": [],
+        "customer_scope_evidence": {
+          "matched_provenance_sources": [],
+          "matched_values": []
+        },
+        "release_feature_label": "Supplier Qualification Workspace",
+        "linked_regression_tests": {
+          "available": false,
+          "reason": "PROJECT_SCOPING_REQUIRED"
+        },
+        "linked_coverage_gap_modules": [],
+        "needs_scope_review": true
+      }
+    },
+    {
+      "module_name": "Procurement - Supplier Registration (TINCheck)",
+      "pillar": "Procurement",
+      "severity": "Medium",
+      "severity_justification": "Enhanced validation of Taxpayer IDs adds external service call.",
+      "strategic_impact": "Medium",
+      "transaction_impact": "Medium",
+      "financial_impact": "Medium",
+      "integration_impact": true,
+      "ui_impact": "Low",
+      "ai_impact": false,
+      "change_type": "Enhancement",
+      "enablement_type": "Auto-enabled",
+      "opt_in_required": false,
+      "regression_risk": true,
+      "regression_risk_reason": "External TINCheck integration may affect supplier onboarding latency.",
+      "impact_description": "Updates the Supplier model to integrate Sovos TINCheck for automated Taxpayer ID validation during registration.",
+      "affected_features": [
+        "Validate Taxpayer ID in Supplier Registration"
+      ],
+      "key_changes": [
+        "Real\u2011time TIN validation",
+        "Error handling for invalid IDs"
+      ],
+      "effort_estimate": "Low",
+      "navigation_path": "Navigator > Procurement > Suppliers > Supplier Registration",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26c/proc26c/26C-procurement-wn-t72932.htm",
+      "risk_score": 5,
+      "risk_level": "Critical",
+      "risk_score_label": "5/5 \u2014 Critical",
+      "client_relevant": true,
+      "impact_confidence": "CONFIGURATION_DEPENDENT",
+      "source_snippet": "up Sourcing Redwood: View Competing Supplier Responses in Supplier Portal None Setup Required Sourcing Selected Sourcing Bug Fixes in This Update Small scale None Supplier Model Re",
+      "citation_confidence": 0.51,
+      "citation_tier": "SUPPORTED",
+      "evidence": {
+        "resolution_status": "UNRESOLVED",
+        "match_strength": "NO_MATCH",
+        "applicability_status": "REVIEW_REQUIRED",
+        "integration": {
+          "status": "REQUIRED_NOT_CONFIRMED",
+          "evidence_source": "",
+          "source_type": ""
+        },
+        "decision_reason": "Module text could not be resolved against the governed Oracle module registry.",
+        "decision_evidence": [],
+        "customer_scope_evidence": {
+          "matched_provenance_sources": [],
+          "matched_values": []
+        },
+        "release_feature_label": "Validate Taxpayer ID in Supplier Registration",
+        "linked_regression_tests": {
+          "available": false,
+          "reason": "PROJECT_SCOPING_REQUIRED"
+        },
+        "linked_coverage_gap_modules": [],
+        "needs_scope_review": true
+      }
+    },
+    {
+      "module_name": "Procurement - B2B Certificates Management",
+      "pillar": "Procurement",
+      "severity": "Medium",
+      "severity_justification": "New Redwood page for digital certificates impacts secure B2B messaging.",
+      "strategic_impact": "Medium",
+      "transaction_impact": "Low",
+      "financial_impact": "Low",
+      "integration_impact": true,
+      "ui_impact": "Medium",
+      "ai_impact": true,
+      "change_type": "New Feature",
+      "enablement_type": "Auto-enabled",
+      "opt_in_required": false,
+      "regression_risk": true,
+      "regression_risk_reason": "Certificate lifecycle changes affect AS2 message flows.",
+      "impact_description": "Adds a Redwood interface for creating, managing, and maintaining digital certificates used for AS2 encryption/decryption of B2B messages.",
+      "affected_features": [
+        "Manage B2B Certificates"
+      ],
+      "key_changes": [
+        "Certificate upload UI",
+        "Certificate revocation workflow"
+      ],
+      "effort_estimate": "Medium",
+      "navigation_path": "Navigator > Procurement > Collaboration > Manage B2B Certificates",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26c/fins26c/26C-fin-wn-f46529.htm",
+      "risk_score": 4,
+      "risk_level": "High",
+      "risk_score_label": "4/5 \u2014 High",
+      "client_relevant": true,
+      "impact_confidence": "CONFIGURATION_DEPENDENT",
+      "source_snippet": "Redwood: Manage B2B Certificates. . You can now use a Redwood page to define, manage, and maintain the digital certificates used to enable encryption and decryption for collaborati",
+      "citation_confidence": 0.71,
+      "citation_tier": "SUPPORTED",
+      "evidence": {
+        "resolution_status": "UNRESOLVED",
+        "match_strength": "NO_MATCH",
+        "applicability_status": "REVIEW_REQUIRED",
+        "integration": {
+          "status": "REQUIRED_NOT_CONFIRMED",
+          "evidence_source": "",
+          "source_type": ""
+        },
+        "decision_reason": "Module text could not be resolved against the governed Oracle module registry.",
+        "decision_evidence": [],
+        "customer_scope_evidence": {
+          "matched_provenance_sources": [],
+          "matched_values": []
+        },
+        "release_feature_label": "Manage B2B Certificates",
+        "linked_regression_tests": {
+          "available": false,
+          "reason": "PROJECT_SCOPING_REQUIRED"
+        },
+        "linked_coverage_gap_modules": [],
+        "needs_scope_review": true
+      }
+    },
+    {
+      "module_name": "Projects - Project Contract Validation Assistant",
+      "pillar": "Projects",
+      "severity": "High",
+      "severity_justification": "AI/agentic capability \u2014 automation conflict and governance assessment required",
+      "strategic_impact": "High",
+      "transaction_impact": "Medium",
+      "financial_impact": "Medium",
+      "integration_impact": true,
+      "ui_impact": "Low",
+      "ai_impact": true,
+      "change_type": "Enhancement",
+      "enablement_type": "Auto-enabled",
+      "opt_in_required": false,
+      "regression_risk": true,
+      "regression_risk_reason": "Updated security may block existing user roles from contract validation.",
+      "impact_description": "Enhances the Project Contract Validation Assistant with revised access requirements, improving governance for contract validation tasks.",
+      "affected_features": [
+        "Project Contract Validation Assistant"
+      ],
+      "key_changes": [
+        "New role\u2011based access policies",
+        "Audit logging of validation actions"
+      ],
+      "effort_estimate": "Low",
+      "navigation_path": "Navigator > Projects > Contracts > Project Contract Validation Assistant",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26c/ppm26c/26C-ppm-wn-f49387.htm",
+      "risk_score": 5,
+      "risk_level": "Critical",
+      "risk_score_label": "5/5 \u2014 Critical",
+      "client_relevant": true,
+      "impact_confidence": "CONFIGURATION_DEPENDENT",
+      "source_snippet": "Project Contract Validation Assistant. . Validate project contracts by checking delivered and custom validation rules, providing resolution details, and enabling corrective action",
+      "citation_confidence": 0.71,
+      "citation_tier": "VERIFIED",
+      "evidence": {
+        "resolution_status": "UNRESOLVED",
+        "match_strength": "NO_MATCH",
+        "applicability_status": "REVIEW_REQUIRED",
+        "integration": {
+          "status": "REQUIRED_NOT_CONFIRMED",
+          "evidence_source": "",
+          "source_type": ""
+        },
+        "decision_reason": "Module text could not be resolved against the governed Oracle module registry.",
+        "decision_evidence": [],
+        "customer_scope_evidence": {
+          "matched_provenance_sources": [],
+          "matched_values": []
+        },
+        "release_feature_label": "Project Contract Validation Assistant",
+        "linked_regression_tests": {
+          "available": false,
+          "reason": "PROJECT_SCOPING_REQUIRED"
+        },
+        "linked_coverage_gap_modules": [],
+        "needs_scope_review": true
+      }
+    },
+    {
+      "module_name": "Projects - Project Change Order Initiation Assistant",
+      "pillar": "Projects",
+      "severity": "High",
+      "severity_justification": "AI/agentic capability \u2014 automation conflict and governance assessment required",
+      "strategic_impact": "High",
+      "transaction_impact": "High",
+      "financial_impact": "High",
+      "integration_impact": true,
+      "ui_impact": "Medium",
+      "ai_impact": true,
+      "change_type": "New Feature",
+      "enablement_type": "Auto-enabled",
+      "opt_in_required": false,
+      "regression_risk": true,
+      "regression_risk_reason": "Automated budget impact extraction may miscalculate cost allocations.",
+      "impact_description": "Generative AI creates a change order from a project issue, automatically extracting budget impacts and updating the project budget.",
+      "affected_features": [
+        "Project Change Order Initiation Assistant"
+      ],
+      "key_changes": [
+        "AI issue parsing",
+        "Automatic budget delta calculation"
+      ],
+      "effort_estimate": "High",
+      "navigation_path": "Navigator > Projects > Change Management > Project Change Order Initiation Assistant",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26c/ppm26c/26C-ppm-wn-f49453.htm",
+      "risk_score": 5,
+      "risk_level": "Critical",
+      "risk_score_label": "5/5 \u2014 Critical",
+      "client_relevant": true,
+      "impact_confidence": "CONFIGURATION_DEPENDENT",
+      "source_snippet": "Project Change Order Initiation Assistant. . Leverage generative AI to create a change order from a project issue. For issues that need a change order, using the information availa",
+      "citation_confidence": 0.76,
+      "citation_tier": "VERIFIED",
+      "evidence": {
+        "resolution_status": "UNRESOLVED",
+        "match_strength": "NO_MATCH",
+        "applicability_status": "REVIEW_REQUIRED",
+        "integration": {
+          "status": "REQUIRED_NOT_CONFIRMED",
+          "evidence_source": "",
+          "source_type": ""
+        },
+        "decision_reason": "Module text could not be resolved against the governed Oracle module registry.",
+        "decision_evidence": [],
+        "customer_scope_evidence": {
+          "matched_provenance_sources": [],
+          "matched_values": []
+        },
+        "release_feature_label": "Project Change Order Initiation Assistant",
+        "linked_regression_tests": {
+          "available": false,
+          "reason": "PROJECT_SCOPING_REQUIRED"
+        },
+        "linked_coverage_gap_modules": [],
+        "needs_scope_review": true
+      }
+    }
+  ],
+  "impacted_configurations": [
+    {
+      "config_area": "ORA_PROJECT_AI_ASSISTANT_ENABLED",
+      "severity": "Medium",
+      "strategic_impact": "High",
+      "description": "Profile option that enables all Project AI assistants (Contract Validation, Change Order Initiation, Proposal Generation).",
+      "action_required": "Navigate to Setup and Maintenance > Manage Profile Options, set ORA_PROJECT_AI_ASSISTANT_ENABLED = Yes.",
+      "module": "Projects",
+      "opt_in_required": false,
+      "navigation_path": "Navigator > Setup and Maintenance > Manage Profile Options",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26c/ppm26c/26C-ppm-wn-t76078.htm",
+      "client_relevant": true,
+      "impact_confidence": "CONFIGURATION_DEPENDENT",
+      "citation_tier": "INFERRED",
+      "evidence": {
+        "resolution_status": "RESOLVED_PILLAR",
+        "match_strength": "NO_MATCH",
+        "applicability_status": "POTENTIAL",
+        "integration": {
+          "status": "NOT_REQUIRED",
+          "evidence_source": "",
+          "source_type": ""
+        },
+        "decision_reason": "No overlap found between this finding's module/pillar and any declared customer scope.",
+        "decision_evidence": [
+          {
+            "source": "user_selected_modules",
+            "checked_value": "Projects",
+            "result": "empty"
+          },
+          {
+            "source": "project_selected_modules",
+            "checked_value": "Projects",
+            "result": "not_found"
+          },
+          {
+            "source": "workbook_detected_modules",
+            "checked_value": "Projects",
+            "result": "empty"
+          }
+        ],
+        "customer_scope_evidence": {
+          "matched_provenance_sources": [],
+          "matched_values": []
+        },
+        "release_feature_label": "ORA_PROJECT_AI_ASSISTANT_ENABLED",
+        "linked_regression_tests": {
+          "available": false,
+          "reason": "PROJECT_SCOPING_REQUIRED"
+        },
+        "linked_coverage_gap_modules": [
+          "Grant Management",
+          "Project Asset Management",
+          "Project Costing",
+          "Project Management"
+        ],
+        "needs_scope_review": false
+      }
+    },
+    {
+      "config_area": "ORA_EXPENSES_AGENT_ENABLED",
+      "severity": "High",
+      "strategic_impact": "High",
+      "description": "Enables the AI\u2011driven Expenses Agent for policy compliance checks.",
+      "action_required": "Setup and Maintenance > Manage Profile Options > set ORA_EXPENSES_AGENT_ENABLED = Yes.",
+      "module": "Financials",
+      "opt_in_required": false,
+      "navigation_path": "Navigator > Setup and Maintenance > Manage Profile Options",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26c/fins26c/26C-fin-wn-t76077.htm",
+      "client_relevant": true,
+      "impact_confidence": "CONFIGURATION_DEPENDENT",
+      "citation_tier": "INFERRED",
+      "evidence": {
+        "resolution_status": "RESOLVED_PILLAR",
+        "match_strength": "PILLAR_SCOPE_MATCH",
+        "applicability_status": "POTENTIAL",
+        "integration": {
+          "status": "NOT_REQUIRED",
+          "evidence_source": "",
+          "source_type": ""
+        },
+        "decision_reason": "Pillar 'Finance' overlaps customer scope in: project_selected_modules; the specific module itself is not in the customer's declared scope.",
+        "decision_evidence": [
+          {
+            "source": "user_selected_modules",
+            "checked_value": "Finance",
+            "result": "empty"
+          },
+          {
+            "source": "project_selected_modules",
+            "checked_value": "Finance",
+            "result": "found"
+          },
+          {
+            "source": "workbook_detected_modules",
+            "checked_value": "Finance",
+            "result": "empty"
+          }
+        ],
+        "customer_scope_evidence": {
+          "matched_provenance_sources": [
+            "project_selected_modules"
+          ],
+          "matched_values": [
+            "Finance"
+          ]
+        },
+        "release_feature_label": "ORA_EXPENSES_AGENT_ENABLED",
+        "linked_regression_tests": {
+          "available": false,
+          "reason": "PROJECT_SCOPING_REQUIRED"
+        },
+        "linked_coverage_gap_modules": [
+          "Accounting Hub",
+          "Cash Management",
+          "Financial Reporting",
+          "Lease Accounting",
+          "Local Compliance and Reporting",
+          "Payment Processing",
+          "Revenue Management",
+          "Tax Management"
+        ],
+        "needs_scope_review": false
+      }
+    },
+    {
+      "config_area": "ORA_FND_RTI_ENCRYPTION",
+      "severity": "Medium",
+      "strategic_impact": "Medium",
+      "description": "Enables the latest encryption method for Real Time Information (RTI) authentication data.",
+      "action_required": "Navigate to Setup and Maintenance > Manage Profile Options, set ORA_FND_RTI_ENCRYPTION to 'Enabled' and run the encryption upgrade job.",
+      "module": "Payroll",
+      "opt_in_required": true,
+      "navigation_path": "Navigator > Setup and Maintenance > Manage Profile Options",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26c/fins26c/26C-fin-wn-t76077.htm",
+      "client_relevant": true,
+      "impact_confidence": "CONFIGURATION_DEPENDENT",
+      "citation_tier": "INFERRED",
+      "evidence": {
+        "resolution_status": "RESOLVED_MODULE",
+        "match_strength": "PILLAR_SCOPE_MATCH",
+        "applicability_status": "POTENTIAL",
+        "integration": {
+          "status": "NOT_REQUIRED",
+          "evidence_source": "",
+          "source_type": ""
+        },
+        "decision_reason": "Pillar 'HCM' overlaps customer scope in: project_selected_modules; the specific module itself is not in the customer's declared scope.",
+        "decision_evidence": [
+          {
+            "source": "user_selected_modules",
+            "checked_value": "HCM",
+            "result": "empty"
+          },
+          {
+            "source": "project_selected_modules",
+            "checked_value": "HCM",
+            "result": "found"
+          },
+          {
+            "source": "workbook_detected_modules",
+            "checked_value": "HCM",
+            "result": "empty"
+          }
+        ],
+        "customer_scope_evidence": {
+          "matched_provenance_sources": [
+            "project_selected_modules"
+          ],
+          "matched_values": [
+            "HCM"
+          ]
+        },
+        "release_feature_label": "ORA_FND_RTI_ENCRYPTION",
+        "linked_regression_tests": {
+          "available": false,
+          "reason": "PROJECT_SCOPING_REQUIRED"
+        },
+        "linked_coverage_gap_modules": [
+          "Absence Management",
+          "Document Records",
+          "Goal Management",
+          "Oracle Me Employee Experience",
+          "Performance Management",
+          "Profile Management"
+        ],
+        "needs_scope_review": false
+      }
+    },
+    {
+      "config_area": "ORA_FND_REDMARK_DEFAULT_UK_PAYROLL",
+      "severity": "Low",
+      "strategic_impact": "Low",
+      "description": "Redwood UI components are enabled by default for UK payroll pages.",
+      "action_required": "No action required; verify that Redwood profile option is set to 'Enabled' in the UK payroll setup.",
+      "module": "Payroll",
+      "opt_in_required": false,
+      "navigation_path": "Navigator > Setup and Maintenance > Manage Profile Options",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/hcm/26c/payr-26c/26C-payroll-wn-f49820.htm",
+      "client_relevant": true,
+      "impact_confidence": "CONFIGURATION_DEPENDENT",
+      "source_snippet": "Redwood Enabled by Default for UK Payroll. . Enhance the user experience by letting users directly access Pension Enrollment and New Starter Declaration Redwood-enabled HCM pages w",
+      "citation_confidence": 0.72,
+      "citation_tier": "SUPPORTED",
+      "evidence": {
+        "resolution_status": "RESOLVED_MODULE",
+        "match_strength": "PILLAR_SCOPE_MATCH",
+        "applicability_status": "POTENTIAL",
+        "integration": {
+          "status": "NOT_REQUIRED",
+          "evidence_source": "",
+          "source_type": ""
+        },
+        "decision_reason": "Pillar 'HCM' overlaps customer scope in: project_selected_modules; the specific module itself is not in the customer's declared scope.",
+        "decision_evidence": [
+          {
+            "source": "user_selected_modules",
+            "checked_value": "HCM",
+            "result": "empty"
+          },
+          {
+            "source": "project_selected_modules",
+            "checked_value": "HCM",
+            "result": "found"
+          },
+          {
+            "source": "workbook_detected_modules",
+            "checked_value": "HCM",
+            "result": "empty"
+          }
+        ],
+        "customer_scope_evidence": {
+          "matched_provenance_sources": [
+            "project_selected_modules"
+          ],
+          "matched_values": [
+            "HCM"
+          ]
+        },
+        "release_feature_label": "ORA_FND_REDMARK_DEFAULT_UK_PAYROLL",
+        "linked_regression_tests": {
+          "available": false,
+          "reason": "PROJECT_SCOPING_REQUIRED"
+        },
+        "linked_coverage_gap_modules": [
+          "Absence Management",
+          "Document Records",
+          "Goal Management",
+          "Oracle Me Employee Experience",
+          "Performance Management",
+          "Profile Management"
+        ],
+        "needs_scope_review": false
+      }
+    }
+  ],
+  "impacted_integrations": [
+    {
+      "integration_name": "/fscmRestApi/resources/11.13.18.05/transferOrders",
+      "severity": "High",
+      "change_type": "Breaking",
+      "strategic_impact": "High",
+      "description": "Header\u2011level descriptive flexfield values are now required in the payload; missing fields cause request failure.",
+      "recommended_action": "Update integration payloads to include the new header\u2011level descriptive flexfield JSON block.",
+      "module": "Procurement",
+      "affected_systems": [
+        "External ERP System",
+        "Custom Middleware"
+      ],
+      "regression_risk": true,
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26c/ssproc26c/26C-procurement-wn-t76091.htm",
+      "client_relevant": true,
+      "impact_confidence": "INTEGRATION",
+      "citation_tier": "INFERRED",
+      "evidence": {
+        "resolution_status": "RESOLVED_PILLAR",
+        "match_strength": "NO_MATCH",
+        "applicability_status": "POTENTIAL",
+        "integration": {
+          "status": "REQUIRED_NOT_CONFIRMED",
+          "evidence_source": "",
+          "source_type": ""
+        },
+        "decision_reason": "No overlap found between this finding's module/pillar and any declared customer scope.",
+        "decision_evidence": [
+          {
+            "source": "user_selected_modules",
+            "checked_value": "Procurement",
+            "result": "empty"
+          },
+          {
+            "source": "project_selected_modules",
+            "checked_value": "Procurement",
+            "result": "not_found"
+          },
+          {
+            "source": "workbook_detected_modules",
+            "checked_value": "Procurement",
+            "result": "empty"
+          }
+        ],
+        "customer_scope_evidence": {
+          "matched_provenance_sources": [],
+          "matched_values": []
+        },
+        "release_feature_label": "/fscmRestApi/resources/11.13.18.05/transferOrders",
+        "linked_regression_tests": {
+          "available": false,
+          "reason": "PROJECT_SCOPING_REQUIRED"
+        },
+        "linked_coverage_gap_modules": [
+          "Contracts",
+          "Procurement Contracts",
+          "Self Service Procurement",
+          "Supplier Management",
+          "Supplier Qualification Management"
+        ],
+        "needs_scope_review": false
+      }
+    },
+    {
+      "integration_name": "Oracle Cloud Fusion Expenses Mobile Apps (iOS/Android)",
+      "severity": "High",
+      "change_type": "Deprecated",
+      "strategic_impact": "High",
+      "description": "The mobile expense applications are retired; any existing integrations or mobile device management references must be removed.",
+      "recommended_action": "Remove all references to the mobile apps from deployment scripts, user training, and device management policies.",
+      "module": "Financials",
+      "affected_systems": [
+        "Mobile Device Management",
+        "Expense Capture Integrations"
+      ],
+      "regression_risk": true,
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26c/fins26c/26C-fin-wn-t76077.htm",
+      "client_relevant": true,
+      "impact_confidence": "INTEGRATION",
+      "citation_tier": "INFERRED",
+      "evidence": {
+        "resolution_status": "RESOLVED_PILLAR",
+        "match_strength": "PILLAR_SCOPE_MATCH",
+        "applicability_status": "POTENTIAL",
+        "integration": {
+          "status": "REQUIRED_NOT_CONFIRMED",
+          "evidence_source": "",
+          "source_type": ""
+        },
+        "decision_reason": "Pillar 'Finance' overlaps customer scope in: project_selected_modules; the specific module itself is not in the customer's declared scope.",
+        "decision_evidence": [
+          {
+            "source": "user_selected_modules",
+            "checked_value": "Finance",
+            "result": "empty"
+          },
+          {
+            "source": "project_selected_modules",
+            "checked_value": "Finance",
+            "result": "found"
+          },
+          {
+            "source": "workbook_detected_modules",
+            "checked_value": "Finance",
+            "result": "empty"
+          }
+        ],
+        "customer_scope_evidence": {
+          "matched_provenance_sources": [
+            "project_selected_modules"
+          ],
+          "matched_values": [
+            "Finance"
+          ]
+        },
+        "release_feature_label": "Oracle Cloud Fusion Expenses Mobile Apps (iOS/Android)",
+        "linked_regression_tests": {
+          "available": false,
+          "reason": "PROJECT_SCOPING_REQUIRED"
+        },
+        "linked_coverage_gap_modules": [
+          "Accounting Hub",
+          "Cash Management",
+          "Financial Reporting",
+          "Lease Accounting",
+          "Local Compliance and Reporting",
+          "Payment Processing",
+          "Revenue Management",
+          "Tax Management"
+        ],
+        "needs_scope_review": false
+      }
+    },
+    {
+      "integration_name": "Payables Agent Invoice Ingestion Service",
+      "severity": "High",
+      "change_type": "New Feature",
+      "strategic_impact": "High",
+      "description": "Introduces a new REST endpoint for AI\u2011driven invoice ingestion; supports PDF upload and returns extracted line items.",
+      "recommended_action": "Implement the new endpoint in AP integration layer and add validation for AI\u2011extracted data.",
+      "module": "Financials",
+      "affected_systems": [
+        "Document Management System",
+        "External AP Automation Tool"
+      ],
+      "regression_risk": true,
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26c/fins26c/26C-fin-wn-f49574.htm",
+      "client_relevant": true,
+      "impact_confidence": "INTEGRATION",
+      "source_snippet": "Payables Agent for Invoice Ingestion, Compliance and Control. . The Payables Agent delivers automation and industry best practices across the entire invoice lifecycle, enabling nea",
+      "citation_confidence": 0.69,
+      "citation_tier": "SUPPORTED",
+      "evidence": {
+        "resolution_status": "RESOLVED_PILLAR",
+        "match_strength": "PILLAR_SCOPE_MATCH",
+        "applicability_status": "POTENTIAL",
+        "integration": {
+          "status": "REQUIRED_NOT_CONFIRMED",
+          "evidence_source": "",
+          "source_type": ""
+        },
+        "decision_reason": "Pillar 'Finance' overlaps customer scope in: project_selected_modules; the specific module itself is not in the customer's declared scope.",
+        "decision_evidence": [
+          {
+            "source": "user_selected_modules",
+            "checked_value": "Finance",
+            "result": "empty"
+          },
+          {
+            "source": "project_selected_modules",
+            "checked_value": "Finance",
+            "result": "found"
+          },
+          {
+            "source": "workbook_detected_modules",
+            "checked_value": "Finance",
+            "result": "empty"
+          }
+        ],
+        "customer_scope_evidence": {
+          "matched_provenance_sources": [
+            "project_selected_modules"
+          ],
+          "matched_values": [
+            "Finance"
+          ]
+        },
+        "release_feature_label": "Payables Agent Invoice Ingestion Service",
+        "linked_regression_tests": {
+          "available": false,
+          "reason": "PROJECT_SCOPING_REQUIRED"
+        },
+        "linked_coverage_gap_modules": [
+          "Accounting Hub",
+          "Cash Management",
+          "Financial Reporting",
+          "Lease Accounting",
+          "Local Compliance and Reporting",
+          "Payment Processing",
+          "Revenue Management",
+          "Tax Management"
+        ],
+        "needs_scope_review": false
+      }
+    },
+    {
+      "integration_name": "/fscmRestApi/resources/transferOrders",
+      "severity": "Medium",
+      "change_type": "Enhanced",
+      "strategic_impact": "Medium",
+      "description": "Header\u2011level descriptive flexfield fields added to the Transfer Orders REST payload; existing integrations must include these fields or ignore them.",
+      "recommended_action": "Update integration mappings to include new flexfield fields; add validation for optional presence.",
+      "module": "Order Management",
+      "affected_systems": [
+        "Oracle Integration Cloud (OIC) flows",
+        "Custom middleware"
+      ],
+      "regression_risk": true,
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26c/inv26c/26C-inventory-wn-t76084.htm",
+      "client_relevant": true,
+      "impact_confidence": "INTEGRATION",
+      "citation_tier": "INFERRED",
+      "evidence": {
+        "resolution_status": "RESOLVED_MODULE",
+        "match_strength": "NO_MATCH",
+        "applicability_status": "POTENTIAL",
+        "integration": {
+          "status": "REQUIRED_NOT_CONFIRMED",
+          "evidence_source": "",
+          "source_type": ""
+        },
+        "decision_reason": "No overlap found between this finding's module/pillar and any declared customer scope.",
+        "decision_evidence": [
+          {
+            "source": "user_selected_modules",
+            "checked_value": "SCM",
+            "result": "empty"
+          },
+          {
+            "source": "project_selected_modules",
+            "checked_value": "SCM",
+            "result": "not_found"
+          },
+          {
+            "source": "workbook_detected_modules",
+            "checked_value": "SCM",
+            "result": "empty"
+          }
+        ],
+        "customer_scope_evidence": {
+          "matched_provenance_sources": [],
+          "matched_values": []
+        },
+        "release_feature_label": "/fscmRestApi/resources/transferOrders",
+        "linked_regression_tests": {
+          "available": false,
+          "reason": "PROJECT_SCOPING_REQUIRED"
+        },
+        "linked_coverage_gap_modules": [
+          "Configure to Order",
+          "Cost Management",
+          "Global Trade Management",
+          "Maintenance",
+          "Product Lifecycle Management",
+          "Sales and Operations Planning",
+          "Supply Chain Collaboration",
+          "Supply Chain Orchestration",
+          "Supply Planning"
+        ],
+        "needs_scope_review": false
+      }
+    },
+    {
+      "integration_name": "Transfer Order Import FBDI Template",
+      "severity": "Medium",
+      "change_type": "Enhanced",
+      "strategic_impact": "Medium",
+      "description": "New columns for header\u2011level descriptive flexfields added; batch load scripts must be updated to populate these columns where required.",
+      "recommended_action": "Modify FBDI load files to include the new flexfield columns; adjust validation rules in the import process.",
+      "module": "Order Management",
+      "affected_systems": [
+        "Data Load Automation",
+        "Third\u2011party ERP interfaces"
+      ],
+      "regression_risk": true,
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26c/proc26c/26C-procurement-wn-t76091.htm",
+      "client_relevant": true,
+      "impact_confidence": "INTEGRATION",
+      "citation_tier": "INFERRED",
+      "evidence": {
+        "resolution_status": "RESOLVED_MODULE",
+        "match_strength": "NO_MATCH",
+        "applicability_status": "POTENTIAL",
+        "integration": {
+          "status": "REQUIRED_NOT_CONFIRMED",
+          "evidence_source": "",
+          "source_type": ""
+        },
+        "decision_reason": "No overlap found between this finding's module/pillar and any declared customer scope.",
+        "decision_evidence": [
+          {
+            "source": "user_selected_modules",
+            "checked_value": "SCM",
+            "result": "empty"
+          },
+          {
+            "source": "project_selected_modules",
+            "checked_value": "SCM",
+            "result": "not_found"
+          },
+          {
+            "source": "workbook_detected_modules",
+            "checked_value": "SCM",
+            "result": "empty"
+          }
+        ],
+        "customer_scope_evidence": {
+          "matched_provenance_sources": [],
+          "matched_values": []
+        },
+        "release_feature_label": "Transfer Order Import FBDI Template",
+        "linked_regression_tests": {
+          "available": false,
+          "reason": "PROJECT_SCOPING_REQUIRED"
+        },
+        "linked_coverage_gap_modules": [
+          "Configure to Order",
+          "Cost Management",
+          "Global Trade Management",
+          "Maintenance",
+          "Product Lifecycle Management",
+          "Sales and Operations Planning",
+          "Supply Chain Collaboration",
+          "Supply Chain Orchestration",
+          "Supply Planning"
+        ],
+        "needs_scope_review": false
+      }
+    }
+  ],
+  "regression_test_areas": [
+    {
+      "area": "Procurement > Supplier Qualification Workspace > AI Risk Scoring",
+      "priority": "P1",
+      "rationale": "New AI risk scoring model affects supplier approval workflow.",
+      "test_scope": "Validate that qualified suppliers receive a risk score, and that the score influences approval decisions.",
+      "test_scenarios": [
+        "Procurement Manager opens a new supplier record, AI assigns a risk score of 85, and the system allows approval only if score <= 90.",
+        "Procurement Manager attempts to approve a supplier with AI risk score 95, system blocks approval and displays warning."
+      ],
+      "estimated_cycles": 2,
+      "module": "Procurement - Supplier Qualification Workspace",
+      "linked_finding": "Procurement - Supplier Qualification Workspace",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26c/ssproc26c/26C-procurement-wn-t76091.htm",
+      "citation_tier": "INFERRED"
+    },
+    {
+      "area": "Financials > Payables > Payables Agent Invoice Ingestion",
+      "priority": "P1",
+      "rationale": "AI extraction of invoice data introduces new processing path.",
+      "test_scope": "Upload a sample invoice PDF and verify line\u2011item extraction accuracy and payable creation.",
+      "test_scenarios": [
+        "AP Clerk uploads invoice PDF via Payables Agent, AI extracts 3 line items totaling $12,345.67, and a payable is created with matching amounts.",
+        "AP Clerk uploads malformed PDF, AI returns error, and system logs the failure without creating a payable."
+      ],
+      "estimated_cycles": 2,
+      "module": "Payables",
+      "linked_finding": "Payables",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26c/fins26c/26C-fin-wn-t76077.htm",
+      "citation_tier": "INFERRED"
+    },
+    {
+      "area": "Projects > Change Order Initiation Assistant > Budget Impact Extraction",
+      "priority": "P1",
+      "rationale": "AI\u2011generated change orders directly modify project budgets.",
+      "test_scope": "Create a project issue, invoke the assistant, and verify correct budget delta applied.",
+      "test_scenarios": [
+        "Project Manager selects issue 'Add new resource', AI suggests $15,000 budget increase, change order is created and project budget reflects new total.",
+        "Project Manager selects issue with no financial impact, AI creates change order with $0 delta, system records change order with no budget change."
+      ],
+      "estimated_cycles": 2,
+      "module": "Projects - Project Change Order Initiation Assistant",
+      "linked_finding": "Projects - Project Change Order Initiation Assistant",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26c/ppm26c/26C-ppm-wn-t76078.htm",
+      "citation_tier": "INFERRED"
+    },
+    {
+      "area": "Financials > General Ledger > Revenue Contract Realignment",
+      "priority": "P2",
+      "rationale": "Realignment impacts GL posting and period close.",
+      "test_scope": "Execute realignment for a set of revenue contracts and verify GL entries and period close status.",
+      "test_scenarios": [
+        "Finance Analyst runs revenue contract realignment, system updates contract balances and creates corresponding GL adjustment entries.",
+        "After realignment, period close proceeds without validation errors."
+      ],
+      "estimated_cycles": 2,
+      "module": "General Ledger",
+      "linked_finding": "General Ledger",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26c/fins26c/26C-fin-wn-t76077.htm",
+      "citation_tier": "INFERRED"
+    },
+    {
+      "area": "HCM > Payroll > Canada Tax Exemption Calculation",
+      "priority": "P1",
+      "rationale": "New dynamic tax exemption logic changes payroll tax amounts.",
+      "test_scope": "Validate payroll runs for employees in each Canadian province with varying exemption scenarios.",
+      "test_scenarios": [
+        "HR Specialist runs payroll for a Quebec employee with full exemption; expected net pay reflects zero provincial tax.",
+        "Payroll Administrator processes a multi\u2011province batch; expected tax amounts match the dynamic exemption matrix."
+      ],
+      "estimated_cycles": 2,
+      "module": "Payroll for Canada",
+      "linked_finding": "Payroll for Canada",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26c/fins26c/26C-fin-wn-t76077.htm",
+      "citation_tier": "INFERRED"
+    },
+    {
+      "area": "HCM > Payroll > Mexico Retroactive Over\u2011payment Recovery",
+      "priority": "P2",
+      "rationale": "Enhancement introduces retroactive processing that can affect prior period balances.",
+      "test_scope": "Execute retroactive payroll runs for absence elements and verify correct recovery amounts.",
+      "test_scenarios": [
+        "Payroll Analyst processes a retroactive run for an employee with an over\u2011paid absence; expected deduction appears in the current period.",
+        "Validate that tax calculations adjust correctly after retroactive recovery."
+      ],
+      "estimated_cycles": 2,
+      "module": "Payroll for Mexico",
+      "linked_finding": "Payroll for Mexico",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26c/fins26c/26C-fin-wn-t76077.htm",
+      "citation_tier": "INFERRED"
+    }
+  ],
+  "recommended_actions": [
+    {
+      "action_id": "RA-001",
+      "title": "Update Payroll Tax Configuration for Canada",
+      "priority": "Immediate",
+      "category": "Configuration",
+      "description": "Review and activate the dynamic tax exemption profile options for each Canadian province. Run a test payroll to confirm correct tax calculations before go\u2011live.",
+      "owner_role": "Oracle Functional Consultant \u2013 Payroll",
+      "effort": "Medium",
+      "due_before_go_live": true,
+      "dependencies": [],
+      "linked_finding": "Payroll for Canada",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/hcm/26c/payr-26c/26C-payroll-wn-t73839.htm",
+      "source_snippet": "Revision History. . Revision History This document will continue to evolve as existing sections change and new information is added. All updates appear in the following table: Date",
+      "citation_confidence": 0.56,
+      "citation_tier": "SUPPORTED"
+    },
+    {
+      "action_id": "RA-002",
+      "title": "Modify Integration Payloads for Transfer Orders",
+      "priority": "Short-Term",
+      "category": "Integration",
+      "description": "Add header\u2011level descriptive flexfield fields to all OIC and custom middleware mappings for the Transfer Orders REST API. Update validation rules and perform end\u2011to\u2011end test runs.",
+      "owner_role": "Technical Architect",
+      "effort": "Medium",
+      "due_before_go_live": true,
+      "dependencies": [
+        "RA-003"
+      ],
+      "linked_finding": "REST API \u2013 Transfer Orders",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26c/inv26c/26C-inventory-wn-f47247.htm",
+      "source_snippet": "Create Transfer Orders with Header Level Descriptive Flexfields. . Use the Oracle Supply Chain Orchestration Supply Requests REST API and the Supply Order Import FBDI template to c",
+      "citation_confidence": 0.67,
+      "citation_tier": "VERIFIED"
+    },
+    {
+      "action_id": "RA-003",
+      "title": "Revise FBDI Load Templates for Transfer Orders",
+      "priority": "Short-Term",
+      "category": "Data Migration",
+      "description": "Update the Transfer Order Import FBDI spreadsheet to include new header flexfield columns. Validate the template against a sandbox environment and document the changes for the data loading team.",
+      "owner_role": "Data Migration Lead",
+      "effort": "Low",
+      "due_before_go_live": true,
+      "dependencies": [],
+      "linked_finding": "FBDI \u2013 Transfer Order Import",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26c/inv26c/26C-inventory-wn-f47247.htm",
+      "source_snippet": "Create Transfer Orders with Header Level Descriptive Flexfields. . Use the Oracle Supply Chain Orchestration Supply Requests REST API and the Supply Order Import FBDI template to c",
+      "citation_confidence": 0.65,
+      "citation_tier": "VERIFIED"
+    },
+    {
+      "action_id": "RA-004",
+      "title": "Address High Impact: General Ledger",
+      "priority": "Immediate",
+      "category": "Training",
+      "description": "High-severity finding in General Ledger: Adds functionality to realign revenue contracts, requiring validation of contract balances and impact on GL entries.\n\nRequired changes:\n\u2022 New realignment process\n\u2022 Updated GL posting rules",
+      "owner_role": "Oracle Financials Consultant",
+      "effort": "Medium",
+      "due_before_go_live": true,
+      "dependencies": [],
+      "linked_finding": "General Ledger",
+      "source_citation": "https://www.youtube.com/watch?v=xWgRu_HjyWw",
+      "source_snippet": "ude, which is a lifesaver that can create thousands of invoracle integration cloudes from shipping data automatically. it handles all the customer payment processing. it also manag",
+      "citation_confidence": 0.56,
+      "citation_tier": "SUPPORTED"
+    },
+    {
+      "action_id": "RA-005",
+      "title": "Address High Impact: Payables",
+      "priority": "Immediate",
+      "category": "Integration",
+      "description": "High-severity finding in Payables: Introduces Payables Agent that uses generative AI to extract line items from invoices and create payable records automatically.\n\nRequired changes:\n\u2022 AI extraction of invoice data\n\u2022 One\u2011click invoice creation",
+      "owner_role": "Oracle Financials Consultant",
+      "effort": "High",
+      "due_before_go_live": true,
+      "dependencies": [],
+      "linked_finding": "Payables",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26c/fins26c/26C-fin-wn-f49574.htm",
+      "source_snippet": "Payables Agent for Invoice Ingestion, Compliance and Control. . The Payables Agent delivers automation and industry best practices across the entire invoice lifecycle, enabling nea",
+      "citation_confidence": 0.75,
+      "citation_tier": "VERIFIED"
+    }
+  ],
+  "executive_summary": "The 26C release introduces high\u2011impact AI assistants in SCM and new dynamic tax exemption logic for Canadian payroll, raising the overall risk to Medium. Critical areas include payroll tax calculations, AI\u2011driven inventory processes, and header\u2011level flexfield extensions that affect multiple integrations. Immediate actions focus on configuring Canadian tax exemptions, updating integration payloads, and revising FBDI templates. Regression testing will require at least five focused test suites covering payroll, AI assistants, and integration changes. With the recommended mitigations in place, the release is deemed go\u2011live ready pending successful validation."
+}

@@ -4,15 +4,24 @@ Use this skill whenever the user asks to run, start, trigger, or schedule the au
 
 ## Agent Modes
 
+**Corrected 2026-09-12 — there is no `--mode` flag; verified against
+`run_agent.py`'s actual `argparse` block.**
+
 ```bash
-# Single full cycle (recommended for testing)
-python3 run_agent.py --mode once
+# Single full cycle (default with no flags — classic pipeline)
+python3 run_agent.py
 
-# Continuous loop (default 30 min interval)
-python3 run_agent.py --mode scheduled --interval 30
+# Continuous loop, N-minute interval
+python3 run_agent.py --schedule 30
 
-# Manager Agent — multi-agent pipeline (USE_NEW_AGENTS=true activates OrchestratorAgent)
-python3 run_agent.py --mode manager
+# Manager Agent pipeline (flag, not a --mode value); USE_NEW_AGENTS=true still
+# controls whether it internally uses OrchestratorAgent + ValidatorAgent
+python3 run_agent.py --manager
+python3 run_agent.py --manager --schedule 30   # scheduled + manager combined
+
+# Other real flags: --status, --report, --ingest-*, --review-config,
+# --impact-analysis, --diff-configs — grep the argparse block for the
+# current full set rather than trusting a fixed list here.
 ```
 
 ## Active Feature Flags (all in .env)
@@ -22,6 +31,9 @@ python3 run_agent.py --mode manager
 | `USE_NEW_AGENTS` | true | Routes to OrchestratorAgent + ValidatorAgent loop |
 | `ENABLE_AI_VALIDATION` | true | Validates LLM outputs before KB write |
 | `ENABLE_REDIS` | true | Hybrid memory (Redis TTL + JSON fallback) |
+
+Verify these three against the live `.env` before relying on them — this
+table drifts per-environment, same caveat CLAUDE.md gives for its own flag table.
 
 ## Agent Pipeline (USE_NEW_AGENTS=false — classic mode)
 

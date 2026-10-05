@@ -331,7 +331,7 @@ def _struct_feature_call_anthropic(user_prompt: str) -> Optional[str]:
         return None
 
 
-def _struct_feature_call_cascade(user_prompt: str) -> Optional[str]:
+def _struct_feature_call_cascade(user_prompt: str, _attempt: int = 1) -> Optional[str]:
     """Fallback: first working provider from the general cascade (skips anthropic,
     already tried). Returns raw text or None.
 
@@ -340,7 +340,17 @@ def _struct_feature_call_cascade(user_prompt: str) -> Optional[str]:
     private base_urls mapping. That private copy (code-review finding,
     2026-07-09) omitted the default_headers create_ai_client sends for
     openrouter, and would have silently drifted from the canonical mapping on
-    the next provider endpoint change."""
+    the next provider endpoint change.
+
+    Backoff-and-retry (2026-10-05 fix): confirmed live on a real 26D ingestion
+    run that once every fallback provider starts 429/402-ing in the same pass
+    (observed for ~111 pages once Groq/OpenRouter rate limits were exhausted
+    mid-run), every subsequent page failed instantly with no recovery chance —
+    silently surfacing as "this page has zero features" to the caller. One
+    retry pass after a real cooldown sleep gives transient 429s a chance to
+    clear; a 402 (no credit) will never succeed on retry, but the delay before
+    it is negligible next to what it buys back for 429s."""
+    saw_rate_limit = False
     try:
         from core.enterprise_provider import get_enterprise_providers
         from core.test_generator import call_ai, create_ai_client
@@ -355,16 +365,35 @@ def _struct_feature_call_cascade(user_prompt: str) -> Optional[str]:
                     logger.info("[ReleaseIngester] Structured extraction via cascade fallback: %s", prov)
                     return raw
             except Exception as exc:
+                if "429" in str(exc):
+                    saw_rate_limit = True
                 logger.debug("[ReleaseIngester] Cascade provider %s failed: %s", prov, exc)
                 continue
     except Exception as exc:
         logger.debug("[ReleaseIngester] Cascade fallback unavailable: %s", exc)
+
+    if saw_rate_limit and _attempt < _CASCADE_MAX_ATTEMPTS:
+        logger.info("[ReleaseIngester] All cascade providers rate-limited — cooling down %ss "
+                    "before retry %d/%d", _CASCADE_BACKOFF_SECONDS, _attempt + 1, _CASCADE_MAX_ATTEMPTS)
+        time.sleep(_CASCADE_BACKOFF_SECONDS)
+        return _struct_feature_call_cascade(user_prompt, _attempt=_attempt + 1)
     return None
 
 
-def _extract_structured_features(text: str, module: str, release: str) -> list[dict]:
+# Sentinel distinguishing "every provider failed" from "the model looked at
+# real page text and genuinely found zero features" — _extract_structured_features
+# used to return [] for both (confirmed live 2026-10-05: 111 of 180 real 26D
+# pages silently lost their extraction result this way once providers started
+# rate-limiting mid-run). Callers must check `is _EXTRACTION_FAILED`, not
+# truthiness, before concluding a page had no features.
+_EXTRACTION_FAILED = object()
+_CASCADE_MAX_ATTEMPTS = 2
+_CASCADE_BACKOFF_SECONDS = 20
+
+
+def _extract_structured_features(text: str, module: str, release: str):
     """Best-effort structured extraction — Claude preferred, provider cascade as
-    fallback. Returns [] only when every provider fails — structural diffing
+    fallback. Returns _EXTRACTION_FAILED (not []) when every provider failed —
     then falls back to the existing text-diff path, it never crashes."""
     if not text.strip():
         return []
@@ -379,13 +408,13 @@ def _extract_structured_features(text: str, module: str, release: str) -> list[d
     if raw is None:
         raw = _struct_feature_call_cascade(user_prompt)
     if not raw:
-        return []
+        return _EXTRACTION_FAILED
 
     try:
         raw = re.sub(r"^```(?:json)?\s*|\s*```$", "", raw.strip())
         records = json.loads(raw)
         if not isinstance(records, list):
-            return []
+            return _EXTRACTION_FAILED
         def _opt_str(val, cap):
             # Preserve null per the grounding rule — do NOT coerce a missing/None
             # field into "" (which would read as "the page said nothing" vs. a real
@@ -420,7 +449,7 @@ def _extract_structured_features(text: str, module: str, release: str) -> list[d
     except Exception as exc:
         logger.debug("[ReleaseIngester] Structured feature extraction failed for %s/%s: %s",
                      module, release, exc)
-        return []
+        return _EXTRACTION_FAILED
 
 
 def _save_structural_features(release: str, module_features: dict[str, list[dict]]) -> None:
@@ -505,6 +534,7 @@ def ingest_release(oracle_release: str, force: bool = False) -> dict:
         "kb_entries_saved": 0,
         "ai_agents_discovered": 0,
         "structured_features_extracted": 0,
+        "extraction_failed_pages": 0,
         "errors": 0,
     }
 
@@ -515,6 +545,12 @@ def ingest_release(oracle_release: str, force: bool = False) -> dict:
     # the 2026-09-29 fix note on _extract_structured_features()/this loop below
     # for why the old per-module approach silently dropped almost everything.
     structural: dict[str, list[dict]] = {}
+    # Pages where _extract_structured_features() returned _EXTRACTION_FAILED
+    # (every provider unavailable, or a parse failure) — NOT the same as a page
+    # the model genuinely read and found zero features on. Surfaced in `stats`
+    # so a caller can target a narrow retry (see retry_failed_extractions())
+    # instead of re-crawling the whole release.
+    extraction_failed: list[dict] = []
 
     # ── Import here to avoid circular deps at module level ──────────────────
     try:
@@ -591,12 +627,20 @@ def ingest_release(oracle_release: str, force: bool = False) -> dict:
             # extraction removes the merge-then-truncate step entirely.
             try:
                 feats = _extract_structured_features(page["text"], module_code, release_upper)
-                if feats:
+                if feats is _EXTRACTION_FAILED:
+                    # Every provider failed (or returned unparseable output) for
+                    # this page — record it for a targeted retry. Must NOT be
+                    # treated as "page had zero features" (see _EXTRACTION_FAILED
+                    # docstring) — doing so silently under-counts real modules.
+                    stats["extraction_failed_pages"] += 1
+                    extraction_failed.append({"url": page_url, "module": module_code})
+                elif feats:
                     structural.setdefault(module_code, []).extend(feats)
                     stats["structured_features_extracted"] = stats.get("structured_features_extracted", 0) + len(feats)
             except Exception as e:
                 logger.warning("[ReleaseIngester] Per-page structured extraction failed for %s: %s", page_url, e)
                 stats["errors"] += 1
+                extraction_failed.append({"url": page_url, "module": module_code})
 
             # Store in ChromaDB
             if _vector_available:
@@ -696,13 +740,103 @@ def ingest_release(oracle_release: str, force: bool = False) -> dict:
     state["last_checked"][release_upper] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
     _save_state(state)
 
+    # Persist the failed-page list to disk (not just in the returned stats)
+    # so retry_failed_extractions() can target exactly these pages later in a
+    # separate process, without re-crawling the whole release. Lives directly
+    # under data/, NOT data/release_features/ — that directory's glob is read
+    # by release_whats_new.list_available_releases() as "one file = one real
+    # release catalog" (confirmed live 2026-10-05: an earlier version of this
+    # fix put the failures file there and it showed up as a fake release code
+    # in the What's New picker).
+    failures_path = (Path(__file__).parent.parent.parent.parent / "data"
+                      / f"_extraction_failures_{release_upper}.json")
+    if extraction_failed:
+        failures_path.write_text(json.dumps({"release": release_upper, "pages": extraction_failed}, indent=2))
+        logger.warning("[ReleaseIngester] %d page(s) had extraction failures (not zero-feature "
+                        "results) — see %s", len(extraction_failed), failures_path.name)
+    elif failures_path.exists():
+        failures_path.unlink()  # a clean force=True re-run supersedes a stale failure list
+    stats["extraction_failed_urls"] = extraction_failed
+
     logger.info(
-        "[ReleaseIngester] %s complete — %d pages, %d chunks, %d KB entries, %d AI agents",
+        "[ReleaseIngester] %s complete — %d pages, %d chunks, %d KB entries, %d AI agents, "
+        "%d structured features, %d pages with extraction failures",
         release_upper, stats["pages_fetched"], stats["chunks_created"],
         stats["kb_entries_saved"], stats["ai_agents_discovered"],
+        stats["structured_features_extracted"], stats["extraction_failed_pages"],
     )
     stats["success"] = True
     return stats
+
+
+def retry_failed_extractions(oracle_release: str) -> dict:
+    """Targeted recovery for the 2026-10-05 rate-limit finding: re-fetch and
+    re-extract ONLY the pages recorded in data/_extraction_failures_{release}.json
+    (written by ingest_release() above), then merge any newly-recovered
+    features into the existing {release}.json in data/release_features/ —
+    never re-crawls pages that already have a real result (success or genuine
+    zero).
+
+    Uses a longer per-call delay than the main crawl (_RETRY_DELAY) since this
+    function only exists because the main crawl's pace already exhausted every
+    fallback provider's rate limit once."""
+    release_upper = oracle_release.strip().upper()
+    failures_path = (Path(__file__).parent.parent.parent.parent / "data"
+                      / f"_extraction_failures_{release_upper}.json")
+    if not failures_path.exists():
+        return {"success": True, "release": release_upper, "retried": 0, "recovered_pages": 0,
+                "still_failed": 0, "note": "no recorded extraction failures for this release"}
+
+    failed = json.loads(failures_path.read_text()).get("pages", [])
+    out_path = (Path(__file__).parent.parent.parent.parent / "data" / "release_features"
+                / f"{release_upper}.json")
+    existing = json.loads(out_path.read_text()) if out_path.exists() else {"modules": {}}
+    module_features: dict[str, list[dict]] = {
+        m: list(feats) for m, feats in existing.get("modules", {}).items()
+    }
+
+    _RETRY_DELAY = 6.0  # seconds between pages — slower than the main crawl's 2s on purpose
+    recovered, still_failed, remaining_failures = 0, 0, []
+    with httpx.Client(timeout=_REQUEST_TIMEOUT) as client:
+        for entry in failed:
+            url, module_code = entry["url"], entry["module"]
+            time.sleep(_RETRY_DELAY)
+            html, final_url = _fetch_with_final_url(url, client)
+            if not html:
+                still_failed += 1
+                remaining_failures.append(entry)
+                continue
+            page = _parse_html(html, final_url)
+            if not page:
+                still_failed += 1
+                remaining_failures.append(entry)
+                continue
+            feats = _extract_structured_features(page["text"], module_code, release_upper)
+            if feats is _EXTRACTION_FAILED:
+                still_failed += 1
+                remaining_failures.append(entry)
+                logger.warning("[ReleaseIngester] Retry still failed for %s", url)
+            elif feats:
+                module_features.setdefault(module_code, []).extend(feats)
+                recovered += len(feats)
+                logger.info("[ReleaseIngester] Retry recovered %d feature(s) from %s", len(feats), url)
+            # feats == [] (genuine zero on retry) needs no further action —
+            # the page is resolved either way, just not added to remaining_failures.
+
+    if module_features:
+        _save_structural_features(release_upper, module_features)
+
+    if remaining_failures:
+        failures_path.write_text(json.dumps({"release": release_upper, "pages": remaining_failures}, indent=2))
+    else:
+        failures_path.unlink(missing_ok=True)
+
+    logger.info("[ReleaseIngester] Retry complete for %s — %d/%d pages recovered features, "
+                "%d still failed", release_upper, recovered, len(failed), still_failed)
+    return {
+        "success": True, "release": release_upper, "retried": len(failed),
+        "recovered_features": recovered, "still_failed": still_failed,
+    }
 
 
 def _save_kb_entries(release: str, module_texts: dict[str, list[str]], agents: list[dict]) -> None:
@@ -793,3 +927,333 @@ def _save_discovered_agents(release: str, agents: list[dict]) -> None:
     combined = existing + new_agents
     out.write_text(json.dumps(combined, indent=2, default=str))
     logger.info("[ReleaseIngester] Saved %d discovered agents for %s → %s", len(new_agents), release, out.name)
+
+
+# ── Structured-register-backed catalog build (2026-10-05) ──────────────────
+#
+# Confirmed live: the external change_register.json — already fully ingested
+# into the portal's own SQLite release_features table via
+# scripts/ingest_release_knowledge.py (see core/release_knowledge.py) — covers
+# ALL FIVE Oracle pillars for 26D (643 rows: 272 HCM, 179 SCM, 132 ERP, 37
+# Industries, 23 cross-pillar). The web-crawl path above only ever had 9
+# configured source URLs spanning 2 of those 5 pillars (ERP + SCM), so no
+# amount of retrying it could have reached full coverage — HCM and Industries
+# were never in scope for it at all. Rather than crawl docs.oracle.com for
+# content the portal already holds locally, build the same data/release_
+# features/{release}.json file catalog directly from the already-ingested
+# register — zero network calls, zero LLM calls, zero duplication.
+#
+# Field mapping (every value traced to a real register column — nothing
+# invented; see the schema-comparison note in CLAUDE.md for the full table):
+#   feature_id      <- change_id (e.g. "26D-F24269") — the same durable key
+#                      already used by the KG producer's CHANGE identity_key
+#                      and the release_features SQLite table; NOT re-derived
+#                      via FeatureTaxonomy (that fuzzy-match path exists for
+#                      web-scraped duplicate detection, not needed here since
+#                      the register already de-dupes real Oracle features).
+#   change_type     <- our_change_nature, mapped onto the file catalog's
+#                      existing enum (new / enhanced / removed — confirmed
+#                      from 26B.json/26C.json, never "deprecated").
+#   description     <- summary (the register's own extracted page summary).
+#   opt_in_required <- "Opt In" appearing in oracle_enablement_classification.
+#   is_ai_related   <- ai_related.
+#   effort/how_to_enable/how_to_use/benefits  <- left null. The register has
+#                      no field stating implementation effort or how-to-enable
+#                      prose in this vocabulary; oracle_impact_classification
+#                      classifies SCALE, not effort, and conflating the two
+#                      would be exactly the kind of fabrication the extension_
+#                      policy forbids. Grouping by module keeps the register's
+#                      own (finer-grained, Oracle-sourced) module names rather
+#                      than forcing them into the crawl path's 5 coarse
+#                      buckets — a disclosed, deliberate change, not a loss.
+_CHANGE_NATURE_TO_TYPE = {
+    "new_functionality":       "new",
+    "functional_enhancement":  "enhanced",
+    "existing_behavior_change": "enhanced",
+    "deprecation_removal":     "removed",
+    "maintenance_technical":   "enhanced",
+    "unclear":                 "enhanced",
+}
+
+
+def build_catalog_from_structured_register(release: str) -> dict:
+    """Build data/release_features/{release}.json directly from the already-
+    ingested release_features SQLite table (core/release_knowledge.py) —
+    no web fetch, no LLM call. Returns the same stats shape ingest_release()
+    does (a subset of its keys) so callers can report before/after counts
+    the same way."""
+    import core.release_knowledge as rk
+
+    release_upper = release.strip().upper()
+    rows = rk.list_release_features_sync(release_upper)
+    if not rows:
+        return {"release": release_upper, "success": False,
+                "error": f"No rows in the release_features table for {release_upper} — "
+                         f"run scripts/ingest_release_knowledge.py --release {release_upper} first."}
+
+    module_features: dict[str, list[dict]] = {}
+    for row in rows:
+        module = (row.get("module") or "Other").strip()
+        # our_change_nature and summary only exist inside full_row_json — the
+        # table's own top-level columns are the classification/taxonomy
+        # fields promoted at ingest time (see core/release_knowledge.py).
+        try:
+            full_row = json.loads(row.get("full_row_json") or "{}")
+        except Exception:
+            full_row = {}
+        nature = full_row.get("our_change_nature", "")
+        enablement = (row.get("oracle_enablement_classification") or "")
+        module_features.setdefault(module, []).append({
+            "feature_name":    row.get("feature_name", ""),
+            "change_type":     _CHANGE_NATURE_TO_TYPE.get(nature, "enhanced"),
+            "description":     full_row.get("summary", ""),
+            "opt_in_required": "Opt In" in enablement,
+            "is_ai_related":   bool(row.get("ai_related")),
+            "effort":          None,
+            "how_to_enable":   None,
+            "how_to_use":      None,
+            "benefits":        None,
+            "feature_id":      row.get("change_id", ""),
+            # Additive, real, sourced fields the web-crawl schema never had —
+            # kept alongside the standard keys rather than overloading them.
+            "pillar":                row.get("pillar", ""),
+            "oracle_impact_classification":     row.get("oracle_impact_classification", ""),
+            "oracle_enablement_classification": enablement,
+            "testing_priority":      row.get("testing_priority", ""),
+            "oracle_reference":      row.get("oracle_reference", ""),
+        })
+
+    payload = {
+        "_meta": {
+            "release": release_upper,
+            "generated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+            "source": "core.release_knowledge.list_release_features_sync "
+                      "(change_register.json, already ingested — no web fetch or LLM call)",
+            "extension_policy": (
+                "Do NOT add or edit effort / how_to_enable / how_to_use / benefits "
+                "from general or training LLM knowledge — the structured register has no "
+                "field in this vocabulary; null is correct here, not a gap to backfill."
+            ),
+        },
+        "modules": module_features,
+    }
+    out_dir = Path(__file__).parent.parent.parent.parent / "data" / "release_features"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    out_path = out_dir / f"{release_upper}.json"
+    out_path.write_text(json.dumps(payload, indent=2))
+
+    total = sum(len(v) for v in module_features.values())
+    logger.info("[ReleaseIngester] Built %s from structured register — %d features across %d modules",
+                out_path.name, total, len(module_features))
+    return {
+        "release": release_upper, "success": True,
+        "total_features": total, "modules": len(module_features),
+        "source_rows": len(rows),
+    }
+
+
+# ── Local-corpus RAG ingestion (2026-10-05) ─────────────────────────────────
+#
+# Confirmed by audit (work/26d_local_corpus_audit.md): the externally-held
+# Oracle_26D_Release_Notes/ markdown corpus is 93.1% real, referenced content
+# (755 of 811 .md files are pointed at by at least one change_register.json
+# row's source_files field) — the remaining 56 are pure navigation/rollup
+# pages (41 "Feature Summary.md" TOC files + 15 thin umbrella cover pages,
+# all read in full during the audit, none contain feature content the
+# register missed). This function embeds ONLY the referenced, de-duplicated
+# set into the existing COLLECTION_ORACLE ChromaDB collection, using the
+# SAME chunk_text()/embed_texts()/upsert_chunks() machinery ingest_release()
+# already uses for web-crawled pages — no network fetch, no LLM call (the
+# local sentence-transformers embedding model needs neither), and no second
+# structured dataset: the change_register.json / release_features SQLite
+# table stays the only source of truth for structured 26D fields (Phase 8).
+def ingest_local_corpus(release: str, corpus_root: str, force: bool = False) -> dict:
+    """Ingest the local, already-downloaded Oracle readiness markdown corpus
+    into COLLECTION_ORACLE, and extend data/discovered_agents_{release}.json
+    via the existing regex-based _extract_ai_agents() — deterministic, no LLM.
+
+    corpus_root: path to the Oracle_26D_Release_Notes-shaped directory (pillar
+    folders at the top level, markdown feature pages at the leaves).
+
+    Excludes (never embedded):
+      - any file not referenced by at least one release_features row's
+        source_files (navigation/TOC/cover pages — see audit above)
+      - duplicate content (same sha256) beyond the first occurrence — the
+        register already aggregates a feature's multiple pillar-listings
+        under one change_id (confirmed: "listed_more_than_once": true rows),
+        so indexing each duplicate separately would just be redundant vectors
+        for the same real content, not additional coverage.
+
+    Idempotent: chunk ids are derived from the file's own content hash, so
+    re-running with unchanged corpus content upserts the same ids (overwrite,
+    not duplicate) rather than growing the collection on every run.
+    """
+    import core.release_knowledge as rk
+
+    release_upper = release.strip().upper()
+    root = Path(corpus_root)
+    if not root.is_dir():
+        return {"success": False, "error": f"corpus_root does not exist or is not a directory: {corpus_root}"}
+
+    # ── Reverse index: relative source path -> [change_id, ...], and
+    # change_id -> {module, pillar, feature_name, oracle_reference} ─────────
+    rows = rk.list_release_features_sync(release_upper)
+    if not rows:
+        return {"success": False,
+                "error": f"No rows in the release_features table for {release_upper} — "
+                         f"the structured register must be ingested first "
+                         f"(scripts/ingest_release_knowledge.py)."}
+
+    path_to_change_ids: dict[str, list[str]] = {}
+    change_id_meta: dict[str, dict] = {}
+    for row in rows:
+        change_id = row.get("change_id", "")
+        change_id_meta[change_id] = {
+            "module": row.get("module", ""),
+            "pillar": row.get("pillar", ""),
+            "feature_name": row.get("feature_name", ""),
+            "oracle_reference": row.get("oracle_reference", ""),
+        }
+        try:
+            full_row = json.loads(row.get("full_row_json") or "{}")
+        except Exception:
+            full_row = {}
+        for raw_path in (full_row.get("source_files") or "").split(";"):
+            p = raw_path.strip()
+            if p:
+                path_to_change_ids.setdefault(p, []).append(change_id)
+
+    stats = {
+        "release": release_upper, "files_total_md": 0, "files_referenced": 0,
+        "files_excluded_unreferenced": 0, "files_duplicate_skipped": 0,
+        "files_embedded": 0, "chunks_created": 0, "chunks_skipped_existing": 0,
+        "agents_discovered_new": 0, "modules_covered": set(), "pillars_covered": set(),
+        "errors": 0,
+    }
+
+    from core.copilot.embeddings import chunk_text, embed_texts, embeddings_available
+    from core.copilot.vector_store import upsert_chunks, COLLECTION_ORACLE, get_collection
+
+    if not embeddings_available():
+        return {"success": False, "error": "No embedding backend available (unexpected — local "
+                                            "sentence-transformers should always be available)."}
+
+    seen_content_hashes: dict[str, str] = {}  # content_hash -> canonical relpath (first occurrence)
+    all_agents: list[dict] = []
+    existing_ids = set()
+    try:
+        col = get_collection(COLLECTION_ORACLE)
+        existing_ids = set(col.get(include=[])["ids"])
+    except Exception:
+        pass
+
+    md_files = sorted(p for p in root.rglob("*.md"))
+    stats["files_total_md"] = len(md_files)
+
+    for path in md_files:
+        relpath = str(path.relative_to(root))
+        change_ids = path_to_change_ids.get(relpath, [])
+        if not change_ids:
+            stats["files_excluded_unreferenced"] += 1
+            continue
+        stats["files_referenced"] += 1
+
+        try:
+            text = path.read_text(encoding="utf-8", errors="replace")
+        except Exception as e:
+            logger.warning("[ReleaseIngester] Could not read local corpus file %s: %s", relpath, e)
+            stats["errors"] += 1
+            continue
+
+        content_hash = hashlib.sha256(text.encode("utf-8")).hexdigest()
+        if content_hash in seen_content_hashes:
+            stats["files_duplicate_skipped"] += 1
+            continue
+        seen_content_hashes[content_hash] = relpath
+
+        primary_meta = change_id_meta.get(change_ids[0], {})
+        module = primary_meta.get("module", "") or "Other"
+        pillar = primary_meta.get("pillar", "")
+        url = primary_meta.get("oracle_reference", "") or f"local://Oracle_26D_Release_Notes/{relpath}"
+        stats["modules_covered"].add(module)
+        if pillar:
+            stats["pillars_covered"].add(pillar)
+
+        # ── Deterministic AI-agent discovery (existing regex extractor —
+        # no LLM) — tagged distinctly from the web-crawl's discoveries so
+        # provenance stays traceable (Phase 7/5). ──────────────────────────
+        try:
+            agents = _extract_ai_agents(text, module, release_upper, url)
+            for ag in agents:
+                ag["discovered_from"] = "release_ingester_local_corpus"
+                ag["source_file"] = relpath
+                ag["feature_ids"] = ",".join(change_ids)
+            all_agents.extend(agents)
+        except Exception as e:
+            logger.debug("[ReleaseIngester] Agent extraction failed for %s: %s", relpath, e)
+
+        # ── Chunk + embed + upsert (same machinery as the web-crawl path) ──
+        try:
+            chunks = chunk_text(text)
+            if not chunks:
+                continue
+            new_chunks = []
+            for i, chunk in enumerate(chunks):
+                chunk_id = f"localcorpus_{release_upper.lower()}_{content_hash[:16]}_{i}"
+                if not force and chunk_id in existing_ids:
+                    stats["chunks_skipped_existing"] += 1
+                    continue
+                new_chunks.append((chunk_id, chunk, i))
+            if not new_chunks:
+                continue
+            embeddings = embed_texts([c for _, c, _ in new_chunks])
+            docs = []
+            for (chunk_id, chunk, i), emb in zip(new_chunks, embeddings):
+                docs.append({
+                    "id": chunk_id,
+                    "embedding": emb,
+                    "text": chunk,
+                    "metadata": {
+                        "url": url,
+                        "title": primary_meta.get("feature_name", "") or path.stem,
+                        "module": module,
+                        "pillar": pillar,
+                        "oracle_release": release_upper,
+                        "content_type": "release_notes",
+                        "source_type": "oracle_readiness_local_corpus",
+                        "feature_ids": ",".join(change_ids),
+                        "source_file": relpath,
+                        "chunk_index": str(i),
+                        "ingested_at": str(int(time.time())),
+                    },
+                })
+            upsert_chunks(COLLECTION_ORACLE, docs)
+            stats["files_embedded"] += 1
+            stats["chunks_created"] += len(docs)
+        except Exception as e:
+            logger.warning("[ReleaseIngester] Local-corpus embedding failed for %s: %s", relpath, e)
+            stats["errors"] += 1
+
+    if all_agents:
+        existing_names = set()
+        agents_path = Path(__file__).parent.parent.parent.parent / "data" / f"discovered_agents_{release_upper}.json"
+        if agents_path.exists():
+            try:
+                existing_names = {a["agent_name"].lower() for a in json.loads(agents_path.read_text())}
+            except Exception:
+                pass
+        new_count_before = len([a for a in all_agents if a["agent_name"].lower() not in existing_names])
+        _save_discovered_agents(release_upper, all_agents)
+        stats["agents_discovered_new"] = new_count_before
+
+    stats["modules_covered"] = sorted(stats["modules_covered"])
+    stats["pillars_covered"] = sorted(stats["pillars_covered"])
+    stats["success"] = True
+    logger.info(
+        "[ReleaseIngester] Local corpus ingestion for %s complete — %d/%d referenced files embedded "
+        "(%d duplicate-skipped, %d unreferenced-excluded), %d chunks, %d new agents, pillars=%s",
+        release_upper, stats["files_embedded"], stats["files_total_md"],
+        stats["files_duplicate_skipped"], stats["files_excluded_unreferenced"],
+        stats["chunks_created"], stats["agents_discovered_new"], stats["pillars_covered"],
+    )
+    return stats

@@ -1,0 +1,205 @@
+{
+  "_meta": {
+    "project_id": 685,
+    "title": "Multi-BU configuration baseline",
+    "extension_policy": "Project-scoped implementation data for project 685. Country rules are simplified product rules, not a statement of every Oracle localization requirement. Add new items or business units here; the engine reads whatever this file contains."
+  },
+  "reference_bu": "US01",
+  "business_units": [
+    {"code": "US01", "name": "US Operations",      "country": "US", "country_name": "United States",  "currency": "USD"},
+    {"code": "DE01", "name": "Germany Operations", "country": "DE", "country_name": "Germany",        "currency": "EUR"},
+    {"code": "UK01", "name": "UK Operations",      "country": "GB", "country_name": "United Kingdom", "currency": "GBP"},
+    {"code": "IN01", "name": "India Operations",   "country": "IN", "country_name": "India",          "currency": "INR"}
+  ],
+  "country_profiles": {
+    "US": {"summary": "USD, US sales tax model"},
+    "DE": {"summary": "EUR, VAT, SEPA payments"},
+    "GB": {"summary": "GBP, VAT, UK payment considerations"},
+    "IN": {"summary": "INR, GST and GSTIN, India payment and logistics documents"}
+  },
+  "comparison_columns": [
+    {"item_id": "F1", "label": "Currency"},
+    {"item_id": "F3", "label": "Tax Configuration"},
+    {"item_id": "F4", "label": "Payment Terms"},
+    {"item_id": "F5", "label": "Invoice Approval"},
+    {"item_id": "P2", "label": "Three-Way Match"}
+  ],
+  "items": [
+    {
+      "id": "F1", "category": "Financials", "name": "Ledger currency",
+      "reference_value": "USD",
+      "why_it_matters": "The ledger currency sets the currency every transaction in the business unit is accounted in.",
+      "country_rules": {
+        "DE": {"expected": ["EUR"], "status": "EXPECTED_DIFFERENCE", "on_violation": "POTENTIAL_ISSUE", "reason": "Germany accounts in EUR."},
+        "GB": {"expected": ["GBP"], "status": "EXPECTED_DIFFERENCE", "on_violation": "POTENTIAL_ISSUE", "reason": "The United Kingdom accounts in GBP."},
+        "IN": {"expected": ["INR"], "status": "EXPECTED_DIFFERENCE", "on_violation": "POTENTIAL_ISSUE", "reason": "India accounts in INR."}
+      },
+      "bu_values": {"US01": "USD", "DE01": "EUR", "UK01": "GBP", "IN01": "INR"}
+    },
+    {
+      "id": "F2", "category": "Financials", "name": "Accounting calendar",
+      "reference_value": "Calendar year (Jan-Dec), 12 periods",
+      "why_it_matters": "The calendar controls period open and close dates and statutory reporting boundaries.",
+      "country_rules": {
+        "IN": {"expected": ["Fiscal year (Apr-Mar), 12 periods"], "status": "EXPECTED_DIFFERENCE", "reason": "India's statutory financial year runs April to March."}
+      },
+      "bu_values": {"US01": "Calendar year (Jan-Dec), 12 periods", "DE01": "Calendar year (Jan-Dec), 12 periods", "UK01": "Calendar year (Jan-Dec), 12 periods", "IN01": "Fiscal year (Apr-Mar), 12 periods"}
+    },
+    {
+      "id": "F3", "category": "Financials", "name": "Tax regime",
+      "reference_value": "US Sales Tax",
+      "why_it_matters": "The tax regime decides how tax is calculated, reported and reclaimed on every transaction.",
+      "country_rules": {
+        "DE": {"expected": ["Germany VAT"], "status": "EXPECTED_DIFFERENCE", "on_violation": "POTENTIAL_ISSUE", "reason": "Germany uses VAT, not the US sales tax model."},
+        "GB": {"expected": ["UK VAT"], "status": "EXPECTED_DIFFERENCE", "on_violation": "POTENTIAL_ISSUE", "reason": "The United Kingdom uses VAT, not the US sales tax model."},
+        "IN": {"expected": ["India GST"], "status": "EXPECTED_DIFFERENCE", "on_violation": "POTENTIAL_ISSUE", "reason": "India uses GST, not the US sales tax model."}
+      },
+      "bu_values": {"US01": "US Sales Tax", "DE01": "Germany VAT", "UK01": "UK VAT", "IN01": "India GST"}
+    },
+    {
+      "id": "F4", "category": "Financials", "name": "Payment terms",
+      "reference_value": "Net 30",
+      "why_it_matters": "Payment terms drive cash flow, supplier relationships and early payment discount eligibility.",
+      "business_rule": {"id": "BR-PAY-TERMS", "text": "Standard supplier payment terms are Net 30 unless an exception is approved.", "enforcement": "standard"},
+      "bu_values": {"US01": "Net 30", "DE01": "Net 90", "UK01": "Net 30", "IN01": "Net 30"},
+      "recommended_action": "Confirm whether the payment terms are an approved business exception."
+    },
+    {
+      "id": "F5", "category": "Financials", "name": "Invoice approval",
+      "reference_value": "Enabled",
+      "why_it_matters": "Without invoice approval, supplier invoices can be paid without an independent check.",
+      "business_rule": {"id": "BR-INV-APPROVAL", "text": "Invoice approval must be enabled in every business unit.", "enforcement": "control"},
+      "bu_values": {"US01": "Enabled", "DE01": "Enabled", "UK01": "Enabled", "IN01": "Disabled"},
+      "recommended_action": "Review invoice approval configuration and confirm whether the deviation is intentional."
+    },
+    {
+      "id": "F6", "category": "Financials", "name": "Primary payment method",
+      "reference_value": "ACH",
+      "required": true,
+      "why_it_matters": "A business unit with no payment method configured cannot pay supplier invoices.",
+      "country_rules": {
+        "DE": {"expected": ["SEPA Credit Transfer"], "status": "EXPECTED_DIFFERENCE", "reason": "Euro payments in Germany are made through SEPA."},
+        "IN": {"expected": ["NEFT / RTGS"], "status": "EXPECTED_DIFFERENCE", "reason": "Domestic bank transfers in India run on NEFT and RTGS."}
+      },
+      "bu_values": {"US01": "ACH", "DE01": "SEPA Credit Transfer", "UK01": null, "IN01": "NEFT / RTGS"},
+      "recommended_action": "Review payment method setup and add the required payment method."
+    },
+    {
+      "id": "P1", "category": "Procurement", "name": "Purchase order approval",
+      "reference_value": "Enabled",
+      "why_it_matters": "PO approval enforces spending authority before commitments are made to suppliers.",
+      "business_rule": {"id": "BR-PO-APPROVAL", "text": "Purchase order approval must be enabled in every business unit.", "enforcement": "control"},
+      "bu_values": {"US01": "Enabled", "DE01": "Enabled", "UK01": "Enabled", "IN01": "Enabled"}
+    },
+    {
+      "id": "P2", "category": "Procurement", "name": "Three-way match",
+      "reference_value": "Required",
+      "why_it_matters": "Three-way match ties payment to what was ordered and received, and is a core procure-to-pay control.",
+      "business_rule": {"id": "BR-3WAY", "text": "Three-way match is required for all goods purchases.", "enforcement": "control"},
+      "bu_values": {"US01": "Required", "DE01": "Required", "UK01": "Disabled", "IN01": "Required"},
+      "recommended_action": "Review procurement matching configuration and confirm whether the deviation is intentional."
+    },
+    {
+      "id": "P3", "category": "Procurement", "name": "Supplier duplicate check",
+      "reference_value": "Enabled",
+      "why_it_matters": "Duplicate supplier records lead to duplicate and misdirected payments.",
+      "business_rule": {"id": "BR-SUP-DUP", "text": "Supplier duplicate check must be enabled in every business unit.", "enforcement": "control"},
+      "bu_values": {"US01": "Enabled", "DE01": "Enabled", "UK01": "Enabled", "IN01": "Disabled"},
+      "recommended_action": "Re-enable the duplicate check, or record the approved reason it is off."
+    },
+    {
+      "id": "P4", "category": "Procurement", "name": "Invoice price tolerance",
+      "reference_value": "2%",
+      "why_it_matters": "Tolerance sets how far an invoice price can drift from the PO before it is held.",
+      "business_rule": {"id": "BR-PRICE-TOL", "text": "Invoice price tolerance is 2% unless an exception is approved.", "enforcement": "standard"},
+      "approved_exceptions": [
+        {"id": "EX-2026-017", "bu": "DE01", "value": "5%", "reason": "Approved variance for contract manufacturing suppliers with indexed pricing.", "approved_by": "Finance Controller", "approved_on": "2026-03-12"}
+      ],
+      "bu_values": {"US01": "2%", "DE01": "5%", "UK01": "10%", "IN01": "2%"},
+      "recommended_action": "Confirm whether the tolerance is an approved business exception."
+    },
+    {
+      "id": "P5", "category": "Supply Chain", "name": "Receipt routing",
+      "reference_value": "Standard receipt",
+      "why_it_matters": "Receipt routing decides whether goods are inspected before they are available to the business.",
+      "bu_values": {"US01": "Standard receipt", "DE01": "Standard receipt", "UK01": "Standard receipt", "IN01": "Inspection required"},
+      "recommended_action": "Confirm whether inspection routing is intended for this business unit."
+    },
+    {
+      "id": "O1", "category": "Order Management", "name": "Order approval",
+      "reference_value": "Enabled",
+      "why_it_matters": "Order approval controls which sales orders can be booked without review.",
+      "business_rule": {"id": "BR-ORDER-APPROVAL", "text": "Order approval is enabled for orders above the approval threshold.", "enforcement": "standard"},
+      "bu_values": {"US01": "Enabled", "DE01": "Enabled", "UK01": "Threshold-based", "IN01": "Enabled"},
+      "recommended_action": "Confirm that the threshold-based approval is intended."
+    },
+    {
+      "id": "O2", "category": "Order Management", "name": "Customer credit hold",
+      "reference_value": "Automatic",
+      "why_it_matters": "Credit holds limit exposure to customers who are over their credit limit.",
+      "business_rule": {"id": "BR-CREDIT-HOLD", "text": "Credit holds are applied automatically when a customer exceeds their limit.", "enforcement": "standard"},
+      "bu_values": {"US01": "Automatic", "DE01": "Manual release", "UK01": "Automatic", "IN01": "Automatic"},
+      "recommended_action": "Confirm whether manual release of credit holds is an approved practice."
+    },
+    {
+      "id": "S1", "category": "Supply Chain", "name": "Shipping documents",
+      "reference_value": "Packing slip",
+      "why_it_matters": "Shipping documents are required for goods to move and clear legally.",
+      "country_rules": {
+        "IN": {"expected": ["Packing slip + e-Way bill"], "status": "EXPECTED_DIFFERENCE", "reason": "Goods movement in India requires an e-Way bill."}
+      },
+      "bu_values": {"US01": "Packing slip", "DE01": "Packing slip", "UK01": "Packing slip", "IN01": "Packing slip + e-Way bill"}
+    },
+    {
+      "id": "H1", "category": "HCM / Common", "name": "Legal entity relationship",
+      "reference_value": "Linked to 1 legal entity",
+      "why_it_matters": "The legal entity link decides which statutory entity owns the business unit's transactions.",
+      "bu_values": {"US01": "Linked to 1 legal entity", "DE01": "Linked to 1 legal entity", "UK01": "Linked to 1 legal entity", "IN01": "Linked to 2 legal entities"},
+      "recommended_action": "Confirm that the second legal entity link is intended."
+    },
+    {
+      "id": "H2", "category": "HCM / Common", "name": "Country localization",
+      "reference_value": "United States",
+      "why_it_matters": "The localization setting turns on country-specific statutory behavior.",
+      "country_rules": {
+        "DE": {"expected": ["Germany"], "status": "CONFIGURED_CORRECTLY", "reason": "The localization matches the business unit's country."},
+        "GB": {"expected": ["United Kingdom"], "status": "CONFIGURED_CORRECTLY", "reason": "The localization matches the business unit's country."},
+        "IN": {"expected": ["India"], "status": "CONFIGURED_CORRECTLY", "reason": "The localization matches the business unit's country."}
+      },
+      "bu_values": {"US01": "United States", "DE01": "Germany", "UK01": "United Kingdom", "IN01": "India"}
+    },
+    {
+      "id": "T1", "category": "Financials", "name": "GSTIN registration",
+      "reference_value": "Not applicable",
+      "applies_to_countries": ["IN"],
+      "required": true,
+      "why_it_matters": "A GSTIN is required to charge and reclaim GST in India.",
+      "country_rules": {
+        "IN": {"expected": ["Configured"], "status": "CONFIGURED_CORRECTLY", "reason": "India-specific tax registration information is present as expected."}
+      },
+      "bu_values": {"IN01": "Configured"}
+    },
+    {
+      "id": "T2", "category": "Financials", "name": "VAT registration number",
+      "reference_value": "Not applicable",
+      "applies_to_countries": ["DE", "GB"],
+      "required": true,
+      "why_it_matters": "A VAT registration number is needed to issue compliant invoices and reclaim VAT.",
+      "country_rules": {
+        "DE": {"expected": ["Configured"], "status": "CONFIGURED_CORRECTLY", "reason": "A VAT registration is present, as expected for Germany."},
+        "GB": {"expected": ["Configured"], "status": "CONFIGURED_CORRECTLY", "reason": "A VAT registration is present, as expected for the United Kingdom."}
+      },
+      "bu_values": {"DE01": "Configured", "UK01": "Configured"}
+    },
+    {
+      "id": "T3", "category": "Financials", "name": "E-invoicing registration",
+      "reference_value": "Not applicable",
+      "applies_to_countries": ["IN"],
+      "why_it_matters": "E-invoicing registration is needed once turnover passes the statutory threshold.",
+      "country_rules": {
+        "IN": {"expected": ["Registered"], "status": "CONFIGURED_CORRECTLY", "reason": "E-invoicing registration is in place."}
+      },
+      "bu_values": {}
+    }
+  ]
+}

@@ -1,0 +1,244 @@
+{
+  "scope_note": "Corpus contains both .md (811) and .png (2262) files plus 2 .DS_Store noise files (3075 total). All feature/content analysis below is scoped to the 811 .md files, since change_register.json source_files only ever references .md paths (plus 54 entries marked as summary-row-only with no backing file).",
+  "total_files": 3075,
+  "total_md_files": 811,
+  "total_png_files": 2262,
+  "ds_store_files": [
+    ".DS_Store",
+    "Enterprise Resource Planning/.DS_Store"
+  ],
+  "files_by_pillar": {
+    "Human Capital Management": 272,
+    "Enterprise Resource Planning": 170,
+    "Industries": 62,
+    "Supply Chain Manufacturing": 307
+  },
+  "files_by_pillar_all_types_incl_png": {
+    "Human Capital Management": 615,
+    "Enterprise Resource Planning": 687,
+    "Industries": 108,
+    "Supply Chain Manufacturing": 1663
+  },
+  "feature_summary_files_count": 41,
+  "specific_feature_files_count": 770,
+  "duplicate_groups": [
+    {
+      "hash": "cbe69d92a30faff87520a551126965164d16c37b204461f5dc95002314601951",
+      "count": 3,
+      "paths": [
+        "Human Capital Management/Common Technologies and User Experi/Common Technologies and User Experi/Reporting and Analytics/Whats notable and different in Orac.md",
+        "Industries/Public Sector - Common Technologies/Common Technologies and User Experi/Reporting and Analytics/Whats notable and different in Orac.md",
+        "Supply Chain Manufacturing/Common Technologies and User Experi/Common Technologies and User Experi/Reporting and Analytics/Whats notable and different in Orac.md"
+      ]
+    },
+    {
+      "hash": "edd58b8a6112f4eedefc81f17758c5e5c21c4665898f4b3bf1177431dfd6bdc9",
+      "count": 3,
+      "paths": [
+        "Human Capital Management/Common Technologies and User Experi/Common Technologies and User Experi/Reporting and Analytics/Deprecated and new BI view objects.md",
+        "Industries/Public Sector - Common Technologies/Common Technologies and User Experi/Reporting and Analytics/Deprecated and new BI view objects.md",
+        "Supply Chain Manufacturing/Common Technologies and User Experi/Common Technologies and User Experi/Reporting and Analytics/Deprecated and new BI view objects.md"
+      ]
+    },
+    {
+      "hash": "2376f9f50499727c0c134a0e340f031b0135fee43aee701b67e24d9d39792b15",
+      "count": 3,
+      "paths": [
+        "Human Capital Management/Common Technologies and User Experi/Common Technologies and User Experi/AI Agent Studio/Test and validate AI Agent Studio w.md",
+        "Industries/Public Sector - Common Technologies/Common Technologies and User Experi/AI Agent Studio/Test and validate AI Agent Studio w.md",
+        "Supply Chain Manufacturing/Common Technologies and User Experi/Common Technologies and User Experi/AI Agent Studio/Test and validate AI Agent Studio w.md"
+      ]
+    },
+    {
+      "hash": "73dfe60b0db7eec5f8d6be562df6c3b004501f5a5a4fa6bf0f48de01300f69ea",
+      "count": 3,
+      "paths": [
+        "Human Capital Management/Common Technologies and User Experi/Common Technologies and User Experi/AI Agent Studio/Configure models and manage model l.md",
+        "Industries/Public Sector - Common Technologies/Common Technologies and User Experi/AI Agent Studio/Configure models and manage model l.md",
+        "Supply Chain Manufacturing/Common Technologies and User Experi/Common Technologies and User Experi/AI Agent Studio/Configure models and manage model l.md"
+      ]
+    },
+    {
+      "hash": "326f4e019c1af373ae3baf88728b720b079ddf7070edf1189c39f3951719a8e0",
+      "count": 3,
+      "paths": [
+        "Human Capital Management/Common Technologies and User Experi/Common Technologies and User Experi/AI Agent Studio/Integrate AI Agent Studio applicati.md",
+        "Industries/Public Sector - Common Technologies/Common Technologies and User Experi/AI Agent Studio/Integrate AI Agent Studio applicati.md",
+        "Supply Chain Manufacturing/Common Technologies and User Experi/Common Technologies and User Experi/AI Agent Studio/Integrate AI Agent Studio applicati.md"
+      ]
+    },
+    {
+      "hash": "096c1bd9d13832e7c4c18fbffc4c4dd206fcaf34130f09ff03e693719aa58378",
+      "count": 3,
+      "paths": [
+        "Human Capital Management/Common Technologies and User Experi/Common Technologies and User Experi/Configuration and Extensibility/Contextual announcement banner on R.md",
+        "Industries/Public Sector - Common Technologies/Common Technologies and User Experi/Configuration and Extensibility/Contextual announcement banner on R.md",
+        "Supply Chain Manufacturing/Common Technologies and User Experi/Common Technologies and User Experi/Configuration and Extensibility/Contextual announcement banner on R.md"
+      ]
+    },
+    {
+      "hash": "cc76185610f7d93f6e7b26640deadd0962cbc3814b65cdd15e9799419b498e5f",
+      "count": 3,
+      "paths": [
+        "Human Capital Management/Common Technologies and User Experi/Common Technologies and User Experi/Configuration and Extensibility/Redwood appearance editor Override.md",
+        "Industries/Public Sector - Common Technologies/Common Technologies and User Experi/Configuration and Extensibility/Redwood appearance editor Override.md",
+        "Supply Chain Manufacturing/Common Technologies and User Experi/Common Technologies and User Experi/Configuration and Extensibility/Redwood appearance editor Override.md"
+      ]
+    },
+    {
+      "hash": "99c9094d8a4507f351ceb37630a67b725c9531fef71d91fbc354583ab1eb2c03",
+      "count": 3,
+      "paths": [
+        "Human Capital Management/Common Technologies and User Experi/Common Technologies and User Experi/Applications Security/Multifactor authentication MFA.md",
+        "Industries/Public Sector - Common Technologies/Common Technologies and User Experi/Applications Security/Multifactor authentication MFA.md",
+        "Supply Chain Manufacturing/Common Technologies and User Experi/Common Technologies and User Experi/Applications Security/Multifactor authentication MFA.md"
+      ]
+    },
+    {
+      "hash": "1bb6f07062816b722d97b561ecf05295b8c20cff9df912159954795d3c51282a",
+      "count": 3,
+      "paths": [
+        "Human Capital Management/Common Technologies and User Experi/Common Technologies and User Experi/User Experience/Oracle ADF Desktop Integration add-.md",
+        "Industries/Public Sector - Common Technologies/Common Technologies and User Experi/User Experience/Oracle ADF Desktop Integration add-.md",
+        "Supply Chain Manufacturing/Common Technologies and User Experi/Common Technologies and User Experi/User Experience/Oracle ADF Desktop Integration add-.md"
+      ]
+    },
+    {
+      "hash": "b951163d812454e83fa73ecfaeb31f7cea339d3850468ef222438d8889bc370f",
+      "count": 3,
+      "paths": [
+        "Human Capital Management/Common Technologies and User Experi/Common Technologies and User Experi/User Experience/Record issues on Redwood pages.md",
+        "Industries/Public Sector - Common Technologies/Common Technologies and User Experi/User Experience/Record issues on Redwood pages.md",
+        "Supply Chain Manufacturing/Common Technologies and User Experi/Common Technologies and User Experi/User Experience/Record issues on Redwood pages.md"
+      ]
+    },
+    {
+      "hash": "0dc4604b51dea003949fc7251c9625d9396f8a87817b843993912c220ec28b6e",
+      "count": 3,
+      "paths": [
+        "Human Capital Management/Common Technologies and User Experi/Common Technologies and User Experi/User Experience/Changes in Oracle Fusion Cloud Appl.md",
+        "Industries/Public Sector - Common Technologies/Common Technologies and User Experi/User Experience/Changes in Oracle Fusion Cloud Appl.md",
+        "Supply Chain Manufacturing/Common Technologies and User Experi/Common Technologies and User Experi/User Experience/Changes in Oracle Fusion Cloud Appl.md"
+      ]
+    },
+    {
+      "hash": "5aa1d16c0eb65dff3ae2a5d4f3a460a156a1bfaf062f4226d8e850fc9d3e55dd",
+      "count": 2,
+      "paths": [
+        "Human Capital Management/Common Technologies and User Experi/Feature Summary.md",
+        "Industries/Public Sector - Common Technologies/Feature Summary.md"
+      ]
+    },
+    {
+      "hash": "6e76a887289e489c3a1ebb4cecec874b6fcc4aedc71b2af6360073819d69cf61",
+      "count": 2,
+      "paths": [
+        "Human Capital Management/Common Technologies and User Experi/Common Technologies and User Experi/AI Agent Studio/Configure an AI guidance node in a.md",
+        "Industries/Public Sector - Common Technologies/Common Technologies and User Experi/AI Agent Studio/Configure an AI guidance node in a.md"
+      ]
+    },
+    {
+      "hash": "0ccefbaa513eda747d6e9ba14dd6fd95c31b709106518c6ce974c115294f9c97",
+      "count": 2,
+      "paths": [
+        "Human Capital Management/Common Technologies and User Experi/Common Technologies and User Experi/AI Agent Studio/Add instruction guardrails to LLM n.md",
+        "Industries/Public Sector - Common Technologies/Common Technologies and User Experi/AI Agent Studio/Add instruction guardrails to LLM n.md"
+      ]
+    },
+    {
+      "hash": "dddd697f4816389c70d91aae8273cafac54717a46e1d20feff4bcafa03d3925b",
+      "count": 2,
+      "paths": [
+        "Human Capital Management/Common Technologies and User Experi/Common Technologies and User Experi/AI Agent Studio/Manage AI unit budget consumption a.md",
+        "Industries/Public Sector - Common Technologies/Common Technologies and User Experi/AI Agent Studio/Manage AI unit budget consumption a.md"
+      ]
+    }
+  ],
+  "duplicate_groups_total_count": 15,
+  "files_involved_in_duplication": 41,
+  "referenced_file_count": 755,
+  "unreferenced_file_count": 56,
+  "unreferenced_feature_summary_count": 41,
+  "unreferenced_non_feature_summary_count": 15,
+  "unreferenced_sample": [
+    {
+      "path": "Enterprise Resource Planning/Risk Management Redwood Whats New 2/Risk Management Redwood.md",
+      "characterization": "Module title/cover page only (240 bytes): title, source link, product name, release tag -- no feature prose."
+    },
+    {
+      "path": "Human Capital Management/Help Desk Whats New 26D/Help Desk/Help Desk Request Management.md",
+      "characterization": "Module title/cover page only (228 bytes): title + source link + product tag, no actual feature description."
+    },
+    {
+      "path": "Human Capital Management/Help Desk Whats New 26D/Help Desk/Help Desk Self-Service.md",
+      "characterization": "Module title/cover page only (216 bytes), same pattern as sibling Help Desk files."
+    },
+    {
+      "path": "Human Capital Management/Help Desk Whats New 26D/Help Desk/Visual Builder.md",
+      "characterization": "Module title/cover page only (200 bytes) -- the smallest file in the whole corpus."
+    },
+    {
+      "path": "Human Capital Management/Learning and Development Whats New/Learning and Development/Learning Experience and Management/Learners.md",
+      "characterization": "Module/section title page only (206 bytes): title + source + product name, no feature content."
+    },
+    {
+      "path": "Human Capital Management/Learning and Development Whats New/Learning and Development/Learning Experience and Management/Learning Administrators.md",
+      "characterization": "Module/section title page only (236 bytes), same cover-page pattern."
+    },
+    {
+      "path": "Human Capital Management/Learning and Development Whats New/Learning and Development/Learning Experience and Management/Managers.md",
+      "characterization": "Module/section title page only (206 bytes), same cover-page pattern."
+    },
+    {
+      "path": "Human Capital Management/Talent Management Whats New 26D/Talent Management/Check-Ins.md",
+      "characterization": "Sub-module title page only (201 bytes), no individual feature content."
+    },
+    {
+      "path": "Human Capital Management/Talent Management Whats New 26D/Talent Management/Goal Management.md",
+      "characterization": "Short module-level intro (442 bytes): one descriptive paragraph about Goal Management generally, not a specific dated feature; register tracks individual features, not this umbrella blurb."
+    },
+    {
+      "path": "Human Capital Management/Talent Management Whats New 26D/Talent Management/Performance Management.md",
+      "characterization": "Sub-module title page (278 bytes), minimal content."
+    },
+    {
+      "path": "Human Capital Management/Talent Management Whats New 26D/Talent Management/Profile Management.md",
+      "characterization": "Sub-module intro (624 bytes) -- largest of this cluster but still an umbrella description, not a single tracked feature."
+    },
+    {
+      "path": "Human Capital Management/Talent Management Whats New 26D/Talent Management/Succession Management.md",
+      "characterization": "Sub-module intro (469 bytes), umbrella description only."
+    },
+    {
+      "path": "Human Capital Management/Talent Management Whats New 26D/Talent Management/Talent Management.md",
+      "characterization": "Top-of-section title page (224 bytes): \"Features under this section are available to all talent applications.\" -- pure navigation framing."
+    },
+    {
+      "path": "Human Capital Management/Talent Management Whats New 26D/Talent Management/Talent Review.md",
+      "characterization": "Sub-module intro (342 bytes), umbrella description only."
+    },
+    {
+      "path": "Human Capital Management/Talent Management Whats New 26D/Talent Management/Touchpoints.md",
+      "characterization": "Sub-module intro (367 bytes), umbrella description only."
+    }
+  ],
+  "file_size_stats": {
+    "min_bytes": 200,
+    "max_bytes": 35176,
+    "median_bytes": 3499,
+    "total_mb": 3.588,
+    "count": 811
+  },
+  "near_empty_file_count": 0,
+  "near_empty_sample_paths": [],
+  "other_notes": [
+    ".DS_Store noise files present at corpus root and under Enterprise Resource Planning/ -- macOS artifacts, not content; should be excluded from any ingestion.",
+    "No near-empty (<50 byte or whitespace-only) .md files exist anywhere in the corpus; the smallest real file is 200 bytes (Visual Builder.md, a Help Desk module cover page).",
+    "All 15 non-Feature-Summary unreferenced files are short (200-624 byte) module/sub-module title or umbrella-intro pages, not missed individual features -- change_register.json appears to have essentially complete coverage of actual feature content.",
+    "The corpus has far more .png screenshots (2262) than .md files (811) -- roughly 2.8 images per markdown file on average, concentrated heavily in Supply Chain Manufacturing (1356 png vs 307 md).",
+    "Duplicate .md files are exclusively \"Common Technologies and User Experience\" content cross-listed identically under multiple pillars (HCM / Industries-Public-Sector / SCM), plus one Feature Summary.md rollup duplicated between HCM and Industries-Public-Sector -- this matches the change_register row sample already seen (e.g. \"Deprecated and new BI view objects\" appearing identically under 3 pillars). 11 of the 15 duplicate groups have exactly 3 copies (one per non-ERP pillar); the remaining 4 have exactly 2 copies.",
+    "change_register.json source_files has 54 entries marked as \"(none: summary row only)\" or otherwise non-.md, meaning those register rows are synthesized/summary rows with no single backing source file rather than parse failures.",
+    "Folder depth for .md files ranges from 10 to 13 path segments (relative to the corpus root), reflecting pillar > product_area > module > (optional submodule) > file nesting -- not perfectly uniform but not alarmingly so.",
+    "change_register_26C.json (472 rows) carries a much larger schema (90+ columns: AI/Redwood/security/testing classification, evidence, confidence fields) compared to the leaner 26D register sampled here (18 columns) -- confirms 26C was a later, more elaborate analysis pass; only used here for shape comparison per task instructions, not deeply audited."
+  ]
+}

@@ -34,14 +34,21 @@ Upload Excel → KnowledgeIngester.ingest_file() (agent) OR POST /kb/upload (man
 
 ## Config Diff Engine (`agent/config_diff_engine.py`)
 
-Compares two config workbooks (baseline vs current):
+**Corrected 2026-09-12 — there is no `compare()` method; verified against
+the actual class.** Compares two ALREADY-PARSED workbook dicts (the output
+of `ConfigWorkbookReviewer.parse_workbook()`), not file paths:
 
 ```python
 from agent.config_diff_engine import ConfigDiffEngine
 
 engine = ConfigDiffEngine()
-diff = engine.compare(baseline_path, current_path)
-# diff contains: added_fields, removed_fields, changed_fields, unchanged_count
+old_data = reviewer.parse_workbook("baseline.xlsx")
+new_data = reviewer.parse_workbook("current.xlsx")
+diff = engine.diff_workbook_versions(old_data, new_data)
+# diff contains: added, removed, modified, total_changes, overall_risk, high_risk_change_count
+
+impact = engine.identify_test_script_impact(diff)
+# maps changed config fields to potentially-affected test scripts
 ```
 
 Used by the autonomous agent to detect when a config workbook has changed between project phases.
@@ -50,13 +57,24 @@ Used by the autonomous agent to detect when a config workbook has changed betwee
 
 ## Completeness Scoring
 
+**Corrected 2026-09-12** — actual thresholds/status values
+(`agent/config_workbook_reviewer.py::validate_completeness()`):
+
 | Score | Status | Meaning |
 |---|---|---|
-| 90–100 | COMPLETE | Ready for review sign-off |
-| 70–89 | NEEDS_REVIEW | Some TBD items — review before UAT |
-| <70 | INCOMPLETE | Significant gaps — not ready for testing |
+| ≥80 | PASS | Ready for review sign-off |
+| 60–79 | WARNING | Some TBD items — review before UAT |
+| <60 | FAIL | Significant gaps — not ready for testing |
 
 **High-risk TBD fields**: mandatory config items (chart of accounts codes, legal entity params, business unit assignments) left blank. These block test execution.
+
+`validate_completeness()`'s return shape has grown beyond a flat check —
+it now does **per-module** mandatory-field checking (guarded by a minimum
+items-per-module threshold, `_MIN_ITEMS_FOR_MANDATORY_CHECK`, to avoid
+false "missing" flags on modules only cross-referenced in a few rows), and
+also returns `field_catalog_matched_modules`, `field_catalog_unmatched_modules`,
+and `field_check_coverage` (verified/partial/unverified) — read the current
+function before assuming the older flat shape.
 
 ---
 
@@ -85,7 +103,7 @@ If the file is detected as a config workbook, it's automatically routed through 
 | File | Role |
 |---|---|
 | `agent/config_workbook_reviewer.py` | `is_config_workbook()`, `ConfigWorkbookReviewer.parse_workbook()`, `validate_completeness()` |
-| `agent/config_diff_engine.py` | `ConfigDiffEngine.compare()` — baseline vs current diff |
+| `agent/config_diff_engine.py` | `ConfigDiffEngine.diff_workbook_versions()` / `identify_test_script_impact()` — baseline vs current diff |
 | `core/config_output_builder.py` | Exports config review to Excel/Word |
 | `agent/knowledge_ingester.py:ingest_file()` | Auto-detection + routing |
 

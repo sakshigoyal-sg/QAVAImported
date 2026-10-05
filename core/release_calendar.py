@@ -94,6 +94,32 @@ def active_release(today: Optional[date] = None, start_from: str = "26A",
     raise ValueError(f"No active release found within {max_lookahead} quarters of {start_from}")
 
 
+def current_verified_release(today: Optional[date] = None, start_from: str = "26A",
+                              max_lookahead: int = 12) -> Optional[dict]:
+    """The most recent release whose standard production date has already
+    passed — i.e. the last one Oracle has actually shipped — as opposed to
+    active_release()'s next, still-upcoming one. This is the release a
+    project's own verified reports (Release Assurance, Release Cycle) should
+    be built against: Oracle's readiness content for an upcoming release can
+    be real and already ingested (e.g. a readiness corpus obtained ahead of
+    General Availability) without that release having actually gone live —
+    treating it as the project's current, verified state would be wrong even
+    though the data itself isn't fabricated. Returns None if even
+    `start_from` hasn't gone live yet within `today` (no release has shipped
+    within the walked window) rather than guessing backward past it."""
+    today = today or date.today()
+    last_verified = None
+    release = start_from
+    for _ in range(max_lookahead):
+        window = standard_window(release)
+        if date.fromisoformat(window["production_date"]) < today:
+            last_verified = window
+            release = next_release(release)
+            continue
+        break
+    return last_verified
+
+
 def readiness_ingestion_status(release: str) -> dict:
     """Whether/when this release's Oracle readiness docs were ingested,
     read directly from release_ingester's own persisted state — never

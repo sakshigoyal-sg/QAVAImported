@@ -22,7 +22,20 @@ Phase 3 — Synthesis
   → resolves conflicts, fills gaps → final output + _debate_metadata
 ```
 
-**Graceful degradation:** < 2 providers → returns `call_ai` unchanged (zero overhead). Provider fails → continues with survivors.
+**Graceful degradation (changed since this skill was first written — verified
+2026-09-12 against `core/debate_engine.py::_build_engine()`):** with fewer
+than 2 distinct providers holding a key, the engine no longer just returns
+`call_ai` unchanged. It falls back to a **same-provider multi-role debate**
+instead — the same model plays 2 roles (generator + skeptic), or 3 via
+`DEBATE_SAME_PROVIDER_ROLES=3` (adds a domain-specific reviewer role, if one
+is defined for the response_type — otherwise stays at 2 with a warning
+logged). This fallback is on by default; set
+`DEBATE_SAME_PROVIDER_FALLBACK=false` to restore the old zero-providers
+behavior (skip debate entirely). `DebateResult` carries a `mode` field —
+`"cross_provider"` or `"same_provider_roles"` — check it when interpreting a
+result, since a same-provider debate's disagreement signal means something
+different from a genuine cross-model one. A provider call failing mid-debate
+still falls back to continuing with survivors, unchanged.
 
 ---
 
@@ -35,8 +48,12 @@ Phase 3 — Synthesis
 | `DEBATE_GROQ_MODEL` | llama-3.3-70b-versatile | Model override for Groq in debate |
 | `DEBATE_OPENAI_MODEL` | gpt-4o-mini | Model override for OpenAI in debate |
 | `DEBATE_GEMINI_MODEL` | gemini-2.0-flash | Model override for Gemini in debate |
+| `DEBATE_SAME_PROVIDER_FALLBACK` | true | When <2 providers have keys, debate with the same model in 2-3 roles instead of skipping debate entirely |
+| `DEBATE_SAME_PROVIDER_ROLES` | 2 | `2` (generator+skeptic) or `3` (adds a domain reviewer role, if defined) |
+| `DEBATE_COST_AWARE_GATING` | true | `core/test_generator.py` — cost-aware gate on whether debate actually runs for a test-generation job, independent of `ENABLE_DEBATE_MODE` |
 
-**Current active:** `ENABLE_DEBATE_MODE=true`, `DEBATE_PROVIDERS=groq`
+**Verify against the live `.env` rather than trusting a value here** — as of
+2026-09-12 this environment has `ENABLE_DEBATE_MODE=false`.
 
 ---
 
@@ -112,7 +129,7 @@ result = _effective_call_ai(client, provider, model, system, user, max_tokens=60
 | File | Role |
 |---|---|
 | `core/debate_engine.py` | Full implementation — `DebateEngine`, `get_debate_caller` |
-| `core/impact_analyzer.py:1856` | How impact analysis wires in debate |
+| `core/impact_analyzer.py:2887` | How impact analysis wires in debate (line drifts — grep `get_debate_caller` if this is stale) |
 | `core/test_generator.py` | How test generation wires in debate |
 
 ---

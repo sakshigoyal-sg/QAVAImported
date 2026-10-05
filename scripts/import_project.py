@@ -39,6 +39,8 @@ from core.database import (
     create_executable_test_definition, create_automation_suite, sync_suite_members,
     create_execution_run, create_execution_step, complete_execution_run,
     set_run_suite_run_id, set_run_suite_id, create_execution_record, DB_PATH,
+    get_release_cycle, create_release_cycle, update_release_cycle,
+    create_opt_in_decision, get_opt_in_decisions,
 )
 from core.repository import DatabaseDomain, router as _repo
 from core.knowledge_graph.graph import KnowledgeGraph, KGWriteError
@@ -147,6 +149,74 @@ async def _insert_job_history(project_id: int, user_id: int, j: dict) -> None:
             j["output_word_path"], j["output_pdf_path"], project_id,
         ))
         await conn.commit()
+
+
+async def _import_assessment_history(assessment_id, project_id: str, history: list,
+                                       resolve_email, note) -> int:
+    """Best-effort replay of a sign-off version history into
+    assurance_assessments, re-keyed to this environment's project_id.
+    Direct insert rather than assurance_engine.create_assessment/
+    transition_state: those always mint version 1 or advance from whatever
+    "current" is in THIS environment, neither of which can reproduce an
+    exact imported version sequence (DRAFT -> EVIDENCE_PENDING ->
+    VALIDATED-with-override -> APPROVED). previous_id (the lineage self-
+    reference) is left NULL on every replayed row — get_current/get_history
+    (the only readers) order by version and never read previous_id, so the
+    app's own read paths are unaffected; only a raw lineage-graph query
+    would notice. Returns 0, logging why, if ENABLE_ASSURANCE_STATE_MACHINE
+    is off or Postgres is unreachable — same best-effort contract
+    core/assurance_engine.py uses for every write of its own."""
+    if not assessment_id or not history:
+        return 0
+    try:
+        from core.settings import settings
+        if not settings.enable_assurance_state_machine:
+            note(f"  (sign-off history for {assessment_id} skipped — "
+                 f"ENABLE_ASSURANCE_STATE_MACHINE is off in this environment)")
+            return 0
+        import asyncpg
+        from core.assurance_engine import _dsn
+        conn = await asyncpg.connect(dsn=_dsn())
+    except Exception as exc:
+        note(f"  (sign-off history for {assessment_id} skipped — Postgres unavailable: {exc})")
+        return 0
+    created = 0
+    try:
+        existing_versions = {
+            r["version"] for r in await conn.fetch(
+                "SELECT version FROM assurance_assessments WHERE assessment_id=$1 AND project_id=$2",
+                assessment_id, project_id,
+            )
+        }
+        for v in history:
+            if v["version"] in existing_versions:
+                continue
+            approved_by = await resolve_email(v["approved_by_email"]) if v["approved_by_email"] else None
+            created_by = await resolve_email(v["created_by_email"])
+            if created_by is None:
+                print(f"  WARN: user {v['created_by_email']!r} not found, skipping sign-off "
+                      f"version {v['version']} for {assessment_id}")
+                continue
+            await conn.execute(
+                """
+                INSERT INTO assurance_assessments
+                (assessment_id, version, previous_id, organization_id, project_id, release,
+                 source_job_id, status, citation_tier_summary_json, approved_by, approved_at,
+                 override_reason, created_by, created_at, metadata_json)
+                VALUES ($1,$2,NULL,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14)
+                ON CONFLICT DO NOTHING
+                """,
+                assessment_id, v["version"], v.get("organization_id", ""), project_id, v.get("release", ""),
+                v.get("source_job_id", ""), v["status"], json.dumps(v.get("citation_tier_summary") or {}),
+                approved_by, v.get("approved_at"), v.get("override_reason"), created_by, v["created_at"],
+                json.dumps(v.get("metadata") or {}),
+            )
+            created += 1
+        if created:
+            note(f"  Sign-off history for {assessment_id}: {created} version(s) replayed")
+    finally:
+        await conn.close()
+    return created
 
 
 async def import_project(bundle: dict, dry_run: bool) -> dict:
@@ -455,6 +525,76 @@ async def import_project(bundle: dict, dry_run: bool) -> dict:
             from core.project_config import save_presentation_config
             save_presentation_config(project_id, bundle["presentation"])
         note(f"Presentation config: {len(bundle['presentation'])} keys saved for project id={project_id}")
+
+    # ── Quarterly Release Cycle pilot: project_release_cycles,
+    # release_opt_in_decisions, and (best-effort) assurance_assessments
+    # sign-off history. Matched by (project_id, release) — the same unique
+    # key the table itself enforces — so re-importing only fills in a
+    # cycle's fields the first time; opt-in decisions are append-only on
+    # the DB side, so they're matched by feature_id within the cycle before
+    # inserting. Assurance history is written via direct Postgres inserts
+    # (not assurance_engine's own create_assessment/transition_state, which
+    # always mint a fresh version 1 / advance from "current" — neither fits
+    # replaying an exact historical version sequence) and is skipped
+    # entirely, without failing the rest of the import, if
+    # ENABLE_ASSURANCE_STATE_MACHINE is off or Postgres is unreachable here
+    # — the same best-effort contract core/assurance_engine.py uses itself. ──
+    cycles_created = cycles_updated = optin_created = assess_created = 0
+    for rc in bundle.get("release_cycles", []):
+        if project_id is None:
+            counts["skipped"] += 1
+            continue
+        existing_cycle = await get_release_cycle(project_id, rc["release"])
+        suite_id = suite_name_to_id.get(rc["suite_name"]) if rc["suite_name"] else None
+        confirmed_by = await resolve_email(rc["confirmed_by_email"]) if rc["confirmed_by_email"] else None
+        if existing_cycle:
+            cycle_id = existing_cycle["id"]
+            counts["skipped"] += 1
+        elif dry_run:
+            note(f"Would create release cycle {rc['release']} for project {project_id}")
+            cycle_id = None
+            cycles_created += 1
+            counts["created"] += 1
+        else:
+            created_cycle = await create_release_cycle(
+                project_id, rc["release"], rc["test_pod_date"], rc["production_date"], rc["date_source"],
+            )
+            cycle_id = created_cycle["id"]
+            await update_release_cycle(
+                cycle_id, confirmed_by=confirmed_by, confirmed_at=rc["confirmed_at"],
+                impact_job_id=rc["impact_job_id"], suite_id=suite_id,
+                last_suite_run_id=rc["last_suite_run_id"], assessment_id=rc["assessment_id"],
+                status=rc["status"],
+            )
+            cycles_created += 1
+            counts["created"] += 1
+            note(f"Created release cycle {rc['release']} (id={cycle_id}) for project {project_id}")
+
+        if cycle_id is not None and not dry_run:
+            existing_feature_ids = {d["feature_id"] for d in await get_opt_in_decisions(cycle_id)}
+            for od in rc.get("opt_in_decisions", []):
+                if od["feature_id"] in existing_feature_ids:
+                    counts["skipped"] += 1
+                    continue
+                decided_by = await resolve_email(od["decided_by_email"])
+                if decided_by is None:
+                    print(f"  WARN: user {od['decided_by_email']!r} not found, skipping opt-in decision "
+                          f"{od['feature_id']!r} for cycle {rc['release']}")
+                    counts["warnings"] += 1
+                    continue
+                await create_opt_in_decision(
+                    cycle_id, project_id, od["feature_id"], od["decision"], od["rationale"], decided_by,
+                )
+                optin_created += 1
+                counts["created"] += 1
+
+        if rc.get("assessment_history") and not dry_run:
+            assess_created += await _import_assessment_history(
+                rc["assessment_id"], str(project_id), rc["assessment_history"], resolve_email, note,
+            )
+    if bundle.get("release_cycles"):
+        note(f"Release cycles: {cycles_created} created/already-present, {optin_created} opt-in decision(s) "
+             f"added, {assess_created} sign-off version(s) replayed")
 
     return counts
 

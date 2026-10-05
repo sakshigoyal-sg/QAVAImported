@@ -1,0 +1,211 @@
+{
+  "kb_id": "efcf364c-fdb8-4e14-81d2-152bd97d54f0",
+  "entry_type": "impact_analysis",
+  "created_at": "2026-10-05T00:13:05.618299+00:00",
+  "source": "auto_save",
+  "oracle_version": "26D",
+  "confidence": 0.85,
+  "verified_by_human": false,
+  "expires_at": "2027-01-03T00:13:05.618305+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "All",
+    "oracle_release": "26D",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "overall_risk": "Low"
+  },
+  "keywords": [
+    "26d",
+    "all"
+  ],
+  "summary": {
+    "total_impacted_modules": 0,
+    "high_severity_count": 0,
+    "breaking_changes": 0,
+    "elapsed_seconds": 89.9
+  },
+  "impacted_modules": [],
+  "impacted_configurations": [],
+  "impacted_integrations": [],
+  "regression_test_areas": [
+    {
+      "area": "Financials > Expenses Agent \u2014 AI Output Validation",
+      "priority": "P1",
+      "rationale": "Existing test coverage found for Expenses Agent \u2014 re-run to validate this release.",
+      "test_scope": "Execute existing regression coverage for Expenses Agent.",
+      "existing_test_cases": [
+        {
+          "tc_name": "Enable Opt\u2011In for Expenses Agent Enhancements",
+          "test_type": ""
+        }
+      ],
+      "test_scenarios": [
+        "Enable Opt\u2011In for Expenses Agent Enhancements"
+      ],
+      "estimated_cycles": 1,
+      "module": "Financials",
+      "linked_finding": "Expenses Agent",
+      "source": "existing_test_case",
+      "source_citation": "Detected in release notes \u2014 verify against Oracle Readiness",
+      "citation_tier": "INFERRED"
+    },
+    {
+      "area": "Financials > Collections Agent \u2014 AI Output Validation",
+      "priority": "P1",
+      "rationale": "Existing test coverage found for Collections Agent \u2014 re-run to validate this release.",
+      "test_scope": "Execute existing regression coverage for Collections Agent.",
+      "existing_test_cases": [
+        {
+          "tc_name": "Enable Opt\u2011In for Expenses Agent Enhancements",
+          "test_type": ""
+        },
+        {
+          "tc_name": "Agent Status Handling \u2013 ORA_COMPLETE vs ORA_ERROR",
+          "test_type": ""
+        },
+        {
+          "tc_name": "Access Control \u2013 Insufficient Privilege for Trigger Workflow Agents",
+          "test_type": ""
+        }
+      ],
+      "test_scenarios": [
+        "Enable Opt\u2011In for Expenses Agent Enhancements",
+        "Agent Status Handling \u2013 ORA_COMPLETE vs ORA_ERROR",
+        "Access Control \u2013 Insufficient Privilege for Trigger Workflow Agents"
+      ],
+      "estimated_cycles": 1,
+      "module": "Financials",
+      "linked_finding": "Collections Agent",
+      "source": "existing_test_case",
+      "source_citation": "Detected in release notes \u2014 verify against Oracle Readiness",
+      "citation_tier": "INFERRED"
+    },
+    {
+      "area": "Financials > Ledger Agent \u2014 AI Output Validation",
+      "priority": "P1",
+      "rationale": "Existing test coverage found for Ledger Agent \u2014 re-run to validate this release.",
+      "test_scope": "Execute existing regression coverage for Ledger Agent.",
+      "existing_test_cases": [
+        {
+          "tc_name": "Create and Post Journal via Ledger Agent Conversational Workflow",
+          "test_type": ""
+        },
+        {
+          "tc_name": "Reconcile Ledger Agent Monitoring Results with Posted Journal Balance",
+          "test_type": ""
+        },
+        {
+          "tc_name": "Share Ledger Agent Explanation with Colleague",
+          "test_type": ""
+        }
+      ],
+      "test_scenarios": [
+        "Create and Post Journal via Ledger Agent Conversational Workflow",
+        "Reconcile Ledger Agent Monitoring Results with Posted Journal Balance",
+        "Share Ledger Agent Explanation with Colleague"
+      ],
+      "estimated_cycles": 1,
+      "module": "Financials",
+      "linked_finding": "Ledger Agent",
+      "source": "existing_test_case",
+      "source_citation": "Detected in release notes \u2014 verify against Oracle Readiness",
+      "citation_tier": "INFERRED"
+    },
+    {
+      "area": "Platform > Billing Agent \u2014 AI Output Validation",
+      "priority": "P1",
+      "rationale": "Existing test coverage found for Billing Agent \u2014 re-run to validate this release.",
+      "test_scope": "Execute existing regression coverage for Billing Agent.",
+      "existing_test_cases": [
+        {
+          "tc_name": "Agent Status Handling \u2013 ORA_COMPLETE vs ORA_ERROR",
+          "test_type": ""
+        },
+        {
+          "tc_name": "Access Control \u2013 Insufficient Privilege for Trigger Workflow Agents",
+          "test_type": ""
+        },
+        {
+          "tc_name": "Global Action Shows Agent Team Drawer",
+          "test_type": ""
+        }
+      ],
+      "test_scenarios": [
+        "Agent Status Handling \u2013 ORA_COMPLETE vs ORA_ERROR",
+        "Access Control \u2013 Insufficient Privilege for Trigger Workflow Agents",
+        "Global Action Shows Agent Team Drawer"
+      ],
+      "estimated_cycles": 1,
+      "module": "Platform",
+      "linked_finding": "Billing Agent",
+      "source": "existing_test_case",
+      "source_citation": "Detected in release notes \u2014 verify against Oracle Readiness",
+      "citation_tier": "INFERRED"
+    },
+    {
+      "area": "Procurement > Cash Processing Agent \u2014 AI Output Validation",
+      "priority": "P1",
+      "rationale": "Existing test coverage found for Cash Processing Agent \u2014 re-run to validate this release.",
+      "test_scope": "Execute existing regression coverage for Cash Processing Agent.",
+      "existing_test_cases": [
+        {
+          "tc_name": "Enable AI Agent Procurement Policy Advisor and Verify Effect",
+          "test_type": ""
+        },
+        {
+          "tc_name": "[25C] Self Service Procurement \u2014 AI Agent: Procurement Policy Advisor",
+          "test_type": "Functional"
+        },
+        {
+          "tc_name": "[25D] Self Service Procurement \u2014 AI Agent: Quote to Purchase Requisition Assistant",
+          "test_type": "Functional"
+        }
+      ],
+      "test_scenarios": [
+        "Enable AI Agent Procurement Policy Advisor and Verify Effect",
+        "[25C] Self Service Procurement \u2014 AI Agent: Procurement Policy Advisor",
+        "[25D] Self Service Procurement \u2014 AI Agent: Quote to Purchase Requisition Assistant"
+      ],
+      "estimated_cycles": 1,
+      "module": "Procurement",
+      "linked_finding": "Cash Processing Agent",
+      "source": "existing_test_case",
+      "source_citation": "Detected in release notes \u2014 verify against Oracle Readiness",
+      "citation_tier": "INFERRED"
+    },
+    {
+      "area": "Procurement > Oracle CPQ sales agreement quotes into Oracle Fusion Sales C \u2014 AI Output Validation",
+      "priority": "P1",
+      "rationale": "Existing test coverage found for Oracle CPQ sales agreement quotes into Oracle Fusion Sales C \u2014 re-run to validate this release.",
+      "test_scope": "Execute existing regression coverage for Oracle CPQ sales agreement quotes into Oracle Fusion Sales C.",
+      "existing_test_cases": [
+        {
+          "tc_name": "[25C] Procurement Contracts \u2014 Redwood: View Procurement Contracts as a Supplier",
+          "test_type": "Functional"
+        },
+        {
+          "tc_name": "[26C] Procurement Contracts \u2014 Redwood: Manage Contract Fulfillment Lines",
+          "test_type": "Functional"
+        },
+        {
+          "tc_name": "[26B] Procurement Contracts \u2014 Contracts AI Counsel",
+          "test_type": "Functional"
+        }
+      ],
+      "test_scenarios": [
+        "[25C] Procurement Contracts \u2014 Redwood: View Procurement Contracts as a Supplier",
+        "[26C] Procurement Contracts \u2014 Redwood: Manage Contract Fulfillment Lines",
+        "[26B] Procurement Contracts \u2014 Contracts AI Counsel"
+      ],
+      "estimated_cycles": 1,
+      "module": "Procurement",
+      "linked_finding": "Oracle CPQ sales agreement quotes into Oracle Fusion Sales C",
+      "source": "existing_test_case",
+      "source_citation": "Detected in release notes \u2014 verify against Oracle Readiness",
+      "citation_tier": "INFERRED"
+    }
+  ],
+  "recommended_actions": [],
+  "executive_summary": ""
+}
