@@ -48,10 +48,15 @@ def test_releases_are_data_and_default_is_published():
     assert fa.default_release() == "26C"
 
 
-def test_26c_is_published_and_26d_is_provisional():
+def test_26c_and_26d_are_both_published_with_real_curated_content():
+    # 2026-10-05: 26D's dataset was rebuilt from the real ingested
+    # data/release_features/26D.json register (643 features/5 pillars) once
+    # that register existed; it's no longer the pre-ingestion "provisional
+    # planning watchlist" placeholder. It stays a curated subset (same
+    # curation depth as 26C), not all 643 features.
     by = {r["release"]: r for r in fa.list_releases()}
     assert by["26C"]["status"] == "published" and by["26C"]["feature_count"] >= 40
-    assert by["26D"]["status"] == "provisional" and 0 < by["26D"]["feature_count"] < by["26C"]["feature_count"]
+    assert by["26D"]["status"] == "published" and by["26D"]["feature_count"] > 0
 
 
 def test_features_are_retrieved_by_release(r26c, profile685):
@@ -68,13 +73,18 @@ def test_bad_and_unknown_release_codes():
         fa.load_release("29Z")
 
 
-def test_26d_does_not_present_invented_content_as_oracle(profile685):
+def test_26d_features_are_sourced_from_oracle_documentation_not_invented(profile685):
+    # 26D is no longer a placeholder watchlist (see test above); its features
+    # must trace to the real ingested register, same contract as 26C.
     r = fa.analyze("26D", SCOPE, profile685)
-    assert r["summary"]["provisional"] is True
+    assert r["summary"]["provisional"] is False
     for f in r["features"]:
-        assert f["source"] == "planning_watchlist"
-        assert f["effort"] is None and f["config_steps"] == [] and f["test_areas"] == []
-        assert f["recommendation"] in ("Monitor", "No Action")
+        assert f["source"] == "oracle_release_documentation"
+        # NOT_RELEVANT/ALREADY_ADOPTED features correctly have their guidance
+        # cleared by assess_feature/_recommend (see core/feature_adoption.py) —
+        # only check real guidance is present where it's actually shown.
+        if f["relevance"] not in (fa.NOT_RELEVANT, fa.ALREADY_ADOPTED):
+            assert f["config_steps"] and f["test_areas"]
 
 
 # ── 3-7. relevance ───────────────────────────────────────────────────────────

@@ -547,12 +547,6 @@
       "first_seen_release": "26D"
     },
     {
-      "feature_id": "finance::fusion_claw",
-      "canonical_name": "Fusion Claw",
-      "aliases": [],
-      "first_seen_release": "26D"
-    },
-    {
       "feature_id": "finance::outcomes_create_schedule_review",
       "canonical_name": "Outcomes (create, schedule, review)",
       "aliases": [],

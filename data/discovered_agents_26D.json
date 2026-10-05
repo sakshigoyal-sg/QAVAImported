@@ -847,28 +847,6 @@
     "discovered_from": "release_ingester"
   },
   {
-    "agent_name": "None Opt In Expenses Agent",
-    "module": "Finance",
-    "description": "ns Agent Collector Workspace Agentic Application for enhanced collections actions Fusion Claw None Setup Required Expenses Agent Expenses Agent for itemization and attendees AI agent Redwood Platform None Opt In Expenses Agent Expenses Agent usability enhancements for employees and delegates AI agen",
-    "enablement": "Opt-in Required",
-    "config_required": "See Oracle Cloud Readiness for configuration steps",
-    "automation_conflict": "Validate against existing customisations and integrations",
-    "risk_level": "Medium",
-    "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26d/fins26d/26D-fin-wn-t78734.htm",
-    "discovered_from": "release_ingester"
-  },
-  {
-    "agent_name": "None Setup Required Ledger Agent",
-    "module": "Finance",
-    "description": "AI agent None Setup Required Joint Venture Settlement Revenue addition to partner contributions Redwood Platform None Setup Required Joint Venture Settlement Reversal and Rebilling Assistant AI agent None Setup Required Ledger Agent Ledger Agentic Application Fusion Claw None Setup Required Local Co",
-    "enablement": "Opt-in Required",
-    "config_required": "See Oracle Cloud Readiness for configuration steps",
-    "automation_conflict": "Validate against existing customisations and integrations",
-    "risk_level": "Medium",
-    "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26d/fins26d/26D-fin-wn-t78734.htm",
-    "discovered_from": "release_ingester"
-  },
-  {
     "agent_name": "Ledger Agent",
     "module": "Finance",
     "description": "Ledger Agent What is Ledger Agentic Application Ledger Agentic Application is the next evolution of Ledger Agent, providing a unified accounting workspace for day-to-day accounting activities. It combines conversational inquiry, proactive financial monitoring, contextual insights, and deeper account",

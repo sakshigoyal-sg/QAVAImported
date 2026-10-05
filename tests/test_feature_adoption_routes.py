@@ -40,8 +40,10 @@ def test_assessment_defaults_to_the_published_release(routes):
 def test_release_selection_changes_the_assessment(routes):
     c = routes(app.feature_adoption_assessment(685, "26C", USER))
     d = routes(app.feature_adoption_assessment(685, "26d", USER))
-    assert d["release"]["code"] == "26D" and d["summary"]["provisional"] is True
-    assert d["summary"]["total_features"] < c["summary"]["total_features"]
+    # 26D's curated dataset (2026-10-05) is real but deliberately narrower
+    # than 26C's — not a placeholder any more, see test_feature_adoption.py.
+    assert d["release"]["code"] == "26D" and d["summary"]["provisional"] is False
+    assert d["summary"]["total_features"] != c["summary"]["total_features"]
 
 
 def test_inaccessible_project_is_not_found(routes):

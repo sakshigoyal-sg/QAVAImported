@@ -109,11 +109,29 @@ def list_releases() -> List[dict]:
 
 
 def default_release() -> Optional[str]:
-    """The newest release with published content, else the newest of any."""
+    """The last Oracle release that's actually shipped and has published content
+    here, else the newest published release, else the newest of any.
+
+    Reuses core.release_calendar.current_verified_release() (added 2026-10-05
+    for the same reason on Release Assurance/Release Cycle) so a project's
+    default Feature Adoption view never silently jumps ahead to an unreleased
+    quarter just because its catalogue has already been ingested and curated.
+    Picking a specific release via ?release= still shows it regardless.
+    """
     releases = list_releases()
     published = [r for r in releases if r["status"] == "published"]
     pick = published or releases
-    return pick[-1]["release"] if pick else None
+    if not pick:
+        return None
+    by_code = {r["release"]: r for r in pick}
+    try:
+        from core.release_calendar import current_verified_release
+        verified = current_verified_release()
+    except Exception:
+        verified = None
+    if verified and verified["release"] in by_code:
+        return verified["release"]
+    return pick[-1]["release"]
 
 
 def load_release(release: str) -> dict:
