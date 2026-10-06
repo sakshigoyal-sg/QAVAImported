@@ -92,7 +92,7 @@ function _renderCompactCard(el, projectId, data, upcoming) {
         <div class="card-title" style="margin-bottom:2px;">Release Window</div>
         <div style="font-size:13px;color:${status.tone};font-weight:600;">${escapeHtml(status.text)}</div>
         <div style="font-size:11.5px;color:var(--ib-text-2);margin-top:4px;">
-          Test pod ${escapeHtml(cycle.test_pod_date)} &middot; Production ${escapeHtml(cycle.production_date)}
+          Test pod ${fmtDate(cycle.test_pod_date)} &middot; Production ${fmtDate(cycle.production_date)}
           &middot; <span style="text-transform:none;">${escapeHtml(chip)}</span>
         </div>
         ${upcomingLine}
@@ -168,7 +168,7 @@ async function _rcRenderUpcoming() {
     el.innerHTML = `
       <div class="card-title">What's Upcoming — Oracle ${escapeHtml(data.release)}</div>
       <div style="font-size:13px;color:var(--ib-text-2);margin-top:6px;">
-        Test pod ${escapeHtml(w.test_pod_date || '—')} &middot; Production ${escapeHtml(w.production_date || '—')}
+        Test pod ${fmtDate(w.test_pod_date) || '—'} &middot; Production ${fmtDate(w.production_date) || '—'}
         — not yet published by Oracle.
       </div>`;
     return;
@@ -179,7 +179,7 @@ async function _rcRenderUpcoming() {
         <div class="card-title">What's Upcoming — Oracle ${escapeHtml(data.release)}</div>
         <div style="font-size:11px;font-weight:700;color:#b45309;text-transform:uppercase;letter-spacing:.03em;margin-top:2px;">Preview &middot; not yet verified against your environment</div>
         <div style="font-size:12.5px;color:var(--ib-text-2);margin-top:6px;">
-          Test pod ${escapeHtml(w.test_pod_date || '—')} &middot; Production ${escapeHtml(w.production_date || '—')}
+          Test pod ${fmtDate(w.test_pod_date) || '—'} &middot; Production ${fmtDate(w.production_date) || '—'}
         </div>
         <div style="display:flex;flex-wrap:wrap;gap:16px;font-size:12px;margin-top:10px;">
           <div><strong style="font-size:15px;">${c.total || 0}</strong><br>features</div>
@@ -201,8 +201,8 @@ function _rcRenderWindow() {
     <div class="card-title">Release Window</div>
     <div style="display:flex;gap:28px;flex-wrap:wrap;margin-top:8px;">
       <div><div style="font-size:10px;font-weight:700;color:#7a7572;text-transform:uppercase">Release</div><div style="font-size:14px;font-weight:600;">Oracle ${escapeHtml(cycle.release)}</div></div>
-      <div><div style="font-size:10px;font-weight:700;color:#7a7572;text-transform:uppercase">Test Pod</div><div style="font-size:14px;font-weight:600;">${escapeHtml(cycle.test_pod_date)}</div></div>
-      <div><div style="font-size:10px;font-weight:700;color:#7a7572;text-transform:uppercase">Production</div><div style="font-size:14px;font-weight:600;">${escapeHtml(cycle.production_date)}</div></div>
+      <div><div style="font-size:10px;font-weight:700;color:#7a7572;text-transform:uppercase">Test Pod</div><div style="font-size:14px;font-weight:600;">${fmtDate(cycle.test_pod_date)}</div></div>
+      <div><div style="font-size:10px;font-weight:700;color:#7a7572;text-transform:uppercase">Production</div><div style="font-size:14px;font-weight:600;">${fmtDate(cycle.production_date)}</div></div>
       <div><div style="font-size:10px;font-weight:700;color:#7a7572;text-transform:uppercase">Date Source</div><div style="font-size:14px;font-weight:600;">${escapeHtml(chip)}</div></div>
     </div>
     <div style="margin-top:12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;">

@@ -893,6 +893,19 @@ function escapeHtml(str) {
   return String(str).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
 
+// One calendar-date format site-wide: "03 Oct 2026". Accepts an ISO date
+// ("2026-10-03"), an ISO datetime, an epoch-seconds number (execution_runs/
+// jobs timestamps), or a Date. Returns '' for falsy input so callers keep
+// their own fallback ternaries (e.g. `fmtDate(x) || 'Not set'`).
+function fmtDate(value) {
+  if (!value) return '';
+  const d = typeof value === 'number' ? new Date(value * 1000)
+          : /^\d{4}-\d{2}-\d{2}$/.test(value) ? new Date(value + 'T00:00:00')
+          : new Date(value);
+  if (isNaN(d.getTime())) return String(value);
+  return d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+}
+
 // Packet 1E — Impact Analysis Detail page entry-point state. A module-level
 // Map (job_id -> context), never inline onclick with a stringified stats
 // object — the rendered attribute carries only the job_id via data-job-id,
@@ -5433,7 +5446,7 @@ function crTriggerSuite() {
     tests: testCases.length,
     passed: 0, failed: 0, blocked: 0, pass_rate_pct: 0,
     status: 'Running',
-    date: now.toLocaleDateString('en-US', { month: 'short', day: '2-digit', year: 'numeric' }),
+    date: fmtDate(now),
     start_time: now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' }),
     end_time: '—',
     test_results: testCases.map(tc => ({ tc_id: tc.tc_id, tc_name: tc.tc_name, module: tc.module, result: 'pending' })),
@@ -6010,7 +6023,7 @@ function _fddRenderApprovalGate(result) {
 
   if (approved) {
     el.innerHTML = `<div style="background:#dcfce7;color:#166534;padding:10px 14px;border-radius:4px;font-size:13px;margin:12px 0">
-      &#10003; Approved by ${escapeHtml(result.approved_by || 'SME')} on ${escapeHtml((result.approved_at || '').slice(0,10))}
+      &#10003; Approved by ${escapeHtml(result.approved_by || 'SME')} on ${fmtDate(result.approved_at)}
       ${result.approval_notes ? ' — ' + escapeHtml(result.approval_notes) : ''}
     </div>`;
     return;
@@ -6724,7 +6737,7 @@ function _cpShowWelcome() {
       <div class="copilot-welcome-icon">
         <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
       </div>
-      <div class="copilot-welcome-title">Oracle Fusion AI Copilot</div>
+      <div class="copilot-welcome-title">BeanBot — Oracle Fusion Copilot</div>
       <p class="copilot-welcome-sub">Ask anything about Oracle Fusion — navigation, setup, configuration, best practices, or troubleshooting.</p>
       <div class="copilot-starter-prompts">
         <button class="copilot-starter" onclick="copilotSendStarter('How do I navigate to Payables in Redwood UI?')">How do I navigate to Payables in Redwood UI?</button>
@@ -6946,7 +6959,7 @@ function _cpAppendAssistantMsg(text, sources, messageId, meta, suggestions) {
     : '';
 
   div.innerHTML = `
-    <div class="cp-msg-avatar">AI</div>
+    <div class="cp-msg-avatar" title="BeanBot">BB</div>
     <div class="cp-msg-body">
       <div class="cp-msg-bubble">${_cpRenderMarkdown(text)}</div>
       ${srcChips}
@@ -7000,7 +7013,7 @@ function _cpShowTyping() {
   div.className = 'cp-msg assistant';
   div.id = id;
   div.innerHTML = `
-    <div class="cp-msg-avatar">AI</div>
+    <div class="cp-msg-avatar" title="BeanBot">BB</div>
     <div class="cp-msg-body"><div class="cp-typing"><span></span><span></span><span></span></div></div>`;
   container.appendChild(div);
   container.scrollTop = container.scrollHeight;
@@ -7312,7 +7325,7 @@ function _tcAppendAssistantMsg(text, payload, messageId) {
   }
 
   div.innerHTML = `
-    <div class="cp-msg-avatar">AI</div>
+    <div class="cp-msg-avatar" title="BeanBot">BB</div>
     <div class="cp-msg-body">
       <div class="cp-msg-bubble">${_cpRenderMarkdown(text)}</div>
       ${extra}
@@ -7370,7 +7383,7 @@ function _tcShowTyping() {
   div.className = 'cp-msg assistant';
   div.id = id;
   div.innerHTML = `
-    <div class="cp-msg-avatar">AI</div>
+    <div class="cp-msg-avatar" title="BeanBot">BB</div>
     <div class="cp-msg-body"><div class="cp-typing"><span></span><span></span><span></span></div></div>`;
   container.appendChild(div);
   container.scrollTop = container.scrollHeight;
@@ -7451,7 +7464,7 @@ async function copilotAdminRefreshStats() {
     _cpSet('cp-stat-running',  stats.ingestion_running ? '🔄 Running' : '✅ Idle');
     if (stats.last_ingestion) {
       const d = new Date(stats.last_ingestion * 1000);
-      _cpSet('cp-stat-last-run', d.toLocaleDateString() + ' ' + d.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}));
+      _cpSet('cp-stat-last-run', fmtDate(d) + ' ' + d.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}));
     } else {
       _cpSet('cp-stat-last-run', 'Never');
     }
@@ -7518,7 +7531,7 @@ async function copilotAdminLoadSources() {
         <td>${s.status === 'ingested'
           ? '<span class="cp-badge-ok">Ingested</span>'
           : `<span class="cp-badge-fail">${_cpEsc(s.status || '—')}</span>`}</td>
-        <td>${s.ingested_at ? new Date(s.ingested_at * 1000).toLocaleDateString() : '—'}</td>
+        <td>${fmtDate(s.ingested_at) || '—'}</td>
       </tr>`).join('')}</tbody>
     </table>`;
   } catch (e) {
@@ -7825,12 +7838,12 @@ async function _automationRenderEnvironmentReadiness(projectId) {
         return `<div class="assurance-blocker-item"><span>&#9888;</span><div><strong>${escapeHtml(p.name)} not yet approved</strong><span>Active but never explicitly approved — runs here record an attempt, not verified evidence, until an owner approves it.</span></div></div>`;
       }
       if (p.approval_expires_at && p.approval_expires_at < now) {
-        return `<div class="assurance-blocker-item"><span>&#9888;</span><div><strong>${escapeHtml(p.name)} approval expired</strong><span>Approval lapsed on ${new Date(p.approval_expires_at * 1000).toLocaleDateString()} — re-approve before new runs here can count as verified evidence.</span></div></div>`;
+        return `<div class="assurance-blocker-item"><span>&#9888;</span><div><strong>${escapeHtml(p.name)} approval expired</strong><span>Approval lapsed on ${fmtDate(p.approval_expires_at)} — re-approve before new runs here can count as verified evidence.</span></div></div>`;
       }
       if (p.approval_expires_at) {
         const daysLeft = Math.round((p.approval_expires_at - now) / 86400);
         if (daysLeft <= 14) {
-          return `<div class="assurance-blocker-item"><span>&#9888;</span><div><strong>${escapeHtml(p.name)} approval expires in ${daysLeft} day${daysLeft === 1 ? '' : 's'}</strong><span>Plan re-approval before ${new Date(p.approval_expires_at * 1000).toLocaleDateString()} or verified-evidence runs will stop being possible here.</span></div></div>`;
+          return `<div class="assurance-blocker-item"><span>&#9888;</span><div><strong>${escapeHtml(p.name)} approval expires in ${daysLeft} day${daysLeft === 1 ? '' : 's'}</strong><span>Plan re-approval before ${fmtDate(p.approval_expires_at)} or verified-evidence runs will stop being possible here.</span></div></div>`;
         }
       }
       return `<div class="assurance-ok-item"><span>&#10003;</span><strong>${escapeHtml(p.name)}</strong><span>Active &amp; approved &middot; ${escapeHtml(p.allowed_adapter || 'no adapter set')}</span></div>`;
@@ -7901,7 +7914,7 @@ async function _buildRealAutomationData(projectId) {
   const repo = cases.map(c => ({
     test_id: c.tc_id || c.tc_entity_id, name: c.name, module: c.module || '—',
     process: c.requirement_id || '—', type: c.test_type || '—',
-    status: c.automation_status, last_execution: c.last_executed ? new Date(c.last_executed * 1000).toLocaleDateString() : '—',
+    status: c.automation_status, last_execution: fmtDate(c.last_executed) || '—',
     last_result: c.latest_result === 'pass' ? 'Passed' : c.latest_result === 'fail' ? 'Failed' : c.latest_result === 'blocked' ? 'Blocked' : 'Not Run',
     release_coverage: pres.release || '—',
   }));
@@ -7945,7 +7958,7 @@ async function _buildRealAutomationData(projectId) {
       tests, passed, failed, blocked,
       pass_rate_pct: tests ? Math.round((passed / tests) * 100) : 0,
       status: failed > 0 ? 'Failed' : blocked > 0 ? 'Blocked' : 'Completed',
-      date: new Date(latest.executed_at * 1000).toLocaleDateString(),
+      date: fmtDate(latest.executed_at),
       // Raw epoch seconds — sorting must never re-parse a toLocaleString()
       // output (locale-ambiguous MM/DD vs DD/MM formatting silently breaks
       // chronological order; that's what put the oldest baseline run first).
@@ -8355,7 +8368,7 @@ function _automationRenderInspectorOverview() {
       ${row('Test count', s.test_count)}
       ${row('Last result', lastResult)}
       ${row('Last run', s.last_run ? new Date(s.last_run * 1000).toLocaleString() : '—')}
-      ${row('Created', s.created_at ? new Date(s.created_at * 1000).toLocaleDateString() : '—')}
+      ${row('Created', fmtDate(s.created_at) || '—')}
     </div>
     <div style="margin-top:14px">${_automationEvidenceBadge(s.execution_evidence)}</div>`;
 }
@@ -8970,7 +8983,7 @@ function automationRunSimulate() {
       _automationExtraRuns.unshift({
         run_id: runId, release: '26C', environment: 'Test', scope: info.label,
         tests: info.testCount, passed: 0, failed: 0, blocked: 0, pass_rate_pct: 0,
-        status: 'Running', date: now.toLocaleDateString('en-US', { month: 'short', day: '2-digit', year: 'numeric' }),
+        status: 'Running', date: fmtDate(now),
         start_time: fmt(now), end_time: '—',
         notes: `Executing ${info.testCount.toLocaleString()} tests. A detailed report will be shared via Slack and email once the run completes.`,
       });
@@ -9102,7 +9115,7 @@ async function iaOpenConfigReview() {
     _crSetProgress(100, 'Complete');
     _crShowResults(data, 0);
     const t = document.getElementById('cr-results-time');
-    if (t && data.reviewed_at) t.textContent = new Date(data.reviewed_at * 1000).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' });
+    if (t && data.reviewed_at) t.textContent = fmtDate(data.reviewed_at);
     const hr = document.getElementById('cr-highrisk-box');
     if (hr && !hr.classList.contains('hidden')) setTimeout(() => hr.scrollIntoView({ behavior: 'smooth', block: 'start' }), 120);
   };
@@ -9216,8 +9229,8 @@ function _iaRenderCycleStages(d) {
       </div>
       <div class="ra-hero-side">
         <div class="ra-hero-chips">
-          <span class="pd-chip"><span class="pd-chip-k">Go live</span>${d.go_live_date ? escapeHtml(d.go_live_date) : 'Not set'}</span>
-          ${ia.analysis_date ? `<span class="pd-chip"><span class="pd-chip-k">Analysed</span>${escapeHtml(String(ia.analysis_date).slice(0, 10))}</span>` : ''}
+          <span class="pd-chip"><span class="pd-chip-k">Go live</span>${fmtDate(d.go_live_date) || 'Not set'}</span>
+          ${ia.analysis_date ? `<span class="pd-chip"><span class="pd-chip-k">Analysed</span>${fmtDate(ia.analysis_date)}</span>` : ''}
         </div>
         <div class="ra-hero-actions">
           <button class="btn-outline" onclick="whatsNewOpen('${relArg}')">What's New in ${escapeHtml(release)}</button>
@@ -9352,7 +9365,7 @@ function _iaRenderCycleStages(d) {
       { label: 'Failed',  value: latest.failed,  color: 'var(--hd-red)' },
       { label: 'Blocked', value: latest.blocked, color: 'var(--hd-amber)' },
     ];
-    const ranOn = latest.executed_at ? new Date(latest.executed_at * 1000).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' }) : '';
+    const ranOn = fmtDate(latest.executed_at);
     runCard = _pdDonutCard({
       title: latestLabel, subtitle: `${latest.executed} tests executed${ranOn ? ` · ${ranOn}` : ''}${d.go_live_date ? '' : ' · no go live date set'}`,
       segments: segs, center: { value: latest.pass_rate_pct + '%', caption: 'pass rate' },
@@ -10448,7 +10461,7 @@ function _pdRenderList(projects) {
       <div style="display:flex;justify-content:space-between;align-items:center">
         <div>
           <div style="font-weight:600;font-size:14px">${escapeHtml(p.name)}</div>
-          <div style="font-size:12px;color:var(--ib-text-2)">${escapeHtml(p.client_name || 'No client')} ${p.go_live_date ? '&middot; Go live ' + escapeHtml(p.go_live_date) : ''}</div>
+          <div style="font-size:12px;color:var(--ib-text-2)">${escapeHtml(p.client_name || 'No client')} ${p.go_live_date ? '&middot; Go live ' + fmtDate(p.go_live_date) : ''}</div>
         </div>
         <span class="status-badge" style="text-transform:capitalize">${escapeHtml(p.status || 'active')}</span>
       </div>
@@ -10493,7 +10506,7 @@ async function pdOpenDetail(projectId) {
       <div style="font-size:13px;color:var(--ib-text-2);line-height:1.7">
         <div><strong>Client:</strong> ${escapeHtml(project.client_name || '—')}</div>
         <div><strong>Modules in scope:</strong> ${escapeHtml(modules)}</div>
-        <div><strong>Go live date:</strong> ${escapeHtml(project.go_live_date || '—')}</div>
+        <div><strong>Go live date:</strong> ${fmtDate(project.go_live_date) || '—'}</div>
         <div><strong>Status:</strong> ${escapeHtml(project.status || 'active')}</div>
       </div>`;
   } catch (e) {
@@ -10838,8 +10851,7 @@ async function _pdRenderCommandCenter(project) {
 // --hd-* palette scoped on .pd-health-dashboard in style.css so the same
 // markup renders correctly under both the InfoBeans and Opkey brand tokens.
 function _pdFmtDate(epoch) {
-  if (!epoch) return '—';
-  return new Date(epoch * 1000).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+  return fmtDate(epoch) || '—';
 }
 
 // Ring donut with a light track behind the data arcs and a two-line
@@ -11132,7 +11144,6 @@ function _pdRenderFeatureStrip(stats) {
   const el = document.getElementById('pd-feature-strip');
   if (!el) return;
   const s = stats || {};
-  const fmtDate = (epochSeconds) => epochSeconds ? new Date(epochSeconds * 1000).toLocaleDateString() : null;
 
   const tg = s.total
     ? { tone: 'pass', label: 'Generated', metric: `${s.total} test case${s.total === 1 ? '' : 's'} generated for this project` }
@@ -11241,7 +11252,7 @@ function _pdRenderRepoTable(rows, tbodyId) {
       <td>${escapeHtml(r.test_type || '—')}</td>
       <td><span class="pd-pill ${autoPill(r)}">${escapeHtml(r.automation_status)}</span></td>
       <td><span class="pd-pill ${resultPill[r.latest_result] || 'pd-pill-neutral'}">${escapeHtml(resultLabel[r.latest_result] || 'Not Run')}</span></td>
-      <td>${r.last_executed ? new Date(r.last_executed * 1000).toLocaleDateString() : '—'}</td>
+      <td>${fmtDate(r.last_executed) || '—'}</td>
       <td>
         <div style="display:flex;gap:4px;flex-shrink:0">
           <button class="btn-outline" style="padding:3px 8px;font-size:11px" onclick="pdRecordExecution('${escapeHtml(r.job_id)}','${escapeHtml(r.tc_id)}','${nameEsc}', 'pass')">Pass</button>

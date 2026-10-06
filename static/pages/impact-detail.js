@@ -743,7 +743,7 @@ function _iadHero(s, project) {
       ${levels.map((l, i) => `<span class="${i <= lvl ? 'on' : ''}" style="--c:${_IAD_SEV_COLOR[l]}"></span>`).join('')}</div>
     <div class="iad-meter-labels">${levels.map(l => `<span class="${l === risk ? 'on' : ''}">${l}</span>`).join('')}</div>`;
   const date = _iadStr(a.analysis_date);
-  const when = date ? new Date(date + 'T00:00:00').toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' }) : '';
+  const when = fmtDate(date);
   const scope = iad.scope;
   const scopeLabel = scope.length > 5 ? `${scope.slice(0, 4).join(', ')} +${scope.length - 4}` : scope.join(', ');
   const modsInScope = d.findings.filter(r => r.kind === 'Module' && r.inScope).length;
