@@ -600,8 +600,8 @@
         </div>
       </div>
       <div class="download-row">
-        <button class="btn-primary" onclick="downloadFile('tg', 'excel')">&#128229; Download Excel</button>
-        <button class="btn-outline" onclick="downloadFile('tg', 'json')">{ } JSON</button>
+        <button class="btn-primary" onclick="downloadFile('tg', 'excel')" title="Download Excel" aria-label="Download Excel">&#128229;</button>
+        <button class="btn-outline" onclick="downloadFile('tg', 'json')" title="Download JSON" aria-label="Download JSON">{ }</button>
         <button class="btn-outline" onclick="jiraOpenModal('tg')">&#128196; Export to Jira</button>
         <button class="btn-outline" onclick="pmOpen()">&#128506; Process Map</button>
         <button class="btn-ghost" onclick="tgResetToIdle()">&#8617; New Generation</button>
@@ -931,9 +931,9 @@
           </div>
 
           <div class="download-row">
-            <button class="btn-primary" onclick="downloadFile('ia', 'excel')">&#128229; Excel Report</button>
-            <button class="btn-outline" onclick="downloadFile('ia', 'word')">&#128196; Word Report</button>
-            <button class="btn-outline" onclick="downloadFile('ia', 'json')">{ } JSON</button>
+            <button class="btn-primary" onclick="downloadFile('ia', 'excel')" title="Excel report" aria-label="Excel report">&#128229;</button>
+            <button class="btn-outline" onclick="downloadFile('ia', 'word')" title="Word report" aria-label="Word report">&#128196;</button>
+            <button class="btn-outline" onclick="downloadFile('ia', 'json')" title="Download JSON" aria-label="Download JSON">{ }</button>
             <button class="btn-outline" onclick="jiraOpenModal('ia')">&#128196; Export to Jira</button>
             <button class="btn-ghost" onclick="iaResetToIdle()">&#8617; New Analysis</button>
           </div>
@@ -1255,8 +1255,8 @@
           <div class="stats-row" id="vc-stats-grid"></div>
 
           <div class="download-row">
-            <button class="btn-primary" onclick="downloadFile('vc', 'excel')">&#128229; Download Excel</button>
-            <button class="btn-outline" onclick="downloadFile('vc', 'json')">{ } Download JSON</button>
+            <button class="btn-primary" onclick="downloadFile('vc', 'excel')" title="Download Excel" aria-label="Download Excel">&#128229;</button>
+            <button class="btn-outline" onclick="downloadFile('vc', 'json')" title="Download JSON" aria-label="Download JSON">{ }</button>
             <button class="btn-ghost" onclick="vcResetToIdle()">&#8617; New Video</button>
           </div>
 
@@ -1794,26 +1794,19 @@
             <div>
               <div class="results-eyebrow">Review Complete</div>
               <div class="card-title" id="cr-results-title" style="margin-bottom:2px">Config Workbook Report</div>
-              <div class="results-subtitle" id="cr-results-subtitle"></div>
             </div>
             <span class="elapsed-pill" id="cr-results-time">0s</span>
           </div>
 
-          <!-- Executive Summary — leads with impact, matching the original
-               Excel output's "Executive Summary" sheet emphasis, not a
-               test-case count. -->
-          <div id="cr-exec-summary" class="hidden" style="font-size:13px;line-height:1.5;color:var(--ib-text);background:var(--gray-bg);border:1px solid var(--border);border-radius:var(--radius-lg);padding:12px 14px;margin-bottom:14px"></div>
-
           <!-- Download bar — always visible once results are shown -->
           <div id="cr-download-bar">
             <span style="font-size:12px;font-weight:600;color:var(--ib-text-2);flex:1">&#128190; Download Review Outputs:</span>
-            <button class="btn-primary" id="cr-download-excel-btn" onclick="crDownloadExcel()" disabled>
-              &#128229; Excel Report
+            <button class="btn-primary" id="cr-download-excel-btn" onclick="crDownloadExcel()" disabled title="Excel report" aria-label="Excel report">
+              &#128229;
             </button>
-            <button class="btn-outline" id="cr-download-word-btn" onclick="crDownloadWord()" disabled>
-              &#128196; Word Report
+            <button class="btn-outline" id="cr-download-word-btn" onclick="crDownloadWord()" disabled title="Word report" aria-label="Word report">
+              &#128196;
             </button>
-            <span id="cr-download-status" style="font-size:11px;color:var(--ib-text-2)">Generating files&hellip;</span>
           </div>
 
           <div class="stats-row" id="cr-stats-grid"></div>
@@ -2044,9 +2037,9 @@
           <div class="stats-row" id="fdd-result-banner"></div>
 
           <div class="download-row">
-            <button class="btn-primary" id="fdd-dl-word"  onclick="fddDownload('word')">&#128229; Download DOCX</button>
-            <button class="btn-outline" id="fdd-dl-pdf"   onclick="fddDownload('pdf')">&#128196; Download PDF</button>
-            <button class="btn-outline" id="fdd-dl-excel" onclick="fddDownload('excel')">&#128202; Test Cases Excel</button>
+            <button class="btn-primary" id="fdd-dl-word"  onclick="fddDownload('word')" title="Download DOCX" aria-label="Download DOCX">&#128229;</button>
+            <button class="btn-outline" id="fdd-dl-pdf"   onclick="fddDownload('pdf')" title="Download PDF" aria-label="Download PDF">&#128196;</button>
+            <button class="btn-outline" id="fdd-dl-excel" onclick="fddDownload('excel')" title="Test cases (Excel)" aria-label="Test cases (Excel)">&#128202;</button>
             <button class="btn-ghost"   onclick="fddResetToIdle()">&#8617; New FDD</button>
           </div>
 
@@ -2265,7 +2258,7 @@
           </div>
 
           <div class="download-row" style="margin-top:12px;">
-            <button class="btn-primary" id="est-export-btn" onclick="estExport()">&#128229; Download Excel</button>
+            <button class="btn-primary" id="est-export-btn" onclick="estExport()" title="Download Excel" aria-label="Download Excel">&#128229;</button>
             <button class="btn-ghost" onclick="estResetToIdle()">&#8617; New Estimation</button>
           </div>
 
@@ -3341,7 +3334,7 @@
         </select>
         <input type="number" id="cov-threshold" class="field-input" style="max-width:80px;font-size:12px" value="3" min="1" max="20" title="Min TCs to consider 'covered'">
         <button class="btn-primary" style="font-size:12px;padding:6px 14px" onclick="runCoverageAnalysis()">Analyze</button>
-        <button class="btn-secondary" id="cov-download-btn" style="font-size:12px;padding:6px 14px;display:none" onclick="downloadCoverageReport()">↓ Export Excel</button>
+        <button class="btn-secondary" id="cov-download-btn" style="font-size:12px;padding:6px 14px;display:none" onclick="downloadCoverageReport()" title="Export Excel" aria-label="Export Excel">↓</button>
       </div>
     </div>
     <p style="font-size:12px;color:var(--ib-text-2);margin-bottom:12px">
@@ -3870,7 +3863,7 @@
 </main>
 
 <script src="automation_data.js?v=20260731a"></script>
-<script src="portal.js?v=20261006i"></script>
+<script src="portal.js?v=20261006j"></script>
 <script src="pages/flow-builder.js?v=20260826b"></script>
 <script src="pages/automation-pricing.js?v=20260914a"></script>
 <script src="pages/impact-detail.js?v=20261003d"></script>

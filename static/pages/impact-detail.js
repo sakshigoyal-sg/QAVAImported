@@ -370,6 +370,13 @@ const _IAD_SEV_COLOR = { Critical: '#7f1d1d', High: '#dc2626', Medium: '#d97706'
 const _IAD_TIER = ['VERIFIED', 'SUPPORTED', 'INFERRED', 'NONE'];
 const _IAD_TIER_LABEL = { VERIFIED: 'Verified', SUPPORTED: 'Supported', INFERRED: 'Inferred', NONE: 'No citation' };
 const _IAD_TIER_COLOR = { VERIFIED: '#16a34a', SUPPORTED: '#2563eb', INFERRED: '#d97706', NONE: '#cbd5e1' };
+
+// Icon-only download buttons (no "Excel"/"Word" label text in the button
+// itself) — the title/aria-label still carry the format for a11y and hover.
+const _IAD_ICON = {
+  excel: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M8 13l3 5M11 13l-3 5"/></svg>',
+  word:  '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M7.5 13l1.2 5 1.3-3.5 1.3 3.5 1.2-5"/></svg>',
+};
 const _IAD_DIMS = [
   { key: 'strategic',   label: 'High strategic impact' },
   { key: 'transaction', label: 'High transaction impact' },
@@ -744,24 +751,12 @@ function _iadHero(s, project) {
     <div class="iad-meter-labels">${levels.map(l => `<span class="${l === risk ? 'on' : ''}">${l}</span>`).join('')}</div>`;
   const date = _iadStr(a.analysis_date);
   const when = fmtDate(date);
-  const scope = iad.scope;
-  const scopeLabel = scope.length > 5 ? `${scope.slice(0, 4).join(', ')} +${scope.length - 4}` : scope.join(', ');
-  const modsInScope = d.findings.filter(r => r.kind === 'Module' && r.inScope).length;
-  const summary = _iadStr(a.executive_summary || a.document_summary);
   const pid = _iaDetailCurrentProjectId;
   return `
     <div class="iad-hero iad-tone-${risk.toLowerCase()}">
       <div class="iad-hero-main">
         <div class="iad-eyebrow">Oracle ${escapeHtml(release)}${when ? ` &middot; Analysed ${escapeHtml(when)}` : ''}${project ? ` &middot; ${escapeHtml(project.client_name || project.name || '')}` : ''}</div>
         <h2 class="iad-title">${rated ? `${escapeHtml(risk)} release risk` : 'Release impact'} across ${mods} impacted module${mods === 1 ? '' : 's'}</h2>
-        ${summary ? `<p class="iad-summary" id="iad-summary">${escapeHtml(summary)}</p>
-          <button type="button" class="iad-link" id="iad-summary-toggle" onclick="iadToggleSummary()">Read full summary</button>` : ''}
-        <div class="iad-chips">
-          <span class="pd-chip" title="${escapeHtml(scope.join(', '))}"><span class="pd-chip-k">Project scope</span>${scope.length ? escapeHtml(scopeLabel) : 'Not set, release wide analysis'}</span>
-          ${scope.length && mods ? `<button type="button" class="pd-chip iad-chip-btn" data-iad-filter data-tab="findings" data-k="kind" data-v="Module" data-k2="inscope" data-v2="1">
-            <span class="pd-chip-k">In project scope</span>${modsInScope} of the ${mods} modules</button>` : ''}
-          ${s.breaking_changes ? `<span class="pd-chip"><span class="pd-chip-k">Breaking changes</span>${escapeHtml(String(s.breaking_changes))}</span>` : ''}
-        </div>
       </div>
       <div class="iad-hero-side">
         <div class="iad-risk">
@@ -772,8 +767,8 @@ function _iadHero(s, project) {
         <div class="iad-hero-actions">
           ${pid ? `<button class="btn-primary ia-rsr-open-btn" data-job-id="${escapeHtml(iad.jobId)}" data-project-id="${escapeHtml(String(pid))}">Build regression suite &rarr;</button>` : ''}
           <button class="btn-outline" onclick="whatsNewOpen('${escapeHtml(release).replace(/'/g, '')}')">What's New in ${escapeHtml(release)}</button>
-          <button class="btn-outline" onclick="iadDownload('excel')">Excel</button>
-          <button class="btn-outline" onclick="iadDownload('word')">Word</button>
+          <button class="btn-outline iad-icon-btn" onclick="iadDownload('excel')" title="Download Excel" aria-label="Download Excel">${_IAD_ICON.excel}</button>
+          <button class="btn-outline iad-icon-btn" onclick="iadDownload('word')" title="Download Word" aria-label="Download Word">${_IAD_ICON.word}</button>
         </div>
       </div>
     </div>`;
@@ -929,14 +924,6 @@ function iadShowTab(tab, scroll) {
   });
   _iadPaintTab();
   if (scroll) document.getElementById('iad-explorer')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-}
-
-function iadToggleSummary() {
-  const p = document.getElementById('iad-summary');
-  const b = document.getElementById('iad-summary-toggle');
-  if (!p || !b) return;
-  const open = p.classList.toggle('is-open');
-  b.textContent = open ? 'Show less' : 'Read full summary';
 }
 
 async function iadDownload(fmt) {

@@ -2887,10 +2887,10 @@ async function loadHistory() {
       }
       const dlHtml = isComplete ? `
         <div class="history-downloads">
-          ${job.has_excel ? `<a href="/download/${job.job_id}?format=excel&token=${_authToken || ''}" class="dl-link">&#128229; Excel</a>` : ''}
-          ${job.has_word  ? `<a href="/download/${job.job_id}?format=word&token=${_authToken || ''}"  class="dl-link">&#128196; Word</a>` : ''}
-          ${job.has_pdf   ? `<a href="/download/${job.job_id}?format=pdf&token=${_authToken || ''}"   class="dl-link">&#128462; PDF</a>` : ''}
-          ${job.has_json  ? `<a href="/download/${job.job_id}?format=json&token=${_authToken || ''}"  class="dl-link">{ } JSON</a>` : ''}
+          ${job.has_excel ? `<a href="/download/${job.job_id}?format=excel&token=${_authToken || ''}" class="dl-link" title="Download Excel" aria-label="Download Excel">&#128229;</a>` : ''}
+          ${job.has_word  ? `<a href="/download/${job.job_id}?format=word&token=${_authToken || ''}"  class="dl-link" title="Download Word" aria-label="Download Word">&#128196;</a>` : ''}
+          ${job.has_pdf   ? `<a href="/download/${job.job_id}?format=pdf&token=${_authToken || ''}"   class="dl-link" title="Download PDF" aria-label="Download PDF">&#128462;</a>` : ''}
+          ${job.has_json  ? `<a href="/download/${job.job_id}?format=json&token=${_authToken || ''}"  class="dl-link" title="Download JSON" aria-label="Download JSON">{ }</a>` : ''}
           ${job.job_type === 'test_generation' ? `<button class="btn-ghost" onclick="tcModalOpen('${job.job_id}', 0)">View Test Cases</button>` : ''}
           ${job.job_type === 'impact_analysis' ? `<button class="btn-ghost ia-view-details-btn" data-job-id="${escapeHtml(job.job_id)}">View Details</button>` : ''}
         </div>` : '';
@@ -5035,34 +5035,10 @@ function _crShowResults(data, elapsedSecs) {
   const score = v.completeness_score || 0;
   const status = v.status || 'UNKNOWN';
   const scoreColor = score >= 80 ? '#15803d' : score >= 60 ? '#b45309' : '#b91c1c';
-  const statusIcon = status === 'PASS' ? '✅' : status === 'WARNING' ? '⚠️' : '❌';
   const impact = data.impact;
-
-  // Executive Summary — leads with what changed and what's impacted, the
-  // same emphasis the original Excel output's "Executive Summary" sheet
-  // led with, rather than a test-case count.
-  const summaryBox = document.getElementById('cr-exec-summary');
-  if (summaryBox) {
-    if (impact) {
-      const areaCount = (impact.impacted_areas || []).length;
-      const riskWord = (impact.overall_risk_level || 'LOW').toLowerCase();
-      summaryBox.innerHTML = `This ${escapeHtml(data.module || 'workbook')} configuration carries
-        <strong>${riskWord}</strong> release impact for <strong>${escapeHtml(data.oracle_release || '')}</strong> —
-        ${impact.impacted_items_count || 0} config item${(impact.impacted_items_count || 0) === 1 ? '' : 's'} touch
-        ${areaCount} downstream process area${areaCount === 1 ? '' : 's'}
-        (${impact.high_risk_count || 0} high-priority). ${(v.high_risk_tbd_count || 0) > 0
-          ? `${v.high_risk_tbd_count} high-risk decision(s) are still TBD and must be resolved before UAT.`
-          : 'No high-risk decisions remain TBD.'}`;
-      summaryBox.classList.remove('hidden');
-    } else {
-      summaryBox.classList.add('hidden');
-    }
-  }
 
   // Header meta
   document.getElementById('cr-results-title').textContent = data.filename || 'Config Workbook Report';
-  document.getElementById('cr-results-subtitle').textContent =
-    `Module: ${data.module || 'General'} · Release ${data.oracle_release || '26B'} · ${data.config_items_count || 0} config items · ${(data.sheet_names || []).slice(0,4).join(', ')}`;
   document.getElementById('cr-results-time').textContent = elapsedSecs + 's';
 
   // Score badge in page header
@@ -5087,7 +5063,7 @@ function _crShowResults(data, elapsedSecs) {
   const aiAgentCount = rwn ? (rwn.ai_summary || {}).agent_count || 0 : null;
   const optInCount = rwn ? (rwn.counts || {}).opt_in || 0 : null;
   document.getElementById('cr-stats-grid').innerHTML = `
-    <div class="stat-card"><div class="stat-value" style="color:${scoreColor}">${score}/100</div><div class="stat-label">Completeness ${statusIcon}</div></div>
+    <div class="stat-card"><div class="stat-value" style="color:${scoreColor}">${score}/100</div><div class="stat-label">Completeness</div><div style="font-size:10px;font-weight:700;color:${scoreColor};margin-top:2px;text-transform:uppercase;letter-spacing:.03em">${escapeHtml(status)}</div></div>
     <div class="stat-card"><div class="stat-value">${v.total_items || 0}</div><div class="stat-label">Config Items</div></div>
     <div class="stat-card"><div class="stat-value" style="color:${(v.tbd_count||0)>0?'#b45309':'#15803d'}">${v.tbd_count || 0}</div><div class="stat-label">Pending Decisions</div></div>
     <div class="stat-card"><div class="stat-value" style="color:${(v.high_risk_tbd_count||0)>0?'#b91c1c':'#15803d'}">${v.high_risk_tbd_count || 0}</div><div class="stat-label">High-Risk Pending Decisions</div></div>
@@ -5232,31 +5208,26 @@ function _crShowResults(data, elapsedSecs) {
   // Full markdown report
   document.getElementById('cr-report-text').textContent = data.report || '';
 
-  // Download bar — enable buttons when files are ready
+  // Download bar — enable buttons when files are ready. No separate status
+  // line any more (removed per product feedback — it just said "Ready to
+  // download" next to two already-enabled buttons); a generation failure
+  // still surfaces via the button itself staying disabled, with the error
+  // in its title for a hover.
   const excelBtn  = document.getElementById('cr-download-excel-btn');
   const wordBtn   = document.getElementById('cr-download-word-btn');
-  const dlStatus  = document.getElementById('cr-download-status');
   if (data.excel_file) {
     excelBtn.disabled = false;
     excelBtn.style.opacity = '1';
     excelBtn.style.cursor  = 'pointer';
+  } else if (data.excel_error) {
+    excelBtn.title = data.excel_error;
   }
   if (data.word_file) {
     wordBtn.disabled = false;
     wordBtn.style.opacity = '1';
     wordBtn.style.cursor  = 'pointer';
-  }
-  if (data.excel_file && data.word_file) {
-    dlStatus.textContent = 'Ready to download';
-    dlStatus.style.color = '#15803d';
-  } else if (data.excel_file || data.word_file) {
-    dlStatus.textContent = 'Partial — one file ready';
-    dlStatus.style.color = '#b45309';
-  } else {
-    const err = data.excel_error || data.word_error || 'unknown error';
-    dlStatus.textContent = 'Generation failed: ' + err;
-    dlStatus.style.color = '#b91c1c';
-    dlStatus.title = [data.excel_error, data.word_error].filter(Boolean).join(' | ');
+  } else if (data.word_error) {
+    wordBtn.title = data.word_error;
   }
 }
 
@@ -5624,8 +5595,6 @@ function crReset() {
     const b = document.getElementById(id);
     b.disabled = true; b.style.opacity = '.5'; b.style.cursor = 'not-allowed';
   });
-  const dlStatus = document.getElementById('cr-download-status');
-  if (dlStatus) { dlStatus.textContent = 'Generating files\u2026'; dlStatus.style.color = '#94a3b8'; }
   ['cr-results-state','cr-error-state','cr-progress-state'].forEach(id =>
     document.getElementById(id).classList.add('hidden'));
   document.getElementById('cr-idle-state').classList.remove('hidden');
@@ -6624,7 +6593,7 @@ async function estExport() {
     a.href = url; a.download = `Oracle_Test_Estimation_${new Date().toISOString().slice(0,10)}.xlsx`;
     a.click(); URL.revokeObjectURL(url);
   } catch (err) { alert('Export failed: ' + err.message); }
-  finally { if (btn) { btn.disabled = false; btn.textContent = '\u{1F4E5} Download Excel'; } }
+  finally { if (btn) { btn.disabled = false; btn.textContent = '\u{1F4E5}'; } }
 }
 
 function _estShowState(state) {
@@ -7359,7 +7328,7 @@ function _tcRenderTestCaseTable(payload) {
     </div>`).join('');
   return `<div class="tc-case-table">
     <div class="tc-case-table-head">${tcs.length} test case${tcs.length === 1 ? '' : 's'} generated
-      <span class="tc-export-link" onclick="testChatExport('xlsx')">Export as Excel →</span>
+      <span class="tc-export-link" onclick="testChatExport('xlsx')" title="Export as Excel" aria-label="Export as Excel">&#128229;</span>
     </div>
     ${rows}
   </div>`;
@@ -9232,13 +9201,9 @@ function _iaRenderCycleStages(d) {
         <ul class="ra-hero-reasons">${reasonHtml}</ul>
       </div>
       <div class="ra-hero-side">
-        <div class="ra-hero-chips">
-          <span class="pd-chip"><span class="pd-chip-k">Go live</span>${fmtDate(d.go_live_date) || 'Not set'}</span>
-          ${ia.analysis_date ? `<span class="pd-chip"><span class="pd-chip-k">Analysed</span>${fmtDate(ia.analysis_date)}</span>` : ''}
-        </div>
         <div class="ra-hero-actions">
           <button class="btn-outline" onclick="whatsNewOpen('${relArg}')">What's New in ${escapeHtml(release)}</button>
-          ${jobId ? `<button class="btn-primary" onclick="iaDetailInit('${jobId}')">Open full analysis &rarr;</button>` : ''}
+          ${jobId ? `<button class="btn-primary" onclick="iaDetailInit('${jobId}')">View analysis &rarr;</button>` : ''}
         </div>
       </div>
     </div>`;
@@ -9266,7 +9231,7 @@ function _iaRenderCycleStages(d) {
       tone: cr.available ? (crBad ? 'amber' : 'green') : 'neutral', icon: RA_I.book, label: 'Config book',
       value: cr.available ? `${cr.completeness_score || 0}%` : '—',
       sub: cr.available
-        ? (crOpen ? `complete · ${plural(crOpen, 'high-risk decision')} open` : 'complete · no open high-risk decisions')
+        ? (crOpen ? `of configuration items reviewed · ${plural(crOpen, 'high-risk decision')} open` : 'of configuration items reviewed · no open high-risk decisions')
         : 'Not cross-checked against this release yet',
       pct: cr.available ? (cr.completeness_score || 0) : null,
       onClick: cr.available ? OPEN_CONFIG : SCROLL_QUICKSTART,
@@ -9336,57 +9301,16 @@ function _iaRenderCycleStages(d) {
       'No impact analysis linked to this project yet', ctaBtn('Start an analysis', SCROLL_QUICKSTART));
   }
 
-  let configCard;
-  if (cr.available) {
-    const complete = cr.completeness_score || 0;
-    const segs = [
-      { label: 'Complete', value: complete, color: 'var(--hd-blue)' },
-      { label: 'Remaining', value: Math.max(0, 100 - complete), color: 'var(--hd-track)' },
-    ];
-    configCard = `
-      <div class="pd-dc ra-card pd-clickable" onclick="${OPEN_CONFIG}" role="button" tabindex="0">
-        <div class="pd-dc-head"><div class="pd-dc-title">Config book</div>
-          <div class="pd-dc-subtitle" title="${escapeHtml(cr.filename || '')}">${escapeHtml(cr.filename || 'Latest workbook review')}</div></div>
-        <div class="pd-dc-body">
-          ${_buildDonutSvg(segs, { size: 124, stroke: 14, center: { value: complete + '%', caption: 'complete' } })}
-          <div class="pd-legend">
-            <div class="pd-legend-row"><span class="pd-legend-dot" style="background:${crOpen ? 'var(--hd-amber)' : 'var(--hd-green)'}"></span>
-              <span class="pd-legend-label">High-risk open</span><span class="pd-legend-value">${crOpen}</span><span class="pd-legend-pct"></span></div>
-            <div class="pd-legend-row"><span class="pd-legend-dot" style="background:var(--hd-neutral)"></span>
-              <span class="pd-legend-label">Missing fields</span><span class="pd-legend-value">${cr.missing_fields_count || 0}</span><span class="pd-legend-pct"></span></div>
-          </div>
-        </div>
-      </div>`;
-  } else {
-    configCard = emptyCard('Config book', 'Workbook cross-check against this release', 'complete',
-      'Not cross-checked yet', ctaBtn('Pick a workbook', SCROLL_QUICKSTART));
-  }
-
-  let runCard;
-  if (latest) {
-    const segs = [
-      { label: 'Passed',  value: latest.passed,  color: 'var(--hd-green)' },
-      { label: 'Failed',  value: latest.failed,  color: 'var(--hd-red)' },
-      { label: 'Blocked', value: latest.blocked, color: 'var(--hd-amber)' },
-    ];
-    const ranOn = fmtDate(latest.executed_at);
-    runCard = _pdDonutCard({
-      title: latestLabel, subtitle: `${latest.executed} tests executed${ranOn ? ` · ${ranOn}` : ''}${d.go_live_date ? '' : ' · no go live date set'}`,
-      segments: segs, center: { value: latest.pass_rate_pct + '%', caption: 'passed' },
-      onClick: `navigateTo('automation');automationInit()`,
-    }).replace('class="pd-dc', 'class="pd-dc ra-card');
-  } else {
-    const hasWindow = pre.available || post.available;
-    runCard = emptyCard('Last run', hasWindow ? 'Latest pre or post-release run' : 'Tracked once a go live date is set',
-      'no run', 'No execution recorded yet',
-      hasWindow ? ctaBtn('Open Automation', `navigateTo('automation');automationInit()`) : ctaBtn('Set a go live date', `navigateTo('projects')`));
-  }
-
+  // Config book and Last run used to also render as donut cards here,
+  // duplicating the "Config book"/"Last run result" KPI tiles above pixel
+  // for pixel (same percentage, same underlying number) — removed per
+  // product feedback (2026-10-06). "Where the impact lands" stays: it's the
+  // one chart here that isn't already a KPI tile number.
   const section1 = `
     <section class="ras-block ra-dash">
       ${hero}
       <div class="pd-kpi-row ra-kpis">${kpis}</div>
-      <div class="ra-charts">${impactCard}${configCard}${runCard}</div>
+      <div class="ra-charts ra-charts-single">${impactCard}</div>
       <div class="ra-footnote">Every figure here comes from a real recorded impact job, workbook review or execution run.</div>
     </section>`;
 
@@ -10106,7 +10030,7 @@ async function _taxCovPollJob(jobId, statusEl, siblingBtns) {
         ? ` — ${job.stats.review_queued} queued for SME review` : '';
       if (statusEl) {
         statusEl.innerHTML = `&#10003; ${n} generated${reviewNote} &middot; ` +
-          `<a href="/download/${jobId}?format=excel&token=${_authToken || ''}" class="dl-link" style="font-size:11px">&#128229; Download Excel</a>`;
+          `<a href="/download/${jobId}?format=excel&token=${_authToken || ''}" class="dl-link" style="font-size:11px" title="Download Excel" aria-label="Download Excel">&#128229;</a>`;
       }
       siblingBtns.forEach(b => b.disabled = false);
       return;
@@ -11779,9 +11703,9 @@ async function kgSearch() {
               <span style="background:#065f4622;color:#065f46;border:1px solid #065f4644;border-radius:3px;font-size:10px;padding:2px 8px">${f.total_steps} steps</span>
               <span style="background:#1e3a8a22;color:#1e3a8a;border:1px solid #1e3a8a44;border-radius:3px;font-size:10px;padding:2px 8px">${f.phases.length} phases</span>
             </div>
-            <button onclick="kgDownloadE2EFlow('${f.scenario_type}')"
-              style="background:#ea1b3d;color:#fff;border:none;border-radius:3px;padding:5px 12px;font-size:11px;font-weight:600;cursor:pointer;flex-shrink:0">
-              ↓ Download Excel
+            <button onclick="kgDownloadE2EFlow('${f.scenario_type}')" title="Download Excel" aria-label="Download Excel"
+              style="background:#ea1b3d;color:#fff;border:none;border-radius:3px;padding:5px 9px;font-size:11px;font-weight:600;cursor:pointer;flex-shrink:0">
+              ↓
             </button>
           </div>
           <div style="padding:12px 16px">
@@ -11991,7 +11915,7 @@ async function downloadCoverageReport() {
     document.body.appendChild(a); a.click(); document.body.removeChild(a);
     URL.revokeObjectURL(url);
   } finally {
-    if (btn) { btn.textContent = '↓ Export Excel'; btn.disabled = false; }
+    if (btn) { btn.textContent = '↓'; btn.disabled = false; }
   }
 }
 
