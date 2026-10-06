@@ -114,6 +114,15 @@ async def export_project(project_id: int) -> dict:
                 "description": s["description"],
                 "scope_label": s["scope_label"],
                 "member_keys": member_keys,
+                # automation_suites.last_run_id (a portable TEXT suite_run_id,
+                # same value as execution_runs.suite_run_id below, no id
+                # translation needed) is what get_automation_suites() actually
+                # reads to decide a suite has ever been run — without it, an
+                # imported suite's Last Automation Run / pass-rate rollup
+                # stays permanently blank even though its execution_runs and
+                # test_execution_records import correctly. See
+                # scripts/import_project.py's matching set_suite_last_run call.
+                "last_run_id": s["last_run_id"],
             })
     print(f"[3/6] {len(suites)} automation suites")
 

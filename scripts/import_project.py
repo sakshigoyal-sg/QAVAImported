@@ -40,7 +40,7 @@ from core.database import (
     create_execution_run, create_execution_step, complete_execution_run,
     set_run_suite_run_id, set_run_suite_id, create_execution_record, DB_PATH,
     get_release_cycle, create_release_cycle, update_release_cycle,
-    create_opt_in_decision, get_opt_in_decisions,
+    create_opt_in_decision, get_opt_in_decisions, set_suite_last_run,
 )
 from core.repository import DatabaseDomain, router as _repo
 from core.knowledge_graph.graph import KnowledgeGraph, KGWriteError
@@ -88,10 +88,10 @@ async def _find_suite(project_id: int, name: str):
     async with _repo.connection(DatabaseDomain.AUTOMATION) as conn:
         conn.row_factory = aiosqlite.Row
         async with conn.execute(
-            "SELECT id FROM automation_suites WHERE project_id=? AND name=?", (project_id, name)
+            "SELECT id, last_run_id FROM automation_suites WHERE project_id=? AND name=?", (project_id, name)
         ) as cur:
             row = await cur.fetchone()
-            return row["id"] if row else None
+            return dict(row) if row else None
 
 
 async def _run_exists(run_id: str) -> bool:
@@ -313,15 +313,24 @@ async def import_project(bundle: dict, dry_run: bool) -> dict:
         member_ids = [key_to_test_def_id[(mk["tc_entity_id"], mk["job_id"], mk["tc_id"])]
                       for mk in s["member_keys"]
                       if (mk["tc_entity_id"], mk["job_id"], mk["tc_id"]) in key_to_test_def_id]
-        existing_id = await _find_suite(project_id, s["name"]) if project_id else None
-        if existing_id:
+        bundle_last_run_id = s.get("last_run_id")  # absent in bundles exported before this field existed
+        existing = await _find_suite(project_id, s["name"]) if project_id else None
+        if existing:
+            existing_id = existing["id"]
             suite_name_to_id[s["name"]] = existing_id
+            # Only fill a genuinely missing last_run_id, never overwrite one
+            # this environment already has — it may be newer than the bundle's.
+            needs_last_run = bundle_last_run_id and not existing["last_run_id"]
             if dry_run:
-                note(f"Suite {s['name']!r} already exists (id={existing_id}), membership would be synced")
+                note(f"Suite {s['name']!r} already exists (id={existing_id}), membership would be synced"
+                     + (", last_run_id would be set" if needs_last_run else ""))
             else:
                 if member_ids:
                     await sync_suite_members(existing_id, member_ids)
-                note(f"Suite {s['name']!r} already exists (id={existing_id}), membership synced")
+                if needs_last_run:
+                    await set_suite_last_run(existing_id, bundle_last_run_id)
+                note(f"Suite {s['name']!r} already exists (id={existing_id}), membership synced"
+                     + (", last_run_id set" if needs_last_run else ""))
             counts["skipped"] += 1
             continue
         if dry_run:
@@ -331,6 +340,8 @@ async def import_project(bundle: dict, dry_run: bool) -> dict:
         created = await create_automation_suite(project_id, s["name"], s["description"],
                                                   s["scope_label"], member_ids)
         suite_name_to_id[s["name"]] = created["id"]
+        if bundle_last_run_id:
+            await set_suite_last_run(created["id"], bundle_last_run_id)
         counts["created"] += 1
     note(f"Automation suites: {len(bundle['automation_suites'])} in bundle")
 

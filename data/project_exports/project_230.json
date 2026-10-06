@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "exported_at": "2026-10-05T06:47:33.400697Z",
+  "exported_at": "2026-10-06T12:59:43.334771Z",
   "organization": {
     "name": "InfoBeans GBU"
   },
@@ -16435,7 +16435,8 @@
           "job_id": "kb-import-0deec7e7",
           "tc_id": "HTR-0150"
         }
-      ]
+      ],
+      "last_run_id": "fbc1ff69-ebc7-4431-ba96-a3b1100bbde4"
     },
     {
       "name": "HCM Core Process Pack",
@@ -16582,7 +16583,8 @@
           "job_id": "kb-import-12ada040",
           "tc_id": "HTR-0025"
         }
-      ]
+      ],
+      "last_run_id": "cac8a96c-42b6-4ab5-85b4-9645502e22fd"
     },
     {
       "name": "Full Automated Regression Pack",
@@ -18944,7 +18946,8 @@
           "job_id": "kb-import-b827e557",
           "tc_id": "TTL-0052"
         }
-      ]
+      ],
+      "last_run_id": "34c4987c-84a6-490a-be72-7d2d686b9ae1"
     }
   ],
   "execution_runs": [
@@ -183583,9 +183586,9 @@
       "high_risk_tbd_count": 8,
       "overall_risk": "",
       "module": "Mixed: Finance, Order Management, Receivables",
-      "oracle_release": "26B",
+      "oracle_release": "26C",
       "filename": "Order_to_Cash_Financials_Config_Workbook.xlsx",
-      "reviewed_at": 1791175760.025398
+      "reviewed_at": 1791270140.585644
     }
   },
   "impact_outputs": {
