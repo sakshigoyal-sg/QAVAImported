@@ -10538,6 +10538,8 @@ function pdShowTab(tab) {
 
 // Integration Status Dashboard — GET /api/copilot/projects/{id}/integration-status
 let _igAll = [];
+let _igStatusFilter = 'all'; // 'all' | 'pass' | 'fail' — set by clicking a stat card
+let _igOpenDetail = null;    // id of the failing row whose detail is expanded, or null
 
 async function igLoad() {
   const projectId = window._pdCurrentProjectId;
@@ -10549,15 +10551,17 @@ async function igLoad() {
     if (!res.ok) throw new Error('failed to load integration status');
     const data = await res.json();
     _igAll = data.integrations || [];
+    _igStatusFilter = 'all';
+    _igOpenDetail = null;
     window._igProjectId = projectId;
 
     const bar = document.getElementById('ig-stats-bar');
     if (bar) {
       bar.innerHTML = [
-        { val: data.total,   lbl: 'Integrations', color: '#2563eb' },
-        { val: data.passing, lbl: 'Connected',     color: '#16a34a' },
-        { val: data.failing, lbl: 'Failing',       color: '#dc2626' },
-      ].map(s => `<div class="stat-card">
+        { val: data.total,   lbl: 'Integrations', color: '#2563eb', filter: 'all' },
+        { val: data.passing, lbl: 'Connected',     color: '#16a34a', filter: 'pass' },
+        { val: data.failing, lbl: 'Fail',          color: '#dc2626', filter: 'fail' },
+      ].map(s => `<div class="stat-card" style="cursor:pointer" onclick="igSetStatusFilter('${s.filter}')">
           <div class="stat-value" style="color:${s.color}">${s.val}</div>
           <div class="stat-label">${_esc(s.lbl)}</div>
         </div>`).join('');
@@ -10593,13 +10597,25 @@ async function igCreateDefect(integrationId, btn) {
   }
 }
 
+function igSetStatusFilter(filter) {
+  _igStatusFilter = filter;
+  igApplyFilter();
+}
+
+function igToggleDetail(id) {
+  _igOpenDetail = _igOpenDetail === id ? null : id;
+  igApplyFilter();
+}
+
 function igApplyFilter() {
   const q = (document.getElementById('ig-search')?.value || '').toLowerCase();
-  const rows = q
+  let rows = q
     ? _igAll.filter(i => i.name.toLowerCase().includes(q) ||
                           (i.source_module || '').toLowerCase().includes(q) ||
                           (i.target_module || '').toLowerCase().includes(q))
     : _igAll;
+  if (_igStatusFilter === 'pass') rows = rows.filter(i => i.status !== 'fail');
+  else if (_igStatusFilter === 'fail') rows = rows.filter(i => i.status === 'fail');
 
   const countEl = document.getElementById('ig-count');
   if (countEl) countEl.textContent = `${rows.length} of ${_igAll.length} integrations`;
@@ -10612,7 +10628,7 @@ function igApplyFilter() {
   }
   tbody.innerHTML = rows.map(i => {
     const statusBadge = i.status === 'fail'
-      ? '<span class="badge" style="background:#fee2e2;color:#991b1b;font-weight:600">&#10007; Failing</span>'
+      ? '<span class="badge" style="background:#fee2e2;color:#991b1b;font-weight:600">&#10007; Fail</span>'
       : '<span class="badge" style="background:#dcfce7;color:#166534;font-weight:600">&#10003; Connected</span>';
 
     if (i.status !== 'fail') {
@@ -10628,23 +10644,27 @@ function igApplyFilter() {
 
     const actionCell = i.defect
       ? `<span class="badge" style="background:#f3f4f6;color:#374151;font-weight:600" title="Filed ${new Date(i.defect.created_at * 1000).toLocaleString()}">${_esc(i.defect.defect_id)} filed</span>`
-      : `<button class="btn-outline" style="font-size:12px;padding:4px 10px" onclick="igCreateDefect('${i.id}', this)">🪲 Create Defect</button>`;
+      : `<button class="btn-outline" style="font-size:12px;padding:4px 10px" onclick="event.stopPropagation(); igCreateDefect('${i.id}', this)">🪲 Create Defect</button>`;
 
-    return `<tr>
+    const isOpen = _igOpenDetail === i.id;
+    const rows2 = [`<tr style="cursor:pointer" onclick="igToggleDetail('${i.id}')">
       <td>${_esc(i.name)}</td>
       <td>${_esc(i.source_module || '—')}</td>
       <td>${_esc(i.target_module || '—')}</td>
       <td style="text-transform:capitalize">${_esc(i.direction || '')}</td>
       <td>${statusBadge}</td>
       <td>${actionCell}</td>
-    </tr>
-    <tr>
-      <td colspan="6" style="background:#fef2f2;padding:10px 14px;border-left:3px solid #dc2626">
-        <div style="font-size:12px"><strong>Reason:</strong> ${_esc(i.failure_reason || '')}</div>
-        <div style="font-size:12px;margin-top:4px;color:#3a3842"><strong>Analysis:</strong> ${_esc(i.detailed_analysis || '')}</div>
-        <div style="font-size:12px;margin-top:4px;color:#3a3842"><strong>Recommended action:</strong> ${_esc(i.recommended_action || '')}</div>
-      </td>
-    </tr>`;
+    </tr>`];
+    if (isOpen) {
+      rows2.push(`<tr>
+        <td colspan="6" style="background:#fef2f2;padding:10px 14px">
+          <div style="font-size:12px"><strong>Reason:</strong> ${_esc(i.failure_reason || '')}</div>
+          <div style="font-size:12px;margin-top:4px;color:#3a3842"><strong>Analysis:</strong> ${_esc(i.detailed_analysis || '')}</div>
+          <div style="font-size:12px;margin-top:4px;color:#3a3842"><strong>Recommended action:</strong> ${_esc(i.recommended_action || '')}</div>
+        </td>
+      </tr>`);
+    }
+    return rows2.join('');
   }).join('');
 }
 
