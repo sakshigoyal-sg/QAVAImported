@@ -12,6 +12,6 @@
   "application": "Oracle Fusion Cloud",
   "release": "Oracle 26C Quarterly Update",
   "test_cycle": "Year-End Close Readiness",
-  "environment": "Test",
+  "environment": "UAT",
   "latest_release_assessment_job_id": "112fe742-4a41-4310-a377-dd48dd02c8f3"
 }

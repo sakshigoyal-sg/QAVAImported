@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Builds the multi-page BeanOpsAI marketing site into this folder.
+Builds the multi-page InfoBeans AI marketing site into this folder.
 
 Why a builder rather than eight hand-written files: the nav, the footer, the
 social-proof block and the security cross-link have to be identical on every
@@ -68,7 +68,7 @@ NAV_SINGLES = [("approach", "Approach")]
 # changed because it put the site's most AI-forward words on every page, which
 # is exactly what the copy pass below is moving away from. One constant, so
 # reverting is a one-line change.
-PRODUCT = "BeanOpsAI"
+PRODUCT = "InfoBeans AI"
 
 # ── Line icons ────────────────────────────────────────────────────────────────
 # The site's icon rule (direct feedback, 2026-09-25): line only, never a

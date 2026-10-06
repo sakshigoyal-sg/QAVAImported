@@ -1,13 +1,14 @@
-// Quarterly Release Cycle pilot (2026-09-27) — Release Window card + full
-// cycle page: Window -> Impact -> Opt-in -> Suite/Run -> Triage -> Sign-off.
+// Quarterly Release Cycle pilot (2026-09-27) — full cycle page: Window ->
+// Impact -> Opt-in -> Suite/Run -> Triage -> Sign-off. The compact Command
+// Center card this page used to also render was removed (2026-10-06) per
+// product feedback — this page itself is unaffected, reached directly from
+// the sidebar's Release Cycle link.
 //
 // Every section here reads real data from the backend routes added this
 // pass (core/release_cycle.py, app.py's /release-cycles/* routes) — nothing
 // is computed client-side beyond formatting. The whole feature is pilot-
 // gated server-side (ENABLE_RELEASE_CYCLE + RELEASE_CYCLE_PILOT_PROJECT_IDS):
-// every route 404s for a project not on the allow-list, so rcRenderWindowCard
-// below simply hides itself on a 404 rather than showing an error — that IS
-// the expected, correct response for every non-pilot project.
+// every route 404s for a project not on the allow-list.
 
 let _rcProjectId = null;
 let _rcRelease = null;
@@ -24,35 +25,6 @@ async function _rcApiJson(path, opts) {
     throw err;
   }
   return res.json();
-}
-
-// ── Command Center card (compact) ────────────────────────────────────────────
-
-async function rcRenderWindowCard(projectId) {
-  const el = document.getElementById('pd-release-cycle-card');
-  if (!el) return;
-  try {
-    const data = await _rcApiJson(`/api/copilot/projects/${projectId}/release-cycles/current`);
-    let upcoming = null;
-    try {
-      const u = await _rcApiJson(`/api/copilot/projects/${projectId}/release-cycles/upcoming`);
-      if (u.release !== data.release && u.catalog_available) upcoming = u;
-    } catch (err) { /* no upcoming preview available — compact card just omits the line */ }
-    _renderCompactCard(el, projectId, data, upcoming);
-    // This card is now the live Release Assurance status for this project —
-    // the "What You Can Do" strip's own Release Assurance tile would just
-    // duplicate it, so keep that tile hidden while this one is showing.
-    if (typeof _pdHideReleaseAssuranceTileFallback === 'function') _pdHideReleaseAssuranceTileFallback();
-  } catch (err) {
-    // 404 = pilot gate off for this project — the correct, silent state for
-    // every non-pilot project. Any other error also just hides the card
-    // rather than showing a broken widget on the Health Dashboard. Either
-    // way, the "What You Can Do" strip's Release Assurance tile is this
-    // project's only status entry point, so un-hide it.
-    el.classList.add('hidden');
-    el.innerHTML = '';
-    if (typeof _pdShowReleaseAssuranceTileFallback === 'function') _pdShowReleaseAssuranceTileFallback();
-  }
 }
 
 function _rcStatusLine(data) {
@@ -74,31 +46,6 @@ function _rcStatusLine(data) {
     ? `, ${data.suite_preview_count} test(s) suggested for review`
     : '';
   return { text: `Oracle ${data.release} analyzed${suiteNote}`, tone: '#15803d' };
-}
-
-function _renderCompactCard(el, projectId, data, upcoming) {
-  el.classList.remove('hidden');
-  const cycle = data.cycle;
-  const status = _rcStatusLine(data);
-  const chip = cycle.date_source === 'project_confirmed' ? 'Project confirmed' : 'Standard (Cohort A)';
-  const upcomingLine = upcoming ? `
-    <div style="font-size:11.5px;color:#b45309;margin-top:6px;">
-      Preview available: Oracle ${escapeHtml(upcoming.release)} (${(upcoming.counts || {}).total || 0} features) —
-      <a href="javascript:void(0)" onclick="whatsNewOpen('${escapeHtml(upcoming.release)}')">open preview</a>
-    </div>` : '';
-  el.innerHTML = `
-    <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;">
-      <div>
-        <div class="card-title" style="margin-bottom:2px;">Release Window</div>
-        <div style="font-size:13px;color:${status.tone};font-weight:600;">${escapeHtml(status.text)}</div>
-        <div style="font-size:11.5px;color:var(--ib-text-2);margin-top:4px;">
-          Test pod ${fmtDate(cycle.test_pod_date)} &middot; Production ${fmtDate(cycle.production_date)}
-          &middot; <span style="text-transform:none;">${escapeHtml(chip)}</span>
-        </div>
-        ${upcomingLine}
-      </div>
-      <button class="btn-outline" onclick="rcOpen(${projectId})">Open Release Cycle &rarr;</button>
-    </div>`;
 }
 
 // ── Full page ────────────────────────────────────────────────────────────────

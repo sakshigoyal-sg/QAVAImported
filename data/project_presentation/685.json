@@ -1,4 +1,5 @@
 {
+  "environment": "UAT",
   "latest_config_review": {
     "completeness_score": 58,
     "missing_fields_count": 0,
