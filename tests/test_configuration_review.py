@@ -293,3 +293,29 @@ def test_export_is_a_workbook(seeded):
     wb = load_workbook(BytesIO(data))
     assert wb.sheetnames == ["Summary", "Findings", "Business unit comparison"]
     assert wb["Findings"].max_row == len(seeded[0]) + 1
+
+
+# ── resolve_dataset_id: dataset files aren't portable across environments
+# (same demo project can be a different autoincrement id per server) ─────────
+
+def test_resolve_dataset_id_prefers_the_direct_file(tmp_path, monkeypatch):
+    (tmp_path / "project_685.json").write_text("{}")
+    monkeypatch.setattr(cr, "DATA_DIR", tmp_path)
+    monkeypatch.setattr(cr, "_ALIAS_PATH", tmp_path / "_project_aliases.json")
+    assert cr.resolve_dataset_id(685, "Oracle Multi-Pillar Fusion Rollout") == 685
+
+
+def test_resolve_dataset_id_falls_back_to_name_alias(tmp_path, monkeypatch):
+    (tmp_path / "project_685.json").write_text("{}")
+    (tmp_path / "_project_aliases.json").write_text('{"Oracle Multi-Pillar Fusion Rollout": 685}')
+    monkeypatch.setattr(cr, "DATA_DIR", tmp_path)
+    monkeypatch.setattr(cr, "_ALIAS_PATH", tmp_path / "_project_aliases.json")
+    # project id 2 on this environment, but no project_2.json exists here —
+    # the alias should resolve it to the real file, project_685.json.
+    assert cr.resolve_dataset_id(2, "Oracle Multi-Pillar Fusion Rollout") == 685
+
+
+def test_resolve_dataset_id_none_when_nothing_matches(tmp_path, monkeypatch):
+    monkeypatch.setattr(cr, "DATA_DIR", tmp_path)
+    monkeypatch.setattr(cr, "_ALIAS_PATH", tmp_path / "_project_aliases.json")
+    assert cr.resolve_dataset_id(999, "Some Other Project") is None

@@ -74,6 +74,38 @@ def has_dataset(project_id: int) -> bool:
     return dataset_path(project_id).is_file()
 
 
+_ALIAS_PATH = DATA_DIR / "_project_aliases.json"
+
+
+def _load_aliases() -> Dict[str, int]:
+    if not _ALIAS_PATH.is_file():
+        return {}
+    try:
+        return json.loads(_ALIAS_PATH.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+
+
+def resolve_dataset_id(project_id: int, project_name: str = "") -> Optional[int]:
+    """The numeric id whose project_{id}.json actually holds this project's
+    Configuration Review dataset. Tries the project's own id first (the
+    normal, portable case) and only consults _project_aliases.json (a
+    name -> dataset-id map) when that direct file is missing — needed
+    because autoincrement project ids are assigned per environment, not
+    carried over with the data export: the same demo project can be id 685
+    in one environment and id 2 in another, while the dataset file committed
+    to git is only ever named after one of them.
+    """
+    if has_dataset(project_id):
+        return project_id
+    if not project_name:
+        return None
+    alias_id = _load_aliases().get(project_name)
+    if alias_id is not None and has_dataset(alias_id):
+        return int(alias_id)
+    return None
+
+
 def load_project_dataset(project_id: int) -> Optional[dict]:
     path = dataset_path(project_id)
     if not path.is_file():

@@ -6067,8 +6067,12 @@ class ConfigurationReviewRequest(BaseModel):
 async def _configuration_review_project(project_id: int, current_user: dict) -> dict:
     from core import configuration_review as cr
     project = await _db.get_project_for_user(project_id, current_user)
-    if not project or not cr.has_dataset(project_id):
+    if not project:
         raise HTTPException(404, "Not found")
+    resolved_id = cr.resolve_dataset_id(project_id, project.get("name", ""))
+    if resolved_id is None:
+        raise HTTPException(404, "Not found")
+    project["_cr_dataset_id"] = resolved_id
     return project
 
 
@@ -6086,7 +6090,8 @@ async def configuration_review_projects(current_user: dict = Depends(get_current
     """The caller's visible projects that have a Configuration Review."""
     from core import configuration_review as cr
     projects = await _db.get_visible_projects(current_user)
-    return [{"id": p["id"], "name": p["name"]} for p in projects if cr.has_dataset(p["id"])]
+    return [{"id": p["id"], "name": p["name"]} for p in projects
+             if cr.resolve_dataset_id(p["id"], p.get("name", "")) is not None]
 
 
 @app.get("/api/copilot/projects/{project_id}/configuration-review")
@@ -6094,7 +6099,7 @@ async def configuration_review_overview(project_id: int, current_user: dict = De
     from core import configuration_review as cr
     project = await _configuration_review_project(project_id, current_user)
     try:
-        overview = cr.dataset_overview(cr.load_project_dataset(project_id))
+        overview = cr.dataset_overview(cr.load_project_dataset(project["_cr_dataset_id"]))
     except cr.ReviewError as exc:
         raise HTTPException(500, str(exc))
     return {"project": {"id": project["id"], "name": project["name"]}, **overview}
@@ -6104,8 +6109,8 @@ async def configuration_review_overview(project_id: int, current_user: dict = De
 async def configuration_review_run(
     project_id: int, body: ConfigurationReviewRequest, current_user: dict = Depends(get_current_user),
 ):
-    await _configuration_review_project(project_id, current_user)
-    return _configuration_review_run(project_id, body)
+    project = await _configuration_review_project(project_id, current_user)
+    return _configuration_review_run(project["_cr_dataset_id"], body)
 
 
 @app.post("/api/copilot/projects/{project_id}/configuration-review/export")
@@ -6114,7 +6119,7 @@ async def configuration_review_export(
 ):
     from core import configuration_review as cr
     project = await _configuration_review_project(project_id, current_user)
-    review = _configuration_review_run(project_id, body)
+    review = _configuration_review_run(project["_cr_dataset_id"], body)
     filename = f"ConfigurationReview_{review['reference']['code']}_{datetime.now().strftime('%Y%m%d')}.xlsx"
     return Response(
         content=cr.build_report_xlsx(review, project.get("name", "")),
