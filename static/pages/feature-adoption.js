@@ -232,8 +232,9 @@ function _faRender() {
   const effort = s.effort;
   const prov_ = d.release.status === 'provisional';
   const actionable = s.relevant_to_project + s.potentially_relevant;
-  const planEstimate = { kind: null, icon: 'clockEffort', tone: 'neutral', value: effort ? `~${effort.days}` : '–', unit: effort ? 'days' : '', label: 'Planning estimate',
-    note: effort ? `Range ${effort.display}, indicative` : (prov_ ? 'Not estimated until Oracle publishes' : 'No adoption work planned') };
+  const HOURS_PER_DAY = 8;
+  const planEstimate = { kind: null, icon: 'clockEffort', tone: 'neutral', value: effort ? `~${effort.days * HOURS_PER_DAY}` : '–', unit: effort ? 'hours' : '', label: 'Planning estimate',
+    note: effort ? `Range ${effort.low * HOURS_PER_DAY}–${effort.high * HOURS_PER_DAY} hours, indicative` : (prov_ ? 'Not estimated until Oracle publishes' : 'No adoption work planned') };
   const kpis = prov_ ? [
     { kind: 'all', icon: 'list', tone: 'neutral', value: s.total_features, label: `${rel} areas to watch`, note: `Across ${moduleCount} ${_faPlural(moduleCount, 'module', 'modules')}` },
     { kind: 'inscope', icon: 'check', tone: 'blue', value: actionable, label: 'In scope for this project', note: 'Review when Oracle publishes' },
@@ -248,10 +249,6 @@ function _faRender() {
     planEstimate,
   ];
 
-  const scopeLine = d.scope_modules.length
-    ? `<span class="fa-scope-k">In scope</span>${d.scope_modules.map((m) => `<span class="fa-pill">${_faEsc(m)}</span>`).join('')}`
-    : '<span class="fa-scope-k">No Oracle modules are recorded for this project.</span>';
-  const profileNote = d.has_profile ? '' : '<span class="fa-scope-note">No process mapping is on record for this project, so relevance is based on modules in scope only.</span>';
   const prov = d.release.status === 'provisional'
     ? `<div class="fa-notice" role="note"><strong>${_faEsc(d.release.label)} content is not loaded in the portal yet.</strong> The entries below mark areas to review once it is. They are not Oracle features, and no effort or configuration steps are shown.</div>` : '';
 
@@ -261,8 +258,6 @@ function _faRender() {
 
   _faEl('fa-view-main').innerHTML = `
     ${prov}
-    <div class="fa-scope" aria-label="Project scope">${scopeLine}${profileNote}</div>
-
     <div class="fa-kpis" style="--fa-cols:${kpis.length}">
       ${kpis.map((k) => {
         const inner = `
