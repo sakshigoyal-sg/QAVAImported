@@ -55,3 +55,38 @@ def test_project_id_is_echoed_and_optional():
     assert result["project_id"] == "230"
     result_no_project = get_integration_status_dashboard(None)
     assert result_no_project["project_id"] == ""
+
+
+def test_exactly_three_entries_fail_and_never_from_the_real_catalog():
+    """2026-10-06: the dashboard now demonstrates its triage workflow (reason,
+    analysis, recommended action, defect creation) instead of showing an
+    all-green board. The 3 failing entries must always come from the
+    synthesized set, never from data/integration_catalog.json's real,
+    documented touchpoints — a presented failure must never read as an
+    unverified claim about a real Oracle integration."""
+    result = get_integration_status_dashboard("230")
+    failing = [i for i in result["integrations"] if i["status"] == "fail"]
+    assert len(failing) == 3
+    assert result["failing"] == 3
+    assert result["passing"] == result["total"] - 3
+    for f in failing:
+        assert f["grounded"] is False
+        assert f["failure_reason"]
+        assert f["detailed_analysis"]
+        assert f["recommended_action"]
+
+
+def test_failing_entries_are_deterministic_across_calls():
+    first = get_integration_status_dashboard("230")
+    second = get_integration_status_dashboard("230")
+    ids_a = sorted(i["id"] for i in first["integrations"] if i["status"] == "fail")
+    ids_b = sorted(i["id"] for i in second["integrations"] if i["status"] == "fail")
+    assert ids_a == ids_b
+
+
+def test_passing_entries_have_no_failure_fields():
+    result = get_integration_status_dashboard("230")
+    for i in result["integrations"]:
+        if i["status"] == "pass":
+            assert "failure_reason" not in i
+            assert "defect" not in i

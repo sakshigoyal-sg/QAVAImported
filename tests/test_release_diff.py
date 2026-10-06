@@ -17,7 +17,20 @@ def test_feature_catalog_diff_available_for_26c_vs_26d():
     diff = _feature_catalog_diff("26C", "26D")
     assert diff["available"] is True
     assert diff["counts"]["26D"]["total"] > diff["counts"]["26C"]["total"]
-    assert diff["modules_new_in_b"]  # 26D has modules 26C's catalog never had
+
+
+def test_feature_catalog_diff_flags_module_granularity_mismatch_for_26c_vs_26d():
+    # 2026-10-06: 26C's catalog groups features into ~6 coarse pillar buckets
+    # (the retired web-crawl path), while 26D's (built from the structured
+    # register, see CLAUDE.md 2026-10-05) uses ~150+ fine-grained module
+    # names. Naively diffing those two name sets used to claim every one of
+    # 26C's pillar names was "dropped" and every one of 26D's module names
+    # was "new" — a false content-regression signal, not a real comparison.
+    diff = _feature_catalog_diff("26C", "26D")
+    assert diff["module_granularity_mismatch"] is True
+    assert diff["modules_new_in_b"] == []
+    assert diff["modules_dropped_from_a"] == []
+    assert "granularity" in diff["module_granularity_note"]
 
 
 def test_compare_releases_summary_is_not_empty_for_26c_vs_26d():

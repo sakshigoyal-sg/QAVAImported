@@ -1,0 +1,11 @@
+{
+  "094eb38734bc": {
+    "defect_id": "DEF-979EBA3E",
+    "integration_id": "094eb38734bc",
+    "integration_name": "Accounting Hub \u2192 BI Publisher Data Sync",
+    "reason": "Authentication certificate expired",
+    "created_by": "demo1@infobeans.com",
+    "created_at": 1791259071.6586041,
+    "status": "OPEN"
+  }
+}

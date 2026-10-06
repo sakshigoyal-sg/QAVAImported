@@ -5,9 +5,9 @@
     "high_risk_tbd_count": 8,
     "overall_risk": "",
     "module": "Mixed: Finance, Order Management, Receivables",
-    "oracle_release": "26B",
+    "oracle_release": "26C",
     "filename": "Order_to_Cash_Financials_Config_Workbook.xlsx",
-    "reviewed_at": 1790570866.2008371
+    "reviewed_at": 1791259460.269702
   },
   "latest_release_assessment_job_id": "360f2ee3-172f-43c3-b310-0d984fc545c2"
 }

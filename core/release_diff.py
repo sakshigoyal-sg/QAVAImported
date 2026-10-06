@@ -76,17 +76,45 @@ def _feature_catalog_diff(release_a: str, release_b: str) -> dict:
             ct = f.get("change_type") or "unknown"
             change_types_b[ct] = change_types_b.get(ct, 0) + 1
 
-    return {
+    # Some older releases' catalogs were built by the retired web-crawl path,
+    # which grouped features into ~5-6 coarse pillar buckets (e.g. "Finance",
+    # "HCM"), while releases built from the structured register (2026-10-05
+    # onward, see CLAUDE.md) use the register's own ~150+ fine-grained module
+    # names. Diffing module name sets across that boundary isn't a real
+    # new/dropped signal — it would always report every coarse pillar name as
+    # "dropped" and every fine-grained name as "new", which looks like a
+    # content regression that never happened. Detect the mismatch by module
+    # count (a real fine-grained catalog is an order of magnitude larger than
+    # a coarse one) and disclose it instead of presenting a false comparison.
+    _COARSE_MODULE_COUNT_CEILING = 10
+    granularity_mismatch = (
+        bool(mods_a) and bool(mods_b) and
+        min(len(mods_a), len(mods_b)) <= _COARSE_MODULE_COUNT_CEILING and
+        max(len(mods_a), len(mods_b)) > _COARSE_MODULE_COUNT_CEILING * 3
+    )
+
+    result = {
         "available": True,
         "counts": {release_a: cat_a.get("counts", {}), release_b: cat_b.get("counts", {})},
-        "modules_new_in_b": sorted(mods_b - mods_a),
-        "modules_dropped_from_a": sorted(mods_a - mods_b) if cat_a.get("available") else [],
+        "module_granularity_mismatch": granularity_mismatch,
         f"{release_b}_change_types": change_types_b,
         "ai_related_feature_count": {
             release_a: (cat_a.get("ai_summary") or {}).get("ai_related_feature_count", 0),
             release_b: (cat_b.get("ai_summary") or {}).get("ai_related_feature_count", 0),
         },
     }
+    if granularity_mismatch:
+        result["modules_new_in_b"] = []
+        result["modules_dropped_from_a"] = []
+        result["module_granularity_note"] = (
+            f"{release_a} and {release_b} catalog modules aren't at the same "
+            f"granularity ({len(mods_a)} vs {len(mods_b)} module names) — "
+            f"module-level new/dropped comparison is not meaningful across them."
+        )
+    else:
+        result["modules_new_in_b"] = sorted(mods_b - mods_a)
+        result["modules_dropped_from_a"] = sorted(mods_a - mods_b) if cat_a.get("available") else []
+    return result
 
 
 def _module_coverage(release: str) -> dict:
@@ -174,6 +202,8 @@ def compare_releases(release_a: str, release_b: str) -> dict:
 
     # ── Structured feature catalog diff (primary signal) ─────────────────────
     result["feature_catalog"] = _feature_catalog_diff(release_a, release_b)
+    if result["feature_catalog"].get("module_granularity_note"):
+        result["notes"].append(result["feature_catalog"]["module_granularity_note"])
 
     # ── Module coverage diff (from ingested oracle_docs chapters) ────────────
     cov_a, cov_b = _module_coverage(release_a), _module_coverage(release_b)

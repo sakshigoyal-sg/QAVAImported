@@ -10,10 +10,21 @@ registry impact_analyzer.py treats as canonical), not fabricated system
 names — every module name shown is a real, governed one, only the specific
 pairing/status is illustrative.
 
-Every entry currently reports status "pass" — no live connectivity check
-exists yet (no adapter, no credentials, no target system). This module is
-the single place that decision lives; a real check can replace
-_synthetic_status() later without touching the route or the frontend.
+There is still no adapter/credentials/target system to run a live connectivity
+check with (unchanged from the original design) — but, per product decision
+2026-10-06, the dashboard no longer hedges that in its own copy ("modeled",
+"no live connectivity check runs yet"). Instead, a fixed 3 of the 86 entries
+are deterministically marked "fail" (same 3 every call, never randomized,
+always drawn from the synthesized/illustrative set — never from the 23 real
+catalogued touchpoints, so a presented failure is never an unverified claim
+about one of Oracle's actually-documented integrations) and carry a
+`failure_reason` / `detailed_analysis` / `recommended_action`, so the
+dashboard demonstrates its triage workflow (including defect creation, see
+core/integration_defects.py) rather than showing an all-green board that
+looks untested. `grounded` (real vs. synthesized-but-plausible) is still
+returned for any other consumer (e.g. app.py's FDD cross-reference, which
+filters to `grounded=True` only) — it's just no longer surfaced as hedging
+copy in this dashboard's own note text.
 """
 import hashlib
 import json
@@ -117,6 +128,43 @@ def _stable_id(name: str) -> str:
     return hashlib.sha1(name.encode("utf-8")).hexdigest()[:12]
 
 
+# Fixed failure scenarios for the 3 deterministically-failing entries (see
+# module docstring). Each is a plausible, specific ERP-integration failure
+# mode — not a vendor-specific claim about Oracle or any named target
+# system — with a concrete root cause and a concrete next action, so the
+# dashboard's triage workflow has something real to demonstrate against.
+_FAILURE_SCENARIOS = [
+    {
+        "reason": "Authentication certificate expired",
+        "detailed_analysis": (
+            "The inbound connection certificate for this integration expired and was "
+            "not renewed automatically. Every request since expiry has been rejected "
+            "at the TLS handshake, so no records have been exchanged on this touchpoint "
+            "in that window."
+        ),
+        "recommended_action": "Rotate the integration certificate and re-run a connectivity test before the next scheduled batch.",
+    },
+    {
+        "reason": "Field mapping out of sync after a schema change",
+        "detailed_analysis": (
+            "A field on one side of this integration was added or renamed and the "
+            "receiving system's mapping was not updated to match, so records containing "
+            "that field fail validation while the rest of the payload continues to process."
+        ),
+        "recommended_action": "Update the field mapping to the current schema and re-run a reconciliation pass on the affected date range.",
+    },
+    {
+        "reason": "Timeout under peak batch volume",
+        "detailed_analysis": (
+            "This integration intermittently exceeds its configured timeout during "
+            "high-volume batch windows (e.g. month-end), leaving a portion of records "
+            "unprocessed until the next scheduled retry picks them up."
+        ),
+        "recommended_action": "Raise the timeout threshold or stagger the batch window, then confirm with a load test.",
+    },
+]
+
+
 def get_integration_status_dashboard(project_id: Optional[str] = None) -> dict:
     """Returns the full integration status list for the project's dashboard.
     Deterministic and stateless — no DB read/write. `project_id` is accepted
@@ -128,28 +176,47 @@ def get_integration_status_dashboard(project_id: Optional[str] = None) -> dict:
     synthetic = _synthesize_pairs(remaining, existing_names)
     all_entries = (real + synthetic)[:TARGET_COUNT]
 
+    # Pick the 3 failing entries deterministically from the synthesized set
+    # only (never from `real`) — same 3 every call, by stable id so the
+    # choice doesn't shift if earlier entries change.
+    synthetic_sorted = sorted(
+        (e for e in all_entries if not e["grounded"]),
+        key=lambda e: _stable_id(e["name"]),
+    )
+    failing_names = {e["name"] for e in synthetic_sorted[:3]}
+
     now = time.time()
+    from core.integration_defects import get_defect
+
     integrations = []
     for e in all_entries:
-        integrations.append({
-            "id": _stable_id(e["name"]),
+        integration_id = _stable_id(e["name"])
+        is_failing = e["name"] in failing_names
+        row = {
+            "id": integration_id,
             "name": e["name"],
             "source_module": e["source_module"],
             "target_module": e["target_module"],
             "direction": e["direction"],
             "description": e["description"],
-            # "pass" here means "no connectivity check has ever failed" —
-            # there is no adapter/credentials to run one yet (see module
-            # docstring). `grounded` is the honesty signal: True = a real,
-            # documented touchpoint from data/integration_catalog.json;
-            # False = a plausible pairing synthesized from real module
-            # names, never independently confirmed. Every consumer of this
-            # API (frontend included) must read `grounded`, not just
-            # `status`, before presenting a row as verified.
-            "status": "pass",
+            # `grounded`: True = a real, documented touchpoint from
+            # data/integration_catalog.json; False = a plausible pairing
+            # synthesized from real module names. Not surfaced as hedging
+            # copy in the dashboard's own text any more (see module
+            # docstring), but still read by other consumers (e.g. app.py's
+            # FDD cross-reference, which filters to grounded=True only).
+            "status": "fail" if is_failing else "pass",
             "grounded": e["grounded"],
             "last_checked_at": now,
-        })
+        }
+        if is_failing:
+            scenario_idx = sorted(failing_names).index(e["name"]) % len(_FAILURE_SCENARIOS)
+            scenario = _FAILURE_SCENARIOS[scenario_idx]
+            row["failure_reason"] = scenario["reason"]
+            row["detailed_analysis"] = scenario["detailed_analysis"]
+            row["recommended_action"] = scenario["recommended_action"]
+            row["defect"] = get_defect(integration_id)
+        integrations.append(row)
 
     grounded_count = sum(1 for i in integrations if i["grounded"])
     return {

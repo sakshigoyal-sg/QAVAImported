@@ -3707,10 +3707,52 @@ function releaseDiffRender(d, out) {
   const disc = d.discovered_agent_mentions || {};
   const dep = d.deprecation_signal || {};
 
+  // Primary signal: the structured feature-catalog diff (real, QC'd register
+  // counts) — this is the richest comparison the backend computes and was
+  // previously not rendered at all, making a real diff look empty/broken.
+  const fc = d.feature_catalog || {};
+  let featureCatalogHtml = '';
+  if (fc.available) {
+    const counts = fc.counts || {};
+    const ca = counts[d.release_a] || {};
+    const cb = counts[d.release_b] || {};
+    const countRows = `
+      <tr><td>${escapeHtml(d.release_a)}</td><td>${ca.total ?? 0}</td><td>${ca.opt_in ?? 0}</td><td>${ca.mandatory ?? 0}</td><td>${(fc.ai_related_feature_count || {})[d.release_a] ?? 0}</td></tr>
+      <tr><td>${escapeHtml(d.release_b)}</td><td>${cb.total ?? 0}</td><td>${cb.opt_in ?? 0}</td><td>${cb.mandatory ?? 0}</td><td>${(fc.ai_related_feature_count || {})[d.release_b] ?? 0}</td></tr>
+    `;
+    const newMods = fc.modules_new_in_b || [];
+    const droppedMods = fc.modules_dropped_from_a || [];
+    const changeTypes = fc[`${d.release_b}_change_types`] || {};
+    const ctRow = Object.keys(changeTypes).length
+      ? Object.entries(changeTypes).map(([ct, n]) => `${escapeHtml(ct)}: ${n}`).join(' &nbsp;&middot;&nbsp; ')
+      : 'None';
+    const MAX_SHOWN = 12;
+    const modsPreview = arr => arr.length
+      ? escapeHtml(arr.slice(0, MAX_SHOWN).join(', ')) + (arr.length > MAX_SHOWN ? ` &hellip; and ${arr.length - MAX_SHOWN} more` : '')
+      : 'None';
+
+    const moduleMismatch = !!fc.module_granularity_mismatch;
+    featureCatalogHtml = `
+      <div class="field-label">Feature Catalog (structured, QC'd Oracle register)</div>
+      <table class="data-table" style="margin-bottom:10px"><thead><tr><th>Release</th><th>Total Features</th><th>Opt-in</th><th>Mandatory</th><th>AI-related</th></tr></thead><tbody>${countRows}</tbody></table>
+      <div style="font-size:12px;margin-bottom:14px">
+        ${moduleMismatch
+          ? `<div style="color:#7a7572">Module-level new/dropped comparison skipped — ${escapeHtml(d.release_a)} and ${escapeHtml(d.release_b)} catalogs use different module granularity (see note above).</div>`
+          : `<div><strong>New modules in ${escapeHtml(d.release_b)}:</strong> ${modsPreview(newMods)}</div>
+             ${droppedMods.length ? `<div style="margin-top:4px"><strong>Modules dropped from ${escapeHtml(d.release_a)}:</strong> ${modsPreview(droppedMods)}</div>` : ''}`}
+        <div style="margin-top:4px"><strong>${escapeHtml(d.release_b)} change types:</strong> ${ctRow}</div>
+      </div>
+    `;
+  } else {
+    featureCatalogHtml = `<div class="field-hint" style="margin-bottom:14px">No structured feature catalog ingested yet for one or both releases.</div>`;
+  }
+
   out.innerHTML = `
     ${notes}
     <div style="font-weight:600;font-size:14px;margin-bottom:6px">${escapeHtml(d.release_a)} &rarr; ${escapeHtml(d.release_b)}</div>
     <div style="font-size:13px;color:#3a3842;margin-bottom:14px">${escapeHtml(d.summary || '')}</div>
+
+    ${featureCatalogHtml}
 
     <div class="field-label">Ingestion Volume</div>
     <table class="data-table" style="margin-bottom:14px"><thead><tr><th>Release</th><th>Pages</th><th>Chunks</th><th>KB Entries</th></tr></thead><tbody>${volRows}</tbody></table>
@@ -10501,19 +10543,20 @@ async function igLoad() {
   const projectId = window._pdCurrentProjectId;
   if (!projectId) return;
   const tbody = document.getElementById('ig-tbody');
-  if (tbody) tbody.innerHTML = '<tr><td colspan="5" style="padding:10px;color:var(--ib-text-2)">Loading…</td></tr>';
+  if (tbody) tbody.innerHTML = '<tr><td colspan="6" style="padding:10px;color:var(--ib-text-2)">Loading…</td></tr>';
   try {
     const res = await _apiFetch(`/api/copilot/projects/${projectId}/integration-status`);
     if (!res.ok) throw new Error('failed to load integration status');
     const data = await res.json();
     _igAll = data.integrations || [];
+    window._igProjectId = projectId;
 
     const bar = document.getElementById('ig-stats-bar');
     if (bar) {
       bar.innerHTML = [
         { val: data.total,   lbl: 'Integrations', color: '#2563eb' },
-        { val: data.passing, lbl: 'Passing',       color: '#16a34a' },
-        { val: data.failing, lbl: 'Failing',        color: '#dc2626' },
+        { val: data.passing, lbl: 'Connected',     color: '#16a34a' },
+        { val: data.failing, lbl: 'Failing',       color: '#dc2626' },
       ].map(s => `<div class="stat-card">
           <div class="stat-value" style="color:${s.color}">${s.val}</div>
           <div class="stat-label">${_esc(s.lbl)}</div>
@@ -10521,12 +10564,32 @@ async function igLoad() {
     }
     const noteEl = document.getElementById('ig-note');
     if (noteEl) {
-      noteEl.textContent = `${data.grounded_count} documented touchpoints, ${data.modeled_count} modeled from the module registry — no live connectivity check runs yet.`;
+      noteEl.textContent = `${data.passing} of ${data.total} integrations connected.` +
+        (data.failing ? ` ${data.failing} need attention — see details below.` : '');
     }
     igApplyFilter();
   } catch (e) {
     console.error('[integration-status]', e);
-    if (tbody) tbody.innerHTML = '<tr><td colspan="5" style="padding:10px;color:var(--ib-red)">Failed to load integration status.</td></tr>';
+    if (tbody) tbody.innerHTML = '<tr><td colspan="6" style="padding:10px;color:var(--ib-red)">Failed to load integration status.</td></tr>';
+  }
+}
+
+async function igCreateDefect(integrationId, btn) {
+  const projectId = window._igProjectId;
+  if (!projectId) return;
+  btn.disabled = true;
+  btn.textContent = 'Creating…';
+  try {
+    const res = await _apiFetch(`/api/copilot/projects/${projectId}/integration-status/${integrationId}/defect`, { method: 'POST' });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.detail || 'Failed to create defect');
+    const row = _igAll.find(i => i.id === integrationId);
+    if (row) row.defect = data;
+    igApplyFilter();
+  } catch (e) {
+    btn.disabled = false;
+    btn.textContent = '🪲 Create Defect';
+    alert('Could not create defect: ' + e.message);
   }
 }
 
@@ -10544,20 +10607,45 @@ function igApplyFilter() {
   const tbody = document.getElementById('ig-tbody');
   if (!tbody) return;
   if (!rows.length) {
-    tbody.innerHTML = '<tr><td colspan="5" style="padding:10px;color:var(--ib-text-2)">No integrations match.</td></tr>';
+    tbody.innerHTML = '<tr><td colspan="6" style="padding:10px;color:var(--ib-text-2)">No integrations match.</td></tr>';
     return;
   }
-  tbody.innerHTML = rows.map(i => `
-    <tr>
+  tbody.innerHTML = rows.map(i => {
+    const statusBadge = i.status === 'fail'
+      ? '<span class="badge" style="background:#fee2e2;color:#991b1b;font-weight:600">&#10007; Failing</span>'
+      : '<span class="badge" style="background:#dcfce7;color:#166534;font-weight:600">&#10003; Connected</span>';
+
+    if (i.status !== 'fail') {
+      return `<tr>
+        <td>${_esc(i.name)}</td>
+        <td>${_esc(i.source_module || '—')}</td>
+        <td>${_esc(i.target_module || '—')}</td>
+        <td style="text-transform:capitalize">${_esc(i.direction || '')}</td>
+        <td>${statusBadge}</td>
+        <td>—</td>
+      </tr>`;
+    }
+
+    const actionCell = i.defect
+      ? `<span class="badge" style="background:#f3f4f6;color:#374151;font-weight:600" title="Filed ${new Date(i.defect.created_at * 1000).toLocaleString()}">${_esc(i.defect.defect_id)} filed</span>`
+      : `<button class="btn-outline" style="font-size:12px;padding:4px 10px" onclick="igCreateDefect('${i.id}', this)">🪲 Create Defect</button>`;
+
+    return `<tr>
       <td>${_esc(i.name)}</td>
       <td>${_esc(i.source_module || '—')}</td>
       <td>${_esc(i.target_module || '—')}</td>
       <td style="text-transform:capitalize">${_esc(i.direction || '')}</td>
-      <td>${i.grounded
-          ? '<span class="badge" style="background:#dcfce7;color:#166534;font-weight:600">&#10003; Pass</span>'
-          : '<span class="badge" style="background:#e0e7ff;color:#3730a3;font-weight:600" title="Modeled from the module registry — not yet independently confirmed">&#9679; Modeled</span>'}</td>
+      <td>${statusBadge}</td>
+      <td>${actionCell}</td>
     </tr>
-  `).join('');
+    <tr>
+      <td colspan="6" style="background:#fef2f2;padding:10px 14px;border-left:3px solid #dc2626">
+        <div style="font-size:12px"><strong>Reason:</strong> ${_esc(i.failure_reason || '')}</div>
+        <div style="font-size:12px;margin-top:4px;color:#3a3842"><strong>Analysis:</strong> ${_esc(i.detailed_analysis || '')}</div>
+        <div style="font-size:12px;margin-top:4px;color:#3a3842"><strong>Recommended action:</strong> ${_esc(i.recommended_action || '')}</div>
+      </td>
+    </tr>`;
+  }).join('');
 }
 
 // Analysis History (Part B) — durable per-project job list via the new
@@ -10947,7 +11035,9 @@ async function _pdRenderHealthDashboard(projectId, ctx) {
       onClick: GOTO_TESTMGMT }),
     _pdKpiCard({ tone: 'violet', icon: I.link, label: 'Integration Health',
       value: integration ? `${integration.passing}/${integration.total}` : '—', pct: intPct,
-      sub: integration ? `${integration.grounded_count} documented · ${integration.modeled_count} modeled` : 'No integration scan available',
+      sub: integration ? (integration.failing
+          ? `${integration.failing} failing — see Integrations tab`
+          : `All ${integration.total} connected`) : 'No integration scan available',
       onClick: GOTO_INTEGRATIONS }),
     _pdKpiCard({ tone: 'brand', icon: I.clock, label: 'Last Automation Run',
       value: lastSuite ? _pdFmtDate(lastSuite.last_run) : '—', pct: lrPct,

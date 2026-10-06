@@ -90,7 +90,23 @@ _AllowedProvider = Literal[
 ]
 _AllowedDocType = Literal["FDD", "TDD", "EXISTING_TC", "AUTO"]
 _AllowedFormat  = Literal["excel", "json", "word", "pdf"]
-CURRENT_RELEASE = "26B"   # update this each Oracle release cycle
+def _compute_current_release() -> str:
+    """The last Oracle release that's actually shipped, per core.release_calendar's
+    current_verified_release() (the same function feature_adoption.py's
+    default_release() already reuses) — never a hardcoded literal that silently
+    goes stale every quarter. Falls back to a fixed literal only if the calendar
+    computation itself fails (e.g. corrupt data/release_calendar.json)."""
+    try:
+        from core.release_calendar import current_verified_release
+        verified = current_verified_release()
+        if verified:
+            return verified["release"]
+    except Exception:
+        pass
+    return "26C"
+
+
+CURRENT_RELEASE = _compute_current_release()   # computed once at startup from the real calendar
 
 
 class LoginRequest(BaseModel):
@@ -8603,6 +8619,37 @@ async def get_integration_status(
 
     from core.integration_status import get_integration_status_dashboard
     return get_integration_status_dashboard(str(project_id))
+
+
+@app.post("/api/copilot/projects/{project_id}/integration-status/{integration_id}/defect")
+async def create_integration_defect(
+    project_id: int,
+    integration_id: str,
+    current_user: dict = Depends(get_current_user),
+):
+    """Files a defect record for one failing row of the Integration Status
+    Dashboard. Local, persisted (core/integration_defects.py) — not a live
+    Jira push; that path is core/jira_exporter.py and needs the user's own
+    Jira credentials via the Jira export modal. Idempotent: re-posting for
+    an integration that already has a defect returns the existing record."""
+    project = await _db.get_project_for_user(project_id, current_user)
+    if not project:
+        raise HTTPException(404, "Project not found")
+
+    from core.integration_status import get_integration_status_dashboard
+    dashboard = await asyncio.to_thread(get_integration_status_dashboard, str(project_id))
+    row = next((i for i in dashboard["integrations"] if i["id"] == integration_id), None)
+    if not row:
+        raise HTTPException(404, "Integration not found")
+    if row["status"] != "fail":
+        raise HTTPException(422, "This integration is not currently failing.")
+
+    from core.integration_defects import create_defect
+    record = await asyncio.to_thread(
+        create_defect, integration_id, row["name"], row.get("failure_reason", ""),
+        current_user.get("email", ""),
+    )
+    return record
 
 
 # ── Overlay validation ────────────────────────────────────────────────────
