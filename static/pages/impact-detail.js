@@ -680,46 +680,14 @@ function _iadCharts() {
      <div class="iad-mini-legend">${_IAD_SEV.filter(s => sev[s]).map(s => `<span><i style="background:${_IAD_SEV_COLOR[s]}"></i>${s}</span>`).join('')}</div>
      <div class="iad-total">Total ${total} findings</div>`);
 
-  // 3. Kind of change
-  const ch = count(F, r => r.change);
-  const changes = Object.keys(ch).sort((x, y) => ch[y] - ch[x]);
-  const maxC = Math.max(1, ...changes.map(c => ch[c]));
-  const changeCard = _iadCard('What kind of change', `The ${total} findings by change type`,
-    `<div class="iad-bars">${changes.map(c => `
-      <button type="button" class="iad-bar-row" data-iad-filter data-tab="findings" data-k="change" data-v="${escapeHtml(c)}">
-        <span class="iad-bar-label">${escapeHtml(c)}</span>
-        <span class="iad-bar-track"><span class="iad-fill" style="width:${(ch[c] / maxC) * 100}%"></span></span>
-        <span class="iad-bar-val">${ch[c]}</span></button>`).join('')}</div>
-     <div class="iad-total">Total ${total} findings</div>`);
+  // "What kind of change", "Impact profile" and "Evidence behind the
+  // findings" used to render here too — removed per product feedback
+  // (2026-10-06): this summary row is meant to orient at a glance, and the
+  // detailed view below (findings table/tabs) already covers change type,
+  // per-module impact dimensions and evidence tier for anyone who needs
+  // that depth.
 
-  // 4. Impact profile of the modules
-  const mods = F.filter(r => r.kind === 'Module');
-  const dimCard = _iadCard('Impact profile', `How the ${mods.length} module findings are affected`,
-    mods.length ? `<div class="iad-bars">${_IAD_DIMS.map(x => {
-      const n = mods.filter(r => r.dims[x.key]).length;
-      return `<button type="button" class="iad-bar-row is-wide" data-iad-filter data-tab="findings" data-k="dim" data-v="${x.key}"${n ? '' : ' disabled'}>
-        <span class="iad-bar-label">${escapeHtml(x.label)}</span>
-        <span class="iad-bar-track"><span class="iad-fill is-violet" style="width:${(n / mods.length) * 100}%"></span></span>
-        <span class="iad-bar-val">${n}<small>/${mods.length}</small></span></button>`;
-    }).join('')}</div><div class="iad-total">Configurations and integrations carry no impact profile</div>` : '<div class="iad-empty-sm">No module-level impact recorded.</div>');
-
-  // 5. Evidence behind the findings, then every citation in the analysis
-  const tier = count(F, r => r.tier);
-  const cts = (a.citation_tier_summary && typeof a.citation_tier_summary === 'object') ? a.citation_tier_summary : null;
-  const ctsRows = cts && cts.total ? [['VERIFIED', cts.verified || 0], ['SUPPORTED', cts.supported || 0], ['INFERRED', cts.inferred || 0]].filter(([, n]) => n) : [];
-  const bar = (rows) => `<div class="iad-stackbar">${rows.map(([t, n]) =>
-    `<i style="flex:${n};background:${_IAD_TIER_COLOR[t]}" title="${_IAD_TIER_LABEL[t]}: ${n}"></i>`).join('')}</div>`;
-  const evCard = _iadCard('Evidence behind the findings', 'How strongly an Oracle source backs each item',
-    `<div class="iad-ev-k">The ${total} findings</div>
-     ${bar(_IAD_TIER.filter(t => tier[t]).map(t => [t, tier[t]]))}
-     <div class="iad-legend is-tight">${_IAD_TIER.filter(t => tier[t]).map(t => _iadLegendBtn('findings', 'tier', t, _IAD_TIER_COLOR[t], _IAD_TIER_LABEL[t], tier[t], total)).join('')}</div>
-     ${ctsRows.length ? `<div class="iad-ev-k is-second">All ${cts.total} citations in the analysis</div>
-     ${bar(ctsRows)}
-     <div class="iad-mini-legend">${ctsRows.map(([t, n]) => `<span><i style="background:${_IAD_TIER_COLOR[t]}"></i>${_IAD_TIER_LABEL[t]} <b>${n}</b></span>`).join('')}</div>
-     <div class="iad-note">Citations also cover the regression areas, actions and other items, so this total is larger than the findings.</div>`
-      : '<div class="iad-note">Citation totals were not recorded for this analysis.</div>'}`);
-
-  // 6. Regression areas by pillar: the same pillars as "Where the impact
+  // Regression areas by pillar: the same pillars as "Where the impact
   // lands", taken from the finding each area was raised by.
   const rp = count(d.regression, r => r.pillar);
   const rPillars = Object.keys(rp).sort((x, y) => (x === _IAD_NOT_STATED) - (y === _IAD_NOT_STATED) || rp[y] - rp[x]);
@@ -734,8 +702,7 @@ function _iadCharts() {
       <div class="iad-total">${tied} tied to a specific finding, ${d.regression.length - tied} pillar wide &middot; total ${d.regression.length}</div>`
       : '<div class="iad-empty-sm">No regression areas recorded.</div>');
 
-  return `<div class="iad-charts">${sevCard}${pillarCard}${changeCard}</div>
-          <div class="iad-charts">${dimCard}${evCard}${regCard}</div>`;
+  return `<div class="iad-charts">${sevCard}${pillarCard}${regCard}</div>`;
 }
 
 function _iadHero(s, project) {
