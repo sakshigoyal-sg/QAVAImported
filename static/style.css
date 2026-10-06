@@ -5755,6 +5755,7 @@ body { background: #fdf8f0; color: var(--ib-text); }
 .ra-kpis { margin-bottom: 14px; }
 
 .ra-charts { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr); gap: 14px; }
+.ra-charts-single { grid-template-columns: minmax(0, 1fr); }
 .ra-card { display: flex; flex-direction: column; }
 .ra-card .pd-dc-subtitle { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ra-card-empty { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center; padding: 4px 0 6px; }
@@ -7014,6 +7015,7 @@ input[type="checkbox"], input[type="radio"], input[type="range"], progress { acc
 .iad-meter-labels .on { color: var(--ib-text); font-weight: 700; }
 .iad-hero-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
 .iad-hero-actions .btn-primary, .iad-hero-actions .btn-outline { font-size: 12.5px; padding: 8px 13px; }
+.iad-hero-actions .iad-icon-btn { padding: 8px; display: flex; align-items: center; justify-content: center; }
 
 .iad-kpis {
   display: grid; grid-template-columns: repeat(6, minmax(0, 1fr));
