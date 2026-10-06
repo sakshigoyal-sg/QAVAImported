@@ -4,12 +4,12 @@
 // backend authorization and project ownership remain enforced by each route.
 const PRODUCT_PAGE_META = {
   projects: ["Overview", "Projects"],
-  "platform-intel": ["Release assurance", "Release Command Centre"],
-  impact: ["Release assurance", "Oracle Release Analysis"],
-  "taxonomy-coverage": ["Release assurance", "Business Process Coverage"],
-  automation: ["Release assurance", "Automation Operations"],
-  "automation-run-detail": ["Release assurance", "Execution Evidence"],
-  "regression-suite-review": ["Release assurance", "Regression Suite Review"],
+  "platform-intel": ["Release intelligence", "Release Command Centre"],
+  impact: ["Release intelligence", "Oracle Release Analysis"],
+  "taxonomy-coverage": ["Release intelligence", "Business Process Coverage"],
+  automation: ["Release intelligence", "Automation Operations"],
+  "automation-run-detail": ["Release intelligence", "Execution Evidence"],
+  "regression-suite-review": ["Release intelligence", "Regression Suite Review"],
   testgen: ["Design & build", "Generate Test Cases"],
   "test-chat": ["Design & build", "Scenario Workspace"],
   "flow-builder": ["Design & build", "Flow Builder"],
@@ -53,7 +53,9 @@ function productShellPageChanged(page) {
 
 // Topbar environment pill. Always names an environment: the project's
 // presentation environment if set, else its first registered environment
-// profile (the instance name), else "Test". Never shows an empty state.
+// profile (the instance name), else "UAT" — same default used everywhere
+// else this falls back (Project Overview's Environment field, Run History's
+// environment column). Never shows an empty state.
 async function productShellSetEnvironment(name, projectId) {
   const pill = document.getElementById("product-environment-context");
   if (!pill) return;
@@ -69,7 +71,7 @@ async function productShellSetEnvironment(name, projectId) {
       }
     } catch (e) { /* fall through to the default */ }
   }
-  clean = clean || "Test";
+  clean = clean || "UAT";
   label.textContent = `Environment · ${clean}`;
   pill.title = `Environment context: ${clean}`;
 }

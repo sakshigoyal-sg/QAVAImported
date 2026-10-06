@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BeanOpsAI | InfoBeans</title>
+  <title>InfoBeans AI</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
@@ -19,7 +19,7 @@
          dark background needs the light variant, same rule as every other
          dark surface in the portal) instead of a drifting inline copy. -->
     <img src="marketing/oracle-ai-site/assets/infobeans-logo-white.svg" alt="InfoBeans" width="132" height="41" style="display:block;" />
-    <div class="brand-sub" style="color:rgba(255,255,255,0.5);font-size:12px;margin-top:6px;">BeanOpsAI</div>
+    <div class="brand-sub" style="color:rgba(255,255,255,0.5);font-size:12px;margin-top:6px;">InfoBeans AI</div>
   </div>
 
   <!-- Mode Switcher -->
@@ -37,6 +37,37 @@
   </a>
 
   <div class="sidebar-divider"></div>
+  <div class="sidebar-section-label">RELEASE INTELLIGENCE</div>
+  <a class="nav-item" onclick="navigateTo('impact')" data-page="impact">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+    Oracle Release Analysis
+  </a>
+  <a class="nav-item" onclick="navigateTo('feature-adoption'); faInit();" data-page="feature-adoption">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/><path d="M4 7V5a1 1 0 011-1h3"/></svg>
+    Feature Adoption
+  </a>
+  <a class="nav-item" onclick="navigateTo('config-review'); crvInit();" data-page="config-review" data-crv-off>
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="7" height="16" rx="1"/><rect x="14" y="4" width="7" height="16" rx="1"/><path d="M10 9h4M10 15h4"/></svg>
+    Configuration Review
+  </a>
+  <a class="nav-item" onclick="navigateTo('fdd')" data-page="fdd">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+    FDD Generator
+  </a>
+  <a class="nav-item" onclick="navigateTo('automation'); automationInit();" data-page="automation">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+    Automation Operations
+  </a>
+  <a class="nav-item" onclick="navigateTo('platform-intel'); platformIntelInit();" data-page="platform-intel">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+    Release Command Centre
+  </a>
+  <a class="nav-item" onclick="navigateTo('taxonomy-coverage'); platformTaxonomyCoverageInit();" data-page="taxonomy-coverage">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3v18h18"/><path d="M18.7 8l-5.1 5.2-2.8-2.7L7 14.3"/></svg>
+    Business Process Coverage
+  </a>
+
+  <div class="sidebar-divider"></div>
   <div class="sidebar-section-label">DESIGN &amp; BUILD</div>
   <a class="nav-item active" onclick="navigateTo('testgen')" data-page="testgen">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/></svg>
@@ -46,18 +77,16 @@
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h1M12 9h4M8 13h6"/></svg>
     Test Chat
   </a>
+  <!-- HIDDEN by Shailesh (2026-10-06) — this is the single-workbook upload
+       cross-check, confusingly also named "Configuration Review" next to
+       config-review's BU-vs-reference comparison above. Still reachable
+       (navigateTo('config') from Release Intelligence's "Upload a new
+       workbook" option), just no longer its own sidebar entry.
   <a class="nav-item" onclick="navigateTo('config')" data-page="config">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
     Config Workbook Review
   </a>
-  <a class="nav-item" onclick="navigateTo('config-review'); crvInit();" data-page="config-review" data-crv-off>
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="7" height="16" rx="1"/><rect x="14" y="4" width="7" height="16" rx="1"/><path d="M10 9h4M10 15h4"/></svg>
-    Configuration Review
-  </a>
-  <a class="nav-item" onclick="navigateTo('feature-adoption'); faInit();" data-page="feature-adoption">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/><path d="M4 7V5a1 1 0 011-1h3"/></svg>
-    Feature Adoption
-  </a>
+  -->
   <a class="nav-item" onclick="navigateTo('video')" data-page="video">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
     Vision Plus
@@ -68,10 +97,6 @@
     Next Gen Analysis
   </a>
   -->
-  <a class="nav-item" onclick="navigateTo('fdd')" data-page="fdd">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
-    FDD Generator
-  </a>
   <a class="nav-item" onclick="navigateTo('est'); estInit();" data-page="est">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/><line x1="7" y1="8" x2="7" y2="13"/><line x1="12" y1="6" x2="12" y2="13"/><line x1="17" y1="10" x2="17" y2="13"/></svg>
     Test Estimation
@@ -83,25 +108,6 @@
   <a class="nav-item" onclick="navigateTo('flow-builder'); fbInit();" data-page="flow-builder">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><path d="M10 6.5h4a2 2 0 012 2V14"/><path d="M14 17.5H10a2 2 0 01-2-2V10"/></svg>
     Flow Builder
-  </a>
-
-  <div class="sidebar-divider"></div>
-  <div class="sidebar-section-label">RELEASE ASSURANCE</div>
-  <a class="nav-item" onclick="navigateTo('impact')" data-page="impact">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-    Oracle Release Analysis
-  </a>
-  <a class="nav-item" onclick="navigateTo('platform-intel'); platformIntelInit();" data-page="platform-intel">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-    Release Command Centre
-  </a>
-  <a class="nav-item" onclick="navigateTo('taxonomy-coverage'); platformTaxonomyCoverageInit();" data-page="taxonomy-coverage">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3v18h18"/><path d="M18.7 8l-5.1 5.2-2.8-2.7L7 14.3"/></svg>
-    Business Process Coverage
-  </a>
-  <a class="nav-item" onclick="navigateTo('automation'); automationInit();" data-page="automation">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
-    Automation Operations
   </a>
 
   <div class="sidebar-divider"></div>
@@ -154,25 +160,25 @@
   </div>
 
   <div class="sidebar-footer">
-    <div class="sidebar-version">v1.5 &middot; BeanOpsAI</div>
+    <div class="sidebar-version">v1.5 &middot; InfoBeans AI</div>
     <div class="sidebar-copy">&copy; 2026 InfoBeans Technologies</div>
   </div>
 </nav>
 
 <!-- ═══════════════════ LOGIN OVERLAY ═══════════════════ -->
-<!-- Sign-in screen, styled to match the BeanOpsAI marketing
+<!-- Sign-in screen, styled to match the InfoBeans AI marketing
      site (static/marketing/oracle-ai-site/assets/site.css). Every id, onclick
      and onsubmit hook below is read by portal.js (_showAuthOverlay,
      authShowTab, authLogin, authRegister) — restyle around them, never rename. -->
 <div id="auth-overlay" class="auth-overlay">
   <div class="auth-topbar">
     <img src="marketing/oracle-ai-site/assets/infobeans-logo-white.svg" alt="InfoBeans" width="120" height="38" class="auth-topbar-logo" />
-    <span class="auth-topbar-tag"><span class="auth-topbar-tag-accent">B</span>eanOpsAI</span>
+    <span class="auth-topbar-tag"><span class="auth-topbar-tag-accent">I</span>nfoBeans AI</span>
   </div>
   <div class="auth-shell">
     <div class="auth-brand">
       <div class="auth-brand-copy">
-        <h1 class="auth-brand-title">BeanOpsAI</h1>
+        <h1 class="auth-brand-title">InfoBeans AI</h1>
         <p class="auth-brand-lede">One workspace for your Oracle Fusion program, from implementation and testing through every quarterly release after go live.</p>
       </div>
       <ul class="auth-points">
@@ -288,7 +294,6 @@
 
     <div class="page-header">
       <div>
-        <div class="page-eyebrow">Test Generation</div>
         <h1 class="page-title">Generate Test Cases</h1>
         <p class="page-subtitle">Implementation-ready test cases, with module and release auto-detected from your document.</p>
       </div>
@@ -692,7 +697,6 @@
 
     <div class="page-header">
       <div>
-        <div class="page-eyebrow">Release Management Intelligence</div>
         <h1 class="page-title">Oracle Release Analysis</h1>
         <p class="page-subtitle">See what changed in an Oracle release and exactly how it affects your implementation.</p>
       </div>
@@ -955,7 +959,6 @@
   <div id="page-history" class="page hidden">
     <div class="page-header">
       <div>
-        <div class="page-eyebrow">Session Activity</div>
         <h1 class="page-title">Job History</h1>
         <p class="page-subtitle">All generation and analysis jobs from this server session</p>
       </div>
@@ -976,7 +979,6 @@
     <div id="page-kb" class="page hidden">
       <div class="page-header">
         <div>
-          <div class="page-eyebrow">Cross-Provider Training Store</div>
           <h1 class="page-title">Knowledge Base</h1>
           <p class="page-subtitle">Every result auto-saved &middot; Claude, Grok, OpenAI &amp; Gemini learn from each other's outputs</p>
         </div>
@@ -1103,7 +1105,6 @@
 
     <div class="page-header">
       <div>
-        <div class="page-eyebrow">Automation Evidence Analyzer</div>
         <h1 class="page-title">Vision Plus</h1>
         <p class="page-subtitle">Turn a screen recording into a structured, step-by-step test case document.</p>
       </div>
@@ -1282,7 +1283,6 @@
     <!-- Header -->
     <div class="page-header ng-page-header">
       <div>
-        <div class="page-eyebrow">Workflow Intelligence</div>
         <h1 class="page-title">Next Gen Analysis</h1>
         <p class="page-subtitle">Upload once. Impact analysis + targeted test cases in a single automated run — no tab-switching, no copy-paste.</p>
       </div>
@@ -1611,7 +1611,6 @@
 
     <div class="page-header">
       <div>
-        <div class="page-eyebrow">Setup &amp; Configuration Intelligence</div>
         <h1 class="page-title">Config Workbook Review</h1>
         <p class="page-subtitle">Validate your configuration workbook, catch TBD items, and generate targeted test cases.</p>
       </div>
@@ -1664,7 +1663,7 @@
             <select id="cr-project-select" class="field-input">
               <option value="">No Project</option>
             </select>
-            <div class="field-hint">Link this review to a project's Release Assurance cycle (Config Book Cross-Check stage).</div>
+            <div class="field-hint">Link this review to a project's Release Intelligence cycle (Config Book Cross-Check stage).</div>
           </div>
           <div class="field-group mt-3">
             <label class="field-label checkbox-label">
@@ -1756,7 +1755,6 @@
 
     <div class="page-header">
       <div>
-        <div class="page-eyebrow">Setup &amp; Configuration Intelligence</div>
         <h1 class="page-title">Config Workbook Review — Results</h1>
         <p class="page-subtitle"><a href="#" onclick="navigateTo('config');return false" style="color:var(--ib-red)">&#8617; Back to Config Review</a></p>
       </div>
@@ -1890,7 +1888,7 @@
                   <thead>
                     <tr>
                       <th>Run</th><th>Date</th><th>Environment</th><th>Tests</th>
-                      <th>Passed</th><th>Failed</th><th>Pass Rate</th><th>Status</th>
+                      <th>Passed</th><th>Failed</th><th>Pass %</th><th>Status</th>
                     </tr>
                   </thead>
                   <tbody id="cr-suite-runs-tbody">
@@ -1928,7 +1926,6 @@
 
     <div class="page-header">
       <div>
-        <div class="page-eyebrow">AI Document Generation</div>
         <h1 class="page-title">FDD Generator</h1>
         <p class="page-subtitle">Turn your source files into a polished, 10-section Functional Design Document.</p>
       </div>
@@ -2089,7 +2086,6 @@
 
     <div class="page-header">
       <div>
-        <div class="page-eyebrow">Testing Intelligence</div>
         <h1 class="page-title">Test Estimation Engine</h1>
         <p class="page-subtitle">Turn selected modules and processes into a data-driven effort estimate and timeline.</p>
       </div>
@@ -2295,7 +2291,6 @@
 
   <div class="page-header">
     <div>
-      <div class="page-eyebrow">Intelligence Assistant</div>
       <h1 class="page-title">Oracle Fusion Implementation Copilot</h1>
       <p class="page-subtitle">Ask anything about Oracle Fusion — navigation, configuration, best practices, or troubleshooting. Powered by ingested Oracle documentation and training videos.</p>
     </div>
@@ -2377,7 +2372,6 @@
 
   <div class="page-header">
     <div>
-      <div class="page-eyebrow">AI-Assisted Test Automation</div>
       <h1 class="page-title">Test Case Chat</h1>
       <p class="page-subtitle">Upload an FDD/TDD/BRD (PDF, Word, Excel, or CSV) or paste requirements — then steer generation turn by turn instead of waiting for one batch output.</p>
     </div>
@@ -2442,7 +2436,6 @@
 
   <div class="page-header">
     <div>
-      <div class="page-eyebrow">Administration</div>
       <h1 class="page-title">Copilot Knowledge Base</h1>
       <p class="page-subtitle">Monitor ingested sources, trigger new ingestion runs, and view knowledge base statistics.</p>
     </div>
@@ -2496,7 +2489,6 @@
 <div id="page-platform-dash" class="page hidden">
   <div class="page-header">
     <div>
-      <div class="page-eyebrow">AI Platform Intelligence</div>
       <h1 class="page-title">Platform Dashboard</h1>
       <p class="page-subtitle">Knowledge graph health, module coverage, and entity composition across your Oracle AI knowledge base</p>
     </div>
@@ -2554,7 +2546,6 @@
   </nav>
   <div class="page-header">
     <div>
-      <div class="page-eyebrow">Automation Operations</div>
       <h1 class="page-title">Test Automation &amp; Regression Control Centre</h1>
       <p class="page-subtitle">See what is ready, what is running, and what needs attention before release sign-off.</p>
     </div>
@@ -2605,7 +2596,7 @@
     <div style="overflow:auto;max-height:520px;border:1px solid var(--border);border-radius:6px">
       <table class="tc-steps-table" style="width:100%">
         <thead>
-          <tr><th>Execution</th><th>Release</th><th>Environment</th><th>Scope</th><th>Tests</th><th>Passed</th><th>Failed</th><th>Blocked</th><th>Pass Rate</th><th>Status</th><th>Date</th></tr>
+          <tr><th>Execution</th><th>Release</th><th>Environment</th><th>Scope</th><th>Tests</th><th>Passed</th><th>Failed</th><th>Blocked</th><th>Pass %</th><th>Status</th><th>Date</th></tr>
         </thead>
         <tbody id="automation-runs-tbody"></tbody>
       </table>
@@ -2740,7 +2731,6 @@
 <div id="page-automation-pricing" class="page hidden">
   <div class="page-header">
     <div>
-      <div class="page-eyebrow">Risk-Based Test Automation Offering</div>
       <h1 class="page-title">Automation Pricing</h1>
       <p class="page-subtitle">Three ways to price automation scripts at 100 / 200 / 300 volume, plus the enablement
         and support costs that sit outside the per-script number. Edit the assumptions and every table recalculates.</p>
@@ -2906,7 +2896,6 @@
 <div id="page-flow-builder" class="page hidden">
   <div class="page-header">
     <div>
-      <div class="page-eyebrow">Quality Engineering</div>
       <h1 class="page-title">Flow Builder</h1>
       <p class="page-subtitle">Author, review, and approve browser-automation flows — no code required. Execution against a real adapter isn't wired yet.</p>
     </div>
@@ -2948,11 +2937,10 @@
 <!-- Read-only. All behavior lives in pages/impact-detail.js, this container
      just hosts it — same page-module pattern as Flow Builder. Reached only
      via a "View Details" button on a completed impact_analysis job (Job
-     History or a project's Analysis History tab), never a nav-item. -->
+     History), never a nav-item. -->
 <div id="page-impact-detail" class="page hidden">
   <div class="page-header">
     <div>
-      <div class="page-eyebrow">Release Impact Analysis</div>
       <h1 class="page-title">Analysis Detail</h1>
       <p class="page-subtitle" id="ia-detail-page-subtitle">Loading…</p>
     </div>
@@ -3009,7 +2997,6 @@
 <div id="page-regression-suite-review" class="page hidden">
   <div class="page-header">
     <div>
-      <div class="page-eyebrow">Release Impact Analysis</div>
       <h1 class="page-title">Regression Suite Review</h1>
       <p class="page-subtitle" id="rsr-page-subtitle">Loading…</p>
     </div>
@@ -3138,7 +3125,6 @@
 <div id="page-config-review" class="page hidden">
   <div class="page-header">
     <div>
-      <div class="page-eyebrow">Configuration Review</div>
       <h1 class="page-title">Configuration Review</h1>
       <p class="page-subtitle" id="crv-page-subtitle"></p>
     </div>
@@ -3204,7 +3190,6 @@
 <div id="page-release-cycle" class="page hidden">
   <div class="page-header">
     <div>
-      <div class="page-eyebrow">Quarterly Release Cycle</div>
       <h1 class="page-title" id="rc-page-title">Release Cycle</h1>
       <p class="page-subtitle" id="rc-page-subtitle">Loading…</p>
     </div>
@@ -3235,7 +3220,6 @@
 <div id="page-automation-run-detail" class="page hidden">
   <div class="page-header">
     <div>
-      <div class="page-eyebrow">Test Automation &amp; Regression Assurance</div>
       <h1 class="page-title" id="ard-page-title">Run Detail</h1>
       <p class="page-subtitle" id="ard-page-subtitle">Loading…</p>
     </div>
@@ -3253,7 +3237,7 @@
 
     <div class="card" style="margin-top:16px;">
       <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px">
-        <span style="font-weight:600">Pass Rate</span><span id="ard-page-pass-rate-label"></span>
+        <span style="font-weight:600">Passed</span><span id="ard-page-pass-rate-label"></span>
       </div>
       <div style="height:10px;border-radius:5px;overflow:hidden;display:flex;background:#ebe1d1" id="ard-page-pass-rate-bar"></div>
     </div>
@@ -3276,7 +3260,6 @@
 <div id="page-platform-kg" class="page hidden">
   <div class="page-header">
     <div>
-      <div class="page-eyebrow">Entity Relationship Layer</div>
       <h1 class="page-title">Knowledge Graph</h1>
       <p class="page-subtitle">Browse entities, relationships, and test case coverage across your Oracle AI knowledge base</p>
     </div>
@@ -3375,7 +3358,6 @@
 <div id="page-projects" class="page hidden">
   <div class="page-header" id="pd-page-header">
     <div>
-      <div class="page-eyebrow">Implementation Tracking</div>
       <h1 class="page-title">Projects</h1>
       <p class="page-subtitle">Every copilot project's knowledge graph, process coverage, and manual test execution history in one place</p>
     </div>
@@ -3434,17 +3416,14 @@
 
     <!-- Project workspace tabs (Part D) — Test Management & Run History moved
          in from top-level nav (they already keyed off this project's context
-         via window._pdCurrentProjectId), plus the new Analysis History tab.
-         Health Dashboard is its own top-level tab (and the default one),
-         placed directly under the hero stat band — the first thing visible
-         when a project opens, above "What You Can Do" (moved to the bottom
-         of this view) rather than a strip buried below the fold. -->
+         via window._pdCurrentProjectId). Health Dashboard is its own
+         top-level tab (and the default one), placed directly under the hero
+         stat band — the first thing visible when a project opens. -->
     <div class="input-toggle" id="pd-tabbar" style="margin-bottom:14px;flex-wrap:wrap">
       <button class="toggle-btn active" data-pdtab="health"         onclick="pdShowTab('health')">Health Dashboard</button>
       <button class="toggle-btn"        data-pdtab="overview"         onclick="pdShowTab('overview')">Overview</button>
       <button class="toggle-btn"        data-pdtab="testmgmt"         onclick="pdShowTab('testmgmt')">Test Management</button>
       <button class="toggle-btn"        data-pdtab="runhistory"       onclick="pdShowTab('runhistory')">Run History</button>
-      <button class="toggle-btn"        data-pdtab="analysishistory"  onclick="pdShowTab('analysishistory')">Analysis History</button>
       <button class="toggle-btn"        data-pdtab="integrations"     onclick="pdShowTab('integrations')">Integrations</button>
     </div>
 
@@ -3455,11 +3434,6 @@
          no fabricated numbers; an honest empty state renders wherever a
          project genuinely has no data yet. -->
     <div id="pd-detail-panel-health" class="pd-tabpanel">
-      <!-- Quarterly Release Cycle pilot (2026-09-27) — hidden unless the
-           project is on the RELEASE_CYCLE_PILOT_PROJECT_IDS allow-list; the
-           backend 404s the route for every other project, so this simply
-           never un-hides for anyone else. -->
-      <div id="pd-release-cycle-card" class="hidden" style="margin-bottom:14px;"></div>
       <div id="pd-health-dashboard" class="pd-health-dashboard">
         <div class="pd-hd-head">
           <div>
@@ -3573,35 +3547,6 @@
       </div>
     </div>
 
-    <!-- Analysis History panel (Part B) — durable, browsable list of every
-         test-generation / release-analysis / config-review job run for this
-         project, with download links to the existing /download route. -->
-    <div id="pd-detail-panel-analysishistory" class="pd-tabpanel hidden">
-      <div class="card">
-        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
-          <div class="card-title" style="margin:0">Analysis History</div>
-          <select id="ah-filter-type" class="field-input" style="max-width:200px" onchange="ahLoad()">
-            <option value="">All Job Types</option>
-            <option value="test_generation">Test Generation</option>
-            <option value="impact_analysis">Release Impact Analysis</option>
-            <option value="config_review">Config Review</option>
-            <option value="video_analysis">Video Analysis</option>
-            <option value="fdd">FDD Generation</option>
-          </select>
-        </div>
-        <div style="font-size:12px;color:var(--ib-text-2);margin-bottom:10px">Every analysis this project has run — newest first. Re-download any output; nothing is lost once a job completes.</div>
-        <div id="ah-count" style="font-size:12px;color:var(--ib-text-2);margin-bottom:8px"></div>
-        <div style="overflow:auto;max-height:640px;border:1px solid var(--border);border-radius:6px">
-          <table class="data-table">
-            <thead><tr>
-              <th>Date</th><th>Type</th><th>Status</th><th>Summary</th><th>Downloads</th>
-            </tr></thead>
-            <tbody id="ah-tbody"><tr><td colspan="5" style="padding:10px;color:var(--ib-text-2)">Loading…</td></tr></tbody>
-          </table>
-        </div>
-      </div>
-    </div>
-
     <!-- Integration Status Dashboard — every known Oracle Fusion integration
          touchpoint for this project and its last-scan status. -->
     <div id="pd-detail-panel-integrations" class="pd-tabpanel hidden">
@@ -3629,15 +3574,6 @@
       </div>
     </div>
 
-    <!-- What You Can Do (Phase 8) — merged Quick Actions + Platform Capabilities.
-         Moved below the tab set so the Health Dashboard is the first thing
-         a presenter sees; still reachable by scrolling, one click-through
-         per real capability, each tile carrying a real metric. -->
-    <div class="card" style="margin-top:14px;background:var(--gray-bg);border-color:var(--border)">
-      <div class="card-title">What You Can Do</div>
-      <div style="font-size:12px;color:var(--ib-text-2);margin-bottom:10px">The full testing platform for this implementation — not just release analysis.</div>
-      <div id="pd-feature-strip" class="pd-feature-strip"></div>
-    </div>
   </div>
 </div><!-- /page-projects -->
 
@@ -3693,7 +3629,6 @@
   </nav>
   <div class="page-header">
     <div>
-      <div class="page-eyebrow">Business Process Coverage</div>
       <h1 class="page-title">Where release changes land, and what protects them</h1>
       <p class="page-subtitle">Trace coverage from Oracle pillar to governed process and test evidence without treating unassessed scope as a gap.</p>
     </div>
@@ -3751,7 +3686,6 @@
   </nav>
   <div class="page-header">
     <div>
-      <div class="page-eyebrow">Release Command Centre</div>
       <h1 class="page-title">Understand the release. Decide what to test.</h1>
       <p class="page-subtitle">Compare Oracle releases, isolate material change, and move directly into business-process coverage and regression assurance.</p>
     </div>
@@ -3847,7 +3781,6 @@
 <div id="page-platform-review" class="page hidden">
   <div class="page-header">
     <div>
-      <div class="page-eyebrow">Human-in-the-Loop Quality Gate</div>
       <h1 class="page-title">SME Review Queue</h1>
       <p class="page-subtitle">Approve or reject KB entries to raise confidence scores and build a verified knowledge corpus</p>
     </div>
@@ -3896,7 +3829,6 @@
 <div id="page-platform-mesh" class="page hidden">
   <div class="page-header">
     <div>
-      <div class="page-eyebrow">Agent Infrastructure</div>
       <h1 class="page-title">Agent Mesh</h1>
       <p class="page-subtitle">Peer-to-peer agent network with capability-indexed routing — dispatch capabilities directly from the portal</p>
     </div>
@@ -3938,7 +3870,7 @@
 </main>
 
 <script src="automation_data.js?v=20260731a"></script>
-<script src="portal.js?v=20261006d"></script>
+<script src="portal.js?v=20261006i"></script>
 <script src="pages/flow-builder.js?v=20260826b"></script>
 <script src="pages/automation-pricing.js?v=20260914a"></script>
 <script src="pages/impact-detail.js?v=20261003d"></script>

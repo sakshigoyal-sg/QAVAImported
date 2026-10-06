@@ -2077,7 +2077,7 @@ details[open] .notify-summary::before { transform: rotate(90deg); }
 
 /* ════════════════════════════════════════════════════════
    AUTH OVERLAY — sign-in screen
-   Matches the BeanOpsAI marketing site
+   Matches the InfoBeans AI marketing site
    (static/marketing/oracle-ai-site/assets/site.css): Lexend, cream
    surfaces, flat red CTA, 2px controls / 6px panels, line icons.
    Every rule is prefixed with .auth-overlay so nothing here can leak
@@ -5413,6 +5413,8 @@ body[data-portal-mode="enterprise"] #ng-key-panel {
 .pd-suite-link { align-self: center; font-size: 12px; padding: 7px 12px; }
 .pd-suite-table-wrap { overflow-x: auto; border: 1px solid var(--border-soft); border-radius: 8px; }
 .pd-suite-table thead th { background: var(--gray-bg); }
+.pd-suite-row { cursor: pointer; }
+.pd-suite-row:hover { background: var(--gray-bg); }
 .pd-suite-name { font-weight: 600; color: var(--ib-text); }
 .pd-td-muted { color: var(--ib-text-2); white-space: nowrap; }
 .pd-td-num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
@@ -5976,7 +5978,7 @@ body { background: #fdf8f0; color: var(--ib-text); }
 /* ══════════════════════════════════════════════════════════════════════════
    BEANOPSAI PRODUCT RESTYLE — 2026-09-25
    ──────────────────────────────────────────────────────────────────────────
-   Brings the signed-in app onto the BeanOpsAI marketing site's look
+   Brings the signed-in app onto the InfoBeans AI marketing site's look
    (static/marketing/oracle-ai-site/assets/site.css + the already-matched
    .auth-overlay sign-in above): warm cream ground, white cards on warm
    hairlines, charcoal text, InfoBeans red as the single accent, Lexend,

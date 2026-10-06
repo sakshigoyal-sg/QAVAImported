@@ -1413,12 +1413,7 @@ if (!_iaRsrDelegatedClickBound) {
 function iaDetailBack() {
   const ctx = _iaHistoryRowContext.get(_iaDetailCurrentJobId);
   const returnPage = (ctx && ctx.returnPage) || 'history';
-  if (returnPage === 'analysis-history') {
-    navigateTo('projects');
-    if (typeof pdShowTab === 'function') pdShowTab('analysishistory');
-  } else {
-    navigateTo(returnPage);
-  }
+  navigateTo(returnPage);
 }
 
 document.getElementById('ia-detail-page-back-btn')?.addEventListener('click', iaDetailBack);
