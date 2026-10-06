@@ -254,7 +254,7 @@ function _faRender() {
 
   const live = FA_REL_ORDER.filter((k) => s.relevance_counts[k]);
   const donutTotal = s.total_features || 1;
-  const relevantShare = Math.round((((prov_ ? actionable : s.relevant_to_project)) / donutTotal) * 100);
+  const relevantShare = Math.round((actionable / donutTotal) * 100);
 
   _faEl('fa-view-main').innerHTML = `
     ${prov}
