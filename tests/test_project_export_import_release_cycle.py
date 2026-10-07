@@ -79,6 +79,49 @@ async def test_release_cycle_and_opt_in_decision_survive_export_import_roundtrip
     assert len(await get_opt_in_decisions(new_cycle["id"])) == 1
 
 
+async def test_suite_last_run_id_survives_export_import_roundtrip(monkeypatch, tmp_path):
+    # 2026-10-06: a real deploy showed the Last Automation Run card staying
+    # permanently blank for an imported project even though its suites,
+    # execution_runs, and test_execution_records all imported correctly --
+    # because get_automation_suites() only ever reads automation_suites.
+    # last_run_id, and neither export_project.py nor import_project.py
+    # carried/set that column. This proves the fix round-trips.
+    from core.database import (
+        create_executable_test_definition, create_automation_suite, create_execution_run,
+        complete_execution_run, set_run_suite_run_id, set_run_suite_id, set_suite_last_run,
+        get_automation_suites,
+    )
+
+    await _fresh_db(monkeypatch, tmp_path, "source_portal3")
+    owner = await create_user_with_role(
+        f"owner3-{uuid.uuid4().hex[:8]}@example.com", "owner3", "not-a-real-hash", role="project_admin",
+    )
+    project = await create_project(owner["id"], "Export Test Project 3", "Acme Co", ["Finance"], None, None)
+    td = await create_executable_test_definition(
+        project["id"], "tcent-1", "job-1", "tc-1", [{"action": "click"}], "UAT", owner["id"], 0, "",
+    )
+    suite = await create_automation_suite(project["id"], "Smoke Suite", "", "smoke", [td["id"]])
+    run_id = f"run-{uuid.uuid4().hex[:8]}"
+    suite_run_id = f"suiterun-{uuid.uuid4().hex[:8]}"
+    await create_execution_run(run_id, project["id"], "tcent-1", "job-1", "tc-1", "UAT", "26C", "mock_v1", owner["id"], "")
+    await complete_execution_run(run_id, "PASSED")
+    await set_run_suite_run_id(run_id, suite_run_id)
+    await set_run_suite_id(run_id, suite["id"])
+    await set_suite_last_run(suite["id"], suite_run_id)
+
+    bundle = await export_project(project["id"])
+    assert bundle["automation_suites"][0]["last_run_id"] == suite_run_id
+
+    await _fresh_db(monkeypatch, tmp_path, "target_portal3")
+    await create_user_with_role(owner["email"], "owner3", "not-a-real-hash", role="project_admin")
+    counts = await import_project(bundle, dry_run=False)
+    assert counts["warnings"] == 0
+
+    new_project_id = await _find_project_id(project["name"])
+    suites = await get_automation_suites(new_project_id)
+    assert suites[0]["last_run_id"] == suite_run_id
+
+
 async def _find_project_id(name: str) -> int:
     from core.repository import DatabaseDomain, router as _repo
     import aiosqlite
