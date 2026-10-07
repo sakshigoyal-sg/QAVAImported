@@ -257,7 +257,16 @@ function _faRender() {
 
   const live = FA_REL_ORDER.filter((k) => s.relevance_counts[k]);
   const donutTotal = s.total_features || 1;
-  const relevantShare = Math.round((((prov_ ? actionable : s.relevant_to_project)) / donutTotal) * 100);
+  // The center stat must describe the same features the ring actually
+  // colors. "Relevant to your project" alone (RELEVANT + REVIEW_REQUIRED)
+  // can be 0 while the ring is mostly the purple "Potentially relevant"
+  // slice (a project with no process mapping resolves everything in scope
+  // to POTENTIALLY_RELEVANT, never RELEVANT) -- that read as "0% relevant"
+  // next to a ring that's 75% purple, looking contradictory. "actionable"
+  // (RELEVANT + REVIEW_REQUIRED + POTENTIALLY_RELEVANT, the backend's own
+  // ACTIONABLE set in core/feature_adoption.py) is what both the ring and
+  // the center now agree on.
+  const relevantShare = Math.round((actionable / donutTotal) * 100);
 
   _faEl('fa-view-main').innerHTML = `
     ${prov}
@@ -279,7 +288,7 @@ function _faRender() {
     <div class="fa-charts">
       <div class="card fa-card fa-chart">
         <div class="card-title">Relevance to your project</div>
-        ${_faDonut(s, live, donutTotal, relevantShare, prov_ ? 'in scope' : 'relevant')}
+        ${_faDonut(s, live, donutTotal, relevantShare, prov_ ? 'in scope' : 'actionable')}
       </div>
       <div class="card fa-card fa-chart">
         <div class="card-title">By module</div>
