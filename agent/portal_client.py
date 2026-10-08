@@ -1,5 +1,5 @@
 """
-Portal REST client — thin httpx wrapper around the Oracle Fusion AI Portal API.
+Portal REST client — thin httpx wrapper around the InfoBeans QAVA API.
 Handles JWT auth (login once, refresh on 401), all endpoints the agent needs.
 """
 
@@ -14,7 +14,7 @@ logger = logging.getLogger(__name__)
 
 
 class PortalClient:
-    """Async HTTP client for the Oracle Fusion AI Portal."""
+    """Async HTTP client for InfoBeans QAVA."""
 
     def __init__(self, base_url: str, email: str, password: str, timeout: float = 60.0):
         self.base_url = base_url.rstrip("/")

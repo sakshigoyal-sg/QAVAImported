@@ -48,7 +48,7 @@ let _productCommandActive = 0;
 
 function productShellPageChanged(page) {
   const meta = PRODUCT_PAGE_META[page] || ["Workspace", page || "Portal"];
-  document.title = `${meta[1]} · Oracle AI Assistant`;
+  document.title = `${meta[1]} · QAVA`;
 }
 
 // Topbar environment pill. Always names an environment: the project's

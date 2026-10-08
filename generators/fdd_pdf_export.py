@@ -196,7 +196,7 @@ def build_fdd_pdf(fdd_data: dict, output_dir: str, job_id: str) -> str:
     BODY(s1.get("1.1", {}).get("content", _INSUFFICIENT))
     H2("1.2  Version History")
     vh = _dict_rows(s1.get("1.2", {}).get("table")) or [
-        {"Version": "1.0", "Date": today, "Author": "Oracle AI Assistant", "Description": "Initial draft"}
+        {"Version": "1.0", "Date": today, "Author": "InfoBeans QAVA", "Description": "Initial draft"}
     ]
     if vh:
         hdrs = list(vh[0].keys())

@@ -2,7 +2,7 @@
 
 Deliberately does NOT import core.logging_config -- this module is
 intentionally isolated from the main portal (see README.md: no imports from
-the Oracle AI Portal). The line shape (ts/level/logger/msg + structured
+QAVA). The line shape (ts/level/logger/msg + structured
 extras) mirrors core.logging_config's production JSON format exactly, so the
 same log-aggregator tooling (ELK/CloudWatch/Datadog) parses both without a
 special case -- it's just never wired to the main portal's own logger

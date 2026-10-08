@@ -1,5 +1,5 @@
 """
-Oracle Fusion AI Portal — Sample Run / Mock Pipeline Verifier
+InfoBeans QAVA — Sample Run / Mock Pipeline Verifier
 Verifies all output builders and pipeline logic WITHOUT real API calls.
 
 Usage:
@@ -897,7 +897,7 @@ def test_mock_ai_pipeline():
 
 if __name__ == "__main__":
     print(f"\n{BOLD}{'='*60}")
-    print("  Oracle Fusion AI Portal — Sample Run Verifier")
+    print("  InfoBeans QAVA — Sample Run Verifier")
     print(f"{'='*60}{RESET}\n")
 
     run_test("Excel Test Case Output", test_excel_output)

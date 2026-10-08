@@ -2,7 +2,7 @@
 
 This directory is a standalone feasibility implementation for an Oracle-focused
 test management and browser automation product. It deliberately has no imports
-from the Oracle AI Portal and does not write to the portal database.
+from QAVA and does not write to the portal database.
 
 The Studio now provides the complete governed lifecycle:
 

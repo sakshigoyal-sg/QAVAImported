@@ -1,6 +1,6 @@
 """
 Oracle Autonomous Agent — CLI Launcher
-Continuously monitors the Oracle Fusion AI Portal, evaluates test quality,
+Continuously monitors InfoBeans QAVA, evaluates test quality,
 ingests Oracle Fusion / OIC knowledge, and self-improves via training.
 
 Usage:

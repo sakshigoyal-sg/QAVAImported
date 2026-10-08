@@ -1,11 +1,11 @@
-# Oracle Fusion AI Portal
+# InfoBeans QAVA
 **InfoBeans Technologies** — AI-powered testing tools for Oracle Fusion Cloud implementations
 
 ---
 
 ## Overview
 
-The Oracle Fusion AI Portal is a full-stack web application that automates and accelerates Oracle Fusion Cloud testing across the entire project lifecycle. It supports multiple AI providers and two user modes (Lite and Enterprise), making it usable by individual consultants and large delivery teams alike.
+InfoBeans QAVA is a full-stack web application that automates and accelerates Oracle Fusion Cloud testing across the entire project lifecycle. It supports multiple AI providers and two user modes (Lite and Enterprise), making it usable by individual consultants and large delivery teams alike.
 
 ---
 
@@ -205,4 +205,4 @@ The test generator and impact analyzer have knowledge of Oracle Fusion quarterly
 
 ---
 
-*Oracle Fusion AI Portal — InfoBeans Technologies — v1.0.0*
+*InfoBeans QAVA — InfoBeans Technologies — v1.0.0*

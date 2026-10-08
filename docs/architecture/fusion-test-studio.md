@@ -10,7 +10,7 @@ work), with zero prior mention in this file despite the Definition of Done
 requiring architecture changes to be documented here.
 
 **Deliberately isolated from the main portal** — its own `README.md` states
-it explicitly: no imports from the Oracle AI Portal, no writes to
+it explicitly: no imports from QAVA, no writes to
 `data/portal.db` (`manager.py`/`sync_outbox.py` both hard-reject any DB path
 ending in `portal.db`). Its own SQLite file defaults to
 `<tempdir>/fusion-test-studio.db`, overridable via `FUSION_STUDIO_DB`. Its own

@@ -1,4 +1,4 @@
-# Oracle Fusion AI Portal + Fusion Test Studio — Windows setup installer
+# InfoBeans QAVA + Fusion Test Studio — Windows setup installer
 #
 # Run this from PowerShell in the project's root folder (the folder that
 # contains this file, app.py, and fusion_test_studio\). Double-click
