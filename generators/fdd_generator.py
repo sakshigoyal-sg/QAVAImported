@@ -676,8 +676,8 @@ Return exactly this JSON structure (fill every field from source data, use "{ins
   "1": {{
     "title": "Document Control",
     "confidence": "HIGH",
-    "1.1": {{"title": "Document Information", "content": "Document Title: {project_name} FDD | Version: 1.0 | Date: {today} | Status: Draft | Prepared By: Oracle AI Assistant"}},
-    "1.2": {{"title": "Version History", "table": [{{"Version": "1.0", "Date": "{today}", "Author": "Oracle AI Assistant", "Description": "Initial draft"}}]}},
+    "1.1": {{"title": "Document Information", "content": "Document Title: {project_name} FDD | Version: 1.0 | Date: {today} | Status: Draft | Prepared By: InfoBeans QAVA"}},
+    "1.2": {{"title": "Version History", "table": [{{"Version": "1.0", "Date": "{today}", "Author": "InfoBeans QAVA", "Description": "Initial draft"}}]}},
     "1.3": {{"title": "Document Purpose", "content": "<2-3 sentences on why this FDD exists>"}},
     "1.4": {{"title": "Scope", "in_scope": ["<item from source>"], "out_of_scope": ["<item>"]}},
     "1.5": {{"title": "Session Participants", "table": [{{"Name": "<from stakeholders>", "Title / Organization": "<title_or_org>", "Role in This Session": "<summarize their responsibilities>"}}]}}

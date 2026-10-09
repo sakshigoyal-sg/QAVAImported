@@ -1,4 +1,4 @@
-# Oracle Fusion AI Portal — Architecture Guide
+# InfoBeans QAVA — Architecture Guide
 
 > **Agent constitution for Codex.** Always loaded. Always active.
 > Covers: project structure, module responsibilities, agent system, feature flags,

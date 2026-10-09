@@ -1,5 +1,5 @@
 """
-Oracle Fusion AI Portal — FastAPI Backend
+InfoBeans QAVA — FastAPI Backend
 Supports: Test Case Generation, Release Impact Analysis
 Providers: Anthropic (Claude), OpenAI (GPT), Oracle GenAI (OCI)
 Run with: python3 app.py  (or: uvicorn app:app --reload --port 8000)
@@ -563,7 +563,7 @@ async def _send_notifications(job: "Job", params: dict):
         detail = job.message
     status_emoji = "✅" if is_complete else "❌"
     text = (
-        f"{status_emoji} Oracle AI Portal — Job {'Complete' if is_complete else 'Failed'}\n"
+        f"{status_emoji} QAVA — Job {'Complete' if is_complete else 'Failed'}\n"
         f"Type: {job.job_type} | ID: {job.job_id[:8]}\n"
         f"{detail}\n"
         f"Time: {job.stats.get('elapsed_seconds', 0):.1f}s"
@@ -1954,7 +1954,7 @@ async def lifespan(app: FastAPI):
         logger.warning("Orphaned-job recovery failed (non-fatal): %s", _orphan_err)
     asyncio.create_task(cleanup_old_jobs())
     asyncio.create_task(_daily_retrain_loop())
-    logger.info("Oracle Fusion AI Portal started.")
+    logger.info("InfoBeans QAVA started.")
     kb.ensure_dirs()
     # Seed default prompts into the prompt store (idempotent)
     try:
@@ -9465,7 +9465,7 @@ async def kg_module_tc_download(
     ws2.row_dimensions[1].height = 36
 
     # Subtitle
-    sub_cell = ws2.cell(row=2, column=1, value="InfoBeans Oracle AI Engineering Platform")
+    sub_cell = ws2.cell(row=2, column=1, value="InfoBeans QAVA")
     sub_cell.font = _Fnt(italic=True, size=9, color="666666")
     ws2.merge_cells("A2:B2")
     ws2.row_dimensions[2].height = 18
@@ -11683,7 +11683,7 @@ if __name__ == "__main__":
     # so the address bar can show a plain hostname with no port suffix.
     _port = int(os.environ.get("PORT", "8000"))
     print("\n" + "=" * 60)
-    print("  Oracle AI Assistant — InfoBeans Technologies")
+    print("  QAVA — InfoBeans Technologies")
     print("=" * 60)
     print(f"  Portal:    http://localhost:{_port}")
     print(f"  API Docs:  http://localhost:{_port}/docs")

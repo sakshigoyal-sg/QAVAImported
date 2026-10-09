@@ -1,6 +1,6 @@
 version: "3.9"
 
-# Oracle Fusion AI Portal — Infrastructure Services
+# InfoBeans QAVA — Infrastructure Services
 # Start:  docker compose up -d
 # Stop:   docker compose down
 #

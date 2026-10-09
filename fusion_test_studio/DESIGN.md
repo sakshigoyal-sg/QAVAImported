@@ -11,9 +11,9 @@ impact, governed libraries, or imports.
 ## Isolation and integration rule
 
 The implementation remains contained in `fusion_test_studio/` so it can be reviewed
-and integrated without colliding with concurrent Oracle AI Portal work. Within the
+and integrated without colliding with concurrent QAVA work. Within the
 Studio, extension recordings are project-bound and become DRAFT test cases. A later
-Oracle AI Portal integration must preserve the same review, environment, activation,
+QAVA integration must preserve the same review, environment, activation,
 execution, evidence, and tenant gates.
 
 ## Component boundary
@@ -51,7 +51,7 @@ Managed fallback ---------------------> Normalizer -> semantic flow
 
 The standalone Studio has durable test cases, suites, plans, runs, immutable reports,
 managed playback, locator candidates, healing proposals, and extension ingestion.
-Embedding these screens and records into the main Oracle AI Portal remains a separate
+Embedding these screens and records into the main QAVA remains a separate
 merge packet because that portal is undergoing concurrent development. Authentication,
 organization/project authorization, signed extension distribution, enterprise device
 policy, scheduling, and Knowledge Graph lineage must use the portal's existing governed

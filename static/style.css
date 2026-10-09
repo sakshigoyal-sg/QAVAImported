@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════
-   Oracle Fusion AI Portal — InfoBeans Technologies Design System
+   QAVA — InfoBeans Technologies Design System
    Matches infobeans.ai: Lexend · #ea1b3d · #373742 · 2px radius
    ═══════════════════════════════════════════════════════════════ */
 
@@ -2077,7 +2077,7 @@ details[open] .notify-summary::before { transform: rotate(90deg); }
 
 /* ════════════════════════════════════════════════════════
    AUTH OVERLAY — sign-in screen
-   Matches the InfoBeans AI marketing site
+   Matches the QAVA marketing site
    (static/marketing/oracle-ai-site/assets/site.css): Lexend, cream
    surfaces, flat red CTA, 2px controls / 6px panels, line icons.
    Every rule is prefixed with .auth-overlay so nothing here can leak
@@ -5979,7 +5979,7 @@ body { background: #fdf8f0; color: var(--ib-text); }
 /* ══════════════════════════════════════════════════════════════════════════
    BEANOPSAI PRODUCT RESTYLE — 2026-09-25
    ──────────────────────────────────────────────────────────────────────────
-   Brings the signed-in app onto the InfoBeans AI marketing site's look
+   Brings the signed-in app onto the QAVA marketing site's look
    (static/marketing/oracle-ai-site/assets/site.css + the already-matched
    .auth-overlay sign-in above): warm cream ground, white cards on warm
    hairlines, charcoal text, InfoBeans red as the single accent, Lexend,

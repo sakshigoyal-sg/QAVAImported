@@ -1,4 +1,4 @@
-# Oracle Fusion AI Portal — pinned dependencies
+# InfoBeans QAVA — pinned dependencies
 # Generated: 2026-03-28
 # Upgrade policy: bump versions deliberately after testing, not via >=.
 # To check for updates: pip list --outdated

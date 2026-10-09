@@ -1,4 +1,4 @@
-# Oracle Fusion AI Portal — Architecture Guide
+# InfoBeans QAVA — Architecture Guide
 
 > **Agent constitution for Claude Code.** Always loaded. Always active.
 > Covers: project structure, module responsibilities, agent system, feature flags,
@@ -248,6 +248,10 @@ a generic ADF locator library) were tried and deliberately dropped.
 ~150 routes in `app.py`. Full table with per-route contracts, permissions and caveats:
 [`docs/architecture/api-routes.md`](docs/architecture/api-routes.md). For the exact
 current set, `grep -n "@app.\(get\|post\|put\|patch\|delete\)" app.py`.
+
+**Sitemap** (which pages exist and how they're reached — real marketing URLs vs.
+the portal SPA's client-side-only page tree, and the gap that the SPA has no
+deep-linkable routes today): [`docs/architecture/sitemap.md`](docs/architecture/sitemap.md).
 
 | Area | Routes |
 |---|---|

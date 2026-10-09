@@ -1,4 +1,4 @@
-// Oracle Fusion AI Portal — Multi-page JS controller
+// InfoBeans QAVA — Multi-page JS controller
 
 // ════════════════════════════════════════════════════════
 // ── CONSTANTS ────────────────────────────────────────────
