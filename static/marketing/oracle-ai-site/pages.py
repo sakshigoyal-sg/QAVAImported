@@ -283,7 +283,7 @@ _LC_SVG = """<svg class="iba-arc" viewBox="115 75 970 485" role="img" aria-label
       <text x="969.0" y="482.6" class="iba-i">Evidence</text>
       <circle cx="600" cy="560" r="196" fill="var(--white)"></circle>
       <text x="600" y="452" class="iba-brand">InfoBeans</text>
-      <text x="600" y="506" class="iba-name iba-name-one">QAVA</text>
+      <text x="600" y="506" class="iba-name">QAVA AI</text>
     </svg>"""
 
 _LC_BASE_T = """<div class="iba-base">
@@ -633,7 +633,7 @@ def build_all(g):
     <div class="ss-item"><div class="ss-num">70%</div><div class="ss-label">less testing effort across an Oracle Fusion implementation</div></div>
     <div class="ss-item"><div class="ss-num">70%</div><div class="ss-label">faster impact review of each quarterly Oracle release</div></div>
     <div class="ss-item"><div class="ss-num">85%</div><div class="ss-label">faster first draft of a functional design document</div></div>
-    <div class="ss-item"><div class="ss-num">1,077</div><div class="ss-label">Oracle business processes mapped before your project starts</div></div>
+    <div class="ss-item"><div class="ss-num">10,000+</div><div class="ss-label">prebuilt, reusable test scripts in the library</div></div>
   </div>
 </section>
 
