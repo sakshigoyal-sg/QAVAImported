@@ -318,7 +318,7 @@ function _faRender() {
 function _faDonut(s, keys, total, share, word) {
   const R = 15.9155; let offset = 0;
   const arcs = keys.map((k) => {
-    const n = s.relevance_counts[k], pct = n / total * 100, gap = pct > 4 ? 0.6 : 0;
+    const n = s.relevance_counts[k], pct = n / total * 100, gap = (keys.length > 1 && pct > 4) ? 0.6 : 0;
     const arc = `<circle class="fa-donut-seg fa-stroke-${FA_REL[k].tone}" cx="21" cy="21" r="${R}" stroke-dasharray="${(pct - gap).toFixed(2)} ${(100 - pct + gap).toFixed(2)}" stroke-dashoffset="${(25 - offset).toFixed(2)}"><title>${_faEsc(FA_REL[k].label)}: ${n}</title></circle>`;
     offset += pct;
     return arc;

@@ -196,7 +196,7 @@ function _crvRenderSetup() {
           <div class="crv-field-error hidden" id="crv-setup-error" role="alert"></div>
         </div>
         <div class="crv-setup-foot">
-          <button class="btn-primary" id="crv-run-btn" onclick="crvRun()">Run Configuration Review</button>
+          <button class="btn-primary" id="crv-run-btn" onclick="crvRun()" ${crv.selected.size ? '' : 'disabled'}>Run Configuration Review</button>
           <span class="crv-hint" id="crv-selection-note"></span>
         </div>
       </div>
@@ -234,6 +234,8 @@ function crvToggleBu(code, on) {
     card.classList.toggle('is-selected', input.checked);
   });
   _crvEl('crv-setup-error')?.classList.add('hidden');
+  const runBtn = _crvEl('crv-run-btn');
+  if (runBtn) runBtn.disabled = !crv.selected.size;
   _crvUpdateSelectionNote();
 }
 

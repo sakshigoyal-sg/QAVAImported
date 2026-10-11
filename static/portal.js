@@ -299,6 +299,12 @@ function _onAuthSuccess(user, savedKeys, savedProviders) {
   // page that is actually visible on first paint.
   if (typeof productShellInit === 'function') productShellInit(user);
   _hideAuthOverlay();
+  // Restore a deep link (bookmarked/shared URL, or a page reload) now that the
+  // feature-scoped landing page above has already been applied — _applyRoute
+  // itself no-ops for a page this account's allowed_features doesn't include,
+  // or for a bare /app with no extra path segments, leaving that landing page
+  // alone.
+  _applyRoute(_routeFromPath(location.pathname));
   _loadProjectOptions(document.getElementById('tg-project-select'));
   _loadProjectOptions(document.getElementById('vc-project-select'));
   _loadProjectOptions(document.getElementById('cr-project-select'));
@@ -407,16 +413,28 @@ function _applyFeatureScope(user) {
   // A scoped account's first allowed page is its home — always land there on
   // login (Phase 5), not just as a fallback when the hardcoded default isn't
   // allowed. General for any current/future scoped account, not demo1-only.
+  // Skipped when the URL already carries a deep link into an allowed page —
+  // otherwise this forced landing-page navigation (and, for 'projects', its
+  // own pdOpenDetail call) raced the deep-link restore in _onAuthSuccess
+  // (_applyRoute, called after this function returns): both paths call the
+  // async pdOpenDetail(), which resets the tab to Health internally only
+  // once ITS OWN fetch resolves, so whichever of the two finished last won —
+  // in practice the extra call fired here, clobbering a reload or shared
+  // link that pointed at a different page/tab than the account's default.
   if (allowed.length > 0) {
-    _doNavigate(allowed[0]);
-    // pdInit() itself skips the project list straight to the Command Center
-    // for a single-project account (see pdInit) — true for every scoped
-    // demo account today, and for any future one. forceRefresh=true is not
-    // optional here: Sign Out doesn't reload the page, so _pdProjectsCache
-    // can still hold the PREVIOUS account's project(s) — without a forced
-    // refetch, logging in as a second account in the same tab would open
-    // the first account's cached project instead of the new one's.
-    if (allowed[0] === 'projects') pdInit(true);
+    const urlRoute = _routeFromPath(location.pathname);
+    const hasDeepLink = urlRoute && allowed.includes(urlRoute.page);
+    if (!hasDeepLink) {
+      _doNavigate(allowed[0]);
+      // pdInit() itself skips the project list straight to the Command Center
+      // for a single-project account (see pdInit) — true for every scoped
+      // demo account today, and for any future one. forceRefresh=true is not
+      // optional here: Sign Out doesn't reload the page, so _pdProjectsCache
+      // can still hold the PREVIOUS account's project(s) — without a forced
+      // refetch, logging in as a second account in the same tab would open
+      // the first account's cached project instead of the new one's.
+      if (allowed[0] === 'projects') pdInit(true);
+    }
   }
 
   // Phase 8: generalized from a demo1-only email check to any scoped
@@ -635,6 +653,144 @@ function _pageHasRunningJob(page) {
   return false;
 }
 
+// ── URL routing (deep-linkable page/tab paths under /app/*) ────────────────────
+// Reflects _currentPage (and, for Automation/Projects, the active sub-tab) in
+// the address bar via the History API, and restores it on load/back/forward.
+// All real navigation behavior (the running-job warn modal, per-page reset
+// hooks) stays in navigateTo/_doNavigate above/below — this layer only keeps
+// the URL in sync and mirrors the init-function call each sidebar nav item's
+// onclick already makes (see static/index.html's `onclick="navigateTo('x');
+// xInit()"` pattern), so a fresh load of a deep link ends up in the same
+// state a real click would produce.
+const _PAGE_INIT_FN = {
+  projects: 'pdInit', 'feature-adoption': 'faInit', 'config-review': 'crvInit',
+  automation: 'automationInit', 'platform-intel': 'platformIntelInit',
+  'taxonomy-coverage': 'platformTaxonomyCoverageInit', 'test-chat': 'testChatInit',
+  est: 'estInit', 'automation-pricing': 'apInit', 'flow-builder': 'fbInit',
+  copilot: 'copilotInit', 'copilot-admin': 'copilotAdminInit',
+  'platform-kg': 'platformKgInit', 'platform-dash': 'platformDashInit',
+  'platform-review': 'platformReviewInit', 'platform-mesh': 'platformMeshInit',
+};
+
+// Internal page/tab ids (_currentPage, data-page attributes, DOM ids like
+// "page-testgen") stay exactly as they are everywhere else in this file —
+// renaming them would touch hundreds of existing references for no benefit.
+// The address bar is the one place that must never show a truncated word
+// (standing instruction: no shortforms/abbreviations in URL path segments,
+// e.g. "testmgmt" must read "test-management"), so that spelling-out happens
+// only at this translation layer, in both directions.
+const _PAGE_URL_SEGMENT = {
+  testgen: 'test-generation',
+  nextgen: 'next-generation-analysis',
+  est: 'test-estimation',
+  kb: 'knowledge-base',
+  config: 'configuration-workbook',
+  'platform-intel': 'platform-intelligence',
+  'platform-kg': 'platform-knowledge-graph',
+  'platform-dash': 'platform-dashboard',
+};
+const _PAGE_ID_FROM_URL_SEGMENT = Object.fromEntries(
+  Object.entries(_PAGE_URL_SEGMENT).map(([id, seg]) => [seg, id])
+);
+const _PROJECT_TAB_URL_SEGMENT = { testmgmt: 'test-management', runhistory: 'run-history' };
+const _PROJECT_TAB_ID_FROM_URL_SEGMENT = Object.fromEntries(
+  Object.entries(_PROJECT_TAB_URL_SEGMENT).map(([id, seg]) => [seg, id])
+);
+function _pageToUrlSegment(page) { return _PAGE_URL_SEGMENT[page] || page; }
+function _urlSegmentToPage(seg) { return _PAGE_ID_FROM_URL_SEGMENT[seg] || seg; }
+function _projectTabToUrlSegment(tab) { return _PROJECT_TAB_URL_SEGMENT[tab] || tab; }
+function _urlSegmentToProjectTab(seg) { return _PROJECT_TAB_ID_FROM_URL_SEGMENT[seg] || seg; }
+
+let _currentAutomationTab = 'coverage';
+let _currentProjectTab = 'health';
+let _routingSilent = false; // true while replaying a URL into the app (suppress pushState)
+
+function _buildAppPath() {
+  let path = '/app/' + _pageToUrlSegment(_currentPage);
+  if (_currentPage === 'automation') {
+    path += '/' + _currentAutomationTab; // automation tab ids are already full words
+  } else if (_currentPage === 'projects' && window._pdCurrentProjectId) {
+    path += '/' + window._pdCurrentProjectId + '/' + _projectTabToUrlSegment(_currentProjectTab);
+  }
+  return path;
+}
+
+function _syncUrl() {
+  if (_routingSilent) return;
+  const path = _buildAppPath();
+  if (path !== location.pathname) history.pushState(null, '', path);
+}
+
+function _routeFromPath(pathname) {
+  const parts = pathname.replace(/^\/app\/?/, '').split('/').filter(Boolean);
+  if (!parts.length) return null;
+  return { page: _urlSegmentToPage(parts[0]), rest: parts.slice(1) };
+}
+
+/** Replays a /app/<page>[/...] URL into the app without re-pushing history. */
+function _applyRoute(route, { isPopstate } = {}) {
+  if (!route) return;
+  const pageEl = document.getElementById('page-' + route.page);
+  if (!pageEl) return; // unknown page id — leave whatever is currently shown
+
+  // A scoped/demo account can't deep-link into a page outside allowed_features
+  // — its nav-item is hidden in that case. Fall back silently rather than
+  // granting access or breaking the layout.
+  const navEl = document.querySelector(`.nav-item[data-page="${route.page}"]`);
+  if (navEl && navEl.classList.contains('hidden')) return;
+
+  if (isPopstate && _pageHasRunningJob(_currentPage)) {
+    // Can't leave while a job on the current page is running. The back/forward
+    // navigation already happened in the browser itself — put the URL back
+    // rather than silently leaving it out of sync with what's on screen.
+    // (The sidebar's own warn-before-leaving modal still works normally.)
+    history.pushState(null, '', _buildAppPath());
+    return;
+  }
+
+  _routingSilent = true;
+  _doNavigate(route.page);
+  const projectId = route.page === 'projects' ? parseInt(route.rest[0], 10) : NaN;
+  let initResult;
+  if (route.page === 'projects' && !isNaN(projectId) && typeof pdOpenDetail === 'function') {
+    // Go straight to the exact project + tab the URL names, instead of first
+    // calling pdInit() (the generic per-page init call below) and then
+    // separately opening the project — pdInit() would call pdOpenDetail()
+    // itself for a single-project account (see pdInit), and that second,
+    // uncoordinated call raced this one: both fetch the same project async
+    // and each ends by resetting the tab to whatever it was told (see
+    // pdOpenDetail's own pdShowTab call), so whichever fetch resolved last
+    // won, sometimes clobbering the very tab this route is restoring.
+    // pdInit(true, true) still runs first, but only to populate
+    // _pdProjectsCache (showListExplicitly=true suppresses its own
+    // auto-open) — pdOpenDetail's single-project chrome detection reads
+    // that cache, so skipping this step entirely left a deep-linked
+    // single-project account seeing the multi-project list's header/back
+    // link that a normal login never shows.
+    initResult = pdInit(true, true).then(() =>
+      pdOpenDetail(projectId, route.rest[1] ? _urlSegmentToProjectTab(route.rest[1]) : 'health')
+    );
+  } else {
+    const initFn = _PAGE_INIT_FN[route.page];
+    initResult = (typeof window[initFn] === 'function') ? window[initFn]() : null;
+  }
+  Promise.resolve(initResult).then(() => {
+    // Reset before the sub-tab select below, not in .finally() — that ran
+    // AFTER this callback's body, so automationTabSelect's own _syncUrl()
+    // call was firing while _routingSilent was still true and silently
+    // dropping the URL update.
+    _routingSilent = false;
+    if (route.page === 'automation' && route.rest[0]) {
+      automationTabSelect(route.rest[0]);
+    }
+  }).catch(e => console.error('[routing] failed to apply route', route, e))
+    .finally(() => { _routingSilent = false; });
+}
+
+window.addEventListener('popstate', () => {
+  _applyRoute(_routeFromPath(location.pathname), { isPopstate: true });
+});
+
 function navigateTo(page) {
   if (page === _currentPage) return; // already here
 
@@ -661,6 +817,17 @@ function navWarnLeave() {
 }
 
 function _doNavigate(page) {
+  // Test Management / Run History are no longer top-level pages — they are tabs
+  // inside the Projects workspace (see pdShowTab). Any legacy call to navigate
+  // there lands on Projects instead of a now-deleted blank page. Handled first,
+  // before touching the DOM or the URL, so the address bar only ever shows the
+  // real destination (/app/projects), never a flash of the legacy alias.
+  if (page === 'test-mgmt' || page === 'run-history') {
+    _doNavigate('projects');
+    if (typeof pdInit === 'function') pdInit();
+    return;
+  }
+
   document.querySelectorAll('.page').forEach(p => p.classList.add('hidden'));
   document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
 
@@ -682,14 +849,8 @@ function _doNavigate(page) {
   if (page === 'fdd')     { if (typeof fddResetToIdle === 'function') fddResetToIdle(); }
   if (page === 'history') loadHistory();
   if (page === 'kb')      { if (typeof kbLoad === 'function') kbLoad(); }
-  // Test Management / Run History are no longer top-level pages — they are tabs
-  // inside the Projects workspace (see pdShowTab). Any legacy call to navigate
-  // there lands on Projects instead of a now-deleted blank page.
-  if (page === 'test-mgmt' || page === 'run-history') {
-    _doNavigate('projects');
-    if (typeof pdInit === 'function') pdInit();
-    return;
-  }
+
+  _syncUrl();
 }
 
 // ── Provider config hints ─────────────────────────────────────────────────────
@@ -2331,7 +2492,12 @@ function iaHandoffToConfigReview() {
 
 function iaRenderFileList() {
   const count = iaSelectedFiles.length;
-  if (count === 0) { iaSetDropZone('idle', 'Drop a config workbook or release analysis file here', ''); return; }
+  if (count === 0) {
+    iaSetDropZone('idle', 'Drop a config workbook or release analysis file here', '');
+    const info = document.getElementById('ia-file-info');
+    if (info) { info.classList.add('hidden'); info.innerHTML = ''; }
+    return;
+  }
   const zone = document.getElementById('ia-drop-zone');
   zone.classList.add('has-file');
   const icon = document.getElementById('ia-drop-icon');
@@ -7873,7 +8039,7 @@ async function _buildRealAutomationData(projectId) {
     project: project.name || '—',
     environment: pres.environment || 'UAT',
     current_release: pres.release || '—',
-    last_execution: lastRun ? new Date(lastRun.executed_at * 1000).toLocaleString() : 'No runs yet',
+    last_execution: lastRun ? `${fmtDate(lastRun.executed_at)}, ${new Date(lastRun.executed_at * 1000).toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'})}` : 'No runs yet',
     health: failed > 0 ? 'Attention Needed' : 'Regression Ready',
   };
   const kpis = {
@@ -8015,10 +8181,11 @@ function automationRefresh() {
           </div>
         </div>`;
       }
+      const healthPill = summary.health === 'Regression Ready' ? 'pd-pill-pass' : 'pd-pill-blocked';
       return `
       <div>
         <div style="font-size:10px;font-weight:700;color:#7a7572;text-transform:uppercase;letter-spacing:.05em">Status</div>
-        <div style="margin-top:4px"><span class="pd-pill pd-pill-pass">${_esc(summary.health)}</span></div>
+        <div style="margin-top:4px"><span class="pd-pill ${healthPill}">${_esc(summary.health)}</span></div>
       </div>`;
     };
     summaryBar.innerHTML = [
@@ -8070,7 +8237,7 @@ function automationRefresh() {
 const _AUTO_CHART_COLORS = {
   automated: '#15803d',
   ready:     '#b45309',
-  manual:    '#5b6472',
+  manual:    '#9ca3af',
   pass:      '#15803d',
   fail:      'var(--ib-red)',
   blocked:   '#b45309',
@@ -8137,9 +8304,10 @@ function _passRateLineChart(trend) {
      <text x="${p.x.toFixed(1)}" y="${(p.y - 10).toFixed(1)}" text-anchor="middle" class="ac-line-value">${p.pct}%</text>`
   ).join('');
 
-  const xLabels = points.map(p =>
-    `<text x="${p.x.toFixed(1)}" y="${H - 10}" text-anchor="middle" class="ac-line-axis">${_esc(p.r.date)}</text>`
-  ).join('');
+  const xLabels = points.map((p, i) => {
+    const anchor = i === 0 ? 'start' : (i === points.length - 1 ? 'end' : 'middle');
+    return `<text x="${p.x.toFixed(1)}" y="${H - 10}" text-anchor="${anchor}" class="ac-line-axis">${_esc(p.r.date)}</text>`;
+  }).join('');
 
   return `<svg class="ac-line-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Pass percentage trend across recent runs">
     ${gridLines}
@@ -8597,6 +8765,8 @@ function automationTabSelect(tab) {
     document.getElementById(`automation-tab-${t}`)?.classList.toggle('active', t === tab);
     document.getElementById(`automation-panel-${t}`)?.classList.toggle('hidden', t !== tab);
   });
+  _currentAutomationTab = tab;
+  if (_currentPage === 'automation') _syncUrl();
 }
 
 function _automationPopulateRepoFilters() {
@@ -9472,7 +9642,7 @@ function _whatsNewRender(data, filters) {
         ? '<span class="pd-pill pd-pill-blocked">Opt-in</span>'
         : '<span class="pd-pill pd-pill-neutral">Mandatory</span>';
       const aiTag = f.is_ai_related ? ' <span class="pd-pill pd-pill-pass">AI</span>' : '';
-      const change = escapeHtml(f.change_type || '—');
+      const change = f.change_type ? escapeHtml(f.change_type.charAt(0).toUpperCase() + f.change_type.slice(1)) : '—';
       const detailBits = [];
       detailBits.push(`<div><strong>Effort:</strong> ${dash(f.effort)}</div>`);
       detailBits.push(`<div><strong>How to enable:</strong> ${dash(f.how_to_enable)}</div>`);
@@ -10403,7 +10573,7 @@ function pdShowList() {
   window._pdCurrentProjectId = null;
 }
 
-async function pdOpenDetail(projectId) {
+async function pdOpenDetail(projectId, initialTab = 'health') {
   window._pdCurrentProjectId = projectId;
   document.getElementById('pd-list-view').classList.add('hidden');
   document.getElementById('pd-detail-view').classList.remove('hidden');
@@ -10440,7 +10610,7 @@ async function pdOpenDetail(projectId) {
     metaEl.innerHTML = `<div style="color:#991b1b;font-size:13px;padding:8px">${escapeHtml(e.message)}</div>`;
   }
 
-  pdShowTab('health');  // always reset to the Health Dashboard when opening a project
+  pdShowTab(initialTab);  // reset to the requested tab when opening a project (default: Health Dashboard)
   await _pdLoadAttentionQueue(projectId);
   await _pdLoadExecutions(projectId);
   await _pdRenderCommandCenter(project);
@@ -10472,6 +10642,9 @@ function pdShowTab(tab) {
   if (tab === 'testmgmt' && typeof tmLoad === 'function') tmLoad();
   else if (tab === 'runhistory' && typeof rhLoad === 'function') rhLoad();
   else if (tab === 'integrations') igLoad();
+
+  _currentProjectTab = tab;
+  if (_currentPage === 'projects') _syncUrl();
 }
 
 // Integration Status Dashboard — GET /api/copilot/projects/{id}/integration-status
@@ -10567,7 +10740,7 @@ function igApplyFilter() {
   tbody.innerHTML = rows.map(i => {
     const statusBadge = i.status === 'fail'
       ? '<span class="badge" style="background:#fee2e2;color:#991b1b;font-weight:600">&#10007; Fail</span>'
-      : '<span class="badge" style="background:#dcfce7;color:#166534;font-weight:600">Connected</span>';
+      : '<span class="badge" style="background:#dcfce7;color:#166534;font-weight:600">&#10003; Connected</span>';
 
     if (i.status !== 'fail') {
       return `<tr>
@@ -10596,6 +10769,9 @@ function igApplyFilter() {
     if (isOpen) {
       rows2.push(`<tr>
         <td colspan="6" style="background:#fef2f2;padding:10px 14px">
+          <div style="display:flex;justify-content:flex-end">
+            <span class="file-remove" onclick="event.stopPropagation(); igToggleDetail('${i.id}')" title="Close" style="cursor:pointer">&#10005;</span>
+          </div>
           <div style="font-size:12px"><strong>Reason:</strong> ${_esc(i.failure_reason || '')}</div>
           <div style="font-size:12px;margin-top:4px;color:#3a3842"><strong>Analysis:</strong> ${_esc(i.detailed_analysis || '')}</div>
           <div style="font-size:12px;margin-top:4px;color:#3a3842"><strong>Recommended action:</strong> ${_esc(i.recommended_action || '')}</div>
@@ -10909,7 +11085,7 @@ async function _pdRenderHealthDashboard(projectId, ctx) {
           ? `${integration.failing} failing — see Integrations tab`
           : `All ${integration.total} connected`) : 'No integration scan available',
       onClick: GOTO_INTEGRATIONS }),
-    _pdKpiCard({ tone: 'brand', icon: I.clock, label: 'Last Automation Run',
+    _pdKpiCard({ tone: lrPct == null ? 'brand' : (lr.failed > 0 ? 'red' : (lr.blocked > 0 ? 'amber' : 'green')), icon: I.clock, label: 'Last Automation Run',
       value: lastSuite ? _pdFmtDate(lastSuite.last_run) : '—', pct: lrPct,
       sub: lastSuite ? `${lastSuite.name}${lrPct != null ? ` · ${lrPct}% passed` : ''}` : 'No suite has been run yet',
       onClick: GOTO_AUTOMATION }),
@@ -11074,7 +11250,7 @@ function _tmRender() {
   const start = (window._tmPage - 1) * TM_PAGE_SIZE;
   const pageRows = filtered.slice(start, start + TM_PAGE_SIZE);
 
-  document.getElementById('tm-count').textContent = `${filtered.length} of ${window._tmData.length} test case(s)`;
+  document.getElementById('tm-count').textContent = `${filtered.length} of ${window._tmData.length} test cases`;
   document.getElementById('tm-page-label').textContent = filtered.length
     ? `Showing ${start + 1}–${Math.min(start + TM_PAGE_SIZE, filtered.length)} of ${filtered.length} (page ${window._tmPage} of ${totalPages})`
     : 'No results';
@@ -11329,6 +11505,13 @@ async function rhLoad() {
     window._rhData = data.records || [];
     window._rhPage = 1;
     _rhRender();
+    if (window._rhData.some(r => !r.tc_name)) {
+      const tcMap = await _pdTcLookup_get(projectId);
+      window._rhData.forEach(r => {
+        if (!r.tc_name && r.tc_id && tcMap[r.tc_id]) r.tc_name = tcMap[r.tc_id].name;
+      });
+      _rhRender();
+    }
   } catch (e) {
     tbody.innerHTML = `<tr><td colspan="7" style="padding:10px;color:#991b1b">${escapeHtml(e.message)}</td></tr>`;
   }
@@ -11378,7 +11561,7 @@ function _rhRender() {
   const start = (window._rhPage - 1) * RH_PAGE_SIZE;
   const pageRows = filtered.slice(start, start + RH_PAGE_SIZE);
 
-  document.getElementById('rh-count').textContent = `${filtered.length} of ${window._rhData.length} execution(s)`;
+  document.getElementById('rh-count').textContent = `${filtered.length} of ${window._rhData.length} executions`;
   document.getElementById('rh-page-label').textContent = filtered.length
     ? `Showing ${start + 1}–${Math.min(start + RH_PAGE_SIZE, filtered.length)} of ${filtered.length} (page ${window._rhPage} of ${totalPages})`
     : 'No results';

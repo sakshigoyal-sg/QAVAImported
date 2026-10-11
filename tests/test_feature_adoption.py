@@ -281,10 +281,11 @@ def test_effort_total_counts_only_work_that_will_be_planned(r26c):
 
 
 def test_action_counts_match_their_filters(r26c):
+    # The count is shown as a separate UI badge next to the label (not
+    # embedded in the label text) to avoid rendering the number twice.
     assert r26c["actions"]
     for a in r26c["actions"]:
         assert a["count"] == len(fa.filter_features(r26c["features"], a["filter"])) > 0
-        assert str(a["count"]) in a["label"]
 
 
 def test_summary_total_is_independent_of_relevance_to_the_project(r26c, profile685):

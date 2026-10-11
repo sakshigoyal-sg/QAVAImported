@@ -857,7 +857,7 @@ function _iadPaintTab() {
   body.innerHTML = `
     <div class="iad-intro">${escapeHtml(t.intro)}</div>
     <div class="iad-toolbar">
-      <input type="search" class="iad-search" id="iad-search" placeholder="Search ${escapeHtml(t.label.toLowerCase())}" value="${escapeHtml(q)}" aria-label="Search ${escapeHtml(t.label)}">
+      <input type="search" class="iad-search" id="iad-search" placeholder="Search ${escapeHtml(t.label.toLowerCase().replace(/\bai\b/, 'AI'))}" value="${escapeHtml(q)}" aria-label="Search ${escapeHtml(t.label)}">
       ${selects}${chips}
       ${active ? '<button type="button" class="iad-link" data-iad-clear>Clear filters</button>' : ''}
     </div>
@@ -871,7 +871,7 @@ function _iadPaintTable() {
   const t = _iadTabs().find(x => x.key === iad.tab);
   const rows = t.rows.filter(r => _iadMatches(r, iad.filters[t.key], iad.query[t.key]));
   if (!t.rows.length) { el.innerHTML = `<div class="iad-empty">This analysis recorded no ${escapeHtml(t.label.toLowerCase())}.</div>`; return; }
-  if (!rows.length) { el.innerHTML = `<div class="iad-empty">Nothing matches these filters. <button type="button" class="iad-link" data-iad-clear>Clear filters</button></div>`; return; }
+  if (!rows.length) { el.innerHTML = `<div class="iad-empty">Nothing matches these filters.</div>`; return; }
   el.innerHTML = `
     <div class="iad-count">Showing ${rows.length} of ${t.rows.length}</div>
     <div class="iad-table-wrap"><table class="iad-table">
@@ -1177,6 +1177,11 @@ async function iaDetailInit(jobId, opts) {
   iad.d = null;
   iad.tab = (opts && opts.tab) || 'findings';
   iadCloseDrawer();
+  const returnPage = _currentPage;
+  if (returnPage && returnPage !== 'impact-detail') {
+    const existing = _iaHistoryRowContext.get(jobId);
+    _iaRegisterHistoryRow(jobId, existing ? existing.stats : null, returnPage);
+  }
   navigateTo('impact-detail');
 
   const subtitleEl   = document.getElementById('ia-detail-page-subtitle');
@@ -1300,7 +1305,7 @@ async function iaDetailInit(jobId, opts) {
       + (analysis.deprecated_features || []).length
       + (analysis.redwood_impacts || []).length;
     if (viewToggleEl && viewToggleBtn) {
-      viewToggleBtn.dataset.showLabel = `Show full detailed findings (${findingsCount} items) ▾`;
+      viewToggleBtn.dataset.showLabel = `Show full detail (${findingsCount} items across all sections) ▾`;
       viewToggleBtn.textContent = viewToggleBtn.dataset.showLabel;
       viewToggleEl.classList.remove('hidden');
     }

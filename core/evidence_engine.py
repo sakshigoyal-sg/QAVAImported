@@ -238,7 +238,7 @@ def get_project_attention_queue(project_id: str, int_project_id: int,
                        "recency": row.get("last_run") or 0})
 
     for tc in eq.find_tests_never_executed(project_id):
-        items.append({"status": "DESIGNED_NOT_EXECUTED", "reason": "Generated, never executed",
+        items.append({"status": "DESIGNED_NOT_EXECUTED", "reason": "Designed, never executed",
                        "entity_type": "test_case", "entity_id": tc["id"], "name": tc.get("name", ""),
                        "release_exposure": False, "recency": 0})
 
