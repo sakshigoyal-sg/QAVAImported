@@ -681,12 +681,12 @@ def build_actions(features: List[dict], provisional: bool = False) -> List[dict]
         return []
     live = sorted(ACTIONABLE)
     specs = [
-        ("review-high-impact", "issue", {"impact": ["High"], "relevance": live}, "Review {n} high-impact {w}"),
-        ("assess-overlap", "review", {"flag": ["overlap"], "relevance": live}, "Assess {n} {w} overlapping existing configuration"),
-        ("confirm-relevance", "expected", {"relevance": [POTENTIALLY_RELEVANT]}, "Confirm {n} potentially relevant {w} against process mapping"),
-        ("validate-config", "neutral", {"flag": ["config_change"]}, "Validate configuration changes for {n} {w}"),
-        ("regression", "neutral", {"flag": ["regression_required"]}, "Prepare regression testing for {n} {w}"),
-        ("already-covered", "aligned", {"flag": ["already_covered"]}, "Confirm {n} {w} {be} already covered"),
+        ("review-high-impact", "issue", {"impact": ["High"], "relevance": live}, "Review high-impact {w}"),
+        ("assess-overlap", "review", {"flag": ["overlap"], "relevance": live}, "Assess {w} overlapping existing configuration"),
+        ("confirm-relevance", "expected", {"relevance": [POTENTIALLY_RELEVANT]}, "Confirm potentially relevant {w} against process mapping"),
+        ("validate-config", "neutral", {"flag": ["config_change"]}, "Validate configuration changes for {w}"),
+        ("regression", "neutral", {"flag": ["regression_required"]}, "Prepare regression testing for {w}"),
+        ("already-covered", "aligned", {"flag": ["already_covered"]}, "Confirm {w} {be} already covered"),
     ]
     out = []
     for aid, tone, crit, template in specs:

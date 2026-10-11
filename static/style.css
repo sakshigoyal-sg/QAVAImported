@@ -752,6 +752,13 @@ body {
   appearance: none;
 }
 .field-input:focus { outline: none; border-color: var(--ib-red); }
+select.field-input {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23676775' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 16px;
+  padding-right: 36px;
+}
 .field-hint { font-size: 11.5px; color: #aaaabc; font-weight: 300; }
 /* Multi-line fields never take the pill radius meant for single-line inputs
    (--radius-md is 999px in the opkey theme) — a 6-row textarea at that
@@ -5249,6 +5256,7 @@ body[data-portal-mode="enterprise"] #ng-key-panel {
   font-size: 11.5px; font-weight: 600; padding: 3px 10px 3px 8px;
   border-radius: 999px; white-space: nowrap; letter-spacing: 0.01em;
   background: var(--gray-bg); color: var(--ib-text-2);
+  text-transform: capitalize;
 }
 .pd-pill::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; flex-shrink: 0; }
 .pd-pill-pass    { background: var(--green-soft); color: var(--green); }
@@ -5555,7 +5563,7 @@ body { background: #fdf8f0; color: var(--ib-text); }
   padding: 0 9px;
 }
 .product-context-control > span { color: #8b8793; font-size: 8px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
-.product-context-control select { background: transparent; border: 0; color: var(--ib-text); font: inherit; font-size: 11px; font-weight: 600; max-width: 175px; outline: none; }
+.product-context-control select { background: transparent; border: 0; color: var(--ib-text); font: inherit; font-size: 11px; font-weight: 600; max-width: 280px; outline: none; }
 .product-environment-context {
   align-items: center;
   border: 1px solid #a7d7b7;
