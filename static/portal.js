@@ -1058,6 +1058,15 @@ function escapeHtml(str) {
   return String(str).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
 
+// First-letter capitalization for a raw lowercase status word ("pass" ->
+// "Pass"). CSS text-transform can't do this safely here: .pd-pill is also
+// used for already-correctly-cased multi-word phrases, and a global
+// text-transform:capitalize would title-case every word in those too.
+function _pdCapFirst(str) {
+  const s = String(str || '');
+  return s ? s.charAt(0).toUpperCase() + s.slice(1) : s;
+}
+
 // One calendar-date format site-wide: "03 Oct 2026". Accepts an ISO date
 // ("2026-10-03"), an ISO datetime, an epoch-seconds number (execution_runs/
 // jobs timestamps), or a Date. Returns '' for falsy input so callers keep
@@ -11477,7 +11486,7 @@ async function _pdLoadExecutions(projectId) {
           <div>${sourceTag}${nameLine}</div>
           ${r.notes ? `<div style="font-size:11px;color:var(--ib-text-2);margin-top:3px">${escapeHtml(r.notes)}</div>` : ''}
         </div>
-        <span class="pd-pill ${pillClass[r.result] || 'pd-pill-neutral'}">${escapeHtml(r.result)}</span>
+        <span class="pd-pill ${pillClass[r.result] || 'pd-pill-neutral'}">${escapeHtml(_pdCapFirst(r.result))}</span>
       </div>`;
     }).join('');
   } catch (e) {
@@ -11586,7 +11595,7 @@ function _rhRender() {
       <td>${escapeHtml(r.tc_name || r.tc_id || '—')}</td>
       <td>${escapeHtml(r.run_release || '—')}</td>
       <td><span class="pd-pill pd-pill-neutral">${r.source === 'automated' ? 'Automated' : 'Manual'}</span></td>
-      <td><span class="pd-pill ${pillClass[r.result] || 'pd-pill-neutral'}">${escapeHtml(r.result || '—')}</span></td>
+      <td><span class="pd-pill ${pillClass[r.result] || 'pd-pill-neutral'}">${escapeHtml(_pdCapFirst(r.result) || '—')}</span></td>
       <td>${escapeHtml(executedBy)}</td>
       <td>${evidence}</td>
     </tr>`;

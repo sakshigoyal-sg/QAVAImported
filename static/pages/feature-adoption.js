@@ -305,7 +305,7 @@ function _faRender() {
       <div class="fa-toolbar" role="toolbar" aria-label="Filter features">
         <div class="fa-chips" id="fa-chips"></div>
         <div class="fa-selects" id="fa-selects"></div>
-        <input id="fa-search" class="fa-search" type="search" placeholder="Search features, modules or reasons" aria-label="Search features" oninput="faSearch(this.value)" value="${_faEsc(fa.crit.query || '')}">
+        <input id="fa-search" class="fa-search" type="search" placeholder="Search features or modules" aria-label="Search features" oninput="faSearch(this.value)" value="${_faEsc(fa.crit.query || '')}">
       </div>
       <div id="fa-active"></div>
       <div class="fa-table-wrap" id="fa-table"></div>
