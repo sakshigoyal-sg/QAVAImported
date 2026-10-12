@@ -5256,7 +5256,6 @@ body[data-portal-mode="enterprise"] #ng-key-panel {
   font-size: 11.5px; font-weight: 600; padding: 3px 10px 3px 8px;
   border-radius: 999px; white-space: nowrap; letter-spacing: 0.01em;
   background: var(--gray-bg); color: var(--ib-text-2);
-  text-transform: capitalize;
 }
 .pd-pill::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; flex-shrink: 0; }
 .pd-pill-pass    { background: var(--green-soft); color: var(--green); }
@@ -5426,6 +5425,7 @@ body[data-portal-mode="enterprise"] #ng-key-panel {
 .pd-suite-name { font-weight: 600; color: var(--ib-text); }
 .pd-td-muted { color: var(--ib-text-2); white-space: nowrap; }
 .pd-td-num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.data-table thead th.pd-td-num { text-align: right; }
 .pd-stack { display: flex; height: 8px; border-radius: 4px; overflow: hidden; background: var(--hd-track); min-width: 140px; }
 .pd-stack-seg { display: block; height: 100%; }
 .pd-stack-seg.pass    { background: var(--hd-green); }
@@ -7017,7 +7017,7 @@ input[type="checkbox"], input[type="radio"], input[type="range"], progress { acc
 .iad-risk-k { font-size: 11.5px; color: var(--ib-text-2); font-weight: 600; }
 .iad-risk-v { font-size: 22px; font-weight: 700; color: var(--tone); margin: 2px 0 8px; }
 .iad-meter { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
-.iad-meter span { height: 8px; border-radius: 4px; background: var(--hd-track); }
+.iad-meter span { height: 8px; border-radius: 4px; background: var(--hd-track); border: 1px solid var(--border-strong); }
 .iad-meter span.on { background: var(--c); }
 .iad-meter-labels { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin-top: 5px; font-size: 10.5px; color: var(--ib-text-2); }
 .iad-meter-labels .on { color: var(--ib-text); font-weight: 700; }
