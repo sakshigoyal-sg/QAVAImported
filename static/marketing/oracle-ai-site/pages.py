@@ -587,14 +587,14 @@ def build_all(g):
     # to an expert"), plus a lighter secondary link straight to the new
     # lifecycle diagram. No local backend exists to receive this on this
     # static site, same as every other CTA here (cta()'s own href already
-    # goes to the real https://infobeans.ai/contact) -- a plain GET form to
+    # goes to the real https://infobeans.ai/contact-us/) -- a plain GET form to
     # that same real endpoint, honest about not silently "capturing" an
     # email with nowhere for it to go.
     hub = f"""<section class="hero-section hero-min">
   <div class="hero-min-inner">
     <h1 class="hero-title hero-title-fit">From requirements to go&nbsp;live&nbsp;to <strong>every release after it</strong></h1>
     <p class="hub-sub">AI agents work across your Oracle Fusion program: requirements, FDDs, configuration and testing through go live, then every quarterly release after it, without starting over each time.</p>
-    <form class="lead-form" action="https://infobeans.ai/contact" method="get">
+    <form class="lead-form" action="https://infobeans.ai/contact-us/" method="get">
       <div class="lead-field">
         <svg class="lead-field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
         <input type="email" name="email" class="lead-input" placeholder="Work email" required />
@@ -1405,7 +1405,7 @@ def build_all(g):
       <div class="step-card"><div class="step-ic">{LINE_ICONS["scale"]}</div><div class="step-title">You judge the output</div><div class="step-desc">We walk through what it found, what it missed, and what it flagged for a human. You decide from that whether a pilot is worth it.</div></div>
     </div>
     <div class="contact-row">
-      <a href="https://infobeans.ai/contact" target="_blank" rel="noopener" class="btn btn-red" style="padding:13px 30px;">Contact InfoBeans</a>
+      <a href="https://infobeans.ai/contact-us/" target="_blank" rel="noopener" class="btn btn-red" style="padding:13px 30px;">Contact InfoBeans</a>
       <span class="contact-note">Evaluating for a security review instead? The <a href="../security/">security and architecture page</a> is built to be forwarded.</span>
     </div>
   </div>
@@ -1415,7 +1415,7 @@ def build_all(g):
 
 {cta("Or just send the release notes",
      "If a call is premature, send the readiness document for your next Oracle release and we will come back with the impact analysis.",
-     "Contact InfoBeans", 1, href="https://infobeans.ai/contact")}
+     "Contact InfoBeans", 1, href="https://infobeans.ai/contact-us/")}
 """
     written.append(build("contact", "Contact | InfoBeans QAVA",
                          "Talk to the InfoBeans Oracle practice about Fusion test automation, release validation and FDD generation.",
