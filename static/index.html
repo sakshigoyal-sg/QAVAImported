@@ -7,18 +7,20 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="/style.css?v=20261012a" />
+<link rel="stylesheet" href="/style.css?v=20261013a" />
 </head>
 <body>
 
 <!-- ═══════════════════════════ SIDEBAR ═══════════════════════════ -->
 <nav class="sidebar">
   <div class="sidebar-logo">
-    <!-- Was an inline-duplicated white copy of the shared logo SVG; now
-         references the same canonical asset (white/red — the sidebar's
-         dark background needs the light variant, same rule as every other
-         dark surface in the portal) instead of a drifting inline copy. -->
-    <img src="/marketing/oracle-ai-site/assets/infobeans-logo-white.svg" alt="InfoBeans" width="132" height="41" style="display:block;" />
+    <!-- References the same canonical asset used sitewide (white/red — the
+         sidebar's dark background needs the light variant, same rule as
+         every other dark surface in the portal) instead of a drifting
+         inline copy. This is InfoBeans' actual current logo, pulled from
+         infobeans.ai (2026-10-13) — the old hand-drawn swoosh+"wow!" SVG it
+         replaced had drifted from the real parent-site mark. -->
+    <img src="/marketing/oracle-ai-site/assets/infobeans-logo-white.png" alt="InfoBeans" style="display:block;height:41px;width:auto;" />
     <div class="brand-sub" style="color:rgba(255,255,255,0.5);font-size:12px;margin-top:6px;">QAVA</div>
   </div>
 
@@ -172,7 +174,7 @@
      authShowTab, authLogin, authRegister) — restyle around them, never rename. -->
 <div id="auth-overlay" class="auth-overlay">
   <div class="auth-topbar">
-    <img src="/marketing/oracle-ai-site/assets/infobeans-logo-white.svg" alt="InfoBeans" width="120" height="38" class="auth-topbar-logo" />
+    <img src="/marketing/oracle-ai-site/assets/infobeans-logo-white.png" alt="InfoBeans" class="auth-topbar-logo" />
     <span class="auth-topbar-tag"><span class="auth-topbar-tag-accent">Q</span>AVA</span>
   </div>
   <div class="auth-shell">
@@ -288,6 +290,12 @@
 
 <!-- ═══════════════════════════ MAIN CONTENT ═══════════════════════════ -->
 <main class="main-content">
+
+  <!-- Persistent "go back to where I came from" control, shown on any page
+       that doesn't already have its own dedicated back button. -->
+  <div id="pd-global-back-bar" class="pd-global-back-bar hidden">
+    <button class="btn-ghost" id="pd-global-back-btn" onclick="navigateBack()">&larr; Back</button>
+  </div>
 
   <!-- ─────────────── PAGE: TEST GENERATOR ─────────────── -->
   <div id="page-testgen" class="page active">
@@ -3863,7 +3871,7 @@
 </main>
 
 <script src="/automation_data.js?v=20260731a"></script>
-<script src="/portal.js?v=20261012a"></script>
+<script src="/portal.js?v=20261013a"></script>
 <script src="/pages/flow-builder.js?v=20260826b"></script>
 <script src="/pages/automation-pricing.js?v=20260914a"></script>
 <script src="/pages/impact-detail.js?v=20261006a"></script>

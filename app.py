@@ -11574,26 +11574,6 @@ async def serve_landing():
     return FileResponse(str(static_dir / "index.html"), media_type="text/html", headers=_NO_CACHE_HEADERS)
 
 
-@app.get("/v2", include_in_schema=False)
-async def serve_landing_v2():
-    """V2 marketing/landing page — beantrail-inspired editorial layout."""
-    from fastapi.responses import FileResponse
-    landing_v2 = static_dir / "landing-v2.html"
-    if landing_v2.exists():
-        return FileResponse(str(landing_v2), media_type="text/html", headers=_NO_CACHE_HEADERS)
-    return FileResponse(str(static_dir / "index.html"), media_type="text/html", headers=_NO_CACHE_HEADERS)
-
-
-@app.get("/automation", include_in_schema=False)
-async def serve_automation():
-    """Test automation marketing/showcase page — no auth required."""
-    from fastapi.responses import FileResponse
-    automation = static_dir / "automation.html"
-    if automation.exists():
-        return FileResponse(str(automation), media_type="text/html", headers=_NO_CACHE_HEADERS)
-    return FileResponse(str(static_dir / "landing.html"), media_type="text/html", headers=_NO_CACHE_HEADERS)
-
-
 @app.get("/app", include_in_schema=False)
 @app.get("/app/{full_path:path}", include_in_schema=False)
 async def serve_app(full_path: str = ""):

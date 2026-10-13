@@ -53,12 +53,10 @@ built by hand via `build_variant_c.py`, never nav/footer-linked):
 └── /marketing/oracle-ai-site/variant-c/fdd-generation/
 ```
 
-Other standalone marketing/demo routes, unrelated to the above tree:
-
-| Path | Serves |
-|---|---|
-| `/v2` | `static/landing-v2.html` |
-| `/automation` | `static/automation.html` (a marketing showcase page — unrelated to the portal's `automation` page id below) |
+2026-10-13: the `/v2` and `/automation` routes (and their `static/landing.html`,
+`static/landing-v2.html`, `static/automation.html` files) were removed — pre-
+oracle-ai-site experiments with no live inbound link and a design that had
+drifted from the current site, kept around as dead weight after the rebuild.
 
 ---
 

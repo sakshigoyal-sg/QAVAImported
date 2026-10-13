@@ -998,6 +998,9 @@ textarea.field-input { border-radius: var(--radius); }
 .btn-ghost:hover { border-color: var(--ib-text-2); color: var(--ib-text); }
 .btn-ghost:disabled { opacity: 0.4; cursor: not-allowed; }
 
+.pd-global-back-bar { padding: 24px 32px 0; }
+.pd-global-back-bar.hidden { display: none; }
+
 /* Danger — dark/muted destructive action */
 .btn-danger {
   display: inline-flex;

@@ -804,6 +804,35 @@ function navigateTo(page) {
   _doNavigate(page);
 }
 
+// ── In-app "Back" navigation (generic, works from any page) ────────────────
+// A simple stack of pages visited via navigateTo/_doNavigate (not via the
+// popstate/deep-link replay path, which has its own browser-native back).
+// navigateBack() pops it and returns there — multi-hop, unlike the handful
+// of pre-existing page-specific back buttons (iaDetailBack, rsrBack, ardBack,
+// the release-cycle page) which each only remember one hardcoded or
+// single-slot target. Those are left as-is; the global back bar below is
+// hidden on their pages so there's never two back controls on screen.
+let _pdNavStack = [];
+let _pdNavigatingBack = false;
+const _PD_NAV_STACK_MAX = 30;
+const _PD_PAGES_WITHOUT_GLOBAL_BACK = new Set([
+  'testgen', // the landing page — nothing to go back to
+  'impact-detail', 'regression-suite-review', 'automation-run-detail', 'release-cycle',
+]);
+
+function navigateBack() {
+  if (!_pdNavStack.length) { navigateTo('testgen'); return; }
+  const target = _pdNavStack.pop();
+  _pdNavigatingBack = true;
+  navigateTo(target);
+}
+
+function _pdUpdateGlobalBackBar(page) {
+  const bar = document.getElementById('pd-global-back-bar');
+  if (!bar) return;
+  bar.classList.toggle('hidden', _PD_PAGES_WITHOUT_GLOBAL_BACK.has(page) || !_pdNavStack.length);
+}
+
 function navWarnStay() {
   _navWarnTarget = null;
   document.getElementById('nav-warn-modal').classList.add('hidden');
@@ -828,6 +857,12 @@ function _doNavigate(page) {
     return;
   }
 
+  if (!_routingSilent && !_pdNavigatingBack && _currentPage && _currentPage !== page) {
+    _pdNavStack.push(_currentPage);
+    if (_pdNavStack.length > _PD_NAV_STACK_MAX) _pdNavStack.shift();
+  }
+  _pdNavigatingBack = false;
+
   document.querySelectorAll('.page').forEach(p => p.classList.add('hidden'));
   document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
 
@@ -850,6 +885,7 @@ function _doNavigate(page) {
   if (page === 'history') loadHistory();
   if (page === 'kb')      { if (typeof kbLoad === 'function') kbLoad(); }
 
+  _pdUpdateGlobalBackBar(page);
   _syncUrl();
 }
 
