@@ -11,9 +11,13 @@ very differently:
   server-resolvable URLs — one static HTML file per path.
 - **The portal product** is a single-page app living entirely under `/app`.
   Every "page" below it is client-side div-toggling (`navigateTo(page)` in
-  `static/portal.js:638`), not a real route — `/app/anything` all resolve to
-  the same `index.html` on the server, and the browser's address bar never
-  changes to reflect the page you're on (no `location.hash`, no history API).
+  `static/portal.js`) — the server still only ever returns `static/index.html`
+  for any `/app/*` path (`app.py`'s `serve_app`) — but the app itself now
+  maintains a real, deep-linkable URL on top of that via the History API
+  (`_syncUrl`/`_routeFromPath`/`_applyRoute`, `static/portal.js:708-787`,
+  added after this doc's 2026-10-08 verification pass; see the Real URL
+  scheme section below). A bookmarked or shared `/app/...` link now restores
+  the exact page/tab/project it names on load.
 
 ---
 
@@ -117,11 +121,31 @@ back-button, and deep-linking into a specific page/tab do not work today.
 redirects any legacy `navigateTo('test-mgmt')` call into `projects` +
 `pdShowTab`, per its own comment.
 
-### Known gap this doc surfaces
+### Real URL scheme (added since the 2026-10-08 pass, now current)
 
-The portal has no real client-side routing: no `location.hash`, no History
-API, no deep link to a specific page or `projects` tab. Every "page" above is
-reached only by clicking inside a live session — there is no traceable URL to
-hand someone for "go straight to Release Cycle" or "go straight to the Health
-Dashboard tab." If/when deep-linking is added, this file is where the real
-path scheme should get documented alongside the change.
+Every page above is reachable by a real, bookmarkable `/app/...` URL —
+`history.pushState`/`popstate`, no server round-trip. The page id itself never
+changed (`_currentPage`, `data-page`, `page-{id}` DOM ids are untouched
+internally); a translation layer in `static/portal.js` (`_PAGE_URL_SEGMENT` /
+`_urlSegmentToPage`, :682-700) maps id → URL segment in both directions, and
+spells every segment out in full — no abbreviations (`config` → the URL
+segment `configuration-workbook`, `kb` → `knowledge-base`, etc.) per the
+standing no-URL-shortforms rule.
+
+```
+/app/{page}                                   most pages (bare id or its spelled-out segment)
+/app/automation/{tab}                         coverage | repository | comparison | impacted
+/app/projects/{id}/{tab}                      health | overview | test-management | run-history | integrations
+```
+
+- `GET /app` with no extra path lands on the account's normal default page
+  (feature-scoped accounts land on their first allowed page; see
+  `_applyFeatureScope`) — this one case intentionally does **not** force a
+  specific page, so a bare bookmark still respects whatever the account's
+  current default is.
+- A deep link into a page outside a scoped/demo account's `allowed_features`
+  silently falls back to that account's own default rather than granting
+  access or breaking the layout (`_applyRoute`, :739-740).
+- `_routeFromPath`/`_applyRoute` run both on initial login (restoring the URL
+  the tab loaded with) and on `popstate` (the browser's own Back/Forward),
+  so the address bar and the visible page never drift apart.

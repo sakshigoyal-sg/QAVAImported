@@ -11634,7 +11634,7 @@ async def serve_oracle_ai_site(full_path: str = ""):
 _MARKETING_ROOT_SLUGS = frozenset({
     "approach", "case-studies", "comparison", "contact", "fdd-generation",
     "implementation", "implementation-testing", "release-advisory",
-    "release-validation", "roi-analysis", "security",
+    "release-validation", "roi-analysis", "security", "sitemap",
 })
 
 

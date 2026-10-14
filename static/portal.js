@@ -857,9 +857,19 @@ function _doNavigate(page) {
     return;
   }
 
+  // Only remember a "back to" target when the destination is a page you can't
+  // already reach from the sidebar (e.g. config-results) — a plain sidebar
+  // click (Dashboard -> Release Intelligence -> ...) must never leave a Back
+  // bar behind, per the standing rule that Back is for drilling further INTO
+  // the site, not for switching between its top-level sections.
+  const _isSidebarPage = !!document.querySelector(`.nav-item[data-page="${page}"]`);
   if (!_routingSilent && !_pdNavigatingBack && _currentPage && _currentPage !== page) {
-    _pdNavStack.push(_currentPage);
-    if (_pdNavStack.length > _PD_NAV_STACK_MAX) _pdNavStack.shift();
+    if (_isSidebarPage) {
+      _pdNavStack = [];
+    } else {
+      _pdNavStack.push(_currentPage);
+      if (_pdNavStack.length > _PD_NAV_STACK_MAX) _pdNavStack.shift();
+    }
   }
   _pdNavigatingBack = false;
 
