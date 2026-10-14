@@ -1,0 +1,34 @@
+{
+  "kb_id": "120a1358-d889-495b-91ee-8c74c5029869",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T23:07:44.395752+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T23:07:44.395752+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "HCM Integration",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "fahex",
+    "guide_title": "HCM Extracts",
+    "chapter_title": "Define Delivery Options",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/fahex/define-delivery-options.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "fahex",
+    "hcm",
+    "hcm integration",
+    "oracle_docs"
+  ],
+  "content": "Oracle HCM \u2014 HCM Integration: HCM Extracts. Chapter: Define Delivery Options. Sections: . As part of the Define Extracts process, you need to define delivery options. Select Extract delivery options to define the formatting and layout for the extract definition. Here are the steps: Select the Deliver tab and then click Add to define the delivery options. Enter the delivery option name and type. Complete the fields for the delivery options, as shown in this table and click OK . Field Value Value BI Publisher Template ReportLayout EFTLayout Output Type PDF EFT Delivery Type Email FTP Delivery Option Name Email to HR FTP to 3rd Party Output Name HeadcountReport EFTReport Define further information for each delivery option in the Additional Details region. Ensure you enter the more information such as, the server, user name, and password for the FTP delivery type. Click Validate to review the extract definition setup. Review the validation messages and ensure the structure is valid. Select Export XML Schema to download the XML Schema Definition (.XSD) file for this extract setup. This exported file contains the structure of the extract definition: the data groups, records, and attributes. Click Done .",
+  "chapter_title": "Define Delivery Options",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/fahex/define-delivery-options.html",
+  "guide_title": "HCM Extracts",
+  "product": "HCM Integration",
+  "pillar": "HCM"
+}

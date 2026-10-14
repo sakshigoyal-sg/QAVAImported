@@ -1,0 +1,37 @@
+{
+  "kb_id": "94443286-9d40-48b0-a0b2-792f365d5eea",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T23:19:19.854590+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T23:19:19.854590+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Supply Chain Planning",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "faivc",
+    "guide_title": "Implementing Supply Chain Planning",
+    "chapter_title": "How the Order Orchestration and Order Promising Processes Use the Collected Planning Data",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faivc/how-the-order-orchestration-and-order-promising-processes-use.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "data collections",
+    "faivc",
+    "oracle_docs",
+    "order orchestration",
+    "order promising",
+    "scm",
+    "supply chain planning"
+  ],
+  "content": "Oracle SCM \u2014 Supply Chain Planning: Implementing Supply Chain Planning. Chapter: How the Order Orchestration and Order Promising Processes Use the Collected Planning Data. Sections: Data Collections, Order Orchestration, Order Promising. You perform data collections to populate the planning data repository. In addition to being used by Supply Chain Planning processes, the collected data is used by Oracle Order Management order orchestration processes and by Oracle Global Order Promising processes. Data Collections You must perform data collections to populate the planning data repository, also called the order orchestration and planning data repository, with data from the Oracle source system or from a completely external source system. When you load data from an external source system, use the XLSM files to organize your data in the required format and then convert the data into CSV files. You can then upload the CSV files to the planning data repository. Order Orchestration Order orchestration processes use some reference\ndata directly from the planning data repository. You must perform\ndata collections for the order orchestration reference entities even\nif you are not using the Supply Chain Planning work areas. Note: Before collecting data from your Oracle source system, you must define at least one organization for the source system. After you have set up at least one organization, you must update the organization list on the Manage Planning Source Systems page and then enable at least one of the organizations for collections. If you have not enabled any organization, then the collections process ends with an error. Order Promising The Global Order Promising processes use an in-memory copy of the data from the planning data repository. When order orchestration processes send a scheduling request or a check availability request to Oracle Global Order Promising, the order promising processes use the data stored in main memory to determine the response to send back to order orchestration. You must refresh the Global Order Promising data store after every collections so that the main memory always reflect the current.",
+  "chapter_title": "How the Order Orchestration and Order Promising Processes Use the Collected Planning Data",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faivc/how-the-order-orchestration-and-order-promising-processes-use.html",
+  "guide_title": "Implementing Supply Chain Planning",
+  "product": "Supply Chain Planning",
+  "pillar": "SCM"
+}

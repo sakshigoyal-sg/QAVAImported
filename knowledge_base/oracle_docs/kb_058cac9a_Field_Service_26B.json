@@ -1,0 +1,34 @@
+{
+  "kb_id": "058cac9a-2305-4b66-909d-f5251576ec97",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T23:36:25.376600+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T23:36:25.376600+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Field Service",
+    "oracle_release": "26B",
+    "pillar": "CX",
+    "guide_code": "faadu",
+    "guide_title": "Administering Oracle Fusion Field Service",
+    "chapter_title": "Configure Activity Map Markers",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/field-service/faadu/t-configureactivitymapmarkers.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "cx",
+    "faadu",
+    "field service",
+    "oracle_docs"
+  ],
+  "content": "Oracle CX \u2014 Field Service: Administering Oracle Fusion Field Service. Chapter: Configure Activity Map Markers. Sections: . You can configure map markers to differentiate between\nthe non-scheduled and not assigned activities that are displayed on\nthe Scheduling layer on the Route map and on the Dispatch Console\nmap. Click Configuration > Business Rules . In the General section, go to Non-scheduled Not assigned activity map markers . You can see that Urgent (red big circle) and Other (yellow\nsmall circle) are available by default. Click the pencil icon. On the Activity map markers dialog box, click the plus icon, and complete these fields: Field Description Activity Markers The predefined shape to indicate the activity. Filter The condition to display the activity. All the filters that are configured on the Configuration > Filters page that satisfy these conditions are displayed here: The entity is Activity. The List/Time/Map/Daily check box is selected. If you have selected a dynamic field such as Activity type or Work zone, a field appears below Filter to add the value. You can use the same marker with multiple filters. Filter value The value for the condition. For example, if you have selected Activity type for Filter , select Installation for the Work Type . You can use the same filters multiple times, with different conditions. For example, you can use the Days to SLA filter with conditions equal to 2 or 7. Click OK . Repeat steps 4 and 5 and\nadd more markers. You can add a maximum of 10 markers. Use the stack icon to reorder the markers. The first marker in the list gets the highest priority,\nthe second marker gets the second priority and so on. When multiple\nactivities are displayed in a cluster on the map, the application\ndetermines the marker based on the priority assigned to it. Note: You\ncannot reorder Urgent and Other markers. Click the minus icon to delete a marker. Click OK on the Activity map markers dialog box. Click Save on the Business Rules page.",
+  "chapter_title": "Configure Activity Map Markers",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/field-service/faadu/t-configureactivitymapmarkers.html",
+  "guide_title": "Administering Oracle Fusion Field Service",
+  "product": "Field Service",
+  "pillar": "CX"
+}

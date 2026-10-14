@@ -1,0 +1,34 @@
+{
+  "kb_id": "a66b9212-011c-4f37-a52c-184528e93981",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T22:54:43.233016+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T22:54:43.233016+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Tax",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "fautx",
+    "guide_title": "Using Tax",
+    "chapter_title": "Tax Point Basis Determination on Transactions",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/fautx/tax-point-basis-determination-on-transactions.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "fautx",
+    "financials",
+    "oracle_docs",
+    "tax"
+  ],
+  "content": "Oracle Financials \u2014 Tax: Using Tax. Chapter: Tax Point Basis Determination on Transactions. Sections: . The tax determination process uses the type\nof transaction to adjust the tax point basis assigned by your tax\nconfiguration. The following table illustrates how the type of transaction\ndetermines the tax point basis: Original Tax Point Basis Transaction Adjusted Tax Point Basis Reason Delivery Unmatched payables transactions: Standard invoice Debit memo Credit memo Prepayment Payables transactions matched to a purchase order: Standard invoice Debit memo Credit memo Prepayment Receivables transactions: Invoice Debit memo Credit memo Invoice Delivery is not a valid event for these transactions. Delivery Debit memo to correct a matched\ninvoice Receivables credit memo for an\ninvoice Invoice Invoice date reflects the date the new debit memo\nor credit memo adjusts the tax amount. Delivery Goods receipt Invoice Delivery-based taxes that are self-assessed use the\ninvoice date for better visibility and compliance. One of the following: Delivery Invoice Payment Adjustment on receivables invoice Tax on miscellaneous cash receipt Accounting Tax point basis of invoice, delivery or payment is\nnot applicable.",
+  "chapter_title": "Tax Point Basis Determination on Transactions",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/fautx/tax-point-basis-determination-on-transactions.html",
+  "guide_title": "Using Tax",
+  "product": "Tax",
+  "pillar": "Financials"
+}

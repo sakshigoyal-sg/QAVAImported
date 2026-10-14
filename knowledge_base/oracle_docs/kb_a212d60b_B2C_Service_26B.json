@@ -1,0 +1,34 @@
+{
+  "kb_id": "a212d60b-d5da-4b95-88b2-0124fdb4f6d1",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T23:34:07.437423+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T23:34:07.437423+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "B2C Service",
+    "oracle_release": "26B",
+    "pillar": "CX",
+    "guide_code": "faiku",
+    "guide_title": "Implementing Knowledge Advanced",
+    "chapter_title": "Create Profiles",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/b2c-service/faika/c-Creating-a-Knowledge-Advanced-Author-Profile-ab1027913.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "b2c service",
+    "chapter",
+    "cx",
+    "faiku",
+    "oracle_docs"
+  ],
+  "content": "Oracle CX \u2014 B2C Service: Implementing Knowledge Advanced. Chapter: Create Profiles. Sections: . You must create profiles to enable different types of users to access, create, and manage knowledge. You can find more information on configuring and using navigation sets, profiles, and staff accounts in Using B2C Service . For implementation, create an author profile. You can create other profiles that you need for your users any time later. You create profiles by entering information about interfaces, permissions, and analytics in the Profiles page under Staff Management in the Configuration area. Select Staff Management under Configuration , then select Profiles . Select New from the ribbon to see the Profile Interfaces - Edit page, or the most recently visited Profile Interfaces page. If the Profile Interfaces - Edit page is not displayed, select Interfaces from the ribbon menu.",
+  "chapter_title": "Create Profiles",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/b2c-service/faika/c-Creating-a-Knowledge-Advanced-Author-Profile-ab1027913.html",
+  "guide_title": "Implementing Knowledge Advanced",
+  "product": "B2C Service",
+  "pillar": "CX"
+}

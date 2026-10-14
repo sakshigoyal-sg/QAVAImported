@@ -1,0 +1,34 @@
+{
+  "kb_id": "242af8d8-db30-4bbd-86b3-1efdc45ca7e7",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T23:35:10.590516+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T23:35:10.590516+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Help Desk",
+    "oracle_release": "26B",
+    "pillar": "CX",
+    "guide_code": "farhd",
+    "guide_title": "Implementing Help Desk",
+    "chapter_title": "Modify Channel Type Visibility",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/fusion-service/farhd/modify-channel-type-visibility.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "cx",
+    "farhd",
+    "help desk",
+    "oracle_docs"
+  ],
+  "content": "Oracle CX \u2014 Help Desk: Implementing Help Desk. Chapter: Modify Channel Type Visibility. Sections: . Help Desk administrators can disable channels that should not be displayed in the application when an agent composes a message by sending a response or capturing an employee message. Visibility is shared with Fusion Service and is set up in the Service offering. In the Setup and Maintenance work area, go to the following: Offering: Service Functional Area: Service Request Task: Manage Service Request Channel Visibility On the Manage Service Request Channel Type Visibility page, select the Property Value options to enable or disable the selected channel. Click Save and Close . The disabled channels aren't displayed when a message is composed.",
+  "chapter_title": "Modify Channel Type Visibility",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/fusion-service/farhd/modify-channel-type-visibility.html",
+  "guide_title": "Implementing Help Desk",
+  "product": "Help Desk",
+  "pillar": "CX"
+}

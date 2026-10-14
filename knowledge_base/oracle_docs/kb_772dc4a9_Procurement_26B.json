@@ -1,0 +1,33 @@
+{
+  "kb_id": "772dc4a9-0fee-4bf1-a0e6-ad5f23479cfb",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T23:27:02.503123+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T23:27:02.503123+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Procurement",
+    "oracle_release": "26B",
+    "pillar": "Procurement",
+    "guide_code": "oapro",
+    "guide_title": "Implementing Procurement",
+    "chapter_title": "User and Role Synchronization: Explained",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/procurement/26b/oapro/user-and-role-synchronization-explained.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "oapro",
+    "oracle_docs",
+    "procurement"
+  ],
+  "content": "Oracle Procurement \u2014 Procurement: Implementing Procurement. Chapter: User and Role Synchronization: Explained. Sections: . User accounts for users of Oracle Fusion Applications\nare maintained in your Lightweight Directory Access Protocol (LDAP)\ndirectory. The LDAP directory also holds information about roles provisioned\nto users. During implementation, any existing information about\nusers and their roles must be copied from the LDAP directory to the\nOracle Fusion Applications tables. To copy this information, you use\nthe task Run User and Roles Synchronization Process. This task calls\nthe Retrieve Latest LDAP Changes process. You can perform the task\nRun User and Roles Synchronization Process from either an implementation\nproject or the Setup and Maintenance work area. Once the Oracle Fusion Applications tables are initialized\nwith this information, it's maintained automatically.",
+  "chapter_title": "User and Role Synchronization: Explained",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/procurement/26b/oapro/user-and-role-synchronization-explained.html",
+  "guide_title": "Implementing Procurement",
+  "product": "Procurement",
+  "pillar": "Procurement"
+}

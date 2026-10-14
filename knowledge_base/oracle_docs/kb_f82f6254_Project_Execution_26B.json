@@ -1,0 +1,34 @@
+{
+  "kb_id": "f82f6254-b361-4513-994d-f64ecb6b6f07",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T23:31:17.099737+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T23:31:17.099737+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Project Execution",
+    "oracle_release": "26B",
+    "pillar": "Projects",
+    "guide_code": "oapex",
+    "guide_title": "Implementing Project Execution Management",
+    "chapter_title": "Overview of User Creation and Role Provisioning",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/oapex/overview-of-user-creation-and-role-provisioning.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "oapex",
+    "oracle_docs",
+    "project execution",
+    "projects"
+  ],
+  "content": "Oracle Projects \u2014 Project Execution: Implementing Project Execution Management. Chapter: Overview of User Creation and Role Provisioning. Sections: . Manage users, user accounts, and provision roles to project labor resources. It's recommended that you use the Security Console to manage application security. Page It Enables You To Manage Project Enterprise Resources Create project enterprise resources directly or from HCM persons. And, optionally request user accounts for project enterprise resources. Manage personal details such as\ncalendars, make resources eligible for project assignments to fulfill\nproject resource requests, and specify rate details. When you create users and provision roles, the application\nsends: A request for a user account to\nOracle Identity Management application. An email notification to the resource\nafter the provisioning is successful.",
+  "chapter_title": "Overview of User Creation and Role Provisioning",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/oapex/overview-of-user-creation-and-role-provisioning.html",
+  "guide_title": "Implementing Project Execution Management",
+  "product": "Project Execution",
+  "pillar": "Projects"
+}

@@ -1,0 +1,34 @@
+{
+  "kb_id": "3b97fb13-5261-4aa0-a76c-4f86158d6988",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T23:16:35.047320+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T23:16:35.047320+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Manufacturing",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "faumf",
+    "guide_title": "Using Manufacturing",
+    "chapter_title": "How You Manage Work Areas",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faumf/how-you-manage-work-areas.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faumf",
+    "manufacturing",
+    "oracle_docs",
+    "scm"
+  ],
+  "content": "Oracle SCM \u2014 Manufacturing: Using Manufacturing. Chapter: How You Manage Work Areas. Sections: . A work area is a specific region in the manufacturing\nplant where you execute production activities. The work area is a\nphysical, geographical, or logical grouping of work centers. Here's an illustration of how work areas relate to\nmanufacturing plants and work centers. Figure 2 An illustration of how work areas relate\nto manufacturing plants and work centers. As a manufacturing engineer, you must define at least\none work area for a manufacturing plant and at least one work center\nfor each work area. Use the Manage Work Areas page to create, edit, and delete work areas. A production operator can report material, resource,\nand operation transactions performed at work centers that belong to\na specific work area. Navigate to the Manage\nWork Areas page using one of two ways: Click Navigator > Work Definition . In the Tasks pane, select Manage Work Areas . In the Setup and Maintenance work\narea, go to the following: Offering: Manufacturing and Supply\nChain Materials Management Functional Area: Manufacturing\nMaster Data Task: Manage Work Areas",
+  "chapter_title": "How You Manage Work Areas",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faumf/how-you-manage-work-areas.html",
+  "guide_title": "Using Manufacturing",
+  "product": "Manufacturing",
+  "pillar": "SCM"
+}

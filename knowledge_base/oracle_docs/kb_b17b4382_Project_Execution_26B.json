@@ -1,0 +1,37 @@
+{
+  "kb_id": "b17b4382-8848-4d50-afc9-fe92c8936102",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T23:31:21.399090+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T23:31:21.399090+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Project Execution",
+    "oracle_release": "26B",
+    "pillar": "Projects",
+    "guide_code": "oapex",
+    "guide_title": "Implementing Project Execution Management",
+    "chapter_title": "Project Roles in Project Execution Management Applications",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/oapex/project-roles-in-project-execution-management-applications.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "considerations for managing project roles",
+    "managing project roles",
+    "oapex",
+    "oracle_docs",
+    "primary project roles",
+    "project execution",
+    "projects"
+  ],
+  "content": "Oracle Projects \u2014 Project Execution: Implementing Project Execution Management. Chapter: Project Roles in Project Execution Management Applications. Sections: Managing Project Roles, Considerations for Managing Project Roles, Primary Project Roles. A project role is a classification of the relationship that a person has to a project, such as project manager, functional consultant, or technical lead. Project role for a user can vary from one project to another. For example, Mary can be a Business Analyst for one project and a Project Coordinator for a another project. A project role has two components: Enterprise role: Each project role\nis associated with one enterprise role. The enterprise role associated\nwith a project determines the functional and data access on the project.\nThis access is project-specific and won't apply to other projects. Note: Multiple project roles can be associated with the\nsame enterprise role. Qualifications and keywords: Each\nrole can be associated with multiple qualifications and keywords.\nThese are used to associate competencies to the project role. These\nare used by project managers and resource managers for managing resources. Here's how project roles are used: To identify the type of work that\na person performs on project assignments. To set up default resource qualifications. As criteria when searching for\nresources to fulfill project resource requests. As a resource's primary project\nrole. To allow access to project management\ninformation for project managers. To identify the default staffing\nowner of project resource requests for a project. Managing Project Roles You can either use the predefined roles or create\ncustom roles. The application provides predefined project roles such\nas Project Manager and Team Member. Project application administrators\ncan create custom project roles and manage all project roles using\nthe Manage Project Roles task. For predefined roles, project application administrators\ncan: Edit enterprise role. Manage qualifications and keywords. For custom roles, project application administrators\ncan: Edit project role name, enterprise\nrole, and description. Manage qualifications and keywords. Specify from date and to date. Considerations for Managing Project Roles Here are some considerations for managing project\nroles. You can't delete predefined project\nroles. You can't delete custom project\nroles that are: Designated as resources' primary\nrole Specified on a project resource\nrequest Assigned to a resource on a project The default qualifications, proficiency,\nand keywords associated with a project role automatically appear as\nrequirements on a project resource request when project managers select\nthe project role for the request. Primary Project Roles You can designate a primary project role for a resource\nthat represents the work that the resource typically performs on project\nassignments. Here's how a resource's primary project role is used: As a resource search option filter\nwhen viewing resources on the Search and Evaluate Resources page in\nthe Resource Management work area When comparing the attributes of\nmultiple resources against the requirements specified in the project\nresource request on the Compare Resources page",
+  "chapter_title": "Project Roles in Project Execution Management Applications",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/oapex/project-roles-in-project-execution-management-applications.html",
+  "guide_title": "Implementing Project Execution Management",
+  "product": "Project Execution",
+  "pillar": "Projects"
+}

@@ -1,0 +1,37 @@
+{
+  "kb_id": "832184c7-34c9-4369-804f-870677b6c795",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T22:55:15.961944+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T22:55:15.961944+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Payables",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "faipp",
+    "guide_title": "Implementing Payables Invoice to Pay",
+    "chapter_title": "How Integrated Invoice Imaging Works for Oracle Cloud Implementations",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/faipp/how-integrated-invoice-imaging-works-for-oracle-cloud.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "email scanned images",
+    "faipp",
+    "financials",
+    "import images",
+    "oracle_docs",
+    "payables",
+    "recognize images"
+  ],
+  "content": "Oracle Financials \u2014 Payables: Implementing Payables Invoice to Pay. Chapter: How Integrated Invoice Imaging Works for Oracle Cloud Implementations. Sections: Email Scanned Images, Import Images, Recognize Images, Store Images, Process Invoices. The integrated invoice imaging solution for\nOracle Cloud provides scanned image import, intelligent character\nrecognition, and automatic invoice creation. In addition, the solution\nroutes invoices with exceptions to accounts payables personnel for\nreview and completion. This figure shows the integrated invoice imaging flow. Here's a summary of the steps in the imaging process\nfollowed by details of the processing flow. To use the integrated invoice imaging solution, you must have a designated email to send the invoice images. You get one when you sign up for the Oracle Cloud Application Service. After you have the email, prepare the invoices for processing. If your business process is to receive invoice images from your suppliers, communicate to them your imaging requirements. The suppliers can then send the invoice images directly to the designated email. If you receive paper invoices, prepare images from the invoices and send the images to the email. After you send the images to the email account, the imaging solution retrieves them for further processing. The solution checks for new images every minute and creates invoices from the images. If any exceptions occur during automatic invoice creation, the solution marks the invoices as incomplete. It then routes the incomplete invoices to the accounts payable personnel for review and completion. The incomplete invoices appear in the Scanned information tile on the Invoices landing page. After finishing the rest of the invoice processing tasks, such as validation and approval, the invoices are ready for payment. Email Scanned Images Based on agreements with your suppliers, you might receive paper invoices at your bill-to locations, or you might receive images by email. You can communicate imaging requirements to your suppliers, such as to send images in the TIFF format with a minimum of 300 dpi. Imaging specialists can check for quality and proper formatting for images sent by email. Imaging specialists can also sort the paper invoices into different categories based on these parameters: Geography Invoice type Invoice amount Due date They can then scan the invoices to convert them to images. Imaging specialists forward the images to the designated email. They can optionally specify attributes in the email subject for the purposes of routing and recording. Import Images Oracle Imaging retrieves the images from the designated email at scheduled intervals. It groups all invoice images in an email into a batch. Recognize Images The imaging solution then sends the batches\nfor intelligent data recognition and extraction of the invoice attributes. Oracle's Imaging Solution offers cutting-edge intelligent recognition capabilities for extracting the invoice attributes from the scanned images. Unlike other solutions that use supplier-specific templates to extract information, Oracle's Imaging Solution can intelligently locate data within the invoice. Imaging Solution finds the data regardless of its location",
+  "chapter_title": "How Integrated Invoice Imaging Works for Oracle Cloud Implementations",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/faipp/how-integrated-invoice-imaging-works-for-oracle-cloud.html",
+  "guide_title": "Implementing Payables Invoice to Pay",
+  "product": "Payables",
+  "pillar": "Financials"
+}

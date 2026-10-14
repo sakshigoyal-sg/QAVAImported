@@ -1,0 +1,37 @@
+{
+  "kb_id": "d022ac02-01f7-4fac-a0ad-31075419178f",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T23:31:48.858659+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T23:31:48.858659+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Project Management",
+    "oracle_release": "26B",
+    "pillar": "Projects",
+    "guide_code": "fapfm",
+    "guide_title": "Getting Started with Your Project Management Implementation",
+    "chapter_title": "The Project Contract Invoice Approval Workflow",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/fapfm/the-project-contract-invoice-approval-workflow.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "configurable attributes in the project contract invoice approval workflow",
+    "configuring the project contract invoice approval workflow",
+    "fapfm",
+    "oracle_docs",
+    "project management",
+    "projects",
+    "the contract invoice approval process"
+  ],
+  "content": "Oracle Projects \u2014 Project Management: Getting Started with Your Project Management Implementation. Chapter: The Project Contract Invoice Approval Workflow. Sections: The Contract Invoice Approval Process, Configuring the Project Contract Invoice Approval Workflow, Configurable Attributes in the Project Contract Invoice Approval workflow, Invoice Attributes, Key Project Attributes Used by the Project Contract Invoice Approval\n                Workflow. Every time someone submits a project contract invoice for approval, the application triggers the Project Contract Invoice Approval workflow. This workflow notifies configured assignees, who must approve or reject the submitted invoice, or seek more information if required. In the BPM Worklist tool, this workflow is called InvoiceApprovalHumantask , and the default recipient of this workflow is the administrator of the contract for which the invoice was raised. Note: To instruct the application to skip the approval workflow when someone submits a project contract invoice using the UI or a REST call, create a profile option named PJB_NO_INV_APPR_WF and set its value to Y. The Contract Invoice Approval Process The Contract Approval Process Agent Description Additional Information Billing Specialist Uses the Manage Invoices, Invoice Overview, or Edit Invoice page to submit an invoice for approval. For information on working with invoices, see the Using Project Revenue and Billing guide. The Contract Invoice Approval Workflow As soon as someone submits a project contract invoice, the workflow sends notifications to all configured assignees via email or in-app notifications, as configured. For detailed information on how you can customize approval workflow notifications, see Workflow Notifications in the Implementing Common Applications guide. Workflow Assignees Assignees review and approve or reject the invoice, or seek more information. If the workflow uses parallel approvers, then the Voting Percentage rule is used to determine final approval. For detailed information on using BPM Worklist to update approval workflows, see Workflow Approvals and Notifications in the Implementing Common Applications guide. The Contract Invoice Approval Workflow The workflow updates the invoice status to Approved or Rejected. NA The Contract Invoice Approval Workflow The workflow performs the following tasks once the invoice status is updated. If the invoice is approved, the workflow sends notifications to configured recipients if configured. Otherwise, the workflow exits. If the invoice is rejected, the application sends a notification indicating the result to the submitter (Billing Specialist). If the invoice is approved, the Billing Specialist can release the invoice. If the invoice is rejected, the submitter (Billing Specialist) moves the invoice back to Draft status, updates it as appropriate, and resubmits it for approval if required. This action retriggers the workflow, and designated approvers receive new notifications, as configured. Configuring the Project Contract Invoice Approval Workflow For information on how you can configure the Project Contract Invoice Approval workflow, review the following topics in the Creating Analytics and Reports for Financials guide: Configuring Payables Workflow Notifications Example of Modifying Invoice Approval Workflow Notifications Using Oracle Business Intelligence (BI) Publisher For generic guidance on customizing workfl",
+  "chapter_title": "The Project Contract Invoice Approval Workflow",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/fapfm/the-project-contract-invoice-approval-workflow.html",
+  "guide_title": "Getting Started with Your Project Management Implementation",
+  "product": "Project Management",
+  "pillar": "Projects"
+}

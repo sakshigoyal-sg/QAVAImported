@@ -1,0 +1,34 @@
+{
+  "kb_id": "a42a7bd3-a73c-4771-84f6-232db5dc00f0",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T23:05:18.573630+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T23:05:18.573630+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Time and Labor",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faitl",
+    "guide_title": "Implementing Time and Labor",
+    "chapter_title": "Overview of Workforce Management Lookups",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faitl/overview-of-workforce-management-lookups.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faitl",
+    "hcm",
+    "oracle_docs",
+    "time and labor"
+  ],
+  "content": "Oracle HCM \u2014 Time and Labor: Implementing Time and Labor. Chapter: Overview of Workforce Management Lookups. Sections: . Delivered lookups make up drop-down list values for various time and labor fields, including fields for change audit, rule classification, and time collection devices. To review and change these lookups according to your needs, go to Setup and Maintenance > Tasks panel > Search > Workforce Management Lookups . You can also review all the workforce management lookups and change the extensible lookups using these steps, as appropriate for your policies: On the Manage Common Lookups page in the Lookup Type field, enter ORA_HWM% . Click Search .",
+  "chapter_title": "Overview of Workforce Management Lookups",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faitl/overview-of-workforce-management-lookups.html",
+  "guide_title": "Implementing Time and Labor",
+  "product": "Time and Labor",
+  "pillar": "HCM"
+}

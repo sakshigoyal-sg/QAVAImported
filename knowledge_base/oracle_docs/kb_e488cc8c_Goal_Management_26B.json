@@ -1,0 +1,36 @@
+{
+  "kb_id": "e488cc8c-e612-4918-a036-b6fcb20375db",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T23:10:59.704607+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T23:10:59.704607+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Goal Management",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faigm",
+    "guide_title": "Implementing Goal Management",
+    "chapter_title": "Enable Deleting All Goal Plan Assignees",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faigm/enable-deleting-all-goal-plan-assignees.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "create profile option",
+    "faigm",
+    "goal management",
+    "hcm",
+    "oracle_docs",
+    "set the profile option value to y"
+  ],
+  "content": "Oracle HCM \u2014 Goal Management: Implementing Goal Management. Chapter: Enable Deleting All Goal Plan Assignees. Sections: Create Profile Option, Set the Profile Option Value to Y. Goal administrators can't delete all assignees of a goal plans until you enable it. This way you can prevent goal administrators from unintentionally deleting goals for all assignees of a goal plan. To enable the Delete All Assignees action for specific users, you need to create the HRG_ALLOW_DELETE_ALL_ASSIGNEES profile option at User level and set it to Y . Create Profile Option Navigate to the Setup and Maintenance work area. Search for and select the Manage Profile Options task. In the Search Results section, click New . On the Create Profile Option page, specify the values indicated in this table for the new profile option. Field Value Profile Option Code HRG_ALLOW_DELETE_ALL_ASSIGNEES Profile Display Name A suitable name such as Deleting All Goal Plan Assignees Enabled Application Goal Management Module Goal Management Start Date Current Date Click Save and Close . On the Manage Profile Options page, select the Enabled and Updatable check boxes for the User level. Click Save and Close . Set the Profile Option Value to Y Navigate to the Setup and Maintenance work area. Search for and select the Manage Administrator Profile Values task. Search for the HRG_ALLOW_DELETE_ALL_ASSIGNEES profile option code. In the Profile Values section, click Add . Specify the values indicated in this table. Field Value to Enter Profile Level User User Name Username of the user for whom you want to enable the option to delete all goal assignees Profile Value Y Repeat Steps 4 and 5 for all users you want to enable the option to delete all goal assignees. Click Save and Close .",
+  "chapter_title": "Enable Deleting All Goal Plan Assignees",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faigm/enable-deleting-all-goal-plan-assignees.html",
+  "guide_title": "Implementing Goal Management",
+  "product": "Goal Management",
+  "pillar": "HCM"
+}

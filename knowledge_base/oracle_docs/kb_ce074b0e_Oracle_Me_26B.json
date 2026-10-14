@@ -1,0 +1,34 @@
+{
+  "kb_id": "ce074b0e-fdfe-43db-a267-4a9a9f65ed8a",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T23:06:42.194663+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T23:06:42.194663+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Oracle Me",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "fauat",
+    "guide_title": "Administering and Using Oracle Me Applications",
+    "chapter_title": "Roles Required for Connections",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/fauat/roles-required-for-connections.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "fauat",
+    "hcm",
+    "oracle me",
+    "oracle_docs"
+  ],
+  "content": "Oracle HCM \u2014 Oracle Me: Administering and Using Oracle Me Applications. Chapter: Roles Required for Connections. Sections: . To use Connections, you need a custom employee or contingent role that has: HCM Connections REST Services privilege ORA_HRT_REST_SERVICE_ACCESS_TALENT_PERSON_PROFILES aggregate privilege You need this role to use the About Me panel. It\u2019s included in these duty roles, by default. ORA_HRC_HUMAN_CAPITAL_MANAGEMENT_INTEGRATION_SPECIALIST_JOB ORA_HRT_ACCESS_SKILLS_CENTER ORA_PER_CONNECTIONS_DUTY This role is included in these abstract roles, by default: ORA_PER_CONTINGENT_WORKER_ABSTRACT ORA_PER_EMPLOYEE_ABSTRACT Manage Scheduled Job Definition privilege, FND_MANAGE_SCHEDULED_JOB_DEFINITION_PRIV You need this privilege for running the Oracle Search initial data ingestion process. It\u2019s available in these job roles, by default. ORA_FND_APPLICATION_ADMINISTRATOR_JOB ORA_FND_APPLICATION_DEVELOPER_JOB After adding the privileges, you must regenerate the grants for the data role.",
+  "chapter_title": "Roles Required for Connections",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/fauat/roles-required-for-connections.html",
+  "guide_title": "Administering and Using Oracle Me Applications",
+  "product": "Oracle Me",
+  "pillar": "HCM"
+}

@@ -1,0 +1,34 @@
+{
+  "kb_id": "cc0cbbd6-53f0-45eb-97c4-a0f469525567",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T23:19:30.645895+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T23:19:30.645895+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Order Promising",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "fascp",
+    "guide_title": "Using Order Promising",
+    "chapter_title": "What's New in Using Order Promising",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fascp/what-s-new-in-using-order-promising.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "fascp",
+    "oracle_docs",
+    "order promising",
+    "scm"
+  ],
+  "content": "Oracle SCM \u2014 Order Promising: Using Order Promising. Chapter: What's New in Using Order Promising. Sections: . Get a summary about content that's new or significantly revised in each update of Using Order Promising. To get details about: New features in each update, go to Cloud Applications Readiness , then click Order Management What's New. Known issues for each update, see Oracle Supply Chain Management Cloud Functional Known Issues and Maintenance Packs (Doc ID 1563075.1) . Update 26A Topic Description Collect Data for Global Order Promising Revised. You no longer have to refresh the server. Update 25A Topic Description Get Promising Dates in Real Time Revised. You no longer have to enable the MSP_ENABLE_GOP_WITH_NEW_ARCH profile option. Update 24D Topic Description Promise Only After You Release Holds On Lots New. Put the on-hand lot that you need to make or ship an item on hold and exclude that lot from promising. Source Your Supply Chain Revised. Clarified when to use global or local rules. Guidelines for Creating a Bill of Resources Revised. Use the Product Management work area to specify that an item is critical. Update 24C Topic Description Specify Lead Times for Your Assembly Operations New. Use Promising to specify fixed and variable lead times for your assembly operations. Promise Your Configured Items Revised. Get details about the structures that you can use. Update 24B Topic Description Consume Resources Only After Components Are Available New. Set up Promising so it starts consuming resources only after your factory has all the components it needs to begin manufacturing. Set up Geography for Promising New. Set up geography so Promising can use it to source your supply. Try Different Availability Options Revised. Clarified how availability options work. Vary Type and Rate of Consumption for Components, Materials, and Resources Revised. You can now use FBDI to import your data. Update 24A Topic Description Add Lead Time So You Can Pick and Pack New. Use the Pick and Pack Lead Time attribute to add flexibility between the date when supply becomes available at your fulfillment organization and the time when you ship it. Use Different Components, Materials, and Resources Depending on Start and End Dates New. Align the start dates and end dates for each manufacturing component and resource in your bill of resources with the dates that your fulfillment flow uses. Vary Type and Rate of Consumption for Components, Materials, and Resources New. Meet demand for components and resources in your bill of resources even when the same operation has more than one instance of the same component or resource in your fulfillment flow. Set Postprocessing Lead Times Revised. See the new Add Postprocessing Days When You Modify Ship Dates subtopic. Manage Order Promising Options Revised. New details about Generate Replay Data Sets, including a handy demonstration. Update 23D Topic Description Allocate Supply in Source Promising New. Use an allocation rule to manage real-time supply with source promising. Split Order Lines When Supply Meets a Threshold Revised. Con",
+  "chapter_title": "What's New in Using Order Promising",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fascp/what-s-new-in-using-order-promising.html",
+  "guide_title": "Using Order Promising",
+  "product": "Order Promising",
+  "pillar": "SCM"
+}

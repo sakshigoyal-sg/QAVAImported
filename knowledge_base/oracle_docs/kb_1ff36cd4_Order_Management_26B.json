@@ -1,0 +1,34 @@
+{
+  "kb_id": "1ff36cd4-ec2d-4d67-bf51-8e0cac254af2",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T23:15:13.141887+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T23:15:13.141887+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Order Management",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "fauom",
+    "guide_title": "Using Order Management",
+    "chapter_title": "What's New in Using Order Management",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fauom/what-s-new-in-using-order-management.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "fauom",
+    "oracle_docs",
+    "order management",
+    "scm"
+  ],
+  "content": "Oracle SCM \u2014 Order Management: Using Order Management. Chapter: What's New in Using Order Management. Sections: . Get a summary about content that's new or significantly revised in each update of Using Order Management. To get details about: New features in each update, go to Cloud Applications Readiness , then click Order Management What's New. Known issues for each update, see Oracle Supply Chain Management Cloud Functional Known Issues and Maintenance Packs (Doc ID 1563075.1) . This guide mentions redesigned pages . You might or might not use them, depending on how your Order Administrator sets up Oracle Order Management. For background, see Should I Use Redesigned or Classic Pages? . Update 26A Topic Description Search Sales Orders and Order Lines Revised. Most attributes that you can search display the top 10 values according to how frequently they occur on your sales orders or order lines. If that list doesn't contain the values you seek, then you can enter a few characters. Update 25D Topic Description Search Sales Orders and Order Lines Revised. Order Management's redesigned pages use special characters as delimiters. You can use them to create an OR or an AND condition in your search. Update 25A Topic Description Return Sales Orders Revised. See the new Returns and Splits subtopic. Manage Other Behavior on Sales Orders Revised. See the Edit Currency Details subtopic. Import Returns into Order Management Revised. Use Oracle Inventory Management or Oracle Receiving to receive a return, not Oracle Receivables. Update 24D Topic Description Manage Other Behavior on Sales Orders Revised. Updates about type, rate, and date when you edit currency details. Approve Sales Orders Revised. You can send a notification only one time. You can't resend a notification for approval. Update 24C Topic Description Manage Other Behavior on Sales Orders Revised. You can't edit currency details after you submit your sales order. Update 24B Topic Description Return Sales Orders Revised. See how to return a bill only item when the Return action is disabled. Fix Errors in Sales Orders Revised. See what to do when there's a problem on the server or the network goes down. Update 24A Topic Description Cancel Sales Orders Revised. You can't update or cancel an order line that's in the Awaiting Billing status. Return Sales Orders Revised. Return a bill only item. Revise Sales Orders That You Already Submitted Revised. If Order Management closed or canceled all of the order's order lines, then you can't revise a value on the order header. Update 23D Topic Description Recover Sales Orders That Are Locked or Not Started Revised. See the new Unlock Right Away and Recover Orders or Lines That Are Not Started subtopics. Use Holds to Temporarily Stop Processing Revised. You can't use a fulfillment view to release a hold from an order line or a sales order. Use the Order page instead. Cancel Sales Orders Revised. See the new Cancel Sales Order When It Has Lines That Aren't and Are Fulfilled subtopic. Fix Errors in All Sales Orders Revised. You can use the Recover Errors scheduled process o",
+  "chapter_title": "What's New in Using Order Management",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fauom/what-s-new-in-using-order-management.html",
+  "guide_title": "Using Order Management",
+  "product": "Order Management",
+  "pillar": "SCM"
+}

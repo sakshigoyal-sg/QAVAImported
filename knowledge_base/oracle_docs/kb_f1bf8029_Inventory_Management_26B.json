@@ -1,0 +1,34 @@
+{
+  "kb_id": "f1bf8029-3336-4908-afd2-ae6c6be2fa88",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T23:14:44.214313+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T23:14:44.214313+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Inventory Management",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "famml",
+    "guide_title": "Using Inventory Management",
+    "chapter_title": "Overview of Manage Item Quantities",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/famml/overview-of-manage-item-quantities.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "famml",
+    "inventory management",
+    "oracle_docs",
+    "scm"
+  ],
+  "content": "Oracle SCM \u2014 Inventory Management: Using Inventory Management. Chapter: Overview of Manage Item Quantities. Sections: . The Manage Item Quantities page provides you with global visibility to items across your enterprise as well as details within a particular facility. The page also provides a number of actions that you can take after selecting a row from your search results. These actions include: View item availability Request movement request transfer Request movement request issue Request miscellaneous transaction Request cycle count Manage material status Edit lot grade Request transfer order View supplier lots View Item Cross References",
+  "chapter_title": "Overview of Manage Item Quantities",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/famml/overview-of-manage-item-quantities.html",
+  "guide_title": "Using Inventory Management",
+  "product": "Inventory Management",
+  "pillar": "SCM"
+}

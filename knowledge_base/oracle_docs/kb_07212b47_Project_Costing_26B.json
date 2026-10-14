@@ -1,0 +1,37 @@
+{
+  "kb_id": "07212b47-9a08-4283-87b2-f76e7941197c",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T23:28:01.569809+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T23:28:01.569809+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Project Costing",
+    "oracle_release": "26B",
+    "pillar": "Projects",
+    "guide_code": "oapjc",
+    "guide_title": "Using Project Costing",
+    "chapter_title": "Considerations for Capturing Inventory Costs",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/oapjc/considerations-for-capturing-inventory-costs.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "expenditure organization",
+    "oapjc",
+    "oracle_docs",
+    "project costing",
+    "projects",
+    "rate derivation for inventory items",
+    "transaction source document entry"
+  ],
+  "content": "Oracle Projects \u2014 Project Costing: Using Project Costing. Chapter: Considerations for Capturing Inventory Costs. Sections: Transaction Source Document Entry, Expenditure Organization, Rate Derivation for Inventory Items. You can capture inventory costs using one\nof the following options: ADFdi Excel workbooks, such as\nCreate Costed or Accounted Transactions for Third-Party Applications Import Project Inventory Costs\nfile-based data import feature Create\nTransaction action on the Manage Unprocessed Costs page Create\nMiscellaneous Transaction action on the Inventory work\narea Consider the following settings to capture inventory\ncosts. Transaction Source Document Entry You must use a transaction source document entry\nwhich supports the inventory expenditure type class. Set the value\nof the expenditure type class in the document entry to Inventory by using the Manage Project Transaction Sources task\nfrom the Setup and Maintenance work area. Expenditure Organization You must set the inventory organization to which\nthe inventory item is assigned as the project expenditure organization.\nEnable the option Classify as project expenditure\norganization for the inventory organization by using the Manage Project Organization Classifications task from the Setup and Maintenance work area. If the organization hierarchy type isn't set to None in the Manage\nOrganization Hierarchies and Classifications setup task,\nthen you must additionally include the inventory organization in the\norganization hierarchy. Rate Derivation for Inventory Items For planning: If organization is part of the\nresource breakdown structure format, then the application considers\nthe organization as inventory organization and inventory item rates\nare derived based on that organization. If organization isn't part of the\nresource breakdown structure format, then the application derives\ninventory item rates based on the default organization that's defined\nas the item master in the Manage Resource\nClasses setup task. If inventory item is part of the\nresource breakdown structure format and organization is included in\nthe format hierarchy, then the organization defined in the resource\nbreakdown structure format hierarchy determines the planned inventory\nitem rate. For cost transactions created in Project Costing,\nthe inventory item rates are derived based on the nonlabor cost rate\nschedule assigned in the project organization costing rule. For transactions\nthat are imported from Oracle Fusion Inventory Management, the expense\ncost profile of the inventory item defined in the Manage Item Cost Profiles setup task determines\nif the application derives average or standard cost rate for the item.",
+  "chapter_title": "Considerations for Capturing Inventory Costs",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/oapjc/considerations-for-capturing-inventory-costs.html",
+  "guide_title": "Using Project Costing",
+  "product": "Project Costing",
+  "pillar": "Projects"
+}

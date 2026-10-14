@@ -1,0 +1,37 @@
+{
+  "kb_id": "133c836e-6fd3-4572-aabb-30614a172fa7",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T22:55:41.276055+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T22:55:41.276055+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Receivables",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "fairp",
+    "guide_title": "Implementing Receivables Credit to Cash",
+    "chapter_title": "Receivables Accounting Event Model",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/fairp/receivables-accounting-event-model.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "adjustments event entity",
+    "chapter",
+    "fairp",
+    "financials",
+    "oracle_docs",
+    "receipts event entity",
+    "receivables",
+    "transactions event entity"
+  ],
+  "content": "Oracle Financials \u2014 Receivables: Implementing Receivables Credit to Cash. Chapter: Receivables Accounting Event Model. Sections: Transactions Event Entity, Receipts Event Entity, Adjustments Event Entity, Bills Receivable Event Entity. An accounting event is a business event in\nReceivables that has an accounting impact. For example, creating or\napplying a receipt is an accounting event. Not all business events have an accounting impact,\nbut you can decide which events you want to monitor as accounting\nevents. You can modify the accounting setup to create accounting for\nsome events and not for others. Subledger Accounting categorizes accounting events\nas event types. Event types are grouped into event classes that in\nturn are grouped into event entities. The overall grouping of these\ncomponents is called an event model. The Receivables accounting event\nmodel is predefined for you, and includes each Receivables event class\nand its life cycle. This accounting event model forms the basis for\ncreating subledger accounting. As the foundation of the event model, Receivables\ncontains predefined event entities. An event entity enables Subledger\nAccounting to handle the accounting for similar business events in\na consistent manner. The event entities for Receivables are: Transactions Receipts Adjustments Bills Receivable Each event entity is associated with one or more event\nclasses. An event class represents a category of business events for\na particular activity or document. Event classes group similar event\ntypes and enable the sharing of accounting definitions. An event type represents a business operation that you can perform for an event class. An accounting event has both an event class and an event type that affect how the Create Receivables Accounting process determines the subledger accounting for it. Event types provide the lowest level of detail for storing accounting definitions. Transactions Event Entity This table describes the predefined event classes\nand event types for the Transactions event entity. Event Class Event Types Chargeback Chargeback Created Credit Memo Credit Memo Created Credit Memo Updated Debit Memo Debit Memo Created Debit Memo Updated Invoice Invoice Created Invoice Updated Receipts Event Entity This table describes the predefined event classes\nand event types for the Receipts event entity. Event Class Event Types Miscellaneous Receipt Miscellaneous Receipt Created Miscellaneous Receipt Reverse Miscellaneous Receipt Updated Receipt Receipt Created Receipt Reverse Receipt Updated Adjustments Event Entity This table describes the predefined event classes\nand event types for the Adjustments event entity. Event Class Event Types Adjustment Adjustment Created Bills Receivable Event Entity This table describes the predefined event classes\nand event types for the Bills Receivable event entity. Event Class Event Types Bills Receivable Bills Receivable Created Bills Receivable Updated",
+  "chapter_title": "Receivables Accounting Event Model",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/fairp/receivables-accounting-event-model.html",
+  "guide_title": "Implementing Receivables Credit to Cash",
+  "product": "Receivables",
+  "pillar": "Financials"
+}

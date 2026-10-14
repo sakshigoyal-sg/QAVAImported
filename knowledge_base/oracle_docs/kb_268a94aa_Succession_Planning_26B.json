@@ -1,0 +1,36 @@
+{
+  "kb_id": "268a94aa-3baa-4f6e-bb08-6d17f1c1ad77",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T23:12:30.729652+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T23:12:30.729652+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Succession Planning",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "fautr",
+    "guide_title": "Using Talent Review and Succession Management",
+    "chapter_title": "Comparing Items",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/fautr/comparing-items.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "controlling results",
+    "fautr",
+    "hcm",
+    "oracle_docs",
+    "selecting items",
+    "succession planning"
+  ],
+  "content": "Oracle HCM \u2014 Succession Planning: Using Talent Review and Succession Management. Chapter: Comparing Items. Sections: Selecting Items, Controlling Results. Use comparison to quickly identify and evaluate differences between items. Compare any person, job, and position items. For example, you can compare a person with another person or with a job profile. You can compare items in the Profiles work area and on the talent review dashboard. Selecting Items The first item you select is the comparison base, and\nthe items you select subsequently are secondary items. You can change\nthe comparison base if required. The comparison displays the base\nitem attributes, and indicates the differences between the attributes\nof the secondary items and the base items. Controlling Results Data sets control which attributes are displayed\nfor each item in the comparison. For example, you must select the\nSchool Education data set to display and compare a person's education\ndetails. The information displayed in the comparison results\nis controlled by security access. For example, line managers can compare\ntheir direct reports and view their performance data in the comparison\nresults. HR specialists\ncan perform this comparison only if they have security access to the\npersons' performance information. You can change the effective date\nof comparison if you're either a line manager or an HR specialist.",
+  "chapter_title": "Comparing Items",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/fautr/comparing-items.html",
+  "guide_title": "Using Talent Review and Succession Management",
+  "product": "Succession Planning",
+  "pillar": "HCM"
+}

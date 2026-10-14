@@ -1,0 +1,36 @@
+{
+  "kb_id": "dfb1c0a9-6b22-4afc-89f5-4a4d0b3966d7",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T23:06:07.896426+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T23:06:07.896426+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Journeys",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faijh",
+    "guide_title": "Implementing and Using Journeys",
+    "chapter_title": "Example of Configuring Conditions in Journeys Based on Absence Attributes",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faijh/example-of-configuring-conditions-in-journeys-based-on-absence-attributes.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "expression for absence status",
+    "expression for absence type",
+    "faijh",
+    "hcm",
+    "journeys",
+    "oracle_docs"
+  ],
+  "content": "Oracle HCM \u2014 Journeys: Implementing and Using Journeys. Chapter: Example of Configuring Conditions in Journeys Based on Absence Attributes. Sections: Expression for Absence Type, Expression for Absence Status. This example demonstrates how to use the condition builder to configure an absence event that triggers a journey when an employee submits an absence request. You create one expression to check for absence type and another for absence status and connect these two expressions. Expression for Absence Type In Setup and Maintenance, go to the Checklist Templates\ntask. Enter details for the journey. Click the Actions and Events tab. In the Configure Events section, click Add and select Absence Entries in the Name list of values. Click Edit Condition to display the Condition Builder\nand click Create Group . Specify values as indicated in this table. Where\nno value is indicated, use the default. Field Value Attribute Absence Type Operator Equals Ignore Case Leave as is Operand Type Constant Operand Value Maternity Leave Click OK . Expression for Absence Status To join the first condition to the second group,\nclick Create Group again. Select And in the Expression Connector drop-down\nlist. Specify values as indicated in this table. Where\nno value is indicated, use the default. Field Value Attribute Absence Status Operator Equals Ignore Case Leave as is Operand Type Constant Operand Value Submitted Click OK . Click Save .",
+  "chapter_title": "Example of Configuring Conditions in Journeys Based on Absence Attributes",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faijh/example-of-configuring-conditions-in-journeys-based-on-absence-attributes.html",
+  "guide_title": "Implementing and Using Journeys",
+  "product": "Journeys",
+  "pillar": "HCM"
+}

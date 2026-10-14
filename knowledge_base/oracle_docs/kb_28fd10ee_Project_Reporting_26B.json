@@ -1,0 +1,35 @@
+{
+  "kb_id": "28fd10ee-be32-4019-a1aa-55275959b168",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T23:29:20.452421+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T23:29:20.452421+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Project Reporting",
+    "oracle_release": "26B",
+    "pillar": "Projects",
+    "guide_code": "oapjs",
+    "guide_title": "Using Project Performance Reporting",
+    "chapter_title": "Financial Plan Types Included in Summarization",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/oapjs/financial-plan-types-included-in-summarization.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "additional financial plan types included in summarization",
+    "chapter",
+    "oapjs",
+    "oracle_docs",
+    "project reporting",
+    "projects"
+  ],
+  "content": "Oracle Projects \u2014 Project Reporting: Using Project Performance Reporting. Chapter: Financial Plan Types Included in Summarization. Sections: Additional Financial Plan Types Included in Summarization. Approved forecast and baseline budget versions of the following financial plan types are included in the summarization of project performance data by default. Approved Revenue Budget Approved Cost Budget Primary Revenue Forecast Primary Cost Forecast A budget or forecast financial plan type may support\nboth cost and revenue in one version. Additional Financial Plan Types Included in Summarization Apart from the financial plan types that are included\nin the summarization by default, you can manually include up to four\nfinancial plan types in summarization of project performance data. Tip: You can include a financial plan type before it's\nused on a project for creating a version. You can replace a financial plan type only until the\nproject performance data is summarized for reporting. After that,\nyou can only disable the financial plan type to exclude it from further\nsummarization.",
+  "chapter_title": "Financial Plan Types Included in Summarization",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/oapjs/financial-plan-types-included-in-summarization.html",
+  "guide_title": "Using Project Performance Reporting",
+  "product": "Project Reporting",
+  "pillar": "Projects"
+}

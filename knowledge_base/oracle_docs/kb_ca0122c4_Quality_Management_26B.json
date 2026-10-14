@@ -1,0 +1,34 @@
+{
+  "kb_id": "ca0122c4-44d2-4432-84e8-3406a60c9b8a",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T23:20:10.757326+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T23:20:10.757326+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Quality Management",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "fauqm",
+    "guide_title": "Using Quality Management",
+    "chapter_title": "Roles and Privileges in Quality Management",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fauqm/roles-and-privileges-in-quality-management.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "fauqm",
+    "oracle_docs",
+    "quality management",
+    "scm"
+  ],
+  "content": "Oracle SCM \u2014 Quality Management: Using Quality Management. Chapter: Roles and Privileges in Quality Management. Sections: . Roles and privileges define tasks that you can perform in a work area. By assigning roles to users, you can control the tasks they can perform and work areas they can access. You can either add users to roles or assign multiple roles to a user. You can assign privileges ONLY to roles and not to the user directly. With the role of a quality engineer, you can create, manage, and review inspection characteristics, levels, plans, and quality inspections. Other roles like the production operator, warehouse operator, and receiving agent enable you to do different types of inspections. With the role of a quality analyst, you can create, manage, and review quality actions and issues and also navigate to the items and change orders in Product Development (with the required privileges). Note: Assigning predefined roles and privileges as is to users may impact subscription usage, so it\u2019s recommended that you create your own roles with the privileges your users need to perform their tasks. See the related links for more details. The following table lists the privileges for Quality Management functions. Use this as a reference to identify which privileges you must assign to your configured roles. Functions Privileges Create and review inspection characteristics Create and manage inspection levels Create and manage inspection plans Create and manage inspections Create quality issues Review quality issues Manage quality issues Manage inspection characteristics Manage inspection levels Manage inspection plans Record and edit inspection results Create quality issues - (ENQ_CREATE_QUALITY_ISSUE_PRIV) Review quality issues - (ENQ_REVIEW_QUALITY_ISSUE_PRIV) Manage quality issues - (ENQ_MANAGE_QUALITY_ISSUE_PRIV) Do inline work in process inspections Do improvised resource inspections Record and edit inline work in process inspection results Record and edit unplanned resource inspection results Do inline receiving inspections. Record and edit inline receiving inspection results. Do inline receiving inspections. Record and edit inline receiving inspection results. Create and review quality issues and actions Create and manage quality issues and actions. View Item on Affected Object Search. Create quality issues and actions Review quality issues and actions Manage quality issues and actions. View Item Change Order. View Create Change Order Action Menu View Item details Name, Description, and other details for Items added on Affected Object. Manage Item Change Order Item Inquiry Manage item Review Receiving Receipt Summary. Note: Ensure that you add data security grants and the respective item and change order privileges, to the role, to see the items and change order objects. For example, to give View Only access to users, you can create a new SCM job role, and either add the 'Quality Inspection Review' shipped duty role or separately add the 'View Inspection Results', the 'View Inspection Plans', the 'View Characteristics', and the 'View Inspection Levels' privileges ",
+  "chapter_title": "Roles and Privileges in Quality Management",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fauqm/roles-and-privileges-in-quality-management.html",
+  "guide_title": "Using Quality Management",
+  "product": "Quality Management",
+  "pillar": "SCM"
+}

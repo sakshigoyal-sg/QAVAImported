@@ -1,0 +1,34 @@
+{
+  "kb_id": "7d8f8324-de47-46b7-9513-47a4c25f9ebe",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T23:22:54.863342+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T23:22:54.863342+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Product Management",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "fapim",
+    "guide_title": "Using Product Master Data Management",
+    "chapter_title": "Overview of the Product Information Management Work Area",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fapim/overview-of-the-product-information-management-work-area.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "fapim",
+    "oracle_docs",
+    "product management",
+    "scm"
+  ],
+  "content": "Oracle SCM \u2014 Product Management: Using Product Master Data Management. Chapter: Overview of the Product Information Management Work Area. Sections: . You can use the Product Information Management\nwork area to manage a broad range of common tasks related to product\ninformation. This work area provides you with this specialized\nset of tools (in addition to the global tools such as favorites, watchlist,\nand notifications): Tool What It Does Infolets Infolets are interactive panels on the work area\npage that present important data and help you take action based on\nit. In the Product Information Management work area, infolets summarize\ndata from detail pages for working with your products. You can set\na filter to change what's displayed in an infolet, or drill down into\nthe corresponding detail page. Example: You can click a segment of the chart in\nthe Import Batches infolet to work with the import batches from the\nassociated source system. You can also move or hide infolets, to personalize\nthe page for your own style of working. Tasks Use the Tasks list in the panel drawer to perform tasks specifically for the current\nwork area. Click a task name to navigate directly to the task detail\npage. Search Use the Search in the panel drawer to search for many types of product information\n(such as items, catalogs, categories, trading partner items, change\norder requests, new item requests and item batches) directly from\nthe work area, without needing to navigate to a specific task page.\nYou can search using key words, names, ID numbers, or other criteria,\ndepending on what you're searching for. Example: If you're searching for a specific item,\nyou can enter the specific item ID, if you know it, or you can type\nin a few words from the description. If you enter red in the search field, the search returns\nitems containing the word red in the item data. You can only access\nthe data for which you have the correct permissions. Clipboard Use the Clipboard to speed up your work in the Product Development and the Product Information Management work areas. Copy items and documents to the clipboard and paste them onto other items, documents, and change orders. You can also do this from the Favorites and Recent Items available on the clipboard. Use the clipboard icon that appears on the Affected Objects tab and Relationships tab to copy items to the clipboard. Reports and Analytics Use the Reports and Analytics control in the panel drawer to run existing reports and analytics.\nIf you need to define a new report, then navigate to the Reports and\nAnalytics work area itself from your home page or through the navigator.",
+  "chapter_title": "Overview of the Product Information Management Work Area",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fapim/overview-of-the-product-information-management-work-area.html",
+  "guide_title": "Using Product Master Data Management",
+  "product": "Product Management",
+  "pillar": "SCM"
+}

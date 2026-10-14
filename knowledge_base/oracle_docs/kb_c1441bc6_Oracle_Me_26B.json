@@ -1,0 +1,34 @@
+{
+  "kb_id": "c1441bc6-6f5b-4ced-9b20-2463f9c3c768",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T23:06:25.195489+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T23:06:25.195489+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Oracle Me",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "fauat",
+    "guide_title": "Administering and Using Oracle Me Applications",
+    "chapter_title": "Send Awards to a Person",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/fauat/send-awards-to-a-person.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "fauat",
+    "hcm",
+    "oracle me",
+    "oracle_docs"
+  ],
+  "content": "Oracle HCM \u2014 Oracle Me: Administering and Using Oracle Me Applications. Chapter: Send Awards to a Person. Sections: . After you create the award programs, managers can send awards from their dashboards. You can click the Send Award button to appreciate the achievements of your employees. You select the person, the award program, the core values you want to recognize them for, and an appropriate image to convey the essence of the award. You can write a suitable headline and a congratulatory message to appreciate the good work. You can provide instructions on how the employee can redeem the award. For example, you can give instructions on how to reimburse the dinner bill for a team award. Navigator > My Team > Show More > Team Overview . Click the Send Award button and follow the prompts. You can also navigate to the Employees page from the Overview page to send awards or recognitions.",
+  "chapter_title": "Send Awards to a Person",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/fauat/send-awards-to-a-person.html",
+  "guide_title": "Administering and Using Oracle Me Applications",
+  "product": "Oracle Me",
+  "pillar": "HCM"
+}

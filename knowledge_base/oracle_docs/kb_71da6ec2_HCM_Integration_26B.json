@@ -1,0 +1,34 @@
+{
+  "kb_id": "71da6ec2-4bcf-4ecf-bfaf-f3b191059cd1",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T23:07:42.261414+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T23:07:42.261414+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "HCM Integration",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "fahex",
+    "guide_title": "HCM Extracts",
+    "chapter_title": "Create Attributes",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/fahex/create-attributes.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "fahex",
+    "hcm",
+    "hcm integration",
+    "oracle_docs"
+  ],
+  "content": "Oracle HCM \u2014 HCM Integration: HCM Extracts. Chapter: Create Attributes. Sections: . As part of the Define Extracts process, you need to create attributes. You decide the number of attributes based on the specific information required for that report. Create the following attributes for the Department Details record: Department Name Department Location For the Department Summary record, create the following attributes: Record Code Report Date Employee Count For the Employees Details record, create the following attributes: Full Name Gender Date of Birth Salary Bonus Tax Rate Complete the following steps to create attributes for the records: Select the Department Details record in the Departments data group and click the Attribute tab. Click Add > Database Items to search and select the following database items: Organization Name Organization Location Country Click Save . An extract attribute is an individual field of a record. Select the Department Summary record in the Departments data group and click the Attribute tab. Click Add and select the following attributes: String Parameter Summary Element Complete the fields as shown in the table to create extract attributes and save the record: Field Name Attribute Entry Attribute Entry Attribute Entry Type String Parameter Element Summary Element Name Record Code Effective Date Employee Count Data Type Text Date Number Output Column 1 2 3 String Value 999 NA NA Parameter Effective Date NA NA Aggregate Function NA NA Count Aggregate Record Name NA NA Employees Employee Details Select the Employee Details record in the Employees data group and click the Attribute tab. Click Add > Database Items to search and select for the following database items: Person Full Name Person Gender Person Date of Birth Complete the fields as shown in this table to create extract attributes and save the record. Field Name Attribute Entry Attribute Entry Attribute Entry Type Database Items Decoded Database Items Database item group Database Item Person Full Name Person Gender Person Date of Birth Name NA Gender NA Data Type Text Text Date Output Column 1 2 3 Decoded Value NA 'M','1','F','0','','*' NA Click Save . What to do next Create more extract attributes for the Employee Details record, as shown in the table: Field Name Attribute Entry Attribute Entry Attribute Entry Type Database item group Record Calculation Rule Database Item Group Assignment Salary Amount NA NA Name Salary Bonus Tax rate Output Column 4 5 6 Calculation Expression NA Salary * 0.5 NA Rule NA NA FAST Bank Tax Rule You can click on an attribute to see the basic and additional information for the attribute. Additionally, review the Hidden , Required , and Wrap as CDATA check boxes for the attribute. Note: When business object attribute values are supplied with special characters, it can lead to extraction failures. Select Wrap as CDATA to prevent such issues.",
+  "chapter_title": "Create Attributes",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/fahex/create-attributes.html",
+  "guide_title": "HCM Extracts",
+  "product": "HCM Integration",
+  "pillar": "HCM"
+}

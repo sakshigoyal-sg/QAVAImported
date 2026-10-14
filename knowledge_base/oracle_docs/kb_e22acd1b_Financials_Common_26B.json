@@ -1,0 +1,37 @@
+{
+  "kb_id": "e22acd1b-ca46-496c-9b78-69e59b050489",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T22:56:20.972604+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T22:56:20.972604+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Financials Common",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "facsf",
+    "guide_title": "Getting Started with Your Financials Implementation",
+    "chapter_title": "Overview of Using Work Areas to Streamline Business Processes",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/facsf/overview-of-using-work-areas-to-streamline-business-processes.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "actions toolbar",
+    "chapter",
+    "content area",
+    "facsf",
+    "financials",
+    "financials common",
+    "infotiles",
+    "oracle_docs"
+  ],
+  "content": "Oracle Financials \u2014 Financials Common: Getting Started with Your Financials Implementation. Chapter: Overview of Using Work Areas to Streamline Business Processes. Sections: Infotiles, Content Area, Actions Toolbar, Tasks Panel Tab, Search Panel Tab. Use work areas to gain instant insight into\nyour business and identify potential problems with processing transactions.\nWork areas are available in areas such as Accounts Payable Invoices,\nAccounts Receivable, Billing, Advanced Collections, and Fixed Assets. Work areas can include the following: Infotiles Content area Actions toolbar Tasks panel tab Search panel tab Reports and Analytics panel tab Infotiles Infotiles summarize a high volume of transactional\ninformation. You can quickly identify potential problems and prioritize\nyour daily activities by scanning the infotiles and accessing transaction\ndetails. For example, select an infotile to display corresponding\ntransactional information in the content area. You can also click\nlinks in the infotile to filter the records in greater detail in the\ncontent area. Content Area The content area displays transactional information\nrelated to the infotile you select. You can review the detailed information\nand take the necessary action. For example, click the item link in the table to\ndrill down to transaction-level information. You can perform multiple\nactions on the transaction, such as editing the invoice, approving\nor rejecting the transaction, and posting the invoice to the ledger. Actions Toolbar Use the actions toolbar to perform a range of activities\non one or more rows you select in the content area. For example, select a transaction row and use the\nView menu to view the transaction in more detail. You can export the\ndata to an Excel worksheet, detach the pane, approve or reject one\nor more transactions, as well as apply additional filters. Tasks Panel Tab The Tasks pane includes tasks that are related to\nthe work area and that you have access to perform. For example, create an invoice, review journal entries,\ncreate mass additions, and manage accounting periods within a task\npane. Search Panel Tab Search enables you to find a specific transaction\nusing search criteria related to the work area. For example, search on an invoice number or supplier\nin the Invoices work area to find a specific transaction. Reports and Analytics Panel Tab The Reports and Analytics panel tab contains predefined\nreports as well as a folder for you to set up your own reports. For example, use the predefined reports to perform\na deeper analysis on invoices above a certain dollar amount without\na PO. You can also access reports that you have copied and modified\nand stored in your own folder.",
+  "chapter_title": "Overview of Using Work Areas to Streamline Business Processes",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/facsf/overview-of-using-work-areas-to-streamline-business-processes.html",
+  "guide_title": "Getting Started with Your Financials Implementation",
+  "product": "Financials Common",
+  "pillar": "Financials"
+}

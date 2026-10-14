@@ -1,0 +1,36 @@
+{
+  "kb_id": "398d2fdc-d445-49e0-881b-3d3d587a0b3c",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T23:18:16.051106+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T23:18:16.051106+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Supply Planning",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "fausp",
+    "guide_title": "Using Supply Planning",
+    "chapter_title": "Overview of the Supply Planning Work Area",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fausp/overview-of-the-supply-planning-work-area.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "configurable pane",
+    "fausp",
+    "header",
+    "oracle_docs",
+    "scm",
+    "supply planning"
+  ],
+  "content": "Oracle SCM \u2014 Supply Planning: Using Supply Planning. Chapter: Overview of the Supply Planning Work Area. Sections: Header, Configurable Pane. You use the Supply Planning work area to\nconfigure, view, and analyze your real world business processes. You can use the Supply Planning work area to do the\nfollowing: View multiple plans and plan inputs\nsimultaneously. Use predefined page layouts or\ncreate user-defined page layouts to view plan data tailored for your\norganization. To access the Supply Planning work area and open\na plan: In the Navigator , click the Supply\nPlanning work area link. Click the Plans drawer, expand Plans. Right-click a plan and select Open . Your plan by default opens in the Edit Plan page.\nThis page consists of two main areas: Header Configurable pane Header The header area contains the page layout\ninformation and actionable buttons, such as Save Layout , Change , Open , Actions , Save , and Cancel . Header displays the plans, simulation\nsets, and plan inputs that are currently opened. Configurable Pane You can display the content of your plan\nin the configurable pane area. You can add multiple panes on the page\nto display your content. The Page Layout drop-down list in the header\narea determines the number of panes in your planning interface page.",
+  "chapter_title": "Overview of the Supply Planning Work Area",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fausp/overview-of-the-supply-planning-work-area.html",
+  "guide_title": "Using Supply Planning",
+  "product": "Supply Planning",
+  "pillar": "SCM"
+}

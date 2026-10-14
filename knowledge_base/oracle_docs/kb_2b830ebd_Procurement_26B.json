@@ -1,0 +1,33 @@
+{
+  "kb_id": "2b830ebd-df0a-4b2a-b3d8-0dd2e4e424c1",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T23:26:44.711910+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T23:26:44.711910+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Procurement",
+    "oracle_release": "26B",
+    "pillar": "Procurement",
+    "guide_code": "oaprc",
+    "guide_title": "Using Procurement",
+    "chapter_title": "Supplier Registration Approval History",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/procurement/26b/oaprc/supplier-registration-approval-history.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "oaprc",
+    "oracle_docs",
+    "procurement"
+  ],
+  "content": "Oracle Procurement \u2014 Procurement: Using Procurement. Chapter: Supplier Registration Approval History. Sections: . Approval history information is captured in the View Registration Request page for requests that have final approval disposition. Oracle Supplier Model stores these details for supplier registration approval: Approval actions. Users who took the approval actions. Date the actions were taken. Comments entered by approvers.",
+  "chapter_title": "Supplier Registration Approval History",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/procurement/26b/oaprc/supplier-registration-approval-history.html",
+  "guide_title": "Using Procurement",
+  "product": "Procurement",
+  "pillar": "Procurement"
+}

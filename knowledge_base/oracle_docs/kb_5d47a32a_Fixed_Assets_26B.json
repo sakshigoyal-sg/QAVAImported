@@ -1,0 +1,37 @@
+{
+  "kb_id": "5d47a32a-ed92-4a05-a79c-10551aa8e8be",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T22:53:39.848642+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T22:53:39.848642+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Fixed Assets",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "faalm",
+    "guide_title": "Using Assets",
+    "chapter_title": "Mass Additions",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/faalm/mass-additions.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "create asset additions from another payables system",
+    "create assets from payables",
+    "create assets from receiving",
+    "faalm",
+    "financials",
+    "fixed assets",
+    "oracle_docs"
+  ],
+  "content": "Oracle Financials \u2014 Fixed Assets: Using Assets. Chapter: Mass Additions. Sections: Create Assets from Payables, Create Assets from Receiving, Create Asset Additions from Another Payables System, Create Assets from Project Costing, Convert Assets from Other Asset Systems. You can create mass additions from Oracle Payables or other payables applications, Oracle Project Costing or other asset applications, and Oracle Receiving. Create Assets from Payables To create mass additions from Payables: Run the Create Mass Additions process\nin Payables to create mass additions from invoice information in Payables. The Create Mass Additions process places the new\nmass additions in the FA_MASS_ADDITIONS table, which is separate from\nthe main Assets tables. Review and prepare the mass additions\nusing the Assets user interface or a spreadsheet before the assets\nbecome asset additions. Create Assets from Receiving To create mass additions from Receiving: Run the Transfer Receipts to Mass Additions process in Oracle Maintenance. Prepare the newly created source lines for your receipt in the corporate book associated with the inventory organization into which you received the goods. The source lines for your receipt are created in the corporate book associated with the inventory organization into which you received the goods. Ensure that the invoice is matched to the purchase order or receipt and that the invoice is fully accounted before it's imported into Assets. Create Asset Additions from Another Payables System You can easily integrate Oracle Assets with your other payables systems by doing the following: Develop your own program to add\nmass additions to the FA_MASS_ADDITIONS table. Use either the Assets user interface\nor a spreadsheet to review and prepare the mass addition lines before\nthey become assets. Create Assets from Project Costing To create assets from Project Costing: Collect CIP costs for capital assets\nyou're building in Project Costing. When you finish building a CIP\nasset, capitalize the associated costs as asset lines in Project Costing. Run the Transfer Assets to Oracle Assets process to send valid capital asset lines from Project Costing to the Mass Additions interface table in Assets. Review these mass addition lines\nin Assets and determine whether to create assets from them. Convert Assets from Other Asset Systems To convert assets from a legacy asset system: Use the Mass Additions interface\nto automate the asset additions from the information in the other\nfeeder systems. Use the Mass Additions process\nto convert your assets from a legacy system. Note: Plan your conversion carefully and thoroughly, because\nyou can't undo it.",
+  "chapter_title": "Mass Additions",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/faalm/mass-additions.html",
+  "guide_title": "Using Assets",
+  "product": "Fixed Assets",
+  "pillar": "Financials"
+}

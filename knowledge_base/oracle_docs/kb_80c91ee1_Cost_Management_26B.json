@@ -1,0 +1,34 @@
+{
+  "kb_id": "80c91ee1-0da0-455b-b9ff-ab0dce80411e",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T23:23:33.991415+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T23:23:33.991415+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Cost Management",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "fapma",
+    "guide_title": "Using Supply Chain Cost Management",
+    "chapter_title": "Overview of Receipt Accounting",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fapma/overview-of-receipt-accounting.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "cost management",
+    "fapma",
+    "oracle_docs",
+    "scm"
+  ],
+  "content": "Oracle SCM \u2014 Cost Management: Using Supply Chain Cost Management. Chapter: Overview of Receipt Accounting. Sections: . Oracle Receipt Accounting is used to create, manage, review, and audit purchase accruals. It includes the following features: Create Receipt Accounting Distributions.\nCreate accounting distributions for receipts of accrue at receipt\npurchase orders. Review Receipt Accounting Distributions.\nReview the accrual accounting distributions created by receipt accounting\nfor purchase order transactions, such as receipts, returns, corrections,\nand matches of uninvoiced receipts to purchase orders. You can also\nreview the accounting distributions created by receipt accounting\nfor deliveries that are expensed rather than stored as inventory. Manage Accrual Clearing Rules.\nDefine business rules for the automatic clearing of balances in the\npurchase order accrual accounts, set the conditions for each rule,\nand set the order in which rules must be applied. Match Receipt Accruals. Match purchase\norder receipt accruals with invoices from the payables application. Clear Receipt Accrual Balances.\nAutomatic clearing of accrual balances based on predefined rules. Review Receipt Accrual Clearing\nBalances. Review the General Ledger accounted accrual balances on\na periodic basis. Adjust Accrual Clearing Balances. Review accrual balances that aren't cleared and perform adjustments. Manually adjust or clear accrual balances to inventory valuation for accounts not covered by automatic clearing rules, or reverse such clearing adjustments. Run reports and analytics for Receipt\nAccounting. The reports available include the following: Accrual Clearing Accrual Reconciliation Uninvoiced Receipt Accrual Receipt Accounting Period Close Landed Costs Note: You can run the Create Receipt Accounting Distributions ( ReceiptAccrualProcessMasterEssJobDef ), Match Receipt Accruals ( MatchReceiptAccrualMasterEssJobDef ), and Clear Receipt Accrual Balances ( AccrualClearRulesMasterEssJobDef ) scheduled processes for either all your business units or for a selected business unit. You can also run these processes using the ERP integration service or process sets. Data security in Oracle Receipt Accounting is at the business unit level. You must assign the required predefined job role or a configured job role with the relevant privileges to the business units. Also, you must have data access to the business units to run the scheduled processes on them.",
+  "chapter_title": "Overview of Receipt Accounting",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fapma/overview-of-receipt-accounting.html",
+  "guide_title": "Using Supply Chain Cost Management",
+  "product": "Cost Management",
+  "pillar": "SCM"
+}

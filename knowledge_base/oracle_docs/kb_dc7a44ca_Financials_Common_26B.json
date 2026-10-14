@@ -1,0 +1,34 @@
+{
+  "kb_id": "dc7a44ca-579b-4c76-a031-77d20845319a",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T22:56:12.904203+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T22:56:12.904203+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Financials Common",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "fafcf",
+    "guide_title": "Implementing Common Features for Financials",
+    "chapter_title": "Modules in Application Taxonomy",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/fafcf/modules-in-application-taxonomy.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "fafcf",
+    "financials",
+    "financials common",
+    "oracle_docs"
+  ],
+  "content": "Oracle Financials \u2014 Financials Common: Implementing Common Features for Financials. Chapter: Modules in Application Taxonomy. Sections: . The application modules are organized in a hierarchy, the highest level being the product line, followed by the product family, application, and logical business area. There can be multiple levels of logical business areas, with one or more nested within a parent logical business area. A module is a node at any of these levels. Each level is briefly described here. Product Line: A collection of products\nassociated with a single brand name, for example, Oracle Fusion. Product Family: A collection of\nproducts associated with a functional area that may or may not be\nlicensed together as a single unit, for example Oracle Fusion Financials. Application: A single product within\na product family, containing closely related features for a specific\nbusiness solution, for example General Ledger. Logical Business Area: A collection\nof business object definitions organized into a logical grouping.\nIt contains the model objects, services, and UI components for those\nbusiness objects. Logical business areas have their own hierarchy\nlevels and in some cases can be up to two or three levels deep.",
+  "chapter_title": "Modules in Application Taxonomy",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/fafcf/modules-in-application-taxonomy.html",
+  "guide_title": "Implementing Common Features for Financials",
+  "product": "Financials Common",
+  "pillar": "Financials"
+}

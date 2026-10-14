@@ -1,0 +1,34 @@
+{
+  "kb_id": "b52a0094-cad3-4638-b0fb-37b043471e9a",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T22:59:59.214723+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T22:59:59.214723+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Absence Management",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "fauam",
+    "guide_title": "Using Absence Management",
+    "chapter_title": "What happens if I create an open-ended absence?",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/fauam/what-happens-if-i-create-an-open-ended-absence.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "absence management",
+    "chapter",
+    "fauam",
+    "hcm",
+    "oracle_docs"
+  ],
+  "content": "Oracle HCM \u2014 Absence Management: Using Absence Management. Chapter: What happens if I create an open-ended absence?. Sections: . Until you enter the actual end date, the absence duration and accrual balance are not updated for the open ended absence that you create. For a qualification absence, such as long term sickness, the estimated end date is not used in the entitlement calculation. It is for information purpose only. Instead, the entitlement is recalculated based on the actual end date.",
+  "chapter_title": "What happens if I create an open-ended absence?",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/fauam/what-happens-if-i-create-an-open-ended-absence.html",
+  "guide_title": "Using Absence Management",
+  "product": "Absence Management",
+  "pillar": "HCM"
+}

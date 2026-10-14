@@ -1,0 +1,34 @@
+{
+  "kb_id": "bbe3d442-37e3-4405-8899-a8ec801cc7d2",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T23:22:08.686665+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T23:22:08.686665+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Product Development",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "faupd",
+    "guide_title": "Using Product Development",
+    "chapter_title": "Overview of Structures",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faupd/overview-of-structures.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faupd",
+    "oracle_docs",
+    "product development",
+    "scm"
+  ],
+  "content": "Oracle SCM \u2014 Product Development: Using Product Development. Chapter: Overview of Structures. Sections: . In Oracle Product Development, a Bill of Materials is called a structure. When you add an item to a parent item, you create a simple structure. As items are added, the structure is always named and referred to by its top-level item. A structure holds all the items and documents that make up an assembly or subassembly. Items and documents might be in the same structure; there's no restriction on the maximum or minimum number of either type of business object. Any item on a structure might be associated with one or more manufacturer parts. On the Structure table, an icon next to an item indicates the presence of manufacturer parts. So, a structure populated with items will likely comprise associated manufacturer parts. A document structure holds all the documents that make up a meaningful document, such as a specification for a product. When you add a document to a parent document, a simple structure is created. A structure of documents will be named and referred to by its top-level document. A document structure might be only one document.",
+  "chapter_title": "Overview of Structures",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faupd/overview-of-structures.html",
+  "guide_title": "Using Product Development",
+  "product": "Product Development",
+  "pillar": "SCM"
+}

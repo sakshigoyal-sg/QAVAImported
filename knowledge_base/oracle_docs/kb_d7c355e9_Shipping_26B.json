@@ -1,0 +1,37 @@
+{
+  "kb_id": "d7c355e9-b18d-4996-9346-aa0454db472c",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T23:21:28.972967+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T23:21:28.972967+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Shipping",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "famlo",
+    "guide_title": "Using Shipping",
+    "chapter_title": "High-Level Tasks and Roles for Shipping",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/famlo/high-level-tasks-and-roles-for-shipping.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "famlo",
+    "oracle_docs",
+    "scm",
+    "shipping",
+    "shipping agent",
+    "warehouse manager",
+    "warehouse operator"
+  ],
+  "content": "Oracle SCM \u2014 Shipping: Using Shipping. Chapter: High-Level Tasks and Roles for Shipping. Sections: Warehouse Manager, Warehouse Operator, Shipping Agent. Here are the high-level tasks for roles in Oracle Shipping. Warehouse Manager Warehouse manager tasks can include: Reserve inventory Manage pick waves Warehouse Operator Warehouse operator tasks can include: Pick loads Shipping Agent Shipping agent tasks can include: Process and confirm shipments Communicate with trading partners Capture shipping costs For more information about shipping roles, duties, and privileges, refer to the Oracle Fusion Cloud Supply Chain Management Security Reference for Manufacturing and Supply Chain Materials Management Guide.",
+  "chapter_title": "High-Level Tasks and Roles for Shipping",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/famlo/high-level-tasks-and-roles-for-shipping.html",
+  "guide_title": "Using Shipping",
+  "product": "Shipping",
+  "pillar": "SCM"
+}

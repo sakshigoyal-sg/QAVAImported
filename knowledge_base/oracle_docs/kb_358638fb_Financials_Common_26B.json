@@ -1,0 +1,37 @@
+{
+  "kb_id": "358638fb-1636-43d5-be63-f6d630ead946",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T22:56:31.531914+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T22:56:31.531914+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Financials Common",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "facsf",
+    "guide_title": "Getting Started with Your Financials Implementation",
+    "chapter_title": "Key Steps for Configuring Chart of Accounts Segment Value Security",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/facsf/key-steps-for-configuring-chart-of-accounts-segment-value-security.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "deploy the accounting flexfield and publish account hierarchies",
+    "enable security for a value set",
+    "facsf",
+    "financials",
+    "financials common",
+    "oracle_docs",
+    "select business functions that enforce segment value security"
+  ],
+  "content": "Oracle Financials \u2014 Financials Common: Getting Started with Your Financials Implementation. Chapter: Key Steps for Configuring Chart of Accounts Segment Value Security. Sections: Select Business Functions That Enforce Segment Value Security, Enable Security for a Value Set, Deploy the Accounting Flexfield and Publish Account Hierarchies, Open the Manage Segment Value Security Rules Spreadsheet. Here are the main steps for setting up chart of accounts segment value security. Select business functions that enforce segment value security. Enable security for a value set. Deploy the accounting flexfield and publish account hierarchies. Prepare the Manage Segment Value Security Rules spreadsheet. Before you start, you\u2019ll need to have a role that\u2019s based on either the Application Implementation Consultant (ORA_ASM_APPLICATION_IMPLEMENTATION_CONSULTANT_JOB) or the Financial Application Administrator (ORA_FUN_FINANCIAL_APPLICATION_ADMINISTRATOR_JOB), and the IT Security Administrator (ORA_FND_IT_SECURITY_MANAGER_JOB) job roles to have access to the range of functions required to set up all the elements involved with configuring segment value security by business function for users in the application. The Manage Advanced Chart of Accounts Segment Value Security (FUN_MANAGE_ADVANCED_CHART_OF_ACCOUNTS_SEGMENT_VALUE_SECURITY_PRIV) privilege controls access to the Manage Segment Value Security Rules spreadsheet. You'll need a custom role that's assigned this privilege.",
+  "chapter_title": "Key Steps for Configuring Chart of Accounts Segment Value Security",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/facsf/key-steps-for-configuring-chart-of-accounts-segment-value-security.html",
+  "guide_title": "Getting Started with Your Financials Implementation",
+  "product": "Financials Common",
+  "pillar": "Financials"
+}

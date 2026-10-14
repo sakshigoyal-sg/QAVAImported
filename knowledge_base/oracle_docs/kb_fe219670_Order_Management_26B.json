@@ -1,0 +1,36 @@
+{
+  "kb_id": "fe219670-634d-45b5-9568-0597bad9433d",
+  "entry_type": "oracle_docs_guide",
+  "created_at": "2026-10-11T23:16:21.021086+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T23:16:21.021086+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Order Management",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "faiom",
+    "guide_title": "Implementing Order Management",
+    "guide_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faiom/index.html",
+    "chapters_ingested": 15,
+    "source_type": "oracle_docs"
+  },
+  "keywords": [
+    "documentation",
+    "faiom",
+    "oracle_docs",
+    "order management",
+    "scm"
+  ],
+  "summary": {
+    "guide_title": "Implementing Order Management",
+    "product": "Order Management",
+    "pillar": "SCM",
+    "chapters_ingested": 15,
+    "topics_covered": "Capture Orders and Fulfill Them; Manage Orders Across Channels; Monitor Progress and Manage Exceptions; Simplify Change Orders; Set Up Processing; Enrich Source Orders For Fulfillment; Manage Problems and Recover from Errors; Get Details",
+    "guide_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faiom/index.html"
+  }
+}

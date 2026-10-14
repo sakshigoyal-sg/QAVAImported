@@ -1,0 +1,34 @@
+{
+  "kb_id": "f7802f71-ec45-4e0c-9fd6-d55085ff6f16",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T22:54:31.102655+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T22:54:31.102655+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Revenue Management",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "fafrm",
+    "guide_title": "Using Revenue Management",
+    "chapter_title": "How Invalid Source Document Lines are Processed",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/fafrm/how-invalid-source-document-lines-are-processed.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "fafrm",
+    "financials",
+    "oracle_docs",
+    "revenue management"
+  ],
+  "content": "Oracle Financials \u2014 Revenue Management: Using Revenue Management. Chapter: How Invalid Source Document Lines are Processed. Sections: . Oracle Revenue Management provides the Contract Document Correction spreadsheet to correct and purge invalid source document data. Access the spreadsheet via the Correct Contract Document Errors in Spreadsheet task on the Revenue Management Overview page. Using the spreadsheet, you can: Correct invalid source data. Identify source data rejected due to duplicates. Delete invalid and rejected source data. Use the Document Line Errors tab in the Contract Document Correction spreadsheet to correct and reprocess the source document lines containing invalid source document data. For more information, refer to this topic: How can I correct contract document errors? Revenue Management processes source document data based on the value you specify in the Invalid Line Handling field. When you set the Invalid Line Handling field to Reject line or leave it blank: Only invalid source document lines display on the spreadsheet. The application executes the contract creation process for all valid source document lines, regardless of whether there are related contract lines in error status. Once you correct the related invalid source document lines, the corrected lines are created as a new contract if the existing contract is frozen. When you set the Invalid Line Handling field to Reject contract : Both valid and invalid source document lines display on the spreadsheet. The application suspends the contract creation process for source documents with invalid source document lines until all the invalid source document lines are corrected and error free. The application assigns a related line error to the valid source document lines, indicating that the line is valid but not processed, due to associated source document lines that contain data errors. The Validate Customer Contract Source Data process identifies contracts and assigns a unique contract ID string, which is the unique contract identifier assigned to the source document line during the contract identification rule evaluation process. When a source document line cannot be assigned a contract ID string, the line displays with a contract ID string error. Once you correct the invalid source document lines and upload the updates in the spreadsheet, the application executes the Validate Customer Contract Source Data process to reprocess the invalid source document lines.",
+  "chapter_title": "How Invalid Source Document Lines are Processed",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/fafrm/how-invalid-source-document-lines-are-processed.html",
+  "guide_title": "Using Revenue Management",
+  "product": "Revenue Management",
+  "pillar": "Financials"
+}

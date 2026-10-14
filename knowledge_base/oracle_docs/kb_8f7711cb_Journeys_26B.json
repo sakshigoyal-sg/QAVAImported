@@ -1,0 +1,34 @@
+{
+  "kb_id": "8f7711cb-4b46-482d-9d0f-d71f2faacd49",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T23:05:48.395384+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T23:05:48.395384+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Journeys",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faijh",
+    "guide_title": "Implementing and Using Journeys",
+    "chapter_title": "Moving to Journeys",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faijh/moving-to-journeys.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faijh",
+    "hcm",
+    "journeys",
+    "oracle_docs"
+  ],
+  "content": "Oracle HCM \u2014 Journeys: Implementing and Using Journeys. Chapter: Moving to Journeys. Sections: . This table answers some common questions that you may have when you move to journeys: Question Answer How do I enable journeys? Enable journeys by setting the ORA_PER_JOURNEYS_ENABLED profile option to Y. Do I need to reconfigure my existing templates to use Journeys? No, you don't have to reconfigure your templates. Your existing templates are not impacted and will work in Journeys as is. Even though the user experience is new, the building blocks are the same. All assigned and in-progress journeys will be available on the Journeys page, if Journeys is enabled. Here are some points to consider: Journey templates will continue to be configured the way you have been currently configuring them. All existing journey template configurations will continue to be supported. For example, configurations related to tasks, notifications, notes, comments and attachments, messages, action and events, dashboard, and eligibility profiles. All task types will continue to be available in Journeys. Journey assignment will continue to function the same way that is, automatically based on an action or person event. Journeys will continue to be available for pending workers as well. There is no change to notification templates, reports, OTBI subject areas, audit capabilities, HDL, or HSDL. What happens to existing assigned journeys when you enable Journeys? All existing assigned journeys appear on the Journeys page with the same status. Do I need to make any changes to the security roles I am using? If you use predefined roles, no action is necessary. However, if you use custom versions of these roles, you need to add journeys related privileges to your custom roles. Add these privileges to your custom roles: For the custom Employee role, add the ORA_PER_ACCESS_JOURNEY_BY_WORKER (Access Journey by Worker) privilege. For the custom Line Manager role, add the ORA_PER_MANAGE_JOURNEY_BY_MANAGER (Manage Journey by Manager) privilege. For the custom Human Resources Specialist role, add the ORA_PER_MANAGE_JOURNEY_BY_HR (Manage Journey by HR) privilege. See the Release 13 Oracle Human Capital Management Cloud Security Upgrade Guide on My Oracle Support (Document ID 2023523.1 ) for instructions about implementing new functions in existing roles. For information about existing security privileges, refer to the Security Reference for HCM guide on Oracle Help Center. What happens to changes that I made to user interface labels in existing pages? You need to redo any label changes you made. For example, if you renamed Complete to End Task, you need to change it using the User Interface Text Editor. For more information, refer the Modify Text Using User Interface Text Tool topic in the User Interface Text chapter of the Configuring and Extending Applications guide. What happens to the personalizations I have done using page composer on responsive pages? You need to redo the personalizations by using business rules in Visual Builder Studio (VB Studio). To extend your application by",
+  "chapter_title": "Moving to Journeys",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faijh/moving-to-journeys.html",
+  "guide_title": "Implementing and Using Journeys",
+  "product": "Journeys",
+  "pillar": "HCM"
+}

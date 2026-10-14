@@ -1,0 +1,36 @@
+{
+  "kb_id": "1da87ec8-df6f-45e1-a0b4-dbebd5afba3b",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T23:18:07.415822+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T23:18:07.415822+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Demand Management",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "fasdm",
+    "guide_title": "Using Demand Management",
+    "chapter_title": "Manage Data Access Sets",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fasdm/manage-data-access-sets.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "delete conditions for an entity",
+    "demand management",
+    "fasdm",
+    "oracle_docs",
+    "scm",
+    "search an existing data access set"
+  ],
+  "content": "Oracle SCM \u2014 Demand Management: Using Demand Management. Chapter: Manage Data Access Sets. Sections: Search an Existing Data Access Set, Delete Conditions for an Entity. You use the Administer Planning Security task to manage your data access sets. Prerequisite: You have designed your set of data access sets. This topic discusses how to do the following: Search an existing data access set Delete conditions for an entity Search an Existing Data Access Set Steps to search for an existing data access set: In the Search region, enter the search parameter for the data access set. Using the different search operators, you can refine the search results. Alternatively, you can search using the Description . Click Search . The search results are displayed in the Search Results region. Delete Conditions for an Entity Steps to delete conditions for an entity: Select an entity in a data access set. In the Condition Name drop-down list, select Manage Conditions. Select a condition unassigned to the entity in the Manage Conditions dialog box. Click Delete and Confirm to delete the condition. For information on how to synchronize the data access sets, refer to the Synchronize Data Access Sets topic in Supply Chain Planning Scheduled Processes chapter of the Scheduled Processes for SCM guide.",
+  "chapter_title": "Manage Data Access Sets",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fasdm/manage-data-access-sets.html",
+  "guide_title": "Using Demand Management",
+  "product": "Demand Management",
+  "pillar": "SCM"
+}

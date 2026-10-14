@@ -1,0 +1,34 @@
+{
+  "kb_id": "7d22be21-2a1f-4edf-87c0-876e6a082d89",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T23:06:31.584965+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T23:06:31.584965+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Oracle Me",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "fauat",
+    "guide_title": "Administering and Using Oracle Me Applications",
+    "chapter_title": "Understand How Your Teams Use Oracle Celebrate",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/fauat/understand-how-your-teams-use-oracle-celebrate.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "fauat",
+    "hcm",
+    "oracle me",
+    "oracle_docs"
+  ],
+  "content": "Oracle HCM \u2014 Oracle Me: Administering and Using Oracle Me Applications. Chapter: Understand How Your Teams Use Oracle Celebrate. Sections: . You can use the dashboards to get insights into how your teams use Oracle Celebrate. These dashboards are useful to track, analyze, and enhance the recognition and awards culture within an organization: Overview Employees Awards Oracle Celebrate Dashboard Pages Page Name Description Navigation Overview This is the main page and provides an at-a-glance summary of recognition activities within the team, such as the total number of recognitions given and received. Also, you can send awards to employees from this page. It offers a visual representation of trends in recognition activity over the past 12 months through graphs. This data can help identify seasonal trends or changes in engagement. The page highlights the core values that are most frequently associated with received and sent recognitions. This data helps identify which values are most emphasized within the team. A leader board displays employees who have received the highest number of recognitions. This encourages healthy competition and motivates team members to recognize each other more frequently. The overview page also includes a section dedicated to awards. It shows the count of awards that are sent and received by employees and shows trends in award activity over the past 12 months through graphs. To switch views between the main team and sub-teams, click the Switch Team button and select the direct report to view the insight of their team. Click Navigator > My Team > Show More > Team Overview . Employees The employees page shows a list of the team members with different filters and sorting options. From this page, you can recognize your team members or send awards. You can also drill down to a summary page to see individual employee information. Click Navigator > My Team > Show More > Team Overview . Navigate to the Employees page from the Overview page. Awards The award page shows a list of the awards received by your team with different filters and sorting options. Click Navigator > My Team > Show More > Team Overview . Navigate to the Awards page from the Overview page.",
+  "chapter_title": "Understand How Your Teams Use Oracle Celebrate",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/fauat/understand-how-your-teams-use-oracle-celebrate.html",
+  "guide_title": "Administering and Using Oracle Me Applications",
+  "product": "Oracle Me",
+  "pillar": "HCM"
+}

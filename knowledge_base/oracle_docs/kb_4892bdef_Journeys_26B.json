@@ -1,0 +1,34 @@
+{
+  "kb_id": "4892bdef-5e98-44ca-ae60-0dabe4e0e5db",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T23:05:36.698479+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T23:05:36.698479+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Journeys",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faijh",
+    "guide_title": "Implementing and Using Journeys",
+    "chapter_title": "Overview of Journeys",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faijh/overview-of-journeys.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faijh",
+    "hcm",
+    "journeys",
+    "oracle_docs"
+  ],
+  "content": "Oracle HCM \u2014 Journeys: Implementing and Using Journeys. Chapter: Overview of Journeys. Sections: . A journey is a collection of tasks to facilitate a business process. You can configure a journey with one or more tasks with each task having its own performer. You can assign the journey to workers during their personal and professional transitions. Tasks help workers when they experience an event, be it work related, such as transfer or personal, such as an update to their marital status. Irrespective of the journey category, journeys enables all stakeholders involved in a journey to track and manage their tasks effectively. You can create a journey by building on an existing template or create a brand new template. A journey can be assigned manually or automatically. You can assign a journey to other people or assign it to yourself. These are some journey categories that you can use for specific purposes: Contextual Journeys to configure tasks that need to be performed by different performers before a HR transaction. For example, tasks that a manager needs to do before a transfer action. Guided Journeys to support users by providing guidance, such as tutorials, company policies, and best practices in the context of an HCM flow. For example, tasks to help a line manager transfer an employee. Survey Journeys to create a survey and assign it to people in your organization. For example, regular pulse surveys to seek feedback on workplace satisfaction or a general survey to provide feedback on the onboarding process.",
+  "chapter_title": "Overview of Journeys",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faijh/overview-of-journeys.html",
+  "guide_title": "Implementing and Using Journeys",
+  "product": "Journeys",
+  "pillar": "HCM"
+}

@@ -1,0 +1,34 @@
+{
+  "kb_id": "aa865c22-65b5-493e-a249-1c885a5e43e6",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T22:54:55.069921+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T22:54:55.069921+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "General Ledger",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "faigl",
+    "guide_title": "Implementing Enterprise Structures and General Ledger",
+    "chapter_title": "Enterprise Structures Business Process Model",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/faigl/enterprise-structures-business-process-model.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faigl",
+    "financials",
+    "general ledger",
+    "oracle_docs"
+  ],
+  "content": "Oracle Financials \u2014 General Ledger: Implementing Enterprise Structures and General Ledger. Chapter: Enterprise Structures Business Process Model. Sections: . In Oracle Fusion Cloud Applications, the Enterprise Performance and Planning Business Process Model illustrates the major implementation tasks that you perform to create your enterprise structures. This process includes: Set Up Enterprise Structures business\nprocess, which consists of implementation activities that span many\nproduct families. Information Technology, a second\nBusiness Process Model which contains the Set Up Information Technology\nManagement business process. Define Reference Data Sharing,\nwhich is one of the activities in this business process and is important\nin the implementation of the enterprise structures. This activity\ncreates the mechanism to share reference data sets across\nmultiple ledgers, business units, and warehouses, reducing the administrative\nburden and decreasing the time to implement. The following figure and table describe the Business\nProcess Model structures and activities. The table describes each BPM activity. BPM Activities Description Define Enterprise Define the enterprise to get the name of the deploying\nenterprise and the location of the headquarters. Define Enterprise Structures Define enterprise structures to represent an organization\nwith one or more legal entities. Define organizations to represent\neach area of business within the enterprise. Define Legal Jurisdictions and Authorities Define information for governing bodies that operate\nwithin a jurisdiction. Define Legal Entities Define legal entities and legal reporting units for\nbusiness activities handled by the Oracle Fusion Applications. Define Business Units Define business units of an enterprise to perform\none or many business functions that can be rolled up in a management\nhierarchy. A business unit can process transactions on behalf of many\nlegal entities. Normally, it has a manager, strategic objectives,\na level of autonomy, and responsibility for its profit and loss. Define Financial Reporting Structures Define financial reporting structures, including organization\nstructures, charts of accounts, organizational hierarchies, calendars,\ncurrencies and rates, ledgers, and document sequences which are\nused in organizing the financial data of a company. Define Chart of Accounts Define chart of accounts including hierarchies and\nvalues to enable tracking of financial transactions and reporting\nat legal entity, cost center, account, and other segment levels. Define Ledgers Define the primary accounting ledger and any secondary\nledgers that provide an alternative accounting representation of the\nfinancial data. Define Accounting Configurations Define the accounting configuration that serves as\na framework for how financial records are maintained for an organization. Define Facilities Define your manufacturing and storage facilities as Inventory Organizations if Oracle Fusion Applications track inventory balances there and Item Organizations if Oracle Fusion Applications only track the items used in the facility but not the balances. Define Refer",
+  "chapter_title": "Enterprise Structures Business Process Model",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/faigl/enterprise-structures-business-process-model.html",
+  "guide_title": "Implementing Enterprise Structures and General Ledger",
+  "product": "General Ledger",
+  "pillar": "Financials"
+}

@@ -1,0 +1,37 @@
+{
+  "kb_id": "926eae24-5ca0-4167-9562-66ed4b5a69ef",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T23:32:09.375033+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T23:32:09.375033+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Project Management",
+    "oracle_release": "26B",
+    "pillar": "Projects",
+    "guide_code": "fapfm",
+    "guide_title": "Getting Started with Your Project Management Implementation",
+    "chapter_title": "Classify Organizations to Own Projects and Tasks or Incur Costs on a Project",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/fapfm/classify-organizations-to-own-projects-and-tasks-or-incur-costs.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "classifying an organization as project owning\nand project expenditure organization",
+    "fapfm",
+    "oracle_docs",
+    "project management",
+    "projects",
+    "selecting organization hierarchies for the business\nunit",
+    "selecting the organization hierarchy type and\nclassifications"
+  ],
+  "content": "Oracle Projects \u2014 Project Management: Getting Started with Your Project Management Implementation. Chapter: Classify Organizations to Own Projects and Tasks or Incur Costs on a Project. Sections: Classifying an Organization as Project Owning\nand Project Expenditure Organization, Selecting the Organization Hierarchy Type and\nClassifications, Selecting Organization Hierarchies for the Business\nUnit, Associating Project Units with Business Units. Specify organizations that can own projects\nand tasks, and incur project expenses. If an organizations can be\na project and task owning organization, then you also specify whether\nthe organization allows indirect, capital, and contract projects. Classifying an Organization as Project Owning\nand Project Expenditure Organization Follow these steps to classify an organization as\na project owning and project expenditure\norganization: Click Navigator > Setup\nand Maintenance , and search for the Manage Project Organization Classifications task. Click the Manage Project Organization Classifications link. In the Search section, enter a\nname and effective date and click Search . In the Search Results section,\nselect an organization and click the Edit icon. On the Edit Project Organization\nClassifications page, in the Change All Selected section, select the\napplicable options. Click Save and Close . Click Done . Selecting the Organization Hierarchy Type and\nClassifications Select the organization hierarchy type that enables\nyou to assign organization hierarchies, such as the project and task\nowning organization hierarchy and project expenditure organization hierarchy, to project business units. Follow these steps to selecting organization hierarchy\ntype and classification: Click Navigator > Setup\nand Maintenance , and search for the Manage Organization Hierarchies and Classifications task. Click the Manage Organization Hierarchies and Classifications link. In the Organization Hierarchy Type\nlist, select an organization hierarchy type, for example, HCM Organization\nHierarchy Tree Structure. Note: A hierarchy must be set up in Oracle Human Capital\nManagement for the selected hierarchy type. In the Organization Classifications\nsection, from the Available column, select Asset Organization, Business\nUnit, Partner Organization, Project Expenditure Organization, Project\nTask Owning Organization, Project Unit Classification. Note: Generally the project expenditure organizations will\nalso be departments. Click the Move selected items to other list icon marked with a\nright arrow to move the items from the Available column to the Selected\ncolumn. Click Save and Close . Selecting Organization Hierarchies for the Business\nUnit Associate project and task owning organizations to\nthe business unit to restrict the project owning organizations in\nthe project creation flow. The following conditions are required for an organization\nto be eligible to be a project and task owning organization: You must assign the Project and\nTask Owning Organization classification to the organization. The organization must belong to\nthe hierarchy that you specify in the project implementation options\nfor the business unit. The following conditions are required for an organization\nto be eligible to be a project expenditure organization: You must assign the Project Expenditure\nOrganization classification to the organization. The organization must belong to\nthe hierarchy that you specify in the pr",
+  "chapter_title": "Classify Organizations to Own Projects and Tasks or Incur Costs on a Project",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/fapfm/classify-organizations-to-own-projects-and-tasks-or-incur-costs.html",
+  "guide_title": "Getting Started with Your Project Management Implementation",
+  "product": "Project Management",
+  "pillar": "Projects"
+}

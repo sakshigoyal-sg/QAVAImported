@@ -1,0 +1,34 @@
+{
+  "kb_id": "4a9ecb79-4f9a-4b82-9075-3223a17cf293",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T23:19:43.113297+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T23:19:43.113297+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Order Promising",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "fascp",
+    "guide_title": "Using Order Promising",
+    "chapter_title": "Import Planned Orders",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fascp/import-planned-orders.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "fascp",
+    "oracle_docs",
+    "order promising",
+    "scm"
+  ],
+  "content": "Oracle SCM \u2014 Order Promising: Using Order Promising. Chapter: Import Planned Orders. Sections: . You can import supply recommendations from one or more supply plans. It's helpful to do this when your supply chain has long lead times. You can import from Planning Central or Supply Planning. If you use database promising, then you can use the Order Promising Options page to add a plan name. Promising promises sales orders according to the supply that's currently available and to the supply that will become available at some point in the future, such as through make, buy, or transfer. Promising assumes that the imported supply is available-to-promise supply and that it's available on the plan's due date. You can import planned supply even when Planning Central or Supply Planning sent the plan to the execution system but the execution system hasn't yet created supply. Assume you must import a plan named My Plan. Go to the Planning Central work area or the Supply Planning work area. Run the plan. Make sure the plan doesn't have any exceptions. Save the plan. If you modify the plan in Planning Central or Supply Planning at some later time, then you must redo this procedure. Here's what Promising does: Reads planned orders from your plan Identifies the demand for each planned order Consumes supply for the demand Assume Promising creates supply for a buy planned order and consumes supplier capacity according to the due date on the planned order. Promising also considers calendars and supplier lead times when it creates this supply. If you update supply at run time, then Promising uses: Work orders for planned make orders Transfer orders for planned transfer orders Purchase orders or purchase requisitions for planned buy orders If you import more than one plan, then make sure the plans don't import the same item. If you import the same item in more than one plan, then Promising aggregates supply across all plans for the item, and might count the same supply more than one time.",
+  "chapter_title": "Import Planned Orders",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fascp/import-planned-orders.html",
+  "guide_title": "Using Order Promising",
+  "product": "Order Promising",
+  "pillar": "SCM"
+}

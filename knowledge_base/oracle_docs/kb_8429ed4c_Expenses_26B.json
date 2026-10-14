@@ -1,0 +1,35 @@
+{
+  "kb_id": "8429ed4c-54b2-4945-9caf-01f9a30d6271",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T22:54:00.069844+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T22:54:00.069844+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Expenses",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "fawde",
+    "guide_title": "Using Expenses",
+    "chapter_title": "Example of Classifying a Business Expense as Business - Employee Paid",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/fawde/example-of-classifying-a-business-expense-as-business-employee.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "classifying expense report items as business -\nemployee paid",
+    "expenses",
+    "fawde",
+    "financials",
+    "oracle_docs"
+  ],
+  "content": "Oracle Financials \u2014 Expenses: Using Expenses. Chapter: Example of Classifying a Business Expense as Business - Employee Paid. Sections: Classifying Expense Report Items as Business -\nEmployee Paid. Business - Employee Paid is a business expense classification where you pay the corporate card provider for corporate card expenses incurred. This expense classification indicates that your company reimburses you, rather than the corporate card provider. The following scenario illustrates when you might classify business expenses as Business Employee Paid rather than Business or Personal. Note: The Business - Employee Paid option is only visible\nduring expense entry if the Both Pay scenario has been set up in corporate cards setup.\nIn the Both Pay scenario, your employer reimburses the card issuer\nfor corporate card expenses and you pay for personal expenses. Classifying Expense Report Items as Business -\nEmployee Paid Jane Smith, a corporate trainer, was issued a corporate\ncard so she can charge training expenses while teaching courses at\ncustomer sites. Jane receives the corporate card statement at home\nand decides to pay the entire statement amount to the card provider\nbefore completing her expense report. When Jane completes her report,\nshe classifies the expenses as Business - Employee Paid, rather than\nBusiness or Personal, because she has paid the business expenses. Note: This scenario is the exception, rather than the\nrule, because typically the employer reimburses the card provider,\nrather than the employee.",
+  "chapter_title": "Example of Classifying a Business Expense as Business - Employee Paid",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/fawde/example-of-classifying-a-business-expense-as-business-employee.html",
+  "guide_title": "Using Expenses",
+  "product": "Expenses",
+  "pillar": "Financials"
+}

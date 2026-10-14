@@ -1,0 +1,34 @@
+{
+  "kb_id": "bb76ba16-6cd2-4739-9ddd-410408d056d2",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T23:24:11.627828+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T23:24:11.627828+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Replenishment Planning",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "faurp",
+    "guide_title": "Using Replenishment Planning",
+    "chapter_title": "How You Reassign Item Definitions to a Different Planner",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faurp/how-you-reassign-item-definitions-to-a-different-planner.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faurp",
+    "oracle_docs",
+    "replenishment planning",
+    "scm"
+  ],
+  "content": "Oracle SCM \u2014 Replenishment Planning: Using Replenishment Planning. Chapter: How You Reassign Item Definitions to a Different Planner. Sections: . When a planner leaves an organization and that planner's items need to be reassigned, there are two ways you can reassign the planner\u2019s item definitions. Don't change the planner code but instead reassign the existing code to a different employee on the Manage Planners page. In this case, there\u2019s no need to change the planner codes for the item. Create one or more new planner codes (or use an existing one) and then either: Manually reassign the items to those one or more new planners individually. Use the item mass changes feature in the Product Information Management work area.",
+  "chapter_title": "How You Reassign Item Definitions to a Different Planner",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faurp/how-you-reassign-item-definitions-to-a-different-planner.html",
+  "guide_title": "Using Replenishment Planning",
+  "product": "Replenishment Planning",
+  "pillar": "SCM"
+}

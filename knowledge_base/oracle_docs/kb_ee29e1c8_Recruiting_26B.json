@@ -1,0 +1,34 @@
+{
+  "kb_id": "ee29e1c8-75a8-45c2-b702-73d796e697a7",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T23:08:01.698633+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T23:08:01.698633+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Recruiting",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faush",
+    "guide_title": "Using Recruiting",
+    "chapter_title": "Create a Job Requisition Based on a Job",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faush/create-a-job-requisition-based-on-a-job.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faush",
+    "hcm",
+    "oracle_docs",
+    "recruiting"
+  ],
+  "content": "Oracle HCM \u2014 Recruiting: Using Recruiting. Chapter: Create a Job Requisition Based on a Job. Sections: . You can create a job requisition by selecting a job to base it upon. Before you start You need the privilege Initiate Job Requisition Using Job (IRC_INITIATE_JOB_REQUISITION_FROM_JOB). Here's what to do On the Job Requisitions page, click Add . In the Requisition Type field, select Standard . In the Use field, select Job . Select a business unit to narrow down the list of jobs you can select. Select a job available within your organization. Click Continue . Complete fields as for a standard job requisition. Click Submit . Results: The following job field values are added by default to the job requisition. You can modify them. Job Family Job Function Regular or Temporary Management Level Full Time or Part Time Job Grade If the job you selected has a job requisition template associated to it, you can modify the recruiting-specific fields that are pre-populated by the template. For example, Recruiter, Hiring Team, Description. If a profile is associated to the job, the following field values are defaulted from the profile associated to the job: All fields from the Work Requirements section Internal Description External Description Short Description: The short description is defaulted from the Profile Description of the profile only if the appropriate profile option is set (ORA_IRC_REQ_DEFAULT_SHORT_POSTING_DESC_FROM_PROFILE_DESC_ENABLED). Note: The following configurations related to profile options are taken into consideration: PER_DEFAULT_GRADE_FROM_JOB_POSITION: The grade value is defaulted if requested with this profile option. PER_ENFORCE_VALID_GRADES: If the profile option is set accordingly, you can only select grades which are valid for this job or position. Important info about translation. For the translated values of the profile to be defaulted on the job requisition, the desired languages must be active when you create the requisition. To achieve this, a requisition template must be selected on the job from which the requisition is created, and the desired languages must be selected on the requisition template (which will enable these languages on the requisition being created). Translations must also be provided on the requisition template for the translatable requisition values (the Source Language for each language row in the translation editor must be set to the current language). By doing so, the translated values from the profile will be defaulted on the requisition for the languages of the requisition.",
+  "chapter_title": "Create a Job Requisition Based on a Job",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faush/create-a-job-requisition-based-on-a-job.html",
+  "guide_title": "Using Recruiting",
+  "product": "Recruiting",
+  "pillar": "HCM"
+}

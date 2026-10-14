@@ -1,0 +1,36 @@
+{
+  "kb_id": "3c8eca5f-1d81-493e-a3bb-14aa7e3a9ee1",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T22:56:29.224235+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T22:56:29.224235+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Financials Common",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "facsf",
+    "guide_title": "Getting Started with Your Financials Implementation",
+    "chapter_title": "Overview of Data Access Set Security",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/facsf/overview-of-data-access-set-security.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "examples of\ndata access set security",
+    "facsf",
+    "financials",
+    "financials common",
+    "oracle_docs",
+    "scenario"
+  ],
+  "content": "Oracle Financials \u2014 Financials Common: Getting Started with Your Financials Implementation. Chapter: Overview of Data Access Set Security. Sections: Examples of\nData Access Set Security, Scenario. Data Access Sets secure access to ledgers, ledger sets, and portions of ledgers using primary balancing segment values. If you have primary balancing segment values assigned to a legal entity, then you can use this feature to secure access to specific legal entities. You can combine ledger and ledger set assignments\nin single data access sets if the ledgers share a common chart of\naccounts and calendar. If you have primary balancing segment values\nassigned to a legal entity within the ledger, then you can use data\naccess sets to secure access to specific legal entities. You can also\nsecure access to primary balancing segments assigned directly to the\nledger. When a ledger or ledger set is created, a data access\nset for that ledger or ledger set is automatically created, giving\nfull read and write access to those ledgers. You can also manually\ncreate data access sets to give read and write access, or read-only\naccess to entire ledgers or portions of the ledger represented as\nprimary balancing segment values. The following figure shows that a data access set consists of an access set type and an access level. The access set type can be set to full ledger or primary balancing segment value. The access level can be read only or read and write. The Full Ledger access set type provides access to the entire ledger or ledger set.\nThis could be for read-only access or both read and write access to\nthe entire ledger. The Primary Balancing Segment\nValue access set type provides access to one or more primary\nbalancing segment values for that ledger. This access set type security\ncan be specified by parent or detail primary balancing segment values.\nThe parent value must be selected from the tree that's associated\nwith the primary balancing segment of your chart of accounts. The\nspecified parent value and all its descendants, including middle level\nparents and detail values are secured. You can specify read only,\nread and write access, or combination of both, for different primary\nbalancing segment values for different ledgers and ledger sets. For more information about security assignments and\nmanaging data access for users, see the Oracle ERP Cloud Securing\nERP guide.",
+  "chapter_title": "Overview of Data Access Set Security",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/facsf/overview-of-data-access-set-security.html",
+  "guide_title": "Getting Started with Your Financials Implementation",
+  "product": "Financials Common",
+  "pillar": "Financials"
+}

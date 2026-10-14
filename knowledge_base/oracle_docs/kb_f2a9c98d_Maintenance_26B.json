@@ -1,0 +1,34 @@
+{
+  "kb_id": "f2a9c98d-1bf3-43c3-9f6d-0dee2f1b4e7c",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T23:25:15.748728+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T23:25:15.748728+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Maintenance",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "faumm",
+    "guide_title": "Using Maintenance",
+    "chapter_title": "Overview of Maintenance Organization",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faumm/overview-of-maintenance-organization.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faumm",
+    "maintenance",
+    "oracle_docs",
+    "scm"
+  ],
+  "content": "Oracle SCM \u2014 Maintenance: Using Maintenance. Chapter: Overview of Maintenance Organization. Sections: . A maintenance organization is a typically\nan inventory organization in which the maintenance and repair of the\nassets is carried out. To enable an organization for maintenance, you must set up the organization as an inventory organization, and then categorize the inventory organization as a maintenance organization. You can then set up the plant parameters for the organization to determine various functionality of the organization. Besides the common tasks applicable to all Oracle applications, Oracle Maintenance requires additional setup for plant parameters, lookups, work areas, resources, and work centers. The setup tasks are performed in the Setup and Maintenance work area. You can also set up the work areas, resources, and work centers in the Maintenance work area. A maintenance organization must have at least one work area and one work center defined. For more information regarding the setups, refer\nto the Using Maintenance chapter of the SCM Cloud Implementing Manufacturing\nand Supply Chain Materials Management guide. The following shows the preferred order in which\nthe work areas, resources, and work centers are to be set up: Create the required work areas\nfor the maintenance organization. Every maintenance organization has\na specific region allocated for performing the maintenance activities.\nThis region is referred to as work area. Create the resources that you require\nto perform the maintenance activities. A resource can be of type labor\nor equipment. Create the required work centers\nand associate each of them with the appropriate work area. A work\ncenter is a maintenance unit that consists of people or equipment. Allocate the resources to the required\nwork centers. You can also assign shifts to the resources and maintain\na work center resource calendar for each resource. Note: Set up as a project-tracked organization to perform\nproject-specific maintenance work.",
+  "chapter_title": "Overview of Maintenance Organization",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faumm/overview-of-maintenance-organization.html",
+  "guide_title": "Using Maintenance",
+  "product": "Maintenance",
+  "pillar": "SCM"
+}

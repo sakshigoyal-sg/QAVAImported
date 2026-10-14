@@ -1,0 +1,34 @@
+{
+  "kb_id": "d2b892a0-5884-456b-b2f9-4610b9cc5ca9",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T23:19:22.204705+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T23:19:22.204705+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Supply Chain Planning",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "faivc",
+    "guide_title": "Implementing Supply Chain Planning",
+    "chapter_title": "How You Enable Cross-References of Entities by Data Collections",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faivc/how-you-enable-cross-references-of-entities-by-data-collections.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faivc",
+    "oracle_docs",
+    "scm",
+    "supply chain planning"
+  ],
+  "content": "Oracle SCM \u2014 Supply Chain Planning: Implementing Supply Chain Planning. Chapter: How You Enable Cross-References of Entities by Data Collections. Sections: . Cross-references enable you to locate the\ncorrect source value for each cross-referenced entity. When you enable\nentities for cross-referencing, data collection pays attention to\nthe cross-references that you have set up for certain values. To enable cross-referencing of entities, click the\nManage Planning Data Collection Processes task from your supply chain\nplanning work area. Select the source system from the list, and then\nenable the available entities that you want to cross-reference during\ndata collections. You can view the cross-referenced data for each entity\non the Cross-Reference Relationships for Collected Data page in the\nPlan Inputs work area.",
+  "chapter_title": "How You Enable Cross-References of Entities by Data Collections",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faivc/how-you-enable-cross-references-of-entities-by-data-collections.html",
+  "guide_title": "Implementing Supply Chain Planning",
+  "product": "Supply Chain Planning",
+  "pillar": "SCM"
+}

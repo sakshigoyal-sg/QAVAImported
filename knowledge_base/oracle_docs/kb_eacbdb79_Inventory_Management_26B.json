@@ -1,0 +1,37 @@
+{
+  "kb_id": "eacbdb79-ac09-4af7-84d4-b5e1baf28ec7",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T23:14:46.084332+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T23:14:46.084332+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Inventory Management",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "famml",
+    "guide_title": "Using Inventory Management",
+    "chapter_title": "Available to Reserve and Available to Transact Values",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/famml/available-to-reserve-and-available-to-transact-values.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "can't create reservations",
+    "chapter",
+    "definitions",
+    "don't match",
+    "famml",
+    "inventory management",
+    "oracle_docs",
+    "scm"
+  ],
+  "content": "Oracle SCM \u2014 Inventory Management: Using Inventory Management. Chapter: Available to Reserve and Available to Transact Values. Sections: Definitions, Don't Match, Can't Create Reservations. Use the Manage Item\nQuantities task to review your Available to Reserve and Available\nto Transact values. On the Manage Item Quantities page,\nsearch for and select an item. Click the View Item Availability button. Definitions Here are the calculations: Available\nto Transact equals the quantity already reserved and ready\nto transact. Available to Transact = (Quantity\nOn Hand) - Pending Transactions - Reservations Available\nto Reserve equals the quantity on hand minus the quantity\nalready reserved for other orders. Available to\nReserve = (Reservable Quantity On Hand) - Pending Transactions - Reservations Don't Match Here are some scenarios where the Available to Reserve and Available to Transact values don't equal\nthe on-hand quantity, or appear mismatched in the View Item Availability\nwindow. If you see a value in the On-Hand Quantity field, but the Available to Reserve and Available to Transact values equal 0 , check the Pending Transactions and Manage\nReservations and Picks pages to see if quantity is reserved or pending. If the Available to Transact value equals the On-Hand Quantity , but the value for the Available to Reserve is 0 and no reservations exist, consider these\nreasons: Is the item lot controlled and\nis the lot expired? Is the lot material status not\nallowing reservations? Is the subinventory or locator\nmaterial status not allowing reservations? Can't Create Reservations If the Available\nto Transact and Available to\nReserve values equal the On-Hand\nQuantity in the View Item Availability window, but you\ncan't create a reservation, then check the following: Is the item restricted to subinventories\nand locators? If so, is the staging subinventory and locator setup\nincomplete? Is the item lot controlled? Is\nthe lot indivisible? Does the material status for the\nsubinventory, locator, or lot have a value of Disallows Sales Order Pick ? Are there no prior reservations,\nbut the pick release rule checks for prior reservations?",
+  "chapter_title": "Available to Reserve and Available to Transact Values",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/famml/available-to-reserve-and-available-to-transact-values.html",
+  "guide_title": "Using Inventory Management",
+  "product": "Inventory Management",
+  "pillar": "SCM"
+}

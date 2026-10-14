@@ -1,0 +1,36 @@
+{
+  "kb_id": "788d07d7-c4c2-4de4-9ce5-669078cebe22",
+  "entry_type": "oracle_docs_guide",
+  "created_at": "2026-10-11T23:15:08.205699+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T23:15:08.205699+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Inventory Management",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "famml",
+    "guide_title": "Using Inventory Management",
+    "guide_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/famml/index.html",
+    "chapters_ingested": 12,
+    "source_type": "oracle_docs"
+  },
+  "keywords": [
+    "documentation",
+    "famml",
+    "inventory management",
+    "oracle_docs",
+    "scm"
+  ],
+  "summary": {
+    "guide_title": "Using Inventory Management",
+    "product": "Inventory Management",
+    "pillar": "SCM",
+    "chapters_ingested": 12,
+    "topics_covered": "Inventory; Counts; Shipments; Picks; Receipts; Access; Navigation; Infolets",
+    "guide_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/famml/index.html"
+  }
+}

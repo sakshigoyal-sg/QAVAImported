@@ -1,0 +1,37 @@
+{
+  "kb_id": "b76010db-d9ac-4986-bf29-35e66d479537",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T22:59:05.816664+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T22:59:05.816664+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Global Human Resources",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faigh",
+    "guide_title": "Implementing Global Human Resources",
+    "chapter_title": "Overview of Enterprise Structures",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faigh/overview.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faigh",
+    "functional structure",
+    "global human resources",
+    "hcm",
+    "legal structure",
+    "management structure",
+    "oracle_docs"
+  ],
+  "content": "Oracle HCM \u2014 Global Human Resources: Implementing Global Human Resources. Chapter: Overview of Enterprise Structures. Sections: Legal Structure, Management Structure, Functional Structure. Oracle Fusion Applications have been designed to ensure your enterprise can be modeled to meet legal and management objectives. The decisions about your implementation of Oracle Fusion Applications are affected by your: Industry Business unit requirements for autonomy Business and accounting policies Business functions performed by business\nunits and optionally, centralized in shared service centers Locations of facilities Every enterprise has three fundamental structures\nthat describe its operations and provide a basis for reporting. Legal Managerial Functional In Oracle Fusion, these structures are implemented\nusing the chart of accounts and organization hierarchies. Many alternative\nhierarchies can be implemented and used for reporting. You are likely\nto have one primary structure that organizes your business into: Divisions Business Units Departments Align these structures with your strategic objectives. This figure illustrates a grid with Business Axis,\nrepresenting the enterprise division, Legal Axis representing the\ncompanies, and the Functional Axis representing the business functions. Legal Structure The figure illustrates a typical group of legal entities, operating\nvarious business and functional organizations. Your ability to buy\nand sell, own, and employ comes from your charter in the legal system.\nA corporation is: A distinct legal entity from its\nowners and managers. Owned by its shareholders, who\nmay be individuals or other corporations. Many other kinds of legal entities exist, such as\nsole proprietorships, partnerships, and government agencies. A legally recognized entity can own and trade assets\nand employ people in the jurisdiction in which the entity is registered.\nWhen granted these privileges, legal entities are also assigned responsibilities\nto: Account for themselves to the public\nthrough statutory and external reporting. Comply with legislation and regulations. Pay income and transaction taxes. Process value added tax (VAT) collection\non behalf of the taxing authority. Many large enterprises isolate risk and optimize taxes\nby incorporating subsidiaries. They create legal entities to facilitate\nlegal compliance, segregate operations, optimize taxes, complete contractual\nrelationships, and isolate risk. Enterprises use legal entities to\nestablish their enterprise's identity within the laws of each country\nin which their enterprise operates. The figure illustrates: A separate card represents a series\nof registered companies. Each company, including the public\nholding company, InFusion America, must be registered in the countries\nwhere they do business. Each company contributes to various\ndivisions created for purposes of management reporting. These are\nshown as vertical columns on each card. For example, a group might have a separate company\nfor each business in the United States (US), but have its United Kingdom\n(UK) legal entity represent all businesses in that country. The divisions are linked across the cards so that\na ",
+  "chapter_title": "Overview of Enterprise Structures",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faigh/overview.html",
+  "guide_title": "Implementing Global Human Resources",
+  "product": "Global Human Resources",
+  "pillar": "HCM"
+}

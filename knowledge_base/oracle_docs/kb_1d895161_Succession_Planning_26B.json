@@ -1,0 +1,35 @@
+{
+  "kb_id": "1d895161-c19f-4659-a7b1-42ca18abf04f",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T23:12:59.872926+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T23:12:59.872926+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Succession Planning",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "fatrs",
+    "guide_title": "Implementing Talent Review and Succession Management",
+    "chapter_title": "Setup Tasks for Implementing Talent Pools",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/fatrs/setup-tasks-for-implementing-talent-pools.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "fatrs",
+    "hcm",
+    "oracle_docs",
+    "security reference",
+    "succession planning"
+  ],
+  "content": "Oracle HCM \u2014 Succession Planning: Implementing Talent Review and Succession Management. Chapter: Setup Tasks for Implementing Talent Pools. Sections: Security Reference. To implement Oracle Fusion Cloud Talent Pools, you need to have the privileges of an application implementation consultant. Review the tasks listed in this table that are available in the Setup and Maintenance work area before you set up Oracle Talent Pools. Task Name Description Recommended Help Manage Descriptive Flexfields Define a segment for descriptive flexfields for Oracle Talent Pools. Descriptive Flexfields for Talent Pools Configure HCM Data Loader Control the HCM Data Loader and HCM Spreadsheet Data Loader import and load processes. HCM Data Loader Configuration Parameters Use the Talent Pools action in Transaction Design Studio (TDS) to create rules to configure Talent Pool pages as needed by your organization. For more information about this, see the How You Configure Talent Pool Pages Using Transaction Design Studio topic. Security Reference The tasks that people can do and the data that they can see on Oracle Talent Pools pages depend on their roles, duties, and privileges. For information about these factors, see these two guides: Securing HCM Security Reference for HCM",
+  "chapter_title": "Setup Tasks for Implementing Talent Pools",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/fatrs/setup-tasks-for-implementing-talent-pools.html",
+  "guide_title": "Implementing Talent Review and Succession Management",
+  "product": "Succession Planning",
+  "pillar": "HCM"
+}

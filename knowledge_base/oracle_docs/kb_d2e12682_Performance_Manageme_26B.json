@@ -1,0 +1,34 @@
+{
+  "kb_id": "d2e12682-9ea1-4088-b898-f812855765fe",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T23:09:01.885694+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T23:09:01.885694+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Performance Management",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faupm",
+    "guide_title": "Using Performance Management",
+    "chapter_title": "Human Resource Specialist Creates Performance Document for Worker",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faupm/human-resource-specialist-creates-performance-document-for-worker.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faupm",
+    "hcm",
+    "oracle_docs",
+    "performance management"
+  ],
+  "content": "Oracle HCM \u2014 Performance Management: Using Performance Management. Chapter: Human Resource Specialist Creates Performance Document for Worker. Sections: . HR specialists create performance documents for anyone to whom they have security access. They can create these types of performance documents: One standard performance document for a worker or manager for each assignment, such as an annual evaluation Multiple anytime performance documents for an assignment, such as a monthly project evaluation Note: They can create both standard and anytime performance documents for a suspended or terminated worker or assignment.",
+  "chapter_title": "Human Resource Specialist Creates Performance Document for Worker",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faupm/human-resource-specialist-creates-performance-document-for-worker.html",
+  "guide_title": "Using Performance Management",
+  "product": "Performance Management",
+  "pillar": "HCM"
+}

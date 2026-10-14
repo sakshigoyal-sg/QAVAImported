@@ -1,0 +1,36 @@
+{
+  "kb_id": "f11a0f9a-fd51-4de0-a49f-8d5d9b45eb39",
+  "entry_type": "oracle_docs_guide",
+  "created_at": "2026-10-11T23:18:49.238804+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T23:18:49.238804+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Supply Planning",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "fausp",
+    "guide_title": "Using Supply Planning",
+    "guide_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fausp/index.html",
+    "chapters_ingested": 15,
+    "source_type": "oracle_docs"
+  },
+  "keywords": [
+    "documentation",
+    "fausp",
+    "oracle_docs",
+    "scm",
+    "supply planning"
+  ],
+  "summary": {
+    "guide_title": "Using Supply Planning",
+    "product": "Supply Planning",
+    "pillar": "SCM",
+    "chapters_ingested": 15,
+    "topics_covered": "Data Collection; Inventory Planning; Supply Planning; Plan Execution; Navigation to Work Areas; List of Supply Chain Planning Work Areas; Header; Configurable Pane",
+    "guide_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fausp/index.html"
+  }
+}

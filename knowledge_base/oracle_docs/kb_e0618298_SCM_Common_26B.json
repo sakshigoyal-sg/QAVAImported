@@ -1,0 +1,34 @@
+{
+  "kb_id": "e0618298-5df8-4b86-afaa-c3947cd4a431",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T23:25:55.732583+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T23:25:55.732583+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "SCM Common",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "fammi",
+    "guide_title": "Getting Started with Manufacturing and Supply Chain Implementation",
+    "chapter_title": "Administer Additional Application Users and Roles",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fammi/administer-additional-application-users-and-roles.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "fammi",
+    "oracle_docs",
+    "scm",
+    "scm common"
+  ],
+  "content": "Oracle SCM \u2014 SCM Common: Getting Started with Manufacturing and Supply Chain Implementation. Chapter: Administer Additional Application Users and Roles. Sections: . You can optionally create users such as a manufacturing engineer, production operator, and production supervisor and assign roles. The steps are: Assign the following roles to the Manufacturing Engineer user: Cost Accountant Employee Inventory Manager Manufacturing Engineer Assign the following roles to the\nProduction Operator user: Employee Production Operator Assign the following roles to the\nProduction Supervisor user: Employee Production Supervisor",
+  "chapter_title": "Administer Additional Application Users and Roles",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fammi/administer-additional-application-users-and-roles.html",
+  "guide_title": "Getting Started with Manufacturing and Supply Chain Implementation",
+  "product": "SCM Common",
+  "pillar": "SCM"
+}

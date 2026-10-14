@@ -1,0 +1,34 @@
+{
+  "kb_id": "0b8fc704-6356-4915-ac5b-9bae45549ea6",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T23:01:30.760193+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T23:01:30.760193+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Benefits",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faibf",
+    "guide_title": "Implementing Benefits",
+    "chapter_title": "Guided Journeys in Benefits",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faibf/guided-journeys-in-benefits.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "benefits",
+    "chapter",
+    "faibf",
+    "hcm",
+    "oracle_docs"
+  ],
+  "content": "Oracle HCM \u2014 Benefits: Implementing Benefits. Chapter: Guided Journeys in Benefits. Sections: . You can provide guidance, such as tutorials, company policies, and best practices in the context of an HCM flow using guided journey tasks. For example, you can add your own video on how to designate dependents and beneficiaries to the Before You Enroll Page. You can add guided journeys to the following self-service pages: Before You Enroll: At page-level and section-level. Benefits Election Overview: At page-level. You can see the Guide Me icon on the pages and sections where the guided journey is enabled. Ensure that the ORA_PER_GUIDED_JOURNEYS_ENABLED profile option is enabled to support the guided journey. You must be granted the Manage Journey (PER_MANAGE_CHECKLIST_TEMPLATE_PRIV) function privilege to work on checklist templates. Also, you must be granted the Access HCM Common Components function privilege to view guided journeys on the transaction pages.",
+  "chapter_title": "Guided Journeys in Benefits",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faibf/guided-journeys-in-benefits.html",
+  "guide_title": "Implementing Benefits",
+  "product": "Benefits",
+  "pillar": "HCM"
+}
