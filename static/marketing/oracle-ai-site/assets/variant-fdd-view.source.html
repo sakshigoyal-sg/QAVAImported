@@ -45,6 +45,8 @@ body{font-family:'Lexend',-apple-system,sans-serif;background:var(--white);width
 .sel em{font-style:normal;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--text-3);font-weight:600}
 .pill-ok{display:flex;align-items:center;gap:7px;border:1px solid #cfe9d8;background:var(--green-bg);color:var(--green);border-radius:4px;padding:7px 13px;font-size:12.5px;font-weight:500}
 .dot{width:7px;height:7px;border-radius:50%;background:var(--green)}
+.pill-warn{display:flex;align-items:center;gap:7px;border:1px solid #fde4ad;background:var(--amber-bg);color:var(--amber);border-radius:4px;padding:7px 13px;font-size:12.5px;font-weight:500}
+.pill-warn .dot{background:var(--amber)}
 .search{margin-left:auto;display:flex;align-items:center;justify-content:space-between;width:250px;border:1px solid var(--border);border-radius:4px;padding:7px 12px;font-size:12.5px;color:var(--text-3)}
 .kbd{font-size:10.5px;border:1px solid var(--border);border-radius:3px;padding:1px 5px;color:var(--text-3)}
 
@@ -156,7 +158,7 @@ td.nm{color:var(--text);font-weight:400}
   <div class="top">
     <div class="sel"><em>Project</em><b>Oracle HCM &amp; Finance Transformation</b></div>
     <div class="sel"><em>Document</em><b>Year-End Close FDD</b></div>
-    <div class="pill-ok"><span class="dot"></span>Traceability: complete</div>
+    <div class="pill-warn"><span class="dot"></span>Traceability: 92% traced, 3 flagged for SME</div>
     <div class="search"><span>Search pages and actions</span><span class="kbd">&#8984;K</span></div>
   </div>
 

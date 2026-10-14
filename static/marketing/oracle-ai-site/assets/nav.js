@@ -39,7 +39,17 @@
         var willOpen = !group.classList.contains("open");
         closeGroups(group);
         group.classList.toggle("open", willOpen);
+        // Closing via click while the pointer is still on the button would
+        // otherwise be immediately overridden by the CSS :hover rule — stay
+        // force-closed until the pointer actually leaves and comes back.
+        group.classList.toggle("force-closed", !willOpen);
         btn.setAttribute("aria-expanded", willOpen ? "true" : "false");
+      });
+      // Hovering a different group must close one left open by a click —
+      // CSS :hover alone has no notion of the other group's .open class.
+      group.addEventListener("mouseenter", function () {
+        group.classList.remove("force-closed");
+        closeGroups(group);
       });
     });
 
