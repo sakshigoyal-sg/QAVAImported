@@ -1,0 +1,37 @@
+{
+  "kb_id": "01b2b7c6-fa3a-4871-bd29-bcf62fee7b78",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T22:52:49.297593+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T22:52:49.297593+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "General Ledger",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "faugl",
+    "guide_title": "Using General Ledger",
+    "chapter_title": "Example of Additional Journal Information with Descriptive Flexfields Based on Ledger or Account Value",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/faugl/example-of-additional-journal-information-with-descriptive.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "configuring general ledger descriptive flexfields",
+    "faugl",
+    "financials",
+    "general ledger",
+    "oracle_docs",
+    "resulting prompts during journal line entry",
+    "scenario"
+  ],
+  "content": "Oracle Financials \u2014 General Ledger: Using General Ledger. Chapter: Example of Additional Journal Information with Descriptive Flexfields Based on Ledger or Account Value. Sections: Scenario, Configuring General Ledger Descriptive Flexfields, Resulting Prompts During Journal Line Entry. This example shows how to capture additional\njournal line information in the context of a specific ledger or natural\naccount segment value, during journal entry. Scenario Your company has multiple ledgers. When entering\njournal lines for the Vision Corporation ledger, users must enter\na source voucher number as additional information. For the Spruce\nStreet Foods ledger, users must enter both a source voucher number\nand a source voucher date. The remaining ledgers don't have to track\nthis information. In addition, when entering journals, if the natural\naccount segment in an account combination has a value of 7620, which\nrepresents legal expenses, users must provide a litigation file number.\nIf the segment value is 52310, which represents insurance expenses,\nusers must provide the name of the insurer and the policy number. Configuring General Ledger Descriptive Flexfields Before configuring the descriptive flexfield for\nsource voucher information, you must find the ledger ID for each ledger.\nUse the Manage Primary Ledgers task in the Setup and Maintenance work area. If the Ledger ID column isn't displayed, click Columns , Ledger\nID , from the View menu. In this example, the ledger ID for Vision Corporation is 1000,\nand the ledger ID for Spruce Street Foods is 1225. To capture the source voucher information, use the Manage General Ledger Descriptive Flexfields task in the Setup and Maintenance work area. Create a context segment for the Journal Lines descriptive flexfield with ledger ID as the\ncontext segment value. Set up the value to automatically default from\nthe Ledger ID parameter. The following image shows the Context Segment section on the Edit Descriptive Flexfield page for the Journal Lines flexfield, which has the flexfield code GL_JE_LINES. The context segment has a prompt of Ledger Details, a default type of Parameter, a default value of Ledger ID, a derivation value of Ledger ID, and a display type of List of Values. Next, define a context-sensitive segment for the source voucher number, within the context of the Vision\nCorporation ledger. Set the context code to 1000, and set the segment\nto required. Then, define context-sensitive segments for the source\nvoucher number and source voucher dates, within the context of the\nSpruce Street Foods ledger. Set the context code to 1225 and set both\nsegments to required. The following image shows part of the Edit Context page for the Spruce Street Foods ledger context with the two context-sensitive segments. Similarly, to capture information that's based on\nnatural account segment values, create a context segment for the Journals\nCaptured Information descriptive flexfield (flexfield code GL_CAPTURED_INFO)\nwith natural account as the context segment value. Set up the value\nto automatically default from the Natural\nAccount parameter. Next, define a context-sensitive segment for the\nlitigation file number, within the context of the legal expenses account.\nSet the context code to 7620 and set the seg",
+  "chapter_title": "Example of Additional Journal Information with Descriptive Flexfields Based on Ledger or Account Value",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/faugl/example-of-additional-journal-information-with-descriptive.html",
+  "guide_title": "Using General Ledger",
+  "product": "General Ledger",
+  "pillar": "Financials"
+}

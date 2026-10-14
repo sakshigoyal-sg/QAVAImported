@@ -1,0 +1,34 @@
+{
+  "kb_id": "6b8523e5-5025-47b5-b6ed-4d7834713b42",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T23:15:21.639453+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T23:15:21.639453+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Order Management",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "fauom",
+    "guide_title": "Using Order Management",
+    "chapter_title": "Sign Into Order Management",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fauom/sign-into-order-management.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "fauom",
+    "oracle_docs",
+    "order management",
+    "scm"
+  ],
+  "content": "Oracle SCM \u2014 Order Management: Using Order Management. Chapter: Sign Into Order Management. Sections: . Sign into Order Management so you can create\nand manage sales\norders. Get the details you need: URL that provides access to Order\nManagement. User account and password you can use to access pages in Order Management. Your user account must reference a role that has the privileges you need to manage sales orders. For details, ask your order administrator. Use a Web browser to navigate to the URL that your order administrator provides. Sign in on the Order Management sign in page, then create new sales orders or manage an existing one.",
+  "chapter_title": "Sign Into Order Management",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fauom/sign-into-order-management.html",
+  "guide_title": "Using Order Management",
+  "product": "Order Management",
+  "pillar": "SCM"
+}

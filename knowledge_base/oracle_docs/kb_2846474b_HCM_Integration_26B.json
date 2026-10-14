@@ -1,0 +1,36 @@
+{
+  "kb_id": "2846474b-f46d-43e9-863a-ccf37883120b",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T23:06:48.216107+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T23:06:48.216107+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "HCM Integration",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "fahdl",
+    "guide_title": "HCM Data Loader",
+    "chapter_title": "HCM Data Loader and Implementation Scenarios",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/fahdl/hcm-data-loader-and-implementation-scenarios.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "coexistence implementations",
+    "fahdl",
+    "full implementations",
+    "hcm",
+    "hcm integration",
+    "oracle_docs"
+  ],
+  "content": "Oracle HCM \u2014 HCM Integration: HCM Data Loader. Chapter: HCM Data Loader and Implementation Scenarios. Sections: Full Implementations, Coexistence Implementations. You can implement Oracle HCM Cloud in either full or coexistence mode. In a coexistence implementation, you use Oracle Fusion Talent Management or Oracle Fusion Compensation, but continue to use your existing HR applications. For both full and coexistence implementations, you implement Oracle HCM Cloud by performing the tasks that appear in your implementation project or for selected functional areas. This topic describes how HCM Data Loader supports these implementation types. Full Implementations If you're performing a full implementation\nof Oracle HCM Cloud, then you can use HCM Data Loader to bulk-load\nany existing HCM data at appropriate stages in the implementation.\nTypically, you load each type of data once only for this type of implementation.\nFollowing successful upload, you manage your data in Oracle HCM Cloud. Coexistence Implementations In a coexistence implementation, you use\nOracle Fusion Talent Management or Oracle Fusion Compensation, but\nmaintain your existing HR applications. For this type of implementation,\nyou: Move talent data permanently to\nOracle HCM Cloud, which becomes the application of record for talent\ndata. Upload other types of data, such\nas person records, periodically to Oracle HCM Cloud. The source system\nremains the application of record for this data. To implement an HCM coexistence scenario, for any\nsource system, you can use HCM Data Loader for data upload. Follow\nthe general instructions provided for HCM Data Loader. Oracle doesn't\nsupply tools to extract data from your source systems. Work with your\nimplementation partner or develop your own process for extracting\nthe source data. HCM Data Loader provides a Compensation Changes extract.\nYou can extract assignment, bonus, and salary changes for a specified compensation run if you're\nusing Oracle Fusion Compensation in a coexistence scenario.",
+  "chapter_title": "HCM Data Loader and Implementation Scenarios",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/fahdl/hcm-data-loader-and-implementation-scenarios.html",
+  "guide_title": "HCM Data Loader",
+  "product": "HCM Integration",
+  "pillar": "HCM"
+}

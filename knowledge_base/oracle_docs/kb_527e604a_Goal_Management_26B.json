@@ -1,0 +1,37 @@
+{
+  "kb_id": "527e604a-32ac-4b38-8079-a6f8b7261896",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T23:10:05.546065+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T23:10:05.546065+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Goal Management",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faugm",
+    "guide_title": "Using Goal Management",
+    "chapter_title": "Performance Goal Measurements",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faugm/performance-goal-measurements.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "calculation rules for multiple measurements",
+    "chapter",
+    "faugm",
+    "goal management",
+    "hcm",
+    "multiple measurements for goals",
+    "oracle_docs",
+    "single measurements for goals"
+  ],
+  "content": "Oracle HCM \u2014 Goal Management: Using Goal Management. Chapter: Performance Goal Measurements. Sections: Single Measurements for Goals, Multiple Measurements for Goals, Calculation Rules for Multiple Measurements. Goal measurements help to assess the level of success of achieving the performance goal. Workers can add measurements to their own performance goals. Managers can add and assign measurements to goals of their team members. Your administrators can use the Use Goal Measurements profile option to determine if users can add only a single measurement or multiple measurements to a goal. You define and view a measurement for a goal in the Measurement section. If you select a unit of measure (UOM), you can include optional data for the measurement, such as target type, target value, and actual value. Single Measurements for Goals When the Use Goal Measurements profile option's value is set to Single , users can select and define only a single measurement for a goal. Multiple Measurements for Goals When the Use Goal Measurements profile option's value is set to Multiple , users can define and view multiple measurements for a goal. Calculation Rules for Multiple Measurements Select a calculation rule when multiple measurements have the same UOM on the add or edit goal pages. The calculation rule you select is used to determine the overall target and actual values for a goal. The options are: Average : The average of the actual and target values is the overall actual and target values for a goal. Sum : The sum of the actual and target values is the overall actual and target values for a goal.",
+  "chapter_title": "Performance Goal Measurements",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faugm/performance-goal-measurements.html",
+  "guide_title": "Using Goal Management",
+  "product": "Goal Management",
+  "pillar": "HCM"
+}

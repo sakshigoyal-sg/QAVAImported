@@ -1,0 +1,37 @@
+{
+  "kb_id": "1fabcd51-971d-49b6-b222-d78a3c016fca",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T23:13:36.938596+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T23:13:36.938596+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Career Development",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faucd",
+    "guide_title": "Using Career Development",
+    "chapter_title": "Best-Fit Analysis",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faucd/best-fit-analysis.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "best-fit analyses types",
+    "career development",
+    "chapter",
+    "faucd",
+    "filtering best-fit results",
+    "hcm",
+    "oracle_docs",
+    "the best-fit feature accessibility"
+  ],
+  "content": "Oracle HCM \u2014 Career Development: Using Career Development. Chapter: Best-Fit Analysis. Sections: Best-Fit Analyses Types, The Best-Fit Feature Accessibility, Filtering Best-Fit Results. The best-fit analysis includes\nthe review of all profiles of the match type required and calculation\nof the overall score compared to the source profile. The overall score\nappears in the Overall Fit column in the results section on the Find\nBest Fit page. Employees, managers, and HR specialists can use the Best-Fit feature to match and compare profiles with the selected match criteria. The Best-Fit feature finds profiles that closely match the source profile (person or job). You can associate job name to job profile type, position name to position profile type, and organization name to organization profile type. Best-Fit Analyses Types The application supports the following four types\nof best-fit analyses: Person to Job: Using a person profile as\nthe source profile, you can find the job that best fits a worker. Example: As a manager, use this tool to help a worker\nto identify job profiles for which the worker is best suited and decide\nthe next career move. Person to Person: Using a person\nprofile as the source profile, you can find the worker with skills\nthat match that of a particular worker. Example:\nYour company is planning to launch new technology. As an HR specialist,\nyou know a worker who has the required skill to use the new technology.\nTo assess the scope of workers who need development in this particular\nskill, you can select the worker's profile. You can then use the Best-Fit\nfeature to view a list of other workers who may come close to the\nskill requirements. Job to Job: Using a job profile\nas the source profile, you can find the job profile that closely matches\na job profile. Example: As an HR specialist, you\ncan use this tool to help locate jobs to identify areas for outplacement,\ntraining requirements, or areas of organizational strength. Job to Person: Using a job profile\nas the source profile, you can find the best-fit worker for a job. Example: As an HR specialist, you can use this tool\nto help locate the most qualified workers for a job opening within\nyour company. The Best-Fit Feature Accessibility The roles, privileges, and application settings determine\nthe ability for a user to perform a type of best-fit analysis. The\nfollowing table shows the Best-Fit feature accessibility for the most\ncommonly used profile types. Role Can Perform Person to Job Analysis? Can Perform Person to Person Analysis? Can Perform Job to Job Analysis? Can Perform Job to Person Analysis? HR specialist Yes Yes Yes Yes Manager Yes (Limited to direct and dotted-line reports) Yes No Yes Worker Yes Yes (Limited to worker's own profile) No No Filtering Best-Fit Results By default, the best-fit analysis results show all\nprofiles that have 90% match or greater than the selected source profile.\nYou can further filter the results to show by overall fit or by number\nof profiles. The results section of the best-fit analysis also has\nthe Show Fit by Criteria option.\nUse this option to view which content types displayed in results\nmeet or exceed the specified crite",
+  "chapter_title": "Best-Fit Analysis",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faucd/best-fit-analysis.html",
+  "guide_title": "Using Career Development",
+  "product": "Career Development",
+  "pillar": "HCM"
+}

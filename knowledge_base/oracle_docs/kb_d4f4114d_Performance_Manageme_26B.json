@@ -1,0 +1,34 @@
+{
+  "kb_id": "d4f4114d-0ba5-4636-8935-0e16ca52a18f",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T23:09:21.981967+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T23:09:21.981967+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Performance Management",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faupm",
+    "guide_title": "Using Performance Management",
+    "chapter_title": "Evaluate Overall Summary",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faupm/evaluate-overall-summary.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faupm",
+    "hcm",
+    "oracle_docs",
+    "performance management"
+  ],
+  "content": "Oracle HCM \u2014 Performance Management: Using Performance Management. Chapter: Evaluate Overall Summary. Sections: . The overall summary topic allows the manager to provide overall ratings and comments across all employee performance documents. You can perform these actions during the manager evaluation task on the same page: Provide an overall summary rating Provide an overall summary comment View the employee's overall self-summary rating",
+  "chapter_title": "Evaluate Overall Summary",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faupm/evaluate-overall-summary.html",
+  "guide_title": "Using Performance Management",
+  "product": "Performance Management",
+  "pillar": "HCM"
+}

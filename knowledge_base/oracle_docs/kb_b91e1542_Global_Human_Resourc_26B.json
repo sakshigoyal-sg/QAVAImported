@@ -1,0 +1,34 @@
+{
+  "kb_id": "b91e1542-d158-4add-a103-df258f08bf61",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T22:59:27.718925+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T22:59:27.718925+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Global Human Resources",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faigh",
+    "guide_title": "Implementing Global Human Resources",
+    "chapter_title": "Legal Authorities",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faigh/legal-authorities.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faigh",
+    "global human resources",
+    "hcm",
+    "oracle_docs"
+  ],
+  "content": "Oracle HCM \u2014 Global Human Resources: Implementing Global Human Resources. Chapter: Legal Authorities. Sections: . A legal authority is a government or legal\nbody that's charged with powers to make laws, levy and collect fees\nand taxes, and remit financial appropriations for a given jurisdiction. For example, the Internal Revenue Service is the authority for enforcing income tax laws in United States. In some countries, such as India and Brazil, you're required to print legal authority information on your tax reports. Legal authorities are defined in the Oracle Legal Entity Configurator. Tax authorities are a subset of legal authorities and are defined using the same setup flow. Legal authorities aren't mandatory in Oracle Fusion Cloud Human Capital Management (HCM), but are recommended and are generally referenced on statutory reports.",
+  "chapter_title": "Legal Authorities",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faigh/legal-authorities.html",
+  "guide_title": "Implementing Global Human Resources",
+  "product": "Global Human Resources",
+  "pillar": "HCM"
+}

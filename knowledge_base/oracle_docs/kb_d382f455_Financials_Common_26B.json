@@ -1,0 +1,34 @@
+{
+  "kb_id": "d382f455-8bd7-4c65-a007-efea82848987",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T22:56:08.857170+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T22:56:08.857170+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Financials Common",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "fafcf",
+    "guide_title": "Implementing Common Features for Financials",
+    "chapter_title": "How can I determine which languages appear in the Translation Editor in Fusion Applications?",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/fafcf/how-can-i-determine-which-languages-appear-in-the-translation-in-fusion-applications.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "fafcf",
+    "financials",
+    "financials common",
+    "oracle_docs"
+  ],
+  "content": "Oracle Financials \u2014 Financials Common: Implementing Common Features for Financials. Chapter: How can I determine which languages appear in the Translation Editor in Fusion Applications?. Sections: . In Setup and Maintenance, go to the Manage Applications Core Administrator Profile Values task and search for the Translation Editor Languages (FND_TRANS_EDITOR_LANGS) profile option. For the Site level profile value, enter a comma-separated list with either the complete names of the languages or just the language codes specified on the Manage Languages page. For example, F for French and KO for Korean. Note: You can only specify languages available in the supported language pack. If you don't specify any value, all available language packs will appear in the translation editor. After the users' next sign in, the languages will be available as options for them while they're editing translated text.",
+  "chapter_title": "How can I determine which languages appear in the Translation Editor in Fusion Applications?",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/fafcf/how-can-i-determine-which-languages-appear-in-the-translation-in-fusion-applications.html",
+  "guide_title": "Implementing Common Features for Financials",
+  "product": "Financials Common",
+  "pillar": "Financials"
+}

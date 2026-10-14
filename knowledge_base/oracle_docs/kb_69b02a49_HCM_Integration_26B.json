@@ -1,0 +1,36 @@
+{
+  "kb_id": "69b02a49-9fc6-454e-9954-39c024a035b8",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T23:07:11.862361+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T23:07:11.862361+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "HCM Integration",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "fahdl",
+    "guide_title": "HCM Data Loader",
+    "chapter_title": "File Line Instructions and File Discriminators",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/fahdl/file-line-instructions-and-file-discriminators.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "fahdl",
+    "file discriminators",
+    "file line instructions",
+    "hcm",
+    "hcm integration",
+    "oracle_docs"
+  ],
+  "content": "Oracle HCM \u2014 HCM Integration: HCM Data Loader. Chapter: File Line Instructions and File Discriminators. Sections: File Line Instructions, File Discriminators. Each line in a data file begins with an instruction,\nand most lines include a file discriminator. This topic introduces\nthe available instructions and describes the file discriminators. File Line Instructions This table identifies the instructions that can appear\nin an HCM Data Loader data file. Instruction Line Type Description METADATA Definition Identifies the business-object component and the\nattributes of that component for which you're including values in\nthe data file MERGE Data Provides data to be merged in Oracle HCM Cloud DELETE Data Identifies a business-object component to be purged\nfrom Oracle HCM Cloud SET Control Overrides aspects of the default processing for a\nfile COMMENT Comment Adds a comment to the data file File Discriminators METADATA, MERGE, and DELETE lines must include a\nfile discriminator value, which identifies the business-object component\nto which the instruction applies. For example, the available file\ndiscriminators for the Job business object are shown in this table. Business-Object Component File Discriminator Job Job Job Valid Grade JobValidGrade Job Evaluation JobEvaluation Job Extra Information JobExtraInfo Job Legislative Extra Information JobLegislative The file discriminator appears immediately after\nthe instruction in a file line. HCM Data Loader templates for a business\nobject include the file discriminator for each of the object's components.\nThis example shows instructions, the file discriminator, attribute\nnames, and attribute values for the Job business object. METADATA|Job|EffectiveStartDate|EffectiveEndDate|SetCode|JobCode|Name\nMERGE|Job|1950/01/01|4712/12/31|COMMON|CFO|Chief Financial Officer\nMERGE|Job|1950/01/01|2013/01/01|COMMON|PM|Manager Projects\nMERGE|Job|2013/01/02|4712/12/31|COMMON|PM|Manager Projects MERGE|Job|1950/01/01|4712/12/31|COMMON|VP_OF_HR|VP Human Resources\nMERGE|Job|1950/01/01|4712/12/31|COMMON|PROG_MGR|Program Manager In this example: The instruction, METADATA or MERGE,\nappears at the start of the line. The discriminator on all lines\nis Job. Attribute names appear in the METADATA\nline after the Job discriminator and separated by the vertical bar\ncharacter (|). Attribute values appear in MERGE\nlines after the Job discriminator and separated by the vertical bar\ncharacter (|).",
+  "chapter_title": "File Line Instructions and File Discriminators",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/fahdl/file-line-instructions-and-file-discriminators.html",
+  "guide_title": "HCM Data Loader",
+  "product": "HCM Integration",
+  "pillar": "HCM"
+}

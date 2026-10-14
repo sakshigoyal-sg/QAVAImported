@@ -1,0 +1,37 @@
+{
+  "kb_id": "dcdfc838-95a3-478c-9155-10cbeec4db54",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T22:53:16.144221+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T22:53:16.144221+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Receivables",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "faofc",
+    "guide_title": "Using Receivables Credit to Cash",
+    "chapter_title": "Guidelines for Entering Invoice Lines",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/faofc/guidelines-for-entering-invoice-lines.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faofc",
+    "financials",
+    "inventory items",
+    "oracle_docs",
+    "receivables",
+    "tax inclusive amounts",
+    "unit price"
+  ],
+  "content": "Oracle Financials \u2014 Receivables: Using Receivables Credit to Cash. Chapter: Guidelines for Entering Invoice Lines. Sections: Inventory Items, Unit Price, Tax Inclusive Amounts, Updates to Tax Lines. Use invoice lines to enter the goods or services\nto bill the customer on an invoice. You can create invoice lines in\nthree ways: enter an inventory item; enter a memo line; or enter a\nfree text line description. Refer to these guidelines for entering and updating\ninvoice line information: Inventory Items Unit Price Tax Inclusive Amounts Updates to Tax Lines Inventory Items If you enter an inventory item, you can enter\na warehouse name to indicate the ship-from location for the item.\nIf AutoAccounting is based on standard lines, you can use the inventory\nitem and warehouse name to create accounting flexfield information.\nFor example, you use multiple inventory organizations and set up AutoAccounting\nto create the revenue account based on standard lines. AutoAccounting\nuses the item and warehouse that you enter here to create the product\nsegment of your revenue account. Unit Price Enter the unit price for the invoice line item.\nYou can enter a positive or a negative number. The default value for\nthe unit price is zero for tax and freight lines. If you enter a memo line item, the default unit price\nis the unit list price defined for the memo line. You can accept this\nprice or enter the actual selling price. If the currency of the invoice\nis different from the ledger currency, the formula for calculating\nthe default unit price is (Standard Price / Currency Conversion Rate). Tax Inclusive Amounts The choices in the Amount Includes Tax field indicate whether the amount\nfor this line includes the tax amounts. The default value is Use Tax\nRate, in which case the display of inclusive amounts depends on the\nsetting of the Inclusive Tax option\non the tax rate code for this line. You can change this setting if\nthe Allow Override option for\nthis tax rate code is enabled. If you change this setting, the line\namount is recalculated. Updates to Tax Lines You can change the tax rate code on the invoice\nif the Allow Override option for\nthis tax rate code is enabled. You can also manually create new tax\nlines, either to correct the tax rate or to reflect other changes\nto the invoice, such as including a tax exemption.",
+  "chapter_title": "Guidelines for Entering Invoice Lines",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/faofc/guidelines-for-entering-invoice-lines.html",
+  "guide_title": "Using Receivables Credit to Cash",
+  "product": "Receivables",
+  "pillar": "Financials"
+}

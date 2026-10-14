@@ -1,0 +1,36 @@
+{
+  "kb_id": "8ace240d-c131-4aff-ae0e-3cc5521c4b7c",
+  "entry_type": "oracle_docs_guide",
+  "created_at": "2026-10-11T23:12:50.887967+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T23:12:50.887967+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Succession Planning",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "fautr",
+    "guide_title": "Using Talent Review and Succession Management",
+    "guide_url": "https://docs.oracle.com/en/cloud/saas/talent-management/fautr/index.html",
+    "chapters_ingested": 15,
+    "source_type": "oracle_docs"
+  },
+  "keywords": [
+    "documentation",
+    "fautr",
+    "hcm",
+    "oracle_docs",
+    "succession planning"
+  ],
+  "summary": {
+    "guide_title": "Using Talent Review and Succession Management",
+    "product": "Succession Planning",
+    "pillar": "HCM",
+    "chapters_ingested": 15,
+    "topics_covered": "Talent Review Stakeholders; Worker Ratings; Talent Review Deep Links; Create Talent Review Template; Create a Meeting; Prepare Review Content; Conduct the Talent Review Meeting; Manage Notes and Tasks",
+    "guide_url": "https://docs.oracle.com/en/cloud/saas/talent-management/fautr/index.html"
+  }
+}

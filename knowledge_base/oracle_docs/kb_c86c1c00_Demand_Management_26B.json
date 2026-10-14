@@ -1,0 +1,37 @@
+{
+  "kb_id": "c86c1c00-5d9e-4d82-900e-1c7c559ddb1f",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T23:17:43.398827+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T23:17:43.398827+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Demand Management",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "fasdm",
+    "guide_title": "Using Demand Management",
+    "chapter_title": "Work with Page Layouts in Demand Management",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fasdm/work-with-page-layouts-in-demand-management.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "create a page layout",
+    "demand management",
+    "edit a page layout",
+    "fasdm",
+    "oracle_docs",
+    "predefined page layouts for demand management",
+    "scm"
+  ],
+  "content": "Oracle SCM \u2014 Demand Management: Using Demand Management. Chapter: Work with Page Layouts in Demand Management. Sections: Create a Page Layout, Edit a Page Layout, Predefined Page Layouts for Demand Management. In the Demand Management work area, you can create and edit page layouts. Create a Page Layout To create a page layout, follow these steps: In the Demand Management work area, open a demand plan. In the header, select Page Layout > Create . The Create Page Layout dialog box opens. Specify the following details: Enter the page layout name and description. Select Public to make the page layout accessible to all users, or select Private to restrict the page layout to yourself. In the Enable in Work Area field, select the check boxes for work areas other than Demand Management if you want the page layout to be accessible in them. Click Save and Close . The page layout is created with an empty pane. Click the Change drop-down button to select a pane layout (for example, Two Pane, Horizontal Split) for your page layout. To add content to a pane, click the Open drop-down button, and select the pane. The Open Table, Graph, or Tile Set dialog box opens. Select a table, graph, or tile set from the displayed list, and click OK . Add content to the other panes of the page layout. Click the Save Layout drop-down button. Edit a Page Layout You can edit a page layout that you own and save your changes using the Save Layout drop-down button in the header. You can't save your changes to a predefined page layout or a page layout that belongs to another user. If you must modify a predefined page layout or a page layout that belongs to another user, you can save it as a new page layout that belongs to you. To save your changes to a new page layout, click Save Layout > Save As . The Save Layout As dialog box opens, and you can specify the name, description, access, and work areas for the new page layout. In the Manage Page Layouts dialog box that's opened from the Page Layout field in the header, you can do the following: Change the name, description, work areas, and access for a page layout that you own. Change the work areas for a page layout that\u2019s owned by another user. Make a user-defined or predefined page layout the default one for the work area in which you're managing the page layout. Duplicate a user-defined or predefined page layout, and change the access and work areas for the copy. Delete a page layout that you own. Note: You can't delete the page layout if it's presently being used by the displayed demand plan. See which page layout is currently being used by the displayed demand plan. Add or remove tables, graphs, or tile sets in a page layout that you own. Move a table, graph, or tile set from one pane to another in a page layout that you own. To move a table, graph, or tile set, select it in the dialog box, click the Move drop-down button, and select the pane to which the object must be moved. Predefined Page Layouts for Demand Management The Demand Management work area has these predefined page layouts. Demand Plan Summary: This page layout provides infotiles for shipments history change comparisons, the shipments forecast mean absolute percentage e",
+  "chapter_title": "Work with Page Layouts in Demand Management",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fasdm/work-with-page-layouts-in-demand-management.html",
+  "guide_title": "Using Demand Management",
+  "product": "Demand Management",
+  "pillar": "SCM"
+}

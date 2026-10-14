@@ -1,0 +1,33 @@
+{
+  "kb_id": "160e72b3-3c11-4ae5-82fe-d3f29fd2f5f4",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T23:26:52.835876+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T23:26:52.835876+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Procurement",
+    "oracle_release": "26B",
+    "pillar": "Procurement",
+    "guide_code": "oapro",
+    "guide_title": "Implementing Procurement",
+    "chapter_title": "Get Started with Your Procurement Rapid Implementation",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/procurement/26b/oapro/get-started-with-your-procurement-rapid-implementation.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "oapro",
+    "oracle_docs",
+    "procurement"
+  ],
+  "content": "Oracle Procurement \u2014 Procurement: Implementing Procurement. Chapter: Get Started with Your Procurement Rapid Implementation. Sections: . Use the procurement rapid implementation task list to implement the Oracle Fusion Cloud Procurement offering if your organization has simple setup requirements. The task list reduces the number of tasks to those that are required or commonly used. You can use the procurement rapid implementation task list for many types of procurement offering configurations. For example, to implement a Procure to Pay process, or for standalone implementations of Oracle Sourcing or Oracle Supplier Qualification. Information covered in this topic includes: Creating a procurement rapid implementation\ntask list Using the tasks in the rapid implementation\ntask list To create a procurement rapid implementation task\nlist: In the Setup and Maintenance work\narea, click the Tasks tab and select Manage\nImplementation Projects . On the Implementation Projects\npage, in the Search Results section, click the Create icon. On the Create Implementation Project\npage, enter the basic information for the project, and then click Next . On the Create Implementation Project:\nSelect Offerings to Implement page, don't select an offering. Click Save and Open Project . On the Implement Project page,\nin the Task Lists and Tasks section, click the Select and Add icon. In the Select and Add: Task Lists\nand Tasks dialog box, search for and apply the Define Procurement Configuration for Rapid Implementation task list. Then click Done . On the Implementation Project page,\nexpand the Define Procurement Configuration for Rapid Implementation\nfolder. Review the included task lists\nand tasks. Remove task lists from the project\nfor any optional modules or features not in your implementation. You\ncan also remove or add individual tasks to meet the specific requirements\nof your implementation. This table lists and describes the main rapid implementation\ntask lists and tasks for setting up enterprise structures and common\nprocurement configuration. Task List or Task Name Description Define Enterprise Structure for Procurement Rapid\nImplementation Two versions of this task list are provided. One\nis for rapid implementations where the Purchasing optional module\nis included. The other is for implementations when Purchasing is excluded.\nSelect the one which applies for your implementation, and remove the\nversion which doesn't apply. In the version including Purchasing, you can use\nspreadsheet upload utilities for business units, legal entities, chart\nof accounts, banking structures, and more. Define Common Procurement Configuration for Rapid\nImplementation Use this task list for all rapid implementations.\nIt includes setup tasks used across all the Oracle Fusion Procurement\napplications. Use this task list to perform the following tasks,\nand more: Configure Basic Enterprise Structure\nfor Procurement Define Supplier Configuration for\nRapid Implementation Define Basic Catalogs for Procurement\nRapid Implementation Configure Basic Enterprise Structure for Procurement Use this task to run an automated process th",
+  "chapter_title": "Get Started with Your Procurement Rapid Implementation",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/procurement/26b/oapro/get-started-with-your-procurement-rapid-implementation.html",
+  "guide_title": "Implementing Procurement",
+  "product": "Procurement",
+  "pillar": "Procurement"
+}

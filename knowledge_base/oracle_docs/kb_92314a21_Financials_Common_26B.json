@@ -1,0 +1,34 @@
+{
+  "kb_id": "92314a21-5086-4053-8d53-1edd7c10c40b",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T22:56:10.058906+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T22:56:10.058906+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Financials Common",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "fafcf",
+    "guide_title": "Implementing Common Features for Financials",
+    "chapter_title": "How do I define whether the user image, name, or initials display in the global header?",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/fafcf/how-do-i-define-whether-the-user-image-name-or-initials-display.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "fafcf",
+    "financials",
+    "financials common",
+    "oracle_docs"
+  ],
+  "content": "Oracle Financials \u2014 Financials Common: Implementing Common Features for Financials. Chapter: How do I define whether the user image, name, or initials display in the global header?. Sections: . Set the User Image Display Enabled (FND_USER_PHOTO_ENABLED) profile option. If you select: Yes, then the user image is displayed\nin the global header only if the user uploaded a photo. Otherwise, the user's initials\nare displayed. By default, this profile option is set to Yes. No, then only the user name is\ndisplayed in the global header.",
+  "chapter_title": "How do I define whether the user image, name, or initials display in the global header?",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/fafcf/how-do-i-define-whether-the-user-image-name-or-initials-display.html",
+  "guide_title": "Implementing Common Features for Financials",
+  "product": "Financials Common",
+  "pillar": "Financials"
+}

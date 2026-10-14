@@ -1,0 +1,34 @@
+{
+  "kb_id": "fd6704f3-b452-493b-a85a-ed7eb9397828",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T23:16:41.369612+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T23:16:41.369612+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Manufacturing",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "faumf",
+    "guide_title": "Using Manufacturing",
+    "chapter_title": "Deactivate a Work Area",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faumf/deactivate-a-work-area.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faumf",
+    "manufacturing",
+    "oracle_docs",
+    "scm"
+  ],
+  "content": "Oracle SCM \u2014 Manufacturing: Using Manufacturing. Chapter: Deactivate a Work Area. Sections: . To deactivate a work area: In the Work Definition work area\n, on the Manage Work Areas page,\nclick the work area link that you want to deactivate. On the Edit Work Area page, you\ncan update the date in the Inactive On field to a future date. Click Save and Close . To use a deactivated work area, you must first reactivate\nit.",
+  "chapter_title": "Deactivate a Work Area",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faumf/deactivate-a-work-area.html",
+  "guide_title": "Using Manufacturing",
+  "product": "Manufacturing",
+  "pillar": "SCM"
+}

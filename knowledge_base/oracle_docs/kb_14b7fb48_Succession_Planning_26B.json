@@ -1,0 +1,37 @@
+{
+  "kb_id": "14b7fb48-0336-42ac-9567-2f011ae03681",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T23:12:15.592464+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T23:12:15.592464+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Succession Planning",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "fautr",
+    "guide_title": "Using Talent Review and Succession Management",
+    "chapter_title": "Talent Review",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/fautr/talent-review.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "fautr",
+    "hcm",
+    "oracle_docs",
+    "succession planning",
+    "talent review deep links",
+    "talent review stakeholders",
+    "worker ratings"
+  ],
+  "content": "Oracle HCM \u2014 Succession Planning: Using Talent Review and Succession Management. Chapter: Talent Review. Sections: Talent Review Stakeholders, Worker Ratings, Talent Review Deep Links. The talent review process involves\none or more talent review meetings. Its purpose is to evaluate workers\nwho are part of the review population, assess their strengths, and\naddress areas of risk for the organization. Use the Talent Review work area to create, edit,\nand conduct talent review meetings. Select My Client Groups > Talent Review to access this work area. Talent Review Stakeholders This image shows the stakeholders of a talent review\nmeeting. This table lists what facilitators and participants\ndo in a talent review meeting. Stakeholder Who They Are What They Can Do Comments Facilitators Human resource (HR) specialist\n(or other HR business partner) Organizational business leader Manage and conduct the meeting. Add development and performance\ngoals for the review population. Create tasks for the review population. Create notes about the meeting. Add workers in the talent review\nmeeting dashboard to talent pools and succession plans. Create talent pools and succession\nplans for the meeting. Goals created in a Talent Review\nmeeting are automatically assigned to the worker as an individual\ngoal. The worker or manager can view the goal in the worker's goal\npage. You track tasks to completion using\nthe Tasks page. Participants Line managers Review worker profile, performance,\ngoals, and compensation data before the meeting starts. Calibrate ratings of the review\npopulation. View worker data, such as competencies\nand degrees in the worker's person spotlight. You can review worker ratings for any level of the\norganization. For example, you can review workers in an organization\nas a single group. Or, you can filter workers by job, location, or\nother categories. Worker Ratings As a meeting participant, you can review the ratings\nof workers to understand worker strengths and weaknesses. You can\nview any of these ratings on the box chart matrix: Performance Potential Overall competencies Overall goals Impact of loss Risk of loss Talent score You can configure the box chart views and combine\nthe ratings to review data critical to your business process. You\ncan switch from one view to another and can rate the workers using\ndifferent criteria on the alternate view. Any rating updates from the meeting appear in the\nworker profile data. You can identify them as talent review ratings\nto distinguish them from other ratings, such those from a performance\nevaluation. Talent Review Deep Links You can use deep links to navigate directly\nto the Talent Review pages indicated in this table. Deep Link Navigates To Overview (HR_TALENT_REVIEW_OVERVIEW) Facilitator Talent Review Meetings page Overview (MGR_TALENT_REVIEW_OVERVIEW) Manager Talent Review Meetings page",
+  "chapter_title": "Talent Review",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/fautr/talent-review.html",
+  "guide_title": "Using Talent Review and Succession Management",
+  "product": "Succession Planning",
+  "pillar": "HCM"
+}

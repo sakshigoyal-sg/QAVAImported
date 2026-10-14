@@ -1,0 +1,33 @@
+{
+  "kb_id": "662ca45e-7212-4ec1-a34e-38b88e497e6c",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T23:27:14.220821+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T23:27:14.220821+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Procurement",
+    "oracle_release": "26B",
+    "pillar": "Procurement",
+    "guide_code": "oapro",
+    "guide_title": "Implementing Procurement",
+    "chapter_title": "When do I create or enable currencies?",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/procurement/26b/oapro/when-do-i-create-or-enable-currencies.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "oapro",
+    "oracle_docs",
+    "procurement"
+  ],
+  "content": "Oracle Procurement \u2014 Procurement: Implementing Procurement. Chapter: When do I create or enable currencies?. Sections: . Create or enable any currency for displaying\nmonetary amounts, assigning currency to ledgers, entering transactions,\nrecording balances, or for any reporting purpose. All currencies listed\nin the International Organization for Standardization (ISO) 4217 standard\nare supported. The default currency is set to United States Dollar\n(USD).",
+  "chapter_title": "When do I create or enable currencies?",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/procurement/26b/oapro/when-do-i-create-or-enable-currencies.html",
+  "guide_title": "Implementing Procurement",
+  "product": "Procurement",
+  "pillar": "Procurement"
+}

@@ -1,0 +1,34 @@
+{
+  "kb_id": "15a61694-bc2b-40d6-8e0a-ba22e9cc1bf6",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T23:09:42.677505+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T23:09:42.677505+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Performance Management",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faipm",
+    "guide_title": "Implementing Performance Management",
+    "chapter_title": "Overview of Define Worker Performance",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faipm/overview-of-define-worker-performance.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faipm",
+    "hcm",
+    "oracle_docs",
+    "performance management"
+  ],
+  "content": "Oracle HCM \u2014 Performance Management: Implementing Performance Management. Chapter: Overview of Define Worker Performance. Sections: . Use the Define Worker Performance activity\nto define and maintain the elements used to create performance document templates.\nApplication implementors and human resource (HR) specialists can use\nthese templates to create the performance documents used to rate workers. To create and manage performance documents, the performance management business activity requires that workers have a manager record. For both setup and maintenance tasks, implementors\nand HR specialists can: Create document types, sections,\nprocess flows, and roles to use in performance document templates. Create performance document templates to define the structure and task flow of performance documents. Create default content and target\nratings within performance templates and sections. Create and edit rating distributions\nto set the target percentages for worker overall performance ratings\nfor each rating level. Create and edit box labels for the\nPerformance and Potential matrix. Manage talent eligibility profiles\nand eligibility batch processes to specify eligibility for performance\ndocuments. Manage settings for email notifications\nthat the application sends to workers and managers to remind them\nof upcoming events and tasks. For setup tasks only, they can also: Configure profile options to specify\nthe: Default rating model for Oracle Fusion Performance\nManagement analytics and HR comparisons Number of years in the past and\nthe future for which to display performance documents to managers\nand workers based on the document end date Autosave interval to specify the\nnumber of minutes before the performance document saves automatically Manage descriptive flexfields to\nadd company-defined attributes to entities, and define validation\nand display properties for them. Manage performance value sets for\ndescriptive flexfields. Manage performance lookups, the\nlists of values that appear in Performance Management pages. Use the Setup and Maintenance work area to access the tasks in the Define Worker Performance task list. You can also use the Performance Management work area to access the maintenance tasks.",
+  "chapter_title": "Overview of Define Worker Performance",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faipm/overview-of-define-worker-performance.html",
+  "guide_title": "Implementing Performance Management",
+  "product": "Performance Management",
+  "pillar": "HCM"
+}

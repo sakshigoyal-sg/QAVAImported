@@ -1,0 +1,37 @@
+{
+  "kb_id": "7a5705d5-0822-4411-8793-ae63bf02821c",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T23:02:21.036599+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T23:02:21.036599+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Compensation",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faiwc",
+    "guide_title": "Implementing Compensation",
+    "chapter_title": "Eligibility Profiles",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faiwc/eligibility-profiles.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "compensation",
+    "defining eligibility criteria",
+    "faiwc",
+    "hcm",
+    "oracle_docs",
+    "planning and prerequisites",
+    "specifying profile type, usage, and assignment\nusage"
+  ],
+  "content": "Oracle HCM \u2014 Compensation: Implementing Compensation. Chapter: Eligibility Profiles. Sections: Planning and Prerequisites, Specifying Profile Type, Usage, and Assignment\nUsage, Defining Eligibility Criteria, Excluding from Eligibility, Assigning Sequence Numbers. Create eligibility profiles to define criteria that determine whether a person qualifies for objects that you associate the profile with. You can associate eligibility profiles with objects in various business processes. The following are key aspects of working with eligibility\nprofiles: Planning and prerequisites Specifying the profile type, usage,\nand assignment usage Defining eligibility criteria Excluding from eligibility Assigning sequence numbers Adding multiple criteria Viewing the criteria hierarchy Planning and Prerequisites Before you create an eligibility profile, consider\nthe following: If an eligibility profile uses any\nof the following to establish eligibility, you must create them before\nyou create the eligibility profile: Derived factors User-defined formulas User-defined criteria Consider whether to combine criteria\ninto one profile or create separate profiles depending on: Whether the object for which you're\ncreating eligibility accepts only one eligibility profile or more\nthan one Performance considerations Use names that identify the criteria\nbeing defined rather than the object with which the profile is associated,\nbecause eligibility profiles are reusable. Example:\nUse Age20-25+NonSmoker rather than Supplemental Life-Minimum Rate. Specifying Profile Type, Usage, and Assignment\nUsage This table describes the basic profile attributes\nthat you specify when you create an eligibility profile: Setting Description Profile Type Use only dependent profiles for Benefits plans or\nplan types when determining eligibility of participants' spouses,\nfamily members, or other individuals who qualify as dependents. All other profiles are participant profiles. Usage Determines the type of objects the participant profile\ncan be associated with, such as benefits offerings and rates,\ncompensation plans, checklist tasks, goal plans or mass goal assignments,\nor performance documents. Selecting Global makes the profile available to multiple business process usages. Assignment to Use Determines the assignment that the eligibility process\nevaluates for the person Select Specific assignment when the usage is Compensation or\nPerformance. Select a value that includes benefit relationship when the usage is Benefits.\nYou select this value to restrict eligibility evaluation to active\nassignments that are associated with the benefits relationship of\nthe person on a given date. If you select other values, then you might\nneed to include eligibility criteria to exclude inactive assignments. Select one of the following values\nfor all other usages, such as total compensation statements: Any assignment - enterprise Employee assignment only - enterprise Primary employee assignment only\n- enterprise Defining Eligibility Criteria Here's the list of eligibility criteria that\nyou can use to configure benefit offerings: Category Description Personal Gender Person Type Disabled Uses Tobacco Service Areas Home Location Postal Code Ranges Leave of Absence Termination Reason",
+  "chapter_title": "Eligibility Profiles",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faiwc/eligibility-profiles.html",
+  "guide_title": "Implementing Compensation",
+  "product": "Compensation",
+  "pillar": "HCM"
+}

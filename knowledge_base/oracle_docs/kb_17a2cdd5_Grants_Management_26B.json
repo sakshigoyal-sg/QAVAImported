@@ -1,0 +1,34 @@
+{
+  "kb_id": "17a2cdd5-89b4-431b-8a0a-32ea4855284f",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T23:30:00.855182+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T23:30:00.855182+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Grants Management",
+    "oracle_release": "26B",
+    "pillar": "Projects",
+    "guide_code": "faugr",
+    "guide_title": "Using Grants Management",
+    "chapter_title": "Considerations for Creating an Award",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/faugr/considerations-for-creating-an-award.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faugr",
+    "grants management",
+    "oracle_docs",
+    "projects"
+  ],
+  "content": "Oracle Projects \u2014 Grants Management: Using Grants Management. Chapter: Considerations for Creating an Award. Sections: . Here are a few points to keep in mind while\nspecifying the award details when creating an award: Select the contract type only if\nthe award template doesn't specify a contract type. If the award template\nspecifies a contract type, then the award created from that template\nis associated with the contract type. If the contract type is set\nto auto numbering, then the Number field isn't displayed. You can also select a person who's active in HCM after the award start date as the principal investigator, only one principal investigator for a given period. To search and select a principal investigator with a future effective start date, click Search in the Principal Investigator list and select the Include people with future-dated effective start dates checkbox in the Search and Select: Principal Investigator page. If the award template and the sponsor don't use LOC billing, you can set the Federal Invoice Format to SF 270. Here are a few points to keep in mind when you create\nthe project and budget for an award: You can create and associate a\nproject to an award irrespective of whether the project is enabled\nor not enabled for budgetary control. Only those sponsored projects for which the Enable sponsored projects checkbox is selected in the Edit project Type setup page are available for selection when associating a project to an award. When associating a project to an\naward, ensure that the business unit of the project and the award\nis the same. When associating a project to an award, ensure that the currency of the project matches the currency of the award. You can associate nonbillable projects only to an internal funding source. Quick entries aren't supported while creating a project from an award.",
+  "chapter_title": "Considerations for Creating an Award",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/faugr/considerations-for-creating-an-award.html",
+  "guide_title": "Using Grants Management",
+  "product": "Grants Management",
+  "pillar": "Projects"
+}

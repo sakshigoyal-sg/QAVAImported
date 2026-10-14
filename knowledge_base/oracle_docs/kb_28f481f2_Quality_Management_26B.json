@@ -1,0 +1,36 @@
+{
+  "kb_id": "28f481f2-24d1-41a4-b349-32c7d7f48531",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T23:20:08.506606+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T23:20:08.506606+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Quality Management",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "fauqm",
+    "guide_title": "Using Quality Management",
+    "chapter_title": "Overview of Quality Management",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fauqm/overview-of-quality-management.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "fauqm",
+    "oracle_docs",
+    "quality inspection management",
+    "quality issue and action management",
+    "quality management",
+    "scm"
+  ],
+  "content": "Oracle SCM \u2014 Quality Management: Using Quality Management. Chapter: Overview of Quality Management. Sections: Quality Inspection Management, Quality Issue and Action Management. Oracle's Quality Management provides a unified platform for enabling quality visibility, collaboration, and execution. The key focus of Quality Management is to: Facilitate inspections at critical\npoints throughout supply chain execution Guide users through the quality\nissue resolution and corrective action process Provide quality teams with enterprise\nlevel quality control and closed-loop quality management The four key steps in Quality Management are: Define,\nIdentify, Analyze, and Correct. The Define and Identify tasks together\nconstitute Quality Inspection Management, while the Analyze and Correct\ntasks together constitute Quality Issues and Actions Management. Quality Inspection Management Quality Inspection Management enables you to: Define quality requirements for\nboth materials and resources, which has been implemented through the\ndefinition of: Inspection Levels for Receiving Inspection Characteristics Work in Process Inspection Plans Receiving Inspection Plans Inventory Inspection Plans Resource Inspection Plans Allow users to perform inspections\nat key points in the supply process In-line Work in Process Inspections In-line Receiving Inspections Ad-hoc Inventory Inspections Ad-hoc Resource Inspections Ad-hoc Work in Process Inspections Allow users to analyze the results of inspections to identify failures or non-conformances. Infolets for Work in process Inspection Failures and Receiving Inspection Failures are available out of the box, and OTBI is available for ad-hoc reporting. You can quickly access different quality inspection management pages from the Supply Chain Execution page itself by clicking the links listed in Quick Actions. You can also use the Ask Oracle search to filter and directly navigate to the quality inspection management pages. Quality Issue and Action Management Quality Issue and Action Management is a part of\nProduct Management Cloud that integrates with other Oracle Fusion\napplications to help you achieve closed loop quality. Primarily, it\nhelps you: Identify non-conforming products and resources during the supply, manufacturing, storage, development, and shipping stages of a product lifecycle. Link quality issues to corrective\nactions to change orders. View issues and actions. Use the Quality Management landing page to view key quality metrics displayed in infolets, related to quality issues, quality actions, inspection plans, and inspection results, depending on your access privileges. Use this page to view issues and actions that are assigned to you. Unassigned issues are summarized in an infolet. A user can assign it to another user by changing the Assignee. Note: If you with admin privileges have enabled the \"Redwood Quality management Landing Page Enabled\" profile option under the Manage Administrator Profile Values task, you will see the Quality Management landing page in Redwood style. You can search for quality events or inspections\ndata on the landing page, depending on your job role. When you access ",
+  "chapter_title": "Overview of Quality Management",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fauqm/overview-of-quality-management.html",
+  "guide_title": "Using Quality Management",
+  "product": "Quality Management",
+  "pillar": "SCM"
+}

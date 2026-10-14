@@ -1,0 +1,34 @@
+{
+  "kb_id": "d8a067ca-34f2-4f13-88f1-4b740990136e",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T23:31:59.940189+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T23:31:59.940189+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Project Management",
+    "oracle_release": "26B",
+    "pillar": "Projects",
+    "guide_code": "fapfm",
+    "guide_title": "Getting Started with Your Project Management Implementation",
+    "chapter_title": "Overview of Organization Structures for Project Financial Management",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/fapfm/overview-of-organization-structures-for-project-financial.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "fapfm",
+    "oracle_docs",
+    "project management",
+    "projects"
+  ],
+  "content": "Oracle Projects \u2014 Project Management: Getting Started with Your Project Management Implementation. Chapter: Overview of Organization Structures for Project Financial Management. Sections: . In the Define Organization Structures for Project Financial Management activity, you configure business units for controlling transactions and workforce structures for managing the enterprise. For business units, you perform setup steps such as creating and managing business units, generating data roles, provisioning users with data roles, and assigning reference data to business units. For workforce structures, you perform setup steps such as creating and managing organizations, assigning workers to organizations, creating and managing hierarchies for the departments, and creating jobs. This table lists the tasks and task lists that the\nsetup tasks in the Define Organization Structures for Project Financial\nManagement activity are grouped into. Task or Task List Description Define Business Units for Project Financial Management Access your business units, and specify units and\nattributes relevant to Project Financial Management applications.\nCreate and maintain information on units of an enterprise to allow\nfor flexible implementation, to provide a consistent entity for controlling\nand reporting on transactions, and to be an anchor for the sharing\nof sets of reference data across applications. Manage Business Unit Create and maintain information on units of an enterprise\nto allow for flexible implementation, to provide a consistent entity\nfor controlling and reporting on transactions, and to be an anchor\nfor the sharing of reference data sets across applications. Verify Data Role Generation for Business Unit Generate data roles or verify the data roles if already\ngenerated. Provision Roles to Implementation Users for Business\nUnit Provision implementation users with job or data roles,\nsuch as Application Implementation Consultant, IT Security Manager,\nor Application Administrator for a product family. Assign Business Unit Business Function Assign business functions to be performed by a business\nunit, such as customer invoicing and order capture. Verify Data Role Generation for Business Unit Business\nFunction Generate data roles or verify the data roles if already\ngenerated. Provision Roles to Implementation Users for Business\nUnit Business Function Provision implementation users with job or data roles,\nsuch as Application Implementation Consultant, IT Security Manager,\nor Application Administrator for a product family. Manage Business Unit Set Assignment Assign reference data, which represents business\nrules and policies, to business units. Define Workforce Structures for Project Financial\nManagement Configure structures to represent the management\nand operating requirements of the enterprise. Define the structures\nto support and represent workers using jobs, positions, and grades. Manage Divisions Create and manage the organizations that represent\nlines of business in the enterprise. Manage Departments Create and manage the organizations to which workers\ncan be assigned. Manage Department Trees Create and manage hierarchies for departments to\nv",
+  "chapter_title": "Overview of Organization Structures for Project Financial Management",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/fapfm/overview-of-organization-structures-for-project-financial.html",
+  "guide_title": "Getting Started with Your Project Management Implementation",
+  "product": "Project Management",
+  "pillar": "Projects"
+}

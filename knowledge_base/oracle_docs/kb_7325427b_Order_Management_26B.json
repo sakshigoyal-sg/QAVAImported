@@ -1,0 +1,34 @@
+{
+  "kb_id": "7325427b-e3dc-47c6-910d-9d3d97c90268",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T23:16:01.918382+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T23:16:01.918382+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Order Management",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "faiom",
+    "guide_title": "Implementing Order Management",
+    "chapter_title": "Roadmap to Set Up Order-to-Cash",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faiom/roadmap-for-setting-up-order-to-cash.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faiom",
+    "oracle_docs",
+    "order management",
+    "scm"
+  ],
+  "content": "Oracle SCM \u2014 Order Management: Implementing Order Management. Chapter: Roadmap to Set Up Order-to-Cash. Sections: . Use this road map as the high-level procedure\nyou use to implement order-to-cash. Do the tasks that this topic references\nin the same sequence that the topic displays them. Steps after step 3 primarily reference\ntasks in the Orders functional area. Do each of these tasks depending\non your business requirements. To do a task, click each one in\nthe Orders area. If the Orders area doesn't display a task, then search\nfor it in the Search Tasks field. The set up you do depends on your\nbusiness requirements. You typically do most or all of the tasks that\nintegrate Order Management. Other tasks depend on your requirements,\nsuch as tasks that control order status, constrain changes, or modify\nan orchestration process. Use the Details column to get help with the task. The Prepare column describes what\nyou do to prepare for implementation. Do this set up before you administer\norder-to-cash. It will help to avoid interruption and downtime during\nadministration. Use the Prepare column to check off preparation work\nas you finish it. To monitor progress, add a check\nmark to the Done column when you finish each functional area or task. Learn how implement drop ship. For details, see Overview of Drop Ship in Order Management . Implement order-to-cash: For details, see Prepare to Set Up Order-to-Cash . It contains details that help to make the implementation go smoothly. Go to the Setup and Maintenance work area, then select the Order Management offering. Use the Order Management offering to automate order fulfillment and process your sales orders so they're timely, complete, and accurate. Set up these functional areas: Functional Area Done Initial Users _____ Enterprise Profile _____ Organization Structures _____ Users and Security _____ Items _____ Catalogs _____ Customers _____ To get the complete list of functional areas and features, use the Associated Features report when you plan your implementation. These areas reference common tasks. A typical implementation requires that you complete most or all common tasks. Learn how to set them up. For details, see Implementing Common Features for Oracle SCM . This topic assumes you will modify the predefined implementation that's available through Setup. For details about setting up a new implementation, see Points to Consider When Implementing Order-to-Cash. For details about how to manage the opt-in and set up offerings, see Using Functional Setup Manager . In the Functional Areas list, click Orders . In the Orders area, click Required Tasks > All Tasks Integrate Order Management: Task Details Prepare Manage Web Service Details Integrate Order Management with Source Systems _____Gained access to the administrator privilege\nand administrator role so we can use Oracle Wallet Manager. Manage Trading Community Source Systems Manage Upstream and Fulfillment Source Systems Manage External Interface Web Service Details Integrate Order Management with Source Systems _____Located the time zone where the server that\nthe sou",
+  "chapter_title": "Roadmap to Set Up Order-to-Cash",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faiom/roadmap-for-setting-up-order-to-cash.html",
+  "guide_title": "Implementing Order Management",
+  "product": "Order Management",
+  "pillar": "SCM"
+}

@@ -1,0 +1,37 @@
+{
+  "kb_id": "69997100-86f4-4bfa-a1af-0e2aa22476e7",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T23:03:26.577959+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T23:03:26.577959+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Payroll",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faigp",
+    "guide_title": "Implementing Global Payroll",
+    "chapter_title": "Setup Tasks for Implementing Global Payroll ",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faigp/setup-tasks-for-implementing-global-payroll.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faigp",
+    "hcm",
+    "oracle_docs",
+    "other document references",
+    "payroll",
+    "security reference",
+    "workforce deployment offering"
+  ],
+  "content": "Oracle HCM \u2014 Payroll: Implementing Global Payroll. Chapter: Setup Tasks for Implementing Global Payroll . Sections: Security Reference, Workforce Deployment Offering, Other Document References. Use to understand options and determine the sequence of tasks to implement global payroll. To implement the Oracle Fusion Global Payroll application, sign-in as a user with Application Implementation Consultant or Payroll Implementor role and opt into the offerings applicable to your business requirements. Before you begin implementing Global Payroll, you must complete: Initial application setup. Implementation of Global Human Resources and the requisite HR setup tasks for implementing and processing payroll. For more information, refer to the Implementing Global Human Resources guide. Security Reference The tasks that people can do and the data that they can see depend on their roles, duties, and privileges. For information about these factors, see these two guides: Securing HCM Securing Reference for HCM Workforce Deployment Offering Use this offering to set up enterprise structures, legal entities, and organizations to create and maintain information related to people, employment, work structures, and statutory requirements. The offering also includes tasks for defining payroll business objects required for processing and costing payroll, processing payments, and generating statutory reports. This table lists the setup tasks required to implement the Global Payroll application. Perform all of these tasks from the Setup and Maintenance work area.Use My Enterprise on the Home page to navigate to Setup and Maintenance. Most of these tasks are under the Workforce Deployment offering unless otherwise specified in the first column of this table. Setup Tasks for Implementing Global Payroll Implementation Tasks List Task Name What you must do Where to Find Information Prerequisite Tasks for Payroll Setup Setup and Maintenance Create an Implementation Project Create an implementation project and select the enabled Workforce Deployment offering to generate the initial list of setup tasks required to implement the Global Payroll application. How You Use Implementation Projects to Manage Setup Manage Setup Using Implementation Projects Offering: Customer Data Management Functional Area: Application Extensions Manage Territories If you're unable to find a specific country in the Manage Geographies page, create the country. Use this country to set up your organization and other setup tasks. Use the territory code and name to verify geographies, create legal addresses, and select the country extension. Create Countries Select Default Currency On the Manage Territories page, select the default currency for the country. This is the currency in which balances are accumulated for this legislation. Manage Currencies Define Common Applications Configuration/Define Geographies for HCM Manage Geographies Use the territory code to verify predefined geographies and load any additionally required local geographies. You can import Oracle-licensed data from Loqate, for those countries where the data is available. Geographies for HCM Define Common Applications Configurati",
+  "chapter_title": "Setup Tasks for Implementing Global Payroll ",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faigp/setup-tasks-for-implementing-global-payroll.html",
+  "guide_title": "Implementing Global Payroll",
+  "product": "Payroll",
+  "pillar": "HCM"
+}

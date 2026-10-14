@@ -1,0 +1,35 @@
+{
+  "kb_id": "c00be530-39b0-4187-acb0-7ed14fe2b2ed",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T23:05:08.336640+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T23:05:08.336640+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Time and Labor",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faitl",
+    "guide_title": "Implementing Time and Labor",
+    "chapter_title": "Time Processing Setup and Maintenance Tasks",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faitl/time-processing-setup-and-maintenance-tasks.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faitl",
+    "hcm",
+    "oracle_docs",
+    "security reference",
+    "time and labor"
+  ],
+  "content": "Oracle HCM \u2014 Time and Labor: Implementing Time and Labor. Chapter: Time Processing Setup and Maintenance Tasks. Sections: Security Reference. Individuals can report time using time cards, third-party time collection devices, and Web Clock. Line managers manage time cards and changes requests, as do time and labor managers. Time and labor managers can also generate time using various processes. Here's the high-level processing that happens for\ntime reported with Web Clock and third-party devices: The import process validates event-related time data and creates or completes time entries. Time and labor managers resolve any badge and time entry exceptions identified during this validation. Here's the high-level processing that happens for\nall time reporting and management methods: Time entry rules that validate reported time run when people save time cards and submit them. Managers resolve any time entry exceptions identified during this validation. Calculation rules run using the time data validated by the time entry rules. Time consumer validation runs for the relevant calculated time data. Time consumer administrators transfer time data for further processing, such as payroll and project costing. Retroactive changes to people's data can require recalculation and transfer of time card data. Examples of retroactive changes are changes to the payroll relationship or overtime period. Configure time processing that supports your policies by completing these configuration tasks, in the order listed. All these tasks are in the Setup and Maintenance work area, Workforce Deployment offering, Time and Labor functional area. Task Description Recommended Help Repeating Time Periods Create repeating time periods, such as weekly from Monday to Sunday, to use with time cards, approvals, accrual processing, overtime, and balances. You can use the delivered periods or create your own, as appropriate. Repeating Time Periods Workforce Management Value Sets Optionally review the delivered value sets that people can use when creating time categories and rule templates. Create more value sets as needed. Overview of Value Sets Workforce Management Lookups Add reasons for audited time changes from time collection devices. Also add reasons for exceptions for incomplete or in error data. Add more time rule classifications, as appropriate. And add your suppliers and supplier events for time collection devices so that people can create time device event mappings. Overview of Workforce Management Lookups Time Categories Identify the time entries to use in time rules, summaries, analytics, and transfers according to your time processing policies. Delivered time categories include All Absence Entries, All Payroll Entries, and All Project Entries. Time Categories Best Practices for Creating Time Processing Objects How Many Time Categories and Consumer Sets to Create Time Consumer Sets Enable informational workflow for everyone linked to the time consumer set, for these processes: Mass submit and approve time cards Generate time cards Generate time entries Generate time cards from time collection devices Specify for e",
+  "chapter_title": "Time Processing Setup and Maintenance Tasks",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faitl/time-processing-setup-and-maintenance-tasks.html",
+  "guide_title": "Implementing Time and Labor",
+  "product": "Time and Labor",
+  "pillar": "HCM"
+}

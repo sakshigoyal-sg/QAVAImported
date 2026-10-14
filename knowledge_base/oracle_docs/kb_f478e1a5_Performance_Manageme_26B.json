@@ -1,0 +1,37 @@
+{
+  "kb_id": "f478e1a5-19bb-4a5d-9cd7-28d7d42b4ab4",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T23:09:32.076403+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T23:09:32.076403+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Performance Management",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faipm",
+    "guide_title": "Implementing Performance Management",
+    "chapter_title": "Guide Structure",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faipm/guide-structure.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faipm",
+    "hcm",
+    "introduction",
+    "oracle_docs",
+    "performance management",
+    "personalization",
+    "questionnaires"
+  ],
+  "content": "Oracle HCM \u2014 Performance Management: Implementing Performance Management. Chapter: Guide Structure. Sections: Introduction, Personalization, Questionnaires, Performance Management Settings, Performance Management Application Implementation. This topic gives a summary of each chapter\nand describes where to find additional information for the tasks in\nthe Worker Performance functional area. The primary features of the Workforce Development\noffering are explained in this guide. For the full list of functional\nareas and features in this offering, use the Associated Features report\nthat you review when you plan the implementation of your offering.\nThis topic describes the contents of each chapter included in the\nfollowing sections of the guide: Introduction Questionnaires Performance Management Settings Performance Management Application\nImplementation Introduction This table provides the chapter details. Chapter Title Contents 2 Overview and Integrations An overview of the Performance Management implementation\nand description of how it integrates with other applications. Personalization This table provides the chapter details. Chapter Title Contents 3 Personalization Using Transaction Design Studio Using Transaction Design Studio to hide or include\nfields in performance pages. Questionnaires This table provides the chapter details. Chapter Title Contents 4 Questionnaires Creating questionnaire templates, questionnaires,\nand questions to use in the Manage Participant\nFeedback task in a performance evaluation. Performance Management Settings This table provides the chapter details. Chapter Title Task Contents 5 Descriptive Flexfields Performance Descriptive Flexfields Describes the available flexfields for Performance\nManagement and where they're used. 6 Profile Options Performance Profile Option Values Describes how to configure the profile options for\nPerformance Management and the effects of the settings. Performance Management Application Implementation This table provides the chapter details. Chapter Title Contents 7 Performance Roles Creating roles that can access performance documents\nto provide feedback and enter ratings and comments about a worker. 8 Matrix Management Configuring roles, process flows, and performance\ntemplates to use matrix management. 9 Eligibility Profiles Creating eligibility profiles to restrict availability\nof performance documents to a specific population based on criteria\nyou set up. 10 Eligibility Batch Process Describes how to run the eligibility batch process\nto determine which performance documents a population of workers is\neligible to use for their performance evaluation. 11 Performance Process Flows Configuring process flows to determine the tasks,\nand their sequence, used by the performance template for performance\nevaluations. 12 Performance Template Sections Configuring sections that are required for the tasks\nin the process flow, including section type, calculation rules and\nrating models used in the sections, weighting, and adding content\nitems. 13 Review Periods Create review periods to link performance management\nand goal management business objects to measure and achieve results\nwithin the review period time line. 14 Performance Document Typ",
+  "chapter_title": "Guide Structure",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faipm/guide-structure.html",
+  "guide_title": "Implementing Performance Management",
+  "product": "Performance Management",
+  "pillar": "HCM"
+}

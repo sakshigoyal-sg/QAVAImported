@@ -1,0 +1,34 @@
+{
+  "kb_id": "fb87337e-8c2e-4dc9-ab04-09dafc95cd58",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T22:53:14.943954+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T22:53:14.943954+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Receivables",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "faofc",
+    "guide_title": "Using Receivables Credit to Cash",
+    "chapter_title": "Invoice Distributions",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/faofc/invoice-distributions.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faofc",
+    "financials",
+    "oracle_docs",
+    "receivables"
+  ],
+  "content": "Oracle Financials \u2014 Receivables: Using Receivables Credit to Cash. Chapter: Invoice Distributions. Sections: . Invoice distributions are the default revenue account assignments on each invoice line. The AutoAccounting process derives the default revenue accounts after invoice entry. You can review or update the distributions for an invoice in the Edit Distributions window. The default accounting that AutoAccounting creates is considered interim accounting only. Use the Create Receivables Accounting process to actually create accounting entries in subledger accounting. Receivables uses predefined setup in subledger accounting so that the Create Receivables Accounting process accepts the default accounts that AutoAccounting derives without change. If you're reviewing distributions for an invoice that\nuses a revenue scheduling rule, you must run Revenue Recognition before\nyou can review and update accounting distributions. The revenue scheduling\nrule recognizes revenue over multiple general ledger periods. If the invoice is a project-related invoice, then\nno distribution information is displayed. One or more rows can refer to the same transaction\nline, depending on the distributions. You can change the transaction\naccount assigned to each distribution, but you can't create new lines\nor delete existing lines. If you change a row that has already posted\nto general ledger, Receivables doesn't alter the posted entry, but\ninstead creates adjustments through additional accounting entries. The default percent amount of each invoice line assigned\nto a transaction account is 100 percent, unless AutoAccounting is\nbased on salesperson and the salesperson assignment is split. In this\ncase, the field reflects the split and you can either accept this\npercentage or enter another one.",
+  "chapter_title": "Invoice Distributions",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/faofc/invoice-distributions.html",
+  "guide_title": "Using Receivables Credit to Cash",
+  "product": "Receivables",
+  "pillar": "Financials"
+}

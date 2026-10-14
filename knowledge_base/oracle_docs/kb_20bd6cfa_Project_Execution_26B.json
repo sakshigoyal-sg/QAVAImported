@@ -1,0 +1,34 @@
+{
+  "kb_id": "20bd6cfa-5808-4c15-9ceb-8eadfb34df3d",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T23:31:34.000208+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T23:31:34.000208+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Project Execution",
+    "oracle_release": "26B",
+    "pillar": "Projects",
+    "guide_code": "oapex",
+    "guide_title": "Implementing Project Execution Management",
+    "chapter_title": "Project Enterprise Expense Resources",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/oapex/project-enterprise-expense-resources.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "oapex",
+    "oracle_docs",
+    "project execution",
+    "projects"
+  ],
+  "content": "Oracle Projects \u2014 Project Execution: Implementing Project Execution Management. Chapter: Project Enterprise Expense Resources. Sections: . A project enterprise expense resource is\na resource that you can use to manage expense resources and assign\nthem to projects or tasks. You can: Use predefined project enterprise\nresource expense type options Create your own expense resource\ntype Create from existing expenditure\ntype resources in Project Foundation",
+  "chapter_title": "Project Enterprise Expense Resources",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/oapex/project-enterprise-expense-resources.html",
+  "guide_title": "Implementing Project Execution Management",
+  "product": "Project Execution",
+  "pillar": "Projects"
+}

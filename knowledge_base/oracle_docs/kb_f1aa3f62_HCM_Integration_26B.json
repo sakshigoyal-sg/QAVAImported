@@ -1,0 +1,34 @@
+{
+  "kb_id": "f1aa3f62-ed31-40e0-9bfc-13c8872f2f3a",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T23:07:23.737570+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T23:07:23.737570+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "HCM Integration",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "fahex",
+    "guide_title": "HCM Extracts",
+    "chapter_title": "HCM Extract Types",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/fahex/hcm-extract-types.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "fahex",
+    "hcm",
+    "hcm integration",
+    "oracle_docs"
+  ],
+  "content": "Oracle HCM \u2014 HCM Integration: HCM Extracts. Chapter: HCM Extract Types. Sections: . The type of extract you select decide the purpose of the extract. It also decide the parameters that are automatically generated. For example, if you select the Payroll Interface extract type, then the application creates a changes only parameter, and the other parameters. You can select the extract type on the Extract Definitions page. This table lists the different extract types and\nwhy you select them. Extract Type Purpose Archive Retrieval Use for reports based on permanently archived data, for example, payslip. Benefit Carrier Use for providing data to third party benefits service providers. Full Profile Use for complete employee and payroll data archives. HR Archive Use for all HR archives. Large Object Use for all large data objects. Recruiting Archive Use for all recruiting archives. Payroll Interface Use for providing data to third party payroll service\nproviders. Other Payroll Archive Use for all payroll archives.",
+  "chapter_title": "HCM Extract Types",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/fahex/hcm-extract-types.html",
+  "guide_title": "HCM Extracts",
+  "product": "HCM Integration",
+  "pillar": "HCM"
+}

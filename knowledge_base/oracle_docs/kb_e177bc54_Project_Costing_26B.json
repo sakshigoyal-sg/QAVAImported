@@ -1,0 +1,36 @@
+{
+  "kb_id": "e177bc54-c671-4e3f-9d4f-e1fdf46b1d80",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T23:27:39.300964+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T23:27:39.300964+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Project Costing",
+    "oracle_release": "26B",
+    "pillar": "Projects",
+    "guide_code": "oapjc",
+    "guide_title": "Using Project Costing",
+    "chapter_title": "How Project Costs are Imported",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/oapjc/how-project-costs-are-imported.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "how transactions are imported",
+    "oapjc",
+    "oracle_docs",
+    "project costing",
+    "projects",
+    "settings that affect transactions import"
+  ],
+  "content": "Oracle Projects \u2014 Project Costing: Using Project Costing. Chapter: How Project Costs are Imported. Sections: Settings That Affect Transactions Import, How Transactions Are Imported. Collect and import all types of project costs\nfrom Oracle Fusion and third-party applications. During this process\nyou can validate transactions to reduce corrections and rework. Before\nyou import the transactions, you can review the exceptions and correct\nthe errors. Settings That Affect Transactions Import Setup options in the transaction document and document\nentry specify how cost transactions are imported and processed. How Transactions Are Imported You create, validate, and transfer the transactions\nto the Oracle Fusion Project Costing interface as specified in the\nfollowing table. Transactions Type Creating Transactions Validating Transactions Importing Transactions Oracle Fusion Project Costing Uncosted labor transactions Uncosted nonlabor transactions Initially only in Excel templates. You can later edit or add transactions in the Manage\nUnreleased Costs page. Validation is compulsory and is performed automatically\nduring transaction entry. Click the Export button in the Excel spreadsheet to export, and optionally, process transactions. Third-Party Application Uncosted labor transactions Uncosted nonlabor transactions Costed or accounted labor or nonlabor\ntransactions Web services, ADFdi Excel spreadsheets, or Oracle\nCloud templates. You can also create transactions in the Manage Unprocessed\nCosts page. If you're using the ADFdi Excel, optionally validate\ntransactions during export. Validation is optional when you enter or export transactions\nbut is always performed when you run the Import\nCosts process. Methods to import: For ADFdi Excel, click the Export button on the Excel spreadsheet to\nexport, and optionally, process transactions. Use web services to transfer transactions\nto the Oracle Fusion Project Costing interface. For Oracle Cloud, use the Load Interface\nFile for Import process. Other Oracle Fusion Applications Source applications Validation is compulsory. The Import Costs process revalidates the cost transactions\nthat you import if the Revalidate during\nimport option is enabled at the transaction source document\nlevel. This option is available for the following transaction sources: Oracle Fusion Payables Oracle Fusion Cost Management Oracle Fusion Time and Labor Use the Import Costs process. If you are using Labor Schedules to distribute payroll costs, see Import Payroll Costs . All transactions are validated but at different points,\nfor example, transaction entry, transfer, or processing. If you're\nexporting transactions from ADFdi Excel spreadsheets, you can release\nthe transactions directly from the spreadsheet by selecting the Process Costs option. Costs are submitted\nfor the Import Costs process avoiding\nthe need to do it from the application. The Process Costs option isn't available in the Excel template when the transaction source document requires expenditure batch approval. You can review expenditure batches in the Manage Expenditure Batches page and submit them for processing. If the transaction source document doesn",
+  "chapter_title": "How Project Costs are Imported",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/oapjc/how-project-costs-are-imported.html",
+  "guide_title": "Using Project Costing",
+  "product": "Project Costing",
+  "pillar": "Projects"
+}

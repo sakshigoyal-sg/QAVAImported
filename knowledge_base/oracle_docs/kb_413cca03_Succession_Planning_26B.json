@@ -1,0 +1,36 @@
+{
+  "kb_id": "413cca03-6c50-47d6-b448-dc0cd3cd15e2",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T23:12:53.754200+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T23:12:53.754200+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Succession Planning",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "fatrs",
+    "guide_title": "Implementing Talent Review and Succession Management",
+    "chapter_title": "Overview of Implementing Talent Review and Succession Management",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/fatrs/overview-of-implementing-talent-review-and-succession-management.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "fatrs",
+    "hcm",
+    "oracle_docs",
+    "prerequisites",
+    "succession planning",
+    "workforce development offering"
+  ],
+  "content": "Oracle HCM \u2014 Succession Planning: Implementing Talent Review and Succession Management. Chapter: Overview of Implementing Talent Review and Succession Management. Sections: Prerequisites, Workforce Development Offering. This guide explains the setup and implementation tasks of Oracle Fusion Cloud Talent Review and Succession Management. Using the tasks described in this guide, you can do these configurations: Configure Talent Review settings Create Talent Review templates Manage potential assessments Set up talent review meetings Configure Succession Management\nlookups Oracle Talent Review and Succession Management is part of the Workforce Development offering of Oracle Fusion Cloud Human Capital Management. To start an implementation of Oracle Fusion Cloud Human Capital Management, you need to opt into the offerings applicable to your business requirements. See the Oracle Fusion Cloud Applications: Using Functional Setup Manager guide to manage the opt-in and setup of your offerings. This topic provides these information: Prerequisite tasks and pertinent information about implementing Oracle Fusion Cloud Talent Review and Succession Management Information about the Talent Review and Succession Management functional areas of the Workforce Development offering Prerequisites Before setting up Oracle Talent Review and Succession Management, you must implement one of these bases: HCM Base Talent Management Base You're also required to configure other applications and elements. The table lists sources of information, including guides and help topics, and a description of what they contain, to help you set up the configuration that fits your business needs and processes. Source Contents Oracle Fusion Cloud Talent Management: Implementing Talent Management Base Describes user and role synchronization, implementation\nuser setup, enterprise and workforce structures, workforce profiles,\napprovals, help configuration, and more Oracle Fusion Cloud HCM: Securing HCM Describes Oracle Fusion Cloud HCM security, types of roles and how to create them, managing user accounts, types of security profiles and managing them, and Oracle Fusion Cloud Transactional Business Intelligence and Business Intelligence Publisher security Workforce Development Offering Use this offering to configure your employee\nprofiles, manage goals, review performance, and manage succession\nplans. The following table describes the primary features of this\noffering that are explained in this guide. For the full list of functional\nareas and features in this offering, use the Associated Features report\nthat you review when you plan the implementation of your offering. Functional Area Description Talent Review Use this to conduct talent review meetings, and assess employee performance and progress. You can associate succession plans and talent pools with a talent review meeting. You can also assign tasks to members of the review population and create notes about the meeting. Succession Management Use this to create and manage succession plans for\nkey personnel or incumbents in important jobs or positions. You can\nalso add notes to succession plans.",
+  "chapter_title": "Overview of Implementing Talent Review and Succession Management",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/fatrs/overview-of-implementing-talent-review-and-succession-management.html",
+  "guide_title": "Implementing Talent Review and Succession Management",
+  "product": "Succession Planning",
+  "pillar": "HCM"
+}

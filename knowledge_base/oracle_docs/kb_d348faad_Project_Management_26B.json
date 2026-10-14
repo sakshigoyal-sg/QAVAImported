@@ -1,0 +1,36 @@
+{
+  "kb_id": "d348faad-39be-4ad5-ade3-14aa97bdbad7",
+  "entry_type": "oracle_docs_guide",
+  "created_at": "2026-10-11T23:32:16.353043+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T23:32:16.353043+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Project Management",
+    "oracle_release": "26B",
+    "pillar": "Projects",
+    "guide_code": "fapfm",
+    "guide_title": "Getting Started with Your Project Management Implementation",
+    "guide_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/fapfm/index.html",
+    "chapters_ingested": 15,
+    "source_type": "oracle_docs"
+  },
+  "keywords": [
+    "documentation",
+    "fapfm",
+    "oracle_docs",
+    "project management",
+    "projects"
+  ],
+  "summary": {
+    "guide_title": "Getting Started with Your Project Management Implementation",
+    "product": "Project Management",
+    "pillar": "Projects",
+    "chapters_ingested": 15,
+    "topics_covered": "Applications in the Project Financial Management\nOffering; Applications in the Project Execution Management\nOffering; Project Portfolio Management Implementation Documentation; What's a workflow?; Project Portfolio Management Cloud Workflows; Project-Related Workflows in Other Oracle Cloud Applications; The Contract Invoice Approval Process; Configuring the Project Contract Invoice Approval Workflow",
+    "guide_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/fapfm/index.html"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "kb_id": "e44b5c52-fd22-41e1-a301-3a368a7a13a4",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T22:52:39.146519+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T22:52:39.146519+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "General Ledger",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "faugl",
+    "guide_title": "Using General Ledger",
+    "chapter_title": "Example of Statistical Journal Entry",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/faugl/example-of-statistical-journal-entry.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faugl",
+    "financials",
+    "general ledger",
+    "oracle_docs",
+    "resulting statistical journal entry",
+    "scenario",
+    "transaction details"
+  ],
+  "content": "Oracle Financials \u2014 General Ledger: Using General Ledger. Chapter: Example of Statistical Journal Entry. Sections: Scenario, Transaction Details, Resulting Statistical Journal Entry. This example uses headcount to illustrate how\na company can record statistical information in a journal entry. The\nposted statistical balances can then be used in journal entries that\nallocate expenses. Scenario InFusion America Incorporated hires thirty new employees\nand assigns them to the sales, accounting, and purchasing departments.\nTo allocate expenses properly, InFusion America Incorporated must\ntrack headcount for each department. Transaction Details The thirty new employees are assigned as follows: Twelve to the sales department Ten to the accounting department Eight to the purchasing department The sales department has expanded its territory and\nneeds twelve new employees to cover the new areas. The sales force\nworks in the field and has travel expenses. The accounting department has lost four employees to\nretirement so needs four new employees to fill those vacated positions.\nThe accounting department also added six new positions to handle the\nexpected increase in sales. Accounting employees work in a central\noffice, and the department allocates expenses across other departments. The purchasing department has added four new buyer positions\nand four new warehouse positions to handle the expected increase in\norders. Purchasing employees work in the warehouse and participate\nin InFusion America Incorporated health insurance plan. Resulting Statistical Journal Entry The following table shows the journal entry that was\ncreated, using the STAT currency, to capture the headcount information\nfor each department. Department Department Number Debits Credits Description Sales 200 12 Sales force addition due to territory expansion. Accounting 300 10 4 Addition of six new positions and the loss of four due\nto retirement, which requires four new employees. Purchasing 500 8 Addition of four buyers and four warehouse positions. Total Not Applicable 30 4 Not Applicable Note: In statistical entries, debits aren't required to\nequal credits.",
+  "chapter_title": "Example of Statistical Journal Entry",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/faugl/example-of-statistical-journal-entry.html",
+  "guide_title": "Using General Ledger",
+  "product": "General Ledger",
+  "pillar": "Financials"
+}

@@ -1,0 +1,35 @@
+{
+  "kb_id": "b4bf14c8-92b0-48cf-b717-e23b8f6759be",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T22:52:59.861679+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T22:52:59.861679+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Payables",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "fappp",
+    "guide_title": "Using Payables Invoice to Pay",
+    "chapter_title": "Considerations for Creating Invoices in a Spreadsheet",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/fappp/considerations-for-creating-invoices-in-a-spreadsheet.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "creating invoices in a spreadsheet",
+    "fappp",
+    "financials",
+    "oracle_docs",
+    "payables"
+  ],
+  "content": "Oracle Financials \u2014 Payables: Using Payables Invoice to Pay. Chapter: Considerations for Creating Invoices in a Spreadsheet. Sections: Creating Invoices in a Spreadsheet. You can create invoices through a spreadsheet\nusing the Create Invoice in Spreadsheet task. From the spreadsheet\nyou can also submit the invoice import process. Creating Invoices in a Spreadsheet Consider using the spreadsheet to: Expedite high volume invoice entry\nfor simple invoices that don't require extensive validation. Create invoices with similar lines. Maximize the use of spreadsheet features,\nsuch as copy and paste, or hide and unhide.",
+  "chapter_title": "Considerations for Creating Invoices in a Spreadsheet",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/fappp/considerations-for-creating-invoices-in-a-spreadsheet.html",
+  "guide_title": "Using Payables Invoice to Pay",
+  "product": "Payables",
+  "pillar": "Financials"
+}

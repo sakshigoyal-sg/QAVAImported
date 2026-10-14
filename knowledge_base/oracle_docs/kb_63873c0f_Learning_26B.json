@@ -1,0 +1,34 @@
+{
+  "kb_id": "63873c0f-6642-40b1-bda2-6cc9d47bb4ac",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T23:11:30.871692+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T23:11:30.871692+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Learning",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "fatul",
+    "guide_title": "Using Learning",
+    "chapter_title": "Related Skills and Qualifications Definition for Oracle Learning",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/fatul/related-skills-and-qualifications-definition-for-oracle-learning.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "fatul",
+    "hcm",
+    "learning",
+    "oracle_docs"
+  ],
+  "content": "Oracle HCM \u2014 Learning: Using Learning. Chapter: Related Skills and Qualifications Definition for Oracle Learning. Sections: . Courses and specializations can have related skills and qualifications that let people search the learning catalog for relevant learning. After completing learning of interest, their talent profiles aren\u2019t updated with the related skills and qualifications. For example, a person\u2019s current role and careers of interest don\u2019t require them to know anything about machine learning and artificial intelligence. But they\u2019re very interested in these topics because it\u2019s becoming embedded in apps they use to do their job. They complete some courses and gain useful knowledge, but their talent profiles don\u2019t reflect the related skills and qualifications.",
+  "chapter_title": "Related Skills and Qualifications Definition for Oracle Learning",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/fatul/related-skills-and-qualifications-definition-for-oracle-learning.html",
+  "guide_title": "Using Learning",
+  "product": "Learning",
+  "pillar": "HCM"
+}

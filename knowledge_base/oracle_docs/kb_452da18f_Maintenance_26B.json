@@ -1,0 +1,34 @@
+{
+  "kb_id": "452da18f-6414-40c6-aca0-bcf92bf1ac7b",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T23:25:36.306690+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T23:25:36.306690+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Maintenance",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "faumm",
+    "guide_title": "Using Maintenance",
+    "chapter_title": "The Edit Asset UI",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faumm/the-edit-asset-ui.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faumm",
+    "maintenance",
+    "oracle_docs",
+    "scm"
+  ],
+  "content": "Oracle SCM \u2014 Maintenance: Using Maintenance. Chapter: The Edit Asset UI. Sections: . After an asset is created, you can edit certain attributes and view details of the asset on Edit Asset page. On the Manage Assets page, click the asset name link in the search results to open the page for editing. On the edit page, you can update various asset attributes, mark an asset as favorite in a single click for easy access and tracking. Additionally, you can perform other functions on the vertical tabs that are rendered and populated based on whether the asset is an enterprise asset or a customer asset, and the user's assigned roles and privileges. Here's a table with an overview of the different\ntabs, and whether they're available for enterprise assets and customer\nassets. Tab Description Enterprise Assets Customer Assets Overview Asset attributes that can be viewed and edited. This\nincludes definable flexfields, custom fields added using Application\nComposer, asset image and attachments. Yes Yes Parts List List of parts that can be used to maintain the asset.\nIf defined, the parts list will be available for defining work definition\nmaterial requirements by operation step. Additionally, in execution\nyou can use the parts list to add additional items to an operation\nstep. Yes Yes Meters List of utilization meters that are instantiated\nand tracked for the asset Yes Yes Last Sales Order Details Details about the last time an asset was sold to\na customer. No Yes Hierarchy Parent and child hierarchy view of related assets.\nYou can view, add, remove, swap and create child assets in the hierarchy\nviewer. Yes Yes Contracts or Subscriptions List of contracts or subscriptions for the asset.\nThere's a profile option that controls which object will be displayed. No Yes Service Requests List of service requests created in the Engagement\nCloud or SCM Cloud for the asset. No Yes Work Orders List of field service work orders created for the\nasset. No Yes Leads List of customer leads created in the Engagement\nCloud or SCM Cloud for the asset. No Yes Opportunities List of customer opportunities created in the Engagement\nCloud or SCM Cloud for the asset. No Yes Asset Groups List of groups for which the asset is associated.\nYou can add a new group to create an association to the asset. Yes Yes Notes List of simple text-based reference notes for your\nassets. You create, update, and delete the notes. Yes Yes History List of the complete history of an asset. You can\nassess the transaction history, chronology, and changes to the asset\nto plan your maintenance. Yes Yes Cost View maintenance costs at an individual work order\nlevel or aggregated by period for the asset. The costs are then displayed\nfor a selected maintenance organization and time period. Yes Yes Fixed Assets Integrate your installed base assets and fixed assets. Yes Yes",
+  "chapter_title": "The Edit Asset UI",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faumm/the-edit-asset-ui.html",
+  "guide_title": "Using Maintenance",
+  "product": "Maintenance",
+  "pillar": "SCM"
+}

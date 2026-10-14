@@ -1,0 +1,37 @@
+{
+  "kb_id": "765bcb36-91d1-4cc3-b6d0-c66877658f48",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T23:04:28.555070+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T23:04:28.555070+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Time and Labor",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "fautl",
+    "guide_title": "Using Time and Labor",
+    "chapter_title": "Overview of Using Time and Labor",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/fautl/overview-of-using-time-and-labor.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "fautl",
+    "hcm",
+    "maintain configurations",
+    "oracle_docs",
+    "schedule, report, adjust, and approve time",
+    "time and labor",
+    "transfer time"
+  ],
+  "content": "Oracle HCM \u2014 Time and Labor: Using Time and Labor. Chapter: Overview of Using Time and Labor. Sections: Schedule, Report, Adjust, and Approve Time, Transfer Time, Maintain Configurations. You can report, manage, and process time using Time and Labor. You can also transfer time data to global payroll, project costing, and external apps. This workflow summarizes the cycle of the main Time and Labor tasks. Schedule, Report, Adjust, and Approve Time If you're in charge of schedules for your organization, you can plan and publish workforce management (WFM) schedules. These schedules consist of shifts, public holidays, approved absences, and other events. Managers and their workers report and adjust time. And, the managers approve time. Transfer Time Payroll administrators transfer payroll time\ndata to Global Payroll for processing and payment. Project costing\nadministrators transfer project time data to Project Costing for processing\nand billing. You can troubleshoot any issues that arise with time\ntransfer processes by reviewing incomplete transfer processes and\nresolving transfer failures. Maintain Configurations You can analyze time processing information,\nsuch as validations and calculations, and adjust time configurations\nas needed. You maintain your time configurations to support\npolicy changes, after the initial implementation. For example, you\ncan change the look of time cards for a specific group of people.\nFor information about maintaining your configurations, see the Implementing\nTime and Labor guide.",
+  "chapter_title": "Overview of Using Time and Labor",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/fautl/overview-of-using-time-and-labor.html",
+  "guide_title": "Using Time and Labor",
+  "product": "Time and Labor",
+  "pillar": "HCM"
+}

@@ -1,0 +1,35 @@
+{
+  "kb_id": "e219c5aa-1231-45a1-8d2f-39bea3de60e2",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T23:12:38.902873+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T23:12:38.902873+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Succession Planning",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "fautr",
+    "guide_title": "Using Talent Review and Succession Management",
+    "chapter_title": "Access the Best-Fit Feature as a Manager",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/fautr/access-the-best-fit-feature-as-a-manager.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "fautr",
+    "finding the best-fit job or person for a person",
+    "hcm",
+    "oracle_docs",
+    "succession planning"
+  ],
+  "content": "Oracle HCM \u2014 Succession Planning: Using Talent Review and Succession Management. Chapter: Access the Best-Fit Feature as a Manager. Sections: Finding the Best-fit Job or Person for a Person. Depending on the privileges assigned to the\nmanager role, managers can find the best-fit job or person for a person. Finding the Best-fit Job or Person for a Person Managers can find the best-fit job or person for\na person by using one of the following navigation paths: From the Team Talent page: Select Navigator > My Team > Team Talent . Click the link to a report. The\nSkills and Qualifications page of the report opens. In the Related Links panel, click\nthe corresponding link to find the best-fit job or person for your\nreport. From the My Team page: Select Navigator > My Team > My Team . Click the link to a report. The\nEmployment Information page of the report opens. Select Actions > Talent Management and then select the corresponding link to find the\nbest-fit job or person for the selected profile. From the person smart navigation\nwindow: Click the More icon for a report\non application pages to open the person smart navigation window. Select Talent Management and click\nthe corresponding link to find the best-fit job or person for your\nreport",
+  "chapter_title": "Access the Best-Fit Feature as a Manager",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/fautr/access-the-best-fit-feature-as-a-manager.html",
+  "guide_title": "Using Talent Review and Succession Management",
+  "product": "Succession Planning",
+  "pillar": "HCM"
+}

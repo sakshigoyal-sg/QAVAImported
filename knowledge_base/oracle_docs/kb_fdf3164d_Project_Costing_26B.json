@@ -1,0 +1,36 @@
+{
+  "kb_id": "fdf3164d-72ec-4dc4-9190-bddd619e119c",
+  "entry_type": "oracle_docs_guide",
+  "created_at": "2026-10-11T23:28:01.640976+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T23:28:01.640976+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Project Costing",
+    "oracle_release": "26B",
+    "pillar": "Projects",
+    "guide_code": "oapjc",
+    "guide_title": "Using Project Costing",
+    "guide_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/oapjc/index.html",
+    "chapters_ingested": 14,
+    "source_type": "oracle_docs"
+  },
+  "keywords": [
+    "documentation",
+    "oapjc",
+    "oracle_docs",
+    "project costing",
+    "projects"
+  ],
+  "summary": {
+    "guide_title": "Using Project Costing",
+    "product": "Project Costing",
+    "pillar": "Projects",
+    "chapters_ingested": 14,
+    "topics_covered": "Transaction Sources; How Costs are Captured; Foreign Keys to Important PJC_EXPENDITURE_ITEMS_ALL\nTable Fields; Capturing Additional Transaction Attributes; Rounding During Split or Split and Transfer Adjustments; Prerequisite Conditions; Prerequisite Steps; Capturing Sponsored Project Costs on the Manage\nUnprocessed Costs Page",
+    "guide_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/oapjc/index.html"
+  }
+}

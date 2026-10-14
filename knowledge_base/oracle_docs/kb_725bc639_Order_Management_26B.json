@@ -1,0 +1,34 @@
+{
+  "kb_id": "725bc639-73f0-431d-8cb1-9a5d3fbc0eea",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T23:15:40.332864+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T23:15:40.332864+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Order Management",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "fauom",
+    "guide_title": "Using Order Management",
+    "chapter_title": "Sales Agreements",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fauom/sales-agreements.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "fauom",
+    "oracle_docs",
+    "order management",
+    "scm"
+  ],
+  "content": "Oracle SCM \u2014 Order Management: Using Order Management. Chapter: Sales Agreements. Sections: . Add a sales agreement that applies pricing\nterms to your sales order when a customer frequently buys from your\ncompany, such as offering a reduced price when buying an agreed-to\nquantity of an item over time. A contract is a written document between buyer and\nseller. It specifies terms that apply for your customer. It allows\nthe customer to receive a favorable price and for you to improve your\nfuture cash flow predictions. Order Management can automatically apply contract\nterms to each sales order to achieve benefits: Reduce processing time. Reduce error. Avoid negotiating contract terms\nfor each sales order. Avoid manually entering contract\nterms. For example: Each contract contains a header that specifies your\nbusiness unit, such as Vision Operations, your customer who purchases\nthe item, such as Computer Service and Rentals, and a number that\nidentifies the contract, such as 101. Each contract contains one or more agreement lines.\nEach agreement line contains attributes: Attribute Description Name Identifies the item. Each agreement line applies to one item, such as\nAS54888 Desktop Computer. If the contract doesn't include an item, you can\nstill add it to the sales order, but the order won't apply an adjustment. List Price Starting price for the item. Adjustment Type Discount Percent. Discount Amount. Markup Percent. Markup Amount. Adjustment Numeric value of the adjustment. Start Date Date when the agreement goes into effect. End Date Date when the agreement expires. Assume List Price for item AS54888 is $1,000 and\nthe adjustment is a 10% discount. If your customer buys 80 laptops\non order line 1 in sales order 75839, then the sales order calculates\nthe remaining amount that's available for purchase in the agreement: Calculation Description $1,000 list price minus $100 discount. Price after discount for quantity of one: $900. $900 discounted price multiplied by quantity 80. Net price on order line: $72,000. Note The sales order only displays the\nagreement when the current date happens on or after Start Date, and\non or before End Date. If the current date doesn't happen in this date\nrange, then the sales order doesn't display the agreement. If End Date is empty, then the agreement never expires. Your order administrator sets up agreements and contracts. For details about them, including the ones you can select, quantities available, discounts that apply, and so on, contact your order administrator. For background, see Overview of Setting Up Sales Agreements in Order Management .",
+  "chapter_title": "Sales Agreements",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fauom/sales-agreements.html",
+  "guide_title": "Using Order Management",
+  "product": "Order Management",
+  "pillar": "SCM"
+}

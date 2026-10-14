@@ -1,0 +1,35 @@
+{
+  "kb_id": "e75167c8-9ff3-4249-8835-6bed79f3cf46",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T23:14:17.413529+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T23:14:17.413529+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Skills",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faudy",
+    "guide_title": "Using Dynamic Skills",
+    "chapter_title": "Understanding Skills Center",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faudy/understanding-skills-center.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "accessing skills center",
+    "chapter",
+    "faudy",
+    "hcm",
+    "oracle_docs",
+    "skills"
+  ],
+  "content": "Oracle HCM \u2014 Skills: Using Dynamic Skills. Chapter: Understanding Skills Center. Sections: Accessing Skills Center. Skills Center helps employees to align with the business and cultural needs of the organization through adaptive and continuous management of their skills. Building the skill set in your profile lets you access opportunities that match your skill development needs and showcase your capabilities. The Skills Center for employees: Uses Oracle HCM Skills Advisor to present generated skill suggestions based on the employee\u2019s job, careers of interest, peer skills, and existing skill set, enabling the employee to add skills to their profile in a well-informed and consistent manner. Presents suggestions to drive connections and skill development opportunities to fuel the employee\u2019s growth. Supports validation of individual skills through peer endorsements and development activities, thereby fostering a sense of community and engagement. Is accessible on the employee\u2019s device of choice, including desktop and mobile. You can highlight your current skills by adding them to your profile. Once they're added, you can mark them as skills you already have or skills to develop. You can also access a peer\u2019s Skills Center and add skills they should be developing or endorse skills they already have. Note: Career and Career Ambassador resource recommendations referenced in this document are available if the administrator has enabled Career Development and completed all the requisite setup to support features referenced in this document. Learning features are available if the administrator has enabled Learning and completed all the requisite setup to support features referenced in this document. Learning features are in Controlled Availability (CA) being offered by our Controlled Availability Program. For details, see Learning Controlled Availability on the Oracle Readiness Site. Job requisition features are available if the administrator has enabled Recruiting and completed all the requisite setup to support features referenced in this document. Opportunity Marketplace for gigs is available if the administrator has enabled Opportunity Marketplace and completed all the requisite setup to support features referenced in this document. Accessing Skills Center You can access Skills Center from the Skills and Development panel of a worker\u2019s Connections profile. Choose Me > Connections . Search for the profile. Navigate to the Skills and Development panel. For more details on Connections, see Set Up Connections . You can also access your own Skills Center By typing Skills Center in the global search available across all applications By using the Skills Center quick action available in the Me menu You can search for a peer\u2019s Skills Center by entering their name in the global search available across all applications, and accessing the Skills Center application available to you from there. Note: The Skills Center and the skills captured within it are public; you can view any worker\u2019s Skills Center and the skills they capture.",
+  "chapter_title": "Understanding Skills Center",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faudy/understanding-skills-center.html",
+  "guide_title": "Using Dynamic Skills",
+  "product": "Skills",
+  "pillar": "HCM"
+}

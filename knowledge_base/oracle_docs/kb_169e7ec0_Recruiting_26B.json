@@ -1,0 +1,34 @@
+{
+  "kb_id": "169e7ec0-1e0e-4158-acf7-584c571b5e43",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T23:08:36.327800+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T23:08:36.327800+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Recruiting",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faimh",
+    "guide_title": "Implementing Recruiting",
+    "chapter_title": "Enable Oracle Search for Recruiting List of Values",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faimh/enable-oracle-search-for-recruiting-list-of-values.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faimh",
+    "hcm",
+    "oracle_docs",
+    "recruiting"
+  ],
+  "content": "Oracle HCM \u2014 Recruiting: Implementing Recruiting. Chapter: Enable Oracle Search for Recruiting List of Values. Sections: . You can take advantage of Oracle Search in Recruiting for the following list of values: Positions, Jobs, Locations, Departments. You need to review and enable these Oracle Search profile options: ORA_PER_ORACLE_SEARCH_POSITIONSLOV_ENABLED ORA_PER_ORACLE_SEARCH_DEPARTMENTSLOV_ENABLED ORA_PER_ORACLE_SEARCH_JOBSLOV_ENABLED ORA_PER_ORACLE_SEARCH_LOCATIONSLOV_ENABLED Note: The feature ensures the use of Oracle Search to retrieve the list of values for Positions, Jobs, Locations, Departments. There are no visible changes in the UI unless Design Studio is used to configure the changes. For details, see the topic How You Configure List of Values (LOVs). Before you start Set Up Oracle Search for HCM Here's what to do Go to Setup and Maintenance > Tasks > Search > Manage Administrator Profile Values. Search for the profile option codes listed above. Set the profile value to Y at the Site level. Save your changes.",
+  "chapter_title": "Enable Oracle Search for Recruiting List of Values",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faimh/enable-oracle-search-for-recruiting-list-of-values.html",
+  "guide_title": "Implementing Recruiting",
+  "product": "Recruiting",
+  "pillar": "HCM"
+}

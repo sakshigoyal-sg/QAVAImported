@@ -1,0 +1,34 @@
+{
+  "kb_id": "060c1506-280a-4881-ba8d-71df3247dfeb",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T23:00:56.245417+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T23:00:56.245417+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Benefits",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "facmb",
+    "guide_title": "Using Benefits",
+    "chapter_title": "How can I ensure that a worker's benefits relationship is accurate?",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/facmb/how-can-i-ensure-that-a-worker-s-benefits-relationship-is.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "benefits",
+    "chapter",
+    "facmb",
+    "hcm",
+    "oracle_docs"
+  ],
+  "content": "Oracle HCM \u2014 Benefits: Using Benefits. Chapter: How can I ensure that a worker's benefits relationship is accurate?. Sections: . You can verify the accuracy of the benefits relationship of either a specific worker or multiple workers. The following table lists scenarios and actions to ensure accuracy: Scenario Action For a specific worker Click Refresh on the Benefits Relationship tab of the Manage Benefits Relationship\npage in the Benefits Service Center page. Ensure that the default benefits relationship configuration\nfor the worker's legal entity or country exists. For multiple workers Use the Assign and Update Benefits Relationship process\nin the Evaluation and Reporting work area.",
+  "chapter_title": "How can I ensure that a worker's benefits relationship is accurate?",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/facmb/how-can-i-ensure-that-a-worker-s-benefits-relationship-is.html",
+  "guide_title": "Using Benefits",
+  "product": "Benefits",
+  "pillar": "HCM"
+}

@@ -1,0 +1,36 @@
+{
+  "kb_id": "3a7409a7-8b45-4681-af3c-345e1a45f405",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T22:53:20.550700+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T22:53:20.550700+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Receivables",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "faofc",
+    "guide_title": "Using Receivables Credit to Cash",
+    "chapter_title": "How Foreign Currency Transactions Are Processed",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/faofc/how-foreign-currency-transactions-are-processed.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faofc",
+    "financials",
+    "how the ledger\ncurrency amount is calculated",
+    "oracle_docs",
+    "receivables",
+    "settings that affect foreign currency conversion"
+  ],
+  "content": "Oracle Financials \u2014 Receivables: Using Receivables Credit to Cash. Chapter: How Foreign Currency Transactions Are Processed. Sections: Settings That Affect Foreign Currency Conversion, How the Ledger\nCurrency Amount Is Calculated. When you enter a receipt or transaction that\nisn't in the ledger currency, use the available window to enter conversion\nrate information. This information is used to convert the foreign\ncurrency receipt or transaction amounts to the ledger currency. Settings That Affect Foreign Currency Conversion You can use personalization to display the Inverse Conversion Rate field. The Inverse Conversion Rate field determines\nthe calculation of the ledger currency amount. Enter conversion rate information: Conversion\nDate : The date that applies to the conversion rate for\nthe foreign currency. Conversion\nType : Corporate: Used to standardize rates\nfor a company. This is generally a standard market rate determined\nby senior financial management for use throughout the enterprise. Spot: Used to perform conversion based\non the rate on a specific date. The rate applies to the immediate\ndelivery of a currency. User: Used when you enter a foreign\ncurrency for a receipt and you haven't defined a daily conversion\nrate for the foreign currency. If you select this conversion type,\nyou must enter the conversion rate. Note: If you select a conversion type of Corporate or Spot,\nReceivables verifies that a rate exists for the date that you enter,\nand you can't update the conversion rate. Receivables doesn't validate\nrates for the User conversion type. Conversion\nRate : The conversion rate to use. You can have multiple\ncurrency conversion rates for the same date. If not, the conversion\ntype that you entered provides the default rate. You define your non-user\nconversion rates in the Daily Rates window. If you entered a conversion\ntype other than User, Receivables verifies that a rate exists for\nthe conversion date that you entered. How the Ledger\nCurrency Amount Is Calculated The ledger currency amount is calculated in this way: If the Inverse\nConversion Rate field isn't displayed, the ledger currency\namount is calculated as: Ledger Currency = Foreign Currency * Rate. If the Inverse\nConversion Rate field is displayed, the ledger currency\namount is calculated as: Ledger Currency = Foreign Currency / Rate. You can change the conversion type, rate date, and\nconversion rate of a foreign currency receipt, even after it's transferred\nto general ledger. You can't adjust the conversion rate of a foreign currency\ntransaction on a completed invoice. You can alternatively incomplete\nthe invoice, adjust the conversion rate, then complete the invoice\nagain. If you can't incomplete the invoice, either because the invoice\nis paid, posted, printed, or has had a receipt applied against it,\nyou must reverse the transaction (delete it, credit it, or change\nthe transaction type to one that has the Open\nReceivable and Post to GL options set to No), then recreate the transaction at the new rate.",
+  "chapter_title": "How Foreign Currency Transactions Are Processed",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/faofc/how-foreign-currency-transactions-are-processed.html",
+  "guide_title": "Using Receivables Credit to Cash",
+  "product": "Receivables",
+  "pillar": "Financials"
+}

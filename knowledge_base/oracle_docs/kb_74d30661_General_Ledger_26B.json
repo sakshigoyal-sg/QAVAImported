@@ -1,0 +1,37 @@
+{
+  "kb_id": "74d30661-795c-4334-bae9-6172c2d21830",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T22:55:02.164379+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T22:55:02.164379+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "General Ledger",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "faigl",
+    "guide_title": "Implementing Enterprise Structures and General Ledger",
+    "chapter_title": "Setup Data Import and Export for Oracle Fusion Financials",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/faigl/setup-data-import-and-export-for-oracle-fusion-financials.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faigl",
+    "financials",
+    "general ledger",
+    "oracle_docs",
+    "setup tasks performed after import",
+    "setup tasks performed before export",
+    "setup tasks performed before import"
+  ],
+  "content": "Oracle Financials \u2014 General Ledger: Implementing Enterprise Structures and General Ledger. Chapter: Setup Data Import and Export for Oracle Fusion Financials. Sections: Setup Tasks Performed Before Export, Setup Tasks Performed Before Import, Setup Tasks Performed After Import, Setup Tasks Not Requiring Data Import. The following table describe the manual tasks\nthat you must complete as part of the setup data export and import\nprocesses for the Oracle Fusion Financials offering. Section Description Setup tasks performed before export Perform these tasks prior to starting export processes\nfor the Financials offering. Setup tasks performed before import Perform these tasks prior to starting import processes\nfor the Financials offering. Setup tasks performed after import Review and perform the manual setup steps on the target\ninstance as required. Setup data for these tasks isn't imported from\nthe source instance. Setup tasks not requiring data import Perform these tasks on the target instance as required.\nThese setup tasks don't require data import. Refer to the Oracle Fusion Functional Setup Manager\nUser's Guide for the steps to perform setup data export and import\nprocesses. Setup Tasks Performed Before Export Prior to starting the export processes from\nthe source instance, you must verify and update setup for the following\ntask described in the table. Verifying the setup ensures that data\nis correctly imported into the target instance. Activity Name Task Name Setup Steps Define Chart of Accounts Manage Account Combinations Account combinations aren't exported from the source\ninstance. Before exporting, navigate to the Manage Chart of Accounts\nInstance page on the source instance and verify that dynamic insertion\nis enabled for your charts of accounts. As long as dynamic insertion\nis enabled, account combinations are created automatically as needed\non the target instance. Setup Tasks Performed Before Import Prior to starting import processes into the\ntarget instance, you must verify and update setup for the following\ntask described in the table. Activity Name Task Name Setup Steps Define Common Applications Configuration for Financials Define Implementation Users The import process doesn't include implementation\nusers and roles associated with them. For more information, see Oracle Fusion Middleware\nEnterprise Deployment Guide for Oracle Identity Management. Setup Tasks Performed After Import Setup data for the following tasks listed\nin the table aren't imported. Review these tasks for relevance to\nyour implementation. For relevant tasks, open the corresponding setup\npages from your implementation project to create the setup on the\ntarget instance as needed. Activity Name Task Name Define General Ledger Options Manage Journal Approval Rules Define Approval Management for Financials Manage Task Configurations for Financials Manage Approval Groups for Financials Define Tax Geographies Manage Tax Geographies Define Payables Define Automated Invoice Processing\nConfiguration Manage Payables Document Sequences Define Image Processing Configure Document Capture Parameters Define Customer Billing Configuration Manage Salesperson Account References Define Customer Payments Manage Receivables Specialist Assignment Rules Setup data for the following tasks listed in the",
+  "chapter_title": "Setup Data Import and Export for Oracle Fusion Financials",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/faigl/setup-data-import-and-export-for-oracle-fusion-financials.html",
+  "guide_title": "Implementing Enterprise Structures and General Ledger",
+  "product": "General Ledger",
+  "pillar": "Financials"
+}

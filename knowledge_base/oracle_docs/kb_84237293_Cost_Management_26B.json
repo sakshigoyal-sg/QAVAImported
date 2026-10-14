@@ -1,0 +1,34 @@
+{
+  "kb_id": "84237293-674b-4548-bf17-96a446613cda",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T23:23:17.189913+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T23:23:17.189913+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Cost Management",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "fapma",
+    "guide_title": "Using Supply Chain Cost Management",
+    "chapter_title": "Supported Cost Methods",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fapma/supported-cost-methods.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "cost management",
+    "fapma",
+    "oracle_docs",
+    "scm"
+  ],
+  "content": "Oracle SCM \u2014 Cost Management: Using Supply Chain Cost Management. Chapter: Supported Cost Methods. Sections: . The cost methods used to cost your transactions are configured using the Manage Cost Profiles task in the Setup and Maintenance work area. You can use multiple cost methods in your cost profiles. This table describes the supported cost methods. Cost Method Description Standard Inventory is valued at a predetermined standard value.\nYou track variances for the difference between the standard cost and\nthe actual transaction cost, and you periodically update the standard\ncost to bring it in line with actual costs. Actual Tracks the actual cost of each receipt into inventory.\nWhen depleting inventory, the processor identifies the receipts that\nare consumed to satisfy the depletion, and assigns the associated\nreceipt costs to the depletion. Perpetual Average The average cost of an item, derived by continually\naveraging its valuation after each incoming transaction. The average\ncost of an item is the sum of the debits and credits in the inventory\ngeneral ledger balance, divided by the on-hand quantity. Periodic Average The periodic average cost method values inventory by including all the expenses and invoices for a period and other adjustments that are known only at the end of the period. The periodic average cost of an item is the average cost for the item in a given period for a cost organization, cost book, and valuation unit combination.",
+  "chapter_title": "Supported Cost Methods",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fapma/supported-cost-methods.html",
+  "guide_title": "Using Supply Chain Cost Management",
+  "product": "Cost Management",
+  "pillar": "SCM"
+}

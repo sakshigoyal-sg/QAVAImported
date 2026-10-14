@@ -1,0 +1,35 @@
+{
+  "kb_id": "db9377e7-7824-48e2-95e8-cd24b90d159b",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T23:36:27.202409+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T23:36:27.202409+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Field Service",
+    "oracle_release": "26B",
+    "pillar": "CX",
+    "guide_code": "faadu",
+    "guide_title": "Administering Oracle Fusion Field Service",
+    "chapter_title": "Geocoding in Oracle Fusion Field Service",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/field-service/faadu/c-howGeocodingWorks.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "best practices",
+    "chapter",
+    "cx",
+    "faadu",
+    "field service",
+    "oracle_docs"
+  ],
+  "content": "Oracle CX \u2014 Field Service: Administering Oracle Fusion Field Service. Chapter: Geocoding in Oracle Fusion Field Service. Sections: Best practices. Oracle Fusion Field Service tries to geocode a location using the address data provided when the activity is created. When address information is available for both the activity and the related Work Order, the application uses the address details from the activity first when determining location for mapping and routing. If any part of the address (such as Postal Code or City) is missing in the activity, that missing detail will automatically be filled in using the corresponding value from the Work Order. For example, if Address Line 1 is provided at the activity level but the Postal Code is missing, the system will use the Postal Code from the Work Order. If no address information is entered for the activity, then the full address from the Work Order will be used. The application uses these fields when attempting to geocode the location: Address (caddress) City (ccity) State (cstate) Zip/Postal Code (czip) Country (country_code) Work Order related: Address Line 1 Address Line 2 Address Line 3 Address Line 4 City, Postal Code State Country Data provided in these fields are submitted to the geocoding service without any modification or manipulation. When the geocoding service resolves a location, it returns a response with an accuracy level. The better the data quality, the more likely the location is resolved. For example - if you submit \u201c10 Henr St Chartley, MA 02712\u201d, the accuracy level will most likely result in something less then an accuracy level of Address, because Henry is misspelled. Other items to watch out for are extra characters or spaces in the fields, missing or wrong address prefix or suffix, abbreviations that don't match postal guidelines, a new address that is not in any geocoding service, wrong data (wrong zip/post code or street name), and partial data. Any of these items can cause challenges with resolving an address. Best practices We strongly recommend that you send us the geo-coordinates when you create activities. This ensures that the coordinates are available for use in the application. Send the values using Coordinate X (acoord_x) and Coordinate Y (acoord_y). For the activities associated with the Activity Types that\nhave the Calculate travel option selected,\nwe encourage you add and populate address fields. This helps the application\nuse the information to make the best possible decision. don't include additional address elements in the Address (caddress)\nfield. The element includes but is not limited a business name, unit,\nflat, suite, floor number, and so on. Avoid uncommon abbreviations, or abbreviations that are part\nof a defined standard used by the postal authority. It is possible\nthat \u201cAve\u201d, \u201cAve.\u201d and \u201cAvenue\u201d can lead to different accuracy resolutions. You may have to experiment to find the best way to send address\ndata to Oracle Fusion Field Service . Oracle Fusion Field Service includes HERE Maps support for operations in Japan. When the application is configured with Japan as the default geocoding country,",
+  "chapter_title": "Geocoding in Oracle Fusion Field Service",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/field-service/faadu/c-howGeocodingWorks.html",
+  "guide_title": "Administering Oracle Fusion Field Service",
+  "product": "Field Service",
+  "pillar": "CX"
+}

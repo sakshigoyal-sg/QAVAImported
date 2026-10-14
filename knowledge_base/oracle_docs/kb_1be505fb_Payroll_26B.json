@@ -1,0 +1,34 @@
+{
+  "kb_id": "1be505fb-a497-4b11-8286-0f1183f47f36",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T23:03:10.883912+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T23:03:10.883912+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Payroll",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "oapay",
+    "guide_title": "Using Global Payroll for Employees",
+    "chapter_title": "View and Update Pay Information for Canada",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/oapay/view-and-update-pay-information-for-canada.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "hcm",
+    "oapay",
+    "oracle_docs",
+    "payroll"
+  ],
+  "content": "Oracle HCM \u2014 Payroll: Using Global Payroll for Employees. Chapter: View and Update Pay Information for Canada. Sections: . Use the pages on your Payroll page to view\nand update your pay information. Your Payroll page contains the following\npages: Document Delivery Preferences Payslips Payment Methods Tax Credit Information Year-End Documents Click any of these options to open the page and view\nthe related information. For example, click Payslips to view the details\nof your previous payslips. You can view the payslip, save the PDF,\nor print your payslip as required.",
+  "chapter_title": "View and Update Pay Information for Canada",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/oapay/view-and-update-pay-information-for-canada.html",
+  "guide_title": "Using Global Payroll for Employees",
+  "product": "Payroll",
+  "pillar": "HCM"
+}

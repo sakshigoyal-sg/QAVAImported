@@ -1,0 +1,34 @@
+{
+  "kb_id": "16435ca8-55a3-48b3-8adb-db24dc9aa99f",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T23:25:12.690789+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T23:25:12.690789+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Maintenance",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "faumm",
+    "guide_title": "Using Maintenance",
+    "chapter_title": "Dependencies and Interactions with Other Cloud Applications",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faumm/overview-of-dependencies-and-interactions-with-other-cloud.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faumm",
+    "maintenance",
+    "oracle_docs",
+    "scm"
+  ],
+  "content": "Oracle SCM \u2014 Maintenance: Using Maintenance. Chapter: Dependencies and Interactions with Other Cloud Applications. Sections: . Oracle Maintenance supports integration with these Oracle Fusion Cloud Supply Chain & Manufacturing applications: Oracle Fusion Cloud Asset Lifecycle Management Asset Lifecycle Management is a central repository for asset information across organization that provides a single source for accessing asset information. Maintenance leverages the integration with Asset Lifecycle Management, enabling the automatic creation of an asset upon receipt to inventory regardless of the transaction source. The asset can be a purchased or manufactured asset that's received into inventory, or it can be a miscellaneous inventory receipt. If the item associated the created asset is marked as maintainable, then the asset is eligible to be maintained in Maintenance. When you define the key asset information during creation of maintenance assets, the asset information can be easily accessed when performing the repair and maintenance work for the assets. Oracle Product Hub Maintenance references the items and item structures maintained in Product Hub to create and maintain the maintenance work definitions, maintenance work orders, and report material transactions. Oracle Fusion Supply Chain\nManagement Common Components Maintenance references the plant parameters, units of measure (UOM), subinventories, locators, calendars, shifts, and exceptions maintained in Supply Chain Management Common Components. Oracle Fusion Cloud Inventory Management Inventory Management offers a complete materials management solution that enables you to manage and monitor the materials successfully. Maintenance leverages this functionality to optimize the flow of material so that it meets maintenance demand in a cost effective manner. The materials details maintained in Inventory Management are displayed in the maintenance work orders. Once the operation transactions are performed in Maintenance, the supply reservations in Inventory Management are updated accordingly. Oracle Cost Management Cost Management provides the costing information to Maintenance that's required to control the material and resource costs incurred during the maintenance process. Cost Management provides a setup that enables the user to define cost by asset, work order, or type of the work performed. For example, segregating cost by corrective work or preventive work. Oracle Service Logistics Maintain your customer assets at customer locations\nusing field service or return them for service using depot repair.\nTo do so, you assets require a specific setup and must be based on\na maintenance-enabled item that's full-lifecycle tracked. Also, your\nassets must operate in a maintenance-enabled inventory organization.\nThrough an integration with Service Logistics, work orders costs are\ncaptured in the asset's operating organization. Oracle B2B Service If you're an Oracle customer who uses installed base assets for processes such as Supply Chain, Service Logistics and Service Contracts, you can opt-in to use the same asset model fo",
+  "chapter_title": "Dependencies and Interactions with Other Cloud Applications",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faumm/overview-of-dependencies-and-interactions-with-other-cloud.html",
+  "guide_title": "Using Maintenance",
+  "product": "Maintenance",
+  "pillar": "SCM"
+}

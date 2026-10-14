@@ -1,0 +1,34 @@
+{
+  "kb_id": "4873e080-7245-473e-a214-ae9747d1c1b0",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T23:01:36.112580+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T23:01:36.112580+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Benefits",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faibf",
+    "guide_title": "Implementing Benefits",
+    "chapter_title": "Create A Checklist Template",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faibf/create-a-checklist-template.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "benefits",
+    "chapter",
+    "faibf",
+    "hcm",
+    "oracle_docs"
+  ],
+  "content": "Oracle HCM \u2014 Benefits: Implementing Benefits. Chapter: Create A Checklist Template. Sections: . A checklist is a group of tasks that you need to complete when an action occurs. You need to create a checklist template and add tasks to it. You can then link the template and tasks to various sections and pages. For instance, tasks that you need to perform when you configure dependent or beneficiary designations at different levels. You create and maintain checklist tasks within a template using the Checklist Templates task in Setup and Maintenance. A checklist can be automatically allocated when an action occurs, or you can allocate it manually. Here\u2019s how you create a checklist template and add tasks to it: On the Home page, click My Client Groups , Show More . Click Checklist Templates under Employment. Click Create and follow the prompts. Ensure that you select Guided Journey as the Category . Select the Status of the checklist as Active in the General tab. Click Add Task in the Tasks tab and follow the prompts. You can only use tasks of the type Analytics, Document, Embedded Learning, External URL, Manual Task, Questionnaire, Report, and Video in a guided journey. Set up the title of the guided journey in the Message tab. Click Save and Close . If needed, repeat step 5 to add more tasks. Use the Preview button to see how the task appears in the Benefits pages.",
+  "chapter_title": "Create A Checklist Template",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faibf/create-a-checklist-template.html",
+  "guide_title": "Implementing Benefits",
+  "product": "Benefits",
+  "pillar": "HCM"
+}

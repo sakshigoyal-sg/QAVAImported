@@ -1,0 +1,34 @@
+{
+  "kb_id": "f31922e4-b832-406e-a6d1-dd9de2ec6e70",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T23:02:15.254936+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T23:02:15.254936+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Compensation",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "facmc",
+    "guide_title": "Using Compensation",
+    "chapter_title": "Date Used in Salary Metric Calculations",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/facmc/date-used-in-salary-metric-calculations.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "compensation",
+    "facmc",
+    "hcm",
+    "oracle_docs"
+  ],
+  "content": "Oracle HCM \u2014 Compensation: Using Compensation. Chapter: Date Used in Salary Metric Calculations. Sections: . The salary amount is dated while the full-time equivalent (FTE), grade, grade rate, and differential profile are effective dated. Thus, salary can have logic for multiple combinations of FTE, grade, grade rate, and differential to apply for different time periods. So, how are salary metrics, such as compa-ratio, range minimum, and range maximum, calculated? The metric calculations use a reference date and here's how it's identified: If the salary start and end dates are in the past, use the salary end date. If the salary start date is in future, use the salary start date. If the salary started in the past and the end date is in the future or ongoing, use the current device date.",
+  "chapter_title": "Date Used in Salary Metric Calculations",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/facmc/date-used-in-salary-metric-calculations.html",
+  "guide_title": "Using Compensation",
+  "product": "Compensation",
+  "pillar": "HCM"
+}

@@ -1,0 +1,37 @@
+{
+  "kb_id": "7a57cd6e-9407-45d8-a070-97e932af915f",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T23:00:23.689127+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T23:00:23.689127+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Absence Management",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faiam",
+    "guide_title": "Implementing Absence Management",
+    "chapter_title": "Overview of Using Formulas",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faiam/overview-of-using-formulas.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "absence management",
+    "benefits administration",
+    "calculate payrolls",
+    "chapter",
+    "define configuration for compensation",
+    "faiam",
+    "hcm",
+    "oracle_docs"
+  ],
+  "content": "Oracle HCM \u2014 Absence Management: Implementing Absence Management. Chapter: Overview of Using Formulas. Sections: Calculate Payrolls, Benefits Administration, Define Configuration for Compensation, Define Formulas to Create Rule Templates for Time\nand Labor. Oracle Fast Formula is a simple way to write formulas using English words and basic mathematical functions. You can use information from your database in formulas without learning the database structure or a programming language. Each formula usage summarized in this topic corresponds to one or more formula types, requiring specific formula inputs and outputs. The formulas delivered in Oracle HCM Cloud contain\nEnglish language names, but you can write formulas in other languages.\nYou can provide formula names and descriptions in any language. Formula\ntext isn't translated, but can handle non-English user-defined elements,\ninput values, or balances. For example, if you define an element name\nin Chinese, the base element name is stored in Chinese. If you create\na formula, it can have variable names or string values in other languages\nand character sets like Chinese. Calculate Payrolls You can write payroll calculations and skip rules\nfor elements to\nrepresent earnings and deductions. You can do these tasks using fast formulas: Control the repetition of a payroll\nflow. Control when elements are processed\nin a payroll run. Define a set of people for payroll\nprocessing, data entry, or reporting. Validate one or more element entry\nvalues. Provide a default value for an element entry value, or calculate\nentry values based on the user's entries in other entry values. Validate entries in user-defined\ntables. Proration formulas control how\npayroll runs prorate element entries when they encounter an event\nsuch as a mid-period change in an element entry value. Associate more than one payroll\nformula with each element to perform different processing for employee\nassignments with different statuses. Transformation formulas convert\ninbound data into a format that HCM Data Loader understands. Configure payment method preferences.\nFor example, you can limit the number and types of payment methods. Benefits Administration You can use formulas to structure your benefit plans.\nFormulas provide a flexible alternative to the delivered business\nrules. Use formulas to configure: Date calculations, such as enrollment\nstart and end dates, rate or coverage start and end dates, waiting\nperiods and enrollment periods, or action item due dates Calculations of rate and coverage\namount, minimum and maximum, or upper and lower limits Certification requirements Partial month and proration calculations Eligibility and participation evaluation For example, you can write a formula to calculate\nbenefits eligibility for those cases where the provided eligibility\ncriterion doesn't accommodate your particular requirements. Note: For more information, see Benefits Fast Formula Reference\nGuide (1456985.1) on My Oracle Support at https://support.oracle.com. Define Configuration for Compensation Here's what you can modify using formulas and add\nflexibility to existing compensation plan configuration: Start and end dates for compensation\nallocations under individual compensation plans Person",
+  "chapter_title": "Overview of Using Formulas",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faiam/overview-of-using-formulas.html",
+  "guide_title": "Implementing Absence Management",
+  "product": "Absence Management",
+  "pillar": "HCM"
+}

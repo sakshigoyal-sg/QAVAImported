@@ -1,0 +1,37 @@
+{
+  "kb_id": "6bdb69cc-c47b-4d32-9b50-db63ecfdec4d",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T22:57:47.408446+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T22:57:47.408446+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Budgetary Control",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "faibs",
+    "guide_title": "Implementing Budgetary Control and Encumbrance Accounting",
+    "chapter_title": "Oracle Fusion Cloud Applications Suite",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/index.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "budgetary control",
+    "chapter",
+    "faibs",
+    "financials",
+    "get started",
+    "learn more",
+    "oracle_docs",
+    "review features"
+  ],
+  "content": "Oracle Financials \u2014 Budgetary Control: Implementing Budgetary Control and Encumbrance Accounting. Chapter: Oracle Fusion Cloud Applications Suite. Sections: Get started, Review features, Learn more, Enterprise Resource Planning (ERP), Supply Chain & Manufacturing (SCM). Search Help Center Home Enterprise Resource Planning (ERP) Supply Chain & Manufacturing (SCM) Human Capital Management (HCM) Customer Experience (CX) Industry Fusion AI Common Books Home Cloud Cloud Applications Oracle Fusion Cloud Applications Suite Get started Learn about Oracle Cloud Applications Manage cloud accounts and services Join the Cloud Apps Community Review features See what's new Access readiness announcements Use help to answer your questions Learn more Learn about Oracle AI for Fusion Applications Adopt Redwood Understand Oracle Web Application Firewall for SaaS Enterprise Resource Planning (ERP) Financials Project Management Enterprise Data Management Accounting Hub Risk Management and Compliance ERP Analytics Procurement Enterprise Performance Management Supply Chain & Manufacturing (SCM) Supply Chain Planning Product Lifecycle Management Service Logistics Supply Chain Execution Procurement Logistics Order Management SCM Analytics Human Capital Management (HCM) Human Resources Talent Management HCM Analytics Customer Experience (CX) Sales Service Marketing Sales Automation Fusion Service Fusion Marketing Customer Data Management B2C Service Fusion Unity Data Platform Incentive Compensation Intelligent Advisor Commerce Field Service Configure, Price, Quote Live Experience Subscription Management Partner Relationship Management Industry Higher Education Public Sector Communications CX for Utilities CX Analytics Fusion AI Oracle AI for Fusion Applications Common Common Books",
+  "chapter_title": "Oracle Fusion Cloud Applications Suite",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/index.html",
+  "guide_title": "Implementing Budgetary Control and Encumbrance Accounting",
+  "product": "Budgetary Control",
+  "pillar": "Financials"
+}

@@ -1,0 +1,34 @@
+{
+  "kb_id": "97d30779-1a87-4774-98f2-5d16a620ebce",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T23:08:40.594682+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T23:08:40.594682+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Recruiting",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faimh",
+    "guide_title": "Implementing Recruiting",
+    "chapter_title": "Create a Career Site",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faimh/create-a-career-site.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faimh",
+    "hcm",
+    "oracle_docs",
+    "recruiting"
+  ],
+  "content": "Oracle HCM \u2014 Recruiting: Implementing Recruiting. Chapter: Create a Career Site. Sections: . You create external career sites so that your organization can post jobs for positions to be filled by external candidates. You can create several career sites, adapt branding and content of the sites to your organization business needs, and contextualize career sites based on location, organization, job category, job function, recruiting type, and job requisition flexfields. When you start the creation of a career site, you enter basic info about the career site such as the name, code, default language, and contextualization info. In the Setup and Maintenance work area, go to: Offering: Recruiting and Candidate Experience Functional Area: Candidate Experience Task: Career Sites Configuration On the Career Site Look and Feel Configuration page, click the Add Site icon. Enter a name and a code for the career site. The name is the public title that appears in the browser. Select a default language for the career site. If you want the career site to be available in several languages, click Manage Languages and select other languages. Select a template. You can contextualize the career site based on the job requisition locations, organizations, job categories, job functions, and recruiting types, and job requisition flexfields. This is to define what job requisitions appear in the search results. Within each context, the \"OR\" operation is performed, and among all the contexts that are set the \"AND\" operation is performed. Consider a career site where two contexts are set: one location and one organization. In this case, for any requisition to get posted onto this site, both the organization as well the location of the requisition should match with the context's location and organization. If an organization or location (which is parent) is set as the context in a career site, then all the requisitions with this organization (location) as well as the child organizations (locations) of this parent will get posted on this career site. If you created custom content pages for other career sites, you can select the ones you want to use for this career site. Otherwise, the template splash page is used. Click Create Site . Results: The career site is created and its status is Inactive. What to do next You can configure the career site elements such as header, footer, search filters, cookie consent, and so on. You can also configure the career site theme, define the page layout, and translate the career site.",
+  "chapter_title": "Create a Career Site",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faimh/create-a-career-site.html",
+  "guide_title": "Implementing Recruiting",
+  "product": "Recruiting",
+  "pillar": "HCM"
+}

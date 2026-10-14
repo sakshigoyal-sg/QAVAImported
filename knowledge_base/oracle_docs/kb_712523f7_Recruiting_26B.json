@@ -1,0 +1,34 @@
+{
+  "kb_id": "712523f7-622e-4c6a-8ceb-a513a3fa3c37",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T23:08:43.872483+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T23:08:43.872483+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Recruiting",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faimh",
+    "guide_title": "Implementing Recruiting",
+    "chapter_title": "Configure a Career Site Theme",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faimh/configure-a-career-site-theme.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faimh",
+    "hcm",
+    "oracle_docs",
+    "recruiting"
+  ],
+  "content": "Oracle HCM \u2014 Recruiting: Implementing Recruiting. Chapter: Configure a Career Site Theme. Sections: . You can personalize the look and feel of external career sites so it aligns with your organization's branding. The Theme tab is where you set global elements such as the corporate logos, background image, text, fonts, colors, custom header, footer, and CSS. The main view on the Theme tab contains the live preview of the career site and shows the changes you make on the configuration panel. As soon as you configure a theme element, it\u2019s shown right away on the page preview. You can preview the career site for desktop, tablet, and mobile devices. Changes you make to the theme will be visible on the active career site as soon as you publish it. Note: You need to store images on a public-facing server that doesn't require authentication. For example, this can be the same server that you use for your corporate public websites or any publicly accessible website. Also, you can't store images in Oracle Recruiting Cloud (ORC).The URL can't contain the customer's POD URL. Option Description Logo You can use different images as logo for mobile and desktop devices. To use a logo on a career site, the logo must first be uploaded to any publicly accessible website. Then, you can add the image URL in the Insert URL for desktop logo field. The logo is displayed in the left corner of the career site. The logo allowed size is 150 x 40 pixels. If the logo is larger, it's reduced to fit the allowed size. If the logo is smaller, it's not stretched to fit the allowed size. If you don't add an image for Social Sharing, the desktop logo is used when jobs are shared in social channels. For the best experience when sharing job links in social media sites, most social platforms require aspect ratio of 1.9:1 for images. If your logo will be used for social sharing, make sure you verify the aspect ratio recommended by the platforms you use before uploading the image. . Background Image You can upload a URL for a background image. The background image appears on the career site home page. It's applied to any screen resolution. The ideal size is 2560 x 1600 pixels. The file should not exceed 1 MB. If the file is larger, use a tool to compress it. In minimal template, background image applies to career site home page only. Background color of career site search page can be defined using Theme Color 4 (for example #ffffff ). Branding Text You can enter a branding text. The text appears on the career site home page. It's the first thing candidates see when they access the career site. Global Fonts You can select the font for all pages of the career site. A predefined list of fonts is available. To add a new font, click Add, enter the font name, and add a woff URL or woff2 URL. For example: https://www.xxxxx.com.hk/fonts/noto-sans-v12-latin-regular.woff https://www.xxxxx.com.hk/fonts/noto-sans-v12-latin-regular.woff2 Note: For a browser to render a font correctly, the font must be installed on the operating system. Theme Colors You can configure colors used in the career site. Sel",
+  "chapter_title": "Configure a Career Site Theme",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faimh/configure-a-career-site-theme.html",
+  "guide_title": "Implementing Recruiting",
+  "product": "Recruiting",
+  "pillar": "HCM"
+}

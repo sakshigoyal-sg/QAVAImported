@@ -1,0 +1,36 @@
+{
+  "kb_id": "42e06e36-eed2-4349-9278-911ea3a37aaa",
+  "entry_type": "oracle_docs_guide",
+  "created_at": "2026-10-11T22:56:54.316967+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T22:56:54.316967+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Cash Management",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "occar",
+    "guide_title": "Using Cash Management",
+    "guide_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/occar/index.html",
+    "chapters_ingested": 14,
+    "source_type": "oracle_docs"
+  },
+  "keywords": [
+    "cash management",
+    "documentation",
+    "financials",
+    "occar",
+    "oracle_docs"
+  ],
+  "summary": {
+    "guide_title": "Using Cash Management",
+    "product": "Cash Management",
+    "pillar": "Financials",
+    "chapters_ingested": 14,
+    "topics_covered": "Architecture; BI Objects and Tools; Oracle Transactional Business Intelligence; Oracle Analytics Publisher; View Analytics in Infolets; View Objects in Familiar Work Areas and Pages; View Objects in the Reports and Analytics Work\nArea; View Analyses",
+    "guide_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/occar/index.html"
+  }
+}

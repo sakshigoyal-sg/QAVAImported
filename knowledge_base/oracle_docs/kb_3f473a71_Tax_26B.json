@@ -1,0 +1,36 @@
+{
+  "kb_id": "3f473a71-8465-4b2b-a60f-8cccaed7c6f9",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T22:54:39.805461+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T22:54:39.805461+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Tax",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "fautx",
+    "guide_title": "Using Tax",
+    "chapter_title": "How Tax Exception is Applied to a Transaction Line",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/fautx/how-tax-exception-is-applied-to-a-transaction-line.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "fautx",
+    "financials",
+    "how tax exceptions are calculated",
+    "oracle_docs",
+    "settings that affect tax exceptions",
+    "tax"
+  ],
+  "content": "Oracle Financials \u2014 Tax: Using Tax. Chapter: How Tax Exception is Applied to a Transaction Line. Sections: Settings That Affect Tax Exceptions, How Tax Exceptions Are Calculated. Set up tax exceptions to apply special tax\nrates to products. At transaction time, Oracle Fusion Tax determines\nwhether the tax exception applies to the transaction line for the\nproduct, and if so, uses the applicable exception rate. Settings That Affect Tax Exceptions A tax exception must belong to a combination of tax\nregime, configuration owner, and tax. You can also assign tax exceptions\nto a tax status or tax rate belonging to the tax or to a tax jurisdiction. You can define Oracle Fusion Inventory organization\ntax exceptions for items, or you can define tax exceptions for Inventory-based\nproduct fiscal classifications or noninventory-based product categories.\nIf you are using Inventory-based product fiscal classifications then\ngenerally, the application classifies the transaction line based on\nthe item. If you are using noninventory-based product category fiscal\nclassifications, you enter the appropriate product category on all\napplicable lines to influence the tax result. Product categories and product fiscal classifications\nare defined in a hierarchical structure. It is important that you\nselect the appropriate level where the tax exception is applicable.\nFor product fiscal classifications to be used in item exceptions,\nyou must indicate that it is used in item exceptions at the tax regime\nassociation to the product fiscal classification. You can set up only\none product fiscal classification for any specific tax regime with\nthe Used in Item Exceptions option\nselected. When you set up configuration options for first-party\nlegal entities and business units, you can set a separate configuration\noption for the owning and sharing of product tax exceptions for a\ncombination of party and tax regime. The Allow tax exceptions option is set at the tax regime level and you can override it at\nthe tax and tax status levels. However, the setup you define for the\ntax rate is what is evaluated during tax rate determination. The Use Tax Exceptions from an Existing Tax option and the Tax Exceptions Source value are set at the tax level. You can use these to derive the tax exceptions defined against another tax of the same regime related to the same tax line at transaction time. You can derive the Tax Exception Rate for lower-level jurisdictions by using the Tax Exception Source Tax specified at the Tax level. For example, you can specify the Tax Exception Source Tax as State for the county tax. If this is done, the Tax engine will use the exception derived from the state tax for the current transaction line and apply it to the tax line for the county tax. To apply the tax exception to lower tax from source tax, both taxes should apply to the transaction. This ensures that the correct tax exception against the source tax and jurisdiction is picked up while calculating the lower-level tax amount. The compounding precedence of source tax should be lower than the compounding precedence of lower tax. If an exception is defined at a lower level, it will take pre",
+  "chapter_title": "How Tax Exception is Applied to a Transaction Line",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/fautx/how-tax-exception-is-applied-to-a-transaction-line.html",
+  "guide_title": "Using Tax",
+  "product": "Tax",
+  "pillar": "Financials"
+}

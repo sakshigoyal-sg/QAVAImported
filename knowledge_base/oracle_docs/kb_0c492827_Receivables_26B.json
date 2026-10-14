@@ -1,0 +1,36 @@
+{
+  "kb_id": "0c492827-9cbf-4177-8fe3-0d31eaa5388a",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T22:55:46.202176+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T22:55:46.202176+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Receivables",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "fairp",
+    "guide_title": "Implementing Receivables Credit to Cash",
+    "chapter_title": "How AutoInvoice Processes Transactions with Document Sequencing",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/fairp/how-autoinvoice-processes-transactions-with-document-sequencing.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "fairp",
+    "financials",
+    "how transactions\nwith document sequencing are processed",
+    "oracle_docs",
+    "receivables",
+    "settings that affect autoinvoice processing with document sequencing"
+  ],
+  "content": "Oracle Financials \u2014 Receivables: Implementing Receivables Credit to Cash. Chapter: How AutoInvoice Processes Transactions with Document Sequencing. Sections: Settings That Affect AutoInvoice Processing with Document Sequencing, How Transactions\nwith Document Sequencing Are Processed. If the primary ledger is enabled for document\nsequencing, AutoInvoice validates and assigns document numbers to\ntransactions according to the requirements of the ledger settings. Note: If an imported transaction line already has a document\nnumber, then AutoInvoice accepts this document number without further\nvalidation. Settings That Affect AutoInvoice Processing with Document Sequencing If the primary ledger option Enforce Chronological Order on Document Date is enabled,\nthen you must set the Receivables system option Accounting Dates Out of Order . Setting this option determines\nhow AutoInvoice processes transactions when the accounting date is\nout of order within the document sequence. Before you run the Import AutoInvoice program, you\nmust also create and assign document sequences to the document categories\nof the transaction types that you plan to assign to imported transactions. How Transactions\nwith Document Sequencing Are Processed For the most complete example, if the primary ledger\nis set for document sequencing at the legal entity level, AutoInvoice\nprocesses transactions in this way: Validate and group transaction\nlines into transactions. Derive the legal entity for each\ntransaction and assign the legal entity to the transaction. If the transaction doesn't have\nan accounting date, then derive the accounting date. If the primary ledger option Enforce Chronological Order on Document Date isn't enabled: Retrieve the document sequence\nfor the document category of each transaction type assigned to transactions. Assign the document number to the\ntransaction according to the combination of legal entity, transaction\ntype, document sequence, and accounting date. If the primary ledger option Enforce Chronological Order on Document Date is enabled: Order transactions by legal entity\nand then by transaction type. Retrieve the document sequence\nfor the document category of each transaction type assigned to transactions. Order transactions by document\nsequence and then by accounting date in ascending chronological order. Compare the document sequence accounting\ndate to the accounting date of the transaction. If the transaction accounting date\nis equal to or later than the document sequence accounting date, assign\nthe document number to the transaction according to the combination\nof legal entity, transaction type, document sequence, and accounting\ndate. If the transaction accounting date\nis earlier than the document sequence accounting date, retrieve the\nvalue of the Receivables system option Accounting\nDates Out of Order . If the Accounting Dates Out of Order option is set to: Reject : Reject the transaction and transfer the transaction to the error\ntable. Adjust : Update the transaction accounting date with the document sequence\naccounting date. Note: If the document sequence accounting date is in a\nclosed period, then adjust this date to the first open accounting\nperiod. Assign the document number to the\ntransaction according to the combination ",
+  "chapter_title": "How AutoInvoice Processes Transactions with Document Sequencing",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/fairp/how-autoinvoice-processes-transactions-with-document-sequencing.html",
+  "guide_title": "Implementing Receivables Credit to Cash",
+  "product": "Receivables",
+  "pillar": "Financials"
+}

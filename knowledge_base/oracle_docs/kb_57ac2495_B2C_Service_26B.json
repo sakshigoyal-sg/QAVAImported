@@ -1,0 +1,34 @@
+{
+  "kb_id": "57ac2495-91b2-4378-9ef4-60dd9ed2e170",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T23:32:36.924858+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T23:32:36.924858+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "B2C Service",
+    "oracle_release": "26B",
+    "pillar": "CX",
+    "guide_code": "famug",
+    "guide_title": "Using B2C Service",
+    "chapter_title": "Open a Configuration Item",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/b2c-service/famug/t-Open-a-configuration-item-am1327363.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "b2c service",
+    "chapter",
+    "cx",
+    "famug",
+    "oracle_docs"
+  ],
+  "content": "Oracle CX \u2014 B2C Service: Using B2C Service. Chapter: Open a Configuration Item. Sections: . Before you begin customizing your site, it\u2019s a good idea\nto look at the key elements on the console from the perspective of\ncustomer service agents, sales representatives, and marketing personnel. Click Configuration on the navigation\npane. The configuration list displays. Double-click an item in the list. The item tree displays\non the content pane. The tree displays the text and responses defined for your application. Some configuration items, including standard text, can be organized in folders. If the configuration item contains folders, as the standard text item does in our example, you can expand all of them by clicking the arrow in the tree. You can also add folders to custom fields across all products, variables in Service, and the product catalog and quote templates in Opportunity Tracking. Tip: Tabs on the content pane display all of the items you currently have open. When more than one item is open, just click a tab to return to that item or right-click a tab and select from the following options: Open in New Window, Close, Close All But This, and Close All. You can also press Ctrl+W or Ctrl+F4 to close the active tab or click Close (X) on any content pane tab. See Close Multiple Records Simultaneously . Right-click options differ for records in a workgroup. When you right-click the content pane tab of the primary record, your only option is to close all associated records in the workgroup. When you right-click an associated record that is the active tab, your options include Accept Changes , Cancel Changes , and Undock . See Record Workgroups . On administration editors, you can undock any editor by clicking Undock on the active tab. This action opens the editor in a separate window and allows you to move between the window and console without having to close the window first. To expand a single folder in the tree, click the arrow\nto expand the folder contents. To change the name of a folder, click the folder. To find an item in the tree, click the Search arrow. The search menu displays. You can search by whole word or case and also search the list\nfrom the bottom up. If your tree contains folders, results will return\na folder matching the text you enter. Clicking Next returns any items within the folder that contain the search text. To edit one of the standard text entries, click it in the\ntree. The editor displays the fields for the standard text. Make any changes you want and click Save . This saves your changes and leaves the editor open. To save your changes and close the editor, click Save and Close . Note: If another staff member makes changes to the\nsame entry and saves it before you save your changes, you will receive\na message to refresh or reload the editor in order to view the most\ncurrent data. To add a standard text entry, click New . Your new entry displays in the active folder. Options from a Configuration Item Tree and Ribbon Action Description Add a folder Right-click in the tree and select New Folder\nor right-click a",
+  "chapter_title": "Open a Configuration Item",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/b2c-service/famug/t-Open-a-configuration-item-am1327363.html",
+  "guide_title": "Using B2C Service",
+  "product": "B2C Service",
+  "pillar": "CX"
+}

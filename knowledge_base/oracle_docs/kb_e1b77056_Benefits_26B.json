@@ -1,0 +1,37 @@
+{
+  "kb_id": "e1b77056-eb03-4541-ba7a-b26e285387b6",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T23:00:53.399139+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T23:00:53.399139+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Benefits",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "facmb",
+    "guide_title": "Using Benefits",
+    "chapter_title": "How Benefits Relationships Impacts Benefits Processing",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/facmb/how-benefits-relationships-impacts-benefits-processing.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "benefits",
+    "chapter",
+    "example 1: single legal entity, work\nrelationship, employment terms, assignment and benefits relationship",
+    "facmb",
+    "hcm",
+    "how benefits\nrelationship  assignments affect benefits processing",
+    "oracle_docs",
+    "settings that affect benefits relationship  assignments"
+  ],
+  "content": "Oracle HCM \u2014 Benefits: Using Benefits. Chapter: How Benefits Relationships Impacts Benefits Processing. Sections: Settings That Affect Benefits Relationship  Assignments, How Benefits\nRelationship  Assignments Affect Benefits Processing, Example 1: Single Legal Entity, Work\nRelationship, Employment Terms, Assignment and Benefits Relationship, Example 2: Work Relationships in Two\nDifferent Legal Entities, Example 3: Multiple Assignments in a\nSingle Legal Entity. Benefits relationships control\nhow a worker's benefits are grouped for processing. A worker might\nhave different sets of benefits attached to different benefits relationships. Settings That Affect Benefits Relationship Assignments Configure two default benefits relationship settings\nfor each combination of country or legal entity, and benefits usage: Setting Description Default Benefits Relationship The default benefits relationship assigned automatically\nto all new hires and workers with one assignment. Enable Multiple Assignment Processing If disabled, then all workers have the default benefits\nrelationship. If enabled, you must configure whether and how to\nassign benefits relationships to additional assignments by default. Use the Configure Default\nBenefits Relationships task in the Setup and Maintenance\nwork area. In the Benefits Service Center page, benefits professionals\ncan change: The benefits relationships associated\nwith individual workers The work assignments associated\nwith the worker's benefits relationships How Benefits\nRelationship Assignments Affect Benefits Processing Benefits relationships affect these benefits entities: Potential life events Life event Eligibility records Electable choices Enrollment options Dependent coverage Beneficiary designations Primary care physician designations Deductions A worker might have assignments that are associated with\ndifferent benefits relationships. The following six examples list: Different ways that worker assignments\nmight be structured within an organization How the benefits relationships\nwould be associated The impact on life events, electable\nchoices or enrollment options, and benefits eligibility Example 1: Single Legal Entity, Work\nRelationship, Employment Terms, Assignment and Benefits Relationship Configuration: Only one assignment and one benefits\nrelationship exist. Legal Entity Work Relationship Employment Terms Assignment Benefits Relationship Galaxy UK 1 Architect Architect A (default) Processing: Life events, electable\nchoices or enrollment options, and benefits eligibility are evaluated\nbased on the assignment in this benefits relationship. Example 2: Work Relationships in Two\nDifferent Legal Entities Configuration: Two\nsets of work relationships, employment terms and assignments exist,\none for each legal entity. The person has two sets of benefits, one\nfor each legal entity. Each assignment is associated with a different\nbenefits relationship. Legal Entity Work Relationship Employment Terms Assignment Benefits Relationship Galaxy UK 1 Architect Architect A (default for the legal entity) Galaxy US 2 Consultant Consultant B (default for the legal entity) Processing: This table shows the basis\nfor benefits evaluation and processing for each data type: Data Type Benefits Evaluation Processing Basis Life events Primary assignment from each legal entity. Electable choices or enrollment options One set of data for each legal entity. Eligibility Use eligibility to provide benefits",
+  "chapter_title": "How Benefits Relationships Impacts Benefits Processing",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/facmb/how-benefits-relationships-impacts-benefits-processing.html",
+  "guide_title": "Using Benefits",
+  "product": "Benefits",
+  "pillar": "HCM"
+}

@@ -1,0 +1,34 @@
+{
+  "kb_id": "212a78a4-ddf0-4655-92f8-08734aa8f0cd",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T23:05:45.313306+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T23:05:45.313306+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Journeys",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faijh",
+    "guide_title": "Implementing and Using Journeys",
+    "chapter_title": "Journey Categories",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faijh/journey-categories.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faijh",
+    "hcm",
+    "journeys",
+    "oracle_docs"
+  ],
+  "content": "Oracle HCM \u2014 Journeys: Implementing and Using Journeys. Chapter: Journey Categories. Sections: . This table shows the different journey categories delivered in the application and their specific usage and considerations. Category Usage Points to Consider Career Development To configure tasks that need to be performed by workers to excel in their current roles and for career growth. For example, tasks related to learning, skill development, and career mobility. You must configure this category as part of implementing Oracle Grow. You can create global journey templates for this category. Global templates are displayed on the Explore tab. These are displayed on the My Journeys, and Assigned Journeys tabs. You can create personal journeys templates for this category. Journey templates of this category are visible on the Grow page. When you create a journey in Oracle Grow, you can save it as a personal journey template for reuse later by using the Save as personal journey template option. The saved personal journey template in Oracle Grow is displayed on the Explore tab. If you create a personal journey with the same name as that of an existing journey, then the name will be suffixed with (n) where n is the instance number. For example, Learning Journey (2). You can associate skills and qualifications with journey templates for this category from the Relationships tab on the checklist template page. You can configure to automatically update the person's talent profile when they complete an assigned career development journey. For example, if you associate skills and qualifications with the career development journey template and enable the Write to person profile on completion option, the person can view the journey outcome in their talent profile after they complete the assigned career development journey. Consider this scenario. You configure an outcome for a task by enabling the Write to person profile on completion option. In this case, if the task expires, then the person profile isn\u2019t updated for the worker. The person profile is updated only when a journey task has the COM status. Contextual Journey To configure tasks that need to be performed by different task performers before a HCM transaction. For example, tasks that a manager needs to do before a transfer action. Journey templates of this category aren't displayed on the Explore tab. Journeys of this category can be assigned to workers, but are not displayed on the My Journeys and Assigned Journeys tabs. This is because contextual journeys aren't standalone journeys, they are always triggered in the context of a quick action transaction. However, tasks in such journeys are visible on the My Tasks tab. Personal journey templates of this category can't be created. Enterprise onboarding To configure journey to onboard new hires either before, on, or after their joining date. For example, Oracle \u2013 Onboarding Process. Journeys of this category were designed to be displayed on the responsive Onboarding page. The Journeys App no longer has this requirement. Hence, journeys of this category ",
+  "chapter_title": "Journey Categories",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faijh/journey-categories.html",
+  "guide_title": "Implementing and Using Journeys",
+  "product": "Journeys",
+  "pillar": "HCM"
+}

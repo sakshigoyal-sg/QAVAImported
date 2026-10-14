@@ -1,0 +1,34 @@
+{
+  "kb_id": "e0a85145-d60a-4676-ab4e-c7e8086c2b8b",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T23:27:52.686631+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T23:27:52.686631+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Project Costing",
+    "oracle_release": "26B",
+    "pillar": "Projects",
+    "guide_code": "oapjc",
+    "guide_title": "Using Project Costing",
+    "chapter_title": "How can I remove canceled purchase orders that continue to appear as committed costs?",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/oapjc/how-can-i-remove-canceled-purchase-orders-that-continue-to-appear-as-committed-costs.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "oapjc",
+    "oracle_docs",
+    "project costing",
+    "projects"
+  ],
+  "content": "Oracle Projects \u2014 Project Costing: Using Project Costing. Chapter: How can I remove canceled purchase orders that continue to appear as committed costs?. Sections: . To remove canceled purchase orders, first finally close the purchase orders, then run the Update Project Performance Data process. To finally close a purchase order: Navigate to Procurement > Purchase Orders and access the Manage Orders task using the Tasks panel. Search and select the order you want to cancel and click Actions > Close . The Close Document modal appears. Select Finally Close in the Action drop-down list, optionally, provide a Reason and click OK . For more information, see What happens if a purchasing document status is finally closed? in the Using Procurement guide.",
+  "chapter_title": "How can I remove canceled purchase orders that continue to appear as committed costs?",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/oapjc/how-can-i-remove-canceled-purchase-orders-that-continue-to-appear-as-committed-costs.html",
+  "guide_title": "Using Project Costing",
+  "product": "Project Costing",
+  "pillar": "Projects"
+}

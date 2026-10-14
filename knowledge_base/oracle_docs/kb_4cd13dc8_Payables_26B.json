@@ -1,0 +1,36 @@
+{
+  "kb_id": "4cd13dc8-5856-4472-8b80-b8b855e9a884",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T22:55:19.339002+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T22:55:19.339002+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Payables",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "faipp",
+    "guide_title": "Implementing Payables Invoice to Pay",
+    "chapter_title": "Considerations for Receiving Invoice Images from Email",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/faipp/considerations-for-receiving-invoice-images-from-email.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "attribute information in the email subject",
+    "chapter",
+    "faipp",
+    "financials",
+    "invoice images as email attachments",
+    "oracle_docs",
+    "payables"
+  ],
+  "content": "Oracle Financials \u2014 Payables: Implementing Payables Invoice to Pay. Chapter: Considerations for Receiving Invoice Images from Email. Sections: Invoice Images as Email Attachments, Attribute Information in the Email Subject. The integrated invoice imaging solution provides\nfor processing invoice images that are received by email. The email must be sent in a certain format and meet specifications that are acceptable by Oracle's Imaging Solution. Imaging specialists must scan and convert the paper invoices received from suppliers to images. If invoices have been received as email attachments, imaging specialists check for quality and proper formatting. You can optionally enter attributes in the email subject for recording on the invoice and for routing if the invoices are incomplete. A preconfigured routing rule is provided to route incomplete invoices to all users with the View Scanned Payables Invoice (AP_VIEW_SCANNED_PAYABLES_INVOICES_PRIV_OBI) privilege. Consider the following when receiving invoice images\nthrough email. Invoice Images as Email Attachments Invoice images can be included in email attachments\nin the following ways: Single page invoice as one attachment. Multiple page invoice as one attachment. Multiple invoices as one attachment. Single and multiple page invoices as multiple attachments. Tip: Depending on the size of each scanned image, consider\ngrouping the images into a single email to optimize the number of\nemails sent for processing. You can have multiple attachments on the\nsame email. Attribute Information in the Email Subject You can specify up to four attributes in an\nemail subject. These attributes can be recorded on the invoice or\nused to route the incomplete invoices to payables personnel for review\nand completion. Use the underscore sign (_) as a separator to indicate the start of routing attribute information. Note: You can also use one of these attributes to override\nthe default business unit on an unmatched scanned invoice. This attribute\nis always Routing Attribute 1. For example, you've a specific business requirement to record categories on the invoice. These categories include invoice priority, supplier category, manufacturing plant number, storage bin number, and processing queue. You can specify values for these categories in the email subject. This table lists the categories and their possible\nvalues. Category Value Invoice priority Regular, Urgent Supplier category Regular, Supply chain related Manufacturing plant number Plant-1, Plant-2, Plant-3 Storage bin number Bin#1, Bin#2, Bin#3 A supplier sends an invoice with the email subject of Invoice-1234 attached. The imaging specialist reviews the email and provides extra routing information in the email subject. The revised email subject is Invoice-1234 attached_Urgent_Supply chain related_Plant-1_Bin#1. This table shows how the content in the email subject\nmaps to the routing attributes. Email Subject Content Routing Attribute Mapping Invoice-1234 attached Not applicable because the text appears before the first separator character Urgent Routing attribute 1 Supply chain related Routing attribute 2 Plant-1 Routing attribute 3 Bin#1 Routing attribute 4 Tip: The routing attribute n",
+  "chapter_title": "Considerations for Receiving Invoice Images from Email",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/faipp/considerations-for-receiving-invoice-images-from-email.html",
+  "guide_title": "Implementing Payables Invoice to Pay",
+  "product": "Payables",
+  "pillar": "Financials"
+}

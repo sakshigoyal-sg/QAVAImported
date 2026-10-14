@@ -1,0 +1,35 @@
+{
+  "kb_id": "ef372509-17a9-4186-9074-ec477bf2e852",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T22:56:42.846366+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T22:56:42.846366+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Cash Management",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "occar",
+    "guide_title": "Using Cash Management",
+    "chapter_title": "Set General User Currency",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/occar/set-general-user-currency.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "cash management",
+    "chapter",
+    "financials",
+    "occar",
+    "oracle_docs",
+    "set analytics currency"
+  ],
+  "content": "Oracle Financials \u2014 Cash Management: Using Cash Management. Chapter: Set General User Currency. Sections: Set Analytics Currency. User currency settings determine the currency\nused as the default for what you see in your application. User currency\napplies to your entire interface for your signed-in session. Navigate to Tools , Set Preferences . Select General Preferences > Regional . Select the preferred currency to\nbe used. Available currencies include those set up for your company\nby your application administrator. Set Analytics Currency The analytics currency settings determine\nthe currency type that's displayed in all your analytics. It also\ndetermines how and when your currency conversion rates are calculated. Click Navigator Tools Reports and Analytics . Click Browse Catalog . Click My Profile and select My Account . In the Preference tab, select your choice in Currency . This shows the currency display options for users: Currency Display Type Description Entered Currency Currency used on a transaction. <Application> Currency Currency set up in each respective Cloud application\nas the common Corporate currency used company-wide. User Preferred Currency\nusing Simple Currency Management Conversion to User Preferred Currency is performed\nat the time your run the report, and is calculated from the Corporate\ncurrency based on the last time the record was updated and saved or\nclosed. User Preferred Currency\nusing Advanced Currency Management Conversion to User Preferred Currency happens on\nthe date your run the report, and uses the currency indicated on the\nrecord.",
+  "chapter_title": "Set General User Currency",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/occar/set-general-user-currency.html",
+  "guide_title": "Using Cash Management",
+  "product": "Cash Management",
+  "pillar": "Financials"
+}

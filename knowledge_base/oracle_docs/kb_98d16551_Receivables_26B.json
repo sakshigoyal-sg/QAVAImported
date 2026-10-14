@@ -1,0 +1,37 @@
+{
+  "kb_id": "98d16551-83c9-455f-8209-c17b15631d1b",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T22:55:36.514118+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T22:55:36.514118+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Receivables",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "fairp",
+    "guide_title": "Implementing Receivables Credit to Cash",
+    "chapter_title": "Overview of Oracle Receivables",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/fairp/overview-of-oracle-receivables.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "billing work area",
+    "chapter",
+    "fairp",
+    "financials",
+    "oracle_docs",
+    "receivables",
+    "receivables balances work area",
+    "revenue management work area"
+  ],
+  "content": "Oracle Financials \u2014 Receivables: Implementing Receivables Credit to Cash. Chapter: Overview of Oracle Receivables. Sections: Billing Work Area, Receivables Balances Work Area, Revenue Management Work Area, Credit Management Work Area, Customer Information. Oracle Receivables provides integrated functionality\nto perform day-to-day accounts receivable operations. Receivables\nfunctionality is managed from these Overview work areas: Billing,\nReceivables Balances, Revenue Management, and Credit Management. All work areas provide access to general ledger account\nactivities, including creating accounting, creating manual journal\nentries, and reviewing journal entries. Billing Work Area Use the Billing work area to perform tasks\nrelated to customer billing activities. Monitor and review incomplete\ntransactions, and approve and research pending adjustments. Use AutoInvoice\nto import transactions from other systems and generate invoices and\ncredit memos automatically according to your requirements. You can\nreview and correct AutoInvoice import errors and resubmit AutoInvoice.\nCreate new invoices, debit memos, credit memos, and on-account credit\nmemos. Perform related activities to manage your transactions: update,\nduplicate, credit, adjust, dispute, and preview a transaction. You\ncan also create a new customer record and manage existing customers\nfrom the Billing work area. Receivables Balances Work Area Use the Receivables Balances work area to\nperform tasks related to customer payment activities and the management\nof accounts receivable balances. Review actionable items, including\nopen receipts and receipt batches, unapplied and on-account receipts\nand credit memos, receipt remittance batches, and funds transfer errors.\nCreate receipts manually, import receipts using lockbox or spreadsheet,\nor create automatic receipts. Perform related activities to manage\nyour receipts: apply, unapply, reverse, delete; create invoice adjustments\nor chargebacks during receipt application; and remit, clear, or risk\neliminate factored receipts. You can manage receipt remittances: create,\nmodify, and approve receipt remittance batches. You can also perform\ntasks related to managing accounts receivables balances, including\nreconciling receivables to the general ledger and managing receivables\naccounting period statuses. Revenue Management Work Area Use the Revenue Management work area to perform\ntasks related to revenue recognition and revenue adjustments. Run\nthe Recognize Revenue program to generate revenue distribution records\nfor invoices and credit memos that use invoicing and revenue scheduling\nrules. Perform revenue adjustments on one or more transactions, including\nscheduling and unscheduling revenue; reviewing, adding, and expiring\nrevenue contingencies; and transferring sales credits. You can also\nmanage revenue policies, revenue contingencies, and rules that assign\nrevenue contingencies to transactions automatically. Credit Management Work Area Use the Credit Management work area to create\ncredit profiles for your customers. The credit profile contains key\ninformation for establishing the creditworthiness of each of your\ncustomers, including credit classifications, credit limits, and credit\nreview cycles. Review and",
+  "chapter_title": "Overview of Oracle Receivables",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/fairp/overview-of-oracle-receivables.html",
+  "guide_title": "Implementing Receivables Credit to Cash",
+  "product": "Receivables",
+  "pillar": "Financials"
+}

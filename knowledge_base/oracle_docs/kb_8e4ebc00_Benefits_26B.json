@@ -1,0 +1,36 @@
+{
+  "kb_id": "8e4ebc00-d23e-4485-ae14-c2ca4edaf167",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T23:00:51.316209+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T23:00:51.316209+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Benefits",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "facmb",
+    "guide_title": "Using Benefits",
+    "chapter_title": "Life Event Statuses",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/facmb/life-event-statuses.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "benefits",
+    "chapter",
+    "facmb",
+    "hcm",
+    "life event tab",
+    "oracle_docs",
+    "potential life event tab"
+  ],
+  "content": "Oracle HCM \u2014 Benefits: Using Benefits. Chapter: Life Event Statuses. Sections: Potential Life Event Tab, Life Event Tab. Life event status indicates the degree to\nwhich the event has been processed. This topic defines the status\nvalues found on each tab of the Person Life Event page in the Benefits\nService Center page. Potential Life Event Tab This table defines the status values found on the\nPotential Life Event tab. Status Description Detected The life event, such as marriage event, was triggered\nfor the person and participation evaluation processing hasn't yet\nevaluated it. Unprocessed You created the life event manually on this tab.\nThe next time participation evaluation processing runs, it changes\nthe status to Detected . Voided You select this status to indicate that the potential\nevent should not be processed further. Manual This status prevents participation evaluation processing\nfrom processing a detected event. Use it to indicate that manual intervention\nis required. Set this status either manually or configure it to be\nset automatically: Manually select this status when\nyou manually create an event for a person. Configure the Timeliness Evaluation\nsetting of a particular life event to set the status to Manual when\na detected event falls outside the defined timeliness period. Life Event Tab This table defines the status values found on the\nLife Event tab. Status Description Processed Participation evaluation processing evaluated this\nlife event and one of the following conditions is true: The life event provided electable\nchoices and enrollment opportunities, the participant enrolled, and\nthe life event was closed. The life event didn't provide enrollment\nopportunities because the participant doesn't meet eligibility requirements. Started Participation evaluation processing evaluated this\nlife event and determined that the participant currently has electable\nchoices available for enrollment. Backed Out The Back Out Life Events process ran for this life\nevent in batch or individually for this person. Backing out a life\nevent rescinds any updates to worker records that resulted from the\nlife event. You can back out only life events in the Started or Processed status. Voided When you run the Back Out Life Events process, you\nspecify whether to delete or void the event.",
+  "chapter_title": "Life Event Statuses",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/facmb/life-event-statuses.html",
+  "guide_title": "Using Benefits",
+  "product": "Benefits",
+  "pillar": "HCM"
+}

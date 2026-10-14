@@ -1,0 +1,34 @@
+{
+  "kb_id": "4d03ff41-d0db-4a3f-97a8-f98b27ced5fa",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T23:15:19.634909+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T23:15:19.634909+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Order Management",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "fauom",
+    "guide_title": "Using Order Management",
+    "chapter_title": "How Order Management Fulfills Order Lines",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fauom/how-order-management-transforms-order-lines-into-fulfillment.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "fauom",
+    "oracle_docs",
+    "order management",
+    "scm"
+  ],
+  "content": "Oracle SCM \u2014 Order Management: Using Order Management. Chapter: How Order Management Fulfills Order Lines. Sections: . Order Management processes order lines so your downstream systems can fulfill them. Assume you create a sales order for a laptop computer\nthat comes with accessories, such as a docking station and mouse,\nthen submit: Order Management processes the order: Processes two order lines into six order lines. Uses the price from the source\norder to set the price in the sales order. Processes the line for the laptop in the source order to order line 1. Processes the Accessory Package in the source order to more than one order line. Each line represents part of the content of the Accessory Package, such as docking station, mouse, AC adapter, and so on.",
+  "chapter_title": "How Order Management Fulfills Order Lines",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fauom/how-order-management-transforms-order-lines-into-fulfillment.html",
+  "guide_title": "Using Order Management",
+  "product": "Order Management",
+  "pillar": "SCM"
+}

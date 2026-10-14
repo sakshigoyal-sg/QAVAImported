@@ -1,0 +1,37 @@
+{
+  "kb_id": "9a47f6ad-5cb9-4f4a-af38-be8501925d01",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T23:25:08.776333+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T23:25:08.776333+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Maintenance",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "faumm",
+    "guide_title": "Using Maintenance",
+    "chapter_title": "The Maintenance Management Landing Page",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faumm/overview-of-the-maintenance-management-landing-page.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faumm",
+    "infolets",
+    "maintenance",
+    "oracle_docs",
+    "scm",
+    "tasks",
+    "the redwood landing page for maintenance management"
+  ],
+  "content": "Oracle SCM \u2014 Maintenance: Using Maintenance. Chapter: The Maintenance Management Landing Page. Sections: Infolets, Tasks, The Redwood Landing Page for Maintenance Management. The Maintenance Management landing page provides a quick look at critical information about your maintenance operations for the selected maintenance-enabled organization. You can choose to use the existing page or the smart search enabled Redwood page as described later in this topic. Infolets Infolets are visual, actionable, and personalized information cards summarizing critical data about specific objects. Infolet cards display in the existing landing page to make key performance indicators easy to view, understand, and act upon. Metrics about your problematic assets, as well as the overall maturity of your maintenance program are also provided. You can do the following with infolet cards: Flip or expand the card to view additional details about the object featured in the infolet card. Drill down to more details by navigating to relevant manage pages from the infolet view. Hide infolet cards. Reorder infolet cards. Use the My Infolets icon in the right corner of the landing page to toggle your infolets on and off. Drag and drop infolets to rearrange them in the work area. This table describes the infolets available, along with the page that you can drill into by clicking details in the infolet. Infolet Description Drill-Down Page Work Orders View the number of Released status work orders for your maintenance organization. You can click on these metrics: Top Priority or Total: the search parameter Status is set to Released Past Due: the search parameter Status is set to Released and the Scheduled Completion Date set to a period of five years before the system date Manage Maintenance Work Orders Scheduled vs Completed Work View the number of Completed and Closed status work orders for your maintenance organization this week. The time period is defined as Sunday to Saturday. Additionally, the search parameter Actual Work Completion won't be set. Manage Maintenance Work Orders Work Completion View the number of Completed and Closed status work orders for your maintenance organization this week. The time period is defined as Sunday to Saturday. Additionally, the search parameter Actual Work Completion is set to Late. Manage Maintenance Work Orders Operations View the number of Operations for your maintenance organization Ready for execution. Past Due: the search parameter Status is set to Ready and Completion date is set to Past Due. Ready: the search parameter Status is set to Ready Maintenance Dispatch List Released Work Orders View the number of Released status work orders for the Top 5 Work Centers by volume in your maintenance organization. Click on the horizontal bar chart results to see the released work orders for a specific work center. Manage Maintenance Work Orders Work Orders with Work Definition View the number of Completed, Closed and Released status work orders for your maintenance organization. The parameter Scheduled Completion Date set to a period of six months before the system date Manage Maintenance Work Orders Assets with Most",
+  "chapter_title": "The Maintenance Management Landing Page",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faumm/overview-of-the-maintenance-management-landing-page.html",
+  "guide_title": "Using Maintenance",
+  "product": "Maintenance",
+  "pillar": "SCM"
+}

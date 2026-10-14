@@ -1,0 +1,37 @@
+{
+  "kb_id": "516562dc-f7b5-4cdb-909a-fa4981534124",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T23:16:05.334350+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T23:16:05.334350+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Order Management",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "faiom",
+    "guide_title": "Implementing Order Management",
+    "chapter_title": "Prepare to Set Up Order-to-Cash",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faiom/guidelines-for-setting-up-order-to-cash.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "consider which scheduled processes you must run",
+    "estimate effort required to set up capabilities",
+    "faiom",
+    "modify the predefined offering or set up a new\none",
+    "oracle_docs",
+    "order management",
+    "scm"
+  ],
+  "content": "Oracle SCM \u2014 Order Management: Implementing Order Management. Chapter: Prepare to Set Up Order-to-Cash. Sections: Estimate Effort Required to Set Up Capabilities, Modify the Predefined Offering or Set Up a New\nOne, Consider Which Scheduled Processes You Must Run, Consider Processing Constraints, Consider Which Licenses You Need. Identify the features you must set up to support the order-to-cash flow in your business environment, then estimate the effort required to set them up. Consider scheduled processes to run, processing constraints, and licenses. Estimate Effort Required to Set Up Capabilities Do the preparation described in Roadmap to Set Up Order-to-Cash . This preparation will provide a solid understanding of the capabilities that you must implement, and the set ups that you need to do. Create a rough estimate of the amount of effort your set up will require. A predefined capability usually needs less set up than a capability that isn't predefined. For example, if you need the configurator and order import, then include the setup effort for them in your project plans, and consider whether you need the privileges to support them: Capability Comes Predefined Setup Required Display Dashboard Yes No Create Orders Yes Yes Search and View Orders No Yes Revise Orders Yes No Change Orders No Yes Return Orders Yes Yes Approve Orders No Yes Import Orders No Yes Convert Orders No Yes Track Order Status No Yes Allow Attachments No Yes Configure Items No Yes Constraint Changes No Yes Support Notifications No Yes Use Jeopardy No Yes Use Flexfields No Yes Use Orchestration Processes No Yes Screen Orders for Trade Compliance No Yes Use Advance Shipment Notices No Yes Support Credit Check No Yes Support Credit Cards Yes No Process Internal Orders Yes No Integrate Order Management with Transportation Management No Yes Process Orders from Trading Partners No Yes Use Oracle Collaboration Messaging No Yes Modify the Predefined Offering or Set Up a New\nOne Modify the Predefined Offering Order Management comes predefined with most setup\ntasks already done for you, but you can modify the predefined offering: Go to the Setup and Maintenance work area, then select the Order Management offering. Notice the functional areas that display above functional area Orders, such as Initial Users, Enterprise Profile, and so on. These areas are common areas. For details about how to set them up, see Implementing Common Features for Oracle SCM . In the Functional Areas list, click Orders . In the Orders area, click Required Tasks > All Tasks . In the Orders list, drill into\nand finish each task as necessary, depending on your business requirements. If you find that modifying the predefined offering\ndoesn't meet your business requirements, then create a new implementation. Create a New Implementation\nProject If the predefined offering doesn't meet your business\nrequirements for some reason, then create a new implementation project: Go to the Setup and Maintenance work area. On the Setup page, click Tasks > Edit Implementation Projects . On the Implementation Projects\npage, click Actions > Create . On the Create Implementation Project\npage, modify the attribute values, as necessary, then click Next . On the Select Offerings to Implement\npage, in the Name list, expand Order Management . In the Order Mana",
+  "chapter_title": "Prepare to Set Up Order-to-Cash",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faiom/guidelines-for-setting-up-order-to-cash.html",
+  "guide_title": "Implementing Order Management",
+  "product": "Order Management",
+  "pillar": "SCM"
+}

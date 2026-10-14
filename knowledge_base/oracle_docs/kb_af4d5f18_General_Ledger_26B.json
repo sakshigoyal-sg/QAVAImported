@@ -1,0 +1,37 @@
+{
+  "kb_id": "af4d5f18-7d4a-4e84-922d-095a277e510e",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T22:52:33.264835+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T22:52:33.264835+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "General Ledger",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "faugl",
+    "guide_title": "Using General Ledger",
+    "chapter_title": "Journal Capture Options",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/faugl/journal-capture-options.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "entering journals in spreadsheets",
+    "entering journals manually",
+    "faugl",
+    "financials",
+    "general ledger",
+    "importing journals",
+    "oracle_docs"
+  ],
+  "content": "Oracle Financials \u2014 General Ledger: Using General Ledger. Chapter: Journal Capture Options. Sections: Entering Journals Manually, Entering Journals in Spreadsheets, Importing Journals, Creating Journals Automatically. The ledger and subledger transactions are captured\nin four ways: Entering journals manually Entering journals in spreadsheets Importing journals Creating journals automatically Use of these methods varies depending on: The application providing the data The reason for the entry, such\nas error correction versus monthly entries The tools available, such as the\ncalculation engine used in the automation of journal entries Entering Journals Manually Enter journals manually that occur once or infrequently, such as journals to: Correct errors Reclassify account balances Accrue balances for unusual transactions This method requires the most time and is open to\nerrors from human intervention. Entering Journals in Spreadsheets Enter manual and recurring journal entries through\na spreadsheet interface. Then: Load the completed spreadsheet\ninto the import interface. Schedule or manually submit the\nJournal Import process to import the data into the ledger. Working in spreadsheets adds functionality such as\nthe use of macros, formulas, and links to existing documents. Note: Spreadsheets are created as templates for recurring\nentries and then each month, simply update the data and upload. Importing Journals Use Oracle Subledger Accounting to submit journal entries from subledger applications to the import interface to prepare for data transfer into the ledger. Subledger applications include both Oracle and non-Oracle. Then: Schedule or manually submit the\nJournal Import process to perform the import. Verify that the data is transferred\ncompletely and accurately. This method efficiently and correctly populates the\nbulk of the data in the ledger. Creating Journals Automatically In Oracle General Ledger, create journal entries automatically to automate processes and reduce both errors and data entry time. For example: Define allocation rules and rule sets in Calculation Manager. Then: Generate your defined allocation\nformulas to automatically populate the allocated data to the import\ninterface. Schedule or manually submit the\nJournal Import process to import the journal lines into the general\nledger to create unposted allocation batches. Post automatically during the generate\nprocess or manually to allocate data from amounts or accounts to other\naccounts on a periodic basis. Define journal reversal criteria\nsets for specific journal categories to automatically create reversal\njournal entries. Schedule or manually submit the AutoReverse process.\nThe process creates journal entries when it reverses the journals\nthat match the criteria specified. Define revaluation definitions to\nproperly account for unrealized gains and losses on currency exchange\nfluctuations. Then: Schedule or manually submit the\nRevaluation process. Post the revaluation journal batch. The process adjusts the respective foreign currency\ndenominated asset or liability to its current accounted value. The\nadjustment is offset to the unrealized gain or loss account. Use the Balances Transfer process\nf",
+  "chapter_title": "Journal Capture Options",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/faugl/journal-capture-options.html",
+  "guide_title": "Using General Ledger",
+  "product": "General Ledger",
+  "pillar": "Financials"
+}

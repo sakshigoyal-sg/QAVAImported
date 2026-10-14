@@ -1,0 +1,36 @@
+{
+  "kb_id": "f17a2686-ac20-41fc-8119-541361c6b841",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T23:15:42.814894+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T23:15:42.814894+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Order Management",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "fauom",
+    "guide_title": "Using Order Management",
+    "chapter_title": "Add Sales Agreements to Sales Orders",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fauom/add-sales-agreements-to-sales-orders.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "fauom",
+    "oracle_docs",
+    "order management",
+    "return items",
+    "revise and copy",
+    "scm"
+  ],
+  "content": "Oracle SCM \u2014 Order Management: Using Order Management. Chapter: Add Sales Agreements to Sales Orders. Sections: Revise and Copy, Return Items. Create a sales order that includes a sales\nagreement. Assume your order administrator set up this agreement,\nand that today is 9/11/19: Attribute Value Customer Computer Service and Rentals Business Unit Vision Operations Sales Agreement 101 Item AS54888 Adjustment 10% discount Start Date 1/1/19 End Date 12/31/19 You will create this order: Note You can set the agreement on the\norder header and on the order line. In order line 1, the agreement\nis available for item AS54888, its applied, and the amount is $900. In order line 2, the agreement\nis available, but not applied, and the amount is $1,000. In order line 3, no agreement is\navailable because the order administrator didn't set up one for item\nAS92888. Add a sales agreement to a sales order: Create a sales order. Set the Customer attribute to Computer\nService and Rentals. Set the Sales Agreement attribute\non the order header to 101. Add an item: Search for item AS54888 on the order line. Order Management prices the item\ndepending on whether the agreement: Is available . Prices the item according to the agreement. An agreement is available\nonly if the order administrator defined an agreement for the item,\ncustomer, and business unit, the agreement isn't expired, and it doesn't\nexceed the commitment amount. Isn't\navailable . Prices the item in the same way it prices an\nitem that doesn't include an agreement. Notice that the order line displays a price of $900, which is $1,000 minus 10%. Click Apply . Notice the order line's attributes: Attribute Description Amount $900. The amount includes the discount. Sales Agreement If an agreement is available for the item, then you\ncan use the sales order to set the agreement for each order line. Sales Agreement Line Sales Agreement Version A contract can include one or more agreement lines,\nand one or more versions of the contract can exist. Your order administrator\nuses these attributes to help manage the agreement. Contract Start Date Contract End Date These attributes apply only to a service contract,\nnot a sales agreement, so leave them empty. Normally, you now submit.\nFor this example, so you can experience the functionality that's available,\ninstead, remove the value from the Sales Agreement attribute on the\norder header. In the dialog that displays, select\na value. This feature is most useful when several agreements are available\nand your order includes several order lines: Value Description Lines That Contain Original Value Remove the discount only from order lines that contain\nagreement 101. For this example, select Lines That Contain Original\nValue, and notice that the sales order removed the discount from Amount\non the order line, which is now $1,000. All Lines Remove the discount from all order lines. Note Assume the original value for the\nSales Agreement attribute on the order header is 101 and you change\nit to 102. Assume only order line 1 contains\n101 in the Sales Agreement attribute on the order line. If you click: Lines\nThat Contain Origin",
+  "chapter_title": "Add Sales Agreements to Sales Orders",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fauom/add-sales-agreements-to-sales-orders.html",
+  "guide_title": "Using Order Management",
+  "product": "Order Management",
+  "pillar": "SCM"
+}

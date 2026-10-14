@@ -1,0 +1,35 @@
+{
+  "kb_id": "ad3b9247-75c9-42ad-b205-1b599a38a647",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T22:55:26.733824+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T22:55:26.733824+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Payables",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "faipp",
+    "guide_title": "Implementing Payables Invoice to Pay",
+    "chapter_title": "Default Distributions",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/faipp/default-distributions.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "default distributions",
+    "faipp",
+    "financials",
+    "oracle_docs",
+    "payables"
+  ],
+  "content": "Oracle Financials \u2014 Payables: Implementing Payables Invoice to Pay. Chapter: Default Distributions. Sections: Default Distributions. Default distributions are used to define accounts for payables transactions. Invoices might get some distributions from supplier sites and others from common options setup. Default Distributions The following table describes the default\ndistributions on the Manage Common Options for Payables and Procurement\npage. Distribution Description Liability The default liability distribution for new invoices,\nunless the Site Assignments tab on the Supplier page has a different\ndistribution. Caution: You can only specify a distribution with an account\ntype of Liability . Prepayment The default distribution for prepaid expenses, unless\nthe Site Assignments tab on the Supplier page has a different distribution. Bill Payable The default distribution for future-dated payments,\nunless the Site Assignments tab on the Supplier page has a different\ndistribution. Conversion Rate Variance Gain and Loss Records conversion rate variance gains and losses for inventory items that are accrued on receipt. Variance is calculated between an invoice and purchase order or, an invoice and receipt, depending on how you matched the invoice. Discount Taken Records discounts taken if the Discount Allocation Method option on the Manage Invoices\npage is set to Single distribution . Miscellaneous Records charges for invoice lines with a type of Miscellaneous . If you don't enter a value,\nmiscellaneous charges are prorated across invoice item lines. Freight Records charges for freight lines. If you don't enter\na value, miscellaneous charges are prorated across invoice item lines. Prepayment Tax Difference Records tax amount differences between a prepayment and the invoices that the prepayment is applied to. These differences are usually due to changes in tax rates between the times of creation of prepayment and the invoice. Caution: This distribution is used only if the Applied Amount Handling option in the tax\nrecord is set to Recalculate .",
+  "chapter_title": "Default Distributions",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/faipp/default-distributions.html",
+  "guide_title": "Implementing Payables Invoice to Pay",
+  "product": "Payables",
+  "pillar": "Financials"
+}

@@ -1,0 +1,34 @@
+{
+  "kb_id": "4032352a-315a-44c8-a541-6a5f67f82e8b",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T22:58:49.896286+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T22:58:49.896286+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Global Human Resources",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "fawhr",
+    "guide_title": "Using Global Human Resources",
+    "chapter_title": "How can I create a user account for an existing worker?",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/fawhr/how-can-i-create-a-user-account-for-an-existing-worker.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "fawhr",
+    "global human resources",
+    "hcm",
+    "oracle_docs"
+  ],
+  "content": "Oracle HCM \u2014 Global Human Resources: Using Global Human Resources. Chapter: How can I create a user account for an existing worker?. Sections: . On the Manage User Account page, select Create User Account. Update account details,\nif appropriate, and click Save. Once the request is processed successfully, the account becomes\navailable. If automatic creation of accounts is disabled, then\nyou can't use the Create User Account action. Instead, authorized users can create user accounts on the\nSecurity Console.",
+  "chapter_title": "How can I create a user account for an existing worker?",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/fawhr/how-can-i-create-a-user-account-for-an-existing-worker.html",
+  "guide_title": "Using Global Human Resources",
+  "product": "Global Human Resources",
+  "pillar": "HCM"
+}

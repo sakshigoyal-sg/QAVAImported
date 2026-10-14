@@ -1,0 +1,37 @@
+{
+  "kb_id": "82b91933-e83c-47bb-a840-00b4d5ae573a",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T23:30:37.598425+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T23:30:37.598425+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Project Management",
+    "oracle_release": "26B",
+    "pillar": "Projects",
+    "guide_code": "oapfm",
+    "guide_title": "Implementing Project Financial Management and Grants Management",
+    "chapter_title": "Considerations for Implementing Project Financial Management Without an Organization Hierarchy",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/oapfm/implementing-without-an-organization-hierarchy-points-to.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "burden schedules",
+    "capitalized interest rates",
+    "chapter",
+    "oapfm",
+    "oracle_docs",
+    "project management",
+    "projects",
+    "using capitalized interest rates"
+  ],
+  "content": "Oracle Projects \u2014 Project Management: Implementing Project Financial Management and Grants Management. Chapter: Considerations for Implementing Project Financial Management Without an Organization Hierarchy. Sections: Burden Schedules, Capitalized Interest Rates, Using Capitalized Interest Rates, Upload Configuration Packages, Impact on Existing Transactions. If you have a simple organization structure and don't need the advanced functionality that uses organization hierarchies, such as capitalized interest rate schedules, you can implement Project Financial Management without an organization hierarchy. Not having an organization hierarchy facilitates quick implementation and provides a simplified user experience. Burden Schedules You can create burden schedules without an\norganization hierarchy and also assign multipliers to each organization\nindividually or a single multiplier to all the organizations. Capitalized Interest Rates Capitalized interest rates require a department\nor organization hierarchy. When the hierarchy type is None, you can't\ncreate new capitalized interest rate schedules because the Default\nOrganization Hierarchy and Organization Hierarchy lists on the Manage\nCapitalized Interest Rate Schedules page don't display any values. Using Capitalized Interest Rates Prior to creating a Capitalized Interest\nRate Schedule for No Organization Hierarchy, you must: Update the Manage Organization\nHierarchies and Classifications - Organization Hierarchy Type to None. Run the Maintain Project Organization\nprocess. Define a Rate Multiplier for each\norganization with projects that have transactions eligible for capital\ninterest calculation on the Manage Capitalized Interest Rate Schedules\npage. Select Build Rate Schedule from the Manage Capitalized Interest\nRate Schedule page. Upload Configuration Packages You can't use the import configuration packages\nprocess to change the hierarchy type in the target environment. To\nchange the organization hierarchy type, you must use the Manage Organization\nHierarchies and Classifications task in the Setup and Maintenance\nwork area. You can import all burden schedules regardless of\nthe hierarchy type used in the target environment. However, if a burden\nschedule uses a hierarchy, the hierarchy must exist in the environment.\nYou can only import capitalized interest rate schedules when there\nis a department or organization hierarchy type in the target environment. Impact on Existing Transactions You can change the organization hierarchy\ntype using the Manage Organization Hierarchies and Classifications\ntask. When you change the hierarchy type to None then the: Existing burden schedules continue\nto use their original hierarchy. However, you can't select hierarchies\nwith the old hierarchy type when you create new burden schedules. Organization Hierarchy and Hierarchy\nVersion for project and task owning organization hierarchy and the\nexpenditure organization hierarchy for all business units also change\nto No. If you're changing the organization hierarchy type\nfrom None to a Department or Organization Hierarchy, you must ensure\nthat the new organization hierarchy includes all the organizations\nthat are used in existing transactions. Note: You must run the Maintain Project Organizations process\nafter you update project organization classifications or hierarchies. Busin",
+  "chapter_title": "Considerations for Implementing Project Financial Management Without an Organization Hierarchy",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/oapfm/implementing-without-an-organization-hierarchy-points-to.html",
+  "guide_title": "Implementing Project Financial Management and Grants Management",
+  "product": "Project Management",
+  "pillar": "Projects"
+}

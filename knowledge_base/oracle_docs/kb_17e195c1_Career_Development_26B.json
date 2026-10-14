@@ -1,0 +1,35 @@
+{
+  "kb_id": "17e195c1-2bbc-4dfd-8074-4205072e7a8a",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T23:13:45.775341+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T23:13:45.775341+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Career Development",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faucd",
+    "guide_title": "Using Career Development",
+    "chapter_title": "How Best-Fit is Calculated",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faucd/how-best-fit-is-calculated.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "career development",
+    "chapter",
+    "considerations for how best-fit is calculated",
+    "faucd",
+    "hcm",
+    "oracle_docs"
+  ],
+  "content": "Oracle HCM \u2014 Career Development: Using Career Development. Chapter: How Best-Fit is Calculated. Sections: Considerations for How Best-Fit Is Calculated. The Best-Fit feature compares the selected\nprofile content with that of target profiles to find a list of profiles\nthat are the closest match. You find the best fit job or person using\nthe best-fit feature accessible from application pages. Example: As an HR specialist, you can use the Best-Fit feature to find the\nperson best suited for a job. The initial best-fit analysis results include\na list of the profiles with the highest percentage of matching qualities.\nYou can further narrow down the results by changing the priority of content types or individual content items. You\ncan then view the percentage match for each content type. Considerations for How Best-Fit Is Calculated The best-fit analysis considers content items of only\nthese predefined content types: Competencies Honors and awards Work requirements Note: The work requirements content type does not have\ncontent items. Languages Note: For languages, only the item Reading is considered\nin best-fit calculations. Degrees Memberships Licenses and certifications You can use the Best-Fit feature to calculate the\noverall score for a target profile. The application calculates the\noverall best-fit score of the target profile with respect to the selected\nsource profile based. The overall score is based on the individual\nscore of each matching content item of the selected profile.",
+  "chapter_title": "How Best-Fit is Calculated",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faucd/how-best-fit-is-calculated.html",
+  "guide_title": "Using Career Development",
+  "product": "Career Development",
+  "pillar": "HCM"
+}

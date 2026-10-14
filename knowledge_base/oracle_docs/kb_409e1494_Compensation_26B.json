@@ -1,0 +1,35 @@
+{
+  "kb_id": "409e1494-e770-4bc8-85f7-d941e1e2a016",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T23:02:27.091414+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T23:02:27.091414+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Compensation",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faiwc",
+    "guide_title": "Implementing Compensation",
+    "chapter_title": "Grade Step Progression Setup and Maintenance Tasks",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faiwc/grade-step-progression-setup-and-maintenance-tasks.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "compensation",
+    "faiwc",
+    "hcm",
+    "oracle_docs",
+    "security reference"
+  ],
+  "content": "Oracle HCM \u2014 Compensation: Implementing Compensation. Chapter: Grade Step Progression Setup and Maintenance Tasks. Sections: Security Reference. You can move people automatically from one grade, or grade and step, to the next level in a grade ladder using grade step progression. To do this, complete these setup tasks in the sequence listed. Task Name Description Recommended Help Manage Common Lookups Optionally, create groups for progression grade ladders using the ORA_CMP_GSP_GRADE_LADDER_GRP lookup. You can associate progression grade ladders with a group. Then you can use the group of ladders instead of a single ladder when processing grade step progressions. Overview of Lookups Manage Grade Step Progression Progression Grade Ladder Create progression grade ladders with the grades, or grades and steps, that people should progress through, and the rules for progression. For example, you create a grade ladder for manufacturing workers with the Job Assembly II grade. The grade has three steps. Progression rules move people with that grade from 1 step to the next, every 6 months. Manage Grade Step Progression Create a Progression Grade Ladder for Batch Processing Overview of HCM Data Loader Guidelines for Using HCM Spreadsheet Data Loader Guidelines for Loading Progression Grade Ladders Guidelines for Loading Progression Grade Rates Configure Global Settings (if the Redwood experience isn\u2019t enabled) Grade Step Progression Settings (if the Redwood experience is enabled) Review the default online and batch settings for grade step progression, and change as appropriate. Global Compensation Settings for Defaulting Salary from Grade Ladder Rates Batch Settings for Grade Step Progression Processing Batch Error Conditions for Assignment Date in Grade Step Progression Processing Batch Error Conditions for Salary Date in Grade Step Progression Processing Run Grade Step Progression Schedule the Run Grade Step Progression process to identify the assignments eligible to progress to a new grade or step. Overview of Grade Step Progression Processing Run Grade Step Progression Process Synchronize Grade Step Rate Run the Synchronize Grade Step Rate process according to your policies, to change people's salaries after the underlying rates for the grades or steps change. Overview of Grade Step Progression Processing Synchronize Grade Step Rate Process Security Reference The tasks that people can do and the data that they can see depend on their roles, duties, and privileges. For information about these factors, see these two guides: Securing HCM Security Reference for HCM",
+  "chapter_title": "Grade Step Progression Setup and Maintenance Tasks",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faiwc/grade-step-progression-setup-and-maintenance-tasks.html",
+  "guide_title": "Implementing Compensation",
+  "product": "Compensation",
+  "pillar": "HCM"
+}

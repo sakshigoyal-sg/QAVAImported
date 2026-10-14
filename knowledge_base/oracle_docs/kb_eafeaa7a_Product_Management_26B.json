@@ -1,0 +1,34 @@
+{
+  "kb_id": "eafeaa7a-47a8-4a9a-9be0-93b5fc24728e",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T23:23:04.328538+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T23:23:04.328538+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Product Management",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "fapim",
+    "guide_title": "Using Product Master Data Management",
+    "chapter_title": "Overview of Items",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fapim/overview-of-items.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "fapim",
+    "oracle_docs",
+    "product management",
+    "scm"
+  ],
+  "content": "Oracle SCM \u2014 Product Management: Using Product Master Data Management. Chapter: Overview of Items. Sections: . Items are used to represent products and services that you sell or transact and components that make up your products and services. Each item has several standard operational attributes that determine the behavior of the item with respect to various functions, such as Purchasing and Inventory Management. In addition to these operational attributes, the item has several user-defined attributes defined by its item class. These user-defined attributes capture item specifications and other information relevant to the product definition. You can use the new Product Management work area to create edit items. You can view item attributes, descriptive flexfields, extensible flexfields, and all other child item entities. Note: All the actions related to create and edit items that you were able to perform in the Product Development and Product Information Management work areas can now be done in the new Product Management work area.",
+  "chapter_title": "Overview of Items",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fapim/overview-of-items.html",
+  "guide_title": "Using Product Master Data Management",
+  "product": "Product Management",
+  "pillar": "SCM"
+}

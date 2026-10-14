@@ -1,0 +1,37 @@
+{
+  "kb_id": "9ace1a24-82dc-4949-90a8-527e46ad19d6",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T23:29:44.091372+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T23:29:44.091372+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Project Reporting",
+    "oracle_release": "26B",
+    "pillar": "Projects",
+    "guide_code": "oapjs",
+    "guide_title": "Using Project Performance Reporting",
+    "chapter_title": "Examples of KPI Value Calculations",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/oapjs/examples-of-kpi-value-calculations.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "kpi values generated on october 3, 2009",
+    "kpi values generated on october 4, 2009",
+    "oapjs",
+    "oracle_docs",
+    "project reporting",
+    "projects",
+    "scenario"
+  ],
+  "content": "Oracle Projects \u2014 Project Reporting: Using Project Performance Reporting. Chapter: Examples of KPI Value Calculations. Sections: Scenario, KPI Values Generated on October 3, 2009, KPI Values Generated on October 4, 2009, KPI Values Generated on October 10, 2009. A key performance indicator (KPI), if enabled\nfor use, can be defined against one of two calendars: accounting calendar\nor project accounting calendar. To generate KPI values, you enter a KPI period determination\ndate for the application to determine the accounting calendar\nperiod and project accounting calendar period. This example shows\nyou how current period, prior period, and prior quarter KPI values\nare calculated. Scenario Vision Corporation designs and implements heavy engineering\nprojects for government and private customers. The Finance department\nis interested in measuring revenue and margin on the accounting calendar,\nand budget to actual variance of labor effort on the project accounting\ncalendar. The KPIs defined for this purpose are Period-to-Date (PTD)\nRevenue Variance Percentage on the accounting calendar and PTD Labor\nEffort Variance Percentage on the project accounting calendar. The following table shows the accounting calendar\nused by InFusion Corporation. Period Name Period Start Date Period End Date Quarter Name Quarter Start Date Quarter End Date Jun-09 1-Jun-09 30-Jun-09 Q2 1-Apr-09 30-Jun-09 Jul-09 1-Jul-09 31-Jul-09 Q3 1-Jul-09 30-Sep-09 Aug-09 1-Aug-09 31-Aug-09 Q3 1-Jul-09 30-Sep-09 Sep-09 1-Sep-09 30-Sep-09 Q3 1-Jul-09 30-Sep-09 Oct-09 1-Oct-09 31-Oct-09 Q4 1-Oct-09 31-Dec-09 Nov-09 1-Nov-09 30-Nov-09 Q4 1-Oct-09 31-Dec-09 The following table shows the project accounting calendar\nused by InFusion Corporation. Period Name Period Start Date Period End Date Quarter Name Quarter Start Date Quarter End Date W1-Apr-09 4-Apr-09 10-Apr-09 Q2 4-April-09 3-Jul-09 W1-Sep-09 2-Sep-09 9-Sep-09 Q3 4-Jul-09 3-Oct-09 W2-Sep-09 10-Sep-09 17-Sep-09 Q3 4-Jul-09 3-Oct-09 W3-Sep-09 18-Sep-09 25-Sep-09 Q3 4-Jul-09 3-Oct-09 W4-Sep-09 26-Sep-09 3-Oct-09 Q3 4-Jul-09 3-Oct-09 W1-Oct-09 4-Oct-09 10-Oct-09 Q4 4-Oct-09 3-Jan-10 W2-Oct-09 11-Oct-09 18-Oct-09 Q4 4-Oct-09 3-Jan-10 W3-Oct-09 19-Oct-09 26-Oct-09 Q4 4-Oct-09 3-Jan-10 W4-Oct-09 27-Oct-09 3-Nov-09 Q4 4-Oct-09 3-Jan-10 Assume the KPI period determination date is October 2, 2009 . In the calendar shown, October\n2, 2009 , occurs in the period OCT-09 on the accounting\ncalendar, but in the W4-SEP-09 period on the project accounting calendar. The following scenario describes how the current period,\nprior period, and prior quarter KPI values are calculated based on\ndifferent KPI period determination dates. KPI Values Generated on October 3, 2009 The first generation of KPI values occurs on October\n3, 2009. On the KPI watchlist, the key performance indicator PTD Labor\nEffort Variance Percentage shows the current period as W4-Sep-09,\nprior period as W3-Sep-09, and prior quarter as Q2. The key performance\nindicator PTD Revenue Variance Percentage shows the current period\nas Oct-09, prior period as Sep-09, and prior quarter as Q2. This table displays how the current period, prior\nperiod, and prior quarter KPI values are calculated for the date October\n3, 2009 on the accounting and project accounting",
+  "chapter_title": "Examples of KPI Value Calculations",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/oapjs/examples-of-kpi-value-calculations.html",
+  "guide_title": "Using Project Performance Reporting",
+  "product": "Project Reporting",
+  "pillar": "Projects"
+}

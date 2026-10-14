@@ -1,0 +1,34 @@
+{
+  "kb_id": "d668b007-a9c3-44d0-818a-42ded47571dc",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T23:17:31.178719+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T23:17:31.178719+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Manufacturing",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "faims",
+    "guide_title": "Implementing Manufacturing and Supply Chain Materials Management",
+    "chapter_title": "How You Automate Purchase Order Creation for Back-to-Back Items",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faims/how-you-automate-purchase-order-creation-for-back-to-back-items.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faims",
+    "manufacturing",
+    "oracle_docs",
+    "scm"
+  ],
+  "content": "Oracle SCM \u2014 Manufacturing: Implementing Manufacturing and Supply Chain Materials Management. Chapter: How You Automate Purchase Order Creation for Back-to-Back Items. Sections: . Automating creation of purchase orders for back-to-back items can save you time and effort, especially when there's a high volume of transactions. This topic provides supporting documentation for an optional step in the Setting Up Back-to-Back Fulfillment roadmap. You enable automation controls for purchase order creation in the set up for the governing blanket purchase agreements. There are three prerequisite requirements before\nyou can automate purchase order creation for your back-to-back order\nitems. You must have enabled back-to-back fulfillment for Oracle Fusion Cloud Procurement. For details, see Enabling Procurement to Support Back-to-Back Fulfillment: Procedure. Suppliers and supplier sites must have been created. Each supplier site must be set up with a Procurement business unit that's a service provider for the requisitioning business unit that's ordering the item. The supplier's site assignment page must list the requisitioning business units for the site. For more information on creating suppliers and supplier sites and creating Procurement business units, see the Oracle Fusion Cloud Procurement: Implementing Procurement guide. For more information on managing suppliers and supplier sites, see the Implementing Drop Ship section in the Oracle Fusion Cloud SCM: Implementing Order Management guide. After the prerequisite requirements are met, you\ncan create blanket purchase agreements to automate purchase order\ncreation for back-to-back order items. When creating the blanket purchase\nagreements, make sure to set the following automation control options: Automatically\ngenerate orders. This option enables automated conversion\nof purchase requisitions to purchase orders. Automatically\nsubmit for approval. This option enables automated submission\nof purchase orders for approval. For more information on creating blanket purchase agreements, see the Oracle Fusion Cloud Procurement: Using Procurement guide.",
+  "chapter_title": "How You Automate Purchase Order Creation for Back-to-Back Items",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faims/how-you-automate-purchase-order-creation-for-back-to-back-items.html",
+  "guide_title": "Implementing Manufacturing and Supply Chain Materials Management",
+  "product": "Manufacturing",
+  "pillar": "SCM"
+}
