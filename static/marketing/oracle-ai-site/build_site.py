@@ -20,7 +20,7 @@ import re
 # load, including a brand-new tab, because the browser's shared cache (not
 # per-tab) had the old assets/site.css cached from earlier in the session.
 # Bump this string any time site.css changes.
-CSS_VERSION = "20261010b"
+CSS_VERSION = "20261014a"
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
@@ -182,7 +182,6 @@ def nav(active, depth):
   <div class="nav-logo">
     <a href="{r}" style="display:flex;align-items:center;gap:16px;text-decoration:none;">
       <img src="{r}assets/infobeans-logo-white.png" alt="InfoBeans" height="38" style="display:block;" />
-      <span class="nav-logo-tag"><span class="nav-logo-tag-accent">{PRODUCT[0]}</span>{PRODUCT[1:]}</span>
     </a>
   </div>
   <button type="button" class="nav-burger" data-nav-burger aria-expanded="false" aria-label="Open menu">
