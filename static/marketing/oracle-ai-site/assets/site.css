@@ -1000,7 +1000,7 @@
     /* ══════════════════════ FOOTER ══════════════════════ */
     footer {
       background: var(--charcoal);
-      color: rgba(255,255,255,.5);
+      color: rgba(255,255,255,.62);
       padding: 48px 40px 32px;
     }
     .footer-inner {
@@ -1034,7 +1034,7 @@
     .footer-links a {
       font-size: 13px;
       font-weight: 300;
-      color: rgba(255,255,255,.4);
+      color: rgba(255,255,255,.58);
       transition: color .12s;
     }
     .footer-links a:hover { color: rgba(255,255,255,.8); }
@@ -1145,11 +1145,6 @@
 }
 .nav-link:hover { color: #fff; }
 .nav-link.is-active { color: #fff; border-bottom-color: var(--red); }
-.nav-logo-tag {
-  font-size: 11px; font-weight: 300; color: rgba(255,255,255,.35);
-  letter-spacing: .04em; border-left: 1px solid rgba(255,255,255,.12);
-  padding-left: 16px; white-space: nowrap;
-}
 
 /* ── Sub-page hero ── */
 .page-hero { padding: 68px 40px 40px; background: var(--white); }
@@ -1390,7 +1385,6 @@ section.offer-zone.hub-product { padding-top: 48px; padding-bottom: 0; }
   .nav-links::-webkit-scrollbar { display: none; }
   .nav-link { font-size: 13px; padding-bottom: 8px; flex: 0 0 auto; }
   .nav-logo img { width: 96px; height: auto; }
-  .nav-logo-tag { padding-left: 12px; }
 }
 
 .result-banner + .offer-zone { padding-top: 0; }
@@ -1956,6 +1950,10 @@ section { padding: var(--band-y) var(--band-x); }
   z-index: 200;
 }
 .nav-group:hover .nav-menu, .nav-group.open .nav-menu { opacity: 1; visibility: visible; transform: translateY(0); }
+/* A click-to-close while the pointer is still over the button must win over
+   the plain :hover rule above, until the pointer actually leaves and
+   re-enters (see nav.js's "force-closed" handling). */
+.nav-group.force-closed .nav-menu { opacity: 0 !important; visibility: hidden !important; transform: translateY(-6px) !important; }
 .nav-menu-item { display: block; padding: 11px 14px; border-radius: 4px; transition: background .14s; }
 .nav-menu-item:hover { background: var(--red-bg); }
 .nmi-t { display: block; font-size: 14px; font-weight: 500; color: var(--text); letter-spacing: -.005em; }
@@ -2380,7 +2378,6 @@ section.offer-zone.hub-product { padding-bottom: 56px; }
 }
 .ph-frame img { display: block; width: 100%; height: auto; }
 .ph-cap { font-size: 12.5px; line-height: 1.5; color: var(--text-2); margin-top: 14px; }
-.page-hero + .offer-zone { padding-top: 72px; }
 @media (max-width: 900px) {
   .ph-grid { grid-template-columns: 1fr; gap: 24px; }
   .ph-side { border-left: none; padding-left: 0; border-top: 1px solid var(--band-line); padding-top: 20px; }
@@ -2389,7 +2386,6 @@ section.offer-zone.hub-product { padding-bottom: 56px; }
   .page-hero { padding: 40px 20px 44px; }
   .page-title { font-size: 31px; }
   .ph-media { margin-top: 36px; }
-  .page-hero + .offer-zone { padding-top: 44px; }
 }
 
 /* ── 30b. Section headings: no kicker and no red rule (feedback

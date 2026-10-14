@@ -597,7 +597,8 @@ def build_all(g):
     <form class="lead-form" action="https://infobeans.ai/contact-us/" method="get">
       <div class="lead-field">
         <svg class="lead-field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-        <input type="email" name="email" class="lead-input" placeholder="Work email" required />
+        <input type="email" name="email" class="lead-input" placeholder="Work email" required
+               pattern="[^\s@]+@[^\s@]+\.[^\s@]+" title="Enter a full email address, including the domain (e.g. name@company.com)" />
       </div>
       <button type="submit" class="btn btn-red lead-submit">Talk to an expert</button>
     </form>
@@ -811,18 +812,18 @@ def build_all(g):
       </div>
       <div class="calc-row">
         <div class="calc-field">
-          <label class="calc-label">How many modules total?</label>
+          <label class="calc-label" for="tc-modules">How many modules total?</label>
           <input class="calc-input" type="number" id="tc-modules" value="12" min="0" />
           <div class="calc-help">Scales the computed script count against each selected pillar's real module total, so more modules mean proportionally more scripts.</div>
         </div>
         <div class="calc-field">
-          <label class="calc-label">Number of integrations</label>
+          <label class="calc-label" for="tc-integrations">Number of integrations</label>
           <input class="calc-input" type="number" id="tc-integrations" value="3" min="0" />
           <div class="calc-help">Real Oracle Integration Cloud flow count. It feeds the engine's own integration scenario scripts, not a separate estimate.</div>
         </div>
       </div>
       <div class="calc-field">
-        <label class="calc-label">Coverage depth</label>
+        <label class="calc-label" for="tc-coverage">Coverage depth</label>
         <select class="calc-select" id="tc-coverage" style="max-width:280px;">
           <option value="full">Full coverage</option>
           <option value="critical_path">Critical path only</option>
@@ -863,11 +864,11 @@ def build_all(g):
           <div class="calc-pillar-grid" id="roi-pillars"></div>
         </div>
         <div class="calc-field">
-          <label class="calc-label">How many modules total?</label>
+          <label class="calc-label" for="roi-modules">How many modules total?</label>
           <input class="calc-input" type="number" id="roi-modules" value="12" min="0" />
         </div>
         <div class="calc-field">
-          <label class="calc-label">Coverage depth</label>
+          <label class="calc-label" for="roi-coverage">Coverage depth</label>
           <select class="calc-select" id="roi-coverage" style="max-width:280px;">
             <option value="full">Full coverage</option>
             <option value="critical_path">Critical path only</option>
@@ -879,12 +880,12 @@ def build_all(g):
       <div class="calc-step">
         <div class="calc-row">
           <div class="calc-field">
-            <label class="calc-label">Number of personalizations / customizations</label>
+            <label class="calc-label" for="roi-personalizations">Number of personalizations / customizations</label>
             <input class="calc-input" type="number" id="roi-personalizations" value="10" min="0" />
             <div class="calc-help">Above 20, the Personalizations activity band scales up. It's a seeded planning band, not a formula per item.</div>
           </div>
           <div class="calc-field">
-            <label class="calc-label">Number of integrations</label>
+            <label class="calc-label" for="roi-integrations">Number of integrations</label>
             <input class="calc-input" type="number" id="roi-integrations" value="3" min="0" />
             <div class="calc-help">Feeds both the Integrations activity band and the real Testing computation.</div>
           </div>

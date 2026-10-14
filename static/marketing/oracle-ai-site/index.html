@@ -9,14 +9,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@200;300;400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/site.css?v=20261010b" />
+  <link rel="stylesheet" href="assets/site.css?v=20261014a" />
 </head>
 <body>
 <nav class="nav">
   <div class="nav-logo">
     <a href="" style="display:flex;align-items:center;gap:16px;text-decoration:none;">
       <img src="assets/infobeans-logo-white.png" alt="InfoBeans" height="38" style="display:block;" />
-      <span class="nav-logo-tag"><span class="nav-logo-tag-accent">Q</span>AVA</span>
     </a>
   </div>
   <button type="button" class="nav-burger" data-nav-burger aria-expanded="false" aria-label="Open menu">
@@ -43,7 +42,8 @@
     <form class="lead-form" action="https://infobeans.ai/contact-us/" method="get">
       <div class="lead-field">
         <svg class="lead-field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-        <input type="email" name="email" class="lead-input" placeholder="Work email" required />
+        <input type="email" name="email" class="lead-input" placeholder="Work email" required
+               pattern="[^\s@]+@[^\s@]+\.[^\s@]+" title="Enter a full email address, including the domain (e.g. name@company.com)" />
       </div>
       <button type="submit" class="btn btn-red lead-submit">Talk to an expert</button>
     </form>
@@ -164,7 +164,7 @@
     <div class="zone-head"><span class="ai-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 17v4M17 19h4"/></svg>Agentic AI</span><h2>One platform, connected end to end</h2><p>Generative AI and agents across implementation, testing, quarterly releases and FDDs, each shown in a short walkthrough.</p></div>
     <div class="ibs" data-ibs>
       <div class="ibs-tabs" role="tablist" aria-label="QAVA solutions"><button type="button" class="ibs-tab" role="tab" id="ibs-tab-0" aria-controls="ibs-info-0" aria-selected="true" tabindex="0" data-dur="20">Implementation Assurance<span class="ibs-prog" aria-hidden="true"><i></i></span></button><button type="button" class="ibs-tab" role="tab" id="ibs-tab-1" aria-controls="ibs-info-1" aria-selected="false" tabindex="-1" data-dur="26">Fusion Testing<span class="ibs-prog" aria-hidden="true"><i></i></span></button><button type="button" class="ibs-tab" role="tab" id="ibs-tab-2" aria-controls="ibs-info-2" aria-selected="false" tabindex="-1" data-dur="20">Quarterly Release Validation<span class="ibs-prog" aria-hidden="true"><i></i></span></button><button type="button" class="ibs-tab" role="tab" id="ibs-tab-3" aria-controls="ibs-info-3" aria-selected="false" tabindex="-1" data-dur="20">FDD Generation<span class="ibs-prog" aria-hidden="true"><i></i></span></button></div>
-      <div class="ibs-stage"><iframe class="ibs-frame is-active" src="assets/videos/implementation-assurance.html?v=20261010b" title="Implementation Assurance animation" tabindex="-1" aria-hidden="true" loading="lazy" scrolling="no"></iframe><iframe class="ibs-frame" src="assets/videos/fusion-testing.html?v=20261010b" title="Fusion Testing animation" tabindex="-1" aria-hidden="true" loading="lazy" scrolling="no"></iframe><iframe class="ibs-frame" src="assets/videos/release-validation.html?v=20261010b" title="Quarterly Release Validation animation" tabindex="-1" aria-hidden="true" loading="lazy" scrolling="no"></iframe><iframe class="ibs-frame" src="assets/videos/fdd-generation.html?v=20261010b" title="FDD Generation animation" tabindex="-1" aria-hidden="true" loading="lazy" scrolling="no"></iframe></div>
+      <div class="ibs-stage"><iframe class="ibs-frame is-active" src="assets/videos/implementation-assurance.html?v=20261014a" title="Implementation Assurance animation" tabindex="-1" aria-hidden="true" loading="lazy" scrolling="no"></iframe><iframe class="ibs-frame" src="assets/videos/fusion-testing.html?v=20261014a" title="Fusion Testing animation" tabindex="-1" aria-hidden="true" loading="lazy" scrolling="no"></iframe><iframe class="ibs-frame" src="assets/videos/release-validation.html?v=20261014a" title="Quarterly Release Validation animation" tabindex="-1" aria-hidden="true" loading="lazy" scrolling="no"></iframe><iframe class="ibs-frame" src="assets/videos/fdd-generation.html?v=20261014a" title="FDD Generation animation" tabindex="-1" aria-hidden="true" loading="lazy" scrolling="no"></iframe></div>
       <div class="ibs-infos" aria-live="polite"><div class="ibs-info" id="ibs-info-0" role="tabpanel" aria-labelledby="ibs-tab-0">
         <h3>Agents that know what changed, where, and what it could break</h3>
         <p>When a requirement or a configuration workbook changes, agents trace it through the FDD, the setup and the tests that depend on it, and flag what is likely to fail before SIT finds it. Your leads decide what happens next.</p>
@@ -370,4 +370,4 @@
 </footer>
 </body>
 </html>
-<script src="assets/nav.js?v=20261010b"></script>
+<script src="assets/nav.js?v=20261014a"></script>

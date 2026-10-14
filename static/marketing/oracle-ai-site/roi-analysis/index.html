@@ -9,14 +9,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@200;300;400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../assets/site.css?v=20261010b" />
+  <link rel="stylesheet" href="../assets/site.css?v=20261014a" />
 </head>
 <body>
 <nav class="nav">
   <div class="nav-logo">
     <a href="../" style="display:flex;align-items:center;gap:16px;text-decoration:none;">
       <img src="../assets/infobeans-logo-white.png" alt="InfoBeans" height="38" style="display:block;" />
-      <span class="nav-logo-tag"><span class="nav-logo-tag-accent">Q</span>AVA</span>
     </a>
   </div>
   <button type="button" class="nav-burger" data-nav-burger aria-expanded="false" aria-label="Open menu">
@@ -74,18 +73,18 @@
       </div>
       <div class="calc-row">
         <div class="calc-field">
-          <label class="calc-label">How many modules total?</label>
+          <label class="calc-label" for="tc-modules">How many modules total?</label>
           <input class="calc-input" type="number" id="tc-modules" value="12" min="0" />
           <div class="calc-help">Scales the computed script count against each selected pillar's real module total, so more modules mean proportionally more scripts.</div>
         </div>
         <div class="calc-field">
-          <label class="calc-label">Number of integrations</label>
+          <label class="calc-label" for="tc-integrations">Number of integrations</label>
           <input class="calc-input" type="number" id="tc-integrations" value="3" min="0" />
           <div class="calc-help">Real Oracle Integration Cloud flow count. It feeds the engine's own integration scenario scripts, not a separate estimate.</div>
         </div>
       </div>
       <div class="calc-field">
-        <label class="calc-label">Coverage depth</label>
+        <label class="calc-label" for="tc-coverage">Coverage depth</label>
         <select class="calc-select" id="tc-coverage" style="max-width:280px;">
           <option value="full">Full coverage</option>
           <option value="critical_path">Critical path only</option>
@@ -126,11 +125,11 @@
           <div class="calc-pillar-grid" id="roi-pillars"></div>
         </div>
         <div class="calc-field">
-          <label class="calc-label">How many modules total?</label>
+          <label class="calc-label" for="roi-modules">How many modules total?</label>
           <input class="calc-input" type="number" id="roi-modules" value="12" min="0" />
         </div>
         <div class="calc-field">
-          <label class="calc-label">Coverage depth</label>
+          <label class="calc-label" for="roi-coverage">Coverage depth</label>
           <select class="calc-select" id="roi-coverage" style="max-width:280px;">
             <option value="full">Full coverage</option>
             <option value="critical_path">Critical path only</option>
@@ -142,12 +141,12 @@
       <div class="calc-step">
         <div class="calc-row">
           <div class="calc-field">
-            <label class="calc-label">Number of personalizations / customizations</label>
+            <label class="calc-label" for="roi-personalizations">Number of personalizations / customizations</label>
             <input class="calc-input" type="number" id="roi-personalizations" value="10" min="0" />
             <div class="calc-help">Above 20, the Personalizations activity band scales up. It's a seeded planning band, not a formula per item.</div>
           </div>
           <div class="calc-field">
-            <label class="calc-label">Number of integrations</label>
+            <label class="calc-label" for="roi-integrations">Number of integrations</label>
             <input class="calc-input" type="number" id="roi-integrations" value="3" min="0" />
             <div class="calc-help">Feeds both the Integrations activity band and the real Testing computation.</div>
           </div>
@@ -260,8 +259,8 @@
 </footer>
 </body>
 </html>
-<script src="../assets/nav.js?v=20261010b"></script>
-<script src="../assets/estimation-model.js?v=20261010b"></script>
-<script src="../assets/testing-cost-calculator.js?v=20261010b"></script>
-<script src="../assets/roi-calculator.js?v=20261010b"></script>
-<script src="../assets/roi-tabs.js?v=20261010b"></script>
+<script src="../assets/nav.js?v=20261014a"></script>
+<script src="../assets/estimation-model.js?v=20261014a"></script>
+<script src="../assets/testing-cost-calculator.js?v=20261014a"></script>
+<script src="../assets/roi-calculator.js?v=20261014a"></script>
+<script src="../assets/roi-tabs.js?v=20261014a"></script>
