@@ -181,7 +181,7 @@ def nav(active, depth):
     return f"""<nav class="nav">
   <div class="nav-logo">
     <a href="{r}" style="display:flex;align-items:center;gap:16px;text-decoration:none;">
-      <img src="{r}assets/infobeans-logo-white.png" alt="InfoBeans" height="38" style="display:block;" />
+      <img src="{r}assets/infobeans-logo-white.png" alt="InfoBeans" height="28" style="display:block;" />
     </a>
   </div>
   <button type="button" class="nav-burger" data-nav-burger aria-expanded="false" aria-label="Open menu">
@@ -237,7 +237,7 @@ def footer(depth):
     </div>
     <div class="footer-bottom">
       <span>&copy; 2026 InfoBeans Technologies Ltd. All rights reserved.</span>
-      <span style="opacity:.6">SOC 2 and ISO certified. Certificates and scope available on request.</span>
+      <span style="opacity:.6">SOC 2 and ISO certified. Certificates and scope available on request. &middot; <a href="{r}sitemap/" style="color:inherit;text-decoration:underline">Sitemap</a></span>
     </div>
   </div>
 </footer>
