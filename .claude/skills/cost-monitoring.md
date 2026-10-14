@@ -24,7 +24,15 @@ Use this skill when the user asks about token costs, daily spend, rate limits, c
 | `MAX_TOKENS_PER_REQUEST` | 8000 | Hard cap passed to LLM as `max_tokens` |
 | `RATE_LIMIT_RPM` | 60 | `CostLimitError` raised → job rejected |
 
-Limits are checked in `CostTracker.check_and_record()` — called at the start of every LLM call. **On limit hit: logs warning + raises `CostLimitError`** — API returns 429.
+Limits are checked in two separate steps, not one combined call — there is
+no `check_and_record()` method:
+- `CostTracker.pre_flight(provider, estimated_tokens)` — called BEFORE the
+  LLM call. Raises `CostLimitError` if it would breach a limit.
+- `CostTracker.record(provider, tokens_used)` / `record_llm_call(provider,
+  model, input_tokens, output_tokens, ...)` — called AFTER the call
+  completes, to record actual usage.
+
+**On `pre_flight` limit hit:** raises `CostLimitError` → route returns 429.
 
 ---
 
@@ -52,17 +60,27 @@ Response:
 
 ---
 
-## Provider Cost Estimates (approximate, per 1K tokens)
+## Provider Cost Estimates (`core/cost_tracker.py`'s `_COST_PER_1K`)
 
-| Provider | Input | Output |
-|---|---|---|
-| Anthropic claude-opus | $0.015 | $0.075 |
-| Anthropic claude-haiku | $0.00025 | $0.00125 |
-| Groq llama-3.3-70b | ~$0.00059 | ~$0.00079 |
-| OpenAI gpt-4o | $0.005 | $0.015 |
-| Gemini 2.0 flash | ~$0.000075 | ~$0.0003 |
+Actual pricing is a flat blended $/1K-tokens-per-**provider** estimate, not
+a per-model input/output table:
 
-Debate mode uses 3× tokens per job (3 providers × 1 call each in Phase 1, plus critiques and synthesis).
+| Provider | $ / 1K tokens (blended) |
+|---|---|
+| `anthropic` | 0.006 (claude-sonnet-4 blended — switched from Opus 2026-07-11) |
+| `openai` | 0.010 |
+| `gemini` | 0.002 |
+| `groq` | 0.001 |
+| `openrouter` | 0.002 |
+| `togetherai` | 0.002 |
+| `cerebras` | 0.001 |
+| `oci` | 0.005 |
+
+Unknown provider falls back to `_DEFAULT_COST_PER_1K = 0.010`. This is a
+deliberately coarse estimate, not real per-model billing — don't cite it as
+exact.
+
+Debate mode uses roughly 3× tokens per job (3 providers × 1 call each in Phase 1, plus critiques and synthesis) — see `debate-engine.md` for the current same-provider fallback behavior when fewer than 2 providers have keys, which changes this multiplier.
 
 ---
 
@@ -94,6 +112,6 @@ MAX_DAILY_COST_USD=100
 
 | File | Role |
 |---|---|
-| `core/cost_tracker.py` | `CostTracker` singleton — `check_and_record()`, `get_stats()` |
+| `core/cost_tracker.py` | `CostTracker` singleton — `pre_flight()`, `record()`/`record_llm_call()`, `stats()` |
 | `core/settings.py` | Reads `.env` values — `max_daily_cost_usd`, `max_tokens_per_request`, `rate_limit_rpm` |
 | `app.py:/api/cost-stats` | Live telemetry endpoint |

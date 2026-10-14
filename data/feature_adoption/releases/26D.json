@@ -1,0 +1,948 @@
+{
+ "_meta": {
+  "release": "26D",
+  "label": "Oracle 26D",
+  "status": "published",
+  "source": "Feature names, descriptions, change types and opt-in flags come from the Oracle readiness documentation already ingested into data/release_features/26D.json (643 features across all 5 pillars). This file covers a curated subset across demo1's five scoped pillars (Finance, SCM, Procurement, Projects, Manufacturing), matching the curation depth of 26C's dataset rather than all 643 features. Configuration steps, test areas and value ratings are implementation guidance, not Oracle statements.",
+  "extension_policy": "Do not add features that are not in the ingested Oracle readiness documentation (data/release_features/26D.json). Guidance fields are implementation knowledge and must not be presented as Oracle recommendations. To widen coverage, pick additional real entries from that file for the module::area pairs in data/feature_adoption/playbooks.json."
+ },
+ "features": [
+  {
+   "id": "26D-finance_payables-F51249",
+   "name": "Payables Period Close Workspace",
+   "description": "Use the Payables Period Close Workspace to achieve a timely, controlled, and explainable Payables close.",
+   "module": "Finance",
+   "area": "Payables",
+   "change_type": "new",
+   "ai_related": true,
+   "opt_in_required": false,
+   "value": "high",
+   "source": "oracle_release_documentation",
+   "catalog_refs": [
+    "Payables Agent::payables_period_close_workspace"
+   ],
+   "config_steps": [
+    "Read the Oracle 26D readiness note for \"Payables Period Close Workspace\" before the test pod.",
+    "Review how this changes invoice intake, matching and exception handling in Payables.",
+    "This is enabled automatically; no opt-in decision is required.",
+    "Review this as an AI/agentic capability: confirm what it automates and where a human still approves the outcome.",
+    "Confirm which Payables roles need access or review rights for this change."
+   ],
+   "test_areas": [
+    "Invoice creation and matching",
+    "Exception and hold handling",
+    "Approval routing",
+    "Supplier payment run"
+   ]
+  },
+  {
+   "id": "26D-finance_payables-F51289",
+   "name": "Payables Agent for invoice ingestion, compliance and control",
+   "description": "AI agentRedwood Platform The Payables Agent delivers automation and industry best practices across the entire invoice lifecycle, enabling near-touchless processing.",
+   "module": "Finance",
+   "area": "Payables",
+   "change_type": "enhanced",
+   "ai_related": true,
+   "opt_in_required": true,
+   "value": "high",
+   "source": "oracle_release_documentation",
+   "catalog_refs": [
+    "Payables Agent::payables_agent_for_invoice_ingestion_compliance_an"
+   ],
+   "config_steps": [
+    "Read the Oracle 26D readiness note for \"Payables Agent for invoice ingestion, compliance and control\" before the test pod.",
+    "Review how this changes invoice intake, matching and exception handling in Payables.",
+    "This is opt-in — plan the enablement decision before the test pod.",
+    "Review this as an AI/agentic capability: confirm what it automates and where a human still approves the outcome.",
+    "Confirm which Payables roles need access or review rights for this change."
+   ],
+   "test_areas": [
+    "Invoice creation and matching",
+    "Exception and hold handling",
+    "Approval routing",
+    "Supplier payment run"
+   ]
+  },
+  {
+   "id": "26D-finance_payments-F51180",
+   "name": "Payments Agent for Payment Options, Offers, and Execution",
+   "description": "AI agentRedwood Platform Manage payment opportunities, supplier offers, payment execution, and payment processing exceptions through guided interactions with the Payments Agent.",
+   "module": "Finance",
+   "area": "Payments",
+   "change_type": "enhanced",
+   "ai_related": true,
+   "opt_in_required": false,
+   "value": "high",
+   "source": "oracle_release_documentation",
+   "catalog_refs": [
+    "Payments Agent::payments_agent_for_payment_options_offers_and_exec"
+   ],
+   "config_steps": [
+    "Read the Oracle 26D readiness note for \"Payments Agent for Payment Options, Offers, and Execution\" before the test pod.",
+    "Review payment method, bank file and disbursement configuration affected by this change.",
+    "This is enabled automatically; no opt-in decision is required.",
+    "Review this as an AI/agentic capability: confirm what it automates and where a human still approves the outcome.",
+    "Confirm treasury/payments role access covers the new capability."
+   ],
+   "test_areas": [
+    "Payment file generation",
+    "Positive pay / bank reconciliation",
+    "Payment method selection",
+    "Void and reissue handling"
+   ]
+  },
+  {
+   "id": "26D-finance_payments-F50872",
+   "name": "ISO Positive Pay File for Voided Checks",
+   "description": "Oracle Fusion Cloud Payments now supports including voided check details in ISO 20022 positive pay files for JPMorgan Chase and PNC banks.",
+   "module": "Finance",
+   "area": "Payments",
+   "change_type": "enhanced",
+   "ai_related": false,
+   "opt_in_required": false,
+   "value": "incremental",
+   "source": "oracle_release_documentation",
+   "catalog_refs": [
+    "Payment Processing::iso_positive_pay_file_for_voided_checks"
+   ],
+   "config_steps": [
+    "Read the Oracle 26D readiness note for \"ISO Positive Pay File for Voided Checks\" before the test pod.",
+    "Review payment method, bank file and disbursement configuration affected by this change.",
+    "This is enabled automatically; no opt-in decision is required.",
+    "Confirm treasury/payments role access covers the new capability."
+   ],
+   "test_areas": [
+    "Payment file generation",
+    "Positive pay / bank reconciliation",
+    "Payment method selection",
+    "Void and reissue handling"
+   ]
+  },
+  {
+   "id": "26D-finance_expenses-F50632",
+   "name": "Expenses Agent for itemization and attendees",
+   "description": "AI agentRedwood Platform Use the Expenses Agent to address open expenses that involve itemization and attendee information.",
+   "module": "Finance",
+   "area": "Expenses",
+   "change_type": "enhanced",
+   "ai_related": true,
+   "opt_in_required": false,
+   "value": "high",
+   "source": "oracle_release_documentation",
+   "catalog_refs": [
+    "Expenses Agent::expenses_agent_for_itemization_and_attendees"
+   ],
+   "config_steps": [
+    "Read the Oracle 26D readiness note for \"Expenses Agent for itemization and attendees\" before the test pod.",
+    "Review expense entry, policy and delegate setup affected by this change.",
+    "This is enabled automatically; no opt-in decision is required.",
+    "Review this as an AI/agentic capability: confirm what it automates and where a human still approves the outcome.",
+    "Confirm employee and delegate access to the changed expense flow."
+   ],
+   "test_areas": [
+    "Expense report entry",
+    "Itemization and attendee capture",
+    "Delegate submission",
+    "Policy violation handling"
+   ]
+  },
+  {
+   "id": "26D-finance_expenses-F51260",
+   "name": "Expenses Agent usability enhancements for employees and delegates",
+   "description": "AI agentRedwood Platform Employees primarily create and modify expenses through email, providing a convenient way to manage individual expenses as part of their everyday workflow.",
+   "module": "Finance",
+   "area": "Expenses",
+   "change_type": "enhanced",
+   "ai_related": true,
+   "opt_in_required": false,
+   "value": "high",
+   "source": "oracle_release_documentation",
+   "catalog_refs": [
+    "Expenses Agent::expenses_agent_usability_enhancements_for_employee"
+   ],
+   "config_steps": [
+    "Read the Oracle 26D readiness note for \"Expenses Agent usability enhancements for employees and delegates\" before the test pod.",
+    "Review expense entry, policy and delegate setup affected by this change.",
+    "This is enabled automatically; no opt-in decision is required.",
+    "Review this as an AI/agentic capability: confirm what it automates and where a human still approves the outcome.",
+    "Confirm employee and delegate access to the changed expense flow."
+   ],
+   "test_areas": [
+    "Expense report entry",
+    "Itemization and attendee capture",
+    "Delegate submission",
+    "Policy violation handling"
+   ]
+  },
+  {
+   "id": "26D-finance_revenue_management-F51329",
+   "name": "Billing Operations Workspace for billing readiness and dispute resolution",
+   "description": "The Billing Operations Workspace represents a paradigm shift from a billing system of record, where administrative users carry out routine, repetitive tasks across separate applications, to a system of automated, policy-",
+   "module": "Finance",
+   "area": "Revenue Management",
+   "change_type": "new",
+   "ai_related": true,
+   "opt_in_required": false,
+   "value": "high",
+   "source": "oracle_release_documentation",
+   "catalog_refs": [
+    "Billing Agent::billing_operations_workspace_for_billing_readiness"
+   ],
+   "config_steps": [
+    "Read the Oracle 26D readiness note for \"Billing Operations Workspace for billing readiness and dispute resolution\" before the test pod.",
+    "Review billing, contract and revenue recognition setup touched by this change.",
+    "This is enabled automatically; no opt-in decision is required.",
+    "Review this as an AI/agentic capability: confirm what it automates and where a human still approves the outcome.",
+    "Confirm billing/collections role access to the changed workspace or action."
+   ],
+   "test_areas": [
+    "Contract-to-invoice flow",
+    "Dispute/correction handling",
+    "Intercompany invoice controls",
+    "Revenue schedule accuracy"
+   ]
+  },
+  {
+   "id": "26D-finance_revenue_management-F50617",
+   "name": "Customer contract data correction usability enhancements",
+   "description": "Revenue managers can search contract records with enhanced filters and bulk selection controls to locate rejected or invalid contract lines, apply corrective actions, and confirm changes in a single view.",
+   "module": "Finance",
+   "area": "Revenue Management",
+   "change_type": "enhanced",
+   "ai_related": false,
+   "opt_in_required": true,
+   "value": "incremental",
+   "source": "oracle_release_documentation",
+   "catalog_refs": [
+    "Revenue Management::customer_contract_data_correction_usability_enhanc"
+   ],
+   "config_steps": [
+    "Read the Oracle 26D readiness note for \"Customer contract data correction usability enhancements\" before the test pod.",
+    "Review billing, contract and revenue recognition setup touched by this change.",
+    "This is opt-in — plan the enablement decision before the test pod.",
+    "Confirm billing/collections role access to the changed workspace or action."
+   ],
+   "test_areas": [
+    "Contract-to-invoice flow",
+    "Dispute/correction handling",
+    "Intercompany invoice controls",
+    "Revenue schedule accuracy"
+   ]
+  },
+  {
+   "id": "26D-procurement_purchasing-F50397",
+   "name": "Procurement Request Concierge",
+   "description": "AI agentRedwood Platform Use Procurement Request Concierge as a single conversational entry point for supported requester-facing procurement tasks in the new user experience for Oracle Self Service Procurement.",
+   "module": "Procurement",
+   "area": "Purchasing",
+   "change_type": "new",
+   "ai_related": true,
+   "opt_in_required": false,
+   "value": "high",
+   "source": "oracle_release_documentation",
+   "catalog_refs": [
+    "Self Service Procurement::procurement_request_concierge"
+   ],
+   "config_steps": [
+    "Read the Oracle 26D readiness note for \"Procurement Request Concierge\" before the test pod.",
+    "Review requisition, approval and purchasing-document configuration affected by this change.",
+    "This is enabled automatically; no opt-in decision is required.",
+    "Review this as an AI/agentic capability: confirm what it automates and where a human still approves the outcome.",
+    "Confirm requester and buyer role access to the changed flow."
+   ],
+   "test_areas": [
+    "Requisition to purchase order",
+    "Approval routing",
+    "Buyer assignment and defaults",
+    "Existing requisition regression"
+   ]
+  },
+  {
+   "id": "26D-procurement_purchasing-F47411",
+   "name": "Purchase Requisition Creation Guide - Support multilingual interaction",
+   "description": "The Purchase Requisition Creation Guide AI agent now supports multilingual conversation, letting requesters create requisitions by describing their need in their own language.",
+   "module": "Procurement",
+   "area": "Purchasing",
+   "change_type": "enhanced",
+   "ai_related": true,
+   "opt_in_required": false,
+   "value": "high",
+   "source": "oracle_release_documentation",
+   "catalog_refs": [
+    "Self Service Procurement::purchase_requisition_creation_guide_support_multil"
+   ],
+   "config_steps": [
+    "Read the Oracle 26D readiness note for \"Purchase Requisition Creation Guide - Support multilingual interaction\" before the test pod.",
+    "Review requisition, approval and purchasing-document configuration affected by this change.",
+    "This is enabled automatically; no opt-in decision is required.",
+    "Review this as an AI/agentic capability: confirm what it automates and where a human still approves the outcome.",
+    "Confirm requester and buyer role access to the changed flow."
+   ],
+   "test_areas": [
+    "Requisition to purchase order",
+    "Approval routing",
+    "Buyer assignment and defaults",
+    "Existing requisition regression"
+   ]
+  },
+  {
+   "id": "26D-procurement_supplier_management-F50083",
+   "name": "Research and add suppliers to initiatives",
+   "description": "Use natural language queries backed by AI agents to discover targeted suppliers for new initiatives by searching supplier profiles, past transactions, products and services categories, and approved supplier lists (ASL).",
+   "module": "Procurement",
+   "area": "Supplier Management",
+   "change_type": "new",
+   "ai_related": true,
+   "opt_in_required": false,
+   "value": "high",
+   "source": "oracle_release_documentation",
+   "catalog_refs": [
+    "Supplier Qualification Management::research_and_add_suppliers_to_initiatives"
+   ],
+   "config_steps": [
+    "Read the Oracle 26D readiness note for \"Research and add suppliers to initiatives\" before the test pod.",
+    "Review supplier registration, qualification and portal access affected by this change.",
+    "This is enabled automatically; no opt-in decision is required.",
+    "Review this as an AI/agentic capability: confirm what it automates and where a human still approves the outcome.",
+    "Confirm supplier-facing and internal buyer role access."
+   ],
+   "test_areas": [
+    "Supplier search and onboarding",
+    "Qualification/initiative workflow",
+    "Supplier portal access",
+    "Existing supplier record regression"
+   ]
+  },
+  {
+   "id": "26D-procurement_supplier_management-F34133",
+   "name": "Search for suppliers using tax identifiers",
+   "description": "Search for suppliers from a new Redwood workbench to quickly find, manage, and analyze suppliers.",
+   "module": "Procurement",
+   "area": "Supplier Management",
+   "change_type": "new",
+   "ai_related": false,
+   "opt_in_required": false,
+   "value": "moderate",
+   "source": "oracle_release_documentation",
+   "catalog_refs": [
+    "Supplier Model::search_for_suppliers_using_tax_identifiers"
+   ],
+   "config_steps": [
+    "Read the Oracle 26D readiness note for \"Search for suppliers using tax identifiers\" before the test pod.",
+    "Review supplier registration, qualification and portal access affected by this change.",
+    "This is enabled automatically; no opt-in decision is required.",
+    "Confirm supplier-facing and internal buyer role access."
+   ],
+   "test_areas": [
+    "Supplier search and onboarding",
+    "Qualification/initiative workflow",
+    "Supplier portal access",
+    "Existing supplier record regression"
+   ]
+  },
+  {
+   "id": "26D-scm_inventory-F50264",
+   "name": "LPN packing advisor",
+   "description": "In warehouse operations, the way inventory is packed and stored during put away has a significant impact on downstream efficiency.",
+   "module": "SCM",
+   "area": "Inventory",
+   "change_type": "new",
+   "ai_related": true,
+   "opt_in_required": false,
+   "value": "high",
+   "source": "oracle_release_documentation",
+   "catalog_refs": [
+    "Advanced Inventory Management::lpn_packing_advisor"
+   ],
+   "config_steps": [
+    "Read the Oracle 26D readiness note for \"LPN packing advisor\" before the test pod.",
+    "Review warehouse task, locator and inventory transaction setup affected by this change.",
+    "This is enabled automatically; no opt-in decision is required.",
+    "Review this as an AI/agentic capability: confirm what it automates and where a human still approves the outcome.",
+    "Confirm warehouse operator and planner role access."
+   ],
+   "test_areas": [
+    "Inventory transaction entry",
+    "Task allocation/assignment",
+    "Locator and lot control handling",
+    "Existing inventory regression"
+   ]
+  },
+  {
+   "id": "26D-scm_inventory-F50263",
+   "name": "Inventory Task Allocation Assistant - Assign tasks to robotic material handling equipment",
+   "description": "The Inventory Task Allocation Assistant AI agent evaluates available work and assigns tasks to qualified users.",
+   "module": "SCM",
+   "area": "Inventory",
+   "change_type": "enhanced",
+   "ai_related": true,
+   "opt_in_required": false,
+   "value": "high",
+   "source": "oracle_release_documentation",
+   "catalog_refs": [
+    "Advanced Inventory Management::inventory_task_allocation_assistant_assign_tasks_t"
+   ],
+   "config_steps": [
+    "Read the Oracle 26D readiness note for \"Inventory Task Allocation Assistant - Assign tasks to robotic material handling equipment\" before the test pod.",
+    "Review warehouse task, locator and inventory transaction setup affected by this change.",
+    "This is enabled automatically; no opt-in decision is required.",
+    "Review this as an AI/agentic capability: confirm what it automates and where a human still approves the outcome.",
+    "Confirm warehouse operator and planner role access."
+   ],
+   "test_areas": [
+    "Inventory transaction entry",
+    "Task allocation/assignment",
+    "Locator and lot control handling",
+    "Existing inventory regression"
+   ]
+  },
+  {
+   "id": "26D-scm_receiving-F50260",
+   "name": "Storage location assistant",
+   "description": "As warehouse personnel, you may frequently face situations, such as the suggested storage location is either unavailable because it is full, temporarily inaccessible, or not an appropriate location, based on the current",
+   "module": "SCM",
+   "area": "Receiving",
+   "change_type": "new",
+   "ai_related": true,
+   "opt_in_required": false,
+   "value": "high",
+   "source": "oracle_release_documentation",
+   "catalog_refs": [
+    "Receiving::storage_location_assistant"
+   ],
+   "config_steps": [
+    "Read the Oracle 26D readiness note for \"Storage location assistant\" before the test pod.",
+    "Review receiving flow, mobile device and 3PL/WMS integration setup affected by this change.",
+    "This is enabled automatically; no opt-in decision is required.",
+    "Review this as an AI/agentic capability: confirm what it automates and where a human still approves the outcome.",
+    "Confirm receiving-dock and warehouse operator role access."
+   ],
+   "test_areas": [
+    "Standard receipt",
+    "Mobile/handheld receiving flow",
+    "PO change communication to WMS/3PL",
+    "Existing receiving regression"
+   ]
+  },
+  {
+   "id": "26D-scm_receiving-F50258",
+   "name": "Receive goods using a mobile device using an optimized flow",
+   "description": "Redwood PlatformIdea Lab Mobile receiving helps your organization to manage high-volume receiving more efficiently and accurately when receiving partial shipments, shipments containing items from multiple orders, or ship",
+   "module": "SCM",
+   "area": "Receiving",
+   "change_type": "enhanced",
+   "ai_related": false,
+   "opt_in_required": false,
+   "value": "incremental",
+   "source": "oracle_release_documentation",
+   "catalog_refs": [
+    "Receiving::receive_goods_using_a_mobile_device_using_an_optim"
+   ],
+   "config_steps": [
+    "Read the Oracle 26D readiness note for \"Receive goods using a mobile device using an optimized flow\" before the test pod.",
+    "Review receiving flow, mobile device and 3PL/WMS integration setup affected by this change.",
+    "This is enabled automatically; no opt-in decision is required.",
+    "Confirm receiving-dock and warehouse operator role access."
+   ],
+   "test_areas": [
+    "Standard receipt",
+    "Mobile/handheld receiving flow",
+    "PO change communication to WMS/3PL",
+    "Existing receiving regression"
+   ]
+  },
+  {
+   "id": "26D-scm_order_management-F50486",
+   "name": "Enforce Minimum Remaining Shelf Life in Order Fulfillment",
+   "description": "Capture minimum remaining shelf-life requirements from order promising and enforce them during order fulfillment through Inventory and Shipping. Get these benefits * Improve customer satisfaction.",
+   "module": "SCM",
+   "area": "Order Management",
+   "change_type": "new",
+   "ai_related": false,
+   "opt_in_required": false,
+   "value": "moderate",
+   "source": "oracle_release_documentation",
+   "catalog_refs": [
+    "Order Management::enforce_minimum_remaining_shelf_life_in_order_fulf"
+   ],
+   "config_steps": [
+    "Read the Oracle 26D readiness note for \"Enforce Minimum Remaining Shelf Life in Order Fulfillment\" before the test pod.",
+    "Review order promising, fulfillment and shelf-life/constraint rules affected by this change.",
+    "This is enabled automatically; no opt-in decision is required.",
+    "Confirm order management and customer service role access."
+   ],
+   "test_areas": [
+    "Order capture and promising",
+    "Fulfillment constraint enforcement",
+    "Rate/entitlement negotiation",
+    "Existing order regression"
+   ]
+  },
+  {
+   "id": "26D-scm_order_management-F50210",
+   "name": "Respect minimum remaining shelf life material constraints in Order Promising",
+   "description": "Redwood PlatformIdea Lab Oracle Global Order Promising evaluates minimum remaining shelf life and lot expiration constraints when promising sales orders for shelf life sensitive products.",
+   "module": "SCM",
+   "area": "Order Management",
+   "change_type": "new",
+   "ai_related": false,
+   "opt_in_required": true,
+   "value": "moderate",
+   "source": "oracle_release_documentation",
+   "catalog_refs": [
+    "Global Order Promising::respect_minimum_remaining_shelf_life_material_cons"
+   ],
+   "config_steps": [
+    "Read the Oracle 26D readiness note for \"Respect minimum remaining shelf life material constraints in Order Promising\" before the test pod.",
+    "Review order promising, fulfillment and shelf-life/constraint rules affected by this change.",
+    "This is opt-in — plan the enablement decision before the test pod.",
+    "Confirm order management and customer service role access."
+   ],
+   "test_areas": [
+    "Order capture and promising",
+    "Fulfillment constraint enforcement",
+    "Rate/entitlement negotiation",
+    "Existing order regression"
+   ]
+  },
+  {
+   "id": "26D-scm_b2b_messaging-F51077",
+   "name": "Support for user-defined queries in data extracts",
+   "description": "Users now can model their own SQL queries as custom business object queries against the Read-Optimized Data Store.",
+   "module": "SCM",
+   "area": "B2B Messaging",
+   "change_type": "new",
+   "ai_related": true,
+   "opt_in_required": true,
+   "value": "high",
+   "source": "oracle_release_documentation",
+   "catalog_refs": [
+    "SCM Common Components::support_for_user_defined_queries_in_data_extracts"
+   ],
+   "config_steps": [
+    "Read the Oracle 26D readiness note for \"Support for user-defined queries in data extracts\" before the test pod.",
+    "Review planning data extract, exception-handling and organization-parameter setup affected by this change.",
+    "This is opt-in — plan the enablement decision before the test pod.",
+    "Review this as an AI/agentic capability: confirm what it automates and where a human still approves the outcome.",
+    "Confirm planner and integration-admin role access."
+   ],
+   "test_areas": [
+    "Data extract query definition",
+    "Exception/notes agent access from other plan types",
+    "Organization parameter setup",
+    "Existing plan regression"
+   ]
+  },
+  {
+   "id": "26D-scm_b2b_messaging-F50285",
+   "name": "Access the exceptions and notes agent from other plan types",
+   "description": "With this update, Planning Advisor for Exceptions and Notes, the existing AI agent template is now available to configure or use in demand plans, replenishment plans, inventory optimization plans, and sales and operation",
+   "module": "SCM",
+   "area": "B2B Messaging",
+   "change_type": "enhanced",
+   "ai_related": true,
+   "opt_in_required": false,
+   "value": "high",
+   "source": "oracle_release_documentation",
+   "catalog_refs": [
+    "Supply Chain Orchestration::access_the_exceptions_and_notes_agent_from_other_p"
+   ],
+   "config_steps": [
+    "Read the Oracle 26D readiness note for \"Access the exceptions and notes agent from other plan types\" before the test pod.",
+    "Review planning data extract, exception-handling and organization-parameter setup affected by this change.",
+    "This is enabled automatically; no opt-in decision is required.",
+    "Review this as an AI/agentic capability: confirm what it automates and where a human still approves the outcome.",
+    "Confirm planner and integration-admin role access."
+   ],
+   "test_areas": [
+    "Data extract query definition",
+    "Exception/notes agent access from other plan types",
+    "Organization parameter setup",
+    "Existing plan regression"
+   ]
+  },
+  {
+   "id": "26D-projects_project_costing-F50626",
+   "name": "Project Financial Control Agents",
+   "description": "AI agentRedwood Platform Gain clear insight into project costs, capitalization, and reconciliation to the general ledger to improve financial oversight and keep projects aligned with business objectives.",
+   "module": "Projects",
+   "area": "Project Costing",
+   "change_type": "enhanced",
+   "ai_related": true,
+   "opt_in_required": false,
+   "value": "high",
+   "source": "oracle_release_documentation",
+   "catalog_refs": [
+    "Project Financial Control Agents::project_financial_control_agents"
+   ],
+   "config_steps": [
+    "Read the Oracle 26D readiness note for \"Project Financial Control Agents\" before the test pod.",
+    "Review cost organization, costing transaction and reconciliation setup affected by this change.",
+    "This is enabled automatically; no opt-in decision is required.",
+    "Review this as an AI/agentic capability: confirm what it automates and where a human still approves the outcome.",
+    "Confirm project accountant and controller role access."
+   ],
+   "test_areas": [
+    "Costing transaction entry and search",
+    "Cost organization defaulting",
+    "GL reconciliation",
+    "Existing project-costing regression"
+   ]
+  },
+  {
+   "id": "26D-projects_project_costing-F50835",
+   "name": "Review costing transactions and distributions with enhanced search and filters",
+   "description": "The Costing Transactions and Distributions page was introduced in update 25B with focused search by options for commonly performed transaction enquiries.",
+   "module": "Projects",
+   "area": "Project Costing",
+   "change_type": "enhanced",
+   "ai_related": false,
+   "opt_in_required": false,
+   "value": "incremental",
+   "source": "oracle_release_documentation",
+   "catalog_refs": [
+    "Cost Management::review_costing_transactions_and_distributions_with"
+   ],
+   "config_steps": [
+    "Read the Oracle 26D readiness note for \"Review costing transactions and distributions with enhanced search and filters\" before the test pod.",
+    "Review cost organization, costing transaction and reconciliation setup affected by this change.",
+    "This is enabled automatically; no opt-in decision is required.",
+    "Confirm project accountant and controller role access."
+   ],
+   "test_areas": [
+    "Costing transaction entry and search",
+    "Cost organization defaulting",
+    "GL reconciliation",
+    "Existing project-costing regression"
+   ]
+  },
+  {
+   "id": "26D-projects_project_contracts-F51040",
+   "name": "Ingest Contract Documents Using AI",
+   "description": "Use Ingest Contract Documents Using AI feature to efficiently bring existing contract documents into Enterprise Contracts and convert them into contract records with less manual effort.",
+   "module": "Projects",
+   "area": "Project Contracts",
+   "change_type": "new",
+   "ai_related": true,
+   "opt_in_required": false,
+   "value": "high",
+   "source": "oracle_release_documentation",
+   "catalog_refs": [
+    "Procurement Contracts::ingest_contract_documents_using_ai"
+   ],
+   "config_steps": [
+    "Read the Oracle 26D readiness note for \"Ingest Contract Documents Using AI\" before the test pod.",
+    "Review contract document, renewal and negotiation configuration affected by this change.",
+    "This is enabled automatically; no opt-in decision is required.",
+    "Review this as an AI/agentic capability: confirm what it automates and where a human still approves the outcome.",
+    "Confirm contract administrator role access to the changed capability."
+   ],
+   "test_areas": [
+    "Contract document ingestion/creation",
+    "Renewal workflow",
+    "Negotiation/expert assist flow",
+    "Existing contract regression"
+   ]
+  },
+  {
+   "id": "26D-projects_project_contracts-F50677",
+   "name": "Redwood: Contract Expert",
+   "description": "AI agentRedwood Platform Contract Expert now supports policy-document-based rule evaluation for structured contract terms in Redwood and the Word Add-in.",
+   "module": "Projects",
+   "area": "Project Contracts",
+   "change_type": "enhanced",
+   "ai_related": true,
+   "opt_in_required": false,
+   "value": "high",
+   "source": "oracle_release_documentation",
+   "catalog_refs": [
+    "Procurement Contracts::redwood_contract_expert"
+   ],
+   "config_steps": [
+    "Read the Oracle 26D readiness note for \"Redwood: Contract Expert\" before the test pod.",
+    "Review contract document, renewal and negotiation configuration affected by this change.",
+    "This is enabled automatically; no opt-in decision is required.",
+    "Review this as an AI/agentic capability: confirm what it automates and where a human still approves the outcome.",
+    "Confirm contract administrator role access to the changed capability."
+   ],
+   "test_areas": [
+    "Contract document ingestion/creation",
+    "Renewal workflow",
+    "Negotiation/expert assist flow",
+    "Existing contract regression"
+   ]
+  },
+  {
+   "id": "26D-projects_project_management-F50631",
+   "name": "Project Planning Workspace for project initiation and budget planning",
+   "description": "Accelerate the path from project proposal through staffing with Project Planning Workspace.",
+   "module": "Projects",
+   "area": "Project Management",
+   "change_type": "enhanced",
+   "ai_related": true,
+   "opt_in_required": false,
+   "value": "high",
+   "source": "oracle_release_documentation",
+   "catalog_refs": [
+    "Project Planning Agents::project_planning_workspace_for_project_initiation_"
+   ],
+   "config_steps": [
+    "Read the Oracle 26D readiness note for \"Project Planning Workspace for project initiation and budget planning\" before the test pod.",
+    "Review project initiation, budget planning and task-progress configuration affected by this change.",
+    "This is enabled automatically; no opt-in decision is required.",
+    "Review this as an AI/agentic capability: confirm what it automates and where a human still approves the outcome.",
+    "Confirm project manager and planner role access."
+   ],
+   "test_areas": [
+    "Project initiation and budget planning",
+    "Task progress / output quantity tracking",
+    "Workspace navigation",
+    "Existing project-plan regression"
+   ]
+  },
+  {
+   "id": "26D-projects_project_management-F50628",
+   "name": "Track progress with task output quantities",
+   "description": "Measure and track work using output quantities, also known as work quantities. Output quantities represent measurable units of work, such as kilometers of pipeline installed or cubic feet of concrete poured.",
+   "module": "Projects",
+   "area": "Project Management",
+   "change_type": "new",
+   "ai_related": false,
+   "opt_in_required": true,
+   "value": "moderate",
+   "source": "oracle_release_documentation",
+   "catalog_refs": [
+    "Planning, Scheduling, and Forecasting::track_progress_with_task_output_quantities"
+   ],
+   "config_steps": [
+    "Read the Oracle 26D readiness note for \"Track progress with task output quantities\" before the test pod.",
+    "Review project initiation, budget planning and task-progress configuration affected by this change.",
+    "This is opt-in — plan the enablement decision before the test pod.",
+    "Confirm project manager and planner role access."
+   ],
+   "test_areas": [
+    "Project initiation and budget planning",
+    "Task progress / output quantity tracking",
+    "Workspace navigation",
+    "Existing project-plan regression"
+   ]
+  },
+  {
+   "id": "26D-manufacturing_work_orders-F50420",
+   "name": "Scan barcodes and QR codes with multiple fields",
+   "description": "Redwood PlatformIdea Lab Manufacturing operators often need to capture the work order, item, lot, and serial details during transactions on the shop floor.",
+   "module": "Manufacturing",
+   "area": "Work Orders",
+   "change_type": "new",
+   "ai_related": false,
+   "opt_in_required": false,
+   "value": "moderate",
+   "source": "oracle_release_documentation",
+   "catalog_refs": [
+    "Manufacturing::scan_barcodes_and_qr_codes_with_multiple_fields"
+   ],
+   "config_steps": [
+    "Read the Oracle 26D readiness note for \"Scan barcodes and QR codes with multiple fields\" before the test pod.",
+    "Review work-definition, work-order and descriptive flexfield configuration affected by this change.",
+    "This is enabled automatically; no opt-in decision is required.",
+    "Confirm shop-floor supervisor role access."
+   ],
+   "test_areas": [
+    "Work order creation and execution",
+    "Flexfield propagation",
+    "Barcode/QR scanning flow",
+    "Existing work-order regression"
+   ]
+  },
+  {
+   "id": "26D-manufacturing_work_orders-F50433",
+   "name": "Propagate descriptive flexfields from work definitions to work orders",
+   "description": "Manufacturers need to automatically carry key business attributes from the work definition to the work order to eliminate manual data entry, ensure data consistency, and support downstream manufacturing processes.",
+   "module": "Manufacturing",
+   "area": "Work Orders",
+   "change_type": "new",
+   "ai_related": false,
+   "opt_in_required": false,
+   "value": "moderate",
+   "source": "oracle_release_documentation",
+   "catalog_refs": [
+    "Manufacturing::propagate_descriptive_flexfields_from_work_definit"
+   ],
+   "config_steps": [
+    "Read the Oracle 26D readiness note for \"Propagate descriptive flexfields from work definitions to work orders\" before the test pod.",
+    "Review work-definition, work-order and descriptive flexfield configuration affected by this change.",
+    "This is enabled automatically; no opt-in decision is required.",
+    "Confirm shop-floor supervisor role access."
+   ],
+   "test_areas": [
+    "Work order creation and execution",
+    "Flexfield propagation",
+    "Barcode/QR scanning flow",
+    "Existing work-order regression"
+   ]
+  },
+  {
+   "id": "26D-manufacturing_shop_floor-F50207",
+   "name": "Manage production campaigns",
+   "description": "You can now use the integrated Production Campaign to create, edit, calculate, and manage campaigns by organizations and campaign resources.",
+   "module": "Manufacturing",
+   "area": "Shop Floor",
+   "change_type": "new",
+   "ai_related": false,
+   "opt_in_required": true,
+   "value": "moderate",
+   "source": "oracle_release_documentation",
+   "catalog_refs": [
+    "Production Scheduling::manage_production_campaigns"
+   ],
+   "config_steps": [
+    "Read the Oracle 26D readiness note for \"Manage production campaigns\" before the test pod.",
+    "Review production campaign, audit and Kanban pull-sequence configuration affected by this change.",
+    "This is opt-in — plan the enablement decision before the test pod.",
+    "Confirm production supervisor role access."
+   ],
+   "test_areas": [
+    "Production campaign management",
+    "Record audit review",
+    "Kanban/delivery schedule association",
+    "Existing shop-floor regression"
+   ]
+  },
+  {
+   "id": "26D-manufacturing_shop_floor-F50278",
+   "name": "View record audit details",
+   "description": "With this update, you can view record details from the Redwood Sourcing Rule, Assignments, Planners, and Supply Network Model pages.",
+   "module": "Manufacturing",
+   "area": "Shop Floor",
+   "change_type": "new",
+   "ai_related": false,
+   "opt_in_required": true,
+   "value": "moderate",
+   "source": "oracle_release_documentation",
+   "catalog_refs": [
+    "Production Scheduling::view_record_audit_details"
+   ],
+   "config_steps": [
+    "Read the Oracle 26D readiness note for \"View record audit details\" before the test pod.",
+    "Review production campaign, audit and Kanban pull-sequence configuration affected by this change.",
+    "This is opt-in — plan the enablement decision before the test pod.",
+    "Confirm production supervisor role access."
+   ],
+   "test_areas": [
+    "Production campaign management",
+    "Record audit review",
+    "Kanban/delivery schedule association",
+    "Existing shop-floor regression"
+   ]
+  },
+  {
+   "id": "26D-manufacturing_flow_manufacturing-F50431",
+   "name": "Get substitution recommendations for high-risk, unreleased batches using the Batch Conformance Guide",
+   "description": "In process manufacturing, variability in ingredient composition can cause conformance parameter values for a batch’s primary product to fall outside the acceptable range.",
+   "module": "Manufacturing",
+   "area": "Flow Manufacturing",
+   "change_type": "enhanced",
+   "ai_related": true,
+   "opt_in_required": false,
+   "value": "high",
+   "source": "oracle_release_documentation",
+   "catalog_refs": [
+    "Process Manufacturing::get_substitution_recommendations_for_high_risk_unr"
+   ],
+   "config_steps": [
+    "Read the Oracle 26D readiness note for \"Get substitution recommendations for high-risk, unreleased batches using the Batch Conformance Guide\" before the test pod.",
+    "Review flow/process line, substitution and dispensing-instruction configuration affected by this change.",
+    "This is enabled automatically; no opt-in decision is required.",
+    "Review this as an AI/agentic capability: confirm what it automates and where a human still approves the outcome.",
+    "Confirm production operator role access."
+   ],
+   "test_areas": [
+    "Substitution recommendation review",
+    "Dispensing instruction compliance",
+    "Production line execution",
+    "Existing flow-manufacturing regression"
+   ]
+  },
+  {
+   "id": "26D-manufacturing_flow_manufacturing-F50429",
+   "name": "Associate delivery schedules with Kanban pull sequences",
+   "description": "Lean manufacturing environments require efficient management of frequent, scheduled deliveries tied to Kanban replenishment from suppliers to optimize inventory flow, minimize shortages, and reduce administrative workloa",
+   "module": "Manufacturing",
+   "area": "Flow Manufacturing",
+   "change_type": "new",
+   "ai_related": false,
+   "opt_in_required": true,
+   "value": "moderate",
+   "source": "oracle_release_documentation",
+   "catalog_refs": [
+    "Flow Manufacturing::associate_delivery_schedules_with_kanban_pull_sequ"
+   ],
+   "config_steps": [
+    "Read the Oracle 26D readiness note for \"Associate delivery schedules with Kanban pull sequences\" before the test pod.",
+    "Review flow/process line, substitution and dispensing-instruction configuration affected by this change.",
+    "This is opt-in — plan the enablement decision before the test pod.",
+    "Confirm production operator role access."
+   ],
+   "test_areas": [
+    "Substitution recommendation review",
+    "Dispensing instruction compliance",
+    "Production line execution",
+    "Existing flow-manufacturing regression"
+   ]
+  },
+  {
+   "id": "26D-manufacturing_quality-F50529",
+   "name": "Define customer inspection plans and compare inspection results",
+   "description": "Organizations often enforce stringent internal specifications during production and inventory processes to manage variations in product quality and consistently meet broader external specifications.",
+   "module": "Manufacturing",
+   "area": "Quality",
+   "change_type": "new",
+   "ai_related": false,
+   "opt_in_required": true,
+   "value": "moderate",
+   "source": "oracle_release_documentation",
+   "catalog_refs": [
+    "Quality Inspection Management::define_customer_inspection_plans_and_compare_inspe"
+   ],
+   "config_steps": [
+    "Read the Oracle 26D readiness note for \"Define customer inspection plans and compare inspection results\" before the test pod.",
+    "Review inspection plan, handheld-device and electronic-signature configuration affected by this change.",
+    "This is opt-in — plan the enablement decision before the test pod.",
+    "Confirm quality inspector role access, including e-signature rights."
+   ],
+   "test_areas": [
+    "Inspection plan definition and comparison",
+    "Handheld inspection flow",
+    "Electronic signature / record activation",
+    "Existing quality regression"
+   ]
+  },
+  {
+   "id": "26D-manufacturing_quality-F50530",
+   "name": "Inspect work in process using industrial handheld devices",
+   "description": "Redwood PlatformIdea Lab Production and quality teams need a fast, reliable way to record inspection results at the point of work to avoid production delays and transcription errors.",
+   "module": "Manufacturing",
+   "area": "Quality",
+   "change_type": "new",
+   "ai_related": false,
+   "opt_in_required": false,
+   "value": "moderate",
+   "source": "oracle_release_documentation",
+   "catalog_refs": [
+    "Quality Inspection Management::inspect_work_in_process_using_industrial_handheld_"
+   ],
+   "config_steps": [
+    "Read the Oracle 26D readiness note for \"Inspect work in process using industrial handheld devices\" before the test pod.",
+    "Review inspection plan, handheld-device and electronic-signature configuration affected by this change.",
+    "This is enabled automatically; no opt-in decision is required.",
+    "Confirm quality inspector role access, including e-signature rights."
+   ],
+   "test_areas": [
+    "Inspection plan definition and comparison",
+    "Handheld inspection flow",
+    "Electronic signature / record activation",
+    "Existing quality regression"
+   ]
+  }
+ ]
+}

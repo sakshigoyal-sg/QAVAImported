@@ -119,6 +119,246 @@
       "canonical_name": "Message Converter Service for Outbound Flows",
       "aliases": [],
       "first_seen_release": "26C"
+    },
+    {
+      "feature_id": "scm::technician_multi_job_category_support",
+      "canonical_name": "Technician Multi-Job Category Support",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "scm::supply_source_recommendations_for_transfer_supply_requests",
+      "canonical_name": "Supply Source Recommendations for Transfer Supply Requests",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "scm::inventory_on_hand_striping_attributes_grade_for_transfer_supply_requests",
+      "canonical_name": "Inventory On\u2011Hand Striping Attributes (Grade) for Transfer Supply Requests",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "scm::automatic_routing_of_min_max_and_par_replenishment_purchase_requisitions_through_self_service_procurement_approval_workflow",
+      "canonical_name": "Automatic routing of min\u2011max and PAR replenishment purchase requisitions through Self Service Procurement approval workflow",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "scm::minimum_remaining_shelf_life_in_back_to_back_fulfillment",
+      "canonical_name": "Minimum Remaining Shelf Life in Back-to-Back Fulfillment",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "scm::pay_site_derivation_from_b2b_account_number_for_ghx_inbound_invoices",
+      "canonical_name": "Pay Site Derivation from B2B Account Number for GHX Inbound Invoices",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "scm::inbound_sefaz_brazil_electronic_invoicing_nfs_e_nfcom_nf3_e",
+      "canonical_name": "Inbound SEFAZ Brazil Electronic Invoicing (NFS-e, NFCom, NF3-e)",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "scm::use_collaboration_messaging_in_redwood_experience_with_classic_flows",
+      "canonical_name": "Use Collaboration Messaging in Redwood Experience with Classic Flows",
+      "aliases": [
+        "Collaboration Messaging Redwood Classic Experience"
+      ],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "scm::simplify_configuration_and_processing_for_b2b_messaging",
+      "canonical_name": "Simplify Configuration and Processing for B2B Messaging",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "scm::customizable_b2b_message_definitions",
+      "canonical_name": "Customizable B2B Message Definitions",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "scm::cpq_sales_quote_to_fusion_sales_contract_integration",
+      "canonical_name": "CPQ Sales Quote to Fusion Sales Contract Integration",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "scm::inventory_task_allocation_assistant_ai_agent",
+      "canonical_name": "Inventory Task Allocation Assistant AI Agent",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "scm::lpn_packing_advisor",
+      "canonical_name": "LPN Packing Advisor",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "scm::packing_a_line_into_multiple_lpns",
+      "canonical_name": "Packing a Line into Multiple LPNs",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "scm::approve_physical_inventory_adjustments_in_spreadsheet",
+      "canonical_name": "Approve Physical Inventory Adjustments in Spreadsheet",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "scm::travel_order_for_picking",
+      "canonical_name": "Travel Order for Picking",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "scm::unreleased_sales_orders_visibility_on_item_supply_and_demand",
+      "canonical_name": "Unreleased Sales Orders Visibility on Item Supply and Demand",
+      "aliases": [
+        "Unreleased Sales Orders Demand on Item Shortages"
+      ],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "scm::unreleased_sales_orders_on_shipment_lines",
+      "canonical_name": "Unreleased Sales Orders on Shipment Lines",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "scm::include_unreleased_sales_orders_as_demand_in_print_min_max_planning_report",
+      "canonical_name": "Include Unreleased Sales Orders as Demand in Print Min-Max Planning Report",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "scm::create_subinventory_privilege_inv_create_subinventory_priv",
+      "canonical_name": "Create Subinventory privilege (INV_CREATE_SUBINVENTORY_PRIV)",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "scm::parent_lot_management",
+      "canonical_name": "Parent Lot Management",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "scm::lot_selector",
+      "canonical_name": "Lot Selector",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "scm::configure_lot_selector_views_privilege",
+      "canonical_name": "Configure Lot Selector Views privilege",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "scm::par_count_replenishment_reorder_approval",
+      "canonical_name": "PAR Count Replenishment Reorder Approval",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "scm::extended_e_signature_and_e_record_support_for_additional_inventory_transactions",
+      "canonical_name": "Extended e-signature and e-record support for additional inventory transactions",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "scm::redwood_page_for_e_signature_notifications",
+      "canonical_name": "Redwood page for e-signature notifications",
+      "aliases": [
+        "Redwood page for e-record notifications"
+      ],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "scm::bulk_enable_disable_e_signatures_via_manage_e_signature_action",
+      "canonical_name": "Bulk enable/disable e-signatures via Manage E\u2011Signature action",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "scm::bpm_approval_configuration_for_redwood_ui_transactions",
+      "canonical_name": "BPM approval configuration for Redwood UI transactions",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "scm::attachment_viewing_in_electronic_record_approval",
+      "canonical_name": "Attachment viewing in electronic record approval",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "scm::descriptive_flexfield_support_in_rtf_templates_for_approval_notifications",
+      "canonical_name": "Descriptive flexfield support in RTF templates for approval notifications",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "scm::in_line_and_deferred_mode_support_for_desktop_and_mobile",
+      "canonical_name": "In-line and Deferred mode support for desktop and mobile",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "scm::default_expenditure_types",
+      "canonical_name": "Default Expenditure Types",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "scm::project_attribute_defaults",
+      "canonical_name": "Project Attribute Defaults",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "scm::project_type_cost_exclusions",
+      "canonical_name": "Project Type Cost Exclusions",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "scm::demand_history_collection_by_organization_groups",
+      "canonical_name": "Demand History Collection by Organization Groups",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "scm::rest_invocation_for_organization_group_collection",
+      "canonical_name": "REST Invocation for Organization Group Collection",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "scm::new_privilege_for_order_orchestration_and_planning_data_collection",
+      "canonical_name": "New Privilege for Order Orchestration and Planning Data Collection",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "scm::parts_search_transit_time_support",
+      "canonical_name": "Parts Search Transit Time Support",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "scm::full_demand_plan_copy",
+      "canonical_name": "Full Demand Plan Copy",
+      "aliases": [],
+      "first_seen_release": "26D"
     }
   ],
   "Finance": [
@@ -143,7 +383,9 @@
     {
       "feature_id": "finance::redwood_collaboration_messaging_configuration",
       "canonical_name": "Redwood Collaboration Messaging Configuration",
-      "aliases": [],
+      "aliases": [
+        "Collaboration Messaging Redwood Classic UI"
+      ],
       "first_seen_release": "26B"
     },
     {
@@ -185,7 +427,9 @@
     {
       "feature_id": "finance::expenses_agent",
       "canonical_name": "Expenses Agent",
-      "aliases": [],
+      "aliases": [
+        "Ask Expenses Agent"
+      ],
       "first_seen_release": "26C"
     },
     {
@@ -241,6 +485,490 @@
       "canonical_name": "Payments Agent for Payment Options, Offers, and Execution",
       "aliases": [],
       "first_seen_release": "26C"
+    },
+    {
+      "feature_id": "finance::collections_agent_collector_workspace",
+      "canonical_name": "Collections Agent Collector Workspace",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "finance::ledger_agent",
+      "canonical_name": "Ledger Agent",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "finance::billing_agent",
+      "canonical_name": "Billing Agent",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "finance::cash_processing_agent",
+      "canonical_name": "Cash Processing Agent",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "finance::pay_site_derivation_from_b2b_account_number_for_ghx_inbound_invoices",
+      "canonical_name": "Pay Site Derivation from B2B Account Number for GHX Inbound Invoices",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "finance::brazil_sefaz_inbound_electronic_invoice_messaging",
+      "canonical_name": "Brazil SEFAZ inbound electronic invoice messaging",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "finance::use_collaboration_messaging_in_redwood_experience_with_classic_flows",
+      "canonical_name": "Use Collaboration Messaging in Redwood Experience with Classic Flows",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "finance::renewal_quote_integration_subscription_management_cpq",
+      "canonical_name": "Renewal Quote Integration (Subscription Management \u2192 CPQ)",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "finance::simplify_configuration_and_processing_for_b2b_messaging_cpq_to_fusion_sales_contracts",
+      "canonical_name": "Simplify Configuration and Processing for B2B Messaging (CPQ to Fusion Sales Contracts)",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "finance::ledger_agentic_application",
+      "canonical_name": "Ledger Agentic Application",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "finance::outcomes_create_schedule_review",
+      "canonical_name": "Outcomes (create, schedule, review)",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "finance::accounting_health_review_outcome",
+      "canonical_name": "Accounting Health Review Outcome",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "finance::policy_based_accounting_exception_resolution",
+      "canonical_name": "Policy\u2011Based Accounting Exception Resolution",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "finance::automatic_resolution_for_missing_currency_rates_and_inactive_segment_values",
+      "canonical_name": "Automatic Resolution for Missing Currency Rates and Inactive Segment Values",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "finance::period_flux_and_variance_root_cause_analysis",
+      "canonical_name": "Period Flux and Variance Root\u2011Cause Analysis",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "finance::account_analysis",
+      "canonical_name": "Account Analysis",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "finance::account_usage_evaluation_for_compliance",
+      "canonical_name": "Account Usage Evaluation for Compliance",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "finance::ask_oracle_single_turn_inquiries",
+      "canonical_name": "Ask Oracle (single\u2011turn inquiries)",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "finance::payables_period_close_workspace",
+      "canonical_name": "Payables Period Close Workspace",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "finance::payables_agent_enhanced",
+      "canonical_name": "Payables Agent (enhanced)",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "finance::payables_insights_actionable_insights",
+      "canonical_name": "Payables Insights (Actionable Insights)",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "finance::document_io_integration_service_endpoint",
+      "canonical_name": "Document IO Integration Service Endpoint",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "finance::domain_value_mappings",
+      "canonical_name": "Domain Value Mappings",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "finance::matching_controls_compliance_and_control",
+      "canonical_name": "Matching Controls (Compliance and Control)",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "finance::exception_resolution_compliance_and_control",
+      "canonical_name": "Exception Resolution (Compliance and Control)",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "finance::document_training_data_migration",
+      "canonical_name": "Document Training Data Migration",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "finance::invoice_list_ai_driven_enhancements",
+      "canonical_name": "Invoice List (AI\u2011driven enhancements)",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "finance::supplier_portal_reimagined",
+      "canonical_name": "Supplier Portal (reimagined)",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "finance::ad_hoc_virtual_card_offer_lifecycle",
+      "canonical_name": "Ad Hoc Virtual Card Offer Lifecycle",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "finance::dynamic_discounting_lifecycle_enhancements",
+      "canonical_name": "Dynamic Discounting Lifecycle Enhancements",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "finance::supply_chain_financing_evaluation",
+      "canonical_name": "Supply Chain Financing Evaluation",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "finance::supplier_spend_analysis_enhancements",
+      "canonical_name": "Supplier Spend Analysis Enhancements",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "finance::payment_processing_exception_diagnosis",
+      "canonical_name": "Payment Processing Exception Diagnosis",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "finance::virtual_card_payment_processing",
+      "canonical_name": "Virtual Card Payment Processing",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "finance::supplier_remittance_advice_submission",
+      "canonical_name": "Supplier Remittance Advice Submission",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "finance::buyer_onboarding_assistant",
+      "canonical_name": "Buyer Onboarding Assistant",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "finance::insight_follow_ups_enhancements",
+      "canonical_name": "Insight Follow\u2011ups Enhancements",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "finance::expenses_agent_email_interaction",
+      "canonical_name": "Expenses Agent Email Interaction",
+      "aliases": [
+        "Expenses Agent \u2013 Email Interaction for Itemization and Attendees"
+      ],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "finance::itemization_experience",
+      "canonical_name": "Itemization Experience",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "finance::attendees_experience",
+      "canonical_name": "Attendees Experience",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "finance::expenses_landing_page",
+      "canonical_name": "Expenses Landing Page",
+      "aliases": [
+        "Delegate Expenses Landing Page"
+      ],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "finance::expense_details_page_enhancements",
+      "canonical_name": "Expense Details Page Enhancements",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "finance::billing_operations_workspace",
+      "canonical_name": "Billing Operations Workspace",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "finance::project_billing_readiness_agent",
+      "canonical_name": "Project Billing Readiness agent",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "finance::overdue_invoice_approvals_agent",
+      "canonical_name": "Overdue Invoice Approvals agent",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "finance::on_hold_bill_transactions_agent",
+      "canonical_name": "On\u2011Hold Bill Transactions agent",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "finance::charge_consolidation_agent",
+      "canonical_name": "Charge Consolidation agent",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "finance::transaction_auto_approval_agent",
+      "canonical_name": "Transaction Auto\u2011Approval agent",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "finance::invoice_delivery_failure_resolution_agent",
+      "canonical_name": "Invoice Delivery Failure Resolution agent",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "finance::collections_email_response_assistant",
+      "canonical_name": "Collections Email Response Assistant",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "finance::ask_oracle_conversational_interface",
+      "canonical_name": "Ask Oracle conversational interface",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "finance::cash_processing_agent_for_bank_statement_reconciliation",
+      "canonical_name": "Cash Processing Agent for Bank Statement Reconciliation",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "finance::bank_account_transfer_recommendations",
+      "canonical_name": "Bank Account Transfer Recommendations",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "finance::user_confirmation_of_bank_transfer",
+      "canonical_name": "User Confirmation of Bank Transfer",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "finance::automatic_bank_transfer_generation",
+      "canonical_name": "Automatic Bank Transfer Generation",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "finance::default_payment_attributes_from_prior_transfers",
+      "canonical_name": "Default Payment Attributes from Prior Transfers",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "finance::prompt_for_required_payment_attributes_on_new_accounts",
+      "canonical_name": "Prompt for Required Payment Attributes on New Accounts",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "finance::bank_account_transfer_status_monitoring",
+      "canonical_name": "Bank Account Transfer Status Monitoring",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "finance::full_and_partial_receipt_application",
+      "canonical_name": "Full and Partial Receipt Application",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "finance::apply_receipt_to_multiple_transactions",
+      "canonical_name": "Apply Receipt to Multiple Transactions",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "finance::customer_assignment_for_unidentified_receipts",
+      "canonical_name": "Customer Assignment for Unidentified Receipts",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "finance::receipt_refunds",
+      "canonical_name": "Receipt Refunds",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "finance::enhanced_customer_identification_from_bank_statements",
+      "canonical_name": "Enhanced Customer Identification from Bank Statements",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "finance::asset_additions_assistant",
+      "canonical_name": "Asset Additions Assistant",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "finance::depreciation_expenses_projection_assistant",
+      "canonical_name": "Depreciation Expenses Projection Assistant",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "finance::expenses_agent_usability_enhancements_for_employees_and_delegates",
+      "canonical_name": "Expenses Agent usability enhancements for employees and delegates",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "finance::itemization_enablement",
+      "canonical_name": "Itemization Enablement",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "finance::attendees_enablement",
+      "canonical_name": "Attendees Enablement",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "finance::exm_inbox_page_profile_option",
+      "canonical_name": "EXM_INBOX_PAGE Profile Option",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "finance::advanced_financial_controls",
+      "canonical_name": "Advanced Financial Controls",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "finance::transactional_business_intelligence_for_risk_management",
+      "canonical_name": "Transactional Business Intelligence for Risk Management",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "finance::access_global_conditions_report",
+      "canonical_name": "Access Global Conditions Report",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "finance::access_entitlements_report",
+      "canonical_name": "Access Entitlements Report",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "finance::new_business_object_attributes",
+      "canonical_name": "New Business Object Attributes",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "finance::attribute_name_changes",
+      "canonical_name": "Attribute Name Changes",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "finance::attribute_data_type_size_changes",
+      "canonical_name": "Attribute Data Type Size Changes",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "finance::time_card_business_object_renamed_to_time_card_unavailable",
+      "canonical_name": "Time Card Business Object Renamed to Time Card - Unavailable",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "finance::sensitive_data_access_audit_business_object_deprecated",
+      "canonical_name": "Sensitive Data Access Audit Business Object Deprecated",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "finance::transaction_data_source_synchronization_job_requirement",
+      "canonical_name": "Transaction Data Source Synchronization Job Requirement",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "finance::user_assignment_groups_rest_api",
+      "canonical_name": "User Assignment Groups REST API",
+      "aliases": [],
+      "first_seen_release": "26D"
     }
   ],
   "Projects": [
@@ -305,14 +1033,350 @@
     {
       "feature_id": "projects::project_change_summary_generation_assistant",
       "canonical_name": "Project Change Summary Generation Assistant",
-      "aliases": [],
+      "aliases": [
+        "Project Change Order Summary Generation"
+      ],
       "first_seen_release": "26C"
     },
     {
       "feature_id": "projects::project_proposal_generation_assistant",
       "canonical_name": "Project Proposal Generation Assistant",
-      "aliases": [],
+      "aliases": [
+        "Project Proposal Generation"
+      ],
       "first_seen_release": "26C"
+    },
+    {
+      "feature_id": "projects::billing_operations_workspace",
+      "canonical_name": "Billing Operations Workspace",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "projects::ingest_contract_documents_using_ai",
+      "canonical_name": "Ingest Contract Documents Using AI",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "projects::prevent_data_discrepancies_between_project_contracts_and_revenue_management",
+      "canonical_name": "Prevent data discrepancies between Project Contracts and Revenue Management",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "projects::prevent_deletion_of_project_intercompany_and_interproject_invoices_pending_completion_in_payables",
+      "canonical_name": "Prevent deletion of project intercompany and interproject invoices pending completion in Payables",
+      "aliases": [
+        "Restrict deletion of Payables invoices for project intercompany and interproject invoices"
+      ],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "projects::selected_contracts_bug_fixes",
+      "canonical_name": "Selected Contracts Bug Fixes",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "projects::payroll_encumbrance_distribution_to_projects",
+      "canonical_name": "Payroll encumbrance distribution to Projects",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "projects::additional_accounting_sources_for_non_project_labor_costs",
+      "canonical_name": "Additional accounting sources for non-project labor costs",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "projects::updated_labor_schedule_management_pages",
+      "canonical_name": "Updated labor schedule management pages",
+      "aliases": [
+        "Updated Labor Schedule Management Pages"
+      ],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "projects::track_progress_with_task_output_quantities",
+      "canonical_name": "Track progress with task output quantities",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "projects::project_financial_control_agents_ai_agent",
+      "canonical_name": "Project Financial Control Agents AI agent",
+      "aliases": [
+        "Project Financial Control Agents"
+      ],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "projects::project_planning_workspace",
+      "canonical_name": "Project Planning Workspace",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "projects::project_planning_agents",
+      "canonical_name": "Project Planning Agents",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "projects::opportunity_cost_estimation_and_proposal_generation",
+      "canonical_name": "Opportunity Cost Estimation and Proposal Generation",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "projects::project_creation_from_opportunity_or_supporting_document",
+      "canonical_name": "Project Creation from Opportunity or Supporting Document",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "projects::detailed_budget_planning",
+      "canonical_name": "Detailed Budget Planning",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "projects::resource_requests_and_staffing",
+      "canonical_name": "Resource Requests and Staffing",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "projects::priority_actions_and_planning_priorities",
+      "canonical_name": "Priority Actions and Planning Priorities",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "projects::project_billing_readiness_agent",
+      "canonical_name": "Project Billing Readiness agent",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "projects::overdue_invoice_approvals_agent",
+      "canonical_name": "Overdue Invoice Approvals agent",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "projects::on_hold_bill_transactions_agent",
+      "canonical_name": "On\u2011Hold Bill Transactions agent",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "projects::consolidation_agent",
+      "canonical_name": "Consolidation agent",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "projects::transaction_auto_approval_agent",
+      "canonical_name": "Transaction Auto\u2011Approval agent",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "projects::invoice_delivery_failure_resolution_agent",
+      "canonical_name": "Invoice Delivery Failure Resolution agent",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "projects::collections_email_response_assistant",
+      "canonical_name": "Collections Email Response Assistant",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "projects::project_billing_readiness_policy_customization_via_ai_agent_studio",
+      "canonical_name": "Project Billing Readiness Policy customization via AI Agent Studio",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "projects::approve_by_exception_action",
+      "canonical_name": "Approve by Exception action",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "projects::project_cost_accounting_reconciliation",
+      "canonical_name": "Project Cost Accounting Reconciliation",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "projects::project_contract_bill_transactions_exceptions_assistance",
+      "canonical_name": "Project Contract Bill Transactions Exceptions Assistance",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "projects::project_contract_invoicing_assistance",
+      "canonical_name": "Project Contract Invoicing Assistance",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "projects::payroll_cost_distribution_assistance",
+      "canonical_name": "Payroll Cost Distribution Assistance",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "projects::expanded_project_financial_inquiry_assistance",
+      "canonical_name": "Expanded Project Financial Inquiry Assistance",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "projects::extract_missed_revenue_distributions_for_simultaneous_processing",
+      "canonical_name": "Extract missed revenue distributions for simultaneous processing",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "projects::configurable_event_completion_date_for_satisfaction_reversals_and_rebookings",
+      "canonical_name": "Configurable event completion date for satisfaction reversals and rebookings",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "projects::flexible_amendment_effective_date_entry",
+      "canonical_name": "Flexible amendment effective date entry",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "projects::override_validation_severity_for_contract_line_amount_amendment",
+      "canonical_name": "Override validation severity for contract line amount amendment",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "projects::contract_document_ingestion_using_ai",
+      "canonical_name": "Contract Document Ingestion Using AI",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "projects::docusign_oauth_2_0_authentication",
+      "canonical_name": "DocuSign OAuth 2.0 Authentication",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "projects::pending_worker_support_for_hcm_contracts",
+      "canonical_name": "Pending Worker Support for HCM Contracts",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "projects::amendment_effective_date_flexibility_for_sales_contracts",
+      "canonical_name": "Amendment Effective Date Flexibility for Sales Contracts",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "projects::output_quantities_for_project_tasks",
+      "canonical_name": "Output Quantities for Project Tasks",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "projects::payroll_encumbrance_integration_for_project_labor_commitments",
+      "canonical_name": "Payroll Encumbrance Integration for Project Labor Commitments",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "projects::direct_project_attribute_distribution_for_third_party_labor_commitments",
+      "canonical_name": "Direct Project\u2011Attribute Distribution for Third\u2011Party Labor Commitments",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "projects::labor_distribution_worker_assignment_attributes_for_non_project_labor_cost_accounting",
+      "canonical_name": "Labor Distribution worker assignment attributes for non-project labor cost accounting",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "projects::enterprise_project_structures_eps",
+      "canonical_name": "Enterprise Project Structures (EPS)",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "projects::program_management",
+      "canonical_name": "Program Management",
+      "aliases": [
+        "Program Management Communication"
+      ],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "projects::program_action_plans_and_issues",
+      "canonical_name": "Program Action Plans and Issues",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "projects::expanded_project_access_configuration_for_the_project_management_work_area",
+      "canonical_name": "Expanded Project Access Configuration for the Project Management Work Area",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "projects::expanded_view_project_plan_access_for_non_team_members",
+      "canonical_name": "Expanded View Project Plan Access for Non-Team Members",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "projects::oracle_digital_assistant_oda_fusion_apps_templates",
+      "canonical_name": "Oracle Digital Assistant (ODA) Fusion Apps templates",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "projects::project_program_status_summary_generation",
+      "canonical_name": "Project Program Status Summary Generation",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "projects::program_progress_summary_generator",
+      "canonical_name": "Program Progress Summary Generator",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "projects::change_order_generation_from_project_issue",
+      "canonical_name": "Change Order Generation from Project Issue",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "projects::project_program_analysis_and_action_plan_generation",
+      "canonical_name": "Project Program Analysis and Action Plan Generation",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "projects::program_performance_advisor",
+      "canonical_name": "Program Performance Advisor",
+      "aliases": [],
+      "first_seen_release": "26D"
     }
   ],
   "HCM": [
@@ -527,6 +1591,96 @@
       "canonical_name": "Manage B2B Certificates",
       "aliases": [],
       "first_seen_release": "26C"
+    },
+    {
+      "feature_id": "procurement::procurement_collaboration_via_microsoft_teams",
+      "canonical_name": "Procurement Collaboration via Microsoft Teams",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "procurement::procurement_spend_command_center",
+      "canonical_name": "Procurement Spend Command Center",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "procurement::supplier_portal_invoice_view_ux",
+      "canonical_name": "Supplier Portal Invoice View UX",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "procurement::sourcing_command_center_award_document_creation",
+      "canonical_name": "Sourcing Command Center Award & Document Creation",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "procurement::sourcing_command_center_award_simulation",
+      "canonical_name": "Sourcing Command Center Award Simulation",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "procurement::supplier_portal_negotiation_line_details",
+      "canonical_name": "Supplier Portal Negotiation Line Details",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "procurement::supplier_portal_advisor",
+      "canonical_name": "Supplier Portal Advisor",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "procurement::supplier_numbering",
+      "canonical_name": "Supplier Numbering",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "procurement::supplier_products_and_services_category_hierarchy",
+      "canonical_name": "Supplier Products and Services Category Hierarchy",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "procurement::new_supplier_notification",
+      "canonical_name": "New Supplier Notification",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "procurement::certifying_agencies",
+      "canonical_name": "Certifying Agencies",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "procurement::supplier_user_roles",
+      "canonical_name": "Supplier User Roles",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "procurement::supplier_news_content",
+      "canonical_name": "Supplier News Content",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "procurement::supplier_notifications",
+      "canonical_name": "Supplier Notifications",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "procurement::procurement_transformation_flows",
+      "canonical_name": "Procurement Transformation Flows",
+      "aliases": [],
+      "first_seen_release": "26D"
     }
   ],
   "Manufacturing": [
@@ -591,6 +1745,18 @@
       "canonical_name": "Redwood Build Expression for Inspection Result",
       "aliases": [],
       "first_seen_release": "26C"
+    },
+    {
+      "feature_id": "manufacturing::quality_assurance_workspace",
+      "canonical_name": "Quality Assurance Workspace",
+      "aliases": [],
+      "first_seen_release": "26D"
+    },
+    {
+      "feature_id": "manufacturing::quality_inspection_characteristic_activation",
+      "canonical_name": "Quality Inspection Characteristic Activation",
+      "aliases": [],
+      "first_seen_release": "26D"
     }
   ]
 }

@@ -8,10 +8,12 @@ Each job is scored 0–100 across 4 dimensions:
 
 | Dimension | Weight | What's checked |
 |---|---|---|
-| Granularity | 25% | Average steps per test case (target ≥6) |
+| Granularity | 30% | Average steps per test case (target ≥6) |
 | Test Data Completeness | 25% | Oracle-specific values vs generic placeholders |
-| Coverage Balance | 25% | Positive/Negative/Boundary/Security mix (40/30/20/10%) |
-| Oracle UI Specificity | 25% | Navigator paths, field names, UI element references |
+| Coverage Balance | 25% | Positive/Negative/Boundary/Security mix — **target ratios are 20/40/20/20% (`TARGET_RATIOS`, `agent/quality_evaluator.py`), Negative-heaviest — corrected 2026-09-12, was wrongly stated as 40/30/20/10** |
+| Oracle UI Specificity | 20% | Navigator paths, field names, UI element references |
+
+(Weights corrected 2026-09-12 against `agent/quality_evaluator.py`'s `WEIGHTS` dict: 0.30/0.25/0.25/0.20 — they don't split evenly at 25% each.)
 
 **Threshold: 65/100** — jobs scoring below trigger automatic KB training.
 
@@ -98,40 +100,10 @@ Limits (set in .env):
 
 ## Multi-Model Debate Engine (P1 — `core/debate_engine.py`)
 
-Replaces single LLM calls with a 3-phase cycle for higher quality outputs.
-
-```
-Phase 1 — Generate (parallel):
-  Anthropic → response_A
-  Groq      → response_B
-
-Phase 2 — Cross-critique (parallel, round-robin):
-  Anthropic critiques response_B  → issues: missing scenarios, severity inflation, hallucinations
-  Groq      critiques response_A  → issues: thin steps, generic data, bad navigation
-
-Phase 3 — Synthesize:
-  Primary model reads both responses + both critiques
-  → resolves conflicts, fills gaps, improves granularity
-  → final output + _debate_metadata
-```
-
-**Feature flag**: `ENABLE_DEBATE_MODE=true` in `.env`
-**Providers**: `DEBATE_PROVIDERS=groq` (comma-separated, primary always included)
-**Model overrides**: `DEBATE_GROQ_MODEL=llama-3.3-70b-versatile`
-
-Output includes `_debate_metadata`:
-```json
-{
-  "providers_used": ["anthropic", "groq"],
-  "agreement_score": 0.72,
-  "key_disagreements": ["anthropic→groq: severity — High, Medium", "groq→anthropic: missing — boundary test for zero quantity"],
-  "rounds": 3,
-  "elapsed_seconds": 14.2
-}
-```
-
-**Domain-specific critique prompts** — each response_type gets targeted review:
-- `test_generation`: checks coverage mix, step count, Oracle-specific data, Navigator paths
-- `impact_analysis`: checks severity inflation, missing AI capabilities, module gaps, opt-in items
-
-**Graceful degradation**: if only 1 provider responds, result returns normally (no debate).
+One contributor to output quality this evaluator scores — full pipeline,
+current feature flags (including the same-provider fallback added since
+this skill's initial write-up), and `_debate_metadata` shape now live only
+in `debate-engine.md`, not duplicated here (this copy had drifted out of
+sync with that one — e.g. it still claimed `ENABLE_DEBATE_MODE=true` and "1
+provider → no debate," both no longer accurate). See `debate-engine.md` for
+the current behavior.

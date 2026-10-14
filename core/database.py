@@ -942,6 +942,101 @@ async def init_db() -> None:
                 ON execution_webhook_events(source_id, delivery_id) WHERE delivery_id != '';
             CREATE INDEX IF NOT EXISTS idx_ewe_received ON execution_webhook_events(received_at DESC);
             CREATE INDEX IF NOT EXISTS idx_ewe_project  ON execution_webhook_events(project_id, received_at DESC);
+
+            -- ── Release knowledge layer (portal_knowledge_schema.md) ───────────────────
+            -- Structured home for the already-QC'd external Oracle release register
+            -- (`change_register.json`), the durable cross-release pattern doc, verified
+            -- Redwood navigation paths, and the image-evidence layer. Populated by
+            -- core/release_knowledge.py's loaders, never by hand. One row per
+            -- (release, change_id) — re-ingesting the same release is an upsert, not a
+            -- duplicate-row insert, keyed on the UNIQUE index below.
+            CREATE TABLE IF NOT EXISTS release_features (
+                id                              INTEGER PRIMARY KEY AUTOINCREMENT,
+                release                         TEXT    NOT NULL,
+                change_id                       TEXT    NOT NULL,
+                oracle_feature_id               TEXT    NOT NULL DEFAULT '',
+                feature_name                    TEXT    NOT NULL DEFAULT '',
+                pillar                          TEXT    NOT NULL DEFAULT '',
+                module                          TEXT    NOT NULL DEFAULT '',
+                product_area                    TEXT    NOT NULL DEFAULT '',
+                oracle_impact_classification    TEXT    NOT NULL DEFAULT '',
+                oracle_enablement_classification TEXT   NOT NULL DEFAULT '',
+                our_customer_impact             TEXT    NOT NULL DEFAULT '',
+                testing_priority                TEXT    NOT NULL DEFAULT '',
+                testing_coverage                TEXT    NOT NULL DEFAULT '',
+                security_kind                   TEXT    NOT NULL DEFAULT '',
+                integration_change               TEXT   NOT NULL DEFAULT '',
+                redwood_ui_change_kind          TEXT    NOT NULL DEFAULT '',
+                ai_related                      INTEGER NOT NULL DEFAULT 0,
+                agentic_ai                      INTEGER NOT NULL DEFAULT 0,
+                generative_ai                   INTEGER NOT NULL DEFAULT 0,
+                confidence                      TEXT    NOT NULL DEFAULT '',
+                source_files                    TEXT    NOT NULL DEFAULT '',
+                oracle_reference                TEXT    NOT NULL DEFAULT '',
+                full_row_json                   TEXT    NOT NULL DEFAULT '{}',
+                ingested_at                     REAL    NOT NULL,
+                ingestion_source                TEXT    NOT NULL DEFAULT ''
+            );
+            CREATE UNIQUE INDEX IF NOT EXISTS idx_rf_release_change
+                ON release_features(release, change_id);
+            CREATE INDEX IF NOT EXISTS idx_rf_module  ON release_features(module);
+            CREATE INDEX IF NOT EXISTS idx_rf_feature  ON release_features(oracle_feature_id);
+
+            -- Durable, cross-release Oracle Fusion patterns (permanent_oracle_fusion_
+            -- knowledge.json) — explicitly NOT release-scoped. category matches that
+            -- file's top-level keys so a re-ingest can replace one category cleanly.
+            CREATE TABLE IF NOT EXISTS durable_oracle_patterns (
+                id              INTEGER PRIMARY KEY AUTOINCREMENT,
+                category        TEXT    NOT NULL,
+                name            TEXT    NOT NULL,
+                description     TEXT    NOT NULL DEFAULT '',
+                evidence_example TEXT   NOT NULL DEFAULT '',
+                durable         INTEGER NOT NULL DEFAULT 1,
+                derived_from    TEXT    NOT NULL DEFAULT '',
+                ingested_at     REAL    NOT NULL
+            );
+            CREATE UNIQUE INDEX IF NOT EXISTS idx_dop_category_name
+                ON durable_oracle_patterns(category, name);
+
+            -- Verified Oracle Redwood navigation paths — populated only from genuine
+            -- Navigation-Resolver-extracted evidence (core/nav_resolver.py), never
+            -- invented. See portal_retrieval_architecture.md's Knowledge Domain
+            -- Detection step: an exact hit here should outrank a fresh RAG retrieval.
+            CREATE TABLE IF NOT EXISTS oracle_navigation_paths (
+                id                  INTEGER PRIMARY KEY AUTOINCREMENT,
+                module              TEXT    NOT NULL DEFAULT '',
+                work_area           TEXT    NOT NULL DEFAULT '',
+                task                TEXT    NOT NULL DEFAULT '',
+                page                TEXT    NOT NULL DEFAULT '',
+                action              TEXT    NOT NULL DEFAULT '',
+                redwood_equivalent  TEXT    NOT NULL DEFAULT '',
+                source_url          TEXT    NOT NULL DEFAULT '',
+                confidence          TEXT    NOT NULL DEFAULT 'LOW',
+                release_introduced  TEXT    NOT NULL DEFAULT '',
+                observation_count   INTEGER NOT NULL DEFAULT 1,
+                first_observed_at   REAL    NOT NULL,
+                last_observed_at    REAL    NOT NULL
+            );
+            CREATE UNIQUE INDEX IF NOT EXISTS idx_onp_path
+                ON oracle_navigation_paths(work_area, task, page, action);
+
+            -- Image-evidence layer, linked to release_features by (release, change_id)
+            -- — never embedded/vectorized (portal_knowledge_architecture_assessment.md
+            -- §10). Preserves the existing 707-of-2262 evidence-value-driven selection;
+            -- this table does not add new inspections, only persists the existing ones.
+            CREATE TABLE IF NOT EXISTS release_image_evidence (
+                id                  INTEGER PRIMARY KEY AUTOINCREMENT,
+                release             TEXT    NOT NULL,
+                change_id           TEXT    NOT NULL,
+                image_path          TEXT    NOT NULL DEFAULT '',
+                inspected           INTEGER NOT NULL DEFAULT 0,
+                legible             TEXT    NOT NULL DEFAULT '',
+                adds_detail         TEXT    NOT NULL DEFAULT '',
+                contradiction_found INTEGER NOT NULL DEFAULT 0,
+                finding_text        TEXT    NOT NULL DEFAULT '',
+                ingested_at         REAL    NOT NULL
+            );
+            CREATE INDEX IF NOT EXISTS idx_rie_change ON release_image_evidence(release, change_id);
         """)
         await conn.commit()
 

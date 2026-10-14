@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>PROTOTYPE — Release Command Centre</title>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="shared/shell.css" />
+<style>
+  .rc-section { margin-bottom: 22px; }
+  .rc-section-label { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-faint); font-weight: 600; margin-bottom: 8px; }
+  .rc-hero { display: flex; gap: 20px; align-items: flex-start; }
+  .rc-hero-main { flex: 1; }
+  .rc-hero-headline { font-size: 17px; font-weight: 600; margin: 8px 0 4px; }
+  .rc-hero-reasons { color: var(--ink-soft); font-size: 12.5px; }
+  .rc-blocker-mini-list { display: flex; flex-direction: column; gap: 6px; margin-top: 12px; }
+  .rc-blocker-mini { display: flex; align-items: center; gap: 8px; font-size: 12px; padding: 7px 10px; background: var(--surface-2); border-radius: var(--radius-chip); cursor: pointer; }
+  .rc-blocker-mini:hover { background: var(--border-soft); }
+  .rc-factor-row { display: flex; align-items: center; gap: 8px; padding: 6px 0; font-size: 11.5px; }
+  .rc-factor-row .fl { width: 240px; color: var(--ink-soft); flex-shrink: 0; }
+  .rc-factor-row .track { flex: 1; height: 5px; background: var(--surface-2); border-radius: 3px; overflow: hidden; }
+  .rc-factor-row .fill { height: 100%; background: var(--good); }
+  .rc-factor-row .fill.low { background: var(--warn); }
+  .rc-factor-row .fill.unreliable { background: var(--ink-faint); background-image: repeating-linear-gradient(45deg, transparent, transparent 3px, rgba(255,255,255,.4) 3px, rgba(255,255,255,.4) 6px); }
+  .rc-factor-row .fv { width: 96px; text-align: right; font-size: 11px; color: var(--ink-soft); }
+  .rc-factor-effect { font-size: 10.5px; color: var(--ink-faint); margin: -3px 0 3px 240px; }
+  .rc-change-line { display: flex; align-items: center; gap: 6px; font-size: 12.5px; flex-wrap: wrap; }
+  .rc-change-strip { display: flex; gap: 10px; margin-top: 10px; }
+  .rc-change-tile { flex: 1; border-radius: var(--radius-card); padding: 10px 12px; border: 1px solid var(--border); }
+  .rc-change-tile .n { font-size: 16px; font-weight: 600; }
+  .rc-change-tile .l { font-size: 11px; color: var(--ink-faint); margin-top: 2px; }
+  .rc-impact-strip { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  .rc-impact-pill {
+    flex: 1; min-width: 140px; display: flex; justify-content: space-between; align-items: center;
+    border: 1px solid var(--border); border-radius: var(--radius-chip); padding: 9px 12px; cursor: pointer;
+  }
+  .rc-impact-pill:hover { background: var(--surface-2); }
+  .rc-impact-pill .n { font-weight: 600; font-size: 13px; }
+  .two-col { display: grid; grid-template-columns: 1.4fr 1fr; gap: 16px; align-items: start; }
+  .two-col > div { min-width: 0; }
+</style>
+</head>
+<body>
+<div data-ux1-shell></div>
+
+<script src="shared/mock-data.js"></script>
+<script src="shared/shell.js"></script>
+<script>
+(function () {
+  const M = window.UX1_MOCK.releaseCommandCentre;
+  const h = window.UX1_h;
+
+  const STATUS_LABEL = { not_ready: 'Not ready for sign-off', at_risk: 'At risk', ready: 'Ready for sign-off' };
+
+  function toneChip(tone, label) {
+    return h('span', { class: 'chip chip-' + tone }, h('span', { class: 'dot' }), label);
+  }
+  function severityChip(sev) {
+    const tone = sev === 'critical' ? 'danger' : sev === 'high' ? 'warn' : 'info';
+    return toneChip(tone, sev);
+  }
+
+  /* ---- Section 1: Release decision and blockers ---- */
+  function decisionSection() {
+    const critical = M.attentionQueue.filter((i) => i.severity === 'critical');
+    const hero = h('div', { class: 'verdict' },
+      h('div', { class: 'rc-hero-main' },
+        h('span', { class: 'status-hero-chip ' + M.status.level }, h('span', { class: 'dot' }), STATUS_LABEL[M.status.level]),
+        h('div', { class: 'rc-hero-headline' }, M.headline),
+        h('div', { class: 'rc-hero-reasons' }, M.reasons),
+        h('div', { class: 'rc-blocker-mini-list' }, ...critical.map((c) =>
+          h('div', { class: 'rc-blocker-mini', onclick: () => openFindingInspector(c) },
+            severityChip(c.severity), h('span', {}, c.title)))),
+      ),
+      h('div', { style: 'flex-shrink:0;min-width:150px' },
+        h('button', { class: 'btn btn-primary', style: 'width:100%', onclick: () => document.getElementById('rc-queue').scrollIntoView({ behavior: 'smooth' }) }, M.primaryAction.label)),
+    );
+
+    const whyDrill = window.UX1_buildCollapsible('Why this status — contributing factors', () => {
+      const wrap = h('div', {});
+      const allQualify = M.factors.every((f) => f.denominatorKnown && f.trustworthySource);
+      wrap.appendChild(h('div', { class: 'unavailable-note', style: 'margin-bottom:8px' },
+        allQualify
+          ? 'Every factor below has a defined denominator and a trustworthy backend source.'
+          : 'Not every factor below has a defined denominator and a trustworthy backend source — that is exactly why this page shows a status, not a single composite score.'));
+      M.factors.forEach((f) => {
+        const reliable = f.denominatorKnown && f.trustworthySource;
+        wrap.appendChild(h('div', { class: 'rc-factor-row' },
+          h('span', { class: 'fl' }, f.label),
+          h('div', { class: 'track' }, h('div', { class: 'fill' + (reliable ? (f.pct < 60 ? ' low' : '') : ' unreliable'), style: 'width:' + f.pct + '%' })),
+          h('span', { class: 'fv' }, f.value)));
+        wrap.appendChild(h('div', { class: 'rc-factor-effect' }, f.effect + (reliable ? '' : ' (directional only — not counted toward a precise score)')));
+      });
+      return wrap;
+    });
+
+    const signOffDrill = window.UX1_buildCollapsible('Sign-off timeline', () => h('div', {},
+      h('div', { style: 'display:flex;justify-content:space-between;font-size:11.5px;color:var(--ink-faint);margin-bottom:6px' },
+        h('span', {}, M.signOff.stage), h('span', {}, 'Target ' + M.signOff.targetDate)),
+      h('div', { class: 'ao-progress-track' }, h('div', { class: 'ao-progress-fill', style: 'width:' + M.signOff.progressPct + '%' }))));
+
+    return h('div', { class: 'rc-section' },
+      h('div', { class: 'rc-section-label' }, '1 · Release decision and blockers'),
+      hero, whyDrill, signOffDrill);
+  }
+
+  /* ---- Section 2: Impact and coverage ---- */
+  function impactCoverageSection() {
+    const toneMap = { danger: 'danger', info: 'info', predicted: 'predicted', neutral: 'neutral' };
+    const changeCard = h('div', { class: 'card' },
+      h('div', { class: 'card-head' }, h('div', {}, h('div', { class: 'card-title' }, 'What changed in Oracle 26D'),
+        h('div', { class: 'card-title-sub' }, M.changeSummary.map((c) => c.value + ' ' + c.label).join(' · '))),
+        h('div', { class: 'card-actions' }, h('button', { class: 'btn btn-sm', onclick: () => alert('Prototype: opens the What\'s New catalog modal (real feature, unchanged).') }, '✨ What\'s New'))),
+      h('div', { class: 'card-body' },
+        window.UX1_buildCollapsible('Full change breakdown', () =>
+          h('div', { class: 'rc-change-strip' }, ...M.changeSummary.map((c) =>
+            h('div', { class: 'rc-change-tile' }, h('div', { class: 'n' }, String(c.value)), h('div', { class: 'l' }, c.label))))),
+      ),
+    );
+
+    const impactCard = h('div', { class: 'card' },
+      h('div', { class: 'card-head' }, h('div', {}, h('div', { class: 'card-title' }, 'Business-process impact map'),
+        h('div', { class: 'card-title-sub' }, 'By pillar — open the full coverage view for process-level detail')),
+        h('div', { class: 'card-actions' }, h('button', { class: 'btn btn-sm', onclick: () => window.location.href = '02-process-coverage-explorer.html#node-invoice-match' }, 'Open Business Process Coverage →'))),
+      h('div', { class: 'card-body' }, h('div', { class: 'rc-impact-strip' }, ...M.processImpactMap.map((p) => {
+        const tone = p.risk === 'high' ? 'danger' : p.risk === 'medium' ? 'warn' : 'good';
+        return h('div', { class: 'rc-impact-pill', onclick: () => window.location.href = '02-process-coverage-explorer.html' },
+          h('span', {}, h('span', { class: 'n' }, p.pillar), h('br'), h('span', { style: 'font-size:11px;color:var(--ink-faint)' }, p.modules + ' modules touched')),
+          toneChip(tone, p.risk));
+      }))),
+    );
+
+    const funnelCard = h('div', { class: 'card' },
+      h('div', { class: 'card-head' }, h('div', { class: 'card-title' }, 'From impact to verified evidence'),
+        h('div', { class: 'card-title-sub' }, 'Each step shows its own denominator — one finding can produce several regression candidates, so this is not a single narrowing funnel')),
+      h('div', { class: 'card-body' },
+        h('div', { class: 'flowline' }, ...M.funnel.map((f, i) => {
+          const parts = [h('div', { class: 'flowline-step' },
+            h('div', { class: 'funnel-bar' },
+              h('div', { class: 'n' }, String(f.n)), h('div', { class: 'l' }, f.label)))];
+          if (i < M.funnel.length - 1) {
+            const next = M.funnel[i + 1];
+            parts.push(h('div', { class: 'flowline-connector' + (next.relation === 'fanout' ? ' fanout' : '') },
+              h('span', { class: 'icon' }, next.relation === 'fanout' ? '⑂' : '→'),
+              h('span', { class: 'ratio' }, next.ratioLabel)));
+          }
+          return parts;
+        }).flat()),
+        h('div', { class: 'unavailable-note', style: 'margin-top:8px' }, M.funnel.filter((f) => f.note).map((f) => f.label + ': ' + f.note).join('  ·  ')),
+      ),
+    );
+
+    return h('div', { class: 'rc-section' },
+      h('div', { class: 'rc-section-label' }, '2 · Impact and coverage'),
+      h('div', { style: 'display:flex;flex-direction:column;gap:16px' }, changeCard, impactCard, funnelCard));
+  }
+
+  function openFindingInspector(item) {
+    const tabs = [
+      { label: 'Details', render: () => {
+        const wrap = h('div', {});
+        wrap.appendChild(h('div', { class: 'insp-section' },
+          h('div', { class: 'insp-row' }, h('span', { class: 'k' }, 'Module'), h('span', { class: 'v' }, item.module)),
+          h('div', { class: 'insp-row' }, h('span', { class: 'k' }, 'Severity'), h('span', { class: 'v' }, severityChip(item.severity))),
+        ));
+        if (item.evidence) {
+          const e = item.evidence;
+          wrap.appendChild(h('div', { class: 'insp-section' },
+            h('div', { class: 'insp-label' }, 'Evidence classification'),
+            h('div', { class: 'insp-row' }, h('span', { class: 'k' }, 'Resolution'), h('span', { class: 'v raw-enum' }, e.resolution_status)),
+            h('div', { class: 'insp-row' }, h('span', { class: 'k' }, 'Match strength'), h('span', { class: 'v raw-enum' }, e.match_strength)),
+            h('div', { class: 'insp-row' }, h('span', { class: 'k' }, 'Applicability'), h('span', { class: 'v raw-enum' }, e.applicability_status)),
+            h('div', { class: 'insp-row' }, h('span', { class: 'k' }, 'Integration'), h('span', { class: 'v raw-enum' }, e.integration_status)),
+            e.applicability_status !== 'CONFIRMED_IMPACT' ? h('div', { class: 'insp-honest' }, 'Not yet resolvable to Confirmed Impact — that requires verified configuration evidence that isn\'t available for this analysis.') : null,
+          ));
+        } else {
+          wrap.appendChild(h('div', { class: 'insp-honest' }, 'No evidence classification exists for this queue item — it is a workflow reminder, not a release finding.'));
+        }
+        if (item.linkTo) {
+          wrap.appendChild(h('div', { class: 'insp-section', style: 'display:flex;gap:6px' },
+            item.linkTo.coverage ? h('button', { class: 'btn btn-sm', onclick: () => window.location.href = '02-process-coverage-explorer.html#' + item.linkTo.coverage }, 'View in Business Process Coverage →') : null,
+            item.linkTo.automation ? h('button', { class: 'btn btn-sm', onclick: () => window.location.href = '03-automation-operations.html#' + item.linkTo.automation }, 'View in Automation →') : null,
+          ));
+        }
+        return wrap;
+      }},
+      { label: 'Evidence', render: () => {
+        const wrap = h('div', {});
+        if (item.evidence) {
+          wrap.appendChild(h('div', { class: 'insp-section' }, h('div', { class: 'insp-label' }, 'Decision reasoning'),
+            h('div', { style: 'font-size:12.5px;color:var(--ink-soft)' }, item.evidence.decision_reason)));
+          wrap.appendChild(h('div', { class: 'insp-section' }, h('div', { class: 'insp-label' }, 'Decision evidence'),
+            ...item.evidence.decision_evidence.map((ev) => h('div', { class: 'insp-evidence-item' }, ev.label, h('div', { class: 'src' }, 'Citation trust tier: ' + ev.tier)))));
+          wrap.appendChild(h('div', { class: 'insp-section' }, h('div', { class: 'insp-label' }, 'Linked regression tests'),
+            h('div', {}, item.evidence.linked_regression_tests, ' candidate test(s) — via project-scoped Knowledge Graph traversal + semantic match.')));
+        } else {
+          wrap.appendChild(h('div', { class: 'insp-honest' }, 'Nothing to show — open the Regression Suite Review page to refresh the stale preview.'));
+        }
+        return wrap;
+      }},
+    ];
+    window.UX1_openInspector(item.title, tabs);
+    document.querySelectorAll('.queue-item').forEach((el) => el.classList.toggle('selected', el.id === item.id));
+  }
+  window.UX1_openFindingInspector = openFindingInspector;
+
+  function attentionQueueCard() {
+    return h('div', { class: 'card', id: 'rc-queue' },
+      h('div', { class: 'card-head' }, h('div', {}, h('div', { class: 'card-title' }, 'Prioritized action queue'),
+        h('div', { class: 'card-title-sub' }, M.attentionQueue.length + ' items — ranked, not a flat table'))),
+      h('div', { class: 'queue' }, ...M.attentionQueue.map((item) =>
+        h('div', { class: 'queue-item', onclick: () => openFindingInspector(item), id: item.id },
+          h('span', { class: 'queue-rank' }, String(item.rank)),
+          h('div', { class: 'queue-main' },
+            h('div', { class: 'queue-title' }, item.title),
+            h('div', { class: 'queue-meta' }, item.module, ' · ', item.nextAction)),
+          h('div', { class: 'queue-side' }, severityChip(item.severity), h('span', { style: 'color:var(--ink-faint)' }, '›')),
+        ))),
+    );
+  }
+
+  function actionQueueSection() {
+    return h('div', { class: 'rc-section' },
+      h('div', { class: 'rc-section-label' }, '3 · Prioritized action queue'),
+      attentionQueueCard());
+  }
+
+  window.UX1_PAGE = {
+    render(mount) {
+      mount.appendChild(h('div', { class: 'page-head' },
+        h('div', { class: 'page-eyebrow' }, 'Release Command Centre'),
+        h('h1', { class: 'page-title' }, 'Oracle 26D Release Assurance'),
+        h('div', { class: 'page-sub' }, 'One dominant conclusion, one primary action, and the evidence behind both.'),
+      ));
+      mount.appendChild(decisionSection());
+      mount.appendChild(impactCoverageSection());
+      mount.appendChild(actionQueueSection());
+
+      // Populated inspector by default — preselect the top-ranked item.
+      openFindingInspector(M.attentionQueue[0]);
+
+      window.UX1_buildDevStateToggle(document.body, ['Default', 'Loading', 'Empty', 'Error', 'Restricted'], (s) => {
+        if (s === 'Default') return location.reload();
+        window.UX1_closeInspector();
+        mount.innerHTML = '';
+        if (s === 'Loading') {
+          mount.appendChild(h('div', { class: 'page-head' }, h('div', { class: 'skeleton', style: 'height:22px;width:260px;margin-bottom:8px' }), h('div', { class: 'skeleton', style: 'height:14px;width:420px' })));
+          mount.appendChild(h('div', { class: 'skeleton', style: 'height:110px;border-radius:4px;margin-bottom:16px' }));
+        } else if (s === 'Empty') {
+          mount.appendChild(h('div', { class: 'state-panel show' }, h('div', { class: 'icon' }, '◇'), h('div', { class: 't' }, 'No impact analysis run yet for 26D'), h('div', { class: 'd' }, 'Start a release analysis to populate the Command Centre for this release.'), h('div', {style:'margin-top:14px'}, h('button', { class: 'btn btn-primary' }, 'Analyze Impact'))));
+        } else if (s === 'Error') {
+          mount.appendChild(h('div', { class: 'state-panel show' }, h('div', { class: 'icon' }, '⚠'), h('div', { class: 't' }, 'Could not load release data'), h('div', { class: 'd' }, 'The impact-analysis job failed or its output could not be read. Retry, or check Job History for the error.'), h('div', {style:'margin-top:14px'}, h('button', { class: 'btn' }, 'Retry'))));
+        } else if (s === 'Restricted') {
+          mount.appendChild(h('div', { class: 'state-panel show' }, h('div', { class: 'icon' }, '🔒'), h('div', { class: 't' }, 'View-only for this project'), h('div', { class: 'd' }, 'Your role has org-wide visibility but isn’t the project owner — you can view this Command Centre but cannot resolve blockers or approve the regression suite.')));
+        }
+      });
+    },
+  };
+  window.UX1_init('release');
+})();
+</script>
+</body>
+</html>

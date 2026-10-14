@@ -1,5 +1,5 @@
 """
-Structured logging configuration for Oracle Fusion AI Portal.
+Structured logging configuration for InfoBeans QAVA.
 
 In production (ENV=production) logs are emitted as JSON, making them
 machine-readable for log aggregation systems (ELK, CloudWatch, Datadog, etc.).

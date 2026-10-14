@@ -1,0 +1,211 @@
+{
+ "_meta": {
+  "purpose": "Implementation profile for project 685: which areas are mapped, what already exists, and the known integrations, reports and extensions per area.",
+  "extension_policy": "Seeded project facts. Replace with project-derived data (process mapping, knowledge graph, configuration) when available."
+ },
+ "project_id": 685,
+ "areas": {
+  "Finance::Payables": {
+   "coverage": "mapped",
+   "mapped_processes": [
+    "Invoice processing",
+    "Invoice approval"
+   ],
+   "current_state": "EXISTING_EQUIVALENT",
+   "state_note": "The project uses a custom invoice approval rule that applies approval thresholds by business unit.",
+   "integrations": [
+    "Bank statement inbound file",
+    "Invoice scanning service"
+   ],
+   "reports": [
+    "Unapproved invoices",
+    "Invoice aging",
+    "Approval status report"
+   ],
+   "extensions": [
+    "Custom invoice approval rule"
+   ]
+  },
+  "Finance::Payments": {
+   "coverage": "mapped",
+   "mapped_processes": [
+    "Payment processing",
+    "Bank payment file generation"
+   ],
+   "current_state": "PARTIALLY_CONFIGURED",
+   "state_note": "Payment methods and bank accounts are configured. Early payment offers are not in use.",
+   "integrations": [
+    "Bank payment file (outbound)"
+   ],
+   "reports": [
+    "Payment register"
+   ]
+  },
+  "Finance::Expenses": {
+   "coverage": "not_used",
+   "scope_note": "Expenses is not part of the current implementation."
+  },
+  "Finance::Revenue Management": {
+   "coverage": "not_mapped"
+  },
+  "Procurement::Purchasing": {
+   "coverage": "mapped",
+   "mapped_processes": [
+    "Requisition to purchase order",
+    "Purchase order approval"
+   ],
+   "current_state": "NOT_CONFIGURED",
+   "reports": [
+    "Open purchase orders"
+   ]
+  },
+  "Procurement::Supplier Management": {
+   "coverage": "mapped",
+   "mapped_processes": [
+    "Supplier onboarding"
+   ],
+   "current_state": "PARTIALLY_CONFIGURED",
+   "state_note": "Supplier registration is configured. Supplier qualification is handled outside Fusion today.",
+   "integrations": [
+    "Supplier master from the legacy ERP"
+   ],
+   "reports": [
+    "Supplier list"
+   ]
+  },
+  "SCM::Inventory": {
+   "coverage": "mapped",
+   "mapped_processes": [
+    "Inventory transactions",
+    "Transfer orders"
+   ],
+   "current_state": "NOT_CONFIGURED",
+   "integrations": [
+    "Warehouse system inventory transactions",
+    "Transfer order creation from planning"
+   ],
+   "reports": [
+    "On-hand balances"
+   ]
+  },
+  "SCM::Receiving": {
+   "coverage": "mapped",
+   "mapped_processes": [
+    "Receipt processing",
+    "Receipt accounting"
+   ],
+   "current_state": "NOT_CONFIGURED",
+   "reports": [
+    "Receipt accounting"
+   ]
+  },
+  "SCM::Order Management": {
+   "coverage": "mapped",
+   "mapped_processes": [
+    "Order import",
+    "Order fulfilment"
+   ],
+   "current_state": "PARTIALLY_CONFIGURED",
+   "state_note": "Customer orders are imported through a file-based integration. Import error handling is manual.",
+   "integrations": [
+    "Customer order import"
+   ],
+   "reports": [
+    "Order backlog",
+    "Fulfilment status"
+   ]
+  },
+  "SCM::B2B Messaging": {
+   "coverage": "mapped",
+   "mapped_processes": [
+    "Order-to-cash messaging",
+    "Trading partner connectivity"
+   ],
+   "current_state": "PARTIALLY_CONFIGURED",
+   "state_note": "AS2 messaging is configured for ASN and PO flows with two trading partners.",
+   "integrations": [
+    "Trading partner AS2 connections",
+    "ASN and PO outbound flows"
+   ],
+   "reports": [
+    "Message error log"
+   ]
+  },
+  "Projects::Project Costing": {
+   "coverage": "mapped",
+   "mapped_processes": [
+    "Project cost collection",
+    "Cost adjustment"
+   ],
+   "current_state": "NOT_CONFIGURED",
+   "reports": [
+    "Project cost summary",
+    "Cost exceptions"
+   ]
+  },
+  "Projects::Project Contracts": {
+   "coverage": "mapped",
+   "mapped_processes": [
+    "Contract validation",
+    "Contract billing"
+   ],
+   "current_state": "NOT_CONFIGURED",
+   "reports": [
+    "Contract billing status"
+   ]
+  },
+  "Projects::Project Management": {
+   "coverage": "not_mapped"
+  },
+  "Manufacturing::Work Orders": {
+   "coverage": "mapped",
+   "mapped_processes": [
+    "Work order creation",
+    "Planning to manufacturing handoff"
+   ],
+   "current_state": "NOT_CONFIGURED",
+   "integrations": [
+    "Production system work order feed"
+   ],
+   "reports": [
+    "Work order status"
+   ]
+  },
+  "Manufacturing::Shop Floor": {
+   "coverage": "mapped",
+   "mapped_processes": [
+    "Production execution"
+   ],
+   "current_state": "NOT_CONFIGURED",
+   "reports": [
+    "Shift output summary"
+   ]
+  },
+  "Manufacturing::Flow Manufacturing": {
+   "coverage": "not_used",
+   "scope_note": "Flow manufacturing is not used in the plants in scope."
+  },
+  "Manufacturing::Quality": {
+   "coverage": "not_used",
+   "scope_note": "Quality inspection is not part of the current plant scope."
+  }
+ },
+ "feature_state": {
+  "26C-SCM-RECACCT": {
+   "state": "ALREADY_ADOPTED",
+   "note": "Receipt accounting periods are already enabled in the current configuration."
+  },
+  "26C-SCM-MSGCONV": {
+   "state": "ALREADY_ADOPTED",
+   "note": "Outbound ASN and PO flows already use the Message Converter Service with mapping files."
+  },
+  "26C-SCM-TODFF": {
+   "state": "REQUIRES_REVIEW",
+   "note": "Two integrations create transfer orders and header values are currently carried in personalizations, so the overlap needs review."
+  },
+  "26C-PRC-SUPQUAL": {
+   "state": "NOT_CONFIGURED",
+   "note": "Supplier qualification is handled outside Fusion today."
+  }
+ }
+}

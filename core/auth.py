@@ -1,5 +1,5 @@
 """
-JWT authentication and password hashing for Oracle Fusion AI Portal.
+JWT authentication and password hashing for InfoBeans QAVA.
 """
 import hashlib
 import logging, os, secrets

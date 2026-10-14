@@ -47,8 +47,8 @@ it's what lets someone understand a column's history without archaeology.
       `get_project(project_id, user_id)` check, and
       `tests/test_project_isolation.py` should arguably expand to cover it
       (see that file's own docstring for the expansion list).
-- [ ] Re-run `./dev/verify` after any schema change — `test_project_isolation.py`
-      and `test_phase4_evidence.py` both depend on `core/database.py`'s
+- [ ] After any schema change, run `test_project_isolation.py`
+      and `test_phase4_evidence.py`; both depend on `core/database.py`'s
       shape and will catch breakage.
 
 ## What NOT to do

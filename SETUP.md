@@ -1,4 +1,4 @@
-# Oracle Fusion AI Portal — Setup Guide
+# InfoBeans QAVA — Setup Guide
 
 > Step-by-step instructions for running the portal on **macOS** and **Windows** without any assistance.
 
@@ -289,4 +289,4 @@ If you see SQLite errors after updating, the schema may have changed. The server
 
 ---
 
-*Oracle Fusion AI Portal — InfoBeans Technologies*
+*InfoBeans QAVA — InfoBeans Technologies*

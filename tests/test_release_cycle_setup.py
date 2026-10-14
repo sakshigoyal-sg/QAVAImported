@@ -1,13 +1,24 @@
 """Quarterly Release Cycle pilot (2026-09-27) — should_auto_analyze().
 
 Covers the one behavior that can't be exercised through the live route today:
-the real active release (26D, per core/release_calendar.py against the real
-system date) has no ingested feature catalogue yet
-(data/release_features/26D.json doesn't exist), so the auto-trigger path can
-only be proven against a release that DOES have real content (26C). Both
+proving the auto-trigger path fires only against a release that DOES have a
+real, ingested feature catalogue (26C), and refuses for one that doesn't
+(a placeholder release code, guaranteed to have no catalogue file). Both
 directions are tested here, independent of wall-clock date — should_auto_analyze
 takes the release code as a plain argument, it never calls
 core.release_calendar.active_release() itself.
+
+2026-10-05 update: 26D now DOES have a real, ingested catalogue
+(data/release_features/26D.json, built from the already-QC'd structured
+26D register — see CLAUDE.md's "built from the structured register" section)
+— so it no longer serves as this test's "no catalogue" example. That's
+exactly why should_auto_analyze alone isn't enough to keep 26D out of a
+project's verified reports: core.release_cycle.get_or_create_cycle()'s
+default now resolves to core.release_calendar.current_verified_release()
+(the last release Oracle has actually shipped) rather than the next
+upcoming one, so a real-but-not-yet-live catalogue is never auto-analyzed
+as if it were a project's verified current state. See
+test_release_calendar.py for current_verified_release()'s own tests.
 """
 from core.release_cycle import should_auto_analyze
 
@@ -23,13 +34,10 @@ def test_fires_for_a_release_with_a_real_catalogue():
 
 
 def test_refuses_for_a_release_with_no_catalogue_yet():
-    # 26D: data/release_ingestion_state.json claims it's "ingested", but
-    # data/release_features/26D.json does not exist — the real gap found
-    # this session. should_auto_analyze must read the real catalogue file
-    # (core.release_whats_new.get_release_catalog), never the ingestion-state
-    # flag alone, so it fails closed here rather than firing against no
-    # real content.
-    assert should_auto_analyze(_cycle(), "26D") is False
+    # A release code with definitely no catalogue file on disk — the real
+    # "not yet published/ingested" case. (26D is no longer usable as this
+    # example — see the module docstring's 2026-10-05 update.)
+    assert should_auto_analyze(_cycle(), "31D") is False
 
 
 def test_refuses_for_an_unpublished_placeholder_release():

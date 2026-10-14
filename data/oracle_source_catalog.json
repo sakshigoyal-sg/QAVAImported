@@ -114,10 +114,10 @@
           "incremental_updates": true,
           "status": "approved",
           "approval_date": "2026-07-08",
-          "last_reviewed": "2026-09-01",
+          "last_reviewed": "2026-10-06",
           "verified": {
             "http_status": 200,
-            "checked_at": "2026-09-01"
+            "checked_at": "2026-10-06"
           }
         },
         {
@@ -152,10 +152,10 @@
           "incremental_updates": true,
           "status": "approved",
           "approval_date": "2026-07-08",
-          "last_reviewed": "2026-09-01",
+          "last_reviewed": "2026-10-06",
           "verified": {
             "http_status": 200,
-            "checked_at": "2026-09-01"
+            "checked_at": "2026-10-06"
           }
         },
         {
@@ -186,10 +186,10 @@
           "incremental_updates": true,
           "status": "approved",
           "approval_date": "2026-07-08",
-          "last_reviewed": "2026-09-01",
+          "last_reviewed": "2026-10-06",
           "verified": {
             "http_status": 200,
-            "checked_at": "2026-09-01"
+            "checked_at": "2026-10-06"
           }
         }
       ]
@@ -279,10 +279,10 @@
           "incremental_updates": true,
           "status": "approved",
           "approval_date": "2026-07-08",
-          "last_reviewed": "2026-09-01",
+          "last_reviewed": "2026-10-06",
           "verified": {
             "http_status": 200,
-            "checked_at": "2026-09-01"
+            "checked_at": "2026-10-06"
           }
         },
         {
@@ -531,10 +531,10 @@
           "incremental_updates": true,
           "status": "active",
           "approval_date": "2026-07-08",
-          "last_reviewed": "2026-09-01",
+          "last_reviewed": "2026-10-06",
           "verified": {
             "http_status": 200,
-            "checked_at": "2026-09-01"
+            "checked_at": "2026-10-06"
           }
         }
       ],
@@ -754,10 +754,10 @@
           "incremental_updates": true,
           "status": "active",
           "approval_date": "2026-07-08",
-          "last_reviewed": "2026-09-01",
+          "last_reviewed": "2026-10-06",
           "verified": {
             "http_status": null,
-            "checked_at": "2026-09-01"
+            "checked_at": "2026-10-06"
           }
         }
       ],

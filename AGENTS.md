@@ -1,4 +1,4 @@
-# Oracle Fusion AI Portal — Architecture Guide
+# InfoBeans QAVA — Architecture Guide
 
 > **Agent constitution for Codex.** Always loaded. Always active.
 > Covers: project structure, module responsibilities, agent system, feature flags,
@@ -278,9 +278,7 @@ oracle_test_framework/
 ├── static/                         # Frontend SPA
 │   ├── index.html                  # Main portal
 │   ├── portal.js                   # All frontend JS
-│   ├── style.css                   # InfoBeans design system
-│   ├── landing.html
-│   └── landing-v2.html
+│   └── style.css                   # InfoBeans design system
 │
 ├── tests/
 │   ├── conftest.py                 # Shared sys.path setup for pytest

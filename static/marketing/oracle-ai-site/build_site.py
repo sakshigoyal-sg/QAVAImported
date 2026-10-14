@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Builds the multi-page BeanOpsAI marketing site into this folder.
+Builds the multi-page QAVA marketing site into this folder.
 
 Why a builder rather than eight hand-written files: the nav, the footer, the
 social-proof block and the security cross-link have to be identical on every
@@ -20,10 +20,9 @@ import re
 # load, including a brand-new tab, because the browser's shared cache (not
 # per-tab) had the old assets/site.css cached from earlier in the session.
 # Bump this string any time site.css changes.
-CSS_VERSION = "20260927a"
+CSS_VERSION = "20261010b"
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-LOGO = open(os.path.join(HERE, "assets", "infobeans-logo-white.svg"), encoding="utf-8").read()
 
 # ── Site map, regrouped 2026-09-22 ────────────────────────────────────────────
 # Was six flat top-level links (Implementation, Fusion Testing, Release
@@ -68,7 +67,7 @@ NAV_SINGLES = [("approach", "Approach")]
 # changed because it put the site's most AI-forward words on every page, which
 # is exactly what the copy pass below is moving away from. One constant, so
 # reverting is a one-line change.
-PRODUCT = "BeanOpsAI"
+PRODUCT = "QAVA"
 
 # ── Line icons ────────────────────────────────────────────────────────────────
 # The site's icon rule (direct feedback, 2026-09-25): line only, never a
@@ -182,7 +181,7 @@ def nav(active, depth):
     return f"""<nav class="nav">
   <div class="nav-logo">
     <a href="{r}" style="display:flex;align-items:center;gap:16px;text-decoration:none;">
-      <img src="{r}assets/infobeans-logo-white.svg" alt="InfoBeans" width="120" height="38" style="display:block;" />
+      <img src="{r}assets/infobeans-logo-white.png" alt="InfoBeans" height="38" style="display:block;" />
       <span class="nav-logo-tag"><span class="nav-logo-tag-accent">{PRODUCT[0]}</span>{PRODUCT[1:]}</span>
     </a>
   </div>
@@ -204,7 +203,7 @@ def footer(depth):
   <div class="footer-inner">
     <div class="footer-top footer-top-4">
       <div>
-        <img src="{r}assets/infobeans-logo-white.svg" alt="InfoBeans" height="22"
+        <img src="{r}assets/infobeans-logo-white.png" alt="InfoBeans" height="22"
              style="display:block;height:22px;width:auto;opacity:.85;margin-bottom:12px;" />
         <div class="footer-brand-desc">A test assurance platform for Oracle Fusion, built by
           <a href="https://infobeans.ai/" target="_blank" rel="noopener" style="color:rgba(255,255,255,.6);text-decoration:underline">InfoBeans</a>.
@@ -261,7 +260,6 @@ def proof(depth):
     The client quotes themselves live in TESTIMONIALS / testimonials() below.
     This band stays because it answers a different question: not "who likes
     it" but "where did it come from"."""
-    r = rel(depth)
     # 2026-09-25: "In practice" kicker dropped (same generic-eyebrow
     # feedback as zone()); each item carries a line icon instead so the
     # three read as three distinct claims rather than three text blocks.
@@ -284,7 +282,6 @@ def proof(depth):
         <p>We would rather run it on your release notes than show you a canned demo. You will see what it flags, what it misses, and where it stops and asks a human.</p>
       </div>
     </div>
-    <div class="proof-slot">Client references are available under NDA. <a href="{r}contact/">Ask us who is running this today.</a></div>
   </div>
 </section>
 """
@@ -429,8 +426,8 @@ def cta(title, sub, button, depth, href="contact/", secondary=None):
     r = rel(depth)
 
     # An absolute URL must not get the relative-path prefix. The Contact page
-    # passes href="https://infobeans.ai/contact", which was rendering as
-    # "../https://infobeans.ai/contact" -- a dead link, confirmed by a live
+    # passes href="https://infobeans.ai/contact-us/", which was rendering as
+    # "../https://infobeans.ai/contact-us/" -- a dead link, confirmed by a live
     # link check.
     def _href(h):
         return h if h.startswith(("http://", "https://", "mailto:", "/")) else f"{r}{h}"

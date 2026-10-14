@@ -254,7 +254,7 @@ class _Settings:
 
     # ── Application metadata ───────────────────────────────────────────────
     app_version: str = "1.4.0"
-    app_title: str = "Oracle Fusion AI Portal"
+    app_title: str = "InfoBeans QAVA"
     app_description: str = (
         "AI-powered test case generation and release impact analysis "
         "for Oracle Fusion Cloud"

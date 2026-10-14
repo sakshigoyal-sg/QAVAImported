@@ -1,13 +1,14 @@
-// Quarterly Release Cycle pilot (2026-09-27) — Release Window card + full
-// cycle page: Window -> Impact -> Opt-in -> Suite/Run -> Triage -> Sign-off.
+// Quarterly Release Cycle pilot (2026-09-27) — full cycle page: Window ->
+// Impact -> Opt-in -> Suite/Run -> Triage -> Sign-off. The compact Command
+// Center card this page used to also render was removed (2026-10-06) per
+// product feedback — this page itself is unaffected, reached directly from
+// the sidebar's Release Cycle link.
 //
 // Every section here reads real data from the backend routes added this
 // pass (core/release_cycle.py, app.py's /release-cycles/* routes) — nothing
 // is computed client-side beyond formatting. The whole feature is pilot-
 // gated server-side (ENABLE_RELEASE_CYCLE + RELEASE_CYCLE_PILOT_PROJECT_IDS):
-// every route 404s for a project not on the allow-list, so rcRenderWindowCard
-// below simply hides itself on a 404 rather than showing an error — that IS
-// the expected, correct response for every non-pilot project.
+// every route 404s for a project not on the allow-list.
 
 let _rcProjectId = null;
 let _rcRelease = null;
@@ -24,30 +25,6 @@ async function _rcApiJson(path, opts) {
     throw err;
   }
   return res.json();
-}
-
-// ── Command Center card (compact) ────────────────────────────────────────────
-
-async function rcRenderWindowCard(projectId) {
-  const el = document.getElementById('pd-release-cycle-card');
-  if (!el) return;
-  try {
-    const data = await _rcApiJson(`/api/copilot/projects/${projectId}/release-cycles/current`);
-    _renderCompactCard(el, projectId, data);
-    // This card is now the live Release Assurance status for this project —
-    // the "What You Can Do" strip's own Release Assurance tile would just
-    // duplicate it, so keep that tile hidden while this one is showing.
-    if (typeof _pdHideReleaseAssuranceTileFallback === 'function') _pdHideReleaseAssuranceTileFallback();
-  } catch (err) {
-    // 404 = pilot gate off for this project — the correct, silent state for
-    // every non-pilot project. Any other error also just hides the card
-    // rather than showing a broken widget on the Health Dashboard. Either
-    // way, the "What You Can Do" strip's Release Assurance tile is this
-    // project's only status entry point, so un-hide it.
-    el.classList.add('hidden');
-    el.innerHTML = '';
-    if (typeof _pdShowReleaseAssuranceTileFallback === 'function') _pdShowReleaseAssuranceTileFallback();
-  }
 }
 
 function _rcStatusLine(data) {
@@ -69,25 +46,6 @@ function _rcStatusLine(data) {
     ? `, ${data.suite_preview_count} test(s) suggested for review`
     : '';
   return { text: `Oracle ${data.release} analyzed${suiteNote}`, tone: '#15803d' };
-}
-
-function _renderCompactCard(el, projectId, data) {
-  el.classList.remove('hidden');
-  const cycle = data.cycle;
-  const status = _rcStatusLine(data);
-  const chip = cycle.date_source === 'project_confirmed' ? 'Project confirmed' : 'Standard (Cohort A)';
-  el.innerHTML = `
-    <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;">
-      <div>
-        <div class="card-title" style="margin-bottom:2px;">Release Window</div>
-        <div style="font-size:13px;color:${status.tone};font-weight:600;">${escapeHtml(status.text)}</div>
-        <div style="font-size:11.5px;color:var(--ib-text-2);margin-top:4px;">
-          Test pod ${escapeHtml(cycle.test_pod_date)} &middot; Production ${escapeHtml(cycle.production_date)}
-          &middot; <span style="text-transform:none;">${escapeHtml(chip)}</span>
-        </div>
-      </div>
-      <button class="btn-outline" onclick="rcOpen(${projectId})">Open Release Cycle &rarr;</button>
-    </div>`;
 }
 
 // ── Full page ────────────────────────────────────────────────────────────────
@@ -121,7 +79,64 @@ async function rcLoadAndRender() {
     _rcRenderOptIn(),
     _rcRenderSuiteAndTriage(),
     _rcRenderSignoff(),
+    _rcRenderUpcoming(),
   ]);
+}
+
+// ── What's upcoming (next, not-yet-live release) ─────────────────────────────
+// Deliberately separate from everything above: this project's verified
+// Release Cycle state (_rcCurrent) is always built from the most recent
+// release Oracle has actually shipped (core.release_calendar.
+// current_verified_release()). A newer release's readiness content can be
+// real and already ingested ahead of Oracle's own General Availability —
+// this card shows that, honestly labeled as a preview, without it ever
+// being analyzed or sat on by the verified cycle above.
+
+async function _rcRenderUpcoming() {
+  const el = document.getElementById('rc-upcoming-card');
+  if (!el) return;
+  let data;
+  try {
+    data = await _rcApiJson(`/api/copilot/projects/${_rcProjectId}/release-cycles/upcoming`);
+  } catch (err) {
+    el.innerHTML = '';
+    return;
+  }
+  if (data.release === _rcRelease) {
+    // The "next" release and the project's verified release are the same
+    // code — nothing upcoming to show separately right now.
+    el.innerHTML = '';
+    return;
+  }
+  const w = data.window || {};
+  const c = data.counts || {};
+  const ai = data.ai_summary || {};
+  if (!data.catalog_available) {
+    el.innerHTML = `
+      <div class="card-title">What's Upcoming — Oracle ${escapeHtml(data.release)}</div>
+      <div style="font-size:13px;color:var(--ib-text-2);margin-top:6px;">
+        Test pod ${fmtDate(w.test_pod_date) || '—'} &middot; Production ${fmtDate(w.production_date) || '—'}
+        — not yet published by Oracle.
+      </div>`;
+    return;
+  }
+  el.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;">
+      <div>
+        <div class="card-title">What's Upcoming — Oracle ${escapeHtml(data.release)}</div>
+        <div style="font-size:11px;font-weight:700;color:#b45309;text-transform:uppercase;letter-spacing:.03em;margin-top:2px;">Preview &middot; not yet verified against your environment</div>
+        <div style="font-size:12.5px;color:var(--ib-text-2);margin-top:6px;">
+          Test pod ${fmtDate(w.test_pod_date) || '—'} &middot; Production ${fmtDate(w.production_date) || '—'}
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:16px;font-size:12px;margin-top:10px;">
+          <div><strong style="font-size:15px;">${c.total || 0}</strong><br>features</div>
+          <div><strong style="font-size:15px;">${c.opt_in || 0}</strong><br>opt-in</div>
+          <div><strong style="font-size:15px;">${data.module_count || 0}</strong><br>modules</div>
+          <div><strong style="font-size:15px;">${ai.ai_related_feature_count || 0}</strong><br>AI-related</div>
+        </div>
+      </div>
+      <button class="btn-outline" onclick="whatsNewOpen('${escapeHtml(data.release)}')">Open detailed ${escapeHtml(data.release)} preview &rarr;</button>
+    </div>`;
 }
 
 function _rcRenderWindow() {
@@ -133,8 +148,8 @@ function _rcRenderWindow() {
     <div class="card-title">Release Window</div>
     <div style="display:flex;gap:28px;flex-wrap:wrap;margin-top:8px;">
       <div><div style="font-size:10px;font-weight:700;color:#7a7572;text-transform:uppercase">Release</div><div style="font-size:14px;font-weight:600;">Oracle ${escapeHtml(cycle.release)}</div></div>
-      <div><div style="font-size:10px;font-weight:700;color:#7a7572;text-transform:uppercase">Test Pod</div><div style="font-size:14px;font-weight:600;">${escapeHtml(cycle.test_pod_date)}</div></div>
-      <div><div style="font-size:10px;font-weight:700;color:#7a7572;text-transform:uppercase">Production</div><div style="font-size:14px;font-weight:600;">${escapeHtml(cycle.production_date)}</div></div>
+      <div><div style="font-size:10px;font-weight:700;color:#7a7572;text-transform:uppercase">Test Pod</div><div style="font-size:14px;font-weight:600;">${fmtDate(cycle.test_pod_date)}</div></div>
+      <div><div style="font-size:10px;font-weight:700;color:#7a7572;text-transform:uppercase">Production</div><div style="font-size:14px;font-weight:600;">${fmtDate(cycle.production_date)}</div></div>
       <div><div style="font-size:10px;font-weight:700;color:#7a7572;text-transform:uppercase">Date Source</div><div style="font-size:14px;font-weight:600;">${escapeHtml(chip)}</div></div>
     </div>
     <div style="margin-top:12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;">

@@ -4,12 +4,12 @@
 // backend authorization and project ownership remain enforced by each route.
 const PRODUCT_PAGE_META = {
   projects: ["Overview", "Projects"],
-  "platform-intel": ["Release assurance", "Release Command Centre"],
-  impact: ["Release assurance", "Oracle Release Analysis"],
-  "taxonomy-coverage": ["Release assurance", "Business Process Coverage"],
-  automation: ["Release assurance", "Automation Operations"],
-  "automation-run-detail": ["Release assurance", "Execution Evidence"],
-  "regression-suite-review": ["Release assurance", "Regression Suite Review"],
+  "platform-intel": ["Release intelligence", "Release Command Centre"],
+  impact: ["Release intelligence", "Oracle Release Analysis"],
+  "taxonomy-coverage": ["Release intelligence", "Business Process Coverage"],
+  automation: ["Release intelligence", "Automation Operations"],
+  "automation-run-detail": ["Release intelligence", "Execution Evidence"],
+  "regression-suite-review": ["Release intelligence", "Regression Suite Review"],
   testgen: ["Design & build", "Generate Test Cases"],
   "test-chat": ["Design & build", "Scenario Workspace"],
   "flow-builder": ["Design & build", "Flow Builder"],
@@ -48,26 +48,32 @@ let _productCommandActive = 0;
 
 function productShellPageChanged(page) {
   const meta = PRODUCT_PAGE_META[page] || ["Workspace", page || "Portal"];
-  document.title = `${meta[1]} · Oracle AI Assistant`;
+  document.title = `${meta[1]} · QAVA`;
 }
 
-// Topbar environment pill. Reflects the open project's presentation
-// environment (the same field the Project Overview header shows) — it is
-// only ever set from a real stored value; with none it keeps the honest
-// "not selected" state rather than inventing an environment name.
-function productShellSetEnvironment(name) {
+// Topbar environment pill. Always names an environment: the project's
+// presentation environment if set, else its first registered environment
+// profile (the instance name), else "UAT" — same default used everywhere
+// else this falls back (Project Overview's Environment field, Run History's
+// environment column). Never shows an empty state.
+async function productShellSetEnvironment(name, projectId) {
   const pill = document.getElementById("product-environment-context");
   if (!pill) return;
   const label = pill.querySelector("span");
-  const clean = (name || "").trim();
   if (!label) return;
-  if (clean) {
-    label.textContent = `Environment · ${clean}`;
-    pill.title = `Environment context: ${clean}`;
-  } else {
-    label.textContent = "Environment not selected";
-    pill.title = "Environment context is shown when available";
+  let clean = (name || "").trim();
+  if (!clean && projectId) {
+    try {
+      const res = await _apiFetch(`/api/copilot/projects/${projectId}/environments`);
+      if (res.ok) {
+        const profiles = await res.json();
+        clean = ((profiles[0] && profiles[0].name) || "").trim();
+      }
+    } catch (e) { /* fall through to the default */ }
   }
+  clean = clean || "UAT";
+  label.textContent = `Environment · ${clean}`;
+  pill.title = `Environment context: ${clean}`;
 }
 
 async function productShellInit(user) {
@@ -76,7 +82,7 @@ async function productShellInit(user) {
   if (!select || select.dataset.loaded === "1") return;
   try {
     const response = await _apiFetch("/api/copilot/projects");
-    if (!response.ok) return;
+    if (!response.ok) { productShellSetEnvironment(""); return; }
     const projects = await response.json();
     projects.forEach(project => {
       const option = document.createElement("option");
@@ -127,7 +133,7 @@ async function productShellInit(user) {
       const detail = await _apiFetch(`/api/copilot/projects/${projects[0].id}`);
       if (detail.ok) {
         const project = await detail.json();
-        productShellSetEnvironment(project.presentation && project.presentation.environment);
+        productShellSetEnvironment(project.presentation && project.presentation.environment, projects[0].id);
       }
     }
   } catch (error) {

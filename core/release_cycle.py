@@ -29,7 +29,7 @@ import logging
 from typing import Optional
 
 from core import database as db
-from core.release_calendar import active_release, standard_window
+from core.release_calendar import active_release, standard_window, current_verified_release
 from core.release_whats_new import get_release_catalog
 from core.evidence_engine import get_release_assurance_attention_items
 from core.knowledge_graph.graph import KnowledgeGraph
@@ -40,12 +40,20 @@ logger = logging.getLogger(__name__)
 
 async def get_or_create_cycle(project_id: int, release: Optional[str] = None) -> dict:
     """Returns the project_release_cycles row for `release` (defaults to
-    core.release_calendar.active_release()'s code, e.g. "26D"), creating it
+    core.release_calendar.current_verified_release()'s code — the most
+    recent release Oracle has actually shipped, e.g. "26C" — never the next,
+    still-upcoming one just because its readiness content happens to already
+    be ingested; see that function's own docstring for why), creating it
     with the standard Cohort A dates if this is the project's first time
     seeing this release. A project's own confirmed dates (via PUT
     .../release-cycles/{r}/dates) are never overwritten by a later call here
-    — this only ever INSERTs once per (project_id, release)."""
-    release = (release or active_release()["release"]).strip().upper()
+    — this only ever INSERTs once per (project_id, release). Falls back to
+    active_release() only in the bootstrap edge case where no release has
+    shipped yet within the walked calendar window."""
+    if release is None:
+        verified = current_verified_release()
+        release = (verified or active_release())["release"]
+    release = release.strip().upper()
     cycle = await db.get_release_cycle(project_id, release)
     if cycle:
         return cycle
@@ -149,6 +157,30 @@ def should_auto_analyze(cycle: dict, release: str) -> bool:
         return False
     catalog = get_release_catalog(release)
     return bool(catalog.get("available"))
+
+
+def get_upcoming_release_preview() -> dict:
+    """Read-only preview of the next Oracle release that hasn't gone live yet
+    (core.release_calendar.active_release()) — window dates plus the real
+    feature catalogue if one has already been ingested. Explicitly never a
+    project cycle: no project_release_cycles row is read or written, no
+    impact-analysis job is triggered, nothing is persisted. This is the
+    "what's upcoming" complement to get_or_create_cycle()'s verified-release
+    default — a release whose readiness content was obtained ahead of
+    Oracle's own General Availability (real data, just not yet live) can
+    still be shown to users, but only as a clearly-labeled preview, never
+    mistaken for a project's verified current-state finding."""
+    window = active_release()
+    release = window["release"]
+    catalog = get_release_catalog(release)
+    return {
+        "release": release,
+        "window": window,
+        "catalog_available": bool(catalog.get("available")),
+        "counts": catalog.get("counts"),
+        "ai_summary": catalog.get("ai_summary"),
+        "module_count": len(catalog.get("modules") or {}),
+    }
 
 
 def render_release_text(release: str) -> str:

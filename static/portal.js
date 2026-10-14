@@ -1,4 +1,4 @@
-// Oracle Fusion AI Portal — Multi-page JS controller
+// InfoBeans QAVA — Multi-page JS controller
 
 // ════════════════════════════════════════════════════════
 // ── CONSTANTS ────────────────────────────────────────────
@@ -293,11 +293,18 @@ function _onAuthSuccess(user, savedKeys, savedProviders) {
   _updateSidebarUser(user);
   _updateSavedKeyBadges();
   _applyFeatureScope(user);
+  if (typeof crvInitNav === 'function') crvInitNav();
   // Feature scoping can change the user's landing page. Initialize the shared
   // product shell only after that navigation so its title/context matches the
   // page that is actually visible on first paint.
   if (typeof productShellInit === 'function') productShellInit(user);
   _hideAuthOverlay();
+  // Restore a deep link (bookmarked/shared URL, or a page reload) now that the
+  // feature-scoped landing page above has already been applied — _applyRoute
+  // itself no-ops for a page this account's allowed_features doesn't include,
+  // or for a bare /app with no extra path segments, leaving that landing page
+  // alone.
+  _applyRoute(_routeFromPath(location.pathname));
   _loadProjectOptions(document.getElementById('tg-project-select'));
   _loadProjectOptions(document.getElementById('vc-project-select'));
   _loadProjectOptions(document.getElementById('cr-project-select'));
@@ -406,16 +413,28 @@ function _applyFeatureScope(user) {
   // A scoped account's first allowed page is its home — always land there on
   // login (Phase 5), not just as a fallback when the hardcoded default isn't
   // allowed. General for any current/future scoped account, not demo1-only.
+  // Skipped when the URL already carries a deep link into an allowed page —
+  // otherwise this forced landing-page navigation (and, for 'projects', its
+  // own pdOpenDetail call) raced the deep-link restore in _onAuthSuccess
+  // (_applyRoute, called after this function returns): both paths call the
+  // async pdOpenDetail(), which resets the tab to Health internally only
+  // once ITS OWN fetch resolves, so whichever of the two finished last won —
+  // in practice the extra call fired here, clobbering a reload or shared
+  // link that pointed at a different page/tab than the account's default.
   if (allowed.length > 0) {
-    _doNavigate(allowed[0]);
-    // pdInit() itself skips the project list straight to the Command Center
-    // for a single-project account (see pdInit) — true for every scoped
-    // demo account today, and for any future one. forceRefresh=true is not
-    // optional here: Sign Out doesn't reload the page, so _pdProjectsCache
-    // can still hold the PREVIOUS account's project(s) — without a forced
-    // refetch, logging in as a second account in the same tab would open
-    // the first account's cached project instead of the new one's.
-    if (allowed[0] === 'projects') pdInit(true);
+    const urlRoute = _routeFromPath(location.pathname);
+    const hasDeepLink = urlRoute && allowed.includes(urlRoute.page);
+    if (!hasDeepLink) {
+      _doNavigate(allowed[0]);
+      // pdInit() itself skips the project list straight to the Command Center
+      // for a single-project account (see pdInit) — true for every scoped
+      // demo account today, and for any future one. forceRefresh=true is not
+      // optional here: Sign Out doesn't reload the page, so _pdProjectsCache
+      // can still hold the PREVIOUS account's project(s) — without a forced
+      // refetch, logging in as a second account in the same tab would open
+      // the first account's cached project instead of the new one's.
+      if (allowed[0] === 'projects') pdInit(true);
+    }
   }
 
   // Phase 8: generalized from a demo1-only email check to any scoped
@@ -502,20 +521,24 @@ function _applyScopedDemoRestrictions() {
 // this physically reorders the nav-items for scoped accounts only. Every
 // other account's sidebar DOM is untouched.
 function _reorderNavForScopedAccount() {
-  // Demo2 gets its own explicit order (product direction, 2026-09-03) —
-  // demo1 keeps the original order below completely unchanged.
+  // Demo2 gets its own explicit order (product direction, 2026-09-03).
+  // Demo1's own order (2026-10-06): Dashboard, Release Intelligence, Feature
+  // Adoption, Configuration Review (the BU-vs-reference comparison, not the
+  // single-workbook upload page), FDD, Automation, then Generate Tests and
+  // Process Map trailing.
   const DEMO2_ORDER = ['projects', 'impact', 'automation', 'fdd', 'video', 'copilot', 'platform-kg',
                         'config', 'testgen', 'test-mgmt', 'run-history', 'kb', 'platform-review'];
   const order = _isDemo2Account()
     ? DEMO2_ORDER
-    : ['projects', 'automation', 'impact', 'fdd', 'config', 'testgen', 'test-mgmt', 'run-history', 'platform-kg'];
+    : ['projects', 'impact', 'feature-adoption', 'config-review', 'fdd', 'automation', 'testgen', 'platform-kg'];
   const items = order.map(p => document.querySelector(`.nav-item[data-page="${p}"]`)).filter(Boolean);
   if (!items.length) return;
   const anchor = items[0];
   const parent = anchor.parentElement;
   // Reuses the FIRST item's own position as the insertion point — everything
   // else (section labels, dividers, other nav items) stays exactly where it
-  // is; only these five items get pulled into sequence starting there.
+  // is; only the items named in `order` get pulled into sequence starting
+  // there.
   let cursor = anchor;
   for (let i = 1; i < items.length; i++) {
     if (items[i] !== cursor.nextElementSibling) {
@@ -523,11 +546,11 @@ function _reorderNavForScopedAccount() {
     }
     cursor = items[i];
   }
-  // These 5 items no longer live under their original TOOLS/QUALITY
-  // ENGINEERING/PLATFORM section labels (moved above), so those labels would
-  // otherwise show either empty or mismatched against what's actually
-  // grouped under them — a flat, unlabeled list of 5 items reads cleaner for
-  // a single-purpose client account than a stale section header.
+  // These items no longer live under their original section labels (moved
+  // above), so those labels would otherwise show either empty or mismatched
+  // against what's actually grouped under them — a flat, unlabeled list
+  // reads cleaner for a single-purpose client account than a stale section
+  // header.
   document.querySelectorAll('.sidebar-section-label, .sidebar-divider').forEach(el => el.classList.add('hidden'));
 }
 
@@ -538,11 +561,11 @@ function _reorderNavForScopedAccount() {
 // a client presentation).
 function _applyScopedNavLabels() {
   const labels = {
-    'projects': 'Project Overview',
+    'projects': 'Dashboard',
     'test-mgmt': 'Test Management',
     'run-history': 'Run History',
     'automation': 'Automation',
-    'impact': 'Release Assurance',
+    'impact': 'Release Intelligence',
     'config': 'Configuration Review',
     'platform-kg': 'Process Map',
     'testgen': 'Generate Tests',
@@ -630,6 +653,144 @@ function _pageHasRunningJob(page) {
   return false;
 }
 
+// ── URL routing (deep-linkable page/tab paths under /app/*) ────────────────────
+// Reflects _currentPage (and, for Automation/Projects, the active sub-tab) in
+// the address bar via the History API, and restores it on load/back/forward.
+// All real navigation behavior (the running-job warn modal, per-page reset
+// hooks) stays in navigateTo/_doNavigate above/below — this layer only keeps
+// the URL in sync and mirrors the init-function call each sidebar nav item's
+// onclick already makes (see static/index.html's `onclick="navigateTo('x');
+// xInit()"` pattern), so a fresh load of a deep link ends up in the same
+// state a real click would produce.
+const _PAGE_INIT_FN = {
+  projects: 'pdInit', 'feature-adoption': 'faInit', 'config-review': 'crvInit',
+  automation: 'automationInit', 'platform-intel': 'platformIntelInit',
+  'taxonomy-coverage': 'platformTaxonomyCoverageInit', 'test-chat': 'testChatInit',
+  est: 'estInit', 'automation-pricing': 'apInit', 'flow-builder': 'fbInit',
+  copilot: 'copilotInit', 'copilot-admin': 'copilotAdminInit',
+  'platform-kg': 'platformKgInit', 'platform-dash': 'platformDashInit',
+  'platform-review': 'platformReviewInit', 'platform-mesh': 'platformMeshInit',
+};
+
+// Internal page/tab ids (_currentPage, data-page attributes, DOM ids like
+// "page-testgen") stay exactly as they are everywhere else in this file —
+// renaming them would touch hundreds of existing references for no benefit.
+// The address bar is the one place that must never show a truncated word
+// (standing instruction: no shortforms/abbreviations in URL path segments,
+// e.g. "testmgmt" must read "test-management"), so that spelling-out happens
+// only at this translation layer, in both directions.
+const _PAGE_URL_SEGMENT = {
+  testgen: 'test-generation',
+  nextgen: 'next-generation-analysis',
+  est: 'test-estimation',
+  kb: 'knowledge-base',
+  config: 'configuration-workbook',
+  'platform-intel': 'platform-intelligence',
+  'platform-kg': 'platform-knowledge-graph',
+  'platform-dash': 'platform-dashboard',
+};
+const _PAGE_ID_FROM_URL_SEGMENT = Object.fromEntries(
+  Object.entries(_PAGE_URL_SEGMENT).map(([id, seg]) => [seg, id])
+);
+const _PROJECT_TAB_URL_SEGMENT = { testmgmt: 'test-management', runhistory: 'run-history' };
+const _PROJECT_TAB_ID_FROM_URL_SEGMENT = Object.fromEntries(
+  Object.entries(_PROJECT_TAB_URL_SEGMENT).map(([id, seg]) => [seg, id])
+);
+function _pageToUrlSegment(page) { return _PAGE_URL_SEGMENT[page] || page; }
+function _urlSegmentToPage(seg) { return _PAGE_ID_FROM_URL_SEGMENT[seg] || seg; }
+function _projectTabToUrlSegment(tab) { return _PROJECT_TAB_URL_SEGMENT[tab] || tab; }
+function _urlSegmentToProjectTab(seg) { return _PROJECT_TAB_ID_FROM_URL_SEGMENT[seg] || seg; }
+
+let _currentAutomationTab = 'coverage';
+let _currentProjectTab = 'health';
+let _routingSilent = false; // true while replaying a URL into the app (suppress pushState)
+
+function _buildAppPath() {
+  let path = '/app/' + _pageToUrlSegment(_currentPage);
+  if (_currentPage === 'automation') {
+    path += '/' + _currentAutomationTab; // automation tab ids are already full words
+  } else if (_currentPage === 'projects' && window._pdCurrentProjectId) {
+    path += '/' + window._pdCurrentProjectId + '/' + _projectTabToUrlSegment(_currentProjectTab);
+  }
+  return path;
+}
+
+function _syncUrl() {
+  if (_routingSilent) return;
+  const path = _buildAppPath();
+  if (path !== location.pathname) history.pushState(null, '', path);
+}
+
+function _routeFromPath(pathname) {
+  const parts = pathname.replace(/^\/app\/?/, '').split('/').filter(Boolean);
+  if (!parts.length) return null;
+  return { page: _urlSegmentToPage(parts[0]), rest: parts.slice(1) };
+}
+
+/** Replays a /app/<page>[/...] URL into the app without re-pushing history. */
+function _applyRoute(route, { isPopstate } = {}) {
+  if (!route) return;
+  const pageEl = document.getElementById('page-' + route.page);
+  if (!pageEl) return; // unknown page id — leave whatever is currently shown
+
+  // A scoped/demo account can't deep-link into a page outside allowed_features
+  // — its nav-item is hidden in that case. Fall back silently rather than
+  // granting access or breaking the layout.
+  const navEl = document.querySelector(`.nav-item[data-page="${route.page}"]`);
+  if (navEl && navEl.classList.contains('hidden')) return;
+
+  if (isPopstate && _pageHasRunningJob(_currentPage)) {
+    // Can't leave while a job on the current page is running. The back/forward
+    // navigation already happened in the browser itself — put the URL back
+    // rather than silently leaving it out of sync with what's on screen.
+    // (The sidebar's own warn-before-leaving modal still works normally.)
+    history.pushState(null, '', _buildAppPath());
+    return;
+  }
+
+  _routingSilent = true;
+  _doNavigate(route.page);
+  const projectId = route.page === 'projects' ? parseInt(route.rest[0], 10) : NaN;
+  let initResult;
+  if (route.page === 'projects' && !isNaN(projectId) && typeof pdOpenDetail === 'function') {
+    // Go straight to the exact project + tab the URL names, instead of first
+    // calling pdInit() (the generic per-page init call below) and then
+    // separately opening the project — pdInit() would call pdOpenDetail()
+    // itself for a single-project account (see pdInit), and that second,
+    // uncoordinated call raced this one: both fetch the same project async
+    // and each ends by resetting the tab to whatever it was told (see
+    // pdOpenDetail's own pdShowTab call), so whichever fetch resolved last
+    // won, sometimes clobbering the very tab this route is restoring.
+    // pdInit(true, true) still runs first, but only to populate
+    // _pdProjectsCache (showListExplicitly=true suppresses its own
+    // auto-open) — pdOpenDetail's single-project chrome detection reads
+    // that cache, so skipping this step entirely left a deep-linked
+    // single-project account seeing the multi-project list's header/back
+    // link that a normal login never shows.
+    initResult = pdInit(true, true).then(() =>
+      pdOpenDetail(projectId, route.rest[1] ? _urlSegmentToProjectTab(route.rest[1]) : 'health')
+    );
+  } else {
+    const initFn = _PAGE_INIT_FN[route.page];
+    initResult = (typeof window[initFn] === 'function') ? window[initFn]() : null;
+  }
+  Promise.resolve(initResult).then(() => {
+    // Reset before the sub-tab select below, not in .finally() — that ran
+    // AFTER this callback's body, so automationTabSelect's own _syncUrl()
+    // call was firing while _routingSilent was still true and silently
+    // dropping the URL update.
+    _routingSilent = false;
+    if (route.page === 'automation' && route.rest[0]) {
+      automationTabSelect(route.rest[0]);
+    }
+  }).catch(e => console.error('[routing] failed to apply route', route, e))
+    .finally(() => { _routingSilent = false; });
+}
+
+window.addEventListener('popstate', () => {
+  _applyRoute(_routeFromPath(location.pathname), { isPopstate: true });
+});
+
 function navigateTo(page) {
   if (page === _currentPage) return; // already here
 
@@ -641,6 +802,35 @@ function navigateTo(page) {
   }
 
   _doNavigate(page);
+}
+
+// ── In-app "Back" navigation (generic, works from any page) ────────────────
+// A simple stack of pages visited via navigateTo/_doNavigate (not via the
+// popstate/deep-link replay path, which has its own browser-native back).
+// navigateBack() pops it and returns there — multi-hop, unlike the handful
+// of pre-existing page-specific back buttons (iaDetailBack, rsrBack, ardBack,
+// the release-cycle page) which each only remember one hardcoded or
+// single-slot target. Those are left as-is; the global back bar below is
+// hidden on their pages so there's never two back controls on screen.
+let _pdNavStack = [];
+let _pdNavigatingBack = false;
+const _PD_NAV_STACK_MAX = 30;
+const _PD_PAGES_WITHOUT_GLOBAL_BACK = new Set([
+  'testgen', // the landing page — nothing to go back to
+  'impact-detail', 'regression-suite-review', 'automation-run-detail', 'release-cycle',
+]);
+
+function navigateBack() {
+  if (!_pdNavStack.length) { navigateTo('testgen'); return; }
+  const target = _pdNavStack.pop();
+  _pdNavigatingBack = true;
+  navigateTo(target);
+}
+
+function _pdUpdateGlobalBackBar(page) {
+  const bar = document.getElementById('pd-global-back-bar');
+  if (!bar) return;
+  bar.classList.toggle('hidden', _PD_PAGES_WITHOUT_GLOBAL_BACK.has(page) || !_pdNavStack.length);
 }
 
 function navWarnStay() {
@@ -656,6 +846,23 @@ function navWarnLeave() {
 }
 
 function _doNavigate(page) {
+  // Test Management / Run History are no longer top-level pages — they are tabs
+  // inside the Projects workspace (see pdShowTab). Any legacy call to navigate
+  // there lands on Projects instead of a now-deleted blank page. Handled first,
+  // before touching the DOM or the URL, so the address bar only ever shows the
+  // real destination (/app/projects), never a flash of the legacy alias.
+  if (page === 'test-mgmt' || page === 'run-history') {
+    _doNavigate('projects');
+    if (typeof pdInit === 'function') pdInit();
+    return;
+  }
+
+  if (!_routingSilent && !_pdNavigatingBack && _currentPage && _currentPage !== page) {
+    _pdNavStack.push(_currentPage);
+    if (_pdNavStack.length > _PD_NAV_STACK_MAX) _pdNavStack.shift();
+  }
+  _pdNavigatingBack = false;
+
   document.querySelectorAll('.page').forEach(p => p.classList.add('hidden'));
   document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
 
@@ -677,14 +884,9 @@ function _doNavigate(page) {
   if (page === 'fdd')     { if (typeof fddResetToIdle === 'function') fddResetToIdle(); }
   if (page === 'history') loadHistory();
   if (page === 'kb')      { if (typeof kbLoad === 'function') kbLoad(); }
-  // Test Management / Run History are no longer top-level pages — they are tabs
-  // inside the Projects workspace (see pdShowTab). Any legacy call to navigate
-  // there lands on Projects instead of a now-deleted blank page.
-  if (page === 'test-mgmt' || page === 'run-history') {
-    _doNavigate('projects');
-    if (typeof pdInit === 'function') pdInit();
-    return;
-  }
+
+  _pdUpdateGlobalBackBar(page);
+  _syncUrl();
 }
 
 // ── Provider config hints ─────────────────────────────────────────────────────
@@ -890,6 +1092,28 @@ function _hasSavedKey(prefix) {
 
 function escapeHtml(str) {
   return String(str).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+// First-letter capitalization for a raw lowercase status word ("pass" ->
+// "Pass"). CSS text-transform can't do this safely here: .pd-pill is also
+// used for already-correctly-cased multi-word phrases, and a global
+// text-transform:capitalize would title-case every word in those too.
+function _pdCapFirst(str) {
+  const s = String(str || '');
+  return s ? s.charAt(0).toUpperCase() + s.slice(1) : s;
+}
+
+// One calendar-date format site-wide: "03 Oct 2026". Accepts an ISO date
+// ("2026-10-03"), an ISO datetime, an epoch-seconds number (execution_runs/
+// jobs timestamps), or a Date. Returns '' for falsy input so callers keep
+// their own fallback ternaries (e.g. `fmtDate(x) || 'Not set'`).
+function fmtDate(value) {
+  if (!value) return '';
+  const d = typeof value === 'number' ? new Date(value * 1000)
+          : /^\d{4}-\d{2}-\d{2}$/.test(value) ? new Date(value + 'T00:00:00')
+          : new Date(value);
+  if (isNaN(d.getTime())) return String(value);
+  return d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
 }
 
 // Packet 1E — Impact Analysis Detail page entry-point state. A module-level
@@ -2313,7 +2537,12 @@ function iaHandoffToConfigReview() {
 
 function iaRenderFileList() {
   const count = iaSelectedFiles.length;
-  if (count === 0) { iaSetDropZone('idle', 'Drop a config workbook or release analysis file here', ''); return; }
+  if (count === 0) {
+    iaSetDropZone('idle', 'Drop a config workbook or release analysis file here', '');
+    const info = document.getElementById('ia-file-info');
+    if (info) { info.classList.add('hidden'); info.innerHTML = ''; }
+    return;
+  }
   const zone = document.getElementById('ia-drop-zone');
   zone.classList.add('has-file');
   const icon = document.getElementById('ia-drop-icon');
@@ -2869,10 +3098,10 @@ async function loadHistory() {
       }
       const dlHtml = isComplete ? `
         <div class="history-downloads">
-          ${job.has_excel ? `<a href="/download/${job.job_id}?format=excel&token=${_authToken || ''}" class="dl-link">&#128229; Excel</a>` : ''}
-          ${job.has_word  ? `<a href="/download/${job.job_id}?format=word&token=${_authToken || ''}"  class="dl-link">&#128196; Word</a>` : ''}
-          ${job.has_pdf   ? `<a href="/download/${job.job_id}?format=pdf&token=${_authToken || ''}"   class="dl-link">&#128462; PDF</a>` : ''}
-          ${job.has_json  ? `<a href="/download/${job.job_id}?format=json&token=${_authToken || ''}"  class="dl-link">{ } JSON</a>` : ''}
+          ${job.has_excel ? `<a href="/download/${job.job_id}?format=excel&token=${_authToken || ''}" class="dl-link" title="Download Excel" aria-label="Download Excel">&#128229;</a>` : ''}
+          ${job.has_word  ? `<a href="/download/${job.job_id}?format=word&token=${_authToken || ''}"  class="dl-link" title="Download Word" aria-label="Download Word">&#128196;</a>` : ''}
+          ${job.has_pdf   ? `<a href="/download/${job.job_id}?format=pdf&token=${_authToken || ''}"   class="dl-link" title="Download PDF" aria-label="Download PDF">&#128462;</a>` : ''}
+          ${job.has_json  ? `<a href="/download/${job.job_id}?format=json&token=${_authToken || ''}"  class="dl-link" title="Download JSON" aria-label="Download JSON">{ }</a>` : ''}
           ${job.job_type === 'test_generation' ? `<button class="btn-ghost" onclick="tcModalOpen('${job.job_id}', 0)">View Test Cases</button>` : ''}
           ${job.job_type === 'impact_analysis' ? `<button class="btn-ghost ia-view-details-btn" data-job-id="${escapeHtml(job.job_id)}">View Details</button>` : ''}
         </div>` : '';
@@ -3706,10 +3935,52 @@ function releaseDiffRender(d, out) {
   const disc = d.discovered_agent_mentions || {};
   const dep = d.deprecation_signal || {};
 
+  // Primary signal: the structured feature-catalog diff (real, QC'd register
+  // counts) — this is the richest comparison the backend computes and was
+  // previously not rendered at all, making a real diff look empty/broken.
+  const fc = d.feature_catalog || {};
+  let featureCatalogHtml = '';
+  if (fc.available) {
+    const counts = fc.counts || {};
+    const ca = counts[d.release_a] || {};
+    const cb = counts[d.release_b] || {};
+    const countRows = `
+      <tr><td>${escapeHtml(d.release_a)}</td><td>${ca.total ?? 0}</td><td>${ca.opt_in ?? 0}</td><td>${ca.mandatory ?? 0}</td><td>${(fc.ai_related_feature_count || {})[d.release_a] ?? 0}</td></tr>
+      <tr><td>${escapeHtml(d.release_b)}</td><td>${cb.total ?? 0}</td><td>${cb.opt_in ?? 0}</td><td>${cb.mandatory ?? 0}</td><td>${(fc.ai_related_feature_count || {})[d.release_b] ?? 0}</td></tr>
+    `;
+    const newMods = fc.modules_new_in_b || [];
+    const droppedMods = fc.modules_dropped_from_a || [];
+    const changeTypes = fc[`${d.release_b}_change_types`] || {};
+    const ctRow = Object.keys(changeTypes).length
+      ? Object.entries(changeTypes).map(([ct, n]) => `${escapeHtml(ct)}: ${n}`).join(' &nbsp;&middot;&nbsp; ')
+      : 'None';
+    const MAX_SHOWN = 12;
+    const modsPreview = arr => arr.length
+      ? escapeHtml(arr.slice(0, MAX_SHOWN).join(', ')) + (arr.length > MAX_SHOWN ? ` &hellip; and ${arr.length - MAX_SHOWN} more` : '')
+      : 'None';
+
+    const moduleMismatch = !!fc.module_granularity_mismatch;
+    featureCatalogHtml = `
+      <div class="field-label">Feature Catalog (structured, QC'd Oracle register)</div>
+      <table class="data-table" style="margin-bottom:10px"><thead><tr><th>Release</th><th>Total Features</th><th>Opt-in</th><th>Mandatory</th><th>AI-related</th></tr></thead><tbody>${countRows}</tbody></table>
+      <div style="font-size:12px;margin-bottom:14px">
+        ${moduleMismatch
+          ? `<div style="color:#7a7572">Module-level new/dropped comparison skipped — ${escapeHtml(d.release_a)} and ${escapeHtml(d.release_b)} catalogs use different module granularity (see note above).</div>`
+          : `<div><strong>New modules in ${escapeHtml(d.release_b)}:</strong> ${modsPreview(newMods)}</div>
+             ${droppedMods.length ? `<div style="margin-top:4px"><strong>Modules dropped from ${escapeHtml(d.release_a)}:</strong> ${modsPreview(droppedMods)}</div>` : ''}`}
+        <div style="margin-top:4px"><strong>${escapeHtml(d.release_b)} change types:</strong> ${ctRow}</div>
+      </div>
+    `;
+  } else {
+    featureCatalogHtml = `<div class="field-hint" style="margin-bottom:14px">No structured feature catalog ingested yet for one or both releases.</div>`;
+  }
+
   out.innerHTML = `
     ${notes}
     <div style="font-weight:600;font-size:14px;margin-bottom:6px">${escapeHtml(d.release_a)} &rarr; ${escapeHtml(d.release_b)}</div>
     <div style="font-size:13px;color:#3a3842;margin-bottom:14px">${escapeHtml(d.summary || '')}</div>
+
+    ${featureCatalogHtml}
 
     <div class="field-label">Ingestion Volume</div>
     <table class="data-table" style="margin-bottom:14px"><thead><tr><th>Release</th><th>Pages</th><th>Chunks</th><th>KB Entries</th></tr></thead><tbody>${volRows}</tbody></table>
@@ -4975,34 +5246,10 @@ function _crShowResults(data, elapsedSecs) {
   const score = v.completeness_score || 0;
   const status = v.status || 'UNKNOWN';
   const scoreColor = score >= 80 ? '#15803d' : score >= 60 ? '#b45309' : '#b91c1c';
-  const statusIcon = status === 'PASS' ? '✅' : status === 'WARNING' ? '⚠️' : '❌';
   const impact = data.impact;
-
-  // Executive Summary — leads with what changed and what's impacted, the
-  // same emphasis the original Excel output's "Executive Summary" sheet
-  // led with, rather than a test-case count.
-  const summaryBox = document.getElementById('cr-exec-summary');
-  if (summaryBox) {
-    if (impact) {
-      const areaCount = (impact.impacted_areas || []).length;
-      const riskWord = (impact.overall_risk_level || 'LOW').toLowerCase();
-      summaryBox.innerHTML = `This ${escapeHtml(data.module || 'workbook')} configuration carries
-        <strong>${riskWord}</strong> release impact for <strong>${escapeHtml(data.oracle_release || '')}</strong> —
-        ${impact.impacted_items_count || 0} config item${(impact.impacted_items_count || 0) === 1 ? '' : 's'} touch
-        ${areaCount} downstream process area${areaCount === 1 ? '' : 's'}
-        (${impact.high_risk_count || 0} high-priority). ${(v.high_risk_tbd_count || 0) > 0
-          ? `${v.high_risk_tbd_count} high-risk decision(s) are still TBD and must be resolved before UAT.`
-          : 'No high-risk decisions remain TBD.'}`;
-      summaryBox.classList.remove('hidden');
-    } else {
-      summaryBox.classList.add('hidden');
-    }
-  }
 
   // Header meta
   document.getElementById('cr-results-title').textContent = data.filename || 'Config Workbook Report';
-  document.getElementById('cr-results-subtitle').textContent =
-    `Module: ${data.module || 'General'} · Release ${data.oracle_release || '26B'} · ${data.config_items_count || 0} config items · ${(data.sheet_names || []).slice(0,4).join(', ')}`;
   document.getElementById('cr-results-time').textContent = elapsedSecs + 's';
 
   // Score badge in page header
@@ -5027,7 +5274,7 @@ function _crShowResults(data, elapsedSecs) {
   const aiAgentCount = rwn ? (rwn.ai_summary || {}).agent_count || 0 : null;
   const optInCount = rwn ? (rwn.counts || {}).opt_in || 0 : null;
   document.getElementById('cr-stats-grid').innerHTML = `
-    <div class="stat-card"><div class="stat-value" style="color:${scoreColor}">${score}/100</div><div class="stat-label">Completeness ${statusIcon}</div></div>
+    <div class="stat-card"><div class="stat-value" style="color:${scoreColor}">${score}/100</div><div class="stat-label">Completeness</div><div style="font-size:10px;font-weight:700;color:${scoreColor};margin-top:2px;text-transform:uppercase;letter-spacing:.03em">${escapeHtml(status)}</div></div>
     <div class="stat-card"><div class="stat-value">${v.total_items || 0}</div><div class="stat-label">Config Items</div></div>
     <div class="stat-card"><div class="stat-value" style="color:${(v.tbd_count||0)>0?'#b45309':'#15803d'}">${v.tbd_count || 0}</div><div class="stat-label">Pending Decisions</div></div>
     <div class="stat-card"><div class="stat-value" style="color:${(v.high_risk_tbd_count||0)>0?'#b91c1c':'#15803d'}">${v.high_risk_tbd_count || 0}</div><div class="stat-label">High-Risk Pending Decisions</div></div>
@@ -5172,31 +5419,26 @@ function _crShowResults(data, elapsedSecs) {
   // Full markdown report
   document.getElementById('cr-report-text').textContent = data.report || '';
 
-  // Download bar — enable buttons when files are ready
+  // Download bar — enable buttons when files are ready. No separate status
+  // line any more (removed per product feedback — it just said "Ready to
+  // download" next to two already-enabled buttons); a generation failure
+  // still surfaces via the button itself staying disabled, with the error
+  // in its title for a hover.
   const excelBtn  = document.getElementById('cr-download-excel-btn');
   const wordBtn   = document.getElementById('cr-download-word-btn');
-  const dlStatus  = document.getElementById('cr-download-status');
   if (data.excel_file) {
     excelBtn.disabled = false;
     excelBtn.style.opacity = '1';
     excelBtn.style.cursor  = 'pointer';
+  } else if (data.excel_error) {
+    excelBtn.title = data.excel_error;
   }
   if (data.word_file) {
     wordBtn.disabled = false;
     wordBtn.style.opacity = '1';
     wordBtn.style.cursor  = 'pointer';
-  }
-  if (data.excel_file && data.word_file) {
-    dlStatus.textContent = 'Ready to download';
-    dlStatus.style.color = '#15803d';
-  } else if (data.excel_file || data.word_file) {
-    dlStatus.textContent = 'Partial — one file ready';
-    dlStatus.style.color = '#b45309';
-  } else {
-    const err = data.excel_error || data.word_error || 'unknown error';
-    dlStatus.textContent = 'Generation failed: ' + err;
-    dlStatus.style.color = '#b91c1c';
-    dlStatus.title = [data.excel_error, data.word_error].filter(Boolean).join(' | ');
+  } else if (data.word_error) {
+    wordBtn.title = data.word_error;
   }
 }
 
@@ -5390,7 +5632,7 @@ function crTriggerSuite() {
     tests: testCases.length,
     passed: 0, failed: 0, blocked: 0, pass_rate_pct: 0,
     status: 'Running',
-    date: now.toLocaleDateString('en-US', { month: 'short', day: '2-digit', year: 'numeric' }),
+    date: fmtDate(now),
     start_time: now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' }),
     end_time: '—',
     test_results: testCases.map(tc => ({ tc_id: tc.tc_id, tc_name: tc.tc_name, module: tc.module, result: 'pending' })),
@@ -5564,8 +5806,6 @@ function crReset() {
     const b = document.getElementById(id);
     b.disabled = true; b.style.opacity = '.5'; b.style.cursor = 'not-allowed';
   });
-  const dlStatus = document.getElementById('cr-download-status');
-  if (dlStatus) { dlStatus.textContent = 'Generating files\u2026'; dlStatus.style.color = '#94a3b8'; }
   ['cr-results-state','cr-error-state','cr-progress-state'].forEach(id =>
     document.getElementById(id).classList.add('hidden'));
   document.getElementById('cr-idle-state').classList.remove('hidden');
@@ -5967,7 +6207,7 @@ function _fddRenderApprovalGate(result) {
 
   if (approved) {
     el.innerHTML = `<div style="background:#dcfce7;color:#166534;padding:10px 14px;border-radius:4px;font-size:13px;margin:12px 0">
-      &#10003; Approved by ${escapeHtml(result.approved_by || 'SME')} on ${escapeHtml((result.approved_at || '').slice(0,10))}
+      &#10003; Approved by ${escapeHtml(result.approved_by || 'SME')} on ${fmtDate(result.approved_at)}
       ${result.approval_notes ? ' — ' + escapeHtml(result.approval_notes) : ''}
     </div>`;
     return;
@@ -6564,7 +6804,7 @@ async function estExport() {
     a.href = url; a.download = `Oracle_Test_Estimation_${new Date().toISOString().slice(0,10)}.xlsx`;
     a.click(); URL.revokeObjectURL(url);
   } catch (err) { alert('Export failed: ' + err.message); }
-  finally { if (btn) { btn.disabled = false; btn.textContent = '\u{1F4E5} Download Excel'; } }
+  finally { if (btn) { btn.disabled = false; btn.textContent = '\u{1F4E5}'; } }
 }
 
 function _estShowState(state) {
@@ -6681,7 +6921,7 @@ function _cpShowWelcome() {
       <div class="copilot-welcome-icon">
         <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
       </div>
-      <div class="copilot-welcome-title">Oracle Fusion AI Copilot</div>
+      <div class="copilot-welcome-title">BeanBot — Oracle Fusion Copilot</div>
       <p class="copilot-welcome-sub">Ask anything about Oracle Fusion — navigation, setup, configuration, best practices, or troubleshooting.</p>
       <div class="copilot-starter-prompts">
         <button class="copilot-starter" onclick="copilotSendStarter('How do I navigate to Payables in Redwood UI?')">How do I navigate to Payables in Redwood UI?</button>
@@ -6903,7 +7143,7 @@ function _cpAppendAssistantMsg(text, sources, messageId, meta, suggestions) {
     : '';
 
   div.innerHTML = `
-    <div class="cp-msg-avatar">AI</div>
+    <div class="cp-msg-avatar" title="BeanBot">BB</div>
     <div class="cp-msg-body">
       <div class="cp-msg-bubble">${_cpRenderMarkdown(text)}</div>
       ${srcChips}
@@ -6957,7 +7197,7 @@ function _cpShowTyping() {
   div.className = 'cp-msg assistant';
   div.id = id;
   div.innerHTML = `
-    <div class="cp-msg-avatar">AI</div>
+    <div class="cp-msg-avatar" title="BeanBot">BB</div>
     <div class="cp-msg-body"><div class="cp-typing"><span></span><span></span><span></span></div></div>`;
   container.appendChild(div);
   container.scrollTop = container.scrollHeight;
@@ -7269,7 +7509,7 @@ function _tcAppendAssistantMsg(text, payload, messageId) {
   }
 
   div.innerHTML = `
-    <div class="cp-msg-avatar">AI</div>
+    <div class="cp-msg-avatar" title="BeanBot">BB</div>
     <div class="cp-msg-body">
       <div class="cp-msg-bubble">${_cpRenderMarkdown(text)}</div>
       ${extra}
@@ -7299,7 +7539,7 @@ function _tcRenderTestCaseTable(payload) {
     </div>`).join('');
   return `<div class="tc-case-table">
     <div class="tc-case-table-head">${tcs.length} test case${tcs.length === 1 ? '' : 's'} generated
-      <span class="tc-export-link" onclick="testChatExport('xlsx')">Export as Excel →</span>
+      <span class="tc-export-link" onclick="testChatExport('xlsx')" title="Export as Excel" aria-label="Export as Excel">&#128229;</span>
     </div>
     ${rows}
   </div>`;
@@ -7327,7 +7567,7 @@ function _tcShowTyping() {
   div.className = 'cp-msg assistant';
   div.id = id;
   div.innerHTML = `
-    <div class="cp-msg-avatar">AI</div>
+    <div class="cp-msg-avatar" title="BeanBot">BB</div>
     <div class="cp-msg-body"><div class="cp-typing"><span></span><span></span><span></span></div></div>`;
   container.appendChild(div);
   container.scrollTop = container.scrollHeight;
@@ -7408,7 +7648,7 @@ async function copilotAdminRefreshStats() {
     _cpSet('cp-stat-running',  stats.ingestion_running ? '🔄 Running' : '✅ Idle');
     if (stats.last_ingestion) {
       const d = new Date(stats.last_ingestion * 1000);
-      _cpSet('cp-stat-last-run', d.toLocaleDateString() + ' ' + d.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}));
+      _cpSet('cp-stat-last-run', fmtDate(d) + ' ' + d.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}));
     } else {
       _cpSet('cp-stat-last-run', 'Never');
     }
@@ -7475,7 +7715,7 @@ async function copilotAdminLoadSources() {
         <td>${s.status === 'ingested'
           ? '<span class="cp-badge-ok">Ingested</span>'
           : `<span class="cp-badge-fail">${_cpEsc(s.status || '—')}</span>`}</td>
-        <td>${s.ingested_at ? new Date(s.ingested_at * 1000).toLocaleDateString() : '—'}</td>
+        <td>${fmtDate(s.ingested_at) || '—'}</td>
       </tr>`).join('')}</tbody>
     </table>`;
   } catch (e) {
@@ -7782,12 +8022,12 @@ async function _automationRenderEnvironmentReadiness(projectId) {
         return `<div class="assurance-blocker-item"><span>&#9888;</span><div><strong>${escapeHtml(p.name)} not yet approved</strong><span>Active but never explicitly approved — runs here record an attempt, not verified evidence, until an owner approves it.</span></div></div>`;
       }
       if (p.approval_expires_at && p.approval_expires_at < now) {
-        return `<div class="assurance-blocker-item"><span>&#9888;</span><div><strong>${escapeHtml(p.name)} approval expired</strong><span>Approval lapsed on ${new Date(p.approval_expires_at * 1000).toLocaleDateString()} — re-approve before new runs here can count as verified evidence.</span></div></div>`;
+        return `<div class="assurance-blocker-item"><span>&#9888;</span><div><strong>${escapeHtml(p.name)} approval expired</strong><span>Approval lapsed on ${fmtDate(p.approval_expires_at)} — re-approve before new runs here can count as verified evidence.</span></div></div>`;
       }
       if (p.approval_expires_at) {
         const daysLeft = Math.round((p.approval_expires_at - now) / 86400);
         if (daysLeft <= 14) {
-          return `<div class="assurance-blocker-item"><span>&#9888;</span><div><strong>${escapeHtml(p.name)} approval expires in ${daysLeft} day${daysLeft === 1 ? '' : 's'}</strong><span>Plan re-approval before ${new Date(p.approval_expires_at * 1000).toLocaleDateString()} or verified-evidence runs will stop being possible here.</span></div></div>`;
+          return `<div class="assurance-blocker-item"><span>&#9888;</span><div><strong>${escapeHtml(p.name)} approval expires in ${daysLeft} day${daysLeft === 1 ? '' : 's'}</strong><span>Plan re-approval before ${fmtDate(p.approval_expires_at)} or verified-evidence runs will stop being possible here.</span></div></div>`;
         }
       }
       return `<div class="assurance-ok-item"><span>&#10003;</span><strong>${escapeHtml(p.name)}</strong><span>Active &amp; approved &middot; ${escapeHtml(p.allowed_adapter || 'no adapter set')}</span></div>`;
@@ -7844,7 +8084,7 @@ async function _buildRealAutomationData(projectId) {
     project: project.name || '—',
     environment: pres.environment || 'UAT',
     current_release: pres.release || '—',
-    last_execution: lastRun ? new Date(lastRun.executed_at * 1000).toLocaleString() : 'No runs yet',
+    last_execution: lastRun ? `${fmtDate(lastRun.executed_at)}, ${new Date(lastRun.executed_at * 1000).toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'})}` : 'No runs yet',
     health: failed > 0 ? 'Attention Needed' : 'Regression Ready',
   };
   const kpis = {
@@ -7858,7 +8098,7 @@ async function _buildRealAutomationData(projectId) {
   const repo = cases.map(c => ({
     test_id: c.tc_id || c.tc_entity_id, name: c.name, module: c.module || '—',
     process: c.requirement_id || '—', type: c.test_type || '—',
-    status: c.automation_status, last_execution: c.last_executed ? new Date(c.last_executed * 1000).toLocaleDateString() : '—',
+    status: c.automation_status, last_execution: fmtDate(c.last_executed) || '—',
     last_result: c.latest_result === 'pass' ? 'Passed' : c.latest_result === 'fail' ? 'Failed' : c.latest_result === 'blocked' ? 'Blocked' : 'Not Run',
     release_coverage: pres.release || '—',
   }));
@@ -7902,7 +8142,7 @@ async function _buildRealAutomationData(projectId) {
       tests, passed, failed, blocked,
       pass_rate_pct: tests ? Math.round((passed / tests) * 100) : 0,
       status: failed > 0 ? 'Failed' : blocked > 0 ? 'Blocked' : 'Completed',
-      date: new Date(latest.executed_at * 1000).toLocaleDateString(),
+      date: fmtDate(latest.executed_at),
       // Raw epoch seconds — sorting must never re-parse a toLocaleString()
       // output (locale-ambiguous MM/DD vs DD/MM formatting silently breaks
       // chronological order; that's what put the oldest baseline run first).
@@ -7986,10 +8226,11 @@ function automationRefresh() {
           </div>
         </div>`;
       }
+      const healthPill = summary.health === 'Regression Ready' ? 'pd-pill-pass' : 'pd-pill-blocked';
       return `
       <div>
         <div style="font-size:10px;font-weight:700;color:#7a7572;text-transform:uppercase;letter-spacing:.05em">Status</div>
-        <div style="margin-top:4px"><span class="pd-pill pd-pill-pass">${_esc(summary.health)}</span></div>
+        <div style="margin-top:4px"><span class="pd-pill ${healthPill}">${_esc(summary.health)}</span></div>
       </div>`;
     };
     summaryBar.innerHTML = [
@@ -8041,7 +8282,7 @@ function automationRefresh() {
 const _AUTO_CHART_COLORS = {
   automated: '#15803d',
   ready:     '#b45309',
-  manual:    '#5b6472',
+  manual:    '#9ca3af',
   pass:      '#15803d',
   fail:      'var(--ib-red)',
   blocked:   '#b45309',
@@ -8108,11 +8349,12 @@ function _passRateLineChart(trend) {
      <text x="${p.x.toFixed(1)}" y="${(p.y - 10).toFixed(1)}" text-anchor="middle" class="ac-line-value">${p.pct}%</text>`
   ).join('');
 
-  const xLabels = points.map(p =>
-    `<text x="${p.x.toFixed(1)}" y="${H - 10}" text-anchor="middle" class="ac-line-axis">${_esc(p.r.date)}</text>`
-  ).join('');
+  const xLabels = points.map((p, i) => {
+    const anchor = i === 0 ? 'start' : (i === points.length - 1 ? 'end' : 'middle');
+    return `<text x="${p.x.toFixed(1)}" y="${H - 10}" text-anchor="${anchor}" class="ac-line-axis">${_esc(p.r.date)}</text>`;
+  }).join('');
 
-  return `<svg class="ac-line-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Pass rate trend across recent runs">
+  return `<svg class="ac-line-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Pass percentage trend across recent runs">
     ${gridLines}
     <path d="${areaPath}" fill="var(--ib-red-soft)" opacity="0.18" stroke="none"></path>
     <path d="${linePath}" fill="none" stroke="var(--ib-red)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"></path>
@@ -8171,10 +8413,10 @@ function _automationRenderCharts() {
     panel('Last execution',
           last ? (last.run_id + ' \u00b7 ' + last.date) : 'No completed run on record',
           last
-            ? `<div class="ac-donut-wrap">${_donutSvg(outcome, last.pass_rate_pct + '%', 'pass rate')}
+            ? `<div class="ac-donut-wrap">${_donutSvg(outcome, last.pass_rate_pct + '%', 'passed')}
                  ${_chartLegend(outcome)}</div>`
             : `<div class="ac-empty">Nothing has been executed for this project yet.</div>`) +
-    panel('Pass rate trend',
+    panel('Execution trend',
           trend.length >= 2 ? ('Last ' + trend.length + ' completed runs, oldest first') : 'Needs at least two completed runs',
           bars);
 }
@@ -8218,7 +8460,7 @@ function _automationRenderSuitesList() {
     <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 8px;border-bottom:1px solid var(--ib-border);gap:12px">
       <div style="min-width:0;flex:1">
         <div>${nameHtml} ${_automationEvidenceBadge(s.execution_evidence)}</div>
-        <div style="font-size:12px;color:var(--ib-text-2)">${escapeHtml(s.description || '')} &middot; ${s.test_count} test${s.test_count === 1 ? '' : 's'} &middot; Last result: ${escapeHtml(lastResult)}</div>
+        <div style="font-size:12px;color:var(--ib-text-2)">${s.test_count} test${s.test_count === 1 ? '' : 's'} &middot; ${escapeHtml(lastResult)}</div>
       </div>
       <button class="btn-primary" style="flex-shrink:0" onclick="_automationRunSuiteReal('${s.id}')">Run Suite</button>
     </div>`;
@@ -8312,7 +8554,7 @@ function _automationRenderInspectorOverview() {
       ${row('Test count', s.test_count)}
       ${row('Last result', lastResult)}
       ${row('Last run', s.last_run ? new Date(s.last_run * 1000).toLocaleString() : '—')}
-      ${row('Created', s.created_at ? new Date(s.created_at * 1000).toLocaleDateString() : '—')}
+      ${row('Created', fmtDate(s.created_at) || '—')}
     </div>
     <div style="margin-top:14px">${_automationEvidenceBadge(s.execution_evidence)}</div>`;
 }
@@ -8414,7 +8656,7 @@ function _automationRenderInspectorHistory() {
     </tr>`).join('');
   el.innerHTML = `
     <table class="tc-steps-table" style="width:100%">
-      <thead><tr><th>Started</th><th>Passed</th><th>Failed</th><th>Blocked</th><th>Total</th><th>Pass rate</th></tr></thead>
+      <thead><tr><th>Started</th><th>Passed</th><th>Failed</th><th>Blocked</th><th>Total</th><th>Pass %</th></tr></thead>
       <tbody>${rows}</tbody>
     </table>`;
 }
@@ -8486,7 +8728,7 @@ function _automationRenderInspectorTrend() {
     return `<div class="assurance-trend-bar${pct === 0 ? ' is-zero' : ''}" style="height:${Math.max(pct, 4)}%" title="${new Date(p.started_at * 1000).toLocaleString()}: ${pct}% pass (${p.passed}/${p.total})"></div>`;
   }).join('');
   el.innerHTML = `
-    <p style="font-size:12.5px;color:var(--ib-text-2);margin:0 0 4px">Pass rate across this suite's last ${t.points.length} runs, oldest to newest. Hover a bar for details.</p>
+    <p style="font-size:12.5px;color:var(--ib-text-2);margin:0 0 4px">Pass percentage across this suite's last ${t.points.length} runs, oldest to newest. Hover a bar for details.</p>
     <div class="assurance-trend-bars">${bars}</div>`;
 }
 
@@ -8568,6 +8810,8 @@ function automationTabSelect(tab) {
     document.getElementById(`automation-tab-${t}`)?.classList.toggle('active', t === tab);
     document.getElementById(`automation-panel-${t}`)?.classList.toggle('hidden', t !== tab);
   });
+  _currentAutomationTab = tab;
+  if (_currentPage === 'automation') _syncUrl();
 }
 
 function _automationPopulateRepoFilters() {
@@ -8694,7 +8938,7 @@ function _automationRenderRegressionSummary() {
         <div>Passed: <strong>${rel.passed.toLocaleString()}</strong></div>
         <div>Failed: <strong>${rel.failed.toLocaleString()}</strong></div>
         <div>Blocked: <strong>${rel.blocked.toLocaleString()}</strong></div>
-        <div>Pass Rate: <strong>${rel.pass_rate_pct}%</strong></div>
+        <div>Passed: <strong>${rel.pass_rate_pct}%</strong></div>
       </div>
     </div>`;
   el.innerHTML = releaseBlock('26B', s.release_26b) + releaseBlock('26C', s.release_26c) + `
@@ -8925,9 +9169,9 @@ function automationRunSimulate() {
       _automationToast('Regression automation initiated successfully.', `${info.label} — ${info.testCount.toLocaleString()} tests queued.`);
 
       _automationExtraRuns.unshift({
-        run_id: runId, release: '26C', environment: 'Test', scope: info.label,
+        run_id: runId, release: '26C', environment: 'UAT', scope: info.label,
         tests: info.testCount, passed: 0, failed: 0, blocked: 0, pass_rate_pct: 0,
-        status: 'Running', date: now.toLocaleDateString('en-US', { month: 'short', day: '2-digit', year: 'numeric' }),
+        status: 'Running', date: fmtDate(now),
         start_time: fmt(now), end_time: '—',
         notes: `Executing ${info.testCount.toLocaleString()} tests. A detailed report will be shared via Slack and email once the run completes.`,
       });
@@ -8962,6 +9206,7 @@ async function iaLoadReleaseAssurance() {
     } catch (e) { console.error('[release-assurance]', e); }
   }
   if (!projectId) { card.classList.add('hidden'); return; }
+  window._iaAssuranceProjectId = projectId;
 
   card.classList.remove('hidden');
   const body = document.getElementById('ia-release-assurance-body');
@@ -8972,6 +9217,7 @@ async function iaLoadReleaseAssurance() {
     const d = await res.json();
     // Cached so switching steps re-renders from data already in hand instead
     // of re-fetching the whole assurance payload on every click.
+    window._iaAssuranceData = d;
     window._iaRenderAssurance = () => { body.innerHTML = _iaRenderCycleStages(d); };
     window._iaRenderAssurance();
   } catch (e) {
@@ -9040,6 +9286,54 @@ function iaStartWorkbookRun() {
   if (wb) iaQuickAnalyzeWorkbook(wb.url, wb.file);
 }
 
+// Opens the project's last saved workbook review on the Config Review results
+// page, scrolled to its high-risk decisions. A review run before results were
+// saved is re-run once from the same preloaded workbook (the engine is
+// deterministic), which saves it for next time.
+async function iaOpenConfigReview() {
+  const projectId = window._iaAssuranceProjectId;
+  if (!projectId) { navigateTo('config'); return; }
+  _doNavigate('config-results');
+  document.getElementById('cr-results-state').classList.add('hidden');
+  document.getElementById('cr-error-state').classList.add('hidden');
+  document.getElementById('cr-progress-state').classList.remove('hidden');
+  _crSetProgress(40, 'Opening the latest workbook review...');
+  const show = (data) => {
+    _crResult = data;
+    _crSetProgress(100, 'Complete');
+    _crShowResults(data, 0);
+    const t = document.getElementById('cr-results-time');
+    if (t && data.reviewed_at) t.textContent = fmtDate(data.reviewed_at);
+    const hr = document.getElementById('cr-highrisk-box');
+    if (hr && !hr.classList.contains('hidden')) setTimeout(() => hr.scrollIntoView({ behavior: 'smooth', block: 'start' }), 120);
+  };
+  try {
+    const res = await _apiFetch(`/api/copilot/projects/${projectId}/config-workbook-review/latest`);
+    if (res.ok) { show(await res.json()); return; }
+    if (res.status !== 404) throw new Error(`Could not open the workbook review (${res.status})`);
+
+    const summary = (window._iaAssuranceData || {}).config_review || {};
+    const wb = _IA_WORKBOOKS.find(w => w.file === summary.filename);
+    if (!wb) {
+      _crShowError('This workbook review was run before results were saved. Upload the workbook again to see its decisions.');
+      return;
+    }
+    _crSetProgress(65, `Reopening ${wb.name}...`);
+    const blob = await (await fetch(wb.url)).blob();
+    const form = new FormData();
+    form.append('file', new File([blob], wb.file, { type: blob.type }));
+    if (summary.oracle_release) form.append('oracle_release', summary.oracle_release);
+    form.append('generate_tests', 'true');
+    form.append('project_id', String(projectId));
+    const rerun = await _apiFetch('/api/review-config', { method: 'POST', body: form });
+    const data = await rerun.json();
+    if (!rerun.ok || !data.success) throw new Error(data.detail || 'Review failed.');
+    show({ ...data, reviewed_at: Date.now() / 1000 });
+  } catch (e) {
+    _crShowError(e.message || 'Could not open the workbook review.');
+  }
+}
+
 function _iaRenderCycleStages(d) {
   const ia   = d.impact_analysis || {};
   const cr   = d.config_review   || {};
@@ -9094,36 +9388,37 @@ function _iaRenderCycleStages(d) {
   const heroIcon = { fail: RA_I.alert, pass: RA_I.check, blocked: RA_I.clock, neutral: RA_I.clock }[verdict.tone];
 
   // The three real signals behind the verdict, one line each.
+  // Each reason opens the record behind it, same targets as the tiles below.
+  const OPEN_CONFIG = `iaOpenConfigReview()`;
+  const OPEN_RUNS = `navigateTo('automation');automationInit()`;
   const reasons = [];
   reasons.push(ia.available
-    ? { bad: iaBad, text: `${plural(n, 'module')} impacted, ${(risk || 'unrated').toLowerCase()} overall risk` }
+    ? { bad: iaBad, text: `${plural(n, 'module')} impacted, ${(risk || 'unrated').toLowerCase()} overall risk`, go: jobId ? `iaDetailInit('${jobId}')` : '' }
     : { bad: null, text: 'Impact analysis not run yet' });
   reasons.push(cr.available
-    ? { bad: crBad, text: crOpen ? `${plural(crOpen, 'high-risk configuration decision')} still open` : 'No open high-risk configuration decisions' }
+    ? { bad: crBad, text: crOpen ? `${plural(crOpen, 'high-risk configuration decision')} still open` : 'No open high-risk configuration decisions', go: OPEN_CONFIG }
     : { bad: null, text: 'Configuration workbook not cross-checked yet' });
   reasons.push(latest
-    ? { bad: runBad, text: runBad ? `${plural(latest.failed, 'test')} failed in the ${latestLabel.toLowerCase()}` : `${latestLabel} passed ${latest.pass_rate_pct}% of ${latest.executed} tests` }
+    ? { bad: runBad, text: runBad ? `${plural(latest.failed, 'test')} failed in the ${latestLabel.toLowerCase()}` : `${latestLabel} passed ${latest.pass_rate_pct}% of ${latest.executed} tests`, go: OPEN_RUNS }
     : { bad: null, text: 'No regression run recorded for this release yet' });
   const reasonHtml = reasons.map(r => `
     <li class="ra-reason ${r.bad === null ? 'is-idle' : (r.bad ? 'is-bad' : 'is-ok')}">
-      <span class="ra-reason-dot"></span>${escapeHtml(r.text)}</li>`).join('');
+      <span class="ra-reason-dot"></span>${r.go
+        ? `<button type="button" class="ra-reason-link" onclick="${r.go}">${escapeHtml(r.text)}</button>`
+        : escapeHtml(r.text)}</li>`).join('');
 
   const hero = `
     <div class="ra-hero ra-hero-${verdict.tone}">
       <div class="ra-hero-icon">${heroIcon}</div>
       <div class="ra-hero-body">
-        <div class="ra-hero-eyebrow">Release Assurance &middot; Oracle ${escapeHtml(release)}</div>
+        <div class="ra-hero-eyebrow">Release Intelligence &middot; Oracle ${escapeHtml(release)}</div>
         <div class="ra-hero-title">${escapeHtml(verdict.title)}</div>
         <ul class="ra-hero-reasons">${reasonHtml}</ul>
       </div>
       <div class="ra-hero-side">
-        <div class="ra-hero-chips">
-          <span class="pd-chip"><span class="pd-chip-k">Go live</span>${d.go_live_date ? escapeHtml(d.go_live_date) : 'Not set'}</span>
-          ${ia.analysis_date ? `<span class="pd-chip"><span class="pd-chip-k">Analysed</span>${escapeHtml(String(ia.analysis_date).slice(0, 10))}</span>` : ''}
-        </div>
         <div class="ra-hero-actions">
           <button class="btn-outline" onclick="whatsNewOpen('${relArg}')">What's New in ${escapeHtml(release)}</button>
-          ${jobId ? `<button class="btn-primary" onclick="iaDetailInit('${jobId}')">Open full analysis &rarr;</button>` : ''}
+          ${jobId ? `<button class="btn-primary" onclick="iaDetailInit('${jobId}')">View analysis &rarr;</button>` : ''}
         </div>
       </div>
     </div>`;
@@ -9141,7 +9436,7 @@ function _iaRenderCycleStages(d) {
       onClick: jobId ? `iaDetailInit('${jobId}')` : SCROLL_QUICKSTART,
     }),
     _pdKpiCard({
-      tone: latest ? (runBad ? (latest.pass_rate_pct >= 90 ? 'amber' : 'red') : (latest.blocked ? 'amber' : 'green')) : 'neutral', icon: RA_I.play, label: 'Last run pass rate',
+      tone: latest ? (runBad ? (latest.pass_rate_pct >= 90 ? 'amber' : 'red') : (latest.blocked ? 'amber' : 'green')) : 'neutral', icon: RA_I.play, label: 'Last run result',
       value: latest ? `${latest.pass_rate_pct}%` : '—',
       sub: latest ? `${latestLabel}: ${latest.passed} of ${latest.executed} passed` : 'No regression run recorded yet',
       pct: latest ? latest.pass_rate_pct : null,
@@ -9151,10 +9446,10 @@ function _iaRenderCycleStages(d) {
       tone: cr.available ? (crBad ? 'amber' : 'green') : 'neutral', icon: RA_I.book, label: 'Config book',
       value: cr.available ? `${cr.completeness_score || 0}%` : '—',
       sub: cr.available
-        ? (crOpen ? `complete · ${plural(crOpen, 'high-risk decision')} open` : 'complete · no open high-risk decisions')
+        ? (crOpen ? `of configuration items reviewed · ${plural(crOpen, 'high-risk decision')} open` : 'of configuration items reviewed · no open high-risk decisions')
         : 'Not cross-checked against this release yet',
       pct: cr.available ? (cr.completeness_score || 0) : null,
-      onClick: cr.available ? `navigateTo('config')` : SCROLL_QUICKSTART,
+      onClick: cr.available ? OPEN_CONFIG : SCROLL_QUICKSTART,
     }),
     _pdKpiCard({
       tone: ia.opt_in_count != null ? 'violet' : 'neutral', icon: RA_I.toggle, label: 'Opt-in changes',
@@ -9162,7 +9457,9 @@ function _iaRenderCycleStages(d) {
       sub: ia.opt_in_count != null
         ? `your team chooses whether to switch on${ia.ai_capabilities_count ? ` · ${ia.ai_capabilities_count} AI capabilities` : ''}`
         : 'Shown once an impact analysis has run',
-      onClick: `whatsNewOpen('${relArg}')`,
+      // The count comes from the linked analysis, so the click opens that
+      // analysis's opt-in list. What's New is Oracle's catalogue, a different list.
+      onClick: jobId ? `iaDetailInit('${jobId}',{tab:'optin'})` : `whatsNewOpen('${relArg}')`,
     }),
   ].join('');
 
@@ -9219,57 +9516,16 @@ function _iaRenderCycleStages(d) {
       'No impact analysis linked to this project yet', ctaBtn('Start an analysis', SCROLL_QUICKSTART));
   }
 
-  let configCard;
-  if (cr.available) {
-    const complete = cr.completeness_score || 0;
-    const segs = [
-      { label: 'Complete', value: complete, color: 'var(--hd-blue)' },
-      { label: 'Remaining', value: Math.max(0, 100 - complete), color: 'var(--hd-track)' },
-    ];
-    configCard = `
-      <div class="pd-dc ra-card">
-        <div class="pd-dc-head"><div class="pd-dc-title">Config book</div>
-          <div class="pd-dc-subtitle" title="${escapeHtml(cr.filename || '')}">${escapeHtml(cr.filename || 'Latest workbook review')}</div></div>
-        <div class="pd-dc-body">
-          ${_buildDonutSvg(segs, { size: 124, stroke: 14, center: { value: complete + '%', caption: 'complete' } })}
-          <div class="pd-legend">
-            <div class="pd-legend-row"><span class="pd-legend-dot" style="background:${crOpen ? 'var(--hd-amber)' : 'var(--hd-green)'}"></span>
-              <span class="pd-legend-label">High-risk open</span><span class="pd-legend-value">${crOpen}</span><span class="pd-legend-pct"></span></div>
-            <div class="pd-legend-row"><span class="pd-legend-dot" style="background:var(--hd-neutral)"></span>
-              <span class="pd-legend-label">Missing fields</span><span class="pd-legend-value">${cr.missing_fields_count || 0}</span><span class="pd-legend-pct"></span></div>
-          </div>
-        </div>
-      </div>`;
-  } else {
-    configCard = emptyCard('Config book', 'Workbook cross-check against this release', 'complete',
-      'Not cross-checked yet', ctaBtn('Pick a workbook', SCROLL_QUICKSTART));
-  }
-
-  let runCard;
-  if (latest) {
-    const segs = [
-      { label: 'Passed',  value: latest.passed,  color: 'var(--hd-green)' },
-      { label: 'Failed',  value: latest.failed,  color: 'var(--hd-red)' },
-      { label: 'Blocked', value: latest.blocked, color: 'var(--hd-amber)' },
-    ];
-    const ranOn = latest.executed_at ? new Date(latest.executed_at * 1000).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' }) : '';
-    runCard = _pdDonutCard({
-      title: latestLabel, subtitle: `${latest.executed} tests executed${ranOn ? ` · ${ranOn}` : ''}${d.go_live_date ? '' : ' · no go live date set'}`,
-      segments: segs, center: { value: latest.pass_rate_pct + '%', caption: 'pass rate' },
-      onClick: `navigateTo('automation');automationInit()`,
-    }).replace('class="pd-dc', 'class="pd-dc ra-card');
-  } else {
-    const hasWindow = pre.available || post.available;
-    runCard = emptyCard('Last run', hasWindow ? 'Latest pre or post-release run' : 'Tracked once a go live date is set',
-      'no run', 'No execution recorded yet',
-      hasWindow ? ctaBtn('Open Automation', `navigateTo('automation');automationInit()`) : ctaBtn('Set a go live date', `navigateTo('projects')`));
-  }
-
+  // Config book and Last run used to also render as donut cards here,
+  // duplicating the "Config book"/"Last run result" KPI tiles above pixel
+  // for pixel (same percentage, same underlying number) — removed per
+  // product feedback (2026-10-06). "Where the impact lands" stays: it's the
+  // one chart here that isn't already a KPI tile number.
   const section1 = `
     <section class="ras-block ra-dash">
       ${hero}
       <div class="pd-kpi-row ra-kpis">${kpis}</div>
-      <div class="ra-charts">${impactCard}${configCard}${runCard}</div>
+      <div class="ra-charts ra-charts-single">${impactCard}</div>
       <div class="ra-footnote">Every figure here comes from a real recorded impact job, workbook review or execution run.</div>
     </section>`;
 
@@ -9295,11 +9551,10 @@ function _iaRenderCycleStages(d) {
       </span>
     </button>`;
 
-  const picked = choice === 'new' ? null : _IA_WORKBOOKS.find(w => w.id === choice);
   const cta = choice
     ? `<button class="btn-primary" onclick="iaStartWorkbookRun()">${choice === 'new'
         ? 'Choose a file and start &rarr;'
-        : `Cross-check ${escapeHtml(picked ? picked.name : '')} against ${escapeHtml(release)} &rarr;`}</button>`
+        : `Start cross-check &rarr;`}</button>`
     : `<button class="btn-primary" disabled>Select a workbook to continue</button>`;
 
   const section2 = `
@@ -9432,7 +9687,7 @@ function _whatsNewRender(data, filters) {
         ? '<span class="pd-pill pd-pill-blocked">Opt-in</span>'
         : '<span class="pd-pill pd-pill-neutral">Mandatory</span>';
       const aiTag = f.is_ai_related ? ' <span class="pd-pill pd-pill-pass">AI</span>' : '';
-      const change = escapeHtml(f.change_type || '—');
+      const change = f.change_type ? escapeHtml(f.change_type.charAt(0).toUpperCase() + f.change_type.slice(1)) : '—';
       const detailBits = [];
       detailBits.push(`<div><strong>Effort:</strong> ${dash(f.effort)}</div>`);
       detailBits.push(`<div><strong>How to enable:</strong> ${dash(f.how_to_enable)}</div>`);
@@ -9570,7 +9825,7 @@ function _automationRenderSuiteRunResults(suiteRunId, records) {
       ${stat('Tests', total)}${stat('Passed', passed)}${stat('Failed', failed)}${stat('Blocked', blocked)}
     </div>
     <div style="margin-bottom:16px">
-      <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px"><span style="font-weight:600">Pass Rate</span><span>${passRate}%</span></div>
+      <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px"><span style="font-weight:600">Passed</span><span>${passRate}%</span></div>
       <div class="progress-track"><div class="progress-fill" style="width:${passRate}%;background:#16a34a"></div></div>
     </div>
     <table class="data-table"><thead><tr><th>Test Case</th><th>Result</th><th>Notes</th></tr></thead><tbody>${rows}</tbody></table>`;
@@ -9990,7 +10245,7 @@ async function _taxCovPollJob(jobId, statusEl, siblingBtns) {
         ? ` — ${job.stats.review_queued} queued for SME review` : '';
       if (statusEl) {
         statusEl.innerHTML = `&#10003; ${n} generated${reviewNote} &middot; ` +
-          `<a href="/download/${jobId}?format=excel&token=${_authToken || ''}" class="dl-link" style="font-size:11px">&#128229; Download Excel</a>`;
+          `<a href="/download/${jobId}?format=excel&token=${_authToken || ''}" class="dl-link" style="font-size:11px" title="Download Excel" aria-label="Download Excel">&#128229;</a>`;
       }
       siblingBtns.forEach(b => b.disabled = false);
       return;
@@ -10348,7 +10603,7 @@ function _pdRenderList(projects) {
       <div style="display:flex;justify-content:space-between;align-items:center">
         <div>
           <div style="font-weight:600;font-size:14px">${escapeHtml(p.name)}</div>
-          <div style="font-size:12px;color:var(--ib-text-2)">${escapeHtml(p.client_name || 'No client')} ${p.go_live_date ? '&middot; Go live ' + escapeHtml(p.go_live_date) : ''}</div>
+          <div style="font-size:12px;color:var(--ib-text-2)">${escapeHtml(p.client_name || 'No client')} ${p.go_live_date ? '&middot; Go live ' + fmtDate(p.go_live_date) : ''}</div>
         </div>
         <span class="status-badge" style="text-transform:capitalize">${escapeHtml(p.status || 'active')}</span>
       </div>
@@ -10363,7 +10618,7 @@ function pdShowList() {
   window._pdCurrentProjectId = null;
 }
 
-async function pdOpenDetail(projectId) {
+async function pdOpenDetail(projectId, initialTab = 'health') {
   window._pdCurrentProjectId = projectId;
   document.getElementById('pd-list-view').classList.add('hidden');
   document.getElementById('pd-detail-view').classList.remove('hidden');
@@ -10393,30 +10648,29 @@ async function pdOpenDetail(projectId) {
       <div style="font-size:13px;color:var(--ib-text-2);line-height:1.7">
         <div><strong>Client:</strong> ${escapeHtml(project.client_name || '—')}</div>
         <div><strong>Modules in scope:</strong> ${escapeHtml(modules)}</div>
-        <div><strong>Go live date:</strong> ${escapeHtml(project.go_live_date || '—')}</div>
+        <div><strong>Go live date:</strong> ${fmtDate(project.go_live_date) || '—'}</div>
         <div><strong>Status:</strong> ${escapeHtml(project.status || 'active')}</div>
       </div>`;
   } catch (e) {
     metaEl.innerHTML = `<div style="color:#991b1b;font-size:13px;padding:8px">${escapeHtml(e.message)}</div>`;
   }
 
-  pdShowTab('health');  // always reset to the Health Dashboard when opening a project
+  pdShowTab(initialTab);  // reset to the requested tab when opening a project (default: Health Dashboard)
   await _pdLoadAttentionQueue(projectId);
   await _pdLoadExecutions(projectId);
   await _pdRenderCommandCenter(project);
 }
 
-// Project workspace tabs (Part D). Test Management / Run History / Analysis
-// History are project-scoped views folded in from the old top-level nav — they
-// already keyed off window._pdCurrentProjectId, so switching tabs just shows
-// the right panel and lazily loads it. Overview is always safe to show.
+// Project workspace tabs (Part D). Test Management / Run History are
+// project-scoped views folded in from the old top-level nav — they already
+// keyed off window._pdCurrentProjectId, so switching tabs just shows the
+// right panel and lazily loads it. Overview is always safe to show.
 function pdShowTab(tab) {
   const panels = {
     health:          'pd-detail-panel-health',
     overview:        'pd-detail-panel-overview',
     testmgmt:        'pd-detail-panel-testmgmt',
     runhistory:      'pd-detail-panel-runhistory',
-    analysishistory: 'pd-detail-panel-analysishistory',
     integrations:    'pd-detail-panel-integrations',
   };
   Object.values(panels).forEach(id => {
@@ -10432,53 +10686,92 @@ function pdShowTab(tab) {
 
   if (tab === 'testmgmt' && typeof tmLoad === 'function') tmLoad();
   else if (tab === 'runhistory' && typeof rhLoad === 'function') rhLoad();
-  else if (tab === 'analysishistory') ahLoad();
   else if (tab === 'integrations') igLoad();
+
+  _currentProjectTab = tab;
+  if (_currentPage === 'projects') _syncUrl();
 }
 
 // Integration Status Dashboard — GET /api/copilot/projects/{id}/integration-status
 let _igAll = [];
+let _igStatusFilter = 'all'; // 'all' | 'pass' | 'fail' — set by clicking a stat card
+let _igOpenDetail = null;    // id of the failing row whose detail is expanded, or null
 
 async function igLoad() {
   const projectId = window._pdCurrentProjectId;
   if (!projectId) return;
   const tbody = document.getElementById('ig-tbody');
-  if (tbody) tbody.innerHTML = '<tr><td colspan="5" style="padding:10px;color:var(--ib-text-2)">Loading…</td></tr>';
+  if (tbody) tbody.innerHTML = '<tr><td colspan="6" style="padding:10px;color:var(--ib-text-2)">Loading…</td></tr>';
   try {
     const res = await _apiFetch(`/api/copilot/projects/${projectId}/integration-status`);
     if (!res.ok) throw new Error('failed to load integration status');
     const data = await res.json();
     _igAll = data.integrations || [];
+    _igStatusFilter = 'all';
+    _igOpenDetail = null;
+    window._igProjectId = projectId;
 
     const bar = document.getElementById('ig-stats-bar');
     if (bar) {
       bar.innerHTML = [
-        { val: data.total,   lbl: 'Integrations', color: '#2563eb' },
-        { val: data.passing, lbl: 'Passing',       color: '#16a34a' },
-        { val: data.failing, lbl: 'Failing',        color: '#dc2626' },
-      ].map(s => `<div class="stat-card">
+        { val: data.total,   lbl: 'Integrations', color: '#2563eb', filter: 'all' },
+        { val: data.passing, lbl: 'Connected',     color: '#16a34a', filter: 'pass' },
+        { val: data.failing, lbl: 'Fail',          color: '#dc2626', filter: 'fail' },
+      ].map(s => `<div class="stat-card" style="cursor:pointer" onclick="igSetStatusFilter('${s.filter}')">
           <div class="stat-value" style="color:${s.color}">${s.val}</div>
           <div class="stat-label">${_esc(s.lbl)}</div>
         </div>`).join('');
     }
     const noteEl = document.getElementById('ig-note');
     if (noteEl) {
-      noteEl.textContent = `${data.grounded_count} documented touchpoints, ${data.modeled_count} modeled from the module registry — no live connectivity check runs yet.`;
+      noteEl.textContent = `${data.passing} of ${data.total} integrations connected.` +
+        (data.failing ? ` ${data.failing} need attention — see details below.` : '');
     }
     igApplyFilter();
   } catch (e) {
     console.error('[integration-status]', e);
-    if (tbody) tbody.innerHTML = '<tr><td colspan="5" style="padding:10px;color:var(--ib-red)">Failed to load integration status.</td></tr>';
+    if (tbody) tbody.innerHTML = '<tr><td colspan="6" style="padding:10px;color:var(--ib-red)">Failed to load integration status.</td></tr>';
   }
+}
+
+async function igCreateDefect(integrationId, btn) {
+  const projectId = window._igProjectId;
+  if (!projectId) return;
+  btn.disabled = true;
+  btn.textContent = 'Creating…';
+  try {
+    const res = await _apiFetch(`/api/copilot/projects/${projectId}/integration-status/${integrationId}/defect`, { method: 'POST' });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.detail || 'Failed to create defect');
+    const row = _igAll.find(i => i.id === integrationId);
+    if (row) row.defect = data;
+    igApplyFilter();
+  } catch (e) {
+    btn.disabled = false;
+    btn.textContent = '🪲 Create Defect';
+    alert('Could not create defect: ' + e.message);
+  }
+}
+
+function igSetStatusFilter(filter) {
+  _igStatusFilter = filter;
+  igApplyFilter();
+}
+
+function igToggleDetail(id) {
+  _igOpenDetail = _igOpenDetail === id ? null : id;
+  igApplyFilter();
 }
 
 function igApplyFilter() {
   const q = (document.getElementById('ig-search')?.value || '').toLowerCase();
-  const rows = q
+  let rows = q
     ? _igAll.filter(i => i.name.toLowerCase().includes(q) ||
                           (i.source_module || '').toLowerCase().includes(q) ||
                           (i.target_module || '').toLowerCase().includes(q))
     : _igAll;
+  if (_igStatusFilter === 'pass') rows = rows.filter(i => i.status !== 'fail');
+  else if (_igStatusFilter === 'fail') rows = rows.filter(i => i.status === 'fail');
 
   const countEl = document.getElementById('ig-count');
   if (countEl) countEl.textContent = `${rows.length} of ${_igAll.length} integrations`;
@@ -10486,101 +10779,52 @@ function igApplyFilter() {
   const tbody = document.getElementById('ig-tbody');
   if (!tbody) return;
   if (!rows.length) {
-    tbody.innerHTML = '<tr><td colspan="5" style="padding:10px;color:var(--ib-text-2)">No integrations match.</td></tr>';
+    tbody.innerHTML = '<tr><td colspan="6" style="padding:10px;color:var(--ib-text-2)">No integrations match.</td></tr>';
     return;
   }
-  tbody.innerHTML = rows.map(i => `
-    <tr>
+  tbody.innerHTML = rows.map(i => {
+    const statusBadge = i.status === 'fail'
+      ? '<span class="badge" style="background:#fee2e2;color:#991b1b;font-weight:600">&#10007; Fail</span>'
+      : '<span class="badge" style="background:#dcfce7;color:#166534;font-weight:600">&#10003; Connected</span>';
+
+    if (i.status !== 'fail') {
+      return `<tr>
+        <td>${_esc(i.name)}</td>
+        <td>${_esc(i.source_module || '—')}</td>
+        <td>${_esc(i.target_module || '—')}</td>
+        <td style="text-transform:capitalize">${_esc(i.direction || '')}</td>
+        <td>${statusBadge}</td>
+        <td>—</td>
+      </tr>`;
+    }
+
+    const actionCell = i.defect
+      ? `<span class="badge" style="background:#f3f4f6;color:#374151;font-weight:600" title="Filed ${new Date(i.defect.created_at * 1000).toLocaleString()}">${_esc(i.defect.defect_id)} filed</span>`
+      : `<button class="btn-outline" style="font-size:12px;padding:4px 10px" onclick="event.stopPropagation(); igCreateDefect('${i.id}', this)">🪲 Create Defect</button>`;
+
+    const isOpen = _igOpenDetail === i.id;
+    const rows2 = [`<tr style="cursor:pointer" onclick="igToggleDetail('${i.id}')">
       <td>${_esc(i.name)}</td>
       <td>${_esc(i.source_module || '—')}</td>
       <td>${_esc(i.target_module || '—')}</td>
       <td style="text-transform:capitalize">${_esc(i.direction || '')}</td>
-      <td>${i.grounded
-          ? '<span class="badge" style="background:#dcfce7;color:#166534;font-weight:600">&#10003; Pass</span>'
-          : '<span class="badge" style="background:#e0e7ff;color:#3730a3;font-weight:600" title="Modeled from the module registry — not yet independently confirmed">&#9679; Modeled</span>'}</td>
-    </tr>
-  `).join('');
-}
-
-// Analysis History (Part B) — durable per-project job list via the new
-// GET /api/copilot/projects/{id}/jobs route. Download links reuse the existing
-// /download/{job_id}?format=... route unchanged.
-const _AH_TYPE_LABELS = {
-  test_generation: 'Test Generation',
-  impact_analysis: 'Release Impact Analysis',
-  config_review:   'Config Review',
-  video_analysis:  'Video Analysis',
-  fdd:             'FDD Generation',
-};
-
-async function ahLoad() {
-  const projectId = window._pdCurrentProjectId;
-  const tbody = document.getElementById('ah-tbody');
-  const countEl = document.getElementById('ah-count');
-  if (!tbody) return;
-  if (!projectId) {
-    tbody.innerHTML = '<tr><td colspan="5" style="padding:10px;color:var(--ib-text-2)">Open a project to see its analysis history.</td></tr>';
-    return;
-  }
-  const jobType = document.getElementById('ah-filter-type')?.value || '';
-  tbody.innerHTML = '<tr><td colspan="5" style="padding:10px;color:var(--ib-text-2)">Loading…</td></tr>';
-  try {
-    // Fetch a wide window so analysis jobs aren't hidden under many execution
-    // rows before the client-side filter below runs (execution-heavy projects).
-    const params = new URLSearchParams({ limit: '500' });
-    if (jobType) params.set('job_type', jobType);
-    const res = await _apiFetch(`/api/copilot/projects/${projectId}/jobs?${params.toString()}`);
-    if (!res.ok) throw new Error(`Failed to load jobs (${res.status})`);
-    const data = await res.json();
-    // Analysis History is about document-analysis jobs (test generation,
-    // release/impact analysis, config review, video, FDD) — NOT the per-test
-    // automated/manual execution runs, which already have their own Run History
-    // tab. When no explicit type filter is set, hide those execution rows.
-    const _EXEC_TYPES = new Set(['automated_execution', 'manual_execution', 'execution']);
-    let jobs = data.jobs || [];
-    if (!jobType) jobs = jobs.filter(j => !_EXEC_TYPES.has(j.job_type));
-    if (countEl) countEl.textContent = `${jobs.length} analysis job${jobs.length === 1 ? '' : 's'}`;
-    if (!jobs.length) {
-      tbody.innerHTML = '<tr><td colspan="5" style="padding:10px;color:var(--ib-text-2)">No analyses recorded for this project yet.</td></tr>';
-      return;
+      <td>${statusBadge}</td>
+      <td>${actionCell}</td>
+    </tr>`];
+    if (isOpen) {
+      rows2.push(`<tr>
+        <td colspan="6" style="background:#fef2f2;padding:10px 14px">
+          <div style="display:flex;justify-content:flex-end">
+            <span class="file-remove" onclick="event.stopPropagation(); igToggleDetail('${i.id}')" title="Close" style="cursor:pointer">&#10005;</span>
+          </div>
+          <div style="font-size:12px"><strong>Reason:</strong> ${_esc(i.failure_reason || '')}</div>
+          <div style="font-size:12px;margin-top:4px;color:#3a3842"><strong>Analysis:</strong> ${_esc(i.detailed_analysis || '')}</div>
+          <div style="font-size:12px;margin-top:4px;color:#3a3842"><strong>Recommended action:</strong> ${_esc(i.recommended_action || '')}</div>
+        </td>
+      </tr>`);
     }
-    tbody.innerHTML = jobs.map(j => {
-      const when = j.created_at ? new Date(j.created_at * 1000).toLocaleString() : '—';
-      const type = _AH_TYPE_LABELS[j.job_type] || j.job_type || '—';
-      const rawStatus = j.status || '';
-      const statusLabel = rawStatus ? rawStatus.charAt(0).toUpperCase() + rawStatus.slice(1) : '—';
-      const isDone = rawStatus === 'completed' || rawStatus === 'complete';
-      const statusColor = isDone ? '#166534' : (rawStatus === 'failed' ? '#991b1b' : 'var(--ib-text-2)');
-      const stats = j.stats || {};
-      const summaryBits = [];
-      if (stats.total_test_cases != null) summaryBits.push(`${stats.total_test_cases} cases`);
-      if (stats.total_impacts != null) summaryBits.push(`${stats.total_impacts} impacts`);
-      if (j.message) summaryBits.push(escapeHtml(j.message));
-      const summary = summaryBits.length ? summaryBits.join(' · ') : '—';
-      // Same direct download-link pattern as the Job History page (token in
-      // the query string — the /download route accepts it).
-      const tok = _authToken || '';
-      const dl = [];
-      if (j.has_excel) dl.push(`<a href="/download/${j.job_id}?format=excel&token=${tok}" class="dl-link">Excel</a>`);
-      if (j.has_word)  dl.push(`<a href="/download/${j.job_id}?format=word&token=${tok}" class="dl-link">Word</a>`);
-      if (j.has_pdf)   dl.push(`<a href="/download/${j.job_id}?format=pdf&token=${tok}" class="dl-link">PDF</a>`);
-      if (j.has_json)  dl.push(`<a href="/download/${j.job_id}?format=json&token=${tok}" class="dl-link">JSON</a>`);
-      if (isDone && j.job_type === 'impact_analysis') {
-        _iaRegisterHistoryRow(j.job_id, j.stats || null, 'analysis-history');
-        dl.push(`<button class="btn-ghost ia-view-details-btn" data-job-id="${escapeHtml(j.job_id)}">View Details</button>`);
-      }
-      return `<tr>
-        <td style="white-space:nowrap">${escapeHtml(when)}</td>
-        <td>${escapeHtml(type)}</td>
-        <td style="color:${statusColor};font-weight:600">${escapeHtml(statusLabel)}</td>
-        <td>${summary}</td>
-        <td>${dl.join(' · ') || '<span style="color:var(--ib-text-2)">—</span>'}</td>
-      </tr>`;
-    }).join('');
-    _iaBindDelegatedClickOnce();
-  } catch (e) {
-    tbody.innerHTML = `<tr><td colspan="5" style="padding:10px;color:#991b1b">${escapeHtml(e.message)}</td></tr>`;
-  }
+    return rows2.join('');
+  }).join('');
 }
 
 // Command Center header/status/cards. Phase 7: the project's real test-case
@@ -10595,13 +10839,7 @@ async function _pdRenderCommandCenter(project) {
   const headerEl = document.getElementById('pd-cc-header');
 
   let total = 0, automated = 0, passed = 0, failed = 0, blocked = 0, notRun = 0;
-  let fddCount = 0, fddLatestAt = null;
-  const [tcRes, fddRes] = await Promise.all([
-    _apiFetch(`/api/copilot/projects/${project.id}/test-cases?limit=0`).catch(() => null),
-    // Reuses the existing per-project job history route — the "What You Can
-    // Do" FDD tile shows a real count instead of a static description.
-    _apiFetch(`/api/copilot/projects/${project.id}/jobs?job_type=fdd_generation&limit=50`).catch(() => null),
-  ]);
+  const tcRes = await _apiFetch(`/api/copilot/projects/${project.id}/test-cases?limit=0`).catch(() => null);
   try {
     if (tcRes && tcRes.ok) {
       const data = await tcRes.json();
@@ -10614,14 +10852,6 @@ async function _pdRenderCommandCenter(project) {
       notRun = agg.not_run || 0;
     }
   } catch (e) { /* stat tiles just show zeros — the page still renders */ }
-  try {
-    if (fddRes && fddRes.ok) {
-      const fddData = await fddRes.json();
-      const fddJobs = (fddData.jobs || []).filter(j => j.status === 'complete');
-      fddCount = fddJobs.length;
-      if (fddJobs.length) fddLatestAt = fddJobs[0].created_at; // newest first
-    }
-  } catch (e) { /* FDD tile just shows "not started" */ }
   const executed = total - notRun;
   const openAttention = window._pdAttentionCount || 0;
   const passRate = executed ? Math.round((passed / executed) * 100) : 0;
@@ -10636,7 +10866,7 @@ async function _pdRenderCommandCenter(project) {
   const readiness = total === 0 ? 'No tests yet'
     : (failed > 0 || blocked > 0 ? 'Failures Present'
       : (notRun > 0 ? 'In Progress' : 'Ready'));
-  if (typeof productShellSetEnvironment === 'function') productShellSetEnvironment(pres.environment);
+  if (typeof productShellSetEnvironment === 'function') productShellSetEnvironment(pres.environment, project.id);
 
   headerEl.innerHTML = `
     <div style="display:flex;flex-wrap:wrap;gap:24px;font-size:13px">
@@ -10650,15 +10880,10 @@ async function _pdRenderCommandCenter(project) {
 
   const automationCoveragePct = total ? Math.round((automated / total) * 100) : 0;
 
-  _pdRenderFeatureStrip({
-    total, automated, passed, executed, passRate, failed, openAttention, readiness,
-    fddCount, fddLatestAt, configReview: pres.latest_config_review || null,
-  });
   _pdRenderHealthDashboard(project.id, {
     automationCoveragePct, openAttention, release: pres.release || '',
     total, automated, passed, failed, blocked, notRun, passRate, readiness,
   });
-  if (typeof rcRenderWindowCard === 'function') rcRenderWindowCard(project.id);
 }
 
 // ── Project Health Dashboard ─────────────────────────────────────────────
@@ -10672,8 +10897,7 @@ async function _pdRenderCommandCenter(project) {
 // --hd-* palette scoped on .pd-health-dashboard in style.css so the same
 // markup renders correctly under both the InfoBeans and Opkey brand tokens.
 function _pdFmtDate(epoch) {
-  if (!epoch) return '—';
-  return new Date(epoch * 1000).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+  return fmtDate(epoch) || '—';
 }
 
 // Ring donut with a light track behind the data arcs and a two-line
@@ -10759,6 +10983,19 @@ function _pdDonutCard(o) {
     </div>`;
 }
 
+// A suite row's click destination — Automation Operations' own inspector
+// drawer for that exact suite, not just the generic suite list. Reuses
+// automationInit()/_automationSuitesById as-is (no parallel suite-lookup
+// built here): automationInit() awaits the real data fetch before this
+// function's continuation runs, so the id lookup below only ever races a
+// project that genuinely has no such suite, never a slow load.
+async function _pdSuiteRowOpen(suiteId) {
+  navigateTo('automation');
+  await automationInit();
+  const suite = _automationSuitesById[suiteId];
+  if (suite && typeof automationInspectorOpen === 'function') automationInspectorOpen(suite);
+}
+
 // Per-suite performance table. Status is derived only from real fields
 // (execution_evidence / last_result) — a suite that has never run says so.
 function _pdSuiteTable(suites) {
@@ -10789,9 +11026,9 @@ function _pdSuiteTable(suites) {
       if (!r) pill = '<span class="pd-pill pd-pill-neutral">Not run</span>';
       else if (r.failed > 0) pill = `<span class="pd-pill pd-pill-fail">${r.failed} failed</span>`;
       else if (r.blocked > 0) pill = `<span class="pd-pill pd-pill-blocked">${r.blocked} blocked</span>`;
-      else pill = '<span class="pd-pill pd-pill-pass">Passing</span>';
+      else pill = '<span class="pd-pill pd-pill-pass">Pass</span>';
       return `
-        <tr>
+        <tr class="pd-suite-row" onclick="_pdSuiteRowOpen(${s.id})" role="button" tabindex="0">
           <td><div class="pd-suite-name">${escapeHtml(s.name)}</div></td>
           <td class="pd-td-muted">${escapeHtml(s.scope_label || '—')}</td>
           <td class="pd-td-num">${s.test_count != null ? s.test_count : '—'}</td>
@@ -10807,7 +11044,7 @@ function _pdSuiteTable(suites) {
       <div class="pd-suite-table-wrap">
         <table class="data-table pd-suite-table">
           <thead><tr>
-            <th>Suite</th><th>Scope</th><th class="pd-td-num">Tests</th><th>Last Run</th><th style="min-width:160px">Last Result</th><th class="pd-td-num">Pass Rate</th><th>Status</th>
+            <th>Suite</th><th>Scope</th><th class="pd-td-num">Tests</th><th>Last Run</th><th style="min-width:160px">Last Result</th><th class="pd-td-num">Pass %</th><th>Status</th>
           </tr></thead>
           <tbody>${rows}</tbody>
         </table>
@@ -10879,7 +11116,7 @@ async function _pdRenderHealthDashboard(projectId, ctx) {
   const GOTO_OVERVIEW = `pdShowTab('overview')`;
 
   statsEl.innerHTML = [
-    _pdKpiCard({ tone: 'green', icon: I.pass, label: 'Overall Pass Rate',
+    _pdKpiCard({ tone: 'green', icon: I.pass, label: 'Overall Pass %',
       value: total ? `${ctx.passRate}%` : '—', pct: total ? ctx.passRate : null,
       sub: total ? `${ctx.passed} of ${executed} executed passed` : 'No test cases in this project yet',
       onClick: GOTO_AUTOMATION }),
@@ -10889,9 +11126,11 @@ async function _pdRenderHealthDashboard(projectId, ctx) {
       onClick: GOTO_TESTMGMT }),
     _pdKpiCard({ tone: 'violet', icon: I.link, label: 'Integration Health',
       value: integration ? `${integration.passing}/${integration.total}` : '—', pct: intPct,
-      sub: integration ? `${integration.grounded_count} documented · ${integration.modeled_count} modeled` : 'No integration scan available',
+      sub: integration ? (integration.failing
+          ? `${integration.failing} failing — see Integrations tab`
+          : `All ${integration.total} connected`) : 'No integration scan available',
       onClick: GOTO_INTEGRATIONS }),
-    _pdKpiCard({ tone: 'brand', icon: I.clock, label: 'Last Automation Run',
+    _pdKpiCard({ tone: lrPct == null ? 'brand' : (lr.failed > 0 ? 'red' : (lr.blocked > 0 ? 'amber' : 'green')), icon: I.clock, label: 'Last Automation Run',
       value: lastSuite ? _pdFmtDate(lastSuite.last_run) : '—', pct: lrPct,
       sub: lastSuite ? `${lastSuite.name}${lrPct != null ? ` · ${lrPct}% passed` : ''}` : 'No suite has been run yet',
       onClick: GOTO_AUTOMATION }),
@@ -10901,6 +11140,16 @@ async function _pdRenderHealthDashboard(projectId, ctx) {
       onClick: GOTO_OVERVIEW }),
   ].join('');
 
+  // Two charts only — the KPI row above already carries Automation Coverage
+  // and the Last Automation Run's own pass percentage as numbers, so a donut
+  // repeating either one was pure duplication. The remaining two cover
+  // distinct ground: the full test-case population (incl. untested work) and
+  // Oracle Fusion touchpoint health. Both centers use the SAME denominator
+  // (total) as their own legend percentages — the previous "Execution
+  // Status" donut centered on "% of executed" while its legend rows showed
+  // "% of total", so a project with untested work showed a 100% center next
+  // to a visible "Not Run" slice, reading as contradictory.
+  const execPct = total ? Math.round(((ctx.passed || 0) / total) * 100) : 0;
   chartsEl.innerHTML = [
     _pdDonutCard({
       title: 'Execution Status', subtitle: `All ${total} test cases in this project`,
@@ -10910,140 +11159,23 @@ async function _pdRenderHealthDashboard(projectId, ctx) {
         { label: 'Blocked', value: ctx.blocked || 0, color: 'var(--hd-amber)' },
         { label: 'Not Run', value: ctx.notRun || 0,  color: 'var(--hd-neutral)' },
       ] : [],
-      center: { value: `${ctx.passRate || 0}%`, caption: 'of executed' },
-      empty: 'No test cases in this project yet.',
-      onClick: GOTO_TESTMGMT,
-    }),
-    _pdDonutCard({
-      title: 'Last Run Result', subtitle: lastSuite ? `${lastSuite.name} · ${_pdFmtDate(lastSuite.last_run)}` : 'Most recent automation suite run',
-      segments: lr ? [
-        { label: 'Passed',  value: lr.passed || 0,  color: 'var(--hd-green)' },
-        { label: 'Failed',  value: lr.failed || 0,  color: 'var(--hd-red)' },
-        { label: 'Blocked', value: lr.blocked || 0, color: 'var(--hd-amber)' },
-      ] : [],
-      center: { value: lrPct != null ? `${lrPct}%` : '—', caption: 'passed' },
-      empty: 'No automation suite has been run yet.',
-      onClick: GOTO_AUTOMATION,
-    }),
-    _pdDonutCard({
-      title: 'Automation Coverage', subtitle: 'Automated vs. manual test cases',
-      segments: total ? [
-        { label: 'Automated', value: ctx.automated || 0,          color: 'var(--hd-blue)' },
-        { label: 'Manual',    value: total - (ctx.automated || 0), color: 'var(--hd-neutral)' },
-      ] : [],
-      center: { value: `${ctx.automationCoveragePct || 0}%`, caption: 'automated' },
+      center: { value: `${execPct}%`, caption: 'of all tests' },
       empty: 'No test cases in this project yet.',
       onClick: GOTO_TESTMGMT,
     }),
     _pdDonutCard({
       title: 'Integration Health', subtitle: integration ? `${integration.total} Oracle Fusion touchpoints` : 'Oracle Fusion integration touchpoints',
       segments: integration ? [
-        { label: 'Passing', value: integration.passing || 0, color: 'var(--hd-violet)' },
-        { label: 'Failing', value: integration.failing || 0, color: 'var(--hd-red)' },
+        { label: 'Pass', value: integration.passing || 0, color: 'var(--hd-violet)' },
+        { label: 'Fail', value: integration.failing || 0, color: 'var(--hd-red)' },
       ] : [],
-      center: { value: intPct != null ? `${intPct}%` : '—', caption: 'healthy' },
+      center: { value: intPct != null ? `${intPct}%` : '—', caption: 'connected' },
       empty: 'No integration scan available.',
       onClick: GOTO_INTEGRATIONS,
     }),
   ].join('');
 
   suitesEl.innerHTML = _pdSuiteTable(suites);
-}
-
-// "What You Can Do" strip (Phase 8, merged from the old separate Quick
-// Actions + Platform Capabilities sections). Redesigned (2026-09-28) from
-// static icon+description tiles into the same live status → click-through
-// pattern as the Release Window card (release-cycle.js): every tile now
-// carries a colored .pd-pill computed from this project's real data, never
-// a fixed description — a tile with nothing to show honestly says "Not
-// started"/"No data yet" rather than a generic capability blurb. Still pure
-// reuse: no new backend beyond the one extra /jobs?job_type=fdd_generation
-// call already made in _pdRenderCommandCenter — every tile opens an
-// existing page.
-function _pdRenderFeatureStrip(stats) {
-  const el = document.getElementById('pd-feature-strip');
-  if (!el) return;
-  const s = stats || {};
-  const fmtDate = (epochSeconds) => epochSeconds ? new Date(epochSeconds * 1000).toLocaleDateString() : null;
-
-  const tg = s.total
-    ? { tone: 'pass', label: 'Generated', metric: `${s.total} test case${s.total === 1 ? '' : 's'} generated for this project` }
-    : { tone: 'neutral', label: 'Not started', metric: 'Upload a requirement or design document to generate your first test cases.' };
-
-  const TM_TONE_BY_READINESS = { 'No tests yet': 'neutral', 'Failures Present': 'fail', 'In Progress': 'blocked', 'Ready': 'pass' };
-  const tm = s.total
-    ? { tone: TM_TONE_BY_READINESS[s.readiness] || 'neutral', label: s.readiness, metric: `${s.passed || 0}/${s.executed || 0} passed of ${s.total} total` }
-    : { tone: 'neutral', label: 'No tests yet', metric: 'No test cases to manage yet.' };
-
-  const auto = (!s.total || !s.automated)
-    ? { tone: 'neutral', label: 'Not automated', metric: s.total ? 'No test cases automated yet.' : 'No test cases to automate yet.' }
-    : (s.failed > 0
-      ? { tone: 'fail', label: 'Failures', metric: `${s.automated}/${s.total} automated · failures in the last run` }
-      : { tone: 'pass', label: 'Passing', metric: `${s.automated}/${s.total} automated · ${s.passRate}% pass rate` });
-
-  // Hidden by default (data-feature id below) — the pilot Release Window
-  // card already covers this project with real dates/status when
-  // ENABLE_RELEASE_CYCLE applies; rcRenderWindowCard's 404 fallback
-  // (release-cycle.js) un-hides this tile for every other project, so
-  // nothing loses its Release Assurance entry point.
-  const readinessMetric = s.failed > 0
-    ? `${s.failed} failing test case${s.failed === 1 ? '' : 's'} to resolve`
-    : (s.openAttention > 0 ? `${s.openAttention} item${s.openAttention === 1 ? '' : 's'} awaiting review` : 'No open issues');
-  const ra = s.total
-    ? {
-        tone: s.failed > 0 ? 'fail' : (s.openAttention > 0 ? 'blocked' : 'pass'),
-        label: s.failed > 0 ? 'Failures' : (s.openAttention > 0 ? 'Needs review' : 'No open issues'),
-        metric: readinessMetric,
-      }
-    : { tone: 'neutral', label: 'No data yet', metric: 'Run a release impact analysis to see status here.' };
-
-  const cr = s.configReview;
-  const config = cr
-    ? {
-        tone: (cr.high_risk_tbd_count || 0) > 0 ? 'blocked' : 'pass',
-        label: (cr.high_risk_tbd_count || 0) > 0 ? 'Needs attention' : 'Reviewed',
-        metric: [
-          `Reviewed ${fmtDate(cr.reviewed_at) || ''}`.trim(),
-          cr.completeness_score != null ? `${cr.completeness_score}% complete` : null,
-          cr.high_risk_tbd_count ? `${cr.high_risk_tbd_count} high-risk TBD${cr.high_risk_tbd_count === 1 ? '' : 's'}` : null,
-        ].filter(Boolean).join(' · '),
-      }
-    : { tone: 'neutral', label: 'Not reviewed', metric: 'No configuration workbook reviewed yet for this project.' };
-
-  const fdd = s.fddCount
-    ? { tone: 'pass', label: 'Generated', metric: `${s.fddCount} FDD${s.fddCount === 1 ? '' : 's'} generated · last ${fmtDate(s.fddLatestAt) || '—'}` }
-    : { tone: 'neutral', label: 'Not started', metric: 'No functional design document generated yet for this project.' };
-
-  const features = [
-    { icon: '<path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/>', title: 'Test Generation', page: 'testgen', status: tg },
-    { icon: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>', title: 'Test Management', page: 'test-mgmt', status: tm },
-    { icon: '<polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/>', title: 'Automation', page: 'automation', status: auto },
-    { icon: '<circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>', title: 'Release Assurance', page: 'impact', status: ra, id: 'pd-feature-tile-impact', hidden: true },
-    { icon: '<path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/>', title: 'Configuration Review', page: 'config', status: config },
-    { icon: '<path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>', title: 'FDD Generation', page: 'fdd', status: fdd },
-    { icon: '<circle cx="12" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="M12 7v4M8.5 17l3.5-6M15.5 17l-3.5-6"/>', title: 'Process Map', page: 'platform-kg', status: { tone: 'neutral', label: 'Explore', metric: 'Every business process, requirement and test case, visually connected.' } },
-  ];
-  el.innerHTML = features.map(f => `
-    <button class="pd-feature-tile${f.hidden ? ' hidden' : ''}"${f.id ? ` id="${f.id}"` : ''} onclick="navigateTo('${f.page}')">
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
-        <div class="pd-feature-tile-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">${f.icon}</svg></div>
-        <span class="pd-pill pd-pill-${f.status.tone}">${escapeHtml(f.status.label)}</span>
-      </div>
-      <div class="pd-feature-tile-title">${escapeHtml(f.title)}</div>
-      <div class="pd-feature-tile-metric">${escapeHtml(f.status.metric)}</div>
-    </button>
-  `).join('');
-}
-
-// See _pdRenderFeatureStrip's Release Assurance tile note above — wired from
-// release-cycle.js's rcRenderWindowCard (success = hide the fallback tile,
-// 404/non-pilot = show it) rather than duplicating the pilot-gate check
-// client-side.
-function _pdShowReleaseAssuranceTileFallback() {
-  document.getElementById('pd-feature-tile-impact')?.classList.remove('hidden');
-}
-function _pdHideReleaseAssuranceTileFallback() {
-  document.getElementById('pd-feature-tile-impact')?.classList.add('hidden');
 }
 
 // ── Test Repository (Phase 5) ────────────────────────────────────────────────
@@ -11073,7 +11205,7 @@ function _pdRenderRepoTable(rows, tbodyId) {
       <td>${escapeHtml(r.test_type || '—')}</td>
       <td><span class="pd-pill ${autoPill(r)}">${escapeHtml(r.automation_status)}</span></td>
       <td><span class="pd-pill ${resultPill[r.latest_result] || 'pd-pill-neutral'}">${escapeHtml(resultLabel[r.latest_result] || 'Not Run')}</span></td>
-      <td>${r.last_executed ? new Date(r.last_executed * 1000).toLocaleDateString() : '—'}</td>
+      <td>${fmtDate(r.last_executed) || '—'}</td>
       <td>
         <div style="display:flex;gap:4px;flex-shrink:0">
           <button class="btn-outline" style="padding:3px 8px;font-size:11px" onclick="pdRecordExecution('${escapeHtml(r.job_id)}','${escapeHtml(r.tc_id)}','${nameEsc}', 'pass')">Pass</button>
@@ -11163,7 +11295,7 @@ function _tmRender() {
   const start = (window._tmPage - 1) * TM_PAGE_SIZE;
   const pageRows = filtered.slice(start, start + TM_PAGE_SIZE);
 
-  document.getElementById('tm-count').textContent = `${filtered.length} of ${window._tmData.length} test case(s)`;
+  document.getElementById('tm-count').textContent = `${filtered.length} of ${window._tmData.length} test cases`;
   document.getElementById('tm-page-label').textContent = filtered.length
     ? `Showing ${start + 1}–${Math.min(start + TM_PAGE_SIZE, filtered.length)} of ${filtered.length} (page ${window._tmPage} of ${totalPages})`
     : 'No results';
@@ -11213,7 +11345,7 @@ function _pdTcLookup_get(projectId) {
 const _PD_ATTENTION_GROUPS = [
   ['ENVIRONMENT_BLOCKED',      'Environment blocked'],
   ['SUITE_EXECUTION_FAILURE',  'Automation suite failing'],
-  ['FAILED_EVIDENCE',          'Failing — every run failed'],
+  ['FAILED_EVIDENCE',          'Failed — every run failed'],
   ['REGRESSED_EVIDENCE',       'Regressed — passed before, failing now'],
   ['UNKNOWN_REQUIRES_REVIEW',  'Manual and automated results disagree'],
   ['STALE_EVIDENCE',           'Evidence is stale'],
@@ -11390,7 +11522,7 @@ async function _pdLoadExecutions(projectId) {
           <div>${sourceTag}${nameLine}</div>
           ${r.notes ? `<div style="font-size:11px;color:var(--ib-text-2);margin-top:3px">${escapeHtml(r.notes)}</div>` : ''}
         </div>
-        <span class="pd-pill ${pillClass[r.result] || 'pd-pill-neutral'}">${escapeHtml(r.result)}</span>
+        <span class="pd-pill ${pillClass[r.result] || 'pd-pill-neutral'}">${escapeHtml(_pdCapFirst(r.result))}</span>
       </div>`;
     }).join('');
   } catch (e) {
@@ -11418,6 +11550,13 @@ async function rhLoad() {
     window._rhData = data.records || [];
     window._rhPage = 1;
     _rhRender();
+    if (window._rhData.some(r => !r.tc_name)) {
+      const tcMap = await _pdTcLookup_get(projectId);
+      window._rhData.forEach(r => {
+        if (!r.tc_name && r.tc_id && tcMap[r.tc_id]) r.tc_name = tcMap[r.tc_id].name;
+      });
+      _rhRender();
+    }
   } catch (e) {
     tbody.innerHTML = `<tr><td colspan="7" style="padding:10px;color:#991b1b">${escapeHtml(e.message)}</td></tr>`;
   }
@@ -11467,7 +11606,7 @@ function _rhRender() {
   const start = (window._rhPage - 1) * RH_PAGE_SIZE;
   const pageRows = filtered.slice(start, start + RH_PAGE_SIZE);
 
-  document.getElementById('rh-count').textContent = `${filtered.length} of ${window._rhData.length} execution(s)`;
+  document.getElementById('rh-count').textContent = `${filtered.length} of ${window._rhData.length} executions`;
   document.getElementById('rh-page-label').textContent = filtered.length
     ? `Showing ${start + 1}–${Math.min(start + RH_PAGE_SIZE, filtered.length)} of ${filtered.length} (page ${window._rhPage} of ${totalPages})`
     : 'No results';
@@ -11492,7 +11631,7 @@ function _rhRender() {
       <td>${escapeHtml(r.tc_name || r.tc_id || '—')}</td>
       <td>${escapeHtml(r.run_release || '—')}</td>
       <td><span class="pd-pill pd-pill-neutral">${r.source === 'automated' ? 'Automated' : 'Manual'}</span></td>
-      <td><span class="pd-pill ${pillClass[r.result] || 'pd-pill-neutral'}">${escapeHtml(r.result || '—')}</span></td>
+      <td><span class="pd-pill ${pillClass[r.result] || 'pd-pill-neutral'}">${escapeHtml(_pdCapFirst(r.result) || '—')}</span></td>
       <td>${escapeHtml(executedBy)}</td>
       <td>${evidence}</td>
     </tr>`;
@@ -11792,9 +11931,9 @@ async function kgSearch() {
               <span style="background:#065f4622;color:#065f46;border:1px solid #065f4644;border-radius:3px;font-size:10px;padding:2px 8px">${f.total_steps} steps</span>
               <span style="background:#1e3a8a22;color:#1e3a8a;border:1px solid #1e3a8a44;border-radius:3px;font-size:10px;padding:2px 8px">${f.phases.length} phases</span>
             </div>
-            <button onclick="kgDownloadE2EFlow('${f.scenario_type}')"
-              style="background:#ea1b3d;color:#fff;border:none;border-radius:3px;padding:5px 12px;font-size:11px;font-weight:600;cursor:pointer;flex-shrink:0">
-              ↓ Download Excel
+            <button onclick="kgDownloadE2EFlow('${f.scenario_type}')" title="Download Excel" aria-label="Download Excel"
+              style="background:#ea1b3d;color:#fff;border:none;border-radius:3px;padding:5px 9px;font-size:11px;font-weight:600;cursor:pointer;flex-shrink:0">
+              ↓
             </button>
           </div>
           <div style="padding:12px 16px">
@@ -12004,7 +12143,7 @@ async function downloadCoverageReport() {
     document.body.appendChild(a); a.click(); document.body.removeChild(a);
     URL.revokeObjectURL(url);
   } finally {
-    if (btn) { btn.textContent = '↓ Export Excel'; btn.disabled = false; }
+    if (btn) { btn.textContent = '↓'; btn.disabled = false; }
   }
 }
 

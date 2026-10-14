@@ -15,3 +15,12 @@ class Relation(str, Enum):
     TRAINED_FROM  = "trained_from"  # kb_entry → test_case (few-shot source)
     PRECEDES      = "precedes"      # process → process (document-order sequence)
     EXECUTED      = "executed"      # execution_run → test_case (Phase 4)
+    RELATES_TO_PROCESS = "relates_to_process"  # change → process; INFERRED from
+                                     # shared terminology (see producers/
+                                     # release_relationships.py), not an
+                                     # Oracle-stated fact — kept as its own
+                                     # relation, distinct from AFFECTED_BY, so
+                                     # a lower-confidence inferred edge is
+                                     # never visually indistinguishable from a
+                                     # directly-sourced one (portal_knowledge_
+                                     # schema.md's explicit requirement)

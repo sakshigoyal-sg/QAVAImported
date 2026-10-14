@@ -1123,5 +1123,5 @@ class ConfigWorkbookReviewer:
                 lines.append(f"- {rec}")
             lines.append("")
 
-        lines += ["---", "_Oracle Fusion AI Portal — Config Workbook Reviewer_"]
+        lines += ["---", "_InfoBeans QAVA — Config Workbook Reviewer_"]
         return "\n".join(lines)

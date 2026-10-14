@@ -44,7 +44,7 @@ _MODEL_DEFAULTS = {
     "anthropic":   "claude-sonnet-4-5",
     "openai":      "gpt-4o",
     "groq":        "openai/gpt-oss-120b",  # llama-3.3-70b-versatile retired from Groq's catalog (2026-09-27)
-    "gemini":      "gemini-1.5-flash",
+    "gemini":      "gemini-2.5-flash",  # gemini-1.5-flash retired (404 as of 2026-09-30)
     "together":    "meta-llama/Llama-3-70b-chat-hf",
     "openrouter":  "openai/gpt-4o-mini",
     "cerebras":    "llama3.1-70b",
@@ -77,6 +77,7 @@ def _is_billing_error(exc: Exception) -> bool:
     return any(k in msg for k in [
         "credit balance", "insufficient_quota", "billing", "payment",
         "too low", "rate limit", "quota", "authentication", "invalid_api_key",
+        "usage limit",  # Anthropic's spend cap: "You have reached your specified API usage limits"
     ])
 
 
@@ -179,8 +180,10 @@ def _call_oci(system: str, user: str, model: str, role: str = "") -> str:
 
 
 def _call_groq(system: str, user: str, model: str, role: str = "") -> str:
-    from groq import Groq
-    client = Groq(api_key=os.environ.get("GROQ_API_KEY", ""))
+    # Groq's OpenAI-compatible endpoint, same as core/test_generator.py —
+    # the separate `groq` SDK isn't in requirements.txt.
+    from openai import OpenAI
+    client = OpenAI(api_key=os.environ.get("GROQ_API_KEY", ""), base_url="https://api.groq.com/openai/v1")
     resp = client.chat.completions.create(
         model=model or "openai/gpt-oss-120b",
         messages=[

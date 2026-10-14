@@ -329,7 +329,7 @@ class OracleAgent:
     # ── Shared run prompt ──────────────────────────────────────────────────────
 
     _RUN_PROMPT = (
-        "Please run a full monitoring and improvement cycle for the Oracle Fusion AI Portal.\n\n"
+        "Please run a full monitoring and improvement cycle for InfoBeans QAVA.\n\n"
         "REASONING PROTOCOL — apply to every tool result and every finding:\n"
         "  Step 1 [Observe]: What specific Oracle module, pillar, or job type does this data relate to?\n"
         "                    Name it explicitly (e.g., 'HCM > Payroll', 'Finance > AP', 'P2P > Receiving').\n"

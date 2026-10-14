@@ -80,7 +80,7 @@ ACCOUNTS = {
             "application": "Oracle Fusion Cloud",
             "release": "Oracle 26C Quarterly Update",
             "test_cycle": "Year-End Close Readiness",
-            "environment": "Test",
+            "environment": "UAT",
         },
         "suite_defs": [
             {"name": "Year-End Close Regression Pack",

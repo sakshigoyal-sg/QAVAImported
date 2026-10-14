@@ -1,8 +1,21 @@
 """
-Release-over-Release Diff — compares two Oracle Fusion releases (e.g. 26B vs 26C)
+Release-over-Release Diff — compares two Oracle Fusion releases (e.g. 26C vs 26D)
 using only data this platform has actually ingested, never guessed:
 
+  - Structured feature catalog (data/release_features/<release>.json, via
+    core.release_whats_new.get_release_catalog) — the real, QC'd per-release
+    feature register (counts, modules, change types, opt-in/AI flags). This
+    is the PRIMARY signal (2026-10-05): it's the same catalog What's New
+    reads, built from the structured register rather than a web crawl, and
+    it's the only one of these signals that reliably has real content for a
+    release the moment its readiness corpus is ingested — the others below
+    depend on separate, slower jobs that can lag well behind it.
   - Ingestion state (data/release_ingestion_state.json)          — pages/chunks per release
+    (the release-notes web-crawl path only; a release ingested via
+    ingest_local_corpus() instead, see core/copilot/ingestion/release_ingester.py,
+    never writes this file — so this can read 0/stale even when the feature
+    catalog above is fully populated. Shown as secondary context, never
+    the reason a diff comes up empty.)
   - Curated AI agent registry (impact_analyzer.KNOWN_AI_AGENTS_BY_RELEASE) — hand-verified, high confidence
   - Discovered AI agent mentions (data/discovered_agents_<release>.json)  — regex-extracted, low confidence,
     surfaced only as a count signal, never as named entities (extraction quality isn't clean enough to name)
@@ -39,6 +52,69 @@ def _load_discovered_agents(release: str) -> list:
         return json.loads(f.read_text())
     except Exception:
         return []
+
+
+def _feature_catalog_diff(release_a: str, release_b: str) -> dict:
+    """The real, structured diff: What's changed per the ingested feature
+    catalog (data/release_features/<release>.json) for each release — counts,
+    module-level new/dropped, and change-type/opt-in/AI breakdowns for the
+    newer release. Returns {"available": False} if neither catalog exists,
+    so the caller can fall back to the legacy signals without fabricating
+    structured numbers from nothing."""
+    from core.release_whats_new import get_release_catalog
+    cat_a = get_release_catalog(release_a)
+    cat_b = get_release_catalog(release_b)
+    if not cat_a.get("available") and not cat_b.get("available"):
+        return {"available": False}
+
+    mods_a = set(cat_a.get("modules") or {})
+    mods_b = set(cat_b.get("modules") or {})
+
+    change_types_b: dict = {}
+    for feats in (cat_b.get("modules") or {}).values():
+        for f in feats:
+            ct = f.get("change_type") or "unknown"
+            change_types_b[ct] = change_types_b.get(ct, 0) + 1
+
+    # Some older releases' catalogs were built by the retired web-crawl path,
+    # which grouped features into ~5-6 coarse pillar buckets (e.g. "Finance",
+    # "HCM"), while releases built from the structured register (2026-10-05
+    # onward, see CLAUDE.md) use the register's own ~150+ fine-grained module
+    # names. Diffing module name sets across that boundary isn't a real
+    # new/dropped signal — it would always report every coarse pillar name as
+    # "dropped" and every fine-grained name as "new", which looks like a
+    # content regression that never happened. Detect the mismatch by module
+    # count (a real fine-grained catalog is an order of magnitude larger than
+    # a coarse one) and disclose it instead of presenting a false comparison.
+    _COARSE_MODULE_COUNT_CEILING = 10
+    granularity_mismatch = (
+        bool(mods_a) and bool(mods_b) and
+        min(len(mods_a), len(mods_b)) <= _COARSE_MODULE_COUNT_CEILING and
+        max(len(mods_a), len(mods_b)) > _COARSE_MODULE_COUNT_CEILING * 3
+    )
+
+    result = {
+        "available": True,
+        "counts": {release_a: cat_a.get("counts", {}), release_b: cat_b.get("counts", {})},
+        "module_granularity_mismatch": granularity_mismatch,
+        f"{release_b}_change_types": change_types_b,
+        "ai_related_feature_count": {
+            release_a: (cat_a.get("ai_summary") or {}).get("ai_related_feature_count", 0),
+            release_b: (cat_b.get("ai_summary") or {}).get("ai_related_feature_count", 0),
+        },
+    }
+    if granularity_mismatch:
+        result["modules_new_in_b"] = []
+        result["modules_dropped_from_a"] = []
+        result["module_granularity_note"] = (
+            f"{release_a} and {release_b} catalog modules aren't at the same "
+            f"granularity ({len(mods_a)} vs {len(mods_b)} module names) — "
+            f"module-level new/dropped comparison is not meaningful across them."
+        )
+    else:
+        result["modules_new_in_b"] = sorted(mods_b - mods_a)
+        result["modules_dropped_from_a"] = sorted(mods_a - mods_b) if cat_a.get("available") else []
+    return result
 
 
 def _module_coverage(release: str) -> dict:
@@ -124,6 +200,11 @@ def compare_releases(release_a: str, release_b: str) -> dict:
                     "kb_entries_saved": state_b.get("kb_entries_saved", 0)},
     }
 
+    # ── Structured feature catalog diff (primary signal) ─────────────────────
+    result["feature_catalog"] = _feature_catalog_diff(release_a, release_b)
+    if result["feature_catalog"].get("module_granularity_note"):
+        result["notes"].append(result["feature_catalog"]["module_granularity_note"])
+
     # ── Module coverage diff (from ingested oracle_docs chapters) ────────────
     cov_a, cov_b = _module_coverage(release_a), _module_coverage(release_b)
     modules_new_in_b = sorted(set(cov_b) - set(cov_a))
@@ -194,12 +275,37 @@ def compare_releases(release_a: str, release_b: str) -> dict:
     }
 
     # ── Summary ───────────────────────────────────────────────────────────────
+    # Structured catalog facts lead, since they're the most reliably-populated
+    # real signal (see _feature_catalog_diff's docstring) — the legacy
+    # chapter-doc/ingestion-state signals below are real too, just slower to
+    # populate, so they're appended as additional context rather than being
+    # what decides whether the summary has anything to say at all.
     summary_parts = []
+    fc = result["feature_catalog"]
+    if fc.get("available"):
+        counts_b = fc["counts"].get(release_b, {})
+        if counts_b.get("total"):
+            summary_parts.append(
+                f"{release_b} catalogs {counts_b['total']} feature(s) "
+                f"({counts_b.get('opt_in', 0)} opt-in, {counts_b.get('mandatory', 0)} mandatory)"
+            )
+        if fc.get("modules_new_in_b"):
+            summary_parts.append(
+                f"{len(fc['modules_new_in_b'])} module(s) newly catalogued in {release_b}"
+            )
+        change_types_b = fc.get(f"{release_b}_change_types") or {}
+        if change_types_b.get("new"):
+            summary_parts.append(f"{change_types_b['new']} brand-new feature(s) in {release_b}")
+        if change_types_b.get("removed"):
+            summary_parts.append(f"{change_types_b['removed']} removed/deprecated in {release_b}")
     if modules_new_in_b:
-        summary_parts.append(f"{len(modules_new_in_b)} module(s) have new documentation in {release_b}: "
+        summary_parts.append(f"{len(modules_new_in_b)} module(s) have new product-guide documentation in {release_b}: "
                              f"{', '.join(modules_new_in_b[:5])}")
     if result["ai_agents"][f"new_agents_in_{release_b}"]:
         summary_parts.append(f"{len(result['ai_agents'][f'new_agents_in_{release_b}'])} new curated AI agent(s) in {release_b}")
+    if disc_b:
+        summary_parts.append(f"{len(disc_b)} AI-agent mention(s) discovered in {release_b}'s own content "
+                              f"(vs {len(disc_a)} in {release_a})")
     if dep_b > dep_a:
         summary_parts.append(f"deprecation signal increased ({dep_a} → {dep_b} flagged chunks)")
     result["summary"] = "; ".join(summary_parts) if summary_parts else \

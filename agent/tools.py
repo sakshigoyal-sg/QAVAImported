@@ -23,7 +23,7 @@ TOOL_DEFINITIONS = [
     {
         "name": "get_portal_health",
         "description": (
-            "Check the Oracle Fusion AI Portal's health and availability. "
+            "Check InfoBeans QAVA's health and availability. "
             "Returns server status, uptime, and any active errors."
         ),
         "input_schema": {

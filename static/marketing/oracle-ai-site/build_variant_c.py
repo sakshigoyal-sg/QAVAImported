@@ -220,9 +220,9 @@ lifecycle_comparison_html = f"""<div class="spec-label">Across your Oracle Fusio
 <p class="cmp-close">This sits across the whole program, not just this quarter's tests.</p>
 """
 
-# Local copy of build_site.py::proof() with the "Client references are
-# available under NDA..." line dropped, per explicit request. NOT applied to
-# the shared proof() function itself, which every other page still uses.
+# Local copy of build_site.py::proof(), kept separate for this variant's own
+# proof-label/layout differences. The shared proof() function has since also
+# had the "Client references are available under NDA..." line dropped.
 proof_html = f"""<section class="proof-band">
   <div class="section-inner">
     <div class="proof-label">In practice</div>

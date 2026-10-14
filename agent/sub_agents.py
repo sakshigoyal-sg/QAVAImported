@@ -254,7 +254,7 @@ class SubAgentBase:
 
 class MonitoringAgent(SubAgentBase):
     """
-    Monitors Oracle Fusion AI Portal health and retrieves all user activity.
+    Monitors InfoBeans QAVA health and retrieves all user activity.
     Responsible for the first phase of each orchestrated cycle.
     """
 

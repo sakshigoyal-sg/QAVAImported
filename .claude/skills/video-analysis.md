@@ -12,7 +12,8 @@ Upload MP4/MOV/AVI/MKV/WEBM → POST /video/upload → BackgroundTask
       OpenCV: 1 frame every 2s, max 60 frames
       Similarity filter: skip frames with >93% pixel similarity (dedup loading screens)
   → analyze_frames_with_vision()
-      Batches of 8 frames per LLM call
+      Batches of 4 frames per LLM call (`batch_size=4` default, corrected
+      2026-09-12 — verified in `core/video_analyzer.py`, not 8)
       Each frame → step: action, navigation_path, expected_result, timestamp, is_meaningful
   → _patch_timestamps()
       Syncs step timestamps to actual video time from frame metadata
@@ -30,13 +31,18 @@ Upload MP4/MOV/AVI/MKV/WEBM → POST /video/upload → BackgroundTask
 
 | Provider | Vision | Notes |
 |---|---|---|
-| Anthropic (claude-*) | ✅ | Primary — claude-opus-4-8 for consolidation |
+| Anthropic (claude-*) | ✅ | Primary |
 | OpenAI (gpt-4o) | ✅ | Full vision support |
 | Gemini (gemini-2.0-flash) | ✅ | Good for long videos |
+| OpenRouter | ✅ | `check_vision_support()` accepts it (corrected 2026-09-12) |
+| TogetherAI | ✅ at the analyzer level, ❌ at the route | `check_vision_support()` accepts it, but `POST /video/upload` restricts providers to `{anthropic, openai, openrouter, gemini}` (`app.py`) — so it's rejected there in practice |
 | Groq | ❌ | No vision — will error if selected |
 | OCI | ❌ | No vision API |
 
 `check_vision_support(provider)` returns True/False — call before analysis.
+No hardcoded model default (e.g. a fixed Opus id) exists for consolidation
+in `core/video_analyzer.py` itself — whatever `model` the caller/job passed
+in is used.
 
 ---
 
@@ -79,10 +85,11 @@ Dependency: `opencv-python` must be installed (`pip install opencv-python`).
 }
 ```
 
-Output files:
+Output files (corrected 2026-09-12 — `core/video_output_builder.py`'s real
+naming, not the old `VideoAnalysis_*` guess):
 ```
-outputs/VideoAnalysis_<module>_<timestamp>.xlsx
-outputs/VideoAnalysis_<module>_<timestamp>.json
+outputs/video_tc_<job_id[:8]>_<timestamp>.xlsx
+outputs/video_tc_<timestamp>.json
 ```
 
 ---

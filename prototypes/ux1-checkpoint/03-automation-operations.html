@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>PROTOTYPE — Automation Operations</title>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="shared/shell.css" />
+<style>
+  .ao-top-strip { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+  .ao-top-strip > div { min-width: 0; }
+  .ao-progress-track { height: 8px; background: var(--surface-2); border-radius: 4px; overflow: hidden; margin-top: 8px; }
+  .ao-progress-fill { height: 100%; background: var(--good); }
+  .ao-active-run-stage { font-size: 11.5px; color: var(--ink-soft); margin-top: 6px; }
+  .ao-env-row { display: flex; align-items: center; justify-content: space-between; padding: 6px 0; font-size: 12px; gap: 8px; }
+  .ao-env-row:not(:last-child) { border-bottom: 1px solid var(--border-soft); }
+  .ao-env-row .chip { white-space: normal; text-align: right; flex-shrink: 0; }
+  .ao-env-row span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ao-run-ticker { display: flex; align-items: center; gap: 8px; font-size: 12px; }
+  .ao-run-ticker .pulse { width: 7px; height: 7px; border-radius: 50%; background: var(--info); animation: pulse 1.4s infinite; flex-shrink: 0; }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .3; } }
+  .ao-group { margin-bottom: 16px; }
+  .ao-group-head { display: flex; align-items: center; gap: 8px; padding: 10px 16px; background: var(--surface-2); border-bottom: 1px solid var(--border); font-size: 12px; font-weight: 600; color: var(--ink-soft); }
+  .ao-suite-row { display: flex; align-items: center; gap: 14px; padding: 12px 16px; border-bottom: 1px solid var(--border-soft); cursor: pointer; }
+  .ao-suite-row:hover { background: var(--surface-2); }
+  .ao-suite-row.selected { background: var(--accent-soft); }
+  .ao-suite-row:last-child { border-bottom: none; }
+  .ao-suite-name { font-size: 12.5px; font-weight: 500; }
+  .ao-suite-meta { font-size: 11px; color: var(--ink-faint); margin-top: 2px; }
+  .ao-suite-main { flex: 1 1 auto; min-width: 0; }
+  .ao-breakdown { display: flex; gap: 3px; width: 120px; flex-shrink: 0; }
+  .ao-seg { height: 7px; border-radius: 2px; }
+  .ao-seg.pass { background: var(--good); }
+  .ao-seg.fail { background: var(--danger); }
+  .ao-seg.blocked { background: var(--warn); }
+  .ao-evidence-dist { display: flex; gap: 4px; flex-shrink: 0; font-size: 10.5px; white-space: nowrap; }
+  .ao-state-chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+  .ao-recommend-item { padding: 9px 12px; border: 1px solid var(--border-soft); border-radius: var(--radius-chip); margin-bottom: 8px; font-size: 12px; }
+  .ao-recommend-item:last-child { margin-bottom: 0; }
+  .ao-recommend-item b { display: block; font-size: 12.5px; margin-bottom: 2px; }
+  .two-col { display: grid; grid-template-columns: 1.3fr 1fr; gap: 16px; align-items: start; margin-bottom: 16px; }
+  .two-col > div { min-width: 0; }
+</style>
+</head>
+<body>
+<div data-ux1-shell></div>
+
+<script src="shared/mock-data.js"></script>
+<script src="shared/shell.js"></script>
+<script>
+(function () {
+  const M = window.UX1_MOCK.automation;
+  const h = window.UX1_h;
+
+  const STATE_META = {
+    'designed-not-executable': { label: 'Designed, not executable', tone: 'neutral' },
+    'mapping-incomplete': { label: 'Mapping incomplete', tone: 'warn' },
+    'ready-to-execute': { label: 'Ready to execute', tone: 'info' },
+    'real-attempted': { label: 'Real execution attempted', tone: 'warn' },
+    'failed-execution': { label: 'Failed execution', tone: 'danger' },
+    'verified-approved': { label: 'Verified & environment-approved', tone: 'good' },
+  };
+
+  function allSuites() { return M.suiteGroups.flatMap((g) => g.suites); }
+  function suiteById(id) { return allSuites().find((s) => s.id === id); }
+
+  function topStrip() {
+    const rp = M.regressionProgress;
+    const progressCard = h('div', { class: 'card' },
+      h('div', { class: 'card-head' }, h('div', { class: 'card-title' }, 'Release 26D regression progress')),
+      h('div', { class: 'card-body' },
+        h('div', { style: 'display:flex;justify-content:space-between;font-size:12px' },
+          h('span', {}, rp.done + ' of ' + rp.total + ' tests'), h('span', { style: 'font-weight:600' }, rp.pct + '%')),
+        h('div', { class: 'ao-progress-track' }, h('div', { class: 'ao-progress-fill', style: 'width:' + rp.pct + '%' })),
+        M.activeRun ? h('div', { class: 'ao-run-ticker', style: 'margin-top:12px' }, h('span', { class: 'pulse' }), h('span', {}, M.activeRun.suite), h('span', { style: 'margin-left:auto;color:var(--ink-faint)' }, M.activeRun.progress + '%')) : null,
+        M.activeRun ? h('div', { class: 'ao-active-run-stage' }, M.activeRun.currentStage, ' · ', M.activeRun.elapsedLabel) : null,
+      ),
+    );
+    const envCard = h('div', { class: 'card' },
+      h('div', { class: 'card-head' }, h('div', { class: 'card-title' }, 'Environment readiness')),
+      h('div', { class: 'card-body' },
+        ...M.environmentBlockers.map((b) => h('div', { style: 'padding:7px 0;border-bottom:1px solid var(--border-soft);font-size:11.5px' },
+          h('div', { style: 'font-weight:500;color:var(--warn)' }, '⚠ ' + b.title), h('div', { style: 'color:var(--ink-faint);margin-top:2px' }, b.detail))),
+      ),
+    );
+    const failCard = h('div', { class: 'card' },
+      h('div', { class: 'card-head' }, h('div', { class: 'card-title' }, 'Failures needing triage')),
+      h('div', { class: 'card-body' }, h('div', { style: 'font-size:24px;font-weight:600;color:var(--danger)' }, String(M.failuresNeedingTriage)),
+        h('button', { class: 'btn btn-sm', style: 'margin-top:8px', onclick: () => document.getElementById('ao-fail-card').scrollIntoView({ behavior: 'smooth' }) }, 'View triage list')),
+    );
+    return h('div', { class: 'ao-top-strip' }, progressCard, envCard, failCard);
+  }
+
+  function primaryActionBar() {
+    return h('div', { class: 'primary-action-bar' },
+      h('div', { class: 'lbl' }, h('b', {}, M.primaryAction.label), 'The single highest-leverage action for 26D readiness right now.'),
+      h('button', { class: 'btn btn-primary', onclick: () => openSuiteInspector(suiteById(M.primaryAction.targetSuite)) }, 'Open suite →'));
+  }
+
+  function recommendedCard() {
+    return h('div', { class: 'card', style: 'margin-bottom:16px' },
+      h('div', { class: 'card-head' }, h('div', { class: 'card-title' }, 'Recommended regression activity')),
+      h('div', { class: 'card-body' }, ...M.recommendedActivity.map((r) => h('div', { class: 'ao-recommend-item' }, h('b', {}, r.title), h('span', { style: 'color:var(--ink-soft)' }, r.detail)))));
+  }
+
+  function trendCard() {
+    const suite = suiteById('PROTO-S-4b');
+    const runs = [...suite.runHistory].reverse();
+    return h('div', { class: 'card', style: 'margin-bottom:16px' },
+      h('div', { class: 'card-head' }, h('div', {}, h('div', { class: 'card-title' }, 'Pass-rate trend'), h('div', { class: 'card-title-sub' }, suite.name + ' — last ' + runs.length + ' completed runs'))),
+      h('div', { class: 'card-body' },
+        h('div', { class: 'trend-row' }, ...runs.map((r) => h('div', { class: 'trend-bar' + (r.passRate < 95 ? ' low' : ''), style: 'height:' + Math.max(r.passRate, 8) + '%', title: r.date + ' — ' + r.passRate + '% in ' + r.durationMin + 'm' }))),
+        h('div', { style: 'display:flex;justify-content:space-between;font-size:10.5px;color:var(--ink-faint);margin-top:4px' }, h('span', {}, runs[0].date), h('span', {}, runs[runs.length - 1].date)),
+      ),
+    );
+  }
+
+  function evidenceDist(ev) {
+    const parts = [];
+    if (ev.verified) parts.push(h('span', { style: 'color:var(--good)' }, ev.verified + ' verified'));
+    if (ev.attempt) parts.push(h('span', { style: 'color:var(--warn)' }, ev.attempt + ' attempt'));
+    if (ev.mock) parts.push(h('span', { style: 'color:var(--info)' }, ev.mock + ' mock'));
+    if (ev.none) parts.push(h('span', { style: 'color:var(--ink-faint)' }, ev.none + ' none'));
+    const withDots = [];
+    parts.forEach((p, i) => { if (i) withDots.push(h('span', { style: 'color:var(--border)' }, '·')); withDots.push(p); });
+    return h('div', { class: 'ao-evidence-dist' }, ...withDots);
+  }
+
+  function suiteRow(suite) {
+    const meta = STATE_META[suite.state];
+    const total = suite.tests || 1;
+    return h('div', { class: 'ao-suite-row', id: suite.id, onclick: () => openSuiteInspector(suite) },
+      h('div', { class: 'ao-suite-main' },
+        h('div', { class: 'ao-suite-name' }, suite.name),
+        h('div', { class: 'ao-suite-meta' }, suite.tests + ' tests · ', suite.environment,
+          suite.mappingGaps.length ? ' · ' + suite.mappingGaps.length + ' mapping gap(s)' : '')),
+      h('div', { class: 'ao-breakdown' },
+        h('div', { class: 'ao-seg pass', style: 'width:' + (suite.passed / total * 100) + '%' }),
+        h('div', { class: 'ao-seg fail', style: 'width:' + (suite.failed / total * 100) + '%' }),
+        h('div', { class: 'ao-seg blocked', style: 'width:' + (suite.blocked / total * 100) + '%' })),
+      evidenceDist(suite.evidence),
+      h('span', { class: 'chip chip-' + meta.tone }, h('span', { class: 'dot' }), meta.label),
+      h('span', { style: 'color:var(--ink-faint)' }, '›'),
+    );
+  }
+
+  function openSuiteInspector(suite) {
+    const meta = STATE_META[suite.state];
+    const tabs = [
+      { label: 'Overview', render: () => h('div', {},
+        h('div', { class: 'insp-row' }, h('span', { class: 'k' }, 'Readiness') , h('span', { class: 'v' }, h('span', { class: 'chip chip-' + meta.tone }, h('span', { class: 'dot' }), meta.label))),
+        h('div', { class: 'insp-row' }, h('span', { class: 'k' }, 'Environment'), h('span', { class: 'v' }, suite.environment)),
+        h('div', { class: 'insp-row' }, h('span', { class: 'k' }, 'Approval state'), h('span', { class: 'v' }, suite.approvalState)),
+        h('div', { class: 'insp-honest', style: 'margin-top:10px' }, '→ ' + suite.nextAction),
+      )},
+      { label: 'Tests', render: () => h('div', {},
+        h('div', { class: 'insp-section' }, h('div', { class: 'insp-label' }, 'Composition'),
+          h('div', { class: 'insp-row' }, h('span', { class: 'k' }, 'Total'), h('span', { class: 'v' }, String(suite.tests))),
+          h('div', { class: 'insp-row' }, h('span', { class: 'k' }, 'Passed'), h('span', { class: 'v' }, String(suite.passed))),
+          h('div', { class: 'insp-row' }, h('span', { class: 'k' }, 'Failed'), h('span', { class: 'v' }, String(suite.failed))),
+          h('div', { class: 'insp-row' }, h('span', { class: 'k' }, 'Blocked'), h('span', { class: 'v' }, String(suite.blocked)))),
+        h('div', { class: 'insp-section' }, h('div', { class: 'insp-label' }, 'Mapping gaps (' + suite.mappingGaps.length + ')'),
+          suite.mappingGaps.length ? suite.mappingGaps.map((g) => h('div', { class: 'insp-evidence-item' }, g.test + ' — ' + g.issue)) : h('div', { class: 'unavailable-note' }, 'No mapping gaps.')),
+      )},
+      { label: 'Evidence', render: () => h('div', {},
+        h('div', { class: 'insp-section' }, h('div', { class: 'insp-label' }, 'Execution-evidence distribution'),
+          h('div', { class: 'insp-row' }, h('span', { class: 'k' }, 'Verified & environment-approved'), h('span', { class: 'v' }, String(suite.evidence.verified))),
+          h('div', { class: 'insp-row' }, h('span', { class: 'k' }, 'Real attempt only'), h('span', { class: 'v' }, String(suite.evidence.attempt))),
+          h('div', { class: 'insp-row' }, h('span', { class: 'k' }, 'Mock simulation'), h('span', { class: 'v' }, String(suite.evidence.mock))),
+          h('div', { class: 'insp-row' }, h('span', { class: 'k' }, 'No evidence yet'), h('span', { class: 'v' }, String(suite.evidence.none)))),
+        h('div', { class: 'insp-honest' }, '"Verified & environment-approved" requires a real adapter, a passed terminal status, a hash-verified artifact, AND resolution to an active, approved, unexpired environment profile permitting the adapter used.'),
+      )},
+      { label: 'Run history', render: () => h('div', {},
+        suite.runHistory.length ? suite.runHistory.map((r) => h('div', { class: 'insp-row' },
+          h('span', { class: 'k' }, r.date), h('span', { class: 'v' }, r.passRate + '% · ' + r.durationMin + 'm'))) : h('div', { class: 'unavailable-note' }, 'No runs yet.'),
+        h('div', { class: 'insp-section', style: 'margin-top:12px' }, h('div', { class: 'insp-label' }, 'Failure evidence'),
+          (M.failureTriage.flatMap((g) => g.items).filter((it) => it.suiteId === suite.id).length
+            ? M.failureTriage.flatMap((g) => g.items.map((it) => ({ ...it, cause: g.cause }))).filter((it) => it.suiteId === suite.id).map((it) =>
+                h('div', { class: 'insp-evidence-item' }, it.test, h('div', { class: 'src' }, it.cause + ' — ' + it.detail)))
+            : h('div', { class: 'unavailable-note' }, 'No open failures for this suite.'))),
+      )},
+      { label: 'Actions', render: () => h('div', {},
+        h('div', { style: 'display:flex;flex-direction:column;gap:8px' },
+          h('button', { class: 'btn btn-primary', disabled: suite.state === 'mapping-incomplete' || suite.state === 'designed-not-executable' }, '▶ Run suite'),
+          h('button', { class: 'btn', disabled: !suite.mappingGaps.length }, 'Resolve mapping (' + suite.mappingGaps.length + ')'),
+          h('button', { class: 'btn', disabled: suite.state !== 'verified-approved' && suite.failed === 0 ? false : true }, 'Approve for release'),
+        )),
+      },
+    ];
+    window.UX1_openInspector(suite.name + ' — ' + meta.label, tabs);
+    document.querySelectorAll('.ao-suite-row').forEach((el) => el.classList.toggle('selected', el.id === suite.id));
+  }
+  window.UX1_openSuiteInspector = openSuiteInspector;
+
+  function suiteGroupsCard() {
+    return h('div', { class: 'card' },
+      h('div', { class: 'card-head' }, h('div', {}, h('div', { class: 'card-title' }, 'Suite groups'),
+        h('div', { class: 'card-title-sub' }, 'Grouped by release and business process — not a flat list'))),
+      ...M.suiteGroups.map((g) => h('div', { class: 'ao-group' },
+        h('div', { class: 'ao-group-head' }, 'Oracle ' + g.release, h('span', { style: 'color:var(--border)' }, '·'), g.process),
+        ...g.suites.map(suiteRow))),
+    );
+  }
+
+  function triageCard() {
+    return h('div', { class: 'card', id: 'ao-fail-card' },
+      h('div', { class: 'card-head' }, h('div', {}, h('div', { class: 'card-title' }, 'Failures needing triage'), h('div', { class: 'card-title-sub' }, 'Grouped by likely cause'))),
+      ...M.failureTriage.map((g) => h('div', { class: 'triage-group' },
+        h('div', { class: 'triage-group-head' }, h('span', { class: 'chip chip-' + g.tone }, h('span', { class: 'dot' }), g.cause), h('span', { style: 'margin-left:auto;color:var(--ink-faint)' }, g.count + ' item(s)')),
+        ...g.items.map((it) => h('div', { class: 'triage-item', onclick: () => openSuiteInspector(suiteById(it.suiteId)) },
+          h('div', { style: 'font-weight:500' }, it.test),
+          h('div', { style: 'color:var(--ink-faint);margin-top:2px' }, it.suite, ' — ', it.detail))))),
+    );
+  }
+
+  function stateLegend() {
+    return h('div', { class: 'ao-state-chip-row' }, ...Object.entries(STATE_META).map(([k, m]) =>
+      h('span', { class: 'chip chip-' + m.tone }, h('span', { class: 'dot' }), m.label)));
+  }
+
+  window.UX1_PAGE = {
+    render(mount) {
+      mount.appendChild(h('div', { class: 'page-head' },
+        h('div', { class: 'page-eyebrow' }, 'Automation Operations'),
+        h('h1', { class: 'page-title' }, 'Test Automation & Regression Control Centre'),
+        h('div', { class: 'page-sub' }, 'An operational control centre, not a CRUD table — release regression progress, environment readiness, and failure triage in one workspace.'),
+      ));
+      mount.appendChild(topStrip());
+      mount.appendChild(primaryActionBar());
+      const twoCol = h('div', { class: 'two-col' },
+        recommendedCard(),
+        trendCard());
+      mount.appendChild(twoCol);
+      mount.appendChild(stateLegend());
+      mount.appendChild(suiteGroupsCard());
+      mount.appendChild(h('div', { style: 'height:16px' }));
+      mount.appendChild(triageCard());
+
+      // Populated inspector by default — preselect the suite the primary action targets.
+      openSuiteInspector(suiteById(M.primaryAction.targetSuite));
+
+      window.UX1_buildDevStateToggle(document.body, ['Default', 'Loading', 'Empty', 'Error', 'Restricted'], (s) => {
+        if (s === 'Default') return location.reload();
+        window.UX1_closeInspector();
+        mount.innerHTML = '';
+        if (s === 'Loading') {
+          mount.appendChild(h('div', { class: 'ao-top-strip' }, ...Array.from({length:3}).map(() => h('div', { class: 'skeleton', style: 'height:96px' }))));
+        } else if (s === 'Empty') {
+          mount.appendChild(h('div', { class: 'state-panel show' }, h('div', { class: 'icon' }, '▶'), h('div', { class: 't' }, 'No automation suites yet for 26D'), h('div', { class: 'd' }, 'Build a regression suite from an impact-analysis job, or create one manually.'), h('div', {style:'margin-top:14px'}, h('button', { class: 'btn btn-primary' }, 'Build Regression Suite'))));
+        } else if (s === 'Error') {
+          mount.appendChild(h('div', { class: 'state-panel show' }, h('div', { class: 'icon' }, '⚠'), h('div', { class: 't' }, 'Could not load automation state'), h('div', { class: 'd' }, 'Retry, or check the execution engine logs.')));
+        } else if (s === 'Restricted') {
+          mount.appendChild(h('div', { class: 'state-panel show' }, h('div', { class: 'icon' }, '🔒'), h('div', { class: 't' }, 'Execution actions restricted'), h('div', { class: 'd' }, 'Your role can view suite status but cannot run, approve, or resolve mappings — that requires Execute Automation permission.')));
+        }
+      });
+    },
+  };
+  window.UX1_init('automation');
+})();
+</script>
+</body>
+</html>

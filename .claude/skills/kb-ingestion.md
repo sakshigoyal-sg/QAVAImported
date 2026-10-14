@@ -25,7 +25,9 @@ oracle_release:  optional release (e.g. 26A)
 - Navigator paths (Navigator > Module > Page)
 - Key processes and module context summary
 
-**Where it saves:** `knowledge_base/training/kb_<id>_<module>_test_cases_smart.json`
+**Where it saves:** `knowledge_base/training/kb_<id>_<module>_<training_type>_smart.json`
+where `training_type` is `test_cases` or `business_process`
+(`core/knowledge_base.py:954-955`) — don't assume it's always `test_cases`.
 
 **What gets indexed:** All extracted test cases are individually indexed in SQLite for similarity search — used as few-shot examples in future test generation.
 

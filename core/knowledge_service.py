@@ -73,6 +73,8 @@ class GroundedContext:
     catalog_source: Optional[str] = None
 
     kg_related: list = field(default_factory=list)   # related entities from core/knowledge_graph
+    release_features: list = field(default_factory=list)  # structured change_register-shaped rows
+    durable_patterns: list = field(default_factory=list)   # durable_oracle_patterns keyword matches
     kb_examples: list = field(default_factory=list)  # lowest-priority few-shot
 
     provenance: list = field(default_factory=list)   # list[ProvenanceRecord]
@@ -99,6 +101,19 @@ class GroundedContext:
                           "processes, prior changes already linked to this module):")
             for e in self.kg_related[:8]:
                 parts.append(f"- [{e.get('type')}] {e.get('name')}")
+        if self.release_features:
+            parts.append("Structured Oracle release-feature classification (exact, not retrieved text):")
+            for f in self.release_features[:5]:
+                parts.append(
+                    f"- [{f.get('change_id')}] {f.get('feature_name')} — "
+                    f"enablement={f.get('oracle_enablement_classification')}, "
+                    f"testing_priority={f.get('testing_priority')}, "
+                    f"security_kind={f.get('security_kind') or 'none'}"
+                )
+        if self.durable_patterns:
+            parts.append("Durable cross-release Oracle Fusion patterns:")
+            for p in self.durable_patterns[:3]:
+                parts.append(f"- ({p.get('category')}) {p.get('name')}: {p.get('description', '')[:200]}")
         if not self.grounded and self.kb_examples:
             parts.append("(No verified Oracle source matched — falling back to prior examples, unverified:)")
             for ex in self.kb_examples[:3]:
@@ -470,29 +485,184 @@ def _semantic_retrieve(query: str, n_results: int = 5, release_filter: Optional[
 # that's still the ingestion/save-time responsibility of knowledge_base.py's
 # existing _seed_kg() call.
 
-def _query_knowledge_graph(canonical_module: str, project_id: str = "") -> list:
+def _resolve_module_entity_ids(kg, canonical_module: str, raw_module: str, project_id: str) -> tuple[list, dict]:
+    """Deterministic MODULE-entity resolution — replaces a bare `name_contains`
+    + `limit=1` pick (the live-DB bug: with 254 real MODULE entities already in
+    the graph from real project/test-case activity, `limit=1` could silently
+    return an unrelated module sharing a substring, e.g. "Payables" matching
+    "Touchless Payables" instead of the feature's own "Payables Agent").
+
+    Four steps, most precise first, UNION of every exact hit (not "the first
+    one") because the graph can legitimately hold the same real-world module
+    under two different exact spellings — e.g. a release producer's raw
+    register name ("Payables Agent") and a pre-existing job's canonical name
+    ("Accounts Payable") both refer to the same module, and both sets of
+    related entities are real:
+
+      1. Exact normalized-name match on canonical_module (resolve_identity —
+         identity.py's existing exact/near-exact matcher, not new logic).
+      2. Exact normalized-name match on raw_module (the literal string the
+         caller/register used — catches release-producer-created entities
+         named verbatim from change_register.json's own module field).
+      3. Validated vocabulary alias match — data/oracle_module_registry.json's
+         `alias_index` (already loaded by resolve_module() above; reused, not
+         duplicated), tried for whichever of canonical_module/raw_module
+         hasn't already resolved to something.
+      4. Controlled fallback: a bounded `name_contains` scan (limit=20, not
+         unbounded), but the result is accepted ONLY if every hit normalizes
+         to the SAME name (i.e. genuinely one entity, possibly with harmless
+         near-duplicate rows) — if the scan surfaces more than one DISTINCT
+         normalized name, that's exactly the ambiguous case that silently
+         picking `limit=1` hid; return no fallback hit for it and record it
+         as ambiguous instead of guessing.
+
+    Returns (entity_ids, diagnostics) — diagnostics records which step each
+    resolution came from and any ambiguous fallback candidates, for the
+    benchmark/tests to assert on without re-deriving resolution logic."""
+    from core.knowledge_graph.entity_types import EntityType
+    from core.knowledge_graph.identity import normalize_name, resolve_identity
+
+    diagnostics = {"resolved_via": [], "ambiguous_candidates": []}
+    resolved_ids: list = []
+    seen_ids: set = set()
+
+    def _add(entity_id: Optional[str], step: str) -> None:
+        if entity_id and entity_id not in seen_ids:
+            seen_ids.add(entity_id)
+            resolved_ids.append(entity_id)
+            diagnostics["resolved_via"].append(step)
+
+    # 1 & 2: exact normalized match, canonical first then raw.
+    if canonical_module:
+        _add(resolve_identity(kg, EntityType.MODULE, canonical_module, project_id), "exact_canonical")
+    if raw_module:
+        _add(resolve_identity(kg, EntityType.MODULE, raw_module, project_id), "exact_raw")
+
+    # 3: vocabulary alias — only adds a NEW name to try if alias_index maps to
+    # something not already covered by steps 1/2 above.
+    if not resolved_ids:
+        registry = _load_module_registry()
+        alias_index = registry.get("alias_index", {})
+        for candidate in (raw_module, canonical_module):
+            if not candidate:
+                continue
+            aliased = alias_index.get(candidate.strip().lower())
+            if aliased and normalize_name(aliased) not in {normalize_name(canonical_module or ""),
+                                                             normalize_name(raw_module or "")}:
+                _add(resolve_identity(kg, EntityType.MODULE, aliased, project_id), "vocabulary_alias")
+
+    # 4: bounded, ambiguity-guarded fallback — only if nothing exact matched yet.
+    if not resolved_ids and raw_module:
+        candidates = kg.find_entities(EntityType.MODULE, name_contains=raw_module,
+                                       project_id=project_id, limit=20)
+        distinct_names = {normalize_name(c.get("name", "")) for c in candidates}
+        if len(distinct_names) == 1 and candidates:
+            for c in candidates:
+                _add(c["id"], "fallback_single_name")
+        elif len(distinct_names) > 1:
+            diagnostics["ambiguous_candidates"] = sorted(
+                {c.get("name", "") for c in candidates}
+            )
+
+    return resolved_ids, diagnostics
+
+
+def _query_knowledge_graph(canonical_module: str, raw_module: str = "", project_id: str = "") -> list:
     """Find KG entities linked to a module — test cases, prior changes, and
-    processes already recorded via BELONGS_TO/TESTS/AFFECTED_BY edges. Fails
-    open (returns []) if the KG tables don't exist yet or the module has no
-    node — never raises, this is a supplementary signal like everything else
-    in this facade."""
-    if not canonical_module:
+    processes already recorded via BELONGS_TO/AFFECTED_BY edges (unchanged
+    from before this fix — only MODULE-entity RESOLUTION changed, not which
+    relations are traversed). Fails open (returns []) if the KG tables don't
+    exist yet or the module has no node — never raises, this is a
+    supplementary signal like everything else in this facade.
+
+    `raw_module` is the caller's original, unresolved module string (before
+    resolve_module()'s canonicalization) — needed because the graph can hold
+    MODULE entities under either spelling (see _resolve_module_entity_ids's
+    docstring for why)."""
+    if not canonical_module and not raw_module:
         return []
     try:
         from core.knowledge_graph.graph import KnowledgeGraph
-        from core.knowledge_graph.entity_types import EntityType
         from core.knowledge_graph.relations import Relation
         kg = KnowledgeGraph()
-        matches = kg.find_entities(EntityType.MODULE, name_contains=canonical_module,
-                                    project_id=project_id, limit=1)
-        if not matches:
+        module_ids, _diagnostics = _resolve_module_entity_ids(kg, canonical_module, raw_module, project_id)
+        if not module_ids:
             return []
-        module_id = matches[0]["id"]
-        related = kg.traverse(module_id, Relation.BELONGS_TO, direction="incoming", depth=1)
-        related += kg.traverse(module_id, Relation.AFFECTED_BY, direction="incoming", depth=1)
+        related: list = []
+        seen: set = set()
+        for module_id in module_ids:
+            for rel in (Relation.BELONGS_TO, Relation.AFFECTED_BY):
+                for entity in kg.traverse(module_id, rel, direction="incoming", depth=1):
+                    eid = entity.get("id")
+                    if eid and eid not in seen:
+                        seen.add(eid)
+                        related.append(entity)
+        # Truncation-order fix, found diagnosing this same live-DB bug: the
+        # pre-existing [:15] cap below is unchanged (still 15, not broadened),
+        # but a busy real module can have more than 15 incoming BELONGS_TO
+        # entities (confirmed live: 18 on "Applications Security"), and the
+        # one CHANGE entity this facade's release-knowledge callers actually
+        # care about could land past position 15 in whatever order traverse()
+        # happened to return — exactly the kind of silent miss this whole fix
+        # is closing. CHANGE entities sort first so the cap trims the least
+        # release-relevant tail (kb_entry/test_case rows), not arbitrarily.
+        related.sort(key=lambda e: 0 if e.get("type") == "change" else 1)
         return related[:15]
     except Exception as e:
         logger.debug("[KnowledgeService] Knowledge graph query unavailable: %s", e)
+        return []
+
+
+# ─── Structured release knowledge (core/release_knowledge.py) ────────────────
+# Exact/structured lookup, not retrieval — per analysis/portal_knowledge_
+# architecture_assessment.md §1 and §5: enumerable classification facts
+# (enablement, testing priority, security kind, etc.) belong in a structured
+# query, not a vector search, and should outrank a ChromaDB chunk for the
+# same feature when both exist. Fails open exactly like _query_knowledge_
+# graph above — a missing/not-yet-ingested release is not an error, just no
+# structured match (the common case for every release except 26D today).
+
+def _query_release_features(canonical_module: str, raw_module: str, query: str,
+                              release: Optional[str]) -> list:
+    """Priority order tuned against a real benchmark (analysis/
+    portal_evaluation_framework.md + scripts/run_release_knowledge_
+    benchmark.py's first run): trying canonical_module FIRST scored only
+    58.9% structured-grounding on a 56-feature stratified sample, because
+    entity_registry.json's canonical module names (e.g. "Accounts Payable")
+    often don't match the register's own module field (e.g. "Payables
+    Agent", "External Purchase Prices") — the register's `module` column IS
+    Oracle's own readiness-doc taxonomy name, not the canonical one. Trying
+    the RAW module string first — an exact match against what's literally
+    stored — is the stronger signal; canonical_module and free-text query
+    are both fallbacks, in that order, for when the raw value doesn't hit."""
+    if not release:
+        return []
+    try:
+        from core.release_knowledge import list_release_features_sync, search_release_features_sync
+        rel = release.strip().upper()
+        exact_raw = list_release_features_sync(rel, module=raw_module or "")
+        if exact_raw:
+            return exact_raw[:10]
+        exact_canonical = list_release_features_sync(rel, module=canonical_module or "")
+        if exact_canonical:
+            return exact_canonical[:10]
+        fuzzy = search_release_features_sync(rel, raw_module or "")
+        if fuzzy:
+            return fuzzy[:10]
+        return search_release_features_sync(rel, query or "")[:10]
+    except Exception as e:
+        logger.debug("[KnowledgeService] Structured release-feature query unavailable: %s", e)
+        return []
+
+
+def _query_durable_patterns(query: str) -> list:
+    if not query:
+        return []
+    try:
+        from core.release_knowledge import find_durable_patterns_by_keyword_sync
+        return find_durable_patterns_by_keyword_sync(query)[:5]
+    except Exception as e:
+        logger.debug("[KnowledgeService] Durable-pattern query unavailable: %s", e)
         return []
 
 
@@ -590,11 +760,15 @@ def get_context(
     # (return [] on any error), so a thread raising is not expected, but
     # future.result() would surface it exactly like a direct call would.
     _release_filter = release.strip().upper() if (strict_release_filter and release) else None
-    with ThreadPoolExecutor(max_workers=2) as pool:
+    with ThreadPoolExecutor(max_workers=4) as pool:
         chunks_future = pool.submit(_semantic_retrieve, query, n_chunks, _release_filter)
-        kg_future = pool.submit(_query_knowledge_graph, canonical_module or module)
+        kg_future = pool.submit(_query_knowledge_graph, canonical_module, module)
+        release_features_future = pool.submit(_query_release_features, canonical_module, module, query, release)
+        durable_future = pool.submit(_query_durable_patterns, query or module)
         chunks = chunks_future.result()
         kg_related = kg_future.result()
+        release_features = release_features_future.result()
+        durable_patterns = durable_future.result()
 
     ctx.chunks = chunks
     for c in chunks:
@@ -615,13 +789,25 @@ def get_context(
             source="knowledge_graph", detail=f"{e.get('type')}:{e.get('name')}", confidence=0.9
         ))
 
+    ctx.release_features = release_features
+    for f in release_features:
+        provenance.append(ProvenanceRecord(
+            source="release_features", detail=f.get("change_id", ""), confidence=1.0
+        ))
+
+    ctx.durable_patterns = durable_patterns
+    for p in durable_patterns:
+        provenance.append(ProvenanceRecord(
+            source="durable_patterns", detail=f"{p.get('category')}:{p.get('name')}", confidence=0.85
+        ))
+
     if kb_examples:
         ctx.kb_examples = kb_examples
         if not chunks and not ctx.catalog_entry:
             provenance.append(ProvenanceRecord(source="kb_fewshot", detail=f"{len(kb_examples)} examples", confidence=0.3))
 
     ctx.provenance = provenance
-    ctx.grounded = bool(chunks or ctx.catalog_entry or kg_related)
+    ctx.grounded = bool(chunks or ctx.catalog_entry or kg_related or release_features or durable_patterns)
 
     logger.info(
         "[KnowledgeService] feature=%s module=%s -> canonical=%s chunks=%d catalog=%s grounded=%s",

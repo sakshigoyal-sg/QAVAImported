@@ -1,0 +1,7 @@
+{
+  "_meta": {
+    "purpose": "Maps a project's name to the numeric id its Configuration Review dataset file is actually named after (project_{id}.json), for environments where that project was created with a different autoincrement id than the one the dataset was originally exported for. Only consulted when project_{the-live-id}.json doesn't exist. See core/configuration_review.py::resolve_dataset_id.",
+    "updated": "2026-10-06"
+  },
+  "Oracle Multi-Pillar Fusion Rollout": 685
+}

@@ -41,6 +41,12 @@ logger = logging.getLogger(__name__)
 # stay first for demo1 to land on the Project Command Center.
 DEMO1_ALLOWED_FEATURES = ",".join([
     "projects", "test-mgmt", "run-history", "automation", "impact", "config", "platform-kg", "testgen", "fdd",
+    # Added 2026-10-05: Configuration Review's BU-vs-reference comparison and
+    # Feature Adoption (release features vs. this project's scope) both
+    # shipped as real, client-facing capabilities before this list was last
+    # updated, so they were silently hidden from the only two accounts that
+    # read this list at all — every unscoped account already saw them.
+    "config-review", "feature-adoption",
 ])
 
 # demo2's feature scope (Phase 8 — second scoped client-demo account, started
@@ -52,6 +58,8 @@ DEMO1_ALLOWED_FEATURES = ",".join([
 DEMO2_ALLOWED_FEATURES = ",".join([
     "projects", "test-mgmt", "run-history", "automation", "impact", "config", "platform-kg", "testgen", "fdd",
     "kb", "platform-review", "video", "copilot",
+    # Added 2026-10-05 — see DEMO1_ALLOWED_FEATURES' comment above.
+    "config-review", "feature-adoption",
 ])
 
 # Org-level project visibility (Part A, 2026-08-11). Each account carries an

@@ -117,41 +117,61 @@ function _rsrStat(label, value) {
   return `<div class="stat-card"><div class="stat-value">${escapeHtml(String(value))}</div><div class="stat-label">${escapeHtml(label)}</div></div>`;
 }
 
-// Second follow-up review item #7 — Oracle customer-environment coverage
-// categories. RegressionPredictor's current data model (build_preview's
-// automation_ready/manual_only/lower_priority candidates: tc_entity_id,
-// tc_name, module, risk_score, reason, source) carries NO per-category
-// classification — there is no governed signal anywhere in this response
-// that ties a candidate to "reports" vs "security" vs "scheduled
-// processes", etc. Every category therefore renders "Coverage not
-// established" honestly, matching this codebase's own established
-// pattern (Packet 1F's Confirmed-Impact/Not-Applicable buckets: expected
-// to be empty when the evidence to populate them doesn't exist yet,
-// rather than invented). A future packet that adds real per-category
-// classification to RegressionPredictor's output can replace this static
-// list with real data — this function does not guess in the meantime.
+// Coverage per impacted finding, from the preview's module_resolution: the
+// governed Oracle module(s) each finding resolved to (by its own name, its
+// navigation path or its release feature label), how many of this
+// project's test cases sit under them, and how many became candidates.
+// A finding that resolves to no governed module, or to one with no tests in
+// this project, says so rather than being dropped.
+//
+// The eight Oracle customer-environment categories (reports, security,
+// scheduled processes and so on) stay a one-line note: no test in the
+// library is tagged with those categories yet, so there is nothing real to
+// count per category.
 const _RSR_COVERAGE_CATEGORIES = [
-  'Functional Processes', 'Cross-Module / E2E Processes', 'Integrations',
-  'Reports', 'Extensions / Customizations', 'Security', 'Scheduled Processes',
-  'Data / Reference Data',
+  'functional processes', 'cross-module processes', 'integrations', 'reports',
+  'extensions', 'security', 'scheduled processes', 'reference data',
 ];
+const _RSR_SEV_ORDER = { Critical: 0, Breaking: 0, High: 1, Medium: 2, Low: 3 };
 
-function _rsrRenderCoverageCategories() {
+function _rsrRenderCoverageCategories(preview) {
   const el = document.getElementById('rsr-coverage-categories');
   if (!el) return;
-  el.innerHTML = `
-    <div style="font-size:12px;font-weight:600;color:var(--ib-text-2);margin-bottom:6px;">
-      Coverage by Category
-    </div>
-    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;">
-      ${_RSR_COVERAGE_CATEGORIES.map(cat => `
-        <div style="border:1px solid var(--border);border-radius:6px;padding:8px 10px;">
-          <div style="font-size:12px;font-weight:600;">${escapeHtml(cat)}</div>
-          <div style="font-size:12px;color:var(--ib-text-2);margin-top:2px;">Coverage not established</div>
-        </div>`).join('')}
-    </div>
-    <div style="font-size:12px;color:var(--ib-text-2);margin-top:8px;">
-      No governed relationship exists yet between regression candidates and these categories — nothing here is invented or estimated.
+  const rows = Array.isArray(preview && preview.module_resolution) ? preview.module_resolution.slice() : [];
+  const ready = {}, manual = {};
+  (preview.automation_ready || []).forEach(c => { ready[c.module] = (ready[c.module] || 0) + 1; });
+  (preview.manual_only || []).forEach(c => { manual[c.module] = (manual[c.module] || 0) + 1; });
+  rows.sort((a, b) => ((ready[b.module] || 0) + (manual[b.module] || 0)) - ((ready[a.module] || 0) + (manual[a.module] || 0))
+    || (_RSR_SEV_ORDER[a.severity] ?? 9) - (_RSR_SEV_ORDER[b.severity] ?? 9));
+  const status = (r) => {
+    const n = (ready[r.module] || 0) + (manual[r.module] || 0);
+    if (n) return `<span class="rsr-cov is-ok">Covered</span>`;
+    if (r.oracle_modules && r.oracle_modules.length) return `<span class="rsr-cov is-gap">No tests for this module in the project</span>`;
+    return `<span class="rsr-cov is-none">No governed Oracle module matched</span>`;
+  };
+  const covered = rows.filter(r => (ready[r.module] || 0) + (manual[r.module] || 0)).length;
+  const table = rows.length ? `
+    <div class="rsr-cov-head">Coverage by impacted finding <span>${covered} of ${rows.length} covered</span></div>
+    <div style="overflow:auto;border:1px solid var(--border);border-radius:8px;">
+      <table class="tc-steps-table rsr-cov-table" style="width:100%">
+        <thead><tr><th>Finding</th><th>Severity</th><th>Oracle module</th><th>Project tests</th><th>Automation-ready</th><th>Manual-only</th><th>Status</th></tr></thead>
+        <tbody>${rows.map(r => `
+          <tr>
+            <td>${escapeHtml(r.module || '')}</td>
+            <td>${escapeHtml(r.severity || '—')}</td>
+            <td>${r.oracle_modules && r.oracle_modules.length
+              ? r.oracle_modules.map(m => `${escapeHtml(m.name)} <span class="rsr-cov-via">from ${escapeHtml(m.via)}</span>`).join('<br>')
+              : '<span class="rsr-cov-via">None</span>'}</td>
+            <td>${r.project_tests || 0}</td>
+            <td>${ready[r.module] || 0}</td>
+            <td>${manual[r.module] || 0}</td>
+            <td>${status(r)}</td>
+          </tr>`).join('')}</tbody>
+      </table>
+    </div>` : '';
+  el.innerHTML = `${table}
+    <div style="font-size:12px;color:var(--ib-text-2);margin-top:10px;">
+      Coverage by category (${_RSR_COVERAGE_CATEGORIES.join(', ')}) is not shown: tests in this project are not tagged with those categories yet, so there is nothing real to count.
     </div>`;
 }
 
@@ -176,7 +196,7 @@ function _rsrRenderBody(preview) {
       </div>
       <div class="progress-track"><div class="progress-fill" style="width:${pct}%;background:#16a34a"></div></div>`;
   }
-  _rsrRenderCoverageCategories();
+  _rsrRenderCoverageCategories(preview);
 
   // Second follow-up review item #7 — search/filter must apply the SAME
   // way across all three candidate sections, not just automation-ready.

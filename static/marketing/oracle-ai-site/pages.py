@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Page content for the BeanOpsAI marketing site.
+Page content for the QAVA marketing site.
 
 Separated from build_site.py so the chrome and the copy can be edited without
 tripping over each other. build_site.py passes its helpers in as `g` rather
@@ -243,7 +243,7 @@ def challenges_section():
 # (only Jira and Slack have one today). Kept per the earlier direct
 # instruction that this list describes the platform's ecosystem, not only
 # shipped connectors.
-_LC_SVG = """<svg class="iba-arc" viewBox="115 75 970 485" role="img" aria-label="Lifecycle: Implement, Test, Release, Adopt, Assure, powered by BeanOpsAI from InfoBeans">
+_LC_SVG = """<svg class="iba-arc" viewBox="115 75 970 485" role="img" aria-label="Lifecycle: Implement, Test, Release, Adopt, Assure, powered by QAVA from InfoBeans">
       <path class="iba-seg" d="M110.0,560.0 A490,490 0 0 1 203.6,272.0 L365.4,389.5 A290,290 0 0 0 310.0,560.0 Z" fill="#373742"><title>Implement</title></path>
       <path class="iba-seg" d="M203.6,272.0 A490,490 0 0 1 448.6,94.0 L510.4,284.2 A290,290 0 0 0 365.4,389.5 Z" fill="#5E2838"><title>Test</title></path>
       <path class="iba-seg" d="M448.6,94.0 A490,490 0 0 1 751.4,94.0 L689.6,284.2 A290,290 0 0 0 510.4,284.2 Z" fill="#8B2139"><title>Release</title></path>
@@ -283,7 +283,7 @@ _LC_SVG = """<svg class="iba-arc" viewBox="115 75 970 485" role="img" aria-label
       <text x="969.0" y="482.6" class="iba-i">Evidence</text>
       <circle cx="600" cy="560" r="196" fill="var(--white)"></circle>
       <text x="600" y="452" class="iba-brand">InfoBeans</text>
-      <text x="600" y="506" class="iba-name iba-name-one">BeanOpsAI</text>
+      <text x="600" y="506" class="iba-name">QAVA AI</text>
     </svg>"""
 
 _LC_BASE_T = """<div class="iba-base">
@@ -443,7 +443,7 @@ def product_tabs(depth, rel, ver):
         {f'<p class="ibs-cap">{s["cap"]}</p>' if s["cap"] else ""}
       </div>""")
     return f"""<div class="ibs" data-ibs>
-      <div class="ibs-tabs" role="tablist" aria-label="BeanOpsAI solutions">{"".join(tabs)}</div>
+      <div class="ibs-tabs" role="tablist" aria-label="QAVA solutions">{"".join(tabs)}</div>
       <div class="ibs-stage">{"".join(frames)}</div>
       <div class="ibs-infos" aria-live="polite">{"".join(infos)}</div>
       <noscript><style>.ibs-info{{grid-area:auto}}.ibs-info[hidden]{{visibility:visible}}.ibs-info+.ibs-info{{margin-top:32px}}.ibs-prog{{display:none}}</style></noscript>
@@ -570,7 +570,7 @@ def build_all(g):
             return '<span class="compet-partial">Partial</span>'
         return '<span class="compet-x" aria-label="No">&#10005;</span>'
     compet_rows_html = "".join(
-        f'<tr><th scope="row"><b>{title}</b><span>{sub}</span></th><td data-label="Record and playback">{_mark(a)}</td><td data-label="Test management">{_mark(b)}</td><td class="compet-us" data-label="BeanOpsAI">{_mark(c)}</td></tr>'
+        f'<tr><th scope="row"><b>{title}</b><span>{sub}</span></th><td data-label="Record and playback">{_mark(a)}</td><td data-label="Test management">{_mark(b)}</td><td class="compet-us" data-label="QAVA">{_mark(c)}</td></tr>'
         for title, sub, a, b, c in COMPET_ROWS
     )
     competitive_positioning = f"""<div class="compet-grid">
@@ -587,21 +587,21 @@ def build_all(g):
     # to an expert"), plus a lighter secondary link straight to the new
     # lifecycle diagram. No local backend exists to receive this on this
     # static site, same as every other CTA here (cta()'s own href already
-    # goes to the real https://infobeans.ai/contact) -- a plain GET form to
+    # goes to the real https://infobeans.ai/contact-us/) -- a plain GET form to
     # that same real endpoint, honest about not silently "capturing" an
     # email with nowhere for it to go.
     hub = f"""<section class="hero-section hero-min">
   <div class="hero-min-inner">
     <h1 class="hero-title hero-title-fit">From requirements to go&nbsp;live&nbsp;to <strong>every release after it</strong></h1>
     <p class="hub-sub">AI agents work across your Oracle Fusion program: requirements, FDDs, configuration and testing through go live, then every quarterly release after it, without starting over each time.</p>
-    <form class="lead-form" action="https://infobeans.ai/contact" method="get">
+    <form class="lead-form" action="https://infobeans.ai/contact-us/" method="get">
       <div class="lead-field">
         <svg class="lead-field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
         <input type="email" name="email" class="lead-input" placeholder="Work email" required />
       </div>
       <button type="submit" class="btn btn-red lead-submit">Talk to an expert</button>
     </form>
-    <a href="#lifecycle" class="lead-secondary">See BeanOpsAI in action &darr;</a>
+    <a href="#lifecycle" class="lead-secondary">See QAVA in action &darr;</a>
   </div>
 </section>
 
@@ -633,7 +633,7 @@ def build_all(g):
     <div class="ss-item"><div class="ss-num">70%</div><div class="ss-label">less testing effort across an Oracle Fusion implementation</div></div>
     <div class="ss-item"><div class="ss-num">70%</div><div class="ss-label">faster impact review of each quarterly Oracle release</div></div>
     <div class="ss-item"><div class="ss-num">85%</div><div class="ss-label">faster first draft of a functional design document</div></div>
-    <div class="ss-item"><div class="ss-num">1,077</div><div class="ss-label">Oracle business processes mapped before your project starts</div></div>
+    <div class="ss-item"><div class="ss-num">10,000+</div><div class="ss-label">prebuilt, reusable test scripts in the library</div></div>
   </div>
 </section>
 
@@ -643,7 +643,7 @@ def build_all(g):
      "A release to validate, a go live to prepare for, or requirements waiting to become an FDD: whatever it is, we'll show you exactly what we'd do with it on a call, inside a week.",
      "Book a working session", 0)}
 """
-    written.append(build("", "Oracle Fusion Assurance, End to End | BeanOpsAI by InfoBeans",
+    written.append(build("", "Oracle Fusion Assurance, End to End | InfoBeans QAVA",
                          "One platform for the whole Oracle Fusion program: requirements, FDD generation, configuration review, testing and quarterly release validation, built by InfoBeans.",
                          hub, depth=0, active=""))
 
@@ -754,7 +754,7 @@ def build_all(g):
      "Book a working session", 1)}
 """
     written.append(build("implementation",
-                         "Implementation | BeanOpsAI by InfoBeans",
+                         "Implementation | InfoBeans QAVA",
                          "Agentic capabilities across the whole Oracle Fusion implementation: requirements, configuration review, testing and effort estimation, built by InfoBeans.",
                          body))
 
@@ -919,7 +919,7 @@ def build_all(g):
         "assets/roi-calculator.js", "assets/roi-tabs.js",
     ]
     written.append(build("roi-analysis",
-                         "ROI Analysis | BeanOpsAI by InfoBeans",
+                         "ROI Analysis | InfoBeans QAVA",
                          "Estimate Oracle Fusion testing effort, or effort and cost across the whole implementation lifecycle, live and computed from your real scope.",
                          body))
 
@@ -1018,7 +1018,7 @@ def build_all(g):
      secondary=("Read two similar engagements", "case-studies/"))}
 """
     written.append(build("implementation-testing",
-                         "Fusion Testing | BeanOpsAI by InfoBeans",
+                         "Fusion Testing | InfoBeans QAVA",
                          "Unattended Oracle Fusion SIT, E2E and UAT testing across ERP, SCM, HCM and Transportation Management.",
                          body))
 
@@ -1096,7 +1096,7 @@ def build_all(g):
      secondary=("Read two similar engagements", "case-studies/"))}
 """
     written.append(build("release-validation",
-                         "Quarterly Release Validation | BeanOpsAI by InfoBeans",
+                         "Quarterly Release Validation | InfoBeans QAVA",
                          "Reads each Oracle Fusion release, maps impact to your configured modules and runs the regression unattended.",
                          body))
 
@@ -1167,7 +1167,7 @@ def build_all(g):
      "Compare against your own FDD", 1)}
 """
     written.append(build("fdd-generation",
-                         "FDD Generation | BeanOpsAI by InfoBeans",
+                         "FDD Generation | InfoBeans QAVA",
                          "Functional Design Document generation for Oracle Fusion, traceable to requirements and built on your own templates.",
                          body))
 
@@ -1212,7 +1212,7 @@ def build_all(g):
      "Bring your architect and your QA lead. We will go through the grounding rules, the sign off gates and the failure modes in detail.",
      "Book a technical session", 1)}
 """
-    written.append(build("approach", "Our Approach | BeanOpsAI by InfoBeans",
+    written.append(build("approach", "Our Approach | InfoBeans QAVA",
                          "How the InfoBeans Oracle Fusion pipeline works, what grounds it, and the four points where a human signs off.",
                          body))
 
@@ -1241,8 +1241,8 @@ def build_all(g):
      "Tell us what else you're evaluating and where you are in the process. We will be specific about where this overlaps with what you already run and where it doesn't.",
      "Talk to us about your shortlist", 1)}
 """
-    written.append(build("comparison", "Competitive Positioning | BeanOpsAI by InfoBeans",
-                         "Where BeanOpsAI sits next to record and playback tools and test management platforms, category by category.",
+    written.append(build("comparison", "Competitive Positioning | InfoBeans QAVA",
+                         "Where QAVA sits next to record and playback tools and test management platforms, category by category.",
                          body))
 
     # ══════════════════════════════════════════════════════════ SECURITY ═════
@@ -1265,7 +1265,7 @@ def build_all(g):
      "This page is meant to be forwarded. If your reviewer needs the certificates, the architecture diagram or a completed questionnaire, ask and we will send them.",
      "Request the security pack", 1)}
 """
-    written.append(build("security", "Security &amp; Architecture | BeanOpsAI by InfoBeans",
+    written.append(build("security", "Security &amp; Architecture | InfoBeans QAVA",
                          "Where the InfoBeans Oracle Fusion platform runs, what data leaves your environment, and where a human has to sign off.",
                          body))
 
@@ -1386,7 +1386,7 @@ def build_all(g):
      "Request the full advisory", 1,
      secondary=("See how quarterly release validation works", "release-validation/"))}
 """
-    written.append(build("release-advisory", "Oracle Cloud 26C Release Advisory | BeanOpsAI by InfoBeans",
+    written.append(build("release-advisory", "Oracle Cloud 26C Release Advisory | InfoBeans QAVA",
                          "Scale, module breakdown, AI capability and opt in windows for Oracle Cloud 26C, and how InfoBeans would triage it against a real regression suite.",
                          body))
 
@@ -1405,7 +1405,7 @@ def build_all(g):
       <div class="step-card"><div class="step-ic">{LINE_ICONS["scale"]}</div><div class="step-title">You judge the output</div><div class="step-desc">We walk through what it found, what it missed, and what it flagged for a human. You decide from that whether a pilot is worth it.</div></div>
     </div>
     <div class="contact-row">
-      <a href="https://infobeans.ai/contact" target="_blank" rel="noopener" class="btn btn-red" style="padding:13px 30px;">Contact InfoBeans</a>
+      <a href="https://infobeans.ai/contact-us/" target="_blank" rel="noopener" class="btn btn-red" style="padding:13px 30px;">Contact InfoBeans</a>
       <span class="contact-note">Evaluating for a security review instead? The <a href="../security/">security and architecture page</a> is built to be forwarded.</span>
     </div>
   </div>
@@ -1415,9 +1415,9 @@ def build_all(g):
 
 {cta("Or just send the release notes",
      "If a call is premature, send the readiness document for your next Oracle release and we will come back with the impact analysis.",
-     "Contact InfoBeans", 1, href="https://infobeans.ai/contact")}
+     "Contact InfoBeans", 1, href="https://infobeans.ai/contact-us/")}
 """
-    written.append(build("contact", "Contact | BeanOpsAI by InfoBeans",
+    written.append(build("contact", "Contact | InfoBeans QAVA",
                          "Talk to the InfoBeans Oracle practice about Fusion test automation, release validation and FDD generation.",
                          body))
 
@@ -1642,7 +1642,7 @@ def build_all(g):
      "Send your module list, integration count and region. We will tell you honestly which of these is closest to your situation and where it differs.",
      "Compare against your scope", 1)}
 """
-    written.append(build("case-studies", "Case Studies | BeanOpsAI by InfoBeans",
+    written.append(build("case-studies", "Case Studies | InfoBeans QAVA",
                          "Six anonymized Oracle Fusion engagement profiles, baseline versus result, across different scopes and regions.",
                          body))
 

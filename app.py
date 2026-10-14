@@ -1,5 +1,5 @@
 """
-Oracle Fusion AI Portal — FastAPI Backend
+InfoBeans QAVA — FastAPI Backend
 Supports: Test Case Generation, Release Impact Analysis
 Providers: Anthropic (Claude), OpenAI (GPT), Oracle GenAI (OCI)
 Run with: python3 app.py  (or: uvicorn app:app --reload --port 8000)
@@ -90,7 +90,23 @@ _AllowedProvider = Literal[
 ]
 _AllowedDocType = Literal["FDD", "TDD", "EXISTING_TC", "AUTO"]
 _AllowedFormat  = Literal["excel", "json", "word", "pdf"]
-CURRENT_RELEASE = "26B"   # update this each Oracle release cycle
+def _compute_current_release() -> str:
+    """The last Oracle release that's actually shipped, per core.release_calendar's
+    current_verified_release() (the same function feature_adoption.py's
+    default_release() already reuses) — never a hardcoded literal that silently
+    goes stale every quarter. Falls back to a fixed literal only if the calendar
+    computation itself fails (e.g. corrupt data/release_calendar.json)."""
+    try:
+        from core.release_calendar import current_verified_release
+        verified = current_verified_release()
+        if verified:
+            return verified["release"]
+    except Exception:
+        pass
+    return "26C"
+
+
+CURRENT_RELEASE = _compute_current_release()   # computed once at startup from the real calendar
 
 
 class LoginRequest(BaseModel):
@@ -547,7 +563,7 @@ async def _send_notifications(job: "Job", params: dict):
         detail = job.message
     status_emoji = "✅" if is_complete else "❌"
     text = (
-        f"{status_emoji} Oracle AI Portal — Job {'Complete' if is_complete else 'Failed'}\n"
+        f"{status_emoji} QAVA — Job {'Complete' if is_complete else 'Failed'}\n"
         f"Type: {job.job_type} | ID: {job.job_id[:8]}\n"
         f"{detail}\n"
         f"Time: {job.stats.get('elapsed_seconds', 0):.1f}s"
@@ -1938,7 +1954,7 @@ async def lifespan(app: FastAPI):
         logger.warning("Orphaned-job recovery failed (non-fatal): %s", _orphan_err)
     asyncio.create_task(cleanup_old_jobs())
     asyncio.create_task(_daily_retrain_loop())
-    logger.info("Oracle Fusion AI Portal started.")
+    logger.info("InfoBeans QAVA started.")
     kb.ensure_dirs()
     # Seed default prompts into the prompt store (idempotent)
     try:
@@ -4579,7 +4595,7 @@ async def review_config_workbook(
             except Exception as _link_err:
                 logger.warning("[ConfigReview] Release-assurance linkage skipped: %s", _link_err)
 
-        return JSONResponse({
+        payload = {
             "success": True,
             "filename": file.filename,
             "module": workbook_data.get("module_detected", "General"),
@@ -4599,7 +4615,21 @@ async def review_config_workbook(
             "version_diff": version_diff,
             "test_impact": test_impact,
             "release_whats_new": release_whats_new,
-        })
+        }
+        if project_id is not None:
+            # Release Assurance's Config book tile reopens this exact review
+            # (its high-risk decisions included), so the full result is kept,
+            # not just the compact summary above.
+            try:
+                if not await _db.get_project_for_user(project_id, current_user):
+                    raise PermissionError(f"project {project_id} not visible to this user")
+                await asyncio.to_thread(
+                    _save_config_workbook_review, project_id,
+                    {**payload, "reviewed_at": time.time()},
+                )
+            except Exception as _save_err:
+                logger.warning("[ConfigReview] Full review not saved: %s", _save_err)
+        return JSONResponse(payload)
 
     except HTTPException:
         raise
@@ -4610,6 +4640,37 @@ async def review_config_workbook(
         _cleanup_file(tmp_path)
         if prev_tmp_path:
             _cleanup_file(prev_tmp_path)
+
+
+_CONFIG_WORKBOOK_REVIEW_DIR = OUTPUT_DIR / "config_workbook_reviews"
+
+
+def _config_workbook_review_path(project_id: int) -> Path:
+    return _CONFIG_WORKBOOK_REVIEW_DIR / f"project_{int(project_id)}_latest.json"
+
+
+def _save_config_workbook_review(project_id: int, payload: dict) -> None:
+    path = _config_workbook_review_path(project_id)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(".tmp")
+    tmp.write_text(json.dumps(payload, default=str))
+    tmp.replace(path)
+
+
+@app.get("/api/copilot/projects/{project_id}/config-workbook-review/latest")
+async def config_workbook_review_latest(project_id: int, current_user: dict = Depends(get_current_user)):
+    """The last config workbook review run against this project, in full — the
+    same payload /api/review-config returned. 404 when none has been saved."""
+    project = await _db.get_project_for_user(project_id, current_user)
+    if not project:
+        raise HTTPException(404, "Not found")
+    path = _config_workbook_review_path(project_id)
+    if not path.exists():
+        raise HTTPException(404, "No saved workbook review for this project")
+    try:
+        return JSONResponse(json.loads(path.read_text()))
+    except (OSError, ValueError) as exc:
+        raise HTTPException(500, f"Saved workbook review could not be read: {exc}")
 
 
 @app.get("/api/config-download")
@@ -5669,12 +5730,17 @@ async def release_cycle_current(
     background_tasks: BackgroundTasks,
     current_user: dict = Depends(get_current_user),
 ):
-    """Get-or-create the cycle for the currently active Oracle release,
-    auto-triggering a real impact-analysis job the first time this project
-    is ready and the release actually has published content — never on a
-    stale ingestion-state flag alone (core.release_cycle.should_auto_analyze).
+    """Get-or-create the cycle for the project's current *verified* Oracle
+    release (core.release_calendar.current_verified_release() — the most
+    recent one Oracle has actually shipped, never the next upcoming one just
+    because its readiness content happens to already be ingested), auto-
+    triggering a real impact-analysis job the first time this project is
+    ready and the release actually has published content — never on a stale
+    ingestion-state flag alone (core.release_cycle.should_auto_analyze).
     Idempotent: a repeated GET while a job is already running or already
-    linked never fires a second one."""
+    linked never fires a second one. The next, not-yet-live release is
+    surfaced separately and read-only via GET .../release-cycles/upcoming —
+    never through this route, so it never gets analyzed as if verified."""
     project = await _db.get_project_for_user(project_id, current_user)
     if not project:
         raise HTTPException(404, "Project not found")
@@ -5682,10 +5748,9 @@ async def release_cycle_current(
         raise _release_cycle_not_available()
 
     from core.release_cycle import get_or_create_cycle, compute_setup_checklist, should_auto_analyze
-    from core.release_calendar import active_release
 
-    release = active_release()["release"]
-    cycle = await get_or_create_cycle(project_id, release)
+    cycle = await get_or_create_cycle(project_id)
+    release = cycle["release"]
     checklist = await compute_setup_checklist(project_id, release)
 
     if checklist["analysis_ready"] and should_auto_analyze(cycle, release):
@@ -5698,6 +5763,12 @@ async def release_cycle_current(
     if cycle.get("impact_job_id"):
         job_row = await _db.get_job_by_id(cycle["impact_job_id"])
         job_status = job_row.get("status") if job_row else None
+        # The trigger flips status to ANALYZING and nothing else clears it, so
+        # without this the card says "Analyzing…" forever once the job ends.
+        if cycle.get("status") == "ANALYZING" and job_status in ("complete", "failed"):
+            cycle = await _db.update_release_cycle(
+                cycle["id"], status="ANALYZED" if job_status == "complete" else "ANALYSIS_FAILED",
+            )
         if job_status == "complete":
             try:
                 loaded = await _load_authorized_completed_impact_job(
@@ -5716,6 +5787,27 @@ async def release_cycle_current(
         "job_status": job_status,
         "suite_preview_count": suite_preview_count,
     }
+
+
+@app.get("/api/copilot/projects/{project_id}/release-cycles/upcoming")
+async def release_cycle_upcoming(
+    project_id: int,
+    current_user: dict = Depends(get_current_user),
+):
+    """Read-only preview of the next Oracle release that hasn't gone live
+    yet (core.release_cycle.get_upcoming_release_preview) — explicitly
+    distinct from .../release-cycles/current's verified-release state.
+    Never reads or writes a project_release_cycles row and never triggers
+    an impact-analysis job; project ownership is still checked since this
+    is a pilot-gated project route like every other one in this family."""
+    project = await _db.get_project_for_user(project_id, current_user)
+    if not project:
+        raise HTTPException(404, "Project not found")
+    if not _release_cycle_enabled(project_id):
+        raise _release_cycle_not_available()
+
+    from core.release_cycle import get_upcoming_release_preview
+    return get_upcoming_release_preview()
 
 
 class ReleaseCycleDatesUpdate(BaseModel):
@@ -5960,6 +6052,115 @@ async def release_cycle_evidence_pack(
         path, filename=Path(path).name,
         media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
     )
+
+
+# ── Configuration Review ─────────────────────────────────────────────────────
+# Deterministic business-unit comparison (core/configuration_review.py). The
+# dataset is a project-scoped file, so a project with no file has no feature:
+# every route 404s for it, the same shape as any missing route.
+
+class ConfigurationReviewRequest(BaseModel):
+    reference: str = Field(..., min_length=1, max_length=40)
+    compare: List[str] = Field(default_factory=list, max_length=50)
+
+
+async def _configuration_review_project(project_id: int, current_user: dict) -> dict:
+    from core import configuration_review as cr
+    project = await _db.get_project_for_user(project_id, current_user)
+    if not project:
+        raise HTTPException(404, "Not found")
+    resolved_id = cr.resolve_dataset_id(project_id, project.get("name", ""))
+    if resolved_id is None:
+        raise HTTPException(404, "Not found")
+    project["_cr_dataset_id"] = resolved_id
+    return project
+
+
+def _configuration_review_run(project_id: int, body: ConfigurationReviewRequest) -> dict:
+    from core import configuration_review as cr
+    dataset = cr.load_project_dataset(project_id)
+    try:
+        return cr.analyze(dataset, body.reference.strip(), [c.strip() for c in body.compare])
+    except cr.ReviewError as exc:
+        raise HTTPException(422, str(exc))
+
+
+@app.get("/api/configuration-review/projects")
+async def configuration_review_projects(current_user: dict = Depends(get_current_user)):
+    """The caller's visible projects that have a Configuration Review."""
+    from core import configuration_review as cr
+    projects = await _db.get_visible_projects(current_user)
+    return [{"id": p["id"], "name": p["name"]} for p in projects
+             if cr.resolve_dataset_id(p["id"], p.get("name", "")) is not None]
+
+
+@app.get("/api/copilot/projects/{project_id}/configuration-review")
+async def configuration_review_overview(project_id: int, current_user: dict = Depends(get_current_user)):
+    from core import configuration_review as cr
+    project = await _configuration_review_project(project_id, current_user)
+    try:
+        overview = cr.dataset_overview(cr.load_project_dataset(project["_cr_dataset_id"]))
+    except cr.ReviewError as exc:
+        raise HTTPException(500, str(exc))
+    return {"project": {"id": project["id"], "name": project["name"]}, **overview}
+
+
+@app.post("/api/copilot/projects/{project_id}/configuration-review/run")
+async def configuration_review_run(
+    project_id: int, body: ConfigurationReviewRequest, current_user: dict = Depends(get_current_user),
+):
+    project = await _configuration_review_project(project_id, current_user)
+    return _configuration_review_run(project["_cr_dataset_id"], body)
+
+
+@app.post("/api/copilot/projects/{project_id}/configuration-review/export")
+async def configuration_review_export(
+    project_id: int, body: ConfigurationReviewRequest, current_user: dict = Depends(get_current_user),
+):
+    from core import configuration_review as cr
+    project = await _configuration_review_project(project_id, current_user)
+    review = _configuration_review_run(project["_cr_dataset_id"], body)
+    filename = f"ConfigurationReview_{review['reference']['code']}_{datetime.now().strftime('%Y%m%d')}.xlsx"
+    return Response(
+        content=cr.build_report_xlsx(review, project.get("name", "")),
+        media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        headers={"Content-Disposition": f'attachment; filename="{filename}"'},
+    )
+
+
+# ── Feature Adoption ─────────────────────────────────────────────────────────
+# What a release's new features mean for one project. Deterministic, no model
+# call; see core/feature_adoption.py. Any project the caller can see works: its
+# modules_scope drives relevance and an optional implementation profile refines it.
+
+@app.get("/api/feature-adoption/releases")
+async def feature_adoption_releases(current_user: dict = Depends(get_current_user)):
+    from core import feature_adoption as fa
+    return {"releases": fa.list_releases(), "default": fa.default_release()}
+
+
+@app.get("/api/copilot/projects/{project_id}/feature-adoption")
+async def feature_adoption_assessment(
+    project_id: int, release: Optional[str] = None, current_user: dict = Depends(get_current_user),
+):
+    from core import feature_adoption as fa
+    project = await _db.get_project_for_user(project_id, current_user)
+    if not project:
+        raise HTTPException(404, "Not found")
+    code = (release or fa.default_release() or "").strip().upper()
+    try:
+        result = fa.analyze(code, project.get("modules_scope") or [], fa.load_project_profile(project_id))
+    except fa.InvalidRelease as exc:
+        raise HTTPException(422, str(exc))
+    except fa.ReleaseNotFound as exc:
+        raise HTTPException(404, str(exc))
+    except fa.FeatureAdoptionError as exc:
+        raise HTTPException(500, str(exc))
+    return {
+        "project": {"id": project["id"], "name": project["name"], "modules_scope": project.get("modules_scope") or []},
+        "releases": fa.list_releases(),
+        **result,
+    }
 
 
 @app.get("/api/copilot/projects/{project_id}/executions/{run_id}")
@@ -8425,6 +8626,37 @@ async def get_integration_status(
     return get_integration_status_dashboard(str(project_id))
 
 
+@app.post("/api/copilot/projects/{project_id}/integration-status/{integration_id}/defect")
+async def create_integration_defect(
+    project_id: int,
+    integration_id: str,
+    current_user: dict = Depends(get_current_user),
+):
+    """Files a defect record for one failing row of the Integration Status
+    Dashboard. Local, persisted (core/integration_defects.py) — not a live
+    Jira push; that path is core/jira_exporter.py and needs the user's own
+    Jira credentials via the Jira export modal. Idempotent: re-posting for
+    an integration that already has a defect returns the existing record."""
+    project = await _db.get_project_for_user(project_id, current_user)
+    if not project:
+        raise HTTPException(404, "Project not found")
+
+    from core.integration_status import get_integration_status_dashboard
+    dashboard = await asyncio.to_thread(get_integration_status_dashboard, str(project_id))
+    row = next((i for i in dashboard["integrations"] if i["id"] == integration_id), None)
+    if not row:
+        raise HTTPException(404, "Integration not found")
+    if row["status"] != "fail":
+        raise HTTPException(422, "This integration is not currently failing.")
+
+    from core.integration_defects import create_defect
+    record = await asyncio.to_thread(
+        create_defect, integration_id, row["name"], row.get("failure_reason", ""),
+        current_user.get("email", ""),
+    )
+    return record
+
+
 # ── Overlay validation ────────────────────────────────────────────────────
 # PUT is FULL REPLACEMENT, never merge: whatever survives validation here
 # becomes the entire stored overlay. A field omitted or blank in the
@@ -9233,7 +9465,7 @@ async def kg_module_tc_download(
     ws2.row_dimensions[1].height = 36
 
     # Subtitle
-    sub_cell = ws2.cell(row=2, column=1, value="InfoBeans Oracle AI Engineering Platform")
+    sub_cell = ws2.cell(row=2, column=1, value="InfoBeans QAVA")
     sub_cell.font = _Fnt(italic=True, size=9, color="666666")
     ws2.merge_cells("A2:B2")
     ws2.row_dimensions[2].height = 18
@@ -11342,26 +11574,6 @@ async def serve_landing():
     return FileResponse(str(static_dir / "index.html"), media_type="text/html", headers=_NO_CACHE_HEADERS)
 
 
-@app.get("/v2", include_in_schema=False)
-async def serve_landing_v2():
-    """V2 marketing/landing page — beantrail-inspired editorial layout."""
-    from fastapi.responses import FileResponse
-    landing_v2 = static_dir / "landing-v2.html"
-    if landing_v2.exists():
-        return FileResponse(str(landing_v2), media_type="text/html", headers=_NO_CACHE_HEADERS)
-    return FileResponse(str(static_dir / "index.html"), media_type="text/html", headers=_NO_CACHE_HEADERS)
-
-
-@app.get("/automation", include_in_schema=False)
-async def serve_automation():
-    """Test automation marketing/showcase page — no auth required."""
-    from fastapi.responses import FileResponse
-    automation = static_dir / "automation.html"
-    if automation.exists():
-        return FileResponse(str(automation), media_type="text/html", headers=_NO_CACHE_HEADERS)
-    return FileResponse(str(static_dir / "landing.html"), media_type="text/html", headers=_NO_CACHE_HEADERS)
-
-
 @app.get("/app", include_in_schema=False)
 @app.get("/app/{full_path:path}", include_in_schema=False)
 async def serve_app(full_path: str = ""):
@@ -11451,7 +11663,7 @@ if __name__ == "__main__":
     # so the address bar can show a plain hostname with no port suffix.
     _port = int(os.environ.get("PORT", "8000"))
     print("\n" + "=" * 60)
-    print("  Oracle AI Assistant — InfoBeans Technologies")
+    print("  QAVA — InfoBeans Technologies")
     print("=" * 60)
     print(f"  Portal:    http://localhost:{_port}")
     print(f"  API Docs:  http://localhost:{_port}/docs")

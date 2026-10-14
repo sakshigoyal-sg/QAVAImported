@@ -1,0 +1,1217 @@
+{
+ "_meta": {
+  "release": "26C",
+  "label": "Oracle 26C",
+  "status": "published",
+  "source": "Feature names, descriptions, change types and opt-in flags come from the Oracle readiness documentation already ingested into data/release_features/26C.json. Features that the catalogue lists under several modules are merged into one entry (see catalog_refs) and assigned to the area they affect. Configuration steps, test areas and value ratings are implementation guidance, not Oracle statements.",
+  "extension_policy": "Do not add features that are not in the ingested Oracle readiness documentation. Guidance fields are implementation knowledge and must not be presented as Oracle recommendations."
+ },
+ "features": [
+  {
+   "id": "26C-PRC-INTAKE",
+   "name": "Initiate Procurement Activities with Intake Requests",
+   "description": "Adds the ability for users to start procurement processes directly from intake request records, streamlining the request‑to‑procurement flow.",
+   "module": "Procurement",
+   "area": "Purchasing",
+   "change_type": "new",
+   "ai_related": false,
+   "opt_in_required": false,
+   "value": "moderate",
+   "source": "oracle_release_documentation",
+   "catalog_refs": [
+    "Procurement::initiate_procurement_activities_with_intake_requests"
+   ],
+   "config_steps": [
+    "Review how requisitions and procurement requests are raised today and which intake request types already exist.",
+    "Decide which intake request types should start a procurement activity directly.",
+    "Configure the procurement activity types and default buyer assignment for those intake requests.",
+    "Align approval routing so a request started from intake follows the same path as a standard requisition.",
+    "Validate access for requesters and buyers before releasing the change to users."
+   ],
+   "test_areas": [
+    "Procurement activity created from an intake request",
+    "Approval routing for intake-originated requisitions",
+    "Buyer assignment and default values",
+    "Requisition to purchase order end to end",
+    "Requester and buyer role access",
+    "Existing requisition regression"
+   ]
+  },
+  {
+   "id": "26C-PRC-SUPQUAL",
+   "name": "Supplier Qualification Workspace",
+   "description": "Introduces an AI‑driven Supplier Qualification Management app where users can review, assess, and approve supplier qualifications in a dedicated workspace.",
+   "module": "Procurement",
+   "area": "Supplier Management",
+   "change_type": "new",
+   "ai_related": true,
+   "opt_in_required": false,
+   "value": "high",
+   "source": "oracle_release_documentation",
+   "catalog_refs": [
+    "Procurement::supplier_qualification_workspace"
+   ],
+   "config_steps": [
+    "Confirm the supplier qualification process, questionnaires and approvers used today.",
+    "Enable the Supplier Qualification Management app and assign it to qualification reviewers.",
+    "Configure qualification statuses and the approval outcomes that update the supplier record.",
+    "Agree how AI-assisted review output is checked by a person before a qualification is approved.",
+    "Validate privileges for reviewers and approvers."
+   ],
+   "test_areas": [
+    "Qualification review and approval",
+    "Qualification outcome updating the supplier status",
+    "Reviewer and approver privileges",
+    "Qualification for a supplier with expired documents",
+    "Supplier onboarding end to end",
+    "Existing supplier regression"
+   ],
+   "effort_adjust": {
+    "validation": [
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "id": "26C-PRC-TAXID",
+   "name": "Validate Taxpayer ID in Supplier Registration",
+   "description": "Updates the Supplier Model Redwood to integrate TINCheck by Sovos, providing automated validation of Taxpayer IDs during supplier registration.",
+   "module": "Procurement",
+   "area": "Supplier Management",
+   "change_type": "enhanced",
+   "ai_related": false,
+   "opt_in_required": false,
+   "value": "high",
+   "source": "oracle_release_documentation",
+   "catalog_refs": [
+    "Procurement::validate_taxpayer_id_in_supplier_registration"
+   ],
+   "config_steps": [
+    "List the countries and supplier types where a taxpayer ID is collected at registration.",
+    "Confirm that the third-party validation service (TINCheck by Sovos) is acceptable under your data and contract terms.",
+    "Enable the validation on supplier registration and set how a failed check is handled.",
+    "Decide how failed validations are routed to procurement for follow up.",
+    "Run registration with valid, invalid and unavailable-service cases."
+   ],
+   "test_areas": [
+    "Registration with a valid taxpayer ID",
+    "Invalid taxpayer ID handling",
+    "Validation service unavailable",
+    "Supplier registration by country",
+    "Supplier profile update after approval",
+    "Existing registration regression"
+   ],
+   "impact_adjust": {
+    "integration": "Medium",
+    "security": "Medium"
+   },
+   "effort_adjust": {
+    "integration": [
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "id": "26C-SCM-RESASST",
+   "name": "Inventory Reservation Assistant AI Agent",
+   "description": "Adds proactive recommendation view to the Inventory Reservation Assistant, helping users anticipate reservation issues.",
+   "module": "SCM",
+   "area": "Inventory",
+   "change_type": "new",
+   "ai_related": true,
+   "opt_in_required": false,
+   "value": "moderate",
+   "source": "oracle_release_documentation",
+   "catalog_refs": [
+    "SCM::inventory_reservation_assistant_ai_agent"
+   ],
+   "config_steps": [
+    "Identify the inventory organizations and user roles that use the reservation assistant.",
+    "Review how reservations and shortage handling are managed today.",
+    "Enable the proactive recommendation view for a pilot group of users.",
+    "Agree which recommended actions users may take directly and which need a second check.",
+    "Collect pilot feedback before turning it on for all inventory users."
+   ],
+   "test_areas": [
+    "Recommendation view for a shortage scenario",
+    "Reservation created from a recommendation",
+    "User without the privilege cannot act",
+    "Reservation against existing demand",
+    "Inventory transaction regression"
+   ]
+  },
+  {
+   "id": "26C-SCM-RETASST",
+   "name": "Goods Return Assistant AI Agent",
+   "description": "Introduces an AI-driven assistant for handling goods returns, streamlining return processing.",
+   "module": "SCM",
+   "area": "Receiving",
+   "change_type": "new",
+   "ai_related": true,
+   "opt_in_required": false,
+   "value": "moderate",
+   "source": "oracle_release_documentation",
+   "catalog_refs": [
+    "SCM::goods_return_assistant_ai_agent"
+   ],
+   "config_steps": [
+    "Review how returns to supplier and customer returns are processed today.",
+    "Enable the assistant for the receiving roles that handle returns.",
+    "Confirm the return reasons, authorisation and inspection rules the assistant must respect.",
+    "Validate that a return created through the assistant posts the same accounting as a manual return."
+   ],
+   "test_areas": [
+    "Return created through the assistant",
+    "Return of a received and inspected item",
+    "Partial return",
+    "Return accounting entries",
+    "Role access",
+    "Receiving regression"
+   ]
+  },
+  {
+   "id": "26C-SCM-RECACCT",
+   "name": "Enable Receipt Accounting Periods",
+   "description": "Updates the description and provides tips for receipt accounting periods, affecting cost management reporting.",
+   "module": "SCM",
+   "area": "Receiving",
+   "change_type": "enhanced",
+   "ai_related": false,
+   "opt_in_required": false,
+   "value": "incremental",
+   "source": "oracle_release_documentation",
+   "catalog_refs": [
+    "SCM::enable_receipt_accounting_periods"
+   ],
+   "config_steps": [
+    "Review the current receipt accounting period setup for each ledger.",
+    "Read the updated description and tips against the way periods are managed today.",
+    "Confirm period statuses and the close sequence for receiving.",
+    "Check cost management reports that depend on receipt accounting periods."
+   ],
+   "test_areas": [
+    "Receipt accounting in an open period",
+    "Receipt in a closed period",
+    "Period close for receiving",
+    "Cost management report reconciliation"
+   ]
+  },
+  {
+   "id": "26C-SCM-TODFF",
+   "name": "Transfer Orders with Header Level Descriptive Flexfields",
+   "description": "Adds support for header-level descriptive flexfields in transfer orders via REST API and FBDI import templates.",
+   "module": "SCM",
+   "area": "Inventory",
+   "change_type": "new",
+   "ai_related": false,
+   "opt_in_required": false,
+   "value": "incremental",
+   "source": "oracle_release_documentation",
+   "catalog_refs": [
+    "SCM::transfer_orders_with_header_level_descriptive_flexfields",
+    "Procurement::transfer_orders_with_header_level_descriptive_flexfields",
+    "Manufacturing::create_transfer_orders_with_header_level_descriptive_flexfields"
+   ],
+   "config_steps": [
+    "Identify the header-level flexfields that are needed on transfer orders.",
+    "Define and deploy the header descriptive flexfield and its value sets.",
+    "Update the Supply Requests REST API payloads and the Transfer Order Import FBDI template to carry the values.",
+    "Confirm the values reach Inventory Management when the transfer order is created.",
+    "Coordinate with the owners of every integration that creates transfer orders."
+   ],
+   "test_areas": [
+    "Transfer order created through REST with header flexfields",
+    "Transfer order import through FBDI",
+    "Flexfield values visible in Inventory Management",
+    "Missing or invalid flexfield value",
+    "Transfer order shipment and receipt end to end",
+    "Existing transfer order regression"
+   ],
+   "impact_adjust": {
+    "integration": "Medium",
+    "data": "Medium"
+   }
+  },
+  {
+   "id": "26C-SCM-B2BLOC",
+   "name": "Migrate B2B Location Codes to Customer B2B Properties",
+   "description": "Provides a Redwood page to define and maintain location codes for ship‑to and bill‑to addresses across order‑to‑cash messages.",
+   "module": "SCM",
+   "area": "B2B Messaging",
+   "change_type": "new",
+   "ai_related": false,
+   "opt_in_required": false,
+   "value": "moderate",
+   "source": "oracle_release_documentation",
+   "catalog_refs": [
+    "SCM::migrate_b2b_location_codes_to_customer_b2b_properties",
+    "Procurement::migrate_b2b_location_codes_to_customer_b2b_properties",
+    "Finance::migrate_b2b_location_codes"
+   ],
+   "config_steps": [
+    "List the ship-to and bill-to sites used in B2B order-to-cash messages.",
+    "Define a location code for each site on the new Redwood page.",
+    "Remove address detail from message mappings where the code replaces it.",
+    "Agree the codes with each trading partner.",
+    "Test inbound and outbound messages with each partner in a test environment."
+   ],
+   "test_areas": [
+    "Inbound order with a location code",
+    "Outbound message payload with a location code",
+    "Unknown or retired location code",
+    "Trading partner message round trip",
+    "Order-to-cash end to end",
+    "Existing B2B message regression"
+   ]
+  },
+  {
+   "id": "26C-SCM-B2BCERT",
+   "name": "Manage B2B Certificates",
+   "description": "Enables creation, management, and maintenance of digital certificates for AS2 encrypted messaging with trading partners.",
+   "module": "SCM",
+   "area": "B2B Messaging",
+   "change_type": "new",
+   "ai_related": false,
+   "opt_in_required": false,
+   "value": "moderate",
+   "source": "oracle_release_documentation",
+   "catalog_refs": [
+    "SCM::manage_b2b_certificates",
+    "Procurement::manage_b2b_certificates",
+    "Finance::manage_b2b_certificates"
+   ],
+   "config_steps": [
+    "Inventory the AS2 certificates in use, their owners and their expiry dates.",
+    "Create or import certificates on the new Redwood interface.",
+    "Share the public certificate with each trading partner and agree a change window.",
+    "Switch encryption and decryption to the managed certificate.",
+    "Verify messages in both directions and set a renewal reminder."
+   ],
+   "test_areas": [
+    "AS2 message encrypted with the new certificate",
+    "Decryption of partner messages",
+    "Expired certificate handling",
+    "Certificate renewal",
+    "Access to certificate management",
+    "Partner connectivity regression"
+   ],
+   "impact_adjust": {
+    "security": "High"
+   }
+  },
+  {
+   "id": "26C-SCM-PURGE",
+   "name": "Purge Expired Outbound and Inbound Message Files",
+   "description": "Adds a data lifecycle job to remove outdated message files from the Content Repository, improving storage and performance.",
+   "module": "SCM",
+   "area": "B2B Messaging",
+   "change_type": "new",
+   "ai_related": false,
+   "opt_in_required": false,
+   "value": "incremental",
+   "source": "oracle_release_documentation",
+   "catalog_refs": [
+    "SCM::purge_expired_outbound_and_inbound_message_files",
+    "Finance::purge_expired_message_files"
+   ],
+   "config_steps": [
+    "Agree message file retention requirements with audit and integration owners.",
+    "Schedule the purge job for expired files.",
+    "Run it first in a test environment and compare Content Repository storage before and after.",
+    "Confirm that files needed for disputes or audit fall outside the purge window."
+   ],
+   "test_areas": [
+    "Purge removes expired files only",
+    "Files inside the retention period are kept",
+    "Message history after a purge",
+    "Job scheduling and failure handling",
+    "Content Repository storage reconciliation"
+   ]
+  },
+  {
+   "id": "26C-SCM-SOERR",
+   "name": "Report Sales Order Import Errors",
+   "description": "Allows viewing of order management error notifications for inbound purchase order messages after the import process runs.",
+   "module": "SCM",
+   "area": "Order Management",
+   "change_type": "new",
+   "ai_related": false,
+   "opt_in_required": false,
+   "value": "moderate",
+   "source": "oracle_release_documentation",
+   "catalog_refs": [
+    "SCM::report_sales_order_import_errors",
+    "Finance::report_sales_order_import_errors"
+   ],
+   "config_steps": [
+    "Identify the inbound purchase order messages that create sales orders.",
+    "Enable the error notification view for order management users.",
+    "Decide who monitors and resolves import errors, and how quickly.",
+    "Test with deliberately invalid inbound messages."
+   ],
+   "test_areas": [
+    "Error notification for a failed import",
+    "Error resolution and resubmission",
+    "Successful import shows no error",
+    "Notification visibility by role",
+    "Order import regression"
+   ]
+  },
+  {
+   "id": "26C-SCM-MSGCONV",
+   "name": "Message Converter Service for Outbound Flows",
+   "description": "Enables outbound flows like ASN and PO to use the Message Converter Service when a mapping file mode is configured.",
+   "module": "SCM",
+   "area": "B2B Messaging",
+   "change_type": "new",
+   "ai_related": false,
+   "opt_in_required": false,
+   "value": "moderate",
+   "source": "oracle_release_documentation",
+   "catalog_refs": [
+    "SCM::message_converter_service_for_outbound_flows",
+    "Finance::message_converter_service_for_outbound_flows"
+   ],
+   "config_steps": [
+    "List the outbound flows (ASN and PO) and how their payloads are transformed today.",
+    "Prepare a JSON mapping file for each flow.",
+    "Set the mapping file mode in the collaboration messaging setup.",
+    "Compare the converted payloads with current output.",
+    "Confirm acceptance with each trading partner."
+   ],
+   "test_areas": [
+    "Outbound ASN through the converter",
+    "Outbound PO through the converter",
+    "Mapping file error handling",
+    "Partner acceptance of the converted payload",
+    "Outbound message regression"
+   ]
+  },
+  {
+   "id": "26C-SCM-MSGIO",
+   "name": "Import and Export of Messaging Setup Data",
+   "description": "Provides the ability to export and import Collaboration Messaging setup data across pods, speeding environment provisioning and configuration replication.",
+   "module": "SCM",
+   "area": "B2B Messaging",
+   "change_type": "new",
+   "ai_related": false,
+   "opt_in_required": false,
+   "value": "moderate",
+   "source": "oracle_release_documentation",
+   "catalog_refs": [
+    "Finance::import_and_export_of_messaging_setup_data"
+   ],
+   "config_steps": [
+    "List the collaboration messaging setup objects that move between pods.",
+    "Export the setup from the source pod.",
+    "Import it into the target pod and review the errors.",
+    "Check which items must be re-entered in the target pod, such as certificates and credentials.",
+    "Compare the target setup against the source."
+   ],
+   "test_areas": [
+    "Export from the source pod",
+    "Import into the target pod",
+    "Import with missing dependencies",
+    "Setup comparison between pods",
+    "Message flow in the target pod"
+   ]
+  },
+  {
+   "id": "26C-MFG-WOFIND",
+   "name": "Create Work Orders with Find Numbers for Substituted Components",
+   "description": "Enables Supply Chain Orchestration to pass find numbers for substituted components from Planning to Manufacturing during work‑order creation, preserving component‑specific details. Validate that the find numbers are retained and displayed correctly on the work order screen.",
+   "module": "Manufacturing",
+   "area": "Work Orders",
+   "change_type": "enhanced",
+   "ai_related": false,
+   "opt_in_required": false,
+   "value": "high",
+   "source": "oracle_release_documentation",
+   "catalog_refs": [
+    "Manufacturing::create_work_orders_with_find_numbers_for_substituted_components",
+    "Procurement::work_orders_with_find_numbers_for_substituted_components",
+    "SCM::work_orders_with_find_numbers_for_substituted_components"
+   ],
+   "config_steps": [
+    "Identify the products where component substitution is used.",
+    "Confirm that find numbers are maintained on the planned supply and the bill of materials.",
+    "Review the Supply Chain Orchestration flow that creates work orders from planning.",
+    "Run a planning-to-manufacturing cycle with substituted components and confirm the find numbers are retained.",
+    "Check the downstream processes that rely on find numbers, such as picking and operation reports."
+   ],
+   "test_areas": [
+    "Work order from planned supply with a substituted component",
+    "Find number retained after substitution",
+    "Work order without substitution",
+    "Component issue and completion",
+    "Planning to manufacturing end to end",
+    "Existing work order regression"
+   ],
+   "impact_adjust": {
+    "integration": "Medium",
+    "data": "Medium"
+   }
+  },
+  {
+   "id": "26C-MFG-SHIFT",
+   "name": "Manufacturing AI Agentic App: Production Shift Operations Workspace",
+   "description": "Introduces an enhanced advisors capability in the Production Shift Operations Workspace, allowing users to receive AI‑driven recommendations when planning shifts. This addition expands the AI Agentic App portfolio and requires testing of the new advisor UI and integration points.",
+   "module": "Manufacturing",
+   "area": "Shop Floor",
+   "change_type": "new",
+   "ai_related": true,
+   "opt_in_required": false,
+   "value": "moderate",
+   "source": "oracle_release_documentation",
+   "catalog_refs": [
+    "Manufacturing::ai_agentic_app_production_shift_operations_workspace"
+   ],
+   "config_steps": [
+    "Identify the plants and shift supervisors who use the workspace.",
+    "Review the shift planning process as it runs today.",
+    "Enable the advisors capability for a pilot plant.",
+    "Agree how recommendations are reviewed and recorded before a shift plan is changed.",
+    "Validate access for supervisors and planners."
+   ],
+   "test_areas": [
+    "Shift plan with advisor recommendations",
+    "Accepting and rejecting a recommendation",
+    "Shift plan without recommendations",
+    "Role access",
+    "Production execution regression"
+   ]
+  },
+  {
+   "id": "26C-MFG-KANBAN",
+   "name": "Flow Manufacturing AI Agentic App: Kanban Administration Workspace",
+   "description": "Adds visual imagery to the Kanban Administration Workspace, improving the user experience and making Kanban statuses easier to interpret. Testers should verify the new images render correctly across browsers and devices.",
+   "module": "Manufacturing",
+   "area": "Flow Manufacturing",
+   "change_type": "enhanced",
+   "ai_related": true,
+   "opt_in_required": false,
+   "value": "incremental",
+   "source": "oracle_release_documentation",
+   "catalog_refs": [
+    "Manufacturing::flow_manufacturing_ai_agentic_app_kanban_administration_workspace"
+   ],
+   "config_steps": [
+    "Confirm whether flow manufacturing and kanban are used in any plant.",
+    "Review the Kanban Administration Workspace after the update for the new status imagery.",
+    "Check the browsers and devices used on the shop floor.",
+    "Confirm with shop floor users that the kanban statuses are still read the same way."
+   ],
+   "test_areas": [
+    "Status images render across supported browsers and devices",
+    "Status changes are reflected correctly",
+    "Kanban replenishment cycle",
+    "Administration role access"
+   ]
+  },
+  {
+   "id": "26C-MFG-INSPEXPR",
+   "name": "Redwood Build Expression for Inspection Result",
+   "description": "Provides a new expression builder that lets quality engineers define calculated expressions for numeric inspection characteristics, automatically deriving inspection results during execution. Testing should cover expression creation, execution, and correct result calculation across characteristic sets.",
+   "module": "Manufacturing",
+   "area": "Quality",
+   "change_type": "new",
+   "ai_related": false,
+   "opt_in_required": false,
+   "value": "moderate",
+   "source": "oracle_release_documentation",
+   "catalog_refs": [
+    "Manufacturing::redwood_build_expression_for_inspection_result"
+   ],
+   "config_steps": [
+    "Identify numeric inspection characteristics where results are entered or derived by hand today.",
+    "Define the calculated expressions with quality engineers.",
+    "Test the expression results against known samples.",
+    "Roll out to inspection plans in controlled batches."
+   ],
+   "test_areas": [
+    "Expression creation and validation",
+    "Result derivation during inspection",
+    "Boundary values",
+    "Invalid expression handling",
+    "Inspection plan regression"
+   ]
+  },
+  {
+   "id": "26C-FIN-EXPMOBILE",
+   "name": "Oracle Cloud Fusion Expenses iOS and Android Apps",
+   "description": "The mobile expense applications for iOS and Android are retired, so they are no longer supported and must be removed from testing plans.",
+   "module": "Finance",
+   "area": "Expenses",
+   "change_type": "removed",
+   "ai_related": false,
+   "opt_in_required": false,
+   "value": "incremental",
+   "source": "oracle_release_documentation",
+   "catalog_refs": [
+    "Finance::oracle_cloud_fusion_expenses_ios_and_android_apps"
+   ],
+   "config_steps": [
+    "Confirm whether anyone in the business still uses the retired mobile apps.",
+    "Remove the apps from test plans and training material.",
+    "Tell users which channel replaces mobile entry.",
+    "Update support guidance."
+   ],
+   "test_areas": [
+    "Expense entry through the supported channel",
+    "Receipt capture through the supported channel",
+    "Expense report submission and approval",
+    "Retired app scripts removed from the regression pack"
+   ]
+  },
+  {
+   "id": "26C-FIN-EXPAGENT",
+   "name": "Expenses Agent",
+   "description": "The module description for the Expenses Agent has been revised, requiring updates to documentation and related validation tests.",
+   "module": "Finance",
+   "area": "Expenses",
+   "change_type": "enhanced",
+   "ai_related": true,
+   "opt_in_required": false,
+   "value": "incremental",
+   "source": "oracle_release_documentation",
+   "catalog_refs": [
+    "Finance::expenses_agent"
+   ],
+   "config_steps": [
+    "Read the revised module description and what the agent does during expense entry.",
+    "Update user documentation to match the revised description.",
+    "Re-run the expense validation scripts that reference the agent."
+   ],
+   "test_areas": [
+    "Expense report creation with the agent",
+    "Policy violation flagging",
+    "Approval flow",
+    "Existing expense report regression"
+   ]
+  },
+  {
+   "id": "26C-FIN-REVREALIGN",
+   "name": "Revenue Contract Realignment",
+   "description": "Introduces new functionality to realign revenue contracts, impacting revenue management processes and acceptance testing.",
+   "module": "Finance",
+   "area": "Revenue Management",
+   "change_type": "new",
+   "ai_related": false,
+   "opt_in_required": false,
+   "value": "high",
+   "source": "oracle_release_documentation",
+   "catalog_refs": [
+    "Finance::revenue_contract_realignment"
+   ],
+   "config_steps": [
+    "Identify the contract scenarios that need realignment today, such as manual adjustments and reversals.",
+    "Review the revenue policy and accounting treatment with finance owners.",
+    "Enable and configure realignment in a non-production environment.",
+    "Run realignment for representative contracts and compare the revenue schedules.",
+    "Confirm period close and reporting effects with the controller."
+   ],
+   "test_areas": [
+    "Realignment of a contract with partial recognition",
+    "Revenue schedule before and after realignment",
+    "Period close with realigned contracts",
+    "Accounting entries",
+    "Revenue reports reconcile",
+    "Acceptance testing with finance"
+   ]
+  },
+  {
+   "id": "26C-FIN-PAYAGENT",
+   "name": "Payables Agent for Invoice Ingestion, Compliance and Control",
+   "description": "Delivers automation across the invoice lifecycle, reducing manual intervention and errors while improving processing efficiency.",
+   "module": "Finance",
+   "area": "Payables",
+   "change_type": "new",
+   "ai_related": true,
+   "opt_in_required": false,
+   "value": "high",
+   "source": "oracle_release_documentation",
+   "catalog_refs": [
+    "Finance::payables_agent_for_invoice_ingestion_compliance_and_control"
+   ],
+   "config_steps": [
+    "Review the current invoice ingestion channels, approval hierarchy and compliance checks.",
+    "Identify overlap with existing custom invoice approval and scanning.",
+    "Decide which controls must stay with a person.",
+    "Enable the agent for a limited set of business units.",
+    "Map approval rules to the existing business units and thresholds.",
+    "Validate roles and approval permissions, then run the invoice-to-pay tests."
+   ],
+   "test_areas": [
+    "Invoice creation from ingested documents",
+    "Compliance and control checks",
+    "Invoice approval and thresholds",
+    "Approval delegation",
+    "Role-based approval access",
+    "Duplicate and exception invoices",
+    "Procure-to-pay end to end"
+   ],
+   "impact_adjust": {
+    "security": "Medium"
+   }
+  },
+  {
+   "id": "26C-FIN-PAYMENTAGENT",
+   "name": "Payments Agent for Payment Options, Offers, and Execution",
+   "description": "Adds a new page to the Payments Agent that enhances conversational, insight‑driven experiences for payment options, supplier offers, and execution.",
+   "module": "Finance",
+   "area": "Payments",
+   "change_type": "new",
+   "ai_related": true,
+   "opt_in_required": false,
+   "value": "moderate",
+   "source": "oracle_release_documentation",
+   "catalog_refs": [
+    "Finance::payments_agent_for_payment_options_offers_and_execution"
+   ],
+   "config_steps": [
+    "Review the payment methods, bank accounts and early payment offers in use.",
+    "Enable the Payments Agent page for the AP and treasury users who need it.",
+    "Confirm which payment actions can be run from the agent and which stay in the standard process.",
+    "Check that the person who proposes a payment is not the person who executes it.",
+    "Test payment runs end to end."
+   ],
+   "test_areas": [
+    "Payment options for a supplier invoice",
+    "Supplier offer acceptance",
+    "Payment execution from the agent",
+    "Segregation of duties",
+    "Payment file generation",
+    "Payment process request regression"
+   ]
+  },
+  {
+   "id": "26C-PRJ-COSTEXC",
+   "name": "Project Cost Exceptions Assistant",
+   "description": "Access requirements for the Project Cost Exceptions Assistant have been revised, allowing updated security controls while preserving existing functionality.",
+   "module": "Projects",
+   "area": "Project Costing",
+   "change_type": "enhanced",
+   "ai_related": false,
+   "opt_in_required": false,
+   "value": "incremental",
+   "source": "oracle_release_documentation",
+   "catalog_refs": [
+    "Projects::project_cost_exceptions_assistant"
+   ],
+   "config_steps": [
+    "Read the revised access requirements for the Project Cost Exceptions Assistant.",
+    "Compare the new privileges with the roles assigned to cost reviewers.",
+    "Update the roles in a test environment.",
+    "Confirm users keep the access they need and nobody gains more than intended."
+   ],
+   "test_areas": [
+    "Access for cost exception reviewers",
+    "Access denied without the privilege",
+    "Cost exception review end to end",
+    "Role change audit trail",
+    "Project costing regression"
+   ],
+   "impact_adjust": {
+    "security": "High"
+   }
+  },
+  {
+   "id": "26C-PRJ-CONTRACTVAL",
+   "name": "Project Contract Validation Assistant",
+   "description": "The Project Contract Validation Assistant now has revised access requirements, enhancing compliance and governance for contract validation tasks.",
+   "module": "Projects",
+   "area": "Project Contracts",
+   "change_type": "enhanced",
+   "ai_related": false,
+   "opt_in_required": false,
+   "value": "incremental",
+   "source": "oracle_release_documentation",
+   "catalog_refs": [
+    "Projects::project_contract_validation_assistant"
+   ],
+   "config_steps": [
+    "Read the revised access requirements for the Project Contract Validation Assistant.",
+    "Compare the new privileges with the roles assigned to contract administrators.",
+    "Update the roles in a test environment.",
+    "Confirm validation tasks can still be completed by the people who own them."
+   ],
+   "test_areas": [
+    "Access for contract administrators",
+    "Access denied without the privilege",
+    "Contract validation end to end",
+    "Role change audit trail",
+    "Project contract regression"
+   ],
+   "impact_adjust": {
+    "security": "High"
+   }
+  },
+  {
+   "id": "26C-PRJ-SORECON",
+   "name": "Project Contract and Sales Order Reconciliation Assistant",
+   "description": "Access requirements for the Contract and Sales Order Reconciliation Assistant have been updated to improve role‑based access and auditability.",
+   "module": "Projects",
+   "area": "Project Contracts",
+   "change_type": "enhanced",
+   "ai_related": false,
+   "opt_in_required": false,
+   "value": "incremental",
+   "source": "oracle_release_documentation",
+   "catalog_refs": [
+    "Projects::project_contract_and_sales_order_reconciliation_assistant"
+   ],
+   "config_steps": [
+    "Read the revised access requirements for the Contract and Sales Order Reconciliation Assistant.",
+    "Compare the new privileges with the roles assigned to billing and contract users.",
+    "Update the roles in a test environment.",
+    "Confirm reconciliation can still be performed and is auditable."
+   ],
+   "test_areas": [
+    "Access for reconciliation users",
+    "Access denied without the privilege",
+    "Contract to sales order reconciliation end to end",
+    "Audit trail for reconciliation changes",
+    "Project billing regression"
+   ],
+   "impact_adjust": {
+    "security": "High"
+   }
+  },
+  {
+   "id": "26C-PRJ-POTRECON",
+   "name": "Project Contract and Customer Purchase Order Reconciliation Assistant",
+   "description": "The assistant that reconciles contracts with customer purchase orders now includes revised access settings to align with updated security policies.",
+   "module": "Projects",
+   "area": "Project Contracts",
+   "change_type": "enhanced",
+   "ai_related": false,
+   "opt_in_required": false,
+   "value": "incremental",
+   "source": "oracle_release_documentation",
+   "catalog_refs": [
+    "Projects::project_contract_and_sales_order_reconciliation_assistant"
+   ],
+   "config_steps": [
+    "Read the revised access settings for the Contract and Customer Purchase Order Reconciliation Assistant.",
+    "Compare them with the roles assigned to users who reconcile customer purchase orders.",
+    "Update the roles in a test environment.",
+    "Confirm customer purchase order reconciliation is still possible for the intended users only."
+   ],
+   "test_areas": [
+    "Access for purchase order reconciliation users",
+    "Access denied without the privilege",
+    "Contract to customer purchase order reconciliation",
+    "Audit trail for reconciliation changes",
+    "Project contract regression"
+   ],
+   "impact_adjust": {
+    "security": "High"
+   }
+  },
+  {
+   "id": "26C-PRJ-CHANGEORDER",
+   "name": "Project Change Order Initiation Assistant",
+   "description": "Generative AI can now create a change order directly from a project issue, automatically extracting budget impacts and updating the project budget with minimal manual effort.",
+   "module": "Projects",
+   "area": "Project Management",
+   "change_type": "new",
+   "ai_related": false,
+   "opt_in_required": false,
+   "value": "moderate",
+   "source": "oracle_release_documentation",
+   "catalog_refs": [
+    "Projects::project_change_order_initiation_assistant"
+   ],
+   "config_steps": [
+    "Review the change order process and who approves budget changes.",
+    "Enable the assistant for project managers.",
+    "Confirm that budget impact extraction and approval thresholds still apply to a generated change order.",
+    "Pilot with a few project issues and compare each generated change order with one created by hand.",
+    "Validate access for project managers and approvers."
+   ],
+   "test_areas": [
+    "Change order created from a project issue",
+    "Budget impact extraction",
+    "Budget updated after approval",
+    "Approval thresholds",
+    "Role access",
+    "Project budgeting regression"
+   ]
+  },
+  {
+   "id": "26C-PRJ-CHANGESUM",
+   "name": "Project Change Summary Generation Assistant",
+   "description": "A single‑click AI‑generated summary of a change order is provided, highlighting financial impact to streamline stakeholder alignment and accelerate approvals.",
+   "module": "Projects",
+   "area": "Project Management",
+   "change_type": "new",
+   "ai_related": false,
+   "opt_in_required": false,
+   "value": "incremental",
+   "source": "oracle_release_documentation",
+   "catalog_refs": [
+    "Projects::project_change_summary_generation_assistant"
+   ],
+   "config_steps": [
+    "Identify the approvers who read change order summaries.",
+    "Enable the summary action for those users.",
+    "Agree that the summary is checked against the change order before approval.",
+    "Pilot with finance and project leads."
+   ],
+   "test_areas": [
+    "Summary generated for a change order",
+    "Summary financial impact matches the change order",
+    "Summary for a change order with many lines",
+    "Approver view",
+    "Change approval regression"
+   ]
+  },
+  {
+   "id": "26C-PRJ-PROPOSAL",
+   "name": "Project Proposal Generation Assistant",
+   "description": "AI assists in drafting comprehensive project proposals—including objectives, scope, timeline, budget, and staffing—reducing manual effort and improving proposal accuracy.",
+   "module": "Projects",
+   "area": "Project Management",
+   "change_type": "new",
+   "ai_related": false,
+   "opt_in_required": false,
+   "value": "moderate",
+   "source": "oracle_release_documentation",
+   "catalog_refs": [
+    "Projects::project_proposal_generation_assistant"
+   ],
+   "config_steps": [
+    "Confirm whether proposals are drafted in Fusion or in another tool today.",
+    "If Fusion is used, enable the assistant for proposal authors.",
+    "Define the review step that every drafted proposal goes through.",
+    "Pilot with a small number of proposals."
+   ],
+   "test_areas": [
+    "Proposal drafted with objectives, scope, timeline, budget and staffing",
+    "Edits before submission",
+    "Budget consistent with rate cards",
+    "Access by role",
+    "Proposal to project conversion"
+   ]
+  },
+  {
+   "id": "26C-PRJ-COSTADJ",
+   "name": "Project Cost Adjustment Assistant",
+   "description": "Natural‑language prompts enable users to perform project cost transfer adjustments for individual transactions, simplifying cost management workflows.",
+   "module": "Projects",
+   "area": "Project Costing",
+   "change_type": "new",
+   "ai_related": false,
+   "opt_in_required": false,
+   "value": "moderate",
+   "source": "oracle_release_documentation",
+   "catalog_refs": [
+    "Projects::project_cost_exceptions_assistant:Project Cost Adjustment Assistant"
+   ],
+   "config_steps": [
+    "Review how cost transfers and adjustments are performed today.",
+    "Enable the assistant for cost accountants.",
+    "Confirm that adjustment limits and approval rules apply when a transfer is entered by prompt.",
+    "Test transfers for single transactions and check the accounting."
+   ],
+   "test_areas": [
+    "Cost transfer through a natural-language prompt",
+    "Adjustment approval",
+    "Transfer of a transaction that is already billed",
+    "Accounting entries for the adjusted cost",
+    "Audit trail",
+    "Project costing regression"
+   ]
+  },
+  {
+   "id": "26C-HCM-CANTAX",
+   "name": "Payroll for Canada Dynamic Federal and Provincial Tax Exemption",
+   "description": "Introduces a new dynamic tax exemption feature for Canadian payroll, allowing automatic calculation of federal and provincial exemptions; important for testing tax calculations.",
+   "module": "HCM",
+   "area": "Payroll",
+   "change_type": "new",
+   "ai_related": false,
+   "opt_in_required": false,
+   "value": "high",
+   "source": "oracle_release_documentation",
+   "catalog_refs": [
+    "HCM::payroll_for_canada_dynamic_federal_and_provincial_tax_exemption"
+   ],
+   "config_steps": [
+    "Identify the Canadian legal employers and the employees who claim exemptions.",
+    "Review how exemptions are handled today.",
+    "Enable dynamic calculation and map it to provincial rules.",
+    "Run a parallel payroll for sample employees and compare the tax.",
+    "Validate year-end reporting."
+   ],
+   "test_areas": [
+    "Federal exemption calculation",
+    "Provincial exemption calculation",
+    "Mid-year exemption change",
+    "Parallel payroll comparison",
+    "Year-end tax reporting",
+    "Payroll regression"
+   ]
+  },
+  {
+   "id": "26C-HCM-MEXRECOV",
+   "name": "Payroll for Mexico Global Uptake: Retroactive Overpayment and Recovery for Absence Elements",
+   "description": "Updates the capability to retroactively process overpayment recoveries for absence elements in Mexico, requiring validation of prior payroll runs.",
+   "module": "HCM",
+   "area": "Payroll",
+   "change_type": "enhanced",
+   "ai_related": false,
+   "opt_in_required": false,
+   "value": "moderate",
+   "source": "oracle_release_documentation",
+   "catalog_refs": [
+    "HCM::payroll_for_mexico_global_uptake_retroactive_overpayment_and_recovery_for_absence_elements"
+   ],
+   "config_steps": [
+    "Identify Mexican absence elements that can create retroactive overpayments.",
+    "Review how overpayment recovery is processed today.",
+    "Validate prior payroll runs that the recovery will touch.",
+    "Run recovery for sample employees and compare the results."
+   ],
+   "test_areas": [
+    "Retroactive overpayment recovery",
+    "Recovery across several prior runs",
+    "Absence element without overpayment",
+    "Payroll register reconciliation",
+    "Payroll regression"
+   ]
+  },
+  {
+   "id": "26C-HCM-ISO20022",
+   "name": "ISO 20022 (2019) International EFT Payment Template",
+   "description": "Enhances the Make EFT process with an ISO 20022 version 2019 compliant template for international employee payments, affecting the generated file format.",
+   "module": "HCM",
+   "area": "Payroll Payments",
+   "change_type": "enhanced",
+   "ai_related": false,
+   "opt_in_required": false,
+   "value": "moderate",
+   "source": "oracle_release_documentation",
+   "catalog_refs": [
+    "HCM::iso_20022_2019_international_eft_payment_template"
+   ],
+   "config_steps": [
+    "Identify the international payment methods used for employee pay.",
+    "Confirm each bank accepts the ISO 20022 (2019) file format.",
+    "Update the payment file template.",
+    "Generate a test file and validate it with the bank.",
+    "Agree the cut-over date with treasury."
+   ],
+   "test_areas": [
+    "International EFT file generation",
+    "File validation against the bank format",
+    "Payment with a missing bank detail",
+    "Payment method regression"
+   ],
+   "effort_adjust": {
+    "integration": [
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "id": "26C-HCM-P45",
+   "name": "P45 Document Type in Document of Record (DoR)",
+   "description": "Adds a P45 document type that publishes termination documents directly to an employee’s document of record, reducing paper handling and improving traceability.",
+   "module": "HCM",
+   "area": "Document Records",
+   "change_type": "new",
+   "ai_related": false,
+   "opt_in_required": false,
+   "value": "moderate",
+   "source": "oracle_release_documentation",
+   "catalog_refs": [
+    "HCM::p45_document_type_in_document_of_record_dor"
+   ],
+   "config_steps": [
+    "Review how P45 documents are issued to leavers today.",
+    "Enable the P45 document type in the Document of Record.",
+    "Confirm who can see and download the document.",
+    "Test with a termination in a test environment."
+   ],
+   "test_areas": [
+    "P45 published on termination",
+    "Employee access to the document",
+    "Document for a rehired employee",
+    "Termination process regression"
+   ]
+  },
+  {
+   "id": "26C-HCM-LGPS",
+   "name": "LGPS Stringer Days",
+   "description": "Provides a configurable UK Stringer Days absence plan, enabling accrual, statutory sick‑pay pausing, and payroll processing of stringer‑day payments.",
+   "module": "HCM",
+   "area": "Absence",
+   "change_type": "new",
+   "ai_related": false,
+   "opt_in_required": false,
+   "value": "moderate",
+   "source": "oracle_release_documentation",
+   "catalog_refs": [
+    "HCM::lgps_stringer_days"
+   ],
+   "config_steps": [
+    "Confirm whether the LGPS stringer days arrangement applies to your employees.",
+    "Configure the Stringer Days absence plan, accrual and eligibility.",
+    "Set how statutory sick pay pauses the accrual.",
+    "Map stringer day payments to payroll elements.",
+    "Test with sample employees across a leave year."
+   ],
+   "test_areas": [
+    "Stringer day accrual",
+    "Accrual pause during statutory sick pay",
+    "Payment through payroll",
+    "Leave year rollover",
+    "Absence regression"
+   ]
+  },
+  {
+   "id": "26C-HCM-RTIENC",
+   "name": "Real Time Information Encryption for Security Compliance",
+   "description": "Implements the latest encryption method for RTI authentication data, requiring a feature‑upgrade process to re‑encrypt existing records.",
+   "module": "HCM",
+   "area": "Payroll",
+   "change_type": "enhanced",
+   "ai_related": false,
+   "opt_in_required": true,
+   "value": "high",
+   "source": "oracle_release_documentation",
+   "catalog_refs": [
+    "HCM::real_time_information_encryption_for_security_compliance"
+   ],
+   "config_steps": [
+    "Review how RTI authentication data is stored today.",
+    "Plan the feature upgrade process that re-encrypts existing records.",
+    "Run the upgrade in a test environment and verify RTI submissions still authenticate.",
+    "Schedule the production change outside a payroll submission window."
+   ],
+   "test_areas": [
+    "RTI submission after re-encryption",
+    "Authentication with existing credentials",
+    "Failed authentication handling",
+    "Access to RTI credentials",
+    "Payroll regression"
+   ],
+   "impact_adjust": {
+    "security": "High"
+   }
+  },
+  {
+   "id": "26C-HCM-UKREDWOOD",
+   "name": "Redwood Enabled by Default for UK Payroll",
+   "description": "Enables Redwood profile options by default on UK payroll pages such as Pension Enrollment and New Starter Declaration, simplifying user navigation.",
+   "module": "HCM",
+   "area": "Payroll",
+   "change_type": "enhanced",
+   "ai_related": false,
+   "opt_in_required": false,
+   "value": "incremental",
+   "source": "oracle_release_documentation",
+   "catalog_refs": [
+    "HCM::redwood_enabled_by_default_for_uk_payroll"
+   ],
+   "config_steps": [
+    "Review which UK payroll pages move to Redwood by default.",
+    "Brief payroll users on the changed pages.",
+    "Update training material and test scripts for those pages.",
+    "Confirm Redwood profile options are set as intended."
+   ],
+   "test_areas": [
+    "Pension enrollment on the Redwood page",
+    "New starter declaration on the Redwood page",
+    "Navigation for payroll users",
+    "UK payroll regression"
+   ]
+  },
+  {
+   "id": "26C-HCM-PAYSLIP",
+   "name": "Download Payslips Flow Enhancement",
+   "description": "Provides flexible execution options for the Download Payslips flow, allowing runs as a system‑elevated user or as a logged‑in user with data‑level security enforcement.",
+   "module": "HCM",
+   "area": "Payroll",
+   "change_type": "enhanced",
+   "ai_related": false,
+   "opt_in_required": false,
+   "value": "incremental",
+   "source": "oracle_release_documentation",
+   "catalog_refs": [
+    "HCM::download_payslips_flow_enhancement"
+   ],
+   "config_steps": [
+    "Decide whether the Download Payslips flow should run as a system-elevated user or the logged-in user.",
+    "Confirm data-level security is acceptable for the chosen option.",
+    "Update the flow submission settings.",
+    "Test with users who have different data access."
+   ],
+   "test_areas": [
+    "Payslip download as the logged-in user",
+    "Payslip download as a system-elevated user",
+    "Data-level security enforcement",
+    "Payslip content regression"
+   ],
+   "impact_adjust": {
+    "security": "Medium"
+   }
+  },
+  {
+   "id": "26C-HCM-COSTAUDIT",
+   "name": "Audit Functionality for Costing Setup Pages",
+   "description": "Introduces audit tracking for creation, update, and deletion of costing‑related business objects across multiple payroll levels.",
+   "module": "HCM",
+   "area": "Payroll Costing",
+   "change_type": "new",
+   "ai_related": false,
+   "opt_in_required": false,
+   "value": "moderate",
+   "source": "oracle_release_documentation",
+   "catalog_refs": [
+    "HCM::audit_functionality_for_costing_setup_pages"
+   ],
+   "config_steps": [
+    "Choose which costing business objects need audit tracking.",
+    "Enable auditing for the costing setup pages.",
+    "Review who can see the audit history.",
+    "Test create, update and delete audits."
+   ],
+   "test_areas": [
+    "Audit of a created costing object",
+    "Audit of an update",
+    "Audit of a deletion",
+    "Audit history access"
+   ]
+  },
+  {
+   "id": "26C-HCM-COSTVIEW",
+   "name": "Consolidated Costing Configuration View on Redwood Costing Setup Pages",
+   "description": "Displays costing segment enablement and debit/credit settings directly on Redwood costing setup pages for quicker validation.",
+   "module": "HCM",
+   "area": "Payroll Costing",
+   "change_type": "enhanced",
+   "ai_related": false,
+   "opt_in_required": false,
+   "value": "incremental",
+   "source": "oracle_release_documentation",
+   "catalog_refs": [
+    "HCM::consolidated_costing_configuration_view_on_redwood_costing_setup_pages"
+   ],
+   "config_steps": [
+    "Review the consolidated costing view against current costing setup.",
+    "Use it to validate segment enablement and debit and credit settings.",
+    "Update setup checklists to use the new view."
+   ],
+   "test_areas": [
+    "Costing segment enablement display",
+    "Debit and credit settings display",
+    "Costing setup regression"
+   ]
+  }
+ ]
+}

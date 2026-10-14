@@ -1,0 +1,84 @@
+# API Routes (full reference)
+
+> Moved verbatim from CLAUDE.md on 2026-10-01 to cut per-session token load. CLAUDE.md keeps a short index; this file is the full reference — update it alongside the code.
+
+**This table is illustrative, not exhaustive** — `app.py` has ~150 routes as of
+2026-08-12 across many feature areas. When you need the exact current set for
+an area, `grep -n "@app.\(get\|post\|put\|delete\)" app.py` rather than trusting
+this table for anything beyond the routes each row names. Verified against a
+fresh grep on 2026-08-12; the paths below (no stale `/api/jobs/*` or `/api/activity`
+guesses) are correct as of that date.
+
+| Method | Path | Description |
+|---|---|---|
+| `POST` | `/auth/register` | Register user (self-registration is closed for this internal deployment) |
+| `POST` | `/auth/login` | Login → JWT |
+| `POST` | `/upload` | Start test generation (multipart: file, module, oracle_release, provider, model, doc_type) |
+| `POST` | `/scenario/generate` | Start end-to-end scenario generation (P2P/H2R/O2C/etc.) |
+| `POST` | `/impact/analyze` | Start release impact analysis |
+| `POST` | `/enterprise/impact` | Enterprise-provider variant of impact analysis |
+| `POST` | `/video/upload` | Start video-to-test-case analysis |
+| `GET` | `/status/{job_id}` | Poll job status |
+| `GET` | `/download/{job_id}` | Download job output (format via query param) |
+| `GET` | `/history` | Current user's job history |
+| `GET` | `/agent/activity` | All users' jobs (agent use) |
+| `GET` | `/kb/entries`, `/kb/upload`, `/kb/stats` | KB CRUD/search (not `/api/knowledge-base` — that route does not exist) |
+| `POST` | `/api/copilot/sessions` | Create/resume a copilot chat session |
+| `POST` | `/api/copilot/chat` | RAG copilot query (session-based; not `/api/copilot/query` — that route does not exist) |
+| `GET` | `/api/cost-stats` | Live cost + rate telemetry (auth required) |
+| `POST` | `/api/v1/workflows/run` | Execute named workflow |
+| `GET` | `/api/v1/workflows` | List available workflows |
+| `GET` | `/api/copilot/projects` | Org-visibility-aware project list (`get_visible_projects`) |
+| `GET`/`POST` | `/api/copilot/projects/{id}/...` | Large route family — process-map, executions, test-cases, automation-suites, upload, jobs (Analysis History tab); see `backend-api-change.md` skill and `docs/architecture/knowledge-graph.md` before adding to it |
+| `GET` | `/api/copilot/projects/{id}/automation-suites/{suite_id}/operations` | Packet UX-1 Part 2 Packet A (2026-09) — Automation Operations inspector data for one suite: `failure_triage` (real `automation/runner.py` `failure_classification`, bucketed into Mapping issue/Environment mismatch/Real failure/Needs review via `core/database.py::get_suite_failure_triage()`), `evidence_distribution` (each suite member's LAST run classified individually via `_classify_execution_rows()` — not one shared batch verdict like `get_automation_suites()`'s `execution_evidence` field), `pass_rate_trend` (`get_suite_pass_rate_trend()`, only over runs tagged with the new `execution_runs.suite_id` column — see below), and `members` (trimmed `get_suite_member_definitions()` rows — tc_id/environment_binding/version/status only, steps_json dropped). Deliberately a separate route from the list route (4 extra queries per suite, only needed once an inspector is opened). Frontend: `static/portal.js`'s `automationInspectorOpen()` renders this across a 6-tab panel (Overview/Tests/Evidence/Failure Triage/Run History/Actions) — Overview/Tests/Actions render from data already in hand (the cached suite row + this route's `members`), no fabricated "recommended action" or live-progress ticker (none exists — see the Automation Operations non-goals below). The suites list itself is grouped by `scope_label` (the only real grouping dimension `automation_suites` has — there is no release/process column) |
+| `GET` | `/api/copilot/projects/{id}/environments` | `active_only` query param now defaults `true` (unchanged contract) but the frontend's new Automation Operations readiness panel passes `?active_only=false` to also see inactive/never-approved profiles, rendered as real blockers (`_automationRenderEnvironmentReadiness()` in `portal.js`) |
+
+**Known limitation, Packet A (2026-09):** `static/portal.js`'s pre-existing top-level
+"View Failures" modal (`automationFailuresModalOpen`, fed by `getLastRunFailures()`/
+`_categorizeFailure()`) still assigns each failure a category via a deterministic
+**hash of the test-case id** — a stable-looking but fabricated categorization, not
+`automation/runner.py`'s real `failure_classification` column. The NEW per-suite
+"Failure Triage" tab in the suite operations inspector (added this packet) uses the
+real column and is honest. The two are not yet reconciled — the old modal was left
+as-is to keep this packet's diff scoped to the suite inspector, not a rewrite of the
+existing top-of-page failures modal. Do not treat the old modal's categories as real
+when working nearby; replacing `_categorizeFailure()` with the real per-run
+classification is legitimate, scoped follow-up work, not done here.
+| `GET`/`POST`/`PATCH` | `/api/copilot/projects/{id}/flows`, `/flow-versions/*`, `/objects/*` | Wave 3 Packet 3.5 (ADR-069) — Flow Builder: create/list/get flows; get/patch/submit/approve/reject/activate/new-draft flow versions + version compare; create/list/get objects + locator updates. Thin HTTP layer over `core/automation_flow_engine.py`/`core/automation_object_repository.py` — `CREATE_JOB` gates authoring, `APPROVE_AUTOMATION` gates approve/reject/activate |
+| `POST` | `/api/admin/otm-scenario-library/register`, `/rollback`; `GET` `/inspect-dependents` | Wave 3 Packet 1C (ADR-080) — admin-only (`MANAGE_INGESTION`) idempotent registration / confirmed rollback / dependents-report for the governed OTM Scenario Library ("Global 3PL and Transportation Operations") collection. No project scope — registers the shared collection once. Registration also idempotently projects Transportation Management into the existing Knowledge Graph — see `core/otm_scenario_library.py` above |
+| `GET` | `/api/copilot/projects/{id}/otm-scenario-library` | Org-visibility-checked read of the 28-scenario collection (titles + Oracle source snapshots) + frozen conceptual journey + this project's overlay + journey draft. No Run/Automate action exists here — nothing in this collection is executable |
+| `GET`/`PUT` | `/api/copilot/projects/{id}/otm-scenario-library/overlay` | Owner-only write, org-visible read. `PUT` is FULL REPLACEMENT — an omitted/blank field is cleared, never preserved by merge. Strict Pydantic validation (known fields only, string values, length/payload caps, secret-pattern rejection) |
+| `GET`/`POST`/`PATCH`/`DELETE`/`PUT` | `/api/copilot/projects/{id}/otm-scenario-library/journey-draft/*` | Owner-only writes, org-visible read. Project-scoped journey customization (add/remove/replace/reorder/reset) over the frozen global journey — the global `otm_scenario_library_journey_steps` rows are never written by these routes |
+| `GET` | `/api/configuration-review/projects` | Configuration Review — the caller's visible projects that have a `data/configuration_review/project_{id}.json` dataset (drives whether the sidebar entry shows) |
+| `GET` | `/api/copilot/projects/{id}/configuration-review` | Business units, categories and item count for the selection screen. 404 for a project with no dataset or one the caller cannot see |
+| `POST` | `/api/copilot/projects/{id}/configuration-review/run` | Body `{reference, compare[]}` → `{reference, compared, results[], summary}` from `core/configuration_review.py::analyze`. 422 (plain-language message) for no BUs, an unknown/invalid reference, or comparing a BU with itself |
+| `POST` | `/api/copilot/projects/{id}/configuration-review/export` | Same body; returns the review as a 3-sheet `.xlsx` (Summary, Findings, Business unit comparison) |
+| `GET` | `/api/feature-adoption/releases` | Feature Adoption — releases with a dataset (`data/feature_adoption/releases/{release}.json`) and the default (newest published). 26D is `provisional`: planning watchlist, not Oracle content. |
+| `GET` | `/api/copilot/projects/{id}/feature-adoption?release=26C` | Assessment of one release for one project: `{project, releases, release, scope_modules, has_profile, features[], summary, actions[], facets}` from `core/feature_adoption.py::analyze`. Works for any visible project (relevance from `modules_scope`, refined by an optional `data/feature_adoption/project_{id}.json` profile). 404 for an inaccessible project or a release with no data, 422 for a malformed release code. |
+| `GET` | `/api/copilot/projects/{id}/config-workbook-review/latest` | The last `/api/review-config` result run with this `project_id`, in full (validation incl. `high_risk_tbd_items`, impact, test cases). Saved to `outputs/config_workbook_reviews/project_{id}_latest.json` (gitignored) only when the caller can see the project. Release Assurance's Config book tile opens it; a review run before saving existed is re-run once from the same preloaded workbook. 404 when none is saved or the project is not visible. |
+| `GET` | `/api/copilot/projects/{id}/release-cycles/current` | Quarterly Release Cycle pilot (2026-09-27) — get-or-create the cycle for the currently active release, auto-triggering a real impact-analysis job (`core/release_cycle.py::should_auto_analyze`) the first time setup is complete and the release has real published content. Pilot-gated: 404 for any project not in `RELEASE_CYCLE_PILOT_PROJECT_IDS` |
+| `PUT` | `/api/copilot/projects/{id}/release-cycles/{release}/dates` | Owner-only project-confirmed date override, replacing `core/release_calendar.py`'s standard Cohort A guess |
+| `GET`/`PUT` | `/api/copilot/projects/{id}/release-cycles/{release}/opt-in-decisions` | Real catalogue opt-in features + effective (latest) decision per feature. `PUT` is append-only (`release_opt_in_decisions`), audited |
+| `GET`/`POST` | `/api/copilot/projects/{id}/release-cycles/{release}/sign-off`, `/sign-off/{action}` | Wraps `core/assurance_engine.py`'s DRAFT→EVIDENCE_PENDING→VALIDATED→APPROVED state machine. Before VALIDATED, `core/release_cycle.py::signoff_gate()` must report ready, or every blocker must be overridable with a non-blank `override_reason` (recorded on the assessment row). `Permission.APPROVE_AUTOMATION`, requires `ENABLE_ASSURANCE_STATE_MACHINE` |
+| `GET` | `/api/copilot/projects/{id}/release-cycles/{release}/evidence-pack` | Downloads the real Excel evidence pack (`core/release_evidence_pack.py`) — Cycle/Findings/Opt-in Decisions/Suite Lineage/Runs/Triage/Sign-off History, no PDF builder |
+| `POST` | `/api/copilot/projects/{id}/flow-versions/{version_id}/execute` | Wave 3 Packet 3.6 (ADR-070) — runs one ACTIVE flow version through `core/flow_execution_engine.py` (MockAdapter today). `EXECUTE_AUTOMATION` permission, owner-only project check, background job pattern identical to the tc-level `/execute` route |
+| `POST` | `/api/copilot/projects/{id}/flow-versions/{version_id}/generate-draft-steps` | Wave 3 Packet 3.10 (ADR-071) — drafts a DRAFT version's steps from a matching KB test case (`core/flow_kb_draft.py`). `CREATE_JOB` permission, owner-only, DRAFT-only (409 otherwise) |
+| `POST` | `/api/copilot/projects/{id}/flow-versions/{version_id}/generate-from-scenario` | Wave 3 Packet 3.11 (ADR-073) — full Scenario-to-Flow pipeline: interpret → retrieve (semantic+keyword, contradiction-guarded) → compose (provenance-tagged, gap-filled only with an AI client the caller supplies). Same `CREATE_JOB` permission/owner-only/DRAFT-only enforcement as `generate-draft-steps` |
+| `POST` | `/api/copilot/projects/{id}/flow-versions/{version_id}/generate-from-otm-scenario` | Wave 3 Packet 1D (ADR-082) — bridges the governed OTM Scenario Library to the SAME Scenario-to-Flow pipeline above: body is `{canonical_id}`, not free text. Gated by `classify_scenario_readiness()` (409 with the governed reason if blocked); KB-only (no provider/api_key field). Persists lineage + returns a computed readiness result. Same `CREATE_JOB`/owner-only/DRAFT-only enforcement, checked before any retrieval/generation work runs |
+| `GET` | `/api/copilot/projects/{id}/release-assurance` | Release Assurance dashboard on the Oracle Release Analysis page (`portal.js::_iaRenderCycleStages`). `impact_analysis` is built by `app.py::_summarize_impact_for_assurance()` from the linked job's saved analysis JSON only: `job_id`, `analysis_date`, `severity_counts` (per impacted module), `top_modules` (6, highest severity first), `regression_areas_count`, `opt_in_count`, `ai_capabilities_count`, `breaking_changes` — added 2026-09-30, additive to the older `overall_risk`/`impacted_modules` fields. `latest_run` (same rollup shape as `pre_release`/`post_release`, plus `executed_at`) is the project's most recent automated suite run regardless of release phase, so the dashboard shows a real last run even when no go-live date exists to bucket runs into pre/post-release. The dashboard reuses the Health Dashboard's `pd-kpi`/`pd-dc`/donut components; `--hd-*` colors are shared via the `.pd-health-dashboard, .ra-dash` selector |
+| `GET` | `/api/copilot/projects/{id}/integration-status` | ADR-081 — Integration Status Dashboard (`core/integration_status.py`): 23 real + synthesized-to-86 integration touchpoints, every entry carries `grounded` (real vs. modeled) |
+| `GET` | `/api/releases` | List release codes with a What's New catalog on disk |
+| `GET` | `/api/releases/{release}/whats-new` | Canonical per-release "What's New" catalog (opt-in/mandatory, AI highlights, effort/how-to/benefits) |
+| `GET`/`POST` | `/api/knowledge-graph/*` | Entity/edge queries, coverage heatmap |
+| `GET` | `/api/intelligence/releases`, `/api/intelligence/compare`, `/api/intelligence/download` | Release Intelligence (`core/oracle_intelligence/`) |
+| `GET`/`POST` | `/api/scenarios/*` | End-to-end scenario builder |
+| `GET`/`POST` | `/api/taxonomy/*` | L0-L3 taxonomy coverage engine |
+| `GET`/`POST` | `/api/agents/mesh*` | AgentMesh capability dispatch (`agent/mesh/`) |
+| `GET`/`POST` | `/api/audit`, `/api/telemetry/*` | Audit log, telemetry span queries |
+| `GET`/`POST` | `/api/prompts/*` | PromptStore CRUD (`core/prompt_store/`) |
+| `GET`/`POST` | `/api/model-router/*` | ModelRouter policy queries (`core/model_router/`) |
+| `GET`/`POST` | `/api/plugins/*` | PluginRegistry — Jira/Slack (`plugins/`) |
+| `GET`/`POST` | `/api/readiness/*`, `/api/regression/*` | ReadinessEngine, RegressionPredictor |
+| `POST` | `/fdd/generate` | FDD generation |
+| `POST` | `/batch/*` | Batch job processing |
+| `GET` | `/health` | Health check (not `/api/health`) |

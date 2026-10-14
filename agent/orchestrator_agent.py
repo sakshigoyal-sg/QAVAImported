@@ -52,7 +52,7 @@ class OrchestratorAgent(SubAgentBase):
     ]
 
     SYSTEM_PROMPT = """You are the Oracle Orchestrator Agent — a planner and executor
-responsible for achieving complex multi-step goals on the Oracle Fusion AI Portal.
+responsible for achieving complex multi-step goals on InfoBeans QAVA.
 
 Your loop:
 1. PLAN: Think step-by-step. Identify which tools are needed and in what order.

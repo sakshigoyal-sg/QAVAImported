@@ -19,7 +19,7 @@ def build_insights_report(
     """Build a markdown insights report."""
     ts = time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime())
     lines = [
-        f"# Oracle Fusion AI Portal — Agent Insights Report",
+        f"# InfoBeans QAVA — Agent Insights Report",
         f"_Generated: {ts}_",
         "",
         "---",

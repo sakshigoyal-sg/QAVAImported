@@ -27,7 +27,7 @@ process on top of that.
 6. RBAC permission check           — if the action should be gated (core/rbac.py)
 7. Product skill update             — if this is domain-worthy, add/update the
                                        relevant .claude/skills/*.md
-8. ./dev/verify                      — must exit 0 before calling this done
+8. Targeted tests for touched areas — full ./dev/verify only on request or before a merge to main
 ```
 
 ## Checklist before starting
@@ -46,9 +46,9 @@ process on top of that.
 
 ## Checklist before declaring done
 
-- [ ] `./dev/verify` exits 0.
-- [ ] CLAUDE.md's `## API Routes` table updated if a route was added.
-- [ ] `## Project Structure` tree updated if a new file/directory was added
+- [ ] Targeted tests for the touched area pass (full `./dev/verify` only on request or before a merge to `main`).
+- [ ] New route: row added to `docs/architecture/api-routes.md` (CLAUDE.md's `## API Routes` index only for a new route family).
+- [ ] New file/directory: one short line in CLAUDE.md's `## Project Structure` tree, full detail in `docs/architecture/project-structure.md`
       (this repo's own drift — see `docs/ENGINEERING_BASELINE.md` — is what
       this initiative exists to stop repeating).
 - [ ] No unrelated changes bundled in. Cosmetic and functional diffs stay
