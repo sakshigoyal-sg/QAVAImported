@@ -430,9 +430,16 @@ def product_tabs(depth, rel, ver):
             f'aria-selected="{"true" if on else "false"}" tabindex="{0 if on else -1}" data-dur="{s["dur"]}">'
             f'{s["tab"]}<span class="ibs-prog" aria-hidden="true"><i></i></span></button>')
         frames.append(
+            # No loading="lazy" here: all four frames are stacked (absolutely
+            # positioned, opacity-toggled) in the same .ibs-stage container, not
+            # placed further down the page — the browser's lazy-load viewport
+            # heuristic never fires for the non-active ones, so a visitor who
+            # switches tabs got a permanently blank iframe. Four self-contained
+            # bundles (~1-1.7MB each) load fine eagerly; this isn't an infinite
+            # scroll of media.
             f'<iframe class="ibs-frame{" is-active" if on else ""}" '
             f'src="{r}{s["video"]}?v={ver}" title="{s["tab"]} animation" tabindex="-1" aria-hidden="true" '
-            f'loading="lazy" scrolling="no"></iframe>')
+            f'scrolling="no"></iframe>')
         agents_html = "".join(f'<span class="ibs-agent">{a}</span>' for a in s["agents"])
         infos.append(f"""<div class="ibs-info" id="ibs-info-{i}" role="tabpanel" aria-labelledby="ibs-tab-{i}"{"" if on else " hidden"}>
         <h3>{s["headline"]}</h3>

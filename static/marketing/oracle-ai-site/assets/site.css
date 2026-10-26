@@ -1384,7 +1384,7 @@ section.offer-zone.hub-product { padding-top: 48px; padding-bottom: 0; }
   }
   .nav-links::-webkit-scrollbar { display: none; }
   .nav-link { font-size: 13px; padding-bottom: 8px; flex: 0 0 auto; }
-  .nav-logo img { width: 96px; height: auto; }
+  .nav-logo img { width: 116px; height: auto; }
 }
 
 .result-banner + .offer-zone { padding-top: 0; }

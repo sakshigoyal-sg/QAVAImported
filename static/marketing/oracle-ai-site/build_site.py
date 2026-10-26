@@ -20,7 +20,7 @@ import re
 # load, including a brand-new tab, because the browser's shared cache (not
 # per-tab) had the old assets/site.css cached from earlier in the session.
 # Bump this string any time site.css changes.
-CSS_VERSION = "20261014a"
+CSS_VERSION = "20261025a"
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
@@ -181,7 +181,7 @@ def nav(active, depth):
     return f"""<nav class="nav">
   <div class="nav-logo">
     <a href="{r}" style="display:flex;align-items:center;gap:16px;text-decoration:none;">
-      <img src="{r}assets/infobeans-logo-white.png" alt="InfoBeans" height="28" style="display:block;" />
+      <img src="{r}assets/qava-logo-white.svg" alt="Qava by InfoBeans" width="138" height="44" style="display:block;" />
     </a>
   </div>
   <button type="button" class="nav-burger" data-nav-burger aria-expanded="false" aria-label="Open menu">
@@ -202,8 +202,8 @@ def footer(depth):
   <div class="footer-inner">
     <div class="footer-top footer-top-4">
       <div>
-        <img src="{r}assets/infobeans-logo-white.png" alt="InfoBeans" height="22"
-             style="display:block;height:22px;width:auto;opacity:.85;margin-bottom:12px;" />
+        <img src="{r}assets/qava-logo-white.svg" alt="Qava by InfoBeans" height="40"
+             style="display:block;height:40px;width:auto;margin-bottom:12px;" />
         <div class="footer-brand-desc">A test assurance platform for Oracle Fusion, built by
           <a href="https://infobeans.ai/" target="_blank" rel="noopener" style="color:rgba(255,255,255,.6);text-decoration:underline">InfoBeans</a>.
           Implementation testing, quarterly release validation and FDD generation, run unattended and reviewed by your team.</div>
