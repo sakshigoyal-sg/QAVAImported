@@ -1,0 +1,137 @@
+{
+ "_meta": {
+  "purpose": "Implementation profile for the Oracle HCM & Finance Transformation project: which HCM and Finance areas are mapped, what already exists, and the known integrations, reports and extensions per area.",
+  "extension_policy": "Seeded project facts. Replace with project-derived data (process mapping, knowledge graph, configuration) when available."
+ },
+ "project_id": 230,
+ "project_name": "Oracle HCM & Finance Transformation",
+ "areas": {
+  "HCM::Payroll": {
+   "coverage": "mapped",
+   "mapped_processes": [
+    "Payroll run",
+    "Retroactive pay",
+    "Year-end tax reporting"
+   ],
+   "current_state": "PARTIALLY_CONFIGURED",
+   "state_note": "Core payroll runs and balances are configured. Redwood payroll setup pages are not yet in use.",
+   "integrations": [
+    "Payroll to general ledger costing",
+    "Bank payment file (outbound)"
+   ],
+   "reports": [
+    "Payroll register",
+    "Payroll balances"
+   ],
+   "extensions": [
+    "Custom earnings fast formula"
+   ]
+  },
+  "HCM::Payroll Payments": {
+   "coverage": "mapped",
+   "mapped_processes": [
+    "Electronic funds transfer"
+   ],
+   "current_state": "EXISTING_EQUIVALENT",
+   "state_note": "Payments use a bank-specific EFT format agreed with the bank.",
+   "integrations": [
+    "Bank payment file (outbound)"
+   ],
+   "reports": [
+    "Payment register"
+   ]
+  },
+  "HCM::Document Records": {
+   "coverage": "mapped",
+   "mapped_processes": [
+    "Employee document storage"
+   ],
+   "current_state": "NOT_CONFIGURED",
+   "state_note": "Document types beyond the delivered set are not configured."
+  },
+  "HCM::Absence": {
+   "coverage": "mapped",
+   "mapped_processes": [
+    "Absence entry and approval",
+    "Entitlement and accrual"
+   ],
+   "current_state": "PARTIALLY_CONFIGURED",
+   "state_note": "Absence plans and approvals are configured. Absence security roles use delivered roles.",
+   "reports": [
+    "Absence balances"
+   ],
+   "integrations": [
+    "Absence to time card transfer"
+   ]
+  },
+  "HCM::Payroll Costing": {
+   "coverage": "mapped",
+   "mapped_processes": [
+    "Person costing",
+    "Costing results transfer"
+   ],
+   "current_state": "PARTIALLY_CONFIGURED",
+   "state_note": "Costing levels are set at the payroll relationship and element level.",
+   "integrations": [
+    "Payroll to general ledger costing"
+   ]
+  },
+  "Finance::Payables": {
+   "coverage": "mapped",
+   "mapped_processes": [
+    "Invoice processing",
+    "Invoice approval"
+   ],
+   "current_state": "PARTIALLY_CONFIGURED",
+   "state_note": "Invoices are entered manually and approved through delivered approval rules.",
+   "integrations": [
+    "Supplier invoice file (inbound)"
+   ],
+   "reports": [
+    "Invoice aging"
+   ]
+  },
+  "Finance::Payments": {
+   "coverage": "mapped",
+   "mapped_processes": [
+    "Payment processing",
+    "Bank payment file generation"
+   ],
+   "current_state": "PARTIALLY_CONFIGURED",
+   "state_note": "Payment methods and bank accounts are configured. Early payment offers are not in use.",
+   "integrations": [
+    "Bank payment file (outbound)"
+   ],
+   "reports": [
+    "Payment register"
+   ]
+  },
+  "Finance::Expenses": {
+   "coverage": "mapped",
+   "mapped_processes": [
+    "Expense reports",
+    "Corporate card reconciliation"
+   ],
+   "current_state": "NOT_CONFIGURED",
+   "state_note": "Expense policies are configured. Mobile receipt capture is not enabled."
+  },
+  "Finance::Revenue Management": {
+   "coverage": "not_used",
+   "scope_note": "Revenue Management is not part of the current implementation."
+  }
+ },
+ "feature_state": {
+  "26C-HCM-UKREDWOOD": {
+   "state": "ALREADY_ADOPTED",
+   "note": "UK payroll already runs on the Redwood experience."
+  },
+  "26C-HCM-PAYSLIP": {
+   "state": "EXISTING_EQUIVALENT",
+   "note": "Payslips are already downloaded through a custom report that employees use today."
+  },
+  "26C-HCM-COSTAUDIT": {
+   "state": "REQUIRES_REVIEW",
+   "note": "Costing setup is changed by two payroll administrators, so audit visibility should be reviewed."
+  }
+ }
+}

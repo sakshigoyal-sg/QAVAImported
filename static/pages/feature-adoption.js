@@ -228,6 +228,23 @@ function _faRender() {
   _faEl('fa-header-actions').innerHTML = `${projects}
     <label class="fa-ctl"><span>Oracle release</span><select class="fa-select" aria-label="Oracle release" onchange="faSetRelease(this.value)">${releases}</select></label>`;
 
+  if (d.scope_empty) {
+    // Nothing in the project's scope matches this dataset's modules, so every
+    // feature would read "Not relevant" -- true but misleading. Say what's missing instead.
+    const own = (d.project.modules_scope || []).map(_faEsc).join(', ');
+    _faEl('fa-view-main').innerHTML = `
+      <div class="card fa-card" style="padding:28px 30px;max-width:760px;">
+        <div class="card-title">No modules in scope yet</div>
+        <p style="margin:6px 0 10px;line-height:1.55;">Feature Adoption compares each new ${_faEsc(rel)} feature with the modules this project has in scope, so it needs at least one to say what matters.</p>
+        <p style="margin:0 0 10px;line-height:1.55;">${own ? `This project's scope (${own}) does not match any module in the ${_faEsc(rel)} feature set.` : 'This project has no modules in scope.'}
+        Add one or more of <strong>${d.facets.modules.map(_faEsc).join(', ')}</strong> to the project's modules in scope, then reopen this page.</p>
+        <p style="margin:0;color:var(--text-2);font-size:13px;">${s.total_features} ${_faEsc(rel)} features are available to assess.</p>
+      </div>`;
+    _faShow('main');
+    _faEl('fa-view-main').classList.remove('is-loading');
+    return;
+  }
+
   const moduleCount = Object.keys(s.by_module).length;
   const effort = s.effort;
   const prov_ = d.release.status === 'provisional';
