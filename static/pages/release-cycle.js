@@ -135,7 +135,7 @@ async function _rcRenderUpcoming() {
           <div><strong style="font-size:15px;">${ai.ai_related_feature_count || 0}</strong><br>AI-related</div>
         </div>
       </div>
-      <button class="btn-outline" onclick="whatsNewOpen('${escapeHtml(data.release)}')">Open detailed ${escapeHtml(data.release)} preview &rarr;</button>
+      <button class="btn-outline" onclick="whatsNewOpen(${jsArg(data.release)})">Open detailed ${escapeHtml(data.release)} preview &rarr;</button>
     </div>`;
 }
 
@@ -205,7 +205,7 @@ function _rcRenderImpact() {
   const status = _rcStatusLine(_rcCurrent);
   let action = '';
   if (cycle.impact_job_id && _rcCurrent.job_status === 'complete') {
-    action = `<button class="btn-primary" onclick="iaDetailInit('${cycle.impact_job_id}')">Open Full Analysis &rarr;</button>`;
+    action = `<button class="btn-primary" onclick="iaDetailInit(${jsArg(cycle.impact_job_id)})">Open Full Analysis &rarr;</button>`;
   }
   el.innerHTML = `
     <div class="card-title">Impact Analysis</div>
@@ -250,7 +250,7 @@ async function _rcRenderOptIn() {
         <td>${escapeHtml(f.feature_name || f.feature_id)}</td>
         <td>${select}</td>
         <td><input type="text" id="rc-optin-rationale-${escapeHtml(f.feature_id)}" class="field-input" style="font-size:12px;" placeholder="Rationale" value="${escapeHtml((decided && decided.rationale) || '')}" /></td>
-        <td><button class="btn-outline" style="font-size:11px;padding:4px 10px;" onclick="_rcSaveOptIn('${escapeHtml(f.feature_id)}')">Save</button></td>
+        <td><button class="btn-outline" style="font-size:11px;padding:4px 10px;" onclick="_rcSaveOptIn(${jsArg(f.feature_id)})">Save</button></td>
       </tr>`;
   }).join('');
 
@@ -387,7 +387,7 @@ async function _rcRenderSignoff() {
 
   const nextActions = _RC_SIGNOFF_ACTIONS[status] || ['DRAFT'];
   const needsOverride = gate.blockers.some(b => b.overridable);
-  const buttons = nextActions.map(a => `<button class="btn-outline" style="font-size:12px;" onclick="_rcSignOff('${a}')">${a.replace(/_/g, ' ')}</button>`).join(' ');
+  const buttons = nextActions.map(a => `<button class="btn-outline" style="font-size:12px;" onclick="_rcSignOff(${jsArg(a)})">${a.replace(/_/g, ' ')}</button>`).join(' ');
 
   el.innerHTML = `
     <div class="card-title">Sign-off</div>

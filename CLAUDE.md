@@ -87,6 +87,9 @@ core/                  business logic, no HTTP
   database.py          aiosqlite persistence via repository.py's per-domain router
                        (IDENTITY on Postgres, everything else SQLite)
   release_*.py         calendar, cycle (pilot), whats_new catalog, evidence pack, diff
+  release_explorer.py  login-only read access to data/release_explorer/<release>/ (the 26D Release Explorer page)
+  event_catalogue.py   PUBLIC (no login) read access to data/event_catalogue/<release>/ — the Oracle AI World
+                       event booth's 26D Release Impact page; see docs/architecture/event-26d-impact.md
   configuration_review.py  deterministic BU-vs-reference comparison (country/business rules,
                        approved exceptions); datasets in data/configuration_review/project_{id}.json
   feature_adoption.py  release features vs one project's scope: relevance, effort, impact, tests;
@@ -226,6 +229,50 @@ via grep necessary rather than trusting a doc.
 
 ---
 
+## Security Controls (hardening pass 2026-10-17)
+
+Rules to keep when touching auth, routes or the SPA. Tests: `tests/test_security_hardening.py`.
+
+- **Privileged users** — `core/rbac.py::is_privileged_user()`: any `super_admin` plus the exact
+  `CORE_ACCOUNTS` emails in `core/seed_accounts.py` (demo1/demo2 are `project_admin` by role but
+  treated as admins). Gate with `Depends(require_privileged())`. Used for KB writes, KG reindex,
+  mesh dispatch, and the unscoped knowledge-graph view.
+- **Knowledge graph tenancy** — `/api/knowledge-graph/*`, `/api/coverage/heatmap` and scenario
+  coverage use `_kg_for_user()` / `_kg_visible_project_ids()` in `app.py`. Non-privileged users get
+  `KnowledgeGraph(visible_project_ids=[…])`, whose read methods run on a connection with TEMP views
+  shadowing `kg_entities`/`kg_edges` (`graph.py::_scoped_read_conn`). Default constructor = full graph,
+  unchanged for every internal caller.
+- **Login** — `core/auth_store.py` (SYSTEM domain, SQLite): 3 failed attempts → 24h lock, counted the
+  same for unknown emails; unknown emails also pay the bcrypt cost (`burn_password_check`).
+  `scripts/unlock_account.py <email>` / `--list`.
+- **Tokens** — 12h (`PORTAL_TOKEN_EXPIRE_HOURS`), carry a `jti`, revoked by `/auth/logout`. `?token=`
+  accepts only 5-minute GET-only download tokens (`POST /auth/download-token`); the SPA's
+  `_openDownload(path)` / `<a data-dl="/path">` fetch one. Never put the session token in a URL.
+- **Inline handlers** — build every string argument with `jsArg(x)` (`portal.js`):
+  `onclick="fn(${jsArg(x)})"`. Never `'${escapeHtml(x)}'` — the browser decodes `&#39;` before the
+  handler runs. Data-built links use `safeHref(url)` (http/https only).
+- **Outbound URLs** — anything the server requests on a user's behalf (webhooks, plugin config, Jira)
+  goes through `core/url_safety.py::validate_outbound_url` (resolves DNS, rejects private/loopback/
+  link-local/metadata). Form webhooks: `_clean_webhook()`. Known gap: DNS rebinding between check and
+  connect.
+- **Cost/rate gate** — `cost_and_rate_gate` middleware covers every POST in `_LLM_ROUTE_PATTERNS`
+  (global `RATE_LIMIT_RPM`/`MAX_DAILY_COST_USD` + per-user `RATE_LIMIT_RPM_PER_USER`, default 20).
+  Add new LLM-backed routes to that list.
+- **Errors** — catch-all handlers use `_server_error()` / `_server_error_body()` (log the exception,
+  return a fixed message); don't put `str(e)` from an unexpected exception in a response.
+- **Secrets** — `data/.fernet_key` written 0600 via `core/database.py::write_secret_file`; rotate with
+  `scripts/rotate_fernet_key.py` (re-encrypts `api_keys` and `webhook_sources`). In production a missing
+  key is fatal instead of silently regenerated. Agent tools only fetch `AGENT_URL_ALLOWLIST` hosts
+  (default `oracle.com`) and only ingest files under the upload/temp dirs.
+- **CSP `'unsafe-eval'`** (`add_security_headers` in `app.py`) is granted only on
+  `/assets/videos/*.html` (the 4 self-contained marketing-site product-tab animation
+  bundles, which compile JSX to JS at load time via `new Function(...)`) — confirmed live
+  2026-10-25 that without it the browser throws `EvalError` and the animation never
+  renders. Never extend `'unsafe-eval'` to any other route; every other page keeps the
+  strict `script-src 'self' 'unsafe-inline'`.
+
+---
+
 ## Fusion Test Studio (`fusion_test_studio/`)
 
 Standalone record-and-playback test-management module, deliberately isolated from the portal:
@@ -260,7 +307,8 @@ deep-linkable routes today): [`docs/architecture/sitemap.md`](docs/architecture/
 | KB | `/kb/entries`, `/kb/upload`, `/kb/stats` (no `/api/knowledge-base`) |
 | Copilot | `POST /api/copilot/sessions`, `/api/copilot/chat` (no `/api/copilot/query`) |
 | Projects | `/api/copilot/projects` (org-visibility aware) and the `/api/copilot/projects/{id}/...` family: test-cases, executions, automation-suites (+ `/operations`), environments, flows/flow-versions/objects, otm-scenario-library, release-cycles (pilot), configuration-review, feature-adoption, release-assurance, integration-status, attention-queue, impact-jobs/regression-suite |
-| Releases | `/api/releases`, `/api/releases/{r}/whats-new`, `/api/intelligence/*` |
+| Releases | `/api/releases`, `/api/releases/{r}/whats-new`, `/api/release-explorer/{r}` (+ `/changes/{id}`, `/changes/{id}/images/{name}`), `/api/intelligence/*` |
+| Event booth (public, no login) | `/api/event/26d-impact/catalogue`, `/industry-relevance`, `POST /leads`; `/leads/export` is privileged-only |
 | Platform | `/api/knowledge-graph/*`, `/api/scenarios/*`, `/api/taxonomy/*`, `/api/agents/mesh*`, `/api/prompts/*`, `/api/model-router/*`, `/api/plugins/*`, `/api/readiness/*`, `/api/regression/*`, `/api/audit`, `/api/telemetry/*`, `/api/cost-stats`, `/api/v1/workflows*` |
 | Health | `GET /health` (no `/api/health`) |
 
@@ -611,3 +659,61 @@ Full plan: `.claude/plans/crystalline-drifting-sloth.md`. Full source list:
 7. No phase is done without a before/after comparison on `evaluation/` fixtures (accuracy,
    hallucination score, citation/provenance coverage, token cost) — see the plan's
    Verification section.
+
+---
+
+## Release Explorer (2026-10-25)
+
+Portal page `static/pages/release-explorer.js` (sidebar: Release Intelligence → Release Explorer): every Oracle
+**26D** change by pillar and module, a full page per change, Overview / All changes / Opt-in / AI / Testing /
+Geographic / Tax views. Login-only; 26D only for now. Not on the public marketing site on purpose: it embeds
+Oracle's own screenshots, which are served behind login and shown from blob URLs (`_apiFetch`, never a token in a URL).
+
+- **Data** is built offline into `data/release_explorer/26D/` (not hand-edited): `scripts/export_26d_explorer_data.py`
+  (list rows from the external `change_register.json`) → `scripts/consolidate_drive_advisory.py <pass1> [<pass2>]`
+  (Drive advisory PDFs → `advisory_fields.json` / `advisory_extra.json`, joined on the feature id inside the doc URL) →
+  `scripts/build_26d_feature_details.py` (full Oracle text, screenshots as webp, matched tests, geo/tax, analysis; merges
+  advisory fields, adds `advisory_extra` features as **not yet classified** rows, `nc: true`). Run in that order; the export
+  rewrites `changes.json` from scratch.
+- **Counts:** 643 register changes + 83 features Oracle's advisory pages carry that the local notes lacked (mostly Warehouse
+  Management; 18 are older opt-ins). 19 opt-ins end with 26D (`ox`). SCM is 325 after a 2026-10-25 fix (see below).
+- **Pillar cross-listing fix (2026-10-25):** the external register files every Procurement/Sourcing/Supplier change under
+  ERP only (its `pillar`/`pillars_listed_in` columns), but Oracle's own readiness-doc URL puts them under
+  `readiness/scm/` — Oracle treats Procurement as part of its SCM readiness bundle. `export_26d_explorer_data.py::row()`
+  now cross-lists a change as SCM too (keeping ERP, not overriding the register) whenever its `oracle_reference` URL
+  matches `readiness/scm/` and SCM isn't already listed — 57 changes affected, SCM membership 268 → 325. Found by
+  comparing against Opkey's own 26D SCM advisory, which claims 305 (a number that itself doesn't reconcile with its own
+  per-module breakdown, which sums to 334 — a known Opkey inconsistency, not ours).
+- **Matched tests** are an embedding shortlist from `knowledge_base/test_generation` reranked by a cross-encoder: 78 of 643
+  match, 32 strongly, each shown with its real `tc_id` from the generated library (not from an Oracle test pack — these
+  are our own cases, seeded in part from Oracle's standard business-process taxonomy). No match is shown as a coverage
+  gap, never forced.
+- **Geographic / Tax** are read from Oracle's wording (country and tax terms in title, module, summary), not an Oracle
+  field. Stated on the page.
+- **Known limits:** two Drive PDFs (77 MB and 99 MB) would not read, Oracle's own local text covers them; the 83 added
+  features have no type/priority/test classification yet; images are 47 MB under `data/` (check before committing);
+  no per-change deep link yet (the page is in-SPA).
+- Tests: `tests/test_release_explorer.py`.
+
+## Oracle AI World event booth: 26D Release Impact page (2026-10-25)
+
+Public, **no-login** webpage for InfoBeans' Oracle AI World booth, opened via QR code: visitor picks industry →
+Fusion pillars → modules → leaves contact details → sees which real Oracle 26D changes matter to them. Separate
+from the Release Explorer above on purpose — this page never shows internal data (test library, internal
+analysis, internal classification codes). Full design: [`docs/architecture/event-26d-impact.md`](docs/architecture/event-26d-impact.md).
+
+- **Frontend:** `static/marketing/oracle-ai-site/event-26d-impact/` (plain JS, no framework), served at
+  `/event-26d-impact/`.
+- **Data:** `scripts/export_26d_event_catalogue.py` builds `data/event_catalogue/26D/catalogue.json` from the
+  already-verified `data/release_explorer/26D/` dataset, stripping every internal-only field and excluding
+  changes with no traceable Oracle doc link. `core/event_catalogue.py` is the public, auth-agnostic reader
+  (mirrors `core/release_explorer.py`'s shape). 652 verified changes across ERP/SCM/HCM and a synthesized
+  cross-cutting "Platform, AI Agents and Redwood" pillar.
+- **Known gap:** CX and EPM have zero verified 26D content (never ingested) — shown honestly on the page, not
+  fabricated.
+- **Leads:** real backend storage (`core/database.py`'s `event_leads` table, SYSTEM domain, append-only), no
+  CRM connected yet (`plugins/crm/__init__.py` is a registered but inert stub — see the doc above for exactly
+  what's needed to activate one). `GET /api/event/26d-impact/leads/export` (privileged-only) gives a CSV today.
+- **Privacy notice:** `static/marketing/oracle-ai-site/event-26d-impact/privacy.html` is a placeholder pending
+  legal review — no privacy policy exists elsewhere in this repo to link to instead.
+- Tests: `tests/test_event_catalogue.py`, `tests/test_event_leads.py`.

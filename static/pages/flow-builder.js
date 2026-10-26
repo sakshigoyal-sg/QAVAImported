@@ -756,7 +756,7 @@ function fbRenderOtmLibraryDetail() {
         <div style="font-size:12px;color:var(--text-secondary,#666);">
           ${step.step_type === 'ORCHESTRATION_ONLY'
             ? 'ORCHESTRATION_ONLY — not a scenario entry'
-            : `<a href="#" onclick="fbSelectOtmLibraryScenario('${_fbEscAttr(step.scenario_ref)}');return false;">${_fbEsc(step.scenario_ref)}</a>${scn ? ` — ${_fbEsc(scn.title)}` : ''}`}
+            : `<a href="#" onclick="fbSelectOtmLibraryScenario(${jsArg(step.scenario_ref)});return false;">${_fbEsc(step.scenario_ref)}</a>${scn ? ` — ${_fbEsc(scn.title)}` : ''}`}
         </div>
       </div>
       <div style="display:flex;gap:4px;flex-shrink:0;align-items:center;">
@@ -765,12 +765,12 @@ function fbRenderOtmLibraryDetail() {
             <option value="">Replace with…</option>
             ${addableOptionsHtml}
           </select>
-          <button class="btn-ghost" title="Replace" onclick="fbReplaceOtmLibraryDraftStep('${_fbEscAttr(step.key)}')">&#8646;</button>
+          <button class="btn-ghost" title="Replace" onclick="fbReplaceOtmLibraryDraftStep(${jsArg(step.key)})">&#8646;</button>
         ` : ''}
-        <button class="btn-ghost" title="Move up" ${i === 0 ? 'disabled' : ''} onclick="fbMoveOtmLibraryDraftStep('${_fbEscAttr(step.key)}', -1)">&uarr;</button>
-        <button class="btn-ghost" title="Move down" ${i === draftSteps.length - 1 ? 'disabled' : ''} onclick="fbMoveOtmLibraryDraftStep('${_fbEscAttr(step.key)}', 1)">&darr;</button>
+        <button class="btn-ghost" title="Move up" ${i === 0 ? 'disabled' : ''} onclick="fbMoveOtmLibraryDraftStep(${jsArg(step.key)}, -1)">&uarr;</button>
+        <button class="btn-ghost" title="Move down" ${i === draftSteps.length - 1 ? 'disabled' : ''} onclick="fbMoveOtmLibraryDraftStep(${jsArg(step.key)}, 1)">&darr;</button>
         ${step.step_type === 'SCENARIO' ? `
-          <button class="btn-ghost" title="Remove" onclick="fbRemoveOtmLibraryDraftStep('${_fbEscAttr(step.key)}')">&times;</button>
+          <button class="btn-ghost" title="Remove" onclick="fbRemoveOtmLibraryDraftStep(${jsArg(step.key)})">&times;</button>
         ` : ''}
       </div>
     </div>
@@ -778,7 +778,7 @@ function fbRenderOtmLibraryDetail() {
   }).join('') || '<div class="fb-empty-state">No steps in this journey.</div>';
 
   const scenarioRows = scenarios.map(s => `
-    <div class="fb-flow-list-item${s.canonical_id === _fbOtmLibrarySelectedId ? ' active' : ''}" onclick="fbSelectOtmLibraryScenario('${_fbEscAttr(s.canonical_id)}')">
+    <div class="fb-flow-list-item${s.canonical_id === _fbOtmLibrarySelectedId ? ' active' : ''}" onclick="fbSelectOtmLibraryScenario(${jsArg(s.canonical_id)})">
       <div style="font-weight:600;">${_fbEsc(s.canonical_id)}</div>
       <div style="font-size:12px;margin-top:2px;">${_fbEsc(s.title)}</div>
       <div class="fb-flow-module">${_fbEsc(s.journey_name)}</div>
@@ -797,7 +797,7 @@ function fbRenderOtmLibraryDetail() {
         <div><strong>Journey:</strong> ${_fbEsc(selected.journey_name)}</div>
         <div><strong>Oracle source:</strong> ${
           selected.oracle_source_url
-            ? `<a href="${_fbEscAttr(selected.oracle_source_url)}" target="_blank" rel="noopener noreferrer">${_fbEsc(selected.oracle_source_title || selected.oracle_source_url)}</a>
+            ? `<a href="${safeHref(selected.oracle_source_url)}" target="_blank" rel="noopener noreferrer">${_fbEsc(selected.oracle_source_title || selected.oracle_source_url)}</a>
                (${_fbEsc(selected.source_release || '—')}, ${_fbEsc(selected.source_validation_status || 'NOT_DOCUMENTED')})`
             : `<span style="color:var(--text-secondary,#666);">Source unavailable — ${_fbEsc(selected.source_validation_status || 'NOT_DOCUMENTED')} (no trusted docs.oracle.com citation resolved for this scenario)</span>`
         }</div>
@@ -942,7 +942,7 @@ function _fbOtmCreateDraftFlowSectionHtml(scenario) {
   const title = readiness.allowed ? '' : ` title="${_fbEscAttr(readiness.reason)}"`;
   return `
     <div style="margin-top:10px;">
-      <button class="btn-primary" ${disabledAttr}${title} onclick="fbGenerateFromOtmScenario('${_fbEscAttr(scenario.canonical_id)}')">Create Draft Flow</button>
+      <button class="btn-primary" ${disabledAttr}${title} onclick="fbGenerateFromOtmScenario(${jsArg(scenario.canonical_id)})">Create Draft Flow</button>
       ${!readiness.allowed ? `<div style="margin-top:4px;font-size:12px;color:#b00;">${_fbEsc(readiness.reason)}</div>` : ''}
       ${readiness.warning ? `<div style="margin-top:4px;font-size:12px;color:#a15c00;">${_fbEsc(readiness.warning)}</div>` : ''}
       <div id="fb-otm-generate-status" style="margin-top:6px;font-size:12px;"></div>

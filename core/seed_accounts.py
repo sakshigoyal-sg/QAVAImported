@@ -47,6 +47,8 @@ DEMO1_ALLOWED_FEATURES = ",".join([
     # updated, so they were silently hidden from the only two accounts that
     # read this list at all — every unscoped account already saw them.
     "config-review", "feature-adoption",
+    # Added 2026-10-26: Release Explorer (every 26D change by pillar/module).
+    "release-explorer",
 ])
 
 # demo2's feature scope (Phase 8 — second scoped client-demo account, started
@@ -60,6 +62,8 @@ DEMO2_ALLOWED_FEATURES = ",".join([
     "kb", "platform-review", "video", "copilot",
     # Added 2026-10-05 — see DEMO1_ALLOWED_FEATURES' comment above.
     "config-review", "feature-adoption",
+    # Added 2026-10-26: Release Explorer (every 26D change by pillar/module).
+    "release-explorer",
 ])
 
 # Org-level project visibility (Part A, 2026-08-11). Each account carries an

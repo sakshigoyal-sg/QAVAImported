@@ -85,7 +85,55 @@ def _execute_write(conn, sql: str, params: tuple) -> None:
     conn.commit()
 
 
+# Entity types that are shared Oracle reference data rather than any one
+# tenant's work product — visible to every signed-in user even when the view
+# is scoped to their own projects (see KnowledgeGraph(visible_project_ids=)).
+_REFERENCE_ENTITY_TYPES = ("module", "process", "release", "change", "ai_agent",
+                           "integration", "pillar")
+
+
+def _scoped_read_conn(visible_project_ids):
+    """A read-only connection whose unqualified `kg_entities` / `kg_edges`
+    resolve to TEMP views filtered to what one tenant may see: entities
+    owned by one of `visible_project_ids`, plus global (project_id='')
+    reference entities. Tenant work product with no project (legacy KB-seeded
+    test cases, KB entries, scenarios, unowned runs) is excluded. SQLite
+    resolves unqualified names to the temp schema first, so every existing
+    read query works unchanged against the filtered data."""
+    c = _conn()
+    ids = [str(p) for p in visible_project_ids if str(p).strip()]
+    in_list = ",".join("?" * len(ids)) or "NULL"
+    ref_list = ",".join("?" * len(_REFERENCE_ENTITY_TYPES))
+    # Views can't take bound parameters, so materialize the visible id set
+    # into a temp table first, then define the views over it.
+    c.execute("CREATE TEMP TABLE _kg_visible AS SELECT id FROM main.kg_entities "
+              f"WHERE project_id IN ({in_list}) "
+              f"OR (project_id='' AND type IN ({ref_list}))",
+              (*ids, *_REFERENCE_ENTITY_TYPES))
+    c.execute("CREATE INDEX temp._kg_visible_id ON _kg_visible(id)")
+    c.execute("CREATE TEMP VIEW kg_entities AS SELECT * FROM main.kg_entities "
+              "WHERE id IN (SELECT id FROM temp._kg_visible)")
+    c.execute("CREATE TEMP VIEW kg_edges AS SELECT * FROM main.kg_edges "
+              "WHERE from_id IN (SELECT id FROM temp._kg_visible) "
+              "AND to_id IN (SELECT id FROM temp._kg_visible)")
+    return c
+
+
 class KnowledgeGraph:
+
+    def __init__(self, visible_project_ids=None):
+        """visible_project_ids=None (the default) is the full, unscoped graph,
+        unchanged for every existing caller. A list scopes find_entities(),
+        get_module_coverage() and get_stats() to that tenant's projects plus
+        shared reference entities — used by the /api/knowledge-graph/* routes
+        for non-admin users."""
+        self._visible_project_ids = (None if visible_project_ids is None
+                                     else list(visible_project_ids))
+
+    def _read_conn(self):
+        if self._visible_project_ids is None:
+            return _conn()
+        return _scoped_read_conn(self._visible_project_ids)
 
     # ── Entity CRUD ────────────────────────────────────────────────────────────
 
@@ -232,7 +280,7 @@ class KnowledgeGraph:
     def find_entities(self, entity_type: EntityType, name_contains: str = "",
                       project_id: str = "", limit: int = 100,
                       pillar: str = "") -> List[dict]:
-        conn = _conn()
+        conn = self._read_conn()
         try:
             q = "SELECT * FROM kg_entities WHERE type=?"
             params: list = [entity_type.value]
@@ -593,7 +641,7 @@ class KnowledgeGraph:
         Find all test cases and processes at risk from changes in a given
         release for a given module. Uses graph traversal from CHANGE entities.
         """
-        conn = _conn()
+        conn = self._read_conn()
         at_risk = []
         try:
             # Find change entities for this release + module
@@ -627,7 +675,7 @@ class KnowledgeGraph:
         """
         Return test case count per module — powers the Coverage Heatmap.
         """
-        conn = _conn()
+        conn = self._read_conn()
         try:
             filter_clause = "AND m.project_id=?" if project_id else ""
             params = [project_id] if project_id else []
@@ -672,7 +720,7 @@ class KnowledgeGraph:
             conn.close()
 
     def get_stats(self, project_id: str = "") -> dict:
-        conn = _conn()
+        conn = self._read_conn()
         try:
             total_entities = conn.execute("SELECT COUNT(*) FROM kg_entities").fetchone()[0]
             total_edges    = conn.execute("SELECT COUNT(*) FROM kg_edges").fetchone()[0]

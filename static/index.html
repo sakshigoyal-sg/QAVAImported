@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="/style.css?v=20261014a" />
+<link rel="stylesheet" href="/style.css?v=20261014b" />
 </head>
 <body>
 
@@ -17,10 +17,9 @@
     <!-- References the same canonical asset used sitewide (white/red — the
          sidebar's dark background needs the light variant, same rule as
          every other dark surface in the portal) instead of a drifting
-         inline copy. This is InfoBeans' actual current logo, pulled from
-         infobeans.ai (2026-10-13) — the old hand-drawn swoosh+"wow!" SVG it
-         replaced had drifted from the real parent-site mark. -->
-    <img src="/marketing/oracle-ai-site/assets/infobeans-logo-white.png" alt="InfoBeans" style="display:block;height:28px;width:auto;" />
+         inline copy. Qava product logo (2026-10-24), matching infobeans.ai/qava-for-oracle;
+         it carries "by InfoBeans" so the parent brand stays visible. -->
+    <img src="/marketing/oracle-ai-site/assets/qava-logo-white.svg" alt="Qava by InfoBeans" style="display:block;height:36px;width:auto;" />
   </div>
 
   <!-- Mode Switcher -->
@@ -42,6 +41,10 @@
   <a class="nav-item" onclick="navigateTo('impact')" data-page="impact">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
     Oracle Release Analysis
+  </a>
+  <a class="nav-item" onclick="navigateTo('release-explorer'); rxInit();" data-page="release-explorer">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/><path d="M8 11h6M11 8v6"/></svg>
+    Release Explorer
   </a>
   <a class="nav-item" onclick="navigateTo('feature-adoption'); faInit();" data-page="feature-adoption">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/><path d="M4 7V5a1 1 0 011-1h3"/></svg>
@@ -173,8 +176,7 @@
      authShowTab, authLogin, authRegister) — restyle around them, never rename. -->
 <div id="auth-overlay" class="auth-overlay">
   <div class="auth-topbar">
-    <img src="/marketing/oracle-ai-site/assets/infobeans-logo-white.png" alt="InfoBeans" class="auth-topbar-logo" />
-    <span class="auth-topbar-tag"><span class="auth-topbar-tag-accent">Q</span>AVA</span>
+    <img src="/marketing/oracle-ai-site/assets/qava-logo-white.svg" alt="Qava by InfoBeans" class="auth-topbar-logo" />
   </div>
   <div class="auth-shell">
     <div class="auth-brand">
@@ -1763,7 +1765,6 @@
     <div class="page-header">
       <div>
         <h1 class="page-title">Config Workbook Review — Results</h1>
-        <p class="page-subtitle"><a href="#" onclick="navigateTo('config');return false" style="color:var(--ib-red)">&#8617; Back to Config Review</a></p>
       </div>
       <div class="header-badge" id="cr-score-badge" style="display:none"></div>
     </div>
@@ -3153,6 +3154,25 @@
   </div>
 </div><!-- /page-config-review -->
 
+<!-- Release Explorer (2026-10-25): every Oracle 26D change by pillar and module, down to a full
+     page per change. Rendered entirely by pages/release-explorer.js from /api/release-explorer. -->
+<div id="page-release-explorer" class="page hidden">
+  <div class="page-header">
+    <div>
+      <h1 class="page-title">Release Explorer</h1>
+      <p class="page-subtitle" id="rx-page-subtitle">Every change in Oracle’s quarterly release, by pillar and module</p>
+    </div>
+  </div>
+  <div id="rx-view-loading" class="rx-state hidden"><div class="rx-state-text">Loading the release…</div></div>
+  <div id="rx-view-error" class="hidden"></div>
+  <div id="rx-view-main" class="hidden">
+    <div class="rx-pillars" id="rx-pillars" role="tablist" aria-label="Pillar"></div>
+    <div class="rx-tabs" id="rx-tabs" role="tablist" aria-label="View"></div>
+    <div id="rx-body"></div>
+  </div>
+  <div id="rx-view-detail" class="hidden"></div>
+</div><!-- /page-release-explorer -->
+
 <!-- Feature Adoption (2026-10-04): what a release's new features mean for one
      project, rendered entirely by pages/feature-adoption.js from
      /api/copilot/projects/{id}/feature-adoption. -->
@@ -3878,6 +3898,7 @@
 <script src="/pages/release-cycle.js?v=20260928b"></script>
 <script src="/pages/config-review.js?v=20261003d"></script>
 <script src="/pages/feature-adoption.js?v=20261012a"></script>
+<script src="/pages/release-explorer.js?v=20261025b"></script>
 <script src="/pages/product-shell.js?v=20261003a"></script>
 
 <!-- ─── Navigation Warning Modal ─────────────────────────────────── -->

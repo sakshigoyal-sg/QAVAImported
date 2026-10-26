@@ -30,7 +30,13 @@ if not _raw_secret:
 
 SECRET_KEY    = _raw_secret
 ALGORITHM     = "HS256"
-EXPIRE_DAYS   = 30
+# Was a fixed 30 days with no way to revoke. Session tokens now last
+# PORTAL_TOKEN_EXPIRE_HOURS (default 12) and carry a jti that /auth/logout
+# revokes. Download tokens are a separate, 5-minute, GET-only scope — the
+# only kind accepted from a ?token= query string (see get_current_user).
+EXPIRE_HOURS  = int(os.environ.get("PORTAL_TOKEN_EXPIRE_HOURS", "12") or 12)
+DOWNLOAD_TOKEN_SECONDS = 300
+SCOPE_DOWNLOAD = "download"
 
 # ── Password hashing ──────────────────────────────────────────────────────────
 pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
@@ -51,12 +57,37 @@ def verify_password(plain: str, hashed: str) -> bool:
     return pwd_context.verify(_pre_hash(plain), hashed)
 
 
+# Verified against when the email doesn't exist, so an unknown email costs the
+# same bcrypt time as a wrong password and response timing can't be used to
+# discover which emails are registered.
+_DUMMY_HASH = pwd_context.hash(_pre_hash(secrets.token_hex(16)))
+
+
+def burn_password_check(plain: str) -> None:
+    pwd_context.verify(_pre_hash(plain or ""), _DUMMY_HASH)
+
+
 # ── JWT ───────────────────────────────────────────────────────────────────────
 
-def create_access_token(user_id: int, email: str) -> str:
-    expire = datetime.now(timezone.utc) + timedelta(days=EXPIRE_DAYS)
-    payload = {"sub": str(user_id), "email": email, "exp": expire}
+def _encode(user_id: int, email: str, ttl: timedelta, scope: str = "") -> str:
+    now = datetime.now(timezone.utc)
+    payload = {"sub": str(user_id), "email": email, "iat": now, "exp": now + ttl,
+               "jti": secrets.token_urlsafe(16)}
+    if scope:
+        payload["scope"] = scope
     return jwt.encode(payload, SECRET_KEY, algorithm=ALGORITHM)
+
+
+def create_access_token(user_id: int, email: str) -> str:
+    return _encode(user_id, email, timedelta(hours=EXPIRE_HOURS))
+
+
+def create_download_token(user_id: int, email: str) -> str:
+    return _encode(user_id, email, timedelta(seconds=DOWNLOAD_TOKEN_SECONDS), SCOPE_DOWNLOAD)
+
+
+def decode_token(token: str) -> Optional[dict]:
+    return _decode_token(token)
 
 
 def _decode_token(token: str) -> Optional[dict]:
@@ -82,25 +113,39 @@ async def get_current_user(
     credentials: Optional[HTTPAuthorizationCredentials] = Depends(bearer_scheme),
 ) -> dict:
     """
-    Validates Bearer token from Authorization header OR ?token= query param
-    (the query param is used for browser-initiated file downloads).
+    Validates Bearer token from Authorization header OR ?token= query param.
+    The query param is only for browser-initiated file downloads: it must be
+    a short-lived download-scoped token (POST /auth/download-token) and the
+    request must be a GET. A full session token in a URL would end up in
+    server logs and browser history, so it is refused there.
     Returns user dict: {id, email, username}.
     Raises HTTP 401 on failure.
     """
     from core.database import get_user_by_id  # late import to avoid circular
+    from core.auth_store import is_token_revoked
 
+    from_query = False
     token = None
     if credentials and credentials.credentials:
         token = credentials.credentials
     else:
-        # Fallback: ?token= query parameter (for FileResponse downloads)
         token = request.query_params.get("token")
+        from_query = True
 
     if not token:
         raise _401
 
     payload = _decode_token(token)
     if not payload:
+        raise _401
+
+    is_download = payload.get("scope") == SCOPE_DOWNLOAD
+    if from_query and (not is_download or request.method != "GET"):
+        raise _401
+    if is_download and not from_query:
+        raise _401  # download tokens are not general-purpose session tokens
+
+    if await is_token_revoked(payload.get("jti")):
         raise _401
 
     try:
