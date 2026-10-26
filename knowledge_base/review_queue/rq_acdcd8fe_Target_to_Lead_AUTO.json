@@ -1,0 +1,326 @@
+{
+  "kb_id": "acdcd8fe-ae1f-400f-b617-d2d365e0823a",
+  "entry_type": "test_generation",
+  "created_at": "2026-10-26T11:01:30.495774+00:00",
+  "source": "pending_review",
+  "oracle_version": "AUTO",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-01-24T11:01:30.495785+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Target to Lead",
+    "oracle_release": "AUTO",
+    "doc_type": "e2e_flow_closure",
+    "provider": "",
+    "model": "",
+    "source_filename": "Target to Lead \u2014 End-to-End Flows",
+    "process_name": "Target to Lead \u2014 End-to-End Flows",
+    "business_context_type": "",
+    "business_context_values": []
+  },
+  "keywords": [
+    "auto",
+    "e2e_flow_closure",
+    "end-to-end",
+    "flow",
+    "target",
+    "target to lead"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 2,
+    "requirements_count": 5,
+    "elapsed_seconds": 34.2,
+    "positive_count": 2,
+    "negative_count": 0,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Target to Lead \u2014 End-to-End Flows",
+    "module": "Target to Lead",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "id": "E2E-1",
+        "description": "End-to-end flow #1 for Target to Lead"
+      },
+      {
+        "id": "E2E-2",
+        "description": "End-to-end flow #2 for Target to Lead"
+      },
+      {
+        "id": "E2E-3",
+        "description": "End-to-end flow #3 for Target to Lead"
+      },
+      {
+        "id": "E2E-4",
+        "description": "End-to-end flow #4 for Target to Lead"
+      },
+      {
+        "id": "E2E-5",
+        "description": "End-to-end flow #5 for Target to Lead"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "E2E: New Product Launch Campaign Planning and Design",
+      "test_type": "Positive",
+      "priority": "P1",
+      "preconditions": [
+        "Marketing Manager role assigned to the test user.",
+        "Product information for 'Fusion Cloud AI Assistant' is available in the system."
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud.",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username, Password fields",
+          "test_data": "user: MarketingManager, pass: Welcome1",
+          "expected_result": "User successfully logged in and landed on the Home page."
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to define a new marketing campaign.",
+          "navigation_path": "Navigator > Marketing > Campaigns > Create Campaign",
+          "ui_element": "Campaign Name field",
+          "test_data": "Campaign Name: Fusion Cloud AI Assistant Launch Q3 2024",
+          "expected_result": "Campaign creation page is displayed with the campaign name populated."
+        },
+        {
+          "step_no": 3,
+          "action": "Define the high-level objectives and associate with a budget.",
+          "navigation_path": "Campaign Details tab",
+          "ui_element": "Objective field, Budget Request section",
+          "test_data": "Objective: Drive awareness and initial adoption for Fusion Cloud AI Assistant; Requested Budget: 50000 USD",
+          "expected_result": "Campaign objectives and initial budget request are recorded."
+        },
+        {
+          "step_no": 4,
+          "action": "Establish high-level segments for the campaign.",
+          "navigation_path": "Campaign Details tab > Segments sub-tab",
+          "ui_element": "Add Segment button, Segment Name field",
+          "test_data": "Segment Name: Existing Cloud Customers; Segment Name: Prospective Enterprise Accounts",
+          "expected_result": "Two high-level segments are added to the campaign."
+        },
+        {
+          "step_no": 5,
+          "action": "Define the communication strategy for the campaign.",
+          "navigation_path": "Campaign Details tab > Communication Strategy sub-tab",
+          "ui_element": "Communication Channel dropdown, Message Type field",
+          "test_data": "Channel: Email, Social Media; Message Type: Product Announcement, Feature Highlight",
+          "expected_result": "Communication channels and message types are defined."
+        },
+        {
+          "step_no": 6,
+          "action": "Design and develop marketing content for the campaign.",
+          "navigation_path": "Campaign Details tab > Content sub-tab > Create Content",
+          "ui_element": "Content Type dropdown, Content Name field, Upload File button",
+          "test_data": "Content Type: Email Template, Social Post; Content Name: AI Assistant Launch Email, AI Assistant LinkedIn Post; Upload: ai_assistant_email.html, ai_assistant_linkedin.jpg",
+          "expected_result": "Marketing content items are created and associated with the campaign."
+        },
+        {
+          "step_no": 7,
+          "action": "Request approval for the marketing content.",
+          "navigation_path": "Campaign Details tab > Content sub-tab > Actions > Request Approval",
+          "ui_element": "Approval Workflow dialog",
+          "test_data": "Approver: MarketingDirector",
+          "expected_result": "Content approval workflow is initiated."
+        },
+        {
+          "step_no": 8,
+          "action": "Approve the marketing content (simulated by Marketing Director).",
+          "navigation_path": "Navigator > Marketing > Approvals (as MarketingDirector)",
+          "ui_element": "Approve button",
+          "test_data": "N/A",
+          "expected_result": "Marketing content status changes to 'Approved'."
+        },
+        {
+          "step_no": 9,
+          "action": "Establish the campaign calendar and schedule activities.",
+          "navigation_path": "Campaign Details tab > Calendar sub-tab",
+          "ui_element": "Add Activity button, Start Date, End Date fields",
+          "test_data": "Activity: Email Blast, Start: 2024-09-01, End: 2024-09-01; Activity: Social Media Push, Start: 2024-09-01, End: 2024-09-07",
+          "expected_result": "Campaign activities are scheduled on the calendar."
+        },
+        {
+          "step_no": 10,
+          "action": "Forecast campaign expenses and submit for budget approval.",
+          "navigation_path": "Campaign Details tab > Budget sub-tab",
+          "ui_element": "Forecast Expenses button, Submit for Approval button",
+          "test_data": "N/A",
+          "expected_result": "Campaign expenses are forecasted, and the budget request is submitted for approval."
+        },
+        {
+          "step_no": 11,
+          "action": "Approve the campaign budget request (simulated by Finance Manager).",
+          "navigation_path": "Navigator > Financials > Approvals (as FinanceManager)",
+          "ui_element": "Approve button",
+          "test_data": "N/A",
+          "expected_result": "Campaign budget request status changes to 'Approved'."
+        },
+        {
+          "step_no": 12,
+          "action": "Test campaign readiness before launch.",
+          "navigation_path": "Campaign Details tab > Actions > Test Campaign Readiness",
+          "ui_element": "Readiness Report",
+          "test_data": "N/A",
+          "expected_result": "Readiness report is generated, indicating all components are ready for launch."
+        }
+      ],
+      "expected_final_outcome": "A new product launch marketing campaign is fully defined, content is approved, budget is approved, and the campaign is marked as ready for execution.",
+      "l3_processes_covered": [
+        "Marketing > Define Marketing Strategy, Plan and Budget > Define Marketing Campaigns",
+        "Marketing > Define Marketing Strategy, Plan and Budget > Define High-Level Objectives and Initiatives and Establish Budgets",
+        "Marketing > Define Marketing Strategy, Plan and Budget > Establish High-Level Segments and Contact Planning Rules",
+        "Marketing > Develop Tactical Campaigns > Define Communication Strategy",
+        "Marketing > Develop Tactical Campaigns > Design and Develop Marketing Content",
+        "Marketing > Develop Tactical Campaigns > Approve Marketing Content",
+        "Marketing > Develop Tactical Campaigns > Establish Campaign Calendar",
+        "Marketing > Develop Tactical Campaigns > Forecast Campaign Expenses and Request Budget",
+        "Marketing > Execute Campaigns > Test Campaign Readiness"
+      ],
+      "integration_touchpoints_used": "none",
+      "tc_id": "E2E-004",
+      "scenario_id": "E2E-4",
+      "requirement_id": "E2E-4",
+      "l2_process": "Marketing > Define Marketing Strategy, Plan and Budget > Define Marketing Campaigns, Marketing > Define Marketing Strategy, Plan and Budget > Define High-Level Objectives and Initiatives and Establish Budgets, Marketing > Define Marketing Strategy, Plan and Budget > Establish High-Level Segments and Contact Planning Rules",
+      "taxonomy_l3": [
+        "Target to Lead > Marketing > Define Marketing Strategy, Plan and Budget > Define Marketing Campaigns",
+        "Target to Lead > Marketing > Define Marketing Strategy, Plan and Budget > Define High-Level Objectives and Initiatives and Establish Budgets",
+        "Target to Lead > Marketing > Define Marketing Strategy, Plan and Budget > Establish High-Level Segments and Contact Planning Rules",
+        "Target to Lead > Marketing > Develop Tactical Campaigns > Define Communication Strategy",
+        "Target to Lead > Marketing > Develop Tactical Campaigns > Design and Develop Marketing Content",
+        "Target to Lead > Marketing > Develop Tactical Campaigns > Approve Marketing Content",
+        "Target to Lead > Marketing > Develop Tactical Campaigns > Establish Campaign Calendar",
+        "Target to Lead > Marketing > Develop Tactical Campaigns > Forecast Campaign Expenses and Request Budget",
+        "Target to Lead > Marketing > Execute Campaigns > Test Campaign Readiness"
+      ],
+      "flow_type": "e2e",
+      "source": "e2e_flow_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "E2E: Marketing Campaign Design, Content Development, and Readiness Testing",
+      "test_type": "Positive",
+      "priority": "P1",
+      "preconditions": [
+        "Marketing Strategy and High-Level Objectives are defined.",
+        "Marketing Calendar is established.",
+        "User has 'Marketing Manager' and 'Marketing Content Designer' roles."
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud.",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username, Password fields",
+          "test_data": "marketing.manager / Welcome1",
+          "expected_result": "User is logged in and lands on the Home page."
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to define a new marketing campaign.",
+          "navigation_path": "Navigator > Marketing > Campaigns > Create Campaign",
+          "ui_element": "Campaign Name field",
+          "test_data": "Q4_ProductLaunch_Campaign",
+          "expected_result": "Create Campaign page is displayed with the campaign name populated."
+        },
+        {
+          "step_no": 3,
+          "action": "Define campaign details, including objectives and target audience.",
+          "navigation_path": "Navigator > Marketing > Campaigns > Create Campaign",
+          "ui_element": "Campaign Type, Start Date, End Date, Target Segment fields",
+          "test_data": "Type: Product Launch, Start: 2024-10-01, End: 2024-12-31, Target Segment: 'New Customers - High Value'",
+          "expected_result": "Campaign details are saved, and the campaign is in 'Draft' status."
+        },
+        {
+          "step_no": 4,
+          "action": "Access the content creation module for the campaign.",
+          "navigation_path": "Navigator > Marketing > Content > Content Library",
+          "ui_element": "Create Content button",
+          "test_data": "N/A",
+          "expected_result": "Content Library is displayed, allowing new content creation."
+        },
+        {
+          "step_no": 5,
+          "action": "Design and develop marketing content for the campaign.",
+          "navigation_path": "Navigator > Marketing > Content > Content Library > Create Content",
+          "ui_element": "Content Name, Content Type, Description, Content Editor",
+          "test_data": "Content Name: 'Q4 Product Launch Email', Type: Email, Description: 'Launch email for new product X', Content: 'HTML content for email'",
+          "expected_result": "Marketing content is created and saved in 'Draft' status."
+        },
+        {
+          "step_no": 6,
+          "action": "Submit the marketing content for approval.",
+          "navigation_path": "Navigator > Marketing > Content > Content Library > Q4 Product Launch Email",
+          "ui_element": "Submit for Approval button",
+          "test_data": "N/A",
+          "expected_result": "Content status changes to 'Pending Approval'."
+        },
+        {
+          "step_no": 7,
+          "action": "Approve the marketing content.",
+          "navigation_path": "Navigator > Marketing > Approvals > Content Approvals",
+          "ui_element": "Approve button for 'Q4 Product Launch Email'",
+          "test_data": "N/A",
+          "expected_result": "Content status changes to 'Approved'."
+        },
+        {
+          "step_no": 8,
+          "action": "Implement the approved marketing content by associating it with the campaign.",
+          "navigation_path": "Navigator > Marketing > Campaigns > Q4_ProductLaunch_Campaign > Content Tab",
+          "ui_element": "Add Content button, Select 'Q4 Product Launch Email'",
+          "test_data": "N/A",
+          "expected_result": "The approved email content is linked to the 'Q4_ProductLaunch_Campaign'."
+        },
+        {
+          "step_no": 9,
+          "action": "Initiate campaign readiness testing.",
+          "navigation_path": "Navigator > Marketing > Campaigns > Q4_ProductLaunch_Campaign > Test Tab",
+          "ui_element": "Run Test button",
+          "test_data": "Test Scope: 'Email Delivery and Link Validation'",
+          "expected_result": "Campaign readiness test is initiated and results are displayed."
+        },
+        {
+          "step_no": 10,
+          "action": "Review campaign readiness test results.",
+          "navigation_path": "Navigator > Marketing > Campaigns > Q4_ProductLaunch_Campaign > Test Tab > Test Results",
+          "ui_element": "Test Report",
+          "test_data": "N/A",
+          "expected_result": "Test report indicates 'All tests passed' for email delivery and link validation."
+        }
+      ],
+      "expected_final_outcome": "A marketing campaign is designed, its associated content is developed, approved, implemented, and successfully passes readiness testing, making it ready for execution.",
+      "l3_processes_covered": [
+        "Marketing > Define Marketing Strategy, Plan and Budget > Define Marketing Campaigns",
+        "Marketing > Develop Tactical Campaigns > Design Marketing Campaigns",
+        "Marketing > Develop Tactical Campaigns > Design and Develop Marketing Content",
+        "Marketing > Develop Tactical Campaigns > Approve Marketing Content",
+        "Marketing > Develop Tactical Campaigns > Implement Marketing Content",
+        "Marketing > Execute Campaigns > Test Campaign Readiness"
+      ],
+      "integration_touchpoints_used": "none",
+      "tc_id": "E2E-005",
+      "scenario_id": "E2E-5",
+      "requirement_id": "E2E-5",
+      "l2_process": "Marketing > Define Marketing Strategy, Plan and Budget > Define Marketing Campaigns, Marketing > Develop Tactical Campaigns > Design Marketing Campaigns, Marketing > Develop Tactical Campaigns > Design and Develop Marketing Content",
+      "taxonomy_l3": [
+        "Target to Lead > Marketing > Define Marketing Strategy, Plan and Budget > Define Marketing Campaigns",
+        "Target to Lead > Marketing > Develop Tactical Campaigns > Design Marketing Campaigns",
+        "Target to Lead > Marketing > Develop Tactical Campaigns > Design and Develop Marketing Content",
+        "Target to Lead > Marketing > Develop Tactical Campaigns > Approve Marketing Content",
+        "Target to Lead > Marketing > Develop Tactical Campaigns > Implement Marketing Content",
+        "Target to Lead > Marketing > Execute Campaigns > Test Campaign Readiness"
+      ],
+      "flow_type": "e2e",
+      "source": "e2e_flow_closure",
+      "feature_tags": []
+    }
+  ],
+  "review_status": "pending",
+  "duplicates_skipped": 0
+}
