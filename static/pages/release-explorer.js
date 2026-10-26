@@ -131,7 +131,11 @@ async function rxInit() {
     return _rxShow('error');
   }
   _rxShow('main');
-  _rxRender();
+  try { _rxRender(); } catch (e) {
+    console.error('Release Explorer render failed', e);
+    _rxEl('rx-view-error').innerHTML = `<div class="rx-state"><div class="rx-state-title">The release explorer could not be shown</div><div class="rx-state-text">Reload the page. If this continues, contact support.</div><button class="btn btn-secondary" onclick="rx.loaded=false;rxInit()">Try again</button></div>`;
+    _rxShow('error');
+  }
 }
 
 function rxSetPillar(p) { rx.pillar = p; rx.f.module = ''; rx.f.area = ''; rx.shown = 40; _rxRender(); }
