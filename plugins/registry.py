@@ -58,6 +58,7 @@ def load_builtin_plugins() -> None:
     """Register all built-in plugins. Called once at startup."""
     _load_jira()
     _load_slack()
+    _load_crm()
 
 
 def _load_jira() -> None:
@@ -74,3 +75,11 @@ def _load_slack() -> None:
         plugin_registry.register(SlackPlugin())
     except Exception as e:
         logger.debug("Slack plugin not available: %s", e)
+
+
+def _load_crm() -> None:
+    try:
+        from plugins.crm import CRMPlugin
+        plugin_registry.register(CRMPlugin())
+    except Exception as e:
+        logger.debug("CRM plugin not available: %s", e)

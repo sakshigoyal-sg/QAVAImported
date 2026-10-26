@@ -12,7 +12,9 @@ guesses) are correct as of that date.
 | Method | Path | Description |
 |---|---|---|
 | `POST` | `/auth/register` | Register user (self-registration is closed for this internal deployment) |
-| `POST` | `/auth/login` | Login → JWT |
+| `POST` | `/auth/login` | Login → JWT (12h, `PORTAL_TOKEN_EXPIRE_HOURS`). 3 consecutive failures lock the email for 24h (401 with attempts left, then 423); unknown emails behave identically. Unlock early: `scripts/unlock_account.py` |
+| `POST` | `/auth/logout` | Revokes the presented token (jti stored in `revoked_tokens`, `core/auth_store.py`) |
+| `POST` | `/auth/download-token` | 5-minute, GET-only token for browser downloads. The only token `?token=` accepts; session tokens are refused in URLs |
 | `POST` | `/upload` | Start test generation (multipart: file, module, oracle_release, provider, model, doc_type) |
 | `POST` | `/scenario/generate` | Start end-to-end scenario generation (P2P/H2R/O2C/etc.) |
 | `POST` | `/impact/analyze` | Start release impact analysis |
@@ -22,7 +24,7 @@ guesses) are correct as of that date.
 | `GET` | `/download/{job_id}` | Download job output (format via query param) |
 | `GET` | `/history` | Current user's job history |
 | `GET` | `/agent/activity` | All users' jobs (agent use) |
-| `GET` | `/kb/entries`, `/kb/upload`, `/kb/stats` | KB CRUD/search (not `/api/knowledge-base` — that route does not exist) |
+| `GET` | `/kb/entries`, `/kb/upload`, `/kb/stats` | KB CRUD/search (not `/api/knowledge-base` — that route does not exist). Writes (`DELETE /kb/entries/{id}`, `/kb/upload`, `/api/kb/smart-ingest`, `/api/kb/{id}/approve|reject`) are restricted to `core/rbac.py::is_privileged_user` (super_admins + the demo1/demo2 accounts) |
 | `POST` | `/api/copilot/sessions` | Create/resume a copilot chat session |
 | `POST` | `/api/copilot/chat` | RAG copilot query (session-based; not `/api/copilot/query` — that route does not exist) |
 | `GET` | `/api/cost-stats` | Live cost + rate telemetry (auth required) |
@@ -69,7 +71,7 @@ classification is legitimate, scoped follow-up work, not done here.
 | `GET` | `/api/copilot/projects/{id}/integration-status` | ADR-081 — Integration Status Dashboard (`core/integration_status.py`): 23 real + synthesized-to-86 integration touchpoints, every entry carries `grounded` (real vs. modeled) |
 | `GET` | `/api/releases` | List release codes with a What's New catalog on disk |
 | `GET` | `/api/releases/{release}/whats-new` | Canonical per-release "What's New" catalog (opt-in/mandatory, AI highlights, effort/how-to/benefits) |
-| `GET`/`POST` | `/api/knowledge-graph/*` | Entity/edge queries, coverage heatmap |
+| `GET`/`POST` | `/api/knowledge-graph/*` | Entity/edge queries, coverage heatmap. Privileged users see the whole graph; everyone else gets `KnowledgeGraph(visible_project_ids=…)`: their visible projects' entities plus global Oracle reference entities (module/process/release/change/ai_agent/integration/pillar). `POST …/reindex` is privileged-only |
 | `GET` | `/api/intelligence/releases`, `/api/intelligence/compare`, `/api/intelligence/download` | Release Intelligence (`core/oracle_intelligence/`) |
 | `GET`/`POST` | `/api/scenarios/*` | End-to-end scenario builder |
 | `GET`/`POST` | `/api/taxonomy/*` | L0-L3 taxonomy coverage engine |
@@ -82,3 +84,10 @@ classification is legitimate, scoped follow-up work, not done here.
 | `POST` | `/fdd/generate` | FDD generation |
 | `POST` | `/batch/*` | Batch job processing |
 | `GET` | `/health` | Health check (not `/api/health`) |
+| `GET` | `/api/release-explorer/{release}` | Release Explorer list rows (26D only), any authenticated user |
+| `GET` | `/api/release-explorer/{release}/changes/{change_id}` | One change in full: Oracle's text, matched tests, analysis |
+| `GET` | `/api/release-explorer/{release}/changes/{change_id}/images/{name}` | Oracle's screenshot (webp), fetched with the session header |
+| `GET` | `/api/event/26d-impact/catalogue` | Public (no login), event booth's 26D catalogue — see docs/architecture/event-26d-impact.md |
+| `GET` | `/api/event/26d-impact/industry-relevance` | Public (no login), InfoBeans' industry relevance notes for the event page |
+| `POST` | `/api/event/26d-impact/leads` | Public (no login), event booth lead capture — rate-limited, deduped |
+| `GET` | `/api/event/26d-impact/leads/export` | Privileged login required — CSV of captured event leads |

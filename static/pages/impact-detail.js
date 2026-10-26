@@ -733,7 +733,7 @@ function _iadHero(s, project) {
         </div>
         <div class="iad-hero-actions">
           ${pid ? `<button class="btn-primary ia-rsr-open-btn" data-job-id="${escapeHtml(iad.jobId)}" data-project-id="${escapeHtml(String(pid))}">Build regression suite &rarr;</button>` : ''}
-          <button class="btn-outline" onclick="whatsNewOpen('${escapeHtml(release).replace(/'/g, '')}')">What's New in ${escapeHtml(release)}</button>
+          <button class="btn-outline" onclick="whatsNewOpen(${jsArg(release)})">What's New in ${escapeHtml(release)}</button>
           <button class="btn-outline iad-icon-btn" onclick="iadDownload('excel')" title="Download Excel" aria-label="Download Excel">${_IAD_ICON.excel}</button>
           <button class="btn-outline iad-icon-btn" onclick="iadDownload('word')" title="Download Word" aria-label="Download Word">${_IAD_ICON.word}</button>
         </div>

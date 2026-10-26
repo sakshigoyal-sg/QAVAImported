@@ -18,6 +18,18 @@ _FERNET_KEY_PATH = BASE_DIR / "data" / ".fernet_key"
 _fernet: Optional[Fernet] = None
 
 
+def write_secret_file(path: Path, data: bytes) -> None:
+    """Write a secret with owner-only permissions (0600) from the first byte,
+    never briefly world-readable."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fd = os.open(str(path), os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+    try:
+        os.write(fd, data)
+    finally:
+        os.close(fd)
+    os.chmod(str(path), 0o600)
+
+
 def _init_fernet() -> Fernet:
     global _fernet
     if _fernet:
@@ -28,10 +40,18 @@ def _init_fernet() -> Fernet:
     elif _FERNET_KEY_PATH.exists():
         key = _FERNET_KEY_PATH.read_bytes().strip()
     else:
+        # A silently auto-generated key makes every previously stored secret
+        # undecryptable without any visible failure, so production refuses.
+        if os.environ.get("ENV", "development").lower() == "production":
+            raise RuntimeError(
+                f"No Fernet key: set PORTAL_FERNET_KEY or restore {_FERNET_KEY_PATH}. "
+                "Refusing to generate a new one in production (stored secrets would be lost)."
+            )
         key = Fernet.generate_key()
-        _FERNET_KEY_PATH.parent.mkdir(parents=True, exist_ok=True)
-        _FERNET_KEY_PATH.write_bytes(key)
-        logger.warning("Generated new Fernet key at %s — back this up!", _FERNET_KEY_PATH)
+        write_secret_file(_FERNET_KEY_PATH, key)
+        logger.error("No Fernet key found — generated a NEW one at %s. Any secret encrypted "
+                     "with a previous key can no longer be decrypted. Back this file up.",
+                     _FERNET_KEY_PATH)
     _fernet = Fernet(key)
     return _fernet
 
@@ -44,6 +64,9 @@ def decrypt_api_key(enc: str) -> str:
     try:
         return _init_fernet().decrypt(enc.encode()).decode()
     except Exception:
+        # Still returns "" (callers treat it as "no saved key"), but no longer
+        # silently: a wrong/rotated key would otherwise look like missing data.
+        logger.warning("Could not decrypt a stored secret — wrong or rotated Fernet key?")
         return ""
 
 
@@ -463,6 +486,40 @@ async def init_db() -> None:
             BEFORE DELETE ON release_opt_in_decisions
             BEGIN
                 SELECT RAISE(ABORT, 'release_opt_in_decisions is append-only — rows are never deleted');
+            END;
+
+            -- ── Event lead capture (Oracle AI World 2026-10-25, event_leads) ────────────
+            -- Visitor leads from the public, no-login 26D Release Impact event-booth page
+            -- (static/marketing/oracle-ai-site/event/26d-impact/). No project/user — this
+            -- is pre-sales, not a copilot_projects concept, so SYSTEM domain (SQLite), same
+            -- no-cross-domain-FK precedent as project_release_cycles above. Append-only:
+            -- a lead is never edited or deleted in place once captured.
+            CREATE TABLE IF NOT EXISTS event_leads (
+                id                  INTEGER PRIMARY KEY AUTOINCREMENT,
+                full_name           TEXT    NOT NULL,
+                company             TEXT    NOT NULL,
+                work_email          TEXT    NOT NULL,
+                industries          TEXT    NOT NULL DEFAULT '[]',
+                pillars             TEXT    NOT NULL DEFAULT '[]',
+                modules             TEXT    NOT NULL DEFAULT '[]',
+                consent             INTEGER NOT NULL,
+                shown_change_ids    TEXT    NOT NULL DEFAULT '[]',
+                campaign_source     TEXT    NOT NULL DEFAULT 'oracle-ai-world-2026',
+                ip_hash             TEXT    NOT NULL DEFAULT '',
+                created_at          REAL    NOT NULL
+            );
+            CREATE INDEX IF NOT EXISTS idx_event_leads_email ON event_leads(work_email);
+            CREATE INDEX IF NOT EXISTS idx_event_leads_created ON event_leads(created_at);
+
+            CREATE TRIGGER IF NOT EXISTS trg_event_leads_no_update
+            BEFORE UPDATE ON event_leads
+            BEGIN
+                SELECT RAISE(ABORT, 'event_leads is append-only — rows are never updated');
+            END;
+            CREATE TRIGGER IF NOT EXISTS trg_event_leads_no_delete
+            BEFORE DELETE ON event_leads
+            BEGIN
+                SELECT RAISE(ABORT, 'event_leads is append-only — rows are never deleted');
             END;
 
             -- ── Environment profiles (Wave 2 Packet 2.2, ADR-060) ───────────────────────
@@ -4373,6 +4430,57 @@ async def get_opt_in_decisions(release_cycle_id: int) -> list:
     for row in rows:
         latest_by_feature[row["feature_id"]] = row  # later rows overwrite — rows are ordered oldest-first
     return list(latest_by_feature.values())
+
+
+# ── Event lead capture (Oracle AI World 2026-10-25, event_leads) ────────────────
+
+async def create_event_lead(full_name: str, company: str, work_email: str, industries: list,
+                              pillars: list, modules: list, consent: bool, shown_change_ids: list,
+                              campaign_source: str, ip_hash: str) -> dict:
+    """Append-only insert — event_leads has DB-level triggers that reject
+    UPDATE/DELETE outright (see the table's own comment in init_db)."""
+    now = time.time()
+    async with _repo.connection(DatabaseDomain.SYSTEM) as conn:
+        conn.row_factory = aiosqlite.Row
+        cur = await conn.execute(
+            "INSERT INTO event_leads "
+            "(full_name, company, work_email, industries, pillars, modules, consent, "
+            " shown_change_ids, campaign_source, ip_hash, created_at) "
+            "VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+            (full_name, company, work_email, json.dumps(industries), json.dumps(pillars),
+             json.dumps(modules), int(bool(consent)), json.dumps(shown_change_ids),
+             campaign_source, ip_hash, now),
+        )
+        await conn.commit()
+        async with conn.execute(
+            "SELECT * FROM event_leads WHERE id=?", (cur.lastrowid,)
+        ) as cur2:
+            return dict(await cur2.fetchone())
+
+
+async def find_recent_duplicate_lead(work_email: str, since: float) -> Optional[dict]:
+    """A submission for the same email within the dedup window, or None — lets the
+    route treat a double-tap as the same lead instead of creating a second row."""
+    async with _repo.connection(DatabaseDomain.SYSTEM) as conn:
+        conn.row_factory = aiosqlite.Row
+        async with conn.execute(
+            "SELECT * FROM event_leads WHERE work_email=? AND created_at>=? "
+            "ORDER BY created_at DESC LIMIT 1",
+            (work_email, since),
+        ) as cur:
+            row = await cur.fetchone()
+            return dict(row) if row else None
+
+
+async def get_event_leads(since: float = 0) -> list:
+    """All captured leads, oldest first — used by the privileged CSV export route."""
+    async with _repo.connection(DatabaseDomain.SYSTEM) as conn:
+        conn.row_factory = aiosqlite.Row
+        async with conn.execute(
+            "SELECT * FROM event_leads WHERE created_at>=? ORDER BY created_at",
+            (since,),
+        ) as cur:
+            return [dict(r) for r in await cur.fetchall()]
 
 
 async def get_opt_in_decision_history(release_cycle_id: int) -> list:

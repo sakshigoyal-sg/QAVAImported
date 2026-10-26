@@ -512,7 +512,16 @@ def _call_oci(oci_config: dict, model: str, system_prompt: str, user_prompt: str
     if "key_content" in oci_config:
         config["key_content"] = oci_config["key_content"]
     elif "key_file" in oci_config:
-        config["key_file"] = oci_config["key_file"]
+        # The config arrives from the browser, so an arbitrary path here would
+        # let any user make the server open any local file. Only the standard
+        # OCI key directory (~/.oci/) is accepted; otherwise send key_content.
+        from pathlib import Path as _P
+        oci_dir = (_P.home() / ".oci").resolve()
+        key_path = _P(str(oci_config["key_file"])).expanduser().resolve()
+        if oci_dir not in key_path.parents:
+            raise ValueError("OCI key_file must be inside ~/.oci/ on the server; "
+                             "paste the key as key_content instead.")
+        config["key_file"] = str(key_path)
     else:
         raise ValueError("OCI config must include either 'key_file' (path) or 'key_content' (PEM string).")
 

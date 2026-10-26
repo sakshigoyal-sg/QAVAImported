@@ -112,6 +112,11 @@ class AuditEvent(str, Enum):
     RELEASE_CYCLE_OPT_IN_DECISION = "release_cycle_opt_in_decision"
     RELEASE_CYCLE_SIGN_OFF        = "release_cycle_sign_off"
 
+    # Oracle AI World 2026-10-25 event booth page (public, no-login) — every
+    # successful lead capture gets a record here in addition to its row in
+    # event_leads, same cross-feature pattern as the release-cycle events above.
+    EVENT_LEAD_CAPTURED = "event_lead_captured"
+
 
 def audit_log(
     event: AuditEvent,

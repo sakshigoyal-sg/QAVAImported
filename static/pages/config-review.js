@@ -175,7 +175,7 @@ function _crvRenderSetup() {
 
   const compareCards = ov.business_units.filter((b) => b.code !== crv.referenceCode).map((b) => `
     <label class="crv-bu-card ${crv.selected.has(b.code) ? 'is-selected' : ''}">
-      <input type="checkbox" value="${_crvEsc(b.code)}" ${crv.selected.has(b.code) ? 'checked' : ''} onchange="crvToggleBu('${_crvEsc(b.code)}', this.checked)">
+      <input type="checkbox" value="${_crvEsc(b.code)}" ${crv.selected.has(b.code) ? 'checked' : ''} onchange="crvToggleBu(${jsArg(b.code)}, this.checked)">
       <span class="crv-bu-code">${_crvEsc(b.code)}</span>
       <span class="crv-bu-name">${_crvEsc(b.name)}</span>
       <span class="crv-bu-meta">${_crvEsc(b.country_name)} · ${_crvEsc(b.currency)}</span>
@@ -396,7 +396,7 @@ function _crvRenderResults() {
   const total = s.checks_reviewed || 1;
   const order = ['MATCH', 'CONFIGURED_CORRECTLY', 'EXPECTED_DIFFERENCE', 'REVIEW_RECOMMENDED', 'POTENTIAL_ISSUE', 'MISSING', 'UNKNOWN'];
   const actions = s.action_center.map((a) => `
-    <button class="crv-action" onclick="crvApplyFilter('${a.filter}')">
+    <button class="crv-action" onclick="crvApplyFilter(${jsArg(a.filter)})">
       <span class="crv-action-count crv-tone-${a.tone}">${a.count}</span>
       <span class="crv-action-label">${_crvEsc(a.label)}</span>
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
@@ -418,7 +418,7 @@ function _crvRenderResults() {
 
     <div class="crv-kpis">
       ${cards.map((k) => `
-        <button class="crv-kpi crv-tone-${k.tone}" onclick="crvApplyFilter('${k.key}')" aria-label="${_crvEsc(k.label)}: ${k.value}. Show these items.">
+        <button class="crv-kpi crv-tone-${k.tone}" onclick="crvApplyFilter(${jsArg(k.key)})" aria-label="${_crvEsc(k.label)}: ${k.value}. Show these items.">
           <span class="crv-kpi-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${_crvToneIcon[k.tone]}</svg></span>
           <span class="crv-kpi-value">${k.value}</span>
           <span class="crv-kpi-label">${_crvEsc(k.label)}</span>
@@ -509,7 +509,7 @@ function _crvDonut(counts, order, total) {
   }).join('');
   const aligned = (counts.MATCH || 0) + (counts.CONFIGURED_CORRECTLY || 0);
   const rows = order.filter((k) => counts[k]).map((k) =>
-    `<li><button class="crv-leg-row" onclick="crvApplyFilter('${_crvFilterOf[k]}')"><span class="crv-dot crv-fill-${CRV_STATUS[k].tone}"></span><span class="crv-leg-name">${_crvEsc(CRV_STATUS[k].label)}</span><b>${counts[k]}</b><span class="crv-leg-pct">${Math.round(counts[k] / total * 100)}%</span></button></li>`).join('');
+    `<li><button class="crv-leg-row" onclick="crvApplyFilter(${jsArg(_crvFilterOf[k])})"><span class="crv-dot crv-fill-${CRV_STATUS[k].tone}"></span><span class="crv-leg-name">${_crvEsc(CRV_STATUS[k].label)}</span><b>${counts[k]}</b><span class="crv-leg-pct">${Math.round(counts[k] / total * 100)}%</span></button></li>`).join('');
   return `<div class="crv-donut-wrap">
     <div class="crv-donut">
       <svg viewBox="0 0 42 42" role="img" aria-label="${total} checks: ${aligned} aligned"><circle class="crv-donut-track" cx="21" cy="21" r="${R}"/>${arcs}</svg>
@@ -523,7 +523,7 @@ function _crvBuBars(perBu, order) {
   const rows = perBu.map((b) => {
     const tone = { Aligned: 'aligned', Review: 'review', Issue: 'issue' }[b.overall] || 'neutral';
     const attention = ['REVIEW_RECOMMENDED', 'POTENTIAL_ISSUE', 'MISSING', 'UNKNOWN'].reduce((n, k) => n + (b.counts[k] || 0), 0);
-    return `<button class="crv-bar-row" onclick="crvFocusBu('${_crvEsc(b.code)}')" aria-label="${_crvEsc(b.code)}: ${attention} items need attention. Show them.">
+    return `<button class="crv-bar-row" onclick="crvFocusBu(${jsArg(b.code)})" aria-label="${_crvEsc(b.code)}: ${attention} items need attention. Show them.">
       <span class="crv-bar-top"><span class="crv-bu-code">${_crvEsc(b.code)}</span><span class="crv-bar-name">${_crvEsc(b.country_name || b.name)}</span>
         <span class="crv-overall crv-tone-${tone}"><span class="crv-dot crv-fill-${tone}"></span>${_crvEsc(b.overall)}</span></span>
       ${_crvStack(b.counts, order, b.checks, `${b.code}: ${b.checks} checks by status`)}
@@ -563,7 +563,7 @@ function _crvComparisonTable(table) {
   const rows = table.rows.map((r) => {
     const cells = r.cells.map((cell) => {
       const inner = `<span class="crv-cell-value">${_crvEsc(cell.value)}</span>${mark(cell)}`;
-      return `<td>${cell.finding_id ? `<button class="crv-cell-btn" onclick="crvOpenFinding('${_crvEsc(cell.finding_id)}')">${inner}</button>` : inner}</td>`;
+      return `<td>${cell.finding_id ? `<button class="crv-cell-btn" onclick="crvOpenFinding(${jsArg(cell.finding_id)})">${inner}</button>` : inner}</td>`;
     }).join('');
     const overallClass = { Reference: 'neutral', Aligned: 'aligned', Review: 'review', Issue: 'issue' }[r.overall] || 'neutral';
     return `<tr class="${r.is_reference ? 'is-reference' : ''}">
@@ -608,7 +608,7 @@ function _crvPaintFilters(keepSearchFocus) {
   });
   _crvEl('crv-chips').innerHTML = CRV_FILTERS.map((f) => {
     const n = base.filter(f.match).length;
-    return `<button class="crv-chip ${crv.filter === f.key ? 'is-active' : ''}" aria-pressed="${crv.filter === f.key}" onclick="crvApplyFilter('${f.key}')">${_crvEsc(f.label)} <span>${n}</span></button>`;
+    return `<button class="crv-chip ${crv.filter === f.key ? 'is-active' : ''}" aria-pressed="${crv.filter === f.key}" onclick="crvApplyFilter(${jsArg(f.key)})">${_crvEsc(f.label)} <span>${n}</span></button>`;
   }).join('');
   const bu = _crvEl('crv-bu-filter'); if (bu) bu.value = crv.buFilter;
   _crvPaintSections();
@@ -633,7 +633,7 @@ function _crvPaintSections() {
       <p class="crv-section-note">Different from the reference, and explained. These are not defects.</p>
       <div class="crv-table-wrap"><table class="crv-table crv-table-flat">
         <thead><tr><th scope="col">Business unit</th><th scope="col">Configuration</th><th scope="col">Reference to current</th><th scope="col">Reason</th><th scope="col">Source</th></tr></thead>
-        <tbody>${expected.map((r) => `<tr class="crv-row-click" tabindex="0" role="button" aria-label="${_crvEsc(r.bu + ' ' + r.name)}: view details" onclick="crvOpenFinding('${_crvEsc(r.id)}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();crvOpenFinding('${_crvEsc(r.id)}')}">
+        <tbody>${expected.map((r) => `<tr class="crv-row-click" tabindex="0" role="button" aria-label="${_crvEsc(r.bu + ' ' + r.name)}: view details" onclick="crvOpenFinding(${jsArg(r.id)})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();crvOpenFinding(${jsArg(r.id)})}">
           <td><span class="crv-bu-code">${_crvEsc(r.bu)}</span></td><td>${_crvEsc(r.name)}</td><td><span class="crv-from">${_crvEsc(r.reference_value)}</span><span class="crv-arrow" aria-label="to">\u2192</span><span class="crv-to">${_crvEsc(r.current_value)}</span></td>
           <td>${_crvEsc(r.reason)}</td><td><span class="crv-source">${_crvEsc(r.rule_source)}</span></td></tr>`).join('')}</tbody></table></div></section>`);
   }
@@ -647,7 +647,7 @@ function _crvPaintSections() {
       <div class="crv-card-head"><div class="card-title" id="crv-h-ok" style="margin-bottom:0;">Configuration aligned</div><span class="crv-count">${aligned.length}</span></div>
       <ul class="crv-aligned">${[...byItem.values()].map((g) => `
         <li><span class="crv-aligned-name">${_crvEsc(g.name)}<span class="crv-aligned-cat">${_crvEsc(g.category)}</span></span>
-        <span class="crv-aligned-bus">${g.rows.map((r) => `<button class="crv-bu-pill" onclick="crvOpenFinding('${_crvEsc(r.id)}')" title="${_crvEsc(CRV_STATUS[r.status].label)}: ${_crvEsc(r.current_value)}">${_crvEsc(r.bu)}</button>`).join('')}</span></li>`).join('')}</ul></section>`);
+        <span class="crv-aligned-bus">${g.rows.map((r) => `<button class="crv-bu-pill" onclick="crvOpenFinding(${jsArg(r.id)})" title="${_crvEsc(CRV_STATUS[r.status].label)}: ${_crvEsc(r.current_value)}">${_crvEsc(r.bu)}</button>`).join('')}</span></li>`).join('')}</ul></section>`);
   }
   if (!out.length) {
     out.push(`<div class="card crv-card crv-empty"><div class="crv-state-title">No items match</div>
@@ -667,7 +667,7 @@ function _crvFindingRow(r) {
   const state = _crvGetState(r.id);
   return `<div class="crv-finding crv-edge-${CRV_STATUS[r.status].tone} ${state ? 'is-handled' : ''}" tabindex="0" role="button"
       aria-label="${_crvEsc(r.bu + ' ' + r.name + ', ' + CRV_STATUS[r.status].label)}: view details"
-      onclick="crvOpenFinding('${_crvEsc(r.id)}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();crvOpenFinding('${_crvEsc(r.id)}')}">
+      onclick="crvOpenFinding(${jsArg(r.id)})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();crvOpenFinding(${jsArg(r.id)})}">
     <div class="crv-finding-id">
       <div class="crv-finding-bu"><span class="crv-bu-code">${_crvEsc(r.bu)}</span><span class="crv-finding-cat">${_crvEsc(r.category)}</span></div>
       <div class="crv-finding-name">${_crvEsc(r.name)}</div>
@@ -744,10 +744,10 @@ function _crvPaintDrawer(r) {
     ${r.recommended_action ? `<div class="crv-d-section"><div class="crv-k">Recommended action</div><p>${_crvEsc(r.recommended_action)}</p></div>` : ''}`;
   _crvEl('crv-drawer-foot').innerHTML = actionable
     ? (state
-        ? `<span class="crv-hint">${_crvStateLabel[state]}</span><button class="btn-ghost" onclick="crvSetFindingState('${_crvEsc(r.id)}', null)">Reopen</button>`
-        : `<button class="btn-primary" onclick="crvSetFindingState('${_crvEsc(r.id)}', 'reviewed')">Mark reviewed</button>
-           <button class="btn-outline" onclick="crvSetFindingState('${_crvEsc(r.id)}', 'actioned')">Create action</button>
-           <button class="btn-ghost" onclick="crvSetFindingState('${_crvEsc(r.id)}', 'dismissed')">Dismiss</button>`)
+        ? `<span class="crv-hint">${_crvStateLabel[state]}</span><button class="btn-ghost" onclick="crvSetFindingState(${jsArg(r.id)}, null)">Reopen</button>`
+        : `<button class="btn-primary" onclick="crvSetFindingState(${jsArg(r.id)}, 'reviewed')">Mark reviewed</button>
+           <button class="btn-outline" onclick="crvSetFindingState(${jsArg(r.id)}, 'actioned')">Create action</button>
+           <button class="btn-ghost" onclick="crvSetFindingState(${jsArg(r.id)}, 'dismissed')">Dismiss</button>`)
     : '<span class="crv-hint">No action needed.</span>';
 }
 
