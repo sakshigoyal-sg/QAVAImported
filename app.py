@@ -6561,7 +6561,7 @@ async def feature_adoption_assessment(
         raise HTTPException(404, "Not found")
     code = (release or fa.default_release() or "").strip().upper()
     try:
-        result = fa.analyze(code, project.get("modules_scope") or [], fa.load_project_profile(project_id))
+        result = fa.analyze(code, project.get("modules_scope") or [], fa.load_project_profile(project_id, project.get("name")))
     except fa.InvalidRelease as exc:
         raise HTTPException(422, str(exc))
     except fa.ReleaseNotFound as exc:

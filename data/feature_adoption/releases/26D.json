@@ -3,7 +3,7 @@
   "release": "26D",
   "label": "Oracle 26D",
   "status": "published",
-  "source": "Feature names, descriptions, change types and opt-in flags come from the Oracle readiness documentation already ingested into data/release_features/26D.json (643 features across all 5 pillars). This file covers a curated subset across demo1's five scoped pillars (Finance, SCM, Procurement, Projects, Manufacturing), matching the curation depth of 26C's dataset rather than all 643 features. Configuration steps, test areas and value ratings are implementation guidance, not Oracle statements.",
+  "source": "Feature names, descriptions, change types and opt-in flags come from the Oracle readiness documentation already ingested into data/release_features/26D.json (643 features across all 5 pillars). This file covers a curated subset across demo1's five scoped pillars (Finance, SCM, Procurement, Projects, Manufacturing), matching the curation depth of 26C's dataset rather than all 643 features. Configuration steps, test areas and value ratings are implementation guidance, not Oracle statements. 11 real HCM features (Global Payroll, Payroll for India, Absence Management) from the same file were added for the HCM and Finance project.",
   "extension_policy": "Do not add features that are not in the ingested Oracle readiness documentation (data/release_features/26D.json). Guidance fields are implementation knowledge and must not be presented as Oracle recommendations. To widen coverage, pick additional real entries from that file for the module::area pairs in data/feature_adoption/playbooks.json."
  },
  "features": [
@@ -942,6 +942,312 @@
     "Handheld inspection flow",
     "Electronic signature / record activation",
     "Existing quality regression"
+   ]
+  },
+  {
+   "id": "26D-hcm_payroll-F50611",
+   "name": "Retropay Enhancements for Multiple Payroll Runs in a Period",
+   "description": "Retropay recalculates payroll results when an employee’s details are updated after the original payroll calculation.…",
+   "module": "HCM",
+   "area": "Payroll",
+   "change_type": "enhanced",
+   "ai_related": false,
+   "opt_in_required": false,
+   "value": "high",
+   "source": "oracle_release_documentation",
+   "catalog_refs": [
+    "Global Payroll::retropay_enhancements_for_multiple_payroll_runs_in"
+   ],
+   "config_steps": [
+    "Read the Oracle 26D readiness note for \"Retropay Enhancements for Multiple Payroll Runs in a Period\" before the test pod.",
+    "Identify the payroll setup pages, cards and processes this change touches.",
+    "Confirm whether it applies to the legal employers in scope.",
+    "Try it in the test pod with a sample payroll and compare results.",
+    "Update payroll user guides if the page experience changes."
+   ],
+   "test_areas": [
+    "Payroll run and balances",
+    "Retroactive payroll",
+    "Costing results",
+    "Payroll regression"
+   ]
+  },
+  {
+   "id": "26D-hcm_payroll-F50612",
+   "name": "Redwood Experience for Organization Calculation Cards",
+   "description": "Manage organization calculation cards in the Redwood experience. You can create two types of organization calculation cards at the following levels, where supported by the legislation: * Use the Legal Entity Calculation…",
+   "module": "HCM",
+   "area": "Payroll",
+   "change_type": "enhanced",
+   "ai_related": false,
+   "opt_in_required": false,
+   "value": "moderate",
+   "source": "oracle_release_documentation",
+   "catalog_refs": [
+    "Global Payroll::redwood_experience_for_organization_calculation_ca"
+   ],
+   "config_steps": [
+    "Read the Oracle 26D readiness note for \"Redwood Experience for Organization Calculation Cards\" before the test pod.",
+    "Identify the payroll setup pages, cards and processes this change touches.",
+    "Confirm whether it applies to the legal employers in scope.",
+    "Try it in the test pod with a sample payroll and compare results.",
+    "Update payroll user guides if the page experience changes."
+   ],
+   "test_areas": [
+    "Payroll run and balances",
+    "Retroactive payroll",
+    "Costing results",
+    "Payroll regression"
+   ]
+  },
+  {
+   "id": "26D-hcm_payroll-F50913",
+   "name": "Redwood Experience for Payroll Setup Pages",
+   "description": "The following Payroll setup pages are now available in the Redwood user experience. Oracle Search for HCM is now integrated within these setup pages.…",
+   "module": "HCM",
+   "area": "Payroll",
+   "change_type": "enhanced",
+   "ai_related": false,
+   "opt_in_required": false,
+   "value": "moderate",
+   "source": "oracle_release_documentation",
+   "catalog_refs": [
+    "Global Payroll::redwood_experience_for_payroll_setup_pages"
+   ],
+   "config_steps": [
+    "Read the Oracle 26D readiness note for \"Redwood Experience for Payroll Setup Pages\" before the test pod.",
+    "Identify the payroll setup pages, cards and processes this change touches.",
+    "Confirm whether it applies to the legal employers in scope.",
+    "Try it in the test pod with a sample payroll and compare results.",
+    "Update payroll user guides if the page experience changes."
+   ],
+   "test_areas": [
+    "Payroll run and balances",
+    "Retroactive payroll",
+    "Costing results",
+    "Payroll regression"
+   ]
+  },
+  {
+   "id": "26D-hcm_payroll-F50910",
+   "name": "Redwood Experience for Balance Adjustment",
+   "description": "Redwood PlatformIdea Lab Use Adjust Individual Balances in Redwood to correct a worker's payroll balances as of a selected date.…",
+   "module": "HCM",
+   "area": "Payroll",
+   "change_type": "enhanced",
+   "ai_related": false,
+   "opt_in_required": false,
+   "value": "moderate",
+   "source": "oracle_release_documentation",
+   "catalog_refs": [
+    "Global Payroll::redwood_experience_for_balance_adjustment"
+   ],
+   "config_steps": [
+    "Read the Oracle 26D readiness note for \"Redwood Experience for Balance Adjustment\" before the test pod.",
+    "Identify the payroll setup pages, cards and processes this change touches.",
+    "Confirm whether it applies to the legal employers in scope.",
+    "Try it in the test pod with a sample payroll and compare results.",
+    "Update payroll user guides if the page experience changes."
+   ],
+   "test_areas": [
+    "Payroll run and balances",
+    "Retroactive payroll",
+    "Costing results",
+    "Payroll regression"
+   ]
+  },
+  {
+   "id": "26D-hcm_payroll-F51046",
+   "name": "Redwood Experience for Payroll Components",
+   "description": "You can now use the Payroll Components page to view and manage payroll components in the Redwood user experience. Access the page from My Client Groups > Payroll > Payroll Components.…",
+   "module": "HCM",
+   "area": "Payroll",
+   "change_type": "new",
+   "ai_related": false,
+   "opt_in_required": false,
+   "value": "moderate",
+   "source": "oracle_release_documentation",
+   "catalog_refs": [
+    "Global Payroll::redwood_experience_for_payroll_components"
+   ],
+   "config_steps": [
+    "Read the Oracle 26D readiness note for \"Redwood Experience for Payroll Components\" before the test pod.",
+    "Identify the payroll setup pages, cards and processes this change touches.",
+    "Confirm whether it applies to the legal employers in scope.",
+    "Try it in the test pod with a sample payroll and compare results.",
+    "Update payroll user guides if the page experience changes."
+   ],
+   "test_areas": [
+    "Payroll run and balances",
+    "Retroactive payroll",
+    "Costing results",
+    "Payroll regression"
+   ]
+  },
+  {
+   "id": "26D-hcm_payroll_costing-F50813",
+   "name": "Hide Payroll Relationship Costing Level on Person Costing Page",
+   "description": "Redwood PlatformIdea Lab Use the new business rule on the Person Costing page to hide the Payroll Relationship Costing level. The Payroll Relationship Costing and Assignment Costing levels are enabled by default.…",
+   "module": "HCM",
+   "area": "Payroll Costing",
+   "change_type": "enhanced",
+   "ai_related": false,
+   "opt_in_required": false,
+   "value": "incremental",
+   "source": "oracle_release_documentation",
+   "catalog_refs": [
+    "Global Payroll::hide_payroll_relationship_costing_level_on_person_"
+   ],
+   "config_steps": [
+    "Read the Oracle 26D readiness note for \"Hide Payroll Relationship Costing Level on Person Costing Page\" before the test pod.",
+    "Review how person costing is displayed to payroll users today.",
+    "Confirm the change against costing levels in use.",
+    "Check it in the test pod."
+   ],
+   "test_areas": [
+    "Person costing review",
+    "Costing results",
+    "Payroll regression"
+   ]
+  },
+  {
+   "id": "26D-hcm_payroll-F51294",
+   "name": "Bulk Upload of Bills and Leave Travel Allowance Claims",
+   "description": "Prepare Bills and LTA claim data for bulk loading through HDL. The load can carry claim details and approval information, allowing administrators to review loaded records and make approved amounts available for the payro…",
+   "module": "HCM",
+   "area": "Payroll",
+   "change_type": "new",
+   "ai_related": false,
+   "opt_in_required": false,
+   "value": "moderate",
+   "source": "oracle_release_documentation",
+   "catalog_refs": [
+    "Payroll for India::bulk_upload_of_bills_and_leave_travel_allowance_cl"
+   ],
+   "config_steps": [
+    "Read the Oracle 26D readiness note for \"Bulk Upload of Bills and Leave Travel Allowance Claims\" before the test pod.",
+    "Identify the payroll setup pages, cards and processes this change touches.",
+    "Confirm whether it applies to the legal employers in scope.",
+    "Try it in the test pod with a sample payroll and compare results.",
+    "Update payroll user guides if the page experience changes."
+   ],
+   "test_areas": [
+    "Payroll run and balances",
+    "Retroactive payroll",
+    "Costing results",
+    "Payroll regression"
+   ]
+  },
+  {
+   "id": "26D-hcm_absence-F51124",
+   "name": "Duration Formula Support for Absence Types With Days UOM and Elapsed Schedules",
+   "description": "Use fast formulas to record partial-day absence durations other than 1 day or .5 day in supported Redwood absence entry pages.…",
+   "module": "HCM",
+   "area": "Absence",
+   "change_type": "enhanced",
+   "ai_related": false,
+   "opt_in_required": false,
+   "value": "moderate",
+   "source": "oracle_release_documentation",
+   "catalog_refs": [
+    "Absence Management::duration_formula_support_for_absence_types_with_da"
+   ],
+   "config_steps": [
+    "Read the Oracle 26D readiness note for \"Duration Formula Support for Absence Types With Days UOM and Elapsed Schedules\" before the test pod.",
+    "Identify the absence types, plans and roles this change touches.",
+    "Confirm which absence plans and security roles are in use.",
+    "Test it in the test pod with sample absence entries.",
+    "Confirm role and access changes with the HR owner."
+   ],
+   "test_areas": [
+    "Absence entry and approval",
+    "Entitlement and accrual balances",
+    "Absence security roles",
+    "Absence regression"
+   ]
+  },
+  {
+   "id": "26D-hcm_absence-F51241",
+   "name": "Dedicated Security Role for Absences and Entitlements",
+   "description": "Administrators can use this enhancement to: * Assign the dedicated duty role to a custom role according to your organization's access policy.…",
+   "module": "HCM",
+   "area": "Absence",
+   "change_type": "enhanced",
+   "ai_related": false,
+   "opt_in_required": false,
+   "value": "high",
+   "source": "oracle_release_documentation",
+   "catalog_refs": [
+    "Absence Management::dedicated_security_role_for_absences_and_entitleme"
+   ],
+   "config_steps": [
+    "Read the Oracle 26D readiness note for \"Dedicated Security Role for Absences and Entitlements\" before the test pod.",
+    "Identify the absence types, plans and roles this change touches.",
+    "Confirm which absence plans and security roles are in use.",
+    "Test it in the test pod with sample absence entries.",
+    "Confirm role and access changes with the HR owner."
+   ],
+   "test_areas": [
+    "Absence entry and approval",
+    "Entitlement and accrual balances",
+    "Absence security roles",
+    "Absence regression"
+   ]
+  },
+  {
+   "id": "26D-hcm_absence-F51242",
+   "name": "Donation Pool Fund Balance Available on Absences and Entitlements",
+   "description": "The Absences and Entitlements redwood page has been enhanced to display donation pool balance.…",
+   "module": "HCM",
+   "area": "Absence",
+   "change_type": "enhanced",
+   "ai_related": false,
+   "opt_in_required": false,
+   "value": "incremental",
+   "source": "oracle_release_documentation",
+   "catalog_refs": [
+    "Absence Management::donation_pool_fund_balance_available_on_absences_a"
+   ],
+   "config_steps": [
+    "Read the Oracle 26D readiness note for \"Donation Pool Fund Balance Available on Absences and Entitlements\" before the test pod.",
+    "Identify the absence types, plans and roles this change touches.",
+    "Confirm which absence plans and security roles are in use.",
+    "Test it in the test pod with sample absence entries.",
+    "Confirm role and access changes with the HR owner."
+   ],
+   "test_areas": [
+    "Absence entry and approval",
+    "Entitlement and accrual balances",
+    "Absence security roles",
+    "Absence regression"
+   ]
+  },
+  {
+   "id": "26D-hcm_absence-F51240",
+   "name": "Review Compensatory Plan Balances as Running Totals",
+   "description": "Previously, the Compensatory Plan Balance page only showed the current-date balance when search filters changed, requiring managers to calculate compensatory-time entries manually.…",
+   "module": "HCM",
+   "area": "Absence",
+   "change_type": "enhanced",
+   "ai_related": false,
+   "opt_in_required": false,
+   "value": "incremental",
+   "source": "oracle_release_documentation",
+   "catalog_refs": [
+    "Absence Management::review_compensatory_plan_balances_as_running_total"
+   ],
+   "config_steps": [
+    "Read the Oracle 26D readiness note for \"Review Compensatory Plan Balances as Running Totals\" before the test pod.",
+    "Identify the absence types, plans and roles this change touches.",
+    "Confirm which absence plans and security roles are in use.",
+    "Test it in the test pod with sample absence entries.",
+    "Confirm role and access changes with the HR owner."
+   ],
+   "test_areas": [
+    "Absence entry and approval",
+    "Entitlement and accrual balances",
+    "Absence security roles",
+    "Absence regression"
    ]
   }
  ]

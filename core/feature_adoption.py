@@ -151,14 +151,25 @@ def has_profile(project_id: int) -> bool:
     return (DATA_DIR / f"project_{int(project_id)}.json").exists()
 
 
-def load_project_profile(project_id: int) -> dict:
-    """The project's implementation profile, or {} when it has none."""
+def load_project_profile(project_id: int, project_name: Optional[str] = None) -> dict:
+    """The project's implementation profile, or {} when it has none.
+
+    Looked up by project id first. A profile may also carry ``project_name``: an
+    imported demo project gets a new id in another environment, so the name is
+    the portable key (exact match, case-insensitive)."""
     path = DATA_DIR / f"project_{int(project_id)}.json"
-    if not path.exists():
-        return {}
-    profile = _read(path)
-    validate_profile(profile)
-    return profile
+    if path.exists():
+        profile = _read(path)
+        validate_profile(profile)
+        return profile
+    wanted = (project_name or "").strip().lower()
+    if wanted:
+        for other in sorted(DATA_DIR.glob("project_*.json")):
+            profile = _read(other)
+            if str(profile.get("project_name") or "").strip().lower() == wanted:
+                validate_profile(profile)
+                return profile
+    return {}
 
 
 # ── validation ───────────────────────────────────────────────────────────────
@@ -593,7 +604,7 @@ def analyze(release: str, scope_modules: List[str], profile: Optional[dict] = No
     return {
         "release": {"code": meta["release"], "label": meta.get("label") or f"Oracle {meta['release']}", "status": meta.get("status", "published"),
                     "source": meta.get("source", "")},
-        "scope_modules": scope, "has_profile": bool(profile),
+        "scope_modules": scope, "scope_empty": not scope, "has_profile": bool(profile),
         "features": features, "summary": summarize(features, provisional),
         "actions": build_actions(features, provisional),
         "facets": _facets(features, playbooks),
