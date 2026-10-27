@@ -54,7 +54,7 @@ def test_every_page_is_supported_by_the_shared_product_shell():
 
 
 def test_sidebar_is_grouped_by_customer_workflow():
-    for group in ("OVERVIEW", "DESIGN &amp; BUILD", "RELEASE ASSURANCE", "KNOWLEDGE &amp; INSIGHT", "PLATFORM"):
+    for group in ("OVERVIEW", "DESIGN &amp; BUILD", "RELEASE INTELLIGENCE", "KNOWLEDGE &amp; INSIGHT", "PLATFORM"):
         assert group in INDEX
 
 
