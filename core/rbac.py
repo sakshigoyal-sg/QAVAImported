@@ -58,6 +58,35 @@ def has_permission(user: dict, permission: Permission) -> bool:
     return Permission.ADMIN in perms or permission in perms
 
 
+def is_privileged_user(user: dict) -> bool:
+    """True for the fixed internal accounts that are treated as platform admins:
+    any super_admin, plus the provisioned demo accounts in
+    core/seed_accounts.py's CORE_ACCOUNTS (demo1/demo2 are project_admin by
+    role but act as admins for cross-tenant knowledge views and KB curation).
+    Matched on the exact provisioned email, never a pattern."""
+    if (user or {}).get("role") == "super_admin":
+        return True
+    from core.seed_accounts import CORE_ACCOUNTS  # deferred — avoids import cycle
+    email = ((user or {}).get("email") or "").strip().lower()
+    return bool(email) and email in {a["email"].lower() for a in CORE_ACCOUNTS}
+
+
+def require_privileged():
+    """FastAPI dependency: 403 unless is_privileged_user()."""
+    from core.auth import get_current_user
+
+    async def _dep(user: dict = Depends(get_current_user)) -> dict:
+        if not is_privileged_user(user):
+            raise HTTPException(
+                status_code=status.HTTP_403_FORBIDDEN,
+                detail="This action is restricted to platform administrators.",
+            )
+        return user
+
+    _dep.__name__ = "require_privileged"
+    return _dep
+
+
 def require_permission(permission: Permission):
     """
     FastAPI dependency factory.

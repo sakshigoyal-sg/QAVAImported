@@ -1,0 +1,36 @@
+{
+  "kb_id": "a080bc76-a363-409f-86b6-d21d5489fd10",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T23:05:26.241131+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T23:05:26.241131+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Time and Labor",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faitl",
+    "guide_title": "Implementing Time and Labor",
+    "chapter_title": "Time Collection Supplier and Supplier Device Event Lookups",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faitl/time-collection-supplier-and-supplier-device-event-lookups.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faitl",
+    "hcm",
+    "oracle_docs",
+    "supplier device events",
+    "suppliers",
+    "time and labor"
+  ],
+  "content": "Oracle HCM \u2014 Time and Labor: Implementing Time and Labor. Chapter: Time Collection Supplier and Supplier Device Event Lookups. Sections: Suppliers, Supplier Device Events. You create a list of the suppliers of your time collection devices, and the events their devices record using these lookups. Suppliers The values that make up the Supplier drop-down list on the Create Time Device Event Mappings page come from the ORA_HWM_TCD_SUPPLIERS lookup. You need to add your suppliers to this lookup before you change the lookup for the supplier device event. You do this because the lookup codes for device events need to start with the supplier lookup code. Supplier Device Events The values that makes up the Supplier Device Event drop-down list on these pages come from the ORA_HWM_TCD_SUPPLIER_EVENTS lookup: Create Time Device Event Mappings Generate Time Events You need to start these lookup codes with the supplier lookup code. For example, if you've a supplier with the lookup code ABC, start the lookup code for that supplier's device events with ABC_.",
+  "chapter_title": "Time Collection Supplier and Supplier Device Event Lookups",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faitl/time-collection-supplier-and-supplier-device-event-lookups.html",
+  "guide_title": "Implementing Time and Labor",
+  "product": "Time and Labor",
+  "pillar": "HCM"
+}

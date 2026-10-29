@@ -1,0 +1,36 @@
+{
+  "kb_id": "23c9d421-0d22-4ddc-b605-78bba88c60a0",
+  "entry_type": "oracle_docs_guide",
+  "created_at": "2026-10-11T23:31:02.647484+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T23:31:02.647484+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Project Management",
+    "oracle_release": "26B",
+    "pillar": "Projects",
+    "guide_code": "oapfm",
+    "guide_title": "Implementing Project Financial Management and Grants Management",
+    "guide_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/oapfm/index.html",
+    "chapters_ingested": 15,
+    "source_type": "oracle_docs"
+  },
+  "keywords": [
+    "documentation",
+    "oapfm",
+    "oracle_docs",
+    "project management",
+    "projects"
+  ],
+  "summary": {
+    "guide_title": "Implementing Project Financial Management and Grants Management",
+    "product": "Project Management",
+    "pillar": "Projects",
+    "chapters_ingested": 15,
+    "topics_covered": "Audience and Scope; Related Guides; Functional Areas; Implementation Projects; CSV File Packages; Rapid Implementation; Before You Begin; Use Rapid Implementation",
+    "guide_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/oapfm/index.html"
+  }
+}

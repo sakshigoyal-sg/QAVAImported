@@ -1,0 +1,34 @@
+{
+  "kb_id": "7361e0fb-a4a6-4b91-ad18-28aefccbb00a",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T23:06:44.324265+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T23:06:44.324265+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Oracle Me",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "fauat",
+    "guide_title": "Administering and Using Oracle Me Applications",
+    "chapter_title": "Search for People in Connections",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/fauat/search-for-people-in-connections.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "fauat",
+    "hcm",
+    "oracle me",
+    "oracle_docs"
+  ],
+  "content": "Oracle HCM \u2014 Oracle Me: Administering and Using Oracle Me Applications. Chapter: Search for People in Connections. Sections: . You can access the Connections application from a quick action in the Me tab. On the Connections page, use a person\u2019s name or email to search. As you type your search criteria, you see an autosuggested list of results that you can select from to open a person's profile. If you don't see the person you\u2019re searching for in this list, you can press Enter and see another list of profiles that match your search criteria. You can search using various person-related fields, but Connections uses people\u2019s names for a primary search and other fields are secondary. You can also click the Advanced Search icon on the page to view filters across categories. You can select multiple values to refine your search. When you click a filter, a list of values available for that filter along with the number of people that match that filter are displayed in a list. For a filter, the top 10 values with more number of results are displayed, but you can search for other values. Select a value from the list and apply it to your search for more targeted results. The available filters include Country, City, Tags, Title, Location, Job, Department, and Position. After you search for a person and press Enter, you\u2019ll see some results that match your search criteria. To see more results, click Show All Employees and you can see all results that match your search criteria. Connections performs a fuzzy search so that people whose names closely match your search criteria are also displayed. For example, if you search for person named \u2018Anderson\u2019, you can see results with names like \u2018Andersen\u2019. This means you can still find the person you\u2019re looking for if you don\u2019t know how their name is spelled or if you type a name incorrectly. After you visit a person\u2019s profile from the main page, you can search for other people from that profile. You need not go back to the Connections page to search for other people.",
+  "chapter_title": "Search for People in Connections",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/fauat/search-for-people-in-connections.html",
+  "guide_title": "Administering and Using Oracle Me Applications",
+  "product": "Oracle Me",
+  "pillar": "HCM"
+}

@@ -1,0 +1,35 @@
+{
+  "kb_id": "c34cd848-d3f1-4b55-94e1-ad89679b0647",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T23:20:33.320350+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T23:20:33.320350+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Quality Management",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "fauqm",
+    "guide_title": "Using Quality Management",
+    "chapter_title": "Examples of Inspection Levels",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fauqm/examples-of-inspection-levels.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "fauqm",
+    "oracle_docs",
+    "quality management",
+    "scenario",
+    "scm"
+  ],
+  "content": "Oracle SCM \u2014 Quality Management: Using Quality Management. Chapter: Examples of Inspection Levels. Sections: Scenario. You can define levels based on factors such\nas frequency of checks, complexity, item value, credibility of the\nsupplier, acceptance history, and so on. Scenario For example, you can have three different levels:\nreduced, normal, and tightened inspection levels: Reduced inspection level: where\nfewer samples are required and less often, due to high level of confidence. Normal inspection level: will be\nthe default inspection level, which will be widely used. Tightened inspection level: where\nmore samples are required and more often, due to problematic suppliers\nor high value items. Inspection Levels ensures adherence to the quality\nstandards and helps you make informed acceptance decisions. Skip Lot Enabled: You can control the frequency of inspection based on the lots to\nbe inspected out of the total lots received. For example, you can\nchoose to inspect one out of every five receipt lines. Sampling Enabled: You can choose the sampling plan type as one of these Percentage Fixed Count ANSI/ASQC Z1.4 Standard Quantity Per Sample: You can specify the amount of material required to perform all tests\nagainst a single sample, including a sample quantity unit of measure. Example for Percentage sampling\nplan type Let's consider a scenario where inspection level\nis defined for 2% sampling. If 1000 units are received, then 20 samples\nare inspected. Example for Fixed Count\nsampling plan type Let's consider a scenario where inspection level\nis defined as fixed count 10. If 1000 units are received, then only\n10 samples are inspected. Example for ANSI/ASQC Z1.4\nStandard sampling plan type When defining an inspection level, you can select\nthe following information as part of an acceptable quality limit sampling\nplan: Select a predefined ANSI standard\nas the sampling plan type Choose the sampling code and level Specify the acceptable quality\nlimit which is the percentage of the sample that can be rejected while\nstill accepting the sample For example, if you receive 20 each for quality inspection,\nhave a single sampling plan for normal inspection with general inspection\nlevel II, and have an acceptable quality limit of 2.5, the sample\nsize is 5 each. The number of rejected units must be equal to or less\nthan the acceptance number of zero to accept the receipt line quantity.\nIf the rejected units are equal to or greater than the rejection number\nof one, the receipt line quantity is rejected. Example for the Quantity\nper Sample and Sample Quantity UOM Let's consider a scenario where you must collect\nhalf liter per sample against a mixing task in a process manufacturing\nwork order, where the production is measured in gallons. To enable\nthis sampling setup, define an inspection level with the Quantity\nper Sample value set to 0.5 and the Sample Quantity UOM set to Liter.\nIf you have used this inspection level in an inspection plan, and\nthat plan is used for ad hoc WIP inspection, both quantity per sample\nand total quantity values are displayed while creating the inspectio",
+  "chapter_title": "Examples of Inspection Levels",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fauqm/examples-of-inspection-levels.html",
+  "guide_title": "Using Quality Management",
+  "product": "Quality Management",
+  "pillar": "SCM"
+}

@@ -1,0 +1,36 @@
+{
+  "kb_id": "355ad5a9-596e-4a05-aaaf-582140315dc5",
+  "entry_type": "oracle_docs_guide",
+  "created_at": "2026-10-11T23:03:53.258243+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T23:03:53.258243+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Payroll",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faigp",
+    "guide_title": "Implementing Global Payroll",
+    "guide_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faigp/index.html",
+    "chapters_ingested": 15,
+    "source_type": "oracle_docs"
+  },
+  "keywords": [
+    "documentation",
+    "faigp",
+    "hcm",
+    "oracle_docs",
+    "payroll"
+  ],
+  "summary": {
+    "guide_title": "Implementing Global Payroll",
+    "product": "Payroll",
+    "pillar": "HCM",
+    "chapters_ingested": 15,
+    "topics_covered": "Workforce Deployment Offering; Security Reference; Workforce Deployment Offering; Other Document References; Load Data Options; Logical and Physical Records; Effective End Dates in Physical Records; Object End Dates",
+    "guide_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faigp/index.html"
+  }
+}

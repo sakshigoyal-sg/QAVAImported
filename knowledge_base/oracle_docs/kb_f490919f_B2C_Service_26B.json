@@ -1,0 +1,34 @@
+{
+  "kb_id": "f490919f-6fcc-4834-acb3-41a6c53a96a1",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T23:33:24.884772+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T23:33:24.884772+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "B2C Service",
+    "oracle_release": "26B",
+    "pillar": "CX",
+    "guide_code": "fauka",
+    "guide_title": "Using Knowledge Advanced",
+    "chapter_title": "Select Categories",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/b2c-service/fauka/c-Select-a-Category-ag1139006.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "b2c service",
+    "chapter",
+    "cx",
+    "fauka",
+    "oracle_docs"
+  ],
+  "content": "Oracle CX \u2014 B2C Service: Using Knowledge Advanced. Chapter: Select Categories. Sections: . Select content category or categories and sub-categories to associate\nwith this article. For example, you could specify that this article\nis relevant to the Billing or Services categories, or any number of\ntheir sub-categories. If there are more than 20 categories, the application displays a search box you can use to locate a subset of the products. Note: Unlike the View Selection described above, selecting a category automatically includes any subcategories.",
+  "chapter_title": "Select Categories",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/b2c-service/fauka/c-Select-a-Category-ag1139006.html",
+  "guide_title": "Using Knowledge Advanced",
+  "product": "B2C Service",
+  "pillar": "CX"
+}

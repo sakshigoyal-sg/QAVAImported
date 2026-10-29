@@ -1,0 +1,34 @@
+{
+  "kb_id": "65a4fbf5-83fa-48b2-9f1a-41987dc41f02",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T22:54:52.570330+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T22:54:52.570330+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Tax",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "fautx",
+    "guide_title": "Using Tax",
+    "chapter_title": "Tax Overrides and Tolerances on Payables Transactions",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/fautx/tax-overrides-and-tolerances-on-payables-transactions.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "fautx",
+    "financials",
+    "oracle_docs",
+    "tax"
+  ],
+  "content": "Oracle Financials \u2014 Tax: Using Tax. Chapter: Tax Overrides and Tolerances on Payables Transactions. Sections: . You can override taxes calculated on a transaction\ndepending on the controls you configure within the tax setup. You\ncan place certain restrictions on the maximum override amount for\na Payables event class transaction belonging to a configuration owner. Define these tolerances at the configuration owner\ntax options level and specify the maximum tax override amount or the\nmaximum allowed percentage deviation between the originally calculated\ntax amount and the overridden amount. When you override the automatically calculated taxes\non a transaction and if the variance between them exceeds the specified\ntolerance limits, the Oracle Fusion Payables invoice is placed on\nhold. The logic for placing the invoice on hold evaluates the overridden\namount compared against both the tax tolerance percentage and the\ntax tolerance amount and the lower of the two values is considered. For example, if you define the tolerances as maximum\nallowed amount 15 USD and the maximum allowed percentage 10%, then\nthe application of invoice hold based on the tax override tolerances\nis as follows. All dollars are in USD currency. Calculated Tax Amount Overridden Tax Amount Net Overridden Amount Maximum Tolerance Amount Maximum Tolerance Percentage (10% of the tax amount) Invoice Hold Status 100 112 12 15 10 Invoice is placed on hold as the variation exceeds\nthe maximum tolerance percentage, though it's lower than the maximum\ntolerance amount. 200 218 18 15 20 Invoice is placed on hold as the variation exceeds\nthe maximum tolerance amount, though it's lower than the maximum tolerance\npercentage. 300 314 14 15 30 No hold is placed on the invoice as the variance is\nwithin the maximum tolerance amount and maximum tolerance percentage.",
+  "chapter_title": "Tax Overrides and Tolerances on Payables Transactions",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/fautx/tax-overrides-and-tolerances-on-payables-transactions.html",
+  "guide_title": "Using Tax",
+  "product": "Tax",
+  "pillar": "Financials"
+}

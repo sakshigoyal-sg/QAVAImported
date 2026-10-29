@@ -1,0 +1,34 @@
+{
+  "kb_id": "fbce0b16-d54e-4935-a7ea-0f8b533652e8",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T23:34:50.194731+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T23:34:50.194731+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Help Desk",
+    "oracle_release": "26B",
+    "pillar": "CX",
+    "guide_code": "farhd",
+    "guide_title": "Implementing Help Desk",
+    "chapter_title": "What roles does the Help Desk product support?",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/fusion-service/farhd/overview-of-help-desk.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "cx",
+    "farhd",
+    "help desk",
+    "oracle_docs"
+  ],
+  "content": "Oracle CX \u2014 Help Desk: Implementing Help Desk. Chapter: What roles does the Help Desk product support?. Sections: . Help Desk supports questions and requests for internal employees, contingent workers, and nonworkers. It can be used for any type of support, such as Human Resources, Maintenance Requests, ERP, Sales, or Facilities. Note: Pending workers are not able to open help desk requests. There are two stripe codes associated with Help Desk in the Redwood experience. Human Resources requests have their own stripe code, HRHD, to provide an added layer of security and separate sensitive Human Resources data from other types of requests. All other types of requests use the stripe code ISR for Internal Service Requests, which is used for any support for employees other than Human Resources. Think of Internal Requests as any type of support for your employees, other than Human Resources. Help Desk is a separate offering in Setup and Maintenance and has employee and agent flows that you can configure by the type of support you're implementing. After enabling the offering, most HR Help Desk and Internal Service Requests features are enabled and setup separately. Help Desk has built-in capabilities for a self-service\nemployee's My Help page to search knowledge, view existing help desk\nrequests, or create new requests. In addition, agents working on requests\nmanage their work through a request list page that includes assignment\nand routing, milestones, action plans, knowledge search, messaging\nwith the request owners, and collaboration across the enterprise.",
+  "chapter_title": "What roles does the Help Desk product support?",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/fusion-service/farhd/overview-of-help-desk.html",
+  "guide_title": "Implementing Help Desk",
+  "product": "Help Desk",
+  "pillar": "CX"
+}

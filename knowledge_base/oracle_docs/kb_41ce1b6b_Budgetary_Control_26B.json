@@ -1,0 +1,36 @@
+{
+  "kb_id": "41ce1b6b-e287-4aa3-b4e5-5f8093fa2f42",
+  "entry_type": "oracle_docs_guide",
+  "created_at": "2026-10-11T22:57:47.474652+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T22:57:47.474652+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Budgetary Control",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "faibs",
+    "guide_title": "Implementing Budgetary Control and Encumbrance Accounting",
+    "guide_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/faibs/index.html",
+    "chapters_ingested": 13,
+    "source_type": "oracle_docs"
+  },
+  "keywords": [
+    "budgetary control",
+    "documentation",
+    "faibs",
+    "financials",
+    "oracle_docs"
+  ],
+  "summary": {
+    "guide_title": "Implementing Budgetary Control and Encumbrance Accounting",
+    "product": "Budgetary Control",
+    "pillar": "Financials",
+    "chapters_ingested": 13,
+    "topics_covered": "Get Started; Learn What's New in Your Update; Understand Your Solution; Join Communities; Start Your Subscription; Get Started; Learn What's New in Your Update; Understand Your Solution",
+    "guide_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/faibs/index.html"
+  }
+}

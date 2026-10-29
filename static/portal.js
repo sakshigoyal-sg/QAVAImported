@@ -118,6 +118,34 @@ function _setToken(token) {
   else        sessionStorage.removeItem('portal_token');
 }
 
+/** Browser download without putting the session token in a URL: fetch a
+ *  5-minute, GET-only download token first (POST /auth/download-token), then
+ *  navigate. Links rendered as <a data-dl="/path"> use this via the
+ *  delegated click handler below. */
+async function _openDownload(path, filename) {
+  try {
+    const res = await _apiFetch('/auth/download-token', { method: 'POST' });
+    if (!res.ok) throw new Error('Could not start the download.');
+    const { token } = await res.json();
+    const url = `${path}${path.includes('?') ? '&' : '?'}token=${encodeURIComponent(token)}`;
+    const a = document.createElement('a');
+    a.href = url;
+    if (filename) a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  } catch (err) {
+    alert(err.message || 'Download failed');
+  }
+}
+
+document.addEventListener('click', (e) => {
+  const a = e.target.closest && e.target.closest('a[data-dl]');
+  if (!a) return;
+  e.preventDefault();
+  _openDownload(a.getAttribute('data-dl'));
+});
+
 /** Wrapper around fetch() that auto-attaches Bearer token and handles 401. */
 // ── Fetch timeout constants ────────────────────────────────────────────────────
 const FETCH_TIMEOUT_UPLOAD   = 120_000;  // 2 min — file uploads can be large
@@ -253,6 +281,10 @@ async function authRegister(e) {
 }
 
 function authLogout() {
+  // Revoke the token server-side (fire-and-forget) before forgetting it.
+  if (_authToken) {
+    fetch('/auth/logout', { method: 'POST', headers: { 'Authorization': `Bearer ${_authToken}` } }).catch(() => {});
+  }
   _setToken(null);
   _savedKeys = {};
   _savedProviders = new Set();
@@ -663,7 +695,7 @@ function _pageHasRunningJob(page) {
 // xInit()"` pattern), so a fresh load of a deep link ends up in the same
 // state a real click would produce.
 const _PAGE_INIT_FN = {
-  projects: 'pdInit', 'feature-adoption': 'faInit', 'config-review': 'crvInit',
+  projects: 'pdInit', 'feature-adoption': 'faInit', 'release-explorer': 'rxInit', 'config-review': 'crvInit',
   automation: 'automationInit', 'platform-intel': 'platformIntelInit',
   'taxonomy-coverage': 'platformTaxonomyCoverageInit', 'test-chat': 'testChatInit',
   est: 'estInit', 'automation-pricing': 'apInit', 'flow-builder': 'fbInit',
@@ -688,6 +720,7 @@ const _PAGE_URL_SEGMENT = {
   'platform-intel': 'platform-intelligence',
   'platform-kg': 'platform-knowledge-graph',
   'platform-dash': 'platform-dashboard',
+  'release-explorer': 'release-explorer',
 };
 const _PAGE_ID_FROM_URL_SEGMENT = Object.fromEntries(
   Object.entries(_PAGE_URL_SEGMENT).map(([id, seg]) => [seg, id])
@@ -814,11 +847,26 @@ function navigateTo(page) {
 // hidden on their pages so there's never two back controls on screen.
 let _pdNavStack = [];
 let _pdNavigatingBack = false;
+// Set by a drill-in card/link that targets a sidebar-reachable page (e.g. a
+// Project Overview KPI card linking into Automation Operations) — overrides
+// the default "sidebar destination clears the stack" rule below for that one
+// hop, so there's still a Back trail to the project you drilled in from.
+let _pdForceStackPush = false;
 const _PD_NAV_STACK_MAX = 30;
 const _PD_PAGES_WITHOUT_GLOBAL_BACK = new Set([
   'testgen', // the landing page — nothing to go back to
   'impact-detail', 'regression-suite-review', 'automation-run-detail', 'release-cycle',
 ]);
+
+// For a card/link that drills from a specific context (a project's own
+// dashboard, a release-assurance reason) into a sidebar-level page — keeps
+// the global Back bar able to return to where the click came from, instead
+// of the default rule that a sidebar destination is a top-level switch.
+function pdGotoAutomation() {
+  _pdForceStackPush = true;
+  navigateTo('automation');
+  automationInit();
+}
 
 function navigateBack() {
   if (!_pdNavStack.length) { navigateTo('testgen'); return; }
@@ -857,11 +905,22 @@ function _doNavigate(page) {
     return;
   }
 
+  // Only remember a "back to" target when the destination is a page you can't
+  // already reach from the sidebar (e.g. config-results) — a plain sidebar
+  // click (Dashboard -> Release Intelligence -> ...) must never leave a Back
+  // bar behind, per the standing rule that Back is for drilling further INTO
+  // the site, not for switching between its top-level sections.
+  const _isSidebarPage = !!document.querySelector(`.nav-item[data-page="${page}"]`);
   if (!_routingSilent && !_pdNavigatingBack && _currentPage && _currentPage !== page) {
-    _pdNavStack.push(_currentPage);
-    if (_pdNavStack.length > _PD_NAV_STACK_MAX) _pdNavStack.shift();
+    if (_isSidebarPage && !_pdForceStackPush) {
+      _pdNavStack = [];
+    } else {
+      _pdNavStack.push(_currentPage);
+      if (_pdNavStack.length > _PD_NAV_STACK_MAX) _pdNavStack.shift();
+    }
   }
   _pdNavigatingBack = false;
+  _pdForceStackPush = false;
 
   document.querySelectorAll('.page').forEach(p => p.classList.add('hidden'));
   document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
@@ -1094,6 +1153,17 @@ function escapeHtml(str) {
   return String(str).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
 
+/** A string argument for an inline event handler: onclick="fn(${jsArg(x)})".
+ *  JSON.stringify makes it a valid JS string literal (quotes, backslashes and
+ *  newlines escaped), then escapeHtml makes that safe inside a double-quoted
+ *  HTML attribute. escapeHtml alone is NOT enough there: the browser decodes
+ *  &#39; back to ' before the handler runs, so a value containing a quote
+ *  could close the string and run code. Always emit the quotes via jsArg,
+ *  never write '${...}' by hand inside on*="" attributes. */
+function jsArg(v) {
+  return escapeHtml(JSON.stringify(v == null ? '' : String(v)));
+}
+
 // First-letter capitalization for a raw lowercase status word ("pass" ->
 // "Pass"). CSS text-transform can't do this safely here: .pd-pill is also
 // used for already-correctly-cased multi-word phrases, and a global
@@ -1154,6 +1224,17 @@ function safeExternalUrl(rawUrl) {
   try { u = new URL(String(rawUrl)); } catch (e) { return null; }
   if (u.protocol !== 'https:') return null;
   return { href: u.href, hostname: u.hostname };
+}
+
+/** href value for a link built from data (copilot sources, catalogue URLs):
+ *  only http(s) URLs pass, anything else (javascript:, data:, …) becomes "#".
+ *  Already HTML-escaped for use inside href="". */
+function safeHref(rawUrl) {
+  try {
+    const u = new URL(String(rawUrl || ''));
+    if (u.protocol === 'https:' || u.protocol === 'http:') return escapeHtml(u.href);
+  } catch (e) { /* fall through */ }
+  return '#';
 }
 
 function formatElapsed(secs) {
@@ -1915,7 +1996,7 @@ function pmRender() {
       ? `<circle cx="${x + nodeW - 12}" cy="${y + 12}" r="5" fill="${execColor}" stroke="#fff" stroke-width="1.5"><title>Execution: ${escapeHtml(n.execution_status)}</title></circle>`
       : '';
     nodesSvg += `
-      <g class="pm-node" data-id="${escapeHtml(n.id)}" style="cursor:pointer" onclick="pmNodeClick('${escapeHtml(n.id)}')">
+      <g class="pm-node" data-id="${escapeHtml(n.id)}" style="cursor:pointer" onclick="pmNodeClick(${jsArg(n.id)})">
         <rect x="${x}" y="${y}" width="${nodeW}" height="${nodeH}" rx="8" fill="${fill}"
               stroke="${selected ? '#EA1B3D' : color}" stroke-width="${selected ? 3 : 2}"/>
         <rect x="${x + 12}" y="${y + 12}" width="16" height="16" rx="3" fill="${selected ? '#EA1B3D' : '#fff'}" stroke="${selected ? '#EA1B3D' : '#7a7572'}" stroke-width="1.5"/>
@@ -3036,7 +3117,7 @@ function iaPrintPDF() {
 function downloadFile(prefix, format) {
   const jobId = prefix === 'tg' ? tgJobId : prefix === 'ia' ? iaJobId : vcJobId;
   if (!jobId) return;
-  window.location.href = `/download/${jobId}?format=${format}&token=${_authToken || ''}`;
+  _openDownload(`/download/${jobId}?format=${format}`);
 }
 
 
@@ -3098,11 +3179,11 @@ async function loadHistory() {
       }
       const dlHtml = isComplete ? `
         <div class="history-downloads">
-          ${job.has_excel ? `<a href="/download/${job.job_id}?format=excel&token=${_authToken || ''}" class="dl-link" title="Download Excel" aria-label="Download Excel">&#128229;</a>` : ''}
-          ${job.has_word  ? `<a href="/download/${job.job_id}?format=word&token=${_authToken || ''}"  class="dl-link" title="Download Word" aria-label="Download Word">&#128196;</a>` : ''}
-          ${job.has_pdf   ? `<a href="/download/${job.job_id}?format=pdf&token=${_authToken || ''}"   class="dl-link" title="Download PDF" aria-label="Download PDF">&#128462;</a>` : ''}
-          ${job.has_json  ? `<a href="/download/${job.job_id}?format=json&token=${_authToken || ''}"  class="dl-link" title="Download JSON" aria-label="Download JSON">{ }</a>` : ''}
-          ${job.job_type === 'test_generation' ? `<button class="btn-ghost" onclick="tcModalOpen('${job.job_id}', 0)">View Test Cases</button>` : ''}
+          ${job.has_excel ? `<a href="#" data-dl="/download/${job.job_id}?format=excel" class="dl-link" title="Download Excel" aria-label="Download Excel">&#128229;</a>` : ''}
+          ${job.has_word  ? `<a href="#" data-dl="/download/${job.job_id}?format=word"  class="dl-link" title="Download Word" aria-label="Download Word">&#128196;</a>` : ''}
+          ${job.has_pdf   ? `<a href="#" data-dl="/download/${job.job_id}?format=pdf"   class="dl-link" title="Download PDF" aria-label="Download PDF">&#128462;</a>` : ''}
+          ${job.has_json  ? `<a href="#" data-dl="/download/${job.job_id}?format=json"  class="dl-link" title="Download JSON" aria-label="Download JSON">{ }</a>` : ''}
+          ${job.job_type === 'test_generation' ? `<button class="btn-ghost" onclick="tcModalOpen(${jsArg(job.job_id)}, 0)">View Test Cases</button>` : ''}
           ${job.job_type === 'impact_analysis' ? `<button class="btn-ghost ia-view-details-btn" data-job-id="${escapeHtml(job.job_id)}">View Details</button>` : ''}
         </div>` : '';
 
@@ -3437,7 +3518,7 @@ function _tcRenderRunHistory(summary) {
   tbody.innerHTML = recent.map(r => {
     const date = r.executed_at ? new Date(r.executed_at * 1000).toLocaleString() : '\u2014';
     const evidence = r.run_id
-      ? `<a href="#" onclick="execRunDetail('${escapeHtml(r.run_id)}');return false">View</a>`
+      ? `<a href="#" onclick="execRunDetail(${jsArg(r.run_id)});return false">View</a>`
       : '\u2014';
     return `<tr>
       <td>${escapeHtml(date)}</td>
@@ -3472,7 +3553,7 @@ async function _tcLoadExecutionHistory(tcId) {
       const date = r.executed_at ? new Date(r.executed_at * 1000).toLocaleString() : '—';
       const source = r.source === 'automated' ? 'Automated' : 'Manual';
       const env = r.run_environment || '—';
-      const evidence = r.run_id ? `<a href="#" onclick="execRunDetail('${escapeHtml(r.run_id)}');return false">View</a>` : '—';
+      const evidence = r.run_id ? `<a href="#" onclick="execRunDetail(${jsArg(r.run_id)});return false">View</a>` : '—';
       return `<tr>
         <td>${escapeHtml(date)}</td>
         <td>—</td>
@@ -4292,7 +4373,7 @@ function kbRenderList(entries) {
           </div>
           <div style="display:flex;align-items:center;gap:8px">
             ${providerDot}${modelBadge}
-            <button onclick="kbDelete('${escapeHtml(e.kb_id)}')" class="kb-delete-btn" title="Delete">&#128465;</button>
+            <button onclick="kbDelete(${jsArg(e.kb_id)})" class="kb-delete-btn" title="Delete">&#128465;</button>
           </div>
         </div>
         <div class="history-card-body">
@@ -4323,7 +4404,7 @@ function kbRenderList(entries) {
 
 function kbDownloadTemplate() {
   if (!_authToken) return;
-  window.location.href = `/kb/template?token=${encodeURIComponent(_authToken)}`;
+  _openDownload('/kb/template');
 }
 
 async function kbDelete(kbId) {
@@ -4686,7 +4767,7 @@ function batchShowResults(data) {
 
 async function batchDownload() {
   if (!_lastBatchId) return;
-  window.location.href = `/batch/download/${_lastBatchId}?token=${_authToken || ''}`;
+  _openDownload(`/batch/download/${_lastBatchId}`);
 }
 
 // ═══════════════════════════════════════════════════════════════════
@@ -5446,18 +5527,12 @@ function _crShowResults(data, elapsedSecs) {
 
 function crDownloadExcel() {
   if (!_crResult || !_crResult.excel_file) return;
-  const a = document.createElement('a');
-  a.href = `/api/config-download?filename=${encodeURIComponent(_crResult.excel_file)}&token=${_authToken || ''}`;
-  a.download = _crResult.excel_file;
-  a.click();
+  _openDownload(`/api/config-download?filename=${encodeURIComponent(_crResult.excel_file)}`, _crResult.excel_file);
 }
 
 function crDownloadWord() {
   if (!_crResult || !_crResult.word_file) return;
-  const a = document.createElement('a');
-  a.href = `/api/config-download?filename=${encodeURIComponent(_crResult.word_file)}&token=${_authToken || ''}`;
-  a.download = _crResult.word_file;
-  a.click();
+  _openDownload(`/api/config-download?filename=${encodeURIComponent(_crResult.word_file)}`, _crResult.word_file);
 }
 
 // ── New Features + New AI Capabilities ───────────────────────────
@@ -5702,7 +5777,7 @@ function _crRenderSuiteRunsTable() {
     const statusPill = r.status === 'Running'
       ? '<span class="pd-pill pd-pill-blocked">Running</span>'
       : '<span class="pd-pill pd-pill-pass">Completed</span>';
-    return `<tr style="cursor:pointer" onclick="crSuiteRunModalOpen('${r.run_id}')">
+    return `<tr style="cursor:pointer" onclick="crSuiteRunModalOpen(${jsArg(r.run_id)})">
       <td>${escapeHtml(r.run_id)}</td>
       <td>${escapeHtml(r.date)}</td>
       <td>${escapeHtml(r.environment)}</td>
@@ -7111,7 +7186,7 @@ function _cpAppendAssistantMsg(text, sources, messageId, meta, suggestions) {
       ${sources.map(s => `
         <div class="src-item">
           <div style="font-weight:600;color:var(--ib-text);font-size:12px">${_cpEsc(s.title || s.url)}</div>
-          ${s.url ? `<div style="margin-top:2px"><a href="${_cpEsc(s.url)}" target="_blank" rel="noopener">${_cpEsc(s.url)}</a></div>` : ''}
+          ${s.url ? `<div style="margin-top:2px"><a href="${safeHref(s.url)}" target="_blank" rel="noopener">${_cpEsc(s.url)}</a></div>` : ''}
           <div style="margin-top:4px;display:flex;gap:4px">
             ${s.module ? `<span class="cp-intent-badge">${_cpEsc(s.module)}</span>` : ''}
             ${s.ui_type === 'redwood' ? '<span class="cp-intent-badge rw">Redwood UI</span>' : ''}
@@ -7126,7 +7201,7 @@ function _cpAppendAssistantMsg(text, sources, messageId, meta, suggestions) {
     ? `<div class="cp-sources">
         <span class="cp-source-label">Sources:</span>
         ${sources.map(s => s.url
-          ? `<a class="cp-source-chip" href="${_cpEsc(s.url)}" target="_blank" rel="noopener">${_cpEsc(s.title || s.url)}</a>`
+          ? `<a class="cp-source-chip" href="${safeHref(s.url)}" target="_blank" rel="noopener">${_cpEsc(s.title || s.url)}</a>`
           : `<span class="cp-source-chip no-link">${_cpEsc(s.title || 'Oracle Fusion Knowledge Base')}</span>`
         ).join('')}
       </div>`
@@ -7137,7 +7212,7 @@ function _cpAppendAssistantMsg(text, sources, messageId, meta, suggestions) {
     ? `<div class="cp-suggestions">
         <span class="cp-suggestions-label">Ask next:</span>
         ${suggestions.map(q =>
-          `<button class="cp-suggestion-pill" onclick="_cpSendSuggestion(${JSON.stringify(_cpEsc(q))})">${_cpEsc(q)}</button>`
+          `<button class="cp-suggestion-pill" onclick="_cpSendSuggestion(${jsArg(q)})">${_cpEsc(q)}</button>`
         ).join('')}
       </div>`
     : '';
@@ -7152,8 +7227,8 @@ function _cpAppendAssistantMsg(text, sources, messageId, meta, suggestions) {
       <div class="cp-msg-meta">
         ${intentBadge}${moduleBadge}${llmOnlyBadge}${srcLink}
         <div class="cp-feedback-btns">
-          <button id="${fbId}-up"   onclick="_cpFeedback(${messageId},'up','${fbId}')"   title="Helpful">&#128077;</button>
-          <button id="${fbId}-down" onclick="_cpFeedback(${messageId},'down','${fbId}')" title="Not helpful">&#128078;</button>
+          <button id="${fbId}-up"   onclick="_cpFeedback(${messageId},'up',${jsArg(fbId)})"   title="Helpful">&#128077;</button>
+          <button id="${fbId}-down" onclick="_cpFeedback(${messageId},'down',${jsArg(fbId)})" title="Not helpful">&#128078;</button>
         </div>
       </div>
     </div>`;
@@ -7162,11 +7237,8 @@ function _cpAppendAssistantMsg(text, sources, messageId, meta, suggestions) {
   container.scrollTop = container.scrollHeight;
 }
 
-function _cpSendSuggestion(escapedText) {
-  // Unescape HTML entities injected by _cpEsc, fill input, and send
-  const txt = escapedText
-    .replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
-    .replace(/&quot;/g, '"').replace(/&#039;/g, "'");
+function _cpSendSuggestion(txt) {
+  // Receives the raw suggestion text (passed via jsArg), fills input, and sends
   const input = document.getElementById('cp-input');
   if (input) {
     input.value = txt;
@@ -7705,7 +7777,7 @@ async function copilotAdminLoadSources() {
       <tbody>${sources.map(s => `<tr>
         <td style="max-width:300px;white-space:normal;line-height:1.4">
           ${s.url
-            ? `<a href="${_cpEsc(s.url)}" target="_blank" rel="noopener" style="color:var(--ib-red)">${_cpEsc(s.title || s.url)}</a>`
+            ? `<a href="${safeHref(s.url)}" target="_blank" rel="noopener" style="color:var(--ib-red)">${_cpEsc(s.title || s.url)}</a>`
             : _cpEsc(s.title || '—')}
         </td>
         <td>${_cpEsc(s.source_type || '—')}</td>
@@ -8462,7 +8534,7 @@ function _automationRenderSuitesList() {
         <div>${nameHtml} ${_automationEvidenceBadge(s.execution_evidence)}</div>
         <div style="font-size:12px;color:var(--ib-text-2)">${s.test_count} test${s.test_count === 1 ? '' : 's'} &middot; ${escapeHtml(lastResult)}</div>
       </div>
-      <button class="btn-primary" style="flex-shrink:0" onclick="_automationRunSuiteReal('${s.id}')">Run Suite</button>
+      <button class="btn-primary" style="flex-shrink:0" onclick="_automationRunSuiteReal(${jsArg(s.id)})">Run Suite</button>
     </div>`;
   };
   if (groups.size <= 1) {
@@ -8666,7 +8738,7 @@ function _automationRenderInspectorActions() {
   const s = _automationInspectorSuite;
   if (!el || !s) return;
   el.innerHTML = `
-    <button class="btn-primary" onclick="automationInspectorClose();_automationRunSuiteReal('${s.id}')">&#9654; Run this suite</button>
+    <button class="btn-primary" onclick="automationInspectorClose();_automationRunSuiteReal(${jsArg(s.id)})">&#9654; Run this suite</button>
     <div class="assurance-honesty-note" style="margin-top:14px">
       <strong>Not available yet.</strong> Suite-level approval and unresolved-locator/mapping-gap
       resolution have no governed workflow in this portal today — showing either here would imply
@@ -8978,7 +9050,7 @@ function _automationRenderRuns() {
   el.innerHTML = rows.map(r => {
     const running = r.status === 'Running';
     return `
-    <tr style="cursor:pointer" onclick="automationRunDetailOpen('${_esc(r.run_id)}')">
+    <tr style="cursor:pointer" onclick="automationRunDetailOpen(${jsArg(r.run_id)})">
       <td>${_esc(r.run_id)}</td>
       <td>${_esc(r.release)}</td>
       <td>${_esc(r.environment)}</td>
@@ -9359,7 +9431,6 @@ function _iaRenderCycleStages(d) {
   const n = ia.impacted_module_count || 0;
   const plural = (k, word) => `${k} ${word}${k === 1 ? '' : 's'}`;
   const jobId = ia.job_id && /^[\w-]+$/.test(ia.job_id) ? ia.job_id : null;
-  const relArg = escapeHtml(release).replace(/'/g, '');
 
   const runBad = !!latest && latest.failed > 0;
   const runClean = !!latest && !runBad;
@@ -9390,7 +9461,7 @@ function _iaRenderCycleStages(d) {
   // The three real signals behind the verdict, one line each.
   // Each reason opens the record behind it, same targets as the tiles below.
   const OPEN_CONFIG = `iaOpenConfigReview()`;
-  const OPEN_RUNS = `navigateTo('automation');automationInit()`;
+  const OPEN_RUNS = `pdGotoAutomation()`;
   const reasons = [];
   reasons.push(ia.available
     ? { bad: iaBad, text: `${plural(n, 'module')} impacted, ${(risk || 'unrated').toLowerCase()} overall risk`, go: jobId ? `iaDetailInit('${jobId}')` : '' }
@@ -9417,8 +9488,8 @@ function _iaRenderCycleStages(d) {
       </div>
       <div class="ra-hero-side">
         <div class="ra-hero-actions">
-          <button class="btn-outline" onclick="whatsNewOpen('${relArg}')">What's New in ${escapeHtml(release)}</button>
-          ${jobId ? `<button class="btn-primary" onclick="iaDetailInit('${jobId}')">View analysis &rarr;</button>` : ''}
+          <button class="btn-outline" onclick="whatsNewOpen(${jsArg(release)})">What's New in ${escapeHtml(release)}</button>
+          ${jobId ? `<button class="btn-primary" onclick="iaDetailInit(${jsArg(jobId)})">View analysis &rarr;</button>` : ''}
         </div>
       </div>
     </div>`;
@@ -9440,7 +9511,7 @@ function _iaRenderCycleStages(d) {
       value: latest ? `${latest.pass_rate_pct}%` : '—',
       sub: latest ? `${latestLabel}: ${latest.passed} of ${latest.executed} passed` : 'No regression run recorded yet',
       pct: latest ? latest.pass_rate_pct : null,
-      onClick: `navigateTo('automation');automationInit()`,
+      onClick: `pdGotoAutomation()`,
     }),
     _pdKpiCard({
       tone: cr.available ? (crBad ? 'amber' : 'green') : 'neutral', icon: RA_I.book, label: 'Config book',
@@ -9459,7 +9530,7 @@ function _iaRenderCycleStages(d) {
         : 'Shown once an impact analysis has run',
       // The count comes from the linked analysis, so the click opens that
       // analysis's opt-in list. What's New is Oracle's catalogue, a different list.
-      onClick: jobId ? `iaDetailInit('${jobId}',{tab:'optin'})` : `whatsNewOpen('${relArg}')`,
+      onClick: jobId ? `iaDetailInit('${jobId}',{tab:'optin'})` : `whatsNewOpen(${jsArg(release)})`,
     }),
   ].join('');
 
@@ -9502,7 +9573,7 @@ function _iaRenderCycleStages(d) {
       : (ia.impacted_modules || []).slice(0, 6).map(name =>
           `<li><span class="ra-mod-name">${escapeHtml(name)}</span></li>`).join('');
     const more = n > 6 && jobId
-      ? `<button class="ra-card-link" onclick="iaDetailInit('${jobId}')">View all ${n} modules in the full analysis &rarr;</button>` : '';
+      ? `<button class="ra-card-link" onclick="iaDetailInit(${jsArg(jobId)})">View all ${n} modules in the full analysis &rarr;</button>` : '';
     impactCard = `
       <div class="pd-dc ra-card ra-card-wide">
         <div class="pd-dc-head"><div class="pd-dc-title">Where the impact lands</div>
@@ -9532,7 +9603,7 @@ function _iaRenderCycleStages(d) {
   // ── Section 2: start a new run ────────────────────────────────────────────
   const choice = window._iaWorkbookChoice;
   const opts = _IA_WORKBOOKS.map(w => `
-    <button type="button" class="ras-wb${choice === w.id ? ' is-picked' : ''}" onclick="iaPickWorkbook('${w.id}')">
+    <button type="button" class="ras-wb${choice === w.id ? ' is-picked' : ''}" onclick="iaPickWorkbook(${jsArg(w.id)})">
       <span class="ras-radio" aria-hidden="true"></span>
       <span class="ras-wb-body">
         <span class="ras-wb-name">${escapeHtml(w.name)}${w.badge ? ` <span class="ras-wb-badge">${escapeHtml(w.badge)}</span>` : ''}</span>
@@ -10061,7 +10132,7 @@ async function _taxCovProjectSelected(projectId) {
           }).join('')}
         </div>
         ${nodes.length > 8 ? `<p style="font-size:11.5px;color:var(--ib-text-2);margin:0 0 8px">Showing 8 of ${nodes.length} processes.</p>` : ''}
-        <button class="btn-outline" onclick="pmOpenForProject('${projectId}')">Open full process map</button>`
+        <button class="btn-outline" onclick="pmOpenForProject(${jsArg(projectId)})">Open full process map</button>`
       : '<div class="assurance-inspector-empty">No processes ingested into this project\'s knowledge graph yet.</div>';
 
     const otmTotals = otmData?.classification_totals || {};
@@ -10163,7 +10234,7 @@ function _renderTaxCovL1s(l1s, pi) {
     const l1 = l1s[l1Name];
     const id = `p${pi}l${li}`;
     return `<div style="border-top:1px solid #f1f1f4;padding:8px 0">
-      <div style="display:flex;align-items:center;justify-content:space-between;cursor:pointer" onclick="_taxCovToggle('${id}')">
+      <div style="display:flex;align-items:center;justify-content:space-between;cursor:pointer" onclick="_taxCovToggle(${jsArg(id)})">
         <div style="display:flex;align-items:center;gap:6px">
           <span id="${id}-arrow" style="font-size:9px;color:#7a7572">&#9656;</span>
           <span style="font-size:12px;font-weight:500">${_esc(l1Name)}</span>
@@ -10245,7 +10316,7 @@ async function _taxCovPollJob(jobId, statusEl, siblingBtns) {
         ? ` — ${job.stats.review_queued} queued for SME review` : '';
       if (statusEl) {
         statusEl.innerHTML = `&#10003; ${n} generated${reviewNote} &middot; ` +
-          `<a href="/download/${jobId}?format=excel&token=${_authToken || ''}" class="dl-link" style="font-size:11px" title="Download Excel" aria-label="Download Excel">&#128229;</a>`;
+          `<a href="#" data-dl="/download/${jobId}?format=excel" class="dl-link" style="font-size:11px" title="Download Excel" aria-label="Download Excel">&#128229;</a>`;
       }
       siblingBtns.forEach(b => b.disabled = false);
       return;
@@ -10391,7 +10462,7 @@ async function platformKgRefresh() {
               background:${color}08;transition:background 0.15s"
             onmouseover="this.style.background='${color}18'"
             onmouseout="this.style.background='${color}08'"
-            onclick="kgFilterByPillar(this,'${p}')">
+            onclick="kgFilterByPillar(this,${jsArg(p)})">
             <div style="display:flex;align-items:center;gap:5px">
               <span style="width:8px;height:8px;border-radius:2px;background:${color};flex-shrink:0"></span>
               <span style="font-size:11px;font-weight:700;color:${color}">${_esc(p)}</span>
@@ -10717,7 +10788,7 @@ async function igLoad() {
         { val: data.total,   lbl: 'Integrations', color: '#2563eb', filter: 'all' },
         { val: data.passing, lbl: 'Connected',     color: '#16a34a', filter: 'pass' },
         { val: data.failing, lbl: 'Fail',          color: '#dc2626', filter: 'fail' },
-      ].map(s => `<div class="stat-card" style="cursor:pointer" onclick="igSetStatusFilter('${s.filter}')">
+      ].map(s => `<div class="stat-card" style="cursor:pointer" onclick="igSetStatusFilter(${jsArg(s.filter)})">
           <div class="stat-value" style="color:${s.color}">${s.val}</div>
           <div class="stat-label">${_esc(s.lbl)}</div>
         </div>`).join('');
@@ -10800,10 +10871,10 @@ function igApplyFilter() {
 
     const actionCell = i.defect
       ? `<span class="badge" style="background:#f3f4f6;color:#374151;font-weight:600" title="Filed ${new Date(i.defect.created_at * 1000).toLocaleString()}">${_esc(i.defect.defect_id)} filed</span>`
-      : `<button class="btn-outline" style="font-size:12px;padding:4px 10px" onclick="event.stopPropagation(); igCreateDefect('${i.id}', this)">🪲 Create Defect</button>`;
+      : `<button class="btn-outline" style="font-size:12px;padding:4px 10px" onclick="event.stopPropagation(); igCreateDefect(${jsArg(i.id)}, this)">🪲 Create Defect</button>`;
 
     const isOpen = _igOpenDetail === i.id;
-    const rows2 = [`<tr style="cursor:pointer" onclick="igToggleDetail('${i.id}')">
+    const rows2 = [`<tr style="cursor:pointer" onclick="igToggleDetail(${jsArg(i.id)})">
       <td>${_esc(i.name)}</td>
       <td>${_esc(i.source_module || '—')}</td>
       <td>${_esc(i.target_module || '—')}</td>
@@ -10815,7 +10886,7 @@ function igApplyFilter() {
       rows2.push(`<tr>
         <td colspan="6" style="background:#fef2f2;padding:10px 14px">
           <div style="display:flex;justify-content:flex-end">
-            <span class="file-remove" onclick="event.stopPropagation(); igToggleDetail('${i.id}')" title="Close" style="cursor:pointer">&#10005;</span>
+            <span class="file-remove" onclick="event.stopPropagation(); igToggleDetail(${jsArg(i.id)})" title="Close" style="cursor:pointer">&#10005;</span>
           </div>
           <div style="font-size:12px"><strong>Reason:</strong> ${_esc(i.failure_reason || '')}</div>
           <div style="font-size:12px;margin-top:4px;color:#3a3842"><strong>Analysis:</strong> ${_esc(i.detailed_analysis || '')}</div>
@@ -11006,7 +11077,7 @@ function _pdSuiteTable(suites) {
         <div class="pd-dc-title">Automation Suites</div>
         <div class="pd-dc-subtitle">${suites.length} suite${suites.length === 1 ? '' : 's'} configured · ${executed.length} with a recorded run</div>
       </div>
-      <button class="btn-outline pd-suite-link" onclick="navigateTo('automation');automationInit()">Open Automation Operations &rarr;</button>
+      <button class="btn-outline pd-suite-link" onclick="pdGotoAutomation()">Open Automation Operations &rarr;</button>
     </div>`;
   if (!suites.length) {
     return `<div class="pd-dc pd-suite-card">${head}<div class="pd-dc-empty">No automation suites configured for this project yet.</div></div>`;
@@ -11110,7 +11181,7 @@ async function _pdRenderHealthDashboard(projectId, ctx) {
   // via pdShowTab, no navigateTo — they live on this same Project Overview
   // page) for per-test-case and per-touchpoint detail, and the Overview tab
   // for the attention queue backing the Attention Items count.
-  const GOTO_AUTOMATION = `navigateTo('automation');automationInit()`;
+  const GOTO_AUTOMATION = `pdGotoAutomation()`;
   const GOTO_TESTMGMT = `pdShowTab('testmgmt')`;
   const GOTO_INTEGRATIONS = `pdShowTab('integrations')`;
   const GOTO_OVERVIEW = `pdShowTab('overview')`;
@@ -11196,11 +11267,10 @@ function _pdRenderRepoTable(rows, tbodyId) {
   const resultPill = { pass: 'pd-pill-pass', fail: 'pd-pill-fail', blocked: 'pd-pill-blocked', not_run: 'pd-pill-neutral' };
   const autoPill = r => r.automation_status === 'Automated' ? 'pd-pill-pass' : 'pd-pill-neutral';
   tbody.innerHTML = rows.map(r => {
-    const nameEsc = escapeHtml(r.name).replace(/'/g, "\\'");
     return `
     <tr>
-      <td style="cursor:pointer" onclick="tcModalOpenForEntity('${escapeHtml(r.tc_entity_id)}')">${escapeHtml(r.tc_id || r.tc_entity_id)}</td>
-      <td style="cursor:pointer" onclick="tcModalOpenForEntity('${escapeHtml(r.tc_entity_id)}')">${escapeHtml(r.name)}</td>
+      <td style="cursor:pointer" onclick="tcModalOpenForEntity(${jsArg(r.tc_entity_id)})">${escapeHtml(r.tc_id || r.tc_entity_id)}</td>
+      <td style="cursor:pointer" onclick="tcModalOpenForEntity(${jsArg(r.tc_entity_id)})">${escapeHtml(r.name)}</td>
       <td>${escapeHtml(r.module || '—')}</td>
       <td>${escapeHtml(r.test_type || '—')}</td>
       <td><span class="pd-pill ${autoPill(r)}">${escapeHtml(r.automation_status)}</span></td>
@@ -11208,10 +11278,10 @@ function _pdRenderRepoTable(rows, tbodyId) {
       <td>${fmtDate(r.last_executed) || '—'}</td>
       <td>
         <div style="display:flex;gap:4px;flex-shrink:0">
-          <button class="btn-outline" style="padding:3px 8px;font-size:11px" onclick="pdRecordExecution('${escapeHtml(r.job_id)}','${escapeHtml(r.tc_id)}','${nameEsc}', 'pass')">Pass</button>
-          <button class="btn-outline" style="padding:3px 8px;font-size:11px" onclick="pdRecordExecution('${escapeHtml(r.job_id)}','${escapeHtml(r.tc_id)}','${nameEsc}', 'fail')">Fail</button>
-          <button class="btn-outline" style="padding:3px 8px;font-size:11px" onclick="pdRecordExecution('${escapeHtml(r.job_id)}','${escapeHtml(r.tc_id)}','${nameEsc}', 'blocked')">Blocked</button>
-          <button class="btn-primary" style="padding:3px 8px;font-size:11px" onclick="execRunAutomation('${escapeHtml(r.tc_entity_id)}')">Run</button>
+          <button class="btn-outline" style="padding:3px 8px;font-size:11px" onclick="pdRecordExecution(${jsArg(r.job_id)},${jsArg(r.tc_id)},${jsArg(r.name)}, 'pass')">Pass</button>
+          <button class="btn-outline" style="padding:3px 8px;font-size:11px" onclick="pdRecordExecution(${jsArg(r.job_id)},${jsArg(r.tc_id)},${jsArg(r.name)}, 'fail')">Fail</button>
+          <button class="btn-outline" style="padding:3px 8px;font-size:11px" onclick="pdRecordExecution(${jsArg(r.job_id)},${jsArg(r.tc_id)},${jsArg(r.name)}, 'blocked')">Blocked</button>
+          <button class="btn-primary" style="padding:3px 8px;font-size:11px" onclick="execRunAutomation(${jsArg(r.tc_entity_id)})">Run</button>
         </div>
       </td>
     </tr>`;
@@ -11438,7 +11508,7 @@ async function _pdLoadAttentionQueue(projectId) {
         }).join('');
 
         const more = hidden > 0 || expanded
-          ? `<div style="padding:6px 8px"><a href="javascript:void(0)" onclick="pdAttentionToggleGroup('${status}')" style="font-size:11.5px;color:var(--ib-red);font-weight:700">${expanded ? 'Show fewer' : `Show all ${rows.length}`}</a></div>`
+          ? `<div style="padding:6px 8px"><a href="javascript:void(0)" onclick="pdAttentionToggleGroup(${jsArg(status)})" style="font-size:11.5px;color:var(--ib-red);font-weight:700">${expanded ? 'Show fewer' : `Show all ${rows.length}`}</a></div>`
           : '';
 
         blocks.push(`
@@ -11513,7 +11583,7 @@ async function _pdLoadExecutions(projectId) {
       const isAutomated = r.source === 'automated' && r.run_id;
       const sourceTag = `<span style="font-size:10px;text-transform:uppercase;color:var(--ib-text-2);margin-right:6px">${r.source === 'automated' ? 'Automated' : 'Manual'}</span>`;
       const nameLine = isAutomated
-        ? `<a href="#" onclick="execRunDetail('${escapeHtml(r.run_id)}');return false" style="font-size:13px">${escapeHtml(r.tc_name || r.tc_id)}</a>`
+        ? `<a href="#" onclick="execRunDetail(${jsArg(r.run_id)});return false" style="font-size:13px">${escapeHtml(r.tc_name || r.tc_id)}</a>`
         : `<span style="font-size:13px">${escapeHtml(r.tc_name || r.tc_id)}</span>`;
       return `
       <div class="pd-list-row">
@@ -11623,7 +11693,7 @@ function _rhRender() {
   tbody.innerHTML = pageRows.map(r => {
     const isAutomated = r.source === 'automated' && r.run_id;
     const evidence = isAutomated
-      ? `<a href="#" onclick="execRunDetail('${escapeHtml(r.run_id)}');return false">View</a>`
+      ? `<a href="#" onclick="execRunDetail(${jsArg(r.run_id)});return false">View</a>`
       : '—';
     return `
     <tr>
@@ -11899,7 +11969,7 @@ async function kgSearch() {
                     style="flex-shrink:0;color:#625e5c;font-size:13px;
                            padding:1px 6px;border:1px solid #ddd0bb;border-radius:3px;
                            background:#fff;line-height:1.4;cursor:pointer"
-                    onclick="event.stopPropagation();kgDownloadModuleTCs('${_esc(e.name).replace(/'/g,"\\'")}',${tc})">↓</button>` : ''}
+                    onclick="event.stopPropagation();kgDownloadModuleTCs(${jsArg(e.name)},${tc})">↓</button>` : ''}
               </div>`;
             }).join('')}
           </div>
@@ -11931,7 +12001,7 @@ async function kgSearch() {
               <span style="background:#065f4622;color:#065f46;border:1px solid #065f4644;border-radius:3px;font-size:10px;padding:2px 8px">${f.total_steps} steps</span>
               <span style="background:#1e3a8a22;color:#1e3a8a;border:1px solid #1e3a8a44;border-radius:3px;font-size:10px;padding:2px 8px">${f.phases.length} phases</span>
             </div>
-            <button onclick="kgDownloadE2EFlow('${f.scenario_type}')" title="Download Excel" aria-label="Download Excel"
+            <button onclick="kgDownloadE2EFlow(${jsArg(f.scenario_type)})" title="Download Excel" aria-label="Download Excel"
               style="background:#ea1b3d;color:#fff;border:none;border-radius:3px;padding:5px 9px;font-size:11px;font-weight:600;cursor:pointer;flex-shrink:0">
               ↓
             </button>
@@ -12506,8 +12576,8 @@ async function platformReviewRefresh() {
             </div>
           </div>
           <div class="review-entry-actions">
-            <button class="btn-outline" style="font-size:12px;padding:5px 12px;color:#16a34a;border-color:#16a34a" onclick="reviewApprove('${_esc(e.kb_id)}')">&#10003; Approve</button>
-            <button class="btn-outline" style="font-size:12px;padding:5px 12px;color:#dc2626;border-color:#dc2626" onclick="reviewRejectOpen('${_esc(e.kb_id)}')">&#10007; Reject</button>
+            <button class="btn-outline" style="font-size:12px;padding:5px 12px;color:#16a34a;border-color:#16a34a" onclick="reviewApprove(${jsArg(e.kb_id)})">&#10003; Approve</button>
+            <button class="btn-outline" style="font-size:12px;padding:5px 12px;color:#dc2626;border-color:#dc2626" onclick="reviewRejectOpen(${jsArg(e.kb_id)})">&#10007; Reject</button>
           </div>
         </div>`;
     }).join('');

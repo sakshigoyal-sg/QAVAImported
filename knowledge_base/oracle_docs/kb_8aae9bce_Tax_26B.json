@@ -1,0 +1,35 @@
+{
+  "kb_id": "8aae9bce-32fb-46fc-81dd-b6a35465c158",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T22:54:48.323684+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T22:54:48.323684+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Tax",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "fautx",
+    "guide_title": "Using Tax",
+    "chapter_title": "Example of Allocation of Payables Summary Tax Lines",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/fautx/example-of-allocation-of-payables-summary-tax-lines.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "fautx",
+    "financials",
+    "oracle_docs",
+    "scenario",
+    "tax"
+  ],
+  "content": "Oracle Financials \u2014 Tax: Using Tax. Chapter: Example of Allocation of Payables Summary Tax Lines. Sections: Scenario. After you create summary tax lines, you can\nallocate your manual summary tax lines to specific transaction lines.\nTo allocate summary tax lines: You must select at least one transaction\nline for allocation. You can't allocate a tax only summary\ntax line. You can't update or delete a transaction\nline that's to be allocated. Note: The Summary Tax Lines component applies only to Oracle Fusion Payables. The following scenario illustrates allocating a summary\ntax line and the resulting line amounts. Scenario Enter a manual summary tax line for 100.00 USD. The\nexisting item lines are as follows: Line 1: 100.00 USD Line 2: 500.00 USD Line 3: 1000.00 USD You choose to allocate the 100.00 USD tax line to line\n2 and line 3. The total amount for these lines is 1500.00 USD. The\nallocated tax amount is prorated to line 2 and line 3 based on their\nratio of the total line amount. Allocation results are: Line 2: 500/1500 * 100 = 33.33. Line 2 now has a detail tax line for 33.33 USD. Line 3: 1000/1500 * 100 = 66.67. Line 3 now has a detail tax line for 66.67 USD.",
+  "chapter_title": "Example of Allocation of Payables Summary Tax Lines",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/fautx/example-of-allocation-of-payables-summary-tax-lines.html",
+  "guide_title": "Using Tax",
+  "product": "Tax",
+  "pillar": "Financials"
+}

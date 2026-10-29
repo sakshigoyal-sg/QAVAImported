@@ -1,0 +1,34 @@
+{
+  "kb_id": "d9eb9d52-e93d-4e1f-b375-deb2e012769c",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T23:05:59.700589+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T23:05:59.700589+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Journeys",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faijh",
+    "guide_title": "Implementing and Using Journeys",
+    "chapter_title": "Actions Supported in Journeys",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faijh/actions-supported-in-journeys.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faijh",
+    "hcm",
+    "journeys",
+    "oracle_docs"
+  ],
+  "content": "Oracle HCM \u2014 Journeys: Implementing and Using Journeys. Chapter: Actions Supported in Journeys. Sections: . Here's some recommended journey categories to use for common employment and recruiting actions. Action Category to use Scenarios where this is applicable Hire (HIRE) Add Contingent Worker (ADD_CWK) Onboarding Adding a new hire. Add Pending Worker (ADD_PEN_WKR) Onboarding Adding external candidates (through any source). If you use Oracle Recruiting Cloud, when a new hire candidate is progressed to the HR phase, both the actions, Move to HR and Add Pending Worker, are triggered in case of a new hire. Hence, it's recommended that you don't configure a journey based on the Move to HR action for new hire candidates. Instead, configure journeys for new hire candidates based on the action of Add Pending Worker. This configuration is also helpful in case the candidate gets delayed in the state Error During Processing after they're moved to the HR phase. The journey will be assigned only after the issue gets resolved when the Pending Worker or Work Relationship can be created. Add Pending Work Relationship (ORA_ADD_PWK_WORK_RELATION) Onboarding Rehires who already have a terminated work relationship in the application. If you use Oracle Recruiting Cloud, when a rehire candidate is progressed to the HR phase, both the actions, Move to HR and Add Pending Work Relationship, are triggered in case of a rehire. Hence, it's recommended that you don't configure a journey based on the Move to HR action for rehire candidates. Instead configure journeys for rehire candidates based on the action of Add Pending Work Relationship. This configuration is also helpful in case the candidate gets delayed in the state Error During Processing after they're moved to the HR phase. The journey will be assigned only after the issue gets resolved when the Pending Worker or Work Relationship can be created. Global Transfer (GLB_TRANSFER), Global Temporary Assignment (GLB_TEMP_ASG) Onboarding Movement of existing workers. If you use Oracle Recruiting Cloud, when an internal candidate gets moved into the HR phase, they arrive in the status HR - Pending Manual Processing and they wait for an HR specialist to process them in the Manage Job Offers work area. The HR specialist will transform the offer's values into the action that was originally selected in the offer, such as global transfer and global temporary assignment. If any journey is configured with these actions, it will get assigned for the internal person only after the HR specialist has submitted this process based upon the offer. If you need your internal candidate to perform journey tasks before their actual internal change becomes effective, then you would need to configure the journey for the action of Move to HR. Termination (TERMINATION), Resignation (RESIGNATION) Offboarding Exit of workers. Move to HR (ORA_IRC_ACCEPT_JOB_OFFER) Any applicable category This action is applicable only if you use Oracle Recruiting Cloud. Although the code for the action Move to HR is ORA_IRC_ACCEPT_JOB_OFFER, this action isn't triggered w",
+  "chapter_title": "Actions Supported in Journeys",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faijh/actions-supported-in-journeys.html",
+  "guide_title": "Implementing and Using Journeys",
+  "product": "Journeys",
+  "pillar": "HCM"
+}

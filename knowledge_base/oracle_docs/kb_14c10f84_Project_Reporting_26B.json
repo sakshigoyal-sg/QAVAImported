@@ -1,0 +1,35 @@
+{
+  "kb_id": "14c10f84-9a07-4616-bd8a-fa865b91ac45",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T23:29:18.260750+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T23:29:18.260750+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Project Reporting",
+    "oracle_release": "26B",
+    "pillar": "Projects",
+    "guide_code": "oapjs",
+    "guide_title": "Using Project Performance Reporting",
+    "chapter_title": "Tolerance Percentage",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/oapjs/tolerance-percentage.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "example of tolerance percentage",
+    "oapjs",
+    "oracle_docs",
+    "project reporting",
+    "projects"
+  ],
+  "content": "Oracle Projects \u2014 Project Reporting: Using Project Performance Reporting. Chapter: Tolerance Percentage. Sections: Example of Tolerance Percentage. Use tolerance percentages to compare the previous key performance indicator (KPI) value with the current value. The application calculates trend indicators\nbased on the percentage increase or decrease in a KPI value and the\ntolerance percentage in the KPI definition. Example of Tolerance Percentage When you create a KPI, you must enter a tolerance\npercentage that's used to determine the trend indicator for a KPI.\nThe percentage change in KPI value is calculated using the following\nformula: This table describes how the application uses tolerance\npercentage to calculate the trend indicator. KPI Tolerance Percentage and Trend Indicator Setting Current Period KPI Value and Status Indicator Previous Period KPI Value and Status Indicator Percentage Change Trend Indicator Based on Previous Period PTD Actual Invoice Amount 5 percent Up is Favorable $3500 Critical $4800 Warning 27 percent Down, Unfavorable PTD Actual Spent Labor Effort Percentage 5 Up is Favorable 75 On Track 71 On Track 5.6 percent Up, Favorable PTD Actual Margin Percentage 2 percent Up is Favorable 28.5 percent Warning 30.2 percent On Track 5.6 percent Down, Unfavorable",
+  "chapter_title": "Tolerance Percentage",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/oapjs/tolerance-percentage.html",
+  "guide_title": "Using Project Performance Reporting",
+  "product": "Project Reporting",
+  "pillar": "Projects"
+}

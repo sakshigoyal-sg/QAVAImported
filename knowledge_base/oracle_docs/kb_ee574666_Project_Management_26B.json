@@ -1,0 +1,36 @@
+{
+  "kb_id": "ee574666-85ac-4b93-978d-40b41f70e0ba",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T23:30:25.790967+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T23:30:25.790967+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Project Management",
+    "oracle_release": "26B",
+    "pillar": "Projects",
+    "guide_code": "oapfm",
+    "guide_title": "Implementing Project Financial Management and Grants Management",
+    "chapter_title": "About the Guide",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/oapfm/about-the-guide.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "audience and scope",
+    "chapter",
+    "oapfm",
+    "oracle_docs",
+    "project management",
+    "projects",
+    "related guides"
+  ],
+  "content": "Oracle Projects \u2014 Project Management: Implementing Project Financial Management and Grants Management. Chapter: About the Guide. Sections: Audience and Scope, Related Guides. Welcome to the Implementing Project Financial\nManagement and Grants Management guide. Audience and Scope If you're reading this guide, you're likely\na project application administrator or setup user looking for concepts\nand procedures around: Implementation functionality not\ncovered in the Getting Started with Your PPM Implementation guide\nsuch as setting up advanced features. Configuration of the Project Financial\nManagement and Grants Management applications. Administrative components such\nas running scheduled processes and enabling public events. Keep in mind that this guide doesn't contain information\nabout: The initial tasks to set up the\napplications. See the Getting Started with Your PPM Implementation\nguide for this information. The tasks performed by project\nmanagers. See the Defining and Managing Financial Projects guide for\nthis information. Configuration tasks such as adding\nfields and changing field labels. See the Configuring and Extending\nApplications guide for this information. Related Guides You might need additional information to\nimplement and configure Project Financial Management and Grants Management\napplications. Here's a list of guides that you might want to consult. Guides Description Securing ERP Describes how to enable user access to Oracle ERP\nCloud functions and data. It helps you set up your implementation\nand application users, role management, location based access to name\na few. Using Functional Setup Manager Describes how to use Functional Setup Manager to\nmanage implementation projects, execute task lists, and migrate data\nbetween application instances. Using Common Features Provides help for end user tasks that are common\nacross Oracle Applications Cloud. Some of these tasks are search,\nnotifications and approvals, scheduled processes, business intelligence\nand so on. Implementing Common Features for Financials and Project\nPortfolio Management Describes tasks to configure and set up features\nthat are common across Oracle Applications Cloud. The Application\nExtensions and other functional areas like Legal Structures, Users\nand Security, and Enterprise Profile comprise these common setup and\nimplementation tasks. Configuring and Extending Applications Describes how to use runtime tools such as Page Composer\nor flexfields to configure and extend Oracle Applications Cloud. You\ncan configure many aspects of the application, for example the user\ninterface, business intelligence, and data model.",
+  "chapter_title": "About the Guide",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/oapfm/about-the-guide.html",
+  "guide_title": "Implementing Project Financial Management and Grants Management",
+  "product": "Project Management",
+  "pillar": "Projects"
+}

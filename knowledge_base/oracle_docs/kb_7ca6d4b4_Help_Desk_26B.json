@@ -1,0 +1,34 @@
+{
+  "kb_id": "7ca6d4b4-b5af-49e6-aecf-1a006aafb8da",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T23:34:46.316039+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T23:34:46.316039+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Help Desk",
+    "oracle_release": "26B",
+    "pillar": "CX",
+    "guide_code": "farhd",
+    "guide_title": "Implementing Help Desk",
+    "chapter_title": "Related Guides",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/fusion-service/farhd/related-guides.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "cx",
+    "farhd",
+    "help desk",
+    "oracle_docs"
+  ],
+  "content": "Oracle CX \u2014 Help Desk: Implementing Help Desk. Chapter: Related Guides. Sections: . To understand more about the implementation\ntasks covered in this guide, you can refer to the following table\nfor a list of related guides. Title Description Oracle Fusion Cloud Applications: Oracle Cloud Using Help Desk Contains information to assist help desk personnel and other end users to perform day-to-day business task using Oracle Help Desk. Oracle Fusion Cloud B2B Service Using Knowledge Management Describes how administrators, agents, authors, and other knowledge base contributors can implement and use Oracle Knowledge in Oracle B2B Service. Extending Oracle Cloud Applications with Visual Builder Studio Describes how to use Visual Builder Studio to extend your application. Oracle Fusion Cloud Customer Experience Understanding Import and Export Management for Sales and B2B Service Contains information to help those charged with exporting\nand importing object data. Oracle Fusion Cloud Customer Experience Securing Sales and Fusion Service Contains information to help setup users and sales administrators configure access to Oracle Sales functionality and data. Oracle Fusion Cloud Customer Experience Security Reference for Sales and Fusion Service Lists the predefined security data included in the Oracle Sales offerings.",
+  "chapter_title": "Related Guides",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/fusion-service/farhd/related-guides.html",
+  "guide_title": "Implementing Help Desk",
+  "product": "Help Desk",
+  "pillar": "CX"
+}

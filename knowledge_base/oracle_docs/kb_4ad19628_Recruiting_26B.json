@@ -1,0 +1,34 @@
+{
+  "kb_id": "4ad19628-4811-469a-bfbb-c99f50928d16",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T23:08:11.369137+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T23:08:11.369137+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Recruiting",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faush",
+    "guide_title": "Using Recruiting",
+    "chapter_title": "How Locations and Work Locations Work Together",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faush/how-locations-and-work-locations-work-together.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faush",
+    "hcm",
+    "oracle_docs",
+    "recruiting"
+  ],
+  "content": "Oracle HCM \u2014 Recruiting: Using Recruiting. Chapter: How Locations and Work Locations Work Together. Sections: . When you create a job requisition, you can use the work location of a job requisition as the location of a job posted on career sites. This is done by selecting both the location and work location of the requisition. To facilitate the process and to help properly align\nthe location and work location, here's what happens: When a job requisition is created, the primary location of the requisition is defaulted to the geography (if there is one) associated to the work location, if the work location is defaulted from the current user's assignment or from a position. If this geography isn't part of the geography hierarchy used by Oracle Fusion Cloud Recruiting, the application will look at the parent geographies until a geography that's part of the geography hierarchy is found. The primary location is defaulted\nonly if there's not already a primary location selected on the requisition\n(selected by the user or defaulted from another source). The Primary Location drop-down shows the first 25 configured locations in alphabetical order, from the geography hierarchy. If a location isn't available in the drop-down, you can do a search using keyword in the Primary Location field. For a geography to be successfully associated to a work location, the tax validation configuration for the No Styles Format address style of the work location's address country (which is configured using the Manage Geographies task under Setup and Maintenance) must: Include only contiguous geography types (there can't be unselected geography types between selected geography types). Include only geography types which can be provided as part of the address when managing locations (which is configured using the Manage Locations task under Setup and Maintenance). The table presents different scenarios of when the locations and work locations are used. Scenario Result You create a job requisition from a blank requisition. The hiring manager is defaulted as the current user. The primary work location is defaulted to the current user's assignment. The primary location is defaulted to the geography associated to the primary work location only if it hasn't already been provided by the user or defaulted from another source. You create a job requisition from an existing requisition. The values from the source requisition are used. You create a job requisition from a requisition template. The primary location is selected in the How section. If there's no hiring manager on the template, the hiring manager is defaulted from the current user. If no work location is defaulted from the template, the primary work location is defaulted to the current user's assignment. The work location is defaulted only if it's geographically aligned with the primary location. If there's a hiring manager on the template, the hiring manager is defaulted from the template. You create a job requisition from a job. If no template is associated to the job or if there's no hiring manager on the template, the hiring manager ",
+  "chapter_title": "How Locations and Work Locations Work Together",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faush/how-locations-and-work-locations-work-together.html",
+  "guide_title": "Using Recruiting",
+  "product": "Recruiting",
+  "pillar": "HCM"
+}

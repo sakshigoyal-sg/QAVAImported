@@ -430,9 +430,16 @@ def product_tabs(depth, rel, ver):
             f'aria-selected="{"true" if on else "false"}" tabindex="{0 if on else -1}" data-dur="{s["dur"]}">'
             f'{s["tab"]}<span class="ibs-prog" aria-hidden="true"><i></i></span></button>')
         frames.append(
+            # No loading="lazy" here: all four frames are stacked (absolutely
+            # positioned, opacity-toggled) in the same .ibs-stage container, not
+            # placed further down the page — the browser's lazy-load viewport
+            # heuristic never fires for the non-active ones, so a visitor who
+            # switches tabs got a permanently blank iframe. Four self-contained
+            # bundles (~1-1.7MB each) load fine eagerly; this isn't an infinite
+            # scroll of media.
             f'<iframe class="ibs-frame{" is-active" if on else ""}" '
             f'src="{r}{s["video"]}?v={ver}" title="{s["tab"]} animation" tabindex="-1" aria-hidden="true" '
-            f'loading="lazy" scrolling="no"></iframe>')
+            f'scrolling="no"></iframe>')
         agents_html = "".join(f'<span class="ibs-agent">{a}</span>' for a in s["agents"])
         infos.append(f"""<div class="ibs-info" id="ibs-info-{i}" role="tabpanel" aria-labelledby="ibs-tab-{i}"{"" if on else " hidden"}>
         <h3>{s["headline"]}</h3>
@@ -457,6 +464,8 @@ def build_all(g):
     proof, security_teaser, icp = g["proof"], g["security_teaser"], g["icp"]
     testimonials = g["testimonials"]
     comparison, security_ledger = g["comparison"], g["security_ledger"]
+    nav_groups, nav_singles = g["NAV_GROUPS"], g["NAV_SINGLES"]
+    rel = g["rel"]
     written = []
 
     # ══════════════════════════════════════════════════════════ HUB ══════════
@@ -1268,6 +1277,47 @@ def build_all(g):
 """
     written.append(build("security", "Security &amp; Architecture | InfoBeans QAVA",
                          "Where the InfoBeans Oracle Fusion platform runs, what data leaves your environment, and where a human has to sign off.",
+                         body))
+
+    # ══════════════════════════════════════════════════════════ SITEMAP ══════
+    # Built from NAV_GROUPS/NAV_SINGLES rather than a hand-kept list, so it
+    # can't drift from the real nav the way docs/architecture/sitemap.md once
+    # could -- adding or renaming a page in NAV_GROUPS updates this for free.
+    sitemap_r = rel(1)  # this page is built at depth 1, same as /security/, /contact/, etc.
+
+    def sitemap_group(label, items):
+        links = "".join(
+            f'<li><a href="{sitemap_r}{slug + "/" if slug else ""}" class="inline-link">{name}</a></li>'
+            for slug, name, *_ in items
+        )
+        return f'<div class="zone-head"><h2 style="font-size:20px;margin-bottom:10px;">{label}</h2></div><ul class="prose" style="list-style:none;padding:0;">{links}</ul>'
+
+    sitemap_sections = "".join(
+        f'<div>{sitemap_group(label, items)}</div>'
+        for label, items in nav_groups
+    )
+    body = page_head(
+        "Sitemap",
+        "Every page on this site",
+        "The same structure as the navigation above, plus the few pages that are footer-only.",
+        ICP) + f"""
+<section class="offer-zone">
+  <div class="section-inner">
+    <div class="steps-grid three">
+      <div>{sitemap_group("Home", [("", "Home")])}</div>
+      {sitemap_sections}
+      <div>{sitemap_group("Company", [
+          *[(slug, label) for slug, label in nav_singles],
+          ("contact", "Contact"),
+          ("security", "Security &amp; Architecture"),
+          ("release-advisory", "26C Release Advisory"),
+      ])}</div>
+    </div>
+  </div>
+</section>
+"""
+    written.append(build("sitemap", "Sitemap | InfoBeans QAVA",
+                         "Every page on the InfoBeans QAVA site, grouped the same way as the navigation.",
                          body))
 
     # Resources & Documentation page removed on request (2026-09-25), along

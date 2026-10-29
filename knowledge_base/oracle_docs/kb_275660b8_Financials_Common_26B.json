@@ -1,0 +1,34 @@
+{
+  "kb_id": "275660b8-8412-4750-bde5-a5dd74f8e4ea",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T22:56:19.802582+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T22:56:19.802582+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Financials Common",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "facsf",
+    "guide_title": "Getting Started with Your Financials Implementation",
+    "chapter_title": "Overview of Using Infolets to Identify Issues and Prioritize Tasks",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/facsf/overview-of-using-infolets-to-identify-issues-and-prioritize.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "facsf",
+    "financials",
+    "financials common",
+    "oracle_docs"
+  ],
+  "content": "Oracle Financials \u2014 Financials Common: Getting Started with Your Financials Implementation. Chapter: Overview of Using Infolets to Identify Issues and Prioritize Tasks. Sections: . Use infolets to gain real-time insight into\ncommon financial activities and prioritize your daily activities.\nUnderstand your organization's status using graphs and indicators\nto focus on issues in general accounting and cash transactions. This overview gives a brief outline of the\nGeneral Accounting infolets and the tasks you can accomplish using\nthem. Navigate to the General Accounting Infolets\npage using the page control icons on the home page. You can perform\nthe following activities using infolets: Configure individual infolets according\nto your financial specifications. For example, you can adjust the\nthresholds by flipping the infolet to expose the filtering criteria.\nWhen you flip the infolet back, the data now represents the new thresholds. Configure infolets in other ways\nto align with your business practices. For example, you can edit a\ntitle using the Actions icon on the infolet. You can also select what\nviews you want to enable, such as a summary front and back view or\nan expanded view displaying additional details. Access underlying reports and pages\nfrom the information displayed on the infolet. For example, you can\ndrill down to review the detailed information and make corrections\non that same page, if necessary. Use the Infolets Repository to enable or disable individual infolets\navailable to you. For example, you can deselect infolets that you\ndon't need and when you go back to the infolets page, those infolets\nare hidden.",
+  "chapter_title": "Overview of Using Infolets to Identify Issues and Prioritize Tasks",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/facsf/overview-of-using-infolets-to-identify-issues-and-prioritize.html",
+  "guide_title": "Getting Started with Your Financials Implementation",
+  "product": "Financials Common",
+  "pillar": "Financials"
+}

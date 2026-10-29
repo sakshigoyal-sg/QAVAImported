@@ -1,0 +1,35 @@
+{
+  "kb_id": "8be7b03d-62f8-4e08-ac38-4a7984727eae",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T23:30:22.484448+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T23:30:22.484448+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Grants Management",
+    "oracle_release": "26B",
+    "pillar": "Projects",
+    "guide_code": "faugr",
+    "guide_title": "Using Grants Management",
+    "chapter_title": "Award and Award Project Financial Details",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/faugr/award-and-award-project-financial-details.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "considerations for creating or updating budget\nperiods",
+    "faugr",
+    "grants management",
+    "oracle_docs",
+    "projects"
+  ],
+  "content": "Oracle Projects \u2014 Grants Management: Using Grants Management. Chapter: Award and Award Project Financial Details. Sections: Considerations for Creating or Updating Budget\nPeriods. You can specify the key financial attributes\nof an award using the Financial tab in the Edit Award Details page.\nSimilarly, you can specify the key financial attributes of an award\nproject using the Financial tab in the Manage Award Projects page. This table describes some financial attributes of an award and award project: Financial Attributes Applies to Description Currency Award and award project The default currency of an award is the contract\nbusiness unit currency. While creating an award, the Currency field is enabled only if the contract business unit is enabled for multicurrency. Burden schedule and burden schedule overrides Award and award project The default burden schedule for an award comes from\nthe award template, the sponsor, or the business unit implementation\noptions. If needed, you can change the burden schedule that's assigned\nto an award. You can assign a different burden schedule to an award project and to tasks within the award project, including the lowest-level task. During cost processing, the application applies the burden schedule defined at the lowest-level task. If no burden schedule is assigned at that level, the application evaluates the parent tasks and then defaults to the project or award-level burden schedule. Optionally, at the award project level, you can create\na burden schedule that's specific to the award project. Preaward spending Award The preaward date tracks expenditures incurred even\nbefore the award is funded. Expanded authority spending\nand restricted authority spending Award The expanded authority spending is allowed only if\nthe award is authorized to spend across budget periods. You can't\nclear the Expanded authority check\nbox if budget lines exist for the award project. Budget periods Award A budget period represents the interval of time, usually twelve months, which the duration of an award is divided into for budgetary and funding purposes. For example, certain awards have a five-year duration\ndivided into five budget periods. Funding sources Award Funding sources are parties that fund an award. The\nexternal sponsor is the primary sponsor of an award. If an award is\nenabled for cost sharing, then internal sponsors can also fund the\nactivity within the institution. Organization credits Award and award project Organizations receive credits for an award and award\nproject. The default organization for an award is the organization\nthat's associated with an award. You can change or add organizations to an award and\nprovide the credit percentage for each of them. It's important that\nthe total organization credit percentage is 100. Considerations for Creating or Updating Budget\nPeriods Here are a few points to keep in mind when creating\nor updating award budget periods: Ensure that budget periods for\nan award are within the award date range. The start date of the first\nbudget period must align with the start date of an award or contract.\nIf you change the award end date, you must also update the end dat",
+  "chapter_title": "Award and Award Project Financial Details",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/faugr/award-and-award-project-financial-details.html",
+  "guide_title": "Using Grants Management",
+  "product": "Grants Management",
+  "pillar": "Projects"
+}

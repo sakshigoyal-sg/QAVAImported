@@ -40,8 +40,9 @@ from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_valida
 from typing import Literal
 
 import core.database as _db
-from core.auth import get_current_user, hash_password, verify_password, create_access_token
-from core.rbac import Permission, require_permission
+from core.auth import get_current_user, hash_password, verify_password, create_access_token, burn_password_check
+import core.auth_store as _auth_store
+from core.rbac import Permission, require_permission, require_privileged, is_privileged_user
 from core.settings import settings
 
 from core.document_parser import parse_document
@@ -509,6 +510,35 @@ def _resolve_ai_config(params: dict) -> tuple:
     return provider, api_key, model
 
 
+async def _read_upload_limited(file: UploadFile, max_mb: float) -> bytes:
+    """Read an upload in 1 MB chunks and stop with a 413 as soon as it passes
+    max_mb, instead of buffering an arbitrarily large body first."""
+    limit = int(max_mb * 1024 * 1024)
+    chunks, total = [], 0
+    while True:
+        chunk = await file.read(1024 * 1024)
+        if not chunk:
+            break
+        total += len(chunk)
+        if total > limit:
+            raise HTTPException(status_code=413, detail=f"File too large. Maximum allowed: {max_mb:g}MB.")
+        chunks.append(chunk)
+    return b"".join(chunks)
+
+
+def _server_error(status: int, public_msg: str) -> HTTPException:
+    """Log the active exception in full, return a client-safe HTTPException.
+    Raw exception text (paths, SQL, provider responses, config values) stays
+    in the server log instead of being sent to the browser."""
+    logger.exception(public_msg)
+    return HTTPException(status_code=status, detail=public_msg)
+
+
+def _server_error_body(public_msg: str) -> dict:
+    logger.exception(public_msg)
+    return {"error": public_msg}
+
+
 def _cleanup_file(path: str) -> None:
     """Delete a temp upload file, logging any unexpected errors."""
     try:
@@ -520,32 +550,25 @@ def _cleanup_file(path: str) -> None:
         logger.warning("Failed to delete temp file %s: %s", path, e)
 
 
-_ALLOWED_WEBHOOK_SCHEMES = {"https", "http"}
-_BLOCKED_HOSTS = {"localhost", "127.0.0.1", "0.0.0.0", "::1"}
-
-
 def _validate_webhook_url(url: str) -> None:
-    """Raise HTTPException if webhook URL is invalid or targets a private host."""
-    from urllib.parse import urlparse
+    """Raise HTTPException(400) unless the URL is safe for the server to call:
+    http(s) only, and the host must not be or resolve to a private, loopback,
+    link-local or metadata address (core/url_safety.py)."""
+    from core.url_safety import validate_outbound_url, UnsafeURLError
     try:
-        parsed = urlparse(url)
-        if parsed.scheme not in _ALLOWED_WEBHOOK_SCHEMES:
-            raise HTTPException(400, "Webhook URL must use http or https scheme.")
-        hostname = (parsed.hostname or "").lower()
-        if hostname in _BLOCKED_HOSTS:
-            raise HTTPException(400, "Webhook URL cannot target localhost.")
-        # Block private IP ranges (10.x, 172.16-31.x, 192.168.x)
-        import ipaddress
-        try:
-            addr = ipaddress.ip_address(hostname)
-            if addr.is_private or addr.is_loopback or addr.is_link_local:
-                raise HTTPException(400, "Webhook URL targets a private/internal address.")
-        except ValueError:
-            pass  # not an IP address — hostname is fine
-    except HTTPException:
-        raise
-    except Exception:
-        raise HTTPException(400, "Invalid webhook URL.")
+        validate_outbound_url(url, label="Webhook URL")
+    except UnsafeURLError as e:
+        raise HTTPException(400, str(e))
+
+
+def _clean_webhook(raw: str) -> Optional[str]:
+    """Form value → validated webhook URL or None. Every route that accepts
+    notify_webhook goes through this (previously only /upload validated)."""
+    url = (raw or "").strip()
+    if not url:
+        return None
+    _validate_webhook_url(url)
+    return url
 
 
 async def _send_notifications(job: "Job", params: dict):
@@ -569,8 +592,12 @@ async def _send_notifications(job: "Job", params: dict):
         f"Time: {job.stats.get('elapsed_seconds', 0):.1f}s"
     )
     try:
+        # Re-checked at send time too: covers jobs queued before validation
+        # existed and hostnames whose DNS changed since submission.
+        from core.url_safety import validate_outbound_url
+        await asyncio.to_thread(validate_outbound_url, webhook_url, label="Webhook URL")
         import httpx as _httpx
-        async with _httpx.AsyncClient(timeout=10.0) as client:
+        async with _httpx.AsyncClient(timeout=10.0, follow_redirects=False) as client:
             await client.post(webhook_url, json={"text": text})
         logger.info(f"[Job {job.job_id[:8]}] Slack notification sent.")
     except Exception as e:
@@ -2044,13 +2071,110 @@ async def add_security_headers(request: Request, call_next):
     response.headers["X-XSS-Protection"] = "1; mode=block"
     response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
     response.headers["Permissions-Policy"] = "geolocation=(), microphone=(), camera=()"
+    # CSP. 'unsafe-inline' for scripts is still required by the SPA's inline
+    # on*= handlers, so this does not stop inline script by itself; what it
+    # does stop is loading script from any other origin, and sending data out
+    # via fetch/XHR, images or forms to anywhere except the origins below
+    # (the only external ones the pages use: Google Fonts, plus infobeans.ai
+    # for the footer logo and the contact form). Swagger/ReDoc pull their UI
+    # from a CDN, so the API docs pages are left without a CSP.
+    if not request.url.path.startswith(("/api/docs", "/api/redoc")):
+        frame_ancestors = "'self'" if response.headers.get("X-Frame-Options") == "SAMEORIGIN" else "'none'"
+        # The assets/videos/*.html animation bundles (same files flagged above
+        # for X-Frame-Options) build their own React-based player by decoding
+        # an embedded payload into a blob: URL and loading it as a <script> —
+        # that's the whole point of a self-contained bundle with no external
+        # requests. A bare "script-src 'self'" blocks blob: script loads
+        # outright (confirmed live: every one silently failed with a CSP
+        # console error, leaving the player's custom element never defined
+        # and the iframe visibly blank) — scoped to just these bundle pages,
+        # never loosened for the rest of the site. Their JSX runtime also
+        # compiles JSX to JS at load time via `new Function(...)` (confirmed
+        # live, 2026-10-25: "EvalError: ... violates ... 'unsafe-eval' is not
+        # an allowed source"), so 'unsafe-eval' is required too — scoped the
+        # same way. Accepted risk, decided with the repo owner: these 4 pages
+        # are static, self-contained decorative animations with no user input
+        # or data, already isolated by SAMEORIGIN framing and their own CSP,
+        # and never loosened for the rest of the site.
+        is_video_bundle = request.url.path.endswith(".html") and "/assets/videos/" in request.url.path
+        script_src = (
+            "script-src 'self' 'unsafe-inline' 'unsafe-eval' blob:; " if is_video_bundle
+            else "script-src 'self' 'unsafe-inline'; "
+        )
+        response.headers["Content-Security-Policy"] = (
+            "default-src 'self'; "
+            + script_src +
+            "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
+            "font-src 'self' https://fonts.gstatic.com data:; "
+            "img-src 'self' data: blob: https://infobeans.ai; "
+            "media-src 'self' data: blob:; "
+            "connect-src 'self'; "
+            "frame-src 'self' blob:; "
+            "object-src 'none'; "
+            "base-uri 'self'; "
+            "form-action 'self' https://infobeans.ai; "
+            f"frame-ancestors {frame_ancestors}"
+        )
+    # HSTS only when the request actually arrived over HTTPS (directly or via
+    # a TLS-terminating proxy) — sending it on plain-HTTP localhost is useless.
+    if request.url.scheme == "https" or request.headers.get("x-forwarded-proto", "").lower() == "https":
+        response.headers["Strict-Transport-Security"] = "max-age=31536000; includeSubDomains"
     return response
 
 
-# P0: Rate-limit + cost-gate middleware (only for /api/jobs/* routes)
+# P0: Rate-limit + cost-gate middleware.
+# Previously only POST /api/jobs/* was gated, so every route that actually
+# starts LLM work (/upload, /impact/analyze, /fdd/generate, /video/upload,
+# copilot chat, …) bypassed MAX_DAILY_COST_USD and RATE_LIMIT_RPM entirely.
+# Now every POST that can start model calls is gated: the global daily-cost
+# and RPM limits (core/cost_tracker.py) plus a per-user RPM limit
+# (RATE_LIMIT_RPM_PER_USER, default 20) so one account can't use up the
+# whole shared budget.
+import re as _re_gate
+_LLM_ROUTE_PATTERNS = [_re_gate.compile(p) for p in (
+    r"^/api/jobs/",
+    r"^/upload$", r"^/impact/analyze$", r"^/video/upload$", r"^/fdd/generate$",
+    r"^/enterprise/(generate|impact|video|fdd/generate|scenario/generate|nextgen/generate-from-release)$",
+    r"^/scenario/generate$", r"^/nextgen/generate-from-release$",
+    r"^/batch/upload$", r"^/api/batch/upload$",
+    r"^/kb/upload$", r"^/api/kb/smart-ingest$",
+    r"^/api/review-config$",
+    r"^/api/copilot/chat$", r"^/api/test-chat/(message|upload)$",
+    r"^/api/copilot/projects/[^/]+/upload$",
+    r"^/api/copilot/projects/[^/]+/flow-versions/[^/]+/generate-",
+    r"^/api/scenarios/build$", r"^/api/evaluation/score$",
+    r"^/api/agents/mesh/dispatch$", r"^/api/v1/workflows/run$",
+)]
+_PER_USER_RPM = int(os.environ.get("RATE_LIMIT_RPM_PER_USER", "20") or 20)
+_user_request_times: dict = {}
+
+
+def _is_llm_route(path: str) -> bool:
+    return any(p.search(path) for p in _LLM_ROUTE_PATTERNS)
+
+
+def _gate_user_key(request: Request) -> str:
+    """Rate-limit key: the token's user id when it decodes, else client IP.
+    Only used for counting — authentication still happens in the route."""
+    from core.auth import decode_token
+    authz = request.headers.get("authorization", "")
+    tok = authz[7:].strip() if authz.lower().startswith("bearer ") else request.query_params.get("token", "")
+    payload = decode_token(tok) if tok else None
+    if payload and payload.get("sub"):
+        return f"user:{payload['sub']}"
+    return f"ip:{request.client.host if request.client else '?'}"
+
+
 @app.middleware("http")
 async def cost_and_rate_gate(request: Request, call_next):
-    if request.url.path.startswith("/api/jobs/") and request.method == "POST":
+    if request.method == "POST" and _is_llm_route(request.url.path):
+        key = _gate_user_key(request)
+        now = time.time()
+        recent = [t for t in _user_request_times.get(key, []) if t > now - 60]
+        if len(recent) >= _PER_USER_RPM:
+            _user_request_times[key] = recent
+            return JSONResponse(status_code=429, content={
+                "detail": f"Too many requests: limit is {_PER_USER_RPM} per minute per user. Please wait a moment and try again."})
         try:
             from core.cost_tracker import cost_tracker, CostLimitError
             # Estimate tokens conservatively (actual count unknown at middleware level)
@@ -2058,6 +2182,11 @@ async def cost_and_rate_gate(request: Request, call_next):
         except Exception as _ce:  # CostLimitError or any import error
             if "CostLimitError" in type(_ce).__name__ or "limit" in str(_ce).lower():
                 return JSONResponse(status_code=429, content={"detail": str(_ce)})
+        recent.append(now)
+        _user_request_times[key] = recent
+        if len(_user_request_times) > 5000:  # bound memory: drop idle keys
+            for k in [k for k, v in _user_request_times.items() if not v or v[-1] < now - 60]:
+                _user_request_times.pop(k, None)
     return await call_next(request)
 
 
@@ -2140,7 +2269,7 @@ async def run_workflow(req: WorkflowRunRequest, _user=Depends(get_current_user))
     except KeyError as e:
         raise HTTPException(404, str(e))
     except Exception as e:
-        raise HTTPException(500, f"Workflow error: {e}")
+        raise _server_error(500, 'Workflow failed.')
 
 @app.get("/api/v1/workflows")
 async def list_workflows(_user=Depends(get_current_user)):
@@ -2194,13 +2323,39 @@ async def _resolve_api_key(api_key: str, provider: str, user_id: int) -> str:
     return saved.get(provider.lower(), "").strip()
 
 
+def _lockout_message(locked_until: float) -> str:
+    from datetime import datetime as _dt
+    until = _dt.fromtimestamp(locked_until).strftime("%d %b %Y, %H:%M")
+    return (f"This account is locked after {_auth_store.MAX_FAILED_ATTEMPTS} failed sign-in attempts. "
+            f"It will unlock in 24 hours (at {until}). Contact your administrator if you need access sooner.")
+
+
 @app.post("/auth/login")
 async def auth_login(req: LoginRequest):
+    # 3 failed attempts → 24-hour lock (core/auth_store.py). A locked account is
+    # refused before the password is even checked, so guessing can't continue.
+    lock = await _auth_store.get_lock_state(req.email)
+    if lock["locked"]:
+        raise HTTPException(423, _lockout_message(lock["locked_until"]))
     user = await _db.get_user_by_email(req.email)
-    # verify_password is CPU-bound — run off the event loop
-    pw_ok = user and await asyncio.to_thread(verify_password, req.password, user["hashed_pw"])
+    # verify_password is CPU-bound — run off the event loop. An unknown email
+    # still pays the bcrypt cost, so timing doesn't reveal which emails exist.
+    if user:
+        pw_ok = await asyncio.to_thread(verify_password, req.password, user["hashed_pw"])
+    else:
+        await asyncio.to_thread(burn_password_check, req.password)
+        pw_ok = False
     if not pw_ok:
-        raise HTTPException(401, "Invalid email or password")
+        state = await _auth_store.record_failed_login(req.email)
+        from core.audit import audit_log, AuditEvent
+        audit_log(AuditEvent.LOGIN_FAILED, user_id=(user or {}).get("id") or 0,
+                  metadata={"email": req.email, "locked": state["locked"]})
+        if state["locked"]:
+            raise HTTPException(423, _lockout_message(state["locked_until"]))
+        n = state["remaining"]
+        raise HTTPException(401, f"Invalid email or password. {n} attempt{'s' if n != 1 else ''} "
+                                 f"left before this account is locked for 24 hours.")
+    await _auth_store.clear_failed_logins(req.email)
     await _db.update_last_login(user["id"])
     token = create_access_token(user["id"], user["email"])
     saved_keys = await _db.get_api_keys_for_user(user["id"])
@@ -2254,8 +2409,24 @@ async def auth_save_key(
 
 
 @app.post("/auth/logout")
-async def auth_logout():
+async def auth_logout(request: Request):
+    """Revokes the presented session token (it was previously a no-op, so a
+    copied token kept working for its full lifetime after sign-out)."""
+    from core.auth import decode_token
+    authz = request.headers.get("authorization", "")
+    if authz.lower().startswith("bearer "):
+        payload = decode_token(authz[7:].strip())
+        if payload and payload.get("jti"):
+            await _auth_store.revoke_token(payload["jti"], float(payload.get("exp") or 0))
     return {"message": "ok"}
+
+
+@app.post("/auth/download-token")
+async def auth_download_token(current_user: dict = Depends(get_current_user)):
+    """Short-lived (5 min), GET-only token for browser downloads, so a full
+    session token never has to be put in a URL."""
+    from core.auth import create_download_token
+    return {"token": create_download_token(current_user["id"], current_user["email"])}
 
 
 # ─── Test Generation ──────────────────────────────────────────────────────────
@@ -2308,9 +2479,7 @@ async def upload_document(
     job_id = str(uuid.uuid4())
     file_path = await _write_temp_file(file.filename, contents)
 
-    webhook = notify_webhook.strip() or None
-    if webhook:
-        _validate_webhook_url(webhook)
+    webhook = _clean_webhook(notify_webhook)
 
     params = {
         "doc_type": doc_type,
@@ -2476,7 +2645,7 @@ async def analyze_impact(
         "provider": provider.lower(),
         "api_key": api_key.strip(),
         "model": model.strip() or None,
-        "notify_webhook": notify_webhook.strip() or None,
+        "notify_webhook": _clean_webhook(notify_webhook),
         "active_modules": active_modules.strip(),
         "scope_provenance": scope_provenance,
         "user_id": current_user["id"],
@@ -3679,8 +3848,11 @@ async def kb_list(entry_type: Optional[str] = None, module: Optional[str] = None
         entries = [e for e in entries if (e.get("meta") or {}).get("oracle_release", "").lower() == release.lower()]
     return JSONResponse({"entries": entries, "total": len(entries)})
 
+# KB writes change the grounding every tenant's generation uses, so they're
+# limited to platform admins plus the demo accounts (core/rbac.py::
+# is_privileged_user), not any signed-in user or any tenant's project_admin.
 @app.delete("/kb/entries/{kb_id}")
-async def kb_delete(kb_id: str, current_user: dict = Depends(get_current_user)):
+async def kb_delete(kb_id: str, current_user: dict = Depends(require_privileged())):
     if await asyncio.to_thread(kb.delete_entry, kb_id):
         return JSONResponse({"deleted": True})
     raise HTTPException(status_code=404, detail="KB entry not found")
@@ -3690,14 +3862,14 @@ async def kb_upload(
     file: UploadFile = File(...),
     entry_type: str = Form(...),
     module: str = Form(default="All"),
-    current_user: dict = Depends(get_current_user),
+    current_user: dict = Depends(require_privileged()),
 ):
     VALID_TYPES = ("test_generation", "impact_analysis", "test_cases", "business_process")
     if entry_type not in VALID_TYPES:
         raise HTTPException(status_code=422, detail=f"entry_type must be one of: {', '.join(VALID_TYPES)}")
 
     ext = Path(file.filename).suffix.lower()
-    contents = await file.read()
+    contents = await _read_upload_limited(file, MAX_FILE_SIZE_MB)
 
     # ── JSON: existing import path ─────────────────────────────────────────
     if ext == ".json" and entry_type in ("test_generation", "impact_analysis"):
@@ -3705,14 +3877,14 @@ async def kb_upload(
             kb_id = await asyncio.to_thread(kb.import_from_json, contents, entry_type)
             return JSONResponse({"kb_id": kb_id, "message": "Entry added to Knowledge Base."})
         except Exception as e:
-            raise HTTPException(status_code=422, detail=f"Import failed: {e}")
+            raise _server_error(422, 'Import failed: the file could not be read as a Knowledge Base entry.')
 
     # ── Excel / CSV: parse as test cases ──────────────────────────────────
     if ext in (".xlsx", ".xls", ".csv") or entry_type == "test_cases":
         try:
             test_cases, keywords = await asyncio.to_thread(_parse_excel_test_cases, contents, ext, file.filename)
         except Exception as e:
-            raise HTTPException(status_code=422, detail=f"Could not parse file: {e}")
+            raise _server_error(422, 'Could not parse the file.')
         kb_id = await asyncio.to_thread(
             kb.save_training_upload, "test_cases", module, file.filename, test_cases, "", keywords
         )
@@ -3734,7 +3906,7 @@ async def kb_upload(
             _os.unlink(tmp_path)
             process_text = parsed.raw_text
         except Exception as e:
-            raise HTTPException(status_code=422, detail=f"Could not parse document: {e}")
+            raise _server_error(422, 'Could not parse the document.')
 
         # Extract keywords from text
         keywords = list({w.lower() for w in process_text.split() if len(w) > 5})[:30]
@@ -3754,7 +3926,7 @@ async def kb_smart_ingest(
     file: UploadFile = File(...),
     module: str = Form(default=""),
     oracle_release: str = Form(default=""),
-    current_user: dict = Depends(get_current_user),
+    current_user: dict = Depends(require_privileged()),
 ):
     """
     AI-powered document ingestion. Accepts PDF, DOCX, XLSX, CSV, TXT.
@@ -3766,7 +3938,7 @@ async def kb_smart_ingest(
     if ext not in SUPPORTED_EXT:
         raise HTTPException(status_code=422, detail=f"Unsupported file type '{ext}'. Use: {', '.join(sorted(SUPPORTED_EXT))}")
 
-    contents = await file.read()
+    contents = await _read_upload_limited(file, MAX_FILE_SIZE_MB)
     suffix = ext if ext else ".tmp"
     tmp_path = None
     try:
@@ -3798,7 +3970,7 @@ async def kb_smart_ingest(
         )
     except Exception as e:
         logger.exception("smart-ingest failed for %s", file.filename)
-        raise HTTPException(status_code=500, detail=f"Analysis failed: {e}")
+        raise _server_error(500, 'Document analysis failed.')
     finally:
         if tmp_path:
             try:
@@ -4191,7 +4363,7 @@ async def batch_upload(
         "provider": provider.lower(),
         "api_key": api_key.strip(),
         "model": model.strip() or None,
-        "notify_webhook": notify_webhook.strip() or None,
+        "notify_webhook": _clean_webhook(notify_webhook),
         "user_id": current_user["id"],
     }
 
@@ -4277,15 +4449,23 @@ async def export_jira(job_id: str, body: JiraExportRequest, current_user: dict =
     from core.jira_exporter import export_to_jira
     import json as _json_lib
 
-    job = JOB_STORE.get(job_id)
-    if not job:
-        raise HTTPException(status_code=404, detail="Job not found.")
-    if job.status != JobStatus.COMPLETE:
-        raise HTTPException(status_code=400, detail=f"Job is not complete (status: {job.status}).")
-    if not job.output_json_path or not os.path.exists(job.output_json_path):
-        raise HTTPException(status_code=404, detail="Job output not found or expired.")
+    from core.url_safety import validate_outbound_url, UnsafeURLError
 
-    with open(job.output_json_path, "r", encoding="utf-8") as f:
+    # Same ownership check as /download (it was missing here, so any user
+    # could export any other user's job by id), and the Jira URL must be a
+    # public host so this route can't be used to reach internal services.
+    artifact = await _authorize_job_artifact_read(job_id, current_user)
+    if artifact["status"] != JobStatus.COMPLETE:
+        raise HTTPException(status_code=400, detail=f"Job is not complete (status: {artifact['status']}).")
+    output_path = artifact["output_json_path"]
+    if not output_path or not os.path.exists(output_path):
+        raise HTTPException(status_code=404, detail="Job output not found or expired.")
+    try:
+        await asyncio.to_thread(validate_outbound_url, body.jira_url, label="Jira URL")
+    except UnsafeURLError as e:
+        raise HTTPException(status_code=400, detail=str(e))
+
+    with open(output_path, "r", encoding="utf-8") as f:
         job_data = _json_lib.load(f)
     test_cases = job_data.get("test_cases", [])
 
@@ -4334,8 +4514,11 @@ async def test_oci_connection(body: OCITestRequest, current_user: dict = Depends
             "region": config_dict.get("region", ""),
             "tenancy_prefix": config_dict.get("tenancy", "")[:40] + "...",
         })
-    except Exception as e:
+    except ValueError as e:  # our own config-validation messages
         return JSONResponse({"success": False, "error": str(e)})
+    except Exception:
+        logger.exception("OCI connection test failed")
+        return JSONResponse({"success": False, "error": "Could not create an OCI client with this configuration."})
 
 
 # ─── Per-Client Test Data Catalog ─────────────────────────────────────────────
@@ -4368,7 +4551,7 @@ async def set_test_data_catalog(body: dict, current_user: dict = Depends(get_cur
     try:
         save_test_data_catalog(client_name, catalog)
     except Exception as e:
-        raise HTTPException(400, str(e))
+        raise _server_error(400, 'Could not save the test data catalog.')
     return {"success": True, "client_name": client_name,
             "fields_saved": len({k: v for k, v in catalog.items() if v})}
 
@@ -4595,6 +4778,15 @@ async def review_config_workbook(
             except Exception as _link_err:
                 logger.warning("[ConfigReview] Release-assurance linkage skipped: %s", _link_err)
 
+        # Record who generated each output so /api/config-download can refuse
+        # anyone else (the filenames are predictable: module + timestamp).
+        for _out in (excel_path, word_path):
+            if _out:
+                try:
+                    Path(str(_out) + ".owner").write_text(str(current_user["id"]))
+                except OSError as _own_err:
+                    logger.warning("[ConfigReview] could not record output owner: %s", _own_err)
+
         payload = {
             "success": True,
             "filename": file.filename,
@@ -4635,7 +4827,7 @@ async def review_config_workbook(
         raise
     except Exception as e:
         logger.error("[ConfigReview] Error: %s", e, exc_info=True)
-        raise HTTPException(500, f"Config review failed: {e}")
+        raise _server_error(500, 'Configuration review failed.')
     finally:
         _cleanup_file(tmp_path)
         if prev_tmp_path:
@@ -4676,10 +4868,19 @@ async def config_workbook_review_latest(project_id: int, current_user: dict = De
 @app.get("/api/config-download")
 async def config_download(filename: str, current_user: dict = Depends(get_current_user)):
     """Download a generated config review output file (Excel or Word)."""
-    # Sanitise: only allow basenames that live in OUTPUT_DIR
+    # Sanitise: only allow basenames that live in OUTPUT_DIR, and only
+    # Configuration Review outputs — every other generated file has its own
+    # owner-checked download route (/download/{job_id}).
     safe_name = Path(filename).name
     file_path = OUTPUT_DIR / safe_name
-    if not file_path.exists():
+    if not safe_name.startswith("ConfigReview_") or not file_path.exists():
+        raise HTTPException(404, "File not found or has expired.")
+    # Only the user who generated it (recorded in a .owner sidecar by
+    # /api/review-config) or an admin may download it. Files from before the
+    # sidecar existed have no owner on record, so only admins can fetch them.
+    owner_file = Path(str(file_path) + ".owner")
+    owner = owner_file.read_text().strip() if owner_file.exists() else ""
+    if owner != str(current_user["id"]) and not is_privileged_user(current_user):
         raise HTTPException(404, "File not found or has expired.")
 
     suffix = file_path.suffix.lower()
@@ -5102,7 +5303,7 @@ async def scenario_generate(
               "l0": l0.strip(), "l1": l1.strip(), "l2": l2.strip(), "l3": l3.strip(),
               "user_role": user_role.strip(), "objective": objective.strip(),
               "expected_result": expected_result.strip(), "test_steps": test_steps.strip(),
-              "doc_type": "SCENARIO_BUILDER", "notify_webhook": notify_webhook.strip(),
+              "doc_type": "SCENARIO_BUILDER", "notify_webhook": _clean_webhook(notify_webhook),
               "user_id": current_user["id"]}
     job = Job(job_id=job_id, job_type=JobType.TEST_GENERATION, params=_safe_params(params))
     _track_job(job, current_user["id"])
@@ -5135,7 +5336,7 @@ async def enterprise_scenario_generate(
               "l0": l0.strip(), "l1": l1.strip(), "l2": l2.strip(), "l3": l3.strip(),
               "user_role": user_role.strip(), "objective": objective.strip(),
               "expected_result": expected_result.strip(), "test_steps": test_steps.strip(),
-              "doc_type": "SCENARIO_BUILDER", "notify_webhook": notify_webhook.strip(),
+              "doc_type": "SCENARIO_BUILDER", "notify_webhook": _clean_webhook(notify_webhook),
               "user_id": current_user["id"], "enterprise": True}
     job = Job(job_id=job_id, job_type=JobType.TEST_GENERATION, params=_safe_params(params))
     _track_job(job, current_user["id"])
@@ -5164,7 +5365,7 @@ async def nextgen_generate_from_release(
     job_id = str(uuid.uuid4())
     params = {"api_key": api_key.strip(), "provider": provider, "model": model.strip(),
               "oracle_release": oracle_release, "module": module,
-              "doc_type": "RELEASE_KNOWLEDGE", "notify_webhook": notify_webhook.strip(),
+              "doc_type": "RELEASE_KNOWLEDGE", "notify_webhook": _clean_webhook(notify_webhook),
               "user_id": current_user["id"]}
     job = Job(job_id=job_id, job_type=JobType.TEST_GENERATION, params=_safe_params(params))
     _track_job(job, current_user["id"])
@@ -5185,7 +5386,7 @@ async def enterprise_nextgen_generate_from_release(
         raise HTTPException(503, "No enterprise AI providers are configured on this server.")
     job_id = str(uuid.uuid4())
     params = {"oracle_release": oracle_release, "module": module,
-              "doc_type": "RELEASE_KNOWLEDGE", "notify_webhook": notify_webhook.strip(),
+              "doc_type": "RELEASE_KNOWLEDGE", "notify_webhook": _clean_webhook(notify_webhook),
               "user_id": current_user["id"], "enterprise": True}
     job = Job(job_id=job_id, job_type=JobType.TEST_GENERATION, params=_safe_params(params))
     _track_job(job, current_user["id"])
@@ -5251,7 +5452,7 @@ async def estimation_calculate(
         return JSONResponse(content=result)
     except Exception as exc:
         logger.error("[Estimation] Calculation error: %s", exc)
-        raise HTTPException(500, f"Estimation failed: {exc}")
+        raise _server_error(500, 'Estimation failed.')
 
 
 @app.post("/api/estimation/export")
@@ -5274,7 +5475,7 @@ async def estimation_export(
         )
     except Exception as exc:
         logger.error("[Estimation] Excel export error: %s", exc)
-        raise HTTPException(500, f"Export failed: {exc}")
+        raise _server_error(500, 'Export failed.')
 
 
 # ─── Oracle Fusion Implementation Copilot ─────────────────────────────────────
@@ -5411,6 +5612,217 @@ async def release_whats_new(
     per job). See core/release_whats_new.py."""
     from core.release_whats_new import get_release_catalog
     return get_release_catalog(release, module=module, opt_in_only=opt_in_only, ai_only=ai_only)
+
+
+@app.get("/api/release-explorer/{release}")
+async def release_explorer_changes(release: str, current_user: dict = Depends(get_current_user)):
+    """Every change in one release as compact rows (type, enablement, testing priority, AI,
+    Redwood, geography and tax signals) for the Release Explorer to filter in the browser.
+    Release-level reference data, like /api/releases: authenticated, not project-scoped.
+    See core/release_explorer.py."""
+    from core.release_explorer import get_changes
+    data = get_changes(release)
+    if data is None:
+        raise HTTPException(404, "No explorer data for that release")
+    return data
+
+
+@app.get("/api/release-explorer/{release}/changes/{change_id}")
+async def release_explorer_change(release: str, change_id: str, current_user: dict = Depends(get_current_user)):
+    """One change in full: Oracle's write-up split into sections, its screenshots, matched
+    tests from our library, and our analysis of it."""
+    from core.release_explorer import get_change
+    data = get_change(release, change_id)
+    if data is None:
+        raise HTTPException(404, "Change not found")
+    return data
+
+
+@app.get("/api/release-explorer/{release}/changes/{change_id}/images/{name}")
+async def release_explorer_image(release: str, change_id: str, name: str, current_user: dict = Depends(get_current_user)):
+    """One of Oracle's own screenshots for a change. Behind login, so the SPA fetches it with
+    its Authorization header and shows it from a blob URL (the session token never goes in a URL)."""
+    from core.release_explorer import image_path
+    path = image_path(release, change_id, name)
+    if not path:
+        raise HTTPException(404, "Image not found")
+    return FileResponse(path, media_type="image/webp", headers={"Cache-Control": "private, max-age=86400"})
+
+
+
+# ─── Event booth: Oracle 26D Release Impact page (Oracle AI World, 2026-10-25) ──
+# Public, no-login routes for static/marketing/oracle-ai-site/event-26d-impact/,
+# served at /event-26d-impact/ (see _MARKETING_ROOT_SLUGS below). See
+# docs/architecture/event-26d-impact.md for the full design, the data
+# pipeline (scripts/export_26d_event_catalogue.py), and what's still needed to
+# wire up a real CRM. The controlled vocabulary below must match the frontend's
+# own copy of it (static/marketing/oracle-ai-site/event-26d-impact/app.js) —
+# small, fixed, event-specific reference data, intentionally duplicated rather
+# than fetched, so the booth page has no extra round-trip before Step 1 renders.
+_EVENT_INDUSTRIES = {"Manufacturing", "Retail and Distribution", "Financial Services", "Healthcare",
+                     "Professional Services", "Technology", "Other"}
+_EVENT_PILLARS = {"ERP", "SCM", "HCM", "CX", "EPM", "Platform, AI Agents and Redwood"}
+# 2026-10-26: expanded from a handful of curated buckets to one entry per
+# real Oracle 26D product area (see scripts/export_26d_event_catalogue.py's
+# MODULE_MAP for the source of truth this list is hand-copied from), in
+# response to "ensure every module show up in list" — Step 3's picker no
+# longer collapses most real modules behind a generic "Other" catch-all.
+_EVENT_MODULES = {
+    # ERP
+    "Financials", "Procurement", "Risk Management (Redwood)", "Self Service Procurement",
+    "Project Management", "Manufacturing", "Risk Management (Classic)", "Resource Management",
+    "Maintenance", "Inventory Management", "E-Signatures and E-Records",
+    "Planning, Scheduling, and Forecasting", "Pricing", "Asset Acquisition, Maintenance, and Lease",
+    "Supply Chain Financial Orchestration", "AI Agent Studio", "Ledger Agent",
+    # SCM (several names overlap with ERP's own set above, intentionally — same real product area)
+    "Demand Management", "Order Management", "Common Technologies and User Experience",
+    "Product Lifecycle Management", "Supply Planning", "WMS Common", "Outbound Logistics",
+    "Inventory Operations", "Inbound Logistics", "Redwood Mobile WMS", "Sales and Operations Planning",
+    "Sourcing", "Cloud SCM Integration", "Purchasing", "Smart Operations", "Discrete Manufacturing",
+    "Quality Inspection Management", "Common Procurement", "Supplier Portal",
+    # HCM
+    "Human Resources", "Payroll", "Recruiting", "Compensation", "Learning and Development",
+    "Oracle Me Employee Experience", "Workforce Scheduling", "Time and Labor", "Help Desk",
+    "Absence Management", "Benefits", "HCM Common", "Global Human Resources",
+    "Opportunity Marketplace", "Dynamic Skills", "Employment", "Human Capital Management for Peru",
+    "Payroll for India", "Learning Administrators", "Learners", "Learning Connect", "Global Payroll",
+    "Workforce Modeling", "Workforce Directory Management", "HCM Data Loader", "HCM Extracts",
+    # CX / EPM (unverified pillars, kept for completeness)
+    "Sales", "Service and Enterprise Contracts",
+    "Planning", "Financial Consolidation and Account Reconciliation",
+    # Platform, AI Agents and Redwood (cross-cutting)
+    "Redwood UX", "Reporting and Analytics", "Applications Security",
+    # Catch-alls
+    "Other ERP changes", "Other SCM changes", "Other HCM changes",
+}
+
+
+class EventLeadRequest(BaseModel):
+    # Step 4 only asks for a work email — full_name/company stay as optional,
+    # empty-by-default columns in event_leads rather than a schema change, in
+    # case a later request wants them back.
+    full_name: str = Field(default="", max_length=200)
+    company: str = Field(default="", max_length=200)
+    work_email: str = Field(..., min_length=3, max_length=255, pattern=r".+@.+\..+")
+    industries: list = Field(default_factory=list, max_length=10)
+    pillars: list = Field(default_factory=list, max_length=10)
+    # Raised from 30 (2026-10-26): module buckets are now 1-per-real-product-area
+    # (see _EVENT_MODULES above), so a visitor selecting several pillars can
+    # legitimately pick well past the old cap.
+    modules: list = Field(default_factory=list, max_length=120)
+    consent: bool = Field(...)
+    shown_change_ids: list = Field(default_factory=list, max_length=200)
+
+    @field_validator("industries")
+    @classmethod
+    def _valid_industries(cls, v):
+        bad = set(v) - _EVENT_INDUSTRIES
+        if bad:
+            raise ValueError(f"Unknown industries: {sorted(bad)}")
+        return v
+
+    @field_validator("pillars")
+    @classmethod
+    def _valid_pillars(cls, v):
+        bad = set(v) - _EVENT_PILLARS
+        if bad:
+            raise ValueError(f"Unknown pillars: {sorted(bad)}")
+        return v
+
+    @field_validator("modules")
+    @classmethod
+    def _valid_modules(cls, v):
+        bad = set(v) - _EVENT_MODULES
+        if bad:
+            raise ValueError(f"Unknown modules: {sorted(bad)}")
+        return v
+
+
+_event_lead_times: dict = {}
+_EVENT_LEAD_RPM = 5          # per IP, spam/duplicate-tap protection, not a cost gate
+_EVENT_LEAD_DEDUP_WINDOW_S = 120
+
+
+@app.get("/api/event/26d-impact/catalogue")
+async def event_catalogue():
+    """The public 26D change catalogue for the event booth page. No login —
+    every field in it is Oracle's own published content or InfoBeans' own
+    disclosed curation; nothing internal. See core/event_catalogue.py."""
+    from core.event_catalogue import get_catalogue
+    data = get_catalogue()
+    if data is None:
+        raise HTTPException(404, "Event catalogue not built yet — run scripts/export_26d_event_catalogue.py")
+    return data
+
+
+@app.get("/api/event/26d-impact/industry-relevance")
+async def event_industry_relevance():
+    """The InfoBeans-authored industry relevance notes shown per module group."""
+    from core.event_catalogue import get_industry_relevance
+    data = get_industry_relevance()
+    if data is None:
+        raise HTTPException(404, "Industry relevance map not found")
+    return data
+
+
+@app.post("/api/event/26d-impact/leads")
+async def event_lead_capture(body: EventLeadRequest, request: Request):
+    """Store one visitor lead from the event booth page. No login — this is the
+    public lead-capture form. Real server-side validation (Pydantic above),
+    a real success-only-after-storage contract, a small per-IP rate limit, and
+    a short dedup window for an accidental double-tap of the submit button."""
+    if not body.consent:
+        raise HTTPException(400, "Consent is required before a summary can be stored")
+
+    ip = request.client.host if request.client else "unknown"
+    now = time.time()
+    recent = [t for t in _event_lead_times.get(ip, []) if t > now - 60]
+    if len(recent) >= _EVENT_LEAD_RPM:
+        raise HTTPException(429, "Too many submissions from this device — please wait a moment and try again")
+    recent.append(now)
+    _event_lead_times[ip] = recent
+
+    import hashlib
+    ip_hash = hashlib.sha256(ip.encode()).hexdigest()[:16]
+
+    from core.database import create_event_lead, find_recent_duplicate_lead
+    dup = await find_recent_duplicate_lead(body.work_email, now - _EVENT_LEAD_DEDUP_WINDOW_S)
+    if dup:
+        return {"success": True, "lead_id": dup["id"], "deduped": True}
+
+    try:
+        lead = await create_event_lead(
+            full_name=body.full_name.strip(), company=body.company.strip(),
+            work_email=body.work_email.strip().lower(), industries=body.industries,
+            pillars=body.pillars, modules=body.modules, consent=body.consent,
+            shown_change_ids=body.shown_change_ids, campaign_source="oracle-ai-world-2026",
+            ip_hash=ip_hash,
+        )
+    except Exception:
+        raise HTTPException(500, "Could not save your details — please try again")
+
+    from core.audit import audit_log, AuditEvent
+    audit_log(AuditEvent.EVENT_LEAD_CAPTURED, resource_id=body.work_email,
+              metadata={"company": body.company, "pillars": body.pillars, "modules": body.modules})
+    return {"success": True, "lead_id": lead["id"]}
+
+
+@app.get("/api/event/26d-impact/leads/export")
+async def event_leads_export(current_user: dict = Depends(require_privileged())):
+    """CSV of every captured event lead, for manual import into whatever CRM
+    InfoBeans uses — no real CRM is wired up yet, see plugins/crm/__init__.py."""
+    import csv, io
+    from core.database import get_event_leads
+    rows = await get_event_leads()
+    buf = io.StringIO()
+    w = csv.writer(buf)
+    w.writerow(["id", "full_name", "company", "work_email", "industries", "pillars", "modules",
+                "consent", "campaign_source", "created_at"])
+    for r in rows:
+        w.writerow([r["id"], r["full_name"], r["company"], r["work_email"], r["industries"],
+                    r["pillars"], r["modules"], r["consent"], r["campaign_source"], r["created_at"]])
+    return Response(content=buf.getvalue(), media_type="text/csv",
+                     headers={"Content-Disposition": "attachment; filename=event-26d-impact-leads.csv"})
 
 
 @app.get("/api/copilot/projects/{project_id}/jobs")
@@ -6149,7 +6561,7 @@ async def feature_adoption_assessment(
         raise HTTPException(404, "Not found")
     code = (release or fa.default_release() or "").strip().upper()
     try:
-        result = fa.analyze(code, project.get("modules_scope") or [], fa.load_project_profile(project_id))
+        result = fa.analyze(code, project.get("modules_scope") or [], fa.load_project_profile(project_id, project.get("name")))
     except fa.InvalidRelease as exc:
         raise HTTPException(422, str(exc))
     except fa.ReleaseNotFound as exc:
@@ -7771,7 +8183,7 @@ async def test_chat_upload(
         raise
     except Exception as exc:
         logger.error("[TestChat] Extraction failed: %s", exc)
-        raise HTTPException(500, f"Could not extract requirements: {exc}")
+        raise _server_error(500, 'Could not extract requirements from the document.')
 
     bps = requirements.get("business_processes", [])
     frs = requirements.get("functional_requirements", [])
@@ -8175,7 +8587,7 @@ async def copilot_admin_trigger_ingestion(
         return {"status": "already_running", "message": "Ingestion is already in progress"}
     except Exception as e:
         logger.error("[Copilot] Ingestion trigger error: %s", e)
-        raise HTTPException(500, f"Failed to trigger ingestion: {e}")
+        raise _server_error(500, 'Failed to trigger ingestion.')
 
 
 @app.post("/api/copilot/admin/ingest/product-docs")
@@ -8212,7 +8624,7 @@ async def copilot_ingest_product_docs(
         }
     except Exception as e:
         logger.error("[Copilot] Product docs trigger error: %s", e)
-        raise HTTPException(500, f"Failed to trigger product docs ingestion: {e}")
+        raise _server_error(500, 'Failed to trigger product docs ingestion.')
 
 
 @app.get("/api/copilot/admin/ingest/product-docs/catalog")
@@ -8227,7 +8639,7 @@ async def copilot_product_docs_catalog(current_user: dict = Depends(get_current_
             by_pillar[pillar].append({"code": code, "title": title, "product": product})
         return {"total": len(GUIDE_CATALOG), "by_pillar": by_pillar}
     except Exception as e:
-        return {"error": str(e)}
+        return _server_error_body('Could not load the catalog.')
 
 
 @app.get("/api/copilot/admin/ingest/status")
@@ -8270,7 +8682,7 @@ async def release_ingestion_trigger(
             "message": f"Oracle {oracle_release.upper()} release ingestion started in background. Check /api/release-ingestion/status for progress.",
         })
     except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
+        raise _server_error(500, 'Failed to start ingestion.')
 
 
 @app.get("/api/release-ingestion/status")
@@ -8298,7 +8710,7 @@ async def release_ingestion_status(current_user: dict = Depends(get_current_user
             "auto_ingest_releases": AUTO_INGEST_RELEASES,
         }
     except Exception as e:
-        return {"error": str(e)}
+        return _server_error_body('Could not load the catalog.')
 
 
 @app.post("/api/readiness/ingest")
@@ -8346,7 +8758,7 @@ async def readiness_ingest_trigger(
         }
     except Exception as e:
         logger.exception("Error starting readiness ingestion")
-        raise HTTPException(500, str(e))
+        raise _server_error(500, 'Failed to start readiness ingestion.')
 
 
 @app.get("/api/readiness/status")
@@ -8356,7 +8768,7 @@ async def readiness_ingest_status(current_user: dict = Depends(get_current_user)
         from core.copilot.ingestion.oracle_readiness_ingester import get_status
         return get_status()
     except Exception as e:
-        return {"error": str(e)}
+        return _server_error_body('Could not read ingestion status.')
 
 
 @app.get("/api/readiness/catalog")
@@ -8369,7 +8781,7 @@ async def readiness_catalog(current_user: dict = Depends(get_current_user)):
             by_release.setdefault(release, []).append({"pillar": pillar, "product": prod, "area": area})
         return {"total": len(_GUIDE_CATALOG), "by_release": by_release}
     except Exception as e:
-        return {"error": str(e)}
+        return _server_error_body('Could not load the catalog.')
 
 
 @app.get("/api/copilot/admin/sources")
@@ -9097,7 +9509,7 @@ async def list_plugins(current_user: dict = Depends(get_current_user)):
 async def execute_plugin(
     plugin_name: str,
     body: dict,
-    current_user: dict = Depends(get_current_user),
+    current_user: dict = Depends(require_permission(Permission.MANAGE_PLUGINS)),
 ):
     """
     Execute a plugin capability with project-scoped configuration.
@@ -9118,6 +9530,18 @@ async def execute_plugin(
 
     config  = body.get("config", {})
     payload = body.get("payload", {})
+    if not isinstance(config, dict) or not isinstance(payload, dict):
+        raise HTTPException(status_code=400, detail="config and payload must be objects")
+
+    # Every URL the plugin will call (Jira `url`, Slack `webhook_url`, …) must
+    # be a public host — this route takes them straight from the request.
+    from core.url_safety import validate_outbound_url, UnsafeURLError
+    for key, value in config.items():
+        if key.lower().endswith("url") and value:
+            try:
+                await asyncio.to_thread(validate_outbound_url, str(value), label=f"Plugin '{key}'")
+            except UnsafeURLError as e:
+                raise HTTPException(status_code=400, detail=str(e))
 
     scoped = plugin_registry.configure_for_project(plugin_name, config)
     result = await scoped.execute(cap, payload)
@@ -9129,11 +9553,28 @@ async def execute_plugin(
 
 # ── Phase 1: Knowledge Graph routes ──────────────────────────────────────────
 
+async def _kg_visible_project_ids(current_user: dict) -> Optional[list]:
+    """None = full graph (admins and the demo accounts, see
+    core/rbac.py::is_privileged_user). Otherwise the ids of the projects this
+    user can see — the KG routes then return only that tenant's knowledge plus
+    shared Oracle reference entities, never another tenant's test cases."""
+    if is_privileged_user(current_user):
+        return None
+    return [str(p["id"]) for p in await _db.get_visible_projects(current_user)]
+
+
+async def _kg_for_user(current_user: dict, project_id: str = ""):
+    from core.knowledge_graph import KnowledgeGraph
+    visible = await _kg_visible_project_ids(current_user)
+    if visible is not None and project_id and str(project_id) not in visible:
+        raise HTTPException(status_code=404, detail="Project not found.")
+    return KnowledgeGraph(visible_project_ids=visible)
+
+
 @app.get("/api/knowledge-graph/stats")
 async def kg_stats(current_user: dict = Depends(get_current_user)):
     """Graph entity and edge counts by type, plus AI-intelligence indicators."""
-    from core.knowledge_graph import KnowledgeGraph
-    stats = KnowledgeGraph().get_stats()
+    stats = (await _kg_for_user(current_user)).get_stats()
     # Attach live semantic-index status
     try:
         from core.tc_semantic_index import get_index_stats
@@ -9144,7 +9585,7 @@ async def kg_stats(current_user: dict = Depends(get_current_user)):
 
 
 @app.post("/api/knowledge-graph/reindex")
-async def kg_reindex(current_user: dict = Depends(get_current_user)):
+async def kg_reindex(current_user: dict = Depends(require_privileged())):
     """Rebuild the semantic test-case vector index from the current KG."""
     from core.tc_semantic_index import reindex_kg_test_cases
     from core.database import DB_PATH
@@ -9170,8 +9611,9 @@ async def kg_entities(
         raise HTTPException(status_code=400, detail=f"Unknown entity_type '{entity_type}'")
     # When ai_only, over-fetch then filter to AI-based test cases
     fetch_limit = limit if not ai_only else max(limit, 3000)
-    entities = KnowledgeGraph().find_entities(et, name_contains=name, limit=fetch_limit,
-                                               pillar=pillar, project_id=project_id)
+    kg = await _kg_for_user(current_user, project_id)
+    entities = kg.find_entities(et, name_contains=name, limit=fetch_limit,
+                                pillar=pillar, project_id=project_id)
     if ai_only:
         from core.tc_semantic_index import is_ai_based
         entities = [e for e in entities if is_ai_based(e.get("name", ""))][:limit]
@@ -9181,8 +9623,7 @@ async def kg_entities(
 @app.get("/api/knowledge-graph/coverage")
 async def kg_coverage(current_user: dict = Depends(get_current_user)):
     """Module-level test case coverage — powers the coverage heatmap."""
-    from core.knowledge_graph import KnowledgeGraph
-    return KnowledgeGraph().get_module_coverage()
+    return (await _kg_for_user(current_user)).get_module_coverage()
 
 
 @app.get("/api/knowledge-graph/modules/{module_name}/test-cases/download")
@@ -9249,18 +9690,24 @@ async def kg_module_tc_download(
             pass
 
     # ── Step 2: get TCs from KG ───────────────────────────────────────────────
+    # Non-admin users only get test cases owned by projects they can see.
+    visible = await _kg_visible_project_ids(current_user)
+    scope_sql, scope_params = "", []
+    if visible is not None:
+        scope_sql = f" AND tc.project_id IN ({','.join('?' * len(visible)) or 'NULL'})"
+        scope_params = list(visible)
     conn = _sq.connect(str(DB_PATH))
     conn.row_factory = _sq.Row
-    rows = conn.execute("""
+    rows = conn.execute(f"""
         SELECT tc.name, tc.props_json
         FROM kg_entities tc
         JOIN kg_edges e ON e.from_id = tc.id
             AND e.relation IN ('TESTS', 'belongs_to', 'BELONGS_TO')
         JOIN kg_entities m ON m.id = e.to_id
             AND m.type = 'module' AND m.name = ?
-        WHERE tc.type = 'test_case'
+        WHERE tc.type = 'test_case'{scope_sql}
         ORDER BY tc.name
-    """, (module_name,)).fetchall()
+    """, (module_name, *scope_params)).fetchall()
     conn.close()
 
     # ── Step 3: merge KG rows with KB steps ──────────────────────────────────
@@ -9549,8 +9996,7 @@ async def kg_impact(
     current_user: dict = Depends(get_current_user),
 ):
     """Return test cases at risk from changes in a given release and module."""
-    from core.knowledge_graph import KnowledgeGraph
-    return KnowledgeGraph().impact_propagation(release=release, module_name=module)
+    return (await _kg_for_user(current_user)).impact_propagation(release=release, module_name=module)
 
 
 # ── Phase 1: Evaluation Engine routes ─────────────────────────────────────────
@@ -10477,16 +10923,22 @@ async def scenario_coverage_analysis(
 
     # ── Load all KG test cases ─────────────────────────────────────────────────
     from core.database import DB_PATH
+    # Non-admin users are matched only against their own projects' test cases.
+    visible = await _kg_visible_project_ids(current_user)
+    scope_sql, scope_params = "", []
+    if visible is not None:
+        scope_sql = f" AND tc.project_id IN ({','.join('?' * len(visible)) or 'NULL'})"
+        scope_params = list(visible)
     conn = _sq.connect(str(DB_PATH))
     conn.row_factory = _sq.Row
-    sql = """
+    sql = f"""
         SELECT tc.name, tc.props_json, m.name as module
         FROM kg_entities tc
         LEFT JOIN kg_edges e  ON e.from_id = tc.id AND e.relation IN ('TESTS','belongs_to','BELONGS_TO')
         LEFT JOIN kg_entities m ON m.id = e.to_id AND m.type = 'module'
-        WHERE tc.type = 'test_case'
+        WHERE tc.type = 'test_case'{scope_sql}
     """
-    rows = conn.execute(sql).fetchall()
+    rows = conn.execute(sql, scope_params).fetchall()
     conn.close()
 
     all_tcs = []
@@ -10748,10 +11200,9 @@ async def kb_approve(
     """Approve a queued entry — promotes it into the live KB (KG seed, index,
     embeddings). body.approved_tc_names (list) approves a subset of cases.
     Requires project_admin+."""
-    from core.rbac import Permission, has_permission
     from core.knowledge_base import KnowledgeBase
-    if not has_permission(current_user, Permission.APPROVE_KB):
-        raise HTTPException(status_code=403, detail="Insufficient permissions")
+    if not is_privileged_user(current_user):
+        raise HTTPException(status_code=403, detail="This action is restricted to platform administrators.")
     ok = KnowledgeBase().approve_entry(
         kb_id, reviewer_id=current_user["id"],
         notes=body.get("notes", "") if body else "",
@@ -10769,10 +11220,9 @@ async def kb_reject(
     current_user: dict = Depends(get_current_user),
 ):
     """Reject a KB entry. Requires project_admin+."""
-    from core.rbac import Permission, has_permission
     from core.knowledge_base import KnowledgeBase
-    if not has_permission(current_user, Permission.APPROVE_KB):
-        raise HTTPException(status_code=403, detail="Insufficient permissions")
+    if not is_privileged_user(current_user):
+        raise HTTPException(status_code=403, detail="This action is restricted to platform administrators.")
     ok = KnowledgeBase().reject_entry(
         kb_id, reviewer_id=current_user["id"],
         reason=body.get("reason", "") if body else "",
@@ -11188,9 +11638,8 @@ async def coverage_heatmap(
     Returns tc_count, coverage_level (strong/partial/gap) per module.
     Merges KG data with the canonical 51-module list.
     """
-    from core.knowledge_graph import KnowledgeGraph
-
-    kg_coverage = {m["name"]: m for m in KnowledgeGraph().get_module_coverage(project_id)}
+    kg = await _kg_for_user(current_user, project_id)
+    kg_coverage = {m["name"]: m for m in kg.get_module_coverage(project_id)}
 
     # Load canonical module list from oracle_modules.json
     # The file may be a list [{name, pillar, ...}] or a dict {pillar_name: {...}, ...}
@@ -11466,7 +11915,7 @@ async def mesh_status(current_user: dict = Depends(get_current_user)):
 @app.post("/api/agents/mesh/dispatch")
 async def mesh_dispatch(
     body: dict,
-    current_user: dict = Depends(get_current_user),
+    current_user: dict = Depends(require_privileged()),
 ):
     """
     Dispatch a message to the agent mesh.
@@ -11601,16 +12050,21 @@ async def serve_oracle_ai_site(full_path: str = ""):
     """
     from fastapi.responses import FileResponse
 
-    root = static_dir / "marketing" / "oracle-ai-site"
+    root = (static_dir / "marketing" / "oracle-ai-site").resolve()
     rel_path = full_path.strip("/")
-    target = (root / rel_path) if rel_path else root
+    # Resolve BEFORE the containment check: a plain relative_to() on the
+    # unresolved path accepted "../../../.env" (pathlib keeps ".." segments
+    # verbatim), letting an unauthenticated caller read any file the process
+    # could, including .env, data/.fernet_key and data/portal.db.
+    try:
+        target = (root / rel_path).resolve() if rel_path else root
+    except (OSError, RuntimeError, ValueError):
+        return Response(status_code=404)
 
     if target.is_dir():
         target = target / "index.html"
 
-    try:
-        target.relative_to(root)
-    except ValueError:
+    if target != root and root not in target.parents:
         return Response(status_code=404)
 
     if not target.exists() or not target.is_file():
@@ -11634,7 +12088,8 @@ async def serve_oracle_ai_site(full_path: str = ""):
 _MARKETING_ROOT_SLUGS = frozenset({
     "approach", "case-studies", "comparison", "contact", "fdd-generation",
     "implementation", "implementation-testing", "release-advisory",
-    "release-validation", "roi-analysis", "security",
+    "release-validation", "roi-analysis", "security", "sitemap",
+    "event-26d-impact",  # Oracle AI World 2026-10-25 booth page — QR code points here
 })
 
 
@@ -11648,6 +12103,15 @@ async def serve_marketing_root_page(slug: str):
 @app.get("/assets/{full_path:path}", include_in_schema=False)
 async def serve_marketing_root_assets(full_path: str):
     return await serve_oracle_ai_site(f"assets/{full_path}")
+
+
+@app.get("/event-26d-impact/{full_path:path}", include_in_schema=False)
+async def serve_event_26d_impact_assets(full_path: str):
+    """The event booth page's own JS/CSS/privacy-notice files, referenced with
+    plain relative paths from its index.html (app.js, event.css, privacy.html)
+    — same pattern as serve_marketing_root_assets above, needed because
+    serve_marketing_root_page only matches the bare /{slug}/ request itself."""
+    return await serve_oracle_ai_site(f"event-26d-impact/{full_path}")
 
 
 if static_dir.exists():
@@ -11668,16 +12132,7 @@ if __name__ == "__main__":
     print(f"  Portal:    http://localhost:{_port}")
     print(f"  API Docs:  http://localhost:{_port}/docs")
     print("=" * 60 + "\n")
-    uvicorn.run("app:app", host="0.0.0.0", port=_port, reload=False)
-
-# Test commit for CI/CD pipeline verification - 2026-09-17 12:54:22
-
-# Fresh pipeline test after runner restart - 13:03:50
-
-# Pipeline test 13:35:33
-
-# Cleanup test 13:43:21
-
-# GIT_CLONE_PATH fix test 13:53:43
-
-# Final timeout test 14:02:42
+    # HOST env var (default 0.0.0.0, unchanged): set HOST=127.0.0.1 on a
+    # machine where the portal should only be reachable locally or through a
+    # reverse proxy.
+    uvicorn.run("app:app", host=os.environ.get("HOST", "0.0.0.0"), port=_port, reload=False)

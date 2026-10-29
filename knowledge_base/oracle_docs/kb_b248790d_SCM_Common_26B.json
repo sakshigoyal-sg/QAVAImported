@@ -1,0 +1,34 @@
+{
+  "kb_id": "b248790d-8989-4974-b1c1-62c054eb0c8d",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T23:26:10.607597+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T23:26:10.607597+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "SCM Common",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "fammi",
+    "guide_title": "Getting Started with Manufacturing and Supply Chain Implementation",
+    "chapter_title": "Associate Profit Center Business Units with the Inventory Organization",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fammi/associate-profit-center-business-units-with-the-inventory.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "fammi",
+    "oracle_docs",
+    "scm",
+    "scm common"
+  ],
+  "content": "Oracle SCM \u2014 SCM Common: Getting Started with Manufacturing and Supply Chain Implementation. Chapter: Associate Profit Center Business Units with the Inventory Organization. Sections: . You must associate a profit center business unit with the inventory organization that you created. The profit center business unit is used as a search parameter when implementing Oracle Cost Management. The steps to associate a profit center business unit\nare: On the Setup and Maintenance work\narea, select the Manufacturing and Supply Chain Materials Management\noffering, if it isn't already selected. Click Setup . On the Setup: Manufacturing and\nSupply Chain Materials Management page, select the Facilities functional\narea. In the Facilities region, click\nthe Manage Inventory Organizations task. On the Manage Inventory Organizations\npage, search for the Inventory Organization that you created. Click the Edit pencil icon in the Search Results region. If the Profit Center Business Unit field is blank, click Cancel and go to the Assign Business Unit Business Function task and ensure that the Below legal entity checkbox is selected. Click Next and click Save and Close. Click Done.",
+  "chapter_title": "Associate Profit Center Business Units with the Inventory Organization",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fammi/associate-profit-center-business-units-with-the-inventory.html",
+  "guide_title": "Getting Started with Manufacturing and Supply Chain Implementation",
+  "product": "SCM Common",
+  "pillar": "SCM"
+}

@@ -1,0 +1,34 @@
+{
+  "kb_id": "32f4e0e0-3b0e-4c92-beed-7952fee4eabb",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T23:04:12.540144+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T23:04:12.540144+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Payroll",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faagp",
+    "guide_title": "Administering Global Payroll",
+    "chapter_title": "Effective Date on Professional Payroll Pages",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faagp/effective-date-on-professional-payroll-pages.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faagp",
+    "hcm",
+    "oracle_docs",
+    "payroll"
+  ],
+  "content": "Oracle HCM \u2014 Payroll: Administering Global Payroll. Chapter: Effective Date on Professional Payroll Pages. Sections: . An Effective Date field is displayed on these professional payroll pages: Payslip Person Results Third-Party Person Payment Methods View Process Information Groups The effective date gives a date context to the data you are viewing on the page. The effective date is the same as the date you enter on the Advanced Person Search page. If you don't enter a date on the Advanced Person Search page, the effective date defaults to today\u2019s date. Use the Effective Date field to view information on a page as of a specific date. For example, if you have selected a date of 27, October 2022 and chosen to view Last 3 Months payslips, you can view your payslips for prior three months. For payslips, the effective as of date is editable, and you can enter a different date. However for the other three pages, the effective as of date, is read-only and appears on the top right hand side of the page.",
+  "chapter_title": "Effective Date on Professional Payroll Pages",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faagp/effective-date-on-professional-payroll-pages.html",
+  "guide_title": "Administering Global Payroll",
+  "product": "Payroll",
+  "pillar": "HCM"
+}

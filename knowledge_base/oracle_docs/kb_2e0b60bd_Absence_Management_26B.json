@@ -1,0 +1,34 @@
+{
+  "kb_id": "2e0b60bd-e874-4e7a-85f2-d871e9ad3a7f",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T23:00:08.701917+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T23:00:08.701917+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Absence Management",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faiam",
+    "guide_title": "Implementing Absence Management",
+    "chapter_title": "Absence Management Integrations",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faiam/absence-management-integrations.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "absence management",
+    "chapter",
+    "faiam",
+    "hcm",
+    "oracle_docs"
+  ],
+  "content": "Oracle HCM \u2014 Absence Management: Implementing Absence Management. Chapter: Absence Management Integrations. Sections: . Here's a diagram that shows you which features originating from other products are used in Absence Management. The diagram also shows which Absence Management features are used elsewhere. Products that require a separate license are indicated accordingly. Here's a table that explains the connections used in the diagram. Feature Description Integration License Required HCM Extracts Extract past and future absences and open-ended absences, in various formats. Integrates out of Absence Management No HCM Data Loader Load en masse absence plans, absence entries, and balances. Integrates into Absence Management No Eligibility profiles Add eligibility profiles to determine whether a person qualifies for enrollment in an absence plan. Integrates into Absence Management Yes Rate definitions Use a rate definition to determine the rate of a single unit of absence for payment during an absence period. Integrates into Absence Management Yes Payroll elements Define elements to calculate and process absence payments. Integrates both ways Yes Calendar Absence entries display on calendar and work schedules. Integrates out of Absence Management Yes Time cards Add absence entries in time cards. Integrates out of Absence Management Yes Fast Formulas Use formulas to define special absence management rules and calculations. Integrates out of Absence Management Yes",
+  "chapter_title": "Absence Management Integrations",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faiam/absence-management-integrations.html",
+  "guide_title": "Implementing Absence Management",
+  "product": "Absence Management",
+  "pillar": "HCM"
+}

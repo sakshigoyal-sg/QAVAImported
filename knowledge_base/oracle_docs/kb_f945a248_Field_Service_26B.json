@@ -1,0 +1,34 @@
+{
+  "kb_id": "f945a248-6930-47c7-b494-1cefed9d8842",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T23:36:37.400635+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T23:36:37.400635+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Field Service",
+    "oracle_release": "26B",
+    "pillar": "CX",
+    "guide_code": "faadu",
+    "guide_title": "Administering Oracle Fusion Field Service",
+    "chapter_title": "Update Shape Properties",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/field-service/faadu/t-updateShapeProperties.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "cx",
+    "faadu",
+    "field service",
+    "oracle_docs"
+  ],
+  "content": "Oracle CX \u2014 Field Service: Administering Oracle Fusion Field Service. Chapter: Update Shape Properties. Sections: . After you upload a shape, you can modify its properties such as visibility on the Map hint. Click Configuration . In the General section, click Business Rules . In the Map layers section, click the\nstack icon next to layer that you want to modify and click Modify . The Edit map layer dialog opens and\ndisplays the information in the Layer info and Shapes sections. The information in the Shapes section depends on the way in which you have uploaded the shape. Select a title for the shape in the Shape title column drop-down list. This title is displayed for the shape on the Map view. Click Shape Hint Button and select a plug-in or custom form. The name of the plug-in or custom form that you select here is displayed as a button (link) in the custom map layer hint. When a user clicks the link, the plug-in or form opens. To delete a plug-in or a custom form that is configured for a custom map layer, you must clear 'Shape hint button' field. To send parameters to the plug-in or custom form, specify the values in the Plugin/Form Field column in the Shape Hint table. This maps the fields in the shape file to the parameters in the plug-in or custom form. For plug-ins, the parameters are sent as additional parameters within the 'openParams' section. For custom forms, the fields are populated based on the specified names. To send the coordinates of the point where the user clicked on the map to the plug-in or custom form, specify the corresponding parameters in Plugin/Form Field column. Fill up these fields in the Shape hint columns section: Field Description Visible on hint Select the check box if you want to display the property in the hint on the Map view. Latitude and Longitude Enter the name for Latitude and Longitude in your plug-in or custom form. These fields capture the coordinates of the point where the user clicked on the map. Source Asset property as defined in the shape file. Label Enter a meaningful name for the property in the hint. Plugin/Form Field Enter the name of the property that maps to the corresponding source field. This column is visible only when you select 'Shape hint button'. The parameter that you specify in this column is sent to the configured plug-in or form upon opening. Click Submit and then click Save on Business Rules . The changes are saved.",
+  "chapter_title": "Update Shape Properties",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/field-service/faadu/t-updateShapeProperties.html",
+  "guide_title": "Administering Oracle Fusion Field Service",
+  "product": "Field Service",
+  "pillar": "CX"
+}

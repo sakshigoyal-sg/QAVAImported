@@ -1,0 +1,37 @@
+{
+  "kb_id": "817ea313-34f2-4c31-9cc1-045d3c511599",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T23:27:59.394990+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T23:27:59.394990+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Project Costing",
+    "oracle_release": "26B",
+    "pillar": "Projects",
+    "guide_code": "oapjc",
+    "guide_title": "Using Project Costing",
+    "chapter_title": "How Time and Labor Works with Project Costing",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/oapjc/how-time-and-labor-works-with-project-costing.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "oapjc",
+    "oracle_docs",
+    "project costing",
+    "projects",
+    "scheduling project cost import",
+    "using project costing",
+    "using time and labor"
+  ],
+  "content": "Oracle Projects \u2014 Project Costing: Using Project Costing. Chapter: How Time and Labor Works with Project Costing. Sections: Using Time and Labor, Using Project Costing, Scheduling Project Cost Import, Specifying Notification Details, Importing Costs: Considerations. The integration between Time and Labor and\nProject Costing allows project managers and accountants to manage\ntime cards for employees and contingent workers. Employees and contingent workers can view and update the time cards that they create. Based on the setup, a time card either displays all projects in the time reporter's business unit or only those projects on which the time reporter is a team member. Project managers review and approve time card entries created for their projects. Project accountants import the time cards into Project Costing for costing, accounting, analysis (including reviewing actual effort against planned effort), and potentially billing. The following figure provides an overview of how time cards are created and approved in Time and Labor. It also illustrates how approved time cards are validated and imported into Project Costing. Once these costs are imported, project accountants can adjust them if required. Using Time and Labor Employees and contingent workers report project-related time in the Time work area. They account for their worked hours by selecting one or more projects, tasks, and expenditure types. Project managers approve the time cards submitted for their projects. Here are a few considerations that you must keep in mind while entering time card details: The application validates time cards before allowing the user to submit them. It then sends submitted time cards to project managers for approval. Your organization may have opted to validate time cards once you save them instead of only upon submission. When the Project time card field filters projects based on team membership, then only those projects on which the time reporter has been assigned as a team member will appear. Using Project Costing Project accountants use the Import Costs process to validate and import approved time cards into Project Costing. To import time cards into Project Costing: Navigate to Projects > Costs and click Import Costs in the Process section of the tasks drawer. The Import Costs page appears. Click Process Options to manage options associated with project cost related details, such as language, territory, number, time, and date format, and currency. Select Notify me when this process ends to be notified once the import process completes, regardless of whether the process succeeded. Provide additional information associated with the import process in the Submission Notes field. Select the Business Unit associated with the costs that you want to import. Leave the Process Mode as Importing and Processing Transactions and the Transaction Status as Not previously imported . Select Oracle Fusion Time and Labor as the Transaction Source . Optionally, select Time Card in the Document field. Optionally, search and select the Expenditure Batch that you want to use to import time cards. Enter the From Project Number and To Project Number values if you want to transfer these time cards from one project to another. Use the Process T",
+  "chapter_title": "How Time and Labor Works with Project Costing",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/oapjc/how-time-and-labor-works-with-project-costing.html",
+  "guide_title": "Using Project Costing",
+  "product": "Project Costing",
+  "pillar": "Projects"
+}

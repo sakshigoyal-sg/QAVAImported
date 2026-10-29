@@ -1,0 +1,37 @@
+{
+  "kb_id": "9d8d9c9c-6b0e-448b-9e81-62b147d95248",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T22:53:01.539315+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T22:53:01.539315+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Payables",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "fappp",
+    "guide_title": "Using Payables Invoice to Pay",
+    "chapter_title": "How Payables Standard Invoice Import Data Is Processed",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/fappp/how-payables-standard-invoice-import-data-is-processed.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "correcting payables invoice import errors",
+    "fappp",
+    "financials",
+    "how payables standard invoices are imported",
+    "oracle_docs",
+    "payables",
+    "settings that affect import payables invoices"
+  ],
+  "content": "Oracle Financials \u2014 Payables: Using Payables Invoice to Pay. Chapter: How Payables Standard Invoice Import Data Is Processed. Sections: Settings That Affect Import Payables Invoices, How Payables Standard Invoices Are Imported, Correcting Payables Invoice Import Errors, Tips and Considerations, Overriding System-Generated Default\nValues. Use the FBDI template for Import Payables\nInvoices process to create invoices from invoice records in the Oracle\nFusion Payables open interface tables. After the import is complete,\nyou can search for the invoices in Payables and validate them. Note: You can load data to interface tables using predefined templates and the Load Interface File for Import scheduled process. Both are part of the External Data Integration Services for Oracle Cloud. For more information about file-based data import, see the File-Based Data Import guide for your cloud services. To access the template, complete the following steps: Navigate to the File-Based Data Import for Oracle Financials Cloud guide. In the Table of Contents, click File-Based Data Imports. Click Payables Standard Invoice Import. In the File Links section, click the link to the XLSM template (XLSM template: PayablesStandardInvoiceImportTemplate.xlsm). Follow these guidelines when preparing your data\nin the worksheet: Enter the required information for each column. See the tool tips on each column header for detailed instructions. Don't change the order of the columns in the template. Changing the order of the columns will cause the load process to fail. You can hide or skip the columns you don't use, but don't delete them. Deleting columns causes the load process to fail. Settings That Affect Import Payables Invoices This table describes the parameters for submitting\nthe import invoices process. Parameter Description Business unit Specify the business unit. Ledger Specify the ledger. Source Select the source for the invoices for import. Select the External parameter when importing the invoices. Import Set To limit the import to invoices with a particular import set in the Payables open interface tables, you can specify the set. You can import data for the same source by specifying a unique import set for each request. This reduces the import processing time. The process imports the data with the source and group combination that you specify. Invoice Group Specify the name of an invoice group. If you're importing invoice records for the Spreadsheet source, enter the Spreadsheet invoice group name. Hold To apply a hold to all imported invoices, specify the hold name. Hold Reason Edit or accept the invoice hold reason description. Accounting Date Specify an accounting date. The import process assigns this date to any invoice in the batch that doesn't already have an accounting date at the line or header level. If you don't enter a date here, or at the invoice header or line, then import uses the accounting date basis to assign the date. Note: You can set the Accounting Date Basis option on the Manage Invoice Options page. Purge Select whether to delete all successfully imported invoice records that match the business unit, source, and import set, from the interface tables. Successful records are always purged based on business unit, source, and import set. If the three parameters match, records that were",
+  "chapter_title": "How Payables Standard Invoice Import Data Is Processed",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/fappp/how-payables-standard-invoice-import-data-is-processed.html",
+  "guide_title": "Using Payables Invoice to Pay",
+  "product": "Payables",
+  "pillar": "Financials"
+}

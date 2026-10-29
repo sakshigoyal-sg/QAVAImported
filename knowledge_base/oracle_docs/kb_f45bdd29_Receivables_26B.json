@@ -1,0 +1,37 @@
+{
+  "kb_id": "f45bdd29-9e2a-483e-9599-cad523401206",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T22:55:52.812914+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T22:55:52.812914+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Receivables",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "fairp",
+    "guide_title": "Implementing Receivables Credit to Cash",
+    "chapter_title": "Examples of Using Each AutoCash Rule",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/fairp/examples-of-using-each-autocash-rule.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "clear past due invoices",
+    "clear the account",
+    "fairp",
+    "financials",
+    "match payment with invoice",
+    "oracle_docs",
+    "receivables"
+  ],
+  "content": "Oracle Financials \u2014 Receivables: Implementing Receivables Credit to Cash. Chapter: Examples of Using Each AutoCash Rule. Sections: Match Payment with Invoice, Clear the Account, Clear Past Due Invoices, Clear Past Due Invoices Grouped by Payment Terms, Apply to the Oldest Invoice First. You create an AutoCash rule set from a combination\nof the six AutoCash rules. You enter the rules in the order in which\nyou want to use them to apply a receipt to an open debit item. The AutoCash rules are: Match Payment with Invoice Clear the Account Clear Past Due Invoices Clear Past Due Invoices Grouped by\nPayment Terms Apply to the Oldest Invoice First Combo Rule When you apply a receipt, Receivables uses the first\nrule in the AutoCash rule set. If the first rule in the set doesn't\nfind a match, Receivables uses the next rule in the sequence, and\nso on until it can apply the receipt. These examples illustrate how each rule applies receipts\nto transactions and updates customer balances. Match Payment with Invoice The Match Payment with Invoice rule applies a receipt\nto a single invoice, debit memo, or chargeback only if the receipt\namount exactly matches the amount of the debit item. If more than\none debit item has an open amount that matches the receipt amount,\nReceivables applies the receipt to the item with the earliest due\ndate. If more than one debit item has the same amount and due date,\nReceivables applies the receipt to the item with the lowest payment\nschedule ID number (internal identifier). Receivables uses the values specified for the AutoCash\nrule set open balance calculation and the number of discount grace\ndays assigned to the customer profile to determine the remaining amount\ndue on the debit item. The rule ignores the value of the Apply partial receipts option. For example, consider the following scenario: Item/Option Value Discounts Earned Only Late Charges No Receipt $1800 Receipt Date 14-JAN-03 Discount Grace Days 5 The invoice details are: Invoice Number Invoice Amount Discount Payment Terms Invoice Date Due Date 600 $2000 $20 10% 10/Net 30 01-JAN-03 30-JAN-03 The payment terms assigned to this invoice include\na 10% discount if the invoice is paid within 10 days, and the open\nbalance calculation on the AutoCash rule set allows for earned discounts.\nEven though the invoice is paid after the 10 day period, Receivables\nadds the 5 discount grace days, making this invoice eligible for a\n10% discount. The remaining amount due on the invoice on January\n14 is $1800. Since the remaining amount due matches the receipt amount,\nthe receipt is applied. If there had been no discount grace days,\nReceivables couldn't apply the receipt because the remaining amount\nof the invoice would be $2000. Clear the Account The Clear the Account rule applies a receipt only\nif the receipt amount exactly matches the customer open balance. Receivables\nincludes all open debit and credit items when calculating the customer\nopen balance. Open credit items include credit memos, on-account credits,\nand on-account and unapplied cash. The rule ignores the value of the Apply partial receipts option. The Clear the Account rule uses the following equation\nto calculate the open balance for each debit item: Open Balance = Original Balance + Late Charges - Discount R",
+  "chapter_title": "Examples of Using Each AutoCash Rule",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/fairp/examples-of-using-each-autocash-rule.html",
+  "guide_title": "Implementing Receivables Credit to Cash",
+  "product": "Receivables",
+  "pillar": "Financials"
+}

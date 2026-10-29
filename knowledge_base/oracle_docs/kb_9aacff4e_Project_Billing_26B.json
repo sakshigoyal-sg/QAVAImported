@@ -1,0 +1,37 @@
+{
+  "kb_id": "9aacff4e-df4f-498e-91c5-52bab18922f1",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T23:28:04.719424+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T23:28:04.719424+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Project Billing",
+    "oracle_release": "26B",
+    "pillar": "Projects",
+    "guide_code": "oapjb",
+    "guide_title": "Using Project Revenue and Billing",
+    "chapter_title": "Contract Actions and Status Changes",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/oapjb/contract-actions-and-status-changes.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "contract actions",
+    "contract flow from draft to approval to acceptance",
+    "contract statuses",
+    "oapjb",
+    "oracle_docs",
+    "project billing",
+    "projects"
+  ],
+  "content": "Oracle Projects \u2014 Project Billing: Using Project Revenue and Billing. Chapter: Contract Actions and Status Changes. Sections: Contract Actions, Contract Statuses, Contract Flow from Draft to Approval to Acceptance, Contract Amendment, Contract Delete, and Contract Hold Flows. A contract typically moves through various states throughout its life cycle, from initial drafting to negotiation to active management and eventually to contract closeout. A contract status indicates where a contract is in its life cycle, and also determines what actions and operations are permitted for the contract. Contract Actions Some actions available for a contract have no effect on the status of the contract. These actions are: Preview : Displays contract with terms and conditions in the PDF format. Note: The PDF generated from the Preview action only supports the portrait layout. The application truncates the tables sourced from Microsoft Word that created in the landscape layout when you generate the PDF preview. Validate : Displays errors and warnings, if any. Duplicate : Creates a new contract in Draft status with a new number for which you can select to retain dates, primary and other party information, contract terms, notes, and contract line information from the original contract. Save as Contract Template : Creates a new contract template in Draft status with the same attributes as that of the contract. Delete : Removes the contract. Edit Contract in Wizard : Enables you to use the Wizard to upload documents and enter contract details such as contract terms template, variable values, and answers to questions before approving and signing the contract. This action is therefore available only in Draft and Under Amendment contracts. Autocreate Fulfillment Lines : Creates fulfillment lines for buy intent contracts. Track Completion : For sell intent contracts with lines, tracks percent complete for the project at line level. Contract Statuses Contract statuses are predefined and you can't define new statuses. However, you can define user statuses and their transitions and use them, for example, to pass the contract from one team to another for review before submitting the contract for approval. The following table describes the available contract statuses and lists those permitted actions for each status that cause a change in contract status: Status Description Available Actions and Resulting Statuses Draft The initial status of a contract Cancel Resulting status: Canceled Submit for Approval Resulting status: Pending approval Create New Version Resulting status: Draft When a contract is in Draft status and a new version of it is created, this new version will also be in Draft status. Note: When you try to activate a renewed Contract that's in 'Draft' status, the application checks if all the components of the contract are valid. If there's an inactive asset, you can't activate the contract. In such cases, delete the invalid asset from the renewed Draft Contract or set the Asset line Status as 'Cancel' and proceed. Another option is to remove the end date of the asset and activate the contract. Canceled The status of a contract changes to Canceled when the draft is canceled. There is no action available that changes the status of the c",
+  "chapter_title": "Contract Actions and Status Changes",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/oapjb/contract-actions-and-status-changes.html",
+  "guide_title": "Using Project Revenue and Billing",
+  "product": "Project Billing",
+  "pillar": "Projects"
+}

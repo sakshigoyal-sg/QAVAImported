@@ -1,0 +1,34 @@
+{
+  "kb_id": "9a4f2dc9-f3e5-4069-85a9-cf92638814f0",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T23:13:07.961991+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T23:13:07.961991+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Succession Planning",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "fatrs",
+    "guide_title": "Implementing Talent Review and Succession Management",
+    "chapter_title": "Ingestion Steps for AI Apps Features",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/fatrs/complete-ingestion-steps.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "fatrs",
+    "hcm",
+    "oracle_docs",
+    "succession planning"
+  ],
+  "content": "Oracle HCM \u2014 Succession Planning: Implementing Talent Review and Succession Management. Chapter: Ingestion Steps for AI Apps Features. Sections: . These steps apply to all Oracle AI Apps features except time to hire, and are meant for the implementation user. Important: You must complete these steps to make sure that all the AI features work as expected. These scheduled processes extract data from your Oracle HCM and transfer the data to the connected AI Apps environment. This data will then be processed by machine learning pipelines to build custom machine learning models. See the table in the topic Welcome to Oracle AI Apps for Talent Management to understand the AI application to activate and the processes for data ingestion. Here are a few things to keep in mind: These steps are required for all the AI features except time to hire. You must not proceed further unless you completed the steps outlined in the previous sections. You must set the ORA_HRT_AI_SKILLS_ASSISTANT profile option and/or the ORA_HRD_AI_BEST_ROLES profile option to Yes to integrate with AI Apps. Sign into your Oracle HCM application and navigate to the Setup and Maintenance work area. Search for and click Manage Administrator Profile Values . Search for and select the profile option ORA_HRT_AI_SKILLS_ASSISTANT or ORA_HRD_AI_BEST_ROLES . In the Profile Values section, make sure that the Profile Level is set to Site . Set the Profile Value field to Yes . Click Save and Close . If you're following these steps in a nonproduction environment, set the jobs to run just once. If you're setting this up in a production environment, you must set up a recurring schedule. Oracle recommends that you run these scheduled processes once a week initially and then decide if you need to do it more often. For example, you might need to do it more often if you've a significant hiring cycle, if you revised competencies, and so on. The first execution of these scheduled processes will take significantly longer because the scheduled process will try to extract historical data. Subsequent runs will be faster because the process extracts only incremental changes since the last run. After the scheduled processes complete, anonymized data from HCM Cloud will have been exported to the AI cloud service. Processing of this data will begin automatically and is expected to take about 8-12 hours to complete, depending on the volume of data. You can expect to start seeing recommendations after this process completes. If AI Talent Best Match is already activated and you\u2019re now activating Dynamic Skills, these scheduled processes might already be running in your environment. You might not need to run the processes again.",
+  "chapter_title": "Ingestion Steps for AI Apps Features",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/fatrs/complete-ingestion-steps.html",
+  "guide_title": "Implementing Talent Review and Succession Management",
+  "product": "Succession Planning",
+  "pillar": "HCM"
+}

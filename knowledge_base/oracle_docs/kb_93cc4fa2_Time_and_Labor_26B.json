@@ -1,0 +1,34 @@
+{
+  "kb_id": "93cc4fa2-7805-4aff-8e13-c8d0586d02d9",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T23:04:54.208570+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T23:04:54.208570+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Time and Labor",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "fautl",
+    "guide_title": "Using Time and Labor",
+    "chapter_title": "Time Cards Templates",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/fautl/time-cards-templates.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "fautl",
+    "hcm",
+    "oracle_docs",
+    "time and labor"
+  ],
+  "content": "Oracle HCM \u2014 Time and Labor: Using Time and Labor. Chapter: Time Cards Templates. Sections: . You can save up to 6 time cards with only time entry attribute, such as Time Type or Project, Task or Expenditure as templates. Or save them with complete entries that include start and stop times and quantities. Then you can apply the templates when creating and editing time cards with the same assignment and layout set as the template. Use the Actions > Save as Template menu option. As soon as you have at least 1 template, you see the Apply Template action above the time card grid. When you apply a template, it's appended to the time card starting at the next blank row. Templates won't overwrite any existing entries on the time card. Because templates are appended, you can apply multiple templates to a single time card. To edit templates, you need to overwrite the existing template. Set up the current time card the way the template should be. Then save the time card as a template by selecting an existing template name. Currently, you can't rename templates. So consider naming templates in a way that's still meaningful if you overwrite them. For example, you could name a template Current Working Projects or Current. Any on-call entries, comments, holidays, and absences aren't saved in the template because they're unique to that time card period. You won't have to manually delete these comments and entries from any time cards you apply the template to. Only you have access to your templates. Your line manager and any time and labor managers accessing your time cards don't have access to your templates.",
+  "chapter_title": "Time Cards Templates",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/fautl/time-cards-templates.html",
+  "guide_title": "Using Time and Labor",
+  "product": "Time and Labor",
+  "pillar": "HCM"
+}

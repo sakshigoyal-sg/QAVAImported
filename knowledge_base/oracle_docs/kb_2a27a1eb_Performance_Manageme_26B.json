@@ -1,0 +1,36 @@
+{
+  "kb_id": "2a27a1eb-4025-456c-9202-b776621ac4c8",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T23:08:59.681794+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T23:08:59.681794+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Performance Management",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faupm",
+    "guide_title": "Using Performance Management",
+    "chapter_title": "Options for Navigating in Performance",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faupm/options-for-navigating-in-performance.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faupm",
+    "hcm",
+    "oracle_docs",
+    "performance management",
+    "performance pages",
+    "setup and maintenance"
+  ],
+  "content": "Oracle HCM \u2014 Performance Management: Using Performance Management. Chapter: Options for Navigating in Performance. Sections: Setup and Maintenance, Performance Pages. This topic explains the different ways to\nnavigate to the same page and how we refer to pages and areas in Performance. Setup and Maintenance Did you know that you can use either the Setup and\nMaintenance work area or the Setup Maintenance area under My Client\nGroups to access the same pages? This guide refers to the Setup and\nMaintenance work area and it's up to you which way you access the\npage it's referring to. For example, you can reach the Performance\nTemplate page in both of these ways: My Client Groups > Performance > Setup Maintenance On the toolbar, click the arrow\nby Initials or user image to open the Settings\nand Actions menu. In the Administration area, click Setup and Maintenance . Click the arrow by\nthe Setup menu and scroll to Workforce Development . In the left part\nof the UI, click Worker Performance . Then on the right area of the UI, click Performance Template . Performance Pages This guide refers to Performance pages as a grouping\nto describe all the pages a user can access. For example: An employee selects the Performance\ntab to see their Performance spotlight page. A manager accesses the Performance\nOverview and Evaluate Performance pages. An HR specialist accesses all pages\nunder My Client Groups.",
+  "chapter_title": "Options for Navigating in Performance",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faupm/options-for-navigating-in-performance.html",
+  "guide_title": "Using Performance Management",
+  "product": "Performance Management",
+  "pillar": "HCM"
+}

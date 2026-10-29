@@ -1,0 +1,35 @@
+{
+  "kb_id": "c8fe7d7e-47a0-4808-9c7e-f8e68022176c",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T23:15:33.295190+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T23:15:33.295190+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Order Management",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "fauom",
+    "guide_title": "Using Order Management",
+    "chapter_title": "Get Approvals for Sales Orders",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fauom/get-approvals-for-sales-orders.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "fauom",
+    "how approval works",
+    "oracle_docs",
+    "order management",
+    "scm"
+  ],
+  "content": "Oracle SCM \u2014 Order Management: Using Order Management. Chapter: Get Approvals for Sales Orders. Sections: How Approval Works. Your order administrator might set up the\nOrder Management work area so someone must approve your sales order before\nsending it to order fulfillment, according to an approval rule. Here's an example that includes one Order Entry Specialist\nand three approvers: Order Management can route the sales order to each\napprover and track approval status while each approver finishes approval. How Approval Works Assume the sales order total exceeds $10,000 and\nyour order administrator set up an rule: If the sales order total exceeds\n$10,000, then get approval. Send the approval request to your\nmanager. Here's the flow that this example uses: Note You create a sales order in the\nOrder Management work area, then submit. If your order administrator set\nup approvals, and if the sales order meets the approval rule, then\nOrder Management sets the status to Approval Pending, locks the sales\norder so you can't edit it, adds a lock icon immediately to the right\nof the order status, then sends a notification to the approver. To get details about the current state of the approval\nprocess, in the order header, click View\nApproval Information . Order Management adds a notification\nto the banner in the approver's work area. The approver can click\nthe request to get details about it, add a comment, then approve or\nreject the request. If the approver: Approves. Order Management sets the order status to Processing and sends the\nsales order to order fulfillment. Rejects. Order Management unlocks the sales order, sets the order status\nto Draft, allows the approver to add a comment, then sends the sales\norder back to you for rework. If the approver rejects the approval\nrequest, then Order Management displays a comment that the approver\nadded. It displays the comment as a note in the Approval Notes tab\nof your sales order. You can now modify the sales order and resubmit\nit to restart the approval process. The approval\nrule in this topic is only one example. Your order administrator might\nset up a variety of approval rules and different approvers: A rule might test for the value\nof other attributes, such as quantity, a price override, and so on. Approvers might include more than\none person, or a group of people, such as a Sales Manager and a Sales\nDirector. Approval Notes might display details\nabout each approver. If your order administrator also sets up credit check, then the credit check happens first, then approval. For details, see Release Holds for Order Lines That Fail Credit Check . Ask your order administrator for details about how\napprovals work for you.",
+  "chapter_title": "Get Approvals for Sales Orders",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fauom/get-approvals-for-sales-orders.html",
+  "guide_title": "Using Order Management",
+  "product": "Order Management",
+  "pillar": "SCM"
+}

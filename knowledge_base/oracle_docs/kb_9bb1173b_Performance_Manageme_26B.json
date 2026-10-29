@@ -1,0 +1,34 @@
+{
+  "kb_id": "9bb1173b-f4b8-475f-8395-057b9bb43a9a",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T23:09:20.145746+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T23:09:20.145746+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Performance Management",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faupm",
+    "guide_title": "Using Performance Management",
+    "chapter_title": "Evaluate Questionnaires",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faupm/evaluate-questionnaires.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faupm",
+    "hcm",
+    "oracle_docs",
+    "performance management"
+  ],
+  "content": "Oracle HCM \u2014 Performance Management: Using Performance Management. Chapter: Evaluate Questionnaires. Sections: . You can perform these actions during the manager evaluation task on the same page: Complete a manager questionnaire View employee questionnaires Calculate total scores if the performance documents are configured to include a questionnaire that has scoring enabled. Managers can select an employee\u2019s name to navigate to the employee's performance document and focus on that performance document.",
+  "chapter_title": "Evaluate Questionnaires",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faupm/evaluate-questionnaires.html",
+  "guide_title": "Using Performance Management",
+  "product": "Performance Management",
+  "pillar": "HCM"
+}

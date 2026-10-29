@@ -1,0 +1,34 @@
+{
+  "kb_id": "9524f75a-a4d0-4fe9-8d4c-a2c6bc18170f",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T23:02:43.670836+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T23:02:43.670836+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Compensation",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faiwc",
+    "guide_title": "Implementing Compensation",
+    "chapter_title": "HR_DISABLE_PENDING_APPROVALS_CHECK_IN _HCM_DATA_LOADER Profile Option",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faiwc/hr-disable-pending-approvals-check-in-hcm-data-loader-profile-option.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "compensation",
+    "faiwc",
+    "hcm",
+    "oracle_docs"
+  ],
+  "content": "Oracle HCM \u2014 Compensation: Implementing Compensation. Chapter: HR_DISABLE_PENDING_APPROVALS_CHECK_IN _HCM_DATA_LOADER Profile Option. Sections: . To load salary changes with HCM Data Loader when related salary is pending approval, enable this option. The actions pending approvals can be from a standalone salary action, such as Change Salary. Or they can be when salary is part of HR actions that include salary changes, such as Promote or Transfer.",
+  "chapter_title": "HR_DISABLE_PENDING_APPROVALS_CHECK_IN _HCM_DATA_LOADER Profile Option",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faiwc/hr-disable-pending-approvals-check-in-hcm-data-loader-profile-option.html",
+  "guide_title": "Implementing Compensation",
+  "product": "Compensation",
+  "pillar": "HCM"
+}

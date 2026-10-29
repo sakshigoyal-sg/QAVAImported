@@ -1,0 +1,37 @@
+{
+  "kb_id": "10ae421f-3c8e-415b-a7cf-4bc9025370e0",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T23:00:19.634062+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T23:00:19.634062+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Absence Management",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faiam",
+    "guide_title": "Implementing Absence Management",
+    "chapter_title": "How Flexfields and Value Sets Work Together",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faiam/how-flexfields-and-value-sets-work-together.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "absence management",
+    "chapter",
+    "defining value sets",
+    "faiam",
+    "hcm",
+    "oracle_docs",
+    "shared value sets",
+    "value set values"
+  ],
+  "content": "Oracle HCM \u2014 Absence Management: Implementing Absence Management. Chapter: How Flexfields and Value Sets Work Together. Sections: Defining Value Sets, Shared Value Sets, Value Set Values, Deployment. Value sets are specific to your enterprise. When gathering information\nusing flexfields, your enterprise's value sets validate the values that your users\nenter based on how you defined the value set. You can assign a value set to any number of flexfield segments in the same or different flexfields. Value set usage information\nindicates which flexfields use the value set. The following aspects are important in understanding\nhow flexfields and value sets work together: Defining value sets Shared value sets Deployment Defining Value Sets As a key flexfield guideline, define value sets before\nconfiguring the flexfield, because you assign value sets to each segment\nas you configure a flexfield. With descriptive and extensible flexfields,\nyou can define value sets when adding or editing a segment. Note: Ensure that changes to a shared value set are compatible\nwith all flexfield segments that use the value set. Shared Value Sets When you change a value in a shared value set, the\nchange affects the value set for all flexfields that use that value\nset. The advantage of a shared value set is that a single change propagates\nto all usages. The drawback is that the change shared across usages\nmay not be appropriate in every case. Value Set Values To configure user-defined attributes to be captured\non the value set values in the Manage Value Sets task, configure the Value Set Values descriptive flexfield. The\nobject's code is FND_VS_VALUES_B.This flexfield expects the context\ncode to correspond to the value set code. For each value set, you\ncan define a context whose code is the value set code, and whose context-sensitive\nsegments are shown for the values of that value set. By default, the\ncontext segment is hidden since it maps to the value set code and\nis not expected to be changed. You can also define global segments that are shown\nfor all value sets. However, this would be quite unusual since it\nwould mean that you want to capture that attribute for all values\nfor all value sets. Deployment When you deploy a flexfield, the value sets assigned\nto the segments of the flexfield provide users with the valid values\nfor the attributes represented by the segments.",
+  "chapter_title": "How Flexfields and Value Sets Work Together",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faiam/how-flexfields-and-value-sets-work-together.html",
+  "guide_title": "Implementing Absence Management",
+  "product": "Absence Management",
+  "pillar": "HCM"
+}

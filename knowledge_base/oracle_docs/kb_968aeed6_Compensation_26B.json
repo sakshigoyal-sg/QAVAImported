@@ -1,0 +1,35 @@
+{
+  "kb_id": "968aeed6-081e-41b3-83a2-87e3d537b34d",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T23:01:48.610435+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T23:01:48.610435+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Compensation",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "facmc",
+    "guide_title": "Using Compensation",
+    "chapter_title": "Overview of Base Pay Management",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/facmc/overview-of-base-pay-management.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "compensation",
+    "facmc",
+    "hcm",
+    "how the salary basis affects salary",
+    "oracle_docs"
+  ],
+  "content": "Oracle HCM \u2014 Compensation: Using Compensation. Chapter: Overview of Base Pay Management. Sections: How the Salary Basis Affects Salary. Base pay is a person's fixed salary amount. You view and adjust this amount or any component amounts or percentages over the time the person works in your organization. Typically, you adjust salary as part of HR actions, such as when you hire, transfer, or promote someone. As a line manager, you can also review and adjust base pay using the Compensation page of the My Team work area. Or you can use the Change Salary quick action. As a compensation manager or HR specialist, you can change salary and review proposed salary changes using the My Client Groups > Compensation work area. Or you can use the Compensation quick actions, such as Change Salary. Salary monetary values appear by default in the currency\nof the element associated with the salary basis. Individual compensation\naward and contribution values appear by default in the currency of\nthe element associated with the plan option. Normally, these currencies\nare the individual's local currency. You can also view the salary,\naward, and contribution currencies values in your preferred currency. How the Salary Basis Affects Salary Each salary record that you can manage has\nan associated salary basis. Here's how the configured salary basis\naffects what you see on the salary record. The annualized salary that you see got calculated using the currency, frequency, and annualization factor from the salary basis. Any salary components you use to itemize salary adjustments for reports, such as merit and location, also come from the salary basis. And, the salary amount you enter is held by the payroll element associated with the salary basis. The salary basis passes that amount to payroll for processing. Typically, you don't change salary basis associated\nwith the salary record, but here are some examples of when you might\nchange it: The person's job changes from that of an individual contributor to a manager. You change their salary basis from hourly to annual. A union contract amendment mandates itemizing the person's pay rate. You change their hourly salary basis that doesn't use components changes to an hourly salary basis that does.",
+  "chapter_title": "Overview of Base Pay Management",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/facmc/overview-of-base-pay-management.html",
+  "guide_title": "Using Compensation",
+  "product": "Compensation",
+  "pillar": "HCM"
+}

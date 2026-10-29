@@ -1,0 +1,34 @@
+{
+  "kb_id": "665e0dbd-47ea-4add-a57b-d827cd8afa21",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T23:35:43.045392+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T23:35:43.045392+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Field Service",
+    "oracle_release": "26B",
+    "pillar": "CX",
+    "guide_code": "faaca",
+    "guide_title": "Using Core Application \u2014 Field Service",
+    "chapter_title": "Resource Tree",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/field-service/faaca/c-resourcetree.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "cx",
+    "faaca",
+    "field service",
+    "oracle_docs"
+  ],
+  "content": "Oracle CX \u2014 Field Service: Using Core Application \u2014 Field Service. Chapter: Resource Tree. Sections: . You can use the resource tree to see a hierarchical view of your organization\u2019s resources, typically sorted by geographical region. The resource tree displays all types of resources, except for Users/Dispatcher/Admin type. The resource tree displays to the left of the page. Resource names in the resource tree are sorted according to the configured locale. The sorting order is generally as follows: Names that begin with a space (for example, \" myBucket\" ). Names that begin with an underscore (for example, \"_myBucket\" ). Names that begin with punctuation characters (for example, \"!myBucket\", \"+myBucket\" ). Names that begin with currency symbols (for example, \"$myBucket\" ). Names that begin with numbers (for example, \"1myBucket\" , \"2myBucket\" ). Names that begin with alphabetic characters, sorted according to the configured locale. For example: \"\u00e1baco\" , \"\u00c1baco\" , \"apple\" , \"Apple\" , \"aTest\" , \"ATest\" , \"banana\" , \"Banana\" . Names that begin with symbols or emoji are sorted after alphabetic names according to the locale-specific sorting rules. This includes most Unicode symbols in the ranges U+2100 through U+2BFF and U+1F000 through U+1FAFF, except U+212A and U+212B. Characters in the U+2000 through U+20FF range are excluded so that standard punctuation continues to follow the normal locale-aware sorting behavior. You can hide or unhide the resource tree using the pin icon. This is how the resource tree with pin button is displayed: When you select a resource from the resource tree, the resource\u2019s activities display in the work area on the right. You can expand and collapse the resource tree entities using the forward and down arrows. Here are the resource types and the roles that each item in the resource tree performs: Field resource: This resource can perform work, has work skills, associated work zones, and has a related user that is an actual person, or a crew, or people performing work. Vehicle: This resource can have work skills, inventory, and geolocation tracking enabled. When assigned to a team it may add the required work skills and inventory to be used by the team. Tool: This resource represents specific tools such as 30-feet ladder and excavator. This resource can have work skills, inventory, and geolocation tracking enabled. When assigned to a team it may add the required work skills and inventory to be used by the team. Bucket: This resource is used to accumulate work that is not yet distributed to mobile workers. Only the application can assign activities to this resource. This resource is used for Quota Management. Organization unit: This resource aggregates mobile workers, vehicles, and tools in the tree-like hierarchy to simplify management and reporting. This resource is used for Quota Management.",
+  "chapter_title": "Resource Tree",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/field-service/faaca/c-resourcetree.html",
+  "guide_title": "Using Core Application \u2014 Field Service",
+  "product": "Field Service",
+  "pillar": "CX"
+}

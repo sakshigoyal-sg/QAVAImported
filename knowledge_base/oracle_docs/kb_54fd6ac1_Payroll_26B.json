@@ -1,0 +1,37 @@
+{
+  "kb_id": "54fd6ac1-16a7-4533-bdc0-b9ec1649d9b7",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T23:03:16.202374+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T23:03:16.202374+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Payroll",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "oapay",
+    "guide_title": "Using Global Payroll for Employees",
+    "chapter_title": "How Do I Update My Tax Credit Information",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/oapay/how-do-i-update-my-tax-credit-information.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "access the tax credit information page",
+    "add new forms",
+    "chapter",
+    "hcm",
+    "oapay",
+    "oracle_docs",
+    "payroll",
+    "update tax credit information"
+  ],
+  "content": "Oracle HCM \u2014 Payroll: Using Global Payroll for Employees. Chapter: How Do I Update My Tax Credit Information. Sections: Access the Tax Credit Information Page, Update Tax Credit Information, Add New Forms, Download Federal and Provincial Forms. The default employee tax card is generated automatically if a tax reporting unit is selected at the time of new hire. The information on this card is reported on your year-end federal and provincial forms. Your tax card provides this information the payroll process needs to process your taxes: Federal and Provincial Deductions Tax Exemption Information Commission Information Use the Tax Credit Information page to view your\ntax credit information and perform these actions: Update your tax credit information\non the current forms Add new forms Add future-dated forms View prior forms Delete forms Download and save the populated\nfederal and provincial personal tax credit return PDFs Access the Tax Credit Information Page Use either of these navigation to access\nthe Tax Credit Information page: On the Home page, click Me > Quick Actions > Pay > Tax Credit Information . If you don't see Pay in the initial list click Show More to access more links. On the Home page, click Me > Apps > Pay > Tax Credit Information . The landing page displays the forms in the following\norder: Federal forms Provincial forms, in alphabetic\norder Furue-dated forms, if any, in lighter\nfont The landing page shows the first six fields by default. If there are more than six fields, click the down arrow to show the\nremaining fields. Update Tax Credit Information You can access the current forms and make\nedits to your personal tax credit information, if required. Click\nthe Edit button to open the form\nin edit mode and make updates. Back-dated changes aren't allowed. For more information on the tax credit information,\nrefer 'Enterable Values on the Personal Calculation Card' topic on\nthe Help Center. Add New Forms You can also add new forms and make future-dated\nchanges. Use the Add button to\nopen a new form and select the date and province to add. The province\nselected here has no impact on the Province of Employment on the calculation\ncard. Future-dated forms are displayed on the landing page\nafter the current forms. Once a future-dated form is entered, the\ncurrent form is end-dated one day prior to the start of the future\nform. You can delete future-dated forms. To delete a future-dated\nform, enter the form in the edit mode and use the Delete button. When making changes, the I Agree statement is mandatory. An error message is\ndisplayed if you try to save the changes without selecting the I Agree check box. Download Federal and Provincial Forms Click on the name of the federal or provincial\nname link to generate the form in the PDF format. You can then download\nand save the PDF or print it.",
+  "chapter_title": "How Do I Update My Tax Credit Information",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/oapay/how-do-i-update-my-tax-credit-information.html",
+  "guide_title": "Using Global Payroll for Employees",
+  "product": "Payroll",
+  "pillar": "HCM"
+}

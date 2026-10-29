@@ -1,0 +1,36 @@
+{
+  "kb_id": "9c4832a9-d366-4e1e-9607-2b7f77acb6ad",
+  "entry_type": "oracle_docs_guide",
+  "created_at": "2026-10-11T23:19:27.281499+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T23:19:27.281499+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Supply Chain Planning",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "faivc",
+    "guide_title": "Implementing Supply Chain Planning",
+    "guide_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faivc/index.html",
+    "chapters_ingested": 15,
+    "source_type": "oracle_docs"
+  },
+  "keywords": [
+    "documentation",
+    "faivc",
+    "oracle_docs",
+    "scm",
+    "supply chain planning"
+  ],
+  "summary": {
+    "guide_title": "Implementing Supply Chain Planning",
+    "product": "Supply Chain Planning",
+    "pillar": "SCM",
+    "chapters_ingested": 15,
+    "topics_covered": "The Tasks Included in the Task List; Work Areas to Use to Access the Tasks; The Oracle Fusion Source System; External Source Systems; Version External; Version Others; Organizations Enabled for Data Collections; Supply Chain Planning Processes",
+    "guide_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faivc/index.html"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "kb_id": "e1238d04-b6de-418b-a825-a7e6e9f59674",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T23:33:40.711693+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T23:33:40.711693+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "B2C Service",
+    "oracle_release": "26B",
+    "pillar": "CX",
+    "guide_code": "faiku",
+    "guide_title": "Implementing Knowledge Advanced",
+    "chapter_title": "User Accounts and Privileges",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/b2c-service/faika/c-Required-User-Accounts-and-Privileges-ab1020656.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "b2c service",
+    "chapter",
+    "cx",
+    "faiku",
+    "oracle_docs"
+  ],
+  "content": "Oracle CX \u2014 B2C Service: Implementing Knowledge Advanced. Chapter: User Accounts and Privileges. Sections: . Oracle defines a special administrator account as part of the provisioning\nprocess. The user name for the special administrator account is always\nadministrator, and the password is set during the provisioning process.\nYou need to use this account to perform many of the initial Knowledge\nAdvanced configuration processes. Although your environment may have accounts and profiles with the\nrequired privileges to perform many of these steps, you can use the\nadministrator account to perform all of the following processes without\nneeding to verify account permissions: Create views. Associate locales with languages. Associate interfaces with views and locales. Create user profiles. Define console roles. You will also need to create user accounts to create and view knowledge\nbase articles and perform administrative and maintenance tasks.",
+  "chapter_title": "User Accounts and Privileges",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/b2c-service/faika/c-Required-User-Accounts-and-Privileges-ab1020656.html",
+  "guide_title": "Implementing Knowledge Advanced",
+  "product": "B2C Service",
+  "pillar": "CX"
+}

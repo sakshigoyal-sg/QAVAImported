@@ -1,0 +1,37 @@
+{
+  "kb_id": "029311b3-dcca-4adf-82a2-fb3c36c149c9",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T23:20:51.843237+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T23:20:51.843237+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Receiving",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "famli",
+    "guide_title": "Using Receiving",
+    "chapter_title": "High-Level Tasks and Roles for Receiving",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/famli/high-level-tasks-and-roles-for-receiving.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "famli",
+    "oracle_docs",
+    "receiving",
+    "receiving agent",
+    "requester, prepare, on behalf",
+    "scm",
+    "warehouse operator"
+  ],
+  "content": "Oracle SCM \u2014 Receiving: Using Receiving. Chapter: High-Level Tasks and Roles for Receiving. Sections: Receiving Agent, Warehouse Operator, Requester, Prepare, On Behalf. Here are the high-level tasks for roles in Oracle Receiving. Receiving Agent Receiving agent tasks can include: Purchase inventory Receive load Manage invoices Inspect material Disposition returns Manage supplier returns Warehouse Operator Warehouse operator tasks can include: Put away Requester, Prepare, On Behalf Requester, Prepare, On Behalf tasks can include: Manage receipts Manage receipt accounting For more information about receiving roles, duties, and privileges, refer to the Oracle Fusion Cloud SCM: Security Reference for Manufacturing and Supply Chain Materials Management guide.",
+  "chapter_title": "High-Level Tasks and Roles for Receiving",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/famli/high-level-tasks-and-roles-for-receiving.html",
+  "guide_title": "Using Receiving",
+  "product": "Receiving",
+  "pillar": "SCM"
+}

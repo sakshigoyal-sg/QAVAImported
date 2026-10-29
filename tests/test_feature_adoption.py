@@ -360,3 +360,13 @@ def test_seed_data_has_no_placeholder_wording():
     for path in (fa.DATA_DIR).rglob("*.json"):
         text = path.read_text(encoding="utf-8")
         assert not re.search(r"\b(demo|dummy|mock|lorem)\b", text, re.I), path.name
+
+
+def test_empty_scope_assesses_every_module_and_says_so():
+    from core import feature_adoption as fa
+    release = fa.list_releases()[0]["release"]
+    for scope in ([], ["Not A Module"]):
+        r = fa.analyze(release, scope, None)
+        assert r["scope_assumed"] is True
+        assert r["summary"]["relevance_counts"]["NOT_RELEVANT"] == 0
+    assert fa.analyze(release, ["HCM"], None)["scope_assumed"] is False

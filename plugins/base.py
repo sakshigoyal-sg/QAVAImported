@@ -40,6 +40,7 @@ class Capability(str, Enum):
     INGEST_REQUIREMENTS   = "ingest_requirements"
     SYNC_EXECUTION_RESULTS = "sync_execution_results"
     PUBLISH_DOCUMENT      = "publish_document"
+    SYNC_LEAD             = "sync_lead"
 
 
 class Plugin(ABC):

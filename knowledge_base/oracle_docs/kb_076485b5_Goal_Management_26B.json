@@ -1,0 +1,36 @@
+{
+  "kb_id": "076485b5-a2e1-40ba-9562-a73c3a24ed88",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T23:10:44.107673+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T23:10:44.107673+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Goal Management",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faigm",
+    "guide_title": "Implementing Goal Management",
+    "chapter_title": "How You Show the Pending Goal Plans Page",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faigm/how-you-show-the-pending-goal-plans-page.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "before you start",
+    "chapter",
+    "faigm",
+    "goal management",
+    "hcm",
+    "oracle_docs",
+    "show the pending goal plans page"
+  ],
+  "content": "Oracle HCM \u2014 Goal Management: Implementing Goal Management. Chapter: How You Show the Pending Goal Plans Page. Sections: Before You Start, Show the Pending Goal Plans Page. As an administrator, use the Structure tool\nto show or hide the Pending Goal Plans page. Before You Start Remember to activate a sandbox that has the Structure\ntool enabled. Show the Pending Goal Plans Page Click Navigator > Configuration > Structure . On the Navigation Configuration\npage, click the My Client Groups link. On the Edit Group: My Client Groups\npage, select the Quick Actions tab. Expand the Talent node. Locate and click the Pending Goal Plans link. The Edit Quick Action dialog box appears. Set the value of the Visible property to Yes . Click Save and Close to save your changes and close the Edit\nQuick Action dialog box. Click Save and Close to close the Edit Group: My Client Groups\npage. Click My Client Groups > Goals > Pending Goal Plans to check if you're able to view the Pending Goal Plans\npage. If the Pending Goal Plans page\nopens, publish the sandbox.",
+  "chapter_title": "How You Show the Pending Goal Plans Page",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faigm/how-you-show-the-pending-goal-plans-page.html",
+  "guide_title": "Implementing Goal Management",
+  "product": "Goal Management",
+  "pillar": "HCM"
+}

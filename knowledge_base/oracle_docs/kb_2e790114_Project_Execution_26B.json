@@ -1,0 +1,35 @@
+{
+  "kb_id": "2e790114-5c74-4b61-b896-7fa180f68b03",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T23:28:48.627387+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T23:28:48.627387+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Project Execution",
+    "oracle_release": "26B",
+    "pillar": "Projects",
+    "guide_code": "oapem",
+    "guide_title": "Using Project Execution Management",
+    "chapter_title": "Microsoft Project Prevalidation Messages",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/oapem/microsoft-project-prevalidation-messages.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "oapem",
+    "oracle_docs",
+    "prevalidation checks",
+    "project execution",
+    "projects"
+  ],
+  "content": "Oracle Projects \u2014 Project Execution: Using Project Execution Management. Chapter: Microsoft Project Prevalidation Messages. Sections: Prevalidation Checks. Use prevalidation messages to identify errors that prevent export of your project plan from Microsoft Project to Project Management. You must fix all errors before exporting a project. Identify tasks with prevalidation errors using the\nindicators in the Exception column in the Gantt Chart view of Microsoft\nProject. Tip: After export, review the transfer report to identify if errors or warnings occurred for checks other than those performed during prevalidation. Prevalidation Checks The following table describes the prevalidation rules for tasks and resource assignments. Level Rule Milestone tasks No subtasks are allowed under milestone tasks. Milestones\nmust be lowest-level tasks. Milestone tasks Milestone tasks must have zero duration. Tasks Only existing labor resources in Project Enterprise Resources will be assigned as labor resources. Including the resource's email address is a best practice. Tasks Only existing expense resources in Project Enterprise Resources will be assigned as expense resources.",
+  "chapter_title": "Microsoft Project Prevalidation Messages",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/oapem/microsoft-project-prevalidation-messages.html",
+  "guide_title": "Using Project Execution Management",
+  "product": "Project Execution",
+  "pillar": "Projects"
+}

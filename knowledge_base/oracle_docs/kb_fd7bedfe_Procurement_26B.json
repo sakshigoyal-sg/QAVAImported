@@ -1,0 +1,34 @@
+{
+  "kb_id": "fd7bedfe-d0be-41c9-9965-8d6b192e1942",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T23:26:58.066255+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T23:26:58.066255+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Procurement",
+    "oracle_release": "26B",
+    "pillar": "Procurement",
+    "guide_code": "oapro",
+    "guide_title": "Implementing Procurement",
+    "chapter_title": "How You Configure Basic Enterprise Structure for Procurement",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/procurement/26b/oapro/how-you-configure-basic-enterprise-structure-for-procurement.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "basic enterprise structure for procurement task",
+    "chapter",
+    "oapro",
+    "oracle_docs",
+    "procurement"
+  ],
+  "content": "Oracle Procurement \u2014 Procurement: Implementing Procurement. Chapter: How You Configure Basic Enterprise Structure for Procurement. Sections: Basic Enterprise Structure for Procurement task. When you perform a procurement rapid implementation,\nyou have the option to use the Configure Basic Enterprise Structure\nfor Procurement task. Use it for implementations of small and medium-sized\norganizations, to create a centralized procurement system for indirect,\nexpense-type purchasing. Basic Enterprise Structure for Procurement task To perform this setup task you run an automated\nprogram, the Enterprise Scheduler Service (ESS) scheduled process\nConfigure Basic Enterprise Structure for Procurement. To submit the process, first enter two input parameters:\nCentralized Procurement Business Unit Name, and Currency. When you submit the process, the following enterprise\nstructure setup tasks are configured automatically, based on existing\nenterprise structures set up for the organization: Creates a new business unit with\nthe procurement business function, and configures it as a service\nprovider for all other business units in the organization. Configures each business unit with\nthe requisitioning business function. Creates an item organization, which\nis the master inventory organization. Creates one inventory organization\nfor each of the other business units. Configures the inventory organization\nparameters and receiving parameters for each inventory organization\ncreated. Creates a workday shift, pattern\nand schedule. For the procurement business unit,\ncreates a common content zone and catalog. Provides users in all requisitioning\nbusiness units access to all agreements and master items while creating\nrequisitions. Creates most commonly used units\nof measure and their standard conversions. Find the Configure Basic Enterprise Structure for\nProcurement task in the Setup and Maintenance work area. The task\nis under the Define Common Procurement Configuration Rapid Implementation\ntask list. To create a procurement rapid implementation task list,\nsee the topic: Getting Started with Your Procurement Rapid Implementation:\nProcedure.",
+  "chapter_title": "How You Configure Basic Enterprise Structure for Procurement",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/procurement/26b/oapro/how-you-configure-basic-enterprise-structure-for-procurement.html",
+  "guide_title": "Implementing Procurement",
+  "product": "Procurement",
+  "pillar": "Procurement"
+}

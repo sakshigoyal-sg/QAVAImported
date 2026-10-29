@@ -1,0 +1,37 @@
+{
+  "kb_id": "bfffe07e-663c-4aba-870c-a3ecf5beff0c",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T23:21:24.115950+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T23:21:24.115950+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Shipping",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "famlo",
+    "guide_title": "Using Shipping",
+    "chapter_title": "Overview of Tasks from the Inventory Management Work Area",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/famlo/overview-of-tasks-from-the-inventory-management-work-area.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "counts",
+    "famlo",
+    "inventory",
+    "oracle_docs",
+    "scm",
+    "shipments",
+    "shipping"
+  ],
+  "content": "Oracle SCM \u2014 Shipping: Using Shipping. Chapter: Overview of Tasks from the Inventory Management Work Area. Sections: Inventory, Counts, Shipments, Picks, Receipts. Use the task panel on the Inventory Management\nwork area to access your inventory, shipping, and receiving tasks. Click Show Tasks in the task pane to toggle between these main categories: Inventory Counts Shipments Picks Receipts Once you select a main category, you can view all\nthe tasks in that category. Click a task link to open the UI pages\nfor that task. Note: The list of tasks that you can view and access depends on the products that your enterprise has licensed and configured, and the security privileges and roles assigned to your user account. Inventory Inventory tasks include both inventory-related\nand consigned inventory-related tasks. This table shows the Inventory tasks. Task Description Manage Item Quantities Search, review, and maintain item quantities. Create Miscellaneous Transaction Create a miscellaneous inventory transaction. A miscellaneous transaction is a transaction, such\nas a miscellaneous issue or miscellaneous receipt that you can use\nto issue material. Create Subinventory Transfer Create inventory transfer transaction between two\nsubinventories. Create Interorganization Transfer Create inventory transfer transaction between two\norganizations. Create Project Transfer Create an inventory transfer transaction between\ntwo projects. Manage Reservations and Picks Search, review, and maintain reservations and picks. Create linkages between supply and demand sources\nby using reservations and picks. Manage Movement Requests Search, review, and maintain movement requests. Movement requests are requests for the movement of\nmaterial within an inventory organization. Manage Transfer Orders Search, review, and maintain transfer orders. Transfer orders represent demand and supply in a\nsingle document. Manage Pending Transactions Search, review, and maintain pending inventory transactions. Review Completed Transactions Review completed inventory transaction details. Manage Reservation Interface Upload reservation data for processing. Use the Reservation Interface to view, create, process, and delete inventory reservation requests in the Oracle Fusion Cloud Inventory Management INV_RESERVATION_INTERFACE table. Manage Lots Search, review, and maintain lot information. Manage Serial Numbers Search, review, and maintain serial number information. Confirm Pick Slips Enter details of picked material and confirm a pick\nslip. Manage Inventory Balance Messages in Spreadsheet Review and edit the pending or failed inventory balance\nmessages from external systems. Review Item Supply and Demand Search for and review the supply and demand information\nfor an item. Review Replenishment Requests in Spreadsheet Review and update pending or failed inventory replenishment\nrequests. This table shows the Consigned\nInventory tasks. Task Description Review Consumption Advices Review inventory consumption advice details. Manage Consigned Inventory Aging Search, review, and maintain consigned inventory\naging. Review Consumption Advice Exceptions Review invento",
+  "chapter_title": "Overview of Tasks from the Inventory Management Work Area",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/famlo/overview-of-tasks-from-the-inventory-management-work-area.html",
+  "guide_title": "Using Shipping",
+  "product": "Shipping",
+  "pillar": "SCM"
+}

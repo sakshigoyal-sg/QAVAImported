@@ -1,0 +1,37 @@
+{
+  "kb_id": "03acb615-cc84-4b90-8af3-250ff4f84bc0",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T22:55:29.775518+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T22:55:29.775518+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Payables",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "faipp",
+    "guide_title": "Implementing Payables Invoice to Pay",
+    "chapter_title": "Considerations for Offset Segments",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/faipp/considerations-for-offset-segments.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "all segments, except natural account",
+    "chapter",
+    "faipp",
+    "financials",
+    "none",
+    "oracle_docs",
+    "payables",
+    "primary balancing segment"
+  ],
+  "content": "Oracle Financials \u2014 Payables: Implementing Payables Invoice to Pay. Chapter: Considerations for Offset Segments. Sections: None, Primary Balancing Segment, All Segments, Except Natural Account. You can use the Offset Segments option on the Manage Common Options page to create balanced accounting entries for invoice and payment transactions. You can select the segments to override on the offsetting entry lines without having to define intercompany or intracompany rules. This option is also used by Oracle Fusion Receiving to derive the receiving inspection account. Tip: Consider this option carefully before setting it.\nChanging automatic\noffsets after creating accounting entries can result in accounting\ninconsistencies or slow performance. To meet more complex offsetting requirements, you\ncan set up intracompany or intercompany rules at the ledger level\nin Oracle Fusion General Ledger. If you enable additional balancing\nsegments for your chart of accounts, you must define intracompany\nor intercompany rules for the journal entry to balance. Select one of the following offset segment methods: None Primary balancing segment All segments, except natural account None The invoice liability distribution provides the liability\nentry line account, without any segment override. Receiving uses the\nreceiving inspection distribution that's defined for the destination\norganization. Note: If you anticipate creating invoices that cross balancing\nsegment values, select another method or set up intracompany or intercompany\nrules in General Ledger. Primary Balancing Segment This method builds the liability entry line account\nusing both the charge distribution on the invoice line and the liability\ndistribution on the invoice header. The charge distribution provides\nthe primary balancing segment value and the liability distribution\non the invoice header provides the remaining segment values. The resulting\njournal entry is balanced by the primary balancing segment. Receiving builds the receiving inspection entry line\naccount using both the purchase order charge distribution and the\nreceiving inspection distribution for the destination organization.\nThe charge distribution provides the primary balancing segment value\nand the receiving inspection distribution provides the remaining segment\nvalues. This figure illustrates how the invoice liability entry line account is built when the offset segment method is set to Primary Balancing Segment . All Segments, Except Natural Account This method builds the liability entry line account\nusing both the liability distribution on the invoice header and the\ncharge distribution on the invoice line. The liability distribution\non the invoice header provides the natural account segment and the charge distribution provides the remaining segment values.\nThe resulting journal entry is balanced by all segments, except the\nnatural account segment. Receiving builds the receiving inspection entry line\naccount using both the receiving inspection distribution for the destination\norganization and the purchase order charge distribution. The receiving\ninspection distribution provides the natural account segment and the\npurchase order charg",
+  "chapter_title": "Considerations for Offset Segments",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/faipp/considerations-for-offset-segments.html",
+  "guide_title": "Implementing Payables Invoice to Pay",
+  "product": "Payables",
+  "pillar": "Financials"
+}

@@ -1,0 +1,36 @@
+{
+  "kb_id": "003134e3-e0b3-4b13-88f2-8700b686c268",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T22:58:37.519123+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T22:58:37.519123+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Global Human Resources",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "fawhr",
+    "guide_title": "Using Global Human Resources",
+    "chapter_title": "User Names",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/fawhr/user-names.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "existing user names",
+    "fawhr",
+    "global human resources",
+    "hcm",
+    "oracle_docs",
+    "user names when creating users"
+  ],
+  "content": "Oracle HCM \u2014 Global Human Resources: Using Global Human Resources. Chapter: User Names. Sections: User Names When Creating Users, Existing User Names. By default, user names are generated automatically in the format specified for the default user category when you create a person record. Users who have the human resource specialist (HR specialist) role can change user names for existing HCM users. This topic describes the automatic generation of user names and explains how to change an existing user name. User Names When Creating Users You create an HCM user by selecting a task, such as Hire an Employee , in the New Person work area. The user name is generated automatically in the format specified for the default user category. This table summarizes the effects of the available formats for Oracle Fusion Cloud HCM users. User-Name Format Description Email The worker's work email is the user name. If you\ndon't enter the work email when hiring the worker, then it can be\nentered later on the Security Console. This format is used by default.\nA different default format can be selected on the Security Console. FirstName.LastName The user name is the worker's first and last names\nseparated by a single period. FLastName The user name is the worker's last name prefixed\nwith the initial of the worker's first name. Person number If your enterprise uses manual numbering, then any\nnumber that you enter becomes the user name. Otherwise, the number\nis generated automatically and you can't edit it. The automatically\ngenerated number becomes the user name. Note: If the default user-name rule fails, then a system user name can be generated. The option to generate a system user name is enabled by default but you can disable it on the Security Console. Existing User Names HR specialists can change an existing user name on\nthe Manage User Account page. To change a worker's user name: On the My Client Groups tab, find and select the Manage User Account quick action. You may\nhave to click Show More if it\nis not visible by default. Line Managers can use the quick action\non the My Team tab. Search for and select the worker. On the Manage User Account page,\nselect Actions > Edit User Name . Select Actions > The updated name, which can be in any format, is\nsent automatically to your Identity Store. The maximum length of the user name is 80\ncharacters. Tip: When you change an existing user name, the user's\npassword and roles remain the same. However, the user receives no\nautomatic notification of the change. Therefore, you're recommended\nto send details of the updated user name to the user.",
+  "chapter_title": "User Names",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/fawhr/user-names.html",
+  "guide_title": "Using Global Human Resources",
+  "product": "Global Human Resources",
+  "pillar": "HCM"
+}

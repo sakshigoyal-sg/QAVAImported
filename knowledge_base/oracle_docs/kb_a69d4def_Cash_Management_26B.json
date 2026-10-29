@@ -1,0 +1,37 @@
+{
+  "kb_id": "a69d4def-291a-4d0f-b6f4-90822e8e7cab",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T22:56:40.504359+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T22:56:40.504359+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Cash Management",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "occar",
+    "guide_title": "Using Cash Management",
+    "chapter_title": "Set Up Financial Reporting Center and Smart View",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/occar/set-up-financial-reporting-center-and-smart-view.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "cash management",
+    "chapter",
+    "configuring financial reporting center",
+    "configuring workspace database connections",
+    "financials",
+    "installing smart view",
+    "occar",
+    "oracle_docs"
+  ],
+  "content": "Oracle Financials \u2014 Cash Management: Using Cash Management. Chapter: Set Up Financial Reporting Center and Smart View. Sections: Configuring Financial Reporting Center, Installing Smart View, Configuring Workspace Database Connections. The Financial Reporting Center is a powerful tool for reviewing, designing, and presenting financial reports and analytic data. The critical choices required to configure and install the components in Financial Reporting Center consist of: Configuring the Financial Reporting\nCenter Installing Smart View, performed\nby your end users Configuring Workspace Database Connection,\nperformed by your administrator Configuring Financial Reporting Center You have access to the reports in the Financial Reporting Center and Workspace installed with Oracle Fusion Cloud Financials. Your Oracle Fusion Business Intelligence (BI) administrator defines the folder structure in Workspace. The administrator considers your company's security requirements for folders and reports, as well as report distribution requirements for financial reporting batches. Security can be set on folders\nand reports from Workspace. You are granted access to the folders\nand reports you want to view by your BI administrator. Installing Smart View Smart View is an Excel add-in that must be loaded on each client. To download Smart View, click Navigator > Financial Reporting Center > Tasks panel drawer > Open Workspace for Financial Reports . Once the workspace is started, click Tools > Install > Smart View . Note: Since Smart View is an add-in to Microsoft Office\nproducts, you can install Smart View only on a Windows operating system. Once Smart View is installed, you must configure\nthe connection using the Smart View Shared Connections URL. You can\nderive the Shared Connections URL by following these steps: From the Financial Reporting Center\ntask panel, select Open Workspace for Financial\nReporting . Edit the workspace URL by removing index.jsp and adding SmartViewProviders at the end. Note: For example, if the workspace URL is https://example.com/workspace/index.jsp , then the shared connections URL would be https://example.com/workspace/SmartViewProviders . Copy the URL. Open Excel. From the Smart View menu, click Options > Advanced . Paste the URL in the Shared Connections URL field. Click OK . To connect Oracle General Ledger balances cubes in Smart View: Open Smart View from your Start menu > Programs > Microsoft Office > Microsoft Excel 2007 . Navigate to the Smart View menu > Open . On the Start on the ribbon, click Smart View Panel that appears in the list of values from the ribbon. The task pane opens. Click Shared\nConnections on the task pane. Sign in with your user name and password. Click the Select Server to proceed list of values. Note: If the Essbase Server isn't there, then it has to be added. Use the following steps: Click the Add Essbase Server link. Specify the Essbase Server login and password. Expand the Essbase server and locate the cube in it. Select Oracle\nEssbase from the list of shared connections. Click the Expand to expand the list of cubes. Expand your cube (name of your chart\nof accounts). Click db . Click the analysis link. Note: You must perform these steps o",
+  "chapter_title": "Set Up Financial Reporting Center and Smart View",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/occar/set-up-financial-reporting-center-and-smart-view.html",
+  "guide_title": "Using Cash Management",
+  "product": "Cash Management",
+  "pillar": "Financials"
+}

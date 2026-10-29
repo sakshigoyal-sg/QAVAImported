@@ -1,0 +1,34 @@
+{
+  "kb_id": "f9abcd07-c9fc-4a86-b222-f41d0f7a7b73",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T23:21:31.521086+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T23:21:31.521086+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Shipping",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "famlo",
+    "guide_title": "Using Shipping",
+    "chapter_title": "Overview",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/famlo/overview-of-creating-pick-waves.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "famlo",
+    "oracle_docs",
+    "scm",
+    "shipping"
+  ],
+  "content": "Oracle SCM \u2014 Shipping: Using Shipping. Chapter: Overview. Sections: . You can create a pick wave based on demand\nselection, fulfillment, and processing criteria. You can track pick\nwaves in the work area using the wave number and other details. You can: Specify a release rule, or alternatively\nenter demand selection, fulfillment, and processing criteria Release the pick wave immediately Add the pick wave to the release\nschedule To create a pick wave, select Navigator > Inventory\nManagement , and then click the Create Pick Wave task from the task panel.",
+  "chapter_title": "Overview",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/famlo/overview-of-creating-pick-waves.html",
+  "guide_title": "Using Shipping",
+  "product": "Shipping",
+  "pillar": "SCM"
+}

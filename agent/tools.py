@@ -8,13 +8,61 @@ from __future__ import annotations
 
 import json
 import logging
+import os
+import tempfile
 import time
-from typing import TYPE_CHECKING, Any
+from pathlib import Path
+from typing import TYPE_CHECKING, Any, Optional
 
 if TYPE_CHECKING:
     from .agent import OracleAgent
 
 logger = logging.getLogger(__name__)
+
+
+# ── Guardrails for model-chosen inputs ────────────────────────────────────────
+# Host suffixes the agent may fetch from. Override with AGENT_URL_ALLOWLIST
+# (comma-separated suffixes) only for a source approved in
+# docs/KNOWLEDGE_SOURCES.md.
+_DEFAULT_AGENT_URL_ALLOWLIST = ("oracle.com",)
+
+
+def _check_agent_url(url: str) -> Optional[str]:
+    """None if allowed, else the refusal message returned to the model."""
+    from urllib.parse import urlparse
+    from core.url_safety import validate_outbound_url, UnsafeURLError
+    allow = tuple(s.strip().lower().lstrip(".") for s in
+                  os.environ.get("AGENT_URL_ALLOWLIST", "").split(",") if s.strip()) \
+        or _DEFAULT_AGENT_URL_ALLOWLIST
+    host = (urlparse(str(url or "")).hostname or "").lower().rstrip(".")
+    if not any(host == s or host.endswith("." + s) for s in allow):
+        return f"URL host '{host or '?'}' is not an approved documentation source ({', '.join(allow)})."
+    try:
+        validate_outbound_url(str(url), label="URL")
+    except UnsafeURLError as e:
+        return str(e)
+    return None
+
+
+def _check_agent_file_path(file_path: str) -> Optional[str]:
+    """Only files under the portal's upload folder or the system temp dir
+    (where uploaded documents are staged) may be ingested."""
+    if not file_path:
+        return "file_path is required."
+    try:
+        from core.settings import settings
+        roots = [Path(settings.upload_dir).resolve(), Path(tempfile.gettempdir()).resolve()]
+    except Exception:
+        roots = [Path(tempfile.gettempdir()).resolve()]
+    try:
+        target = Path(str(file_path)).expanduser().resolve()
+    except (OSError, RuntimeError):
+        return "Invalid file_path."
+    if not any(root in target.parents for root in roots):
+        return "file_path must point to an uploaded document (upload folder or temp dir)."
+    if not target.is_file():
+        return "File not found."
+    return None
 
 
 # ── Tool Schemas ───────────────────────────────────────────────────────────────
@@ -453,6 +501,13 @@ class ToolExecutor:
 
     async def _tool_fetch_and_ingest_url(self, inp: dict) -> dict:
         url = inp["url"]
+        # The URL comes from the model, which can be steered by text inside
+        # the documents and pages it reads. Only approved documentation hosts
+        # (docs/KNOWLEDGE_SOURCES.md: Oracle's own domains), and never an
+        # internal address.
+        refusal = _check_agent_url(url)
+        if refusal:
+            return {"success": False, "error": refusal}
         module = inp.get("module", "")
         upload_to_kb = inp.get("upload_to_kb", False)
 
@@ -562,6 +617,11 @@ class ToolExecutor:
         from .document_memory_agent import DocumentMemoryAgent
 
         file_path = inp.get("file_path", "")
+        # Same reasoning as fetch_and_ingest_url: a model-chosen path must not
+        # reach .env, data/.fernet_key or anything outside the upload folders.
+        refusal = _check_agent_file_path(file_path)
+        if refusal:
+            return {"success": False, "error": refusal}
         module = inp.get("module", "")
         oracle_release = inp.get("oracle_release", "")
 

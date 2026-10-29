@@ -1,0 +1,34 @@
+{
+  "kb_id": "1fd2ae95-1456-4ca0-86d7-f6c253ed91ad",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T23:10:12.363261+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T23:10:12.363261+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Goal Management",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faugm",
+    "guide_title": "Using Goal Management",
+    "chapter_title": "Why can't I view the goal details for some employees who I select?",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faugm/why-can-t-i-view-the-goal-details-for-some-employees-who-i.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faugm",
+    "goal management",
+    "hcm",
+    "oracle_docs"
+  ],
+  "content": "Oracle HCM \u2014 Goal Management: Using Goal Management. Chapter: Why can't I view the goal details for some employees who I select?. Sections: . When you search for people on goal pages, you can see all employees in the organization. But the details you see for those people depend on your security privileges. Line managers and human resource specialists can access more detailed information about their team members and people for whom they're responsible respectively.",
+  "chapter_title": "Why can't I view the goal details for some employees who I select?",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faugm/why-can-t-i-view-the-goal-details-for-some-employees-who-i.html",
+  "guide_title": "Using Goal Management",
+  "product": "Goal Management",
+  "pillar": "HCM"
+}

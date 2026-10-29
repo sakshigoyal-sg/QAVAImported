@@ -1,0 +1,37 @@
+{
+  "kb_id": "fe4baf9d-e3fc-4cba-91c7-965930082e14",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T22:53:21.737112+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T22:53:21.737112+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Receivables",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "faofc",
+    "guide_title": "Using Receivables Credit to Cash",
+    "chapter_title": "Guidelines for Updating Installments on Transactions",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/faofc/guidelines-for-updating-installments-on-transactions.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faofc",
+    "financials",
+    "oracle_docs",
+    "receivables",
+    "set up for installment updates",
+    "update the due date of installments",
+    "update the unpaid portion of an installment"
+  ],
+  "content": "Oracle Financials \u2014 Receivables: Using Receivables Credit to Cash. Chapter: Guidelines for Updating Installments on Transactions. Sections: Set Up for Installment Updates, Update the Due Date of Installments, Update the Unpaid Portion of an Installment, Add and Delete Installments. Use the Review Installments window in the\nReview Transaction page to update the installments on a transaction. You can perform these updates on installments: Update the due date of an installment. Update the unpaid portion of an\ninstallment. Add or delete installments. Note: You can't update installments on transactions with\nbalance forward billing payment terms. Set Up for Installment Updates To set up for installment updates, perform these\ntwo tasks: Set the AR: Update Due Date profile\noption to Yes in the Manage Receivables Profile Options page. Setting this profile option to Yes exposes editable\nfields in the Due Date and Original Amount columns in the Review Installments\nwindow. Enable the Allow change to printed transactions option for the applicable\nbusiness units in the Transactions section of the Billing and Revenue\ntab in the Create or Edit Receivables System Options page. While not required, best practice is to enable this\noption if you want to allow updates to installments after transactions\nare printed and delivered to customers for review. Update the Due Date of Installments Use the applicable Due Date fields to update the due date of one or more installments with an\nopen balance. When you update an installment due date, this recalculates\nthe days late and due days for the installment based on the new due\ndate. Update the Unpaid Portion of an Installment Use the applicable Original\nAmount fields to update any installment with an open balance.\nIf an installment has either a credit or adjustment against it, you\ncan update the remaining balance after the credit or adjustment is\napplied. The amount you update on any installment must be\ngreater than the amount already applied to the installment. For example,\nif the original installment amount is $50 and the customer paid $20,\nyou can update the row amount by $20 or greater. If you adjust the installment amount downwards, the\nadjustment can't be greater than the unpaid portion of the installment. Add and Delete Installments You can add or delete installments to reflect all\nthe changes that you need to make to the installments on a transaction. To add an installment: In the Review Installments window,\nclick the plus (+) icon. The new installment appears with\nthe sequence number incremented. Enter the due date and original\namount for the new installment. To delete an installment: In the Review Installments window,\nselect the installment that you want. Click the delete (x) icon to delete\nthe installment. The sequence numbers of the other\ninstallments are reset after you click the Save and Close button. Note: You can delete any installment that doesn't have\na payment against it. You can't delete the first installment, or installments\nthat are paid, credited, adjusted, or in dispute. The total of all installment amounts after any updates\nmust equal the transaction entered amount. Any late charges or penalties\nare recalculated after any installment updates.",
+  "chapter_title": "Guidelines for Updating Installments on Transactions",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/faofc/guidelines-for-updating-installments-on-transactions.html",
+  "guide_title": "Using Receivables Credit to Cash",
+  "product": "Receivables",
+  "pillar": "Financials"
+}

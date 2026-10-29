@@ -1,0 +1,311 @@
+"""
+Regression tests for the 2026-10-17 security hardening pass:
+
+  - unauthenticated path traversal through the marketing-site file server
+  - login lockout (3 failed attempts -> 24h lock), uniform for unknown emails
+  - token revocation on logout; ?token= only for short-lived download tokens
+  - knowledge-graph tenant scoping (non-admins see only their own projects)
+  - KB writes / plugin execute / mesh dispatch restricted by role
+  - outbound URL validation (webhooks, plugins, Jira)
+  - per-user rate limit on LLM-backed routes
+  - /api/config-download owner check
+
+Same isolated temp-DB pattern as tests/test_project_isolation.py: every
+domain, IDENTITY included, points at a disposable SQLite file per test.
+"""
+import socket
+import uuid
+
+import httpx
+import pytest
+from fastapi import HTTPException
+
+import app as app_module
+from app import app
+import core.database as _database
+import core.settings as _settings
+from core import auth_store
+from core.auth import create_access_token, hash_password
+from core.database import create_project, create_user, create_user_with_role, init_db
+from core.url_safety import UnsafeURLError, validate_outbound_url
+
+
+@pytest.fixture(autouse=True)
+async def _isolated_env(monkeypatch, tmp_path):
+    monkeypatch.setattr(_database, "DB_PATH", tmp_path / "test_security_hardening.db")
+    monkeypatch.setitem(_settings.settings.database_backend_map, "identity", "sqlite")
+    await init_db()
+    yield
+
+
+def _client():
+    return httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://test")
+
+
+def _uniq(prefix: str) -> str:
+    return f"{prefix}-{uuid.uuid4().hex[:8]}@test.local"
+
+
+async def _user(role: str = "user", password: str = "Correct-Horse-1"):
+    email = _uniq(role)
+    if role == "user":
+        u = await create_user(email, email.split("@")[0], hash_password(password))
+    else:
+        u = await create_user_with_role(email, email.split("@")[0], hash_password(password), role)
+    return u, create_access_token(u["id"], u["email"])
+
+
+def _h(token: str) -> dict:
+    return {"Authorization": f"Bearer {token}"}
+
+
+# ── Path traversal ────────────────────────────────────────────────────────────
+
+@pytest.mark.anyio
+@pytest.mark.parametrize("path", [
+    "/assets/..%2f..%2f..%2f..%2f.env",
+    "/assets/..%2f..%2f..%2fdata%2f.fernet_key",
+    "/marketing/oracle-ai-site/..%2f..%2f..%2f.env",
+    "/marketing/oracle-ai-site/assets/..%2f..%2f..%2f..%2fapp.py",
+])
+async def test_marketing_file_server_rejects_traversal(path):
+    async with _client() as c:
+        r = await c.get(path)
+    assert r.status_code == 404
+    assert b"PORTAL_JWT_SECRET" not in r.content and b"FastAPI" not in r.content
+
+
+@pytest.mark.anyio
+async def test_marketing_file_server_still_serves_real_assets():
+    async with _client() as c:
+        r = await c.get("/assets/nav.js")
+    assert r.status_code == 200
+
+
+# ── Login lockout ─────────────────────────────────────────────────────────────
+
+@pytest.mark.anyio
+async def test_three_failed_logins_lock_the_account_for_24h():
+    u, _ = await _user()
+    async with _client() as c:
+        r1 = await c.post("/auth/login", json={"email": u["email"], "password": "wrong-1"})
+        r2 = await c.post("/auth/login", json={"email": u["email"], "password": "wrong-2"})
+        r3 = await c.post("/auth/login", json={"email": u["email"], "password": "wrong-3"})
+        r4 = await c.post("/auth/login", json={"email": u["email"], "password": "Correct-Horse-1"})
+    assert r1.status_code == 401 and "2 attempts left" in r1.json()["detail"]
+    assert r2.status_code == 401 and "1 attempt left" in r2.json()["detail"]
+    assert r3.status_code == 423 and "locked" in r3.json()["detail"]
+    # The right password does not get through while locked.
+    assert r4.status_code == 423 and "24 hours" in r4.json()["detail"]
+    import time
+    state = await auth_store.get_lock_state(u["email"])
+    assert state["locked"]
+    assert abs(state["locked_until"] - (time.time() + 24 * 3600)) < 60
+
+
+@pytest.mark.anyio
+async def test_successful_login_resets_the_counter_and_unlock_clears_lock():
+    u, _ = await _user()
+    async with _client() as c:
+        await c.post("/auth/login", json={"email": u["email"], "password": "wrong"})
+        ok = await c.post("/auth/login", json={"email": u["email"], "password": "Correct-Horse-1"})
+        assert ok.status_code == 200
+        assert (await auth_store.get_lock_state(u["email"]))["failed_count"] == 0
+        for _ in range(3):
+            await c.post("/auth/login", json={"email": u["email"], "password": "wrong"})
+        assert (await c.post("/auth/login", json={"email": u["email"], "password": "Correct-Horse-1"})).status_code == 423
+        await auth_store.clear_failed_logins(u["email"])
+        assert (await c.post("/auth/login", json={"email": u["email"], "password": "Correct-Horse-1"})).status_code == 200
+
+
+@pytest.mark.anyio
+async def test_unknown_email_gets_identical_responses():
+    """No account enumeration: same messages and same lock behaviour."""
+    async with _client() as c:
+        msgs = [(await c.post("/auth/login", json={"email": _uniq("ghost"), "password": "x"})).json()["detail"]]
+        u, _ = await _user()
+        msgs.append((await c.post("/auth/login", json={"email": u["email"], "password": "x"})).json()["detail"])
+    assert msgs[0] == msgs[1]
+
+
+# ── Tokens ────────────────────────────────────────────────────────────────────
+
+@pytest.mark.anyio
+async def test_logout_revokes_the_token():
+    u, token = await _user()
+    async with _client() as c:
+        assert (await c.get("/auth/me", headers=_h(token))).status_code == 200
+        assert (await c.post("/auth/logout", headers=_h(token))).status_code == 200
+        assert (await c.get("/auth/me", headers=_h(token))).status_code == 401
+
+
+@pytest.mark.anyio
+async def test_session_token_refused_in_query_string_download_token_accepted():
+    u, token = await _user()
+    async with _client() as c:
+        assert (await c.get(f"/auth/me?token={token}")).status_code == 401
+        dl = (await c.post("/auth/download-token", headers=_h(token))).json()["token"]
+        assert (await c.get(f"/auth/me?token={dl}")).status_code == 200
+        # A download token is not a session token, and is GET-only.
+        assert (await c.get("/auth/me", headers=_h(dl))).status_code == 401
+        assert (await c.post(f"/auth/save-key?token={dl}", data={"provider": "groq", "api_key": "k"})).status_code == 401
+
+
+# ── Knowledge graph tenant scoping ────────────────────────────────────────────
+
+@pytest.mark.anyio
+async def test_kg_entities_scoped_to_callers_projects_for_non_admins():
+    from core.knowledge_graph import KnowledgeGraph, EntityType
+    owner, owner_token = await _user()
+    other, other_token = await _user()
+    admin, admin_token = await _user("super_admin")
+    proj = await create_project(owner["id"], "Owner project", "Owner Co", ["Financials"])
+    secret = f"Owner-secret-case-{uuid.uuid4().hex[:6]}"
+    KnowledgeGraph().add_entity(EntityType.TEST_CASE, secret, {"module": "GL"}, project_id=str(proj["id"]))
+
+    async def names(token, **params):
+        async with _client() as c:
+            r = await c.get("/api/knowledge-graph/entities", headers=_h(token),
+                            params={"entity_type": "test_case", "limit": 5000, **params})
+        return r, {e["name"] for e in (r.json() if r.status_code == 200 else [])}
+
+    _, seen = await names(owner_token)
+    assert secret in seen
+    _, seen = await names(other_token)
+    assert secret not in seen
+    r, _ = await names(other_token, project_id=str(proj["id"]))
+    assert r.status_code == 404
+    _, seen = await names(admin_token)
+    assert secret in seen
+
+
+@pytest.mark.anyio
+async def test_kg_stats_scoped_for_non_admins():
+    from core.knowledge_graph import KnowledgeGraph, EntityType
+    owner, _ = await _user()
+    _, other_token = await _user()
+    proj = await create_project(owner["id"], "P", "C", ["Financials"])
+    for i in range(3):
+        KnowledgeGraph().add_entity(EntityType.TEST_CASE, f"tc-{i}", {}, project_id=str(proj["id"]))
+    async with _client() as c:
+        r = await c.get("/api/knowledge-graph/stats", headers=_h(other_token))
+    assert r.status_code == 200
+    assert r.json()["by_type"].get("test_case", 0) == 0
+
+
+# ── Role restrictions ─────────────────────────────────────────────────────────
+
+@pytest.mark.anyio
+async def test_kb_writes_restricted_to_privileged_users():
+    _, user_token = await _user()
+    _, pa_token = await _user("project_admin")   # a tenant admin is NOT enough
+    _, admin_token = await _user("super_admin")
+    async with _client() as c:
+        assert (await c.delete("/kb/entries/does-not-exist", headers=_h(user_token))).status_code == 403
+        assert (await c.delete("/kb/entries/does-not-exist", headers=_h(pa_token))).status_code == 403
+        assert (await c.post("/api/kb/x/approve", headers=_h(pa_token), json={})).status_code == 403
+        assert (await c.post("/kb/upload", headers=_h(user_token),
+                             data={"entry_type": "test_cases"},
+                             files={"file": ("a.csv", b"a,b\n", "text/csv")})).status_code == 403
+        # Privileged: passes the gate, then a normal 404 for the missing entry.
+        assert (await c.delete("/kb/entries/does-not-exist", headers=_h(admin_token))).status_code == 404
+
+
+def test_demo_accounts_are_privileged():
+    from core.rbac import is_privileged_user
+    assert is_privileged_user({"email": "demo1@infobeans.com", "role": "project_admin"})
+    assert is_privileged_user({"email": "DEMO2@infobeans.com", "role": "project_admin"})
+    assert is_privileged_user({"email": "x@y.z", "role": "super_admin"})
+    assert not is_privileged_user({"email": "demo1@infobeans.com.evil.io", "role": "user"})
+    assert not is_privileged_user({"email": "someone@infobeans.com", "role": "project_admin"})
+
+
+@pytest.mark.anyio
+async def test_plugin_execute_requires_manage_plugins_and_blocks_internal_urls():
+    _, user_token = await _user()
+    _, pa_token = await _user("project_admin")
+    body = {"capability": "notify", "config": {"webhook_url": "http://127.0.0.1:6379/"}, "payload": {}}
+    async with _client() as c:
+        assert (await c.post("/api/plugins/slack/execute", headers=_h(user_token), json=body)).status_code == 403
+        r = await c.post("/api/plugins/slack/execute", headers=_h(pa_token), json=body)
+    assert r.status_code in (400, 404)  # 404 if the slack plugin isn't registered in tests
+    if r.status_code == 400:
+        assert "private or internal" in r.json()["detail"] or "Unknown capability" in r.json()["detail"]
+
+
+@pytest.mark.anyio
+async def test_mesh_dispatch_and_reindex_need_privileged_user():
+    _, pa_token = await _user("project_admin")
+    async with _client() as c:
+        assert (await c.post("/api/agents/mesh/dispatch", headers=_h(pa_token), json={"capability": "x"})).status_code == 403
+        assert (await c.post("/api/knowledge-graph/reindex", headers=_h(pa_token))).status_code == 403
+
+
+# ── Outbound URL validation ───────────────────────────────────────────────────
+
+@pytest.mark.parametrize("url", [
+    "http://127.0.0.1/hook", "http://localhost:8000/", "http://169.254.169.254/latest/meta-data/",
+    "http://10.0.0.5/", "http://[::1]/", "http://[::ffff:127.0.0.1]/", "file:///etc/passwd",
+    "gopher://example.com/", "http://user:pw@example.com/", "http://metadata.google.internal/",
+])
+def test_outbound_url_rejects_internal_targets(url):
+    with pytest.raises(UnsafeURLError):
+        validate_outbound_url(url)
+
+
+def test_outbound_url_rejects_hostname_resolving_to_private_ip(monkeypatch):
+    monkeypatch.setattr(socket, "getaddrinfo",
+                        lambda *a, **k: [(socket.AF_INET, socket.SOCK_STREAM, 6, "", ("10.1.2.3", 443))])
+    with pytest.raises(UnsafeURLError):
+        validate_outbound_url("https://looks-public.example.com/hook")
+
+
+def test_outbound_url_accepts_public_host(monkeypatch):
+    monkeypatch.setattr(socket, "getaddrinfo",
+                        lambda *a, **k: [(socket.AF_INET, socket.SOCK_STREAM, 6, "", ("93.184.216.34", 443))])
+    assert validate_outbound_url("https://hooks.example.com/x") == "https://hooks.example.com/x"
+
+
+def test_every_webhook_route_helper_validates():
+    with pytest.raises(HTTPException) as exc:
+        app_module._clean_webhook("http://127.0.0.1/x")
+    assert exc.value.status_code == 400
+    assert app_module._clean_webhook("   ") is None
+
+
+# ── Per-user rate limit on LLM routes ─────────────────────────────────────────
+
+@pytest.mark.anyio
+async def test_llm_routes_are_rate_limited_per_user(monkeypatch):
+    monkeypatch.setattr(app_module, "_PER_USER_RPM", 2)
+    monkeypatch.setattr(app_module, "_user_request_times", {})
+    _, token = await _user()
+    async with _client() as c:
+        codes = [(await c.post("/api/copilot/chat", headers=_h(token), json={})).status_code for _ in range(3)]
+    assert codes[2] == 429 and codes[0] != 429 and codes[1] != 429
+
+
+def test_gate_covers_the_expensive_routes():
+    for path in ("/upload", "/impact/analyze", "/fdd/generate", "/video/upload", "/api/copilot/chat",
+                 "/enterprise/generate", "/scenario/generate", "/batch/upload", "/api/kb/smart-ingest"):
+        assert app_module._is_llm_route(path), path
+    assert not app_module._is_llm_route("/auth/login")
+
+
+# ── Config-review download ownership ─────────────────────────────────────────
+
+@pytest.mark.anyio
+async def test_config_download_only_for_the_owner(monkeypatch, tmp_path):
+    monkeypatch.setattr(app_module, "OUTPUT_DIR", tmp_path)
+    owner, owner_token = await _user()
+    _, other_token = await _user()
+    f = tmp_path / "ConfigReview_GL_20261017_1200.xlsx"
+    f.write_bytes(b"PK\x03\x04 fake")
+    (tmp_path / (f.name + ".owner")).write_text(str(owner["id"]))
+    async with _client() as c:
+        dl_owner = (await c.post("/auth/download-token", headers=_h(owner_token))).json()["token"]
+        dl_other = (await c.post("/auth/download-token", headers=_h(other_token))).json()["token"]
+        ok = await c.get(f"/api/config-download?filename={f.name}&token={dl_owner}")
+        no = await c.get(f"/api/config-download?filename={f.name}&token={dl_other}")
+    assert ok.status_code == 200
+    assert no.status_code == 404

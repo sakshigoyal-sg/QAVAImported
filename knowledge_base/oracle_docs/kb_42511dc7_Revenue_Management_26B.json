@@ -1,0 +1,34 @@
+{
+  "kb_id": "42511dc7-8c4e-4790-860b-686b41975b3f",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T22:54:29.936277+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T22:54:29.936277+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Revenue Management",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "fafrm",
+    "guide_title": "Using Revenue Management",
+    "chapter_title": "Invalid Line Handling Options",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/fafrm/invalid-line-handling-options.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "fafrm",
+    "financials",
+    "oracle_docs",
+    "revenue management"
+  ],
+  "content": "Oracle Financials \u2014 Revenue Management: Using Revenue Management. Chapter: Invalid Line Handling Options. Sections: . You can specify how to handle invalid source document lines during the contract creation process by selecting one of the following options in the Invalid Line Handling field on the Manage System Options for Revenue Management page: Reject line : ignores the invalid source document lines and creates the contract with only the valid source document lines. Reject contract : suspends the contract creation until all the source document lines are valid (corrected and error free). Invalid source document lines are lines that have failed the Oracle Revenue Management data validation process. Select Reject contract when all the lines for the source document are to be in the same accounting contract. Select Reject line when all the lines for the source document don't need to be in the same accounting contract. Note: The default option for the Invalid Line Handling field is blank, which means Reject line. If you make any changes, they apply at the time they are saved and apply to all processing from that point forward.",
+  "chapter_title": "Invalid Line Handling Options",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/fafrm/invalid-line-handling-options.html",
+  "guide_title": "Using Revenue Management",
+  "product": "Revenue Management",
+  "pillar": "Financials"
+}

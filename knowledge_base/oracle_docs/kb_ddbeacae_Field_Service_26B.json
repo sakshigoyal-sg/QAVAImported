@@ -1,0 +1,34 @@
+{
+  "kb_id": "ddbeacae-148d-4aa8-ad4a-1ff6571710ec",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T23:36:39.528060+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T23:36:39.528060+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Field Service",
+    "oracle_release": "26B",
+    "pillar": "CX",
+    "guide_code": "faadu",
+    "guide_title": "Administering Oracle Fusion Field Service",
+    "chapter_title": "Assign Permissions to a Map Layer",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/field-service/faadu/t-assignPermissionCustomMapLayers.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "cx",
+    "faadu",
+    "field service",
+    "oracle_docs"
+  ],
+  "content": "Oracle CX \u2014 Field Service: Administering Oracle Fusion Field Service. Chapter: Assign Permissions to a Map Layer. Sections: . When you upload a shape, by default it is available for\nall user types. You can change the permissions as to which users can\nsee which shape. Click Configuration . In the General section, click Business Rules . In the Map layers section, click the\nstack icon next to layer that you want to modify and click Permissions . The Select user types dialog appears.\nBy default, all the user types are selected. To remove access to the selected layer, click the minus\nicon next to the user type. To provide access to a layer, click the plus icon. Select\nthe check boxes next to the user types to whom you want to provide\naccess. Click Save . The changes are saved. The updated permissions come into\neffect the next time the user of the corresponding user type logs\nin.",
+  "chapter_title": "Assign Permissions to a Map Layer",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/field-service/faadu/t-assignPermissionCustomMapLayers.html",
+  "guide_title": "Administering Oracle Fusion Field Service",
+  "product": "Field Service",
+  "pillar": "CX"
+}

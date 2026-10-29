@@ -99,7 +99,10 @@ async function faInit() {
     return _faShowError('Feature Adoption could not be loaded.', e.message, 'faInit()');
   }
   if (!fa.projects.length) return _faShow('empty');
-  if (!fa.projects.some((p) => p.id === fa.projectId)) { fa.projectId = fa.projects[0].id; fa.release = null; }
+  if (!fa.projects.some((p) => p.id === fa.projectId)) {
+    const ctx = parseInt((document.getElementById('product-project-context') || {}).value, 10);
+    fa.projectId = (fa.projects.find((p) => p.id === ctx) || fa.projects[0]).id; fa.release = null;
+  }
   await _faLoad(fa.release);
 }
 
@@ -249,6 +252,8 @@ function _faRender() {
     planEstimate,
   ];
 
+  const assumed = d.scope_assumed
+    ? `<div class="fa-notice" role="note"><strong>No modules in scope are set for this project, so every module is shown for review.</strong> Add the modules the project uses to narrow this to what matters.</div>` : '';
   const prov = d.release.status === 'provisional'
     ? `<div class="fa-notice" role="note"><strong>${_faEsc(d.release.label)} content is not loaded in the portal yet.</strong> The entries below mark areas to review once it is. They are not Oracle features, and no effort or configuration steps are shown.</div>` : '';
 
@@ -266,7 +271,7 @@ function _faRender() {
   const relevantShare = Math.round((actionable / donutTotal) * 100);
 
   _faEl('fa-view-main').innerHTML = `
-    ${prov}
+    ${assumed}${prov}
     <div class="fa-kpis" style="--fa-cols:${kpis.length}">
       ${kpis.map((k) => {
         const inner = `
@@ -275,7 +280,7 @@ function _faRender() {
           <span class="fa-kpi-label">${_faEsc(k.label)}</span>
           <span class="fa-kpi-note">${_faEsc(k.note)}</span>`;
         return k.kind
-          ? `<button class="fa-kpi" onclick="faApplyKpi('${k.kind}')" aria-label="${_faEsc(k.label)}: ${k.value}. Show these features.">${inner}</button>`
+          ? `<button class="fa-kpi" onclick="faApplyKpi(${jsArg(k.kind)})" aria-label="${_faEsc(k.label)}: ${k.value}. Show these features.">${inner}</button>`
           : `<div class="fa-kpi fa-kpi-static">${inner}</div>`;
       }).join('')}
     </div>
@@ -323,7 +328,7 @@ function _faDonut(s, keys, total, share, word) {
     offset += pct;
     return arc;
   }).join('');
-  const rows = keys.map((k) => `<li><button class="fa-leg-row" onclick="faShowRelevance('${k}')"><span class="fa-dot fa-bg-${FA_REL[k].tone}"></span><span class="fa-leg-name">${_faEsc(FA_REL[k].label)}</span><b>${s.relevance_counts[k]}</b><span class="fa-leg-pct">${Math.round(s.relevance_counts[k] / total * 100)}%</span></button></li>`).join('');
+  const rows = keys.map((k) => `<li><button class="fa-leg-row" onclick="faShowRelevance(${jsArg(k)})"><span class="fa-dot fa-bg-${FA_REL[k].tone}"></span><span class="fa-leg-name">${_faEsc(FA_REL[k].label)}</span><b>${s.relevance_counts[k]}</b><span class="fa-leg-pct">${Math.round(s.relevance_counts[k] / total * 100)}%</span></button></li>`).join('');
   return `<div class="fa-donut-wrap">
     <div class="fa-donut">
       <svg viewBox="0 0 42 42" role="img" aria-label="${total} features: ${share}% ${word}"><circle class="fa-donut-track" cx="21" cy="21" r="${R}"/>${arcs}</svg>
@@ -343,7 +348,7 @@ function _faModuleBars(byModule, prov) {
     const relevant = prov ? c.RELEVANT + c.REVIEW_REQUIRED + c.POTENTIALLY_RELEVANT : c.RELEVANT + c.REVIEW_REQUIRED;
     const segs = FA_REL_ORDER.filter((k) => c[k]).map((k) =>
       `<span class="fa-seg fa-bg-${FA_REL[k].tone}" style="flex:${c[k]}" title="${_faEsc(FA_REL[k].label)}: ${c[k]}"></span>`).join('');
-    return `<button class="fa-mod-row" onclick="faShowModule('${_faEsc(module)}')" aria-label="${_faEsc(module)}: ${total} features, ${relevant} relevant. Show them.">
+    return `<button class="fa-mod-row" onclick="faShowModule(${jsArg(module)})" aria-label="${_faEsc(module)}: ${total} features, ${relevant} relevant. Show them.">
       <span class="fa-mod-top"><span class="fa-mod-name">${_faEsc(module)}</span><span class="fa-mod-n">${relevant ? `${relevant} ${prov ? 'to review' : 'relevant'}` : (prov ? 'None in scope' : 'None relevant')} <span>of ${total}</span></span></span>
       <span class="fa-stack" role="img" aria-label="${_faEsc(module)} features by relevance">${segs}</span>
     </button>`;
@@ -356,7 +361,7 @@ function _faActions(actions, s) {
   }
   const handled = Object.keys(_faStateMap()).length;
   return `<div class="fa-actions">${actions.map((a) => `
-    <button class="fa-action" onclick="faApplyAction('${_faEsc(a.id)}')">
+    <button class="fa-action" onclick="faApplyAction(${jsArg(a.id)})">
       <span class="fa-action-count fa-tone-${a.tone}">${a.count}</span>
       <span class="fa-action-label">${_faEsc(a.label)}</span>
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
@@ -376,7 +381,7 @@ function _faRelevantSection(d) {
     <div class="fa-table-wrap"><table class="fa-table fa-table-flat">
       <thead><tr><th scope="col">Feature</th><th scope="col">Module</th><th scope="col">Why relevant</th><th scope="col">Impact</th><th scope="col">Effort</th><th scope="col">Recommendation</th></tr></thead>
       <tbody>${rows.map((f) => `
-        <tr class="fa-row" tabindex="0" onclick="faOpen('${_faEsc(f.id)}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();faOpen('${_faEsc(f.id)}')}">
+        <tr class="fa-row" tabindex="0" onclick="faOpen(${jsArg(f.id)})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();faOpen(${jsArg(f.id)})}">
           <td class="fa-c-name"><span class="fa-name">${_faEsc(f.name)}</span></td>
           <td>${_faEsc(f.module)}<span class="fa-sub">${_faEsc(f.area)}</span></td>
           <td class="fa-c-why">${_faEsc(f.relevance_reason)}</td>
@@ -400,7 +405,7 @@ function _faPaintList(keepSearchFocus) {
   _faEl('fa-chips').innerHTML = FA_CHIPS.map((chip) => {
     const n = chip.key === 'ALL' ? _faFiltered({ relevance: [] }).length : _faFiltered({ relevance: [chip.key] }).length;
     const on = activeKey === chip.key && !(c.flag && c.flag.length);
-    return `<button class="fa-chip ${on ? 'is-active' : ''}" aria-pressed="${on}" onclick="faChip('${chip.key}')">${_faEsc(chip.label)} <span>${n}</span></button>`;
+    return `<button class="fa-chip ${on ? 'is-active' : ''}" aria-pressed="${on}" onclick="faChip(${jsArg(chip.key)})">${_faEsc(chip.label)} <span>${n}</span></button>`;
   }).join('');
 
   const opt = (list, cur, any) => `<option value="">${any}</option>${list.map((v) => `<option value="${_faEsc(v)}" ${cur === v ? 'selected' : ''}>${_faEsc(v)}</option>`).join('')}`;
@@ -436,7 +441,7 @@ function _faRow(f) {
   const st = _faGetState(f.id);
   const muted = f.relevance === 'NOT_RELEVANT' || f.relevance === 'ALREADY_ADOPTED';
   return `<tr class="fa-row ${muted ? 'is-muted' : ''} ${st ? 'is-handled' : ''}" tabindex="0" data-fa-id="${_faEsc(f.id)}" aria-label="${_faEsc(f.name)}: view details"
-      onclick="faOpen('${_faEsc(f.id)}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();faOpen('${_faEsc(f.id)}')}">
+      onclick="faOpen(${jsArg(f.id)})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();faOpen(${jsArg(f.id)})}">
     <td class="fa-c-name"><span class="fa-name">${_faEsc(f.name)}</span>
       <span class="fa-name-tags">${f.priority === 'attention' ? `<span class="fa-attn">${_faSvg('flag', 11)}Needs attention</span>` : ''}${st ? `<span class="fa-state-tag">${FA_STATE_LABEL[st]}</span>` : ''}</span></td>
     <td>${_faEsc(f.module)}</td><td>${_faEsc(f.area)}</td>
@@ -521,7 +526,7 @@ function _faPaintDrawer(f) {
     ${_faSec('Recommendation', `<p><span class="fa-rec fa-tone-${FA_REC_TONE[f.recommendation]}">${_faEsc(f.recommendation)}</span></p><p>${_faEsc(f.recommendation_reason)}</p>`)}
     ${_faSec('Source', `<ul class="fa-d-prov">${prov}</ul>${f.catalog_refs.length ? `<p class="fa-d-faint">Oracle release documentation entries merged: ${f.catalog_refs.length}.</p>` : ''}`)}`;
 
-  const btn = (state, label) => `<button class="${st === state ? 'btn-primary' : 'btn-outline'} fa-d-btn" onclick="faSetState('${_faEsc(f.id)}','${state}')" aria-pressed="${st === state}">${label}</button>`;
+  const btn = (state, label) => `<button class="${st === state ? 'btn-primary' : 'btn-outline'} fa-d-btn" onclick="faSetState(${jsArg(f.id)},${jsArg(state)})" aria-pressed="${st === state}">${label}</button>`;
   _faEl('fa-drawer-foot').innerHTML = f.relevance === 'NOT_RELEVANT'
     ? `${btn('dismissed', 'Dismiss')}<span class="fa-hint">This feature is outside the project's scope.</span>`
     : `${btn('review', 'Mark for review')}${btn('adopted', 'Mark as already adopted')}${btn('action', 'Create action')}${btn('dismissed', 'Dismiss')}`;

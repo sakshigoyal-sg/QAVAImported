@@ -1,0 +1,37 @@
+{
+  "kb_id": "7df19c31-763d-4579-92ee-f35a11178981",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T23:15:02.912000+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T23:15:02.912000+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Inventory Management",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "famml",
+    "guide_title": "Using Inventory Management",
+    "chapter_title": "How You Review Item Supply and Demand",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/famml/how-you-review-item-supply-and-demand.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "demand types",
+    "famml",
+    "inventory management",
+    "oracle_docs",
+    "quantities to include",
+    "scm",
+    "supply types"
+  ],
+  "content": "Oracle SCM \u2014 Inventory Management: Using Inventory Management. Chapter: How You Review Item Supply and Demand. Sections: Quantities to Include, Supply Types, Demand Types. Use the Review Item Supply and Demand page\nto see a quick summary of on-hand quantity, incoming supply, and the\nout-going demand on products. You can take a time-phased look at on-hand quantity.\nPlus, you can see details for all types of supply and demand. This\nhelps you quickly assess and take action for your organization. Access this page from the Review Item Supply and Demand task in the Inventory Management\nwork area. Note: On the Review Item Supply and Demand page, you can\nsee on-hand quantities listed in the first row of the table. Supply\nand demand follow these quantities in chronological order. Let's look at a few important aspects of the Review\nItem Supply and Demand page: Quantities to include Supply types Demand types Quantities to Include You can filter the quantities to include\nin your search results. Here are your choices for the Quantities to Include field. Quantities to Include Search Results All Includes: Quantities that are both available\nand not available for fulfilling demand Quantities that are available to\npromise Nettable only Includes only nettable quantities. These are quantities available for fulfilling demand. ATP only Includes only available to promise quantities. These are quantities that are part of a company's\ninventory and planned production, which are available for future orders. Supply Types Here are the available supply types: On-hand quantity Purchase order quantity in Receiving Purchase orders Purchase requisitions In-transit shipments Transfer orders Transfer order quantity in Receiving Work order assembly It's important to note that all supply types, except\nfor on-hand quantity and transfer orders, increment the available\nquantity. However, transfer orders can increment the available quantity\nif there are no in-transit shipments associated with the transfer\norder. Demand Types Here are the available demand types: Sales orders Transfer orders Transfer order shipment lines Shipment lines Outside processing orders Return to supplier orders Return to supplier orders from\noutside processing manufacturing Sales order reservations Transfer order reservations Work order reservations User-defined reservations Account reservations Account alias reservations Cycle count reservations Movement request transfer demand Movement request issue Work order components Several demand types always decrement the available\nquantity. These include outside processing orders, user-defined reservations,\nmovement request transfer demands, movement request issues, and work\norder components. A few demand types only decrement the available quantity\nwhen the supply isn't on hand. These include sales order reservations,\ntransfer order reservations, and work order reservations. There are also special cases for sales orders, transfer\norder shipment lines, and transfer orders. Sales orders and transfer\norder shipment lines only decrement the available quantity when there\nare no reservations. And transfer order lines only decrement the available",
+  "chapter_title": "How You Review Item Supply and Demand",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/famml/how-you-review-item-supply-and-demand.html",
+  "guide_title": "Using Inventory Management",
+  "product": "Inventory Management",
+  "pillar": "SCM"
+}

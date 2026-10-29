@@ -1,0 +1,37 @@
+{
+  "kb_id": "fb10e173-820f-484c-8823-d52cf982ba36",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T23:29:42.074660+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T23:29:42.074660+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Project Reporting",
+    "oracle_release": "26B",
+    "pillar": "Projects",
+    "guide_code": "oapjs",
+    "guide_title": "Using Project Performance Reporting",
+    "chapter_title": "How KPI Trends Are Calculated",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/oapjs/how-kpi-trends-are-calculated.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "how kpi trends are calculated",
+    "kpi values generated on january 15,\n2011",
+    "oapjs",
+    "oracle_docs",
+    "project reporting",
+    "projects",
+    "settings that affect kpi trends"
+  ],
+  "content": "Oracle Projects \u2014 Project Reporting: Using Project Performance Reporting. Chapter: How KPI Trends Are Calculated. Sections: Settings That Affect KPI Trends, How KPI Trends Are Calculated, KPI Values Generated on January 15,\n2011, KPI Values Generated on February 15,\n2011, KPI Values Generated on April 15, 2011. Trend indicators show whether the trend of\na key performance indicator (KPI) is favorable or unfavorable for\na project. When you define KPIs you specify a value for tolerance\npercentage. The tolerance percentage is taken into account while calculating\ntrend indicators for a KPI. Note: KPI trends may not be useful if KPI values are generated\noften. The reason is, if the tolerance percentage is 10 percent and\nKPI values are generated every day, the values decrease by 1 percent\neach day. In this scenario, no change is observed in the trend as\nthe decrease is well within the tolerance. However, if you generate\nKPI values at the start and end of the month, a significant change\nis observed in the trend. Settings That Affect KPI Trends The trend indicator that appears for a KPI is based\non the default set in the performance trend indicator setup. The different\ntrend indicators available are: Up, favorable: The project performance\ntrend is increasing in value and is desirable. Up, unfavorable: The project performance\ntrend is increasing in value and is undesirable. Down, favorable: The project performance\ntrend is decreasing in value and is desirable. Down, unfavorable: The project performance\ntrend is decreasing in value and is undesirable. Unchanged: The project performance\ntrend is unchanged. You can change the sort order of the trend indicators\nbased on how you want to sequence KPIs in a table based on the performance\nof KPIs in a project. How KPI Trends Are Calculated Trend Indicators are calculated based on the percentage\nincrease or decrease in a KPI value, while taking into consideration\nthe tolerance percentage specified while creating the KPI. The following\nexample illustrates how trend indicators are calculated for a KPI. Consider a scenario where KPI values are generated\nfor the first time on January 15, 2011, and again on February 15 and\nApril 15. KPI trends are calculated when there are at least two values\nthat exist for a KPI. KPI Values Generated on January 15,\n2011 This table displays the trend when KPI\nvalues are generated the first time on January 15, 2011. All values\nin the following tables are percentages unless specified otherwise. KPI Tolerance Percentage and Trend Indicator Setting Current KPI Value and Status Indicator Previous KPI Value and Status Indicator Trend Indicator PTD Actual Spent Labor Effort Percentage 5 Up is Favorable 70 On Track NA NA PTD Actual Spent Equipment Effort Percentage 5 Up is Unfavorable 30 On Track NA NA PTD Actual Invoice Amount 5 Up is Favorable $5000 Warning NA NA Actual Billable Cost Percentage 2 Up is Favorable 90 On Track NA NA PTD Actual Margin Percentage 2 Up is Favorable 30 On Track NA NA After generating KPI values on January\n15, 2011, the most critical KPI is PTD Actual Invoice Amount. The\noverall project health status is Warning, because the most critical\nKPI, PTD Actual Invoice Amount, has a status of Warning. KPI Values Generated on February 15,\n2011 This table displays the trend when KPI\n",
+  "chapter_title": "How KPI Trends Are Calculated",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/oapjs/how-kpi-trends-are-calculated.html",
+  "guide_title": "Using Project Performance Reporting",
+  "product": "Project Reporting",
+  "pillar": "Projects"
+}

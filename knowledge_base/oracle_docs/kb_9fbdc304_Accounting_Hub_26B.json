@@ -1,0 +1,34 @@
+{
+  "kb_id": "9fbdc304-26be-405d-baf8-77b2a8373ecd",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-10-11T22:58:10.389604+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-10-11T22:58:10.389604+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Accounting Hub",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "faaac",
+    "guide_title": "Implementing Accounting Hub",
+    "chapter_title": "Overview of Enterprise Structures",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/faiac/overview-of-enterprise-structures.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "accounting hub",
+    "chapter",
+    "faaac",
+    "financials",
+    "oracle_docs"
+  ],
+  "content": "Oracle Financials \u2014 Accounting Hub: Implementing Accounting Hub. Chapter: Overview of Enterprise Structures. Sections: . Oracle Applications have been designed to\nensure your enterprise can be modeled to meet legal and management\nobjectives. The decisions about your implementation of Oracle Applications\nare affected by your: Industry Business unit requirements for\nautonomy Business and accounting policies Business functions performed by\nbusiness units and optionally, centralized in shared service centers Locations of facilities Every enterprise has three fundamental structures\nthat describe its operations and provide a basis for reporting. Legal Managerial Functional These structures are implemented using the chart\nof accounts and organization hierarchies. Many alternative hierarchies\ncan be implemented and used for reporting.",
+  "chapter_title": "Overview of Enterprise Structures",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/faiac/overview-of-enterprise-structures.html",
+  "guide_title": "Implementing Accounting Hub",
+  "product": "Accounting Hub",
+  "pillar": "Financials"
+}
