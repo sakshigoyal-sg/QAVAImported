@@ -92,6 +92,11 @@ core/                  business logic, no HTTP
                        event booth's 26D Release Impact page; see docs/architecture/event-26d-impact.md
   configuration_review.py  deterministic BU-vs-reference comparison (country/business rules,
                        approved exceptions); datasets in data/configuration_review/project_{id}.json
+  config_platform/     configuration execution platform: store (tables), routes, tool_llm, kg_sync
+                       (see docs/architecture/config-execution.md); with design_extraction.py,
+                       fusion_environment.py, config_change.py, config_execution.py, config_testing.py,
+                       integration_readiness.py, implementation_readiness.py, verification_status.py
+  fscr/                Oracle FSCR integration: router-entered sessions behind a tool boundary
   feature_adoption.py  release features vs one project's scope: relevance, effort, impact, tests;
                        data in data/feature_adoption/ (releases/, playbooks.json, project_{id}.json)
   automation_*/flow_*/scenario_*.py   Flow Builder, object repo, Scenario-to-Flow
@@ -157,6 +162,10 @@ outputs/ uploads/      generated files (gitignored)
 | `ENABLE_EVIDENCE_METADATA_SERVICE` | false | Wave 2 | `core/evidence_service.py`'s content-addressed evidence writes (ADR-062) |
 | `ENABLE_ASSURANCE_STATE_MACHINE` | false | Wave 2 | `core/assurance_engine.py`'s event-sourced approval state machine (ADR-063) |
 | `ENABLE_RELEASE_CYCLE` | false | Pilot | Quarterly Release Cycle feature (`core/release_cycle.py`) — gated additionally by `RELEASE_CYCLE_PILOT_PROJECT_IDS` below |
+| `ENABLE_CONFIG_EXECUTION` | false | Config platform | Allows the one approved L4 Fusion write (FSCR Departments CREATE, DEV/TEST only, ADR-089) |
+| `CONFIG_ALLOW_SELF_APPROVAL` | false | Config platform | Lets a requester approve their own change (single-person pilots only) |
+| `CONFIG_EXECUTION_APPROVAL_TTL_SECONDS` | 1800 | Config platform | Execution approval lifetime |
+| `FSCR_SESSION_MAX_TURNS` / `CONFIG_AGENT_ANTHROPIC_MODEL` | 40 / claude-opus-5-5 | Config platform | FSCR session turn cap; Anthropic model for the two agents (OpenAI-compatible providers are the fallback) |
 | `RELEASE_CYCLE_PILOT_PROJECT_IDS` | (empty) | Pilot | Comma-separated project ids allowed to see the Release Cycle feature; every route 404s for any other project even when `ENABLE_RELEASE_CYCLE=true`. Currently `685` (demo1) only |
 
 Not centralized in `core/settings.py` — read directly via `os.environ` in their
@@ -310,6 +319,7 @@ deep-linkable routes today): [`docs/architecture/sitemap.md`](docs/architecture/
 | Releases | `/api/releases`, `/api/releases/{r}/whats-new`, `/api/release-explorer/{r}` (+ `/changes/{id}`, `/changes/{id}/images/{name}`), `/api/intelligence/*` |
 | Event booth (public, no login) | `/api/event/26d-impact/catalogue`, `/industry-relevance`, `POST /leads`; `/leads/export` is privileged-only |
 | Platform | `/api/knowledge-graph/*`, `/api/scenarios/*`, `/api/taxonomy/*`, `/api/agents/mesh*`, `/api/prompts/*`, `/api/model-router/*`, `/api/plugins/*`, `/api/readiness/*`, `/api/regression/*`, `/api/audit`, `/api/telemetry/*`, `/api/cost-stats`, `/api/v1/workflows*` |
+| Config platform | `/api/config-platform/fscr`, `/connections` (admin), `/projects/{id}/connections/{env}/approve|connect|status|preflight|disconnect` (admin), `/projects/{id}/design-documents`, `/design-requirements`, `/design-decisions`, `/integrations` (+`/check-connectivity`, `/transaction-result`), `/environments`, `/snapshots`, `/sessions`, `/assistant/chat`, `/change-requests` (+`/propose`, `/approve-plan`, `/prepare`, `/approve-execution`, `/execute`, `/reconcile`, `/resolve-reconciliation`, `/verify`, `/tests/select`, `/tests/collect`, `/close/{reject|cancel}`), `/readiness` (+`.md`, `.xlsx`) |
 | Health | `GET /health` (no `/api/health`) |
 
 Known trap: Automation Operations' top-level "View Failures" modal (`_categorizeFailure()`)
@@ -636,7 +646,9 @@ Full plan: `.claude/plans/crystalline-drifting-sloth.md`. Full source list:
   Release Impact Analyzer) or the future-capability watchlist in the plan.
 - No new vector DB collections, no new graph database — reuse the ChromaDB collections that
   already exist under `core/copilot/vector_store.py`.
-- No chatbot, no generic document explorer, no "ask anything about Oracle" search box.
+- No chatbot, no generic document explorer, no "ask anything about Oracle" search box. One narrow
+  exception (ADR-087): the project-scoped Configuration Assistant, which only plans against the
+  project's own design documents, snapshots and the FSCR catalog, and cannot touch Fusion.
 - No ingestion from any source outside `docs/KNOWLEDGE_SOURCES.md`, ever, regardless of how
   relevant it looks. Oracle Help Center search is navigation only, never a source.
 - No feature redesign — knowledge-layer work only adds grounding to existing flows.
@@ -717,3 +729,25 @@ analysis, internal classification codes). Full design: [`docs/architecture/event
 - **Privacy notice:** `static/marketing/oracle-ai-site/event-26d-impact/privacy.html` is a placeholder pending
   legal review — no privacy policy exists elsewhere in this repo to link to instead.
 - Tests: `tests/test_event_catalogue.py`, `tests/test_event_leads.py`.
+
+## Configuration execution platform (2026-11-01)
+
+Customer FDD/TDD/KDD → requirements with provenance → planning assistant → two approvals → one
+Oracle FSCR change in a DEV/TEST pod → Fusion readback → tests, integration readiness and a readiness
+report. Full design, safety model and what is verified: [`docs/architecture/config-execution.md`](docs/architecture/config-execution.md).
+ADRs 086–089.
+
+- **FSCR only through its router.** `vendor/fscr/` (gitignored, pinned commit, `scripts/setup_fscr.py`,
+  own Python 3.10+ `.fscr-venv`). Every Fusion action runs in `core/fscr/session.py`, entered at
+  `router/implementation-router/SKILL.md`; `core/fscr/session_tools.py` is the enforcement boundary.
+  Never call an FSCR pillar script directly; bump the pin only after `scripts/check_fscr_upgrade.py`.
+- **Executable in this phase:** HCM Departments CREATE only (`core/fscr/registry.EXECUTABLE_OPERATIONS`).
+  Procurement approval rules are MANUAL (FSCR advises against automating approval management).
+- **Two approvals**, payload-bound, expiring; no self-approval; no retried writes; OUTCOME_UNKNOWN and
+  reconciliation; success only from readback; readback PASS is never process proof
+  (`core/verification_status.py`).
+- **Pilot connections:** admin-only Setup page, FSCR PKCE login on the server host, per-environment
+  token HOME under `data/fscr_tokens/` (gitignored). Not a hosted multi-customer model yet.
+- **Not verified against a real pod yet** — every pod-dependent step reports NOT VERIFIED until one is
+  connected. Tests: `tests/test_fscr_session_tools.py`, `test_fscr_session.py`, `test_design_extraction.py`,
+  `test_config_change.py`, `test_config_platform_api.py`. Extraction eval: `scripts/run_design_extraction_eval.py`.

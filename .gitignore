@@ -84,3 +84,10 @@ data/backups/
 /*.pdf
 /*.inspect.ndjson
 /InfoBeans_Oracle_AI_Accelerator_Team_Deck_v2/
+
+# Oracle FSCR (configuration execution platform): vendored at a pinned commit by
+# scripts/setup_fscr.py, its own Python 3.10+ venv, and per-environment token
+# homes. Tokens must never be committed; FSCR workspaces live under vendor/.
+vendor/fscr/
+.fscr-venv/
+data/fscr_tokens/

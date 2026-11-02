@@ -373,3 +373,90 @@ def extract_custom_paragraphs(text: str, keywords: list[str]) -> list[dict]:
                 break  # one match per paragraph is enough
 
     return results
+
+
+# ─── Provenance-preserving parse (configuration platform, 2026-11-01) ─────────
+#
+# parse_document() above flattens a document into sections and drops page
+# numbers. Customer design documents need every extracted requirement to cite
+# document, page and section, so this opt-in variant returns ordered blocks
+# that keep both. Existing callers are unaffected.
+
+_PAGE_MARKER = re.compile(r"^-{3}\s*Page\s+(\d+)\s*-{3}$", re.IGNORECASE)
+_MD_HEADING = re.compile(r"^(#{1,4})\s+(.*\S)\s*$")
+_NUMBERED_HEADING = re.compile(r"^(\d+(?:\.\d+)*)\.?\s+[A-Z]")
+
+
+def _heading_level(line: str) -> int:
+    m = _NUMBERED_HEADING.match(line)
+    if m:
+        return m.group(1).count(".") + 1
+    return 1
+
+
+def _blocks_from_lines(lines, start_page=None) -> list:
+    """lines: iterable of (page, text). Groups consecutive lines under the same
+    page and heading path into one block."""
+    blocks = []
+    path: list = []
+    current = None
+    for page, raw in lines:
+        line = raw.strip()
+        if not line:
+            continue
+        md = _MD_HEADING.match(line)
+        if md or (_is_heading(line) and len(line) <= 90):
+            title = md.group(2) if md else line
+            level = len(md.group(1)) if md else _heading_level(line)
+            path = path[: level - 1] + [title]
+            current = None
+            continue
+        section_path = " > ".join(path)
+        if current is None or current["page"] != page or current["section_path"] != section_path:
+            current = {"page": page, "section_path": section_path, "text": line}
+            blocks.append(current)
+        else:
+            current["text"] += "\n" + line
+    return blocks
+
+
+def parse_document_units(file_path: str) -> list:
+    """Ordered blocks [{page, section_path, text}] for PDF, DOCX, Markdown/TXT.
+
+    PDF pages are real page numbers. DOCX has no stable pagination, so page is
+    None and provenance relies on section_path. Markdown/TXT honour explicit
+    `--- Page N ---` markers (the format the PDF parser itself emits)."""
+    ext = Path(file_path).suffix.lower()
+    if ext == ".pdf":
+        import pdfplumber
+
+        lines = []
+        with pdfplumber.open(file_path) as pdf:
+            for page_num, page in enumerate(pdf.pages, 1):
+                for line in (page.extract_text() or "").split("\n"):
+                    lines.append((page_num, line))
+        return _blocks_from_lines(lines)
+    if ext in (".docx",):
+        from docx import Document
+
+        lines = []
+        for para in Document(file_path).paragraphs:
+            text = para.text.strip()
+            style = para.style.name if para.style else ""
+            if text and style.startswith("Heading"):
+                level = int(style.split()[-1]) if style.split()[-1].isdigit() else 1
+                lines.append((None, "#" * min(level, 4) + " " + text))
+            elif text:
+                lines.append((None, text))
+        return _blocks_from_lines(lines)
+    if ext in (".md", ".txt"):
+        page = 1
+        lines = []
+        for raw in Path(file_path).read_text(encoding="utf-8", errors="replace").splitlines():
+            m = _PAGE_MARKER.match(raw.strip())
+            if m:
+                page = int(m.group(1))
+                continue
+            lines.append((page, raw))
+        return _blocks_from_lines(lines)
+    raise ValueError(f"Unsupported file format for design documents: {ext}. Use PDF, DOCX, MD or TXT.")

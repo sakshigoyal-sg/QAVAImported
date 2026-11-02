@@ -15,6 +15,11 @@ class Relation(str, Enum):
     TRAINED_FROM  = "trained_from"  # kb_entry → test_case (few-shot source)
     PRECEDES      = "precedes"      # process → process (document-order sequence)
     EXECUTED      = "executed"      # execution_run → test_case (Phase 4)
+    DERIVED_FROM  = "derived_from"  # requirement → document (with page/section in props)
+    SPECIFIES     = "specifies"     # requirement → config_item
+    MODIFIES      = "modifies"      # config_change → config_item
+    VERIFIED_BY   = "verified_by"   # config_change → verification_check
+    DEPENDS_ON    = "depends_on"    # process/config_item → integration
     RELATES_TO_PROCESS = "relates_to_process"  # change → process; INFERRED from
                                      # shared terminology (see producers/
                                      # release_relationships.py), not an

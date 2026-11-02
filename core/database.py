@@ -1445,6 +1445,9 @@ async def init_db() -> None:
         # internal deployment (app.py::auth_register).
 
         await asyncio.to_thread(init_kb_index)
+    # Configuration execution platform tables (docs/architecture/config-execution.md)
+    from core.config_platform.store import init_schema_sync
+    await asyncio.to_thread(init_schema_sync)
     logger.info("Database initialised at %s", DB_PATH)
 
 
