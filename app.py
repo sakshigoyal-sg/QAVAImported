@@ -12087,7 +12087,7 @@ async def serve_oracle_ai_site(full_path: str = ""):
 # reachable only at its existing /marketing/oracle-ai-site/variant-c/ path.
 _MARKETING_ROOT_SLUGS = frozenset({
     "approach", "case-studies", "comparison", "contact", "fdd-generation",
-    "implementation", "implementation-testing", "release-advisory",
+    "implementation", "implementation-testing", "release-advisory-26d",
     "release-validation", "roi-analysis", "security", "sitemap",
     "event-26d-impact",  # Oracle AI World 2026-10-25 booth page — QR code points here
 })

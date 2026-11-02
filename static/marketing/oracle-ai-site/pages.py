@@ -618,7 +618,7 @@ def build_all(g):
 <section class="offer-zone hub-challenge" style="background:var(--gray-bg)">
   <div class="section-inner">
     {challenges_section()}
-    <p class="prose" style="margin-top:18px"><a href="release-advisory/" class="inline-link">Read our 26C Release Advisory &rarr;</a></p>
+    <p class="prose" style="margin-top:18px"><a href="release-advisory-26d/" class="inline-link">Read our 26D Release Advisory &rarr;</a></p>
   </div>
 </section>
 
@@ -1310,7 +1310,7 @@ def build_all(g):
           *[(slug, label) for slug, label in nav_singles],
           ("contact", "Contact"),
           ("security", "Security &amp; Architecture"),
-          ("release-advisory", "26C Release Advisory"),
+          ("release-advisory-26d", "26D Release Advisory"),
       ])}</div>
     </div>
   </div>
@@ -1323,122 +1323,178 @@ def build_all(g):
     # Resources & Documentation page removed on request (2026-09-25), along
     # with its methodology section and every link to it.
 
-    # ═══════════════════════════════════════════════════ RELEASE ADVISORY ═════
-    # 2026-09-23, explicit request: a release advisory of our own, reachable
-    # from Resources, after a third-party competitor's own branded 26C report
-    # was ruled out as a direct source earlier this session (see that
-    # discussion) -- it is Opkey's own lead-gen document, not an Oracle one,
-    # and this site's rule is that no competitor is named or copied. What
-    # ships here is not that document: the section names, structure and
-    # wording below are our own.
-    #
-    # 2026-09-29 update: our own data/release_features/26C.json total of "51"
-    # was found to be a real undercount -- core/copilot/ingestion/release_ingester.py
-    # was running one structured-feature-extraction call per MODULE over every
-    # fetched page concatenated together and truncated to 6000 chars, so any
-    # module with more than one catalogued source lost nearly everything past
-    # the first source (fixed the same day -- see CLAUDE.md's note on that
-    # file). 51 is honest as "what we've structured so far" but was reading,
-    # on this page, as if it were 26C's real scale -- it isn't. Per an explicit
-    # decision, this page now leads with an independent industry tracker's
-    # published 26C scale (approx. 811 changes, ~60% Redwood-flagged, 139
-    # AI-related, as of that tracker's early-July-2026 report), clearly
-    # attributed as someone else's count -- not named, per the same
-    # no-competitor-named rule as the Opkey decision above, since that tracker
-    # is itself an Oracle-release-tracking product. Our own 51/31/19/1/8 numbers
-    # stay, relabeled as the subset we've structured and verified ourselves,
-    # not restated as the quarter's total. Every number below is one of two
-    # honestly separate things -- (a) real and ours, computed directly from
-    # data/release_features/26C.json, or (b) an independent tracker's published
-    # figure, cited not re-derived. Revisit once 26D is the active release and
-    # our own re-ingestion (pending, per CLAUDE.md) produces a real, complete
-    # 26D count -- at that point this page should lead with our own number
-    # again instead of an external citation.
-    ADVISORY_MODULE_COUNTS = [
-        ("Finance", 11), ("HCM", 10), ("SCM", 10),
-        ("Projects", 8), ("Procurement", 7), ("Manufacturing", 5),
-    ]
-    ADVISORY_AI_FEATURES = [
-        ("Procurement", "Supplier Qualification Workspace"),
-        ("SCM", "Inventory Reservation Assistant AI Agent"),
-        ("SCM", "Goods Return Assistant AI Agent"),
-        ("Finance", "Expenses Agent"),
-        ("Finance", "Payables Agent for Invoice Ingestion, Compliance and Control"),
-        ("Finance", "Payments Agent for Payment Options, Offers, and Execution"),
-        ("Manufacturing", "Manufacturing AI Agentic App: Production Shift Operations Workspace"),
-        ("Manufacturing", "Flow Manufacturing AI Agentic App: Kanban Administration Workspace"),
-    ]
-    _advisory_max = max(n for _, n in ADVISORY_MODULE_COUNTS)
-    advisory_bars_html = "".join(
-        f'<div class="advisory-bar-row"><span class="advisory-bar-label">{m}</span>'
-        f'<div class="advisory-bar-track"><div class="advisory-bar-fill" style="width:{round(n / _advisory_max * 100)}%"></div></div>'
-        f'<span class="advisory-bar-count">{n}</span></div>'
-        for m, n in ADVISORY_MODULE_COUNTS
-    )
-    advisory_ai_html = "".join(
+    # ═════════════════════════════════════════════ 26D RELEASE ADVISORY ═════
+    # Every figure and every listed change is computed at build time from
+    # data/event_catalogue/26D/catalogue.json (the verified public 26D dataset
+    # behind the booth page), never typed in by hand.
+    import os, json as _json, html as _html
+    from collections import Counter as _Counter
+    _cat = _json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..",
+                                        "data", "event_catalogue", "26D", "catalogue.json"), encoding="utf-8"))
+    _rows = _cat["changes"]
+    _e = _html.escape
+    _n = len(_rows)
+    _redwood = sum(1 for x in _rows if x["is_redwood"])
+    _ai = sum(1 for x in _rows if x["is_ai_related"])
+    _agentic = [x for x in _rows if x["is_agentic"]]
+    _optin = sum(1 for x in _rows if x["opt_in_required"])
+    _optin_end = [x for x in _rows if x["opt_in_ends_26d"]]
+
+    def _bars(pairs):
+        m = max(n for _, n in pairs) or 1
+        return "".join(
+            f'<div class="advisory-bar"><div class="advisory-bar-label">{_e(a)}</div>'
+            f'<div class="advisory-bar-track"><div class="advisory-bar-fill" style="width:{n / m * 100:.0f}%"></div></div>'
+            f'<span class="advisory-bar-count">{n}</span></div>' for a, n in pairs)
+
+    def _link(x):
+        return f'<a href="{_e(x["oracle_url"])}" class="inline-link" target="_blank" rel="noopener">Oracle page &rarr;</a>'
+
+    def _table(rows, cols):
+        head = "".join(f"<th>{c}</th>" for c, _ in cols)
+        body_rows = "".join("<tr>" + "".join(f"<td>{fn(x)}</td>" for _, fn in cols) + "</tr>" for x in rows)
+        return f'<div class="adv-table-wrap"><table class="adv-table"><thead><tr>{head}</tr></thead><tbody>{body_rows}</tbody></table></div>'
+
+    _cols = [("Change", lambda x: _e(x["name"])), ("Pillar", lambda x: _e(" / ".join(x["pillars"]))),
+             ("Area", lambda x: _e(x["product_area"])), ("Oracle enablement", lambda x: _e(x["oracle_enablement"])),
+             ("Source", _link)]
+
+    # By pillar
+    _pillar_cards = ""
+    for _pl, _label in (("ERP", "ERP"), ("SCM", "Supply Chain"), ("HCM", "HCM")):
+        _s = [x for x in _rows if _pl in x["pillars"]]
+        _top = ", ".join(f"{_e(a)} ({n})" for a, n in _Counter(x["product_area"] for x in _s).most_common(3))
+        _pillar_cards += (
+            f'<div class="step-card"><div class="step-title">{_label}: {len(_s)} changes</div>'
+            f'<div class="step-desc">{sum(x["is_redwood"] for x in _s)} Redwood, {sum(x["is_ai_related"] for x in _s)} AI related, '
+            f'{sum(x["opt_in_required"] for x in _s)} opt in.<br>Most changes in: {_top}.</div></div>')
+
+    # Enablement and Oracle impact scale
+    _enab_map = {"Setup Required": "Setup required", "Potential Setup": "Potential setup", "Opt In": "Opt in",
+                 "Opt In plus Setup": "Opt in plus setup", "Opt In | Setup Required": "Opt in plus setup",
+                 "Not specified by Oracle": "Not specified by Oracle"}
+    _enab = _Counter(_enab_map.get(x["oracle_enablement"], "Other technical step") for x in _rows).most_common()
+    _impact = _Counter(x["oracle_impact"] for x in _rows).most_common()
+
+    # Agents: up to 8 per pillar so the sample is not all one pillar
+    _agent_sample = []
+    for _pl in ("ERP", "SCM", "HCM"):
+        _agent_sample += [x for x in _agentic if x["pillars"][0] == _pl][:8]
+    _agent_tiles = "".join(
         f'<div class="ai-tile"><div class="ai-tile-top"><span class="ai-tile-ic">{LINE_ICONS["sparkle"]}</span>'
-        f'<span class="ai-tile-mod">{module}</span></div><div class="ai-tile-name">{name}</div></div>'
-        for module, name in ADVISORY_AI_FEATURES
-    )
+        f'<span class="ai-tile-mod">{_e(x["pillars"][0])}</span></div><div class="ai-tile-name">{_e(x["name"])}</div></div>'
+        for x in _agent_sample)
+
+    # Larger scale
+    _large = [x for x in _rows if x["oracle_impact"] == "Larger scale"]
+    _large_wf = [x for x in _large if x["needs_workflow_review"]]
+
+    # Geography and tax
+    _geo = _Counter(g for x in _rows for g in x["geo_signal"]).most_common(10)
+    _tax = [x for x in _rows if x["tax_signal"]]
+
+    # Default triage rule (before applying your scope)
+    _full = [x for x in _rows if x["oracle_impact"] == "Larger scale" or x["needs_workflow_review"]]
+    _full_ids = {x["id"] for x in _full}
+    _spot = [x for x in _rows if x["id"] not in _full_ids and (
+        x["opt_in_required"] or x["is_redwood"] or x["oracle_enablement"] in ("Setup Required", "Potential Setup"))]
+    _spot_ids = {x["id"] for x in _spot}
+    _mon = [x for x in _rows if x["id"] not in _full_ids and x["id"] not in _spot_ids]
+
     body = page_head(
-        "26C Release Advisory",
-        "What's in Oracle Cloud 26C, and what it means for testing",
-        "Built the same way our platform reads every quarterly release for a live implementation: what changed, what's AI, what's opt in, and what that means for your regression suite.",
+        "26D Release Advisory",
+        "What's in Oracle Cloud 26D, and what it means for testing",
+        "Built from Oracle's own 26D readiness documents, the same way our platform reads every quarterly release: what changed, what's AI, what's opt in, and what that means for your regression suite.",
         ICP) + f"""
 <section class="offer-zone">
   <div class="section-inner">
-    {zone("The scale", "This is a big release, like every Oracle quarter", "Oracle does not publish one master change count. The figures below mix an independent tracker's industry-wide total with what we have structured ourselves, each one labeled so you know which is which.")}
+    {zone("The scale", "Another big quarter, read change by change", "Every figure below is counted from the Oracle 26D readiness documents we have verified ourselves, each change linked back to its Oracle page.")}
     <div class="case-kpi-row">
-      <div class="case-kpi"><div class="v">Approx. 811</div><div class="l">changes an independent Oracle release-tracking service reported for 26C, as of its early July 2026 report &mdash; cited, not verified by us line by line</div></div>
-      <div class="case-kpi"><div class="v">~60%</div><div class="l">of those changes flagged Redwood UI, per the same tracker</div></div>
-      <div class="case-kpi"><div class="v">139</div><div class="l">of those changes flagged AI related, per the same tracker</div></div>
-      <div class="case-kpi"><div class="v">51</div><div class="l">of this quarter's changes we have structured ourselves so far, each mapped to a module and change type &mdash; real, and ours</div></div>
+      <div class="case-kpi"><div class="v">{_n}</div><div class="l">Oracle 26D changes across ERP, SCM and HCM, each traceable to an Oracle readiness page</div></div>
+      <div class="case-kpi"><div class="v">{_redwood}</div><div class="l">flagged as Redwood UI changes</div></div>
+      <div class="case-kpi"><div class="v">{_ai}</div><div class="l">AI related, of which {len(_agentic)} are agents or assistants</div></div>
+      <div class="case-kpi"><div class="v">{_optin}</div><div class="l">opt in features, {len(_optin_end)} of them with the opt in window closing at 26D</div></div>
     </div>
-    <p class="prose">The 811, the 60% and the 139 come from an independent Oracle release-tracking service, not from us. We are citing their published scale for 26C, not re-deriving it ourselves. Of that total, we estimate around 200+ are genuinely new features rather than enhancements to something that already existed &mdash; our own estimate, not a figure the tracker breaks out or one we have verified line by line. The 51 is what we have actually structured into our own knowledge base so far: 31 new, 19 enhanced and 1 removed, with 8 of them genuinely new AI agent or AI assisted capabilities we have profiled in enough depth to show below. We are not claiming our 51 is the complete picture. It is the subset we have verified against Oracle's own readiness documents ourselves.</p>
+    <p class="prose">These counts cover the ERP, SCM and HCM readiness documents plus the cross-cutting platform and AI changes. Customer Experience (CX) and Enterprise Performance Management (EPM) 26D content has not been verified by us yet, so it is not counted here. Oracle does not publish one master change count, so treat these as our verified count rather than an official Oracle total.</p>
   </div>
 </section>
 
 <section class="offer-zone" style="background:var(--gray-bg)">
   <div class="section-inner">
-    {zone("Where it lands", "Which modules carry this release", "Counted from the 51 changes we have structured ourselves for 26C. The independent tracker's total above is not broken out by module.")}
-    <div class="advisory-bars">{advisory_bars_html}</div>
+    {zone("By pillar", "Where each Oracle pillar lands", f"A change can be listed under more than one pillar, so the three totals add up to more than {_n}.")}
+    <div class="steps-grid three">{_pillar_cards}</div>
   </div>
 </section>
 
 <section class="offer-zone">
   <div class="section-inner">
-    {zone("New AI capability this quarter", "Eight AI agents and AI assisted workspaces, not routine configuration", "Each of these needs a decision from whoever owns the process, not a standard opt in checkbox.")}
-    <div class="ai-grid">{advisory_ai_html}</div>
+    {zone("Where it lands", "Which product areas carry this release", "The twelve product areas with the most 26D changes.")}
+    <div class="advisory-bars">{_bars(_Counter(x["product_area"] for x in _rows).most_common(12))}</div>
   </div>
 </section>
 
 <section class="offer-zone" style="background:var(--gray-bg)">
   <div class="section-inner">
-    {zone("The opt in window we are tracking", "One feature in our structured set closes its opt in window with the next release", "Real-Time Information Encryption for Security Compliance, in HCM, is opt in only until 26D production. After that it is on for everyone, whether or not it was reviewed.")}
-    <p class="prose">This is the one we can confirm from what we have structured so far. A full opt in audit against everything in scope for your own tenant is part of the module by module version below.</p>
+    {zone("What it takes to adopt", "How much of this needs action from your team", "Oracle's own enablement label for each change, and Oracle's own scale rating where it gave one.")}
+    <div class="adv-two-col">
+      <div><div class="calc-result-label" style="margin-bottom:10px">Enablement, as Oracle labels it</div><div class="advisory-bars">{_bars(_enab)}</div></div>
+      <div><div class="calc-result-label" style="margin-bottom:10px">Oracle's scale rating</div><div class="advisory-bars">{_bars(_impact)}</div></div>
+    </div>
+    <p class="prose">"Not classified by Oracle" means the readiness document gives no scale rating. We do not guess one.</p>
   </div>
 </section>
 
 <section class="offer-zone">
   <div class="section-inner">
-    {zone("How we would triage your regression suite for this", "Three tiers, not one blanket retest", "The same triage our platform runs before a quarterly release reaches your test plan.")}
+    {zone("New AI capability this quarter", f"{len(_agentic)} AI agents and assistants that need an owner, not a checkbox", f"A sample of {len(_agent_sample)} of the {len(_agentic)} agentic changes. Each one needs a decision from whoever owns the process: who may use it, what data it can see and how its output is reviewed.")}
+    <div class="ai-grid">{_agent_tiles}</div>
+    <p class="prose" style="margin-top:14px"><a href="../event-26d-impact/" class="inline-link">Filter all {len(_agentic)} by your pillars and modules &rarr;</a></p>
+  </div>
+</section>
+
+<section class="offer-zone" style="background:var(--gray-bg)">
+  <div class="section-inner">
+    {zone("The opt in window", f"{len(_optin_end)} opt in features close their window with 26D", "After that they are on for everyone, whether or not they were reviewed. Each row links to Oracle's own page.")}
+    {_table(_optin_end, _cols)}
+  </div>
+</section>
+
+<section class="offer-zone">
+  <div class="section-inner">
+    {zone("The bigger changes", f"{len(_large)} changes Oracle rates as larger scale", f"{len(_large_wf)} of them also touch workflow or approval behaviour, which is where regression usually breaks first.")}
+    {_table(_large_wf, _cols)}
+    <details class="calc-method"><summary class="calc-result-label" style="cursor:pointer">Show all {len(_large)} larger scale changes</summary>{_table(_large, _cols)}</details>
+  </div>
+</section>
+
+<section class="offer-zone" style="background:var(--gray-bg)">
+  <div class="section-inner">
+    {zone("Geography and tax", "Country specific and tax changes", f"{len(_rows) - sum(1 for x in _rows if x['geo_signal'])} changes apply globally. {sum(1 for x in _rows if x['geo_signal'])} name a specific country, and {len(_tax)} carry a tax signal. Read from the wording in Oracle's documents, not an Oracle field.")}
+    <div class="advisory-bars">{_bars(_geo)}</div>
+  </div>
+</section>
+
+<section class="offer-zone">
+  <div class="section-inner">
+    {zone("How we would triage your regression suite for this", "Three tiers, not one blanket retest", f"The same triage our platform runs before a quarterly release reaches your test plan. The counts below use a default rule across all {_n} changes, before your own scope is applied.")}
     <div class="steps-grid three">
-      <div class="step-card"><div class="step-ic">{LINE_ICONS["target"]}</div><div class="step-title">Needs full regression</div><div class="step-desc">Functional or process changes in a module you actually run in production. These get real test coverage before sign off.</div></div>
-      <div class="step-card"><div class="step-ic">{LINE_ICONS["search"]}</div><div class="step-title">Worth a spot check</div><div class="step-desc">Changes that are switched on automatically, or only touch the Redwood UI, where your existing coverage likely still holds but is worth confirming once.</div></div>
-      <div class="step-card"><div class="step-ic">{LINE_ICONS["pulse"]}</div><div class="step-title">Monitor only</div><div class="step-desc">Informational updates or changes to a module outside your scope. Tracked, not tested.</div></div>
+      <div class="step-card"><div class="step-ic">{LINE_ICONS["target"]}</div><div class="step-title">Needs full regression: {len(_full)}</div><div class="step-desc">Oracle rates it larger scale, or it changes workflow or approval behaviour. Real test coverage before sign off, in any module you run.</div></div>
+      <div class="step-card"><div class="step-ic">{LINE_ICONS["search"]}</div><div class="step-title">Worth a spot check: {len(_spot)}</div><div class="step-desc">Opt in, setup required or potential setup, or a Redwood UI change. Your existing coverage likely still holds but is worth confirming once.</div></div>
+      <div class="step-card"><div class="step-ic">{LINE_ICONS["pulse"]}</div><div class="step-title">Monitor only: {len(_mon)}</div><div class="step-desc">No setup, no workflow impact, no Redwood change. Tracked, not tested. Anything outside the modules you run drops here too.</div></div>
     </div>
+    <p class="prose" style="margin-top:18px">Applied to your own module list, these numbers shrink. <a href="../event-26d-impact/" class="inline-link">Open the 26D Release Impact page &rarr;</a></p>
   </div>
 </section>
 
 {proof(1)}
 
 {cta("Get the module by module version for your own scope",
-     "Send your module list and we will map this release against what you actually run, not a generic three pillar summary.",
+     "Send your module list and we will map 26D against what you actually run, not a generic three pillar summary.",
      "Request the full advisory", 1,
      secondary=("See how quarterly release validation works", "release-validation/"))}
 """
-    written.append(build("release-advisory", "Oracle Cloud 26C Release Advisory | InfoBeans QAVA",
-                         "Scale, module breakdown, AI capability and opt in windows for Oracle Cloud 26C, and how InfoBeans would triage it against a real regression suite.",
+    written.append(build("release-advisory-26d", "Oracle Cloud 26D Release Advisory | InfoBeans QAVA",
+                         "Scale, pillar and product area breakdown, AI agents, opt in windows, larger scale changes and triage for Oracle Cloud 26D, and how InfoBeans would triage it against a real regression suite.",
                          body))
 
     # ═══════════════════════════════════════════════════════════ CONTACT ═════
