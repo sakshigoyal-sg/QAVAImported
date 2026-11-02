@@ -159,9 +159,12 @@
       }
 
       let implLow = 0, implHigh = 0, implWithLow = 0, implWithHigh = 0;
+      const savingRows = [];
       const implRowsHtml = IMPL_ACTIVITIES.map((a) => {
         const b = scaledBand(a);
         implLow += b.low; implHigh += b.high; implWithLow += b.withLow; implWithHigh += b.withHigh;
+        const mid = (b.low + b.high) / 2, midWith = (b.withLow + b.withHigh) / 2;
+        savingRows.push({ label: a.label, pct: mid > 0 ? Math.round((1 - midWith / mid) * 100) : 0 });
         return `<div class="calc-band-row-3">
           <div class="calc-band-name">${a.label}</div>
           <div class="calc-band-total">${b.low}–${b.high}d</div>
@@ -196,6 +199,11 @@
       const midManual = (totalLow + totalHigh) / 2;
       const midWith = (totalWithLow + totalWithHigh) / 2;
       const pctSaved = midManual > 0 ? Math.max(0, Math.round((1 - midWith / midManual) * 100)) : 0;
+
+      const testPct = testDaysManual > 0 ? Math.round((1 - testDaysWith / testDaysManual) * 100) : 0;
+      const savingsListHtml = savingRows
+        .concat([{ label: "Testing (computed)", pct: testPct }])
+        .map((r) => `<li><span>${r.label}</span><strong>${r.pct}%</strong></li>`).join("");
 
       els.out.innerHTML = `
         <div class="calc-total-strip calc-savings-hero">
@@ -252,6 +260,19 @@
           ${implRowsHtml}
           ${implTotalRowHtml}
         </div>
+
+        <details class="calc-result-card calc-method">
+          <summary class="calc-result-label" style="cursor:pointer">How this is calculated</summary>
+          <ol class="calc-method-list">
+            <li>Each implementation activity has a planning band in days, without and with InfoBeans. Personalizations above 20 and integrations above 5 widen the relevant band.</li>
+            <li>Testing is computed from your pillars and modules using the same estimation engine as the Testing Cost calculator, once with AI assisted scripting and once manual.</li>
+            <li>Totals are the plain sum of the rows above, on both sides, with nothing left out of one column and kept in the other.</li>
+            <li>The headline percentage compares the midpoint of the without range to the midpoint of the with range. Cost is days multiplied by the day rate shown.</li>
+          </ol>
+          <div class="calc-result-label" style="margin:14px 0 6px">Saving by activity (midpoint)</div>
+          <ul class="calc-method-savings">${savingsListHtml}</ul>
+          <p class="calc-help">Activities where InfoBeans does not change the work, such as Platform / Environment Setup, show 0% on purpose.</p>
+        </details>
 
         <p class="calc-disclaimer">
           This is a planning estimate, not a quote. Testing is computed from your pillar

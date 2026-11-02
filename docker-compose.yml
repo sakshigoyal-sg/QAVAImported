@@ -6,6 +6,11 @@ version: "3.9"
 #
 # The FastAPI app still runs directly (python3 app.py).
 # These services are optional P0/P2 dependencies.
+#
+# Every port is published on 127.0.0.1 only: none of these services has
+# authentication strong enough to sit on a network interface (Redis has no
+# password, Qdrant no API key). The app reaches them on localhost. Expose
+# one deliberately (with auth turned on) if a remote host ever needs it.
 
 services:
 
@@ -15,7 +20,7 @@ services:
     container_name: oracle_redis
     restart: unless-stopped
     ports:
-      - "6379:6379"
+      - "127.0.0.1:6379:6379"
     command: redis-server --maxmemory 256mb --maxmemory-policy allkeys-lru --save ""
     healthcheck:
       test: ["CMD", "redis-cli", "ping"]
@@ -32,10 +37,11 @@ services:
     restart: unless-stopped
     environment:
       POSTGRES_USER:     ${POSTGRES_USER:-oracle}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-oracledev}
+      # No default password: set POSTGRES_PASSWORD in .env (compose reads it).
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
       POSTGRES_DB:       ${POSTGRES_DB:-portal}
     ports:
-      - "5432:5432"
+      - "127.0.0.1:5432:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
@@ -46,12 +52,12 @@ services:
 
   # ── Qdrant — P2 vector DB for RAG hybrid retriever ────────────────────────
   qdrant:
-    image: qdrant/qdrant:latest
+    image: qdrant/qdrant:v1.12.4   # pinned; `latest` changed under us without review
     container_name: oracle_qdrant
     restart: unless-stopped
     ports:
-      - "6333:6333"   # REST API
-      - "6334:6334"   # gRPC
+      - "127.0.0.1:6333:6333"   # REST API
+      - "127.0.0.1:6334:6334"   # gRPC
     volumes:
       - qdrant_data:/qdrant/storage
     healthcheck:

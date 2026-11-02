@@ -1,5 +1,8 @@
 .dev_verify_last_run
 
+# Client proposals / personal decks — never commit
+presentations/
+
 # Python
 __pycache__/
 *.py[cod]
@@ -30,6 +33,8 @@ ENV/
 
 # Encryption keys — NEVER commit
 data/.fernet_key
+# retired keys kept by scripts/rotate_fernet_key.py
+data/.fernet_key.*
 *.key
 *.pem
 oci_api_key*

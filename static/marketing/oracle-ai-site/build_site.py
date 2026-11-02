@@ -20,7 +20,7 @@ import re
 # load, including a brand-new tab, because the browser's shared cache (not
 # per-tab) had the old assets/site.css cached from earlier in the session.
 # Bump this string any time site.css changes.
-CSS_VERSION = "20261025a"
+CSS_VERSION = "20261027b"
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
@@ -222,7 +222,7 @@ def footer(depth):
         <div class="footer-col-title">Resources</div>
         <div class="footer-links">
           <a href="{r}case-studies/">Case Studies</a>
-          <a href="{r}release-advisory/">26C Release Advisory</a>
+          <a href="{r}release-advisory-26d/">26D Release Advisory</a>
           <a href="{r}security/">Security &amp; Architecture</a>
         </div>
       </div>
